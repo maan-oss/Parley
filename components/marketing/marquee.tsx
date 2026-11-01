@@ -1,6 +1,6 @@
 // A slow ticker of what the app does, between the gallery and the dark feature band. It is decoration, so it is hidden
 // from screen readers, and it stops for anyone who asks for less motion.
-const WORDS = ["Chats in order", "Group calls for 16", "Video messages", "Statuses that last a day", "Albums of 100 photos", "Delete for everyone", "Passkeys", "Five languages"];
+const WORDS = ["Chats in order", "Group calls for 16", "Video messages", "Statuses that last a day", "Albums of 100 photos", "Delete for everyone", "Passkeys", "21 languages"];
 const FADE = "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)";
 
 export function Marquee() {

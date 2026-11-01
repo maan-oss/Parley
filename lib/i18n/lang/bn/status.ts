@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const bn: Translation<typeof en> = {
-  privacyButton: "স্ট্যাটাসের গোপনীয়তা",
-  newText: "নতুন টেক্সট আপডেট",
+  "privacyButton": "স্ট্যাটাসের গোপনীয়তা",
+  "newText": "নতুন টেক্সট আপডেট",
   "mine.title": "আমার স্ট্যাটাস",
   "mine.label_one": "আমার স্ট্যাটাস, {count}টি আপডেট",
   "mine.label_other": "আমার স্ট্যাটাস, {count}টি আপডেট",
@@ -12,16 +12,16 @@ export const bn: Translation<typeof en> = {
   "mine.summary_other": "{count}টি আপডেট · {time}",
   "mine.tapToAdd": "একটি স্ট্যাটাস আপডেট যোগ করতে ট্যাপ করুন",
   "mine.addMore": "আমার স্ট্যাটাসে যোগ করুন",
-  recent: "সাম্প্রতিক আপডেট",
-  viewed: "দেখা আপডেট",
-  muted: "মিউট করা আপডেট",
+  "recent": "সাম্প্রতিক আপডেট",
+  "viewed": "দেখা আপডেট",
+  "muted": "মিউট করা আপডেট",
   "empty.title": "আপনার পরিচিতদের কাছ থেকে এখনও কোনো আপডেট নেই।",
   "empty.text": "শুরু করতে একটি ভাবনা, একটি ছবি বা একটি ছোট ভিডিও শেয়ার করুন।",
-  mute: "আপডেট মিউট করুন",
-  unmute: "আপডেটের মিউট বন্ধ করুন",
-  mutedToast: "{name}-এর আপডেট মিউট করা হয়েছে",
-  unmutedToast: "{name}-এর আপডেটের মিউট বন্ধ করা হয়েছে",
-  newUpdate: "নতুন আপডেট",
+  "mute": "আপডেট মিউট করুন",
+  "unmute": "আপডেটের মিউট বন্ধ করুন",
+  "mutedToast": "{name}-এর আপডেট মিউট করা হয়েছে",
+  "unmutedToast": "{name}-এর আপডেটের মিউট বন্ধ করা হয়েছে",
+  "newUpdate": "নতুন আপডেট",
   "tile.photo": "ছবির আপডেট",
   "tile.video": "ভিডিও আপডেট",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const bn: Translation<typeof en> = {
   "compose.emoji": "ইমোজি",
   "compose.font": "ফন্ট: {name}",
   "compose.backgrounds": "পটভূমি",
-  "compose.audience": "এটি কে দেখতে পারবে: {audience}",
-  "compose.tooLongTitle": "এই ভিডিওটি {length}",
-  "compose.tooLongText": "ভিডিও আপডেট সর্বোচ্চ {max} সেকেন্ড হতে পারে। একটি ছোট ক্লিপ বেছে নিন।",
-  "compose.chooseAnother": "অন্য একটি ভিডিও বেছে নিন",
-  "font.sans": "সাধারণ",
-  "font.serif": "সেরিফ",
-  "font.hand": "হাতের লেখা",
-  "font.condensed": "সংকুচিত",
-  "font.mono": "টাইপরাইটার",
-  "story.more": "আরও বিকল্প",
-  "story.message": "{name}-কে মেসেজ করুন",
   "bg.teal": "নীলাভ সবুজ",
   "bg.green": "সবুজ",
   "bg.blue": "নীল",
@@ -152,82 +141,93 @@ export const bn: Translation<typeof en> = {
   "bg.slate": "ধূসর নীল",
   "bg.midnight": "গাঢ় নীল",
   "bg.cream": "ক্রিম",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "এটি কে দেখতে পারবে: {audience}",
+  "compose.tooLongTitle": "এই ভিডিওটি {length}",
+  "compose.tooLongText": "ভিডিও আপডেট সর্বোচ্চ {max} সেকেন্ড হতে পারে। একটি ছোট ক্লিপ বেছে নিন।",
+  "compose.chooseAnother": "অন্য একটি ভিডিও বেছে নিন",
+  "font.sans": "সাধারণ",
+  "font.serif": "সেরিফ",
+  "font.hand": "হাতের লেখা",
+  "font.condensed": "সংকুচিত",
+  "font.mono": "টাইপরাইটার",
+  "story.more": "আরও বিকল্প",
+  "story.message": "{name}-কে মেসেজ করুন",
+  "story.collageFrom_one": "{name}-এর {count}টি ছবির কোলাজ",
+  "story.collageFrom_other": "{name}-এর {count}টি ছবির কোলাজ",
+  "tile.voice": "ভয়েস আপডেট",
+  "tile.collage": "কোলাজ আপডেট",
+  "compose.removeLink": "লিংকের প্রিভিউ সরান",
+  "compose.videoSmaller": "ছোট করার পর প্রায় {size}",
+  "mention.list": "যাঁদের উল্লেখ করা যায়",
+  "mention.add": "কাউকে উল্লেখ করুন",
+  "mention.you": "আপনাকে উল্লেখ করেছেন",
+  "mention.alert": "{name} তাঁর স্ট্যাটাসে আপনাকে উল্লেখ করেছেন",
+  "mention.alertBody": "স্ট্যাটাস আপডেট",
+  "reshare.from": "{name}-এর থেকে আবার শেয়ার করা",
+  "reshare.button": "আবার শেয়ার করুন",
+  "reshare.failed": "আবার শেয়ার করার জন্য আপডেটটা খোলা গেল না।",
+  "reshare.gone": "এই আপডেটটা আর নেই।",
+  "sticker.add": "প্রশ্ন বা পোল যোগ করুন",
+  "sticker.title": "স্টিকার যোগ করুন",
+  "sticker.editTitle": "স্টিকার বদলান",
+  "sticker.remove": "স্টিকার সরান",
+  "sticker.kind": "স্টিকার",
+  "sticker.question": "প্রশ্ন",
+  "sticker.poll": "পোল",
+  "sticker.questionDefault": "আমাকে যা খুশি জিজ্ঞেস করুন",
+  "sticker.questionLabel": "আপনার প্রশ্ন",
+  "sticker.questionNote": "উত্তরগুলো আপনার চ্যাটে ব্যক্তিগত রিপ্লাই হিসেবে আসে। আর কেউ সেগুলো দেখতে পান না।",
+  "sticker.pollQuestion": "একটা প্রশ্ন করুন",
+  "sticker.pollNote": "ফলাফল আর কে কোনটায় ভোট দিয়েছেন, তা শুধু আপনি দেখতে পাবেন। ভোট এন্ড-টু-এন্ড এনক্রিপ্টেড।",
+  "sticker.answerPlaceholder": "কিছু লিখুন…",
+  "sticker.answerLabel": "{name}-এর প্রশ্নের উত্তর দিন",
+  "sticker.answerSend": "উত্তর পাঠান",
+  "sticker.answerSent": "{name}-কে পাঠানো হয়েছে",
+  "sticker.answersToChats": "উত্তর আপনার চ্যাটে আসে",
+  "sticker.votes_one": "{count}টি ভোট",
+  "sticker.votes_other": "{count}টি ভোট",
+  "sticker.votesFor_one": "{count}টি ভোট",
+  "sticker.votesFor_other": "{count}টি ভোট",
+  "sticker.noVotes": "এখনও কোনো ভোট নেই",
+  "sticker.onlyOwner": "শুধু {name} ফলাফল দেখতে পান",
+  "sticker.onlyYou": "শুধু আপনি ফলাফল দেখতে পাবেন",
+  "sticker.results": "পোলের ফলাফল",
+  "sticker.votersFor": "{option}-এ কারা ভোট দিয়েছেন",
+  "sticker.voted": "আপনি {option}-এ ভোট দিয়েছেন",
+  "voice.title": "নতুন ভয়েস আপডেট",
+  "voice.record": "ভয়েস আপডেট রেকর্ড করুন",
+  "voice.prompt": "কিছু বলুন",
+  "voice.hint": "সর্বোচ্চ {max} সেকেন্ড",
+  "voice.start": "রেকর্ডিং শুরু করুন",
+  "voice.stop": "রেকর্ডিং থামান",
+  "voice.recording": "রেকর্ড হচ্ছে…",
+  "voice.ready": "শুনে নিন, তারপর শেয়ার করুন",
+  "voice.again": "আবার রেকর্ড করুন",
+  "voice.play": "চালান",
+  "voice.pause": "থামান",
+  "voice.share": "ভয়েস আপডেট শেয়ার করুন",
+  "collage.open": "কোলাজ তৈরি করুন",
+  "collage.title": "নতুন কোলাজ",
+  "collage.layouts": "লেআউট",
+  "collage.layout.2-cols": "পাশাপাশি",
+  "collage.layout.2-rows": "একটার ওপর একটা",
+  "collage.layout.3-top": "একটা বড়, নিচে দুটো",
+  "collage.layout.3-rows": "তিনটি সারি",
+  "collage.layout.3-side": "একটা লম্বা, পাশে দুটো",
+  "collage.layout.4-grid": "চারটের গ্রিড",
+  "collage.layout.4-top": "একটা বড়, নিচে তিনটে",
+  "collage.layout.4-rows": "চারটি সারি",
+  "collage.layout.5-split": "ওপরে দুটো, নিচে তিনটে",
+  "collage.layout.5-top": "একটা বড়, নিচে চারটে",
+  "collage.layout.6-grid": "আড়াআড়ি দুটো, লম্বালম্বি তিনটে",
+  "collage.layout.6-tall": "আড়াআড়ি তিনটে, লম্বালম্বি দুটো",
+  "collage.photo": "{count}টির মধ্যে {n} নম্বর ছবি",
+  "collage.swap": "পরের ছবির সঙ্গে জায়গা বদলান",
+  "collage.remove": "এই ছবিটা বাদ দিন",
+  "collage.add": "ছবি যোগ করুন",
+  "collage.share": "কোলাজ শেয়ার করুন",
+  "collage.tooMany": "একটা কোলাজে সর্বোচ্চ {max}টি ছবি রাখা যায়।",
+  "collage.needTwo": "কোলাজের জন্য {min} থেকে {max}টি ছবি বেছে নিন।",
   "strip.yourStory": "আপনার স্টোরি",
   "empty.addStory": "একটি স্টোরি যোগ করুন",
   "story.replyPill": "বার্তা পাঠান",

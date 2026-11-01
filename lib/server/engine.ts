@@ -29,6 +29,7 @@ import { checkGroupMessage, dropGroupMessage, groupCipherOf, hydrateOps, keepGro
 import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
 import { mediaUnusable, removeMedia } from "./uploads";
 import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
+import { strictBeforeOk } from "../strict-mode";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
 import { LOCAL_OPS, type Op } from "../ops";
 import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "../folders";
@@ -563,8 +564,9 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
 }
 
 // Someone reacting to my message alerts me only when Reactions is on (it is off by default). The alert names the reactor
-// and shows the emoji, and never the words of the message. A muted or locked chat stays quiet or says nothing about it.
-async function alertReaction(recipient: string, reactor: string, chatId: string, emoji: string) {
+// and shows the emoji (a reaction to an encrypted message is sealed, so its alert just says they reacted), and never the words
+// of the message. A muted or locked chat stays quiet or says nothing about it.
+async function alertReaction(recipient: string, reactor: string, chatId: string, emoji: string | null) {
   if (recipient === reactor || (await isBlocked(recipient, reactor)) || (await isBlocked(reactor, recipient))) return;
   if (await screenKindOf(chatId, recipient)) return;
   const doc = await readDoc(recipient);
@@ -578,7 +580,7 @@ async function alertReaction(recipient: string, reactor: string, chatId: string,
     return;
   }
   const who = doc.users[reactor]?.name.split(" ")[0] ?? "Parley";
-  void pushToUser(recipient, { title: who, body: emoji.slice(0, 16), tag: `react-${chatId}`, url: `/chats/${chatId}` });
+  void pushToUser(recipient, { title: who, body: emoji ? emoji.slice(0, 16) : t(lang, "chats.alert.reacted"), tag: `react-${chatId}`, url: `/chats/${chatId}` });
 }
 
 function findMessage(state: State, messageId: string): { chatId: string; message: Message } | null {
@@ -815,6 +817,16 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (found.message.cipher === undefined) return failure("e2e.badEnvelope");
     if (typeof op.cipher !== "string" || op.cipher.length === 0 || op.cipher.length > MAX_PAY_STATE_CHARS || !SEALED_VALUE.test(op.cipher)) return failure("e2e.badEnvelope");
   }
+  if (op.type === "react") {
+    // A reaction to an encrypted message comes only sealed, as the person's whole pick ("" taken back), and the emoji with it is
+    // empty: the server keeps the sealed pick without reading it. A message from before reactions were sealed takes them as before.
+    if (op.cipher !== undefined) {
+      if (found.message.cipher === undefined || op.emoji !== "" || op.set !== true) return failure("e2e.badEnvelope");
+      if (typeof op.cipher !== "string" || op.cipher.length > MAX_VOTE_CHARS || (op.cipher !== "" && !SEALED_VALUE.test(op.cipher))) return failure("e2e.badEnvelope");
+    } else if (typeof op.emoji !== "string" || op.emoji.length > 32 || (op.set !== undefined && op.set !== true)) {
+      return failure("message.nothingToChange");
+    }
+  }
   if (op.type === "edit" && found.message.senderId !== actor) return failure("message.editOwnOnly");
   // The windows are kept here too, not only in the browser: a sender can edit for EDIT_WINDOW_MS and unsend for
   // UNSEND_WINDOW_MS. An admin can delete anyone's message for everyone at any time.
@@ -874,16 +886,23 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     return { ok: true };
   }
 
+  // A sealed vote is stamped with when the server took it, so a poll that closes counts only the selections made in time.
   const shared: Op =
-    op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState" ? { ...op, userId: actor } : op;
+    op.type === "vote" && "cipher" in op
+      ? { type: "vote", messageId: op.messageId, cipher: op.cipher, userId: actor, at: Date.now() }
+      : op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState"
+        ? { ...op, userId: actor }
+        : op;
   for (const m of await memberIds(found.chatId)) {
     await send(m, [shared], m === actor ? clientId : undefined);
   }
   // A group message deleted for everyone takes its one sealed copy with it.
   if (op.type === "delete" && op.forEveryone) await dropGroupMessage(messageId, found.chatId);
   // A new reaction (not taking one back) can alert the sender of the message, if their Reactions alerts are on.
-  if (op.type === "react" && !(found.message.reactions?.[op.emoji] ?? []).includes(actor)) {
-    void alertReaction(found.message.senderId, actor, found.chatId, op.emoji);
+  if (op.type === "react") {
+    // A sealed pick that isn't a taking back alerts without the emoji, which the server never sees.
+    const fresh = op.cipher !== undefined ? op.cipher !== "" : op.emoji !== "" && !(found.message.reactions?.[op.emoji] ?? []).includes(actor);
+    if (fresh) void alertReaction(found.message.senderId, actor, found.chatId, op.cipher !== undefined ? null : op.emoji);
   }
   return { ok: true };
 }
@@ -1034,6 +1053,8 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
+  if (patch.strictMode !== undefined && typeof patch.strictMode !== "boolean") return "settings.unavailable";
+  if (patch.strictBefore !== undefined && !strictBeforeOk(patch.strictBefore)) return "settings.unavailable";
   if (patch.powerSaving !== undefined && !["off", "on", "auto"].includes(patch.powerSaving)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
@@ -1581,18 +1602,19 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
 
     case "pin": {
       // Pins are shared: everyone in the chat gets the same change. A pin lasts a day, a week or a month (the
-      // server sets its start and end), and a chat keeps at most MAX_PINS at once.
+      // server sets its start and end) or until someone unpins it, and a chat keeps at most MAX_PINS at once.
       const doc = await readDoc(actor);
       const found = doc ? findMessage(doc, op.messageId) : null;
       if (!found || !(await isMember(found.chatId, actor))) return failure("message.notInYourChats");
       let shared: Op;
       if (op.value) {
-        if (op.until === undefined || !pinSpanOk(op.until - op.at)) return failure("message.pinUnavailable");
+        // A pin lasts one of the set times, or (with no end) until someone unpins it.
+        if (op.until !== undefined && (typeof op.until !== "number" || !pinSpanOk(op.until - op.at))) return failure("message.pinUnavailable");
         const now = Date.now();
-        const duration = Object.values(PIN_DURATIONS).find((d) => Math.abs(op.until! - op.at - d) < 2 * 60_000) ?? 0;
+        const duration = op.until === undefined ? null : (Object.values(PIN_DURATIONS).find((d) => Math.abs(op.until! - op.at - d) < 2 * 60_000) ?? 0);
         const active = (doc!.messages[found.chatId] ?? []).filter((m) => m.id !== op.messageId && isPinned(m, now)).length;
         if (active >= MAX_PINS && !isPinned(found.message, now)) return failure("message.pinLimit");
-        shared = { type: "pin", messageId: op.messageId, value: true, at: now, until: now + duration };
+        shared = duration === null ? { type: "pin", messageId: op.messageId, value: true, at: now } : { type: "pin", messageId: op.messageId, value: true, at: now, until: now + duration };
       } else {
         shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
       }

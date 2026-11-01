@@ -326,4 +326,5 @@ export const hi: Translation<typeof en> = {
   "select.favourited_other": "{count} चैट पसंदीदा में जोड़ी गई",
   "select.unfavourited_one": "{count} चैट पसंदीदा से हटाई गई",
   "select.unfavourited_other": "{count} चैट पसंदीदा से हटाई गई",
+  "alert.reacted": "आपके मैसेज पर रिएक्ट किया",
 };

@@ -45,8 +45,8 @@ export const id: Translation<typeof en> = {
   "interestGroup.home": "Makanan, rumah, dan keluarga",
   "interestGroup.learn": "Belajar dan pekerjaan",
   "interestGroup.world": "Perjalanan dan komunitas",
-  within: "Dalam {km} km",
-  kmUnder: "Kurang dari 1 km",
+  "within": "Dalam {km} km",
+  "kmUnder": "Kurang dari 1 km",
   "range.km": "{km} km",
   "range.2": "Lingkungan Anda",
   "range.10": "Bagian kota Anda",
@@ -54,7 +54,6 @@ export const id: Translation<typeof en> = {
   "range.50": "Kota Anda dan kota sekitarnya",
   "range.any": "Di mana saja",
   "range.anyText": "Jarak tidak masalah",
-
   "speak.search": "Cari bahasa",
   "speak.suggested": "Pilihan cepat",
   "speak.yours": "Bahasa Anda",
@@ -65,7 +64,6 @@ export const id: Translation<typeof en> = {
   "speak.interests.text": "Pilih beberapa hal yang Anda sukai. Orang yang punya minat sama lebih mudah diajak mengobrol.",
   "speak.interests.count": "{count} dari {max} dipilih",
   "speak.interests.upTo": "Pilih hingga {max}.",
-
   "nearby.useLocation": "Gunakan lokasi saya",
   "nearby.locating": "Mencari lokasi Anda…",
   "nearby.denied": "Browser Anda tidak membagikan lokasi Anda. Cari wilayah Anda sebagai gantinya.",
@@ -85,7 +83,6 @@ export const id: Translation<typeof en> = {
   "visibility.everyoneText": "Siapa pun yang punya bahasa, minat, atau wilayah yang sama dengan Anda.",
   "visibility.contactsText": "Hanya orang yang punya teman yang sama dengan Anda.",
   "visibility.nobodyText": "Tidak ada yang bisa menemukan Anda di Orang. Chat Anda tidak terpengaruh.",
-
   "transparency.title": "Apa yang dilihat orang lain, dan apa yang disimpan Parley",
   "transparency.shows": "Orang lain melihat",
   "transparency.showsText": "Nama, nama pengguna, foto, dan baris tentang Anda (jika mereka bisa melihatnya), wilayah Anda, bahasa Anda, dan minat Anda.",
@@ -94,14 +91,12 @@ export const id: Translation<typeof en> = {
   "transparency.why": "Mengapa seseorang disarankan",
   "transparency.whyText": "Hanya yang ada di halaman ini yang dipakai: dekat, bahasa yang sama, minat yang sama, dan teman bersama. Setiap saran menyebutkan dari mana kecocokannya.",
   "transparency.export": "Unduh data Temui orang saya",
-
   "section.title": "Temui orang",
   "section.sub": "Temukan orang berdasarkan bahasa, wilayah, dan minat",
   "section.languages": "Bahasa",
   "section.interests": "Minat",
   "section.area": "Wilayah Anda",
   "section.none": "Belum diatur",
-
   "people.title": "Orang",
   "people.forYou": "Untuk Anda",
   "people.requests": "Permintaan",
@@ -121,7 +116,6 @@ export const id: Translation<typeof en> = {
   "people.loading": "Mencari orang…",
   "people.loadFailed": "Orang tidak bisa dimuat. Periksa koneksi Anda lalu coba lagi.",
   "people.retry": "Coba lagi",
-
   "card.away": "{km} km dari Anda",
   "card.nearAway": "Kurang dari 1 km dari Anda",
   "card.sayHi": "Sapa",
@@ -129,18 +123,16 @@ export const id: Translation<typeof en> = {
   "card.requested": "Permintaan terkirim",
   "card.takeBack": "Tarik kembali",
   "card.why": "Mengapa Anda melihat {name}",
-
   "reason.nearby": "{km} km dari Anda",
   "reason.nearbyUnder": "Kurang dari 1 km dari Anda",
   "reason.language": "Bisa berbahasa {languages}",
   "reason.interest": "Suka {interests}",
   "reason.mutual_one": "1 teman bersama",
   "reason.mutual_other": "{count} teman bersama",
-
   "sayHi.title": "Sapa {name}",
   "sayHi.text": "Tambahkan catatan singkat jika mau. {name} bisa menerima atau menolak. Jika mereka menolak, tidak ada yang lain yang diberi tahu, dan Anda bisa bertanya lagi setelah {days} hari.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Mereka bisa menerima atau menolak. Penolakan tidak akan diketahui orang lain, dan Anda bisa bertanya lagi setelah {days} hari.",
+  "sayHi.noteLabel": "Tambahkan catatan singkat jika mau",
   "sayHi.note": "Catatan Anda",
   "sayHi.notePlaceholder": "Apa yang ingin Anda bicarakan?",
   "sayHi.count": "{count} dari {max}",
@@ -149,7 +141,6 @@ export const id: Translation<typeof en> = {
   "sayHi.sent": "Permintaan terkirim ke {name}.",
   "sayHi.cancel": "Batal",
   "sayHi.whyTitle": "Mengapa Anda melihat {name}",
-
   "requests.incoming": "Ingin mengobrol",
   "requests.outgoing": "Anda meminta",
   "requests.waiting": "Menunggu jawaban",
@@ -168,12 +159,9 @@ export const id: Translation<typeof en> = {
   "requests.emptyText": "Saat seseorang ingin mengobrol, permintaannya muncul di sini. Permintaan yang Anda kirim juga tampil di sini.",
   "requests.openChat": "Buka chat",
   "requests.more": "Opsi lainnya",
-
   "hidden": "{name} tidak akan disarankan selama {days} hari.",
-
   "push.title": "{name} ingin mengobrol",
   "push.body": "Buka Orang untuk menjawab",
-
   "translate.action": "Terjemahkan",
   "translate.showOriginal": "Tampilkan asli",
   "translate.showTranslation": "Tampilkan terjemahan",

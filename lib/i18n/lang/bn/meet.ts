@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const bn: Translation<typeof en> = {
-  badge_one: "{label}, {count}টি অনুরোধ অপেক্ষা করছে",
-  badge_other: "{label}, {count}টি অনুরোধ অপেক্ষা করছে",
+  "badge_one": "{label}, {count}টি অনুরোধ অপেক্ষা করছে",
+  "badge_other": "{label}, {count}টি অনুরোধ অপেক্ষা করছে",
   "interest.music": "গান",
   "interest.cricket": "ক্রিকেট",
   "interest.football": "ফুটবল",
@@ -45,8 +45,8 @@ export const bn: Translation<typeof en> = {
   "interestGroup.home": "খাবার, ঘর ও পরিবার",
   "interestGroup.learn": "শেখা ও কাজ",
   "interestGroup.world": "ভ্রমণ ও কমিউনিটি",
-  within: "{km} কিমির মধ্যে",
-  kmUnder: "১ কিমির কম",
+  "within": "{km} কিমির মধ্যে",
+  "kmUnder": "১ কিমির কম",
   "range.km": "{km} কিমি",
   "range.2": "আপনার পাড়া",
   "range.10": "আপনার এলাকা",
@@ -131,8 +131,8 @@ export const bn: Translation<typeof en> = {
   "reason.mutual_other": "{count} জন কমন বন্ধু",
   "sayHi.title": "{name}-কে হাই বলুন",
   "sayHi.text": "চাইলে একটি ছোট নোট যোগ করতে পারেন। {name} গ্রহণ বা প্রত্যাখ্যান করতে পারবেন। {name} না বললে অন্য কাউকে জানানো হবে না, এবং {days} দিন পরে আপনি আবার অনুরোধ করতে পারবেন।",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "উনি গ্রহণ বা প্রত্যাখ্যান করতে পারেন। প্রত্যাখ্যান করলে ব্যাপারটা সেখানেই শেষ, আর {days} দিন পরে আপনি আবার অনুরোধ পাঠাতে পারবেন।",
+  "sayHi.noteLabel": "চাইলে একটা ছোট নোট যোগ করুন",
   "sayHi.note": "আপনার নোট",
   "sayHi.notePlaceholder": "আপনি কী নিয়ে কথা বলতে চান?",
   "sayHi.count": "{max}টির মধ্যে {count}টি",
@@ -159,7 +159,7 @@ export const bn: Translation<typeof en> = {
   "requests.emptyText": "কেউ কথা বলতে চাইলে তা এখানে দেখাবে। আপনার পাঠানো অনুরোধগুলোও এখানে দেখাবে।",
   "requests.openChat": "চ্যাট খুলুন",
   "requests.more": "আরও বিকল্প",
-  hidden: "{days} দিনের জন্য {name}-কে পরামর্শ দেওয়া হবে না।",
+  "hidden": "{days} দিনের জন্য {name}-কে পরামর্শ দেওয়া হবে না।",
   "push.title": "{name} কথা বলতে চান",
   "push.body": "উত্তর দিতে মানুষ খুলুন",
   "translate.action": "অনুবাদ করুন",

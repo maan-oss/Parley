@@ -15,8 +15,10 @@ import { ko as settings } from "./settings";
 import { ko as setup } from "./setup";
 import { ko as status } from "./status";
 import { ko as thread } from "./thread";
+import { ko as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

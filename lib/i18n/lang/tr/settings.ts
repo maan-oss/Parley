@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const tr: Translation<typeof en> = {
-  "appLock.biometric": "Parmak izi veya yüzle kilidi aç",
-  "appLock.useBiometric": "Parmak izi veya yüz kullan",
-  "appLock.biometricReason": "Parley’in kilidini aç",
-  "import.media.clear": "Medyayı temizle",
-  "import.media.clearTitle": "Medya tüm cihazlarınızdan silinsin mi?",
-  "import.media.clearText": "Bu sohbetteki fotoğraflar, videolar ve dosyalar tüm cihazlarınızdan kaldırılır. Mesajlar kalır.",
-  "import.media.clearConfirm": "Medyayı temizle",
-  "import.media.cleared": "Medya silindi",
   "import.contacts.title": "Dosyadan kişiler",
   "import.contacts.text": "Telefonundan, iCloud'dan veya Google Contacts'tan bir kişi dosyası (.vcf) kullanın.",
   "import.contacts.choose": "Bir kişi dosyası seçin",
@@ -54,18 +46,8 @@ export const tr: Translation<typeof en> = {
   "import.how.title": "Nasıl dışa aktarılır",
   "import.how.whatsapp": "WhatsApp'ta sohbeti aç ve Sohbeti dışa aktar seçeneğini seç. Fotoğraf ve sesli notları getirmek için Medyayı dahil et seçeneğini seç, sonra dosyayı kaydet.",
   "import.how.telegram": "Telegram Desktop'ta Sohbet geçmişini dışa aktar seçeneğini seç ve JSON'u seç. Sonra bu dosyayı burada seç.",
-  "chats.showUpdates": "Güncellemeleri göster",
-  "chats.showUpdatesOn": "Güncellemeler sohbet listenizde görünür",
-  "chats.showUpdatesOff": "Güncellemeler sohbet listenizde gizli",
-  "notify.testAlert": "Test bildirimi gönder",
-  "notify.testAlertSub": "Cihazlarınızın her birine bir tane gönderilir",
-  "notify.testAlertOff": "Önce yukarıdaki bildirimleri açın",
-  "notify.testAlertSend": "Gönder",
-  "notify.testSent": "Test bildirimi gönderildi. Birkaç saniye içinde ulaşması gerekir.",
-  "notify.testNone": "Henüz bildirim için ayarlanmış bir cihaz yok.",
-  "notify.testBody": "Bildirimler bu cihazda çalışıyor.",
   "privacy.messagesQuestion": "Size kimler mesaj gönderebilir",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Size mesaj gönderemeyen biri, sohbet başlatmaya çalıştığında bunu öğrenir.",
   "privacy.noMessagesSub": "Kimse sizinle sohbet başlatamaz",
   "backup.sub": "Mesajlarınızı yalnızca parolanızla açılan bir dosyada saklayın",
   "backup.saveTitle": "Yedek kaydet",
@@ -83,14 +65,134 @@ export const tr: Translation<typeof en> = {
   "backup.restoring": "Geri yükleniyor…",
   "backup.restored_one": "{count} mesaj geri yüklendi. Yeniden yükleniyor…",
   "backup.restored_other": "{count} mesaj geri yüklendi. Yeniden yükleniyor…",
-  back: "Ayarlara dön",
-  title: "Ayarlar",
+  "section.chatBackup": "Sohbet yedeği",
+  "chatBackup.row": "Sohbet yedeği",
+  "chatBackup.rowOff": "Kapalı",
+  "chatBackup.rowLast": "Son yedekleme: {when}",
+  "chatBackup.rowNone": "Açık, ilk yedekleme henüz tamamlanmadı",
+  "chatBackup.offTitle": "Sohbetlerinizi yedekleyin",
+  "chatBackup.offBody": "Telefonunuzu kaybeder veya değiştirirseniz başka bir cihaza gerek kalmadan mesajlarınızı geri alın. Yedeği yalnızca kurtarma anahtarınız veya geçiş anahtarınız açabilir. Parley açamaz.",
+  "chatBackup.turnOn": "Yedeklemeyi aç",
+  "chatBackup.onTitle": "Sohbetleriniz yedeklendi",
+  "chatBackup.noneYetTitle": "Yedekleme açık",
+  "chatBackup.noneYet": "İlk yedekleme henüz tamamlanmadı.",
+  "chatBackup.lastBackup": "Son yedekleme",
+  "chatBackup.size": "Boyut",
+  "chatBackup.when": "{day}, {time}",
+  "chatBackup.madeHere": "Bu cihazda oluşturuldu",
+  "chatBackup.madeOn": "Oluşturulduğu cihaz: {device}",
+  "chatBackup.otherDevice": "Yedeklerinizi {device} oluşturuyor. Yedekleri bundan sonra bu cihazda oluşturmak için şimdi yedekleyin.",
+  "chatBackup.deviceGone": "Yedeklerinizi oluşturan cihazda oturum kapatıldı. Bu cihazdan devam etmek için şimdi yedekleyin.",
+  "chatBackup.olderOnServer": "Parley’in sunucusunda, bu cihazın oluşturduğu son yedekten daha eski bir yedek görünüyor; bu yüzden şimdi yeni bir yedek gerekiyor.",
+  "chatBackup.backUpNow": "Şimdi yedekle",
+  "chatBackup.preparing": "Mesajlarınız şifreleniyor…",
+  "chatBackup.backingUp": "Yedekleniyor… {percent}",
+  "chatBackup.sent": "{size} gönderildi, uçtan uca şifreli",
+  "chatBackup.finishing": "Tamamlanıyor…",
+  "chatBackup.doneToast": "Sohbetleriniz yedeklendi.",
+  "chatBackup.settings": "Yedekleme",
+  "chatBackup.frequency": "Otomatik yedekle",
+  "chatBackup.daily": "Günlük",
+  "chatBackup.dailySub": "Parley açıkken günde bir kez",
+  "chatBackup.weekly": "Haftalık",
+  "chatBackup.weeklySub": "Parley açıkken haftada bir kez",
+  "chatBackup.monthly": "Aylık",
+  "chatBackup.monthlySub": "Parley açıkken ayda bir kez",
+  "chatBackup.off": "Kapalı",
+  "chatBackup.offSub": "Yalnızca Şimdi yedekle’ye dokunduğunuzda",
+  "chatBackup.videos": "Videoları dahil et",
+  "chatBackup.videosOn": "Videolar yeni telefonda oynatılabilir",
+  "chatBackup.videosOff": "Videolar yeni telefonda kilitli kalır",
+  "chatBackup.wifi": "Yalnızca Wi-Fi ile yedekle",
+  "chatBackup.wifiOn": "Otomatik yedeklemeler Wi-Fi’yi bekler",
+  "chatBackup.wifiOff": "Otomatik yedeklemeler mobil veriyi de kullanır",
+  "chatBackup.settingsNote": "Yedek, mesajlarınızın metnini ve fotoğraflarınızın, videolarınızın ve belgelerinizin anahtarlarını içerir. Dosyaların kendisi şifreli olarak Parley’in sunucusunda kalır, bu yüzden yedek küçük olur.",
+  "chatBackup.protection": "Uçtan uca şifreleme",
+  "chatBackup.byKey": "Kurtarma anahtarıyla korunuyor",
+  "chatBackup.byKeySub": "64 haneli anahtarınızla açılır",
+  "chatBackup.byPasskey": "Geçiş anahtarıyla korunuyor",
+  "chatBackup.byPasskeySub": "Parmak iziniz, yüzünüz veya ekran kilidinizle açılır",
+  "chatBackup.protectionNote": "Parley yedeğinizi açamaz veya anahtarını sıfırlayamaz. Kurtarma anahtarınız veya geçiş anahtarınız olmadan yedek geri yüklenemez.",
+  "chatBackup.changeTitle": "Korumayı değiştir",
+  "chatBackup.changeKey": "Kurtarma anahtarını değiştir",
+  "chatBackup.changeKeySub": "Yeni bir anahtar alın. Eskisi çalışmayı bırakır.",
+  "chatBackup.usePasskey": "Bunun yerine geçiş anahtarı kullan",
+  "chatBackup.usePasskeySub": "Parmak iziniz, yüzünüz veya ekran kilidinizle açın",
+  "chatBackup.useKey": "Bunun yerine kurtarma anahtarı kullan",
+  "chatBackup.useKeySub": "Her telefonda çalışan 64 haneli bir anahtar",
+  "chatBackup.changeNote": "Yedeğiniz hemen yeniden şifrelenir. Bu tamamlandığında eski koruma çalışmayı bırakır.",
+  "chatBackup.restoreRow": "Yedekten geri yükle",
+  "chatBackup.restoreRowSub": "Yedeğinizdeki mesajları bu cihaza geri getirin",
+  "chatBackup.fileGroup": "Yedek dosyası",
+  "chatBackup.fileRow": "Yedek dosyası",
+  "chatBackup.turnOff": "Yedeklemeyi kapat",
+  "chatBackup.turnOffSub": "Yedeğinizi Parley’in sunucusundan siler",
+  "chatBackup.turnOffTitle": "Sohbet yedeklemesi kapatılsın mı?",
+  "chatBackup.turnOffBody": "Yedeğiniz şimdi Parley’in sunucusundan silinir. Cihazlarınızdaki mesajlar kalır.",
+  "chatBackup.turnOffAction": "Kapat",
+  "chatBackup.turnedOff": "Sohbet yedeklemesi kapatıldı. Yedeğiniz silindi.",
+  "chatBackup.protectTitle": "Yedeğinizi koruyun",
+  "chatBackup.protectBody": "Yedeğinizi neyin açacağını seçin. Parley onu açamaz ve sizin için sıfırlayamaz.",
+  "chatBackup.passkeyOption": "Geçiş anahtarı",
+  "chatBackup.passkeyOptionSub": "Parmak iziniz, yüzünüz veya ekran kilidiniz. Geçiş anahtarlarınız yeni telefona sizinle taşınıyorsa en iyisi budur.",
+  "chatBackup.passkeyNo": "Bu tarayıcı yedeği geçiş anahtarıyla kilitleyemiyor.",
+  "chatBackup.keyOption": "64 haneli kurtarma anahtarı",
+  "chatBackup.keyOptionSub": "Bir yere yazın veya bir parola yöneticisinde saklayın. Her telefonda çalışır.",
+  "chatBackup.recommended": "Önerilen",
+  "chatBackup.continue": "Devam",
+  "chatBackup.keyTitle": "Kurtarma anahtarınız",
+  "chatBackup.keyBody": "Bir yere yazın veya bu telefondan uzakta güvenli bir yerde saklayın. Sohbetlerinizi geri yüklemek için gerekecek ve Parley onu bir daha gösteremez.",
+  "chatBackup.keyAria": "Kurtarma anahtarı, 4 haneli 16 grup",
+  "chatBackup.copy": "Kopyala",
+  "chatBackup.copied": "Anahtar kopyalandı. Güvenli bir yere yapıştırın.",
+  "chatBackup.download": "Dosya olarak kaydet",
+  "chatBackup.saved": "Kaydettim",
+  "chatBackup.group": "Grup {n}",
+  "chatBackup.groupDigits": "Grup {n}: {digits}",
+  "chatBackup.confirmTitle": "Anahtarınızı doğrulayın",
+  "chatBackup.confirmBody": "Anahtarın sizde olduğundan emin olmak için kurtarma anahtarınızın {a}. ve {b}. gruplarını yazın.",
+  "chatBackup.confirmWrong": "Bu, anahtarınızla eşleşmiyor. Bu iki grubu kontrol edip yeniden deneyin.",
+  "chatBackup.showAgain": "Anahtarı göster",
+  "chatBackup.confirm": "Yedeklemeyi aç",
+  "chatBackup.confirmChange": "Yeni anahtarı kullan",
+  "chatBackup.passkeyWaiting": "Yedeği kilitlemek için geçiş anahtarınızı kullanın…",
+  "chatBackup.passkeyName": "Sohbet yedeği",
+  "chatBackup.keyFileTitle": "Parley sohbet yedeği: @{handle} için kurtarma anahtarı",
+  "chatBackup.keyFileNote": "Bunu telefonunuzdan uzakta güvenli bir yerde saklayın. Sohbet yedeğinizi açar ve Parley onu sıfırlayamaz.",
+  "chatBackup.restoreTitle": "Sohbetlerinizi geri yükleyin",
+  "chatBackup.restoreFrom": "Yedek tarihi: {when}",
+  "chatBackup.restoreSize": "{size}, oluşturulduğu cihaz: {device}",
+  "chatBackup.restoreBody": "Yedeklemeyi açarken kaydettiğiniz kurtarma anahtarını girin.",
+  "chatBackup.restorePasskeyBody": "Bu yedek bir geçiş anahtarıyla kilitli. Sohbetlerinizi geri yüklemek için onu kullanın.",
+  "chatBackup.keyLabel": "Kurtarma anahtarı",
+  "chatBackup.keyPlaceholder": "64 hane",
+  "chatBackup.keyCount": "{count}/64 hane",
+  "chatBackup.restore": "Geri yükle",
+  "chatBackup.restorePasskey": "Geçiş anahtarıyla geri yükle",
+  "chatBackup.notNow": "Şimdi değil",
+  "chatBackup.checking": "Anahtarınız kontrol ediliyor…",
+  "chatBackup.downloading": "{got}/{total}",
+  "chatBackup.restoring": "Geri yükleniyor… {percent}",
+  "chatBackup.restoredTitle": "Sohbetler geri yüklendi",
+  "chatBackup.restored_one": "Yedeğinizden {count} mesaj geri geldi.",
+  "chatBackup.restored_other": "Yedeğinizden {count} mesaj geri geldi.",
+  "chatBackup.restoredNone": "Yedeğinizdeki her şey zaten bu cihazdaydı.",
+  "chatBackup.restoredNote": "{when} sonrasında gelen bir mesaj, siz Yeniden iste’ye dokunup gönderenin telefonu onu tekrar gönderene kadar “Bu mesaj bekleniyor” olarak görünür.",
+  "chatBackup.close": "Tamam",
+  "chatBackup.unlockTitle": "Bu cihazdan yedekleyin",
+  "chatBackup.unlockBody": "Bu cihazın yedeklerinizi oluşturabilmesi için kurtarma anahtarınızı bir kez girin.",
+  "chatBackup.unlockPasskeyBody": "Bu cihazın yedeklerinizi oluşturabilmesi için geçiş anahtarınızı bir kez kullanın.",
+  "chatBackup.unlock": "Devam",
+  "chatBackup.unlockPasskey": "Geçiş anahtarını kullan",
+  "chatBackup.offerOther": "Bu cihazı oturum açık olan bir telefon veya bilgisayardan da onaylayabilirsiniz.",
+  "back": "Ayarlara dön",
+  "title": "Ayarlar",
   "section.account": "Hesap",
   "section.privacy": "Gizlilik",
   "section.devices": "Bağlı cihazlar",
   "section.chats": "Sohbetler",
   "section.notifications": "Bildirimler",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Görünüm tercihleri",
   "section.accessibility": "Erişilebilirlik",
   "section.storage": "Verileriniz",
   "section.help": "Yardım ve hakkında",
@@ -127,6 +229,26 @@ export const tr: Translation<typeof en> = {
   "profile.hint": "Değiştirmek için adınıza, satırınıza ya da afişinize dokunun.",
   "profile.bannerUpdated": "Afiş güncellendi",
   "profile.bannerRemoved": "Afiş kaldırıldı",
+  "qr.open": "QR kodu",
+  "qr.title": "QR kodu",
+  "qr.mine": "Kodum",
+  "qr.scan": "Kodu tara",
+  "qr.contact": "Parley kişisi",
+  "qr.codeLabel": "Parley’de {name} kişisine mesaj göndermek için QR kodu",
+  "qr.private": "QR kodunuz size özeldir. Paylaştığınız herkes size mesaj göndermek için onu tarayabilir; size yalnızca kişileriniz mesaj gönderebiliyor olsa bile.",
+  "qr.copyLink": "Bağlantıyı kopyala",
+  "qr.copied": "Bağlantı kopyalandı",
+  "qr.shareText": "Parley’de {name} kişisine mesaj gönder",
+  "qr.reset": "QR kodunu sıfırla",
+  "qr.resetTitle": "QR kodunuz sıfırlansın mı?",
+  "qr.resetBody": "Mevcut QR kodunuz ve bağlantınız çalışmayı durduracak. Bunlara sahip olan herkesin yeni kodunuza ihtiyacı olacak.",
+  "qr.resetAction": "Sıfırla",
+  "qr.resetDone": "QR kodu sıfırlandı",
+  "qr.pointCamera": "Kamerayı bir Parley QR koduna doğrultun",
+  "qr.scanHint": "Kim olduğunu görmek ve mesaj göndermek için birinin Parley QR kodunu tarayın.",
+  "qr.fromPhoto": "Fotoğraftan tara",
+  "qr.scanAgain": "Tekrar tara",
+  "qr.reading": "Fotoğraf okunuyor…",
   "bump.open": "Çarpıştırarak paylaş",
   "bump.title": "Çarpıştırarak paylaş",
   "bump.listenTitle": "Telefonları birbirine dokundurun",
@@ -183,7 +305,7 @@ export const tr: Translation<typeof en> = {
   "twoStep.passwordLabel": "İki adımlı doğrulamayı kapatmak için parola",
   "twoStep.turnOff": "Kapat",
   "twoStep.turnOffButton": "İki adımlı doğrulamayı kapat",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Bu anahtarı bir kimlik doğrulama uygulamasına ekleyin, ardından uygulamanın gösterdiği altı haneli kodu girin.",
   "twoStep.copyKey": "Kurulum anahtarını kopyala",
   "twoStep.keyCopied": "Kurulum anahtarı kopyalandı",
   "twoStep.codePlaceholder": "6 haneli kod",
@@ -215,17 +337,27 @@ export const tr: Translation<typeof en> = {
   "visibility.nobody": "Hiç kimse",
   "privacy.lastSeen": "Son çevrimiçi görülme",
   "privacy.lastSeenQuestion": "Son çevrimiçi olduğunuz zamanı kimler görebilir",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Kimse’yi seçerseniz başkalarının son görülme zamanını da göremezsiniz.",
   "privacy.photo": "Profil fotoğrafı",
   "privacy.photoQuestion": "Profil fotoğrafınızı kimler görebilir",
   "privacy.about": "Hakkında",
   "privacy.aboutQuestion": "Hakkında satırınızı kimler görebilir",
   "privacy.groups": "Gruplar",
   "privacy.groupsQuestion": "Sizi gruplara kimler ekleyebilir",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Sizi ekleyemeyen biri, bunun yerine size katılma bağlantısı gönderebilir.",
   "privacy.calls": "Aramalar",
+  "privacy.callFiltering": "Bilinmeyen kişilerden gelen aramalar",
+  "privacy.callFilteringNote": "Kişilerinizden gelen aramalar her zaman çalar.",
+  "privacy.filterNever": "Her zamanki gibi çalsın",
+  "privacy.filterNeverSub": "Sizi arayabilen herkesin araması çalar.",
+  "privacy.filterAsk": "Neden aradıklarını sor",
+  "privacy.filterAskSub": "Telefon çalmadan önce kim olduklarını ve neden aradıklarını söylerler.",
   "privacy.silenceCalls": "Bilinmeyen arayanları sessize al",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Bu aramalar çalmaz ve cevapsız arama olarak görünür.",
+  "privacy.protectIp": "Aramalarda IP adresini koru",
+  "privacy.protectIpSub": "Aramalar Parley’in aktarma sunucusundan geçer, böylece IP adresiniz gizli kalır.",
+  "privacy.cameraEffects": "Kamera efektlerine izin ver",
+  "privacy.cameraEffectsSub": "Görüntülü aramalarda filtreler ve arka planlar.",
   "privacy.messages": "Mesajlar",
   "privacy.readReceipts": "Okundu bilgisi",
   "privacy.readReceiptsSub": "Bir mesajı okuduğunuzda mavi onay işaretleri",
@@ -268,11 +400,14 @@ export const tr: Translation<typeof en> = {
   "chats.timerOffSub": "Kapalı. Yeni sohbetler mesajlarını saklar",
   "chats.timerOn": "Yeni sohbetler {length} ile başlar",
   "chats.timerOff": "Yeni sohbetler mesajlarını saklar",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Her sohbet kendi zamanlayıcısını bilgi ekranından değiştirebilir.",
   "chats.archive": "Arşiv",
   "chats.keepArchived": "Sohbetleri arşivli tut",
   "chats.keepArchivedOn": "Yeni mesajlar onları arşivden çıkarmaz",
   "chats.keepArchivedOff": "Yeni mesajlar onları geri getirir",
+  "chats.showUpdates": "Güncellemeleri göster",
+  "chats.showUpdatesOn": "Güncellemeler sohbet listenizde görünür",
+  "chats.showUpdatesOff": "Güncellemeler sohbet listenizde gizli",
   "chats.links": "Bağlantılar",
   "chats.linkPreviews": "Bağlantı önizlemeleri",
   "chats.linkPreviewsOn": "Sohbetlerdeki web bağlantıları için kartlar",
@@ -280,8 +415,8 @@ export const tr: Translation<typeof en> = {
   "chats.voiceTranscripts": "Sesli mesaj metinleri",
   "chats.voiceTranscriptsOn": "Sesli mesajlar, onlarla birlikte gönderilen yazılı bir sürüme sahip olur.",
   "chats.voiceTranscriptsOff": "Sesli mesajlar yazılı bir sürüm olmadan gönderilir.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome ve Edge sesi kendi konuşma hizmetlerine gönderir. Diğer tarayıcılar metin oluşturmaz.",
+  "chats.linkPreviewsNote": "Parley’in sunucusu, kartını oluşturmak için her bağlantıyı bir kez açar.",
   "chats.history": "Geçmiş",
   "chats.clearAll": "Tüm sohbetleri temizle",
   "chats.clearAllSub": "Her sohbeti boşaltır. Sohbetler listenizde kalır.",
@@ -301,6 +436,7 @@ export const tr: Translation<typeof en> = {
   "locked.changePinSub": "Kilitli tüm sohbetleri açan PIN",
   "locked.turnOff": "Sohbet kilidini kapat",
   "locked.turnOffSub": "Her sohbetin kilidini açar ve PIN’i unutur",
+  "locked.note": "Sohbet kilidi sohbetleri ekranlarınızda gözden uzak tutar ve bildirimlerinde ad ya da metin görünmez. Kilitli sohbetler de diğer tüm sohbetler gibi uçtan uca şifrelidir; PIN yalnızca onları bu cihazda gizler.",
   "locked.currentPin": "Mevcut PIN’inizi girin",
   "locked.currentPinHint": "Kilitli sohbetleri açmak için kullandığınız PIN.",
   "locked.newPin": "Yeni bir PIN seçin",
@@ -315,6 +451,13 @@ export const tr: Translation<typeof en> = {
   "notify.pushOff": "Bu tarayıcı için uyarılar kapalı",
   "notify.closedOn": "Bu tarayıcıda, Parley kapalıyken bile açık",
   "notify.closedOff": "Parley kapalıyken bu tarayıcıda mesajları ve aramaları alın",
+  "notify.testAlert": "Test bildirimi gönder",
+  "notify.testAlertSub": "Cihazlarınızın her birine bir tane gönderilir",
+  "notify.testAlertOff": "Önce yukarıdaki bildirimleri açın",
+  "notify.testAlertSend": "Gönder",
+  "notify.testSent": "Test bildirimi gönderildi. Birkaç saniye içinde ulaşması gerekir.",
+  "notify.testNone": "Henüz bildirim için ayarlanmış bir cihaz yok.",
+  "notify.testBody": "Bildirimler bu cihazda çalışıyor.",
   "notify.blocked": "Tarayıcınızın site ayarlarında engellenmiş",
   "notify.closedUnsupported": "Bu tarayıcı, Parley kapalıyken uyarı gösteremez",
   "notify.messages": "Mesajlar",
@@ -323,99 +466,7 @@ export const tr: Translation<typeof en> = {
   "notify.groupsSub": "Gruplardaki ve duyurulardaki yeni mesajlar",
   "notify.calls": "Aramalar",
   "notify.callsSub": "Gelen sesli ve görüntülü aramalar",
-  "notify.previews": "Önizlemeleri göster",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Sesler",
-  "notify.soundsSub": "Her uyarıyla bir ses",
-  "notify.permGranted": "Parley başka bir sekmede açıkken açık",
-  "notify.permUnsupported": "Bu tarayıcıda desteklenmiyor",
-  "notify.permDefault": "Başka yerdeyken uyarıların görünmesine izin verin",
-  "notify.desktop": "Masaüstü uyarıları",
-  "notify.allow": "İzin ver",
-  "notify.on": "Açık",
-  "notify.off": "Kapalı",
-  "notify.closed": "Parley kapalıyken uyarılar",
-  "notify.sendFor": "Şunlar için uyarı gönder",
-  "notify.tone": "Mesaj sesi",
-  "notify.play": "{tone} sesini çal",
-  "notify.toneOn": "Parley açıkken bir mesaj geldiğinde çalar; sohbet ekranda değilse ya da sessize alınmamışsa.",
-  "notify.toneOff": "Sesler kapalı, bu yüzden mesajlar sessizce gelir. Bu sesi duymak için yukarıdan Sesler’i açın.",
-  "notify.footer": "Masaüstü uyarıları, Parley açıkken arka plandaki bir sekmede görünür. Parley kapalıyken uyarılar tarayıcı bazında ayarlanır. iPhone ve iPad’de önce Parley’i Ana Ekran’a ekleyin, sonra oradan açın.",
-  "tone.glass": "Cam",
-  "tone.glassHint": "İki parlak vuruş",
-  "tone.pop": "Pop",
-  "tone.popHint": "Hızlı yükselen bir ses",
-  "tone.chime": "Zil",
-  "tone.chimeHint": "Üç yükselen nota",
-  "tone.drop": "Damla",
-  "tone.dropHint": "Düşen bir su damlası",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Hesabınız için saklanıyor",
-  "storage.chats": "Sohbetler",
-  "storage.texts": "Metin mesajları",
-  "storage.media": "Fotoğraflar, sesli notlar ve çıkartmalar",
-  "storage.documents": "Belgeler",
-  "storage.none": "Yok",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Durumlar",
-  "storage.statusesValue": "{mine} sizin · {others} başkalarından",
-  "storage.calls": "Arama günlüğü kayıtları",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Hareket ve kontrast",
-  "a11y.reduceMotion": "Hareketi azalt",
-  "a11y.reduceMotionSub": "Animasyonların çoğunu kapatır",
-  "a11y.highContrast": "Yüksek kontrast",
-  "a11y.highContrastSub": "Daha belirgin kenarlıklar ve metin",
-  "a11y.textSize": "Yazı boyutu",
-  "a11y.sizeDefault": "Varsayılan",
-  "a11y.sizeLarger": "Büyük",
-  "a11y.sizeLargest": "En büyük",
-  "a11y.textNote": "Yazı, uygulama genelinde büyür.",
-  "help.shortcutsSub": "Arama, yeni sohbet, arşiv, gönderme",
-  "help.questions": "Sık sorulan sorular",
-  "help.q1": "Birini nasıl bulurum?",
-  "help.a1": "Sohbetler’deki yazma düğmesine dokunun, ardından adla, kullanıcı adıyla ya da telefon numarasıyla arama yapın. Yalnızca Parley hesabı olan kişiler görünür.",
-  "help.q2": "Nasıl grup başlatırım?",
-  "help.a2": "Yazma düğmesine dokunun, Yeni grup’u seçin, kişileri seçin, sonra gruba bir ad verin.",
-  "help.q3": "Topluluklar nedir?",
-  "help.a3": "Bir topluluk, yalnızca yöneticilerinin paylaşım yaptığı bir duyuru kanalı ve üyelerinin başlattığı grupları barındırır. Topluluklar bölümünden katılın.",
-  "help.q4": "Planlanmış aramalar nasıl çalışır?",
-  "help.q5": "Grup aramaları nasıl çalışır?",
-  "help.q6": "Bir sohbeti nasıl gizlerim?",
-  "help.a6": "Bilgi ekranını açın ve Sohbet kilidi’ni açın. Sohbet, Sohbetler’in üstündeki Kilitli sohbetler’e taşınır ve PIN’inizle açılır.",
-  "help.version": "Parley {version}",
-  "home.pick": "Ayarlarını görmek ve değiştirmek için bir bölüm seçin.",
-  "chats.theme": "Sohbet teması",
-  "wallpaper.plain": "Düz",
-  "wallpaper.photo": "Sizin fotoğrafınız",
-  "wallpaper.upload": "Fotoğraf yükle",
-  "wallpaper.change": "Fotoğrafı değiştir",
-  "wallpaper.uploading": "Fotoğraf yükleniyor…",
-  "wallpaper.photoSet": "Fotoğraf sohbet teması olarak ayarlandı",
-  "wallpaper.photoRemoved": "Fotoğraf kaldırıldı",
-  "wallpaper.remove": "Fotoğrafı kaldır",
-  "privacy.seen": "Başkaları neyi görür",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Parley’deki herkes",
-  "privacy.contactsSub": "Sohbet ettiğiniz ya da aradığınız kişiler",
-  "privacy.hiddenSub": "Herkesten gizli",
-  "privacy.noAddSub": "Sizi kimse ekleyemez",
-  "privacy.photoNote": "Fotoğrafınızı göremeyen kişiler baş harflerinizi görür.",
-  "privacy.blockedTitle": "Engellenenler",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Birini engellemek için bilgi ekranını açın.",
-  "privacy.unblock": "Engeli kaldır",
-  "privacy.unblockName": "{name} kişisinin engelini kaldır",
-  "notify.style": "Uyarı stili",
-  "notify.reactions": "Tepkiler",
-  "notify.reactionsSub": "Biri mesajınıza tepki verdiğinde",
-  "chats.callLog": "Arama geçmişi",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Arama geçmişi silinene kadar saklanır",
-  "chats.callLogOn": "Arama kayıtları {length} sonra silinir",
-  "chats.fullQuality": "Fotoğrafları tam kalitede gönder",
-  "chats.fullQualitySub": "Fotoğraflar boyutunu ve ayrıntısını korur",
+  "clockOff": "Cihazınızın saati {minutes} dakika yanlış, bu yüzden gönderdiğiniz mesajlardaki saatler yanlış olabilir. Cihaz ayarlarından otomatik tarih ve saati açın.",
   "appLock.title": "Uygulama kilidi",
   "appLock.note": "Bu cihazda Parley’i açmak için PIN ister. Telefonunuzun kilidi değildir. Yalnızca bu cihazda saklanır ve ekranı kilitler; sohbetler olduğu gibi kalır.",
   "appLock.onSub": "Açık. Parley, bir süre uzakta kaldıktan sonra PIN’ini sorar",
@@ -443,13 +494,61 @@ export const tr: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley kilitli",
   "appLock.lockedSub": "Açmak için uygulama kilidi PIN’ini girin",
   "appLock.unlock": "Kilidi aç",
-  "clockOff": "Cihazınızın saati {minutes} dakika yanlış, bu yüzden gönderdiğiniz mesajlardaki saatler yanlış olabilir. Cihaz ayarlarından otomatik tarih ve saati açın.",
-  "home.invite": "Bir arkadaşını davet et",
-  "home.inviteSub": "Birine Parley bağlantısını gönder",
-  "home.inviteText": "Parley’de bana katıl",
-  "help.feedbackSub": "Ekibe neyin işe yarayıp neyin yaramadığını anlat",
-  "help.privacy": "Gizlilik politikası",
-  "help.privacySub": "Parley verilerini nasıl kullanır",
+  "appLock.biometric": "Parmak izi veya yüzle kilidi aç",
+  "appLock.useBiometric": "Parmak izi veya yüz kullan",
+  "appLock.biometricReason": "Parley’in kilidini aç",
+  "import.media.clear": "Medyayı temizle",
+  "import.media.clearTitle": "Medya tüm cihazlarınızdan silinsin mi?",
+  "import.media.clearText": "Bu sohbetteki fotoğraflar, videolar ve dosyalar tüm cihazlarınızdan kaldırılır. Mesajlar kalır.",
+  "import.media.clearConfirm": "Medyayı temizle",
+  "import.media.cleared": "Medya silindi",
+  "chats.callLog": "Arama geçmişi",
+  "chats.fullQuality": "Fotoğrafları tam kalitede gönder",
+  "chats.fullQualitySub": "Fotoğraflar boyutunu ve ayrıntısını korur",
+  "chats.callLogOff": "Arama geçmişi silinene kadar saklanır",
+  "chats.callLogOn": "Arama kayıtları {length} sonra silinir",
+  "chats.callLogNote": "Daha eski aramalar otomatik olarak silinir.",
+  "notify.reactions": "Tepkiler",
+  "notify.reactionsSub": "Biri mesajınıza tepki verdiğinde",
+  "notify.previews": "Önizlemeleri göster",
+  "notify.previewsSub": "Yeni mesajların metnini bildirimde göster",
+  "notify.sounds": "Sesler",
+  "notify.soundsSub": "Her uyarıyla bir ses",
+  "notify.permGranted": "Parley başka bir sekmede açıkken açık",
+  "notify.permUnsupported": "Bu tarayıcıda desteklenmiyor",
+  "notify.permDefault": "Başka yerdeyken uyarıların görünmesine izin verin",
+  "notify.desktop": "Masaüstü uyarıları",
+  "notify.allow": "İzin ver",
+  "notify.on": "Açık",
+  "notify.off": "Kapalı",
+  "notify.closed": "Parley kapalıyken uyarılar",
+  "notify.sendFor": "Şunlar için uyarı gönder",
+  "notify.tone": "Mesaj sesi",
+  "notify.play": "{tone} sesini çal",
+  "notify.toneOn": "Parley açıkken bir mesaj geldiğinde çalar; sohbet ekranda değilse ya da sessize alınmamışsa.",
+  "notify.toneOff": "Sesler kapalı, bu yüzden mesajlar sessizce gelir. Bu sesi duymak için yukarıdan Sesler’i açın.",
+  "notify.footer": "Masaüstü uyarıları, Parley açıkken arka plandaki bir sekmede görünür. Parley kapalıyken uyarılar tarayıcı bazında ayarlanır. iPhone ve iPad’de önce Parley’i Ana Ekran’a ekleyin, sonra oradan açın.",
+  "tone.glass": "Cam",
+  "tone.glassHint": "İki parlak vuruş",
+  "tone.pop": "Pop",
+  "tone.popHint": "Hızlı yükselen bir ses",
+  "tone.chime": "Zil",
+  "tone.chimeHint": "Üç yükselen nota",
+  "tone.drop": "Damla",
+  "tone.dropHint": "Düşen bir su damlası",
+  "tone.silent": "Sessiz",
+  "tone.silentHint": "Ses yok",
+  "storage.saved": "Hesabınız için saklanıyor",
+  "storage.chats": "Sohbetler",
+  "storage.texts": "Metin mesajları",
+  "storage.media": "Fotoğraflar, sesli notlar ve çıkartmalar",
+  "storage.documents": "Belgeler",
+  "storage.none": "Yok",
+  "storage.documentsValue": "{count} · {size}",
+  "storage.statuses": "Durumlar",
+  "storage.statusesValue": "{mine} sizin · {others} başkalarından",
+  "storage.calls": "Arama günlüğü kayıtları",
+  "storage.note": "Sohbetler Parley’in sunucusunda durur, bu yüzden oturum açtığınız her cihazda görünür.",
   "storage.sent": "Gönderilen",
   "storage.received": "Alınan",
   "storage.mediaSent": "Gönderilen fotoğraflar, videolar, sesli notlar ve dosyalar",
@@ -457,290 +556,214 @@ export const tr: Translation<typeof en> = {
   "storage.lessData": "Aramalarda daha az veri kullan",
   "storage.lessDataOn": "Daha düşük kalite, daha az veri",
   "storage.lessDataOff": "Tam kalite",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Aramaların daha az mobil veri kullanması için arama kalitesini düşürür.",
   "storage.usage": "Ağ kullanımı",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Aramalarda IP adresini koru",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Kamera efektlerine izin ver",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Bilinmeyen kişilerden gelen aramalar",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Her zamanki gibi çalsın",
-  "privacy.filterNeverSub": "Sizi arayabilen herkesin araması çalar.",
-  "privacy.filterAsk": "Neden aradıklarını sor",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "{date} tarihinden beri sayılıyor. Aramalar dahil değildir.",
+  "storage.resetUsage": "İstatistikleri sıfırla",
+  "storage.power": "Güç tasarrufu",
+  "storage.powerOff": "Kapalı",
+  "storage.powerOn": "On",
+  "storage.powerAuto": "Otomatik",
+  "storage.powerNote": "Parley daha az pil kullansın diye hareketlerin ve görsellerin çoğunu durdurur.",
+  "storage.powerAutoNote": "Pil seviyesi {percent} altındayken ve şarj olmuyorken kendiliğinden açılır.",
+  "storage.powerAutoNow": "Şu anda açık: pil seviyesi {percent}.",
+  "storage.powerAutoUnknown": "Bu tarayıcı pilin ne kadar dolu olduğunu bildirmiyor, bu yüzden Otomatik burada kapalı kalır.",
+  "a11y.motion": "Hareket ve kontrast",
+  "a11y.reduceMotion": "Hareketi azalt",
+  "a11y.reduceMotionSub": "Animasyonların çoğunu kapatır",
+  "a11y.highContrast": "Yüksek kontrast",
+  "a11y.highContrastSub": "Daha belirgin kenarlıklar ve metin",
+  "a11y.textSize": "Yazı boyutu",
+  "a11y.sizeDefault": "Varsayılan",
+  "a11y.sizeLarger": "Büyük",
+  "a11y.sizeLargest": "En büyük",
+  "a11y.textNote": "Yazı, uygulama genelinde büyür.",
   "help.setupSub": "Adınız ve fotoğrafınız, getirilecek sohbetler ve bildirimler",
+  "help.shortcutsSub": "Arama, yeni sohbet, arşiv, gönderme",
+  "help.questions": "Sık sorulan sorular",
+  "help.q1": "Birini nasıl bulurum?",
+  "help.a1": "Sohbetler’deki yazma düğmesine dokunun, ardından adla, kullanıcı adıyla ya da telefon numarasıyla arama yapın. Yalnızca Parley hesabı olan kişiler görünür.",
+  "help.q2": "Nasıl grup başlatırım?",
+  "help.a2": "Yazma düğmesine dokunun, Yeni grup’u seçin, kişileri seçin, sonra gruba bir ad verin.",
+  "help.q3": "Topluluklar nedir?",
+  "help.a3": "Bir topluluk, yalnızca yöneticilerinin paylaşım yaptığı bir duyuru kanalı ve üyelerinin başlattığı grupları barındırır. Topluluklar bölümünden katılın.",
+  "help.q4": "Planlanmış aramalar nasıl çalışır?",
   "help.a4": "Aramalar’ı açıp Planla’ya dokunun ya da birinin bilgi ekranında Planla’ya dokunun. Kimi, hangi günü ve saati seçin. Parley size beş dakika önce hatırlatır ve arama, Yaklaşan bölümündeki kartından başlar.",
+  "help.q5": "Grup aramaları nasıl çalışır?",
   "help.a5": "Bir grupta arama düğmesine dokunun. Sesli veya görüntülü arama gruptaki müsait herkesi çaldırır; sesli sohbet kimseyi çaldırmaz, diğerleri istediklerinde katılır. Gruptaki herkes devam eden bir aramaya sohbetin üstündeki banttan katılabilir. En fazla 16 kişi.",
-  "locked.note": "Sohbet kilidi sohbetleri ekranlarınızda gözden uzak tutar ve bildirimlerinde ad ya da metin görünmez. Kilitli sohbetler de diğer tüm sohbetler gibi uçtan uca şifrelidir; PIN yalnızca onları bu cihazda gizler.",
-  "qr.open": "QR kodu",
-  "qr.title": "QR kodu",
-  "qr.mine": "Kodum",
-  "qr.scan": "Kodu tara",
-  "qr.contact": "Parley kişisi",
-  "qr.codeLabel": "Parley’de {name} kişisine mesaj göndermek için QR kodu",
-  "qr.private": "QR kodunuz size özeldir. Paylaştığınız herkes size mesaj göndermek için onu tarayabilir; size yalnızca kişileriniz mesaj gönderebiliyor olsa bile.",
-  "qr.copyLink": "Bağlantıyı kopyala",
-  "qr.copied": "Bağlantı kopyalandı",
-  "qr.shareText": "Parley’de {name} kişisine mesaj gönder",
-  "qr.reset": "QR kodunu sıfırla",
-  "qr.resetTitle": "QR kodunuz sıfırlansın mı?",
-  "qr.resetBody": "Mevcut QR kodunuz ve bağlantınız çalışmayı durduracak. Bunlara sahip olan herkesin yeni kodunuza ihtiyacı olacak.",
-  "qr.resetAction": "Sıfırla",
-  "qr.resetDone": "QR kodu sıfırlandı",
-  "qr.pointCamera": "Kamerayı bir Parley QR koduna doğrultun",
-  "qr.scanHint": "Kim olduğunu görmek ve mesaj göndermek için birinin Parley QR kodunu tarayın.",
-  "qr.fromPhoto": "Fotoğraftan tara",
-  "qr.scanAgain": "Tekrar tara",
-  "qr.reading": "Fotoğraf okunuyor…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "help.q6": "Bir sohbeti nasıl gizlerim?",
+  "help.a6": "Bilgi ekranını açın ve Sohbet kilidi’ni açın. Sohbet, Sohbetler’in üstündeki Kilitli sohbetler’e taşınır ve PIN’inizle açılır.",
+  "help.version": "Parley {version}",
+  "home.pick": "Ayarlarını görmek ve değiştirmek için bir bölüm seçin.",
+  "chats.theme": "Sohbet teması",
+  "wallpaper.plain": "Düz",
+  "wallpaper.photo": "Sizin fotoğrafınız",
+  "wallpaper.upload": "Fotoğraf yükle",
+  "wallpaper.change": "Fotoğrafı değiştir",
+  "wallpaper.uploading": "Fotoğraf yükleniyor…",
+  "wallpaper.photoSet": "Fotoğraf sohbet teması olarak ayarlandı",
+  "wallpaper.photoRemoved": "Fotoğraf kaldırıldı",
+  "wallpaper.remove": "Fotoğrafı kaldır",
+  "privacy.seen": "Başkaları neyi görür",
+  "privacy.seenNote": "Kişilerim, sohbet ettiğiniz veya aradığınız kişilerdir.",
+  "privacy.everyoneSub": "Parley’deki herkes",
+  "privacy.contactsSub": "Sohbet ettiğiniz ya da aradığınız kişiler",
+  "privacy.hiddenSub": "Herkesten gizli",
+  "privacy.noAddSub": "Sizi kimse ekleyemez",
+  "privacy.photoNote": "Fotoğrafınızı göremeyen kişiler baş harflerinizi görür.",
+  "privacy.blockedTitle": "Engellenenler",
+  "privacy.blockedNote": "Engellenen kişiler size mesaj gönderemez, sizi arayamaz veya profilinizi göremez.",
+  "privacy.howToBlock": "Birini engellemek için bilgi ekranını açın.",
+  "privacy.unblock": "Engeli kaldır",
+  "privacy.unblockName": "{name} kişisinin engelini kaldır",
+  "notify.style": "Uyarı stili",
+  "home.invite": "Bir arkadaşını davet et",
+  "home.inviteSub": "Birine Parley bağlantısını gönder",
+  "home.inviteText": "Parley’de bana katıl",
+  "help.feedbackSub": "Ekibe neyin işe yarayıp neyin yaramadığını anlat",
+  "help.privacy": "Gizlilik politikası",
+  "help.privacySub": "Parley verilerini nasıl kullanır",
+  "section.manageStorage": "Depolamayı yönet",
+  "home.storageMediaSub": "Bu cihazdaki depolama, ağ kullanımı, otomatik indirme",
+  "chats.fullQualityHdNote": "Kapalıyken fotoğraflar gönderilmeden önce küçültülür.",
+  "storage.device": "Bu cihazda",
+  "storage.manage": "Depolamayı yönet",
+  "storage.manageSub": "Bu cihazda {size} medya",
+  "storage.manageSubNone": "Bu cihazda henüz medya yok",
+  "storage.network": "Ağ",
+  "autoDownload.title": "Medya otomatik indirme",
+  "autoDownload.mobile": "Mobil veri kullanırken",
+  "autoDownload.wifi": "Wi-Fi’ye bağlıyken",
+  "autoDownload.none": "Medya yok",
+  "autoDownload.all": "Tüm medya",
+  "autoDownload.photos": "Fotoğraflar",
+  "autoDownload.audio": "Ses",
+  "autoDownload.videos": "Videolar",
+  "autoDownload.documents": "Belgeler",
+  "autoDownload.audioSub": "Sesli mesajlar ve ses dosyaları",
+  "autoDownload.documentsSub": "Bu cihazda saklanır, böylece hemen açılır",
+  "autoDownload.note": "Kendi medyanız her zaman görünür. Bilgisayarlar her zaman Wi-Fi sayılır.",
+  "autoDownload.sheetNote": "İşaretli olanlar bu ağda kendiliğinden indirilir. Diğerleri dokunmanızı bekler.",
+  "quality.title": "Medya yükleme kalitesi",
+  "quality.row": "Fotoğraflar ve videolar",
+  "quality.standard": "Standart kalite",
+  "quality.standardSub": "Daha küçük ve daha hızlı gönderilir, mobil veride en iyisi",
+  "quality.hd": "HD kalite",
+  "quality.hdSub": "Daha net ve yaklaşık dört kat daha büyük",
+  "quality.note": "Her fotoğraf ve video için yine de diğer seçeneği kullanabilirsiniz: göndermeden önce HD’ye dokunun.",
+  "manage.onDevice": "Bu cihazdaki medya",
+  "manage.legendMedia": "Medya",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Bu tarayıcının Parley’e ayırdığı depolama: {media} medya, {other} diğer veri, {free} boş",
+  "manage.honest": "Buradan silmek yalnızca bu cihazda yer açar. Dosyalar açtığınızda yeniden indirilir.",
+  "manage.review": "Öğeleri incele ve sil",
+  "manage.large": "5 MB’tan büyük",
+  "manage.chats": "Sohbetler",
+  "manage.statuses": "Durum güncellemeleri",
+  "manage.other": "Other media",
+  "manage.otherSub": "Bu tarayıcının son zamanlarda açmadığı sohbetlerden",
+  "manage.count_one": "{count} dosya · {size}",
+  "manage.count_other": "{count} dosya · {size}",
+  "manage.files_one": "{count} dosya",
+  "manage.files_other": "{count} dosya",
+  "manage.emptyTitle": "Burada henüz bir şey yok",
+  "manage.emptyText": "Açtığınız medya bu cihazda saklanır, böylece hiçbir zaman iki kez indirilmez.",
+  "manage.sort": "Sırala",
+  "manage.largest": "En büyük",
+  "manage.newest": "En yeni",
+  "manage.selectAll": "Tümünü seç",
+  "manage.selectNone": "Hiçbirini seçme",
+  "manage.selected_one": "{count} seçildi · {size}",
+  "manage.selected_other": "{count} seçildi · {size}",
+  "manage.delete": "Bu cihazdan sil",
+  "manage.deleteTitle_one": "{count} dosya bu cihazdan silinsin mi?",
+  "manage.deleteTitle_other": "{count} dosya bu cihazdan silinsin mi?",
+  "manage.deleteBody": "Sohbette kalırlar. Açtığınızda Parley’in sunucusundan yeniden indirilirler.",
+  "manage.freeUp": "Yer aç",
+  "manage.freeUpTitle": "{size} yer açılsın mı?",
+  "manage.freeUpBody": "Mesajlar kalır. Bu sohbetin fotoğrafları, videoları, sesli mesajları ve belgeleri bu cihazdan kaldırılır ve açtığınızda yeniden indirilir.",
+  "manage.freed": "{size} yer açıldı",
+  "manage.pick": "Seç: {name}",
+  "manage.chatEmpty": "Bu sohbetten bu cihazda hiçbir şey yok",
+  "manage.back": "Depolamayı yönet’e dön",
+  "manage.file": "Dosya",
+  "section.payments": "Ödemeler",
+  "home.paymentsSub": "Ödeme istekleri için UPI ID’niz",
+  "payments.yourId": "UPI ID’niz",
+  "payments.idLabel": "UPI ID",
+  "payments.idPlaceholder": "adiniz@banka",
+  "payments.idInvalid": "ad@banka biçiminde bir UPI ID girin.",
+  "payments.nameLabel": "Ödeme yapanlara gösterilen ad",
+  "payments.sealedNote": "Kendi cihazlarınız için şifrelenir. Başkaları bunu yalnızca onlara gönderdiğiniz ödeme kartlarında görür.",
+  "payments.saved": "UPI ID kaydedildi",
+  "payments.cantSave": "Bu cihaz bunu henüz kaydedemiyor. Diğer cihazlarınızdan birinde Parley’i açın, sonra yeniden deneyin.",
+  "payments.emptyTitle": "UPI ID’nizi ekleyin",
+  "payments.emptyBody": "Böylece insanlar bir ödeme isteğinden, kendi UPI uygulamalarıyla size ödeme yapabilir. Cihazlarınız için şifrelenir; başkaları bunu yalnızca onlara gönderdiğiniz kartlarda görür.",
+  "payments.add": "UPI ID ekle",
+  "payments.change": "UPI ID’yi değiştir",
+  "payments.shownAs": "Görünen ad: {name}",
+  "payments.idNote": "Gönderdiğiniz ödeme istekleri bu UPI ID’yi kartın içinde şifreli olarak taşır.",
+  "payments.showQr": "UPI QR kodumu göster",
+  "payments.showQrSub": "Size ödeme yapmak için herkesin tarayabileceği bir kod",
+  "payments.qrLabel": "{name} adlı kişiye ödeme için UPI QR kodu",
+  "payments.qrScan": "Ödemek için herhangi bir UPI uygulamasıyla tarayın",
+  "payments.remove": "UPI ID’yi kaldır",
+  "payments.removeTitle": "UPI ID’niz kaldırılsın mı?",
+  "payments.removeBody": "Tüm cihazlarınızdan kaldırılır. Daha önce gönderdiğiniz kartlar taşıdıkları UPI ID’yi korur.",
+  "payments.lockedTitle": "Diğer cihazlarınızda kayıtlı",
+  "payments.lockedSub": "Yalnızca cihazlarınızın okuyabileceği şekilde şifreli",
+  "payments.lockedNote": "Parley’in açık olduğu diğer cihazlarınızdan biri anahtarı bu cihaza gönderdiğinde burada görünür.",
+  "payments.lockedForm": "Kayıtlı UPI ID’niz diğer cihazlarınız için şifreli ve burada henüz okunamıyor. Bunlardan birinde Parley’i açın veya UPI ID’nizi buraya yazın.",
+  "payments.howTitle": "Ödemeler nasıl çalışır",
+  "payments.how1": "Sohbette Ekle → Ödeme ile birinden size ödeme yapmasını isteyebilir, grupta hesabı bölüşebilir veya birine ödeme yapabilirsiniz. UPI ile öde, tutar doldurulmuş olarak ödeme yapanın kendi UPI uygulamasını açar; bilgisayarda taranacak bir UPI QR kodu gösterir.",
+  "payments.how2": "Parley para aktarmaz ve ödemeleri göremez. “Ödedim” ve “Alındı”, kişilerin kartta dokunduğu seçeneklerdir; emin olmak için UPI uygulamanızı veya bankanızı kontrol edin.",
+  "payments.how3": "Kartlar uçtan uca şifrelidir: sunucu tutarı, notu veya kimsenin UPI ID’sini asla görmez.",
+  "import.auto": "Dosyadaki her sohbet tek seferde aktarılır. Parley her birinde adınızı bulur.",
+  "import.source.whatsapp": "Dışa aktardığınız .zip veya .txt dosyasını seçin",
+  "import.source.telegram": "Dışa aktardığınız result.json dosyasını seçin",
+  "chatBackup.downloaded": "İndirildi",
+  "chats.callLogKeep": "Silinene kadar sakla",
+  "chats.callLogKeepSub": "Aramalar siz silene kadar kalır.",
+  "chats.callLogDay": "1 gün",
+  "chats.callLogDaySub": "Aramalar bir gün sonra silinir.",
+  "chats.callLogWeek": "1 hafta",
+  "chats.callLogWeekSub": "Aramalar bir hafta sonra silinir.",
+  "chats.callLogQuarter": "3 ay",
+  "chats.callLogQuarterSub": "Aramalar üç ay sonra silinir.",
+  "data.downloadAction": "İndir",
+  "data.started": "İndirme başladı",
   "data.preparing": "İndirmeniz hazırlanıyor",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
+  "notify.status": "Durum",
+  "notify.statusSub": "Biri sizden bir durum güncellemesinde bahsettiğinde bildirim",
+  "notify.outgoingSound": "Giden mesaj sesi",
+  "notify.outgoingSoundSub": "Mesaj gönderdiğinizde sohbetin sesini çalar",
+  "security.title": "Güvenlik",
+  "security.notify": "Güvenlik bildirimleri",
+  "appearance.themeAuto": "Otomatik",
+  "appearance.themeNote": "Otomatik, telefonunuzun açık veya koyu tema ayarını izler.",
+  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
+  "security.alertTitle": "New sign-in to your account", // en
+  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
+  "strict.group": "Strict mode", // en
+  "strict.title": "Strict mode", // en
+  "strict.sub": "The tightest privacy and security, in one switch", // en
+  "strict.onSub": "On. Only your contacts can reach you.", // en
+  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
+  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
+  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
+  "strict.heldShort": "Off while strict mode is on", // en
+  "strict.askTitle": "Turn on strict mode?", // en
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
+  "strict.lineMessages": "Only your contacts can start a chat with you", // en
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
+  "strict.lineGroups": "Only your contacts can add you to groups", // en
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
+  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
+  "strict.lineAlerts": "Security notifications stay on", // en
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
+  "strict.turnOn": "Turn on", // en
+  "strict.turnedOn": "Strict mode is on", // en
+  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
 };

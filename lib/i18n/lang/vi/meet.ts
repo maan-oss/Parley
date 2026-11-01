@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const vi: Translation<typeof en> = {
-  badge_one: "{label}, {count} yêu cầu đang chờ",
-  badge_other: "{label}, {count} yêu cầu đang chờ",
+  "badge_one": "{label}, {count} yêu cầu đang chờ",
+  "badge_other": "{label}, {count} yêu cầu đang chờ",
   "interest.music": "Âm nhạc",
   "interest.cricket": "Cricket",
   "interest.football": "Bóng đá",
@@ -45,8 +45,8 @@ export const vi: Translation<typeof en> = {
   "interestGroup.home": "Ẩm thực, nhà cửa và gia đình",
   "interestGroup.learn": "Học tập và công việc",
   "interestGroup.world": "Du lịch và cộng đồng",
-  within: "Trong vòng {km} km",
-  kmUnder: "Dưới 1 km",
+  "within": "Trong vòng {km} km",
+  "kmUnder": "Dưới 1 km",
   "range.km": "{km} km",
   "range.2": "Khu phố của bạn",
   "range.10": "Khu vực của bạn trong thành phố",
@@ -131,8 +131,8 @@ export const vi: Translation<typeof en> = {
   "reason.mutual_other": "{count} bạn chung",
   "sayHi.title": "Gửi lời chào đến {name}",
   "sayHi.text": "Thêm một lời nhắn ngắn nếu bạn muốn. {name} có thể chấp nhận hoặc từ chối. Nếu họ từ chối, không ai khác được thông báo, và bạn có thể hỏi lại sau {days} ngày.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Họ có thể chấp nhận hoặc từ chối. Lời từ chối sẽ không ai khác biết, và bạn có thể hỏi lại sau {days} ngày.",
+  "sayHi.noteLabel": "Thêm lời nhắn ngắn nếu bạn muốn",
   "sayHi.note": "Lời nhắn của bạn",
   "sayHi.notePlaceholder": "Bạn muốn nói về điều gì?",
   "sayHi.count": "{count} trên {max}",

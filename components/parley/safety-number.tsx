@@ -1,18 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Lock, ShieldCheck } from "lucide-react";
-import { safetyNumber } from "@/lib/e2e/client";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { CameraOff, Check, Lock, ScanQrCode, ShieldAlert, ShieldCheck } from "lucide-react";
+import { checkDevices, safetyNumber } from "@/lib/e2e/client";
+import { KEYS_EVENT, digitsFromQr, keyNoticesOf, safetyQr, setVerified, verifiedNumber } from "@/lib/e2e/key-notices";
+import { buzz } from "@/lib/buzz";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { Sheet, Spinner } from "./ui";
+import { Button, Segmented, Sheet, Spinner, spring } from "./ui";
+import { QrPlate } from "./qr-plate";
+import { QrScanner } from "./link-with-code";
 
 // A direct chat's safety number: the same 60 digits on both phones, when both people see the same devices. Comparing
 // them in person shows that nobody sits between the two of you. Worked out here, from the public keys the server holds.
+// The number is also a QR code: scanning the other person's (Scan) checks every digit at once, as WhatsApp's security code
+// does, and marks the chat verified on this device. The mark lasts until their devices change (lib/e2e/key-notices.ts).
 export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: boolean; onClose: () => void; name: string; userIds: string[] }) {
   const { t } = useI18n();
   const people = userIds.join(",");
+  const partner = userIds[userIds.length - 1];
   // The answer is kept with the people it was worked out for, so a different pair never shows the last pair's digits.
   const [result, setResult] = useState<{ people: string; digits: string | null } | null>(null);
+  const [tab, setTab] = useState<"code" | "scan">("code");
+  const [scan, setScan] = useState<"camera" | "match" | "mismatch" | "other" | "noCamera">("camera");
+  const [round, setRound] = useState(0);
+  const verified = useVerified(partner);
 
   useEffect(() => {
     if (!open) return;
@@ -28,12 +42,50 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
 
   const current = result && result.people === people ? result : null;
   const state = !current ? { phase: "loading" as const } : current.digits === null ? { phase: "failed" as const } : { phase: "done" as const, digits: current.digits };
+  const digits = state.phase === "done" ? state.digits : null;
+  const isVerified = !!digits && verified === digits;
+  const groups = digits ? (digits.match(/.{5}/g) ?? []) : [];
 
-  const groups = state.phase === "done" ? state.digits.match(/.{5}/g) ?? [] : [];
+  const close = () => {
+    onClose();
+    // Back to the code for next time, once the sheet has gone, and the number worked out afresh then (devices may change).
+    window.setTimeout(() => {
+      setTab("code");
+      setScan("camera");
+      setResult(null);
+    }, 300);
+  };
+  const found = (text: string) => {
+    const theirs = digitsFromQr(text);
+    if (!theirs) return setScan("other");
+    if (digits && theirs === digits) {
+      buzz([10, 40, 14]);
+      void setVerified(partner, digits);
+      return setScan("match");
+    }
+    setScan("mismatch");
+  };
+  const scanAgain = () => {
+    setScan("camera");
+    setRound((n) => n + 1);
+  };
 
   return (
-    <Sheet open={open} onClose={onClose} title={t("info.encryption.sheet")}>
-      <div className="px-5 pb-6">
+    <Sheet open={open} onClose={close} title={t("info.encryption.sheet")}>
+      <div className="flex flex-col gap-4 px-5 pb-6">
+        <Segmented
+          id="safety-tabs"
+          label={t("info.encryption.sheet")}
+          value={tab}
+          onChange={(v) => {
+            setTab(v);
+            if (v === "scan") scanAgain();
+          }}
+          options={[
+            { value: "code", label: t("info.encryption.tabCode") },
+            { value: "scan", label: t("info.encryption.tabScan") },
+          ]}
+        />
         {state.phase === "loading" && (
           <p role="status" className="flex items-center gap-2 py-6 text-[14px] text-muted-foreground">
             <Spinner size={14} />
@@ -41,17 +93,78 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
           </p>
         )}
         {state.phase === "failed" && <p className="py-6 text-[14px] text-muted-foreground">{t("info.encryption.failed")}</p>}
-        {state.phase === "done" && (
-          <div className="flex flex-col gap-5">
-            <p className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-muted-foreground">
-              <ShieldCheck size={18} strokeWidth={1.9} className="mt-px shrink-0 text-foreground/80" aria-hidden />
-              <span>{t("info.encryption.explain", { name })}</span>
-            </p>
-            <div dir="ltr" className="grid grid-cols-3 gap-x-4 gap-y-3 rounded-2xl bg-foreground/[0.04] px-4 py-5 text-center text-[19px] font-medium tracking-[0.04em] tabular-nums">
+        {digits && tab === "code" && (
+          <div className="flex flex-col gap-4">
+            <div className="mx-auto aspect-square w-[min(220px,60vw)] rounded-[22px] p-2 shadow-[0_22px_44px_-24px_rgb(0_0_0/0.5)] ring-1 ring-foreground/10" data-safety-qr>
+              <QrPlate value={safetyQr(digits)} label={t("info.encryption.qrLabel", { name })} />
+            </div>
+            <div dir="ltr" data-safety-digits className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl bg-foreground/[0.04] px-4 py-4 text-center text-[18px] font-medium tracking-[0.04em] tabular-nums">
               {groups.map((group, i) => (
                 <span key={i}>{group}</span>
               ))}
             </div>
+            <p className="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-muted-foreground">
+              <ShieldCheck size={18} strokeWidth={1.9} className="mt-px shrink-0 text-foreground/80" aria-hidden />
+              <span>{t("info.encryption.explainScan", { name })}</span>
+            </p>
+            <AnimatePresence initial={false} mode="popLayout">
+              {isVerified ? (
+                <motion.div key="yes" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring} className="glass flex items-center gap-3 rounded-2xl py-2.5 ps-3.5 pe-2">
+                  <span aria-hidden className="metal grid size-7 shrink-0 place-items-center rounded-full">
+                    <Check size={15} strokeWidth={2.6} />
+                  </span>
+                  <span className="min-w-0 flex-1 text-[14.5px] font-medium">{t("info.encryption.verified")}</span>
+                  <Button variant="ghost" size="sm" onClick={() => void setVerified(partner, null)}>
+                    {t("info.encryption.unverify")}
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div key="no" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring}>
+                  <Button variant="glass" className="w-full" onClick={() => void setVerified(partner, digits)}>
+                    <ShieldCheck size={16} strokeWidth={1.9} /> {t("info.encryption.markVerified")}
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+        {digits && tab === "scan" && (
+          <div className="mx-auto flex w-full max-w-[360px] flex-col gap-4">
+            {scan === "camera" ? (
+              <QrScanner key={round} hint={t("info.encryption.pointCamera", { name })} onFound={found} onClose={(p) => p && setScan("noCamera")} />
+            ) : (
+              <motion.div
+                key={scan}
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={spring}
+                role="status"
+                className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[26px] bg-foreground/[0.04] px-6 text-center ring-1 ring-foreground/[0.06] ring-inset"
+              >
+                <motion.span
+                  aria-hidden
+                  initial={{ scale: 0.4, rotate: -12 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", visualDuration: 0.42, bounce: 0.38 }}
+                  className={cn("grid size-[72px] place-items-center rounded-full", scan === "match" ? "metal" : "bg-foreground/[0.07] text-foreground/80")}
+                >
+                  {scan === "match" ? <Check size={34} strokeWidth={2.4} /> : scan === "noCamera" ? <CameraOff size={30} strokeWidth={1.8} /> : <ShieldAlert size={30} strokeWidth={1.8} />}
+                </motion.span>
+                <p className="text-[17px] leading-snug font-semibold tracking-tight">{t(`info.encryption.scan.${scan}`)}</p>
+                <p className="max-w-[280px] text-[13.5px] leading-[1.45] text-muted-foreground">{t(`info.encryption.scan.${scan}Body`, { name })}</p>
+              </motion.div>
+            )}
+            {scan === "match" ? (
+              <Button className="w-full" onClick={close}>
+                {t("common.done")}
+              </Button>
+            ) : (
+              scan !== "camera" && (
+                <Button variant="glass" className="w-full" onClick={scanAgain}>
+                  <ScanQrCode size={16} strokeWidth={1.9} /> {t("info.encryption.scanAgain")}
+                </Button>
+              )
+            )}
           </div>
         )}
       </div>
@@ -59,11 +172,54 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
   );
 }
 
+// The safety number this device verified with a person, kept up to date as it is set, cleared, or their devices change.
+export function useVerified(userId: string | undefined): string | null {
+  const [value, setValue] = useState<{ id: string; digits: string | null } | null>(null);
+  useEffect(() => {
+    if (!userId) return;
+    let alive = true;
+    const read = () => void verifiedNumber(userId).then((digits) => alive && setValue({ id: userId, digits }));
+    read();
+    const on = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === userId) read();
+    };
+    window.addEventListener(KEYS_EVENT, on);
+    return () => {
+      alive = false;
+      window.removeEventListener(KEYS_EVENT, on);
+    };
+  }, [userId]);
+  return value && value.id === userId ? value.digits : null;
+}
+
+// When a person's safety number changed, as this device saw it: the lines the chat with them shows.
+export function useKeyNotices(userId: string | undefined): number[] {
+  const [value, setValue] = useState<{ id: string; list: number[] } | null>(null);
+  useEffect(() => {
+    if (!userId) return;
+    let alive = true;
+    const read = () => void keyNoticesOf(userId).then((list) => alive && setValue({ id: userId, list }));
+    read();
+    // Asked again when the chat opens, so a change shows soon even when nothing has been sent to them since.
+    void checkDevices([userId]);
+    const on = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === userId) read();
+    };
+    window.addEventListener(KEYS_EVENT, on);
+    return () => {
+      alive = false;
+      window.removeEventListener(KEYS_EVENT, on);
+    };
+  }, [userId]);
+  return value && value.id === userId ? value.list : NONE;
+}
+const NONE: number[] = [];
+
 // A group's encryption, opened from the notice at the top of the chat: what is end-to-end encrypted and what isn't yet,
 // as the README's End-to-end encryption section has it. A group has no single safety number to compare.
 export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
-  const sealed = [t("info.encryption.groupMessages"), t("info.encryption.groupPolls"), t("info.encryption.groupCalls"), t("info.encryption.groupName")];
+  const sealed = [t("info.encryption.groupMessages"), t("info.encryption.groupReactions"), t("info.encryption.groupPolls"), t("info.encryption.groupCalls"), t("info.encryption.groupName")];
   return (
     <Sheet open={open} onClose={onClose} title={t("info.encryption.title")}>
       <div className="flex flex-col gap-5 px-5 pb-6">
@@ -84,7 +240,7 @@ export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose
             </li>
           ))}
         </ul>
-        <p className="text-[12.5px] leading-[1.5] text-muted-foreground">{t("info.encryption.groupNotYet")}</p>
+        <p className="text-[12.5px] leading-[1.5] text-muted-foreground">{t("info.encryption.groupOpen")}</p>
       </div>
     </Sheet>
   );

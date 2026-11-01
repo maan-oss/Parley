@@ -304,6 +304,47 @@ try {
   const stored = await storedFinds([PROBE.question, PROBE.option]);
   log(!stored.has(PROBE.question) && !stored.has(PROBE.option), "the refused poll was not kept in any table");
 
+  // ===== A poll that closes =====
+  const CLOSING = `Movie night ${TAG}`;
+  const closing = (page) => thread(page).getByRole("group", { name: CLOSING, exact: true });
+  await check("Ada sends a poll that closes in an hour, and both see when", (async () => {
+    await attach(A, "Poll");
+    const s2 = A.getByRole("dialog", { name: "New poll", exact: true });
+    await s2.waitFor({ timeout: T });
+    await s2.getByLabel("Ask a question", { exact: true }).fill(CLOSING);
+    await s2.getByLabel("Option 1", { exact: true }).fill(`Friday ${TAG}`);
+    await s2.getByLabel("Option 2", { exact: true }).fill(`Saturday ${TAG}`);
+    await s2.getByRole("radio", { name: "In 1 hour", exact: true }).click();
+    await s2.getByRole("button", { name: "Send poll", exact: true }).click();
+    await closing(A).waitFor({ timeout: T });
+    await closing(B).waitFor({ timeout: T });
+    await thread(B).getByText(/Select one · Closes/).last().waitFor({ timeout: T });
+  })());
+  await check("Ben votes before it closes", (async () => {
+    await closing(B).getByRole("radio").first().click();
+    await closing(A).getByRole("radio").first().filter({ hasText: /1$/ }).waitFor({ timeout: T });
+  })());
+  // Ben's own copy is brought up to date first: with the clock held still below, the app's timed work (saving its copy,
+  // syncing) doesn't move on, so the copy it opens with is the one it has.
+  await check("Ben's screen counts his vote after a reload", (async () => {
+    await B.reload();
+    await composer(B).waitFor({ timeout: T });
+    await closing(B).getByRole("radio").first().filter({ hasText: /1$/ }).waitFor({ timeout: T });
+    await B.waitForTimeout(1500);
+  })());
+  await check("two hours on, the poll shows it has closed and takes no more votes", (async () => {
+    await B.clock.setFixedTime(new Date(Date.now() + 2 * 3_600_000));
+    await B.reload();
+    await composer(B).waitFor({ timeout: T });
+    await closing(B).waitFor({ timeout: T });
+    await thread(B).getByText("Voting closed", { exact: true }).last().waitFor({ timeout: T });
+    if (!(await closing(B).getByRole("radio").first().isDisabled())) throw new Error("the options can still be picked");
+    // Ben's vote, taken before the end, still counts.
+    const text = (await closing(B).getByRole("radio").first().innerText()).trim();
+    if (!/1$/.test(text)) throw new Error(`the first option shows "${text}"`);
+  })());
+  await shot(B, "polls-closed.png");
+
   // ===== Errors on the page =====
   log(errors.length === 0, "no uncaught errors on either page", errors.slice(0, 3).join(" | "));
 } finally {

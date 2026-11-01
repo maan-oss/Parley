@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ru: Translation<typeof en> = {
-  privacyButton: "Приватность статусов",
-  newText: "Новое текстовое обновление",
+  "privacyButton": "Приватность статусов",
+  "newText": "Новое текстовое обновление",
   "mine.title": "Мой статус",
   "mine.label_one": "Мой статус, {count} обновление",
+  "mine.label_other": "Мой статус, {count} обновления",
   "mine.label_few": "Мой статус, {count} обновления",
   "mine.label_many": "Мой статус, {count} обновлений",
-  "mine.label_other": "Мой статус, {count} обновления",
   "mine.add": "Мой статус: добавить обновление статуса",
   "mine.summary_one": "{count} обновление · {time}",
+  "mine.summary_other": "{count} обновления · {time}",
   "mine.summary_few": "{count} обновления · {time}",
   "mine.summary_many": "{count} обновлений · {time}",
-  "mine.summary_other": "{count} обновления · {time}",
   "mine.tapToAdd": "Нажмите, чтобы добавить обновление статуса",
   "mine.addMore": "Добавить в мой статус",
-  recent: "Недавние обновления",
-  viewed: "Просмотренные обновления",
-  muted: "Без звука",
+  "recent": "Недавние обновления",
+  "viewed": "Просмотренные обновления",
+  "muted": "Без звука",
   "empty.title": "От ваших контактов обновлений пока нет.",
   "empty.text": "Поделитесь мыслью, фото или коротким видео, чтобы начать.",
-  mute: "Выключить звук обновлений",
-  unmute: "Включить звук обновлений",
-  mutedToast: "Звук обновлений «{name}» выключен",
-  unmutedToast: "Звук обновлений «{name}» включён",
-  newUpdate: "Новое обновление",
+  "mute": "Выключить звук обновлений",
+  "unmute": "Включить звук обновлений",
+  "mutedToast": "Звук обновлений «{name}» выключен",
+  "unmutedToast": "Звук обновлений «{name}» включён",
+  "newUpdate": "Новое обновление",
   "tile.photo": "обновление с фото",
   "tile.video": "обновление с видео",
   "tile.label": "{name}: {what}",
   "tile.labelMany_one": "{name}: {what}, {count} обновление",
+  "tile.labelMany_other": "{name}: {what}, {count} обновления",
   "tile.labelMany_few": "{name}: {what}, {count} обновления",
   "tile.labelMany_many": "{name}: {what}, {count} обновлений",
-  "tile.labelMany_other": "{name}: {what}, {count} обновления",
   "tile.more": "Ещё обновления: {name}",
   "audience.contacts": "Ваши контакты",
   "audience.except_one": "Ваши контакты, кроме {count} человека",
+  "audience.except_other": "Ваши контакты, кроме {count} человека",
   "audience.except_few": "Ваши контакты, кроме {count} человек",
   "audience.except_many": "Ваши контакты, кроме {count} человек",
-  "audience.except_other": "Ваши контакты, кроме {count} человека",
   "audience.only_one": "Только {count} человек",
+  "audience.only_other": "Только {count} человека",
   "audience.only_few": "Только {count} человека",
   "audience.only_many": "Только {count} человек",
-  "audience.only_other": "Только {count} человека",
   "audience.noOne": "Пока никому",
   "audience.change": "Изменить",
   "compose.videoType": "Поделитесь видео в формате MP4, WebM или QuickTime.",
@@ -79,13 +79,13 @@ export const ru: Translation<typeof en> = {
   "story.next": "Следующее обновление",
   "story.noViews": "Просмотров пока нет",
   "story.views_one": "{count} просмотр",
+  "story.views_other": "{count} просмотра",
   "story.views_few": "{count} просмотра",
   "story.views_many": "{count} просмотров",
-  "story.views_other": "{count} просмотра",
   "story.reactions_one": "{count} реакция",
+  "story.reactions_other": "{count} реакции",
   "story.reactions_few": "{count} реакции",
   "story.reactions_many": "{count} реакций",
-  "story.reactions_other": "{count} реакции",
   "story.viewsAndReactions": "{views}, {reactions}",
   "story.quick": "Быстрые реакции",
   "story.reactWith": "Отреагировать: {emoji}",
@@ -114,9 +114,9 @@ export const ru: Translation<typeof en> = {
   "privacy.onlySub": "Показывается: {who}",
   "privacy.onlyEmpty": "Выберите, кто видит обновления",
   "privacy.people_one": "{count} человек",
+  "privacy.people_other": "{count} человека",
   "privacy.people_few": "{count} человека",
   "privacy.people_many": "{count} человек",
-  "privacy.people_other": "{count} человека",
   "privacy.sharedAll": "Статус виден всем вашим контактам",
   "privacy.hiddenFrom": "Статус скрыт от: {who}",
   "privacy.sharedOnly": "Статус виден только: {who}",
@@ -124,14 +124,14 @@ export const ru: Translation<typeof en> = {
   "privacy.note": "Изменения касаются и уже опубликованных обновлений. Тот, кого исключили, сразу перестанет их видеть.",
   "privacy.exceptAll": "Все ваши контакты видят ваши обновления",
   "privacy.exceptCount_one": "{count} человек не увидит ваши обновления",
+  "privacy.exceptCount_other": "{count} человека не увидят ваши обновления",
   "privacy.exceptCount_few": "{count} человека не увидят ваши обновления",
   "privacy.exceptCount_many": "{count} человек не увидят ваши обновления",
-  "privacy.exceptCount_other": "{count} человека не увидят ваши обновления",
   "privacy.onlyNone": "Никто не будет видеть ваши обновления",
   "privacy.onlyCount_one": "{count} человек увидит ваши обновления",
+  "privacy.onlyCount_other": "{count} человека увидят ваши обновления",
   "privacy.onlyCount_few": "{count} человека увидят ваши обновления",
   "privacy.onlyCount_many": "{count} человек увидят ваши обновления",
-  "privacy.onlyCount_other": "{count} человека увидят ваши обновления",
   "privacy.hideFrom": "Скрыть статус от…",
   "privacy.shareWith": "Показать статус…",
   "privacy.search": "Поиск по контактам",
@@ -148,17 +148,6 @@ export const ru: Translation<typeof en> = {
   "compose.emoji": "Эмодзи",
   "compose.font": "Шрифт: {name}",
   "compose.backgrounds": "Фоны",
-  "compose.audience": "Кто видит: {audience}",
-  "compose.tooLongTitle": "Это видео длится {length}",
-  "compose.tooLongText": "Видео в обновлении может длиться до {max} секунд. Выберите фрагмент короче.",
-  "compose.chooseAnother": "Выбрать другое видео",
-  "font.sans": "Простой",
-  "font.serif": "С засечками",
-  "font.hand": "Рукописный",
-  "font.condensed": "Узкий",
-  "font.mono": "Машинопись",
-  "story.more": "Другие действия",
-  "story.message": "Написать: {name}",
   "bg.teal": "Бирюзовый",
   "bg.green": "Зелёный",
   "bg.blue": "Синий",
@@ -172,82 +161,99 @@ export const ru: Translation<typeof en> = {
   "bg.slate": "Серо-синий",
   "bg.midnight": "Полночный",
   "bg.cream": "Кремовый",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Кто видит: {audience}",
+  "compose.tooLongTitle": "Это видео длится {length}",
+  "compose.tooLongText": "Видео в обновлении может длиться до {max} секунд. Выберите фрагмент короче.",
+  "compose.chooseAnother": "Выбрать другое видео",
+  "font.sans": "Простой",
+  "font.serif": "С засечками",
+  "font.hand": "Рукописный",
+  "font.condensed": "Узкий",
+  "font.mono": "Машинопись",
+  "story.more": "Другие действия",
+  "story.message": "Написать: {name}",
+  "story.collageFrom_one": "Коллаж из {count} фото от {name}",
+  "story.collageFrom_other": "Коллаж из {count} фото от {name}",
+  "story.collageFrom_few": "Коллаж из {count} фото от {name}",
+  "story.collageFrom_many": "Коллаж из {count} фото от {name}",
+  "tile.voice": "голосовое обновление",
+  "tile.collage": "обновление с коллажем",
+  "compose.removeLink": "Убрать предпросмотр ссылки",
+  "compose.videoSmaller": "Около {size} после сжатия",
+  "mention.list": "Кого упомянуть",
+  "mention.add": "Упомянуть кого-нибудь",
+  "mention.you": "Упомянул(а) вас",
+  "mention.alert": "{name} упомянул(а) вас в своём статусе",
+  "mention.alertBody": "Обновление статуса",
+  "reshare.from": "Репост от {name}",
+  "reshare.button": "Сделать репост",
+  "reshare.failed": "Не удалось открыть это обновление для репоста.",
+  "reshare.gone": "Это обновление больше недоступно.",
+  "sticker.add": "Добавить вопрос или опрос",
+  "sticker.title": "Добавить стикер",
+  "sticker.editTitle": "Изменить стикер",
+  "sticker.remove": "Убрать стикер",
+  "sticker.kind": "Стикер",
+  "sticker.question": "Вопрос",
+  "sticker.poll": "Опрос",
+  "sticker.questionDefault": "Спросите меня о чём угодно",
+  "sticker.questionLabel": "Ваш вопрос",
+  "sticker.questionNote": "Ответы приходят вам личными сообщениями в чатах. Больше их никто не видит.",
+  "sticker.pollQuestion": "Задайте вопрос",
+  "sticker.pollNote": "Результаты и то, кто за что проголосовал, видите только вы. Голоса защищены сквозным шифрованием.",
+  "sticker.answerPlaceholder": "Напишите что-нибудь…",
+  "sticker.answerLabel": "Ответить на вопрос от {name}",
+  "sticker.answerSend": "Отправить ответ",
+  "sticker.answerSent": "Отправлено: {name}",
+  "sticker.answersToChats": "Ответы приходят в ваши чаты",
+  "sticker.votes_one": "{count} голос",
+  "sticker.votes_other": "{count} голоса",
+  "sticker.votes_few": "{count} голоса",
+  "sticker.votes_many": "{count} голосов",
+  "sticker.votesFor_one": "{count} голос",
+  "sticker.votesFor_other": "{count} голоса",
+  "sticker.votesFor_few": "{count} голоса",
+  "sticker.votesFor_many": "{count} голосов",
+  "sticker.noVotes": "Голосов пока нет",
+  "sticker.onlyOwner": "Результаты видит только {name}",
+  "sticker.onlyYou": "Результаты будете видеть только вы",
+  "sticker.results": "Результаты опроса",
+  "sticker.votersFor": "Проголосовали за «{option}»",
+  "sticker.voted": "Вы проголосовали за «{option}»",
+  "voice.title": "Новое голосовое обновление",
+  "voice.record": "Записать голосовое обновление",
+  "voice.prompt": "Скажите что-нибудь",
+  "voice.hint": "До {max} с",
+  "voice.start": "Начать запись",
+  "voice.stop": "Остановить запись",
+  "voice.recording": "Запись…",
+  "voice.ready": "Прослушайте и опубликуйте",
+  "voice.again": "Записать заново",
+  "voice.play": "Воспроизвести",
+  "voice.pause": "Пауза",
+  "voice.share": "Опубликовать голосовое обновление",
+  "collage.open": "Сделать коллаж",
+  "collage.title": "Новый коллаж",
+  "collage.layouts": "Макеты",
+  "collage.layout.2-cols": "Рядом",
+  "collage.layout.2-rows": "Одно над другим",
+  "collage.layout.3-top": "Одно большое, два снизу",
+  "collage.layout.3-rows": "Три ряда",
+  "collage.layout.3-side": "Одно высокое, два рядом",
+  "collage.layout.4-grid": "Сетка из четырёх",
+  "collage.layout.4-top": "Одно большое, три снизу",
+  "collage.layout.4-rows": "Четыре ряда",
+  "collage.layout.5-split": "Два сверху, три снизу",
+  "collage.layout.5-top": "Одно большое, четыре снизу",
+  "collage.layout.6-grid": "2 столбца, 3 ряда",
+  "collage.layout.6-tall": "3 столбца, 2 ряда",
+  "collage.photo": "Фото {n} из {count}",
+  "collage.swap": "Поменять со следующим фото",
+  "collage.remove": "Убрать это фото",
+  "collage.add": "Добавить фото",
+  "collage.share": "Опубликовать коллаж",
+  "collage.tooMany": "В коллаже может быть не более {max} фото.",
+  "collage.needTwo": "Выберите от {min} до {max} фото для коллажа.",
   "strip.yourStory": "Ваша история",
   "empty.addStory": "Добавить историю",
   "story.replyPill": "Отправить сообщение",

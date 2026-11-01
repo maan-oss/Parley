@@ -41,6 +41,6 @@ export const zhCN: Translation<typeof en> = {
   "check.twoStep": "请输入验证器应用中的验证码。",
   "recover.title": "重置密码",
   "recover.text": "请使用你创建账号时保存的恢复码，然后设置一个新密码。",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "请先输入用户名。恢复码只能用于其所属的用户名。",
+  "recovery.downloaded": "已下载",
 };

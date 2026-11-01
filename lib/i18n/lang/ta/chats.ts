@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ta: Translation<typeof en> = {
-  "new.chooseContacts": "தொடர்புகளைத் தேர்ந்தெடுக்கவும்",
-  "new.checkContacts_one": "{count} தொடர்பைச் சரிபார்",
-  "new.checkContacts_other": "{count} தொடர்புகளைச் சரிபார்",
-  "new.noNumbers": "உங்கள் தொடர்புகளில் எதற்கும் எண் இல்லை.",
-  "new.contactsDenied": "Parley-க்கு உங்கள் தொடர்புகளை அணுக அனுமதி தேவை. உங்கள் ஃபோன் அமைப்புகளில் அனுமதியுங்கள்.",
   "imported": "இறக்குமதி செய்யப்பட்ட அரட்டைகள்",
+  "new.scanQr": "QR குறியீட்டை ஸ்கேன் செய்",
+  "new.scanQrHint": "ஒருவரின் குறியீட்டை ஸ்கேன் செய்து அவருக்குச் செய்தி அனுப்புங்கள்",
+  "contactLink.message": "செய்தி",
+  "contactLink.opening": "திறக்கிறது…",
+  "contactLink.notNow": "இப்போது வேண்டாம்",
+  "contactLink.self": "இது உங்கள் சொந்த QR குறியீடு. உங்களுக்குச் செய்தி அனுப்ப மற்றவர்கள் இதை ஸ்கேன் செய்வார்கள்.",
+  "contactLink.signedOut": "{name} க்குச் செய்தி அனுப்ப Parley இல் உள்நுழையுங்கள்.",
+  "contactLink.invalidTitle": "இந்த QR குறியீடு இனி செல்லாது",
+  "contactLink.invalidText": "அது மீட்டமைக்கப்பட்டிருக்கலாம். அவர்களின் தற்போதைய குறியீட்டையோ இணைப்பையோ அவர்களிடம் கேளுங்கள்.",
+  "contactLink.openParley": "Parley ஐத் திற",
   "new.fromContacts": "உங்கள் தொலைபேசித் தொடர்புகளிலிருந்து",
   "new.fromContactsHint": "உங்கள் தொடர்புகளின் எண்களைச் சரிபார்",
   "new.importing": "சரிபார்க்கிறது…",
   "new.importNote": "Parley இந்த எண்களை ஒருமுறை சரிபார்க்கும்; இவற்றில் எதையும் சேமித்து வைக்காது.",
   "new.importNone": "இந்த எண்களில் எதுவும் Parley இல் இல்லை.",
-  title: "உரையாடல்கள்",
-  backToChats: "உரையாடல்களுக்குத் திரும்பு",
-  archived: "காப்பகம்",
-  locked: "பூட்டிய உரையாடல்கள்",
-  starred: "நட்சத்திரமிட்ட செய்திகள்",
-  newChat: "புதிய உரையாடல்",
-  messageYourself: "உங்களுக்கே செய்தி",
-  messageYourselfHint: "உங்களுக்கான குறிப்புகளும் நினைவூட்டல்களும்",
-  hideList: "உரையாடல்களை மறை",
-  showList: "உரையாடல்களைக் காட்டு",
-  lockAgain: "உரையாடல்களை மீண்டும் பூட்டு",
-  lockedHidden: "பூட்டிய உரையாடல்கள் மீண்டும் மறைக்கப்பட்டன",
-  lockedNote: "உங்கள் PIN மூலம் திறக்கும் வரை, இவை உரையாடல்களிலும் தேடலிலும் மறைந்திருக்கும். இவற்றின் அறிவிப்புகளில் பெயரோ உரையோ காட்டப்படாது.",
-  lockedNew: "பூட்டிய உரையாடல்கள், புதிய செய்திகள்",
-  typing: "தட்டச்சு செய்கிறார்",
-  typingNames_one: "{names} தட்டச்சு செய்கிறார்",
-  typingNames_other: "{names} தட்டச்சு செய்கிறார்கள்",
-  recording: "ஆடியோ பதிவு செய்கிறார்",
-  recordingNames_one: "{names} ஆடியோ பதிவு செய்கிறார்",
-  recordingNames_other: "{names} ஆடியோ பதிவு செய்கிறார்கள்",
-  mentionYou: "@நீங்கள்",
-  mentioned: "உங்களைக் குறிப்பிட்டார்",
-  unread_one: "{count} படிக்கப்படாத செய்தி",
-  unread_other: "{count} படிக்கப்படாத செய்திகள்",
-  unreadMuted_one: "{count} படிக்கப்படாத செய்தி, ஒலியடக்கப்பட்டது",
-  unreadMuted_other: "{count} படிக்கப்படாத செய்திகள், ஒலியடக்கப்பட்டது",
-  selected_one: "{count} தேர்ந்தெடுக்கப்பட்டது",
-  selected_other: "{count} தேர்ந்தெடுக்கப்பட்டவை",
+  "new.chooseContacts": "தொடர்புகளைத் தேர்ந்தெடுக்கவும்",
+  "new.checkContacts_one": "{count} தொடர்பைச் சரிபார்",
+  "new.checkContacts_other": "{count} தொடர்புகளைச் சரிபார்",
+  "new.noNumbers": "உங்கள் தொடர்புகளில் எதற்கும் எண் இல்லை.",
+  "new.contactsDenied": "Parley-க்கு உங்கள் தொடர்புகளை அணுக அனுமதி தேவை. உங்கள் ஃபோன் அமைப்புகளில் அனுமதியுங்கள்.",
+  "title": "உரையாடல்கள்",
+  "backToChats": "உரையாடல்களுக்குத் திரும்பு",
+  "archived": "காப்பகம்",
+  "locked": "பூட்டிய உரையாடல்கள்",
+  "starred": "நட்சத்திரமிட்ட செய்திகள்",
+  "newChat": "புதிய உரையாடல்",
+  "messageYourself": "உங்களுக்கே செய்தி",
+  "messageYourselfHint": "உங்களுக்கான குறிப்புகளும் நினைவூட்டல்களும்",
+  "hideList": "உரையாடல்களை மறை",
+  "showList": "உரையாடல்களைக் காட்டு",
+  "lockAgain": "உரையாடல்களை மீண்டும் பூட்டு",
+  "lockedHidden": "பூட்டிய உரையாடல்கள் மீண்டும் மறைக்கப்பட்டன",
+  "lockedNote": "உங்கள் PIN மூலம் திறக்கும் வரை, இவை உரையாடல்களிலும் தேடலிலும் மறைந்திருக்கும். இவற்றின் அறிவிப்புகளில் பெயரோ உரையோ காட்டப்படாது.",
+  "lockedNew": "பூட்டிய உரையாடல்கள், புதிய செய்திகள்",
+  "typing": "தட்டச்சு செய்கிறார்",
+  "typingNames_one": "{names} தட்டச்சு செய்கிறார்",
+  "typingNames_other": "{names} தட்டச்சு செய்கிறார்கள்",
+  "recording": "ஆடியோ பதிவு செய்கிறார்",
+  "recordingNames_one": "{names} ஆடியோ பதிவு செய்கிறார்",
+  "recordingNames_other": "{names} ஆடியோ பதிவு செய்கிறார்கள்",
+  "recordingVideo": "வீடியோ பதிவு செய்கிறார்",
+  "recordingVideoNames_one": "{names} வீடியோ பதிவு செய்கிறார்",
+  "recordingVideoNames_other": "{names} வீடியோ பதிவு செய்கிறார்கள்",
+  "mentionYou": "@நீங்கள்",
+  "mentioned": "உங்களைக் குறிப்பிட்டார்",
+  "unread_one": "{count} படிக்கப்படாத செய்தி",
+  "unread_other": "{count} படிக்கப்படாத செய்திகள்",
+  "unreadMuted_one": "{count} படிக்கப்படாத செய்தி, ஒலியடக்கப்பட்டது",
+  "unreadMuted_other": "{count} படிக்கப்படாத செய்திகள், ஒலியடக்கப்பட்டது",
+  "selected_one": "{count} தேர்ந்தெடுக்கப்பட்டது",
+  "selected_other": "{count} தேர்ந்தெடுக்கப்பட்டவை",
   "filter.label": "உரையாடல்களை வடிகட்டு",
   "filter.all": "அனைத்தும்",
   "filter.unread": "படிக்கப்படாதவை",
   "filter.groups": "குழுக்கள்",
   "filter.personal": "தனிப்பட்டவை",
+  "filter.favorites": "பிடித்தவை",
+  "favorites.title": "பிடித்தவை",
+  "favorites.add": "பிடித்தவையில் சேர்",
+  "favorites.remove": "பிடித்தவையிலிருந்து நீக்கு",
+  "favorites.added": "{name} பிடித்தவையில் சேர்க்கப்பட்டது",
+  "favorites.removed": "{name} பிடித்தவையிலிருந்து நீக்கப்பட்டது",
+  "favorites.full": "பிடித்தவை நிரம்பிவிட்டது ({max}). முதலில் ஒன்றை நீக்குங்கள்.",
+  "favorites.edit": "பிடித்தவையைத் திருத்து",
+  "favorites.editNote": "நீங்கள் தேர்ந்தெடுக்கும் நபர்களும் குழுக்களும், நீங்கள் வைக்கும் வரிசையில். அவை உரையாடல்களில் பிடித்தவையின் கீழும், நபர்கள் அழைப்புகளின் மேலேயும் தோன்றுவார்கள். நகர்த்த, கைப்பிடியைப் பிடித்து இழுங்கள்.",
+  "favorites.none": "இன்னும் பிடித்தவை இல்லை",
+  "favorites.noneHint": "நீங்கள் அதிகம் பேசும் நபர்களையும் குழுக்களையும் சேருங்கள், ஒரே தட்டலில் அவர்களை அடையலாம்.",
+  "favorites.emptyText": "நீங்கள் அதிகம் திறக்கும் உரையாடல்களைச் சேருங்கள், அவை உங்கள் வரிசையில் இங்கே காத்திருக்கும்.",
+  "favorites.emptyAction": "பிடித்தவையைச் சேர்",
+  "favorites.addTitle": "பிடித்தவையில் சேர்",
+  "favorites.addMore": "நபர்களை அல்லது குழுக்களைச் சேர்",
+  "favorites.addOne": "{name} ஐச் சேர்",
+  "favorites.search": "உரையாடல்களைத் தேடு",
+  "favorites.noMatch": "சேர்க்க வேறு உரையாடல்கள் இல்லை",
+  "favorites.count": "{max} இல் {shown}",
+  "favorites.move": "{name} ஐ நகர்த்து",
+  "favorites.removeOne": "{name} ஐப் பிடித்தவையிலிருந்து நீக்கு",
+  "favorites.group": "குழு",
+  "favorites.person": "தொடர்பு",
+  "favorites.rowTitle": "பிடித்தது",
+  "favorites.rowHint": "பிடித்தவையில் காட்டப்படுகிறது",
   "folders.new": "புதிய கோப்புறை",
   "folders.edit": "கோப்புறையைத் திருத்து",
   "folders.name": "கோப்புறையின் பெயர்",
@@ -122,7 +160,7 @@ export const ta: Translation<typeof en> = {
   "group.created": "“{name}” குழு உருவாக்கப்பட்டது",
   "starredEmpty.title": "நட்சத்திரமிட்ட செய்திகள் இல்லை",
   "starredEmpty.text": "ஒரு செய்தியை அழுத்திப் பிடித்து, பிறகு நட்சத்திரம் தேர்ந்தெடுங்கள். அது இங்கே தோன்றும்.",
-  starredUnstar: "நட்சத்திரத்தை நீக்கு",
+  "starredUnstar": "நட்சத்திரத்தை நீக்கு",
   "nav.label": "முதன்மை",
   "nav.chats": "உரையாடல்கள்",
   "nav.people": "நபர்கள்",
@@ -140,6 +178,9 @@ export const ta: Translation<typeof en> = {
   "connection.connecting": "இணைக்கிறது…",
   "connection.waiting": "நெட்வொர்க்கிற்காகக் காத்திருக்கிறது",
   "connection.back": "இணைக்கப்பட்டது",
+  "update.ready": "புதுப்பிப்பு தயார்",
+  "update.restart": "மீண்டும் தொடங்கு",
+  "update.later": "இப்போது வேண்டாம்",
   "nav.unread_one": "{label}, {count} படிக்கப்படாத செய்தி",
   "nav.unread_other": "{label}, {count} படிக்கப்படாத செய்திகள்",
   "palette.placeholder": "உரையாடல்களையும் செய்திகளையும் தேடு",
@@ -156,17 +197,19 @@ export const ta: Translation<typeof en> = {
   "alert.newMessage": "புதிய செய்தி",
   "alert.mentioned": "{chat} இல் {name} உங்களைக் குறிப்பிட்டார்",
   "alert.fromSender": "{name}: {text}",
-  refreshed: "புதுப்பிக்கப்பட்டது",
+  "refreshed": "புதுப்பிக்கப்பட்டது",
   "search.archived": "காப்பகப்படுத்திய உரையாடல்களில் தேடு",
   "search.messages": "செய்திகள்",
+  "search.groupsInCommon": "பொதுக் குழுக்கள்",
+  "search.withNames": "{names} உடன்",
   "swipe.mute": "ஒலியடக்கு",
   "swipe.unmute": "ஒலியடக்கத்தை நீக்கு",
   "swipe.read": "படி",
   "swipe.unread": "படிக்கப்படாதது",
-  archivedKeep: "புதிய செய்திகள் வந்தாலும் இந்த உரையாடல்கள் காப்பகத்திலேயே இருக்கும்.",
-  archivedReturn: "புதிய செய்தி வந்தால் உரையாடல் மீண்டும் உரையாடல்களுக்குத் திரும்பும்.",
+  "archivedKeep": "புதிய செய்திகள் வந்தாலும் இந்த உரையாடல்கள் காப்பகத்திலேயே இருக்கும்.",
+  "archivedReturn": "புதிய செய்தி வந்தால் உரையாடல் மீண்டும் உரையாடல்களுக்குத் திரும்பும்.",
   "palette.recent": "சமீபத்திய உரையாடல்கள்",
-  resizeList: "உரையாடல் பட்டியலின் அளவை மாற்று",
+  "resizeList": "உரையாடல் பட்டியலின் அளவை மாற்று",
   "empty.showAll": "எல்லா உரையாடல்களையும் காட்டு",
   "feedback.title": "பிழையைப் புகார் செய்",
   "feedback.intro": "என்ன தவறு நடந்தது என்று சொல்லுங்கள்",
@@ -196,134 +239,92 @@ export const ta: Translation<typeof en> = {
   "nav.theme": "தீம்",
   "nav.themeLightShort": "ஒளி",
   "nav.themeDarkShort": "இருள்",
-  "recordingVideo": "வீடியோ பதிவு செய்கிறார்",
-  "recordingVideoNames_one": "{names} வீடியோ பதிவு செய்கிறார்",
-  "recordingVideoNames_other": "{names} வீடியோ பதிவு செய்கிறார்கள்",
-  "new.scanQr": "QR குறியீட்டை ஸ்கேன் செய்",
-  "new.scanQrHint": "ஒருவரின் குறியீட்டை ஸ்கேன் செய்து அவருக்குச் செய்தி அனுப்புங்கள்",
-  "contactLink.message": "செய்தி",
-  "contactLink.opening": "திறக்கிறது…",
-  "contactLink.notNow": "இப்போது வேண்டாம்",
-  "contactLink.self": "இது உங்கள் சொந்த QR குறியீடு. உங்களுக்குச் செய்தி அனுப்ப மற்றவர்கள் இதை ஸ்கேன் செய்வார்கள்.",
-  "contactLink.signedOut": "{name} க்குச் செய்தி அனுப்ப Parley இல் உள்நுழையுங்கள்.",
-  "contactLink.invalidTitle": "இந்த QR குறியீடு இனி செல்லாது",
-  "contactLink.invalidText": "அது மீட்டமைக்கப்பட்டிருக்கலாம். அவர்களின் தற்போதைய குறியீட்டையோ இணைப்பையோ அவர்களிடம் கேளுங்கள்.",
-  "contactLink.openParley": "Parley ஐத் திற",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "செய்திக் கோரிக்கைகள்",
+  "requests.row_one": "செய்திக் கோரிக்கைகள், {count} காத்திருக்கிறது",
+  "requests.row_other": "செய்திக் கோரிக்கைகள், {count} காத்திருக்கின்றன",
+  "requests.note": "உங்கள் தொடர்புகளில் இல்லாதவர்களிடமிருந்து வரும் செய்திகள். இவை ஒலி எழுப்பாது, நீங்கள் ஏற்கும் வரை நீங்கள் படித்தது அனுப்பியவருக்குத் தெரியாது.",
+  "requests.search": "கோரிக்கைகளைத் தேடு",
+  "requests.empty": "செய்திக் கோரிக்கைகள் இல்லை",
+  "requests.accept": "ஏற்றுக்கொள்",
+  "requests.delete": "நீக்கு",
+  "requests.block": "தடு",
+  "requests.report": "புகார் செய்",
+  "requests.accepted": "{name} உரையாடல்களுக்கு நகர்த்தப்பட்டார்",
+  "requests.deleted": "கோரிக்கை நீக்கப்பட்டது",
+  "requests.blocked": "{name} தடுக்கப்பட்டார்",
+  "requests.blockTitle": "{name} ஐத் தடுக்கவா?",
+  "requests.blockBody": "அவரால் உங்களுக்குச் செய்தி அனுப்பவோ அழைக்கவோ முடியாது, இந்தக் கோரிக்கையும் நீக்கப்படும்.",
+  "requests.panel": "செய்திக் கோரிக்கை",
+  "requests.notContact": "{name} உங்கள் தொடர்புகளில் இல்லை",
+  "requests.noGroups": "பொதுக் குழுக்கள் இல்லை",
+  "requests.oneGroup": "நீங்கள் இருவரும் {name} இல் இருக்கிறீர்கள்",
+  "requests.groups_one": "{count} பொதுக் குழு",
+  "requests.groups_other": "{count} பொதுக் குழுக்கள்",
+  "requests.explain": "நீங்கள் ஏற்கும் வரை அவர்களின் செய்திகளை நீங்கள் படித்தது அவர்களுக்குத் தெரியாது. பதிலளித்தாலும் ஏற்றுக்கொண்டதாகும்.",
+  "requests.scam": "மோசடியாக இருக்கலாம்",
+  "requests.addedBy": "{name} சேர்த்தார் · பார்க்கத் தட்டுங்கள்",
+  "requests.reviewGroup": "நீங்கள் பார்ப்பதற்காகக் காத்திருக்கிறது",
+  "reminder.alertTitle": "நினைவூட்டல்",
+  "reminder.alertBody": "ஒரு செய்தியைப் பற்றி நினைவூட்டச் சொன்னீர்கள்",
+  "reminder.menu": "எனக்கு நினைவூட்டு",
+  "reminder.menuSet": "நினைவூட்டல் · {when}",
+  "reminder.title": "இந்தச் செய்தியைப் பற்றி எனக்கு நினைவூட்டு",
+  "reminder.inHour": "1 மணி நேரத்தில்",
+  "reminder.tonight": "இன்று இரவு",
+  "reminder.tomorrow": "நாளை காலை",
+  "reminder.custom": "நாளையும் நேரத்தையும் தேர்ந்தெடு",
+  "reminder.setAt": "{when} எனக்கு நினைவூட்டு",
+  "reminder.setFor": "{when} க்கு நினைவூட்டல் அமைக்கப்பட்டது",
+  "reminder.tomorrowAt": "நாளை, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "நினைவூட்டலை நீக்கு",
+  "reminder.removed": "நினைவூட்டல் நீக்கப்பட்டது",
+  "reminder.badTime": "இப்போதிலிருந்து ஒரு நிமிடம் முதல் ஓர் ஆண்டு வரையிலான நேரத்தைத் தேர்ந்தெடுங்கள்.",
+  "reminder.note": "இந்த நினைவூட்டல் உங்களுக்கு மட்டுமே தெரியும். அது எதைப் பற்றியது என்பது உங்கள் சாதனங்களில் பூட்டப்பட்டுள்ளது: எப்போது நினைவூட்ட வேண்டும் என்பதை மட்டுமே Parley சர்வர் வைத்திருக்கும்.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat} இல் {name}: {text}",
+  "reminder.from": "{name} இடமிருந்து ஒரு செய்தி",
+  "reminder.fromIn": "{chat} இல் {name} இடமிருந்து ஒரு செய்தி",
+  "reminder.yours": "உங்கள் செய்தி",
+  "reminder.yoursIn": "{chat} இல் உங்கள் செய்தி",
+  "reminder.open": "செய்திக்குச் செல்",
+  "reminder.dismiss": "நினைவூட்டலை மூடு",
+  "reminder.gone": "இந்தச் செய்தி இப்போது உரையாடலில் இல்லை",
+  "reminder.set": "நினைவூட்டல் அமைக்கப்பட்டது",
+  "alerts.off": "டெஸ்க்டாப் அறிவிப்புகள் முடக்கப்பட்டுள்ளன",
+  "alerts.dismiss": "மூடு",
+  "select.start": "உரையாடல்களைத் தேர்ந்தெடு",
+  "select.count": "{count} தேர்ந்தெடுக்கப்பட்டன",
+  "select.cancel": "தேர்வை ரத்துசெய்",
+  "select.bar": "தேர்ந்தெடுத்த உரையாடல்களுக்கான செயல்கள்",
+  "select.read": "படித்ததாகக் குறி",
+  "select.archive": "காப்பகப்படுத்து",
+  "select.favourite": "பிடித்தவையில் சேர்",
+  "select.unfavourite": "பிடித்தவையிலிருந்து நீக்கு",
+  "select.mute": "ஒலியடக்கு",
+  "select.unmute": "ஒலியடக்கத்தை நீக்கு",
+  "select.delete": "நீக்கு",
+  "select.deleteTitle": "தேர்ந்தெடுத்த உரையாடல்களை நீக்கவா?",
+  "select.deleteBody": "அவை அவற்றின் செய்திகளுடன் உங்கள் உரையாடல் பட்டியலிலிருந்து நீங்கும். அவற்றில் குழு இருந்தால், முதலில் அதிலிருந்து வெளியேறப்படும்.",
+  "select.deleteAction": "உரையாடல்களை நீக்கு",
+  "folders.addTo": "கோப்புறையில் சேர்",
+  "folders.addToRow": "இந்த உரையாடலுக்கு ஒரு கோப்புறையைத் தேர்ந்தெடு",
+  "folders.addToHint": "இந்த உரையாடல் எந்தக் கோப்புறைகளில் தோன்ற வேண்டுமோ அவற்றைத் தேர்வுசெய்யுங்கள்.",
+  "folders.addToNone": "உங்களிடம் இன்னும் கோப்புறைகள் இல்லை. ஒன்றை உருவாக்கி, பிறகு இந்த உரையாடலை அதில் சேருங்கள்.",
+  "folders.saved": "கோப்புறைகள் சேமிக்கப்பட்டன",
+  "select.marked_one": "{count} உரையாடல் படித்ததாகக் குறிக்கப்பட்டது",
+  "select.marked_other": "{count} உரையாடல்கள் படித்ததாகக் குறிக்கப்பட்டன",
+  "select.archived_one": "{count} உரையாடல் காப்பகப்படுத்தப்பட்டது",
+  "select.archived_other": "{count} உரையாடல்கள் காப்பகப்படுத்தப்பட்டன",
+  "select.deleted_one": "{count} உரையாடல் நீக்கப்பட்டது",
+  "select.deleted_other": "{count} உரையாடல்கள் நீக்கப்பட்டன",
+  "select.muted_one": "{count} உரையாடல் ஒலியடக்கப்பட்டது",
+  "select.muted_other": "{count} உரையாடல்கள் ஒலியடக்கப்பட்டன",
+  "select.unmuted_one": "{count} உரையாடலின் ஒலியடக்கம் நீக்கப்பட்டது",
+  "select.unmuted_other": "{count} உரையாடல்களின் ஒலியடக்கம் நீக்கப்பட்டது",
+  "select.favourited_one": "{count} உரையாடல் பிடித்தவையில் சேர்க்கப்பட்டது",
+  "select.favourited_other": "{count} உரையாடல்கள் பிடித்தவையில் சேர்க்கப்பட்டன",
+  "select.unfavourited_one": "{count} உரையாடல் பிடித்தவையிலிருந்து நீக்கப்பட்டது",
+  "select.unfavourited_other": "{count} உரையாடல்கள் பிடித்தவையிலிருந்து நீக்கப்பட்டன",
+  "alert.reacted": "Reacted to your message",
 };

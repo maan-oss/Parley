@@ -7,35 +7,43 @@ export const es: Translation<typeof en> = {
   "scam.block": "Bloquear",
   "scam.report": "Reportar",
   "scam.trust": "Confiar en este chat",
-  gone: "Este chat ya no está",
+  "gone": "Este chat ya no está",
   "goneText": "Puede que se haya eliminado o que el enlace sea incorrecto. Tus otros chats están en la lista.",
-  label: "Chat con {name}",
-  blocked: "Bloqueado",
-  tapForInfo: "Toca para ver la información",
-  channelSubtitle_one: "{count} miembro · Avisos",
-  channelSubtitle_other: "{count} miembros · Avisos",
-  noLongerIn: "Ya no estás en este grupo",
-  justYou: "Solo tú",
-  typingNames_one: "{names} está escribiendo",
-  typingNames_other: "{names} están escribiendo",
-  typingNamed: "{name} está escribiendo",
-  typingSomeone: "Alguien está escribiendo",
-  recordingNames_one: "{names} está grabando audio",
-  recordingNames_other: "{names} están grabando audio",
-  moreOptions: "Más opciones",
-  youBlocked: "Bloqueaste a {name}.",
-  unblock: "Desbloquear",
-  adminsOnlyChannel: "Solo los administradores pueden publicar en este canal.",
-  adminsOnlySend: "Solo los administradores pueden enviar mensajes",
-  clearBody: "Los mensajes se eliminan de tu copia de este chat. El chat sigue en tu lista.",
-  edited: "Editado",
-  forwarded: "Reenviado",
-  someone: "Alguien",
-  statusQuote: "{name} · Estado",
-  unreadDivider_one: "{count} mensaje no leído",
-  unreadDivider_other: "{count} mensajes no leídos",
-  deleteMany_one: "¿Eliminar {count} mensaje?",
-  deleteMany_other: "¿Eliminar {count} mensajes?",
+  "label": "Chat con {name}",
+  "blocked": "Bloqueado",
+  "tapForInfo": "Toca para ver la información",
+  "channelSubtitle_one": "{count} miembro · Avisos",
+  "channelSubtitle_other": "{count} miembros · Avisos",
+  "noLongerIn": "Ya no estás en este grupo",
+  "justYou": "Solo tú",
+  "typingNames_one": "{names} está escribiendo",
+  "typingNames_other": "{names} están escribiendo",
+  "typingNamed": "{name} está escribiendo",
+  "typingSomeone": "Alguien está escribiendo",
+  "recordingNames_one": "{names} está grabando audio",
+  "recordingNames_other": "{names} están grabando audio",
+  "recordingVideoNames_one": "{names} está grabando video",
+  "recordingVideoNames_other": "{names} están grabando video",
+  "moreOptions": "Más opciones",
+  "youBlocked": "Bloqueaste a {name}.",
+  "unblock": "Desbloquear",
+  "adminsOnlyChannel": "Solo los administradores pueden publicar en este canal.",
+  "adminsOnlySend": "Solo los administradores pueden enviar mensajes",
+  "clearBody": "Los mensajes se eliminan de tu copia de este chat. El chat sigue en tu lista.",
+  "edited": "Editado",
+  "forwarded": "Reenviado",
+  "someone": "Alguien",
+  "statusQuote": "{name} · Estado",
+  "statusAnswer": "{name} · Pregunta",
+  "statusMention.label": "Mención en estado",
+  "statusMention.theirs": "{name} te mencionó en su estado",
+  "statusMention.mine": "Mencionaste a esta persona en tu estado",
+  "statusMention.view": "Ver",
+  "statusMention.gone": "Este estado ya expiró.",
+  "unreadDivider_one": "{count} mensaje no leído",
+  "unreadDivider_other": "{count} mensajes no leídos",
+  "deleteMany_one": "¿Eliminar {count} mensaje?",
+  "deleteMany_other": "¿Eliminar {count} mensajes?",
   "call.video": "Videollamada",
   "call.voice": "Llamada de voz",
   "search.inChat": "Buscar en el chat",
@@ -44,6 +52,11 @@ export const es: Translation<typeof en> = {
   "search.found_other": "{count} resultados",
   "search.close": "Cerrar búsqueda",
   "search.none": "Ningún mensaje coincide.",
+  "search.byDate": "Buscar por fecha",
+  "search.byDateTitle": "Ir a una fecha",
+  "search.byDateEmpty": "Aún no hay mensajes aquí.",
+  "search.byDateNote": "Elige un día con mensajes, desde el {from}, para ir a su primer mensaje.",
+  "search.filters": "Filtros de búsqueda",
   "select.cancel": "Cancelar selección",
   "pinned.go": "Ir al mensaje fijado",
   "pinned.one": "Mensaje fijado",
@@ -61,13 +74,18 @@ export const es: Translation<typeof en> = {
   "scheduled.on": "Llamada el {day} a las {time}",
   "scheduled.video": "video",
   "scheduled.voice": "voz",
+  "intro.encrypted": "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas de este chat pueden leerlos, escucharlos o compartirlos.",
+  "intro.learnMore": "Más información",
   "intro.channel": "En este canal solo publican los administradores.",
+  "intro.encryptedGroup": "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas de este grupo pueden leerlos, escucharlos o compartirlos.",
+  "intro.sealed": "Los mensajes y las llamadas están cifrados de extremo a extremo.",
+  "intro.sealedGroup": "Los mensajes y las llamadas de este grupo están cifrados de extremo a extremo.",
   "intro.self": "Solo tú puedes leer lo que escribes aquí.",
   "intro.disappearing": "Desaparecen después de {length}",
   "export.deleted": "(eliminado)",
   "forward.title": "Reenviar a",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Ver más",
+  "text.less": "Ver menos",
   "forward.done_one": "Reenviado",
   "forward.done_other": "{count} mensajes reenviados",
   "forward.partial_one": "{count} reenviado. Los mensajes de ver una vez y las ubicaciones en tiempo real no se pueden reenviar.",
@@ -97,6 +115,7 @@ export const es: Translation<typeof en> = {
   "preview.document": "Documento",
   "preview.voice": "Mensaje de voz",
   "preview.voiceLength": "Mensaje de voz · {seconds} s",
+  "preview.videoNote": "Mensaje de video",
   "preview.contact": "Contacto",
   "preview.contactNamed": "Contacto · {name}",
   "preview.poll": "Encuesta",
@@ -108,6 +127,7 @@ export const es: Translation<typeof en> = {
   "preview.liveEnded": "Terminó la ubicación en tiempo real",
   "preview.sticker": "Sticker",
   "preview.message": "Mensaje",
+  "preview.statusMention": "Mención en estado",
   "waiting": "Esperando este mensaje. Puede tardar un poco.",
   "askAgain": "Pedir de nuevo",
   "askedAgain": "Pedido de nuevo. Llegará cuando su dispositivo esté en línea.",
@@ -116,10 +136,37 @@ export const es: Translation<typeof en> = {
   "event.send": "Enviar evento",
   "event.title": "Nombre del evento",
   "event.place": "Lugar (opcional)",
+  "event.past": "Elige una hora que aún no haya pasado.",
   "event.going": "Asisto",
   "event.maybe": "Quizás",
   "event.cantGo": "No puedo",
   "event.goingNames": "Asisten: {names}",
+  "event.remind.title": "Recordármelo",
+  "event.remind.atTime": "A la hora del evento",
+  "event.remind.min15": "15 minutos antes",
+  "event.remind.hour1": "1 hora antes",
+  "event.remind.day1": "1 día antes",
+  "event.remind.none": "No recordármelo",
+  "event.remind.on": "Recordatorio · {when}",
+  "event.remind.off": "Recordármelo",
+  "event.remind.done": "Te lo recordaremos {when}",
+  "event.remind.alertTitle": "Recordatorio del evento",
+  "event.remind.startsNow": "Empieza ahora · {time}",
+  "event.remind.startsAt": "Empieza a las {time}",
+  "event.remind.startsTomorrow": "Empieza mañana a las {time}",
+  "event.remind.open": "Abrir evento",
+  "event.remind.form": "Recordar a quienes asistan",
+  "event.remind.formHint": "Todos los que respondan Asisto recibirán el recordatorio en ese momento. Cada persona puede cambiar el suyo.",
+  "event.calendar.action": "Añadir al calendario",
+  "event.calendar.title": "Añadir al calendario",
+  "event.calendar.google": "Google Calendar",
+  "event.calendar.googleHint": "Abre Google Calendar con el evento ya completado",
+  "event.calendar.file": "Archivo de calendario (.ics)",
+  "event.calendar.fileHint": "Para Calendario de Apple, Outlook y la mayoría de apps de calendario",
+  "event.calendar.note": "El nombre, la hora y el lugar del evento salen de Parley hacia el calendario que elijas.",
+  "event.calendar.saved": "Archivo de calendario guardado",
+  "event.calendar.from": "De un chat de Parley",
+  "event.past.card": "Este evento ya pasó",
   "doc.pages_one": "{count} página",
   "doc.pages_other": "{count} páginas",
   "doc.download": "Descargar",
@@ -174,6 +221,24 @@ export const es: Translation<typeof en> = {
   "voice.locked": "Grabando. Envíalo cuando termines.",
   "voice.cancelled": "Grabación eliminada",
   "voice.level": "Nivel de sonido",
+  "videoNote.record": "Grabar un mensaje de video",
+  "videoNote.holdHint": "Mantén pulsado para grabar video y suelta para enviar",
+  "videoNote.switchToVideo": "Cambiar a mensaje de video",
+  "videoNote.switchToVoice": "Cambiar a mensaje de voz",
+  "videoNote.send": "Enviar mensaje de video",
+  "videoNote.flip": "Cambiar cámara",
+  "videoNote.camera": "Vista previa de la cámara",
+  "videoNote.time": "Tiempo de grabación",
+  "videoNote.locked": "Grabando un mensaje de video. Envíalo cuando termines.",
+  "videoNote.hold": "Grabando un mensaje de video. Suelta para enviar.",
+  "videoNote.limitSent": "Los mensajes de video pueden durar hasta 1 minuto, así que se envió el tuyo.",
+  "videoNote.play": "Reproducir mensaje de video",
+  "videoNote.pause": "Pausar mensaje de video",
+  "videoNote.length": "Mensaje de video · {length}",
+  "videoNote.load": "Cargar mensaje de video",
+  "videoNote.muted": "Reproduciendo sin sonido",
+  "videoNote.yours": "Tu mensaje de video",
+  "videoNote.theirs": "Un mensaje de video",
   "mention.message": "Enviar un mensaje a {name}",
   "mention.everyone": "Todos en este grupo",
   "mention.list": "Mencionar a alguien",
@@ -204,6 +269,21 @@ export const es: Translation<typeof en> = {
   "location.shareLive": "Compartir ubicación en tiempo real",
   "location.liveHint": "Se actualiza aquí cada 15 segundos más o menos mientras Parley esté abierto en este dispositivo.",
   "location.liveFor": "Compartir ubicación en tiempo real durante",
+  "location.openGoogle": "Abrir en Google Maps",
+  "location.modes": "Qué compartir",
+  "location.mode.current": "Actual",
+  "location.mode.live": "En tiempo real",
+  "location.mode.search": "Buscar",
+  "location.mode.pin": "Marcar un punto",
+  "location.searchPlaceholder": "Buscar un lugar",
+  "location.searchTitle": "Buscar un lugar",
+  "location.searchHint": "Escribe un lugar o una dirección. Los resultados aparecen mientras escribes.",
+  "location.searchEmpty": "Nada coincide con «{query}».",
+  "location.searchFailed": "La búsqueda de lugares no está disponible ahora. Vuelve a intentarlo en un momento.",
+  "location.sendPlace": "Enviar este lugar",
+  "location.pinHint": "Arrastra el mapa hasta que el marcador quede en el punto que quieres enviar.",
+  "location.sendSpot": "Enviar este punto",
+  "location.pinned": "Punto marcado",
   "emoji.smileys": "Caritas",
   "emoji.gestures": "Gestos",
   "emoji.hearts": "Corazones",
@@ -237,11 +317,53 @@ export const es: Translation<typeof en> = {
   "contactSheet.contacts": "Contactos",
   "contactSheet.noMatch": "Todavía nadie coincide con eso.",
   "contactSheet.empty": "Tus contactos aparecen aquí cuando hayas chateado o hablado por teléfono con alguien.",
+  "sticker.search": "Buscar stickers",
+  "sticker.searchNote": "Busca por los nombres de los stickers",
+  "sticker.noResults": "Ningún sticker coincide con «{query}»",
+  "sticker.sections": "Paquetes de stickers",
+  "sticker.recent": "Recientes",
+  "sticker.favourites": "Favoritos",
+  "sticker.yours": "Tus stickers",
+  "sticker.create": "Crear",
+  "sticker.createLabel": "Crear un sticker a partir de una foto",
+  "sticker.sendNamed": "Enviar sticker: {name}",
+  "sticker.sendPicture": "Enviar este sticker",
+  "sticker.addFavourite": "Añadir a favoritos",
+  "sticker.removeFavourite": "Quitar de favoritos",
+  "sticker.favourited": "Añadido a stickers favoritos",
+  "sticker.unfavourited": "Quitado de stickers favoritos",
+  "sticker.favouriteFailed": "No se pudo guardar ese sticker en este dispositivo.",
+  "sticker.delete": "Eliminar sticker",
+  "sticker.deleted": "Sticker eliminado",
+  "sticker.credit": "Stickers animados de Noto Emoji de Google, con licencia CC BY 4.0",
+  "stickerMaker.title": "Nuevo sticker",
+  "stickerMaker.preview": "Así se verá tu sticker",
+  "stickerMaker.hint": "Arrastra la foto para colocarla. Pellizca o usa el control deslizante para hacer zoom.",
+  "stickerMaker.zoom": "Zoom",
+  "stickerMaker.zoomIn": "Acercar",
+  "stickerMaker.zoomOut": "Alejar",
+  "stickerMaker.shape": "Forma del sticker",
+  "stickerMaker.rounded": "Redondeado",
+  "stickerMaker.cutOut": "Recortar persona",
+  "stickerMaker.cutting": "Buscando a la persona…",
+  "stickerMaker.noPerson": "No hay nadie que recortar en esta foto, así que el sticker queda redondeado.",
+  "stickerMaker.cutFailed": "El recorte no está disponible en este dispositivo, así que el sticker queda redondeado.",
+  "stickerMaker.outline": "Contorno blanco",
+  "stickerMaker.send": "Enviar sticker",
   "wallpaper.title": "Tema del chat",
   "wallpaper.applied": "Se aplicó el tema {name}",
   "wallpaper.chatOnly": "Los temas solo se aplican a este chat.",
   "wallpaper.defaultHint": "Se usa en los chats que no tienen un tema propio.",
   "wallpaper.default": "Predeterminado",
+  "wallpaper.doodles": "Garabatos",
+  "wallpaper.sage": "Salvia",
+  "wallpaper.mint": "Menta",
+  "wallpaper.sky": "Cielo",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Rubor",
+  "wallpaper.peach": "Durazno",
+  "wallpaper.butter": "Mantequilla",
   "wallpaper.paper": "Papel",
   "wallpaper.dusk": "Ocaso",
   "wallpaper.ocean": "Océano",
@@ -268,11 +390,11 @@ export const es: Translation<typeof en> = {
   "info.sentToChannel_one": "Enviado a {count} persona más de este canal.",
   "info.sentToChannel_other": "Enviado a {count} personas más de este canal.",
   "preview.deletedYou": "Eliminaste este mensaje",
-  deleteOne: "¿Eliminar mensaje?",
-  scrollDown: "Ir al mensaje más reciente",
+  "deleteOne": "¿Eliminar mensaje?",
+  "scrollDown": "Ir al mensaje más reciente",
   "messages": "Mensajes",
-  newBelow_one: "{count} mensaje nuevo",
-  newBelow_other: "{count} mensajes nuevos",
+  "newBelow_one": "{count} mensaje nuevo",
+  "newBelow_other": "{count} mensajes nuevos",
   "react.more": "Más reacciones",
   "react.title": "Reacciones",
   "react.all": "Todas {count}",
@@ -309,388 +431,277 @@ export const es: Translation<typeof en> = {
   "schedule.period": "a. m. o p. m.",
   "info.noTime": "Hora no registrada",
   "msg.privately": "Enviar mensaje en privado",
-  "recordingVideoNames_one": "{names} está grabando video",
-  "recordingVideoNames_other": "{names} están grabando video",
-  "preview.videoNote": "Mensaje de video",
-  "videoNote.record": "Grabar un mensaje de video",
-  "videoNote.holdHint": "Mantén pulsado para grabar video y suelta para enviar",
-  "videoNote.switchToVideo": "Cambiar a mensaje de video",
-  "videoNote.switchToVoice": "Cambiar a mensaje de voz",
-  "videoNote.send": "Enviar mensaje de video",
-  "videoNote.flip": "Cambiar cámara",
-  "videoNote.camera": "Vista previa de la cámara",
-  "videoNote.time": "Tiempo de grabación",
-  "videoNote.locked": "Grabando un mensaje de video. Envíalo cuando termines.",
-  "videoNote.hold": "Grabando un mensaje de video. Suelta para enviar.",
-  "videoNote.limitSent": "Los mensajes de video pueden durar hasta 1 minuto, así que se envió el tuyo.",
-  "videoNote.play": "Reproducir mensaje de video",
-  "videoNote.pause": "Pausar mensaje de video",
-  "videoNote.length": "Mensaje de video · {length}",
-  "videoNote.load": "Cargar mensaje de video",
-  "videoNote.muted": "Reproduciendo sin sonido",
-  "videoNote.yours": "Tu mensaje de video",
-  "videoNote.theirs": "Un mensaje de video",
-  "intro.encrypted": "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas de este chat pueden leerlos, escucharlos o compartirlos.",
-  "intro.learnMore": "Más información",
-  "intro.encryptedGroup": "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas de este grupo pueden leerlos, escucharlos o compartirlos.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Elige una hora que aún no haya pasado.",
-  "wallpaper.doodles": "Garabatos",
-  "wallpaper.sage": "Salvia",
-  "wallpaper.mint": "Menta",
-  "wallpaper.sky": "Cielo",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavanda",
-  "wallpaper.blush": "Rubor",
-  "wallpaper.peach": "Durazno",
-  "wallpaper.butter": "Mantequilla",
-  "sticker.search": "Buscar stickers",
-  "sticker.searchNote": "Busca por los nombres de los stickers",
-  "sticker.noResults": "Ningún sticker coincide con «{query}»",
-  "sticker.sections": "Paquetes de stickers",
-  "sticker.recent": "Recientes",
-  "sticker.favourites": "Favoritos",
-  "sticker.yours": "Tus stickers",
-  "sticker.create": "Crear",
-  "sticker.createLabel": "Crear un sticker a partir de una foto",
-  "sticker.sendNamed": "Enviar sticker: {name}",
-  "sticker.addFavourite": "Añadir a favoritos",
-  "sticker.removeFavourite": "Quitar de favoritos",
-  "sticker.favourited": "Añadido a stickers favoritos",
-  "sticker.unfavourited": "Quitado de stickers favoritos",
-  "sticker.favouriteFailed": "No se pudo guardar ese sticker en este dispositivo.",
-  "sticker.delete": "Eliminar sticker",
-  "sticker.deleted": "Sticker eliminado",
-  "sticker.credit": "Stickers animados de Noto Emoji de Google, con licencia CC BY 4.0",
-  "stickerMaker.title": "Nuevo sticker",
-  "stickerMaker.preview": "Así se verá tu sticker",
-  "stickerMaker.hint": "Arrastra la foto para colocarla. Pellizca o usa el control deslizante para hacer zoom.",
-  "stickerMaker.zoom": "Zoom",
-  "stickerMaker.zoomIn": "Acercar",
-  "stickerMaker.zoomOut": "Alejar",
-  "stickerMaker.shape": "Forma del sticker",
-  "stickerMaker.rounded": "Redondeado",
-  "stickerMaker.cutOut": "Recortar persona",
-  "stickerMaker.cutting": "Buscando a la persona…",
-  "stickerMaker.noPerson": "No hay nadie que recortar en esta foto, así que el sticker queda redondeado.",
-  "stickerMaker.cutFailed": "El recorte no está disponible en este dispositivo, así que el sticker queda redondeado.",
-  "stickerMaker.outline": "Contorno blanco",
-  "stickerMaker.send": "Enviar sticker",
-  "sticker.sendPicture": "Enviar este sticker",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "Reenviado muchas veces",
+  "forward.search": "Buscar chats",
+  "forward.picked": "Chats elegidos",
+  "forward.chats": "Chats",
+  "forward.unpick": "Quitar {name}",
+  "forward.send": "Enviar",
+  "forward.count": "{n} de {max}",
+  "forward.pickOne": "Elige un chat",
+  "forward.pickUpTo": "Elige hasta {count} chats",
+  "forward.forwardedNote": "Esto ya se reenvió antes, así que solo puede ir a un grupo a la vez.",
+  "forward.manyNote": "Reenviado muchas veces. Para frenar los rumores, solo puede ir a un chat a la vez.",
+  "forward.limitChats": "Puedes reenviar a un máximo de {count} chats a la vez",
+  "forward.limitGroups": "Un mensaje reenviado solo puede ir a un grupo a la vez",
+  "forward.noMatch": "Ningún chat coincide con «{query}»",
+  "forward.noChats": "Aún no hay chats a los que reenviar",
+  "forward.doneChats_one": "Reenviado a {count} chat",
+  "forward.doneChats_other": "Reenviado a {count} chats",
+  "searchWeb.action": "Buscar en la web",
+  "searchWeb.title": "¿Buscar en la web?",
+  "searchWeb.body": "El texto de este mensaje se envía a Google en una pestaña nueva, fuera de Parley, para que compruebes si es verdad. No se envía nada más del chat.",
+  "searchWeb.go": "Buscar",
+  "preview.payment": "Pago",
+  "preview.paymentRequest": "Solicitud de pago",
+  "pay.preview.request": "Solicitud de {amount}",
+  "pay.preview.send": "Pago de {amount}",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "Pago",
+  "pay.copyId": "Copiar ID de UPI",
+  "pay.note.unverified": "Parley no mueve dinero ni puede ver los pagos. «Pagado» y «Recibido» son lo que la gente toca aquí, así que revisa tu app de UPI o tu banco antes de darlo por hecho.",
+  "pay.note.appRefuses": "Si tu app de UPI no abre este pago, paga a {id} directamente desde la app o escanea el código QR.",
+  "pay.chooser": "Pagar con",
+  "pay.payShare": "Pagar {amount}",
+  "pay.payWithUpi": "Pagar con UPI",
+  "pay.iPaid": "Ya pagué",
+  "pay.shareId": "Compartir mi ID de UPI",
+  "pay.shared": "Tu ID de UPI está en el mensaje",
+  "pay.received": "Recibido",
+  "pay.notReceived": "No recibido",
+  "pay.label.send": "Pago",
+  "pay.label.split_one": "Cuenta dividida · {count} persona",
+  "pay.label.split_other": "Cuenta dividida · {count} personas",
+  "pay.label.request": "Solicitud de pago",
+  "pay.stranger.title": "{name} no está en tus contactos.",
+  "pay.stranger.body": "Paga solo a personas que conoces.",
+  "pay.stranger.bodySend": "Nunca necesitas un PIN ni un código para recibir dinero.",
+  "pay.details": "Detalles",
+  "pay.detailsTitle": "Detalles del pago",
+  "pay.qr.title": "Pagar con UPI",
+  "pay.qr.noApp": "No se abrió ninguna app de UPI en este teléfono. Escanea este código desde un teléfono que tenga una.",
+  "pay.noAppToast": "No hay ninguna app de UPI en este teléfono. En Detalles del mensaje está su código QR para escanearlo desde otro teléfono.",
+  "pay.qr.to": "a {name}",
+  "pay.qr.toFor": "a {name} · {note}",
+  "pay.qr.label": "Código QR de UPI para pagar {amount} a {name}",
+  "pay.qr.scan": "Escanéalo con cualquier app de UPI",
+  "pay.qr.scanShare": "Escanea para pagar {amount} desde otro teléfono",
+  "pay.upiId": "ID de UPI",
+  "pay.strangerSheet.title": "¿Pagar a alguien que no conoces?",
+  "pay.strangerSheet.body": "{name} no está en tus contactos. Los estafadores envían solicitudes de pago que parecen reales: paga solo si sabes quién es y para qué es.",
+  "pay.strangerSheet.tip1": "Tu app de UPI muestra a qué cuenta estás pagando. Revisa el nombre antes de introducir tu PIN.",
+  "pay.strangerSheet.tip2": "Para recibir dinero nunca tienes que introducir tu PIN de UPI.",
+  "pay.strangerSheet.payAnyway": "Pagar de todos modos",
+  "pay.cancel.title": "¿Cancelar esta solicitud?",
+  "pay.cancel.body": "El mensaje indicará que se canceló y ya nadie podrá pagarlo desde Parley.",
+  "pay.cancel.action": "Cancelar solicitud",
+  "pay.cancel.sendTitle": "¿Cancelar este pago?",
+  "pay.cancel.sendBody": "El mensaje indicará que se canceló. Si ya pagaste en tu app de UPI, esto no lo deshace.",
+  "pay.cancel.sendAction": "Cancelar pago",
+  "pay.status.due": "Aún sin pagar",
+  "pay.status.dueYou": "Aún sin pagar",
+  "pay.status.waiting": "Esperando a que {name} pague",
+  "pay.status.paid": "Pagado · esperando a que {name} lo confirme",
+  "pay.status.paidYou": "Pagado · esperando tu confirmación",
+  "pay.status.received": "Recibido · confirmado por {name}",
+  "pay.status.receivedYou": "Recibido · lo confirmaste tú",
+  "pay.status.missing": "{name} dice que no le llegó",
+  "pay.status.missingYou": "Dijiste que no te llegó",
+  "pay.status.declined": "{name} lo rechazó",
+  "pay.status.declinedYou": "Lo rechazaste",
+  "pay.status.askedId": "{name} quiere pagarte. Comparte tu ID de UPI para recibirlo.",
+  "pay.status.waitingId": "Esperando el ID de UPI de {name}",
+  "pay.status.cancelled": "{name} canceló esta solicitud",
+  "pay.status.cancelledYou": "Cancelaste esta solicitud",
+  "pay.status.cancelledSend": "{name} canceló este pago",
+  "pay.status.cancelledSendYou": "Cancelaste este pago",
+  "pay.status.cancelledSplit": "Cancelado",
+  "pay.tally": "{received} de {total} recibidos",
+  "pay.confirmShort": "Confirmar",
+  "pay.chip.due": "Sin pagar",
+  "pay.chip.paid": "Pagado",
+  "pay.chip.received": "Recibido",
+  "pay.chip.missing": "No recibido",
+  "pay.chip.declined": "Rechazado",
+  "pay.paid.title": "Marcar como pagado",
+  "pay.paid.body": "Avisa a {name} de que pagaste {amount}. Se le pedirá que confirme que le llegó.",
+  "pay.paid.utr": "ID de transacción UPI (opcional)",
+  "pay.paid.utrHint": "El UTR o ID de transacción de 12 dígitos que muestra tu app de UPI después de pagar.",
+  "pay.paid.notYet": "Todavía no",
+  "pay.confirm.title": "Pago de {name}",
+  "pay.confirm.said": "{name} dice que te pagó {amount}. ¿Llegó a tu cuenta?",
+  "pay.confirm.notSaid": "{name} aún no ha dicho que te pagó {amount}. Márcalo como recibido si te llegó de otra forma.",
+  "pay.confirm.check": "Primero revisa tu app de UPI o tu banco: Parley no puede ver los pagos.",
+  "pay.utr": "ID de transacción",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "Pagado · {time}",
+  "pay.detail.received": "Recibido · {time}",
+  "pay.detail.missing": "No recibido · {time}",
+  "pay.payTo": "Pagar a",
+  "pay.noIdYet": "Aún no se ha compartido ningún ID de UPI",
+  "pay.from": "De",
+  "pay.who": "Quién paga",
+  "pay.markReceived": "Marcar como recibido",
+  "pay.unpaid": "Todavía no he pagado",
+  "pay.decline": "Rechazar solicitud",
+  "pay.declineSend": "Rechazar pago",
+  "pay.sheetTitle": "Pago",
+  "pay.form.request": "Pedir dinero",
+  "pay.form.send": "Enviar dinero",
+  "pay.form.payWho": "¿A quién pagas?",
+  "pay.form.total": "Total",
+  "pay.form.amount": "Importe",
+  "pay.form.limit": "Hasta {max} por pago",
+  "pay.form.each_one": "{each} de 1 persona",
+  "pay.form.each_other": "{each} por persona, de {count} personas",
+  "pay.form.eachWithYou_one": "{each} por persona, dividido entre {count} contándote a ti",
+  "pay.form.eachWithYou_other": "{each} por persona, dividido entre {count} contándote a ti",
+  "pay.form.notePlaceholder": "¿Para qué es? (opcional)",
+  "pay.form.note": "Nota",
+  "pay.form.splitWith": "Dividir con",
+  "pay.form.all": "Todos",
+  "pay.form.none": "Ninguno",
+  "pay.form.equally": "A partes iguales",
+  "pay.form.custom": "Importes personalizados",
+  "pay.form.withMe": "Contar mi parte",
+  "pay.form.withMeSub": "Pagaste la cuenta y asumes tu parte",
+  "pay.form.shareOf": "Parte de {name}",
+  "pay.form.paidTo": "Se paga a tu ID de UPI",
+  "pay.form.change": "Cambiar",
+  "pay.form.savedForNext": "Guardado en Ajustes → Pagos para la próxima vez. Los demás solo lo ven en los mensajes de pago que les envías.",
+  "pay.form.idFromCard": "De un mensaje de pago que envió {name}",
+  "pay.form.noIdKnown": "{name} aún no ha compartido contigo un ID de UPI. Parley se lo pedirá en el mensaje y podrás pagar cuando lo comparta.",
+  "pay.form.footnote": "Pagas y cobras en tu propia app de UPI. Parley nunca ve tus datos bancarios ni tu PIN.",
+  "pay.form.pickSomeone": "Elige al menos a una persona.",
+  "pay.form.pickPayee": "Elige a quién pagas.",
+  "pay.form.enterAmount": "Introduce un importe.",
+  "pay.form.range": "Introduce un importe entre {min} y {max}.",
+  "pay.form.shareRange": "La parte de cada persona debe estar entre {min} y {max}.",
+  "pay.form.requestAmount": "Pedir {amount}",
+  "pay.form.requestAction": "Pedir dinero",
+  "pay.form.payAmount": "Pagar {amount}",
+  "pay.form.payAction": "Pagar",
+  "pay.form.askId": "Pedir a {name} su ID de UPI",
+  "wallpaper.tabs": "Secciones del tema",
+  "wallpaper.tabBackground": "Fondo",
+  "wallpaper.tabChat": "Chat",
+  "wallpaper.bubble.classic": "Clásico",
+  "wallpaper.bubble.soft": "Suave",
+  "wallpaper.bubble.outline": "Contorno",
+  "wallpaper.bubble.glass": "Cristal",
+  "wallpaper.bubble.sharp": "Anguloso",
+  "wallpaper.bubble.pill": "Píldora",
+  "wallpaper.bubble.plain": "Simple",
+  "wallpaper.bubble.original": "Original",
+  "wallpaper.bubble.candy": "Caramelo",
+  "wallpaper.bubble.forest": "Bosque",
+  "wallpaper.bubbleApplied": "Burbujas {name} aplicadas",
+  "wallpaper.bubbleGroup": "Estilos de burbuja",
+  "wallpaper.bubbleColours": "Colores",
+  "wallpaper.customColour": "Color personalizado",
+  "wallpaper.hue": "Tono",
+  "wallpaper.shade": "Saturación y brillo",
+  "wallpaper.bubbleHint": "Tus mensajes y los que recibes usan este estilo.",
+  "wallpaper.bubbleDefault": "Predeterminado ({name})",
+  "wallpaper.uploadTile": "Subir",
+  "wallpaper.cat.basic": "Básico",
+  "wallpaper.poppy": "Amapola",
+  "wallpaper.reeds": "Juncos",
+  "wallpaper.wheat": "Trigo",
+  "wallpaper.dots": "Puntos",
+  "wallpaper.grid": "Cuadrícula",
+  "wallpaper.waves": "Olas",
+  "wallpaper.rings": "Anillos",
+  "wallpaper.circles": "Círculos",
+  "wallpaper.triangles": "Triángulos",
+  "wallpaper.diamonds": "Rombos",
+  "wallpaper.cream": "Crema",
+  "wallpaper.stone": "Piedra",
+  "wallpaper.coral": "Coral",
+  "wallpaper.teal": "Verde azulado",
+  "wallpaper.rose": "Rosa",
+  "wallpaper.fog": "Niebla",
+  "wallpaper.sand": "Arena",
+  "wallpaper.pearl": "Perla",
+  "wallpaper.cat.shapes": "Formas",
+  "wallpaper.fern": "Helecho",
+  "wallpaper.olive": "Oliva",
+  "wallpaper.arches": "Arcos",
+  "wallpaper.bands": "Franjas",
+  "wallpaper.blocks": "Bloques",
+  "wallpaper.orbit": "Órbita",
+  "wallpaper.cat.art": "Ilustraciones",
+  "wallpaper.leaves": "Hojas",
+  "wallpaper.sleepyOtter": "Nutria dormida",
+  "wallpaper.paperBoats": "Barcos de papel",
+  "wallpaper.mossHillside": "Ladera con musgo",
+  "wallpaper.tangerineDunes": "Dunas mandarina",
+  "wallpaper.blueTiles": "Azulejos azules",
+  "wallpaper.cherryBlossom": "Flor de cerezo",
+  "wallpaper.nightHarbour": "Puerto de noche",
+  "wallpaper.lavenderClouds": "Nubes lavanda",
+  "wallpaper.mistyPines": "Pinos en la niebla",
+  "wallpaper.openOcean": "Mar abierto",
+  "wallpaper.creamMarble": "Mármol crema",
+  "wallpaper.linenPaper": "Papel de lino",
+  "wallpaper.rainyNight": "Noche lluviosa",
+  "wallpaper.desertDunes": "Dunas del desierto",
+  "wallpaper.inkMountains": "Montañas en tinta",
+  "wallpaper.plumSilk": "Seda ciruela",
+  "wallpaper.watercolourWash": "Acuarela",
+  "wallpaper.milkyWayLake": "Lago bajo la Vía Láctea",
+  "wallpaper.northernLights": "Auroras boreales",
+  "wallpaper.autumnBirches": "Abedules en otoño",
+  "wallpaper.pastelTerrazzo": "Terrazo pastel",
+  "wallpaper.monsteraShadow": "Sombra de monstera",
+  "wallpaper.monstera": "Monstera",
+  "wallpaper.garden": "Jardín",
+  "wallpaper.scribbles": "Boceto",
+  "wallpaper.bars": "Barras",
+  "wallpaper.moon": "Luna",
+  "wallpaper.bubble.sticker": "Sticker",
+  "wallpaper.bubble.pop": "Pop",
+  "wallpaper.bubble.neon": "Neón",
+  "wallpaper.bubble.auto": "Igual que el tema",
+  "wallpaper.cat.basics": "Básicos",
+  "wallpaper.cat.colours": "Colores",
+  "wallpaper.cat.custom": "Color personalizado",
+  "wallpaper.cat.live": "Animados",
+  "wallpaper.cat.photos": "Tus fotos",
+  "wallpaper.custom": "Color personalizado",
+  "wallpaper.custom.brightness": "Brillo",
+  "wallpaper.custom.swatch": "Color {n}",
+  "wallpaper.live": "Animado",
+  "wallpaper.aurora": "Aurora",
+  "wallpaper.tide": "Marea",
+  "wallpaper.glow": "Resplandor",
+  "wallpaper.select": "Seleccionar",
+  "wallpaper.cancel": "Cancelar",
+  "wallpaper.selected": "{n} seleccionadas",
+  "wallpaper.deleteSelected": "Eliminar ({n})",
+  "wallpaper.photosDeleted": "Fotos eliminadas",
+  "wallpaper.photoN": "Foto {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "Página {n} de {count}",
+  "pdf.cantOpen": "Este PDF no se puede abrir aquí.",
+  "pdf.share": "Compartir",
+  "pdf.zoomIn": "Acercar",
+  "pdf.zoomOut": "Alejar",
+  "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley no puede mostrar este tipo de archivo. Ábrelo en otra app o guárdalo.",
+  "doc.openElsewhere": "Abrir en otra app",
+  "doc.cantRead": "Este archivo no se puede mostrar aquí.",
+  "doc.cutShort": "Se muestra el principio de un archivo largo. Guárdalo para verlo completo.",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.",
 };

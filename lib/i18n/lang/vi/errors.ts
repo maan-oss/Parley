@@ -14,7 +14,23 @@ export const vi: Translation<typeof en> = {
   "backup.mismatch": "Hai cụm mật khẩu không khớp nhau.",
   "backup.nothing": "Trình duyệt này chưa có tin nhắn nào để sao lưu.",
   "backup.failed": "Đã xảy ra lỗi khi sao lưu. Hãy thử lại.",
-  // Gặp gỡ mọi người (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Khóa khôi phục gồm 64 chữ số. Hãy kiểm tra xem bạn đã nhập đủ chưa.",
+  "cloudBackup.keyLong": "Đã quá 64 chữ số. Hãy kiểm tra xem khóa có bị thừa chữ số nào không.",
+  "cloudBackup.keyTypo": "Có một chữ số bị sai. Hãy kiểm tra khóa theo từng nhóm.",
+  "cloudBackup.keyLetters": "Khóa khôi phục chỉ gồm chữ số. Hãy kiểm tra lại những gì bạn đã nhập.",
+  "cloudBackup.wrongKey": "Khóa này không mở được bản sao lưu. Có thể đây là khóa cũ trước khi được thay đổi.",
+  "cloudBackup.wrongPasskey": "Khóa truy cập này không mở được bản sao lưu. Hãy dùng khóa truy cập bạn đã dùng để khóa nó.",
+  "cloudBackup.damaged": "Bản sao lưu này bị hỏng và không thể khôi phục. Hãy tạo bản mới từ thiết bị có các trò chuyện của bạn.",
+  "cloudBackup.newer": "Bản sao lưu này được tạo bởi phiên bản Parley mới hơn. Hãy cập nhật Parley rồi thử lại.",
+  "cloudBackup.tooOld": "Bản sao lưu này quá cũ để phiên bản Parley này khôi phục.",
+  "cloudBackup.none": "Tài khoản này chưa có bản sao lưu.",
+  "cloudBackup.noKey": "Thiết bị này chưa mở được bản sao lưu. Hãy nhập khóa khôi phục hoặc dùng khóa truy cập của bạn.",
+  "cloudBackup.tooLarge": "Bản sao lưu của bạn lớn hơn dung lượng Parley có thể lưu.",
+  "cloudBackup.tooMany": "Bạn đã sao lưu nhiều lần trong giờ này. Hãy thử lại sau.",
+  "cloudBackup.network": "Không thể kết nối với Parley. Hãy kiểm tra kết nối rồi thử lại.",
+  "cloudBackup.passkeyCancelled": "Khóa truy cập chưa được dùng. Hãy thử lại khi bạn sẵn sàng.",
+  "cloudBackup.passkeyUnsupported": "Khóa truy cập hoặc trình duyệt này không khóa được bản sao lưu. Hãy dùng khóa khôi phục thay thế.",
+  "cloudBackup.failed": "Đã xảy ra lỗi khi sao lưu. Hãy thử lại.",
   "meet.invalid": "Không thể lưu. Hãy kiểm tra ngôn ngữ, sở thích và khu vực của bạn, rồi thử lại.",
   "meet.lookupLimit": "Có quá nhiều lượt tìm địa điểm cùng lúc. Hãy đợi một phút rồi thử lại.",
   "meet.placeFailed": "Parley không tìm thấy địa điểm đó. Hãy thử nhập tên một thị trấn hoặc thành phố gần đó.",
@@ -33,7 +49,7 @@ export const vi: Translation<typeof en> = {
   "meet.translateOff": "Tính năng dịch chưa được thiết lập trên máy chủ Parley này.",
   "meet.translateLimit": "Có quá nhiều lượt dịch cùng lúc. Hãy đợi một phút rồi thử lại.",
   "meet.translateTooLong": "Tin nhắn này quá dài để dịch.",
-  network: "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
+  "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
   "auth.nameMissing": "Hãy thêm tên của bạn.",
   "auth.handleInvalid": "Tên người dùng dùng 3–24 chữ cái, số, dấu chấm hoặc dấu gạch dưới.",
   "auth.passwordShort": "Mật khẩu cần có ít nhất {min} ký tự.",
@@ -61,7 +77,6 @@ export const vi: Translation<typeof en> = {
   "media.mic": "Hãy cho phép truy cập micro để gửi tin nhắn thoại.",
   "media.photoNotLoaded": "Không thể tải ảnh đó.",
   "media.videoNotLoaded": "Không thể tải video đó.",
-
   "calls.cameraDenied": "Parley không thể dùng camera của bạn",
   "calls.micDenied": "Parley không thể dùng micro của bạn",
   "calls.micMissing": "Không tìm thấy micro",
@@ -93,6 +108,16 @@ export const vi: Translation<typeof en> = {
   "calls.mediaFailed": "Parley không thể kết nối cuộc gọi này. Hãy rời đi và tham gia lại.",
   "calls.openLink": "Hãy mở liên kết cuộc gọi để tham gia cuộc gọi này.",
   "calls.onlyCreator": "Chỉ người đã tạo liên kết này mới có thể thu hồi nó.",
+  "calls.onlyCreatorApproves": "Chỉ người đã tạo liên kết này mới có thể cho người khác vào.",
+  "calls.onlyCreatorRemoves": "Chỉ người đã tạo liên kết này mới có thể xóa người khác khỏi cuộc gọi của liên kết.",
+  "calls.removedFromCall": "Bạn đã bị xóa khỏi cuộc gọi này.",
+  "calls.waitApproval": "Đang chờ người tổ chức cho bạn vào.",
+  "calls.lobbyFull": "Có quá nhiều người đang chờ tham gia cuộc gọi này. Hãy thử lại sau.",
+  "calls.guestSignedIn": "Bạn đã đăng nhập Parley. Hãy tham gia bằng tài khoản của bạn.",
+  "calls.guestName": "Hãy nhập tên của bạn để tham gia.",
+  "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
+  "calls.reminderUnavailable": "Không thể đặt lời nhắc này.",
+  "calls.reminderTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",
   "calls.signInToJoin": "Hãy đăng nhập để tham gia cuộc gọi này.",
   "calls.notMember": "Bạn không ở trong nhóm này.",
   "device.tooManyWrong_one": "Nhập sai mã quá nhiều lần. Hãy đợi {count} phút rồi thử lại.",
@@ -148,6 +173,11 @@ export const vi: Translation<typeof en> = {
   "chats.notInList": "Trò chuyện đó không có trong danh sách của bạn.",
   "chats.lockFromInfo": "Hãy khóa hoặc mở khóa trò chuyện từ màn hình thông tin của trò chuyện đó.",
   "chats.muteUnavailable": "Khoảng thời gian tắt thông báo đó không khả dụng.",
+  "chats.favoritesUnavailable": "Không thể lưu mục Yêu thích.",
+  "chats.reminderUnavailable": "Không thể đặt lời nhắc đó.",
+  "chats.reminderTime": "Hãy chọn thời điểm chưa qua.",
+  "chats.remindersFull": "Bạn có {max} lời nhắc đang chờ. Hãy xóa bớt một lời nhắc trước.",
+  "chats.reminderLocked": "Thiết bị này chưa đặt được lời nhắc. Hãy mở Parley trên một thiết bị khác của bạn trước để thiết bị đó gửi khóa sang đây.",
   "message.kindUnsupported": "Loại tin nhắn đó không được hỗ trợ.",
   "message.tooLong": "Tin nhắn đó quá dài.",
   "message.notSent": "Chưa gửi. Hãy kiểm tra kết nối và thử lại.",
@@ -160,6 +190,9 @@ export const vi: Translation<typeof en> = {
   "e2e.historyGone": "Yêu cầu này đã kết thúc, nên các tin nhắn trước đó không thể chia sẻ với thiết bị này bây giờ.",
   "e2e.historyTaken": "Một thiết bị khác đang chia sẻ các tin nhắn trước đó với thiết bị này.",
   "e2e.historyFailed": "Không thể chia sẻ các tin nhắn trước đó. Hãy thử lại từ thiết bị này.",
+  "e2e.groupDevices": "Có người trong nhóm này dùng thiết bị mới nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
+  "e2e.groupRotate": "Nhóm này đã thay đổi trong lúc tin nhắn đang được gửi nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
+  "e2e.groupTooMany": "Có quá nhiều khóa mã hóa mới trong giờ qua. Hãy thử lại sau.",
   "message.empty": "Hãy nhập nội dung để gửi.",
   "message.nothingToChange": "Không có gì để thay đổi.",
   "message.gone": "Tin nhắn đó không còn trong trò chuyện này nữa.",
@@ -168,11 +201,13 @@ export const vi: Translation<typeof en> = {
   "message.cantEdit": "Không thể chỉnh sửa tin nhắn đó.",
   "message.notPoll": "Đó không phải là bình chọn.",
   "message.notEvent": "Đó không phải là sự kiện.",
+  "message.notPayment": "Đây không phải là thẻ thanh toán.",
   "passkey.limit": "Bạn có thể giữ tối đa {max} khóa truy cập. Hãy xóa một khóa để thêm khóa khác.",
   "passkey.failed": "Không thể xác minh khóa truy cập đó. Hãy thử lại.",
   "passkey.notFound": "Khóa truy cập đó chưa được liên kết với tài khoản của bạn.",
   "passkey.signInFailed": "Khóa truy cập đó không hoạt động. Hãy thử lại, hoặc đăng nhập bằng mật khẩu.",
   "message.rsvpChoice": "Câu trả lời đó không nằm trong các lựa chọn.",
+  "message.eventChatsOnly": "Chỉ có thể tạo sự kiện trong nhóm và trò chuyện riêng.",
   "message.eventTitle": "Hãy đặt tên cho sự kiện, tối đa 120 ký tự.",
   "message.eventTime": "Hãy chọn thời điểm chưa qua, trong vòng hai năm tới.",
   "message.eventPlace": "Địa điểm quá dài. Hãy giữ dưới 120 ký tự.",
@@ -205,6 +240,10 @@ export const vi: Translation<typeof en> = {
   "media.micMissing": "Không tìm thấy micro. Hãy kết nối micro và thử lại.",
   "media.micUnsupported": "Trình duyệt này không thể ghi âm ở đây. Tin nhắn thoại cần kết nối an toàn (HTTPS).",
   "media.voiceLimit": "Bản ghi đã đạt giới hạn {mb} MB nên đã dừng lại tại đó.",
+  "media.cameraDenied": "Parley không thể dùng camera hoặc micro của bạn. Hãy cho phép chúng cho trang này trong cài đặt trình duyệt, rồi thử lại.",
+  "media.cameraMissing": "Không tìm thấy camera. Hãy kết nối camera và thử lại.",
+  "media.cameraBusy": "Camera của bạn đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó và thử lại.",
+  "media.cameraUnsupported": "Trình duyệt này không thể quay video ở đây. Tin nhắn video cần kết nối an toàn (HTTPS).",
   "media.gifInvalid": "GIF đó không thể sử dụng.",
   "media.gifNotLoaded": "Không thể tải GIF đó.",
   "media.gifTooBig": "GIF đó quá lớn.",
@@ -246,6 +285,11 @@ export const vi: Translation<typeof en> = {
   "groups.pickToAdd": "Hãy chọn người để thêm.",
   "groups.addAdminsOnly": "Chỉ quản trị viên mới có thể thêm người vào nhóm này.",
   "groups.leaveDirect": "Bạn không thể rời trò chuyện một-một.",
+  "groups.tagsUnavailable": "Nhóm này không dùng được thẻ thành viên.",
+  "groups.tagNotMember": "Người đó không còn trong nhóm này.",
+  "groups.tagAdminsOnly": "Trong nhóm này, chỉ quản trị viên mới đặt được thẻ thành viên.",
+  "groups.shareUnavailable": "Không thể chia sẻ các tin nhắn đó.",
+  "groups.shareTooLate": "Chỉ có thể chia sẻ tin nhắn gần đây khi thêm người vào nhóm.",
   "invite.groupsOnly": "Liên kết mời chỉ dành cho nhóm.",
   "invite.adminsOnly": "Chỉ quản trị viên mới có thể mời người vào nhóm này.",
   "invite.pickSomeone": "Hãy chọn người để mời.",
@@ -270,6 +314,12 @@ export const vi: Translation<typeof en> = {
   "contacts.youBlocked": "Bạn đã chặn liên hệ này. Hãy bỏ chặn để bắt đầu trò chuyện.",
   "contacts.cantBlock": "Không thể chặn người đó.",
   "bump.gone": "Lần chạm đó đã hết hạn. Hãy chạm hai điện thoại vào nhau lần nữa.",
+  "qr.invalid": "Mã QR này không còn hợp lệ. Hãy xin mã mới.",
+  "qr.ownCode": "Đây là mã QR của chính bạn.",
+  "qr.notParley": "Mã QR đó không phải mã Parley.",
+  "qr.noCode": "Không tìm thấy mã QR nào trong ảnh đó. Hãy thử ảnh có mã rõ nét và chiếm phần lớn khung hình hơn.",
+  "qr.photoUnreadable": "Không thể mở ảnh đó.",
+  "qr.cameraUnavailable": "Camera không khả dụng. Hãy quét từ ảnh thay thế.",
   "settings.toneUnavailable": "Âm thanh đó hiện chưa có.",
   "settings.timerUnavailable": "Bộ hẹn giờ đó hiện chưa có.",
   "settings.downloadUnavailable": "Lựa chọn tải xuống đó hiện chưa có.",
@@ -290,10 +340,13 @@ export const vi: Translation<typeof en> = {
   "status.reactOwn": "Bạn không thể thả cảm xúc cho cập nhật của chính mình.",
   "status.replyOwn": "Bạn không thể trả lời cập nhật của chính mình.",
   "status.replyInChat": "Hãy trả lời cập nhật trong trò chuyện của bạn với người đã chia sẻ nó.",
+  "status.voteOwn": "Bạn không thể bình chọn trong cuộc bình chọn của chính mình.",
+  "status.videoTooBig": "Video này quá lớn để chia sẻ, kể cả khi đã thu nhỏ. Cập nhật video tối đa {mb} MB.",
   "status.cantMute": "Không thể tắt thông báo cho mục đó.",
   "calls.pickPerson": "Hãy chọn người để gọi.",
   "calls.pickTime": "Hãy chọn thời gian.",
   "calls.scheduledGone": "Cuộc gọi đó không còn tồn tại.",
+  "appLock.storage": "Trình duyệt này không lưu mã PIN khóa ứng dụng, nên không thể bật khóa ứng dụng ở đây.",
   "pin.notSet": "Hãy đặt mã PIN khóa trò chuyện trước.",
   "pin.digitsPin": "Hãy dùng từ 4 đến 6 chữ số cho mã PIN của bạn.",
   "pin.digitsNew": "Hãy dùng từ 4 đến 6 chữ số cho mã PIN mới của bạn.",
@@ -302,77 +355,21 @@ export const vi: Translation<typeof en> = {
   "pin.wrongWait_one": "Sai mã PIN. Nhập sai quá nhiều lần, hãy chờ {count} giây trước lần thử tiếp theo.",
   "pin.wrongWait_other": "Sai mã PIN. Nhập sai quá nhiều lần, hãy chờ {count} giây trước lần thử tiếp theo.",
   "export.unreadable": "Không thể đọc dữ liệu của bạn.",
-  "appLock.storage": "Trình duyệt này không lưu mã PIN khóa ứng dụng, nên không thể bật khóa ứng dụng ở đây.",
-  "calls.onlyCreatorApproves": "Chỉ người đã tạo liên kết này mới có thể cho người khác vào.",
-  "calls.onlyCreatorRemoves": "Chỉ người đã tạo liên kết này mới có thể xóa người khác khỏi cuộc gọi của liên kết.",
-  "calls.removedFromCall": "Bạn đã bị xóa khỏi cuộc gọi này.",
-  "calls.waitApproval": "Đang chờ người tổ chức cho bạn vào.",
-  "calls.lobbyFull": "Có quá nhiều người đang chờ tham gia cuộc gọi này. Hãy thử lại sau.",
-  "calls.guestSignedIn": "Bạn đã đăng nhập Parley. Hãy tham gia bằng tài khoản của bạn.",
-  "calls.guestName": "Hãy nhập tên của bạn để tham gia.",
-  "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
-  "calls.reminderUnavailable": "Không thể đặt lời nhắc này.",
-  "calls.reminderTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",
-  "media.cameraDenied": "Parley không thể dùng camera hoặc micro của bạn. Hãy cho phép chúng cho trang này trong cài đặt trình duyệt, rồi thử lại.",
-  "media.cameraMissing": "Không tìm thấy camera. Hãy kết nối camera và thử lại.",
-  "media.cameraBusy": "Camera của bạn đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó và thử lại.",
-  "media.cameraUnsupported": "Trình duyệt này không thể quay video ở đây. Tin nhắn video cần kết nối an toàn (HTTPS).",
-  "qr.invalid": "Mã QR này không còn hợp lệ. Hãy xin mã mới.",
-  "qr.ownCode": "Đây là mã QR của chính bạn.",
-  "qr.notParley": "Mã QR đó không phải mã Parley.",
-  "qr.noCode": "Không tìm thấy mã QR nào trong ảnh đó. Hãy thử ảnh có mã rõ nét và chiếm phần lớn khung hình hơn.",
-  "qr.photoUnreadable": "Không thể mở ảnh đó.",
-  "qr.cameraUnavailable": "Camera không khả dụng. Hãy quét từ ảnh thay thế.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "Kênh này không còn nữa. Hãy kiểm tra liên kết.",
+  "channels.invalid": "Không thể lưu. Hãy kiểm tra tên và mô tả, rồi thử lại.",
+  "channels.nameRequired": "Hãy đặt tên cho kênh.",
+  "channels.nameTooLong": "Tên kênh tối đa {max} ký tự.",
+  "channels.descriptionTooLong": "Mô tả tối đa {max} ký tự.",
+  "channels.tooMany": "Bạn đã thực hiện thao tác này quá nhiều lần. Hãy chờ một chút rồi thử lại.",
+  "channels.notOwner": "Chỉ chủ kênh mới đăng được trong kênh này.",
+  "channels.followFirst": "Hãy theo dõi kênh này để đọc và bày tỏ cảm xúc với các bài đăng.",
+  "channels.ownerCannotUnfollow": "Chủ kênh không thể bỏ theo dõi kênh của chính mình.",
+  "channels.bodyRequired": "Hãy viết gì đó hoặc thêm hình ảnh trước khi đăng.",
+  "channels.bodyTooLong": "Bài đăng tối đa {max} ký tự.",
+  "channels.mediaMissing": "Hình ảnh chưa tải lên xong. Hãy đính kèm lại.",
+  "channels.mediaNotImage": "Chỉ có thể đính kèm hình ảnh vào bài đăng.",
+  "channels.mediaUsed": "Hình ảnh này đã được đăng rồi.",
+  "channels.emojiInvalid": "Đây không phải là một biểu tượng cảm xúc duy nhất.",
+  "channels.postNotFound": "Bài đăng này không còn nữa.",
+  "e2e.directDevices": "Người này dùng thiết bị mới nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
 };

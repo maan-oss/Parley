@@ -93,6 +93,8 @@ export interface Meta {
   undecryptable?: boolean;
   // A call shown among a chat's messages (components/parley/call-bubble.tsx). Made in the browser from the call log; never sent.
   callLog?: CallLog;
+  // A line saying the other person's safety number changed (lib/e2e/key-notices.ts). Made in the browser; never sent.
+  keyNotice?: boolean;
   // A reply to a message from another chat: the copy the reply quotes (see Quote).
   quote?: Quote;
   // A voice message's words, written down by the sender's browser (components/parley/transcript.ts).
@@ -144,6 +146,17 @@ export interface Meta {
   // An encrypted poll's votes: each voter's whole selection, sealed with the poll's key (lib/e2e/poll.ts). The server keeps these
   // in each copy and never reads them; a plain poll keeps its votes in options instead.
   votes?: Record<Id, string>;
+  // When the server took each voter's latest selection (it stamps the vote as it passes it on). A poll that closes (endsAt,
+  // sealed in the poll) counts only selections taken by then.
+  voteAt?: Record<Id, number>;
+  // When voting on a poll closes, set by its maker. Sealed inside the poll like its question.
+  endsAt?: number;
+  // An encrypted message's reaction key: made by the sender's browser and sealed inside the message, so only the people in the
+  // chat have it. Each reaction is sealed with it (lib/e2e/reactions.ts).
+  rk?: string;
+  // Each person's reaction to an encrypted message, sealed with its reaction key. The server keeps these in each copy and never
+  // reads them; the browser opens them into the message's `reactions`.
+  reacts?: Record<Id, string>;
   // A UPI payment card (lib/pay.ts): who should pay whom, how much and for what. Sealed in the message with its key (`key`).
   pay?: PayCard;
   // What each person has said on a payment card (paid, received, their UPI ID…), each sealed with the card's key
@@ -613,9 +626,12 @@ export interface Settings {
   // down and surfaces are solid instead of blurred glass. "auto" turns it on while the battery is below 20% and not
   // charging, where the browser says (components/parley/power.tsx).
   powerSaving: PowerSaving;
-  // Settings → Account → Security notifications: the choice to hear when the account signs in on a new device. The server
-  // does not send that alert yet; the choice is kept for when it does.
+  // Settings → Account → Security notifications: an alert on the person's other devices when the account signs in on a new one
+  // (lib/server/sign-in-alert.ts), and a line in a chat when the other person's safety number changes.
   securityAlerts: boolean;
+  // Settings → Privacy → Strict mode (lib/strict-mode.ts), and what the settings it changes were before it was turned on.
+  strictMode?: boolean;
+  strictBefore?: import("./strict-mode").StrictBefore;
 }
 
 export type PowerSaving = "off" | "on" | "auto";

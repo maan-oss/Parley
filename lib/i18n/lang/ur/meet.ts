@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ur: Translation<typeof en> = {
-  badge_one: "{label}، {count} درخواست منتظر",
-  badge_other: "{label}، {count} درخواستیں منتظر",
+  "badge_one": "{label}، {count} درخواست منتظر",
+  "badge_other": "{label}، {count} درخواستیں منتظر",
   "interest.music": "موسیقی",
   "interest.cricket": "کرکٹ",
   "interest.football": "فٹ بال",
@@ -45,8 +45,8 @@ export const ur: Translation<typeof en> = {
   "interestGroup.home": "کھانا، گھر اور خاندان",
   "interestGroup.learn": "تعلیم اور کام",
   "interestGroup.world": "سفر اور کمیونٹی",
-  within: "{km} کلومیٹر کے اندر",
-  kmUnder: "1 کلومیٹر سے کم",
+  "within": "{km} کلومیٹر کے اندر",
+  "kmUnder": "1 کلومیٹر سے کم",
   "range.km": "{km} کلومیٹر",
   "range.2": "آپ کا محلہ",
   "range.10": "آپ کے شہر کا حصہ",
@@ -54,7 +54,6 @@ export const ur: Translation<typeof en> = {
   "range.50": "آپ کا شہر اور قریبی قصبے",
   "range.any": "کہیں بھی",
   "range.anyText": "فاصلہ اہم نہیں",
-
   "speak.search": "زبانیں تلاش کریں",
   "speak.suggested": "فوری انتخاب",
   "speak.yours": "آپ کی زبانیں",
@@ -65,7 +64,6 @@ export const ur: Translation<typeof en> = {
   "speak.interests.text": "کچھ ایسی چیزیں منتخب کریں جو آپ کو پسند ہیں۔ جو لوگ انہی چیزوں کو پسند کرتے ہیں ان سے بات شروع کرنا آسان ہوتا ہے۔",
   "speak.interests.count": "{max} میں سے {count} منتخب",
   "speak.interests.upTo": "زیادہ سے زیادہ {max} منتخب کریں۔",
-
   "nearby.useLocation": "میری لوکیشن استعمال کریں",
   "nearby.locating": "آپ کو تلاش کیا جا رہا ہے…",
   "nearby.denied": "آپ کا براؤزر آپ کی لوکیشن شیئر نہیں کر رہا۔ اس کی بجائے اپنا علاقہ تلاش کریں۔",
@@ -85,7 +83,6 @@ export const ur: Translation<typeof en> = {
   "visibility.everyoneText": "کوئی بھی شخص جو آپ کے ساتھ زبان، دلچسپی یا علاقہ مشترک رکھتا ہو۔",
   "visibility.contactsText": "صرف وہ لوگ جن کا آپ کے ساتھ کوئی مشترک دوست ہو۔",
   "visibility.nobodyText": "لوگوں میں کوئی بھی آپ کو نہیں ڈھونڈ سکتا۔ آپ کی چیٹس پر اس کا اثر نہیں ہوتا۔",
-
   "transparency.title": "دوسرے کیا دیکھتے ہیں، اور Parley کیا رکھتا ہے",
   "transparency.shows": "دوسرے دیکھتے ہیں",
   "transparency.showsText": "آپ کا نام، صارف نام، تصویر اور تعارفی سطر (اگر وہ انہیں دیکھ سکتے ہوں)، آپ کا محلہ، آپ کی زبانیں اور آپ کی دلچسپیاں۔",
@@ -94,14 +91,12 @@ export const ur: Translation<typeof en> = {
   "transparency.why": "کسی کو کیوں تجویز کیا گیا",
   "transparency.whyText": "صرف وہی استعمال ہوتا ہے جو اس صفحے پر ہے: قریب کے لوگ، مشترک زبانیں، مشترک دلچسپیاں اور مشترک دوست۔ ہر تجویز بتاتی ہے کہ وہ ان میں سے کس بنیاد پر ملی۔",
   "transparency.export": "میرا Meet ڈیٹا ڈاؤن لوڈ کریں",
-
   "section.title": "لوگوں سے ملیں",
   "section.sub": "زبان، علاقے اور دلچسپیوں کے ذریعے لوگوں کو ڈھونڈیں",
   "section.languages": "زبانیں",
   "section.interests": "دلچسپیاں",
   "section.area": "آپ کا علاقہ",
   "section.none": "مقرر نہیں",
-
   "people.title": "لوگ",
   "people.forYou": "آپ کے لیے",
   "people.requests": "درخواستیں",
@@ -121,7 +116,6 @@ export const ur: Translation<typeof en> = {
   "people.loading": "لوگ ڈھونڈے جا رہے ہیں…",
   "people.loadFailed": "لوگ لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
   "people.retry": "دوبارہ کوشش کریں",
-
   "card.away": "{km} کلومیٹر دور",
   "card.nearAway": "1 کلومیٹر سے کم دور",
   "card.sayHi": "سلام کریں",
@@ -129,18 +123,16 @@ export const ur: Translation<typeof en> = {
   "card.requested": "درخواست بھیج دی گئی",
   "card.takeBack": "واپس لیں",
   "card.why": "آپ کو {name} کیوں دکھائی دے رہا ہے",
-
   "reason.nearby": "آپ سے {km} کلومیٹر",
   "reason.nearbyUnder": "آپ سے 1 کلومیٹر سے کم",
   "reason.language": "{languages} بولتے ہیں",
   "reason.interest": "{interests} پسند کرتے ہیں",
   "reason.mutual_one": "1 مشترک دوست",
   "reason.mutual_other": "{count} مشترک دوست",
-
   "sayHi.title": "{name} کو سلام کہیں",
   "sayHi.text": "اگر چاہیں تو ایک مختصر نوٹ شامل کریں۔ {name} قبول یا مسترد کر سکتے ہیں۔ اگر وہ انکار کریں تو کسی اور کو نہیں بتایا جاتا، اور آپ {days} دن بعد دوبارہ درخواست کر سکتے ہیں۔",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "وہ قبول یا مسترد کر سکتے ہیں۔ انکار کی بات آگے نہیں جاتی، اور آپ {days} دن بعد دوبارہ پوچھ سکتے ہیں۔",
+  "sayHi.noteLabel": "اگر چاہیں تو ایک مختصر نوٹ شامل کریں",
   "sayHi.note": "آپ کا نوٹ",
   "sayHi.notePlaceholder": "آپ کس بارے میں بات کرنا چاہیں گے؟",
   "sayHi.count": "{max} میں سے {count}",
@@ -149,7 +141,6 @@ export const ur: Translation<typeof en> = {
   "sayHi.sent": "{name} کو درخواست بھیج دی گئی۔",
   "sayHi.cancel": "منسوخ کریں",
   "sayHi.whyTitle": "آپ کو {name} کیوں دکھائی دے رہا ہے",
-
   "requests.incoming": "بات کرنے کی درخواست",
   "requests.outgoing": "آپ نے درخواست کی",
   "requests.waiting": "جواب کا انتظار ہے",
@@ -168,12 +159,9 @@ export const ur: Translation<typeof en> = {
   "requests.emptyText": "جب کوئی بات کرنے کی درخواست کرے گا تو وہ یہاں دکھائی دے گی۔ آپ کی بھیجی ہوئی درخواستیں بھی یہیں نظر آئیں گی۔",
   "requests.openChat": "چیٹ کھولیں",
   "requests.more": "مزید اختیارات",
-
   "hidden": "{name} کو {days} دن تک تجویز نہیں کیا جائے گا۔",
-
   "push.title": "{name} بات کرنا چاہتے ہیں",
   "push.body": "جواب دینے کے لیے لوگ کھولیں",
-
   "translate.action": "ترجمہ کریں",
   "translate.showOriginal": "اصل دکھائیں",
   "translate.showTranslation": "ترجمہ دکھائیں",

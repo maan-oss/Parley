@@ -66,7 +66,7 @@ import { strangerWarning } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
-import { GroupEncryptionSheet, SafetyNumberSheet } from "./safety-number";
+import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
 
 const FIVE_MIN = 5 * 60_000;
 // The space between the composer and the emoji panel above it (its mb-2, composer.tsx).
@@ -290,14 +290,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     () => Object.values(outbox).filter((o) => o.message.chatId === chatId).sort((a, b) => a.message.createdAt - b.message.createdAt),
     [outbox, chatId],
   );
-  // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec").
+  // When the other person's safety number changed, as this device saw it: a line in the chat for each (Security notifications).
+  const keyPartner = chat?.kind === "direct" ? partnerOf(chat, state.me.id) : undefined;
+  const keyNotices = useKeyNotices(keyPartner && keyPartner !== state.me.id && state.settings.securityAlerts !== false ? keyPartner : undefined);
+  // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec"),
+  // and the safety number lines where they happened.
   const messages = useMemo(() => {
     const list = chat ? (state.messages[chat.id] ?? []) : [];
     const withPending = pending.length ? [...list, ...pending.map((o) => o.message)] : list;
     const calls = chat ? callRows(chat, state.calls, state.me.id) : [];
-    if (calls.length === 0) return withPending;
-    return [...withPending, ...calls].sort((a, b) => a.createdAt - b.createdAt);
-  }, [chat, state.messages, pending, state.calls, state.me.id]);
+    const keys: Message[] =
+      chat && keyPartner
+        ? keyNotices.map((at) => ({ id: `keys-${at}`, chatId: chat.id, senderId: keyPartner, kind: "system", body: "", meta: { keyNotice: true }, replyToId: null, forwarded: false, createdAt: at, ticks: "sent", starred: false, deleted: false, edited: false, reactions: {} }))
+        : [];
+    if (calls.length === 0 && keys.length === 0) return withPending;
+    return [...withPending, ...calls, ...keys].sort((a, b) => a.createdAt - b.createdAt);
+  }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner]);
   // Searching shows the messages that match: their words (a text, a caption, a file's name, a voice note's transcript, an event,
   // a poll), within one kind when a filter is picked (photos and videos, links, documents, voice and audio).
   const [searchKind, setSearchKind] = useState<SearchKind>("all");
@@ -726,7 +734,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   const exportChat = () => {
     // The calls among the messages are this browser's own view of the call log, not part of the chat.
-    const lines = messages.filter((m) => !m.meta.callLog).map((m) => {
+    const lines = messages.filter((m) => !m.meta.callLog && !m.meta.keyNotice).map((m) => {
       const who = state.users[m.senderId]?.name ?? t("common.unknown");
       const body = m.deleted ? t("thread.export.deleted") : m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
       return `[${new Date(m.createdAt).toLocaleString(locale)}] ${who}: ${body}`;
@@ -922,7 +930,13 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     return items;
   };
 
-  const react = (messageId: Id, emoji: string) => act({ type: "react", messageId, userId: state.me.id, emoji });
+  // A tap on an emoji: the same one again takes your reaction back, another replaces it. It goes as your whole reaction after the
+  // tap, which an encrypted message's reactions need (each is sealed as it stands, lib/e2e/reactions.ts).
+  const react = (messageId: Id, emoji: string) => {
+    const m = (state.messages[chat.id] ?? []).find((x) => x.id === messageId);
+    const mine = m ? Object.entries(m.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
+    act({ type: "react", messageId, userId: state.me.id, emoji: mine === emoji ? "" : emoji, set: true });
+  };
 
   const subtitle =
     chat.kind === "direct"
@@ -1249,6 +1263,18 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                         ) : (
                           <CallBubble message={m} onRecord={(kind) => router.replace(`/chats/${chat.id}?record=${kind}`)} />
                         )
+                      ) : m.meta.keyNotice ? (
+                        <div className="my-2 flex justify-center">
+                          <button
+                            type="button"
+                            data-key-notice
+                            onClick={() => setCryptoOpen(true)}
+                            className="flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                          >
+                            <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
+                            <span dir="auto">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
+                          </button>
+                        </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
                           <span data-system-line dir="auto" className="rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground">{systemText(m, lang)}</span>
@@ -1374,7 +1400,12 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         focus={focus}
         desktop={desktop}
         onClose={() => setFocus(null)}
-        onReact={(emoji) => focus && react(focus.message.id, emoji)}
+        // The pick shows on the row for a beat, then the row and the lifted message go back, as a tapback does on an iPhone.
+        onReact={(emoji) => {
+          if (!focus) return;
+          react(focus.message.id, emoji);
+          setTimeout(() => setFocus((f) => (f?.message.id === focus.message.id ? null : f)), 160);
+        }}
         onMore={() => {
           if (focus) setMoreFor(focus.message.id);
           setFocus(null);
@@ -1437,7 +1468,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onClose={() => setPinning(null)}
         onPin={(span: PinFor) => {
           const at = Date.now();
-          if (pinning) act({ type: "pin", messageId: pinning.id, value: true, at, until: at + PIN_DURATIONS[span] });
+          if (pinning) act({ type: "pin", messageId: pinning.id, value: true, at, ...(span === "always" ? {} : { until: at + PIN_DURATIONS[span] }) });
           setPinning(null);
         }}
       />
@@ -1736,7 +1767,7 @@ function FocusLayer({
                     initial={{ opacity: 0, y: 8, scale: 0.6 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ ...spring, delay: 0.02 + i * 0.025 }}
-                    // The row stays open after a tap, so a reaction can be taken back at once (the highlight follows it).
+                    // A tap picks (or takes back) the reaction; the row closes a beat later, once the highlight has moved to it.
                     onClick={() => {
                       buzz(8);
                       onReact(e);
@@ -1930,7 +1961,7 @@ function DeleteSheet({
 
 // How long a pinned message stays at the top of its chat: 24 hours, 7 days or 30 days, as a list to choose from, then
 // Pin. Full means the chat already has its pins.
-const PIN_CHOICES = ["day", "week", "month"] as const satisfies readonly PinFor[];
+const PIN_CHOICES = ["day", "week", "month", "always"] as const satisfies readonly PinFor[];
 function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean; onClose: () => void; onPin: (span: PinFor) => void }) {
   const { t } = useI18n();
   const [span, setSpan] = useState<PinFor>("week");
@@ -2075,11 +2106,9 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[14px] font-semibold">{own ? t("common.you") : (who?.name ?? t("common.unknown"))}</span>
                   <span dir="auto" className="block truncate text-start text-[13.5px] text-muted-foreground">{p.kind === "text" ? previewBody(p, t) : captionOf(p) || previewBody(p, t)}</span>
-                  {p.pinnedUntil !== undefined && (
-                    <span suppressHydrationWarning className="block truncate text-[12px] text-muted-foreground/80">
-                      {t("thread.pinned.until", { when: `${format.date(p.pinnedUntil)}, ${format.clock(p.pinnedUntil)}` })}
-                    </span>
-                  )}
+                  <span suppressHydrationWarning className="block truncate text-[12px] text-muted-foreground/80">
+                    {p.pinnedUntil !== undefined ? t("thread.pinned.until", { when: `${format.date(p.pinnedUntil)}, ${format.clock(p.pinnedUntil)}` }) : t("thread.pinned.noEnd")}
+                  </span>
                 </span>
                 {thumb && (
                   // eslint-disable-next-line @next/next/no-img-element

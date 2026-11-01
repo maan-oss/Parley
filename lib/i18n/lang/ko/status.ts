@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ko: Translation<typeof en> = {
-  privacyButton: "상태 공개 범위",
-  newText: "새 텍스트 업데이트",
+  "privacyButton": "상태 공개 범위",
+  "newText": "새 텍스트 업데이트",
   "mine.title": "내 상태",
   "mine.label_one": "내 상태, 업데이트 {count}개",
   "mine.label_other": "내 상태, 업데이트 {count}개",
@@ -12,16 +12,16 @@ export const ko: Translation<typeof en> = {
   "mine.summary_other": "업데이트 {count}개 · {time}",
   "mine.tapToAdd": "눌러서 상태 업데이트 추가",
   "mine.addMore": "내 상태에 추가",
-  recent: "최근 업데이트",
-  viewed: "본 업데이트",
-  muted: "음소거한 업데이트",
+  "recent": "최근 업데이트",
+  "viewed": "본 업데이트",
+  "muted": "음소거한 업데이트",
   "empty.title": "연락처 사람들의 업데이트가 아직 없어요.",
   "empty.text": "생각, 사진 또는 짧은 동영상을 공유해 시작해 보세요.",
-  mute: "업데이트 음소거",
-  unmute: "업데이트 음소거 해제",
-  mutedToast: "{name}님의 업데이트를 음소거했어요",
-  unmutedToast: "{name}님의 업데이트 음소거를 해제했어요",
-  newUpdate: "새 업데이트",
+  "mute": "업데이트 음소거",
+  "unmute": "업데이트 음소거 해제",
+  "mutedToast": "{name}님의 업데이트를 음소거했어요",
+  "unmutedToast": "{name}님의 업데이트 음소거를 해제했어요",
+  "newUpdate": "새 업데이트",
   "tile.photo": "사진 업데이트",
   "tile.video": "동영상 업데이트",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const ko: Translation<typeof en> = {
   "compose.emoji": "이모지",
   "compose.font": "글꼴: {name}",
   "compose.backgrounds": "배경",
-  "compose.audience": "볼 수 있는 사람: {audience}",
-  "compose.tooLongTitle": "이 동영상은 {length}예요",
-  "compose.tooLongText": "동영상 업데이트는 최대 {max}초까지 가능해요. 더 짧은 클립을 고르세요.",
-  "compose.chooseAnother": "다른 동영상 고르기",
-  "font.sans": "기본",
-  "font.serif": "세리프",
-  "font.hand": "손글씨",
-  "font.condensed": "좁은 글꼴",
-  "font.mono": "타자기",
-  "story.more": "더 많은 옵션",
-  "story.message": "{name}님에게 메시지",
   "bg.teal": "청록색",
   "bg.green": "초록색",
   "bg.blue": "파란색",
@@ -152,82 +141,93 @@ export const ko: Translation<typeof en> = {
   "bg.slate": "슬레이트",
   "bg.midnight": "미드나이트",
   "bg.cream": "크림색",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "볼 수 있는 사람: {audience}",
+  "compose.tooLongTitle": "이 동영상은 {length}예요",
+  "compose.tooLongText": "동영상 업데이트는 최대 {max}초까지 가능해요. 더 짧은 클립을 고르세요.",
+  "compose.chooseAnother": "다른 동영상 고르기",
+  "font.sans": "기본",
+  "font.serif": "세리프",
+  "font.hand": "손글씨",
+  "font.condensed": "좁은 글꼴",
+  "font.mono": "타자기",
+  "story.more": "더 많은 옵션",
+  "story.message": "{name}님에게 메시지",
+  "story.collageFrom_one": "{name}님의 사진 {count}장 콜라주",
+  "story.collageFrom_other": "{name}님의 사진 {count}장 콜라주",
+  "tile.voice": "음성 업데이트",
+  "tile.collage": "콜라주 업데이트",
+  "compose.removeLink": "링크 미리보기 삭제",
+  "compose.videoSmaller": "크기를 줄이면 약 {size}",
+  "mention.list": "멘션할 사람",
+  "mention.add": "멘션할 사람 선택",
+  "mention.you": "회원님을 멘션했어요",
+  "mention.alert": "{name}님이 상태에서 회원님을 멘션했어요",
+  "mention.alertBody": "상태 업데이트",
+  "reshare.from": "{name}님의 업데이트 공유",
+  "reshare.button": "다시 공유",
+  "reshare.failed": "이 업데이트를 열 수 없어서 다시 공유할 수 없어요.",
+  "reshare.gone": "이 업데이트는 더 이상 볼 수 없어요.",
+  "sticker.add": "질문 또는 투표 추가",
+  "sticker.title": "스티커 추가",
+  "sticker.editTitle": "스티커 변경",
+  "sticker.remove": "스티커 삭제",
+  "sticker.kind": "스티커",
+  "sticker.question": "질문",
+  "sticker.poll": "투표",
+  "sticker.questionDefault": "무엇이든 물어보세요",
+  "sticker.questionLabel": "내 질문",
+  "sticker.questionNote": "답변은 채팅에서 나에게만 보내는 답장으로 와요. 다른 사람은 볼 수 없어요.",
+  "sticker.pollQuestion": "질문하기",
+  "sticker.pollNote": "결과와 누가 어디에 투표했는지는 나만 볼 수 있어요. 투표는 종단간 암호화돼요.",
+  "sticker.answerPlaceholder": "입력하세요…",
+  "sticker.answerLabel": "{name}님의 질문에 답하기",
+  "sticker.answerSend": "답변 보내기",
+  "sticker.answerSent": "{name}님에게 보냈어요",
+  "sticker.answersToChats": "답변은 채팅으로 와요",
+  "sticker.votes_one": "{count}표",
+  "sticker.votes_other": "{count}표",
+  "sticker.votesFor_one": "{count}표",
+  "sticker.votesFor_other": "{count}표",
+  "sticker.noVotes": "아직 투표가 없어요",
+  "sticker.onlyOwner": "결과는 {name}님만 볼 수 있어요",
+  "sticker.onlyYou": "결과는 나만 볼 수 있어요",
+  "sticker.results": "투표 결과",
+  "sticker.votersFor": "‘{option}’에 투표한 사람",
+  "sticker.voted": "‘{option}’에 투표했어요",
+  "voice.title": "새 음성 업데이트",
+  "voice.record": "음성 업데이트 녹음",
+  "voice.prompt": "무슨 말이든 해 보세요",
+  "voice.hint": "최대 {max}초",
+  "voice.start": "녹음 시작",
+  "voice.stop": "녹음 중지",
+  "voice.recording": "녹음 중…",
+  "voice.ready": "들어 본 다음 공유하세요",
+  "voice.again": "다시 녹음",
+  "voice.play": "재생",
+  "voice.pause": "일시 정지",
+  "voice.share": "음성 업데이트 공유",
+  "collage.open": "콜라주 만들기",
+  "collage.title": "새 콜라주",
+  "collage.layouts": "레이아웃",
+  "collage.layout.2-cols": "좌우로 나란히",
+  "collage.layout.2-rows": "위아래로",
+  "collage.layout.3-top": "위에 크게 하나, 아래에 둘",
+  "collage.layout.3-rows": "세 줄",
+  "collage.layout.3-side": "길게 하나, 옆에 둘",
+  "collage.layout.4-grid": "4칸 격자",
+  "collage.layout.4-top": "위에 크게 하나, 아래에 셋",
+  "collage.layout.4-rows": "네 줄",
+  "collage.layout.5-split": "위에 둘, 아래에 셋",
+  "collage.layout.5-top": "위에 크게 하나, 아래에 넷",
+  "collage.layout.6-grid": "가로 2칸, 세로 3칸",
+  "collage.layout.6-tall": "가로 3칸, 세로 2칸",
+  "collage.photo": "사진 {n}/{count}",
+  "collage.swap": "다음 사진과 바꾸기",
+  "collage.remove": "이 사진 빼기",
+  "collage.add": "사진 추가",
+  "collage.share": "콜라주 공유",
+  "collage.tooMany": "콜라주에는 사진을 최대 {max}장까지 넣을 수 있어요.",
+  "collage.needTwo": "콜라주에 사용할 사진을 {min}~{max}장 선택하세요.",
   "strip.yourStory": "내 스토리",
   "empty.addStory": "스토리 추가",
   "story.replyPill": "메시지 보내기",

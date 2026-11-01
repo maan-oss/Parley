@@ -7,35 +7,43 @@ export const te: Translation<typeof en> = {
   "scam.block": "బ్లాక్ చేయండి",
   "scam.report": "నివేదించండి",
   "scam.trust": "ఈ చాట్‌ను నమ్మండి",
-  gone: "ఈ చాట్ ఇక ఇక్కడ లేదు",
+  "gone": "ఈ చాట్ ఇక ఇక్కడ లేదు",
   "goneText": "అది తొలగించబడి ఉండవచ్చు, లేదా లింక్ తప్పు కావచ్చు. మీ ఇతర చాట్‌లు జాబితాలో ఉన్నాయి.",
-  label: "{name}తో చాట్",
-  blocked: "బ్లాక్ చేయబడింది",
-  tapForInfo: "సమాచారం కోసం నొక్కండి",
-  channelSubtitle_one: "{count} సభ్యుడు · ప్రకటనలు",
-  channelSubtitle_other: "{count} మంది సభ్యులు · ప్రకటనలు",
-  noLongerIn: "మీరు ఇక ఈ గ్రూప్‌లో లేరు",
-  justYou: "మీరు మాత్రమే",
-  typingNames_one: "{names} టైప్ చేస్తున్నారు",
-  typingNames_other: "{names} టైప్ చేస్తున్నారు",
-  typingNamed: "{name} టైప్ చేస్తున్నారు",
-  typingSomeone: "ఎవరో టైప్ చేస్తున్నారు",
-  recordingNames_one: "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
-  recordingNames_other: "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
-  moreOptions: "మరిన్ని ఎంపికలు",
-  youBlocked: "మీరు {name}ని బ్లాక్ చేశారు.",
-  unblock: "అన్‌బ్లాక్ చేయండి",
-  adminsOnlyChannel: "ఈ ఛానల్‌లో అడ్మిన్‌లు మాత్రమే పోస్ట్ చేయగలరు.",
-  adminsOnlySend: "అడ్మిన్‌లు మాత్రమే మెసేజ్‌లు పంపగలరు",
-  clearBody: "మీ చాట్ కాపీ నుండి మెసేజ్‌లు తీసేయబడతాయి. చాట్ మీ జాబితాలోనే ఉంటుంది.",
-  edited: "ఎడిట్ చేయబడింది",
-  forwarded: "ఫార్వర్డ్ చేయబడింది",
-  someone: "ఒకరు",
-  statusQuote: "{name} · స్టేటస్",
-  unreadDivider_one: "{count} చదవని మెసేజ్",
-  unreadDivider_other: "{count} చదవని మెసేజ్‌లు",
-  deleteMany_one: "{count} మెసేజ్ తొలగించాలా?",
-  deleteMany_other: "{count} మెసేజ్‌లు తొలగించాలా?",
+  "label": "{name}తో చాట్",
+  "blocked": "బ్లాక్ చేయబడింది",
+  "tapForInfo": "సమాచారం కోసం నొక్కండి",
+  "channelSubtitle_one": "{count} సభ్యుడు · ప్రకటనలు",
+  "channelSubtitle_other": "{count} మంది సభ్యులు · ప్రకటనలు",
+  "noLongerIn": "మీరు ఇక ఈ గ్రూప్‌లో లేరు",
+  "justYou": "మీరు మాత్రమే",
+  "typingNames_one": "{names} టైప్ చేస్తున్నారు",
+  "typingNames_other": "{names} టైప్ చేస్తున్నారు",
+  "typingNamed": "{name} టైప్ చేస్తున్నారు",
+  "typingSomeone": "ఎవరో టైప్ చేస్తున్నారు",
+  "recordingNames_one": "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
+  "recordingNames_other": "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
+  "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "moreOptions": "మరిన్ని ఎంపికలు",
+  "youBlocked": "మీరు {name}ని బ్లాక్ చేశారు.",
+  "unblock": "అన్‌బ్లాక్ చేయండి",
+  "adminsOnlyChannel": "ఈ ఛానల్‌లో అడ్మిన్‌లు మాత్రమే పోస్ట్ చేయగలరు.",
+  "adminsOnlySend": "అడ్మిన్‌లు మాత్రమే మెసేజ్‌లు పంపగలరు",
+  "clearBody": "మీ చాట్ కాపీ నుండి మెసేజ్‌లు తీసేయబడతాయి. చాట్ మీ జాబితాలోనే ఉంటుంది.",
+  "edited": "ఎడిట్ చేయబడింది",
+  "forwarded": "ఫార్వర్డ్ చేయబడింది",
+  "someone": "ఒకరు",
+  "statusQuote": "{name} · స్టేటస్",
+  "statusAnswer": "{name} · ప్రశ్న",
+  "statusMention.label": "స్టేటస్‌లో ప్రస్తావన",
+  "statusMention.theirs": "{name} తమ స్టేటస్‌లో మిమ్మల్ని ప్రస్తావించారు",
+  "statusMention.mine": "మీరు మీ స్టేటస్‌లో వారిని ప్రస్తావించారు",
+  "statusMention.view": "చూడండి",
+  "statusMention.gone": "ఈ స్టేటస్ అప్‌డేట్ ముగిసింది.",
+  "unreadDivider_one": "{count} చదవని మెసేజ్",
+  "unreadDivider_other": "{count} చదవని మెసేజ్‌లు",
+  "deleteMany_one": "{count} మెసేజ్ తొలగించాలా?",
+  "deleteMany_other": "{count} మెసేజ్‌లు తొలగించాలా?",
   "call.video": "వీడియో కాల్",
   "call.voice": "వాయిస్ కాల్",
   "search.inChat": "చాట్‌లో వెతకండి",
@@ -44,6 +52,11 @@ export const te: Translation<typeof en> = {
   "search.found_other": "{count} దొరికాయి",
   "search.close": "వెతుకులాట మూసివేయండి",
   "search.none": "ఏ మెసేజ్‌లూ సరిపోలలేదు.",
+  "search.byDate": "తేదీ ద్వారా వెతకండి",
+  "search.byDateTitle": "తేదీకి వెళ్లండి",
+  "search.byDateEmpty": "ఇక్కడ ఇంకా మెసేజ్‌లు లేవు.",
+  "search.byDateNote": "{from} వరకు, మెసేజ్‌లు ఉన్న ఒక రోజును ఎంచుకోండి, ఆ రోజు మొదటి మెసేజ్‌కి వెళ్తారు.",
+  "search.filters": "సెర్చ్ ఫిల్టర్‌లు",
   "select.cancel": "ఎంపిక రద్దు చేయండి",
   "pinned.go": "పిన్ చేసిన మెసేజ్‌కి వెళ్ళండి",
   "pinned.one": "పిన్ చేసిన మెసేజ్",
@@ -61,13 +74,18 @@ export const te: Translation<typeof en> = {
   "scheduled.on": "{day}న {time}కి కాల్",
   "scheduled.video": "వీడియో",
   "scheduled.voice": "వాయిస్",
+  "intro.encrypted": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ చాట్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
+  "intro.learnMore": "మరింత తెలుసుకోండి",
   "intro.channel": "ఈ ఛానల్‌లో అడ్మిన్‌లు మాత్రమే పోస్ట్ చేస్తారు.",
+  "intro.encryptedGroup": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
+  "intro.sealed": "మెసేజ్‌లు, కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి.",
+  "intro.sealedGroup": "ఈ గ్రూప్‌లోని మెసేజ్‌లు, కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి.",
   "intro.self": "మీరు ఇక్కడ రాసేది మీరు మాత్రమే చదవగలరు.",
   "intro.disappearing": "{length} తర్వాత అదృశ్యం",
   "export.deleted": "(తొలగించబడింది)",
   "forward.title": "ఫార్వర్డ్ చేయండి",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "ఇంకా చూపించండి",
+  "text.less": "తక్కువ చూపించండి",
   "forward.done_one": "ఫార్వర్డ్ అయింది",
   "forward.done_other": "{count} మెసేజ్‌లు ఫార్వర్డ్ అయ్యాయి",
   "forward.partial_one": "{count} ఫార్వర్డ్ అయింది. ఒకసారి చూసే మెసేజ్‌లు మరియు లైవ్ లొకేషన్‌లు ఫార్వర్డ్ చేయలేము.",
@@ -97,6 +115,7 @@ export const te: Translation<typeof en> = {
   "preview.document": "డాక్యుమెంట్",
   "preview.voice": "వాయిస్ మెసేజ్",
   "preview.voiceLength": "వాయిస్ మెసేజ్ · {seconds}s",
+  "preview.videoNote": "వీడియో మెసేజ్",
   "preview.contact": "కాంటాక్ట్",
   "preview.contactNamed": "కాంటాక్ట్ · {name}",
   "preview.poll": "పోల్",
@@ -108,6 +127,7 @@ export const te: Translation<typeof en> = {
   "preview.liveEnded": "లైవ్ లొకేషన్ ముగిసింది",
   "preview.sticker": "స్టిక్కర్",
   "preview.message": "మెసేజ్",
+  "preview.statusMention": "స్టేటస్‌లో ప్రస్తావన",
   "waiting": "ఈ మెసేజ్ కోసం వేచి ఉంది. కొంత సమయం పట్టవచ్చు.",
   "askAgain": "మళ్ళీ అడగండి",
   "askedAgain": "మళ్ళీ అడిగాం. వారి పరికరం ఆన్‌లైన్‌లోకి వచ్చాక ఇది చేరుతుంది.",
@@ -116,10 +136,37 @@ export const te: Translation<typeof en> = {
   "event.send": "ఈవెంట్ పంపండి",
   "event.title": "ఈవెంట్ పేరు",
   "event.place": "స్థలం (ఐచ్ఛికం)",
+  "event.past": "ఇంకా గడవని సమయాన్ని ఎంచుకోండి.",
   "event.going": "వస్తున్నాను",
   "event.maybe": "బహుశా",
   "event.cantGo": "రాలేను",
   "event.goingNames": "వస్తున్నారు: {names}",
+  "event.remind.title": "నాకు గుర్తు చేయండి",
+  "event.remind.atTime": "అదే సమయానికి",
+  "event.remind.min15": "15 నిమిషాల ముందు",
+  "event.remind.hour1": "1 గంట ముందు",
+  "event.remind.day1": "1 రోజు ముందు",
+  "event.remind.none": "గుర్తు చేయవద్దు",
+  "event.remind.on": "రిమైండర్ · {when}",
+  "event.remind.off": "నాకు గుర్తు చేయండి",
+  "event.remind.done": "మీకు {when} గుర్తు చేస్తాం",
+  "event.remind.alertTitle": "ఈవెంట్ రిమైండర్",
+  "event.remind.startsNow": "ఇప్పుడే ప్రారంభమవుతోంది · {time}",
+  "event.remind.startsAt": "{time}కి ప్రారంభమవుతుంది",
+  "event.remind.startsTomorrow": "రేపు {time}కి ప్రారంభమవుతుంది",
+  "event.remind.open": "ఈవెంట్ తెరవండి",
+  "event.remind.form": "వస్తున్నవారికి గుర్తు చేయండి",
+  "event.remind.formHint": "‘వస్తున్నాను’ అని జవాబిచ్చిన అందరికీ అప్పుడు గుర్తు చేస్తాం. ప్రతి ఒక్కరూ తమది మార్చుకోవచ్చు.",
+  "event.calendar.action": "క్యాలెండర్‌కు జోడించండి",
+  "event.calendar.title": "క్యాలెండర్‌కు జోడించండి",
+  "event.calendar.google": "Google Calendar",
+  "event.calendar.googleHint": "ఈవెంట్ వివరాలు నింపి Google Calendarను తెరుస్తుంది",
+  "event.calendar.file": "క్యాలెండర్ ఫైల్ (.ics)",
+  "event.calendar.fileHint": "Apple Calendar, Outlook, చాలా క్యాలెండర్ యాప్‌ల కోసం",
+  "event.calendar.note": "ఈవెంట్ పేరు, సమయం, స్థలం Parley నుండి మీరు ఎంచుకునే క్యాలెండర్‌కు వెళ్తాయి.",
+  "event.calendar.saved": "క్యాలెండర్ ఫైల్ సేవ్ అయింది",
+  "event.calendar.from": "Parley చాట్ నుండి",
+  "event.past.card": "ఈ ఈవెంట్ ముగిసింది",
   "doc.pages_one": "{count} పేజీ",
   "doc.pages_other": "{count} పేజీలు",
   "doc.download": "డౌన్‌లోడ్ చేయండి",
@@ -174,6 +221,24 @@ export const te: Translation<typeof en> = {
   "voice.locked": "రికార్డ్ అవుతోంది. మీరు పూర్తయ్యాక పంపండి.",
   "voice.cancelled": "రికార్డింగ్ తొలగించబడింది",
   "voice.level": "శబ్ద స్థాయి",
+  "videoNote.record": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
+  "videoNote.holdHint": "వీడియో రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి, పంపడానికి వదలండి",
+  "videoNote.switchToVideo": "వీడియో మెసేజ్‌కు మారండి",
+  "videoNote.switchToVoice": "వాయిస్ మెసేజ్‌కు మారండి",
+  "videoNote.send": "వీడియో మెసేజ్ పంపండి",
+  "videoNote.flip": "కెమెరా మార్చండి",
+  "videoNote.camera": "కెమెరా ప్రివ్యూ",
+  "videoNote.time": "రికార్డ్ చేసిన సమయం",
+  "videoNote.locked": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. మీరు పూర్తయ్యాక పంపండి.",
+  "videoNote.hold": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. పంపడానికి వదలండి.",
+  "videoNote.limitSent": "వీడియో మెసేజ్‌లు గరిష్ఠంగా 1 నిమిషం ఉండవచ్చు, కాబట్టి మీది పంపబడింది.",
+  "videoNote.play": "వీడియో మెసేజ్ ప్లే చేయండి",
+  "videoNote.pause": "వీడియో మెసేజ్ పాజ్ చేయండి",
+  "videoNote.length": "వీడియో మెసేజ్ · {length}",
+  "videoNote.load": "వీడియో మెసేజ్ లోడ్ చేయండి",
+  "videoNote.muted": "శబ్దం లేకుండా ప్లే అవుతోంది",
+  "videoNote.yours": "మీ వీడియో మెసేజ్",
+  "videoNote.theirs": "ఒక వీడియో మెసేజ్",
   "mention.message": "{name}కి మెసేజ్",
   "mention.everyone": "ఈ గ్రూప్‌లో అందరూ",
   "mention.list": "ఎవరినైనా ప్రస్తావించండి",
@@ -204,6 +269,21 @@ export const te: Translation<typeof en> = {
   "location.shareLive": "లైవ్ లొకేషన్ షేర్ చేయండి",
   "location.liveHint": "Parley ఈ పరికరంలో తెరిచి ఉన్నప్పుడు ప్రతి 15 సెకన్లకు ఇక్కడ అప్‌డేట్ అవుతుంది.",
   "location.liveFor": "లైవ్ లొకేషన్ ఎంతసేపు షేర్ చేయాలి",
+  "location.openGoogle": "Google Mapsలో తెరవండి",
+  "location.modes": "ఏది షేర్ చేయాలి",
+  "location.mode.current": "ప్రస్తుత",
+  "location.mode.live": "లైవ్",
+  "location.mode.search": "వెతకండి",
+  "location.mode.pin": "స్థలాన్ని పిన్ చేయండి",
+  "location.searchPlaceholder": "ఒక స్థలం కోసం వెతకండి",
+  "location.searchTitle": "ఒక స్థలం కోసం వెతకండి",
+  "location.searchHint": "స్థలం లేదా అడ్రస్ టైప్ చేయండి. టైప్ చేస్తుండగానే ఫలితాలు కనిపిస్తాయి.",
+  "location.searchEmpty": "“{query}”కు ఏదీ సరిపోలలేదు.",
+  "location.searchFailed": "స్థలం వెతకడం ఇప్పుడు అందుబాటులో లేదు. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.",
+  "location.sendPlace": "ఈ స్థలాన్ని పంపండి",
+  "location.pinHint": "మీరు పంపాలనుకునే చోటికి పిన్ వచ్చే వరకు మ్యాప్‌ను లాగండి.",
+  "location.sendSpot": "ఈ చోటును పంపండి",
+  "location.pinned": "పిన్ చేసిన చోటు",
   "emoji.smileys": "స్మైలీలు",
   "emoji.gestures": "సైగలు",
   "emoji.hearts": "హార్ట్‌లు",
@@ -237,11 +317,53 @@ export const te: Translation<typeof en> = {
   "contactSheet.contacts": "కాంటాక్ట్‌లు",
   "contactSheet.noMatch": "ఇంకా ఎవరూ సరిపోలలేదు.",
   "contactSheet.empty": "మీరు ఎవరితోనైనా చాట్ లేదా కాల్ చేసిన తర్వాత మీ కాంటాక్ట్‌లు ఇక్కడ కనిపిస్తాయి.",
+  "sticker.search": "స్టిక్కర్‌లను వెతకండి",
+  "sticker.searchNote": "స్టిక్కర్‌ల పేర్లలో వెతుకుతుంది",
+  "sticker.noResults": "“{query}”కి సరిపోయే స్టిక్కర్‌లు లేవు",
+  "sticker.sections": "స్టిక్కర్ ప్యాక్‌లు",
+  "sticker.recent": "ఇటీవలివి",
+  "sticker.favourites": "ఇష్టాలు",
+  "sticker.yours": "మీ స్టిక్కర్‌లు",
+  "sticker.create": "సృష్టించండి",
+  "sticker.createLabel": "ఫోటో నుండి స్టిక్కర్ తయారు చేయండి",
+  "sticker.sendNamed": "స్టిక్కర్ పంపండి: {name}",
+  "sticker.sendPicture": "ఈ స్టిక్కర్ పంపండి",
+  "sticker.addFavourite": "ఇష్టాల్లో జోడించండి",
+  "sticker.removeFavourite": "ఇష్టాల నుండి తీసేయండి",
+  "sticker.favourited": "ఇష్టమైన స్టిక్కర్‌లకు జోడించబడింది",
+  "sticker.unfavourited": "ఇష్టమైన స్టిక్కర్‌ల నుండి తీసేయబడింది",
+  "sticker.favouriteFailed": "ఆ స్టిక్కర్‌ను ఈ పరికరంలో సేవ్ చేయలేకపోయాము.",
+  "sticker.delete": "స్టిక్కర్ తొలగించండి",
+  "sticker.deleted": "స్టిక్కర్ తొలగించబడింది",
+  "sticker.credit": "Google వారి Noto Emoji నుండి యానిమేటెడ్ స్టిక్కర్‌లు, CC BY 4.0 లైసెన్స్‌తో",
+  "stickerMaker.title": "కొత్త స్టిక్కర్",
+  "stickerMaker.preview": "మీ స్టిక్కర్ ఇలా కనిపిస్తుంది",
+  "stickerMaker.hint": "ఫోటోను ఉంచడానికి లాగండి. జూమ్ చేయడానికి పించ్ చేయండి లేదా స్లయిడర్ ఉపయోగించండి.",
+  "stickerMaker.zoom": "జూమ్",
+  "stickerMaker.zoomIn": "జూమ్ ఇన్",
+  "stickerMaker.zoomOut": "జూమ్ అవుట్",
+  "stickerMaker.shape": "స్టిక్కర్ ఆకారం",
+  "stickerMaker.rounded": "గుండ్రని మూలలు",
+  "stickerMaker.cutOut": "వ్యక్తిని కట్ చేయండి",
+  "stickerMaker.cutting": "వ్యక్తిని వెతుకుతోంది…",
+  "stickerMaker.noPerson": "ఈ ఫోటోలో కట్ చేయడానికి ఎవరూ లేరు, కాబట్టి ఇది గుండ్రని మూలలతోనే ఉంటుంది.",
+  "stickerMaker.cutFailed": "ఈ పరికరంలో కట్ అవుట్ అందుబాటులో లేదు, కాబట్టి ఇది గుండ్రని మూలలతోనే ఉంటుంది.",
+  "stickerMaker.outline": "తెల్లని అవుట్‌లైన్",
+  "stickerMaker.send": "స్టిక్కర్ పంపండి",
   "wallpaper.title": "చాట్ థీమ్",
   "wallpaper.applied": "{name} వర్తించింది",
   "wallpaper.chatOnly": "చాట్ థీమ్‌లు ఈ చాట్‌కు మాత్రమే వర్తిస్తాయి.",
   "wallpaper.defaultHint": "వాటి స్వంత థీమ్ లేని చాట్‌లకు ఉపయోగిస్తారు.",
   "wallpaper.default": "డిఫాల్ట్",
+  "wallpaper.doodles": "డూడుల్స్",
+  "wallpaper.sage": "లేత ఆకుపచ్చ",
+  "wallpaper.mint": "పుదీనా",
+  "wallpaper.sky": "ఆకాశం",
+  "wallpaper.iris": "ఐరిస్",
+  "wallpaper.lavender": "లావెండర్",
+  "wallpaper.blush": "లేత గులాబీ",
+  "wallpaper.peach": "పీచ్",
+  "wallpaper.butter": "వెన్న",
   "wallpaper.paper": "కాగితం",
   "wallpaper.dusk": "సంధ్య",
   "wallpaper.ocean": "సముద్రం",
@@ -268,11 +390,11 @@ export const te: Translation<typeof en> = {
   "info.sentToChannel_one": "ఈ ఛానల్‌లో మరో {count} వ్యక్తికి పంపబడింది.",
   "info.sentToChannel_other": "ఈ ఛానల్‌లో మరో {count} మందికి పంపబడింది.",
   "preview.deletedYou": "మీరు ఈ మెసేజ్‌ను తొలగించారు",
-  deleteOne: "మెసేజ్ తొలగించాలా?",
-  scrollDown: "కొత్త మెసేజ్‌కి వెళ్ళండి",
+  "deleteOne": "మెసేజ్ తొలగించాలా?",
+  "scrollDown": "కొత్త మెసేజ్‌కి వెళ్ళండి",
   "messages": "మెసేజ్‌లు",
-  newBelow_one: "{count} కొత్త మెసేజ్",
-  newBelow_other: "{count} కొత్త మెసేజ్‌లు",
+  "newBelow_one": "{count} కొత్త మెసేజ్",
+  "newBelow_other": "{count} కొత్త మెసేజ్‌లు",
   "react.more": "మరిన్ని రియాక్షన్‌లు",
   "react.title": "రియాక్షన్‌లు",
   "react.all": "అన్నీ {count}",
@@ -309,388 +431,277 @@ export const te: Translation<typeof en> = {
   "schedule.period": "AM లేదా PM",
   "info.noTime": "సమయం నమోదు కాలేదు",
   "msg.privately": "ప్రైవేట్‌గా సందేశం పంపండి",
-  "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
-  "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
-  "preview.videoNote": "వీడియో మెసేజ్",
-  "videoNote.record": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
-  "videoNote.holdHint": "వీడియో రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి, పంపడానికి వదలండి",
-  "videoNote.switchToVideo": "వీడియో మెసేజ్‌కు మారండి",
-  "videoNote.switchToVoice": "వాయిస్ మెసేజ్‌కు మారండి",
-  "videoNote.send": "వీడియో మెసేజ్ పంపండి",
-  "videoNote.flip": "కెమెరా మార్చండి",
-  "videoNote.camera": "కెమెరా ప్రివ్యూ",
-  "videoNote.time": "రికార్డ్ చేసిన సమయం",
-  "videoNote.locked": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. మీరు పూర్తయ్యాక పంపండి.",
-  "videoNote.hold": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. పంపడానికి వదలండి.",
-  "videoNote.limitSent": "వీడియో మెసేజ్‌లు గరిష్ఠంగా 1 నిమిషం ఉండవచ్చు, కాబట్టి మీది పంపబడింది.",
-  "videoNote.play": "వీడియో మెసేజ్ ప్లే చేయండి",
-  "videoNote.pause": "వీడియో మెసేజ్ పాజ్ చేయండి",
-  "videoNote.length": "వీడియో మెసేజ్ · {length}",
-  "videoNote.load": "వీడియో మెసేజ్ లోడ్ చేయండి",
-  "videoNote.muted": "శబ్దం లేకుండా ప్లే అవుతోంది",
-  "videoNote.yours": "మీ వీడియో మెసేజ్",
-  "videoNote.theirs": "ఒక వీడియో మెసేజ్",
-  "intro.encrypted": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ చాట్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
-  "intro.learnMore": "మరింత తెలుసుకోండి",
-  "intro.encryptedGroup": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "ఇంకా గడవని సమయాన్ని ఎంచుకోండి.",
-  "wallpaper.doodles": "డూడుల్స్",
-  "wallpaper.sage": "లేత ఆకుపచ్చ",
-  "wallpaper.mint": "పుదీనా",
-  "wallpaper.sky": "ఆకాశం",
-  "wallpaper.iris": "ఐరిస్",
-  "wallpaper.lavender": "లావెండర్",
-  "wallpaper.blush": "లేత గులాబీ",
-  "wallpaper.peach": "పీచ్",
-  "wallpaper.butter": "వెన్న",
-  "sticker.search": "స్టిక్కర్‌లను వెతకండి",
-  "sticker.searchNote": "స్టిక్కర్‌ల పేర్లలో వెతుకుతుంది",
-  "sticker.noResults": "“{query}”కి సరిపోయే స్టిక్కర్‌లు లేవు",
-  "sticker.sections": "స్టిక్కర్ ప్యాక్‌లు",
-  "sticker.recent": "ఇటీవలివి",
-  "sticker.favourites": "ఇష్టాలు",
-  "sticker.yours": "మీ స్టిక్కర్‌లు",
-  "sticker.create": "సృష్టించండి",
-  "sticker.createLabel": "ఫోటో నుండి స్టిక్కర్ తయారు చేయండి",
-  "sticker.sendNamed": "స్టిక్కర్ పంపండి: {name}",
-  "sticker.addFavourite": "ఇష్టాల్లో జోడించండి",
-  "sticker.removeFavourite": "ఇష్టాల నుండి తీసేయండి",
-  "sticker.favourited": "ఇష్టమైన స్టిక్కర్‌లకు జోడించబడింది",
-  "sticker.unfavourited": "ఇష్టమైన స్టిక్కర్‌ల నుండి తీసేయబడింది",
-  "sticker.favouriteFailed": "ఆ స్టిక్కర్‌ను ఈ పరికరంలో సేవ్ చేయలేకపోయాము.",
-  "sticker.delete": "స్టిక్కర్ తొలగించండి",
-  "sticker.deleted": "స్టిక్కర్ తొలగించబడింది",
-  "sticker.credit": "Google వారి Noto Emoji నుండి యానిమేటెడ్ స్టిక్కర్‌లు, CC BY 4.0 లైసెన్స్‌తో",
-  "stickerMaker.title": "కొత్త స్టిక్కర్",
-  "stickerMaker.preview": "మీ స్టిక్కర్ ఇలా కనిపిస్తుంది",
-  "stickerMaker.hint": "ఫోటోను ఉంచడానికి లాగండి. జూమ్ చేయడానికి పించ్ చేయండి లేదా స్లయిడర్ ఉపయోగించండి.",
-  "stickerMaker.zoom": "జూమ్",
-  "stickerMaker.zoomIn": "జూమ్ ఇన్",
-  "stickerMaker.zoomOut": "జూమ్ అవుట్",
-  "stickerMaker.shape": "స్టిక్కర్ ఆకారం",
-  "stickerMaker.rounded": "గుండ్రని మూలలు",
-  "stickerMaker.cutOut": "వ్యక్తిని కట్ చేయండి",
-  "stickerMaker.cutting": "వ్యక్తిని వెతుకుతోంది…",
-  "stickerMaker.noPerson": "ఈ ఫోటోలో కట్ చేయడానికి ఎవరూ లేరు, కాబట్టి ఇది గుండ్రని మూలలతోనే ఉంటుంది.",
-  "stickerMaker.cutFailed": "ఈ పరికరంలో కట్ అవుట్ అందుబాటులో లేదు, కాబట్టి ఇది గుండ్రని మూలలతోనే ఉంటుంది.",
-  "stickerMaker.outline": "తెల్లని అవుట్‌లైన్",
-  "stickerMaker.send": "స్టిక్కర్ పంపండి",
-  "sticker.sendPicture": "ఈ స్టిక్కర్ పంపండి",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "చాలాసార్లు ఫార్వర్డ్ చేయబడింది",
+  "forward.search": "చాట్‌లను వెతకండి",
+  "forward.picked": "ఎంచుకున్న చాట్‌లు",
+  "forward.chats": "చాట్‌లు",
+  "forward.unpick": "{name}ను తీసేయండి",
+  "forward.send": "పంపండి",
+  "forward.count": "{max}లో {n}",
+  "forward.pickOne": "ఒక చాట్ ఎంచుకోండి",
+  "forward.pickUpTo": "గరిష్ఠంగా {count} చాట్‌లు ఎంచుకోండి",
+  "forward.forwardedNote": "ఇది ఇంతకుముందే ఫార్వర్డ్ అయింది, కాబట్టి ఒకసారికి ఒక గ్రూప్‌కు మాత్రమే పంపవచ్చు.",
+  "forward.manyNote": "చాలాసార్లు ఫార్వర్డ్ చేయబడింది. పుకార్లు వ్యాపించడం తగ్గించడానికి, ఒకసారికి ఒక చాట్‌కు మాత్రమే పంపవచ్చు.",
+  "forward.limitChats": "ఒకసారికి గరిష్ఠంగా {count} చాట్‌లకు ఫార్వర్డ్ చేయవచ్చు",
+  "forward.limitGroups": "ఫార్వర్డ్ చేసిన మెసేజ్‌ను ఒకసారికి ఒక గ్రూప్‌కు మాత్రమే పంపవచ్చు",
+  "forward.noMatch": "“{query}”కు సరిపోలే చాట్‌లు లేవు",
+  "forward.noChats": "ఫార్వర్డ్ చేయడానికి ఇంకా చాట్‌లు లేవు",
+  "forward.doneChats_one": "{count} చాట్‌కు ఫార్వర్డ్ చేయబడింది",
+  "forward.doneChats_other": "{count} చాట్‌లకు ఫార్వర్డ్ చేయబడింది",
+  "searchWeb.action": "వెబ్‌లో వెతకండి",
+  "searchWeb.title": "వెబ్‌లో వెతకాలా?",
+  "searchWeb.body": "ఈ మెసేజ్‌లోని పదాలు Parley బయట, కొత్త ట్యాబ్‌లో Googleకి వెళ్తాయి, అవి నిజమో కాదో మీరు చూసుకోవచ్చు. చాట్ నుండి వేరే ఏదీ వాటితో వెళ్లదు.",
+  "searchWeb.go": "వెతకండి",
+  "preview.payment": "పేమెంట్",
+  "preview.paymentRequest": "పేమెంట్ అభ్యర్థన",
+  "pay.preview.request": "{amount} అభ్యర్థన",
+  "pay.preview.send": "{amount} పేమెంట్",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "పేమెంట్",
+  "pay.copyId": "UPI ID కాపీ చేయండి",
+  "pay.note.unverified": "Parley డబ్బు పంపదు, పేమెంట్‌లను చూడలేదు. “చెల్లించారు”, “అందింది” అనేవి జనం ఇక్కడ ట్యాప్ చేసేవి మాత్రమే, కాబట్టి వాటిని నమ్మే ముందు మీ UPI యాప్ లేదా బ్యాంక్ చూసుకోండి.",
+  "pay.note.appRefuses": "మీ UPI యాప్ ఈ పేమెంట్‌ను తెరవకపోతే, యాప్ నుండి మీరే {id}కి చెల్లించండి, లేదా QR కోడ్ స్కాన్ చేయండి.",
+  "pay.chooser": "దీనితో చెల్లించండి",
+  "pay.payShare": "{amount} చెల్లించండి",
+  "pay.payWithUpi": "UPIతో చెల్లించండి",
+  "pay.iPaid": "నేను చెల్లించాను",
+  "pay.shareId": "నా UPI ID షేర్ చేయండి",
+  "pay.shared": "మీ UPI ID కార్డ్‌పై ఉంది",
+  "pay.received": "అందింది",
+  "pay.notReceived": "అందలేదు",
+  "pay.label.send": "పేమెంట్",
+  "pay.label.split_one": "బిల్ విభజన · {count} వ్యక్తి",
+  "pay.label.split_other": "బిల్ విభజన · {count} మంది",
+  "pay.label.request": "పేమెంట్ అభ్యర్థన",
+  "pay.stranger.title": "{name} మీ కాంటాక్ట్‌లలో లేరు.",
+  "pay.stranger.body": "మీకు తెలిసినవారికి మాత్రమే చెల్లించండి.",
+  "pay.stranger.bodySend": "డబ్బు అందుకోవడానికి మీకు PIN లేదా కోడ్ ఎప్పుడూ అవసరం లేదు.",
+  "pay.details": "వివరాలు",
+  "pay.detailsTitle": "పేమెంట్ వివరాలు",
+  "pay.qr.title": "UPIతో చెల్లించండి",
+  "pay.qr.noApp": "ఈ ఫోన్‌లో ఏ UPI యాప్ తెరుచుకోలేదు. UPI యాప్ ఉన్న ఫోన్ నుండి ఈ కోడ్‌ను స్కాన్ చేయండి.",
+  "pay.noAppToast": "ఈ ఫోన్‌లో UPI యాప్ లేదు. కార్డ్‌లోని ‘వివరాలు’లో QR కోడ్ ఉంది, వేరే ఫోన్ నుండి స్కాన్ చేయండి.",
+  "pay.qr.to": "{name}కి",
+  "pay.qr.toFor": "{name}కి · {note}",
+  "pay.qr.label": "{name}కి {amount} చెల్లించడానికి UPI QR కోడ్",
+  "pay.qr.scan": "ఏదైనా UPI యాప్‌తో స్కాన్ చేయండి",
+  "pay.qr.scanShare": "వేరే ఫోన్ నుండి {amount} చెల్లించడానికి స్కాన్ చేయండి",
+  "pay.upiId": "UPI ID",
+  "pay.strangerSheet.title": "మీకు తెలియని వారికి చెల్లించాలా?",
+  "pay.strangerSheet.body": "{name} మీ కాంటాక్ట్‌లలో లేరు. మోసగాళ్లు నిజమైనవిలా కనిపించే పేమెంట్ అభ్యర్థనలు పంపుతారు: వీరు ఎవరో, డబ్బు దేనికో తెలిస్తేనే చెల్లించండి.",
+  "pay.strangerSheet.tip1": "మీరు ఎవరి ఖాతాకు చెల్లిస్తున్నారో మీ UPI యాప్ చూపిస్తుంది. PIN ఎంటర్ చేసే ముందు పేరు సరిచూసుకోండి.",
+  "pay.strangerSheet.tip2": "డబ్బు అందుకోవడానికి మీరు ఎప్పుడూ UPI PIN ఎంటర్ చేయనవసరం లేదు.",
+  "pay.strangerSheet.payAnyway": "అయినా చెల్లించండి",
+  "pay.cancel.title": "ఈ అభ్యర్థనను రద్దు చేయాలా?",
+  "pay.cancel.body": "ఇది రద్దయిందని కార్డ్ చూపిస్తుంది, ఇకపై Parley నుండి ఎవరూ దీన్ని చెల్లించలేరు.",
+  "pay.cancel.action": "అభ్యర్థన రద్దు చేయండి",
+  "pay.cancel.sendTitle": "ఈ పేమెంట్‌ను రద్దు చేయాలా?",
+  "pay.cancel.sendBody": "ఇది రద్దయిందని కార్డ్ చూపిస్తుంది. మీరు ఇప్పటికే మీ UPI యాప్‌లో చెల్లించి ఉంటే, దీనితో అది వెనక్కి రాదు.",
+  "pay.cancel.sendAction": "పేమెంట్ రద్దు చేయండి",
+  "pay.status.due": "ఇంకా చెల్లించలేదు",
+  "pay.status.dueYou": "ఇంకా చెల్లించలేదు",
+  "pay.status.waiting": "{name} చెల్లించడం కోసం వేచి ఉంది",
+  "pay.status.paid": "చెల్లించారు · {name} నిర్ధారణ కోసం వేచి ఉంది",
+  "pay.status.paidYou": "చెల్లించారు · మీ నిర్ధారణ కోసం వేచి ఉంది",
+  "pay.status.received": "అందింది · {name} నిర్ధారించారు",
+  "pay.status.receivedYou": "అందింది · మీరు నిర్ధారించారు",
+  "pay.status.missing": "డబ్బు అందలేదని {name} చెబుతున్నారు",
+  "pay.status.missingYou": "డబ్బు అందలేదని మీరు చెప్పారు",
+  "pay.status.declined": "{name} తిరస్కరించారు",
+  "pay.status.declinedYou": "మీరు తిరస్కరించారు",
+  "pay.status.askedId": "{name} మీకు చెల్లించాలనుకుంటున్నారు. డబ్బు అందుకోవడానికి మీ UPI ID షేర్ చేయండి.",
+  "pay.status.waitingId": "{name} UPI ID కోసం వేచి ఉంది",
+  "pay.status.cancelled": "{name} ఈ అభ్యర్థనను రద్దు చేశారు",
+  "pay.status.cancelledYou": "మీరు ఈ అభ్యర్థనను రద్దు చేశారు",
+  "pay.status.cancelledSend": "{name} ఈ పేమెంట్‌ను రద్దు చేశారు",
+  "pay.status.cancelledSendYou": "మీరు ఈ పేమెంట్‌ను రద్దు చేశారు",
+  "pay.status.cancelledSplit": "రద్దయింది",
+  "pay.tally": "{total}లో {received} అందాయి",
+  "pay.confirmShort": "నిర్ధారించండి",
+  "pay.chip.due": "చెల్లించలేదు",
+  "pay.chip.paid": "చెల్లించారు",
+  "pay.chip.received": "అందింది",
+  "pay.chip.missing": "అందలేదు",
+  "pay.chip.declined": "తిరస్కరించారు",
+  "pay.paid.title": "చెల్లించినట్టు గుర్తించండి",
+  "pay.paid.body": "మీరు {amount} చెల్లించారని {name}కి తెలియజేయండి. డబ్బు అందిందో లేదో నిర్ధారించమని వారిని అడుగుతాం.",
+  "pay.paid.utr": "UPI లావాదేవీ ID (ఐచ్ఛికం)",
+  "pay.paid.utrHint": "చెల్లించిన తర్వాత మీ UPI యాప్ చూపించే 12 అంకెల UTR లేదా లావాదేవీ ID.",
+  "pay.paid.notYet": "ఇంకా లేదు",
+  "pay.confirm.title": "{name} నుండి పేమెంట్",
+  "pay.confirm.said": "మీకు {amount} చెల్లించామని {name} చెబుతున్నారు. అది మీ ఖాతాకు చేరిందా?",
+  "pay.confirm.notSaid": "{amount} చెల్లించామని {name} ఇంకా చెప్పలేదు. వేరే విధంగా మీకు అందితే, అందినట్టు గుర్తించండి.",
+  "pay.confirm.check": "ముందు మీ UPI యాప్ లేదా బ్యాంక్ చూసుకోండి: Parley పేమెంట్‌లను చూడలేదు.",
+  "pay.utr": "లావాదేవీ ID",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "చెల్లించారు · {time}",
+  "pay.detail.received": "అందింది · {time}",
+  "pay.detail.missing": "అందలేదు · {time}",
+  "pay.payTo": "ఎవరికి చెల్లించాలి",
+  "pay.noIdYet": "ఇంకా UPI ID షేర్ చేయలేదు",
+  "pay.from": "ఎవరి నుండి",
+  "pay.who": "ఎవరు చెల్లిస్తారు",
+  "pay.markReceived": "అందినట్టు గుర్తించండి",
+  "pay.unpaid": "నేను ఇంకా చెల్లించలేదు",
+  "pay.decline": "అభ్యర్థనను తిరస్కరించండి",
+  "pay.declineSend": "పేమెంట్‌ను తిరస్కరించండి",
+  "pay.sheetTitle": "పేమెంట్",
+  "pay.form.request": "డబ్బు అడగండి",
+  "pay.form.send": "డబ్బు పంపండి",
+  "pay.form.payWho": "ఎవరికి చెల్లించాలి?",
+  "pay.form.total": "మొత్తం కలిపి",
+  "pay.form.amount": "మొత్తం",
+  "pay.form.limit": "ఒక్కో పేమెంట్‌కు గరిష్ఠంగా {max}",
+  "pay.form.each_one": "1 వ్యక్తి నుండి {each}",
+  "pay.form.each_other": "{count} మంది నుండి ఒక్కొక్కరికి {each}",
+  "pay.form.eachWithYou_one": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగంగా",
+  "pay.form.eachWithYou_other": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగాలుగా",
+  "pay.form.notePlaceholder": "దేని కోసం? (ఐచ్ఛికం)",
+  "pay.form.note": "నోట్",
+  "pay.form.splitWith": "ఎవరితో పంచుకోవాలి",
+  "pay.form.all": "అందరూ",
+  "pay.form.none": "ఎవరూ వద్దు",
+  "pay.form.equally": "సమానంగా",
+  "pay.form.custom": "విడివిడి మొత్తాలు",
+  "pay.form.withMe": "నా వాటాను కూడా లెక్కించండి",
+  "pay.form.withMeSub": "బిల్ మీరు కట్టారు, మీ వాటా మీరే పెట్టుకుంటారు",
+  "pay.form.shareOf": "{name} వాటా",
+  "pay.form.paidTo": "మీ UPI IDకి చెల్లించబడుతుంది",
+  "pay.form.change": "మార్చండి",
+  "pay.form.savedForNext": "తర్వాతి సారి కోసం సెట్టింగ్‌లు → పేమెంట్‌లులో సేవ్ అయింది. మీరు పంపే కార్డ్‌లపై మాత్రమే జనం దీన్ని చూస్తారు.",
+  "pay.form.idFromCard": "{name} పంపిన పేమెంట్ కార్డ్ నుండి",
+  "pay.form.noIdKnown": "{name} ఇంకా మీతో UPI ID షేర్ చేయలేదు. Parley కార్డ్‌పై దాన్ని అడుగుతుంది, వారు షేర్ చేయగానే మీరు చెల్లించవచ్చు.",
+  "pay.form.footnote": "చెల్లించడం, డబ్బు అందుకోవడం మీ సొంత UPI యాప్‌లోనే. Parley మీ బ్యాంక్ వివరాలను లేదా PINను ఎప్పుడూ చూడదు.",
+  "pay.form.pickSomeone": "కనీసం ఒక వ్యక్తిని ఎంచుకోండి.",
+  "pay.form.pickPayee": "ఎవరికి చెల్లిస్తున్నారో ఎంచుకోండి.",
+  "pay.form.enterAmount": "మొత్తాన్ని ఎంటర్ చేయండి.",
+  "pay.form.range": "{min} నుండి {max} మధ్య మొత్తాన్ని ఎంటర్ చేయండి.",
+  "pay.form.shareRange": "ఒక్కొక్కరి వాటా {min} నుండి {max} మధ్య ఉండాలి.",
+  "pay.form.requestAmount": "{amount} అడగండి",
+  "pay.form.requestAction": "డబ్బు అడగండి",
+  "pay.form.payAmount": "{amount} చెల్లించండి",
+  "pay.form.payAction": "చెల్లించండి",
+  "pay.form.askId": "{name}ని వారి UPI ID అడగండి",
+  "wallpaper.tabs": "థీమ్ విభాగాలు",
+  "wallpaper.tabBackground": "బ్యాక్‌గ్రౌండ్",
+  "wallpaper.tabChat": "చాట్",
+  "wallpaper.bubble.classic": "క్లాసిక్",
+  "wallpaper.bubble.soft": "సాఫ్ట్",
+  "wallpaper.bubble.outline": "అవుట్‌లైన్",
+  "wallpaper.bubble.glass": "గ్లాస్",
+  "wallpaper.bubble.sharp": "షార్ప్",
+  "wallpaper.bubble.pill": "పిల్",
+  "wallpaper.bubble.plain": "సాదా",
+  "wallpaper.bubble.original": "ఒరిజినల్",
+  "wallpaper.bubble.candy": "క్యాండీ",
+  "wallpaper.bubble.forest": "అడవి",
+  "wallpaper.bubbleApplied": "{name} బబుల్‌లు వర్తింపజేయబడ్డాయి",
+  "wallpaper.bubbleGroup": "బబుల్ స్టైల్‌లు",
+  "wallpaper.bubbleColours": "రంగులు",
+  "wallpaper.customColour": "మీకు నచ్చిన రంగు",
+  "wallpaper.hue": "రంగు ఛాయ",
+  "wallpaper.shade": "గాఢత, ప్రకాశం",
+  "wallpaper.bubbleHint": "మీరు పంపే, అందుకునే మెసేజ్‌లు ఈ స్టైల్‌లో కనిపిస్తాయి.",
+  "wallpaper.bubbleDefault": "డిఫాల్ట్ ({name})",
+  "wallpaper.uploadTile": "అప్‌లోడ్",
+  "wallpaper.cat.basic": "ప్రాథమికం",
+  "wallpaper.poppy": "గసగసాల పువ్వు",
+  "wallpaper.reeds": "రెల్లు",
+  "wallpaper.wheat": "గోధుమ",
+  "wallpaper.dots": "చుక్కలు",
+  "wallpaper.grid": "గ్రిడ్",
+  "wallpaper.waves": "అలలు",
+  "wallpaper.rings": "ఉంగరాలు",
+  "wallpaper.circles": "వృత్తాలు",
+  "wallpaper.triangles": "త్రిభుజాలు",
+  "wallpaper.diamonds": "వజ్రాలు",
+  "wallpaper.cream": "క్రీమ్",
+  "wallpaper.stone": "రాయి",
+  "wallpaper.coral": "పగడం",
+  "wallpaper.teal": "నీలి ఆకుపచ్చ",
+  "wallpaper.rose": "గులాబీ",
+  "wallpaper.fog": "పొగమంచు",
+  "wallpaper.sand": "ఇసుక",
+  "wallpaper.pearl": "ముత్యం",
+  "wallpaper.cat.shapes": "ఆకారాలు",
+  "wallpaper.fern": "ఫెర్న్",
+  "wallpaper.olive": "ఆలివ్",
+  "wallpaper.arches": "తోరణాలు",
+  "wallpaper.bands": "పట్టీలు",
+  "wallpaper.blocks": "బ్లాక్‌లు",
+  "wallpaper.orbit": "కక్ష్య",
+  "wallpaper.cat.art": "కళాకృతి",
+  "wallpaper.leaves": "ఆకులు",
+  "wallpaper.sleepyOtter": "నిద్రపోతున్న నీటికుక్క",
+  "wallpaper.paperBoats": "కాగితం పడవలు",
+  "wallpaper.mossHillside": "నాచు కొండవాలు",
+  "wallpaper.tangerineDunes": "నారింజ ఇసుక దిబ్బలు",
+  "wallpaper.blueTiles": "నీలి టైల్స్",
+  "wallpaper.cherryBlossom": "చెర్రీ పూలు",
+  "wallpaper.nightHarbour": "రాత్రి రేవు",
+  "wallpaper.lavenderClouds": "లావెండర్ మేఘాలు",
+  "wallpaper.mistyPines": "పొగమంచులో పైన్ చెట్లు",
+  "wallpaper.openOcean": "విశాల సముద్రం",
+  "wallpaper.creamMarble": "క్రీమ్ మార్బుల్",
+  "wallpaper.linenPaper": "లినెన్ కాగితం",
+  "wallpaper.rainyNight": "వర్షపు రాత్రి",
+  "wallpaper.desertDunes": "ఎడారి ఇసుక దిబ్బలు",
+  "wallpaper.inkMountains": "సిరా కొండలు",
+  "wallpaper.plumSilk": "ప్లమ్ సిల్క్",
+  "wallpaper.watercolourWash": "వాటర్‌కలర్ వాష్",
+  "wallpaper.milkyWayLake": "పాలపుంత సరస్సు",
+  "wallpaper.northernLights": "ధ్రువ కాంతులు",
+  "wallpaper.autumnBirches": "శరదృతువు బర్చ్ చెట్లు",
+  "wallpaper.pastelTerrazzo": "పేస్టల్ టెర్రాజో",
+  "wallpaper.monsteraShadow": "మాన్‌స్టెరా నీడ",
+  "wallpaper.monstera": "మాన్‌స్టెరా",
+  "wallpaper.garden": "తోట",
+  "wallpaper.scribbles": "స్కెచ్",
+  "wallpaper.bars": "గీతలు",
+  "wallpaper.moon": "చంద్రుడు",
+  "wallpaper.bubble.sticker": "స్టిక్కర్",
+  "wallpaper.bubble.pop": "పాప్",
+  "wallpaper.bubble.neon": "నియాన్",
+  "wallpaper.bubble.auto": "థీమ్‌కు సరిపోయేలా",
+  "wallpaper.cat.basics": "ప్రాథమికాలు",
+  "wallpaper.cat.colours": "రంగులు",
+  "wallpaper.cat.custom": "మీకు నచ్చిన రంగు",
+  "wallpaper.cat.live": "లైవ్",
+  "wallpaper.cat.photos": "మీ ఫోటోలు",
+  "wallpaper.custom": "మీకు నచ్చిన రంగు",
+  "wallpaper.custom.brightness": "ప్రకాశం",
+  "wallpaper.custom.swatch": "రంగు {n}",
+  "wallpaper.live": "లైవ్",
+  "wallpaper.aurora": "అరోరా",
+  "wallpaper.tide": "ఆటుపోటు",
+  "wallpaper.glow": "వెలుగు",
+  "wallpaper.select": "ఎంచుకోండి",
+  "wallpaper.cancel": "రద్దు చేయండి",
+  "wallpaper.selected": "{n} ఎంచుకున్నారు",
+  "wallpaper.deleteSelected": "తొలగించండి ({n})",
+  "wallpaper.photosDeleted": "ఫోటోలు తొలగించబడ్డాయి",
+  "wallpaper.photoN": "ఫోటో {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "{count}లో పేజీ {n}",
+  "pdf.cantOpen": "ఈ PDFని ఇక్కడ తెరవలేము.",
+  "pdf.share": "షేర్ చేయండి",
+  "pdf.zoomIn": "జూమ్ ఇన్",
+  "pdf.zoomOut": "జూమ్ అవుట్",
+  "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley ఈ రకమైన ఫైల్‌ను చూపించలేదు. వేరే యాప్‌లో తెరవండి, లేదా సేవ్ చేయండి.",
+  "doc.openElsewhere": "వేరే యాప్‌లో తెరవండి",
+  "doc.cantRead": "ఈ ఫైల్‌ను ఇక్కడ చూపించలేము.",
+  "doc.cutShort": "పెద్ద ఫైల్ మొదటి భాగం మాత్రమే చూపిస్తున్నాం. మొత్తం చూడటానికి దాన్ని సేవ్ చేయండి.",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

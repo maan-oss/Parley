@@ -14,12 +14,12 @@ export const id: Translation<typeof en> = {
   "alerts.title": "Aktifkan notifikasi?",
   "alerts.text": "Agar Anda tidak melewatkan pesan atau panggilan.",
   "step.alerts": "Notifikasi",
-  label: "Atur Parley",
-  labelAgain: "Atur Parley lagi",
-  close: "Tutup pengaturan",
-  skipSetup: "Lewati pengaturan",
-  finish: "Selesai",
-  progress: "Langkah {step} dari {total}",
+  "label": "Atur Parley",
+  "labelAgain": "Atur Parley lagi",
+  "close": "Tutup pengaturan",
+  "skipSetup": "Lewati pengaturan",
+  "finish": "Selesai",
+  "progress": "Langkah {step} dari {total}",
   "stepper.done": "{step}: selesai. Kembali ke langkah ini",
   "stepper.current": "{step}: langkah saat ini",
   "stepper.next": "{step}: belum",
@@ -27,7 +27,7 @@ export const id: Translation<typeof en> = {
   "alerts.list": "Anda akan diberi tahu tentang",
   "alerts.messages": "Pesan baru, pribadi maupun di grup",
   "alerts.calls": "Panggilan masuk dan tidak terjawab",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Pengingat yang Anda setel untuk pesan dan panggilan",
   "alerts.turningOn": "Mengaktifkan…",
   "alerts.turnOn": "Aktifkan notifikasi",
   "alerts.notNow": "Nanti saja",
@@ -47,6 +47,6 @@ export const id: Translation<typeof en> = {
   "alerts.deniedText": "Untuk menerimanya, izinkan notifikasi untuk situs ini di pengaturan browser Anda, lalu aktifkan di Pengaturan → Notifikasi. Parley tetap bisa dipakai tanpa notifikasi.",
   "alerts.unsupportedTitle": "Browser ini tidak bisa menampilkan notifikasi",
   "alerts.unsupportedText": "Parley tetap bisa dipakai tanpa notifikasi. Di iPhone dan iPad, tambahkan Parley ke Layar Utama, buka dari sana, lalu aktifkan notifikasi di Pengaturan → Notifikasi.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Memasukkan chat Anda…",
+  "alerts.noneOn": "Ketiganya mati, jadi Parley tidak akan meminta izin notifikasi di perangkat ini.",
 };

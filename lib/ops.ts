@@ -10,7 +10,11 @@ import { mergeDelta, type OpenedDelta } from "./sync-merge";
 // operations on to those people. Both sides run this same reducer.
 export type Op =
   | { type: "insert"; message: Message; bumpUnread: boolean }
-  | { type: "react"; messageId: Id; userId: Id; emoji: string }
+  // A reaction. Without `set` it toggles: the same emoji again takes it back, another replaces it. With `set` it is the person's
+  // whole reaction after the tap ("" for none). On an encrypted message the emoji travels only sealed, with the message's
+  // reaction key (meta.rk, inside the message): `cipher` is that sealed pick ("" when taken back) and `emoji` is "" on the wire.
+  // The server keeps the cipher as meta.reacts[userId] without reading it; each browser opens it into `reactions`.
+  | { type: "react"; messageId: Id; userId: Id; emoji: string; set?: boolean; cipher?: string }
   | { type: "delete"; messageId: Id; forEveryone: boolean }
   | { type: "star"; messageId: Id; value: boolean }
   | { type: "pin"; messageId: Id; value: boolean; at: number; until?: number }
@@ -18,7 +22,7 @@ export type Op =
   // A vote on a plain poll (before encryption): the option picked. A vote on an encrypted poll is the voter's whole selection,
   // sealed with the poll's key; the server keeps it as meta.votes[userId] and does not read it.
   | { type: "vote"; messageId: Id; index: number; userId: Id }
-  | { type: "vote"; messageId: Id; cipher: string; userId: Id }
+  | { type: "vote"; messageId: Id; cipher: string; userId: Id; at?: number }
   // One person's word on a payment card (paid, received, cancelled, their UPI ID…): their whole entry, sealed with the card's
   // key (lib/e2e/pay.ts). The server keeps it as meta.payStates[userId] and does not read it.
   | { type: "payState"; messageId: Id; cipher: string; userId: Id }
@@ -200,6 +204,21 @@ export function reduce(state: State, op: Op): State {
     case "react": {
       return mapMessage(state, op.messageId, (m) => {
         const reactions = { ...m.reactions };
+        let meta = m.meta;
+        if (op.cipher !== undefined) {
+          const reacts = { ...(m.meta.reacts ?? {}) };
+          if (op.cipher) reacts[op.userId] = op.cipher;
+          else delete reacts[op.userId];
+          meta = { ...m.meta, reacts };
+        }
+        if (op.set) {
+          for (const key of Object.keys(reactions)) {
+            reactions[key] = reactions[key].filter((u) => u !== op.userId);
+            if (reactions[key].length === 0) delete reactions[key];
+          }
+          if (op.emoji) reactions[op.emoji] = [...(reactions[op.emoji] ?? []), op.userId];
+          return { ...m, meta, reactions };
+        }
         const current = reactions[op.emoji] ?? [];
         const has = current.includes(op.userId);
         const next = has ? current.filter((u) => u !== op.userId) : [...current, op.userId];
@@ -210,7 +229,7 @@ export function reduce(state: State, op: Op): State {
         }
         if (next.length) reactions[op.emoji] = next;
         else delete reactions[op.emoji];
-        return { ...m, reactions };
+        return { ...m, meta, reactions };
       });
     }
 
@@ -248,7 +267,10 @@ export function reduce(state: State, op: Op): State {
       return mapMessage(state, op.messageId, (m) => {
         // An encrypted poll: the voter's whole selection replaces their last one. Only the sealed form is kept here; the browser
         // opens it with the poll's key when it draws the tally (components/parley/messages.tsx).
-        if ("cipher" in op) return { ...m, meta: { ...m.meta, votes: { ...(m.meta.votes ?? {}), [op.userId]: op.cipher } } };
+        if ("cipher" in op) {
+          const voteAt = op.at !== undefined ? { voteAt: { ...(m.meta.voteAt ?? {}), [op.userId]: op.at } } : {};
+          return { ...m, meta: { ...m.meta, votes: { ...(m.meta.votes ?? {}), [op.userId]: op.cipher }, ...voteAt } };
+        }
         // Plain polls. Single-choice polls: a new pick replaces the old one. Multi-choice polls: each option toggles on its own.
         const multi = !!m.meta.multi;
         const options = (m.meta.options ?? []).map((o, i) => {

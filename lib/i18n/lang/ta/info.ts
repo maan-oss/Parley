@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ta: Translation<typeof en> = {
-  gone: "இந்த உரையாடல் இனி இங்கு இல்லை.",
-  lockedChat: "பூட்டிய உரையாடல்",
-  groupInfo: "குழுத் தகவல்",
-  contactInfo: "தொடர்புத் தகவல்",
-  channelInfo: "சேனல் தகவல்",
-  backToChat: "உரையாடலுக்குத் திரும்பு",
-  them: "அவர்கள்",
-  admin: "நிர்வாகி",
-  memberAdmin: "{name}, நிர்வாகி",
-  members_one: "{count} உறுப்பினர்",
-  members_other: "{count} உறுப்பினர்கள்",
+  "gone": "இந்த உரையாடல் இனி இங்கு இல்லை.",
+  "lockedChat": "பூட்டிய உரையாடல்",
+  "groupInfo": "குழுத் தகவல்",
+  "contactInfo": "தொடர்புத் தகவல்",
+  "channelInfo": "சேனல் தகவல்",
+  "backToChat": "உரையாடலுக்குத் திரும்பு",
+  "them": "அவர்கள்",
+  "admin": "நிர்வாகி",
+  "memberAdmin": "{name}, நிர்வாகி",
+  "members_one": "{count} உறுப்பினர்",
+  "members_other": "{count} உறுப்பினர்கள்",
   "subtitle.group_one": "குழு · {count} உறுப்பினர்",
   "subtitle.group_other": "குழு · {count} உறுப்பினர்கள்",
   "subtitle.channel_one": "சேனல் · {count} உறுப்பினர்",
   "subtitle.channel_other": "சேனல் · {count} உறுப்பினர்கள்",
-  partOf: "{name} இன் ஒரு பகுதி",
-  editName: "குழுவின் பெயரைத் திருத்து",
-  editDescription: "குழு விளக்கத்தைத் திருத்து",
+  "partOf": "{name} இன் ஒரு பகுதி",
+  "editName": "குழுவின் பெயரைத் திருத்து",
+  "editDescription": "குழு விளக்கத்தைத் திருத்து",
   "description.add": "குழு விளக்கத்தைச் சேர்",
   "description.addHint": "குழு எதற்காக என்பதை மக்களுக்குச் சொல்லுங்கள்",
-  groupName: "குழுவின் பெயர்",
-  groupDescription: "குழு விளக்கம்",
-  descriptionLabel: "விளக்கம்",
-  descriptionHint: "குழுவில் உள்ள அனைவரும், அதன் அழைப்பு இணைப்பைத் திறக்கும் எவரும் விளக்கத்தைப் பார்ப்பார்கள்.",
+  "groupName": "குழுவின் பெயர்",
+  "groupDescription": "குழு விளக்கம்",
+  "descriptionLabel": "விளக்கம்",
+  "descriptionHint": "குழுவில் உள்ள அனைவரும், அதன் அழைப்பு இணைப்பைத் திறக்கும் எவரும் விளக்கத்தைப் பார்ப்பார்கள்.",
   "photo.updated": "குழுப் படம் புதுப்பிக்கப்பட்டது",
   "photo.removed": "குழுப் படம் நீக்கப்பட்டது",
   "action.audio": "ஆடியோ",
   "action.video": "வீடியோ",
   "action.schedule": "திட்டமிடு",
   "action.addPeople": "நபர்களைச் சேர்",
-  addNoMatch: "அதற்குப் பொருந்தும் எவரும் Parley இல் இல்லை.",
-  added: "{name} ஐச் சேர்த்தீர்கள்",
-  addedSomeone: "அவர்களைச் சேர்த்தீர்கள்",
-  shortcutAdded: "உரையாடல்களில் குறுக்குவழி சேர்க்கப்பட்டது",
-  shortcutHint: "உரையாடல்களின் மேலே காட்டப்படும்",
-  disappearingAfter: "{length} க்குப் பிறகு",
-  permissions: "குழு அனுமதிகள்",
-  export: "உரையாடலை ஏற்றுமதி செய்",
+  "addNoMatch": "அதற்குப் பொருந்தும் எவரும் Parley இல் இல்லை.",
+  "added": "{name} ஐச் சேர்த்தீர்கள்",
+  "addedSomeone": "அவர்களைச் சேர்த்தீர்கள்",
+  "shortcutAdded": "உரையாடல்களில் குறுக்குவழி சேர்க்கப்பட்டது",
+  "shortcutHint": "உரையாடல்களின் மேலே காட்டப்படும்",
+  "disappearingAfter": "{length} க்குப் பிறகு",
+  "permissions": "குழு அனுமதிகள்",
+  "export": "உரையாடலை ஏற்றுமதி செய்",
   "joinApproval.title": "புதிய உறுப்பினர்களை அங்கீகரி",
   "joinApproval.onHint": "இணைப்பின் மூலம் சேர்பவர்கள் நிர்வாகி அங்கீகரிக்கும் வரை காத்திருப்பார்கள்.",
   "joinApproval.offHint": "அழைப்பு இணைப்பு உள்ள எவரும் சேரலாம்.",
@@ -52,8 +52,8 @@ export const ta: Translation<typeof en> = {
   "privacy.onHint": "இங்கே ஏற்றுமதி, பகிர்தல் மற்றும் மீடியா சேமிப்பு நிறுத்தப்பட்டுள்ளது.",
   "privacy.offHint": "இந்த உரையாடலில் இருந்து ஏற்றுமதி, பகிர்தல் மற்றும் மீடியா சேமிப்பை நிறுத்துங்கள்.",
   "privacy.adminsOnly": "நிர்வாகிகள் மட்டுமே இதை மாற்ற முடியும்.",
-  exported: "உரையாடல் ஏற்றுமதி செய்யப்பட்டது",
-  exportFile: "{name} - உரையாடல் ஏற்றுமதி.txt",
+  "exported": "உரையாடல் ஏற்றுமதி செய்யப்பட்டது",
+  "exportFile": "{name} - உரையாடல் ஏற்றுமதி.txt",
   "media.title": "மீடியா, இணைப்புகள் மற்றும் ஆவணங்கள்",
   "media.none": "இன்னும் படங்கள் பகிரப்படவில்லை",
   "media.photos_one": "{count} படம்",
@@ -71,6 +71,13 @@ export const ta: Translation<typeof en> = {
   "encryption.explain": "இந்த எண்களை {name} உடன் அவர்களின் தொலைபேசியில் ஒப்பிடுங்கள். பொருந்தினால், இந்த உரையாடலை நீங்கள் இருவர் மட்டுமே படிக்க முடியும்.",
   "encryption.working": "எண்ணைக் கணக்கிடுகிறது…",
   "encryption.failed": "எண்ணைக் கணக்கிட முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யுங்கள்.",
+  "encryption.groupTitle": "செய்திகளும் அழைப்புகளும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன",
+  "encryption.groupExplain": "இந்தக் குழுவில் உள்ளவர்கள் மட்டுமே அவற்றைப் படிக்கவோ கேட்கவோ பகிரவோ முடியும். Parley சர்வராலும் முடியாது.",
+  "encryption.groupSealed": "முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டது",
+  "encryption.groupMessages": "செய்திகள், படங்கள், வீடியோக்கள், குரல் செய்திகள் மற்றும் ஆவணங்கள்",
+  "encryption.groupPolls": "வாக்கெடுப்புகள் மற்றும் பகிரப்பட்ட இருப்பிடங்கள்",
+  "encryption.groupCalls": "குரல் மற்றும் வீடியோ அழைப்புகள்",
+  "encryption.groupName": "குழுவின் பெயரும் விளக்கமும்",
   "block.title": "{name} ஐத் தடுக்கவா?",
   "block.body": "அவர்களால் உங்களுக்குச் செய்தி அனுப்பவோ அழைக்கவோ முடியாது, நீங்களும் ஒருவரின் புதுப்பிப்புகளை மற்றவர் பார்க்க மாட்டீர்கள்.",
   "block.action": "தடு",
@@ -178,8 +185,8 @@ export const ta: Translation<typeof en> = {
   "media.emptyDocsText": "இந்த உரையாடலில் பகிரப்பட்ட ஆவணங்கள் இங்கே தோன்றும்.",
   "media.emptyLinks": "இன்னும் இணைப்புகள் இல்லை",
   "media.emptyLinksText": "இந்த உரையாடலில் அனுப்பப்பட்ட இணைப்புகள் இங்கே தோன்றும்.",
-  starredNone: "எதுவுமில்லை",
-  bannerView: "{name} இன் பேனரைப் பார்",
+  "starredNone": "எதுவுமில்லை",
+  "bannerView": "{name} இன் பேனரைப் பார்",
   "section.chat": "உரையாடல் அமைப்புகள்",
   "section.privacy": "தனியுரிமையும் பாதுகாப்பும்",
   "mute.offHint": "ஒலிகளும் எச்சரிக்கைகளும் இயக்கத்தில் உள்ளன",
@@ -227,11 +234,11 @@ export const ta: Translation<typeof en> = {
   "export.incEvents": "குழு நிகழ்வுகள், யார் சேர்ந்தார் அல்லது வெளியேறினார் போன்றவை",
   "export.incMedia": "படங்கள், வீடியோக்கள் மற்றும் கோப்புகள் பெயர் மூலம் மட்டும்",
   "export.incPrivate": "இந்தச் சாதனத்தில் சேமிக்கப்படும். யாருக்கும் தெரிவிக்கப்படாது.",
-  addedTo: "{group} இல் {name} ஐச் சேர்த்தீர்கள்",
-  nameHint: "குழுவில் உள்ள அனைவரும் புதிய பெயரைப் பார்ப்பார்கள், நீங்கள் அதை மாற்றியதாக ஒரு வரியும் இருக்கும்.",
-  nameSaved: "குழுவின் பெயர் புதுப்பிக்கப்பட்டது",
-  descriptionSaved: "விளக்கம் புதுப்பிக்கப்பட்டது",
-  descriptionRemoved: "விளக்கம் நீக்கப்பட்டது",
+  "addedTo": "{group} இல் {name} ஐச் சேர்த்தீர்கள்",
+  "nameHint": "குழுவில் உள்ள அனைவரும் புதிய பெயரைப் பார்ப்பார்கள், நீங்கள் அதை மாற்றியதாக ஒரு வரியும் இருக்கும்.",
+  "nameSaved": "குழுவின் பெயர் புதுப்பிக்கப்பட்டது",
+  "descriptionSaved": "விளக்கம் புதுப்பிக்கப்பட்டது",
+  "descriptionRemoved": "விளக்கம் நீக்கப்பட்டது",
   "report.titleName": "{name} ஐப் புகார் செய்",
   "report.introContact": "என்ன தவறு? மிக நெருக்கமான காரணத்தைத் தேர்ந்தெடுங்கள். நீங்கள் புகார் செய்ததை {name} அறிய மாட்டார்.",
   "report.introGroup": "என்ன தவறு? மிக நெருக்கமான காரணத்தைத் தேர்ந்தெடுங்கள். நீங்கள் புகார் செய்ததைக் குழு அறியாது.",
@@ -303,37 +310,48 @@ export const ta: Translation<typeof en> = {
   "delete.reportText": "என்ன தவறு என்று Parley-இடம் சொல்லுங்கள், பிறகு உரையாடலை நீக்குங்கள்.",
   "delete.groupReport": "புகார் செய், வெளியேறி நீக்கு",
   "delete.groupReportText": "நீங்கள் போவதற்கு முன் என்ன தவறு என்று Parley-இடம் சொல்லுங்கள்.",
-  "encryption.groupTitle": "செய்திகளும் அழைப்புகளும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன",
-  "encryption.groupExplain": "இந்தக் குழுவில் உள்ளவர்கள் மட்டுமே அவற்றைப் படிக்கவோ கேட்கவோ பகிரவோ முடியும். Parley சர்வராலும் முடியாது.",
-  "encryption.groupSealed": "முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டது",
-  "encryption.groupMessages": "செய்திகள், படங்கள், வீடியோக்கள், குரல் செய்திகள் மற்றும் ஆவணங்கள்",
-  "encryption.groupPolls": "வாக்கெடுப்புகள் மற்றும் பகிரப்பட்ட இருப்பிடங்கள்",
-  "encryption.groupCalls": "குரல் மற்றும் வீடியோ அழைப்புகள்",
-  "encryption.groupName": "குழுவின் பெயரும் விளக்கமும்",
-  "encryption.groupNotYet": "இன்னும் குறியாக்கம் செய்யப்படாதவை: குழுப் படம், குழுவில் யார் உள்ளனர், அதன் நிர்வாகிகள் யார், நிகழ்வுகள், எதிர்வினைகள் மற்றும் பின் செய்யப்பட்ட செய்திகள்.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "அறிவிப்புகள்",
+  "notify.tone": "செய்தி ஒலி",
+  "notify.default": "இயல்புநிலை ({name})",
+  "notify.silent": "அமைதி",
+  "notify.silentHint": "ஒலியோ அதிர்வோ இல்லை; அறிவிப்புகள் அமைதியாக வரும்",
+  "notify.play": "{name} ஐ இயக்கு",
+  "notify.vibrate": "அதிர்வு",
+  "notify.vibrateDefault": "இயல்புநிலை",
+  "notify.vibrateOff": "முடக்கம்",
+  "notify.vibrateShort": "குறுகியது",
+  "notify.vibrateLong": "நீண்டது",
+  "notify.vibrateNone": "இந்தச் சாதனம் Parley க்கு அதிர்வதில்லை. உங்கள் தொலைபேசியில் இந்தத் தேர்வு இருந்தும் பொருந்தும்.",
+  "notify.vibrateHint": "Parley திறந்திருக்கும்போது இந்த உரையாடலின் செய்தி இப்படி அதிரும், தொலைபேசி அனுமதிக்கும் இடங்களில் அதன் அறிவிப்புகளும் அதிரும்.",
+  "notify.summary": "{tone} · {vibration} அதிர்வு",
+  "notify.note": "இந்த உரையாடலுக்கு மட்டும், உங்கள் எல்லாச் சாதனங்களிலும். Parley மூடியிருக்கும்போது வரும் அறிவிப்புகள் தொலைபேசியின் சொந்த ஒலியைப் பயன்படுத்தும், உரையாடல் அமைதியில் இருந்தால் அமைதியாக வரும்.",
+  "common.title_one": "{count} பொதுக் குழு",
+  "common.title_other": "{count} பொதுக் குழுக்கள்",
+  "common.none": "பொதுக் குழுக்கள் இல்லை",
+  "common.create": "{name} உடன் குழுவை உருவாக்கு",
+  "common.all_one": "{count} ஐயும் பார்",
+  "common.all_other": "எல்லா {count} ஐயும் பார்",
+  "common.less": "குறைவாகக் காட்டு",
+  "common.justYou": "நீங்களும் {name} உம்",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

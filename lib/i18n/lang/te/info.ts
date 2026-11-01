@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const te: Translation<typeof en> = {
-  gone: "ఈ చాట్ ఇక ఇక్కడ లేదు.",
-  lockedChat: "లాక్ చేసిన చాట్",
-  groupInfo: "గ్రూప్ సమాచారం",
-  contactInfo: "కాంటాక్ట్ సమాచారం",
-  channelInfo: "ఛానల్ సమాచారం",
-  backToChat: "చాట్‌కి తిరిగి వెళ్ళండి",
-  them: "వారిని",
-  admin: "అడ్మిన్",
-  memberAdmin: "{name}, అడ్మిన్",
-  members_one: "{count} సభ్యుడు",
-  members_other: "{count} మంది సభ్యులు",
+  "gone": "ఈ చాట్ ఇక ఇక్కడ లేదు.",
+  "lockedChat": "లాక్ చేసిన చాట్",
+  "groupInfo": "గ్రూప్ సమాచారం",
+  "contactInfo": "కాంటాక్ట్ సమాచారం",
+  "channelInfo": "ఛానల్ సమాచారం",
+  "backToChat": "చాట్‌కి తిరిగి వెళ్ళండి",
+  "them": "వారిని",
+  "admin": "అడ్మిన్",
+  "memberAdmin": "{name}, అడ్మిన్",
+  "members_one": "{count} సభ్యుడు",
+  "members_other": "{count} మంది సభ్యులు",
   "subtitle.group_one": "గ్రూప్ · {count} సభ్యుడు",
   "subtitle.group_other": "గ్రూప్ · {count} మంది సభ్యులు",
   "subtitle.channel_one": "ఛానల్ · {count} సభ్యుడు",
   "subtitle.channel_other": "ఛానల్ · {count} మంది సభ్యులు",
-  partOf: "{name}లో భాగం",
-  editName: "గ్రూప్ పేరు ఎడిట్ చేయండి",
-  editDescription: "గ్రూప్ వివరణ ఎడిట్ చేయండి",
+  "partOf": "{name}లో భాగం",
+  "editName": "గ్రూప్ పేరు ఎడిట్ చేయండి",
+  "editDescription": "గ్రూప్ వివరణ ఎడిట్ చేయండి",
   "description.add": "గ్రూప్ వివరణ జోడించండి",
   "description.addHint": "గ్రూప్ దేనికోసమో ప్రజలకు చెప్పండి",
-  groupName: "గ్రూప్ పేరు",
-  groupDescription: "గ్రూప్ వివరణ",
-  descriptionLabel: "వివరణ",
-  descriptionHint: "గ్రూప్‌లోని ప్రతి ఒక్కరూ, అలాగే దాని ఇన్‌వైట్ లింక్ తెరిచిన ఎవరైనా వివరణ చూస్తారు.",
+  "groupName": "గ్రూప్ పేరు",
+  "groupDescription": "గ్రూప్ వివరణ",
+  "descriptionLabel": "వివరణ",
+  "descriptionHint": "గ్రూప్‌లోని ప్రతి ఒక్కరూ, అలాగే దాని ఇన్‌వైట్ లింక్ తెరిచిన ఎవరైనా వివరణ చూస్తారు.",
   "photo.updated": "గ్రూప్ ఫోటో అప్‌డేట్ అయింది",
   "photo.removed": "గ్రూప్ ఫోటో తీసేయబడింది",
   "action.audio": "ఆడియో",
   "action.video": "వీడియో",
   "action.schedule": "షెడ్యూల్",
   "action.addPeople": "వ్యక్తులను జోడించండి",
-  addNoMatch: "Parleyలో అలాంటి వారు ఎవరూ లేరు.",
-  added: "{name}ని జోడించారు",
-  addedSomeone: "వారిని జోడించారు",
-  shortcutAdded: "చాట్‌లకు షార్ట్‌కట్ జోడించబడింది",
-  shortcutHint: "చాట్‌ల పైభాగంలో కనిపిస్తుంది",
-  disappearingAfter: "{length} తర్వాత",
-  permissions: "గ్రూప్ అనుమతులు",
-  export: "చాట్ ఎగుమతి చేయండి",
+  "addNoMatch": "Parleyలో అలాంటి వారు ఎవరూ లేరు.",
+  "added": "{name}ని జోడించారు",
+  "addedSomeone": "వారిని జోడించారు",
+  "shortcutAdded": "చాట్‌లకు షార్ట్‌కట్ జోడించబడింది",
+  "shortcutHint": "చాట్‌ల పైభాగంలో కనిపిస్తుంది",
+  "disappearingAfter": "{length} తర్వాత",
+  "permissions": "గ్రూప్ అనుమతులు",
+  "export": "చాట్ ఎగుమతి చేయండి",
   "joinApproval.title": "కొత్త సభ్యులను ఆమోదించండి",
   "joinApproval.onHint": "ఇన్‌వైట్ లింక్‌తో చేరే వారు అడ్మిన్ ఆమోదం కోసం వేచి ఉంటారు.",
   "joinApproval.offHint": "ఇన్‌వైట్ లింక్ ఉన్న ఎవరైనా చేరవచ్చు.",
@@ -52,8 +52,8 @@ export const te: Translation<typeof en> = {
   "privacy.onHint": "ఇక్కడ ఎగుమతి, ఫార్వర్డ్ చేయడం మరియు మీడియా సేవ్ చేయడం ఆఫ్‌లో ఉన్నాయి.",
   "privacy.offHint": "ఈ చాట్ నుండి ఎగుమతి, ఫార్వర్డ్ చేయడం మరియు మీడియా సేవ్ చేయడం ఆపండి.",
   "privacy.adminsOnly": "దీన్ని అడ్మిన్‌లు మాత్రమే మార్చగలరు.",
-  exported: "చాట్ ఎగుమతి అయింది",
-  exportFile: "{name} - చాట్ ఎగుమతి.txt",
+  "exported": "చాట్ ఎగుమతి అయింది",
+  "exportFile": "{name} - చాట్ ఎగుమతి.txt",
   "media.title": "మీడియా, లింక్‌లు మరియు డాక్స్",
   "media.none": "ఇంకా ఫోటోలు షేర్ చేయలేదు",
   "media.photos_one": "{count} ఫోటో",
@@ -71,6 +71,13 @@ export const te: Translation<typeof en> = {
   "encryption.explain": "ఈ సంఖ్యలను వారి ఫోన్‌లో {name}తో సరిపోల్చండి. సరిపోలితే, ఈ చాట్‌ను మీ ఇద్దరే చదవగలరు.",
   "encryption.working": "సంఖ్యను లెక్కిస్తోంది…",
   "encryption.failed": "సంఖ్యను లెక్కించలేకపోయాం. కొంచెం తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "encryption.groupTitle": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి",
+  "encryption.groupExplain": "ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు. Parley సర్వర్ కూడా చేయలేదు.",
+  "encryption.groupSealed": "ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది",
+  "encryption.groupMessages": "మెసేజ్‌లు, ఫోటోలు, వీడియోలు, వాయిస్ మెసేజ్‌లు మరియు డాక్యుమెంట్‌లు",
+  "encryption.groupPolls": "పోల్స్ మరియు షేర్ చేసిన లొకేషన్‌లు",
+  "encryption.groupCalls": "వాయిస్ మరియు వీడియో కాల్స్",
+  "encryption.groupName": "గ్రూప్ పేరు మరియు వివరణ",
   "block.title": "{name}ని బ్లాక్ చేయాలా?",
   "block.body": "వారు మీకు మెసేజ్ లేదా కాల్ చేయలేరు, మరియు మీరు ఒకరి అప్‌డేట్‌లు ఒకరు చూడలేరు.",
   "block.action": "బ్లాక్ చేయండి",
@@ -178,8 +185,8 @@ export const te: Translation<typeof en> = {
   "media.emptyDocsText": "ఈ చాట్‌లో షేర్ చేసిన డాక్యుమెంట్‌లు ఇక్కడ కనిపిస్తాయి.",
   "media.emptyLinks": "ఇంకా లింక్‌లు లేవు",
   "media.emptyLinksText": "ఈ చాట్‌లో పంపిన లింక్‌లు ఇక్కడ కనిపిస్తాయి.",
-  starredNone: "ఏదీ లేదు",
-  bannerView: "{name} బ్యానర్ చూడండి",
+  "starredNone": "ఏదీ లేదు",
+  "bannerView": "{name} బ్యానర్ చూడండి",
   "section.chat": "చాట్ సెట్టింగ్‌లు",
   "section.privacy": "గోప్యత మరియు భద్రత",
   "mute.offHint": "శబ్దాలు మరియు అలర్ట్‌లు ఆన్‌లో ఉన్నాయి",
@@ -227,11 +234,11 @@ export const te: Translation<typeof en> = {
   "export.incEvents": "గ్రూప్ సంఘటనలు, ఎవరు చేరారో లేదా వెళ్ళారో",
   "export.incMedia": "ఫోటోలు, వీడియోలు మరియు ఫైల్‌లు పేరు ద్వారా మాత్రమే",
   "export.incPrivate": "ఈ పరికరంలో సేవ్ అవుతుంది. ఎవరికీ తెలియదు.",
-  addedTo: "మీరు {name}ని {group}లో జోడించారు",
-  nameHint: "గ్రూప్‌లోని ప్రతి ఒక్కరూ కొత్త పేరు చూస్తారు, దాన్ని మీరు మార్చారని చెప్పే లైన్‌తో.",
-  nameSaved: "గ్రూప్ పేరు అప్‌డేట్ అయింది",
-  descriptionSaved: "వివరణ అప్‌డేట్ అయింది",
-  descriptionRemoved: "వివరణ తీసేయబడింది",
+  "addedTo": "మీరు {name}ని {group}లో జోడించారు",
+  "nameHint": "గ్రూప్‌లోని ప్రతి ఒక్కరూ కొత్త పేరు చూస్తారు, దాన్ని మీరు మార్చారని చెప్పే లైన్‌తో.",
+  "nameSaved": "గ్రూప్ పేరు అప్‌డేట్ అయింది",
+  "descriptionSaved": "వివరణ అప్‌డేట్ అయింది",
+  "descriptionRemoved": "వివరణ తీసేయబడింది",
   "report.titleName": "{name}ని నివేదించండి",
   "report.introContact": "సమస్య ఏమిటి? దగ్గరగా ఉండే కారణం ఎంచుకోండి. మీరు వారిని నివేదించారని {name}కి చెప్పబడదు.",
   "report.introGroup": "సమస్య ఏమిటి? దగ్గరగా ఉండే కారణం ఎంచుకోండి. మీరు దాన్ని నివేదించారని గ్రూప్‌కి చెప్పబడదు.",
@@ -303,37 +310,48 @@ export const te: Translation<typeof en> = {
   "delete.reportText": "Parleyకి ఏమి తప్పో చెప్పి, ఆ తర్వాత చాట్‌ను తొలగించండి.",
   "delete.groupReport": "నివేదించి, వెళ్ళి తొలగించండి",
   "delete.groupReportText": "మీరు వెళ్ళే ముందు Parleyకి ఏమి తప్పో చెప్పండి.",
-  "encryption.groupTitle": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి",
-  "encryption.groupExplain": "ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు. Parley సర్వర్ కూడా చేయలేదు.",
-  "encryption.groupSealed": "ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది",
-  "encryption.groupMessages": "మెసేజ్‌లు, ఫోటోలు, వీడియోలు, వాయిస్ మెసేజ్‌లు మరియు డాక్యుమెంట్‌లు",
-  "encryption.groupPolls": "పోల్స్ మరియు షేర్ చేసిన లొకేషన్‌లు",
-  "encryption.groupCalls": "వాయిస్ మరియు వీడియో కాల్స్",
-  "encryption.groupName": "గ్రూప్ పేరు మరియు వివరణ",
-  "encryption.groupNotYet": "ఇంకా ఎన్‌క్రిప్ట్ కానివి: గ్రూప్ ఫోటో, గ్రూప్‌లో ఎవరున్నారు, దాని అడ్మిన్‌లు ఎవరు, ఈవెంట్‌లు, రియాక్షన్‌లు మరియు పిన్ చేసిన మెసేజ్‌లు.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "నోటిఫికేషన్‌లు",
+  "notify.tone": "మెసేజ్ టోన్",
+  "notify.default": "డిఫాల్ట్ ({name})",
+  "notify.silent": "సైలెంట్",
+  "notify.silentHint": "శబ్దం లేదా వైబ్రేషన్ ఉండదు; అలర్ట్‌లు నిశ్శబ్దంగా వస్తాయి",
+  "notify.play": "{name} ప్లే చేయండి",
+  "notify.vibrate": "వైబ్రేషన్",
+  "notify.vibrateDefault": "డిఫాల్ట్",
+  "notify.vibrateOff": "ఆఫ్",
+  "notify.vibrateShort": "చిన్నది",
+  "notify.vibrateLong": "పొడవైనది",
+  "notify.vibrateNone": "ఈ పరికరం Parley కోసం వైబ్రేట్ అవ్వదు. మీ ఫోన్‌లో మాత్రం ఈ ఎంపిక వర్తిస్తుంది.",
+  "notify.vibrateHint": "Parley తెరిచి ఉన్నప్పుడు ఈ చాట్‌లోని మెసేజ్ ఇలా వైబ్రేట్ అవుతుంది, ఫోన్ అనుమతించిన చోట దాని అలర్ట్‌లు కూడా.",
+  "notify.summary": "{tone} · {vibration} వైబ్రేషన్",
+  "notify.note": "ఈ చాట్‌కు మాత్రమే, మీ అన్ని పరికరాల్లో. Parley మూసి ఉన్నప్పుడు అలర్ట్‌లు ఫోన్ సొంత శబ్దాన్ని వాడతాయి, చాట్ సైలెంట్‌లో ఉంటే నిశ్శబ్దంగా వస్తాయి.",
+  "common.title_one": "{count} ఉమ్మడి గ్రూప్",
+  "common.title_other": "{count} ఉమ్మడి గ్రూప్‌లు",
+  "common.none": "ఉమ్మడి గ్రూప్‌లు లేవు",
+  "common.create": "{name}తో గ్రూప్ సృష్టించండి",
+  "common.all_one": "{count} చూడండి",
+  "common.all_other": "మొత్తం {count} చూడండి",
+  "common.less": "తక్కువ చూపించండి",
+  "common.justYou": "మీరు, {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ur: Translation<typeof en> = {
-  "new.chooseContacts": "رابطے منتخب کریں",
-  "new.checkContacts_one": "{count} رابطہ چیک کریں",
-  "new.checkContacts_other": "{count} رابطے چیک کریں",
-  "new.noNumbers": "آپ کے کسی بھی رابطے کا نمبر نہیں ہے۔",
-  "new.contactsDenied": "Parley کو آپ کے رابطوں تک رسائی درکار ہے۔ اسے اپنے فون کی ترتیبات میں اجازت دیں۔",
   "imported": "درآمد شدہ چیٹس",
+  "new.scanQr": "QR کوڈ اسکین کریں",
+  "new.scanQrHint": "کسی کا کوڈ اسکین کر کے اسے پیغام بھیجیں",
+  "contactLink.message": "پیغام",
+  "contactLink.opening": "کھولا جا رہا ہے…",
+  "contactLink.notNow": "ابھی نہیں",
+  "contactLink.self": "یہ آپ کا اپنا QR کوڈ ہے۔ لوگ آپ کو پیغام بھیجنے کے لیے اسے اسکین کرتے ہیں۔",
+  "contactLink.signedOut": "{name} کو پیغام بھیجنے کے لیے Parley میں سائن ان کریں۔",
+  "contactLink.invalidTitle": "یہ QR کوڈ اب درست نہیں ہے",
+  "contactLink.invalidText": "ہو سکتا ہے اسے ری سیٹ کر دیا گیا ہو۔ اس شخص سے اس کا موجودہ کوڈ یا لنک مانگیں۔",
+  "contactLink.openParley": "Parley کھولیں",
   "new.fromContacts": "آپ کے فون کے رابطوں سے",
   "new.fromContactsHint": "اپنے رابطوں کے نمبر چیک کریں",
   "new.importing": "چیک ہو رہا ہے…",
   "new.importNote": "Parley یہ نمبر ایک بار چیک کرتا ہے اور ان میں سے کوئی بھی نمبر محفوظ نہیں رکھتا۔",
   "new.importNone": "ان میں سے کوئی بھی نمبر Parley پر نہیں ہے۔",
-  title: "چیٹس",
-  backToChats: "چیٹس پر واپس جائیں",
-  archived: "آرکائیو",
-  locked: "لاک شدہ چیٹس",
-  starred: "ستارہ شدہ پیغامات",
-  newChat: "نئی چیٹ",
-  messageYourself: "خود کو پیغام",
-  messageYourselfHint: "اپنے لیے نوٹس اور یاد دہانیاں",
-  hideList: "چیٹس چھپائیں",
-  showList: "چیٹس دکھائیں",
-  lockAgain: "چیٹس دوبارہ لاک کریں",
-  lockedHidden: "لاک شدہ چیٹس دوبارہ چھپ گئی ہیں",
-  lockedNote: "جب تک آپ انہیں اپنے PIN سے نہیں کھولتے، یہ چیٹس، چیٹس کی فہرست اور تلاش سے چھپی رہیں گی۔ ان کے الرٹس میں نہ نام دکھائے جاتے ہیں نہ متن۔",
-  lockedNew: "لاک شدہ چیٹس، نئے پیغامات",
-  typing: "ٹائپ کر رہے ہیں",
-  typingNames_one: "{names} ٹائپ کر رہا ہے",
-  typingNames_other: "{names} ٹائپ کر رہے ہیں",
-  recording: "آڈیو ریکارڈ کر رہے ہیں",
-  recordingNames_one: "{names} آڈیو ریکارڈ کر رہا ہے",
-  recordingNames_other: "{names} آڈیو ریکارڈ کر رہے ہیں",
-  mentionYou: "@آپ",
-  mentioned: "آپ کا ذکر کیا گیا",
-  unread_one: "{count} غیر پڑھا",
-  unread_other: "{count} غیر پڑھے",
-  unreadMuted_one: "{count} غیر پڑھا، خاموش",
-  unreadMuted_other: "{count} غیر پڑھے، خاموش",
-  selected_one: "{count} منتخب",
-  selected_other: "{count} منتخب",
+  "new.chooseContacts": "رابطے منتخب کریں",
+  "new.checkContacts_one": "{count} رابطہ چیک کریں",
+  "new.checkContacts_other": "{count} رابطے چیک کریں",
+  "new.noNumbers": "آپ کے کسی بھی رابطے کا نمبر نہیں ہے۔",
+  "new.contactsDenied": "Parley کو آپ کے رابطوں تک رسائی درکار ہے۔ اسے اپنے فون کی ترتیبات میں اجازت دیں۔",
+  "title": "چیٹس",
+  "backToChats": "چیٹس پر واپس جائیں",
+  "archived": "آرکائیو",
+  "locked": "لاک شدہ چیٹس",
+  "starred": "ستارہ شدہ پیغامات",
+  "newChat": "نئی چیٹ",
+  "messageYourself": "خود کو پیغام",
+  "messageYourselfHint": "اپنے لیے نوٹس اور یاد دہانیاں",
+  "hideList": "چیٹس چھپائیں",
+  "showList": "چیٹس دکھائیں",
+  "lockAgain": "چیٹس دوبارہ لاک کریں",
+  "lockedHidden": "لاک شدہ چیٹس دوبارہ چھپ گئی ہیں",
+  "lockedNote": "جب تک آپ انہیں اپنے PIN سے نہیں کھولتے، یہ چیٹس، چیٹس کی فہرست اور تلاش سے چھپی رہیں گی۔ ان کے الرٹس میں نہ نام دکھائے جاتے ہیں نہ متن۔",
+  "lockedNew": "لاک شدہ چیٹس، نئے پیغامات",
+  "typing": "ٹائپ کر رہے ہیں",
+  "typingNames_one": "{names} ٹائپ کر رہا ہے",
+  "typingNames_other": "{names} ٹائپ کر رہے ہیں",
+  "recording": "آڈیو ریکارڈ کر رہے ہیں",
+  "recordingNames_one": "{names} آڈیو ریکارڈ کر رہا ہے",
+  "recordingNames_other": "{names} آڈیو ریکارڈ کر رہے ہیں",
+  "recordingVideo": "ویڈیو ریکارڈ کر رہے ہیں",
+  "recordingVideoNames_one": "{names} ویڈیو ریکارڈ کر رہا ہے",
+  "recordingVideoNames_other": "{names} ویڈیو ریکارڈ کر رہے ہیں",
+  "mentionYou": "@آپ",
+  "mentioned": "آپ کا ذکر کیا گیا",
+  "unread_one": "{count} غیر پڑھا",
+  "unread_other": "{count} غیر پڑھے",
+  "unreadMuted_one": "{count} غیر پڑھا، خاموش",
+  "unreadMuted_other": "{count} غیر پڑھے، خاموش",
+  "selected_one": "{count} منتخب",
+  "selected_other": "{count} منتخب",
   "filter.label": "چیٹس فلٹر کریں",
   "filter.all": "تمام",
   "filter.unread": "غیر پڑھی",
   "filter.groups": "گروپس",
   "filter.personal": "ذاتی",
+  "filter.favorites": "پسندیدہ",
+  "favorites.title": "پسندیدہ",
+  "favorites.add": "پسندیدہ میں شامل کریں",
+  "favorites.remove": "پسندیدہ سے ہٹائیں",
+  "favorites.added": "{name} پسندیدہ میں شامل ہو گیا",
+  "favorites.removed": "{name} پسندیدہ سے ہٹا دیا گیا",
+  "favorites.full": "پسندیدہ بھر گئے ہیں ({max})۔ پہلے کوئی ایک ہٹائیں۔",
+  "favorites.edit": "پسندیدہ میں ترمیم کریں",
+  "favorites.editNote": "آپ کے منتخب کردہ لوگ اور گروپس، آپ کی ترتیب میں۔ یہ چیٹس میں پسندیدہ کے تحت نظر آتے ہیں، اور لوگ کالز میں سب سے اوپر۔ جگہ بدلنے کے لیے ہینڈل سے گھسیٹیں۔",
+  "favorites.none": "ابھی کوئی پسندیدہ نہیں",
+  "favorites.noneHint": "جن لوگوں اور گروپس سے آپ سب سے زیادہ بات کرتے ہیں انہیں شامل کریں، تاکہ ایک ٹیپ میں ان تک پہنچ سکیں۔",
+  "favorites.emptyText": "جو چیٹس آپ سب سے زیادہ کھولتے ہیں انہیں شامل کریں، وہ آپ کی ترتیب میں یہاں موجود رہیں گی۔",
+  "favorites.emptyAction": "پسندیدہ شامل کریں",
+  "favorites.addTitle": "پسندیدہ میں شامل کریں",
+  "favorites.addMore": "لوگ یا گروپس شامل کریں",
+  "favorites.addOne": "{name} کو شامل کریں",
+  "favorites.search": "چیٹس تلاش کریں",
+  "favorites.noMatch": "شامل کرنے کے لیے مزید کوئی چیٹ نہیں",
+  "favorites.count": "{max} میں سے {shown}",
+  "favorites.move": "{name} کی جگہ بدلیں",
+  "favorites.removeOne": "{name} کو پسندیدہ سے ہٹائیں",
+  "favorites.group": "گروپ",
+  "favorites.person": "رابطہ",
+  "favorites.rowTitle": "پسندیدہ",
+  "favorites.rowHint": "پسندیدہ میں دکھایا گیا",
   "folders.new": "نیا فولڈر",
   "folders.edit": "فولڈر میں ترمیم کریں",
   "folders.name": "فولڈر کا نام",
@@ -122,7 +160,7 @@ export const ur: Translation<typeof en> = {
   "group.created": "گروپ “{name}” بن گیا",
   "starredEmpty.title": "کوئی ستارہ شدہ پیغام نہیں",
   "starredEmpty.text": "کسی پیغام کو دبا کر رکھیں، پھر “ستارہ لگائیں” منتخب کریں۔ وہ یہاں ظاہر ہو گا۔",
-  starredUnstar: "پیغام سے ستارہ ہٹائیں",
+  "starredUnstar": "پیغام سے ستارہ ہٹائیں",
   "nav.label": "بنیادی",
   "nav.chats": "چیٹس",
   "nav.people": "لوگ",
@@ -140,6 +178,9 @@ export const ur: Translation<typeof en> = {
   "connection.connecting": "کنیکٹ ہو رہا ہے…",
   "connection.waiting": "نیٹ ورک کا انتظار ہے",
   "connection.back": "کنیکٹ ہو گیا",
+  "update.ready": "اپ ڈیٹ تیار ہے",
+  "update.restart": "دوبارہ شروع کریں",
+  "update.later": "ابھی نہیں",
   "nav.unread_one": "{label}، {count} غیر پڑھا پیغام",
   "nav.unread_other": "{label}، {count} غیر پڑھے پیغامات",
   "palette.placeholder": "چیٹس اور پیغامات میں تلاش کریں",
@@ -159,14 +200,16 @@ export const ur: Translation<typeof en> = {
   "refreshed": "تازہ ترین ہے",
   "search.archived": "آرکائیو شدہ چیٹس میں تلاش کریں",
   "search.messages": "پیغامات",
+  "search.groupsInCommon": "مشترکہ گروپس",
+  "search.withNames": "{names} کے ساتھ",
   "swipe.mute": "خاموش",
   "swipe.unmute": "آواز بحال",
   "swipe.read": "پڑھا ہوا",
   "swipe.unread": "غیر پڑھا",
-  archivedKeep: "نئے پیغامات آنے پر بھی یہ چیٹس آرکائیو میں رہتی ہیں۔",
-  archivedReturn: "نیا پیغام آنے پر چیٹ دوبارہ چیٹس میں آ جاتی ہے۔",
+  "archivedKeep": "نئے پیغامات آنے پر بھی یہ چیٹس آرکائیو میں رہتی ہیں۔",
+  "archivedReturn": "نیا پیغام آنے پر چیٹ دوبارہ چیٹس میں آ جاتی ہے۔",
   "palette.recent": "حالیہ چیٹس",
-  resizeList: "چیٹس کی فہرست کا سائز بدلیں",
+  "resizeList": "چیٹس کی فہرست کا سائز بدلیں",
   "empty.showAll": "تمام چیٹس دکھائیں",
   "feedback.title": "خرابی کی اطلاع دیں",
   "feedback.intro": "ہمیں بتائیں کیا غلط ہوا",
@@ -196,134 +239,92 @@ export const ur: Translation<typeof en> = {
   "nav.theme": "تھیم",
   "nav.themeLightShort": "لائٹ",
   "nav.themeDarkShort": "ڈارک",
-  "recordingVideo": "ویڈیو ریکارڈ کر رہے ہیں",
-  "recordingVideoNames_one": "{names} ویڈیو ریکارڈ کر رہا ہے",
-  "recordingVideoNames_other": "{names} ویڈیو ریکارڈ کر رہے ہیں",
-  "new.scanQr": "QR کوڈ اسکین کریں",
-  "new.scanQrHint": "کسی کا کوڈ اسکین کر کے اسے پیغام بھیجیں",
-  "contactLink.message": "پیغام",
-  "contactLink.opening": "کھولا جا رہا ہے…",
-  "contactLink.notNow": "ابھی نہیں",
-  "contactLink.self": "یہ آپ کا اپنا QR کوڈ ہے۔ لوگ آپ کو پیغام بھیجنے کے لیے اسے اسکین کرتے ہیں۔",
-  "contactLink.signedOut": "{name} کو پیغام بھیجنے کے لیے Parley میں سائن ان کریں۔",
-  "contactLink.invalidTitle": "یہ QR کوڈ اب درست نہیں ہے",
-  "contactLink.invalidText": "ہو سکتا ہے اسے ری سیٹ کر دیا گیا ہو۔ اس شخص سے اس کا موجودہ کوڈ یا لنک مانگیں۔",
-  "contactLink.openParley": "Parley کھولیں",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "پیغام کی درخواستیں",
+  "requests.row_one": "پیغام کی درخواستیں، {count} منتظر",
+  "requests.row_other": "پیغام کی درخواستیں، {count} منتظر",
+  "requests.note": "ان لوگوں کے پیغامات جو آپ کے رابطوں میں نہیں ہیں۔ ان کی کوئی آواز نہیں آتی، اور جب تک آپ قبول نہ کریں بھیجنے والے کو پتا نہیں چلتا کہ آپ نے انہیں پڑھ لیا ہے۔",
+  "requests.search": "درخواستیں تلاش کریں",
+  "requests.empty": "کوئی پیغام کی درخواست نہیں",
+  "requests.accept": "قبول کریں",
+  "requests.delete": "حذف کریں",
+  "requests.block": "بلاک کریں",
+  "requests.report": "رپورٹ کریں",
+  "requests.accepted": "{name} کو چیٹس میں منتقل کر دیا گیا",
+  "requests.deleted": "درخواست حذف ہو گئی",
+  "requests.blocked": "{name} بلاک ہو گیا",
+  "requests.blockTitle": "{name} کو بلاک کریں؟",
+  "requests.blockBody": "وہ آپ کو نہ پیغام بھیج سکیں گے نہ کال کر سکیں گے، اور یہ درخواست حذف ہو جائے گی۔",
+  "requests.panel": "پیغام کی درخواست",
+  "requests.notContact": "{name} آپ کے رابطوں میں نہیں ہے",
+  "requests.noGroups": "کوئی مشترکہ گروپ نہیں",
+  "requests.oneGroup": "آپ دونوں {name} میں ہیں",
+  "requests.groups_one": "{count} مشترکہ گروپ",
+  "requests.groups_other": "{count} مشترکہ گروپس",
+  "requests.explain": "جب تک آپ قبول نہ کریں انہیں پتا نہیں چلے گا کہ آپ نے ان کے پیغامات پڑھ لیے ہیں۔ جواب دینے سے بھی قبول ہو جاتا ہے۔",
+  "requests.scam": "ممکنہ دھوکا",
+  "requests.addedBy": "{name} نے شامل کیا · جائزے کے لیے ٹیپ کریں",
+  "requests.reviewGroup": "آپ کے جائزے کا منتظر",
+  "reminder.alertTitle": "یاد دہانی",
+  "reminder.alertBody": "آپ نے ایک پیغام کی یاد دہانی مانگی تھی",
+  "reminder.menu": "یاد دلائیں",
+  "reminder.menuSet": "یاد دہانی · {when}",
+  "reminder.title": "اس پیغام کی یاد دلائیں",
+  "reminder.inHour": "1 گھنٹے میں",
+  "reminder.tonight": "آج رات",
+  "reminder.tomorrow": "کل صبح",
+  "reminder.custom": "دن اور وقت منتخب کریں",
+  "reminder.setAt": "{when} یاد دلائیں",
+  "reminder.setFor": "یاد دہانی {when} کے لیے سیٹ ہو گئی",
+  "reminder.tomorrowAt": "کل، {time}",
+  "reminder.dayAt": "{day}، {time}",
+  "reminder.remove": "یاد دہانی ہٹائیں",
+  "reminder.removed": "یاد دہانی ہٹا دی گئی",
+  "reminder.badTime": "ابھی سے ایک منٹ بعد سے لے کر ایک سال تک کا وقت منتخب کریں۔",
+  "reminder.note": "یہ یاد دہانی صرف آپ کو نظر آتی ہے۔ یہ کس بارے میں ہے، وہ آپ کی ڈیوائسز پر انکرپٹ رہتا ہے: Parley کا سرور صرف یہ رکھتا ہے کہ آپ کو کب یاد دلانا ہے۔",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat} میں {name}: {text}",
+  "reminder.from": "{name} کا ایک پیغام",
+  "reminder.fromIn": "{chat} میں {name} کا ایک پیغام",
+  "reminder.yours": "آپ کا پیغام",
+  "reminder.yoursIn": "{chat} میں آپ کا پیغام",
+  "reminder.open": "پیغام پر جائیں",
+  "reminder.dismiss": "یاد دہانی بند کریں",
+  "reminder.gone": "یہ پیغام اب چیٹ میں موجود نہیں",
+  "reminder.set": "یاد دہانی سیٹ ہو گئی",
+  "alerts.off": "ڈیسک ٹاپ الرٹس بند ہیں",
+  "alerts.dismiss": "بند کریں",
+  "select.start": "چیٹس منتخب کریں",
+  "select.count": "{count} منتخب",
+  "select.cancel": "انتخاب منسوخ کریں",
+  "select.bar": "منتخب چیٹس کے لیے کارروائیاں",
+  "select.read": "پڑھا ہوا نشان زد کریں",
+  "select.archive": "آرکائیو کریں",
+  "select.favourite": "پسندیدہ بنائیں",
+  "select.unfavourite": "پسندیدہ سے ہٹائیں",
+  "select.mute": "خاموش کریں",
+  "select.unmute": "آواز بحال کریں",
+  "select.delete": "حذف کریں",
+  "select.deleteTitle": "منتخب چیٹس حذف کریں؟",
+  "select.deleteBody": "یہ اپنے پیغامات سمیت آپ کی چیٹس کی فہرست سے ہٹ جائیں گی۔ اگر ان میں کوئی گروپ ہے تو پہلے اسے چھوڑ دیا جائے گا۔",
+  "select.deleteAction": "چیٹس حذف کریں",
+  "folders.addTo": "فولڈر میں شامل کریں",
+  "folders.addToRow": "اس چیٹ کے لیے فولڈر منتخب کریں",
+  "folders.addToHint": "ان فولڈرز پر نشان لگائیں جن میں یہ چیٹ نظر آنی چاہیے۔",
+  "folders.addToNone": "ابھی آپ کا کوئی فولڈر نہیں ہے۔ ایک فولڈر بنائیں، پھر یہ چیٹ اس میں شامل کریں۔",
+  "folders.saved": "فولڈرز محفوظ ہو گئے",
+  "select.marked_one": "{count} چیٹ پڑھی ہوئی نشان زد ہو گئی",
+  "select.marked_other": "{count} چیٹس پڑھی ہوئی نشان زد ہو گئیں",
+  "select.archived_one": "{count} چیٹ آرکائیو ہو گئی",
+  "select.archived_other": "{count} چیٹس آرکائیو ہو گئیں",
+  "select.deleted_one": "{count} چیٹ حذف ہو گئی",
+  "select.deleted_other": "{count} چیٹس حذف ہو گئیں",
+  "select.muted_one": "{count} چیٹ خاموش ہو گئی",
+  "select.muted_other": "{count} چیٹس خاموش ہو گئیں",
+  "select.unmuted_one": "{count} چیٹ کی آواز بحال ہو گئی",
+  "select.unmuted_other": "{count} چیٹس کی آواز بحال ہو گئی",
+  "select.favourited_one": "{count} چیٹ پسندیدہ میں شامل ہو گئی",
+  "select.favourited_other": "{count} چیٹس پسندیدہ میں شامل ہو گئیں",
+  "select.unfavourited_one": "{count} چیٹ پسندیدہ سے نکال دی گئی",
+  "select.unfavourited_other": "{count} چیٹس پسندیدہ سے نکال دی گئیں",
+  "alert.reacted": "Reacted to your message",
 };

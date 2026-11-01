@@ -336,4 +336,5 @@ export const en = {
   "select.favourited_other": "{count} chats added to favourites",
   "select.unfavourited_one": "{count} chat taken out of favourites",
   "select.unfavourited_other": "{count} chats taken out of favourites",
+  "alert.reacted": "Reacted to your message",
 } satisfies Messages;

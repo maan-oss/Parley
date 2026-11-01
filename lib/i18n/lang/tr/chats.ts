@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const tr: Translation<typeof en> = {
-  "new.chooseContacts": "Kişileri seçin",
-  "new.checkContacts_one": "{count} kişiyi kontrol et",
-  "new.checkContacts_other": "{count} kişiyi kontrol et",
-  "new.noNumbers": "Kişilerinizin hiçbirinin numarası yok.",
-  "new.contactsDenied": "Parley’in kişilerinize erişmesi gerekiyor. Telefonunuzun ayarlarından izin verin.",
   "imported": "İçe aktarılan sohbetler",
+  "new.scanQr": "QR kodu tara",
+  "new.scanQrHint": "Birinin kodunu tarayarak ona mesaj gönderin",
+  "contactLink.message": "Mesaj",
+  "contactLink.opening": "Açılıyor…",
+  "contactLink.notNow": "Şimdi değil",
+  "contactLink.self": "Bu sizin QR kodunuz. Başkaları size mesaj göndermek için bunu tarar.",
+  "contactLink.signedOut": "{name} kişisine mesaj göndermek için Parley’e giriş yapın.",
+  "contactLink.invalidTitle": "Bu QR kodu artık geçerli değil",
+  "contactLink.invalidText": "Sıfırlanmış olabilir. Kişiden güncel kodunu veya bağlantısını isteyin.",
+  "contactLink.openParley": "Parley’i aç",
   "new.fromContacts": "Telefonunuzdaki kişilerden",
   "new.fromContactsHint": "Kişilerinizdeki numaraları kontrol edin",
   "new.importing": "Kontrol ediliyor…",
   "new.importNote": "Parley bu numaraları bir kez kontrol eder ve hiçbirini saklamaz.",
   "new.importNone": "Bu numaraların hiçbiri Parley’de değil.",
-  title: "Sohbetler",
-  backToChats: "Sohbetlere dön",
-  archived: "Arşivlenmiş",
-  locked: "Kilitli sohbetler",
-  starred: "Yıldızlı mesajlar",
-  newChat: "Yeni sohbet",
-  messageYourself: "Kendinize mesaj yazın",
-  messageYourselfHint: "Kendiniz için notlar ve hatırlatıcılar",
-  hideList: "Sohbetleri gizle",
-  showList: "Sohbetleri göster",
-  lockAgain: "Sohbetleri yeniden kilitle",
-  lockedHidden: "Kilitli sohbetler yeniden gizlendi",
-  lockedNote: "PIN’inizle açana kadar Sohbetler ve aramada gizli kalır. Bunlardan gelen bildirimlerde ad ya da metin görünmez.",
-  lockedNew: "Kilitli sohbetler, yeni mesajlar",
-  typing: "yazıyor",
-  typingNames_one: "{names} yazıyor",
-  typingNames_other: "{names} yazıyor",
-  recording: "ses kaydediyor",
-  recordingNames_one: "{names} ses kaydediyor",
-  recordingNames_other: "{names} ses kaydediyor",
-  mentionYou: "@siz",
-  mentioned: "Sizden bahsetti",
-  unread_one: "{count} okunmamış",
-  unread_other: "{count} okunmamış",
-  unreadMuted_one: "{count} okunmamış, sessize alındı",
-  unreadMuted_other: "{count} okunmamış, sessize alındı",
-  selected_one: "{count} seçili",
-  selected_other: "{count} seçili",
+  "new.chooseContacts": "Kişileri seçin",
+  "new.checkContacts_one": "{count} kişiyi kontrol et",
+  "new.checkContacts_other": "{count} kişiyi kontrol et",
+  "new.noNumbers": "Kişilerinizin hiçbirinin numarası yok.",
+  "new.contactsDenied": "Parley’in kişilerinize erişmesi gerekiyor. Telefonunuzun ayarlarından izin verin.",
+  "title": "Sohbetler",
+  "backToChats": "Sohbetlere dön",
+  "archived": "Arşivlenmiş",
+  "locked": "Kilitli sohbetler",
+  "starred": "Yıldızlı mesajlar",
+  "newChat": "Yeni sohbet",
+  "messageYourself": "Kendinize mesaj yazın",
+  "messageYourselfHint": "Kendiniz için notlar ve hatırlatıcılar",
+  "hideList": "Sohbetleri gizle",
+  "showList": "Sohbetleri göster",
+  "lockAgain": "Sohbetleri yeniden kilitle",
+  "lockedHidden": "Kilitli sohbetler yeniden gizlendi",
+  "lockedNote": "PIN’inizle açana kadar Sohbetler ve aramada gizli kalır. Bunlardan gelen bildirimlerde ad ya da metin görünmez.",
+  "lockedNew": "Kilitli sohbetler, yeni mesajlar",
+  "typing": "yazıyor",
+  "typingNames_one": "{names} yazıyor",
+  "typingNames_other": "{names} yazıyor",
+  "recording": "ses kaydediyor",
+  "recordingNames_one": "{names} ses kaydediyor",
+  "recordingNames_other": "{names} ses kaydediyor",
+  "recordingVideo": "video kaydediyor",
+  "recordingVideoNames_one": "{names} video kaydediyor",
+  "recordingVideoNames_other": "{names} video kaydediyor",
+  "mentionYou": "@siz",
+  "mentioned": "Sizden bahsetti",
+  "unread_one": "{count} okunmamış",
+  "unread_other": "{count} okunmamış",
+  "unreadMuted_one": "{count} okunmamış, sessize alındı",
+  "unreadMuted_other": "{count} okunmamış, sessize alındı",
+  "selected_one": "{count} seçili",
+  "selected_other": "{count} seçili",
   "filter.label": "Sohbetleri filtrele",
   "filter.all": "Tümü",
   "filter.unread": "Okunmamış",
   "filter.groups": "Gruplar",
   "filter.personal": "Kişisel",
+  "filter.favorites": "Sık kullanılanlar",
+  "favorites.title": "Sık kullanılanlar",
+  "favorites.add": "Sık kullanılanlara ekle",
+  "favorites.remove": "Sık kullanılanlardan kaldır",
+  "favorites.added": "{name} sık kullanılanlara eklendi",
+  "favorites.removed": "{name} sık kullanılanlardan kaldırıldı",
+  "favorites.full": "Sık kullanılanlar dolu ({max}). Önce birini kaldırın.",
+  "favorites.edit": "Sık kullanılanları düzenle",
+  "favorites.editNote": "Seçtiğiniz kişiler ve gruplar, sizin belirlediğiniz sırayla. Sohbetler’de Sık kullanılanlar altında, kişiler ise Aramalar’ın en üstünde görünür. Taşımak için tutamacından sürükleyin.",
+  "favorites.none": "Henüz sık kullanılan yok",
+  "favorites.noneHint": "Tek dokunuşla ulaşmak için en çok konuştuğunuz kişileri ve grupları ekleyin.",
+  "favorites.emptyText": "En sık açtığınız sohbetleri ekleyin; burada sizin sıranızla bekler.",
+  "favorites.emptyAction": "Sık kullanılan ekle",
+  "favorites.addTitle": "Sık kullanılanlara ekle",
+  "favorites.addMore": "Kişi veya grup ekle",
+  "favorites.addOne": "Ekle: {name}",
+  "favorites.search": "Sohbetlerde ara",
+  "favorites.noMatch": "Eklenecek başka sohbet yok",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "Taşı: {name}",
+  "favorites.removeOne": "Sık kullanılanlardan kaldır: {name}",
+  "favorites.group": "Grup",
+  "favorites.person": "Kişi",
+  "favorites.rowTitle": "Sık kullanılan",
+  "favorites.rowHint": "Sık kullanılanlarda gösterilir",
   "folders.new": "Yeni klasör",
   "folders.edit": "Klasörü düzenle",
   "folders.name": "Klasör adı",
@@ -122,7 +160,7 @@ export const tr: Translation<typeof en> = {
   "group.created": "“{name}” grubu oluşturuldu",
   "starredEmpty.title": "Yıldızlı mesaj yok",
   "starredEmpty.text": "Bir mesaja basılı tutun, ardından Yıldızla’yı seçin. Mesaj burada görünür.",
-  starredUnstar: "Yıldızı kaldır",
+  "starredUnstar": "Yıldızı kaldır",
   "nav.label": "Ana gezinme",
   "nav.chats": "Sohbetler",
   "nav.people": "Kişiler",
@@ -140,6 +178,9 @@ export const tr: Translation<typeof en> = {
   "connection.connecting": "Bağlanılıyor…",
   "connection.waiting": "Ağ bekleniyor",
   "connection.back": "Bağlandı",
+  "update.ready": "Güncelleme hazır",
+  "update.restart": "Yeniden başlat",
+  "update.later": "Şimdi değil",
   "nav.unread_one": "{label}, {count} okunmamış mesaj",
   "nav.unread_other": "{label}, {count} okunmamış mesaj",
   "palette.placeholder": "Sohbet ve mesajlarda ara",
@@ -159,14 +200,16 @@ export const tr: Translation<typeof en> = {
   "refreshed": "Güncel",
   "search.archived": "Arşivlenmiş sohbetlerde ara",
   "search.messages": "Mesajlar",
+  "search.groupsInCommon": "Ortak gruplar",
+  "search.withNames": "{names} ile",
   "swipe.mute": "Sessize al",
   "swipe.unmute": "Sesi aç",
   "swipe.read": "Okundu",
   "swipe.unread": "Okunmadı",
-  archivedKeep: "Yeni mesaj geldiğinde bu sohbetler arşivde kalır.",
-  archivedReturn: "Yeni mesaj geldiğinde sohbet Sohbetler’e geri döner.",
+  "archivedKeep": "Yeni mesaj geldiğinde bu sohbetler arşivde kalır.",
+  "archivedReturn": "Yeni mesaj geldiğinde sohbet Sohbetler’e geri döner.",
   "palette.recent": "Son sohbetler",
-  resizeList: "Sohbet listesinin boyutunu değiştir",
+  "resizeList": "Sohbet listesinin boyutunu değiştir",
   "empty.showAll": "Tüm sohbetleri göster",
   "feedback.title": "Hata bildir",
   "feedback.intro": "Neyin ters gittiğini bize anlatın",
@@ -196,134 +239,92 @@ export const tr: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Açık",
   "nav.themeDarkShort": "Koyu",
-  "recordingVideo": "video kaydediyor",
-  "recordingVideoNames_one": "{names} video kaydediyor",
-  "recordingVideoNames_other": "{names} video kaydediyor",
-  "new.scanQr": "QR kodu tara",
-  "new.scanQrHint": "Birinin kodunu tarayarak ona mesaj gönderin",
-  "contactLink.message": "Mesaj",
-  "contactLink.opening": "Açılıyor…",
-  "contactLink.notNow": "Şimdi değil",
-  "contactLink.self": "Bu sizin QR kodunuz. Başkaları size mesaj göndermek için bunu tarar.",
-  "contactLink.signedOut": "{name} kişisine mesaj göndermek için Parley’e giriş yapın.",
-  "contactLink.invalidTitle": "Bu QR kodu artık geçerli değil",
-  "contactLink.invalidText": "Sıfırlanmış olabilir. Kişiden güncel kodunu veya bağlantısını isteyin.",
-  "contactLink.openParley": "Parley’i aç",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "Mesaj istekleri",
+  "requests.row_one": "Mesaj istekleri, {count} bekliyor",
+  "requests.row_other": "Mesaj istekleri, {count} bekliyor",
+  "requests.note": "Kişilerinizde olmayan kişilerden gelen mesajlar. Ses çıkarmazlar ve siz kabul edene kadar gönderen, mesajlarını okuduğunuzu bilmez.",
+  "requests.search": "İsteklerde ara",
+  "requests.empty": "Mesaj isteği yok",
+  "requests.accept": "Kabul et",
+  "requests.delete": "Sil",
+  "requests.block": "Engelle",
+  "requests.report": "Bildir",
+  "requests.accepted": "{name} Sohbetler’e taşındı",
+  "requests.deleted": "İstek silindi",
+  "requests.blocked": "{name} engellendi",
+  "requests.blockTitle": "{name} engellensin mi?",
+  "requests.blockBody": "Bu kişi size mesaj gönderemez veya sizi arayamaz ve bu istek silinir.",
+  "requests.panel": "Mesaj isteği",
+  "requests.notContact": "{name} kişilerinizde yok",
+  "requests.noGroups": "Ortak grup yok",
+  "requests.oneGroup": "İkiniz de {name} grubundasınız",
+  "requests.groups_one": "{count} ortak grup",
+  "requests.groups_other": "{count} ortak grup",
+  "requests.explain": "Siz kabul edene kadar mesajlarını okuduğunuzu bilmezler. Yanıt vermek de isteği kabul eder.",
+  "requests.scam": "Olası dolandırıcılık",
+  "requests.addedBy": "Ekleyen: {name} · İncelemek için dokunun",
+  "requests.reviewGroup": "İncelemenizi bekliyor",
+  "reminder.alertTitle": "Hatırlatıcı",
+  "reminder.alertBody": "Bir mesajın size hatırlatılmasını istemiştiniz",
+  "reminder.menu": "Hatırlat",
+  "reminder.menuSet": "Hatırlatıcı · {when}",
+  "reminder.title": "Bu mesajı bana hatırlat",
+  "reminder.inHour": "1 saat sonra",
+  "reminder.tonight": "Bu akşam",
+  "reminder.tomorrow": "Yarın sabah",
+  "reminder.custom": "Gün ve saat seçin",
+  "reminder.setAt": "Hatırlat: {when}",
+  "reminder.setFor": "Hatırlatıcı kuruldu: {when}",
+  "reminder.tomorrowAt": "Yarın {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "Hatırlatıcıyı kaldır",
+  "reminder.removed": "Hatırlatıcı kaldırıldı",
+  "reminder.badTime": "Bir dakika sonrası ile bir yıl sonrası arasında bir zaman seçin.",
+  "reminder.note": "Bu hatırlatıcıyı yalnızca siz görürsünüz. Neyle ilgili olduğu cihazlarınızda şifreli kalır: Parley’in sunucusu yalnızca size ne zaman hatırlatacağını bilir.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat} · {name}: {text}",
+  "reminder.from": "{name} adlı kişiden bir mesaj",
+  "reminder.fromIn": "{chat} içinde {name} adlı kişiden bir mesaj",
+  "reminder.yours": "Mesajınız",
+  "reminder.yoursIn": "{chat} içindeki mesajınız",
+  "reminder.open": "Mesaja git",
+  "reminder.dismiss": "Hatırlatıcıyı kapat",
+  "reminder.gone": "Bu mesaj artık sohbette yok",
+  "reminder.set": "Hatırlatıcı kuruldu",
+  "alerts.off": "Masaüstü uyarıları kapalı",
+  "alerts.dismiss": "Kapat",
+  "select.start": "Sohbetleri seç",
+  "select.count": "{count} seçildi",
+  "select.cancel": "Seçimi iptal et",
+  "select.bar": "Seçilen sohbetler için işlemler",
+  "select.read": "Okundu olarak işaretle",
+  "select.archive": "Arşivle",
+  "select.favourite": "Sık kullanılanlara ekle",
+  "select.unfavourite": "Sık kullanılanlardan kaldır",
+  "select.mute": "Sessize al",
+  "select.unmute": "Sesi aç",
+  "select.delete": "Sil",
+  "select.deleteTitle": "Seçilen sohbetler silinsin mi?",
+  "select.deleteBody": "Bu sohbetler mesajlarıyla birlikte Sohbetler listenizden kaldırılır. Aralarında grup varsa önce gruptan çıkılır.",
+  "select.deleteAction": "Sohbetleri sil",
+  "folders.addTo": "Klasöre ekle",
+  "folders.addToRow": "Bu sohbet için bir klasör seçin",
+  "folders.addToHint": "Bu sohbetin görüneceği klasörleri işaretleyin.",
+  "folders.addToNone": "Henüz klasörünüz yok. Bir klasör oluşturun, sonra bu sohbeti ona ekleyin.",
+  "folders.saved": "Klasörler kaydedildi",
+  "select.marked_one": "{count} sohbet okundu olarak işaretlendi",
+  "select.marked_other": "{count} sohbet okundu olarak işaretlendi",
+  "select.archived_one": "{count} sohbet arşivlendi",
+  "select.archived_other": "{count} sohbet arşivlendi",
+  "select.deleted_one": "{count} sohbet silindi",
+  "select.deleted_other": "{count} sohbet silindi",
+  "select.muted_one": "{count} sohbet sessize alındı",
+  "select.muted_other": "{count} sohbet sessize alındı",
+  "select.unmuted_one": "{count} sohbetin sesi açıldı",
+  "select.unmuted_other": "{count} sohbetin sesi açıldı",
+  "select.favourited_one": "{count} sohbet sık kullanılanlara eklendi",
+  "select.favourited_other": "{count} sohbet sık kullanılanlara eklendi",
+  "select.unfavourited_one": "{count} sohbet sık kullanılanlardan çıkarıldı",
+  "select.unfavourited_other": "{count} sohbet sık kullanılanlardan çıkarıldı",
+  "alert.reacted": "Reacted to your message",
 };

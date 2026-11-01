@@ -139,7 +139,10 @@ export function deviceLabel(userAgent: string): string {
 export async function createSession(userId: string, device: string): Promise<string> {
   const token = randomToken();
   const now = Date.now();
-  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen) VALUES (?, ?, ?, ?, ?, ?)", [sha256(token), randomToken().slice(0, 22), userId, device, now, now]);
+  const id = randomToken().slice(0, 22);
+  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen) VALUES (?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now]);
+  // The person's other devices hear about it (Security notifications), once the sign-in has gone through.
+  void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device));
   return token;
 }
 

@@ -2,21 +2,13 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ru: Translation<typeof en> = {
-  "appLock.biometric": "Разблокировать отпечатком или лицом",
-  "appLock.useBiometric": "Использовать отпечаток или лицо",
-  "appLock.biometricReason": "Разблокировать Parley",
-  "import.media.clear": "Очистить медиа",
-  "import.media.clearTitle": "Удалить медиафайлы со всех ваших устройств?",
-  "import.media.clearText": "Фото, видео и файлы из этого чата будут удалены со всех ваших устройств. Сообщения останутся.",
-  "import.media.clearConfirm": "Очистить медиа",
-  "import.media.cleared": "Медиафайлы удалены",
   "import.contacts.title": "Контакты из файла",
   "import.contacts.text": "Используйте файл контактов (.vcf) с телефона, iCloud или Google Contacts.",
   "import.contacts.choose": "Выберите файл контактов",
   "import.contacts.count_one": "{count} контакт с номером",
+  "import.contacts.count_other": "{count} контакта с номером",
   "import.contacts.count_few": "{count} контакта с номером",
   "import.contacts.count_many": "{count} контактов с номером",
-  "import.contacts.count_other": "{count} контакта с номером",
   "import.contacts.find": "Найти в Parley",
   "import.contacts.error": "В этом файле нет контактов с номером.",
   "import.row.title": "Импорт чатов",
@@ -25,13 +17,13 @@ export const ru: Translation<typeof en> = {
   "import.empty.title": "Нет импортированных чатов",
   "import.empty.text": "Импортированные чаты защищены сквозным шифрованием. Они отображаются на всех ваших устройствах, а Parley не может их прочитать.",
   "import.count_one": "{count} сообщение",
+  "import.count_other": "{count} сообщения",
   "import.count_few": "{count} сообщения",
   "import.count_many": "{count} сообщений",
-  "import.count_other": "{count} сообщения",
   "import.files_one": "{count} файл",
+  "import.files_other": "{count} файла",
   "import.files_few": "{count} файла",
   "import.files_many": "{count} файлов",
-  "import.files_other": "{count} файла",
   "import.choose": "Выбрать файл",
   "import.another": "Выбрать другой файл",
   "import.reading": "Чтение файла…",
@@ -40,17 +32,17 @@ export const ru: Translation<typeof en> = {
   "import.review.me": "Какое имя ваше?",
   "import.review.notSure": "Не знаю",
   "import.review.import_one": "Импортировать {count} чат",
+  "import.review.import_other": "Импортировать {count} чата",
   "import.review.import_few": "Импортировать {count} чата",
   "import.review.import_many": "Импортировать {count} чатов",
-  "import.review.import_other": "Импортировать {count} чата",
   "import.review.none": "Выберите чат",
   "import.saving": "Импорт… {done} из {total}",
   "import.done.title": "Чаты импортированы",
   "import.done.text": "Они уже здесь и будут появляться на других ваших устройствах по мере синхронизации.",
   "import.missing_one": "{count} файл не был в экспорте, поэтому его нельзя показать.",
+  "import.missing_other": "{count} файла не были в экспорте, поэтому их нельзя показать.",
   "import.missing_few": "{count} файла не были в экспорте, поэтому их нельзя показать.",
   "import.missing_many": "{count} файлов не было в экспорте, поэтому их нельзя показать.",
-  "import.missing_other": "{count} файла не были в экспорте, поэтому их нельзя показать.",
   "import.error.notExport": "Это не экспорт из WhatsApp или Telegram.",
   "import.error.read": "Parley не смог прочитать этот файл.",
   "import.viewer.note": "Сквозное шифрование. Parley не может прочитать эти чаты, но они отображаются на всех ваших устройствах.",
@@ -64,18 +56,8 @@ export const ru: Translation<typeof en> = {
   "import.how.title": "Как экспортировать",
   "import.how.whatsapp": "В WhatsApp откройте чат и выберите «Экспорт чата». Выберите «Включить медиафайлы», чтобы перенести фото и голосовые сообщения, затем сохраните файл.",
   "import.how.telegram": "В Telegram Desktop выберите «Экспорт истории чата» и укажите JSON. Затем выберите этот файл здесь.",
-  "chats.showUpdates": "Показать обновления",
-  "chats.showUpdatesOn": "Обновления отображаются в списке чатов",
-  "chats.showUpdatesOff": "Обновления скрыты из списка чатов",
-  "notify.testAlert": "Отправить тестовое уведомление",
-  "notify.testAlertSub": "Отправляется по одному на каждое ваше устройство",
-  "notify.testAlertOff": "Сначала включите уведомления выше",
-  "notify.testAlertSend": "Отправить",
-  "notify.testSent": "Тестовое уведомление отправлено. Оно должно прийти в течение нескольких секунд.",
-  "notify.testNone": "Ни одно устройство пока не настроено на получение уведомлений.",
-  "notify.testBody": "Уведомления работают на этом устройстве.",
   "privacy.messagesQuestion": "Кто может писать вам",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Если человек не может вам написать, он узнает об этом при попытке начать чат.",
   "privacy.noMessagesSub": "Никто не может начать с вами чат",
   "backup.sub": "Храните сообщения в файле, который открывается только вашей кодовой фразой",
   "backup.saveTitle": "Сохранить резервную копию",
@@ -85,26 +67,148 @@ export const ru: Translation<typeof en> = {
   "backup.save": "Сохранить копию",
   "backup.saving": "Создаём резервную копию…",
   "backup.saved_one": "Сохранена резервная копия: {count} сообщение.",
+  "backup.saved_other": "Сохранена резервная копия: {count} сообщения.",
   "backup.saved_few": "Сохранена резервная копия: {count} сообщения.",
   "backup.saved_many": "Сохранена резервная копия: {count} сообщений.",
-  "backup.saved_other": "Сохранена резервная копия: {count} сообщения.",
   "backup.restoreTitle": "Восстановить резервную копию",
   "backup.restoreBody": "Выберите файл резервной копии и введите его кодовую фразу. Сообщения вернутся в этот браузер, и страница перезагрузится.",
   "backup.file": "Файл резервной копии",
   "backup.restore": "Восстановить",
   "backup.restoring": "Восстанавливаем…",
   "backup.restored_one": "Восстановлено сообщение: {count}. Перезагружаем…",
+  "backup.restored_other": "Восстановлено сообщения: {count}. Перезагружаем…",
   "backup.restored_few": "Восстановлено сообщения: {count}. Перезагружаем…",
   "backup.restored_many": "Восстановлено сообщений: {count}. Перезагружаем…",
-  "backup.restored_other": "Восстановлено сообщения: {count}. Перезагружаем…",
-  back: "Назад к настройкам",
-  title: "Настройки",
+  "section.chatBackup": "Резервная копия чатов",
+  "chatBackup.row": "Резервная копия чатов",
+  "chatBackup.rowOff": "Выкл.",
+  "chatBackup.rowLast": "Последняя копия: {when}",
+  "chatBackup.rowNone": "Вкл., первая копия ещё не готова",
+  "chatBackup.offTitle": "Сохраняйте копию чатов",
+  "chatBackup.offBody": "Верните свои сообщения, если потеряете или смените телефон, — другое устройство не понадобится. Открыть копию можно только вашим ключом восстановления или ключом доступа. Parley этого не может.",
+  "chatBackup.turnOn": "Включить резервное копирование",
+  "chatBackup.onTitle": "Резервная копия чатов создана",
+  "chatBackup.noneYetTitle": "Резервное копирование включено",
+  "chatBackup.noneYet": "Первая резервная копия ещё не готова.",
+  "chatBackup.lastBackup": "Последняя копия",
+  "chatBackup.size": "Размер",
+  "chatBackup.when": "{day}, {time}",
+  "chatBackup.madeHere": "Создана на этом устройстве",
+  "chatBackup.madeOn": "Создана на устройстве {device}",
+  "chatBackup.otherDevice": "Резервные копии создаёт устройство {device}. Создайте копию сейчас, чтобы дальше их создавало это устройство.",
+  "chatBackup.deviceGone": "Устройство, которое создавало резервные копии, вышло из аккаунта. Создайте копию сейчас, чтобы продолжить с этого устройства.",
+  "chatBackup.olderOnServer": "На сервере Parley хранится более старая копия, чем последняя созданная этим устройством, поэтому пора создать новую.",
+  "chatBackup.backUpNow": "Создать копию",
+  "chatBackup.preparing": "Шифруем ваши сообщения…",
+  "chatBackup.backingUp": "Создаём копию… {percent}",
+  "chatBackup.sent": "Отправлено {size} со сквозным шифрованием",
+  "chatBackup.finishing": "Завершаем…",
+  "chatBackup.doneToast": "Резервная копия чатов создана.",
+  "chatBackup.settings": "Резервное копирование",
+  "chatBackup.frequency": "Автоматическое копирование",
+  "chatBackup.daily": "Ежедневно",
+  "chatBackup.dailySub": "Раз в день, пока Parley открыт",
+  "chatBackup.weekly": "Еженедельно",
+  "chatBackup.weeklySub": "Раз в неделю, пока Parley открыт",
+  "chatBackup.monthly": "Ежемесячно",
+  "chatBackup.monthlySub": "Раз в месяц, пока Parley открыт",
+  "chatBackup.off": "Выкл.",
+  "chatBackup.offSub": "Только когда вы нажимаете «Создать копию»",
+  "chatBackup.videos": "Включать видео",
+  "chatBackup.videosOn": "Видео будут воспроизводиться на новом телефоне",
+  "chatBackup.videosOff": "Видео останутся заблокированными на новом телефоне",
+  "chatBackup.wifi": "Только через Wi-Fi",
+  "chatBackup.wifiOn": "Автоматическое копирование ждёт Wi-Fi",
+  "chatBackup.wifiOff": "Автоматическое копирование использует и мобильный интернет",
+  "chatBackup.settingsNote": "В резервной копии хранятся тексты сообщений и ключи к вашим фото, видео и документам. Сами файлы остаются на сервере Parley в зашифрованном виде, поэтому копия получается небольшой.",
+  "chatBackup.protection": "Сквозное шифрование",
+  "chatBackup.byKey": "Защищено ключом восстановления",
+  "chatBackup.byKeySub": "Открывается вашим 64-значным ключом",
+  "chatBackup.byPasskey": "Защищено ключом доступа",
+  "chatBackup.byPasskeySub": "Открывается отпечатком пальца, лицом или блокировкой экрана",
+  "chatBackup.protectionNote": "Parley не может открыть вашу резервную копию или сбросить её ключ. Без ключа восстановления или ключа доступа копию нельзя восстановить.",
+  "chatBackup.changeTitle": "Изменить защиту",
+  "chatBackup.changeKey": "Сменить ключ восстановления",
+  "chatBackup.changeKeySub": "Получите новый ключ. Старый перестанет работать.",
+  "chatBackup.usePasskey": "Использовать ключ доступа",
+  "chatBackup.usePasskeySub": "Открывайте копию отпечатком пальца, лицом или блокировкой экрана",
+  "chatBackup.useKey": "Использовать ключ восстановления",
+  "chatBackup.useKeySub": "64-значный ключ, который работает на любом телефоне",
+  "chatBackup.changeNote": "Резервная копия сразу будет зашифрована заново. После этого старая защита перестанет работать.",
+  "chatBackup.restoreRow": "Восстановить из копии",
+  "chatBackup.restoreRowSub": "Вернуть сообщения из резервной копии на это устройство",
+  "chatBackup.fileGroup": "Файл резервной копии",
+  "chatBackup.fileRow": "Файл резервной копии",
+  "chatBackup.turnOff": "Выключить резервное копирование",
+  "chatBackup.turnOffSub": "Удаляет вашу копию с сервера Parley",
+  "chatBackup.turnOffTitle": "Выключить резервное копирование чатов?",
+  "chatBackup.turnOffBody": "Резервная копия будет сразу удалена с сервера Parley. Сообщения на ваших устройствах останутся.",
+  "chatBackup.turnOffAction": "Выключить",
+  "chatBackup.turnedOff": "Резервное копирование чатов выключено. Копия удалена.",
+  "chatBackup.protectTitle": "Защитите резервную копию",
+  "chatBackup.protectBody": "Выберите, чем будет открываться резервная копия. Parley не может её открыть и не сможет сбросить защиту за вас.",
+  "chatBackup.passkeyOption": "Ключ доступа",
+  "chatBackup.passkeyOptionSub": "Отпечаток пальца, лицо или блокировка экрана. Лучший вариант, если ваши ключи доступа переносятся на новый телефон.",
+  "chatBackup.passkeyNo": "В этом браузере нельзя защитить резервную копию ключом доступа.",
+  "chatBackup.keyOption": "64-значный ключ восстановления",
+  "chatBackup.keyOptionSub": "Запишите его или сохраните в менеджере паролей. Работает на любом телефоне.",
+  "chatBackup.recommended": "Рекомендуется",
+  "chatBackup.continue": "Продолжить",
+  "chatBackup.keyTitle": "Ваш ключ восстановления",
+  "chatBackup.keyBody": "Запишите его или сохраните в надёжном месте, не на этом телефоне. Он понадобится, чтобы восстановить чаты, а Parley не сможет показать его снова.",
+  "chatBackup.keyAria": "Ключ восстановления: 16 групп по 4 цифры",
+  "chatBackup.copy": "Копировать",
+  "chatBackup.copied": "Ключ скопирован. Вставьте его в надёжное место.",
+  "chatBackup.download": "Сохранить как файл",
+  "chatBackup.saved": "Я сохранил(а) ключ",
+  "chatBackup.group": "Группа {n}",
+  "chatBackup.groupDigits": "Группа {n}: {digits}",
+  "chatBackup.confirmTitle": "Подтвердите ключ",
+  "chatBackup.confirmBody": "Введите группы {a} и {b} ключа восстановления, чтобы убедиться, что он у вас есть.",
+  "chatBackup.confirmWrong": "Не совпадает с вашим ключом. Проверьте эти две группы и попробуйте снова.",
+  "chatBackup.showAgain": "Показать ключ",
+  "chatBackup.confirm": "Включить резервное копирование",
+  "chatBackup.confirmChange": "Использовать новый ключ",
+  "chatBackup.passkeyWaiting": "Используйте ключ доступа, чтобы защитить копию…",
+  "chatBackup.passkeyName": "Резервная копия чатов",
+  "chatBackup.keyFileTitle": "Резервная копия чатов Parley: ключ восстановления для @{handle}",
+  "chatBackup.keyFileNote": "Храните его в надёжном месте, не на телефоне. Он открывает резервную копию чатов, и Parley не может его сбросить.",
+  "chatBackup.restoreTitle": "Восстановите чаты",
+  "chatBackup.restoreFrom": "Копия от {when}",
+  "chatBackup.restoreSize": "{size}, создана на устройстве {device}",
+  "chatBackup.restoreBody": "Введите ключ восстановления, который вы сохранили при включении резервного копирования.",
+  "chatBackup.restorePasskeyBody": "Эта копия защищена ключом доступа. Используйте его, чтобы восстановить чаты.",
+  "chatBackup.keyLabel": "Ключ восстановления",
+  "chatBackup.keyPlaceholder": "64 цифры",
+  "chatBackup.keyCount": "{count} из 64 цифр",
+  "chatBackup.restore": "Восстановить",
+  "chatBackup.restorePasskey": "Восстановить с ключом доступа",
+  "chatBackup.notNow": "Не сейчас",
+  "chatBackup.checking": "Проверяем ключ…",
+  "chatBackup.downloading": "{got} из {total}",
+  "chatBackup.restoring": "Восстановление… {percent}",
+  "chatBackup.restoredTitle": "Чаты восстановлены",
+  "chatBackup.restored_one": "Из резервной копии восстановлено {count} сообщение.",
+  "chatBackup.restored_other": "Из резервной копии восстановлено {count} сообщения.",
+  "chatBackup.restored_few": "Из резервной копии восстановлено {count} сообщения.",
+  "chatBackup.restored_many": "Из резервной копии восстановлено {count} сообщений.",
+  "chatBackup.restoredNone": "Всё из резервной копии уже было на этом устройстве.",
+  "chatBackup.restoredNote": "Сообщение, пришедшее после {when}, будет показано как «Ждём это сообщение», пока вы не нажмёте «Запросить снова» — тогда телефон отправителя пришлёт его ещё раз.",
+  "chatBackup.close": "Готово",
+  "chatBackup.unlockTitle": "Копирование с этого устройства",
+  "chatBackup.unlockBody": "Введите ключ восстановления один раз, чтобы это устройство могло создавать резервные копии.",
+  "chatBackup.unlockPasskeyBody": "Используйте ключ доступа один раз, чтобы это устройство могло создавать резервные копии.",
+  "chatBackup.unlock": "Продолжить",
+  "chatBackup.unlockPasskey": "Использовать ключ доступа",
+  "chatBackup.offerOther": "Можно также подтвердить это устройство на телефоне или компьютере, где вы вошли в аккаунт.",
+  "back": "Назад к настройкам",
+  "title": "Настройки",
   "section.account": "Аккаунт",
   "section.privacy": "Конфиденциальность",
   "section.devices": "Подключённые устройства",
   "section.chats": "Чаты",
   "section.notifications": "Уведомления",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Оформление",
   "section.accessibility": "Специальные возможности",
   "section.storage": "Ваши данные",
   "section.help": "Помощь и о приложении",
@@ -141,6 +245,26 @@ export const ru: Translation<typeof en> = {
   "profile.hint": "Нажмите на имя, строку о себе или баннер, чтобы их изменить.",
   "profile.bannerUpdated": "Баннер обновлён",
   "profile.bannerRemoved": "Баннер удалён",
+  "qr.open": "QR-код",
+  "qr.title": "QR-код",
+  "qr.mine": "Мой код",
+  "qr.scan": "Сканировать код",
+  "qr.contact": "Контакт в Parley",
+  "qr.codeLabel": "QR-код, чтобы написать {name} в Parley",
+  "qr.private": "Ваш QR-код личный. Любой, с кем вы им поделитесь, сможет отсканировать его и написать вам, даже если писать вам могут только ваши контакты.",
+  "qr.copyLink": "Копировать ссылку",
+  "qr.copied": "Ссылка скопирована",
+  "qr.shareText": "Напишите {name} в Parley",
+  "qr.reset": "Сбросить QR-код",
+  "qr.resetTitle": "Сбросить QR-код?",
+  "qr.resetBody": "Ваш текущий QR-код и ссылка перестанут работать. Всем, у кого они есть, понадобится ваш новый код.",
+  "qr.resetAction": "Сбросить",
+  "qr.resetDone": "QR-код сброшен",
+  "qr.pointCamera": "Наведите камеру на QR-код Parley",
+  "qr.scanHint": "Отсканируйте чей-то QR-код Parley, чтобы увидеть, кто это, и написать ему.",
+  "qr.fromPhoto": "Сканировать с фото",
+  "qr.scanAgain": "Сканировать снова",
+  "qr.reading": "Считываем фото…",
   "bump.open": "Коснуться, чтобы поделиться",
   "bump.title": "Коснитесь, чтобы поделиться",
   "bump.listenTitle": "Прикоснитесь телефонами друг к другу",
@@ -197,7 +321,7 @@ export const ru: Translation<typeof en> = {
   "twoStep.passwordLabel": "Пароль для выключения двухэтапной проверки",
   "twoStep.turnOff": "Выключить",
   "twoStep.turnOffButton": "Выключить двухэтапную проверку",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Добавьте этот ключ в приложение-аутентификатор, затем введите шестизначный код, который оно покажет.",
   "twoStep.copyKey": "Скопировать ключ настройки",
   "twoStep.keyCopied": "Ключ настройки скопирован",
   "twoStep.codePlaceholder": "Шестизначный код",
@@ -229,17 +353,27 @@ export const ru: Translation<typeof en> = {
   "visibility.nobody": "Никто",
   "privacy.lastSeen": "Время последнего посещения",
   "privacy.lastSeenQuestion": "Кто может видеть, когда вы были в сети",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Если выбрать «Никто», вы тоже не будете видеть время последнего посещения других.",
   "privacy.photo": "Фото профиля",
   "privacy.photoQuestion": "Кто может видеть ваше фото профиля",
   "privacy.about": "О себе",
   "privacy.aboutQuestion": "Кто может видеть вашу строку «О себе»",
   "privacy.groups": "Группы",
   "privacy.groupsQuestion": "Кто может добавлять вас в группы",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Те, кто не может добавить вас, могут вместо этого прислать ссылку для вступления.",
   "privacy.calls": "Звонки",
+  "privacy.callFiltering": "Звонки от неизвестных",
+  "privacy.callFilteringNote": "Звонки от ваших контактов всегда проходят.",
+  "privacy.filterNever": "Принимать как обычно",
+  "privacy.filterNeverSub": "Звонки от всех, кто может вам позвонить, приходят как обычно.",
+  "privacy.filterAsk": "Спрашивать, зачем звонят",
+  "privacy.filterAskSub": "Прежде чем зазвонит, человек сообщит, кто он и зачем звонит.",
   "privacy.silenceCalls": "Отключать звонки от неизвестных",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Они проходят без звонка и показываются как пропущенные.",
+  "privacy.protectIp": "Защищать IP-адрес в звонках",
+  "privacy.protectIpSub": "Звонки идут через ретранслятор Parley, поэтому ваш IP-адрес скрыт.",
+  "privacy.cameraEffects": "Разрешить эффекты камеры",
+  "privacy.cameraEffectsSub": "Фильтры и фоны в видеозвонках.",
   "privacy.messages": "Сообщения",
   "privacy.readReceipts": "Отчёты о прочтении",
   "privacy.readReceiptsSub": "Синие галочки, когда вы прочитали сообщение",
@@ -282,11 +416,14 @@ export const ru: Translation<typeof en> = {
   "chats.timerOffSub": "Выкл. Новые чаты сохраняют свои сообщения",
   "chats.timerOn": "Новые чаты начинаются с режима: {length}",
   "chats.timerOff": "Новые чаты сохраняют сообщения",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Таймер каждого чата можно изменить на экране информации о нём.",
   "chats.archive": "Архив",
   "chats.keepArchived": "Оставлять чаты в архиве",
   "chats.keepArchivedOn": "Новые сообщения их не возвращают из архива",
   "chats.keepArchivedOff": "Новые сообщения возвращают их из архива",
+  "chats.showUpdates": "Показать обновления",
+  "chats.showUpdatesOn": "Обновления отображаются в списке чатов",
+  "chats.showUpdatesOff": "Обновления скрыты из списка чатов",
   "chats.links": "Ссылки",
   "chats.linkPreviews": "Предпросмотр ссылок",
   "chats.linkPreviewsOn": "Карточки веб-ссылок в чатах",
@@ -294,8 +431,8 @@ export const ru: Translation<typeof en> = {
   "chats.voiceTranscripts": "Расшифровка голосовых сообщений",
   "chats.voiceTranscriptsOn": "Голосовые сообщения отправляются вместе с текстовой версией.",
   "chats.voiceTranscriptsOff": "Голосовые сообщения отправляются без текстовой версии.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome и Edge отправляют аудио в свой сервис распознавания речи. В других браузерах расшифровки нет.",
+  "chats.linkPreviewsNote": "Сервер Parley один раз загружает каждую ссылку, чтобы сделать для неё карточку.",
   "chats.history": "История",
   "chats.clearAll": "Очистить все чаты",
   "chats.clearAllSub": "Очищает каждый чат. Чаты остаются в вашем списке.",
@@ -304,9 +441,9 @@ export const ru: Translation<typeof en> = {
   "chats.clearAllAction": "Очистить всё",
   "chats.cleared": "Все чаты очищены",
   "locked.count_one": "{count} чат открывается вашим PIN-кодом",
+  "locked.count_other": "{count} чата открываются вашим PIN-кодом",
   "locked.count_few": "{count} чата открываются вашим PIN-кодом",
   "locked.count_many": "{count} чатов открываются вашим PIN-кодом",
-  "locked.count_other": "{count} чата открываются вашим PIN-кодом",
   "locked.none": "Сейчас ничего не заблокировано",
   "locked.start": "Чтобы начать, заблокируйте чат на экране его информации",
   "locked.show": "Показывать в списке чатов",
@@ -317,6 +454,7 @@ export const ru: Translation<typeof en> = {
   "locked.changePinSub": "PIN-код, который открывает все заблокированные чаты",
   "locked.turnOff": "Выключить блокировку чатов",
   "locked.turnOffSub": "Разблокирует все чаты и забывает PIN-код",
+  "locked.note": "Блокировка чата скрывает чаты с ваших экранов, а в их уведомлениях не видно имён и текста. Заблокированные чаты защищены сквозным шифрованием, как и все остальные; PIN-код лишь скрывает их на этом устройстве.",
   "locked.currentPin": "Введите текущий PIN-код",
   "locked.currentPinHint": "Тот, которым вы открываете заблокированные чаты.",
   "locked.newPin": "Выберите новый PIN-код",
@@ -331,6 +469,13 @@ export const ru: Translation<typeof en> = {
   "notify.pushOff": "Оповещения выключены для этого браузера",
   "notify.closedOn": "Включено для этого браузера, даже когда Parley закрыт",
   "notify.closedOff": "Получать сообщения и звонки в этом браузере, когда Parley закрыт",
+  "notify.testAlert": "Отправить тестовое уведомление",
+  "notify.testAlertSub": "Отправляется по одному на каждое ваше устройство",
+  "notify.testAlertOff": "Сначала включите уведомления выше",
+  "notify.testAlertSend": "Отправить",
+  "notify.testSent": "Тестовое уведомление отправлено. Оно должно прийти в течение нескольких секунд.",
+  "notify.testNone": "Ни одно устройство пока не настроено на получение уведомлений.",
+  "notify.testBody": "Уведомления работают на этом устройстве.",
   "notify.blocked": "Заблокировано в настройках сайтов браузера",
   "notify.closedUnsupported": "Этот браузер не может показывать оповещения, когда Parley закрыт",
   "notify.messages": "Сообщения",
@@ -339,99 +484,7 @@ export const ru: Translation<typeof en> = {
   "notify.groupsSub": "Новые сообщения в группах и объявлениях",
   "notify.calls": "Звонки",
   "notify.callsSub": "Входящие голосовые и видеозвонки",
-  "notify.previews": "Показывать предпросмотр",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Звуки",
-  "notify.soundsSub": "Звук при каждом оповещении",
-  "notify.permGranted": "Включено, пока Parley открыт в другой вкладке",
-  "notify.permUnsupported": "Не поддерживается в этом браузере",
-  "notify.permDefault": "Разрешите показывать оповещения, когда вы заняты другим делом",
-  "notify.desktop": "Оповещения на компьютере",
-  "notify.allow": "Разрешить",
-  "notify.on": "Вкл.",
-  "notify.off": "Выкл.",
-  "notify.closed": "Оповещения, когда Parley закрыт",
-  "notify.sendFor": "Присылать оповещения о",
-  "notify.tone": "Сигнал сообщений",
-  "notify.play": "Воспроизвести: {tone}",
-  "notify.toneOn": "Звучит, когда приходит сообщение и Parley открыт, если этот чат не на экране и не отключён.",
-  "notify.toneOff": "Звуки выключены, поэтому сообщения приходят беззвучно. Включите «Звуки» выше, чтобы слышать этот сигнал.",
-  "notify.footer": "Оповещения на компьютере показываются, пока Parley открыт в фоновой вкладке. Оповещения при закрытом Parley настраиваются для каждого браузера. На iPhone и iPad сначала добавьте Parley на главный экран, а затем включите их там.",
-  "tone.glass": "Стекло",
-  "tone.glassHint": "Два ярких щелчка",
-  "tone.pop": "Хлопок",
-  "tone.popHint": "Короткий восходящий звук",
-  "tone.chime": "Колокольчик",
-  "tone.chimeHint": "Три восходящие ноты",
-  "tone.drop": "Капля",
-  "tone.dropHint": "Падающая капля воды",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Сохранено для вашего аккаунта",
-  "storage.chats": "Чаты",
-  "storage.texts": "Текстовые сообщения",
-  "storage.media": "Фото, голосовые сообщения и стикеры",
-  "storage.documents": "Документы",
-  "storage.none": "Нет",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Статусы",
-  "storage.statusesValue": "{mine} ваших · {others} от других",
-  "storage.calls": "Записи в журнале звонков",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Анимации и контраст",
-  "a11y.reduceMotion": "Уменьшить анимацию",
-  "a11y.reduceMotionSub": "Отключить большую часть анимаций",
-  "a11y.highContrast": "Высокий контраст",
-  "a11y.highContrastSub": "Более заметные границы и текст",
-  "a11y.textSize": "Размер текста",
-  "a11y.sizeDefault": "Обычный",
-  "a11y.sizeLarger": "Крупнее",
-  "a11y.sizeLargest": "Самый крупный",
-  "a11y.textNote": "Текст увеличивается во всём приложении.",
-  "help.shortcutsSub": "Поиск, новый чат, архив, отправка",
-  "help.questions": "Частые вопросы",
-  "help.q1": "Как найти человека?",
-  "help.a1": "Нажмите кнопку создания сообщения в «Чатах» и ищите по имени, имени пользователя или номеру телефона. Человек появится в результатах, только если у него есть аккаунт в Parley.",
-  "help.q2": "Как создать группу?",
-  "help.a2": "Нажмите кнопку создания сообщения, выберите «Новая группа», отметьте людей, затем дайте группе название.",
-  "help.q3": "Что такое сообщества?",
-  "help.a3": "Сообщество содержит канал объявлений, в который пишут только его администраторы, и любые группы, которые создали его участники. Вступить в сообщество можно в разделе «Сообщества».",
-  "help.q4": "Как работают запланированные звонки?",
-  "help.q5": "Как работают групповые звонки?",
-  "help.q6": "Как скрыть чат?",
-  "help.a6": "Откройте экран информации о чате и включите «Блокировку чата». Чат переместится в «Закрытые чаты» вверху «Чатов», которые открываются вашим PIN-кодом.",
-  "help.version": "Parley {version}",
-  "home.pick": "Выберите раздел, чтобы посмотреть и изменить его настройки.",
-  "chats.theme": "Тема чата",
-  "wallpaper.plain": "Однотонная",
-  "wallpaper.photo": "Ваше фото",
-  "wallpaper.upload": "Загрузить фото",
-  "wallpaper.change": "Заменить фото",
-  "wallpaper.uploading": "Загружаем фото…",
-  "wallpaper.photoSet": "Фото установлено как тема чата",
-  "wallpaper.photoRemoved": "Фото удалено",
-  "wallpaper.remove": "Удалить фото",
-  "privacy.seen": "Что видят другие",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Любой в Parley",
-  "privacy.contactsSub": "Люди, с которыми вы переписывались или созванивались",
-  "privacy.hiddenSub": "Скрыто от всех",
-  "privacy.noAddSub": "Никто не может вас добавить",
-  "privacy.photoNote": "Люди, которые не видят ваше фото, видят ваши инициалы.",
-  "privacy.blockedTitle": "Заблокированные",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Чтобы заблокировать человека, откройте информацию о его чате.",
-  "privacy.unblock": "Разблокировать",
-  "privacy.unblockName": "Разблокировать {name}",
-  "notify.style": "Стиль оповещений",
-  "notify.reactions": "Реакции",
-  "notify.reactionsSub": "Когда кто-то реагирует на ваше сообщение",
-  "chats.callLog": "История звонков",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "История звонков хранится, пока её не удалят",
-  "chats.callLogOn": "Журналы звонков удаляются через {length}",
-  "chats.fullQuality": "Отправлять фото в полном качестве",
-  "chats.fullQualitySub": "Фото сохраняют размер и детали",
+  "clockOff": "Часы на вашем устройстве отстают или спешат на {minutes} мин, поэтому время на отправленных вами сообщениях может быть неверным. Включите автоматическую дату и время в настройках устройства.",
   "appLock.title": "Блокировка приложения",
   "appLock.note": "Запрашивает PIN-код, чтобы открыть Parley на этом устройстве. Это не блокировка телефона. PIN-код хранится только на этом устройстве и блокирует экран; чаты остаются как есть.",
   "appLock.onSub": "Включено. Parley запрашивает PIN-код после того, как вас какое-то время не было",
@@ -459,13 +512,61 @@ export const ru: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley заблокирован",
   "appLock.lockedSub": "Введите PIN-код блокировки приложения, чтобы открыть",
   "appLock.unlock": "Разблокировать",
-  "clockOff": "Часы на вашем устройстве отстают или спешат на {minutes} мин, поэтому время на отправленных вами сообщениях может быть неверным. Включите автоматическую дату и время в настройках устройства.",
-  "home.invite": "Пригласить друга",
-  "home.inviteSub": "Отправить кому-нибудь ссылку на Parley",
-  "home.inviteText": "Присоединяйся ко мне в Parley",
-  "help.feedbackSub": "Расскажите команде, что работает, а что нет",
-  "help.privacy": "Политика конфиденциальности",
-  "help.privacySub": "Как Parley обращается с вашими данными",
+  "appLock.biometric": "Разблокировать отпечатком или лицом",
+  "appLock.useBiometric": "Использовать отпечаток или лицо",
+  "appLock.biometricReason": "Разблокировать Parley",
+  "import.media.clear": "Очистить медиа",
+  "import.media.clearTitle": "Удалить медиафайлы со всех ваших устройств?",
+  "import.media.clearText": "Фото, видео и файлы из этого чата будут удалены со всех ваших устройств. Сообщения останутся.",
+  "import.media.clearConfirm": "Очистить медиа",
+  "import.media.cleared": "Медиафайлы удалены",
+  "chats.callLog": "История звонков",
+  "chats.fullQuality": "Отправлять фото в полном качестве",
+  "chats.fullQualitySub": "Фото сохраняют размер и детали",
+  "chats.callLogOff": "История звонков хранится, пока её не удалят",
+  "chats.callLogOn": "Журналы звонков удаляются через {length}",
+  "chats.callLogNote": "Более старые звонки удаляются автоматически.",
+  "notify.reactions": "Реакции",
+  "notify.reactionsSub": "Когда кто-то реагирует на ваше сообщение",
+  "notify.previews": "Показывать предпросмотр",
+  "notify.previewsSub": "Показывать текст новых сообщений в уведомлении",
+  "notify.sounds": "Звуки",
+  "notify.soundsSub": "Звук при каждом оповещении",
+  "notify.permGranted": "Включено, пока Parley открыт в другой вкладке",
+  "notify.permUnsupported": "Не поддерживается в этом браузере",
+  "notify.permDefault": "Разрешите показывать оповещения, когда вы заняты другим делом",
+  "notify.desktop": "Оповещения на компьютере",
+  "notify.allow": "Разрешить",
+  "notify.on": "Вкл.",
+  "notify.off": "Выкл.",
+  "notify.closed": "Оповещения, когда Parley закрыт",
+  "notify.sendFor": "Присылать оповещения о",
+  "notify.tone": "Сигнал сообщений",
+  "notify.play": "Воспроизвести: {tone}",
+  "notify.toneOn": "Звучит, когда приходит сообщение и Parley открыт, если этот чат не на экране и не отключён.",
+  "notify.toneOff": "Звуки выключены, поэтому сообщения приходят беззвучно. Включите «Звуки» выше, чтобы слышать этот сигнал.",
+  "notify.footer": "Оповещения на компьютере показываются, пока Parley открыт в фоновой вкладке. Оповещения при закрытом Parley настраиваются для каждого браузера. На iPhone и iPad сначала добавьте Parley на главный экран, а затем включите их там.",
+  "tone.glass": "Стекло",
+  "tone.glassHint": "Два ярких щелчка",
+  "tone.pop": "Хлопок",
+  "tone.popHint": "Короткий восходящий звук",
+  "tone.chime": "Колокольчик",
+  "tone.chimeHint": "Три восходящие ноты",
+  "tone.drop": "Капля",
+  "tone.dropHint": "Падающая капля воды",
+  "tone.silent": "Без звука",
+  "tone.silentHint": "Звук не воспроизводится",
+  "storage.saved": "Сохранено для вашего аккаунта",
+  "storage.chats": "Чаты",
+  "storage.texts": "Текстовые сообщения",
+  "storage.media": "Фото, голосовые сообщения и стикеры",
+  "storage.documents": "Документы",
+  "storage.none": "Нет",
+  "storage.documentsValue": "{count} · {size}",
+  "storage.statuses": "Статусы",
+  "storage.statusesValue": "{mine} ваших · {others} от других",
+  "storage.calls": "Записи в журнале звонков",
+  "storage.note": "Чаты хранятся на сервере Parley, поэтому они видны на каждом устройстве, где вы входите в аккаунт.",
   "storage.sent": "Отправлено",
   "storage.received": "Получено",
   "storage.mediaSent": "Отправленные фото, видео, голосовые сообщения и файлы",
@@ -473,290 +574,222 @@ export const ru: Translation<typeof en> = {
   "storage.lessData": "Экономить трафик на звонках",
   "storage.lessDataOn": "Ниже качество, меньше трафика",
   "storage.lessDataOff": "Полное качество",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Снижает качество звонков, чтобы они расходовали меньше мобильного трафика.",
   "storage.usage": "Использование сети",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Защищать IP-адрес в звонках",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Разрешить эффекты камеры",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Звонки от неизвестных",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Принимать как обычно",
-  "privacy.filterNeverSub": "Звонки от всех, кто может вам позвонить, приходят как обычно.",
-  "privacy.filterAsk": "Спрашивать, зачем звонят",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Подсчитано с {date}. Звонки не учитываются.",
+  "storage.resetUsage": "Сбросить статистику",
+  "storage.power": "Энергосбережение",
+  "storage.powerOff": "Выкл.",
+  "storage.powerOn": "On",
+  "storage.powerAuto": "Автоматически",
+  "storage.powerNote": "Отключает большинство анимаций и изображений, чтобы Parley расходовал меньше заряда.",
+  "storage.powerAutoNote": "Включается само, когда заряд батареи ниже {percent} и устройство не заряжается.",
+  "storage.powerAutoNow": "Сейчас включено: заряд батареи {percent}.",
+  "storage.powerAutoUnknown": "Этот браузер не сообщает уровень заряда батареи, поэтому режим «Автоматически» здесь не работает.",
+  "a11y.motion": "Анимации и контраст",
+  "a11y.reduceMotion": "Уменьшить анимацию",
+  "a11y.reduceMotionSub": "Отключить большую часть анимаций",
+  "a11y.highContrast": "Высокий контраст",
+  "a11y.highContrastSub": "Более заметные границы и текст",
+  "a11y.textSize": "Размер текста",
+  "a11y.sizeDefault": "Обычный",
+  "a11y.sizeLarger": "Крупнее",
+  "a11y.sizeLargest": "Самый крупный",
+  "a11y.textNote": "Текст увеличивается во всём приложении.",
   "help.setupSub": "Ваше имя и фото, чаты для переноса и уведомления",
+  "help.shortcutsSub": "Поиск, новый чат, архив, отправка",
+  "help.questions": "Частые вопросы",
+  "help.q1": "Как найти человека?",
+  "help.a1": "Нажмите кнопку создания сообщения в «Чатах» и ищите по имени, имени пользователя или номеру телефона. Человек появится в результатах, только если у него есть аккаунт в Parley.",
+  "help.q2": "Как создать группу?",
+  "help.a2": "Нажмите кнопку создания сообщения, выберите «Новая группа», отметьте людей, затем дайте группе название.",
+  "help.q3": "Что такое сообщества?",
+  "help.a3": "Сообщество содержит канал объявлений, в который пишут только его администраторы, и любые группы, которые создали его участники. Вступить в сообщество можно в разделе «Сообщества».",
+  "help.q4": "Как работают запланированные звонки?",
   "help.a4": "Откройте «Звонки» и нажмите «Запланировать» или нажмите «Запланировать» в информации о человеке. Выберите, кому звонить, день и время. Parley напомнит вам за пять минут, и звонок начнётся с его карточки в разделе «Предстоящие».",
+  "help.q5": "Как работают групповые звонки?",
   "help.a5": "Нажмите кнопку звонка в группе. Голосовой или видеозвонок звонит всем участникам, которые свободны; голосовой чат никому не звонит, и остальные присоединяются, когда захотят. Любой участник группы может присоединиться к идущему звонку через баннер вверху чата. До 16 человек.",
-  "locked.note": "Блокировка чата скрывает чаты с ваших экранов, а в их уведомлениях не видно имён и текста. Заблокированные чаты защищены сквозным шифрованием, как и все остальные; PIN-код лишь скрывает их на этом устройстве.",
-  "qr.open": "QR-код",
-  "qr.title": "QR-код",
-  "qr.mine": "Мой код",
-  "qr.scan": "Сканировать код",
-  "qr.contact": "Контакт в Parley",
-  "qr.codeLabel": "QR-код, чтобы написать {name} в Parley",
-  "qr.private": "Ваш QR-код личный. Любой, с кем вы им поделитесь, сможет отсканировать его и написать вам, даже если писать вам могут только ваши контакты.",
-  "qr.copyLink": "Копировать ссылку",
-  "qr.copied": "Ссылка скопирована",
-  "qr.shareText": "Напишите {name} в Parley",
-  "qr.reset": "Сбросить QR-код",
-  "qr.resetTitle": "Сбросить QR-код?",
-  "qr.resetBody": "Ваш текущий QR-код и ссылка перестанут работать. Всем, у кого они есть, понадобится ваш новый код.",
-  "qr.resetAction": "Сбросить",
-  "qr.resetDone": "QR-код сброшен",
-  "qr.pointCamera": "Наведите камеру на QR-код Parley",
-  "qr.scanHint": "Отсканируйте чей-то QR-код Parley, чтобы увидеть, кто это, и написать ему.",
-  "qr.fromPhoto": "Сканировать с фото",
-  "qr.scanAgain": "Сканировать снова",
-  "qr.reading": "Считываем фото…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "help.q6": "Как скрыть чат?",
+  "help.a6": "Откройте экран информации о чате и включите «Блокировку чата». Чат переместится в «Закрытые чаты» вверху «Чатов», которые открываются вашим PIN-кодом.",
+  "help.version": "Parley {version}",
+  "home.pick": "Выберите раздел, чтобы посмотреть и изменить его настройки.",
+  "chats.theme": "Тема чата",
+  "wallpaper.plain": "Однотонная",
+  "wallpaper.photo": "Ваше фото",
+  "wallpaper.upload": "Загрузить фото",
+  "wallpaper.change": "Заменить фото",
+  "wallpaper.uploading": "Загружаем фото…",
+  "wallpaper.photoSet": "Фото установлено как тема чата",
+  "wallpaper.photoRemoved": "Фото удалено",
+  "wallpaper.remove": "Удалить фото",
+  "privacy.seen": "Что видят другие",
+  "privacy.seenNote": "«Мои контакты» — это люди, с которыми вы переписывались или созванивались.",
+  "privacy.everyoneSub": "Любой в Parley",
+  "privacy.contactsSub": "Люди, с которыми вы переписывались или созванивались",
+  "privacy.hiddenSub": "Скрыто от всех",
+  "privacy.noAddSub": "Никто не может вас добавить",
+  "privacy.photoNote": "Люди, которые не видят ваше фото, видят ваши инициалы.",
+  "privacy.blockedTitle": "Заблокированные",
+  "privacy.blockedNote": "Заблокированные люди не могут писать вам, звонить и видеть ваш профиль.",
+  "privacy.howToBlock": "Чтобы заблокировать человека, откройте информацию о его чате.",
+  "privacy.unblock": "Разблокировать",
+  "privacy.unblockName": "Разблокировать {name}",
+  "notify.style": "Стиль оповещений",
+  "home.invite": "Пригласить друга",
+  "home.inviteSub": "Отправить кому-нибудь ссылку на Parley",
+  "home.inviteText": "Присоединяйся ко мне в Parley",
+  "help.feedbackSub": "Расскажите команде, что работает, а что нет",
+  "help.privacy": "Политика конфиденциальности",
+  "help.privacySub": "Как Parley обращается с вашими данными",
+  "section.manageStorage": "Управление хранилищем",
+  "home.storageMediaSub": "Хранилище на этом устройстве, использование сети, автозагрузка",
+  "chats.fullQualityHdNote": "Если выключено, фото перед отправкой сжимаются.",
+  "storage.device": "На этом устройстве",
+  "storage.manage": "Управление хранилищем",
+  "storage.manageSub": "{size} медиа на этом устройстве",
+  "storage.manageSubNone": "На этом устройстве пока нет медиа",
+  "storage.network": "Сеть",
+  "autoDownload.title": "Автозагрузка медиа",
+  "autoDownload.mobile": "Через мобильную сеть",
+  "autoDownload.wifi": "Через Wi-Fi",
+  "autoDownload.none": "Ничего",
+  "autoDownload.all": "Все медиа",
+  "autoDownload.photos": "Фото",
+  "autoDownload.audio": "Аудио",
+  "autoDownload.videos": "Видео",
+  "autoDownload.documents": "Документы",
+  "autoDownload.audioSub": "Голосовые сообщения и аудиофайлы",
+  "autoDownload.documentsSub": "Хранятся на этом устройстве и открываются сразу",
+  "autoDownload.note": "Ваши собственные медиа видны всегда. Компьютеры всегда считаются подключёнными к Wi-Fi.",
+  "autoDownload.sheetNote": "Отмеченное скачивается в этой сети автоматически. Остальное — по нажатию.",
+  "quality.title": "Качество отправляемых медиа",
+  "quality.row": "Фото и видео",
+  "quality.standard": "Стандартное качество",
+  "quality.standardSub": "Меньше по размеру и отправляется быстрее, лучше для мобильного интернета",
+  "quality.hd": "HD-качество",
+  "quality.hdSub": "Чётче, но примерно в четыре раза больше",
+  "quality.note": "Для каждого фото и видео можно выбрать иначе: нажмите HD перед отправкой.",
+  "manage.onDevice": "Медиа на этом устройстве",
+  "manage.legendMedia": "Медиа",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Хранилище, которое этот браузер выделяет Parley: медиа — {media}, другие данные — {other}, свободно — {free}",
+  "manage.honest": "Удаление здесь освобождает место только на этом устройстве. Файлы снова скачаются, когда вы их откроете.",
+  "manage.review": "Просмотреть и удалить",
+  "manage.large": "Больше 5 МБ",
+  "manage.chats": "Чаты",
+  "manage.statuses": "Обновления статусов",
+  "manage.other": "Other media",
+  "manage.otherSub": "Из чатов, которые этот браузер давно не открывал",
+  "manage.count_one": "{count} файл · {size}",
+  "manage.count_other": "{count} файла · {size}",
+  "manage.count_few": "{count} файла · {size}",
+  "manage.count_many": "{count} файлов · {size}",
+  "manage.files_one": "{count} файл",
+  "manage.files_other": "{count} файла",
+  "manage.files_few": "{count} файла",
+  "manage.files_many": "{count} файлов",
+  "manage.emptyTitle": "Здесь пока ничего нет",
+  "manage.emptyText": "Открытые медиа хранятся на этом устройстве, поэтому не скачиваются дважды.",
+  "manage.sort": "Сортировка",
+  "manage.largest": "Сначала большие",
+  "manage.newest": "Сначала новые",
+  "manage.selectAll": "Выбрать все",
+  "manage.selectNone": "Снять выбор",
+  "manage.selected_one": "Выбрано: {count} · {size}",
+  "manage.selected_other": "Выбрано: {count} · {size}",
+  "manage.selected_few": "Выбрано: {count} · {size}",
+  "manage.selected_many": "Выбрано: {count} · {size}",
+  "manage.delete": "Удалить с этого устройства",
+  "manage.deleteTitle_one": "Удалить {count} файл с этого устройства?",
+  "manage.deleteTitle_other": "Удалить {count} файла с этого устройства?",
+  "manage.deleteTitle_few": "Удалить {count} файла с этого устройства?",
+  "manage.deleteTitle_many": "Удалить {count} файлов с этого устройства?",
+  "manage.deleteBody": "Они останутся в чате и снова скачаются с сервера Parley, когда вы их откроете.",
+  "manage.freeUp": "Освободить место",
+  "manage.freeUpTitle": "Освободить {size}?",
+  "manage.freeUpBody": "Сообщения останутся. Фото, видео, голосовые сообщения и документы этого чата будут удалены с этого устройства и снова скачаются, когда вы их откроете.",
+  "manage.freed": "Освобождено {size}",
+  "manage.pick": "Выбрать: {name}",
+  "manage.chatEmpty": "На этом устройстве нет ничего из этого чата",
+  "manage.back": "Назад к управлению хранилищем",
+  "manage.file": "Файл",
+  "section.payments": "Платежи",
+  "home.paymentsSub": "Ваш UPI ID для запросов на оплату",
+  "payments.yourId": "Ваш UPI ID",
+  "payments.idLabel": "UPI ID",
+  "payments.idPlaceholder": "yourname@bank",
+  "payments.idInvalid": "Введите UPI ID в формате name@bank.",
+  "payments.nameLabel": "Имя, которое видят плательщики",
+  "payments.sealedNote": "Зашифровано для ваших устройств. Другие видят его только на платёжных карточках, которые вы им отправляете.",
+  "payments.saved": "UPI ID сохранён",
+  "payments.cantSave": "Это устройство пока не может его сохранить. Откройте Parley на другом своём устройстве и попробуйте снова.",
+  "payments.emptyTitle": "Добавьте свой UPI ID",
+  "payments.emptyBody": "Чтобы вам могли заплатить по запросу на оплату через своё UPI-приложение. ID зашифрован для ваших устройств: другие видят его только на карточках, которые вы им отправляете.",
+  "payments.add": "Добавить UPI ID",
+  "payments.change": "Изменить UPI ID",
+  "payments.shownAs": "Показывается как {name}",
+  "payments.idNote": "Отправленные вами запросы на оплату содержат этот UPI ID в зашифрованной карточке.",
+  "payments.showQr": "Показать мой UPI QR-код",
+  "payments.showQrSub": "Код, отсканировав который, вам может заплатить кто угодно",
+  "payments.qrLabel": "UPI QR-код для оплаты: {name}",
+  "payments.qrScan": "Отсканируйте любым UPI-приложением, чтобы заплатить",
+  "payments.remove": "Удалить UPI ID",
+  "payments.removeTitle": "Удалить ваш UPI ID?",
+  "payments.removeBody": "Он будет удалён со всех ваших устройств. На уже отправленных карточках останется указанный в них UPI ID.",
+  "payments.lockedTitle": "Сохранено на других ваших устройствах",
+  "payments.lockedSub": "Зашифровано: прочитать могут только ваши устройства",
+  "payments.lockedNote": "Он появится здесь, когда одно из ваших устройств с открытым Parley передаст сюда ключ.",
+  "payments.lockedForm": "Сохранённый UPI ID зашифрован для других ваших устройств и пока не может быть прочитан здесь. Откройте Parley на одном из них или введите ID здесь.",
+  "payments.howTitle": "Как работают платежи",
+  "payments.how1": "«Прикрепить» → «Платёж» в чате позволяет попросить кого-то заплатить вам, разделить счёт в группе или заплатить кому-то. «Оплатить через UPI» открывает UPI-приложение плательщика с уже указанной суммой, а на компьютере показывает UPI QR-код для сканирования.",
+  "payments.how2": "Parley не переводит деньги и не видит платежи. «Я оплатил(а)» и «Получено» — это лишь отметки, которые люди ставят на карточке, поэтому для уверенности проверяйте UPI-приложение или банк.",
+  "payments.how3": "Карточки защищены сквозным шифрованием: сервер никогда не видит сумму, примечание и чей-либо UPI ID.",
+  "import.auto": "Каждый чат из файла переносится сразу. Parley находит ваше имя в каждом из них.",
+  "import.source.whatsapp": "Выберите экспортированный файл .zip или .txt",
+  "import.source.telegram": "Выберите экспортированный файл result.json",
+  "chatBackup.downloaded": "Скачано",
+  "chats.callLogKeep": "Хранить, пока не удалю",
+  "chats.callLogKeepSub": "Звонки хранятся, пока вы их не удалите.",
+  "chats.callLogDay": "1 день",
+  "chats.callLogDaySub": "Звонки удаляются через день.",
+  "chats.callLogWeek": "1 неделя",
+  "chats.callLogWeekSub": "Звонки удаляются через неделю.",
+  "chats.callLogQuarter": "3 месяца",
+  "chats.callLogQuarterSub": "Звонки удаляются через три месяца.",
+  "data.downloadAction": "Скачать",
+  "data.started": "Скачивание началось",
   "data.preparing": "Готовим загрузку",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
+  "notify.status": "Статус",
+  "notify.statusSub": "Уведомления, когда кто-то упоминает вас в статусе",
+  "notify.outgoingSound": "Звук исходящих сообщений",
+  "notify.outgoingSoundSub": "Воспроизводит звук чата, когда вы отправляете сообщение",
+  "security.title": "Безопасность",
+  "security.notify": "Уведомления безопасности",
+  "appearance.themeAuto": "Автоматически",
+  "appearance.themeNote": "«Автоматически» — светлая или тёмная, как настроено на вашем телефоне.",
+  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
+  "security.alertTitle": "New sign-in to your account", // en
+  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
+  "strict.group": "Strict mode", // en
+  "strict.title": "Strict mode", // en
+  "strict.sub": "The tightest privacy and security, in one switch", // en
+  "strict.onSub": "On. Only your contacts can reach you.", // en
+  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
+  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
+  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
+  "strict.heldShort": "Off while strict mode is on", // en
+  "strict.askTitle": "Turn on strict mode?", // en
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
+  "strict.lineMessages": "Only your contacts can start a chat with you", // en
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
+  "strict.lineGroups": "Only your contacts can add you to groups", // en
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
+  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
+  "strict.lineAlerts": "Security notifications stay on", // en
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
+  "strict.turnOn": "Turn on", // en
+  "strict.turnedOn": "Strict mode is on", // en
+  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
 };

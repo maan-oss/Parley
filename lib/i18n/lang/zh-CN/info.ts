@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const zhCN: Translation<typeof en> = {
-  gone: "此聊天已不存在。",
-  lockedChat: "已锁定的聊天",
-  groupInfo: "群组信息",
-  contactInfo: "联系人信息",
-  channelInfo: "频道信息",
-  backToChat: "返回聊天",
-  them: "对方",
-  admin: "管理员",
-  memberAdmin: "{name}，管理员",
-  members_one: "{count} 位成员",
-  members_other: "{count} 位成员",
+  "gone": "此聊天已不存在。",
+  "lockedChat": "已锁定的聊天",
+  "groupInfo": "群组信息",
+  "contactInfo": "联系人信息",
+  "channelInfo": "频道信息",
+  "backToChat": "返回聊天",
+  "them": "对方",
+  "admin": "管理员",
+  "memberAdmin": "{name}，管理员",
+  "members_one": "{count} 位成员",
+  "members_other": "{count} 位成员",
   "subtitle.group_one": "群组 · {count} 位成员",
   "subtitle.group_other": "群组 · {count} 位成员",
   "subtitle.channel_one": "频道 · {count} 位成员",
   "subtitle.channel_other": "频道 · {count} 位成员",
-  partOf: "属于 {name}",
-  editName: "编辑群组名称",
-  editDescription: "编辑群组简介",
+  "partOf": "属于 {name}",
+  "editName": "编辑群组名称",
+  "editDescription": "编辑群组简介",
   "description.add": "添加群组简介",
   "description.addHint": "告诉大家这个群组是做什么的",
-  groupName: "群组名称",
-  groupDescription: "群组简介",
-  descriptionLabel: "简介",
-  descriptionHint: "群组所有成员以及打开其邀请链接的人都可以看到简介。",
+  "groupName": "群组名称",
+  "groupDescription": "群组简介",
+  "descriptionLabel": "简介",
+  "descriptionHint": "群组所有成员以及打开其邀请链接的人都可以看到简介。",
   "photo.updated": "群组头像已更新",
   "photo.removed": "群组头像已移除",
   "action.audio": "语音",
   "action.video": "视频",
   "action.schedule": "安排",
   "action.addPeople": "添加成员",
-  addNoMatch: "Parley 上没有符合的人。",
-  added: "已添加 {name}",
-  addedSomeone: "已添加该成员",
-  shortcutAdded: "已将快捷方式添加到聊天列表",
-  shortcutHint: "显示在聊天列表顶部",
-  disappearingAfter: "{length} 后",
-  permissions: "群组权限",
-  export: "导出聊天",
+  "addNoMatch": "Parley 上没有符合的人。",
+  "added": "已添加 {name}",
+  "addedSomeone": "已添加该成员",
+  "shortcutAdded": "已将快捷方式添加到聊天列表",
+  "shortcutHint": "显示在聊天列表顶部",
+  "disappearingAfter": "{length} 后",
+  "permissions": "群组权限",
+  "export": "导出聊天",
   "joinApproval.title": "批准新成员",
   "joinApproval.onHint": "通过链接加入的人需等待管理员批准。",
   "joinApproval.offHint": "任何拥有邀请链接的人都可以加入。",
@@ -52,8 +52,8 @@ export const zhCN: Translation<typeof en> = {
   "privacy.onHint": "此处已禁止导出、转发和保存媒体。",
   "privacy.offHint": "禁止从此聊天中导出、转发和保存媒体。",
   "privacy.adminsOnly": "只有管理员才能更改此设置。",
-  exported: "聊天已导出",
-  exportFile: "{name} - 聊天导出.txt",
+  "exported": "聊天已导出",
+  "exportFile": "{name} - 聊天导出.txt",
   "media.title": "媒体、链接和文档",
   "media.none": "还没有分享照片",
   "media.photos_one": "{count} 张照片",
@@ -71,6 +71,13 @@ export const zhCN: Translation<typeof en> = {
   "encryption.explain": "请与 {name} 在各自手机上比对这些数字。如果一致，则只有你们两人能阅读此聊天。",
   "encryption.working": "正在计算数字…",
   "encryption.failed": "无法计算数字。请稍后再试。",
+  "encryption.groupTitle": "消息和通话已端到端加密",
+  "encryption.groupExplain": "只有此群组中的成员可以阅读、收听或分享它们。即使是 Parley 服务器也无法做到。",
+  "encryption.groupSealed": "端到端加密",
+  "encryption.groupMessages": "消息、照片、视频、语音消息和文档",
+  "encryption.groupPolls": "投票和共享的位置",
+  "encryption.groupCalls": "语音和视频通话",
+  "encryption.groupName": "群组名称和简介",
   "block.title": "屏蔽 {name}？",
   "block.body": "对方将无法给你发消息或打电话，你们也无法看到彼此的动态。",
   "block.action": "屏蔽",
@@ -178,7 +185,7 @@ export const zhCN: Translation<typeof en> = {
   "media.emptyDocsText": "此聊天中分享的文档会显示在这里。",
   "media.emptyLinks": "还没有链接",
   "media.emptyLinksText": "此聊天中发送的链接会显示在这里。",
-  starredNone: "无",
+  "starredNone": "无",
   "bannerView": "查看 {name} 的横幅",
   "section.chat": "聊天设置",
   "section.privacy": "隐私与安全",
@@ -303,37 +310,48 @@ export const zhCN: Translation<typeof en> = {
   "delete.reportText": "请告诉 Parley 哪里有问题，然后删除聊天。",
   "delete.groupReport": "举报、退出并删除",
   "delete.groupReportText": "离开前请告诉 Parley 哪里有问题。",
-  "encryption.groupTitle": "消息和通话已端到端加密",
-  "encryption.groupExplain": "只有此群组中的成员可以阅读、收听或分享它们。即使是 Parley 服务器也无法做到。",
-  "encryption.groupSealed": "端到端加密",
-  "encryption.groupMessages": "消息、照片、视频、语音消息和文档",
-  "encryption.groupPolls": "投票和共享的位置",
-  "encryption.groupCalls": "语音和视频通话",
-  "encryption.groupName": "群组名称和简介",
-  "encryption.groupNotYet": "尚未加密：群组照片、群组成员及管理员名单、活动、回应和置顶消息。",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "通知",
+  "notify.tone": "消息提示音",
+  "notify.default": "默认（{name}）",
+  "notify.silent": "静音",
+  "notify.silentHint": "无声音或振动，提醒将静默送达",
+  "notify.play": "播放{name}",
+  "notify.vibrate": "振动",
+  "notify.vibrateDefault": "默认",
+  "notify.vibrateOff": "关闭",
+  "notify.vibrateShort": "短",
+  "notify.vibrateLong": "长",
+  "notify.vibrateNone": "此设备不支持 Parley 振动。此设置在你的手机上仍然有效。",
+  "notify.vibrateHint": "Parley 打开时，此聊天中的消息会以这种方式振动；在手机允许的情况下，提醒也会如此。",
+  "notify.summary": "{tone} · 振动：{vibration}",
+  "notify.note": "仅适用于此聊天，并同步到你的所有设备。Parley 关闭时的提醒会使用手机自带的提示音；若此聊天设为静音，提醒将静默送达。",
+  "common.title_one": "{count} 个共同群组",
+  "common.title_other": "{count} 个共同群组",
+  "common.none": "没有共同群组",
+  "common.create": "与 {name} 创建群组",
+  "common.all_one": "查看全部 {count} 个",
+  "common.all_other": "查看全部 {count} 个",
+  "common.less": "收起",
+  "common.justYou": "你和 {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const vi: Translation<typeof en> = {
-  "new.chooseContacts": "Chọn liên hệ",
-  "new.checkContacts_one": "Kiểm tra {count} liên hệ",
-  "new.checkContacts_other": "Kiểm tra {count} liên hệ",
-  "new.noNumbers": "Không có liên hệ nào của bạn có số điện thoại.",
-  "new.contactsDenied": "Parley cần quyền truy cập danh bạ của bạn. Hãy cho phép trong cài đặt điện thoại.",
   "imported": "Trò chuyện đã nhập",
+  "new.scanQr": "Quét mã QR",
+  "new.scanQrHint": "Nhắn tin cho ai đó bằng cách quét mã của họ",
+  "contactLink.message": "Nhắn tin",
+  "contactLink.opening": "Đang mở…",
+  "contactLink.notNow": "Để sau",
+  "contactLink.self": "Đây là mã QR của chính bạn. Mọi người quét mã này để nhắn tin cho bạn.",
+  "contactLink.signedOut": "Đăng nhập Parley để nhắn tin cho {name}.",
+  "contactLink.invalidTitle": "Mã QR này không còn hợp lệ",
+  "contactLink.invalidText": "Có thể mã đã được đặt lại. Hãy hỏi người đó mã hoặc liên kết hiện tại của họ.",
+  "contactLink.openParley": "Mở Parley",
   "new.fromContacts": "Từ danh bạ điện thoại của bạn",
   "new.fromContactsHint": "Kiểm tra số trong danh bạ của bạn",
   "new.importing": "Đang kiểm tra…",
   "new.importNote": "Parley chỉ kiểm tra các số này một lần và không lưu lại số nào.",
   "new.importNone": "Không có số nào trong danh sách này dùng Parley.",
-  title: "Trò chuyện",
-  backToChats: "Quay lại trò chuyện",
-  archived: "Đã lưu trữ",
-  locked: "Trò chuyện đã khóa",
-  starred: "Tin nhắn có dấu sao",
-  newChat: "Trò chuyện mới",
-  messageYourself: "Nhắn cho chính bạn",
-  messageYourselfHint: "Ghi chú và lời nhắc cho bản thân",
-  hideList: "Ẩn trò chuyện",
-  showList: "Hiện trò chuyện",
-  lockAgain: "Khóa lại trò chuyện",
-  lockedHidden: "Trò chuyện đã khóa được ẩn lại",
-  lockedNote: "Được ẩn khỏi Trò chuyện và tìm kiếm cho đến khi bạn mở bằng mã PIN. Thông báo từ các trò chuyện này không hiện tên hay nội dung.",
-  lockedNew: "Trò chuyện đã khóa, có tin nhắn mới",
-  typing: "đang nhập",
-  typingNames_one: "{names} đang nhập",
-  typingNames_other: "{names} đang nhập",
-  recording: "đang ghi âm",
-  recordingNames_one: "{names} đang ghi âm",
-  recordingNames_other: "{names} đang ghi âm",
-  mentionYou: "@bạn",
-  mentioned: "Đã nhắc đến bạn",
-  unread_one: "{count} chưa đọc",
-  unread_other: "{count} chưa đọc",
-  unreadMuted_one: "{count} chưa đọc, đã tắt thông báo",
-  unreadMuted_other: "{count} chưa đọc, đã tắt thông báo",
-  selected_one: "Đã chọn {count}",
-  selected_other: "Đã chọn {count}",
+  "new.chooseContacts": "Chọn liên hệ",
+  "new.checkContacts_one": "Kiểm tra {count} liên hệ",
+  "new.checkContacts_other": "Kiểm tra {count} liên hệ",
+  "new.noNumbers": "Không có liên hệ nào của bạn có số điện thoại.",
+  "new.contactsDenied": "Parley cần quyền truy cập danh bạ của bạn. Hãy cho phép trong cài đặt điện thoại.",
+  "title": "Trò chuyện",
+  "backToChats": "Quay lại trò chuyện",
+  "archived": "Đã lưu trữ",
+  "locked": "Trò chuyện đã khóa",
+  "starred": "Tin nhắn có dấu sao",
+  "newChat": "Trò chuyện mới",
+  "messageYourself": "Nhắn cho chính bạn",
+  "messageYourselfHint": "Ghi chú và lời nhắc cho bản thân",
+  "hideList": "Ẩn trò chuyện",
+  "showList": "Hiện trò chuyện",
+  "lockAgain": "Khóa lại trò chuyện",
+  "lockedHidden": "Trò chuyện đã khóa được ẩn lại",
+  "lockedNote": "Được ẩn khỏi Trò chuyện và tìm kiếm cho đến khi bạn mở bằng mã PIN. Thông báo từ các trò chuyện này không hiện tên hay nội dung.",
+  "lockedNew": "Trò chuyện đã khóa, có tin nhắn mới",
+  "typing": "đang nhập",
+  "typingNames_one": "{names} đang nhập",
+  "typingNames_other": "{names} đang nhập",
+  "recording": "đang ghi âm",
+  "recordingNames_one": "{names} đang ghi âm",
+  "recordingNames_other": "{names} đang ghi âm",
+  "recordingVideo": "đang quay video",
+  "recordingVideoNames_one": "{names} đang quay video",
+  "recordingVideoNames_other": "{names} đang quay video",
+  "mentionYou": "@bạn",
+  "mentioned": "Đã nhắc đến bạn",
+  "unread_one": "{count} chưa đọc",
+  "unread_other": "{count} chưa đọc",
+  "unreadMuted_one": "{count} chưa đọc, đã tắt thông báo",
+  "unreadMuted_other": "{count} chưa đọc, đã tắt thông báo",
+  "selected_one": "Đã chọn {count}",
+  "selected_other": "Đã chọn {count}",
   "filter.label": "Lọc trò chuyện",
   "filter.all": "Tất cả",
   "filter.unread": "Chưa đọc",
   "filter.groups": "Nhóm",
   "filter.personal": "Cá nhân",
+  "filter.favorites": "Yêu thích",
+  "favorites.title": "Yêu thích",
+  "favorites.add": "Thêm vào Yêu thích",
+  "favorites.remove": "Xóa khỏi Yêu thích",
+  "favorites.added": "Đã thêm {name} vào Yêu thích",
+  "favorites.removed": "Đã xóa {name} khỏi Yêu thích",
+  "favorites.full": "Yêu thích đã đầy ({max}). Hãy xóa bớt một mục trước.",
+  "favorites.edit": "Sửa Yêu thích",
+  "favorites.editNote": "Những người và nhóm bạn chọn, theo thứ tự của bạn. Họ hiện trong mục Yêu thích ở Trò chuyện, và những người này hiện ở đầu Cuộc gọi. Kéo tay cầm để di chuyển.",
+  "favorites.none": "Chưa có mục yêu thích",
+  "favorites.noneHint": "Thêm những người và nhóm bạn trò chuyện nhiều nhất để mở chỉ bằng một lần chạm.",
+  "favorites.emptyText": "Thêm những cuộc trò chuyện bạn mở nhiều nhất, chúng sẽ chờ ở đây theo thứ tự của bạn.",
+  "favorites.emptyAction": "Thêm mục yêu thích",
+  "favorites.addTitle": "Thêm vào Yêu thích",
+  "favorites.addMore": "Thêm người hoặc nhóm",
+  "favorites.addOne": "Thêm {name}",
+  "favorites.search": "Tìm kiếm trò chuyện",
+  "favorites.noMatch": "Không còn trò chuyện nào để thêm",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "Di chuyển {name}",
+  "favorites.removeOne": "Xóa {name} khỏi Yêu thích",
+  "favorites.group": "Nhóm",
+  "favorites.person": "Liên hệ",
+  "favorites.rowTitle": "Yêu thích",
+  "favorites.rowHint": "Hiện trong Yêu thích",
   "folders.new": "Thư mục mới",
   "folders.edit": "Sửa thư mục",
   "folders.name": "Tên thư mục",
@@ -100,7 +138,7 @@ export const vi: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "Phím cách",
   "new.search": "Tên, tên người dùng hoặc số điện thoại",
   "new.broadcastHint": "Một tin nhắn, gửi riêng cho từng người",
   "new.contacts": "Danh bạ của bạn",
@@ -122,7 +160,7 @@ export const vi: Translation<typeof en> = {
   "group.created": "Đã tạo nhóm “{name}”",
   "starredEmpty.title": "Chưa có tin nhắn có dấu sao",
   "starredEmpty.text": "Nhấn giữ một tin nhắn, rồi chọn Gắn dấu sao. Tin nhắn sẽ hiện ở đây.",
-  starredUnstar: "Bỏ gắn dấu sao",
+  "starredUnstar": "Bỏ gắn dấu sao",
   "nav.label": "Chính",
   "nav.chats": "Trò chuyện",
   "nav.people": "Mọi người",
@@ -140,6 +178,9 @@ export const vi: Translation<typeof en> = {
   "connection.connecting": "Đang kết nối…",
   "connection.waiting": "Đang chờ mạng",
   "connection.back": "Đã kết nối",
+  "update.ready": "Đã có bản cập nhật",
+  "update.restart": "Khởi động lại",
+  "update.later": "Để sau",
   "nav.unread_one": "{label}, {count} tin nhắn chưa đọc",
   "nav.unread_other": "{label}, {count} tin nhắn chưa đọc",
   "palette.placeholder": "Tìm trò chuyện và tin nhắn",
@@ -159,14 +200,16 @@ export const vi: Translation<typeof en> = {
   "refreshed": "Đã cập nhật mới nhất",
   "search.archived": "Tìm trong trò chuyện đã lưu trữ",
   "search.messages": "Tin nhắn",
+  "search.groupsInCommon": "Nhóm chung",
+  "search.withNames": "Với {names}",
   "swipe.mute": "Tắt thông báo",
   "swipe.unmute": "Bật thông báo",
   "swipe.read": "Đã đọc",
   "swipe.unread": "Chưa đọc",
-  archivedKeep: "Các trò chuyện này vẫn được lưu trữ khi có tin nhắn mới.",
-  archivedReturn: "Một trò chuyện sẽ quay lại danh sách Trò chuyện khi có tin nhắn mới.",
+  "archivedKeep": "Các trò chuyện này vẫn được lưu trữ khi có tin nhắn mới.",
+  "archivedReturn": "Một trò chuyện sẽ quay lại danh sách Trò chuyện khi có tin nhắn mới.",
   "palette.recent": "Trò chuyện gần đây",
-  resizeList: "Đổi kích thước danh sách trò chuyện",
+  "resizeList": "Đổi kích thước danh sách trò chuyện",
   "empty.showAll": "Hiện tất cả trò chuyện",
   "feedback.title": "Báo lỗi",
   "feedback.intro": "Cho chúng tôi biết điều gì đã sai",
@@ -196,134 +239,92 @@ export const vi: Translation<typeof en> = {
   "nav.theme": "Giao diện",
   "nav.themeLightShort": "Sáng",
   "nav.themeDarkShort": "Tối",
-  "recordingVideo": "đang quay video",
-  "recordingVideoNames_one": "{names} đang quay video",
-  "recordingVideoNames_other": "{names} đang quay video",
-  "new.scanQr": "Quét mã QR",
-  "new.scanQrHint": "Nhắn tin cho ai đó bằng cách quét mã của họ",
-  "contactLink.message": "Nhắn tin",
-  "contactLink.opening": "Đang mở…",
-  "contactLink.notNow": "Để sau",
-  "contactLink.self": "Đây là mã QR của chính bạn. Mọi người quét mã này để nhắn tin cho bạn.",
-  "contactLink.signedOut": "Đăng nhập Parley để nhắn tin cho {name}.",
-  "contactLink.invalidTitle": "Mã QR này không còn hợp lệ",
-  "contactLink.invalidText": "Có thể mã đã được đặt lại. Hãy hỏi người đó mã hoặc liên kết hiện tại của họ.",
-  "contactLink.openParley": "Mở Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "Tin nhắn đang chờ",
+  "requests.row_one": "Tin nhắn đang chờ, {count} yêu cầu",
+  "requests.row_other": "Tin nhắn đang chờ, {count} yêu cầu",
+  "requests.note": "Tin nhắn từ những người không có trong danh bạ của bạn. Chúng không phát âm thanh, và người gửi sẽ không biết bạn đã đọc cho đến khi bạn chấp nhận.",
+  "requests.search": "Tìm kiếm yêu cầu",
+  "requests.empty": "Không có tin nhắn đang chờ",
+  "requests.accept": "Chấp nhận",
+  "requests.delete": "Xóa",
+  "requests.block": "Chặn",
+  "requests.report": "Báo cáo",
+  "requests.accepted": "Đã chuyển {name} sang Trò chuyện",
+  "requests.deleted": "Đã xóa yêu cầu",
+  "requests.blocked": "Đã chặn {name}",
+  "requests.blockTitle": "Chặn {name}?",
+  "requests.blockBody": "Họ sẽ không thể nhắn tin hay gọi cho bạn, và yêu cầu này sẽ bị xóa.",
+  "requests.panel": "Tin nhắn đang chờ",
+  "requests.notContact": "{name} không có trong danh bạ của bạn",
+  "requests.noGroups": "Không có nhóm chung",
+  "requests.oneGroup": "Cả hai bạn đều ở trong {name}",
+  "requests.groups_one": "{count} nhóm chung",
+  "requests.groups_other": "{count} nhóm chung",
+  "requests.explain": "Họ sẽ không biết bạn đã đọc tin nhắn cho đến khi bạn chấp nhận. Trả lời cũng được tính là chấp nhận.",
+  "requests.scam": "Có thể là lừa đảo",
+  "requests.addedBy": "{name} đã thêm bạn · Chạm để xem xét",
+  "requests.reviewGroup": "Đang chờ bạn xem xét",
+  "reminder.alertTitle": "Lời nhắc",
+  "reminder.alertBody": "Bạn đã yêu cầu được nhắc về một tin nhắn",
+  "reminder.menu": "Nhắc tôi",
+  "reminder.menuSet": "Lời nhắc · {when}",
+  "reminder.title": "Nhắc tôi về tin nhắn này",
+  "reminder.inHour": "Sau 1 giờ",
+  "reminder.tonight": "Tối nay",
+  "reminder.tomorrow": "Sáng mai",
+  "reminder.custom": "Chọn ngày và giờ",
+  "reminder.setAt": "Nhắc tôi {when}",
+  "reminder.setFor": "Đã đặt lời nhắc vào {when}",
+  "reminder.tomorrowAt": "Ngày mai, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "Xóa lời nhắc",
+  "reminder.removed": "Đã xóa lời nhắc",
+  "reminder.badTime": "Hãy chọn thời gian từ một phút nữa đến một năm tới.",
+  "reminder.note": "Chỉ bạn thấy lời nhắc này. Nội dung được mã hóa trên thiết bị của bạn: máy chủ Parley chỉ biết khi nào cần nhắc bạn.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{name} trong {chat}: {text}",
+  "reminder.from": "Tin nhắn từ {name}",
+  "reminder.fromIn": "Tin nhắn từ {name} trong {chat}",
+  "reminder.yours": "Tin nhắn của bạn",
+  "reminder.yoursIn": "Tin nhắn của bạn trong {chat}",
+  "reminder.open": "Đi đến tin nhắn",
+  "reminder.dismiss": "Bỏ qua lời nhắc",
+  "reminder.gone": "Tin nhắn này không còn trong trò chuyện",
+  "reminder.set": "Đã đặt lời nhắc",
+  "alerts.off": "Thông báo trên máy tính đang tắt",
+  "alerts.dismiss": "Bỏ qua",
+  "select.start": "Chọn trò chuyện",
+  "select.count": "Đã chọn {count}",
+  "select.cancel": "Hủy chọn",
+  "select.bar": "Thao tác cho các trò chuyện đã chọn",
+  "select.read": "Đánh dấu là đã đọc",
+  "select.archive": "Lưu trữ",
+  "select.favourite": "Thêm vào Yêu thích",
+  "select.unfavourite": "Bỏ khỏi Yêu thích",
+  "select.mute": "Tắt thông báo",
+  "select.unmute": "Bật thông báo",
+  "select.delete": "Xóa",
+  "select.deleteTitle": "Xóa các trò chuyện đã chọn?",
+  "select.deleteBody": "Các trò chuyện này sẽ bị xóa khỏi danh sách Trò chuyện cùng với tin nhắn. Nếu có nhóm, bạn sẽ rời nhóm đó trước.",
+  "select.deleteAction": "Xóa trò chuyện",
+  "folders.addTo": "Thêm vào thư mục",
+  "folders.addToRow": "Chọn thư mục cho trò chuyện này",
+  "folders.addToHint": "Đánh dấu các thư mục mà trò chuyện này sẽ hiện trong đó.",
+  "folders.addToNone": "Bạn chưa có thư mục nào. Hãy tạo một thư mục, rồi thêm trò chuyện này vào.",
+  "folders.saved": "Đã lưu thư mục",
+  "select.marked_one": "Đã đánh dấu {count} trò chuyện là đã đọc",
+  "select.marked_other": "Đã đánh dấu {count} trò chuyện là đã đọc",
+  "select.archived_one": "Đã lưu trữ {count} trò chuyện",
+  "select.archived_other": "Đã lưu trữ {count} trò chuyện",
+  "select.deleted_one": "Đã xóa {count} trò chuyện",
+  "select.deleted_other": "Đã xóa {count} trò chuyện",
+  "select.muted_one": "Đã tắt thông báo {count} trò chuyện",
+  "select.muted_other": "Đã tắt thông báo {count} trò chuyện",
+  "select.unmuted_one": "Đã bật thông báo {count} trò chuyện",
+  "select.unmuted_other": "Đã bật thông báo {count} trò chuyện",
+  "select.favourited_one": "Đã thêm {count} trò chuyện vào Yêu thích",
+  "select.favourited_other": "Đã thêm {count} trò chuyện vào Yêu thích",
+  "select.unfavourited_one": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
+  "select.unfavourited_other": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
+  "alert.reacted": "Reacted to your message",
 };

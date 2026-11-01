@@ -240,16 +240,25 @@ export function SearchField({ value, onChange, placeholder }: { value: string; o
   );
 }
 
+// How long a poll can stay open for votes: no end, or one of these from when it is sent.
+const POLL_ENDS = { hour: 3_600_000, day: 86_400_000, threeDays: 3 * 86_400_000, week: 7 * 86_400_000 } as const;
+type PollEnd = keyof typeof POLL_ENDS | "never";
+const POLL_END_CHOICES: PollEnd[] = ["never", "hour", "day", "threeDays", "week"];
+// As many options as WhatsApp's polls take.
+const POLL_OPTIONS_MAX = 12;
+
 export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void }) {
   const { t } = useI18n();
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", ""]);
   const [multi, setMulti] = useState(false);
+  const [ends, setEnds] = useState<PollEnd>("never");
   const valid = question.trim() && options.filter((o) => o.trim()).length >= 2;
   const reset = () => {
     setQuestion("");
     setOptions(["", ""]);
     setMulti(false);
+    setEnds("never");
   };
   return (
     <PickerSheet
@@ -261,7 +270,12 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
       title={t("thread.poll.new")}
       footer={
         <Button className="w-full" disabled={!valid} onClick={() => {
-          onCreate({ question: question.trim(), multi, options: options.filter((o) => o.trim()).map((text) => ({ text: text.trim(), votes: [] })) });
+          onCreate({
+            question: question.trim(),
+            multi,
+            options: options.filter((o) => o.trim()).map((text) => ({ text: text.trim(), votes: [] })),
+            ...(ends === "never" ? {} : { endsAt: Date.now() + POLL_ENDS[ends] }),
+          });
           onClose();
           reset();
         }}>
@@ -287,7 +301,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
             )}
           </div>
         ))}
-        {options.length < 4 && (
+        {options.length < POLL_OPTIONS_MAX && (
           <button onClick={() => setOptions((arr) => [...arr, ""])} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
             <Plus size={16} /> {t("thread.poll.addOption")}
           </button>
@@ -295,6 +309,26 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
         <div className="glass flex items-center justify-between rounded-2xl px-4 py-3">
           <span className="text-[15px]">{t("thread.poll.multiple")}</span>
           <Switch checked={multi} onChange={setMulti} label={t("thread.poll.multiple")} />
+        </div>
+        <div className="glass flex flex-col gap-2.5 rounded-2xl px-4 pt-3 pb-3.5">
+          <span id="poll-ends" className="text-[15px]">{t("thread.poll.ends")}</span>
+          <div role="radiogroup" aria-labelledby="poll-ends" className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
+            {POLL_END_CHOICES.map((choice) => (
+              <button
+                key={choice}
+                type="button"
+                role="radio"
+                aria-checked={ends === choice}
+                onClick={() => setEnds(choice)}
+                className={cn(
+                  "h-8 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-colors",
+                  ends === choice ? "metal" : "bg-foreground/[0.06] text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t(`thread.poll.end.${choice}`)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </PickerSheet>

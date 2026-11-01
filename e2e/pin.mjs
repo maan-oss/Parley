@@ -87,7 +87,8 @@ try {
   // 1. Pin the first message: a banner appears at the top of the chat with its text.
   await A.goto(adaChat);
   await A.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
-  await pinFor(A, "Pin me");
+  // The first pin has no end: it stays until someone unpins it.
+  await pinFor(A, "Pin me", "Until I unpin it");
   await banner(A).getByText("Pin me", { exact: true }).waitFor({ timeout: T });
   await banner(A).getByText("Pinned message", { exact: true }).waitFor({ timeout: T });
   log(true, "pinning a message puts it in a banner at the top of the chat");

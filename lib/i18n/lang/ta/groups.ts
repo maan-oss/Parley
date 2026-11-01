@@ -66,6 +66,35 @@ export const ta: Translation<typeof en> = {
   "admin.everyone": "அனைவரும்",
   "admin.onlyAdmins": "நிர்வாகிகள் மட்டும்",
   "admin.note": "நிர்வாகிகள் எப்போதும் இவை அனைத்தையும் செய்யலாம். மாற்றங்கள் அனைவருக்கும் குழுவில் தெரியும்.",
+  "admin.tags": "உறுப்பினர் குறிச்சொற்களை அமைத்தல்",
+  "admin.tagsText": "அனைவரும்: ஒவ்வொரு உறுப்பினரும் தம் குறிச்சொல்லை அமைக்கலாம், நிர்வாகிகள் யாருடையதையும் அமைக்கலாம். நிர்வாகிகள் மட்டும்: நிர்வாகிகள் மட்டுமே குறிச்சொற்களை அமைப்பார்கள்.",
+  "tags.yours": "உங்கள் உறுப்பினர் குறிச்சொல்",
+  "tags.addHint": "இங்கே உங்கள் பெயருக்கு அருகில் ஒரு சிறு அடையாளம், “பொருளாளர்” போல",
+  "tags.label": "உறுப்பினர் குறிச்சொல்",
+  "tags.hint": "குழுவில் உள்ள அனைவரும் இதைப் பெயருக்கு அருகில், செய்திகளிலும் உறுப்பினர் பட்டியலிலும் பார்ப்பார்கள். குழுவின் பெயரைப் போலவே இதுவும் குழுவின் விசையால் பூட்டப்பட்டுள்ளது. நீக்க, இதைக் காலியாக விடுங்கள்.",
+  "tags.forName": "{name} இன் உறுப்பினர் குறிச்சொல்",
+  "tags.set": "உறுப்பினர் குறிச்சொல்லை அமை",
+  "tags.edit": "உறுப்பினர் குறிச்சொல்லைத் திருத்து",
+  "tags.clear": "உறுப்பினர் குறிச்சொல்லை நீக்கு",
+  "tags.saved": "உறுப்பினர் குறிச்சொல் சேமிக்கப்பட்டது",
+  "tags.cleared": "உறுப்பினர் குறிச்சொல் நீக்கப்பட்டது",
+  "tags.noKey": "இந்தச் சாதனத்தால் இன்னும் இந்தக் குழுவின் விசையைப் படிக்க முடியாது, எனவே இங்கிருந்து குறிச்சொற்களை அமைக்க முடியாது.",
+  "share.title": "{name} ஐச் சேர்க்கவா?",
+  "share.lead": "{name} {group} இல் சேர்க்கப்படுவார்.",
+  "share.history": "சமீபத்திய செய்திகளைப் பகிர்",
+  "share.none": "பகிர வேண்டாம்",
+  "share.day": "கடந்த 24 மணி நேரம்",
+  "share.week": "கடந்த 7 நாட்கள்",
+  "share.hundred": "கடைசி 100 செய்திகள்",
+  "share.messages_one": "{count} செய்தி",
+  "share.messages_other": "{count} செய்திகள்",
+  "share.countNone": "எதுவும் இல்லை",
+  "share.note": "இவை இந்தச் சாதனத்திலிருந்து பகிரப்பட்டு, {name} இன் சாதனங்களுக்கு மட்டுமே பூட்டப்படும்: Parley சர்வரால் இவற்றைப் படிக்க முடியாது. நீங்கள் சமீபத்திய செய்திகளைப் பகிர்ந்தது குழுவுக்குத் தெரியும்.",
+  "share.add": "சேர்",
+  "share.addShare": "சேர்த்துப் பகிர்",
+  "share.done_one": "{name} ஐச் சேர்த்து, {count} சமீபத்திய செய்தியைப் பகிர்ந்தீர்கள்",
+  "share.done_other": "{name} ஐச் சேர்த்து, {count} சமீபத்திய செய்திகளைப் பகிர்ந்தீர்கள்",
+  "share.failed": "{name} சேர்க்கப்பட்டார், ஆனால் சமீபத்திய செய்திகளைப் பகிர முடியவில்லை.",
   "summary.none": "அனைவரும் தகவலைத் திருத்தலாம், அனுப்பலாம் மற்றும் நபர்களைச் சேர்க்கலாம்",
   "summary.e": "நிர்வாகிகள் மட்டுமே தகவலைத் திருத்தலாம்",
   "summary.s": "நிர்வாகிகள் மட்டுமே அனுப்பலாம்",
@@ -138,50 +167,21 @@ export const ta: Translation<typeof en> = {
   "invite.scan": "{name} இல் சேர தொலைபேசி கேமராவால் ஸ்கேன் செய்யுங்கள்.",
   "invite.sendTitle": "அழைப்பை இவர்களுக்கு அனுப்பு…",
   "invite.sent": "{chat} க்கு அழைப்பு அனுப்பப்பட்டது",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "உங்கள் தொடர்புகளில் இல்லாத ஒருவர் உங்களை இந்தக் குழுவில் சேர்த்தார்",
+  "safety.about": "இந்தக் குழுவைப் பற்றி",
+  "safety.addedBy": "{name} உங்களைச் சேர்த்தார்",
+  "safety.notContact": "உங்கள் தொடர்புகளில் இல்லை",
+  "safety.members_one": "{count} உறுப்பினர்",
+  "safety.members_other": "{count} உறுப்பினர்கள்",
+  "safety.contactsIn_one": "உங்கள் தொடர்புகளில் {names} இதில் இருக்கிறார்",
+  "safety.contactsIn_other": "{names} உட்பட உங்கள் தொடர்புகளில் {count} பேர் இதில் இருக்கிறார்கள்",
+  "safety.noContacts": "உங்கள் தொடர்புகளில் யாரும் இதில் இல்லை",
+  "safety.made": "{when} உருவாக்கப்பட்டது",
+  "safety.madeOn": "{date} அன்று உருவாக்கப்பட்டது",
+  "safety.community": "{name} சமூகத்தின் ஒரு பகுதி",
+  "safety.warning": "போலி வேலை வாய்ப்புகள், முதலீட்டு ஆலோசனைகள், இணைப்புகளைப் பகிர மோசடியாளர்கள் மக்களைக் குழுக்களில் சேர்ப்பார்கள். உங்களை யார் சேர்த்தார் எனத் தெரியாவிட்டால், திறக்காமலேயே வெளியேறுங்கள்.",
+  "safety.exit": "குழுவிலிருந்து வெளியேறு",
+  "safety.stay": "இருக்கட்டும்",
+  "safety.quiet": "நீங்கள் முடிவு செய்யும் வரை இதன் செய்திகள் மறைந்திருக்கும், ஒலியும் எழுப்பாது.",
+  "safety.left": "நீங்கள் குழுவிலிருந்து வெளியேறினீர்கள்",
 };

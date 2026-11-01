@@ -3,9 +3,9 @@ import type { en } from "../../ns/meet";
 
 export const ru: Translation<typeof en> = {
   "badge_one": "{label}, {count} запрос ждёт ответа",
+  "badge_other": "{label}, {count} запроса ждут ответа",
   "badge_few": "{label}, {count} запроса ждут ответа",
   "badge_many": "{label}, {count} запросов ждут ответа",
-  "badge_other": "{label}, {count} запроса ждут ответа",
   "interest.music": "Музыка",
   "interest.cricket": "Крикет",
   "interest.football": "Футбол",
@@ -47,8 +47,8 @@ export const ru: Translation<typeof en> = {
   "interestGroup.home": "Еда, дом и семья",
   "interestGroup.learn": "Учёба и работа",
   "interestGroup.world": "Путешествия и сообщество",
-  within: "В радиусе {km} км",
-  kmUnder: "Менее 1 км",
+  "within": "В радиусе {km} км",
+  "kmUnder": "Менее 1 км",
   "range.km": "{km} км",
   "range.2": "Ваш район",
   "range.10": "Ваша часть города",
@@ -133,8 +133,8 @@ export const ru: Translation<typeof en> = {
   "reason.mutual_other": "{count} общих знакомых",
   "sayHi.title": "Написать: {name}",
   "sayHi.text": "Добавьте короткую записку, если хотите. {name} может принять или отклонить запрос. Если откажет, никто другой об этом не узнает, а повторить запрос можно будет через {days} дн.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Человек может принять или отклонить. Об отказе больше никто не узнает, а спросить снова можно через {days} дн.",
+  "sayHi.noteLabel": "Можно добавить короткую записку",
   "sayHi.note": "Ваша записка",
   "sayHi.notePlaceholder": "О чём бы вам хотелось поговорить?",
   "sayHi.count": "{count} из {max}",

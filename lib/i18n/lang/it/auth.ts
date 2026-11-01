@@ -41,6 +41,6 @@ export const it: Translation<typeof en> = {
   "check.twoStep": "Inserisca il codice dalla sua app di autenticazione.",
   "recover.title": "Reimposta password",
   "recover.text": "Usi il codice di recupero salvato quando ha creato l’account, poi scelga una nuova password.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Scriva prima il Suo nome utente. Un codice di recupero funziona solo con il nome utente a cui appartiene.",
+  "recovery.downloaded": "Scaricato",
 };

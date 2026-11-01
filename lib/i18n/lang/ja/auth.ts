@@ -41,6 +41,6 @@ export const ja: Translation<typeof en> = {
   "check.twoStep": "認証アプリのコードを入力してください。",
   "recover.title": "パスワードを再設定",
   "recover.text": "アカウント作成時に保存したリカバリーコードを入力し、新しいパスワードを選んでください。",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "先にユーザー名を入力してください。リカバリーコードは、そのコードのユーザー名でのみ使えます。",
+  "recovery.downloaded": "ダウンロードしました",
 };

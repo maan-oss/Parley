@@ -7,35 +7,43 @@ export const bn: Translation<typeof en> = {
   "scam.block": "ব্লক করুন",
   "scam.report": "রিপোর্ট করুন",
   "scam.trust": "এই চ্যাটে ভরসা করুন",
-  gone: "এই চ্যাট আর নেই",
-  goneText: "এটি মুছে যেতে পারে, বা লিংকটি ভুল হতে পারে। আপনার অন্য চ্যাটগুলো তালিকায় আছে।",
-  label: "{name}-এর সঙ্গে চ্যাট",
-  blocked: "ব্লক করা",
-  tapForInfo: "তথ্যের জন্য ট্যাপ করুন",
-  channelSubtitle_one: "{count} জন সদস্য · ঘোষণা",
-  channelSubtitle_other: "{count} জন সদস্য · ঘোষণা",
-  noLongerIn: "আপনি আর এই গ্রুপে নেই",
-  justYou: "শুধু আপনি",
-  typingNames_one: "{names} টাইপ করছেন",
-  typingNames_other: "{names} টাইপ করছেন",
-  typingNamed: "{name} টাইপ করছেন",
-  typingSomeone: "কেউ একজন টাইপ করছেন",
-  recordingNames_one: "{names} অডিও রেকর্ড করছেন",
-  recordingNames_other: "{names} অডিও রেকর্ড করছেন",
-  moreOptions: "আরও বিকল্প",
-  youBlocked: "আপনি {name}-কে ব্লক করেছেন।",
-  unblock: "আনব্লক করুন",
-  adminsOnlyChannel: "শুধু অ্যাডমিনরা এই চ্যানেলে পোস্ট করতে পারেন।",
-  adminsOnlySend: "শুধু অ্যাডমিনরা মেসেজ পাঠাতে পারেন",
-  clearBody: "আপনার কপি থেকে মেসেজগুলো সরানো হবে। চ্যাটটি আপনার তালিকায় থাকবে।",
-  edited: "সম্পাদিত",
-  forwarded: "ফরওয়ার্ড করা হয়েছে",
-  someone: "কেউ একজন",
-  statusQuote: "{name} · স্ট্যাটাস",
-  unreadDivider_one: "{count} টি পড়া হয়নি এমন মেসেজ",
-  unreadDivider_other: "{count} টি পড়া হয়নি এমন মেসেজ",
-  deleteMany_one: "{count} টি মেসেজ মুছে ফেলবেন?",
-  deleteMany_other: "{count} টি মেসেজ মুছে ফেলবেন?",
+  "gone": "এই চ্যাট আর নেই",
+  "goneText": "এটি মুছে যেতে পারে, বা লিংকটি ভুল হতে পারে। আপনার অন্য চ্যাটগুলো তালিকায় আছে।",
+  "label": "{name}-এর সঙ্গে চ্যাট",
+  "blocked": "ব্লক করা",
+  "tapForInfo": "তথ্যের জন্য ট্যাপ করুন",
+  "channelSubtitle_one": "{count} জন সদস্য · ঘোষণা",
+  "channelSubtitle_other": "{count} জন সদস্য · ঘোষণা",
+  "noLongerIn": "আপনি আর এই গ্রুপে নেই",
+  "justYou": "শুধু আপনি",
+  "typingNames_one": "{names} টাইপ করছেন",
+  "typingNames_other": "{names} টাইপ করছেন",
+  "typingNamed": "{name} টাইপ করছেন",
+  "typingSomeone": "কেউ একজন টাইপ করছেন",
+  "recordingNames_one": "{names} অডিও রেকর্ড করছেন",
+  "recordingNames_other": "{names} অডিও রেকর্ড করছেন",
+  "recordingVideoNames_one": "{names} ভিডিও রেকর্ড করছেন",
+  "recordingVideoNames_other": "{names} ভিডিও রেকর্ড করছেন",
+  "moreOptions": "আরও বিকল্প",
+  "youBlocked": "আপনি {name}-কে ব্লক করেছেন।",
+  "unblock": "আনব্লক করুন",
+  "adminsOnlyChannel": "শুধু অ্যাডমিনরা এই চ্যানেলে পোস্ট করতে পারেন।",
+  "adminsOnlySend": "শুধু অ্যাডমিনরা মেসেজ পাঠাতে পারেন",
+  "clearBody": "আপনার কপি থেকে মেসেজগুলো সরানো হবে। চ্যাটটি আপনার তালিকায় থাকবে।",
+  "edited": "সম্পাদিত",
+  "forwarded": "ফরওয়ার্ড করা হয়েছে",
+  "someone": "কেউ একজন",
+  "statusQuote": "{name} · স্ট্যাটাস",
+  "statusAnswer": "{name} · প্রশ্ন",
+  "statusMention.label": "স্ট্যাটাসে উল্লেখ",
+  "statusMention.theirs": "{name} তাঁর স্ট্যাটাসে আপনাকে উল্লেখ করেছেন",
+  "statusMention.mine": "আপনি আপনার স্ট্যাটাসে ওঁকে উল্লেখ করেছেন",
+  "statusMention.view": "দেখুন",
+  "statusMention.gone": "এই স্ট্যাটাস আপডেট শেষ হয়ে গেছে।",
+  "unreadDivider_one": "{count} টি পড়া হয়নি এমন মেসেজ",
+  "unreadDivider_other": "{count} টি পড়া হয়নি এমন মেসেজ",
+  "deleteMany_one": "{count} টি মেসেজ মুছে ফেলবেন?",
+  "deleteMany_other": "{count} টি মেসেজ মুছে ফেলবেন?",
   "call.video": "ভিডিও কল",
   "call.voice": "ভয়েস কল",
   "search.inChat": "চ্যাটে খুঁজুন",
@@ -44,6 +52,11 @@ export const bn: Translation<typeof en> = {
   "search.found_other": "{count} টি পাওয়া গেছে",
   "search.close": "খোঁজা বন্ধ করুন",
   "search.none": "কোনো মেসেজ মেলেনি।",
+  "search.byDate": "তারিখ দিয়ে খুঁজুন",
+  "search.byDateTitle": "তারিখে যান",
+  "search.byDateEmpty": "এখানে এখনও কোনো মেসেজ নেই।",
+  "search.byDateNote": "{from} পর্যন্ত মেসেজ আছে এমন একটা দিন বেছে নিন, সেদিনের প্রথম মেসেজে চলে যাবেন।",
+  "search.filters": "খোঁজার ফিল্টার",
   "select.cancel": "নির্বাচন বাতিল করুন",
   "pinned.go": "পিন করা মেসেজে যান",
   "pinned.one": "পিন করা মেসেজ",
@@ -61,13 +74,18 @@ export const bn: Translation<typeof en> = {
   "scheduled.on": "{day}, {time}-এ কল",
   "scheduled.video": "ভিডিও",
   "scheduled.voice": "ভয়েস",
+  "intro.encrypted": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই চ্যাটের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
+  "intro.learnMore": "আরও জানুন",
   "intro.channel": "শুধু অ্যাডমিনরা এই চ্যানেলে পোস্ট করেন।",
+  "intro.encryptedGroup": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই গ্রুপের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
+  "intro.sealed": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড।",
+  "intro.sealedGroup": "এই গ্রুপের মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড।",
   "intro.self": "এখানে আপনি যা লেখেন তা শুধু আপনিই পড়তে পারবেন।",
   "intro.disappearing": "{length} পরে মুছে যাবে",
   "export.deleted": "(মুছে ফেলা হয়েছে)",
   "forward.title": "ফরওয়ার্ড করুন",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "আরও দেখুন",
+  "text.less": "কম দেখুন",
   "forward.done_one": "ফরওয়ার্ড করা হয়েছে",
   "forward.done_other": "{count} টি মেসেজ ফরওয়ার্ড করা হয়েছে",
   "forward.partial_one": "{count} টি ফরওয়ার্ড করা হয়েছে। একবার দেখার মেসেজ এবং লাইভ লোকেশন ফরওয়ার্ড করা যায় না।",
@@ -97,6 +115,7 @@ export const bn: Translation<typeof en> = {
   "preview.document": "নথি",
   "preview.voice": "ভয়েস মেসেজ",
   "preview.voiceLength": "ভয়েস মেসেজ · {seconds} সেকেন্ড",
+  "preview.videoNote": "ভিডিও মেসেজ",
   "preview.contact": "কন্টাক্ট",
   "preview.contactNamed": "কন্টাক্ট · {name}",
   "preview.poll": "পোল",
@@ -108,18 +127,46 @@ export const bn: Translation<typeof en> = {
   "preview.liveEnded": "লাইভ লোকেশন শেষ হয়েছে",
   "preview.sticker": "স্টিকার",
   "preview.message": "মেসেজ",
-  waiting: "এই মেসেজের জন্য অপেক্ষা করা হচ্ছে। কিছুটা সময় লাগতে পারে।",
-  askAgain: "আবার অনুরোধ করুন",
-  askedAgain: "আবার অনুরোধ করা হয়েছে। তাঁদের ডিভাইস অনলাইন হলে মেসেজটি পৌঁছাবে।",
-  askAgainFailed: "এখান থেকে এই মেসেজ আবার চাওয়া যাবে না।",
+  "preview.statusMention": "স্ট্যাটাসে উল্লেখ",
+  "waiting": "এই মেসেজের জন্য অপেক্ষা করা হচ্ছে। কিছুটা সময় লাগতে পারে।",
+  "askAgain": "আবার অনুরোধ করুন",
+  "askedAgain": "আবার অনুরোধ করা হয়েছে। তাঁদের ডিভাইস অনলাইন হলে মেসেজটি পৌঁছাবে।",
+  "askAgainFailed": "এখান থেকে এই মেসেজ আবার চাওয়া যাবে না।",
   "event.new": "নতুন ইভেন্ট",
   "event.send": "ইভেন্ট পাঠান",
   "event.title": "ইভেন্টের নাম",
   "event.place": "স্থান (ঐচ্ছিক)",
+  "event.past": "এমন একটি সময় বেছে নিন যা এখনও পেরিয়ে যায়নি।",
   "event.going": "যাচ্ছি",
   "event.maybe": "হয়তো",
   "event.cantGo": "যেতে পারব না",
   "event.goingNames": "যাচ্ছেন: {names}",
+  "event.remind.title": "আমাকে মনে করিয়ে দিন",
+  "event.remind.atTime": "ঠিক সময়ে",
+  "event.remind.min15": "15 মিনিট আগে",
+  "event.remind.hour1": "1 ঘণ্টা আগে",
+  "event.remind.day1": "1 দিন আগে",
+  "event.remind.none": "মনে করাবেন না",
+  "event.remind.on": "রিমাইন্ডার · {when}",
+  "event.remind.off": "আমাকে মনে করিয়ে দিন",
+  "event.remind.done": "আপনাকে {when} মনে করিয়ে দেওয়া হবে",
+  "event.remind.alertTitle": "ইভেন্টের রিমাইন্ডার",
+  "event.remind.startsNow": "এখনই শুরু · {time}",
+  "event.remind.startsAt": "{time}-এ শুরু",
+  "event.remind.startsTomorrow": "কাল {time}-এ শুরু",
+  "event.remind.open": "ইভেন্ট খুলুন",
+  "event.remind.form": "যাঁরা যাচ্ছেন তাঁদের মনে করিয়ে দিন",
+  "event.remind.formHint": "যাঁরা ‘যাচ্ছি’ বলেছেন, সবাইকে তখন মনে করানো হবে। প্রত্যেকে নিজেরটা বদলাতে পারেন।",
+  "event.calendar.action": "ক্যালেন্ডারে যোগ করুন",
+  "event.calendar.title": "ক্যালেন্ডারে যোগ করুন",
+  "event.calendar.google": "Google Calendar",
+  "event.calendar.googleHint": "ইভেন্টের তথ্য ভরে Google Calendar খোলে",
+  "event.calendar.file": "ক্যালেন্ডার ফাইল (.ics)",
+  "event.calendar.fileHint": "Apple Calendar, Outlook আর বেশিরভাগ ক্যালেন্ডার অ্যাপের জন্য",
+  "event.calendar.note": "ইভেন্টের নাম, সময় আর জায়গা Parley থেকে আপনার বেছে নেওয়া ক্যালেন্ডারে যায়।",
+  "event.calendar.saved": "ক্যালেন্ডার ফাইল সেভ হয়েছে",
+  "event.calendar.from": "Parley-র একটা চ্যাট থেকে",
+  "event.past.card": "এই ইভেন্ট পেরিয়ে গেছে",
   "doc.pages_one": "{count} পৃষ্ঠা",
   "doc.pages_other": "{count} পৃষ্ঠা",
   "doc.download": "ডাউনলোড করুন",
@@ -174,6 +221,24 @@ export const bn: Translation<typeof en> = {
   "voice.locked": "রেকর্ড হচ্ছে। শেষ হলে পাঠিয়ে দিন।",
   "voice.cancelled": "রেকর্ড মুছে ফেলা হয়েছে",
   "voice.level": "শব্দের মাত্রা",
+  "videoNote.record": "ভিডিও মেসেজ রেকর্ড করুন",
+  "videoNote.holdHint": "ভিডিও রেকর্ড করতে ধরে রাখুন, পাঠাতে ছেড়ে দিন",
+  "videoNote.switchToVideo": "ভিডিও মেসেজে যান",
+  "videoNote.switchToVoice": "ভয়েস মেসেজে যান",
+  "videoNote.send": "ভিডিও মেসেজ পাঠান",
+  "videoNote.flip": "ক্যামেরা বদলান",
+  "videoNote.camera": "ক্যামেরার প্রিভিউ",
+  "videoNote.time": "রেকর্ড করা সময়",
+  "videoNote.locked": "ভিডিও মেসেজ রেকর্ড হচ্ছে। শেষ হলে পাঠিয়ে দিন।",
+  "videoNote.hold": "ভিডিও মেসেজ রেকর্ড হচ্ছে। পাঠাতে ছেড়ে দিন।",
+  "videoNote.limitSent": "ভিডিও মেসেজ সর্বোচ্চ 1 মিনিট লম্বা হতে পারে, তাই আপনারটি পাঠানো হয়েছে।",
+  "videoNote.play": "ভিডিও মেসেজ চালান",
+  "videoNote.pause": "ভিডিও মেসেজ থামান",
+  "videoNote.length": "ভিডিও মেসেজ · {length}",
+  "videoNote.load": "ভিডিও মেসেজ লোড করুন",
+  "videoNote.muted": "শব্দ ছাড়া চলছে",
+  "videoNote.yours": "আপনার ভিডিও মেসেজ",
+  "videoNote.theirs": "একটি ভিডিও মেসেজ",
   "mention.message": "{name}-কে মেসেজ করুন",
   "mention.everyone": "এই গ্রুপের সবাই",
   "mention.list": "কাউকে উল্লেখ করুন",
@@ -204,6 +269,21 @@ export const bn: Translation<typeof en> = {
   "location.shareLive": "লাইভ লোকেশন শেয়ার করুন",
   "location.liveHint": "Parley এই ডিভাইসে খোলা থাকলে প্রতি 15 সেকেন্ড পরপর এখানে আপডেট হবে।",
   "location.liveFor": "লাইভ লোকেশন শেয়ার করুন কতক্ষণ",
+  "location.openGoogle": "Google Maps-এ খুলুন",
+  "location.modes": "কী শেয়ার করবেন",
+  "location.mode.current": "এখনকার",
+  "location.mode.live": "লাইভ",
+  "location.mode.search": "খুঁজুন",
+  "location.mode.pin": "জায়গা পিন করুন",
+  "location.searchPlaceholder": "জায়গা খুঁজুন",
+  "location.searchTitle": "জায়গা খুঁজুন",
+  "location.searchHint": "জায়গা বা ঠিকানা লিখুন। লেখার সঙ্গে সঙ্গে ফলাফল আসবে।",
+  "location.searchEmpty": "“{query}”-এর সঙ্গে কিছু মেলেনি।",
+  "location.searchFailed": "জায়গা খোঁজা এখন যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+  "location.sendPlace": "এই জায়গাটা পাঠান",
+  "location.pinHint": "যে জায়গাটা পাঠাতে চান, পিন সেখানে না আসা পর্যন্ত ম্যাপ টানুন।",
+  "location.sendSpot": "এই জায়গাটা পাঠান",
+  "location.pinned": "পিন করা জায়গা",
   "emoji.smileys": "হাসিমুখ",
   "emoji.gestures": "অঙ্গভঙ্গি",
   "emoji.hearts": "হৃদয়",
@@ -237,11 +317,53 @@ export const bn: Translation<typeof en> = {
   "contactSheet.contacts": "কন্টাক্ট",
   "contactSheet.noMatch": "এখনও কেউ মেলেনি।",
   "contactSheet.empty": "কারও সঙ্গে চ্যাট বা কল করলে তাঁরা এখানে দেখাবেন।",
+  "sticker.search": "স্টিকার খুঁজুন",
+  "sticker.searchNote": "স্টিকারের নামে খোঁজা হয়",
+  "sticker.noResults": "“{query}”-এর সঙ্গে কোনো স্টিকার মেলেনি",
+  "sticker.sections": "স্টিকার প্যাক",
+  "sticker.recent": "সাম্প্রতিক",
+  "sticker.favourites": "পছন্দের",
+  "sticker.yours": "আপনার স্টিকার",
+  "sticker.create": "তৈরি করুন",
+  "sticker.createLabel": "ছবি থেকে স্টিকার তৈরি করুন",
+  "sticker.sendNamed": "স্টিকার পাঠান: {name}",
+  "sticker.sendPicture": "এই স্টিকার পাঠান",
+  "sticker.addFavourite": "পছন্দের তালিকায় যোগ করুন",
+  "sticker.removeFavourite": "পছন্দের তালিকা থেকে সরান",
+  "sticker.favourited": "পছন্দের স্টিকারে যোগ করা হয়েছে",
+  "sticker.unfavourited": "পছন্দের স্টিকার থেকে সরানো হয়েছে",
+  "sticker.favouriteFailed": "এই ডিভাইসে স্টিকারটি সেভ করা যায়নি।",
+  "sticker.delete": "স্টিকার মুছুন",
+  "sticker.deleted": "স্টিকার মুছে ফেলা হয়েছে",
+  "sticker.credit": "Google-এর Noto Emoji থেকে অ্যানিমেটেড স্টিকার, CC BY 4.0 লাইসেন্সের অধীনে",
+  "stickerMaker.title": "নতুন স্টিকার",
+  "stickerMaker.preview": "আপনার স্টিকার দেখতে যেমন হবে",
+  "stickerMaker.hint": "ছবিটি জায়গামতো বসাতে টেনে আনুন। জুম করতে পিঞ্চ করুন বা স্লাইডার ব্যবহার করুন।",
+  "stickerMaker.zoom": "জুম",
+  "stickerMaker.zoomIn": "জুম বাড়ান",
+  "stickerMaker.zoomOut": "জুম কমান",
+  "stickerMaker.shape": "স্টিকারের আকার",
+  "stickerMaker.rounded": "গোল কোণ",
+  "stickerMaker.cutOut": "মানুষটিকে কেটে আলাদা করুন",
+  "stickerMaker.cutting": "মানুষটিকে খোঁজা হচ্ছে…",
+  "stickerMaker.noPerson": "এই ছবিতে কেটে আলাদা করার মতো কেউ নেই, তাই স্টিকারটি গোলাকার থাকবে।",
+  "stickerMaker.cutFailed": "এই ডিভাইসে কেটে আলাদা করা যায় না, তাই স্টিকারটি গোলাকার থাকবে।",
+  "stickerMaker.outline": "সাদা বর্ডার",
+  "stickerMaker.send": "স্টিকার পাঠান",
   "wallpaper.title": "চ্যাটের থিম",
   "wallpaper.applied": "{name} প্রয়োগ করা হয়েছে",
   "wallpaper.chatOnly": "চ্যাটের থিম শুধু এই চ্যাটে প্রযোজ্য।",
   "wallpaper.defaultHint": "যেসব চ্যাটের নিজের থিম নেই, সেখানে ব্যবহৃত হয়।",
   "wallpaper.default": "ডিফল্ট",
+  "wallpaper.doodles": "আঁকিবুঁকি",
+  "wallpaper.sage": "ধূসর সবুজ",
+  "wallpaper.mint": "পুদিনা",
+  "wallpaper.sky": "আকাশি",
+  "wallpaper.iris": "আইরিস",
+  "wallpaper.lavender": "ল্যাভেন্ডার",
+  "wallpaper.blush": "হালকা গোলাপি",
+  "wallpaper.peach": "পিচ",
+  "wallpaper.butter": "মাখনরঙা",
   "wallpaper.paper": "কাগজ",
   "wallpaper.dusk": "গোধূলি",
   "wallpaper.ocean": "সমুদ্র",
@@ -268,11 +390,11 @@ export const bn: Translation<typeof en> = {
   "info.sentToChannel_one": "এই চ্যানেলের অন্য {count} জনকে পাঠানো হয়েছে।",
   "info.sentToChannel_other": "এই চ্যানেলের অন্য {count} জনকে পাঠানো হয়েছে।",
   "preview.deletedYou": "আপনি এই মেসেজ মুছেছেন",
-  deleteOne: "মেসেজ মুছবেন?",
-  scrollDown: "সবচেয়ে নতুন মেসেজে যান",
-  messages: "মেসেজ",
-  newBelow_one: "{count} টি নতুন মেসেজ",
-  newBelow_other: "{count} টি নতুন মেসেজ",
+  "deleteOne": "মেসেজ মুছবেন?",
+  "scrollDown": "সবচেয়ে নতুন মেসেজে যান",
+  "messages": "মেসেজ",
+  "newBelow_one": "{count} টি নতুন মেসেজ",
+  "newBelow_other": "{count} টি নতুন মেসেজ",
   "react.more": "আরও প্রতিক্রিয়া",
   "react.title": "প্রতিক্রিয়া",
   "react.all": "সব {count}",
@@ -309,388 +431,277 @@ export const bn: Translation<typeof en> = {
   "schedule.period": "AM বা PM",
   "info.noTime": "সময় লেখা নেই",
   "msg.privately": "ব্যক্তিগতভাবে বার্তা পাঠান",
-  "recordingVideoNames_one": "{names} ভিডিও রেকর্ড করছেন",
-  "recordingVideoNames_other": "{names} ভিডিও রেকর্ড করছেন",
-  "preview.videoNote": "ভিডিও মেসেজ",
-  "videoNote.record": "ভিডিও মেসেজ রেকর্ড করুন",
-  "videoNote.holdHint": "ভিডিও রেকর্ড করতে ধরে রাখুন, পাঠাতে ছেড়ে দিন",
-  "videoNote.switchToVideo": "ভিডিও মেসেজে যান",
-  "videoNote.switchToVoice": "ভয়েস মেসেজে যান",
-  "videoNote.send": "ভিডিও মেসেজ পাঠান",
-  "videoNote.flip": "ক্যামেরা বদলান",
-  "videoNote.camera": "ক্যামেরার প্রিভিউ",
-  "videoNote.time": "রেকর্ড করা সময়",
-  "videoNote.locked": "ভিডিও মেসেজ রেকর্ড হচ্ছে। শেষ হলে পাঠিয়ে দিন।",
-  "videoNote.hold": "ভিডিও মেসেজ রেকর্ড হচ্ছে। পাঠাতে ছেড়ে দিন।",
-  "videoNote.limitSent": "ভিডিও মেসেজ সর্বোচ্চ 1 মিনিট লম্বা হতে পারে, তাই আপনারটি পাঠানো হয়েছে।",
-  "videoNote.play": "ভিডিও মেসেজ চালান",
-  "videoNote.pause": "ভিডিও মেসেজ থামান",
-  "videoNote.length": "ভিডিও মেসেজ · {length}",
-  "videoNote.load": "ভিডিও মেসেজ লোড করুন",
-  "videoNote.muted": "শব্দ ছাড়া চলছে",
-  "videoNote.yours": "আপনার ভিডিও মেসেজ",
-  "videoNote.theirs": "একটি ভিডিও মেসেজ",
-  "intro.encrypted": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই চ্যাটের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
-  "intro.learnMore": "আরও জানুন",
-  "intro.encryptedGroup": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই গ্রুপের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "এমন একটি সময় বেছে নিন যা এখনও পেরিয়ে যায়নি।",
-  "wallpaper.doodles": "আঁকিবুঁকি",
-  "wallpaper.sage": "ধূসর সবুজ",
-  "wallpaper.mint": "পুদিনা",
-  "wallpaper.sky": "আকাশি",
-  "wallpaper.iris": "আইরিস",
-  "wallpaper.lavender": "ল্যাভেন্ডার",
-  "wallpaper.blush": "হালকা গোলাপি",
-  "wallpaper.peach": "পিচ",
-  "wallpaper.butter": "মাখনরঙা",
-  "sticker.search": "স্টিকার খুঁজুন",
-  "sticker.searchNote": "স্টিকারের নামে খোঁজা হয়",
-  "sticker.noResults": "“{query}”-এর সঙ্গে কোনো স্টিকার মেলেনি",
-  "sticker.sections": "স্টিকার প্যাক",
-  "sticker.recent": "সাম্প্রতিক",
-  "sticker.favourites": "পছন্দের",
-  "sticker.yours": "আপনার স্টিকার",
-  "sticker.create": "তৈরি করুন",
-  "sticker.createLabel": "ছবি থেকে স্টিকার তৈরি করুন",
-  "sticker.sendNamed": "স্টিকার পাঠান: {name}",
-  "sticker.addFavourite": "পছন্দের তালিকায় যোগ করুন",
-  "sticker.removeFavourite": "পছন্দের তালিকা থেকে সরান",
-  "sticker.favourited": "পছন্দের স্টিকারে যোগ করা হয়েছে",
-  "sticker.unfavourited": "পছন্দের স্টিকার থেকে সরানো হয়েছে",
-  "sticker.favouriteFailed": "এই ডিভাইসে স্টিকারটি সেভ করা যায়নি।",
-  "sticker.delete": "স্টিকার মুছুন",
-  "sticker.deleted": "স্টিকার মুছে ফেলা হয়েছে",
-  "sticker.credit": "Google-এর Noto Emoji থেকে অ্যানিমেটেড স্টিকার, CC BY 4.0 লাইসেন্সের অধীনে",
-  "stickerMaker.title": "নতুন স্টিকার",
-  "stickerMaker.preview": "আপনার স্টিকার দেখতে যেমন হবে",
-  "stickerMaker.hint": "ছবিটি জায়গামতো বসাতে টেনে আনুন। জুম করতে পিঞ্চ করুন বা স্লাইডার ব্যবহার করুন।",
-  "stickerMaker.zoom": "জুম",
-  "stickerMaker.zoomIn": "জুম বাড়ান",
-  "stickerMaker.zoomOut": "জুম কমান",
-  "stickerMaker.shape": "স্টিকারের আকার",
-  "stickerMaker.rounded": "গোল কোণ",
-  "stickerMaker.cutOut": "মানুষটিকে কেটে আলাদা করুন",
-  "stickerMaker.cutting": "মানুষটিকে খোঁজা হচ্ছে…",
-  "stickerMaker.noPerson": "এই ছবিতে কেটে আলাদা করার মতো কেউ নেই, তাই স্টিকারটি গোলাকার থাকবে।",
-  "stickerMaker.cutFailed": "এই ডিভাইসে কেটে আলাদা করা যায় না, তাই স্টিকারটি গোলাকার থাকবে।",
-  "stickerMaker.outline": "সাদা বর্ডার",
-  "stickerMaker.send": "স্টিকার পাঠান",
-  "sticker.sendPicture": "এই স্টিকার পাঠান",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "অনেকবার ফরওয়ার্ড করা",
+  "forward.search": "চ্যাট খুঁজুন",
+  "forward.picked": "বেছে নেওয়া চ্যাট",
+  "forward.chats": "চ্যাট",
+  "forward.unpick": "{name}-কে সরান",
+  "forward.send": "পাঠান",
+  "forward.count": "{max}-এর মধ্যে {n}",
+  "forward.pickOne": "একটা চ্যাট বেছে নিন",
+  "forward.pickUpTo": "সর্বোচ্চ {count}টি চ্যাট বেছে নিন",
+  "forward.forwardedNote": "এটা আগেও ফরওয়ার্ড করা হয়েছে, তাই একবারে একটা গ্রুপেই পাঠানো যাবে।",
+  "forward.manyNote": "অনেকবার ফরওয়ার্ড করা। গুজব ছড়ানো কমাতে এটা একবারে একটা চ্যাটেই পাঠানো যাবে।",
+  "forward.limitChats": "একবারে সর্বোচ্চ {count}টি চ্যাটে ফরওয়ার্ড করতে পারবেন",
+  "forward.limitGroups": "ফরওয়ার্ড করা মেসেজ একবারে একটা গ্রুপেই পাঠানো যায়",
+  "forward.noMatch": "“{query}”-এর সঙ্গে কোনো চ্যাট মেলেনি",
+  "forward.noChats": "ফরওয়ার্ড করার মতো এখনও কোনো চ্যাট নেই",
+  "forward.doneChats_one": "{count}টি চ্যাটে ফরওয়ার্ড করা হয়েছে",
+  "forward.doneChats_other": "{count}টি চ্যাটে ফরওয়ার্ড করা হয়েছে",
+  "searchWeb.action": "ওয়েবে খুঁজুন",
+  "searchWeb.title": "ওয়েবে খুঁজবেন?",
+  "searchWeb.body": "এই মেসেজের কথাগুলো Parley-র বাইরে একটা নতুন ট্যাবে Google-এ যাবে, যাতে আপনি যাচাই করতে পারেন সেগুলো সত্যি কি না। চ্যাটের আর কিছুই সঙ্গে যাবে না।",
+  "searchWeb.go": "খুঁজুন",
+  "preview.payment": "পেমেন্ট",
+  "preview.paymentRequest": "পেমেন্ট অনুরোধ",
+  "pay.preview.request": "{amount}-এর অনুরোধ",
+  "pay.preview.send": "{amount}-এর পেমেন্ট",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "পেমেন্ট",
+  "pay.copyId": "UPI ID কপি করুন",
+  "pay.note.unverified": "Parley টাকা পাঠায় না আর পেমেন্ট দেখতে পায় না। “পেমেন্ট হয়েছে” আর “পেয়েছি” লোকে নিজেরাই এখানে ট্যাপ করেন, তাই ভরসা করার আগে আপনার UPI অ্যাপ বা ব্যাংক দেখে নিন।",
+  "pay.note.appRefuses": "আপনার UPI অ্যাপ এই পেমেন্ট না খুললে, অ্যাপ থেকে নিজেই {id}-এ পেমেন্ট করুন, বা QR কোড স্ক্যান করুন।",
+  "pay.chooser": "কী দিয়ে পেমেন্ট করবেন",
+  "pay.payShare": "{amount} পেমেন্ট করুন",
+  "pay.payWithUpi": "UPI দিয়ে পেমেন্ট করুন",
+  "pay.iPaid": "আমি পেমেন্ট করেছি",
+  "pay.shareId": "আমার UPI ID শেয়ার করুন",
+  "pay.shared": "আপনার UPI ID কার্ডে দেওয়া আছে",
+  "pay.received": "পেয়েছি",
+  "pay.notReceived": "পাইনি",
+  "pay.label.send": "পেমেন্ট",
+  "pay.label.split_one": "বিল ভাগ · {count} জন",
+  "pay.label.split_other": "বিল ভাগ · {count} জন",
+  "pay.label.request": "পেমেন্ট অনুরোধ",
+  "pay.stranger.title": "{name} আপনার কন্টাক্টে নেই।",
+  "pay.stranger.body": "শুধু চেনা মানুষকেই পেমেন্ট করুন।",
+  "pay.stranger.bodySend": "টাকা পেতে কখনও PIN বা কোড লাগে না।",
+  "pay.details": "বিস্তারিত",
+  "pay.detailsTitle": "পেমেন্টের বিস্তারিত",
+  "pay.qr.title": "UPI দিয়ে পেমেন্ট করুন",
+  "pay.qr.noApp": "এই ফোনে কোনো UPI অ্যাপ খোলেনি। UPI অ্যাপ আছে এমন ফোন থেকে এই কোড স্ক্যান করুন।",
+  "pay.noAppToast": "এই ফোনে কোনো UPI অ্যাপ নেই। কার্ডের ‘বিস্তারিত’-এ QR কোড আছে, অন্য ফোন থেকে স্ক্যান করুন।",
+  "pay.qr.to": "{name}-কে",
+  "pay.qr.toFor": "{name}-কে · {note}",
+  "pay.qr.label": "{name}-কে {amount} পেমেন্ট করার UPI QR কোড",
+  "pay.qr.scan": "যেকোনো UPI অ্যাপ দিয়ে স্ক্যান করুন",
+  "pay.qr.scanShare": "অন্য ফোন থেকে {amount} পেমেন্ট করতে স্ক্যান করুন",
+  "pay.upiId": "UPI ID",
+  "pay.strangerSheet.title": "অচেনা কাউকে পেমেন্ট করবেন?",
+  "pay.strangerSheet.body": "{name} আপনার কন্টাক্টে নেই। প্রতারকেরা আসল দেখতে পেমেন্ট অনুরোধ পাঠায়: ইনি কে আর টাকাটা কীসের জন্য, জানলে তবেই পেমেন্ট করুন।",
+  "pay.strangerSheet.tip1": "আপনার UPI অ্যাপ দেখায় কার অ্যাকাউন্টে টাকা যাচ্ছে। PIN দেওয়ার আগে নামটা মিলিয়ে নিন।",
+  "pay.strangerSheet.tip2": "টাকা পেতে কখনও UPI PIN দিতে হয় না।",
+  "pay.strangerSheet.payAnyway": "তবুও পেমেন্ট করুন",
+  "pay.cancel.title": "এই অনুরোধ বাতিল করবেন?",
+  "pay.cancel.body": "কার্ডে দেখাবে যে এটা বাতিল হয়েছে, আর Parley থেকে কেউ আর এটা পেমেন্ট করতে পারবেন না।",
+  "pay.cancel.action": "অনুরোধ বাতিল করুন",
+  "pay.cancel.sendTitle": "এই পেমেন্ট বাতিল করবেন?",
+  "pay.cancel.sendBody": "কার্ডে দেখাবে যে এটা বাতিল হয়েছে। আপনার UPI অ্যাপে আগেই পেমেন্ট করে থাকলে এতে তা ফেরত হবে না।",
+  "pay.cancel.sendAction": "পেমেন্ট বাতিল করুন",
+  "pay.status.due": "এখনও পেমেন্ট হয়নি",
+  "pay.status.dueYou": "এখনও পেমেন্ট করেননি",
+  "pay.status.waiting": "{name}-এর পেমেন্টের অপেক্ষায়",
+  "pay.status.paid": "পেমেন্ট হয়েছে · {name}-এর নিশ্চিত করার অপেক্ষায়",
+  "pay.status.paidYou": "পেমেন্ট হয়েছে · আপনার নিশ্চিত করার অপেক্ষায়",
+  "pay.status.received": "পাওয়া গেছে · {name} নিশ্চিত করেছেন",
+  "pay.status.receivedYou": "পাওয়া গেছে · আপনি নিশ্চিত করেছেন",
+  "pay.status.missing": "{name} বলছেন টাকা পৌঁছায়নি",
+  "pay.status.missingYou": "আপনি বলেছেন টাকা পৌঁছায়নি",
+  "pay.status.declined": "{name} প্রত্যাখ্যান করেছেন",
+  "pay.status.declinedYou": "আপনি প্রত্যাখ্যান করেছেন",
+  "pay.status.askedId": "{name} আপনাকে পেমেন্ট করতে চান। টাকা পেতে আপনার UPI ID শেয়ার করুন।",
+  "pay.status.waitingId": "{name}-এর UPI ID-র অপেক্ষায়",
+  "pay.status.cancelled": "{name} এই অনুরোধ বাতিল করেছেন",
+  "pay.status.cancelledYou": "আপনি এই অনুরোধ বাতিল করেছেন",
+  "pay.status.cancelledSend": "{name} এই পেমেন্ট বাতিল করেছেন",
+  "pay.status.cancelledSendYou": "আপনি এই পেমেন্ট বাতিল করেছেন",
+  "pay.status.cancelledSplit": "বাতিল হয়েছে",
+  "pay.tally": "{total}-এর মধ্যে {received} পাওয়া গেছে",
+  "pay.confirmShort": "নিশ্চিত করুন",
+  "pay.chip.due": "পেমেন্ট হয়নি",
+  "pay.chip.paid": "পেমেন্ট হয়েছে",
+  "pay.chip.received": "পাওয়া গেছে",
+  "pay.chip.missing": "পাওয়া যায়নি",
+  "pay.chip.declined": "প্রত্যাখ্যাত",
+  "pay.paid.title": "পেমেন্ট হয়েছে হিসেবে চিহ্নিত করুন",
+  "pay.paid.body": "{name}-কে জানান যে আপনি {amount} পেমেন্ট করেছেন। টাকা পৌঁছেছে কি না, ওঁকে নিশ্চিত করতে বলা হবে।",
+  "pay.paid.utr": "UPI লেনদেন ID (ঐচ্ছিক)",
+  "pay.paid.utrHint": "পেমেন্টের পর আপনার UPI অ্যাপ যে 12 অঙ্কের UTR বা লেনদেন ID দেখায়।",
+  "pay.paid.notYet": "এখনও না",
+  "pay.confirm.title": "{name}-এর পেমেন্ট",
+  "pay.confirm.said": "{name} বলছেন উনি আপনাকে {amount} পেমেন্ট করেছেন। টাকা কি আপনার অ্যাকাউন্টে পৌঁছেছে?",
+  "pay.confirm.notSaid": "{name} এখনও বলেননি যে {amount} পেমেন্ট করেছেন। অন্যভাবে টাকা পেয়ে থাকলে ‘পেয়েছি’ চিহ্নিত করুন।",
+  "pay.confirm.check": "আগে আপনার UPI অ্যাপ বা ব্যাংক দেখে নিন: Parley পেমেন্ট দেখতে পায় না।",
+  "pay.utr": "লেনদেন ID",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "পেমেন্ট হয়েছে · {time}",
+  "pay.detail.received": "পাওয়া গেছে · {time}",
+  "pay.detail.missing": "পাওয়া যায়নি · {time}",
+  "pay.payTo": "কাকে পেমেন্ট",
+  "pay.noIdYet": "এখনও কোনো UPI ID শেয়ার করা হয়নি",
+  "pay.from": "কার থেকে",
+  "pay.who": "কে পেমেন্ট করবেন",
+  "pay.markReceived": "‘পেয়েছি’ চিহ্নিত করুন",
+  "pay.unpaid": "আমি এখনও পেমেন্ট করিনি",
+  "pay.decline": "অনুরোধ প্রত্যাখ্যান করুন",
+  "pay.declineSend": "পেমেন্ট প্রত্যাখ্যান করুন",
+  "pay.sheetTitle": "পেমেন্ট",
+  "pay.form.request": "টাকা চান",
+  "pay.form.send": "টাকা পাঠান",
+  "pay.form.payWho": "কাকে পেমেন্ট করবেন?",
+  "pay.form.total": "মোট",
+  "pay.form.amount": "টাকার অঙ্ক",
+  "pay.form.limit": "প্রতি পেমেন্টে সর্বোচ্চ {max}",
+  "pay.form.each_one": "1 জনের থেকে {each}",
+  "pay.form.each_other": "{count} জনের প্রত্যেকের থেকে {each}",
+  "pay.form.eachWithYou_one": "প্রত্যেকে {each}, আপনাকে নিয়ে {count} ভাগে",
+  "pay.form.eachWithYou_other": "প্রত্যেকে {each}, আপনাকে নিয়ে {count} ভাগে",
+  "pay.form.notePlaceholder": "কীসের জন্য? (ঐচ্ছিক)",
+  "pay.form.note": "নোট",
+  "pay.form.splitWith": "কার সঙ্গে ভাগ",
+  "pay.form.all": "সবাই",
+  "pay.form.none": "কেউ না",
+  "pay.form.equally": "সমান ভাগে",
+  "pay.form.custom": "নিজের মতো অঙ্ক",
+  "pay.form.withMe": "আমার ভাগও ধরুন",
+  "pay.form.withMeSub": "বিল আপনি দিয়েছেন, নিজের ভাগটা আপনার",
+  "pay.form.shareOf": "{name}-এর ভাগ",
+  "pay.form.paidTo": "আপনার UPI ID-তে পেমেন্ট হবে",
+  "pay.form.change": "বদলান",
+  "pay.form.savedForNext": "পরের বারের জন্য সেটিংস → পেমেন্ট-এ সেভ করা হয়েছে। লোকে এটা শুধু আপনার পাঠানো কার্ডেই দেখেন।",
+  "pay.form.idFromCard": "{name}-এর পাঠানো একটা পেমেন্ট কার্ড থেকে",
+  "pay.form.noIdKnown": "{name} এখনও আপনার সঙ্গে UPI ID শেয়ার করেননি। Parley কার্ডে সেটা চেয়ে নেবে, উনি শেয়ার করলেই আপনি পেমেন্ট করতে পারবেন।",
+  "pay.form.footnote": "পেমেন্ট করা আর পাওয়া, দুটোই হয় আপনার নিজের UPI অ্যাপে। Parley কখনও আপনার ব্যাংকের তথ্য বা PIN দেখে না।",
+  "pay.form.pickSomeone": "অন্তত একজনকে বেছে নিন।",
+  "pay.form.pickPayee": "কাকে পেমেন্ট করছেন, বেছে নিন।",
+  "pay.form.enterAmount": "টাকার অঙ্ক লিখুন।",
+  "pay.form.range": "{min} থেকে {max}-এর মধ্যে অঙ্ক লিখুন।",
+  "pay.form.shareRange": "প্রত্যেকের ভাগ {min} থেকে {max}-এর মধ্যে হতে হবে।",
+  "pay.form.requestAmount": "{amount} চান",
+  "pay.form.requestAction": "টাকা চান",
+  "pay.form.payAmount": "{amount} পেমেন্ট করুন",
+  "pay.form.payAction": "পেমেন্ট করুন",
+  "pay.form.askId": "{name}-এর কাছে UPI ID চান",
+  "wallpaper.tabs": "থিমের অংশ",
+  "wallpaper.tabBackground": "ব্যাকগ্রাউন্ড",
+  "wallpaper.tabChat": "চ্যাট",
+  "wallpaper.bubble.classic": "ক্লাসিক",
+  "wallpaper.bubble.soft": "নরম",
+  "wallpaper.bubble.outline": "আউটলাইন",
+  "wallpaper.bubble.glass": "গ্লাস",
+  "wallpaper.bubble.sharp": "ধারালো",
+  "wallpaper.bubble.pill": "পিল",
+  "wallpaper.bubble.plain": "সাদামাটা",
+  "wallpaper.bubble.original": "আসল",
+  "wallpaper.bubble.candy": "ক্যান্ডি",
+  "wallpaper.bubble.forest": "অরণ্য",
+  "wallpaper.bubbleApplied": "{name} বাবল লাগানো হয়েছে",
+  "wallpaper.bubbleGroup": "বাবলের স্টাইল",
+  "wallpaper.bubbleColours": "রং",
+  "wallpaper.customColour": "নিজের পছন্দের রং",
+  "wallpaper.hue": "রঙের ধরন",
+  "wallpaper.shade": "গাঢ়ত্ব ও উজ্জ্বলতা",
+  "wallpaper.bubbleHint": "আপনার পাঠানো আর পাওয়া মেসেজ এই স্টাইলে দেখাবে।",
+  "wallpaper.bubbleDefault": "ডিফল্ট ({name})",
+  "wallpaper.uploadTile": "আপলোড",
+  "wallpaper.cat.basic": "সাধারণ",
+  "wallpaper.poppy": "পপি ফুল",
+  "wallpaper.reeds": "নলখাগড়া",
+  "wallpaper.wheat": "গম",
+  "wallpaper.dots": "বিন্দু",
+  "wallpaper.grid": "গ্রিড",
+  "wallpaper.waves": "ঢেউ",
+  "wallpaper.rings": "আংটি",
+  "wallpaper.circles": "বৃত্ত",
+  "wallpaper.triangles": "ত্রিভুজ",
+  "wallpaper.diamonds": "হীরে",
+  "wallpaper.cream": "ক্রিম",
+  "wallpaper.stone": "পাথর",
+  "wallpaper.coral": "প্রবাল",
+  "wallpaper.teal": "টিল",
+  "wallpaper.rose": "গোলাপি",
+  "wallpaper.fog": "কুয়াশা",
+  "wallpaper.sand": "বালি",
+  "wallpaper.pearl": "মুক্তো",
+  "wallpaper.cat.shapes": "আকার",
+  "wallpaper.fern": "ফার্ন",
+  "wallpaper.olive": "জলপাই",
+  "wallpaper.arches": "খিলান",
+  "wallpaper.bands": "ডোরা",
+  "wallpaper.blocks": "ব্লক",
+  "wallpaper.orbit": "কক্ষপথ",
+  "wallpaper.cat.art": "শিল্পকর্ম",
+  "wallpaper.leaves": "পাতা",
+  "wallpaper.sleepyOtter": "ঘুমন্ত ভোঁদড়",
+  "wallpaper.paperBoats": "কাগজের নৌকা",
+  "wallpaper.mossHillside": "শ্যাওলা ঢাকা পাহাড়",
+  "wallpaper.tangerineDunes": "কমলা বালিয়াড়ি",
+  "wallpaper.blueTiles": "নীল টালি",
+  "wallpaper.cherryBlossom": "চেরি ফুল",
+  "wallpaper.nightHarbour": "রাতের বন্দর",
+  "wallpaper.lavenderClouds": "ল্যাভেন্ডার মেঘ",
+  "wallpaper.mistyPines": "কুয়াশা ঢাকা পাইন",
+  "wallpaper.openOcean": "খোলা সমুদ্র",
+  "wallpaper.creamMarble": "ক্রিম মার্বেল",
+  "wallpaper.linenPaper": "লিনেন কাগজ",
+  "wallpaper.rainyNight": "বৃষ্টির রাত",
+  "wallpaper.desertDunes": "মরুভূমির বালিয়াড়ি",
+  "wallpaper.inkMountains": "কালিতে আঁকা পাহাড়",
+  "wallpaper.plumSilk": "প্লাম সিল্ক",
+  "wallpaper.watercolourWash": "জলরঙের ছোঁয়া",
+  "wallpaper.milkyWayLake": "ছায়াপথের নিচে হ্রদ",
+  "wallpaper.northernLights": "মেরুজ্যোতি",
+  "wallpaper.autumnBirches": "শরতের বার্চ গাছ",
+  "wallpaper.pastelTerrazzo": "প্যাস্টেল টেরাজো",
+  "wallpaper.monsteraShadow": "মনস্টেরার ছায়া",
+  "wallpaper.monstera": "মনস্টেরা",
+  "wallpaper.garden": "বাগান",
+  "wallpaper.scribbles": "স্কেচ",
+  "wallpaper.bars": "দাগ",
+  "wallpaper.moon": "চাঁদ",
+  "wallpaper.bubble.sticker": "স্টিকার",
+  "wallpaper.bubble.pop": "পপ",
+  "wallpaper.bubble.neon": "নিয়ন",
+  "wallpaper.bubble.auto": "থিমের সঙ্গে মিলিয়ে",
+  "wallpaper.cat.basics": "সাধারণ",
+  "wallpaper.cat.colours": "রং",
+  "wallpaper.cat.custom": "নিজের পছন্দের রং",
+  "wallpaper.cat.live": "লাইভ",
+  "wallpaper.cat.photos": "আপনার ছবি",
+  "wallpaper.custom": "নিজের পছন্দের রং",
+  "wallpaper.custom.brightness": "উজ্জ্বলতা",
+  "wallpaper.custom.swatch": "রং {n}",
+  "wallpaper.live": "লাইভ",
+  "wallpaper.aurora": "অরোরা",
+  "wallpaper.tide": "জোয়ার",
+  "wallpaper.glow": "আভা",
+  "wallpaper.select": "বাছুন",
+  "wallpaper.cancel": "বাতিল করুন",
+  "wallpaper.selected": "{n}টি বাছা হয়েছে",
+  "wallpaper.deleteSelected": "মুছুন ({n})",
+  "wallpaper.photosDeleted": "ছবি মুছে ফেলা হয়েছে",
+  "wallpaper.photoN": "ছবি {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "{count}-এর মধ্যে {n} নম্বর পাতা",
+  "pdf.cantOpen": "এই PDF এখানে খোলা যাচ্ছে না।",
+  "pdf.share": "শেয়ার করুন",
+  "pdf.zoomIn": "বড় করুন",
+  "pdf.zoomOut": "ছোট করুন",
+  "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley এই ধরনের ফাইল দেখাতে পারে না। অন্য অ্যাপে খুলুন, বা সেভ করুন।",
+  "doc.openElsewhere": "অন্য অ্যাপে খুলুন",
+  "doc.cantRead": "এই ফাইলটি এখানে দেখানো যাচ্ছে না।",
+  "doc.cutShort": "লম্বা ফাইলের শুরুটুকু দেখানো হচ্ছে। পুরোটা দেখতে সেভ করুন।",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

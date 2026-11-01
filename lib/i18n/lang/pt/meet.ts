@@ -2,7 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const pt: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} pedido aguardando",
   "badge_other": "{label}, {count} pedidos aguardando",
   "interest.music": "Música",
@@ -46,8 +45,8 @@ export const pt: Translation<typeof en> = {
   "interestGroup.home": "Comida, casa e família",
   "interestGroup.learn": "Aprender e trabalhar",
   "interestGroup.world": "Viagens e comunidade",
-  within: "A até {km} km",
-  kmUnder: "Menos de 1 km",
+  "within": "A até {km} km",
+  "kmUnder": "Menos de 1 km",
   "range.km": "{km} km",
   "range.2": "Seu bairro",
   "range.10": "Sua parte da cidade",
@@ -55,7 +54,6 @@ export const pt: Translation<typeof en> = {
   "range.50": "Sua cidade e as cidades vizinhas",
   "range.any": "Qualquer lugar",
   "range.anyText": "A distância não importa",
-
   "speak.search": "Buscar idioma",
   "speak.suggested": "Sugeridos",
   "speak.yours": "Seus idiomas",
@@ -66,7 +64,6 @@ export const pt: Translation<typeof en> = {
   "speak.interests.text": "Escolha algumas coisas de que você gosta. Fica mais fácil começar uma conversa com quem compartilha seus gostos.",
   "speak.interests.count": "{count} de {max} escolhidos",
   "speak.interests.upTo": "Escolha até {max}.",
-
   "nearby.useLocation": "Usar minha localização",
   "nearby.locating": "Encontrando você…",
   "nearby.denied": "Seu navegador não está compartilhando sua localização. Busque sua região.",
@@ -86,7 +83,6 @@ export const pt: Translation<typeof en> = {
   "visibility.everyoneText": "Qualquer pessoa com um idioma, interesse ou região em comum com você.",
   "visibility.contactsText": "Só pessoas que têm um amigo em comum com você.",
   "visibility.nobodyText": "Ninguém pode te encontrar em Pessoas. Suas conversas não mudam.",
-
   "transparency.title": "O que os outros veem e o que o Parley guarda",
   "transparency.shows": "O que os outros veem",
   "transparency.showsText": "Seu nome, usuário, foto e recado (se eles puderem ver), seu bairro, seus idiomas e seus interesses.",
@@ -95,14 +91,12 @@ export const pt: Translation<typeof en> = {
   "transparency.why": "Por que alguém é sugerido",
   "transparency.whyText": "Só o que está nesta página é usado: proximidade, idiomas em comum, interesses em comum e amigos em comum. Cada sugestão diz em que se baseou.",
   "transparency.export": "Baixar meus dados de Pessoas",
-
   "section.title": "Conhecer pessoas",
   "section.sub": "Encontre pessoas por idioma, região e interesses",
   "section.languages": "Idiomas",
   "section.interests": "Interesses",
   "section.area": "Sua região",
   "section.none": "Não definido",
-
   "people.title": "Pessoas",
   "people.forYou": "Para você",
   "people.requests": "Pedidos",
@@ -122,7 +116,6 @@ export const pt: Translation<typeof en> = {
   "people.loading": "Buscando pessoas…",
   "people.loadFailed": "Não foi possível carregar as pessoas. Verifique sua conexão e tente de novo.",
   "people.retry": "Tentar de novo",
-
   "card.away": "A {km} km",
   "card.nearAway": "A menos de 1 km",
   "card.sayHi": "Dar oi",
@@ -130,18 +123,16 @@ export const pt: Translation<typeof en> = {
   "card.requested": "Pedido enviado",
   "card.takeBack": "Retirar",
   "card.why": "Por que você vê {name}",
-
   "reason.nearby": "A {km} km de você",
   "reason.nearbyUnder": "A menos de 1 km de você",
   "reason.language": "Fala {languages}",
   "reason.interest": "Curte {interests}",
   "reason.mutual_one": "1 amigo em comum",
   "reason.mutual_other": "{count} amigos em comum",
-
   "sayHi.title": "Dê oi para {name}",
   "sayHi.text": "Se quiser, escreva um recado curto. {name} pode aceitar ou recusar. Se recusar, ninguém mais é avisado, e você pode pedir de novo daqui a {days} dias.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "A pessoa pode aceitar ou recusar. Se ela recusar, ninguém mais fica sabendo, e você pode pedir de novo depois de {days} dias.",
+  "sayHi.noteLabel": "Adicione uma nota curta, se quiser",
   "sayHi.note": "Seu recado",
   "sayHi.notePlaceholder": "Sobre o que você gostaria de conversar?",
   "sayHi.count": "{count} de {max}",
@@ -150,7 +141,6 @@ export const pt: Translation<typeof en> = {
   "sayHi.sent": "Pedido enviado para {name}.",
   "sayHi.cancel": "Cancelar",
   "sayHi.whyTitle": "Por que você vê {name}",
-
   "requests.incoming": "Querem conversar com você",
   "requests.outgoing": "Você pediu para conversar",
   "requests.waiting": "Aguardando resposta",
@@ -169,12 +159,9 @@ export const pt: Translation<typeof en> = {
   "requests.emptyText": "Quando alguém quiser conversar com você, aparece aqui. Os pedidos que você enviar também aparecem aqui.",
   "requests.openChat": "Abrir conversa",
   "requests.more": "Mais opções",
-
   "hidden": "{name} não será sugerido por {days} dias.",
-
   "push.title": "{name} quer conversar",
   "push.body": "Abra Pessoas para responder",
-
   "translate.action": "Traduzir",
   "translate.showOriginal": "Ver original",
   "translate.showTranslation": "Ver tradução",

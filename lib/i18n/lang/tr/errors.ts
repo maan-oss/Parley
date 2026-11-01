@@ -14,6 +14,23 @@ export const tr: Translation<typeof en> = {
   "backup.mismatch": "İki parola eşleşmiyor.",
   "backup.nothing": "Bu tarayıcıda henüz yedeklenecek mesaj yok.",
   "backup.failed": "Yedeklemede bir sorun oluştu. Lütfen yeniden deneyin.",
+  "cloudBackup.keyShort": "Kurtarma anahtarı 64 hanelidir. Tamamını yazdığınızdan emin olun.",
+  "cloudBackup.keyLong": "Bu, 64 haneden fazla. Anahtarda fazladan hane olup olmadığını kontrol edin.",
+  "cloudBackup.keyTypo": "Hanelerden biri yanlış. Anahtarı grup grup kontrol edin.",
+  "cloudBackup.keyLetters": "Kurtarma anahtarı yalnızca rakamlardan oluşur. Yazdığınızı kontrol edin.",
+  "cloudBackup.wrongKey": "Bu anahtar bu yedeği açmıyor. Anahtar değiştirilmeden önceki bir anahtar olabilir.",
+  "cloudBackup.wrongPasskey": "Bu geçiş anahtarı bu yedeği açmıyor. Yedeği kilitlediğiniz anahtarı kullanın.",
+  "cloudBackup.damaged": "Bu yedek hasarlı ve geri yüklenemez. Sohbetlerinizin bulunduğu bir cihazdan yeni bir yedek oluşturun.",
+  "cloudBackup.newer": "Bu yedek, Parley’in daha yeni bir sürümüyle oluşturulmuş. Parley’i güncelleyip yeniden deneyin.",
+  "cloudBackup.tooOld": "Bu yedek, Parley’in bu sürümünün geri yükleyemeyeceği kadar eski.",
+  "cloudBackup.none": "Bu hesap için yedek yok.",
+  "cloudBackup.noKey": "Bu cihaz yedeği henüz açamıyor. Kurtarma anahtarınızı girin veya geçiş anahtarınızı kullanın.",
+  "cloudBackup.tooLarge": "Yedeğiniz, Parley’in saklayabileceğinden büyük.",
+  "cloudBackup.tooMany": "Bu saat içinde çok sayıda yedekleme yaptınız. Daha sonra yeniden deneyin.",
+  "cloudBackup.network": "Parley’e ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+  "cloudBackup.passkeyCancelled": "Geçiş anahtarı kullanılmadı. Hazır olduğunuzda yeniden deneyin.",
+  "cloudBackup.passkeyUnsupported": "Bu geçiş anahtarı veya tarayıcı yedeği kilitleyemiyor. Bunun yerine kurtarma anahtarı kullanın.",
+  "cloudBackup.failed": "Yedeklemede bir sorun oluştu. Yeniden deneyin.",
   "meet.invalid": "Kaydedilemedi. Dillerinizi, ilgi alanlarınızı ve bölgenizi kontrol edip yeniden deneyin.",
   "meet.lookupLimit": "Aynı anda çok fazla yer araması yapıldı. Bir dakika bekleyip yeniden deneyin.",
   "meet.placeFailed": "Parley bu yeri bulamadı. Yakındaki bir ilçe ya da şehrin adını deneyin.",
@@ -32,7 +49,7 @@ export const tr: Translation<typeof en> = {
   "meet.translateOff": "Bu Parley sunucusunda çeviri kurulu değil.",
   "meet.translateLimit": "Aynı anda çok fazla çeviri yapıldı. Bir dakika bekleyip yeniden deneyin.",
   "meet.translateTooLong": "Bu mesaj çevirmek için çok uzun.",
-  network: "Bir sorun oluştu. Bağlantınızı kontrol edip yeniden deneyin.",
+  "network": "Bir sorun oluştu. Bağlantınızı kontrol edip yeniden deneyin.",
   "auth.nameMissing": "Adınızı ekleyin.",
   "auth.handleInvalid": "Kullanıcı adları 3–24 harf, rakam, nokta ya da alt çizgi içerebilir.",
   "auth.passwordShort": "Parolanız için en az {min} karakter kullanın.",
@@ -60,7 +77,6 @@ export const tr: Translation<typeof en> = {
   "media.mic": "Sesli mesaj göndermek için mikrofon erişimine izin verin.",
   "media.photoNotLoaded": "Bu fotoğraf yüklenemedi.",
   "media.videoNotLoaded": "Bu video yüklenemedi.",
-
   "calls.cameraDenied": "Parley kameranızı kullanamıyor",
   "calls.micDenied": "Parley mikrofonunuzu kullanamıyor",
   "calls.micMissing": "Mikrofon bulunamadı",
@@ -92,6 +108,16 @@ export const tr: Translation<typeof en> = {
   "calls.mediaFailed": "Parley bu aramayı bağlayamadı. Aramadan ayrılıp yeniden katılın.",
   "calls.openLink": "Bu aramaya katılmak için arama bağlantısını açın.",
   "calls.onlyCreator": "Bu bağlantıyı yalnızca onu oluşturan kişi iptal edebilir.",
+  "calls.onlyCreatorApproves": "Kişileri yalnızca bu bağlantıyı oluşturan kişi içeri alabilir.",
+  "calls.onlyCreatorRemoves": "Bu bağlantının aramasından kişileri yalnızca bağlantıyı oluşturan kişi çıkarabilir.",
+  "calls.removedFromCall": "Bu aramadan çıkarıldınız.",
+  "calls.waitApproval": "Arama sahibinin sizi içeri alması bekleniyor.",
+  "calls.lobbyFull": "Bu aramaya katılmak için bekleyen çok fazla kişi var. Lütfen daha sonra yeniden deneyin.",
+  "calls.guestSignedIn": "Parley’de oturum açtınız. Bunun yerine hesabınızla katılın.",
+  "calls.guestName": "Katılmak için adınızı yazın.",
+  "calls.reasonEmpty": "Önce neden aradığınızı söyleyin ya da yazın.",
+  "calls.reminderUnavailable": "Bu hatırlatıcı kurulamıyor.",
+  "calls.reminderTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",
   "calls.signInToJoin": "Bu aramaya katılmak için oturum açın.",
   "calls.notMember": "Bu grupta değilsiniz.",
   "device.tooManyWrong_one": "Çok fazla yanlış kod girildi. {count} dakika bekleyip yeniden deneyin.",
@@ -147,6 +173,11 @@ export const tr: Translation<typeof en> = {
   "chats.notInList": "Bu sohbet listenizde değil.",
   "chats.lockFromInfo": "Bir sohbeti kilitlemek ya da kilidini açmak için sohbetin bilgi ekranını kullanın.",
   "chats.muteUnavailable": "Bu sessize alma süresi kullanılamıyor.",
+  "chats.favoritesUnavailable": "Sık kullanılanlar kaydedilemedi.",
+  "chats.reminderUnavailable": "Bu hatırlatıcı kurulamadı.",
+  "chats.reminderTime": "Henüz geçmemiş bir zaman seçin.",
+  "chats.remindersFull": "Bekleyen {max} hatırlatıcınız var. Önce birini kaldırın.",
+  "chats.reminderLocked": "Bu cihaz henüz hatırlatıcı kuramıyor. Anahtarı bu cihaza gönderebilmesi için önce diğer cihazlarınızdan birinde Parley’i açın.",
   "message.kindUnsupported": "Bu tür mesaj desteklenmiyor.",
   "message.tooLong": "Bu mesaj çok uzun.",
   "message.notSent": "Gönderilmedi. Bağlantınızı kontrol edip yeniden deneyin.",
@@ -159,6 +190,9 @@ export const tr: Translation<typeof en> = {
   "e2e.historyGone": "Bu istek sona erdi, bu yüzden önceki mesajlar şu anda bu cihazla paylaşılamıyor.",
   "e2e.historyTaken": "Başka bir cihaz zaten bu cihazla önceki mesajları paylaşıyor.",
   "e2e.historyFailed": "Önceki mesajlar paylaşılamadı. Bu cihazdan yeniden deneyin.",
+  "e2e.groupDevices": "Bu gruptaki birinin yeni bir cihazı var, bu yüzden mesaj gönderilmedi. Yeniden göndermeyi deneyin.",
+  "e2e.groupRotate": "Mesaj yoldayken grup değişti, bu yüzden gönderilmedi. Yeniden göndermeyi deneyin.",
+  "e2e.groupTooMany": "Son bir saatte çok fazla yeni şifreleme anahtarı oluşturuldu. Daha sonra yeniden deneyin.",
   "message.empty": "Göndermek için bir şeyler yazın.",
   "message.nothingToChange": "Değiştirilecek bir şey yok.",
   "message.gone": "Bu mesaj artık bu sohbette değil.",
@@ -167,11 +201,13 @@ export const tr: Translation<typeof en> = {
   "message.cantEdit": "Bu mesaj düzenlenemez.",
   "message.notPoll": "Bu bir anket değil.",
   "message.notEvent": "Bu bir etkinlik değil.",
+  "message.notPayment": "Bu bir ödeme kartı değil.",
   "passkey.limit": "En fazla {max} geçiş anahtarı tutabilirsiniz. Yenisini eklemek için birini kaldırın.",
   "passkey.failed": "Bu geçiş anahtarı doğrulanamadı. Yeniden deneyin.",
   "passkey.notFound": "Bu geçiş anahtarı hesabınıza bağlı değil.",
   "passkey.signInFailed": "Bu geçiş anahtarı çalışmadı. Yeniden deneyin ya da parolanızla oturum açın.",
   "message.rsvpChoice": "Bu yanıt seçeneklerden biri değil.",
+  "message.eventChatsOnly": "Etkinlikler gruplarda ve bire bir sohbetlerde oluşturulabilir.",
   "message.eventTitle": "Etkinliğe 120 karakteri geçmeyen bir ad verin.",
   "message.eventTime": "Geçmemiş ve önümüzdeki iki yıl içinde bir zaman seçin.",
   "message.eventPlace": "Yer adı çok uzun. 120 karakterin altında tutun.",
@@ -204,6 +240,10 @@ export const tr: Translation<typeof en> = {
   "media.micMissing": "Mikrofon bulunamadı. Bir mikrofon bağlayıp yeniden deneyin.",
   "media.micUnsupported": "Bu tarayıcı burada ses kaydedemiyor. Sesli mesajlar güvenli (HTTPS) bağlantı gerektirir.",
   "media.voiceLimit": "Kayıt {mb} MB sınırına ulaştı, bu yüzden orada durdu.",
+  "media.cameraDenied": "Parley kameranızı ya da mikrofonunuzu kullanamıyor. Tarayıcınızın ayarlarında bu site için izin verin, sonra yeniden deneyin.",
+  "media.cameraMissing": "Kamera bulunamadı. Bir kamera bağlayıp yeniden deneyin.",
+  "media.cameraBusy": "Kameranız başka bir uygulama tarafından kullanılıyor. Uygulamayı kapatıp yeniden deneyin.",
+  "media.cameraUnsupported": "Bu tarayıcı burada video kaydedemiyor. Görüntülü mesajlar güvenli (HTTPS) bağlantı gerektirir.",
   "media.gifInvalid": "Bu GIF kullanılamıyor.",
   "media.gifNotLoaded": "Bu GIF yüklenemedi.",
   "media.gifTooBig": "Bu GIF çok büyük.",
@@ -245,6 +285,11 @@ export const tr: Translation<typeof en> = {
   "groups.pickToAdd": "Eklemek için bir kişi seçin.",
   "groups.addAdminsOnly": "Bu gruba yalnızca yöneticiler kişi ekleyebilir.",
   "groups.leaveDirect": "Birebir sohbetten ayrılamazsınız.",
+  "groups.tagsUnavailable": "Bu grupta üye etiketleri kullanılamıyor.",
+  "groups.tagNotMember": "Bu kişi artık bu grupta değil.",
+  "groups.tagAdminsOnly": "Bu grupta üye etiketlerini yalnızca yöneticiler ayarlayabilir.",
+  "groups.shareUnavailable": "Bu mesajlar paylaşılamadı.",
+  "groups.shareTooLate": "Son mesajlar yalnızca kişiler eklenirken paylaşılabilir.",
   "invite.groupsOnly": "Davet bağlantıları gruplar içindir.",
   "invite.adminsOnly": "Bu gruba yalnızca yöneticiler kişi davet edebilir.",
   "invite.pickSomeone": "Davet etmek için bir kişi seçin.",
@@ -269,6 +314,12 @@ export const tr: Translation<typeof en> = {
   "contacts.youBlocked": "Bu kişiyi engellediniz. Sohbet başlatmak için engelini kaldırın.",
   "contacts.cantBlock": "Bu kişi engellenemez.",
   "bump.gone": "Bu dokunuşun süresi doldu. Telefonları yeniden birbirine dokundurun.",
+  "qr.invalid": "Bu QR kodu artık geçerli değil. Yenisini isteyin.",
+  "qr.ownCode": "Bu sizin QR kodunuz.",
+  "qr.notParley": "Bu QR kodu bir Parley kodu değil.",
+  "qr.noCode": "Bu fotoğrafta QR kodu bulunamadı. Kodun net olduğu ve resmin daha büyük bir kısmını kapladığı bir fotoğraf deneyin.",
+  "qr.photoUnreadable": "Bu fotoğraf açılamıyor.",
+  "qr.cameraUnavailable": "Kamera kullanılamıyor. Bunun yerine bir fotoğraftan tarayın.",
   "settings.toneUnavailable": "Bu ses kullanılamıyor.",
   "settings.timerUnavailable": "Bu zamanlayıcı kullanılamıyor.",
   "settings.downloadUnavailable": "Bu indirme seçeneği kullanılamıyor.",
@@ -289,10 +340,13 @@ export const tr: Translation<typeof en> = {
   "status.reactOwn": "Kendi güncellemenize tepki veremezsiniz.",
   "status.replyOwn": "Kendi güncellemenize yanıt veremezsiniz.",
   "status.replyInChat": "Güncellemeye, onu paylaşan kişiyle olan sohbetinizden yanıt verin.",
+  "status.voteOwn": "Kendi anketinize oy veremezsiniz.",
+  "status.videoTooBig": "Bu video küçültülse bile paylaşılamayacak kadar büyük. Video güncellemeleri en fazla {mb} MB olabilir.",
   "status.cantMute": "Bu sessize alınamaz.",
   "calls.pickPerson": "Aramak için bir kişi seçin.",
   "calls.pickTime": "Bir saat seçin.",
   "calls.scheduledGone": "Bu arama artık yok.",
+  "appLock.storage": "Bu tarayıcı uygulama kilidi PIN’ini saklamaz, bu yüzden uygulama kilidi burada açılamaz.",
   "pin.notSet": "Önce bir sohbet kilidi PIN’i belirleyin.",
   "pin.digitsPin": "PIN’iniz için 4 ila 6 rakam kullanın.",
   "pin.digitsNew": "Yeni PIN’iniz için 4 ila 6 rakam kullanın.",
@@ -301,77 +355,21 @@ export const tr: Translation<typeof en> = {
   "pin.wrongWait_one": "Yanlış PIN. Çok fazla deneme yapıldı, bu yüzden bir sonrakinden önce {count} saniye bekleyin.",
   "pin.wrongWait_other": "Yanlış PIN. Çok fazla deneme yapıldı, bu yüzden bir sonrakinden önce {count} saniye bekleyin.",
   "export.unreadable": "Verileriniz okunamadı.",
-  "appLock.storage": "Bu tarayıcı uygulama kilidi PIN’ini saklamaz, bu yüzden uygulama kilidi burada açılamaz.",
-  "calls.onlyCreatorApproves": "Kişileri yalnızca bu bağlantıyı oluşturan kişi içeri alabilir.",
-  "calls.onlyCreatorRemoves": "Bu bağlantının aramasından kişileri yalnızca bağlantıyı oluşturan kişi çıkarabilir.",
-  "calls.removedFromCall": "Bu aramadan çıkarıldınız.",
-  "calls.waitApproval": "Arama sahibinin sizi içeri alması bekleniyor.",
-  "calls.lobbyFull": "Bu aramaya katılmak için bekleyen çok fazla kişi var. Lütfen daha sonra yeniden deneyin.",
-  "calls.guestSignedIn": "Parley’de oturum açtınız. Bunun yerine hesabınızla katılın.",
-  "calls.guestName": "Katılmak için adınızı yazın.",
-  "calls.reasonEmpty": "Önce neden aradığınızı söyleyin ya da yazın.",
-  "calls.reminderUnavailable": "Bu hatırlatıcı kurulamıyor.",
-  "calls.reminderTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",
-  "media.cameraDenied": "Parley kameranızı ya da mikrofonunuzu kullanamıyor. Tarayıcınızın ayarlarında bu site için izin verin, sonra yeniden deneyin.",
-  "media.cameraMissing": "Kamera bulunamadı. Bir kamera bağlayıp yeniden deneyin.",
-  "media.cameraBusy": "Kameranız başka bir uygulama tarafından kullanılıyor. Uygulamayı kapatıp yeniden deneyin.",
-  "media.cameraUnsupported": "Bu tarayıcı burada video kaydedemiyor. Görüntülü mesajlar güvenli (HTTPS) bağlantı gerektirir.",
-  "qr.invalid": "Bu QR kodu artık geçerli değil. Yenisini isteyin.",
-  "qr.ownCode": "Bu sizin QR kodunuz.",
-  "qr.notParley": "Bu QR kodu bir Parley kodu değil.",
-  "qr.noCode": "Bu fotoğrafta QR kodu bulunamadı. Kodun net olduğu ve resmin daha büyük bir kısmını kapladığı bir fotoğraf deneyin.",
-  "qr.photoUnreadable": "Bu fotoğraf açılamıyor.",
-  "qr.cameraUnavailable": "Kamera kullanılamıyor. Bunun yerine bir fotoğraftan tarayın.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "Bu kanal artık yok. Bağlantısını kontrol edin.",
+  "channels.invalid": "Kaydedilemedi. Adı ve açıklamayı kontrol edip yeniden deneyin.",
+  "channels.nameRequired": "Kanala bir ad verin.",
+  "channels.nameTooLong": "Kanal adı en fazla {max} karakter olabilir.",
+  "channels.descriptionTooLong": "Açıklama en fazla {max} karakter olabilir.",
+  "channels.tooMany": "Bunu çok fazla kez yaptınız. Biraz bekleyip yeniden deneyin.",
+  "channels.notOwner": "Bu kanalda yalnızca kanal sahibi paylaşım yapabilir.",
+  "channels.followFirst": "Gönderilerini okumak ve onlara tepki vermek için bu kanalı takip edin.",
+  "channels.ownerCannotUnfollow": "Kanal sahibi kendi kanalını takipten çıkaramaz.",
+  "channels.bodyRequired": "Paylaşmadan önce bir şey yazın veya bir resim ekleyin.",
+  "channels.bodyTooLong": "Bir gönderi en fazla {max} karakter olabilir.",
+  "channels.mediaMissing": "Resmin yüklenmesi tamamlanmadı. Yeniden ekleyin.",
+  "channels.mediaNotImage": "Gönderiye yalnızca resim eklenebilir.",
+  "channels.mediaUsed": "Bu resim zaten paylaşıldı.",
+  "channels.emojiInvalid": "Bu tek bir emoji değil.",
+  "channels.postNotFound": "Bu gönderi artık yok.",
+  "e2e.directDevices": "Bu kişinin yeni bir cihazı var, bu yüzden mesaj gönderilmedi. Yeniden göndermeyi deneyin.",
 };

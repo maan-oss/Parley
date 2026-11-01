@@ -693,4 +693,15 @@ export const kk: Translation<typeof en> = {
   "doc.openElsewhere": "Open in another app", // en
   "doc.cantRead": "This file can't be shown here.", // en
   "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "pinSheet.always": "Until I unpin it", // en
+  "pinned.noEnd": "Until someone unpins it", // en
+  "poll.ends": "Voting closes", // en
+  "poll.end.never": "Never", // en
+  "poll.end.hour": "In 1 hour", // en
+  "poll.end.day": "In 24 hours", // en
+  "poll.end.threeDays": "In 3 days", // en
+  "poll.end.week": "In 7 days", // en
+  "poll.endsAt": "{choice} · Closes {when}", // en
+  "poll.closed": "Voting closed", // en
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

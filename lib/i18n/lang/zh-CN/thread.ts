@@ -7,35 +7,43 @@ export const zhCN: Translation<typeof en> = {
   "scam.block": "屏蔽",
   "scam.report": "举报",
   "scam.trust": "信任此聊天",
-  gone: "此聊天已不存在",
+  "gone": "此聊天已不存在",
   "goneText": "它可能已被删除，或链接有误。你的其他聊天都在列表中。",
-  label: "与 {name} 的聊天",
-  blocked: "已屏蔽",
-  tapForInfo: "点按查看信息",
-  channelSubtitle_one: "{count} 位成员 · 公告",
-  channelSubtitle_other: "{count} 位成员 · 公告",
-  noLongerIn: "你已不在此群组中",
-  justYou: "只有你",
-  typingNames_one: "{names} 正在输入",
-  typingNames_other: "{names} 正在输入",
-  typingNamed: "{name} 正在输入",
-  typingSomeone: "有人正在输入",
-  recordingNames_one: "{names} 正在录制语音",
-  recordingNames_other: "{names} 正在录制语音",
-  moreOptions: "更多选项",
-  youBlocked: "你已屏蔽 {name}。",
-  unblock: "取消屏蔽",
-  adminsOnlyChannel: "只有管理员可以在此频道发布内容。",
-  adminsOnlySend: "只有管理员可以发送消息",
-  clearBody: "消息将从你的此聊天副本中删除。聊天仍保留在你的列表中。",
-  edited: "已编辑",
-  forwarded: "已转发",
-  someone: "某人",
-  statusQuote: "{name} · 动态",
-  unreadDivider_one: "{count} 条未读消息",
-  unreadDivider_other: "{count} 条未读消息",
-  deleteMany_one: "删除 {count} 条消息？",
-  deleteMany_other: "删除 {count} 条消息？",
+  "label": "与 {name} 的聊天",
+  "blocked": "已屏蔽",
+  "tapForInfo": "点按查看信息",
+  "channelSubtitle_one": "{count} 位成员 · 公告",
+  "channelSubtitle_other": "{count} 位成员 · 公告",
+  "noLongerIn": "你已不在此群组中",
+  "justYou": "只有你",
+  "typingNames_one": "{names} 正在输入",
+  "typingNames_other": "{names} 正在输入",
+  "typingNamed": "{name} 正在输入",
+  "typingSomeone": "有人正在输入",
+  "recordingNames_one": "{names} 正在录制语音",
+  "recordingNames_other": "{names} 正在录制语音",
+  "recordingVideoNames_one": "{names} 正在录制视频",
+  "recordingVideoNames_other": "{names} 正在录制视频",
+  "moreOptions": "更多选项",
+  "youBlocked": "你已屏蔽 {name}。",
+  "unblock": "取消屏蔽",
+  "adminsOnlyChannel": "只有管理员可以在此频道发布内容。",
+  "adminsOnlySend": "只有管理员可以发送消息",
+  "clearBody": "消息将从你的此聊天副本中删除。聊天仍保留在你的列表中。",
+  "edited": "已编辑",
+  "forwarded": "已转发",
+  "someone": "某人",
+  "statusQuote": "{name} · 动态",
+  "statusAnswer": "{name} · 问题",
+  "statusMention.label": "动态提及",
+  "statusMention.theirs": "{name} 在动态中提到了你",
+  "statusMention.mine": "你在动态中提到了对方",
+  "statusMention.view": "查看",
+  "statusMention.gone": "此动态已结束。",
+  "unreadDivider_one": "{count} 条未读消息",
+  "unreadDivider_other": "{count} 条未读消息",
+  "deleteMany_one": "删除 {count} 条消息？",
+  "deleteMany_other": "删除 {count} 条消息？",
   "call.video": "视频通话",
   "call.voice": "语音通话",
   "search.inChat": "在聊天中搜索",
@@ -44,6 +52,11 @@ export const zhCN: Translation<typeof en> = {
   "search.found_other": "找到 {count} 条",
   "search.close": "关闭搜索",
   "search.none": "没有匹配的消息。",
+  "search.byDate": "按日期搜索",
+  "search.byDateTitle": "跳转到日期",
+  "search.byDateEmpty": "这里还没有消息。",
+  "search.byDateNote": "选择有消息的日期（最早可到 {from}），即可跳转到当天的第一条消息。",
+  "search.filters": "搜索筛选",
   "select.cancel": "取消选择",
   "pinned.go": "前往置顶消息",
   "pinned.one": "置顶消息",
@@ -61,13 +74,18 @@ export const zhCN: Translation<typeof en> = {
   "scheduled.on": "{day} {time} 通话",
   "scheduled.video": "视频",
   "scheduled.voice": "语音",
+  "intro.encrypted": "消息和通话已端到端加密。只有此聊天中的成员可以阅读、收听或分享它们。",
+  "intro.learnMore": "了解详情",
   "intro.channel": "只有管理员可以在此频道发布内容。",
+  "intro.encryptedGroup": "消息和通话已端到端加密。只有此群组中的成员可以阅读、收听或分享它们。",
+  "intro.sealed": "消息和通话已端到端加密。",
+  "intro.sealedGroup": "此群组中的消息和通话已端到端加密。",
   "intro.self": "只有你能看到你在这里写的内容。",
   "intro.disappearing": "{length} 后消失",
   "export.deleted": "（已删除）",
   "forward.title": "转发给",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "展开",
+  "text.less": "收起",
   "forward.done_one": "已转发",
   "forward.done_other": "已转发 {count} 条消息",
   "forward.partial_one": "已转发 {count} 条。阅后即焚的消息和实时位置无法转发。",
@@ -97,6 +115,7 @@ export const zhCN: Translation<typeof en> = {
   "preview.document": "文档",
   "preview.voice": "语音消息",
   "preview.voiceLength": "语音消息 · {seconds} 秒",
+  "preview.videoNote": "视频消息",
   "preview.contact": "联系人",
   "preview.contactNamed": "联系人 · {name}",
   "preview.poll": "投票",
@@ -108,6 +127,7 @@ export const zhCN: Translation<typeof en> = {
   "preview.liveEnded": "实时位置已结束",
   "preview.sticker": "贴纸",
   "preview.message": "消息",
+  "preview.statusMention": "动态提及",
   "waiting": "正在等待此消息。可能需要一些时间。",
   "askAgain": "再次请求",
   "askedAgain": "已再次请求。对方设备上线后即会送达。",
@@ -116,10 +136,37 @@ export const zhCN: Translation<typeof en> = {
   "event.send": "发送活动",
   "event.title": "活动名称",
   "event.place": "地点（可选）",
+  "event.past": "请选择一个尚未过去的时间。",
   "event.going": "参加",
   "event.maybe": "也许",
   "event.cantGo": "无法参加",
   "event.goingNames": "参加：{names}",
+  "event.remind.title": "提醒我",
+  "event.remind.atTime": "活动开始时",
+  "event.remind.min15": "提前 15 分钟",
+  "event.remind.hour1": "提前 1 小时",
+  "event.remind.day1": "提前 1 天",
+  "event.remind.none": "不提醒",
+  "event.remind.on": "提醒 · {when}",
+  "event.remind.off": "提醒我",
+  "event.remind.done": "将在{when}提醒你",
+  "event.remind.alertTitle": "活动提醒",
+  "event.remind.startsNow": "即将开始 · {time}",
+  "event.remind.startsAt": "{time} 开始",
+  "event.remind.startsTomorrow": "明天 {time} 开始",
+  "event.remind.open": "打开活动",
+  "event.remind.form": "提醒参加的人",
+  "event.remind.formHint": "所有回复“参加”的人都会在那时收到提醒。每个人都可以自行更改。",
+  "event.calendar.action": "添加到日历",
+  "event.calendar.title": "添加到日历",
+  "event.calendar.google": "Google 日历",
+  "event.calendar.googleHint": "打开 Google 日历并自动填好活动信息",
+  "event.calendar.file": "日历文件（.ics）",
+  "event.calendar.fileHint": "适用于 Apple 日历、Outlook 和大多数日历应用",
+  "event.calendar.note": "活动的名称、时间和地点会离开 Parley，发送到你选择的日历。",
+  "event.calendar.saved": "日历文件已保存",
+  "event.calendar.from": "来自 Parley 聊天",
+  "event.past.card": "此活动已结束",
   "doc.pages_one": "{count} 页",
   "doc.pages_other": "{count} 页",
   "doc.download": "下载",
@@ -174,6 +221,24 @@ export const zhCN: Translation<typeof en> = {
   "voice.locked": "正在录音。完成后请发送。",
   "voice.cancelled": "录音已删除",
   "voice.level": "音量级别",
+  "videoNote.record": "录制视频消息",
+  "videoNote.holdHint": "按住录制视频，松开发送",
+  "videoNote.switchToVideo": "切换到视频消息",
+  "videoNote.switchToVoice": "切换到语音消息",
+  "videoNote.send": "发送视频消息",
+  "videoNote.flip": "切换摄像头",
+  "videoNote.camera": "摄像头预览",
+  "videoNote.time": "录制时长",
+  "videoNote.locked": "正在录制视频消息。完成后请发送。",
+  "videoNote.hold": "正在录制视频消息。松开即可发送。",
+  "videoNote.limitSent": "视频消息最长 1 分钟，因此你的视频消息已发送。",
+  "videoNote.play": "播放视频消息",
+  "videoNote.pause": "暂停视频消息",
+  "videoNote.length": "视频消息 · {length}",
+  "videoNote.load": "加载视频消息",
+  "videoNote.muted": "正在静音播放",
+  "videoNote.yours": "你的视频消息",
+  "videoNote.theirs": "一条视频消息",
   "mention.message": "发消息给 {name}",
   "mention.everyone": "此群组中的所有人",
   "mention.list": "提及某人",
@@ -204,6 +269,21 @@ export const zhCN: Translation<typeof en> = {
   "location.shareLive": "分享实时位置",
   "location.liveHint": "在此设备上打开 Parley 期间，大约每 15 秒更新一次。",
   "location.liveFor": "实时分享时长",
+  "location.openGoogle": "在 Google 地图中打开",
+  "location.modes": "分享内容",
+  "location.mode.current": "当前位置",
+  "location.mode.live": "实时",
+  "location.mode.search": "搜索",
+  "location.mode.pin": "标记地点",
+  "location.searchPlaceholder": "搜索地点",
+  "location.searchTitle": "搜索地点",
+  "location.searchHint": "输入地点或地址，结果会随输入显示。",
+  "location.searchEmpty": "没有与“{query}”匹配的结果。",
+  "location.searchFailed": "地点搜索暂不可用。请稍后重试。",
+  "location.sendPlace": "发送此地点",
+  "location.pinHint": "拖动地图，让图钉对准你要发送的位置。",
+  "location.sendSpot": "发送此位置",
+  "location.pinned": "标记的位置",
   "emoji.smileys": "表情",
   "emoji.gestures": "手势",
   "emoji.hearts": "爱心",
@@ -237,11 +317,53 @@ export const zhCN: Translation<typeof en> = {
   "contactSheet.contacts": "联系人",
   "contactSheet.noMatch": "目前没有符合的人。",
   "contactSheet.empty": "你与某人聊过天或通过话后，他们的联系人会显示在这里。",
+  "sticker.search": "搜索贴纸",
+  "sticker.searchNote": "按贴纸名称搜索",
+  "sticker.noResults": "没有与“{query}”匹配的贴纸",
+  "sticker.sections": "贴纸包",
+  "sticker.recent": "最近使用",
+  "sticker.favourites": "收藏",
+  "sticker.yours": "你的贴纸",
+  "sticker.create": "创建",
+  "sticker.createLabel": "用照片制作贴纸",
+  "sticker.sendNamed": "发送贴纸：{name}",
+  "sticker.sendPicture": "发送此贴纸",
+  "sticker.addFavourite": "添加到收藏",
+  "sticker.removeFavourite": "从收藏中移除",
+  "sticker.favourited": "已添加到收藏的贴纸",
+  "sticker.unfavourited": "已从收藏的贴纸中移除",
+  "sticker.favouriteFailed": "无法在此设备上保存该贴纸。",
+  "sticker.delete": "删除贴纸",
+  "sticker.deleted": "贴纸已删除",
+  "sticker.credit": "动画贴纸来自 Google 的 Noto Emoji，采用 CC BY 4.0 许可",
+  "stickerMaker.title": "新建贴纸",
+  "stickerMaker.preview": "贴纸效果预览",
+  "stickerMaker.hint": "拖动照片以调整位置。双指捏合或使用滑块进行缩放。",
+  "stickerMaker.zoom": "缩放",
+  "stickerMaker.zoomIn": "放大",
+  "stickerMaker.zoomOut": "缩小",
+  "stickerMaker.shape": "贴纸形状",
+  "stickerMaker.rounded": "圆角",
+  "stickerMaker.cutOut": "抠出人物",
+  "stickerMaker.cutting": "正在识别人物…",
+  "stickerMaker.noPerson": "这张照片中没有可抠出的人物，因此保持圆角。",
+  "stickerMaker.cutFailed": "此设备不支持抠图，因此保持圆角。",
+  "stickerMaker.outline": "白色描边",
+  "stickerMaker.send": "发送贴纸",
   "wallpaper.title": "聊天主题",
   "wallpaper.applied": "已应用{name}",
   "wallpaper.chatOnly": "聊天主题仅应用于此聊天。",
   "wallpaper.defaultHint": "用于没有自定义主题的聊天。",
   "wallpaper.default": "默认",
+  "wallpaper.doodles": "涂鸦",
+  "wallpaper.sage": "鼠尾草",
+  "wallpaper.mint": "薄荷",
+  "wallpaper.sky": "天空",
+  "wallpaper.iris": "鸢尾",
+  "wallpaper.lavender": "薰衣草",
+  "wallpaper.blush": "腮红",
+  "wallpaper.peach": "蜜桃",
+  "wallpaper.butter": "奶油黄",
   "wallpaper.paper": "纸张",
   "wallpaper.dusk": "黄昏",
   "wallpaper.ocean": "海洋",
@@ -268,11 +390,11 @@ export const zhCN: Translation<typeof en> = {
   "info.sentToChannel_one": "已发送给此频道中的另外 {count} 人。",
   "info.sentToChannel_other": "已发送给此频道中的另外 {count} 人。",
   "preview.deletedYou": "你删除了此消息",
-  deleteOne: "删除消息？",
-  scrollDown: "前往最新消息",
+  "deleteOne": "删除消息？",
+  "scrollDown": "前往最新消息",
   "messages": "消息",
-  newBelow_one: "{count} 条新消息",
-  newBelow_other: "{count} 条新消息",
+  "newBelow_one": "{count} 条新消息",
+  "newBelow_other": "{count} 条新消息",
   "react.more": "更多回应",
   "react.title": "回应",
   "react.all": "全部 {count}",
@@ -309,388 +431,277 @@ export const zhCN: Translation<typeof en> = {
   "schedule.period": "上午或下午",
   "info.noTime": "未记录时间",
   "msg.privately": "私下发消息",
-  "recordingVideoNames_one": "{names} 正在录制视频",
-  "recordingVideoNames_other": "{names} 正在录制视频",
-  "preview.videoNote": "视频消息",
-  "videoNote.record": "录制视频消息",
-  "videoNote.holdHint": "按住录制视频，松开发送",
-  "videoNote.switchToVideo": "切换到视频消息",
-  "videoNote.switchToVoice": "切换到语音消息",
-  "videoNote.send": "发送视频消息",
-  "videoNote.flip": "切换摄像头",
-  "videoNote.camera": "摄像头预览",
-  "videoNote.time": "录制时长",
-  "videoNote.locked": "正在录制视频消息。完成后请发送。",
-  "videoNote.hold": "正在录制视频消息。松开即可发送。",
-  "videoNote.limitSent": "视频消息最长 1 分钟，因此你的视频消息已发送。",
-  "videoNote.play": "播放视频消息",
-  "videoNote.pause": "暂停视频消息",
-  "videoNote.length": "视频消息 · {length}",
-  "videoNote.load": "加载视频消息",
-  "videoNote.muted": "正在静音播放",
-  "videoNote.yours": "你的视频消息",
-  "videoNote.theirs": "一条视频消息",
-  "intro.encrypted": "消息和通话已端到端加密。只有此聊天中的成员可以阅读、收听或分享它们。",
-  "intro.learnMore": "了解详情",
-  "intro.encryptedGroup": "消息和通话已端到端加密。只有此群组中的成员可以阅读、收听或分享它们。",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "请选择一个尚未过去的时间。",
-  "wallpaper.doodles": "涂鸦",
-  "wallpaper.sage": "鼠尾草",
-  "wallpaper.mint": "薄荷",
-  "wallpaper.sky": "天空",
-  "wallpaper.iris": "鸢尾",
-  "wallpaper.lavender": "薰衣草",
-  "wallpaper.blush": "腮红",
-  "wallpaper.peach": "蜜桃",
-  "wallpaper.butter": "奶油黄",
-  "sticker.search": "搜索贴纸",
-  "sticker.searchNote": "按贴纸名称搜索",
-  "sticker.noResults": "没有与“{query}”匹配的贴纸",
-  "sticker.sections": "贴纸包",
-  "sticker.recent": "最近使用",
-  "sticker.favourites": "收藏",
-  "sticker.yours": "你的贴纸",
-  "sticker.create": "创建",
-  "sticker.createLabel": "用照片制作贴纸",
-  "sticker.sendNamed": "发送贴纸：{name}",
-  "sticker.addFavourite": "添加到收藏",
-  "sticker.removeFavourite": "从收藏中移除",
-  "sticker.favourited": "已添加到收藏的贴纸",
-  "sticker.unfavourited": "已从收藏的贴纸中移除",
-  "sticker.favouriteFailed": "无法在此设备上保存该贴纸。",
-  "sticker.delete": "删除贴纸",
-  "sticker.deleted": "贴纸已删除",
-  "sticker.credit": "动画贴纸来自 Google 的 Noto Emoji，采用 CC BY 4.0 许可",
-  "stickerMaker.title": "新建贴纸",
-  "stickerMaker.preview": "贴纸效果预览",
-  "stickerMaker.hint": "拖动照片以调整位置。双指捏合或使用滑块进行缩放。",
-  "stickerMaker.zoom": "缩放",
-  "stickerMaker.zoomIn": "放大",
-  "stickerMaker.zoomOut": "缩小",
-  "stickerMaker.shape": "贴纸形状",
-  "stickerMaker.rounded": "圆角",
-  "stickerMaker.cutOut": "抠出人物",
-  "stickerMaker.cutting": "正在识别人物…",
-  "stickerMaker.noPerson": "这张照片中没有可抠出的人物，因此保持圆角。",
-  "stickerMaker.cutFailed": "此设备不支持抠图，因此保持圆角。",
-  "stickerMaker.outline": "白色描边",
-  "stickerMaker.send": "发送贴纸",
-  "sticker.sendPicture": "发送此贴纸",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "多次转发",
+  "forward.search": "搜索聊天",
+  "forward.picked": "已选聊天",
+  "forward.chats": "聊天",
+  "forward.unpick": "移除 {name}",
+  "forward.send": "发送",
+  "forward.count": "{n}/{max}",
+  "forward.pickOne": "选择一个聊天",
+  "forward.pickUpTo": "最多选择 {count} 个聊天",
+  "forward.forwardedNote": "这条消息之前已被转发，因此一次只能转发到一个群组。",
+  "forward.manyNote": "已被多次转发。为减缓谣言传播，一次只能转发到一个聊天。",
+  "forward.limitChats": "一次最多可转发到 {count} 个聊天",
+  "forward.limitGroups": "转发的消息一次只能发到一个群组",
+  "forward.noMatch": "没有与“{query}”匹配的聊天",
+  "forward.noChats": "还没有可转发的聊天",
+  "forward.doneChats_one": "已转发到 {count} 个聊天",
+  "forward.doneChats_other": "已转发到 {count} 个聊天",
+  "searchWeb.action": "网页搜索",
+  "searchWeb.title": "要在网页上搜索吗？",
+  "searchWeb.body": "这条消息的文字会在 Parley 之外的新标签页中发送给 Google，方便你核实其真假。聊天中的其他内容不会一并发送。",
+  "searchWeb.go": "搜索",
+  "preview.payment": "付款",
+  "preview.paymentRequest": "收款请求",
+  "pay.preview.request": "{amount} 收款请求",
+  "pay.preview.send": "{amount} 付款",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "付款",
+  "pay.copyId": "复制 UPI ID",
+  "pay.note.unverified": "Parley 不会转移资金，也无法看到付款情况。“已付款”和“已收到”只是大家在这里点击的状态，请先在你的 UPI 应用或银行确认，再作为依据。",
+  "pay.note.appRefuses": "如果你的 UPI 应用无法打开这笔付款，请在应用中自行向 {id} 付款，或扫描二维码。",
+  "pay.chooser": "付款方式",
+  "pay.payShare": "支付 {amount}",
+  "pay.payWithUpi": "使用 UPI 付款",
+  "pay.iPaid": "我已付款",
+  "pay.shareId": "分享我的 UPI ID",
+  "pay.shared": "你的 UPI ID 已在卡片上",
+  "pay.received": "已收到",
+  "pay.notReceived": "未收到",
+  "pay.label.send": "付款",
+  "pay.label.split_one": "分账 · {count} 人",
+  "pay.label.split_other": "分账 · {count} 人",
+  "pay.label.request": "收款请求",
+  "pay.stranger.title": "{name} 不在你的联系人中。",
+  "pay.stranger.body": "只向你认识的人付款。",
+  "pay.stranger.bodySend": "收款时永远不需要 PIN 码或验证码。",
+  "pay.details": "详情",
+  "pay.detailsTitle": "付款详情",
+  "pay.qr.title": "使用 UPI 付款",
+  "pay.qr.noApp": "此手机上没有打开任何 UPI 应用。请用装有 UPI 应用的手机扫描此二维码。",
+  "pay.noAppToast": "此手机上没有 UPI 应用。卡片的“详情”中有二维码，可用另一部手机扫描。",
+  "pay.qr.to": "付给 {name}",
+  "pay.qr.toFor": "付给 {name} · {note}",
+  "pay.qr.label": "向 {name} 支付 {amount} 的 UPI 二维码",
+  "pay.qr.scan": "使用任意 UPI 应用扫码",
+  "pay.qr.scanShare": "用另一部手机扫码支付 {amount}",
+  "pay.upiId": "UPI ID",
+  "pay.strangerSheet.title": "要向不认识的人付款吗？",
+  "pay.strangerSheet.body": "{name} 不在你的联系人中。骗子会发送看起来很真实的收款请求：只有在你知道对方是谁、款项用途是什么时才付款。",
+  "pay.strangerSheet.tip1": "你的 UPI 应用会显示收款账户的名称。输入 PIN 码前请核对名称。",
+  "pay.strangerSheet.tip2": "收款时永远不需要输入 UPI PIN 码。",
+  "pay.strangerSheet.payAnyway": "仍然付款",
+  "pay.cancel.title": "要取消此收款请求吗？",
+  "pay.cancel.body": "卡片将显示已取消，任何人都无法再通过 Parley 支付。",
+  "pay.cancel.action": "取消请求",
+  "pay.cancel.sendTitle": "要取消此付款吗？",
+  "pay.cancel.sendBody": "卡片将显示已取消。如果你已在 UPI 应用中付款，此操作不会撤销付款。",
+  "pay.cancel.sendAction": "取消付款",
+  "pay.status.due": "尚未付款",
+  "pay.status.dueYou": "尚未付款",
+  "pay.status.waiting": "等待 {name} 付款",
+  "pay.status.paid": "已付款 · 等待 {name} 确认",
+  "pay.status.paidYou": "已付款 · 等待你确认",
+  "pay.status.received": "已收到 · {name} 已确认",
+  "pay.status.receivedYou": "已收到 · 你已确认",
+  "pay.status.missing": "{name} 表示尚未到账",
+  "pay.status.missingYou": "你表示尚未到账",
+  "pay.status.declined": "{name} 已拒绝",
+  "pay.status.declinedYou": "你已拒绝",
+  "pay.status.askedId": "{name} 想向你付款。分享你的 UPI ID 即可收款。",
+  "pay.status.waitingId": "等待 {name} 的 UPI ID",
+  "pay.status.cancelled": "{name} 取消了此请求",
+  "pay.status.cancelledYou": "你取消了此请求",
+  "pay.status.cancelledSend": "{name} 取消了此付款",
+  "pay.status.cancelledSendYou": "你取消了此付款",
+  "pay.status.cancelledSplit": "已取消",
+  "pay.tally": "已收到 {received}/{total}",
+  "pay.confirmShort": "确认",
+  "pay.chip.due": "未付款",
+  "pay.chip.paid": "已付款",
+  "pay.chip.received": "已收到",
+  "pay.chip.missing": "未收到",
+  "pay.chip.declined": "已拒绝",
+  "pay.paid.title": "标记为已付款",
+  "pay.paid.body": "告诉 {name} 你已支付 {amount}。对方会被要求确认是否到账。",
+  "pay.paid.utr": "UPI 交易 ID（可选）",
+  "pay.paid.utrHint": "付款后 UPI 应用显示的 12 位 UTR 或交易 ID。",
+  "pay.paid.notYet": "还没有",
+  "pay.confirm.title": "来自 {name} 的付款",
+  "pay.confirm.said": "{name} 表示已向你支付 {amount}。是否已到账？",
+  "pay.confirm.notSaid": "{name} 尚未表示已支付 {amount}。如果你通过其他方式收到了，可以标记为已收到。",
+  "pay.confirm.check": "请先查看你的 UPI 应用或银行：Parley 无法看到付款情况。",
+  "pay.utr": "交易 ID",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "已付款 · {time}",
+  "pay.detail.received": "已收到 · {time}",
+  "pay.detail.missing": "未收到 · {time}",
+  "pay.payTo": "收款方",
+  "pay.noIdYet": "尚未分享 UPI ID",
+  "pay.from": "付款方",
+  "pay.who": "付款人",
+  "pay.markReceived": "标记为已收到",
+  "pay.unpaid": "我还没付款",
+  "pay.decline": "拒绝请求",
+  "pay.declineSend": "拒绝付款",
+  "pay.sheetTitle": "付款",
+  "pay.form.request": "收款",
+  "pay.form.send": "转账",
+  "pay.form.payWho": "向谁付款？",
+  "pay.form.total": "总计",
+  "pay.form.amount": "金额",
+  "pay.form.limit": "每笔最多 {max}",
+  "pay.form.each_one": "向 1 人收取 {each}",
+  "pay.form.each_other": "向 {count} 人各收取 {each}",
+  "pay.form.eachWithYou_one": "包括你在内 {count} 人平分，每人 {each}",
+  "pay.form.eachWithYou_other": "包括你在内 {count} 人平分，每人 {each}",
+  "pay.form.notePlaceholder": "用途？（可选）",
+  "pay.form.note": "备注",
+  "pay.form.splitWith": "分账对象",
+  "pay.form.all": "全部",
+  "pay.form.none": "无",
+  "pay.form.equally": "平均分摊",
+  "pay.form.custom": "自定义金额",
+  "pay.form.withMe": "计入我的份额",
+  "pay.form.withMeSub": "你已付账，自己承担自己的那一份",
+  "pay.form.shareOf": "{name} 的份额",
+  "pay.form.paidTo": "付到你的 UPI ID",
+  "pay.form.change": "更改",
+  "pay.form.savedForNext": "已保存到“设置”→“付款”，方便下次使用。其他人只能在你发送的卡片上看到。",
+  "pay.form.idFromCard": "来自 {name} 发送的付款卡片",
+  "pay.form.noIdKnown": "{name} 还没有与你分享 UPI ID。Parley 会在卡片上向对方索取，对方分享后你就能付款。",
+  "pay.form.footnote": "付款和收款都在你自己的 UPI 应用中完成。Parley 永远看不到你的银行信息或 PIN 码。",
+  "pay.form.pickSomeone": "请至少选择一个人。",
+  "pay.form.pickPayee": "请选择收款人。",
+  "pay.form.enterAmount": "请输入金额。",
+  "pay.form.range": "请输入 {min} 到 {max} 之间的金额。",
+  "pay.form.shareRange": "每人份额必须在 {min} 到 {max} 之间。",
+  "pay.form.requestAmount": "收款 {amount}",
+  "pay.form.requestAction": "收款",
+  "pay.form.payAmount": "支付 {amount}",
+  "pay.form.payAction": "付款",
+  "pay.form.askId": "向 {name} 索取 UPI ID",
+  "wallpaper.tabs": "主题分区",
+  "wallpaper.tabBackground": "背景",
+  "wallpaper.tabChat": "聊天",
+  "wallpaper.bubble.classic": "经典",
+  "wallpaper.bubble.soft": "柔和",
+  "wallpaper.bubble.outline": "描边",
+  "wallpaper.bubble.glass": "玻璃",
+  "wallpaper.bubble.sharp": "锐利",
+  "wallpaper.bubble.pill": "胶囊",
+  "wallpaper.bubble.plain": "简约",
+  "wallpaper.bubble.original": "原版",
+  "wallpaper.bubble.candy": "糖果",
+  "wallpaper.bubble.forest": "森林",
+  "wallpaper.bubbleApplied": "已应用“{name}”气泡",
+  "wallpaper.bubbleGroup": "气泡样式",
+  "wallpaper.bubbleColours": "颜色",
+  "wallpaper.customColour": "自定义颜色",
+  "wallpaper.hue": "色相",
+  "wallpaper.shade": "饱和度和亮度",
+  "wallpaper.bubbleHint": "你发送和收到的消息都会使用此样式。",
+  "wallpaper.bubbleDefault": "默认（{name}）",
+  "wallpaper.uploadTile": "上传",
+  "wallpaper.cat.basic": "基础",
+  "wallpaper.poppy": "罂粟",
+  "wallpaper.reeds": "芦苇",
+  "wallpaper.wheat": "麦田",
+  "wallpaper.dots": "圆点",
+  "wallpaper.grid": "网格",
+  "wallpaper.waves": "波浪",
+  "wallpaper.rings": "圆环",
+  "wallpaper.circles": "圆圈",
+  "wallpaper.triangles": "三角形",
+  "wallpaper.diamonds": "菱形",
+  "wallpaper.cream": "奶油",
+  "wallpaper.stone": "岩石",
+  "wallpaper.coral": "珊瑚",
+  "wallpaper.teal": "青绿",
+  "wallpaper.rose": "玫瑰",
+  "wallpaper.fog": "薄雾",
+  "wallpaper.sand": "沙色",
+  "wallpaper.pearl": "珍珠",
+  "wallpaper.cat.shapes": "图形",
+  "wallpaper.fern": "蕨类",
+  "wallpaper.olive": "橄榄",
+  "wallpaper.arches": "拱门",
+  "wallpaper.bands": "条带",
+  "wallpaper.blocks": "方块",
+  "wallpaper.orbit": "轨道",
+  "wallpaper.cat.art": "艺术作品",
+  "wallpaper.leaves": "树叶",
+  "wallpaper.sleepyOtter": "酣睡的水獭",
+  "wallpaper.paperBoats": "纸船",
+  "wallpaper.mossHillside": "苔藓山坡",
+  "wallpaper.tangerineDunes": "橘色沙丘",
+  "wallpaper.blueTiles": "蓝色瓷砖",
+  "wallpaper.cherryBlossom": "樱花",
+  "wallpaper.nightHarbour": "夜色港湾",
+  "wallpaper.lavenderClouds": "薰衣草云朵",
+  "wallpaper.mistyPines": "雾中松林",
+  "wallpaper.openOcean": "辽阔海洋",
+  "wallpaper.creamMarble": "奶油大理石",
+  "wallpaper.linenPaper": "亚麻纸",
+  "wallpaper.rainyNight": "雨夜",
+  "wallpaper.desertDunes": "沙漠沙丘",
+  "wallpaper.inkMountains": "水墨山峦",
+  "wallpaper.plumSilk": "梅子丝绸",
+  "wallpaper.watercolourWash": "水彩晕染",
+  "wallpaper.milkyWayLake": "银河湖泊",
+  "wallpaper.northernLights": "北极光",
+  "wallpaper.autumnBirches": "秋日白桦",
+  "wallpaper.pastelTerrazzo": "粉彩水磨石",
+  "wallpaper.monsteraShadow": "龟背竹光影",
+  "wallpaper.monstera": "龟背竹",
+  "wallpaper.garden": "花园",
+  "wallpaper.scribbles": "素描",
+  "wallpaper.bars": "条纹",
+  "wallpaper.moon": "月亮",
+  "wallpaper.bubble.sticker": "贴纸",
+  "wallpaper.bubble.pop": "波普",
+  "wallpaper.bubble.neon": "霓虹",
+  "wallpaper.bubble.auto": "跟随主题",
+  "wallpaper.cat.basics": "基础",
+  "wallpaper.cat.colours": "颜色",
+  "wallpaper.cat.custom": "自定义颜色",
+  "wallpaper.cat.live": "实况",
+  "wallpaper.cat.photos": "你的照片",
+  "wallpaper.custom": "自定义颜色",
+  "wallpaper.custom.brightness": "亮度",
+  "wallpaper.custom.swatch": "颜色 {n}",
+  "wallpaper.live": "实况",
+  "wallpaper.aurora": "极光",
+  "wallpaper.tide": "潮汐",
+  "wallpaper.glow": "光晕",
+  "wallpaper.select": "选择",
+  "wallpaper.cancel": "取消",
+  "wallpaper.selected": "已选择 {n} 个",
+  "wallpaper.deleteSelected": "删除（{n}）",
+  "wallpaper.photosDeleted": "照片已删除",
+  "wallpaper.photoN": "照片 {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "第 {n} 页，共 {count} 页",
+  "pdf.cantOpen": "无法在此打开此 PDF。",
+  "pdf.share": "分享",
+  "pdf.zoomIn": "放大",
+  "pdf.zoomOut": "缩小",
+  "pdf.label": "{name}，PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley 无法显示此类文件。请在其他应用中打开，或保存文件。",
+  "doc.openElsewhere": "在其他应用中打开",
+  "doc.cantRead": "无法在此显示此文件。",
+  "doc.cutShort": "正在显示长文件的开头部分。保存后可查看全部内容。",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

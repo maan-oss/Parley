@@ -41,6 +41,6 @@ export const tr: Translation<typeof en> = {
   "check.twoStep": "Kimlik doğrulama uygulamanızdaki kodu girin.",
   "recover.title": "Şifrenizi sıfırlayın",
   "recover.text": "Hesabınızı oluştururken kaydettiğiniz kurtarma kodunu kullanın, ardından yeni bir şifre seçin.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Önce kullanıcı adınızı yazın. Kurtarma kodu yalnızca ait olduğu kullanıcı adıyla çalışır.",
+  "recovery.downloaded": "İndirildi",
 };

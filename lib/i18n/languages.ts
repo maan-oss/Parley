@@ -9,6 +9,22 @@ export const LANGUAGES = [
   { code: "gu", name: "Gujarati", native: "ગુજરાતી", dir: "ltr", locale: "gu" },
   { code: "fr", name: "French", native: "Français", dir: "ltr", locale: "fr" },
   { code: "ar", name: "Arabic", native: "العربية", dir: "rtl", locale: "ar" },
+  { code: "bn", name: "Bengali", native: "বাংলা", dir: "ltr", locale: "bn" },
+  { code: "mr", name: "Marathi", native: "मराठी", dir: "ltr", locale: "mr" },
+  { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", locale: "te" },
+  { code: "ta", name: "Tamil", native: "தமிழ்", dir: "ltr", locale: "ta" },
+  { code: "ur", name: "Urdu", native: "اردو", dir: "rtl", locale: "ur" },
+  { code: "es", name: "Spanish", native: "Español", dir: "ltr", locale: "es" },
+  { code: "pt", name: "Portuguese (Brazil)", native: "Português (Brasil)", dir: "ltr", locale: "pt-BR" },
+  { code: "de", name: "German", native: "Deutsch", dir: "ltr", locale: "de" },
+  { code: "it", name: "Italian", native: "Italiano", dir: "ltr", locale: "it" },
+  { code: "id", name: "Indonesian", native: "Bahasa Indonesia", dir: "ltr", locale: "id" },
+  { code: "ru", name: "Russian", native: "Русский", dir: "ltr", locale: "ru" },
+  { code: "tr", name: "Turkish", native: "Türkçe", dir: "ltr", locale: "tr" },
+  { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr", locale: "vi" },
+  { code: "zh-CN", name: "Chinese (Simplified)", native: "简体中文", dir: "ltr", locale: "zh-CN" },
+  { code: "ja", name: "Japanese", native: "日本語", dir: "ltr", locale: "ja" },
+  { code: "ko", name: "Korean", native: "한국어", dir: "ltr", locale: "ko" },
 ] as const satisfies readonly LanguageInfo[];
 
 interface LanguageInfo {

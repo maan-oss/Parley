@@ -14,12 +14,12 @@ export const de: Translation<typeof en> = {
   "alerts.title": "Benachrichtigungen aktivieren?",
   "alerts.text": "So verpassen Sie keine Nachricht und keinen Anruf.",
   "step.alerts": "Benachrichtigungen",
-  label: "Parley einrichten",
-  labelAgain: "Parley erneut einrichten",
-  close: "Einrichtung schließen",
-  skipSetup: "Einrichtung überspringen",
-  finish: "Fertig",
-  progress: "Schritt {step} von {total}",
+  "label": "Parley einrichten",
+  "labelAgain": "Parley erneut einrichten",
+  "close": "Einrichtung schließen",
+  "skipSetup": "Einrichtung überspringen",
+  "finish": "Fertig",
+  "progress": "Schritt {step} von {total}",
   "stepper.done": "{step}: erledigt. Zurück dazu",
   "stepper.current": "{step}: aktueller Schritt",
   "stepper.next": "{step}: noch nicht",
@@ -27,7 +27,7 @@ export const de: Translation<typeof en> = {
   "alerts.list": "Sie erhalten Benachrichtigungen zu",
   "alerts.messages": "Neue Nachrichten, einzeln und in Gruppen",
   "alerts.calls": "Eingehende und verpasste Anrufe",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Erinnerungen, die Sie für Nachrichten und Anrufe einstellen",
   "alerts.turningOn": "Wird aktiviert…",
   "alerts.turnOn": "Benachrichtigungen aktivieren",
   "alerts.notNow": "Nicht jetzt",
@@ -47,6 +47,6 @@ export const de: Translation<typeof en> = {
   "alerts.deniedText": "Erlauben Sie dafür Benachrichtigungen für diese Seite in den Einstellungen Ihres Browsers und aktivieren Sie sie dann unter Einstellungen → Benachrichtigungen. Parley funktioniert auch ohne sie.",
   "alerts.unsupportedTitle": "Dieser Browser kann keine Benachrichtigungen anzeigen",
   "alerts.unsupportedText": "Parley funktioniert auch ohne sie. Auf dem iPhone und dem iPad fügen Sie Parley zum Home-Bildschirm hinzu, öffnen es von dort und aktivieren die Benachrichtigungen unter Einstellungen → Benachrichtigungen.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Ihre Chats werden übernommen…",
+  "alerts.noneOn": "Alle drei sind aus, daher fragt Parley auf diesem Gerät nicht nach Benachrichtigungen.",
 };

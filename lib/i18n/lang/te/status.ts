@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const te: Translation<typeof en> = {
-  privacyButton: "స్టేటస్ గోప్యత",
-  newText: "కొత్త టెక్స్ట్ అప్‌డేట్",
+  "privacyButton": "స్టేటస్ గోప్యత",
+  "newText": "కొత్త టెక్స్ట్ అప్‌డేట్",
   "mine.title": "నా స్టేటస్",
   "mine.label_one": "నా స్టేటస్, {count} అప్‌డేట్",
   "mine.label_other": "నా స్టేటస్, {count} అప్‌డేట్‌లు",
@@ -12,16 +12,16 @@ export const te: Translation<typeof en> = {
   "mine.summary_other": "{count} అప్‌డేట్‌లు · {time}",
   "mine.tapToAdd": "స్టేటస్ అప్‌డేట్ జోడించడానికి నొక్కండి",
   "mine.addMore": "నా స్టేటస్‌కి జోడించండి",
-  recent: "ఇటీవలి అప్‌డేట్‌లు",
-  viewed: "చూసిన అప్‌డేట్‌లు",
-  muted: "మ్యూట్ చేసిన అప్‌డేట్‌లు",
+  "recent": "ఇటీవలి అప్‌డేట్‌లు",
+  "viewed": "చూసిన అప్‌డేట్‌లు",
+  "muted": "మ్యూట్ చేసిన అప్‌డేట్‌లు",
   "empty.title": "మీ కాంటాక్ట్‌ల నుండి ఇంకా అప్‌డేట్‌లు లేవు.",
   "empty.text": "ప్రారంభించడానికి ఒక ఆలోచన, ఫోటో లేదా చిన్న వీడియో షేర్ చేయండి.",
-  mute: "అప్‌డేట్‌లను మ్యూట్ చేయండి",
-  unmute: "అప్‌డేట్‌లను అన్‌మ్యూట్ చేయండి",
-  mutedToast: "{name} అప్‌డేట్‌లు మ్యూట్ అయ్యాయి",
-  unmutedToast: "{name} అప్‌డేట్‌లు అన్‌మ్యూట్ అయ్యాయి",
-  newUpdate: "కొత్త అప్‌డేట్",
+  "mute": "అప్‌డేట్‌లను మ్యూట్ చేయండి",
+  "unmute": "అప్‌డేట్‌లను అన్‌మ్యూట్ చేయండి",
+  "mutedToast": "{name} అప్‌డేట్‌లు మ్యూట్ అయ్యాయి",
+  "unmutedToast": "{name} అప్‌డేట్‌లు అన్‌మ్యూట్ అయ్యాయి",
+  "newUpdate": "కొత్త అప్‌డేట్",
   "tile.photo": "ఫోటో అప్‌డేట్",
   "tile.video": "వీడియో అప్‌డేట్",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const te: Translation<typeof en> = {
   "compose.emoji": "ఎమోజీ",
   "compose.font": "ఫాంట్: {name}",
   "compose.backgrounds": "బ్యాక్‌గ్రౌండ్‌లు",
-  "compose.audience": "ఇది ఎవరు చూడగలరు: {audience}",
-  "compose.tooLongTitle": "ఈ వీడియో నిడివి {length}",
-  "compose.tooLongText": "వీడియో అప్‌డేట్‌లు {max} సెకన్ల వరకు ఉండవచ్చు. చిన్న క్లిప్ ఎంచుకోండి.",
-  "compose.chooseAnother": "మరో వీడియో ఎంచుకోండి",
-  "font.sans": "క్లీన్",
-  "font.serif": "సెరిఫ్",
-  "font.hand": "చేతిరాత",
-  "font.condensed": "కండెన్స్‌డ్",
-  "font.mono": "టైప్‌రైటర్",
-  "story.more": "మరిన్ని ఎంపికలు",
-  "story.message": "{name}కి మెసేజ్",
   "bg.teal": "నీలి ఆకుపచ్చ",
   "bg.green": "ఆకుపచ్చ",
   "bg.blue": "నీలం",
@@ -152,82 +141,93 @@ export const te: Translation<typeof en> = {
   "bg.slate": "నీలి బూడిద",
   "bg.midnight": "ముదురు నీలం",
   "bg.cream": "క్రీమ్",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ఇది ఎవరు చూడగలరు: {audience}",
+  "compose.tooLongTitle": "ఈ వీడియో నిడివి {length}",
+  "compose.tooLongText": "వీడియో అప్‌డేట్‌లు {max} సెకన్ల వరకు ఉండవచ్చు. చిన్న క్లిప్ ఎంచుకోండి.",
+  "compose.chooseAnother": "మరో వీడియో ఎంచుకోండి",
+  "font.sans": "క్లీన్",
+  "font.serif": "సెరిఫ్",
+  "font.hand": "చేతిరాత",
+  "font.condensed": "కండెన్స్‌డ్",
+  "font.mono": "టైప్‌రైటర్",
+  "story.more": "మరిన్ని ఎంపికలు",
+  "story.message": "{name}కి మెసేజ్",
+  "story.collageFrom_one": "{name} నుండి {count} ఫోటో కొలాజ్",
+  "story.collageFrom_other": "{name} నుండి {count} ఫోటోల కొలాజ్",
+  "tile.voice": "వాయిస్ అప్‌డేట్",
+  "tile.collage": "కొలాజ్ అప్‌డేట్",
+  "compose.removeLink": "లింక్ ప్రివ్యూ తీసేయండి",
+  "compose.videoSmaller": "చిన్నది చేశాక సుమారు {size}",
+  "mention.list": "ప్రస్తావించాల్సిన వ్యక్తులు",
+  "mention.add": "ఎవరినైనా ప్రస్తావించండి",
+  "mention.you": "మిమ్మల్ని ప్రస్తావించారు",
+  "mention.alert": "{name} తమ స్టేటస్‌లో మిమ్మల్ని ప్రస్తావించారు",
+  "mention.alertBody": "స్టేటస్ అప్‌డేట్",
+  "reshare.from": "{name} నుండి మళ్ళీ షేర్ చేయబడింది",
+  "reshare.button": "మళ్ళీ షేర్ చేయండి",
+  "reshare.failed": "మళ్ళీ షేర్ చేయడానికి ఆ అప్‌డేట్ తెరుచుకోలేదు.",
+  "reshare.gone": "ఆ అప్‌డేట్ ఇప్పుడు అందుబాటులో లేదు.",
+  "sticker.add": "ప్రశ్న లేదా పోల్ జోడించండి",
+  "sticker.title": "స్టిక్కర్ జోడించండి",
+  "sticker.editTitle": "స్టిక్కర్ మార్చండి",
+  "sticker.remove": "స్టిక్కర్ తీసేయండి",
+  "sticker.kind": "స్టిక్కర్",
+  "sticker.question": "ప్రశ్న",
+  "sticker.poll": "పోల్",
+  "sticker.questionDefault": "నన్ను ఏదైనా అడగండి",
+  "sticker.questionLabel": "మీ ప్రశ్న",
+  "sticker.questionNote": "సమాధానాలు మీ చాట్‌లలో ప్రైవేట్ రిప్లైలుగా మీకు వస్తాయి. వేరెవరికీ అవి కనిపించవు.",
+  "sticker.pollQuestion": "ఒక ప్రశ్న అడగండి",
+  "sticker.pollNote": "ఫలితాలు, ఎవరు దేనికి ఓటు వేశారో మీకు మాత్రమే కనిపిస్తాయి. ఓట్లు ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడతాయి.",
+  "sticker.answerPlaceholder": "ఏదైనా టైప్ చేయండి…",
+  "sticker.answerLabel": "{name} ప్రశ్నకు సమాధానం ఇవ్వండి",
+  "sticker.answerSend": "సమాధానం పంపండి",
+  "sticker.answerSent": "{name}కి పంపబడింది",
+  "sticker.answersToChats": "సమాధానాలు మీ చాట్‌లకు వస్తాయి",
+  "sticker.votes_one": "{count} ఓటు",
+  "sticker.votes_other": "{count} ఓట్లు",
+  "sticker.votesFor_one": "{count} ఓటు",
+  "sticker.votesFor_other": "{count} ఓట్లు",
+  "sticker.noVotes": "ఇంకా ఓట్లు లేవు",
+  "sticker.onlyOwner": "ఫలితాలు {name}కి మాత్రమే కనిపిస్తాయి",
+  "sticker.onlyYou": "ఫలితాలు మీకు మాత్రమే కనిపిస్తాయి",
+  "sticker.results": "పోల్ ఫలితాలు",
+  "sticker.votersFor": "{option}కి ఎవరు ఓటు వేశారు",
+  "sticker.voted": "మీరు {option}కి ఓటు వేశారు",
+  "voice.title": "కొత్త వాయిస్ అప్‌డేట్",
+  "voice.record": "వాయిస్ అప్‌డేట్ రికార్డ్ చేయండి",
+  "voice.prompt": "ఏదైనా చెప్పండి",
+  "voice.hint": "గరిష్ఠంగా {max} సెకన్లు",
+  "voice.start": "రికార్డింగ్ ప్రారంభించండి",
+  "voice.stop": "రికార్డింగ్ ఆపండి",
+  "voice.recording": "రికార్డ్ అవుతోంది…",
+  "voice.ready": "విని, తర్వాత షేర్ చేయండి",
+  "voice.again": "మళ్ళీ రికార్డ్ చేయండి",
+  "voice.play": "ప్లే",
+  "voice.pause": "పాజ్",
+  "voice.share": "వాయిస్ అప్‌డేట్ షేర్ చేయండి",
+  "collage.open": "కొలాజ్ తయారు చేయండి",
+  "collage.title": "కొత్త కొలాజ్",
+  "collage.layouts": "లేఅవుట్‌లు",
+  "collage.layout.2-cols": "పక్కపక్కనే",
+  "collage.layout.2-rows": "ఒకదానిపై ఒకటి",
+  "collage.layout.3-top": "ఒకటి పెద్దది, కింద రెండు",
+  "collage.layout.3-rows": "మూడు వరుసలు",
+  "collage.layout.3-side": "ఒకటి పొడవైనది, పక్కన రెండు",
+  "collage.layout.4-grid": "నాలుగు గడుల గ్రిడ్",
+  "collage.layout.4-top": "ఒకటి పెద్దది, కింద మూడు",
+  "collage.layout.4-rows": "నాలుగు వరుసలు",
+  "collage.layout.5-split": "పైన రెండు, కింద మూడు",
+  "collage.layout.5-top": "ఒకటి పెద్దది, కింద నాలుగు",
+  "collage.layout.6-grid": "అడ్డంగా రెండు, నిలువుగా మూడు",
+  "collage.layout.6-tall": "అడ్డంగా మూడు, నిలువుగా రెండు",
+  "collage.photo": "{count}లో ఫోటో {n}",
+  "collage.swap": "తర్వాతి ఫోటోతో మార్చండి",
+  "collage.remove": "ఈ ఫోటోను తీసేయండి",
+  "collage.add": "ఫోటోలు జోడించండి",
+  "collage.share": "కొలాజ్ షేర్ చేయండి",
+  "collage.tooMany": "ఒక కొలాజ్‌లో గరిష్ఠంగా {max} ఫోటోలు ఉండవచ్చు.",
+  "collage.needTwo": "కొలాజ్ కోసం {min} నుండి {max} ఫోటోలు ఎంచుకోండి.",
   "strip.yourStory": "మీ స్టోరీ",
   "empty.addStory": "స్టోరీ జోడించండి",
   "story.replyPill": "సందేశం పంపండి",

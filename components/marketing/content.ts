@@ -91,7 +91,7 @@ export const PROOF = [
   "Passkeys and two-step sign-in",
   "Any modern browser, on a phone or a computer",
   "Installs to your home screen",
-  "Five languages, Arabic written right to left",
+  "21 languages, Arabic and Urdu written right to left",
 ] as const;
 
 export interface FeatureCard {
@@ -276,7 +276,7 @@ export function searchEntries(): SearchEntry[] {
     { href: "/features", label: "Every part of Parley", group: "Page", keywords: "features chats calls photos privacy controls" },
     { href: "/how-it-works", label: "How a message travels", group: "Page", keywords: "encryption sealed server devices" },
     { href: "/get", label: "Get Parley on your devices", group: "Page", keywords: "iphone android computer home screen install" },
-    { href: "/languages", label: "Five languages", group: "Page", keywords: "english hindi gujarati french arabic translation" },
+    { href: "/languages", label: "21 languages", group: "Page", keywords: "english hindi gujarati french arabic bengali marathi telugu tamil urdu spanish portuguese german italian indonesian russian turkish vietnamese chinese japanese korean translation" },
     { href: "/faq", label: "All questions, by topic", group: "Page" },
     { href: "/privacy", label: "Privacy details and cookies", group: "Page" },
     { href: "/contact", label: "Contact and help", group: "Page", keywords: "support report a bug feedback" },

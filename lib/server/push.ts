@@ -126,6 +126,12 @@ async function pushNow(userId: string, payload: PushPayload): Promise<void> {
   await sendWeb(userId, payload);
 }
 
+// An alert that matters even with Parley open (a sign-in on a new device): to every device of the person, now.
+export async function pushEvenIfOpen(userId: string, payload: PushPayload): Promise<void> {
+  void sendNative(userId, payload);
+  await sendWeb(userId, payload);
+}
+
 // Sends one alert to each device of the person now, whether Parley is open or not, so that "Send a test alert" shows
 // whether this person's devices can get alerts at all. Returns how many devices it was sent to (0 when none is set up).
 export async function sendTestPush(userId: string, payload: PushPayload): Promise<number> {

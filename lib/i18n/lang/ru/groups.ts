@@ -15,9 +15,9 @@ export const ru: Translation<typeof en> = {
   "join.invalidTitle": "Эта ссылка-приглашение больше не действует",
   "join.invalidText": "Попросите кого-нибудь из группы прислать новую.",
   "join.members_one": "{count} участник",
+  "join.members_other": "{count} участника",
   "join.members_few": "{count} участника",
   "join.members_many": "{count} участников",
-  "join.members_other": "{count} участника",
   "join.already": "Вы уже в этой группе.",
   "join.note": "Вы присоединитесь под своим именем, чтобы группа видела, что вы здесь.",
   "join.open": "Открыть группу",
@@ -39,24 +39,24 @@ export const ru: Translation<typeof en> = {
   "community.noDescription": "Без описания",
   "community.discover": "Обзор",
   "community.members_one": "{count} участник",
+  "community.members_other": "{count} участника",
   "community.members_few": "{count} участника",
   "community.members_many": "{count} участников",
-  "community.members_other": "{count} участника",
   "community.joinButton": "Вступить",
   "community.joined": "Вы вступили в сообщество «{name}»",
   "community.empty": "Сообществ пока нет. Создайте сообщество, чтобы объединить группы и вести канал объявлений.",
   "community.notFound": "Сообщество не найдено.",
   "community.heading": "Сообщество",
   "community.groups_one": "{count} группа",
+  "community.groups_other": "{count} группы",
   "community.groups_few": "{count} группы",
   "community.groups_many": "{count} групп",
-  "community.groups_other": "{count} группы",
   "community.groupsTitle": "Группы",
   "community.announcements": "Объявления · пишут только администраторы",
   "community.tapToJoin_one": "{count} участник · нажмите, чтобы вступить",
+  "community.tapToJoin_other": "{count} участника · нажмите, чтобы вступить",
   "community.tapToJoin_few": "{count} участника · нажмите, чтобы вступить",
   "community.tapToJoin_many": "{count} участников · нажмите, чтобы вступить",
-  "community.tapToJoin_other": "{count} участника · нажмите, чтобы вступить",
   "community.noGroups": "Групп пока нет.",
   "community.newGroup": "Новая группа в этом сообществе",
   "community.leaveConfirm": "Выйти из сообщества «{name}»? Вы также выйдете из его групп.",
@@ -74,6 +74,39 @@ export const ru: Translation<typeof en> = {
   "admin.everyone": "Все",
   "admin.onlyAdmins": "Только администраторы",
   "admin.note": "Администраторы могут делать всё из этого списка. Изменения видны всем в группе.",
+  "admin.tags": "Задавать метки участников",
+  "admin.tagsText": "Все: каждый участник задаёт свою метку, а администраторы — любую. Только администраторы: метки задают только администраторы.",
+  "tags.yours": "Ваша метка участника",
+  "tags.addHint": "Короткая подпись рядом с вашим именем в этой группе, например «Казначей»",
+  "tags.label": "Метка участника",
+  "tags.hint": "Все в группе видят её рядом с именем — в сообщениях и в списке участников. Она зашифрована ключом группы, как и название группы. Оставьте поле пустым, чтобы удалить метку.",
+  "tags.forName": "Метка участника: {name}",
+  "tags.set": "Задать метку участника",
+  "tags.edit": "Изменить метку участника",
+  "tags.clear": "Удалить метку участника",
+  "tags.saved": "Метка участника сохранена",
+  "tags.cleared": "Метка участника удалена",
+  "tags.noKey": "Это устройство пока не может прочитать ключ группы, поэтому задать метки отсюда нельзя.",
+  "share.title": "Добавить {name}?",
+  "share.lead": "{name} будет добавлен(а) в группу «{group}».",
+  "share.history": "Поделиться недавними сообщениями",
+  "share.none": "Не делиться",
+  "share.day": "За последние 24 часа",
+  "share.week": "За последние 7 дней",
+  "share.hundred": "Последние 100 сообщений",
+  "share.messages_one": "{count} сообщение",
+  "share.messages_other": "{count} сообщения",
+  "share.messages_few": "{count} сообщения",
+  "share.messages_many": "{count} сообщений",
+  "share.countNone": "Нет",
+  "share.note": "Они передаются с этого устройства и шифруются только для устройств пользователя {name}: сервер Parley не может их прочитать. Группа увидит, что вы поделились недавними сообщениями.",
+  "share.add": "Добавить",
+  "share.addShare": "Добавить и поделиться",
+  "share.done_one": "{name} добавлен(а), передано {count} недавнее сообщение",
+  "share.done_other": "{name} добавлен(а), передано {count} недавнего сообщения",
+  "share.done_few": "{name} добавлен(а), передано {count} недавних сообщения",
+  "share.done_many": "{name} добавлен(а), передано {count} недавних сообщений",
+  "share.failed": "{name} добавлен(а), но поделиться недавними сообщениями не удалось.",
   "summary.none": "Все могут менять данные, писать и добавлять людей",
   "summary.e": "Только администраторы меняют данные группы",
   "summary.s": "Только администраторы пишут в группу",
@@ -84,9 +117,9 @@ export const ru: Translation<typeof en> = {
   "summary.esa": "Только администраторы меняют данные группы, пишут в неё и добавляют людей",
   "refused.titleOne": "Не удалось добавить: {name}",
   "refused.titleMany_one": "Не удалось добавить {count} человека",
+  "refused.titleMany_other": "Не удалось добавить {count} человека",
   "refused.titleMany_few": "Не удалось добавить {count} человека",
   "refused.titleMany_many": "Не удалось добавить {count} человек",
-  "refused.titleMany_other": "Не удалось добавить {count} человека",
   "refused.list": "Люди, которых не удалось добавить",
   "refused.text_one": "{names} нельзя добавить из-за настроек приватности.",
   "refused.text_other": "{names} нельзя добавить из-за настроек приватности.",
@@ -99,9 +132,9 @@ export const ru: Translation<typeof en> = {
   "refused.sentTo_other": "Ссылка-приглашение отправлена {count} людям",
   "refused.ok": "OK",
   "broadcast.recipients_one": "{count} получатель",
+  "broadcast.recipients_other": "{count} получателя",
   "broadcast.recipients_few": "{count} получателя",
   "broadcast.recipients_many": "{count} получателей",
-  "broadcast.recipients_other": "{count} получателя",
   "broadcast.separator": ", ",
   "broadcast.namesMore": "{names} и ещё {count}",
   "broadcast.chosen": "Выбрано",
@@ -150,50 +183,25 @@ export const ru: Translation<typeof en> = {
   "invite.scan": "Отсканируйте камерой телефона, чтобы присоединиться к «{name}».",
   "invite.sendTitle": "Кому отправить приглашение…",
   "invite.sent": "Приглашение отправлено в «{chat}»",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Вас добавил в эту группу человек не из ваших контактов",
+  "safety.about": "Об этой группе",
+  "safety.addedBy": "{name} добавил(а) вас",
+  "safety.notContact": "Нет в ваших контактах",
+  "safety.members_one": "{count} участник",
+  "safety.members_other": "{count} участника",
+  "safety.members_few": "{count} участника",
+  "safety.members_many": "{count} участников",
+  "safety.contactsIn_one": "В ней есть ваш контакт: {names}",
+  "safety.contactsIn_other": "В ней {count} ваших контакта, в том числе {names}",
+  "safety.contactsIn_few": "В ней {count} ваших контакта, в том числе {names}",
+  "safety.contactsIn_many": "В ней {count} ваших контактов, в том числе {names}",
+  "safety.noContacts": "В ней нет ваших контактов",
+  "safety.made": "Создана {when}",
+  "safety.madeOn": "Создана {date}",
+  "safety.community": "Входит в сообщество «{name}»",
+  "safety.warning": "Мошенники добавляют людей в группы, чтобы рассылать фальшивые вакансии, инвестиционные советы и ссылки. Если вы не знаете, кто вас добавил, выйдите, не открывая группу.",
+  "safety.exit": "Выйти из группы",
+  "safety.stay": "Остаться",
+  "safety.quiet": "Её сообщения скрыты, а уведомления приходят без звука, пока вы не решите.",
+  "safety.left": "Вы вышли из группы",
 };

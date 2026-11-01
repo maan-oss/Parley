@@ -41,6 +41,6 @@ export const pt: Translation<typeof en> = {
   "check.twoStep": "Digite o código do seu app autenticador.",
   "recover.title": "Redefina sua senha",
   "recover.text": "Use o código de recuperação que você guardou ao criar sua conta e escolha uma nova senha.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Digite primeiro seu nome de usuário. Um código de recuperação só funciona com o nome de usuário a que ele pertence.",
+  "recovery.downloaded": "Baixado",
 };

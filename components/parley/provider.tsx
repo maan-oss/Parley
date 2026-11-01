@@ -22,6 +22,8 @@ import { playTone, primeAudio } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
+import { newReactionKey } from "@/lib/e2e/reactions";
+import { encryptsKind } from "@/lib/e2e/envelope";
 import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
 import { advance } from "@/lib/sync";
@@ -1368,7 +1370,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [showAlert]);
 
   const act = useCallback(
-    (op: Op) => {
+    (made: Op) => {
+      // A message to be encrypted gets its reaction key as it is made (lib/e2e/reactions.ts), so reactions to it are sealed from
+      // the first one, and a forwarded or resent copy gets its own.
+      const op: Op =
+        made.type === "insert" && encryptsKind(made.message.kind, made.message.meta)
+          ? { ...made, message: { ...made.message, meta: { ...made.message.meta, rk: newReactionKey() } } }
+          : made;
       noteOp(op);
       if (OPTIMISTIC.has(op.type)) dispatch(op);
       persist(op);

@@ -2,7 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const es: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} solicitud pendiente",
   "badge_other": "{label}, {count} solicitudes pendientes",
   "interest.music": "Música",
@@ -46,8 +45,8 @@ export const es: Translation<typeof en> = {
   "interestGroup.home": "Comida, hogar y familia",
   "interestGroup.learn": "Aprender y trabajar",
   "interestGroup.world": "Viajes y comunidad",
-  within: "A menos de {km} km",
-  kmUnder: "Menos de 1 km",
+  "within": "A menos de {km} km",
+  "kmUnder": "Menos de 1 km",
   "range.km": "{km} km",
   "range.2": "Tu barrio",
   "range.10": "Tu zona de la ciudad",
@@ -55,7 +54,6 @@ export const es: Translation<typeof en> = {
   "range.50": "Tu ciudad y los pueblos cercanos",
   "range.any": "Cualquier lugar",
   "range.anyText": "La distancia no importa",
-
   "speak.search": "Buscar idiomas",
   "speak.suggested": "Sugerencias",
   "speak.yours": "Tus idiomas",
@@ -66,7 +64,6 @@ export const es: Translation<typeof en> = {
   "speak.interests.text": "Elige algunas cosas que disfrutes. Es más fácil empezar a hablar con quienes comparten tus gustos.",
   "speak.interests.count": "{count} de {max} elegidos",
   "speak.interests.upTo": "Elige hasta {max}.",
-
   "nearby.useLocation": "Usar mi ubicación",
   "nearby.locating": "Buscando tu ubicación…",
   "nearby.denied": "Tu navegador no comparte tu ubicación. Busca tu zona en su lugar.",
@@ -86,7 +83,6 @@ export const es: Translation<typeof en> = {
   "visibility.everyoneText": "Cualquiera que comparta contigo un idioma, un interés o una zona.",
   "visibility.contactsText": "Solo quienes tienen un amigo en común contigo.",
   "visibility.nobodyText": "Nadie puede encontrarte en Personas. Tus chats no cambian.",
-
   "transparency.title": "Lo que ven los demás y lo que guarda Parley",
   "transparency.shows": "Lo que ven los demás",
   "transparency.showsText": "Tu nombre, usuario, foto y texto de perfil (si pueden verlos), tu barrio, tus idiomas y tus intereses.",
@@ -95,14 +91,12 @@ export const es: Translation<typeof en> = {
   "transparency.why": "Por qué se sugiere a alguien",
   "transparency.whyText": "Solo se usa lo que aparece en esta página: cercanía, idiomas en común, intereses en común y amigos en común. Cada sugerencia dice en qué se basa.",
   "transparency.export": "Descargar mis datos de Personas",
-
   "section.title": "Conocer personas",
   "section.sub": "Encuentra personas por idioma, zona e intereses",
   "section.languages": "Idiomas",
   "section.interests": "Intereses",
   "section.area": "Tu zona",
   "section.none": "Sin definir",
-
   "people.title": "Personas",
   "people.forYou": "Para ti",
   "people.requests": "Solicitudes",
@@ -122,7 +116,6 @@ export const es: Translation<typeof en> = {
   "people.loading": "Buscando personas…",
   "people.loadFailed": "No se pudieron cargar las personas. Revisa tu conexión e inténtalo de nuevo.",
   "people.retry": "Intentar de nuevo",
-
   "card.away": "A {km} km",
   "card.nearAway": "A menos de 1 km",
   "card.sayHi": "Saludar",
@@ -130,18 +123,16 @@ export const es: Translation<typeof en> = {
   "card.requested": "Solicitud enviada",
   "card.takeBack": "Retirar",
   "card.why": "Por qué ves a {name}",
-
   "reason.nearby": "A {km} km de ti",
   "reason.nearbyUnder": "A menos de 1 km de ti",
   "reason.language": "Habla {languages}",
   "reason.interest": "Le gusta {interests}",
   "reason.mutual_one": "1 amigo en común",
   "reason.mutual_other": "{count} amigos en común",
-
   "sayHi.title": "Saluda a {name}",
   "sayHi.text": "Añade una nota corta si quieres. {name} puede aceptar o rechazar. Si dice que no, nadie más se entera, y puedes volver a pedirlo dentro de {days} días.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Puede aceptar o rechazar. Si dice que no, nadie más se entera, y puedes volver a pedirlo dentro de {days} días.",
+  "sayHi.noteLabel": "Añade una nota corta si quieres",
   "sayHi.note": "Tu nota",
   "sayHi.notePlaceholder": "¿De qué te gustaría hablar?",
   "sayHi.count": "{count} de {max}",
@@ -150,7 +141,6 @@ export const es: Translation<typeof en> = {
   "sayHi.sent": "Solicitud enviada a {name}.",
   "sayHi.cancel": "Cancelar",
   "sayHi.whyTitle": "Por qué ves a {name}",
-
   "requests.incoming": "Quieren hablar contigo",
   "requests.outgoing": "Les pediste hablar",
   "requests.waiting": "Esperando respuesta",
@@ -169,12 +159,9 @@ export const es: Translation<typeof en> = {
   "requests.emptyText": "Cuando alguien quiera hablar contigo, aparecerá aquí. Tus solicitudes enviadas también se ven aquí.",
   "requests.openChat": "Abrir chat",
   "requests.more": "Más opciones",
-
   "hidden": "No volveremos a sugerir a {name} durante {days} días.",
-
   "push.title": "{name} quiere hablar",
   "push.body": "Abre Personas para responder",
-
   "translate.action": "Traducir",
   "translate.showOriginal": "Ver original",
   "translate.showTranslation": "Ver traducción",

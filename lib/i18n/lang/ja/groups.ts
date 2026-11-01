@@ -66,6 +66,35 @@ export const ja: Translation<typeof en> = {
   "admin.everyone": "全員",
   "admin.onlyAdmins": "管理者のみ",
   "admin.note": "管理者は常にこれらすべてができます。変更内容は、全員のグループに表示されます。",
+  "admin.tags": "メンバータグの設定",
+  "admin.tagsText": "全員：各メンバーが自分のタグを設定し、管理者は誰のタグでも設定できます。管理者のみ：管理者だけがタグを設定します。",
+  "tags.yours": "あなたのメンバータグ",
+  "tags.addHint": "「会計係」のように、このグループであなたの名前の横に表示される短いラベル",
+  "tags.label": "メンバータグ",
+  "tags.hint": "グループの全員に、メッセージとメンバー一覧で名前の横に表示されます。グループ名と同じく、グループのキーで暗号化されます。削除するには空欄にしてください。",
+  "tags.forName": "{name}のメンバータグ",
+  "tags.set": "メンバータグを設定",
+  "tags.edit": "メンバータグを編集",
+  "tags.clear": "メンバータグを削除",
+  "tags.saved": "メンバータグを保存しました",
+  "tags.cleared": "メンバータグを削除しました",
+  "tags.noKey": "この端末ではまだこのグループのキーを読み取れないため、ここからタグを設定できません。",
+  "share.title": "{name}を追加しますか？",
+  "share.lead": "{name}を{group}に追加します。",
+  "share.history": "最近のメッセージを共有",
+  "share.none": "共有しない",
+  "share.day": "過去24時間",
+  "share.week": "過去7日間",
+  "share.hundred": "最新の100件",
+  "share.messages_one": "{count}件のメッセージ",
+  "share.messages_other": "{count}件のメッセージ",
+  "share.countNone": "なし",
+  "share.note": "この端末から共有され、{name}の端末だけが読めるように暗号化されます。Parley のサーバーは読めません。最近のメッセージを共有したことは、グループに表示されます。",
+  "share.add": "追加",
+  "share.addShare": "追加して共有",
+  "share.done_one": "{name}を追加し、最近のメッセージ{count}件を共有しました",
+  "share.done_other": "{name}を追加し、最近のメッセージ{count}件を共有しました",
+  "share.failed": "{name}を追加しましたが、最近のメッセージを共有できませんでした。",
   "summary.none": "全員が情報の編集、送信、メンバー追加をできます",
   "summary.e": "情報を編集できるのは管理者だけです",
   "summary.s": "送信できるのは管理者だけです",
@@ -138,50 +167,21 @@ export const ja: Translation<typeof en> = {
   "invite.scan": "スマホのカメラで読み取ると{name}に参加できます。",
   "invite.sendTitle": "招待の送り先",
   "invite.sent": "{chat}に招待を送信しました",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "連絡先にない人が、あなたをこのグループに追加しました",
+  "safety.about": "このグループについて",
+  "safety.addedBy": "{name}があなたを追加しました",
+  "safety.notContact": "連絡先に登録されていません",
+  "safety.members_one": "メンバー {count}人",
+  "safety.members_other": "メンバー {count}人",
+  "safety.contactsIn_one": "連絡先の{names}が参加しています",
+  "safety.contactsIn_other": "連絡先のうち{count}人が参加しています（{names}など）",
+  "safety.noContacts": "連絡先の人は誰も参加していません",
+  "safety.made": "{when}に作成",
+  "safety.madeOn": "{date}に作成",
+  "safety.community": "コミュニティ「{name}」の一部",
+  "safety.warning": "詐欺師は、偽の求人や投資の勧誘、リンクを送りつけるために人をグループに追加します。誰に追加されたかわからない場合は、開かずに退出してください。",
+  "safety.exit": "グループを退出",
+  "safety.stay": "残る",
+  "safety.quiet": "あなたが選ぶまで、メッセージは非表示のままで、通知音も鳴りません。",
+  "safety.left": "グループを退出しました",
 };

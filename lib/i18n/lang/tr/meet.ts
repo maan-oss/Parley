@@ -45,8 +45,8 @@ export const tr: Translation<typeof en> = {
   "interestGroup.home": "Yemek, ev ve aile",
   "interestGroup.learn": "Öğrenme ve iş",
   "interestGroup.world": "Seyahat ve topluluk",
-  within: "{km} km içinde",
-  kmUnder: "1 km’den yakın",
+  "within": "{km} km içinde",
+  "kmUnder": "1 km’den yakın",
   "range.km": "{km} km",
   "range.2": "Mahalleniz",
   "range.10": "Semtiniz",
@@ -54,7 +54,6 @@ export const tr: Translation<typeof en> = {
   "range.50": "Şehriniz ve yakın kasabalar",
   "range.any": "Her yer",
   "range.anyText": "Mesafe önemli değil",
-
   "speak.search": "Dil ara",
   "speak.suggested": "Hızlı seçimler",
   "speak.yours": "Dilleriniz",
@@ -65,7 +64,6 @@ export const tr: Translation<typeof en> = {
   "speak.interests.text": "Hoşlandığınız birkaç şey seçin. Aynı ilgi alanlarını paylaşan kişilerle sohbet başlatmak daha kolaydır.",
   "speak.interests.count": "{max} içinden {count} seçildi",
   "speak.interests.upTo": "En fazla {max} tane seçin.",
-
   "nearby.useLocation": "Konumumu kullan",
   "nearby.locating": "Konumunuz bulunuyor…",
   "nearby.denied": "Tarayıcınız konumunuzu paylaşmıyor. Bunun yerine bölgenizi arayın.",
@@ -85,7 +83,6 @@ export const tr: Translation<typeof en> = {
   "visibility.everyoneText": "Sizinle bir dili, ilgi alanını ya da bölgeyi paylaşan herkes.",
   "visibility.contactsText": "Yalnızca sizinle bir arkadaşı paylaşan kişiler.",
   "visibility.nobodyText": "Kimse Kişiler bölümünde sizi bulamaz. Sohbetleriniz etkilenmez.",
-
   "transparency.title": "Başkaları neyi görür, Parley neyi saklar",
   "transparency.shows": "Başkaları görür",
   "transparency.showsText": "Adınız, kullanıcı adınız, fotoğrafınız ve hakkında satırınız (bunları görebilirlerse), mahalleniz, dilleriniz ve ilgi alanlarınız.",
@@ -94,14 +91,12 @@ export const tr: Translation<typeof en> = {
   "transparency.why": "Bir kişi neden önerilir",
   "transparency.whyText": "Yalnızca bu sayfadaki bilgiler kullanılır: yakınlık, ortak diller, ortak ilgi alanları ve ortak arkadaşlar. Her öneri hangisiyle eşleştiğini söyler.",
   "transparency.export": "Meet verilerimi indir",
-
   "section.title": "Kişilerle tanış",
   "section.sub": "Dil, bölge ve ilgi alanlarına göre kişi bulun",
   "section.languages": "Diller",
   "section.interests": "İlgi alanları",
   "section.area": "Bölgeniz",
   "section.none": "Ayarlanmadı",
-
   "people.title": "Kişiler",
   "people.forYou": "Sizin için",
   "people.requests": "İstekler",
@@ -121,7 +116,6 @@ export const tr: Translation<typeof en> = {
   "people.loading": "Kişiler bulunuyor…",
   "people.loadFailed": "Kişiler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "people.retry": "Yeniden dene",
-
   "card.away": "{km} km uzakta",
   "card.nearAway": "1 km’den yakın",
   "card.sayHi": "Selam ver",
@@ -129,18 +123,16 @@ export const tr: Translation<typeof en> = {
   "card.requested": "İstek gönderildi",
   "card.takeBack": "Geri al",
   "card.why": "{name} kişisini neden görüyorsunuz",
-
   "reason.nearby": "Size {km} km uzaklıkta",
   "reason.nearbyUnder": "Size 1 km’den yakın",
   "reason.language": "{languages} konuşur",
   "reason.interest": "{interests} seviyor",
   "reason.mutual_one": "1 ortak arkadaş",
   "reason.mutual_other": "{count} ortak arkadaş",
-
   "sayHi.title": "{name} kişisine selam verin",
   "sayHi.text": "İsterseniz kısa bir not ekleyin. {name} kabul edebilir ya da reddedebilir. Reddederse kimseye bildirilmez ve {days} gün sonra yeniden isteyebilirsiniz.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Kabul edebilir ya da reddedebilirler. Ret yanıtı kimseyle paylaşılmaz ve {days} gün sonra yeniden sorabilirsiniz.",
+  "sayHi.noteLabel": "İsterseniz kısa bir not ekleyin",
   "sayHi.note": "Notunuz",
   "sayHi.notePlaceholder": "Ne hakkında konuşmak istersiniz?",
   "sayHi.count": "{max} içinden {count}",
@@ -149,7 +141,6 @@ export const tr: Translation<typeof en> = {
   "sayHi.sent": "{name} kişisine istek gönderildi.",
   "sayHi.cancel": "İptal",
   "sayHi.whyTitle": "{name} kişisini neden görüyorsunuz",
-
   "requests.incoming": "Konuşmak istedi",
   "requests.outgoing": "Siz istediniz",
   "requests.waiting": "Yanıt bekleniyor",
@@ -168,12 +159,9 @@ export const tr: Translation<typeof en> = {
   "requests.emptyText": "Biri konuşmak istediğinde burada görünür. Gönderdiğiniz istekler de burada görünür.",
   "requests.openChat": "Sohbeti aç",
   "requests.more": "Diğer seçenekler",
-
   "hidden": "{name} {days} gün boyunca önerilmeyecek.",
-
   "push.title": "{name} konuşmak istiyor",
   "push.body": "Yanıtlamak için Kişiler’i açın",
-
   "translate.action": "Çevir",
   "translate.showOriginal": "Orijinali göster",
   "translate.showTranslation": "Çeviriyi göster",

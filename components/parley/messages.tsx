@@ -7,7 +7,7 @@ import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
@@ -1946,21 +1946,43 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
 
 // The votes of an encrypted poll, opened with its key (lib/e2e/poll.ts): each voter's selection as option indexes. Null until
 // they have opened, which keeps the last tally on screen meanwhile. A poll with no votes has nothing to open.
+// A poll that closes counts only the selections the server took by its end (meta.voteAt); later ones are left out.
 function usePollVotes(m: Message): Record<Id, number[]> | null {
   const votes = m.meta.votes;
   const key = m.meta.key;
+  const endsAt = m.meta.endsAt;
+  const voteAt = m.meta.voteAt;
   const [opened, setOpened] = useState<Record<Id, number[]> | null>(null);
   useEffect(() => {
     if (!votes || key === undefined) return;
     let alive = true;
     void openVotes(key, votes).then((picks) => {
-      if (alive) setOpened(picks);
+      if (!alive) return;
+      if (typeof endsAt === "number" && voteAt) {
+        for (const id of Object.keys(picks)) if ((voteAt[id] ?? 0) > endsAt) delete picks[id];
+      }
+      setOpened(picks);
     });
     return () => {
       alive = false;
     };
-  }, [votes, key]);
+  }, [votes, key, endsAt, voteAt]);
   return votes ? opened : {};
+}
+
+// Whether a poll has closed, kept true from the moment it does (the screen changes then, without waiting for anything else).
+function usePollClosed(endsAt: number | undefined): boolean {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (typeof endsAt !== "number") return;
+    const left = endsAt - Date.now();
+    // Timers longer than about 24 days fire at once; a poll that far off is checked again each day instead.
+    if (left > 0) {
+      const id = setTimeout(() => setNow(Date.now()), Math.min(left + 50, 86_400_000));
+      return () => clearTimeout(id);
+    }
+  }, [endsAt, now]);
+  return typeof endsAt === "number" && now >= endsAt;
 }
 
 // Who chose an option, from each voter's selection.
@@ -1972,14 +1994,24 @@ function votersOf(picks: Record<Id, number[]> | null, index: number): Id[] {
 // voted, who voted for what.
 function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: State; stamp: ReactNode }) {
   const { act } = useApp();
-  const { t } = useI18n();
+  const { t, format } = useI18n();
   const [results, setResults] = useState(false);
   // An encrypted poll (its key is in its payload) counts the votes it opens. A plain poll counts the votes in its options.
   const key = m.meta.key;
   const picks = usePollVotes(m);
-  const ready = key === undefined || (picks !== null && m.ticks !== "sending");
+  const endsAt = typeof m.meta.endsAt === "number" ? m.meta.endsAt : undefined;
+  const closed = usePollClosed(endsAt);
+  const ready = (key === undefined || (picks !== null && m.ticks !== "sending")) && !closed;
   const options = (m.meta.options ?? []).map((o, i) => (key === undefined ? o : { ...o, votes: votersOf(picks, i) }));
   const total = options.reduce((n, o) => n + o.votes.length, 0);
+  // The most votes any option has: once the poll has closed, the options with that many are its result.
+  const top = Math.max(0, ...options.map((o) => o.votes.length));
+  // When the poll closes, as the person would say it: a time today, or a day and a time.
+  const whenOf = (at: number) => {
+    const d = new Date(at);
+    const today = new Date();
+    return d.toDateString() === today.toDateString() ? format.clock(at) : `${format.date(at)}, ${format.clock(at)}`;
+  };
   // Ticking an option adds it (multi) or moves the vote to it (single); ticking the one already picked takes it back. An
   // encrypted poll sends the voter's whole selection, sealed.
   const choose = (i: number) => {
@@ -2002,8 +2034,16 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
     <div className="flex w-[268px] max-w-full flex-col">
       <p dir="auto" className="text-start text-[15px] leading-snug font-semibold">{m.meta.question}</p>
       <p className="mt-0.5 flex items-center gap-1 text-[12px] opacity-70">
-        <BarChart3 size={12} className="shrink-0" />
-        {m.meta.multi ? t("thread.poll.multi") : t("thread.poll.single")}
+        {closed ? <Lock size={11} strokeWidth={2.2} className="shrink-0" /> : <BarChart3 size={12} className="shrink-0" />}
+        <span suppressHydrationWarning className="min-w-0 truncate">
+          {closed
+            ? t("thread.poll.closed")
+            : endsAt !== undefined
+              ? t("thread.poll.endsAt", { choice: m.meta.multi ? t("thread.poll.multi") : t("thread.poll.single"), when: whenOf(endsAt) })
+              : m.meta.multi
+                ? t("thread.poll.multi")
+                : t("thread.poll.single")}
+        </span>
       </p>
       <div className="mt-3 flex flex-col gap-3" role="group" aria-label={m.meta.question}>
         {options.map((o, i) => {
@@ -2035,7 +2075,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
                     )}
                   </AnimatePresence>
                 </span>
-                <span dir="auto" className="min-w-0 flex-1 text-start text-[14.5px] leading-snug [overflow-wrap:anywhere]">{o.text}</span>
+                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-snug [overflow-wrap:anywhere]", closed && o.votes.length > 0 && o.votes.length === top && "font-semibold")}>{o.text}</span>
                 <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />
               </span>
               <span className="ms-[30px] h-[5px] overflow-hidden rounded-full bg-current/15">

@@ -15,8 +15,10 @@ import { te as settings } from "./settings";
 import { te as setup } from "./setup";
 import { te as status } from "./status";
 import { te as thread } from "./thread";
+import { te as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

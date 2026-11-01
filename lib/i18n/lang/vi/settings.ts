@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const vi: Translation<typeof en> = {
-  "appLock.biometric": "Mở khóa bằng vân tay hoặc khuôn mặt",
-  "appLock.useBiometric": "Dùng vân tay hoặc khuôn mặt",
-  "appLock.biometricReason": "Mở khóa Parley",
-  "import.media.clear": "Xóa phương tiện",
-  "import.media.clearTitle": "Xóa phương tiện khỏi tất cả thiết bị của bạn?",
-  "import.media.clearText": "Ảnh, video và tệp trong cuộc trò chuyện này sẽ bị xóa khỏi tất cả thiết bị của bạn. Tin nhắn vẫn được giữ lại.",
-  "import.media.clearConfirm": "Xóa phương tiện",
-  "import.media.cleared": "Đã xóa phương tiện",
   "import.contacts.title": "Liên hệ từ tệp",
   "import.contacts.text": "Dùng tệp liên hệ (.vcf) từ điện thoại, iCloud hoặc Google Contacts của bạn.",
   "import.contacts.choose": "Chọn tệp liên hệ",
@@ -54,18 +46,8 @@ export const vi: Translation<typeof en> = {
   "import.how.title": "Cách xuất",
   "import.how.whatsapp": "Trong WhatsApp, mở trò chuyện và chọn Xuất trò chuyện. Chọn Bao gồm phương tiện để nhập ảnh và tin nhắn thoại, rồi lưu tệp.",
   "import.how.telegram": "Trong Telegram Desktop, chọn Xuất lịch sử trò chuyện rồi chọn JSON. Sau đó chọn tệp đó ở đây.",
-  "chats.showUpdates": "Hiện cập nhật",
-  "chats.showUpdatesOn": "Cập nhật sẽ hiện trong danh sách trò chuyện",
-  "chats.showUpdatesOff": "Cập nhật đã bị ẩn khỏi danh sách trò chuyện",
-  "notify.testAlert": "Gửi thông báo thử nghiệm",
-  "notify.testAlertSub": "Gửi một thông báo đến mỗi thiết bị của bạn",
-  "notify.testAlertOff": "Hãy bật thông báo ở trên trước",
-  "notify.testAlertSend": "Gửi",
-  "notify.testSent": "Đã gửi thông báo thử nghiệm. Thông báo sẽ đến trong vài giây.",
-  "notify.testNone": "Chưa có thiết bị nào được thiết lập để nhận thông báo.",
-  "notify.testBody": "Thông báo đang hoạt động trên thiết bị này.",
   "privacy.messagesQuestion": "Ai có thể nhắn tin cho bạn",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Người không thể nhắn tin cho bạn sẽ được báo khi họ cố bắt đầu trò chuyện.",
   "privacy.noMessagesSub": "Không ai có thể bắt đầu trò chuyện với bạn",
   "backup.sub": "Giữ tin nhắn trong một tệp chỉ mở được bằng cụm mật khẩu của bạn",
   "backup.saveTitle": "Lưu bản sao lưu",
@@ -83,14 +65,134 @@ export const vi: Translation<typeof en> = {
   "backup.restoring": "Đang khôi phục…",
   "backup.restored_one": "Đã khôi phục {count} tin nhắn. Đang tải lại…",
   "backup.restored_other": "Đã khôi phục {count} tin nhắn. Đang tải lại…",
-  back: "Quay lại cài đặt",
-  title: "Cài đặt",
+  "section.chatBackup": "Sao lưu trò chuyện",
+  "chatBackup.row": "Sao lưu trò chuyện",
+  "chatBackup.rowOff": "Tắt",
+  "chatBackup.rowLast": "Lần sao lưu gần nhất: {when}",
+  "chatBackup.rowNone": "Bật, bản sao lưu đầu tiên chưa xong",
+  "chatBackup.offTitle": "Sao lưu trò chuyện của bạn",
+  "chatBackup.offBody": "Lấy lại tin nhắn nếu bạn mất hoặc đổi điện thoại, không cần thiết bị nào khác. Chỉ khóa khôi phục hoặc khóa truy cập của bạn mới mở được bản sao lưu. Parley không thể.",
+  "chatBackup.turnOn": "Bật sao lưu",
+  "chatBackup.onTitle": "Trò chuyện của bạn đã được sao lưu",
+  "chatBackup.noneYetTitle": "Sao lưu đang bật",
+  "chatBackup.noneYet": "Bản sao lưu đầu tiên chưa xong.",
+  "chatBackup.lastBackup": "Lần sao lưu gần nhất",
+  "chatBackup.size": "Dung lượng",
+  "chatBackup.when": "{day}, {time}",
+  "chatBackup.madeHere": "Được tạo trên thiết bị này",
+  "chatBackup.madeOn": "Được tạo trên {device}",
+  "chatBackup.otherDevice": "{device} đang tạo các bản sao lưu của bạn. Hãy sao lưu ngay để chuyển sang tạo trên thiết bị này.",
+  "chatBackup.deviceGone": "Thiết bị tạo các bản sao lưu của bạn đã đăng xuất. Hãy sao lưu ngay để tiếp tục từ thiết bị này.",
+  "chatBackup.olderOnServer": "Máy chủ Parley ghi nhận một bản sao lưu cũ hơn bản gần nhất mà thiết bị này đã tạo, nên cần sao lưu mới ngay.",
+  "chatBackup.backUpNow": "Sao lưu ngay",
+  "chatBackup.preparing": "Đang mã hóa tin nhắn của bạn…",
+  "chatBackup.backingUp": "Đang sao lưu… {percent}",
+  "chatBackup.sent": "Đã gửi {size}, được mã hóa đầu cuối",
+  "chatBackup.finishing": "Đang hoàn tất…",
+  "chatBackup.doneToast": "Trò chuyện của bạn đã được sao lưu.",
+  "chatBackup.settings": "Sao lưu",
+  "chatBackup.frequency": "Tự động sao lưu",
+  "chatBackup.daily": "Hằng ngày",
+  "chatBackup.dailySub": "Mỗi ngày một lần, khi Parley đang mở",
+  "chatBackup.weekly": "Hằng tuần",
+  "chatBackup.weeklySub": "Mỗi tuần một lần, khi Parley đang mở",
+  "chatBackup.monthly": "Hằng tháng",
+  "chatBackup.monthlySub": "Mỗi tháng một lần, khi Parley đang mở",
+  "chatBackup.off": "Tắt",
+  "chatBackup.offSub": "Chỉ khi bạn chạm vào Sao lưu ngay",
+  "chatBackup.videos": "Bao gồm video",
+  "chatBackup.videosOn": "Video phát được trên điện thoại mới",
+  "chatBackup.videosOff": "Video vẫn bị khóa trên điện thoại mới",
+  "chatBackup.wifi": "Chỉ sao lưu qua Wi-Fi",
+  "chatBackup.wifiOn": "Sao lưu tự động sẽ chờ có Wi-Fi",
+  "chatBackup.wifiOff": "Sao lưu tự động dùng cả dữ liệu di động",
+  "chatBackup.settingsNote": "Bản sao lưu chứa nội dung văn bản của tin nhắn và khóa của ảnh, video, tài liệu. Bản thân các tệp vẫn nằm trên máy chủ Parley ở dạng mã hóa, nên bản sao lưu luôn nhỏ.",
+  "chatBackup.protection": "Mã hóa đầu cuối",
+  "chatBackup.byKey": "Được bảo vệ bằng khóa khôi phục",
+  "chatBackup.byKeySub": "Mở bằng khóa 64 chữ số của bạn",
+  "chatBackup.byPasskey": "Được bảo vệ bằng khóa truy cập",
+  "chatBackup.byPasskeySub": "Mở bằng vân tay, khuôn mặt hoặc khóa màn hình của bạn",
+  "chatBackup.protectionNote": "Parley không thể mở bản sao lưu hay đặt lại khóa của bạn. Nếu không có khóa khôi phục hoặc khóa truy cập, bản sao lưu không thể khôi phục.",
+  "chatBackup.changeTitle": "Thay đổi cách bảo vệ",
+  "chatBackup.changeKey": "Đổi khóa khôi phục",
+  "chatBackup.changeKeySub": "Nhận khóa mới. Khóa cũ sẽ ngừng hoạt động.",
+  "chatBackup.usePasskey": "Dùng khóa truy cập thay thế",
+  "chatBackup.usePasskeySub": "Mở khóa bằng vân tay, khuôn mặt hoặc khóa màn hình",
+  "chatBackup.useKey": "Dùng khóa khôi phục thay thế",
+  "chatBackup.useKeySub": "Khóa 64 chữ số dùng được trên mọi điện thoại",
+  "chatBackup.changeNote": "Bản sao lưu sẽ được mã hóa lại ngay. Sau khi xong, cách bảo vệ cũ sẽ ngừng hoạt động.",
+  "chatBackup.restoreRow": "Khôi phục từ bản sao lưu",
+  "chatBackup.restoreRowSub": "Đưa tin nhắn từ bản sao lưu về thiết bị này",
+  "chatBackup.fileGroup": "Tệp sao lưu",
+  "chatBackup.fileRow": "Tệp sao lưu",
+  "chatBackup.turnOff": "Tắt sao lưu",
+  "chatBackup.turnOffSub": "Xóa bản sao lưu của bạn khỏi máy chủ Parley",
+  "chatBackup.turnOffTitle": "Tắt sao lưu trò chuyện?",
+  "chatBackup.turnOffBody": "Bản sao lưu sẽ bị xóa khỏi máy chủ Parley ngay bây giờ. Tin nhắn trên thiết bị của bạn vẫn còn.",
+  "chatBackup.turnOffAction": "Tắt",
+  "chatBackup.turnedOff": "Đã tắt sao lưu trò chuyện. Bản sao lưu của bạn đã bị xóa.",
+  "chatBackup.protectTitle": "Bảo vệ bản sao lưu",
+  "chatBackup.protectBody": "Hãy chọn thứ dùng để mở bản sao lưu. Parley không thể mở nó, và cũng không thể đặt lại giúp bạn.",
+  "chatBackup.passkeyOption": "Khóa truy cập",
+  "chatBackup.passkeyOptionSub": "Vân tay, khuôn mặt hoặc khóa màn hình của bạn. Phù hợp nhất nếu khóa truy cập của bạn được chuyển theo sang điện thoại mới.",
+  "chatBackup.passkeyNo": "Trình duyệt này không thể khóa bản sao lưu bằng khóa truy cập.",
+  "chatBackup.keyOption": "Khóa khôi phục 64 chữ số",
+  "chatBackup.keyOptionSub": "Hãy ghi lại hoặc lưu trong trình quản lý mật khẩu. Dùng được trên mọi điện thoại.",
+  "chatBackup.recommended": "Nên dùng",
+  "chatBackup.continue": "Tiếp tục",
+  "chatBackup.keyTitle": "Khóa khôi phục của bạn",
+  "chatBackup.keyBody": "Hãy ghi lại hoặc cất ở nơi an toàn, không phải trên điện thoại này. Bạn sẽ cần nó để khôi phục trò chuyện, và Parley không thể hiển thị lại.",
+  "chatBackup.keyAria": "Khóa khôi phục, 16 nhóm 4 chữ số",
+  "chatBackup.copy": "Sao chép",
+  "chatBackup.copied": "Đã sao chép khóa. Hãy dán vào nơi an toàn.",
+  "chatBackup.download": "Lưu thành tệp",
+  "chatBackup.saved": "Tôi đã lưu",
+  "chatBackup.group": "Nhóm {n}",
+  "chatBackup.groupDigits": "Nhóm {n}: {digits}",
+  "chatBackup.confirmTitle": "Xác nhận khóa của bạn",
+  "chatBackup.confirmBody": "Hãy nhập nhóm {a} và {b} của khóa khôi phục để chắc rằng bạn đã lưu nó.",
+  "chatBackup.confirmWrong": "Không khớp với khóa của bạn. Hãy kiểm tra hai nhóm đó rồi thử lại.",
+  "chatBackup.showAgain": "Hiện khóa",
+  "chatBackup.confirm": "Bật sao lưu",
+  "chatBackup.confirmChange": "Dùng khóa mới",
+  "chatBackup.passkeyWaiting": "Hãy dùng khóa truy cập để khóa bản sao lưu…",
+  "chatBackup.passkeyName": "Sao lưu trò chuyện",
+  "chatBackup.keyFileTitle": "Sao lưu trò chuyện Parley: khóa khôi phục cho @{handle}",
+  "chatBackup.keyFileNote": "Hãy cất khóa này ở nơi an toàn, không phải trên điện thoại. Khóa này mở bản sao lưu trò chuyện của bạn, và Parley không thể đặt lại.",
+  "chatBackup.restoreTitle": "Khôi phục trò chuyện",
+  "chatBackup.restoreFrom": "Bản sao lưu từ {when}",
+  "chatBackup.restoreSize": "{size}, được tạo trên {device}",
+  "chatBackup.restoreBody": "Hãy nhập khóa khôi phục bạn đã lưu khi bật sao lưu.",
+  "chatBackup.restorePasskeyBody": "Bản sao lưu này được khóa bằng khóa truy cập. Hãy dùng khóa đó để khôi phục trò chuyện.",
+  "chatBackup.keyLabel": "Khóa khôi phục",
+  "chatBackup.keyPlaceholder": "64 chữ số",
+  "chatBackup.keyCount": "{count}/64 chữ số",
+  "chatBackup.restore": "Khôi phục",
+  "chatBackup.restorePasskey": "Khôi phục bằng khóa truy cập",
+  "chatBackup.notNow": "Để sau",
+  "chatBackup.checking": "Đang kiểm tra khóa…",
+  "chatBackup.downloading": "{got}/{total}",
+  "chatBackup.restoring": "Đang khôi phục… {percent}",
+  "chatBackup.restoredTitle": "Đã khôi phục trò chuyện",
+  "chatBackup.restored_one": "Đã khôi phục {count} tin nhắn từ bản sao lưu.",
+  "chatBackup.restored_other": "Đã khôi phục {count} tin nhắn từ bản sao lưu.",
+  "chatBackup.restoredNone": "Mọi thứ trong bản sao lưu đều đã có trên thiết bị này.",
+  "chatBackup.restoredNote": "Tin nhắn đến sau {when} sẽ hiện “Đang chờ tin nhắn này” cho đến khi bạn chạm vào Yêu cầu lại để điện thoại của người gửi gửi lại.",
+  "chatBackup.close": "Xong",
+  "chatBackup.unlockTitle": "Sao lưu từ thiết bị này",
+  "chatBackup.unlockBody": "Hãy nhập khóa khôi phục một lần để thiết bị này có thể tạo bản sao lưu.",
+  "chatBackup.unlockPasskeyBody": "Hãy dùng khóa truy cập một lần để thiết bị này có thể tạo bản sao lưu.",
+  "chatBackup.unlock": "Tiếp tục",
+  "chatBackup.unlockPasskey": "Dùng khóa truy cập",
+  "chatBackup.offerOther": "Bạn cũng có thể phê duyệt thiết bị này trên điện thoại hoặc máy tính đã đăng nhập.",
+  "back": "Quay lại cài đặt",
+  "title": "Cài đặt",
   "section.account": "Tài khoản",
   "section.privacy": "Quyền riêng tư",
   "section.devices": "Thiết bị đã liên kết",
   "section.chats": "Trò chuyện",
   "section.notifications": "Thông báo",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Tùy chọn giao diện",
   "section.accessibility": "Trợ năng",
   "section.storage": "Dữ liệu của bạn",
   "section.help": "Trợ giúp và thông tin",
@@ -127,6 +229,26 @@ export const vi: Translation<typeof en> = {
   "profile.hint": "Chạm vào tên, dòng giới thiệu hoặc ảnh bìa của bạn để thay đổi.",
   "profile.bannerUpdated": "Đã cập nhật ảnh bìa",
   "profile.bannerRemoved": "Đã xóa ảnh bìa",
+  "qr.open": "Mã QR",
+  "qr.title": "Mã QR",
+  "qr.mine": "Mã của tôi",
+  "qr.scan": "Quét mã",
+  "qr.contact": "Liên hệ Parley",
+  "qr.codeLabel": "Mã QR để nhắn tin cho {name} trên Parley",
+  "qr.private": "Mã QR của bạn là riêng tư. Bất kỳ ai bạn chia sẻ đều có thể quét để nhắn tin cho bạn, ngay cả khi chỉ danh bạ của bạn mới được nhắn tin.",
+  "qr.copyLink": "Sao chép liên kết",
+  "qr.copied": "Đã sao chép liên kết",
+  "qr.shareText": "Nhắn tin cho {name} trên Parley",
+  "qr.reset": "Đặt lại mã QR",
+  "qr.resetTitle": "Đặt lại mã QR của bạn?",
+  "qr.resetBody": "Mã QR và liên kết hiện tại của bạn sẽ ngừng hoạt động. Ai đang có chúng sẽ cần mã mới của bạn.",
+  "qr.resetAction": "Đặt lại",
+  "qr.resetDone": "Đã đặt lại mã QR",
+  "qr.pointCamera": "Hướng camera vào mã QR Parley",
+  "qr.scanHint": "Quét mã QR Parley của một người để xem đó là ai và nhắn tin cho họ.",
+  "qr.fromPhoto": "Quét từ ảnh",
+  "qr.scanAgain": "Quét lại",
+  "qr.reading": "Đang đọc ảnh…",
   "bump.open": "Chạm để chia sẻ",
   "bump.title": "Chạm để chia sẻ",
   "bump.listenTitle": "Chạm hai điện thoại vào nhau",
@@ -183,7 +305,7 @@ export const vi: Translation<typeof en> = {
   "twoStep.passwordLabel": "Mật khẩu để tắt xác minh hai bước",
   "twoStep.turnOff": "Tắt",
   "twoStep.turnOffButton": "Tắt xác minh hai bước",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Hãy thêm khóa này vào ứng dụng xác thực, rồi nhập mã sáu chữ số mà ứng dụng hiển thị.",
   "twoStep.copyKey": "Sao chép khóa thiết lập",
   "twoStep.keyCopied": "Đã sao chép khóa thiết lập",
   "twoStep.codePlaceholder": "Mã 6 chữ số",
@@ -215,17 +337,27 @@ export const vi: Translation<typeof en> = {
   "visibility.nobody": "Không ai",
   "privacy.lastSeen": "Lần truy cập gần nhất trực tuyến",
   "privacy.lastSeenQuestion": "Ai có thể thấy lần cuối bạn trực tuyến",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Nếu chọn Không ai, bạn cũng sẽ không thấy thời gian truy cập gần nhất của người khác.",
   "privacy.photo": "Ảnh hồ sơ",
   "privacy.photoQuestion": "Ai có thể thấy ảnh hồ sơ của bạn",
   "privacy.about": "Giới thiệu",
   "privacy.aboutQuestion": "Ai có thể thấy dòng giới thiệu của bạn",
   "privacy.groups": "Nhóm",
   "privacy.groupsQuestion": "Ai có thể thêm bạn vào nhóm",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Người không thể thêm bạn vẫn có thể gửi cho bạn liên kết để tham gia.",
   "privacy.calls": "Cuộc gọi",
+  "privacy.callFiltering": "Cuộc gọi từ người lạ",
+  "privacy.callFilteringNote": "Cuộc gọi từ danh bạ của bạn luôn đổ chuông.",
+  "privacy.filterNever": "Đổ chuông như bình thường",
+  "privacy.filterNeverSub": "Cuộc gọi từ bất kỳ ai có thể gọi cho bạn đều đổ chuông.",
+  "privacy.filterAsk": "Hỏi lý do họ gọi",
+  "privacy.filterAskSub": "Họ cho biết họ là ai và lý do gọi trước khi đổ chuông.",
   "privacy.silenceCalls": "Tắt chuông cuộc gọi từ người lạ",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Các cuộc gọi này không đổ chuông và hiện là cuộc gọi nhỡ.",
+  "privacy.protectIp": "Bảo vệ địa chỉ IP trong cuộc gọi",
+  "privacy.protectIpSub": "Cuộc gọi đi qua máy chủ chuyển tiếp của Parley, nên địa chỉ IP của bạn được ẩn.",
+  "privacy.cameraEffects": "Cho phép hiệu ứng camera",
+  "privacy.cameraEffectsSub": "Bộ lọc và phông nền trong cuộc gọi video.",
   "privacy.messages": "Tin nhắn",
   "privacy.readReceipts": "Xác nhận đã đọc",
   "privacy.readReceiptsSub": "Dấu tích xanh khi bạn đã đọc tin nhắn",
@@ -268,11 +400,14 @@ export const vi: Translation<typeof en> = {
   "chats.timerOffSub": "Tắt. Trò chuyện mới sẽ giữ lại tin nhắn",
   "chats.timerOn": "Trò chuyện mới bắt đầu với {length}",
   "chats.timerOff": "Trò chuyện mới sẽ giữ lại tin nhắn",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Mỗi trò chuyện có thể đổi hẹn giờ riêng trong màn hình thông tin.",
   "chats.archive": "Lưu trữ",
   "chats.keepArchived": "Giữ trò chuyện ở mục lưu trữ",
   "chats.keepArchivedOn": "Tin nhắn mới sẽ không đưa chúng ra khỏi mục lưu trữ",
   "chats.keepArchivedOff": "Tin nhắn mới sẽ đưa chúng trở lại",
+  "chats.showUpdates": "Hiện cập nhật",
+  "chats.showUpdatesOn": "Cập nhật sẽ hiện trong danh sách trò chuyện",
+  "chats.showUpdatesOff": "Cập nhật đã bị ẩn khỏi danh sách trò chuyện",
   "chats.links": "Liên kết",
   "chats.linkPreviews": "Xem trước liên kết",
   "chats.linkPreviewsOn": "Thẻ cho liên kết web trong trò chuyện",
@@ -280,8 +415,8 @@ export const vi: Translation<typeof en> = {
   "chats.voiceTranscripts": "Bản chép lời tin nhắn thoại",
   "chats.voiceTranscriptsOn": "Tin nhắn thoại sẽ đi kèm một bản văn bản.",
   "chats.voiceTranscriptsOff": "Tin nhắn thoại được gửi mà không có bản văn bản.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome và Edge gửi âm thanh đến dịch vụ nhận dạng giọng nói của họ. Các trình duyệt khác không tạo văn bản.",
+  "chats.linkPreviewsNote": "Máy chủ Parley tải mỗi liên kết một lần để tạo thẻ xem trước.",
   "chats.history": "Lịch sử",
   "chats.clearAll": "Xóa tất cả trò chuyện",
   "chats.clearAllSub": "Làm trống mọi trò chuyện. Các trò chuyện vẫn nằm trong danh sách của bạn.",
@@ -301,6 +436,7 @@ export const vi: Translation<typeof en> = {
   "locked.changePinSub": "Mã PIN mở mọi trò chuyện đã khóa",
   "locked.turnOff": "Tắt khóa trò chuyện",
   "locked.turnOffSub": "Mở khóa mọi trò chuyện và quên mã PIN",
+  "locked.note": "Khóa trò chuyện giúp ẩn trò chuyện khỏi màn hình của bạn, và thông báo của chúng không hiện tên hay nội dung. Trò chuyện đã khóa vẫn được mã hóa đầu cuối như mọi trò chuyện khác; mã PIN chỉ ẩn chúng trên thiết bị này.",
   "locked.currentPin": "Nhập mã PIN hiện tại",
   "locked.currentPinHint": "Mã bạn dùng để mở các trò chuyện đã khóa.",
   "locked.newPin": "Chọn mã PIN mới",
@@ -315,6 +451,13 @@ export const vi: Translation<typeof en> = {
   "notify.pushOff": "Thông báo đang tắt cho trình duyệt này",
   "notify.closedOn": "Đang bật cho trình duyệt này, ngay cả khi Parley đã đóng",
   "notify.closedOff": "Nhận tin nhắn và cuộc gọi trên trình duyệt này khi Parley đã đóng",
+  "notify.testAlert": "Gửi thông báo thử nghiệm",
+  "notify.testAlertSub": "Gửi một thông báo đến mỗi thiết bị của bạn",
+  "notify.testAlertOff": "Hãy bật thông báo ở trên trước",
+  "notify.testAlertSend": "Gửi",
+  "notify.testSent": "Đã gửi thông báo thử nghiệm. Thông báo sẽ đến trong vài giây.",
+  "notify.testNone": "Chưa có thiết bị nào được thiết lập để nhận thông báo.",
+  "notify.testBody": "Thông báo đang hoạt động trên thiết bị này.",
   "notify.blocked": "Đã chặn trong cài đặt trang web của trình duyệt",
   "notify.closedUnsupported": "Trình duyệt này không thể hiện thông báo khi Parley đã đóng",
   "notify.messages": "Tin nhắn",
@@ -323,99 +466,7 @@ export const vi: Translation<typeof en> = {
   "notify.groupsSub": "Tin nhắn mới trong nhóm và kênh thông báo",
   "notify.calls": "Cuộc gọi",
   "notify.callsSub": "Cuộc gọi thoại và video đến",
-  "notify.previews": "Hiện nội dung xem trước",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Âm thanh",
-  "notify.soundsSub": "Có âm thanh đi kèm mỗi thông báo",
-  "notify.permGranted": "Đang bật khi Parley mở ở thẻ khác",
-  "notify.permUnsupported": "Không được hỗ trợ trên trình duyệt này",
-  "notify.permDefault": "Cho phép thông báo hiện khi bạn đang ở nơi khác",
-  "notify.desktop": "Thông báo trên máy tính",
-  "notify.allow": "Cho phép",
-  "notify.on": "Bật",
-  "notify.off": "Tắt",
-  "notify.closed": "Thông báo khi Parley đã đóng",
-  "notify.sendFor": "Gửi thông báo cho tôi về",
-  "notify.tone": "Âm thanh tin nhắn",
-  "notify.play": "Phát {tone}",
-  "notify.toneOn": "Phát khi có tin nhắn đến trong lúc Parley đang mở, trừ khi trò chuyện đó đang hiển thị hoặc đã bị tắt thông báo.",
-  "notify.toneOff": "Âm thanh đang tắt, nên tin nhắn đến một cách im lặng. Hãy bật Âm thanh ở trên để nghe âm này.",
-  "notify.footer": "Thông báo trên máy tính hiện khi Parley đang mở ở thẻ nền. Thông báo khi Parley đã đóng được thiết lập riêng cho từng trình duyệt. Trên iPhone và iPad, hãy thêm Parley vào Màn hình chính trước, rồi bật thông báo ở đó.",
-  "tone.glass": "Kính",
-  "tone.glassHint": "Hai tiếng gõ thanh",
-  "tone.pop": "Pop",
-  "tone.popHint": "Một tiếng bật nhanh đi lên",
-  "tone.chime": "Chuông",
-  "tone.chimeHint": "Ba nốt đi lên",
-  "tone.drop": "Giọt nước",
-  "tone.dropHint": "Một giọt nước rơi xuống",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Được lưu cho tài khoản của bạn",
-  "storage.chats": "Trò chuyện",
-  "storage.texts": "Tin nhắn văn bản",
-  "storage.media": "Ảnh, tin nhắn thoại và nhãn dán",
-  "storage.documents": "Tài liệu",
-  "storage.none": "Không có",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Trạng thái",
-  "storage.statusesValue": "{mine} của bạn · {others} từ người khác",
-  "storage.calls": "Mục nhật ký cuộc gọi",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Chuyển động và độ tương phản",
-  "a11y.reduceMotion": "Giảm chuyển động",
-  "a11y.reduceMotionSub": "Tắt phần lớn hiệu ứng động",
-  "a11y.highContrast": "Độ tương phản cao",
-  "a11y.highContrastSub": "Viền và chữ đậm hơn",
-  "a11y.textSize": "Cỡ chữ",
-  "a11y.sizeDefault": "Mặc định",
-  "a11y.sizeLarger": "Lớn hơn",
-  "a11y.sizeLargest": "Lớn nhất",
-  "a11y.textNote": "Chữ sẽ lớn lên trên toàn bộ ứng dụng.",
-  "help.shortcutsSub": "Tìm kiếm, trò chuyện mới, lưu trữ, gửi tin nhắn",
-  "help.questions": "Câu hỏi thường gặp",
-  "help.q1": "Làm sao để tìm ai đó?",
-  "help.a1": "Chạm vào nút soạn tin trong Trò chuyện và tìm theo tên, tên người dùng hoặc số điện thoại. Người đó chỉ hiện nếu họ có tài khoản Parley.",
-  "help.q2": "Làm sao để tạo nhóm?",
-  "help.a2": "Chạm vào nút soạn tin, chọn Nhóm mới, chọn người, rồi đặt tên.",
-  "help.q3": "Cộng đồng là gì?",
-  "help.a3": "Cộng đồng có một kênh thông báo mà chỉ quản trị viên mới được đăng, cùng với bất kỳ nhóm nào mà thành viên của cộng đồng tạo ra. Hãy tham gia một cộng đồng từ mục Cộng đồng.",
-  "help.q4": "Cuộc gọi đã lên lịch hoạt động thế nào?",
-  "help.q5": "Cuộc gọi nhóm hoạt động thế nào?",
-  "help.q6": "Làm sao để ẩn một trò chuyện?",
-  "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
-  "help.version": "Parley {version}",
-  "home.pick": "Chọn một mục để xem và thay đổi cài đặt của mục đó.",
-  "chats.theme": "Chủ đề trò chuyện",
-  "wallpaper.plain": "Trơn",
-  "wallpaper.photo": "Ảnh của bạn",
-  "wallpaper.upload": "Tải ảnh lên",
-  "wallpaper.change": "Đổi ảnh",
-  "wallpaper.uploading": "Đang tải ảnh lên…",
-  "wallpaper.photoSet": "Đã đặt ảnh làm chủ đề trò chuyện",
-  "wallpaper.photoRemoved": "Đã xóa ảnh",
-  "wallpaper.remove": "Xóa ảnh",
-  "privacy.seen": "Người khác thấy gì",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Bất kỳ ai trên Parley",
-  "privacy.contactsSub": "Những người bạn đã trò chuyện hoặc gọi",
-  "privacy.hiddenSub": "Ẩn với mọi người",
-  "privacy.noAddSub": "Không ai có thể thêm bạn",
-  "privacy.photoNote": "Những người không xem được ảnh của bạn sẽ thấy chữ cái đầu tên bạn.",
-  "privacy.blockedTitle": "Đã chặn",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Để chặn ai đó, hãy mở thông tin trò chuyện của họ.",
-  "privacy.unblock": "Bỏ chặn",
-  "privacy.unblockName": "Bỏ chặn {name}",
-  "notify.style": "Kiểu thông báo",
-  "notify.reactions": "Biểu cảm",
-  "notify.reactionsSub": "Khi ai đó bày tỏ cảm xúc với tin nhắn của bạn",
-  "chats.callLog": "Lịch sử cuộc gọi",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Lịch sử cuộc gọi được giữ cho đến khi bạn xóa",
-  "chats.callLogOn": "Nhật ký cuộc gọi sẽ bị xóa sau {length}",
-  "chats.fullQuality": "Gửi ảnh ở chất lượng gốc",
-  "chats.fullQualitySub": "Ảnh giữ nguyên kích thước và chi tiết",
+  "clockOff": "Đồng hồ thiết bị của bạn lệch {minutes} phút, nên thời gian trên tin nhắn bạn gửi có thể không đúng. Hãy bật ngày và giờ tự động trong cài đặt thiết bị.",
   "appLock.title": "Khóa ứng dụng",
   "appLock.note": "Yêu cầu mã PIN để mở Parley trên thiết bị này. Đây không phải khóa điện thoại của bạn. Mã chỉ lưu trên thiết bị này và khóa màn hình; các trò chuyện vẫn giữ nguyên.",
   "appLock.onSub": "Bật. Parley yêu cầu mã PIN sau khi bạn vắng mặt một lúc",
@@ -443,13 +494,61 @@ export const vi: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley đang bị khóa",
   "appLock.lockedSub": "Nhập mã PIN khóa ứng dụng để mở",
   "appLock.unlock": "Mở khóa",
-  "clockOff": "Đồng hồ thiết bị của bạn lệch {minutes} phút, nên thời gian trên tin nhắn bạn gửi có thể không đúng. Hãy bật ngày và giờ tự động trong cài đặt thiết bị.",
-  "home.invite": "Mời bạn bè",
-  "home.inviteSub": "Gửi cho ai đó liên kết Parley",
-  "home.inviteText": "Tham gia Parley cùng mình nhé",
-  "help.feedbackSub": "Cho nhóm biết điều gì đang hoạt động tốt và điều gì chưa",
-  "help.privacy": "Chính sách quyền riêng tư",
-  "help.privacySub": "Cách Parley xử lý dữ liệu của bạn",
+  "appLock.biometric": "Mở khóa bằng vân tay hoặc khuôn mặt",
+  "appLock.useBiometric": "Dùng vân tay hoặc khuôn mặt",
+  "appLock.biometricReason": "Mở khóa Parley",
+  "import.media.clear": "Xóa phương tiện",
+  "import.media.clearTitle": "Xóa phương tiện khỏi tất cả thiết bị của bạn?",
+  "import.media.clearText": "Ảnh, video và tệp trong cuộc trò chuyện này sẽ bị xóa khỏi tất cả thiết bị của bạn. Tin nhắn vẫn được giữ lại.",
+  "import.media.clearConfirm": "Xóa phương tiện",
+  "import.media.cleared": "Đã xóa phương tiện",
+  "chats.callLog": "Lịch sử cuộc gọi",
+  "chats.fullQuality": "Gửi ảnh ở chất lượng gốc",
+  "chats.fullQualitySub": "Ảnh giữ nguyên kích thước và chi tiết",
+  "chats.callLogOff": "Lịch sử cuộc gọi được giữ cho đến khi bạn xóa",
+  "chats.callLogOn": "Nhật ký cuộc gọi sẽ bị xóa sau {length}",
+  "chats.callLogNote": "Các cuộc gọi cũ hơn sẽ tự động bị xóa.",
+  "notify.reactions": "Biểu cảm",
+  "notify.reactionsSub": "Khi ai đó bày tỏ cảm xúc với tin nhắn của bạn",
+  "notify.previews": "Hiện nội dung xem trước",
+  "notify.previewsSub": "Hiện nội dung tin nhắn mới trong thông báo",
+  "notify.sounds": "Âm thanh",
+  "notify.soundsSub": "Có âm thanh đi kèm mỗi thông báo",
+  "notify.permGranted": "Đang bật khi Parley mở ở thẻ khác",
+  "notify.permUnsupported": "Không được hỗ trợ trên trình duyệt này",
+  "notify.permDefault": "Cho phép thông báo hiện khi bạn đang ở nơi khác",
+  "notify.desktop": "Thông báo trên máy tính",
+  "notify.allow": "Cho phép",
+  "notify.on": "Bật",
+  "notify.off": "Tắt",
+  "notify.closed": "Thông báo khi Parley đã đóng",
+  "notify.sendFor": "Gửi thông báo cho tôi về",
+  "notify.tone": "Âm thanh tin nhắn",
+  "notify.play": "Phát {tone}",
+  "notify.toneOn": "Phát khi có tin nhắn đến trong lúc Parley đang mở, trừ khi trò chuyện đó đang hiển thị hoặc đã bị tắt thông báo.",
+  "notify.toneOff": "Âm thanh đang tắt, nên tin nhắn đến một cách im lặng. Hãy bật Âm thanh ở trên để nghe âm này.",
+  "notify.footer": "Thông báo trên máy tính hiện khi Parley đang mở ở thẻ nền. Thông báo khi Parley đã đóng được thiết lập riêng cho từng trình duyệt. Trên iPhone và iPad, hãy thêm Parley vào Màn hình chính trước, rồi bật thông báo ở đó.",
+  "tone.glass": "Kính",
+  "tone.glassHint": "Hai tiếng gõ thanh",
+  "tone.pop": "Pop",
+  "tone.popHint": "Một tiếng bật nhanh đi lên",
+  "tone.chime": "Chuông",
+  "tone.chimeHint": "Ba nốt đi lên",
+  "tone.drop": "Giọt nước",
+  "tone.dropHint": "Một giọt nước rơi xuống",
+  "tone.silent": "Im lặng",
+  "tone.silentHint": "Không có âm thanh",
+  "storage.saved": "Được lưu cho tài khoản của bạn",
+  "storage.chats": "Trò chuyện",
+  "storage.texts": "Tin nhắn văn bản",
+  "storage.media": "Ảnh, tin nhắn thoại và nhãn dán",
+  "storage.documents": "Tài liệu",
+  "storage.none": "Không có",
+  "storage.documentsValue": "{count} · {size}",
+  "storage.statuses": "Trạng thái",
+  "storage.statusesValue": "{mine} của bạn · {others} từ người khác",
+  "storage.calls": "Mục nhật ký cuộc gọi",
+  "storage.note": "Trò chuyện được lưu trên máy chủ Parley, nên mọi thiết bị bạn đăng nhập đều hiển thị.",
   "storage.sent": "Đã gửi",
   "storage.received": "Đã nhận",
   "storage.mediaSent": "Ảnh, video, tin nhắn thoại và tệp đã gửi",
@@ -457,290 +556,214 @@ export const vi: Translation<typeof en> = {
   "storage.lessData": "Dùng ít dữ liệu hơn cho cuộc gọi",
   "storage.lessDataOn": "Chất lượng thấp hơn, ít dữ liệu hơn",
   "storage.lessDataOff": "Chất lượng đầy đủ",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Giảm chất lượng cuộc gọi để tốn ít dữ liệu di động hơn.",
   "storage.usage": "Mức sử dụng mạng",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Bảo vệ địa chỉ IP trong cuộc gọi",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Cho phép hiệu ứng camera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Cuộc gọi từ người lạ",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Đổ chuông như bình thường",
-  "privacy.filterNeverSub": "Cuộc gọi từ bất kỳ ai có thể gọi cho bạn đều đổ chuông.",
-  "privacy.filterAsk": "Hỏi lý do họ gọi",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Tính từ {date}. Không bao gồm cuộc gọi.",
+  "storage.resetUsage": "Đặt lại thống kê",
+  "storage.power": "Tiết kiệm pin",
+  "storage.powerOff": "Tắt",
+  "storage.powerOn": "On",
+  "storage.powerAuto": "Tự động",
+  "storage.powerNote": "Dừng hầu hết chuyển động và hình ảnh để Parley tốn ít pin hơn.",
+  "storage.powerAutoNote": "Tự bật khi pin dưới {percent} và không sạc.",
+  "storage.powerAutoNow": "Đang bật: pin còn {percent}.",
+  "storage.powerAutoUnknown": "Trình duyệt này không cho biết mức pin, nên chế độ Tự động luôn tắt ở đây.",
+  "a11y.motion": "Chuyển động và độ tương phản",
+  "a11y.reduceMotion": "Giảm chuyển động",
+  "a11y.reduceMotionSub": "Tắt phần lớn hiệu ứng động",
+  "a11y.highContrast": "Độ tương phản cao",
+  "a11y.highContrastSub": "Viền và chữ đậm hơn",
+  "a11y.textSize": "Cỡ chữ",
+  "a11y.sizeDefault": "Mặc định",
+  "a11y.sizeLarger": "Lớn hơn",
+  "a11y.sizeLargest": "Lớn nhất",
+  "a11y.textNote": "Chữ sẽ lớn lên trên toàn bộ ứng dụng.",
   "help.setupSub": "Tên và ảnh của bạn, trò chuyện cần chuyển sang và thông báo",
+  "help.shortcutsSub": "Tìm kiếm, trò chuyện mới, lưu trữ, gửi tin nhắn",
+  "help.questions": "Câu hỏi thường gặp",
+  "help.q1": "Làm sao để tìm ai đó?",
+  "help.a1": "Chạm vào nút soạn tin trong Trò chuyện và tìm theo tên, tên người dùng hoặc số điện thoại. Người đó chỉ hiện nếu họ có tài khoản Parley.",
+  "help.q2": "Làm sao để tạo nhóm?",
+  "help.a2": "Chạm vào nút soạn tin, chọn Nhóm mới, chọn người, rồi đặt tên.",
+  "help.q3": "Cộng đồng là gì?",
+  "help.a3": "Cộng đồng có một kênh thông báo mà chỉ quản trị viên mới được đăng, cùng với bất kỳ nhóm nào mà thành viên của cộng đồng tạo ra. Hãy tham gia một cộng đồng từ mục Cộng đồng.",
+  "help.q4": "Cuộc gọi đã lên lịch hoạt động thế nào?",
   "help.a4": "Mở Cuộc gọi và chạm vào Lên lịch, hoặc chạm vào Lên lịch trong thông tin của một người. Chọn người, ngày và giờ. Parley sẽ nhắc bạn trước năm phút, và cuộc gọi bắt đầu từ thẻ của nó trong mục Sắp tới.",
+  "help.q5": "Cuộc gọi nhóm hoạt động thế nào?",
   "help.a5": "Chạm vào nút gọi trong một nhóm. Cuộc gọi thoại hoặc video sẽ đổ chuông cho mọi người đang rảnh trong nhóm; trò chuyện thoại không đổ chuông cho ai và mọi người tham gia khi muốn. Bất kỳ ai trong nhóm đều có thể tham gia cuộc gọi đang diễn ra từ biểu ngữ ở đầu trò chuyện. Tối đa 16 người.",
-  "locked.note": "Khóa trò chuyện giúp ẩn trò chuyện khỏi màn hình của bạn, và thông báo của chúng không hiện tên hay nội dung. Trò chuyện đã khóa vẫn được mã hóa đầu cuối như mọi trò chuyện khác; mã PIN chỉ ẩn chúng trên thiết bị này.",
-  "qr.open": "Mã QR",
-  "qr.title": "Mã QR",
-  "qr.mine": "Mã của tôi",
-  "qr.scan": "Quét mã",
-  "qr.contact": "Liên hệ Parley",
-  "qr.codeLabel": "Mã QR để nhắn tin cho {name} trên Parley",
-  "qr.private": "Mã QR của bạn là riêng tư. Bất kỳ ai bạn chia sẻ đều có thể quét để nhắn tin cho bạn, ngay cả khi chỉ danh bạ của bạn mới được nhắn tin.",
-  "qr.copyLink": "Sao chép liên kết",
-  "qr.copied": "Đã sao chép liên kết",
-  "qr.shareText": "Nhắn tin cho {name} trên Parley",
-  "qr.reset": "Đặt lại mã QR",
-  "qr.resetTitle": "Đặt lại mã QR của bạn?",
-  "qr.resetBody": "Mã QR và liên kết hiện tại của bạn sẽ ngừng hoạt động. Ai đang có chúng sẽ cần mã mới của bạn.",
-  "qr.resetAction": "Đặt lại",
-  "qr.resetDone": "Đã đặt lại mã QR",
-  "qr.pointCamera": "Hướng camera vào mã QR Parley",
-  "qr.scanHint": "Quét mã QR Parley của một người để xem đó là ai và nhắn tin cho họ.",
-  "qr.fromPhoto": "Quét từ ảnh",
-  "qr.scanAgain": "Quét lại",
-  "qr.reading": "Đang đọc ảnh…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "help.q6": "Làm sao để ẩn một trò chuyện?",
+  "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
+  "help.version": "Parley {version}",
+  "home.pick": "Chọn một mục để xem và thay đổi cài đặt của mục đó.",
+  "chats.theme": "Chủ đề trò chuyện",
+  "wallpaper.plain": "Trơn",
+  "wallpaper.photo": "Ảnh của bạn",
+  "wallpaper.upload": "Tải ảnh lên",
+  "wallpaper.change": "Đổi ảnh",
+  "wallpaper.uploading": "Đang tải ảnh lên…",
+  "wallpaper.photoSet": "Đã đặt ảnh làm chủ đề trò chuyện",
+  "wallpaper.photoRemoved": "Đã xóa ảnh",
+  "wallpaper.remove": "Xóa ảnh",
+  "privacy.seen": "Người khác thấy gì",
+  "privacy.seenNote": "Danh bạ của tôi là những người bạn đã từng trò chuyện hoặc gọi điện.",
+  "privacy.everyoneSub": "Bất kỳ ai trên Parley",
+  "privacy.contactsSub": "Những người bạn đã trò chuyện hoặc gọi",
+  "privacy.hiddenSub": "Ẩn với mọi người",
+  "privacy.noAddSub": "Không ai có thể thêm bạn",
+  "privacy.photoNote": "Những người không xem được ảnh của bạn sẽ thấy chữ cái đầu tên bạn.",
+  "privacy.blockedTitle": "Đã chặn",
+  "privacy.blockedNote": "Người bị chặn không thể nhắn tin, gọi điện hay xem hồ sơ của bạn.",
+  "privacy.howToBlock": "Để chặn ai đó, hãy mở thông tin trò chuyện của họ.",
+  "privacy.unblock": "Bỏ chặn",
+  "privacy.unblockName": "Bỏ chặn {name}",
+  "notify.style": "Kiểu thông báo",
+  "home.invite": "Mời bạn bè",
+  "home.inviteSub": "Gửi cho ai đó liên kết Parley",
+  "home.inviteText": "Tham gia Parley cùng mình nhé",
+  "help.feedbackSub": "Cho nhóm biết điều gì đang hoạt động tốt và điều gì chưa",
+  "help.privacy": "Chính sách quyền riêng tư",
+  "help.privacySub": "Cách Parley xử lý dữ liệu của bạn",
+  "section.manageStorage": "Quản lý bộ nhớ",
+  "home.storageMediaSub": "Bộ nhớ trên thiết bị này, mức sử dụng mạng, tự động tải xuống",
+  "chats.fullQualityHdNote": "Khi tắt, ảnh sẽ được thu nhỏ trước khi gửi.",
+  "storage.device": "Trên thiết bị này",
+  "storage.manage": "Quản lý bộ nhớ",
+  "storage.manageSub": "{size} phương tiện trên thiết bị này",
+  "storage.manageSubNone": "Chưa có phương tiện nào được lưu trên thiết bị này",
+  "storage.network": "Mạng",
+  "autoDownload.title": "Tự động tải xuống phương tiện",
+  "autoDownload.mobile": "Khi dùng dữ liệu di động",
+  "autoDownload.wifi": "Khi kết nối Wi-Fi",
+  "autoDownload.none": "Không tải phương tiện",
+  "autoDownload.all": "Tất cả phương tiện",
+  "autoDownload.photos": "Ảnh",
+  "autoDownload.audio": "Âm thanh",
+  "autoDownload.videos": "Video",
+  "autoDownload.documents": "Tài liệu",
+  "autoDownload.audioSub": "Tin nhắn thoại và tệp âm thanh",
+  "autoDownload.documentsSub": "Lưu trên thiết bị này để mở được ngay",
+  "autoDownload.note": "Phương tiện của chính bạn luôn hiển thị. Máy tính luôn được tính là dùng Wi-Fi.",
+  "autoDownload.sheetNote": "Những mục được đánh dấu sẽ tự tải xuống trên mạng này. Các mục khác chờ bạn chạm.",
+  "quality.title": "Chất lượng tải lên phương tiện",
+  "quality.row": "Ảnh và video",
+  "quality.standard": "Chất lượng tiêu chuẩn",
+  "quality.standardSub": "Nhỏ hơn và gửi nhanh hơn, phù hợp nhất với dữ liệu di động",
+  "quality.hd": "Chất lượng HD",
+  "quality.hdSub": "Sắc nét hơn, và lớn hơn khoảng bốn lần",
+  "quality.note": "Bạn vẫn có thể chọn khác cho từng ảnh và video: chạm vào HD trước khi gửi.",
+  "manage.onDevice": "Phương tiện trên thiết bị này",
+  "manage.legendMedia": "Phương tiện",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Bộ nhớ trình duyệt này dành cho Parley: {media} phương tiện, {other} dữ liệu khác, còn trống {free}",
+  "manage.honest": "Xóa ở đây chỉ giải phóng dung lượng trên thiết bị này. Tệp sẽ được tải lại khi bạn mở.",
+  "manage.review": "Xem lại và xóa mục",
+  "manage.large": "Lớn hơn 5 MB",
+  "manage.chats": "Trò chuyện",
+  "manage.statuses": "Cập nhật trạng thái",
+  "manage.other": "Other media",
+  "manage.otherSub": "Từ các trò chuyện mà trình duyệt này lâu rồi chưa mở",
+  "manage.count_one": "{count} tệp · {size}",
+  "manage.count_other": "{count} tệp · {size}",
+  "manage.files_one": "{count} tệp",
+  "manage.files_other": "{count} tệp",
+  "manage.emptyTitle": "Chưa có gì được lưu ở đây",
+  "manage.emptyText": "Phương tiện bạn mở được lưu trên thiết bị này, nên không bao giờ phải tải hai lần.",
+  "manage.sort": "Sắp xếp",
+  "manage.largest": "Lớn nhất",
+  "manage.newest": "Mới nhất",
+  "manage.selectAll": "Chọn tất cả",
+  "manage.selectNone": "Bỏ chọn tất cả",
+  "manage.selected_one": "Đã chọn {count} · {size}",
+  "manage.selected_other": "Đã chọn {count} · {size}",
+  "manage.delete": "Xóa khỏi thiết bị này",
+  "manage.deleteTitle_one": "Xóa {count} tệp khỏi thiết bị này?",
+  "manage.deleteTitle_other": "Xóa {count} tệp khỏi thiết bị này?",
+  "manage.deleteBody": "Tệp vẫn còn trong trò chuyện và sẽ được tải lại từ máy chủ Parley khi bạn mở.",
+  "manage.freeUp": "Giải phóng dung lượng",
+  "manage.freeUpTitle": "Giải phóng {size}?",
+  "manage.freeUpBody": "Tin nhắn vẫn còn. Ảnh, video, tin nhắn thoại và tài liệu của trò chuyện này sẽ bị xóa khỏi thiết bị và được tải lại khi bạn mở.",
+  "manage.freed": "Đã giải phóng {size}",
+  "manage.pick": "Chọn {name}",
+  "manage.chatEmpty": "Không có gì của trò chuyện này trên thiết bị",
+  "manage.back": "Quay lại Quản lý bộ nhớ",
+  "manage.file": "Tệp",
+  "section.payments": "Thanh toán",
+  "home.paymentsSub": "ID UPI của bạn cho yêu cầu thanh toán",
+  "payments.yourId": "ID UPI của bạn",
+  "payments.idLabel": "ID UPI",
+  "payments.idPlaceholder": "tencuaban@bank",
+  "payments.idInvalid": "Hãy nhập ID UPI dạng ten@bank.",
+  "payments.nameLabel": "Tên hiển thị với người thanh toán",
+  "payments.sealedNote": "Được mã hóa cho các thiết bị của bạn. Người khác chỉ thấy trên thẻ thanh toán bạn gửi cho họ.",
+  "payments.saved": "Đã lưu ID UPI",
+  "payments.cantSave": "Thiết bị này chưa lưu được. Hãy mở Parley trên một thiết bị khác của bạn, rồi thử lại.",
+  "payments.emptyTitle": "Thêm ID UPI của bạn",
+  "payments.emptyBody": "Để mọi người có thể thanh toán cho bạn từ yêu cầu thanh toán, ngay trong ứng dụng UPI của họ. ID được mã hóa cho các thiết bị của bạn; người khác chỉ thấy trên thẻ bạn gửi cho họ.",
+  "payments.add": "Thêm ID UPI",
+  "payments.change": "Đổi ID UPI",
+  "payments.shownAs": "Hiển thị là {name}",
+  "payments.idNote": "Yêu cầu thanh toán bạn gửi sẽ mang ID UPI này, được mã hóa trong thẻ.",
+  "payments.showQr": "Hiện mã QR UPI của tôi",
+  "payments.showQrSub": "Mã mà ai cũng có thể quét để thanh toán cho bạn",
+  "payments.qrLabel": "Mã QR UPI để thanh toán cho {name}",
+  "payments.qrScan": "Quét bằng bất kỳ ứng dụng UPI nào để thanh toán",
+  "payments.remove": "Xóa ID UPI",
+  "payments.removeTitle": "Xóa ID UPI của bạn?",
+  "payments.removeBody": "ID sẽ bị xóa khỏi mọi thiết bị của bạn. Các thẻ đã gửi vẫn giữ ID UPI có trong đó.",
+  "payments.lockedTitle": "Đã lưu trên các thiết bị khác của bạn",
+  "payments.lockedSub": "Được mã hóa để chỉ thiết bị của bạn đọc được",
+  "payments.lockedNote": "ID sẽ hiện ở đây khi một thiết bị khác của bạn đang mở Parley gửi khóa sang thiết bị này.",
+  "payments.lockedForm": "ID UPI đã lưu được mã hóa cho các thiết bị khác của bạn và chưa đọc được ở đây. Hãy mở Parley trên một trong số đó, hoặc nhập ID tại đây.",
+  "payments.howTitle": "Cách thanh toán hoạt động",
+  "payments.how1": "Đính kèm → Thanh toán trong trò chuyện để yêu cầu ai đó thanh toán cho bạn, chia hóa đơn trong nhóm, hoặc thanh toán cho ai đó. Thanh toán bằng UPI mở ứng dụng UPI của người thanh toán với số tiền đã điền sẵn; trên máy tính, ứng dụng hiện mã QR UPI để quét.",
+  "payments.how2": "Parley không chuyển tiền và không thể thấy các khoản thanh toán. “Tôi đã thanh toán” và “Đã nhận” chỉ là những gì mọi người chạm trên thẻ, vì vậy hãy kiểm tra ứng dụng UPI hoặc ngân hàng để chắc chắn.",
+  "payments.how3": "Thẻ được mã hóa đầu cuối: máy chủ không bao giờ thấy số tiền, ghi chú hay ID UPI của bất kỳ ai.",
+  "import.auto": "Mọi trò chuyện trong tệp được nhập cùng lúc. Parley tự tìm tên bạn trong từng trò chuyện.",
+  "import.source.whatsapp": "Chọn tệp .zip hoặc .txt bạn đã xuất",
+  "import.source.telegram": "Chọn tệp result.json bạn đã xuất",
+  "chatBackup.downloaded": "Đã tải xuống",
+  "chats.callLogKeep": "Giữ đến khi xóa",
+  "chats.callLogKeepSub": "Cuộc gọi được giữ cho đến khi bạn xóa.",
+  "chats.callLogDay": "1 ngày",
+  "chats.callLogDaySub": "Cuộc gọi bị xóa sau một ngày.",
+  "chats.callLogWeek": "1 tuần",
+  "chats.callLogWeekSub": "Cuộc gọi bị xóa sau một tuần.",
+  "chats.callLogQuarter": "3 tháng",
+  "chats.callLogQuarterSub": "Cuộc gọi bị xóa sau ba tháng.",
+  "data.downloadAction": "Tải xuống",
+  "data.started": "Đã bắt đầu tải xuống",
   "data.preparing": "Đang chuẩn bị tệp tải xuống của bạn",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
+  "notify.status": "Trạng thái",
+  "notify.statusSub": "Thông báo khi có người nhắc đến bạn trong cập nhật trạng thái",
+  "notify.outgoingSound": "Âm thanh tin nhắn gửi đi",
+  "notify.outgoingSoundSub": "Phát âm báo của trò chuyện khi bạn gửi tin nhắn",
+  "security.title": "Bảo mật",
+  "security.notify": "Thông báo bảo mật",
+  "appearance.themeAuto": "Tự động",
+  "appearance.themeNote": "Tự động theo chế độ sáng hoặc tối của điện thoại.",
+  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
+  "security.alertTitle": "New sign-in to your account", // en
+  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
+  "strict.group": "Strict mode", // en
+  "strict.title": "Strict mode", // en
+  "strict.sub": "The tightest privacy and security, in one switch", // en
+  "strict.onSub": "On. Only your contacts can reach you.", // en
+  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
+  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
+  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
+  "strict.heldShort": "Off while strict mode is on", // en
+  "strict.askTitle": "Turn on strict mode?", // en
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
+  "strict.lineMessages": "Only your contacts can start a chat with you", // en
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
+  "strict.lineGroups": "Only your contacts can add you to groups", // en
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
+  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
+  "strict.lineAlerts": "Security notifications stay on", // en
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
+  "strict.turnOn": "Turn on", // en
+  "strict.turnedOn": "Strict mode is on", // en
+  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
 };

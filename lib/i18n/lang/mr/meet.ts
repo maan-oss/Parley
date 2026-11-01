@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const mr: Translation<typeof en> = {
-  badge_one: "{label}, {count} विनंती प्रलंबित",
-  badge_other: "{label}, {count} विनंत्या प्रलंबित",
+  "badge_one": "{label}, {count} विनंती प्रलंबित",
+  "badge_other": "{label}, {count} विनंत्या प्रलंबित",
   "interest.music": "संगीत",
   "interest.cricket": "क्रिकेट",
   "interest.football": "फुटबॉल",
@@ -45,8 +45,8 @@ export const mr: Translation<typeof en> = {
   "interestGroup.home": "खाद्यपदार्थ, घर आणि कुटुंब",
   "interestGroup.learn": "शिक्षण आणि काम",
   "interestGroup.world": "प्रवास आणि समुदाय",
-  within: "{km} किमीच्या आत",
-  kmUnder: "1 किमीपेक्षा कमी",
+  "within": "{km} किमीच्या आत",
+  "kmUnder": "1 किमीपेक्षा कमी",
   "range.km": "{km} किमी",
   "range.2": "तुमचा परिसर",
   "range.10": "तुमचा भाग",
@@ -131,8 +131,8 @@ export const mr: Translation<typeof en> = {
   "reason.mutual_other": "{count} समान मित्र",
   "sayHi.title": "{name} ला हाय म्हणा",
   "sayHi.text": "हवे असल्यास एक छोटी नोट जोडा. {name} स्वीकारू किंवा नाकारू शकतात. त्यांनी नाही म्हटले तर इतर कोणालाही कळवले जात नाही, आणि {days} दिवसांनी तुम्ही पुन्हा विचारू शकता.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "ते स्वीकारू किंवा नाकारू शकतात. नकार दिला तर विषय तिथेच संपतो, आणि {days} दिवसांनंतर तुम्ही पुन्हा विचारू शकता.",
+  "sayHi.noteLabel": "हवी असल्यास एक छोटी नोट जोडा",
   "sayHi.note": "तुमची नोट",
   "sayHi.notePlaceholder": "तुम्हाला कशाबद्दल बोलायला आवडेल?",
   "sayHi.count": "{max} पैकी {count}",

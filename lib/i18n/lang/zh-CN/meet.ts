@@ -45,8 +45,8 @@ export const zhCN: Translation<typeof en> = {
   "interestGroup.home": "美食、家庭与生活",
   "interestGroup.learn": "学习与工作",
   "interestGroup.world": "旅行与社区",
-  within: "{km} 公里以内",
-  kmUnder: "不到 1 公里",
+  "within": "{km} 公里以内",
+  "kmUnder": "不到 1 公里",
   "range.km": "{km} 公里",
   "range.2": "你所在的社区",
   "range.10": "你所在的城区",
@@ -54,7 +54,6 @@ export const zhCN: Translation<typeof en> = {
   "range.50": "你所在的城市及周边城镇",
   "range.any": "任何地方",
   "range.anyText": "不限距离",
-
   "speak.search": "搜索语言",
   "speak.suggested": "快速选择",
   "speak.yours": "你的语言",
@@ -65,7 +64,6 @@ export const zhCN: Translation<typeof en> = {
   "speak.interests.text": "选择几项你喜欢的事物。有相同爱好的人更容易开始交流。",
   "speak.interests.count": "已选择 {count}/{max} 项",
   "speak.interests.upTo": "最多选择 {max} 项。",
-
   "nearby.useLocation": "使用我的位置",
   "nearby.locating": "正在定位…",
   "nearby.denied": "你的浏览器未共享位置。请改为搜索你所在的区域。",
@@ -85,7 +83,6 @@ export const zhCN: Translation<typeof en> = {
   "visibility.everyoneText": "与你有相同语言、兴趣或区域的任何人。",
   "visibility.contactsText": "仅与你有共同好友的用户。",
   "visibility.nobodyText": "没有人能在“用户”中找到你。你的聊天不受影响。",
-
   "transparency.title": "他人能看到什么，以及 Parley 保存什么",
   "transparency.shows": "他人可以看到",
   "transparency.showsText": "你的名字、用户名、头像和个性签名（如果对方有权查看），你所在的社区、你的语言和兴趣。",
@@ -94,14 +91,12 @@ export const zhCN: Translation<typeof en> = {
   "transparency.why": "为什么推荐某人",
   "transparency.whyText": "仅使用本页上的内容：附近、共同语言、共同兴趣和共同好友。每条推荐都会注明它匹配的依据。",
   "transparency.export": "下载我的结识用户数据",
-
   "section.title": "结识用户",
   "section.sub": "按语言、区域和兴趣查找用户",
   "section.languages": "语言",
   "section.interests": "兴趣",
   "section.area": "你的区域",
   "section.none": "未设置",
-
   "people.title": "用户",
   "people.forYou": "为你推荐",
   "people.requests": "请求",
@@ -121,7 +116,6 @@ export const zhCN: Translation<typeof en> = {
   "people.loading": "正在查找用户…",
   "people.loadFailed": "无法加载用户。请检查网络连接后重试。",
   "people.retry": "重试",
-
   "card.away": "距你 {km} 公里",
   "card.nearAway": "距你不到 1 公里",
   "card.sayHi": "打招呼",
@@ -129,18 +123,16 @@ export const zhCN: Translation<typeof en> = {
   "card.requested": "请求已发送",
   "card.takeBack": "撤回",
   "card.why": "为什么会看到 {name}",
-
   "reason.nearby": "距你 {km} 公里",
   "reason.nearbyUnder": "距你不到 1 公里",
   "reason.language": "会说{languages}",
   "reason.interest": "喜欢{interests}",
   "reason.mutual_one": "1 位共同好友",
   "reason.mutual_other": "{count} 位共同好友",
-
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果愿意，可以附上一段简短留言。{name} 可以接受或拒绝。如果对方拒绝，不会告知其他人，你可以在 {days} 天后再次发送请求。",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "对方可以接受或拒绝。即使被拒绝，也不会让其他人知道，{days} 天后你可以再次请求。",
+  "sayHi.noteLabel": "可以添加一条简短留言",
   "sayHi.note": "你的留言",
   "sayHi.notePlaceholder": "你想聊些什么？",
   "sayHi.count": "{count}/{max}",
@@ -149,7 +141,6 @@ export const zhCN: Translation<typeof en> = {
   "sayHi.sent": "已向 {name} 发送请求。",
   "sayHi.cancel": "取消",
   "sayHi.whyTitle": "为什么会看到 {name}",
-
   "requests.incoming": "请求与你交流",
   "requests.outgoing": "你发出的请求",
   "requests.waiting": "等待回复",
@@ -168,12 +159,9 @@ export const zhCN: Translation<typeof en> = {
   "requests.emptyText": "有人请求与你交流时，会显示在这里。你发出的请求也会显示在这里。",
   "requests.openChat": "打开聊天",
   "requests.more": "更多选项",
-
   "hidden": "{days} 天内不会向你推荐 {name}。",
-
   "push.title": "{name} 想与你交流",
   "push.body": "打开“用户”进行回复",
-
   "translate.action": "翻译",
   "translate.showOriginal": "显示原文",
   "translate.showTranslation": "显示译文",

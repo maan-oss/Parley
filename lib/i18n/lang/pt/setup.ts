@@ -14,12 +14,12 @@ export const pt: Translation<typeof en> = {
   "alerts.title": "Ativar alertas?",
   "alerts.text": "Para não perder nenhuma mensagem ou ligação.",
   "step.alerts": "Alertas",
-  label: "Configurar o Parley",
-  labelAgain: "Configurar o Parley de novo",
-  close: "Fechar configuração",
-  skipSetup: "Pular configuração",
-  finish: "Concluir",
-  progress: "Etapa {step} de {total}",
+  "label": "Configurar o Parley",
+  "labelAgain": "Configurar o Parley de novo",
+  "close": "Fechar configuração",
+  "skipSetup": "Pular configuração",
+  "finish": "Concluir",
+  "progress": "Etapa {step} de {total}",
   "stepper.done": "{step}: concluída. Voltar a esta etapa",
   "stepper.current": "{step}: etapa atual",
   "stepper.next": "{step}: ainda não",
@@ -27,7 +27,7 @@ export const pt: Translation<typeof en> = {
   "alerts.list": "Você vai saber de",
   "alerts.messages": "Novas mensagens, individuais e em grupos",
   "alerts.calls": "Ligações recebidas e perdidas",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Lembretes que você define em mensagens e ligações",
   "alerts.turningOn": "Ativando…",
   "alerts.turnOn": "Receber alertas",
   "alerts.notNow": "Agora não",
@@ -47,6 +47,6 @@ export const pt: Translation<typeof en> = {
   "alerts.deniedText": "Para recebê-los, permita notificações deste site nas configurações do navegador e depois ative em Configurações → Notificações. O Parley funciona sem eles.",
   "alerts.unsupportedTitle": "Este navegador não mostra alertas",
   "alerts.unsupportedText": "O Parley funciona sem eles. No iPhone e no iPad, adicione o Parley à Tela de Início, abra por lá e ative os alertas em Configurações → Notificações.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Trazendo suas conversas…",
+  "alerts.noneOn": "As três opções estão desativadas, então o Parley não vai pedir permissão para alertas neste dispositivo.",
 };

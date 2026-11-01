@@ -15,8 +15,10 @@ import { ur as settings } from "./settings";
 import { ur as setup } from "./setup";
 import { ur as status } from "./status";
 import { ur as thread } from "./thread";
+import { ur as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

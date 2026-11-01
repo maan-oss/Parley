@@ -45,8 +45,8 @@ export const ja: Translation<typeof en> = {
   "interestGroup.home": "食べ物、家庭、家族",
   "interestGroup.learn": "学びと仕事",
   "interestGroup.world": "旅行とコミュニティ",
-  within: "{km}km以内",
-  kmUnder: "1km未満",
+  "within": "{km}km以内",
+  "kmUnder": "1km未満",
   "range.km": "{km}km",
   "range.2": "お住まいの近所",
   "range.10": "お住まいの地域",
@@ -131,8 +131,8 @@ export const ja: Translation<typeof en> = {
   "reason.mutual_other": "共通の友だち {count}人",
   "sayHi.title": "{name}にあいさつする",
   "sayHi.text": "よければ短いメモを添えてください。{name}は承諾することも断ることもできます。断られた場合、他の人には知らされず、{days}日後に再度送れます。",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "相手は承認または拒否できます。拒否されても他の人には知らされず、{days}日後にもう一度リクエストできます。",
+  "sayHi.noteLabel": "必要なら短いメモを添えてください",
   "sayHi.note": "メモ",
   "sayHi.notePlaceholder": "どんな話をしたいですか？",
   "sayHi.count": "{count} / {max}",

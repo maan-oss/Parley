@@ -14,7 +14,23 @@ export const zhCN: Translation<typeof en> = {
   "backup.mismatch": "两次输入的口令不一致。",
   "backup.nothing": "此浏览器上还没有可备份的消息。",
   "backup.failed": "备份时出错了。请重试。",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "恢复密钥为 64 位数字。请检查是否已完整输入。",
+  "cloudBackup.keyLong": "超过了 64 位。请检查密钥中是否多输了数字。",
+  "cloudBackup.keyTypo": "有一位数字有误。请逐组检查密钥。",
+  "cloudBackup.keyLetters": "恢复密钥只包含数字。请检查你输入的内容。",
+  "cloudBackup.wrongKey": "此密钥无法打开这个备份。它可能是更改之前的密钥。",
+  "cloudBackup.wrongPasskey": "此通行密钥无法打开这个备份。请使用你锁定备份时用的通行密钥。",
+  "cloudBackup.damaged": "此备份已损坏，无法恢复。请在有你聊天记录的设备上重新创建备份。",
+  "cloudBackup.newer": "此备份由更新版本的 Parley 创建。请更新 Parley 后重试。",
+  "cloudBackup.tooOld": "此备份太旧，当前版本的 Parley 无法恢复。",
+  "cloudBackup.none": "此账户没有备份。",
+  "cloudBackup.noKey": "此设备暂时无法打开备份。请输入恢复密钥或使用通行密钥。",
+  "cloudBackup.tooLarge": "你的备份超出了 Parley 可保存的大小。",
+  "cloudBackup.tooMany": "你在这一小时内备份的次数过多。请稍后重试。",
+  "cloudBackup.network": "无法连接到 Parley。请检查网络连接后重试。",
+  "cloudBackup.passkeyCancelled": "未使用通行密钥。准备好后请重试。",
+  "cloudBackup.passkeyUnsupported": "此通行密钥或浏览器无法锁定备份。请改用恢复密钥。",
+  "cloudBackup.failed": "备份出现问题。请重试。",
   "meet.invalid": "无法保存。请检查你的语言、兴趣和所在地区，然后重试。",
   "meet.lookupLimit": "同时进行的地点搜索过多。请等待一分钟后再试。",
   "meet.placeFailed": "Parley 找不到该地点。请尝试输入附近城镇或城市的名称。",
@@ -33,7 +49,7 @@ export const zhCN: Translation<typeof en> = {
   "meet.translateOff": "此 Parley 服务器未设置翻译功能。",
   "meet.translateLimit": "同时翻译的内容过多。请等待一分钟后再试。",
   "meet.translateTooLong": "此消息太长，无法翻译。",
-  network: "出了点问题。请检查网络连接后重试。",
+  "network": "出了点问题。请检查网络连接后重试。",
   "auth.nameMissing": "请填写你的名字。",
   "auth.handleInvalid": "用户名由 3–24 个字母、数字、点或下划线组成。",
   "auth.passwordShort": "密码请至少使用 {min} 个字符。",
@@ -61,7 +77,6 @@ export const zhCN: Translation<typeof en> = {
   "media.mic": "请允许访问麦克风以发送语音消息。",
   "media.photoNotLoaded": "无法加载该照片。",
   "media.videoNotLoaded": "无法加载该视频。",
-
   "calls.cameraDenied": "Parley 无法使用你的摄像头",
   "calls.micDenied": "Parley 无法使用你的麦克风",
   "calls.micMissing": "未找到麦克风",
@@ -93,6 +108,16 @@ export const zhCN: Translation<typeof en> = {
   "calls.mediaFailed": "Parley 无法连接此通话。请离开后重新加入。",
   "calls.openLink": "请打开通话链接以加入此通话。",
   "calls.onlyCreator": "只有创建此链接的人才能撤销它。",
+  "calls.onlyCreatorApproves": "只有创建此链接的人才能让他人进入。",
+  "calls.onlyCreatorRemoves": "只有创建此链接的人才能将他人移出其通话。",
+  "calls.removedFromCall": "你已被移出此通话。",
+  "calls.waitApproval": "正在等待主持人让你进入。",
+  "calls.lobbyFull": "等待加入此通话的人太多。请稍后再试。",
+  "calls.guestSignedIn": "你已登录 Parley。请改用你的账号加入。",
+  "calls.guestName": "请输入你的名字以加入。",
+  "calls.reasonEmpty": "请先说出或输入你的来电原因。",
+  "calls.reminderUnavailable": "无法设置此提醒。",
+  "calls.reminderTime": "请选择从现在起 1 分钟到 30 天之间的时间。",
   "calls.signInToJoin": "请登录以加入此通话。",
   "calls.notMember": "你不在此群组中。",
   "device.tooManyWrong_one": "错误代码次数过多。请等待 {count} 分钟后再试。",
@@ -148,6 +173,11 @@ export const zhCN: Translation<typeof en> = {
   "chats.notInList": "该聊天不在你的列表中。",
   "chats.lockFromInfo": "请在聊天信息页面锁定或解锁聊天。",
   "chats.muteUnavailable": "该静音时长不可用。",
+  "chats.favoritesUnavailable": "无法保存收藏。",
+  "chats.reminderUnavailable": "无法设置该提醒。",
+  "chats.reminderTime": "请选择一个尚未过去的时间。",
+  "chats.remindersFull": "你有 {max} 个待触发的提醒。请先移除一个。",
+  "chats.reminderLocked": "此设备暂时无法设置提醒。请先在你的其他设备上打开 Parley，以便向此设备发送密钥。",
   "message.kindUnsupported": "不支持该类型的消息。",
   "message.tooLong": "该消息太长。",
   "message.notSent": "未发送。请检查网络连接后重试。",
@@ -160,6 +190,9 @@ export const zhCN: Translation<typeof en> = {
   "e2e.historyGone": "该请求已结束，因此现在无法将之前的消息共享到此设备。",
   "e2e.historyTaken": "另一台设备已在向此设备共享之前的消息。",
   "e2e.historyFailed": "无法共享之前的消息。请从此设备重试。",
+  "e2e.groupDevices": "此群组中有人使用了新设备，因此消息未发送。请重新发送。",
+  "e2e.groupRotate": "消息发送过程中此群组发生了变化，因此未发送。请重新发送。",
+  "e2e.groupTooMany": "过去一小时内新的加密密钥过多。请稍后重试。",
   "message.empty": "请输入内容后再发送。",
   "message.nothingToChange": "没有需要更改的内容。",
   "message.gone": "该消息已不在此聊天中。",
@@ -168,11 +201,13 @@ export const zhCN: Translation<typeof en> = {
   "message.cantEdit": "该消息无法编辑。",
   "message.notPoll": "这不是投票。",
   "message.notEvent": "这不是活动。",
+  "message.notPayment": "这不是付款卡片。",
   "passkey.limit": "你最多可以保存 {max} 个通行密钥。请先移除一个再添加。",
   "passkey.failed": "无法验证该通行密钥。请重试。",
   "passkey.notFound": "该通行密钥未关联到你的账户。",
   "passkey.signInFailed": "该通行密钥无法使用。请重试，或使用密码登录。",
   "message.rsvpChoice": "该回复不是可选项之一。",
+  "message.eventChatsOnly": "只能在群组和一对一聊天中创建活动。",
   "message.eventTitle": "请为活动命名，最多 120 个字符。",
   "message.eventTime": "请选择尚未过去、且在两年内的时间。",
   "message.eventPlace": "地点太长。请控制在 120 个字符以内。",
@@ -205,6 +240,10 @@ export const zhCN: Translation<typeof en> = {
   "media.micMissing": "未找到麦克风。请连接麦克风后重试。",
   "media.micUnsupported": "此浏览器无法在此处录制音频。语音消息需要安全（HTTPS）连接。",
   "media.voiceLimit": "录音已达到 {mb} MB 的上限，因此已在此处停止。",
+  "media.cameraDenied": "Parley 无法使用你的摄像头或麦克风。请在浏览器设置中允许此网站使用它们，然后重试。",
+  "media.cameraMissing": "未找到摄像头。请连接摄像头后重试。",
+  "media.cameraBusy": "你的摄像头正被其他应用占用。请关闭该应用后重试。",
+  "media.cameraUnsupported": "此浏览器无法在此处录制视频。视频消息需要安全（HTTPS）连接。",
   "media.gifInvalid": "该 GIF 无法使用。",
   "media.gifNotLoaded": "无法加载该 GIF。",
   "media.gifTooBig": "该 GIF 太大。",
@@ -246,6 +285,11 @@ export const zhCN: Translation<typeof en> = {
   "groups.pickToAdd": "请选择要添加的人。",
   "groups.addAdminsOnly": "只有管理员才能向此群组添加成员。",
   "groups.leaveDirect": "你无法退出一对一聊天。",
+  "groups.tagsUnavailable": "此群组无法使用成员标签。",
+  "groups.tagNotMember": "此人已不在这个群组中。",
+  "groups.tagAdminsOnly": "在此群组中，只有管理员可以设置成员标签。",
+  "groups.shareUnavailable": "无法分享这些消息。",
+  "groups.shareTooLate": "只能在添加成员时分享最近的消息。",
   "invite.groupsOnly": "邀请链接仅适用于群组。",
   "invite.adminsOnly": "只有管理员才能邀请他人加入此群组。",
   "invite.pickSomeone": "请选择要邀请的人。",
@@ -270,6 +314,12 @@ export const zhCN: Translation<typeof en> = {
   "contacts.youBlocked": "你已屏蔽此联系人。请取消屏蔽后再开始聊天。",
   "contacts.cantBlock": "无法屏蔽此人。",
   "bump.gone": "此碰一碰已过期。请重新碰一碰手机。",
+  "qr.invalid": "此二维码已失效。请索取新的二维码。",
+  "qr.ownCode": "这是你自己的二维码。",
+  "qr.notParley": "该二维码不是 Parley 二维码。",
+  "qr.noCode": "该照片中未找到二维码。请换一张二维码清晰、且在画面中占比更大的照片。",
+  "qr.photoUnreadable": "无法打开该照片。",
+  "qr.cameraUnavailable": "摄像头不可用。请改为从照片中扫描。",
   "settings.toneUnavailable": "该提示音不可用。",
   "settings.timerUnavailable": "该计时选项不可用。",
   "settings.downloadUnavailable": "该下载选项不可用。",
@@ -290,10 +340,13 @@ export const zhCN: Translation<typeof en> = {
   "status.reactOwn": "你无法回应自己的动态。",
   "status.replyOwn": "你无法回复自己的动态。",
   "status.replyInChat": "请在与分享者的聊天中回复该动态。",
+  "status.voteOwn": "你不能给自己的投票投票。",
+  "status.videoTooBig": "此视频即使压缩后也太大，无法分享。视频动态最大为 {mb} MB。",
   "status.cantMute": "无法静音该内容。",
   "calls.pickPerson": "请选择要呼叫的人。",
   "calls.pickTime": "请选择时间。",
   "calls.scheduledGone": "该通话已不存在。",
+  "appLock.storage": "此浏览器无法保存应用锁 PIN 码，因此无法在此开启应用锁。",
   "pin.notSet": "请先设置聊天锁 PIN 码。",
   "pin.digitsPin": "PIN 码请使用 4 至 6 位数字。",
   "pin.digitsNew": "新 PIN 码请使用 4 至 6 位数字。",
@@ -302,77 +355,21 @@ export const zhCN: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN 码错误。尝试次数过多，请等待 {count} 秒后再试。",
   "pin.wrongWait_other": "PIN 码错误。尝试次数过多，请等待 {count} 秒后再试。",
   "export.unreadable": "无法读取你的数据。",
-  "appLock.storage": "此浏览器无法保存应用锁 PIN 码，因此无法在此开启应用锁。",
-  "calls.onlyCreatorApproves": "只有创建此链接的人才能让他人进入。",
-  "calls.onlyCreatorRemoves": "只有创建此链接的人才能将他人移出其通话。",
-  "calls.removedFromCall": "你已被移出此通话。",
-  "calls.waitApproval": "正在等待主持人让你进入。",
-  "calls.lobbyFull": "等待加入此通话的人太多。请稍后再试。",
-  "calls.guestSignedIn": "你已登录 Parley。请改用你的账号加入。",
-  "calls.guestName": "请输入你的名字以加入。",
-  "calls.reasonEmpty": "请先说出或输入你的来电原因。",
-  "calls.reminderUnavailable": "无法设置此提醒。",
-  "calls.reminderTime": "请选择从现在起 1 分钟到 30 天之间的时间。",
-  "media.cameraDenied": "Parley 无法使用你的摄像头或麦克风。请在浏览器设置中允许此网站使用它们，然后重试。",
-  "media.cameraMissing": "未找到摄像头。请连接摄像头后重试。",
-  "media.cameraBusy": "你的摄像头正被其他应用占用。请关闭该应用后重试。",
-  "media.cameraUnsupported": "此浏览器无法在此处录制视频。视频消息需要安全（HTTPS）连接。",
-  "qr.invalid": "此二维码已失效。请索取新的二维码。",
-  "qr.ownCode": "这是你自己的二维码。",
-  "qr.notParley": "该二维码不是 Parley 二维码。",
-  "qr.noCode": "该照片中未找到二维码。请换一张二维码清晰、且在画面中占比更大的照片。",
-  "qr.photoUnreadable": "无法打开该照片。",
-  "qr.cameraUnavailable": "摄像头不可用。请改为从照片中扫描。",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "该频道已不存在。请检查其链接。",
+  "channels.invalid": "无法保存。请检查名称和简介后重试。",
+  "channels.nameRequired": "请为频道命名。",
+  "channels.nameTooLong": "频道名称最多 {max} 个字符。",
+  "channels.descriptionTooLong": "简介最多 {max} 个字符。",
+  "channels.tooMany": "操作过于频繁。请稍等片刻后重试。",
+  "channels.notOwner": "只有所有者可以在此频道发帖。",
+  "channels.followFirst": "关注此频道即可阅读帖子并进行回应。",
+  "channels.ownerCannotUnfollow": "所有者不能取消关注自己的频道。",
+  "channels.bodyRequired": "发布前请写点内容或添加图片。",
+  "channels.bodyTooLong": "帖子最多 {max} 个字符。",
+  "channels.mediaMissing": "图片尚未上传完成。请重新添加。",
+  "channels.mediaNotImage": "帖子只能添加图片。",
+  "channels.mediaUsed": "这张图片已经发布过了。",
+  "channels.emojiInvalid": "这不是单个表情符号。",
+  "channels.postNotFound": "该帖子已不存在。",
+  "e2e.directDevices": "此人使用了新设备，因此消息未发送。请重新发送。",
 };

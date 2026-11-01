@@ -15,8 +15,10 @@ import { zhCN as settings } from "./settings";
 import { zhCN as setup } from "./setup";
 import { zhCN as status } from "./status";
 import { zhCN as thread } from "./thread";
+import { zhCN as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

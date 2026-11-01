@@ -66,6 +66,35 @@ export const te: Translation<typeof en> = {
   "admin.everyone": "అందరూ",
   "admin.onlyAdmins": "అడ్మిన్‌లు మాత్రమే",
   "admin.note": "అడ్మిన్‌లు ఇవన్నీ ఎల్లప్పుడూ చేయగలరు. మార్పులు అందరికీ గ్రూప్‌లో కనిపిస్తాయి.",
+  "admin.tags": "మెంబర్ ట్యాగ్‌లు సెట్ చేయడం",
+  "admin.tagsText": "అందరూ: ప్రతి సభ్యుడు తన ట్యాగ్‌ను తానే సెట్ చేసుకుంటారు, అడ్మిన్‌లు ఎవరిదైనా సెట్ చేయగలరు. అడ్మిన్‌లు మాత్రమే: అడ్మిన్‌లు మాత్రమే ట్యాగ్‌లు సెట్ చేస్తారు.",
+  "tags.yours": "మీ మెంబర్ ట్యాగ్",
+  "tags.addHint": "ఇక్కడ మీ పేరు పక్కన ఒక చిన్న లేబుల్, “కోశాధికారి” లాగా",
+  "tags.label": "మెంబర్ ట్యాగ్",
+  "tags.hint": "గ్రూప్‌లో అందరూ దీన్ని పేరు పక్కన, మెసేజ్‌లపై, సభ్యుల జాబితాలో చూస్తారు. గ్రూప్ పేరు లాగానే ఇది కూడా గ్రూప్ కీతో భద్రపరచబడుతుంది. తీసేయాలంటే ఖాళీగా వదిలేయండి.",
+  "tags.forName": "{name} మెంబర్ ట్యాగ్",
+  "tags.set": "మెంబర్ ట్యాగ్ సెట్ చేయండి",
+  "tags.edit": "మెంబర్ ట్యాగ్ ఎడిట్ చేయండి",
+  "tags.clear": "మెంబర్ ట్యాగ్ తీసేయండి",
+  "tags.saved": "మెంబర్ ట్యాగ్ సేవ్ అయింది",
+  "tags.cleared": "మెంబర్ ట్యాగ్ తీసేయబడింది",
+  "tags.noKey": "ఈ పరికరం ఇంకా ఈ గ్రూప్ కీని చదవలేదు, కాబట్టి ఇక్కడి నుండి ట్యాగ్‌లు సెట్ చేయలేరు.",
+  "share.title": "{name}ను జోడించాలా?",
+  "share.lead": "{name} {group}కు జోడించబడతారు.",
+  "share.history": "ఇటీవలి మెసేజ్‌లను షేర్ చేయండి",
+  "share.none": "షేర్ చేయవద్దు",
+  "share.day": "గత 24 గంటలు",
+  "share.week": "గత 7 రోజులు",
+  "share.hundred": "చివరి 100 మెసేజ్‌లు",
+  "share.messages_one": "{count} మెసేజ్",
+  "share.messages_other": "{count} మెసేజ్‌లు",
+  "share.countNone": "ఏవీ లేవు",
+  "share.note": "ఇవి ఈ పరికరం నుండి షేర్ అవుతాయి, {name} పరికరాల కోసమే భద్రపరచబడతాయి: Parley సర్వర్ వీటిని చదవలేదు. మీరు ఇటీవలి మెసేజ్‌లు షేర్ చేశారని గ్రూప్‌కు కనిపిస్తుంది.",
+  "share.add": "జోడించండి",
+  "share.addShare": "జోడించి షేర్ చేయండి",
+  "share.done_one": "{name}ను జోడించి, {count} ఇటీవలి మెసేజ్ షేర్ చేశారు",
+  "share.done_other": "{name}ను జోడించి, {count} ఇటీవలి మెసేజ్‌లు షేర్ చేశారు",
+  "share.failed": "{name} జోడించబడ్డారు, కానీ ఇటీవలి మెసేజ్‌లను షేర్ చేయలేకపోయాం.",
   "summary.none": "అందరూ సమాచారం ఎడిట్ చేయవచ్చు, మెసేజ్ పంపవచ్చు మరియు వ్యక్తులను జోడించవచ్చు",
   "summary.e": "సమాచారం ఎడిట్ చేయడం అడ్మిన్‌లకే పరిమితం",
   "summary.s": "మెసేజ్ పంపడం అడ్మిన్‌లకే పరిమితం",
@@ -138,50 +167,21 @@ export const te: Translation<typeof en> = {
   "invite.scan": "{name}లో చేరడానికి ఫోన్ కెమెరాతో స్కాన్ చేయండి.",
   "invite.sendTitle": "ఇన్‌వైట్ ఎవరికి పంపాలి…",
   "invite.sent": "{chat}కి ఇన్‌వైట్ పంపబడింది",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "మీ కాంటాక్ట్‌లలో లేని ఎవరో మిమ్మల్ని ఈ గ్రూప్‌లో జోడించారు",
+  "safety.about": "ఈ గ్రూప్ గురించి",
+  "safety.addedBy": "{name} మిమ్మల్ని జోడించారు",
+  "safety.notContact": "మీ కాంటాక్ట్‌లలో లేరు",
+  "safety.members_one": "{count} సభ్యుడు",
+  "safety.members_other": "{count} మంది సభ్యులు",
+  "safety.contactsIn_one": "మీ కాంటాక్ట్‌లలో {names} ఇందులో ఉన్నారు",
+  "safety.contactsIn_other": "{names}తో సహా మీ కాంటాక్ట్‌లలో {count} మంది ఇందులో ఉన్నారు",
+  "safety.noContacts": "మీ కాంటాక్ట్‌లలో ఎవరూ ఇందులో లేరు",
+  "safety.made": "{when} సృష్టించబడింది",
+  "safety.madeOn": "{date}న సృష్టించబడింది",
+  "safety.community": "{name} కమ్యూనిటీలో భాగం",
+  "safety.warning": "నకిలీ ఉద్యోగ ఆఫర్‌లు, పెట్టుబడి టిప్స్, లింక్‌లు షేర్ చేయడానికి మోసగాళ్లు జనాన్ని గ్రూప్‌లలో జోడిస్తారు. మిమ్మల్ని ఎవరు జోడించారో తెలియకపోతే, తెరవకుండానే బయటకు వెళ్లిపోండి.",
+  "safety.exit": "గ్రూప్ నుండి నిష్క్రమించండి",
+  "safety.stay": "ఉండండి",
+  "safety.quiet": "మీరు నిర్ణయించే వరకు దీని మెసేజ్‌లు దాగి ఉంటాయి, శబ్దం కూడా రాదు.",
+  "safety.left": "మీరు గ్రూప్ నుండి నిష్క్రమించారు",
 };

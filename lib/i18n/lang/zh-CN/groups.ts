@@ -66,6 +66,35 @@ export const zhCN: Translation<typeof en> = {
   "admin.everyone": "所有人",
   "admin.onlyAdmins": "仅管理员",
   "admin.note": "管理员始终可以执行以上所有操作。更改会在群组中向所有人显示。",
+  "admin.tags": "设置成员标签",
+  "admin.tagsText": "所有成员：每位成员设置自己的标签，管理员可以设置任何人的标签。仅管理员：只有管理员可以设置标签。",
+  "tags.yours": "你的成员标签",
+  "tags.addHint": "在此群组中显示在你名字旁的简短标签，例如“财务”",
+  "tags.label": "成员标签",
+  "tags.hint": "群组中的每个人都会在消息和成员列表中看到名字旁的标签。它和群组名称一样，使用群组密钥加密。留空即可移除。",
+  "tags.forName": "{name} 的成员标签",
+  "tags.set": "设置成员标签",
+  "tags.edit": "编辑成员标签",
+  "tags.clear": "移除成员标签",
+  "tags.saved": "成员标签已保存",
+  "tags.cleared": "成员标签已移除",
+  "tags.noKey": "此设备暂时无法读取该群组的密钥，因此无法在这里设置标签。",
+  "share.title": "要添加 {name} 吗？",
+  "share.lead": "{name} 将被添加到 {group}。",
+  "share.history": "分享最近的消息",
+  "share.none": "不分享",
+  "share.day": "最近 24 小时",
+  "share.week": "最近 7 天",
+  "share.hundred": "最近 100 条消息",
+  "share.messages_one": "{count} 条消息",
+  "share.messages_other": "{count} 条消息",
+  "share.countNone": "无",
+  "share.note": "消息将从此设备分享，并仅为 {name} 的设备加密：Parley 服务器无法读取。群组成员会看到你分享了最近的消息。",
+  "share.add": "添加",
+  "share.addShare": "添加并分享",
+  "share.done_one": "已添加 {name} 并分享了 {count} 条最近的消息",
+  "share.done_other": "已添加 {name} 并分享了 {count} 条最近的消息",
+  "share.failed": "已添加 {name}，但无法分享最近的消息。",
   "summary.none": "所有人都可以编辑信息、发送消息和添加成员",
   "summary.e": "仅管理员可以编辑信息",
   "summary.s": "仅管理员可以发送消息",
@@ -138,50 +167,21 @@ export const zhCN: Translation<typeof en> = {
   "invite.scan": "用手机相机扫描即可加入 {name}。",
   "invite.sendTitle": "将邀请发送给…",
   "invite.sent": "邀请已发送到 {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "一位非联系人将你添加到了此群组",
+  "safety.about": "关于此群组",
+  "safety.addedBy": "{name} 添加了你",
+  "safety.notContact": "不在你的联系人中",
+  "safety.members_one": "{count} 位成员",
+  "safety.members_other": "{count} 位成员",
+  "safety.contactsIn_one": "你的联系人 {names} 在此群组中",
+  "safety.contactsIn_other": "你有 {count} 位联系人在此群组中，包括 {names}",
+  "safety.noContacts": "你的联系人都不在此群组中",
+  "safety.made": "{when}创建",
+  "safety.madeOn": "创建于 {date}",
+  "safety.community": "属于 {name} 社区",
+  "safety.warning": "骗子会把人拉进群组，发布虚假招聘、投资建议和链接。如果你不知道是谁添加了你，请不要打开，直接退出。",
+  "safety.exit": "退出群组",
+  "safety.stay": "留下",
+  "safety.quiet": "在你做出选择之前，此群组的消息会保持隐藏，也不会发出提示音。",
+  "safety.left": "你已退出群组",
 };

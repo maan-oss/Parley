@@ -2,56 +2,94 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ru: Translation<typeof en> = {
-  "new.chooseContacts": "Выберите контакты",
-  "new.checkContacts_one": "Проверить {count} контакт",
-  "new.checkContacts_few": "Проверить {count} контакта",
-  "new.checkContacts_many": "Проверить {count} контактов",
-  "new.checkContacts_other": "Проверить {count} контакта",
-  "new.noNumbers": "Ни у одного из ваших контактов нет номера.",
-  "new.contactsDenied": "Parley нужен доступ к вашим контактам. Разрешите его в настройках телефона.",
   "imported": "Импортированные чаты",
+  "new.scanQr": "Сканировать QR-код",
+  "new.scanQrHint": "Отсканируйте чей-то код, чтобы написать этому человеку",
+  "contactLink.message": "Написать",
+  "contactLink.opening": "Открываем…",
+  "contactLink.notNow": "Не сейчас",
+  "contactLink.self": "Это ваш QR-код. Другие сканируют его, чтобы написать вам.",
+  "contactLink.signedOut": "Войдите в Parley, чтобы написать {name}.",
+  "contactLink.invalidTitle": "Этот QR-код больше не действителен",
+  "contactLink.invalidText": "Возможно, его сбросили. Попросите у человека текущий код или ссылку.",
+  "contactLink.openParley": "Открыть Parley",
   "new.fromContacts": "Из контактов телефона",
   "new.fromContactsHint": "Проверить номера из контактов",
   "new.importing": "Проверяем…",
   "new.importNote": "Parley проверяет эти номера один раз и не сохраняет их.",
   "new.importNone": "Ни один из этих номеров не зарегистрирован в Parley.",
-  title: "Чаты",
-  backToChats: "Назад к чатам",
-  archived: "Архив",
-  locked: "Закрытые чаты",
-  starred: "Избранные сообщения",
-  newChat: "Новый чат",
-  messageYourself: "Написать себе",
-  messageYourselfHint: "Заметки и напоминания для себя",
-  hideList: "Скрыть чаты",
-  showList: "Показать чаты",
-  lockAgain: "Снова закрыть чаты",
-  lockedHidden: "Закрытые чаты снова скрыты",
-  lockedNote: "Они скрыты из списка чатов и поиска, пока вы не откроете их по PIN-коду. Уведомления из них не показывают ни имён, ни текста.",
-  lockedNew: "Закрытые чаты, новые сообщения",
-  typing: "печатает",
-  typingNames_one: "{names} печатает",
-  typingNames_other: "{names} печатают",
-  recording: "записывает аудио",
-  recordingNames_one: "{names} записывает аудио",
-  recordingNames_other: "{names} записывают аудио",
-  mentionYou: "@вы",
-  mentioned: "Упомянули вас",
-  unread_one: "{count} непрочитанное сообщение",
-  unread_few: "{count} непрочитанных сообщения",
-  unread_many: "{count} непрочитанных сообщений",
-  unread_other: "{count} непрочитанных сообщения",
-  unreadMuted_one: "{count} непрочитанное сообщение, без звука",
-  unreadMuted_few: "{count} непрочитанных сообщения, без звука",
-  unreadMuted_many: "{count} непрочитанных сообщений, без звука",
-  unreadMuted_other: "{count} непрочитанных сообщения, без звука",
-  selected_one: "Выбрано: {count}",
-  selected_other: "Выбрано: {count}",
+  "new.chooseContacts": "Выберите контакты",
+  "new.checkContacts_one": "Проверить {count} контакт",
+  "new.checkContacts_other": "Проверить {count} контакта",
+  "new.checkContacts_few": "Проверить {count} контакта",
+  "new.checkContacts_many": "Проверить {count} контактов",
+  "new.noNumbers": "Ни у одного из ваших контактов нет номера.",
+  "new.contactsDenied": "Parley нужен доступ к вашим контактам. Разрешите его в настройках телефона.",
+  "title": "Чаты",
+  "backToChats": "Назад к чатам",
+  "archived": "Архив",
+  "locked": "Закрытые чаты",
+  "starred": "Избранные сообщения",
+  "newChat": "Новый чат",
+  "messageYourself": "Написать себе",
+  "messageYourselfHint": "Заметки и напоминания для себя",
+  "hideList": "Скрыть чаты",
+  "showList": "Показать чаты",
+  "lockAgain": "Снова закрыть чаты",
+  "lockedHidden": "Закрытые чаты снова скрыты",
+  "lockedNote": "Они скрыты из списка чатов и поиска, пока вы не откроете их по PIN-коду. Уведомления из них не показывают ни имён, ни текста.",
+  "lockedNew": "Закрытые чаты, новые сообщения",
+  "typing": "печатает",
+  "typingNames_one": "{names} печатает",
+  "typingNames_other": "{names} печатают",
+  "recording": "записывает аудио",
+  "recordingNames_one": "{names} записывает аудио",
+  "recordingNames_other": "{names} записывают аудио",
+  "recordingVideo": "записывает видео",
+  "recordingVideoNames_one": "{names} записывает видео",
+  "recordingVideoNames_other": "{names} записывают видео",
+  "mentionYou": "@вы",
+  "mentioned": "Упомянули вас",
+  "unread_one": "{count} непрочитанное сообщение",
+  "unread_other": "{count} непрочитанных сообщения",
+  "unread_few": "{count} непрочитанных сообщения",
+  "unread_many": "{count} непрочитанных сообщений",
+  "unreadMuted_one": "{count} непрочитанное сообщение, без звука",
+  "unreadMuted_other": "{count} непрочитанных сообщения, без звука",
+  "unreadMuted_few": "{count} непрочитанных сообщения, без звука",
+  "unreadMuted_many": "{count} непрочитанных сообщений, без звука",
+  "selected_one": "Выбрано: {count}",
+  "selected_other": "Выбрано: {count}",
   "filter.label": "Фильтр чатов",
   "filter.all": "Все",
   "filter.unread": "Непрочитанные",
   "filter.groups": "Группы",
   "filter.personal": "Личные",
+  "filter.favorites": "Избранное",
+  "favorites.title": "Избранное",
+  "favorites.add": "Добавить в избранное",
+  "favorites.remove": "Убрать из избранного",
+  "favorites.added": "Добавлено в избранное: {name}",
+  "favorites.removed": "Убрано из избранного: {name}",
+  "favorites.full": "В избранном уже максимум ({max}). Сначала уберите один чат.",
+  "favorites.edit": "Изменить избранное",
+  "favorites.editNote": "Выбранные вами люди и группы в вашем порядке. Они показываются в разделе «Избранное» в чатах, а люди — вверху вкладки «Звонки». Чтобы переместить, потяните за маркер.",
+  "favorites.none": "В избранном пока пусто",
+  "favorites.noneHint": "Добавьте людей и группы, с которыми общаетесь чаще всего, чтобы открывать их одним нажатием.",
+  "favorites.emptyText": "Добавьте чаты, которые открываете чаще всего, — они будут ждать здесь в вашем порядке.",
+  "favorites.emptyAction": "Добавить в избранное",
+  "favorites.addTitle": "Добавить в избранное",
+  "favorites.addMore": "Добавить людей или группы",
+  "favorites.addOne": "Добавить: {name}",
+  "favorites.search": "Поиск чатов",
+  "favorites.noMatch": "Больше нечего добавить",
+  "favorites.count": "{shown} из {max}",
+  "favorites.move": "Переместить: {name}",
+  "favorites.removeOne": "Убрать из избранного: {name}",
+  "favorites.group": "Группа",
+  "favorites.person": "Контакт",
+  "favorites.rowTitle": "Избранное",
+  "favorites.rowHint": "Показывается в избранном",
   "folders.new": "Новая папка",
   "folders.edit": "Изменить папку",
   "folders.name": "Название папки",
@@ -128,7 +166,7 @@ export const ru: Translation<typeof en> = {
   "group.created": "Группа «{name}» создана",
   "starredEmpty.title": "Избранных сообщений нет",
   "starredEmpty.text": "Нажмите и удерживайте сообщение, затем выберите «В избранное». Оно появится здесь.",
-  starredUnstar: "Убрать из избранного",
+  "starredUnstar": "Убрать из избранного",
   "nav.label": "Основное",
   "nav.chats": "Чаты",
   "nav.people": "Люди",
@@ -146,10 +184,13 @@ export const ru: Translation<typeof en> = {
   "connection.connecting": "Подключаем…",
   "connection.waiting": "Ждём сеть",
   "connection.back": "Подключено",
+  "update.ready": "Обновление готово",
+  "update.restart": "Перезапустить",
+  "update.later": "Не сейчас",
   "nav.unread_one": "{label}, {count} непрочитанное сообщение",
+  "nav.unread_other": "{label}, {count} непрочитанных сообщения",
   "nav.unread_few": "{label}, {count} непрочитанных сообщения",
   "nav.unread_many": "{label}, {count} непрочитанных сообщений",
-  "nav.unread_other": "{label}, {count} непрочитанных сообщения",
   "palette.placeholder": "Поиск чатов и сообщений",
   "palette.noMessages": "Сообщений пока нет",
   "palette.fromYou": "Вы: {text}",
@@ -167,14 +208,16 @@ export const ru: Translation<typeof en> = {
   "refreshed": "Всё актуально",
   "search.archived": "Поиск в архиве",
   "search.messages": "Сообщения",
+  "search.groupsInCommon": "Общие группы",
+  "search.withNames": "С участием: {names}",
   "swipe.mute": "Без звука",
   "swipe.unmute": "Включить звук",
   "swipe.read": "Прочитано",
   "swipe.unread": "Непрочитано",
-  archivedKeep: "Эти чаты останутся в архиве, даже когда в них приходят новые сообщения.",
-  archivedReturn: "Чат вернётся в список чатов, когда в нём появится новое сообщение.",
+  "archivedKeep": "Эти чаты останутся в архиве, даже когда в них приходят новые сообщения.",
+  "archivedReturn": "Чат вернётся в список чатов, когда в нём появится новое сообщение.",
   "palette.recent": "Недавние чаты",
-  resizeList: "Изменить ширину списка чатов",
+  "resizeList": "Изменить ширину списка чатов",
   "empty.showAll": "Показать все чаты",
   "feedback.title": "Сообщить о проблеме",
   "feedback.intro": "Расскажите, что пошло не так",
@@ -204,134 +247,110 @@ export const ru: Translation<typeof en> = {
   "nav.theme": "Тема",
   "nav.themeLightShort": "Светлая",
   "nav.themeDarkShort": "Тёмная",
-  "recordingVideo": "записывает видео",
-  "recordingVideoNames_one": "{names} записывает видео",
-  "recordingVideoNames_other": "{names} записывают видео",
-  "new.scanQr": "Сканировать QR-код",
-  "new.scanQrHint": "Отсканируйте чей-то код, чтобы написать этому человеку",
-  "contactLink.message": "Написать",
-  "contactLink.opening": "Открываем…",
-  "contactLink.notNow": "Не сейчас",
-  "contactLink.self": "Это ваш QR-код. Другие сканируют его, чтобы написать вам.",
-  "contactLink.signedOut": "Войдите в Parley, чтобы написать {name}.",
-  "contactLink.invalidTitle": "Этот QR-код больше не действителен",
-  "contactLink.invalidText": "Возможно, его сбросили. Попросите у человека текущий код или ссылку.",
-  "contactLink.openParley": "Открыть Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "Запросы на переписку",
+  "requests.row_one": "Запросы на переписку, ожидает: {count}",
+  "requests.row_other": "Запросы на переписку, ожидают: {count}",
+  "requests.row_few": "Запросы на переписку, ожидают: {count}",
+  "requests.row_many": "Запросы на переписку, ожидают: {count}",
+  "requests.note": "Сообщения от людей, которых нет в ваших контактах. Они приходят без звука, и отправитель не узнает, что вы их прочитали, пока вы не примете запрос.",
+  "requests.search": "Поиск запросов",
+  "requests.empty": "Запросов на переписку нет",
+  "requests.accept": "Принять",
+  "requests.delete": "Удалить",
+  "requests.block": "Заблокировать",
+  "requests.report": "Пожаловаться",
+  "requests.accepted": "Перемещено в чаты: {name}",
+  "requests.deleted": "Запрос удалён",
+  "requests.blocked": "Заблокировано: {name}",
+  "requests.blockTitle": "Заблокировать {name}?",
+  "requests.blockBody": "Этот человек не сможет писать и звонить вам, а запрос будет удалён.",
+  "requests.panel": "Запрос на переписку",
+  "requests.notContact": "{name} нет в ваших контактах",
+  "requests.noGroups": "Нет общих групп",
+  "requests.oneGroup": "Вы оба в группе «{name}»",
+  "requests.groups_one": "{count} общая группа",
+  "requests.groups_other": "{count} общих группы",
+  "requests.groups_few": "{count} общие группы",
+  "requests.groups_many": "{count} общих групп",
+  "requests.explain": "Отправитель не узнает, что вы прочитали его сообщения, пока вы не примете запрос. Ответ тоже принимает запрос.",
+  "requests.scam": "Возможно, мошенничество",
+  "requests.addedBy": "Добавил(а) {name} · Нажмите, чтобы проверить",
+  "requests.reviewGroup": "Ожидает вашей проверки",
+  "reminder.alertTitle": "Напоминание",
+  "reminder.alertBody": "Вы просили напомнить о сообщении",
+  "reminder.menu": "Напомнить",
+  "reminder.menuSet": "Напоминание · {when}",
+  "reminder.title": "Напомнить об этом сообщении",
+  "reminder.inHour": "Через 1 час",
+  "reminder.tonight": "Сегодня вечером",
+  "reminder.tomorrow": "Завтра утром",
+  "reminder.custom": "Выбрать день и время",
+  "reminder.setAt": "Напомнить {when}",
+  "reminder.setFor": "Напоминание установлено: {when}",
+  "reminder.tomorrowAt": "Завтра, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "Удалить напоминание",
+  "reminder.removed": "Напоминание удалено",
+  "reminder.badTime": "Выберите время не раньше чем через минуту и не позже чем через год.",
+  "reminder.note": "Это напоминание видите только вы. Его содержание зашифровано на ваших устройствах: сервер Parley знает только, когда вам напомнить.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{name} в «{chat}»: {text}",
+  "reminder.from": "Сообщение от {name}",
+  "reminder.fromIn": "Сообщение от {name} в «{chat}»",
+  "reminder.yours": "Ваше сообщение",
+  "reminder.yoursIn": "Ваше сообщение в «{chat}»",
+  "reminder.open": "Перейти к сообщению",
+  "reminder.dismiss": "Закрыть напоминание",
+  "reminder.gone": "Этого сообщения больше нет в чате",
+  "reminder.set": "Напоминание установлено",
+  "alerts.off": "Оповещения на компьютере выключены",
+  "alerts.dismiss": "Закрыть",
+  "select.start": "Выбрать чаты",
+  "select.count": "Выбрано: {count}",
+  "select.cancel": "Отменить выбор",
+  "select.bar": "Действия с выбранными чатами",
+  "select.read": "Отметить как прочитанные",
+  "select.archive": "В архив",
+  "select.favourite": "В избранное",
+  "select.unfavourite": "Убрать из избранного",
+  "select.mute": "Без звука",
+  "select.unmute": "Включить звук",
+  "select.delete": "Удалить",
+  "select.deleteTitle": "Удалить выбранные чаты?",
+  "select.deleteBody": "Они исчезнут из списка чатов вместе с сообщениями. Если среди них есть группа, вы сначала выйдете из неё.",
+  "select.deleteAction": "Удалить чаты",
+  "folders.addTo": "Добавить в папку",
+  "folders.addToRow": "Выбрать папку для этого чата",
+  "folders.addToHint": "Отметьте папки, в которых должен показываться этот чат.",
+  "folders.addToNone": "У вас пока нет папок. Создайте папку, а затем добавьте в неё этот чат.",
+  "folders.saved": "Папки сохранены",
+  "select.marked_one": "{count} чат отмечен как прочитанный",
+  "select.marked_other": "{count} чата отмечено как прочитанные",
+  "select.marked_few": "{count} чата отмечены как прочитанные",
+  "select.marked_many": "{count} чатов отмечены как прочитанные",
+  "select.archived_one": "{count} чат перемещён в архив",
+  "select.archived_other": "{count} чата перемещено в архив",
+  "select.archived_few": "{count} чата перемещены в архив",
+  "select.archived_many": "{count} чатов перемещено в архив",
+  "select.deleted_one": "{count} чат удалён",
+  "select.deleted_other": "{count} чата удалено",
+  "select.deleted_few": "{count} чата удалены",
+  "select.deleted_many": "{count} чатов удалено",
+  "select.muted_one": "Звук выключен для {count} чата",
+  "select.muted_other": "Звук выключен для {count} чата",
+  "select.muted_few": "Звук выключен для {count} чатов",
+  "select.muted_many": "Звук выключен для {count} чатов",
+  "select.unmuted_one": "Звук включён для {count} чата",
+  "select.unmuted_other": "Звук включён для {count} чата",
+  "select.unmuted_few": "Звук включён для {count} чатов",
+  "select.unmuted_many": "Звук включён для {count} чатов",
+  "select.favourited_one": "{count} чат добавлен в избранное",
+  "select.favourited_other": "{count} чата добавлено в избранное",
+  "select.favourited_few": "{count} чата добавлены в избранное",
+  "select.favourited_many": "{count} чатов добавлено в избранное",
+  "select.unfavourited_one": "{count} чат убран из избранного",
+  "select.unfavourited_other": "{count} чата убрано из избранного",
+  "select.unfavourited_few": "{count} чата убраны из избранного",
+  "select.unfavourited_many": "{count} чатов убрано из избранного",
+  "alert.reacted": "Reacted to your message",
 };

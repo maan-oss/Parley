@@ -2,50 +2,50 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ru: Translation<typeof en> = {
-  gone: "Этого чата здесь больше нет.",
-  lockedChat: "Закрытый чат",
-  groupInfo: "Информация о группе",
-  contactInfo: "Информация о контакте",
-  channelInfo: "Информация о канале",
-  backToChat: "Назад к чату",
-  them: "собеседник",
-  admin: "Администратор",
-  memberAdmin: "{name}, администратор",
-  members_one: "{count} участник",
-  members_few: "{count} участника",
-  members_many: "{count} участников",
-  members_other: "{count} участника",
+  "gone": "Этого чата здесь больше нет.",
+  "lockedChat": "Закрытый чат",
+  "groupInfo": "Информация о группе",
+  "contactInfo": "Информация о контакте",
+  "channelInfo": "Информация о канале",
+  "backToChat": "Назад к чату",
+  "them": "собеседник",
+  "admin": "Администратор",
+  "memberAdmin": "{name}, администратор",
+  "members_one": "{count} участник",
+  "members_other": "{count} участника",
+  "members_few": "{count} участника",
+  "members_many": "{count} участников",
   "subtitle.group_one": "Группа · {count} участник",
+  "subtitle.group_other": "Группа · {count} участника",
   "subtitle.group_few": "Группа · {count} участника",
   "subtitle.group_many": "Группа · {count} участников",
-  "subtitle.group_other": "Группа · {count} участника",
   "subtitle.channel_one": "Канал · {count} участник",
+  "subtitle.channel_other": "Канал · {count} участника",
   "subtitle.channel_few": "Канал · {count} участника",
   "subtitle.channel_many": "Канал · {count} участников",
-  "subtitle.channel_other": "Канал · {count} участника",
-  partOf: "Входит в {name}",
-  editName: "Изменить название группы",
-  editDescription: "Изменить описание группы",
+  "partOf": "Входит в {name}",
+  "editName": "Изменить название группы",
+  "editDescription": "Изменить описание группы",
   "description.add": "Добавить описание группы",
   "description.addHint": "Расскажите, для чего эта группа",
-  groupName: "Название группы",
-  groupDescription: "Описание группы",
-  descriptionLabel: "Описание",
-  descriptionHint: "Описание видят все участники группы и те, кто открывает пригласительную ссылку.",
+  "groupName": "Название группы",
+  "groupDescription": "Описание группы",
+  "descriptionLabel": "Описание",
+  "descriptionHint": "Описание видят все участники группы и те, кто открывает пригласительную ссылку.",
   "photo.updated": "Фото группы обновлено",
   "photo.removed": "Фото группы удалено",
   "action.audio": "Аудио",
   "action.video": "Видео",
   "action.schedule": "Запланировать",
   "action.addPeople": "Добавить людей",
-  addNoMatch: "В Parley никого с таким именем нет.",
-  added: "Добавлен: {name}",
-  addedSomeone: "Участник добавлен",
-  shortcutAdded: "Ярлык добавлен в «Чаты»",
-  shortcutHint: "Показывается вверху «Чатов»",
-  disappearingAfter: "Через {length}",
-  permissions: "Права группы",
-  export: "Экспорт чата",
+  "addNoMatch": "В Parley никого с таким именем нет.",
+  "added": "Добавлен: {name}",
+  "addedSomeone": "Участник добавлен",
+  "shortcutAdded": "Ярлык добавлен в «Чаты»",
+  "shortcutHint": "Показывается вверху «Чатов»",
+  "disappearingAfter": "Через {length}",
+  "permissions": "Права группы",
+  "export": "Экспорт чата",
   "joinApproval.title": "Одобрять новых участников",
   "joinApproval.onHint": "Те, кто присоединяется по ссылке, ждут одобрения администратора.",
   "joinApproval.offHint": "Любой, у кого есть пригласительная ссылка, может присоединиться.",
@@ -58,18 +58,18 @@ export const ru: Translation<typeof en> = {
   "privacy.onHint": "Экспорт, пересылка и сохранение медиа здесь отключены.",
   "privacy.offHint": "Запретить экспорт, пересылку и сохранение медиа из этого чата.",
   "privacy.adminsOnly": "Изменить это могут только администраторы.",
-  exported: "Чат экспортирован",
-  exportFile: "{name} — экспорт чата.txt",
+  "exported": "Чат экспортирован",
+  "exportFile": "{name} — экспорт чата.txt",
   "media.title": "Медиа, ссылки и документы",
   "media.none": "Фото пока не отправляли",
   "media.photos_one": "{count} фото",
+  "media.photos_other": "{count} фото",
   "media.photos_few": "{count} фото",
   "media.photos_many": "{count} фото",
-  "media.photos_other": "{count} фото",
   "media.documents_one": "{count} документ",
+  "media.documents_other": "{count} документа",
   "media.documents_few": "{count} документа",
   "media.documents_many": "{count} документов",
-  "media.documents_other": "{count} документа",
   "clear.title": "Очистить этот чат?",
   "clear.body": "Сообщения будут удалены из вашей копии этого чата.",
   "clear.action": "Очистить чат",
@@ -81,6 +81,13 @@ export const ru: Translation<typeof en> = {
   "encryption.explain": "Сравните эти цифры с {name} на его телефоне. Если они совпадают, прочитать этот чат могут только вы двое.",
   "encryption.working": "Вычисляем код…",
   "encryption.failed": "Не удалось вычислить код. Попробуйте через минуту.",
+  "encryption.groupTitle": "Сообщения и звонки защищены сквозным шифрованием",
+  "encryption.groupExplain": "Только участники этой группы могут читать, слушать их или делиться ими. Даже сервер Parley этого не может.",
+  "encryption.groupSealed": "Сквозное шифрование",
+  "encryption.groupMessages": "Сообщения, фото, видео, голосовые сообщения и документы",
+  "encryption.groupPolls": "Опросы и отправленное местоположение",
+  "encryption.groupCalls": "Голосовые и видеозвонки",
+  "encryption.groupName": "Название и описание группы",
   "block.title": "Заблокировать {name}?",
   "block.body": "Этот человек не сможет писать вам или звонить, и вы не будете видеть обновления друг друга.",
   "block.action": "Заблокировать",
@@ -188,8 +195,8 @@ export const ru: Translation<typeof en> = {
   "media.emptyDocsText": "Документы, отправленные в этом чате, появятся здесь.",
   "media.emptyLinks": "Ссылок пока нет",
   "media.emptyLinksText": "Ссылки, отправленные в этом чате, появятся здесь.",
-  starredNone: "Нет",
-  bannerView: "Посмотреть баннер {name}",
+  "starredNone": "Нет",
+  "bannerView": "Посмотреть баннер {name}",
   "section.chat": "Настройки чата",
   "section.privacy": "Конфиденциальность и безопасность",
   "mute.offHint": "Звуки и оповещения включены",
@@ -226,26 +233,26 @@ export const ru: Translation<typeof en> = {
   "export.hint": "Сохранить сообщения в текстовый файл",
   "export.intro": "Копия этого чата в текстовом файле",
   "export.count_one": "{count} сообщение",
+  "export.count_other": "{count} сообщения",
   "export.count_few": "{count} сообщения",
   "export.count_many": "{count} сообщений",
-  "export.count_other": "{count} сообщения",
   "export.range": "с {from} по {to}",
   "export.preview": "Журнал чата",
   "export.more_one": "Ещё {count} строка не показана",
+  "export.more_other": "Ещё {count} строки не показаны",
   "export.more_few": "Ещё {count} строки не показаны",
   "export.more_many": "Ещё {count} строк не показано",
-  "export.more_other": "Ещё {count} строки не показаны",
   "export.emptyTitle": "Пока нечего экспортировать",
   "export.emptyText": "Как только в этом чате отправят сообщения, они появятся здесь в виде журнала.",
   "export.incText": "Все сообщения с указанием отправителя и времени",
   "export.incEvents": "События группы, например кто вошёл или вышел",
   "export.incMedia": "Фото, видео и файлы только по названиям",
   "export.incPrivate": "Сохраняется на этом устройстве. Никто не получит уведомления.",
-  addedTo: "Вы добавили {name} в {group}",
-  nameHint: "Все участники группы увидят новое название и строку о том, что вы его изменили.",
-  nameSaved: "Название группы обновлено",
-  descriptionSaved: "Описание обновлено",
-  descriptionRemoved: "Описание удалено",
+  "addedTo": "Вы добавили {name} в {group}",
+  "nameHint": "Все участники группы увидят новое название и строку о том, что вы его изменили.",
+  "nameSaved": "Название группы обновлено",
+  "descriptionSaved": "Описание обновлено",
+  "descriptionRemoved": "Описание удалено",
   "report.titleName": "Пожаловаться на {name}",
   "report.introContact": "Что не так? Выберите ближайшую причину. {name} не узнает, что вы на него пожаловались.",
   "report.introGroup": "Что не так? Выберите ближайшую причину. Группа не узнает, что вы на неё пожаловались.",
@@ -317,37 +324,54 @@ export const ru: Translation<typeof en> = {
   "delete.reportText": "Расскажите Parley, что не так, затем удалите чат.",
   "delete.groupReport": "Пожаловаться, выйти и удалить",
   "delete.groupReportText": "Расскажите Parley, что не так, прежде чем выйти.",
-  "encryption.groupTitle": "Сообщения и звонки защищены сквозным шифрованием",
-  "encryption.groupExplain": "Только участники этой группы могут читать, слушать их или делиться ими. Даже сервер Parley этого не может.",
-  "encryption.groupSealed": "Сквозное шифрование",
-  "encryption.groupMessages": "Сообщения, фото, видео, голосовые сообщения и документы",
-  "encryption.groupPolls": "Опросы и отправленное местоположение",
-  "encryption.groupCalls": "Голосовые и видеозвонки",
-  "encryption.groupName": "Название и описание группы",
-  "encryption.groupNotYet": "Пока не шифруются: фото группы, кто состоит в группе и кто её администраторы, события, реакции и закреплённые сообщения.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "Уведомления",
+  "notify.tone": "Звук сообщения",
+  "notify.default": "По умолчанию ({name})",
+  "notify.silent": "Без звука",
+  "notify.silentHint": "Без звука и вибрации: уведомления приходят тихо",
+  "notify.play": "Воспроизвести: {name}",
+  "notify.vibrate": "Вибрация",
+  "notify.vibrateDefault": "По умолчанию",
+  "notify.vibrateOff": "Выкл.",
+  "notify.vibrateShort": "Короткая",
+  "notify.vibrateLong": "Длинная",
+  "notify.vibrateNone": "Это устройство не вибрирует для Parley. Выбор всё равно применится на вашем телефоне.",
+  "notify.vibrateHint": "Так вибрирует сообщение в этом чате, пока Parley открыт, а также его уведомления, если телефон это позволяет.",
+  "notify.summary": "{tone} · вибрация: {vibration}",
+  "notify.note": "Только для этого чата, на всех ваших устройствах. Когда Parley закрыт, уведомления приходят со звуком телефона, а если для чата выбран вариант «Без звука» — тихо.",
+  "common.title_one": "{count} общая группа",
+  "common.title_other": "{count} общих группы",
+  "common.title_few": "{count} общие группы",
+  "common.title_many": "{count} общих групп",
+  "common.none": "Нет общих групп",
+  "common.create": "Создать группу с {name}",
+  "common.all_one": "Показать все ({count})",
+  "common.all_other": "Показать все ({count})",
+  "common.all_few": "Показать все ({count})",
+  "common.all_many": "Показать все ({count})",
+  "common.less": "Свернуть",
+  "common.justYou": "Вы и {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

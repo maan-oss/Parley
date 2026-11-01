@@ -14,7 +14,23 @@ export const id: Translation<typeof en> = {
   "backup.mismatch": "Kedua frasa sandi tidak sama.",
   "backup.nothing": "Belum ada pesan di browser ini untuk dicadangkan.",
   "backup.failed": "Terjadi kesalahan saat membuat cadangan. Coba lagi.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Kunci pemulihan terdiri dari 64 angka. Pastikan Anda sudah mengetik semuanya.",
+  "cloudBackup.keyLong": "Itu lebih dari 64 angka. Periksa apakah ada angka berlebih di kunci.",
+  "cloudBackup.keyTypo": "Salah satu angkanya salah. Periksa kunci per kelompok.",
+  "cloudBackup.keyLetters": "Kunci pemulihan hanya berisi angka. Periksa yang Anda ketik.",
+  "cloudBackup.wrongKey": "Kunci itu tidak bisa membuka cadangan ini. Mungkin itu kunci lama sebelum diganti.",
+  "cloudBackup.wrongPasskey": "Passkey itu tidak bisa membuka cadangan ini. Gunakan passkey yang Anda pakai untuk menguncinya.",
+  "cloudBackup.damaged": "Cadangan ini rusak dan tidak bisa dipulihkan. Buat cadangan baru dari perangkat yang berisi chat Anda.",
+  "cloudBackup.newer": "Cadangan ini dibuat oleh versi Parley yang lebih baru. Perbarui Parley, lalu coba lagi.",
+  "cloudBackup.tooOld": "Cadangan ini terlalu lama untuk dipulihkan oleh versi Parley ini.",
+  "cloudBackup.none": "Tidak ada cadangan untuk akun ini.",
+  "cloudBackup.noKey": "Perangkat ini belum bisa membuka cadangan. Masukkan kunci pemulihan atau gunakan passkey Anda.",
+  "cloudBackup.tooLarge": "Cadangan Anda lebih besar dari yang bisa disimpan Parley.",
+  "cloudBackup.tooMany": "Anda sudah sering mencadangkan dalam satu jam ini. Coba lagi nanti.",
+  "cloudBackup.network": "Tidak dapat terhubung ke Parley. Periksa koneksi Anda dan coba lagi.",
+  "cloudBackup.passkeyCancelled": "Passkey tidak digunakan. Coba lagi saat Anda siap.",
+  "cloudBackup.passkeyUnsupported": "Passkey atau browser ini tidak bisa mengunci cadangan. Gunakan kunci pemulihan sebagai gantinya.",
+  "cloudBackup.failed": "Terjadi masalah pada cadangan. Coba lagi.",
   "meet.invalid": "Data tidak dapat disimpan. Periksa bahasa, minat, dan area Anda, lalu coba lagi.",
   "meet.lookupLimit": "Terlalu banyak pencarian tempat sekaligus. Tunggu sebentar lalu coba lagi.",
   "meet.placeFailed": "Parley tidak dapat menemukan tempat itu. Coba nama kota kecil atau kota terdekat.",
@@ -33,7 +49,7 @@ export const id: Translation<typeof en> = {
   "meet.translateOff": "Terjemahan belum diatur di server Parley ini.",
   "meet.translateLimit": "Terlalu banyak terjemahan sekaligus. Tunggu sebentar lalu coba lagi.",
   "meet.translateTooLong": "Pesan ini terlalu panjang untuk diterjemahkan.",
-  network: "Terjadi kesalahan. Periksa koneksi Anda lalu coba lagi.",
+  "network": "Terjadi kesalahan. Periksa koneksi Anda lalu coba lagi.",
   "auth.nameMissing": "Isi nama Anda.",
   "auth.handleInvalid": "Nama pengguna memakai 3–24 huruf, angka, titik, atau garis bawah.",
   "auth.passwordShort": "Gunakan minimal {min} karakter untuk kata sandi Anda.",
@@ -61,7 +77,6 @@ export const id: Translation<typeof en> = {
   "media.mic": "Izinkan akses mikrofon untuk mengirim pesan suara.",
   "media.photoNotLoaded": "Foto itu tidak dapat dimuat.",
   "media.videoNotLoaded": "Video itu tidak dapat dimuat.",
-
   "calls.cameraDenied": "Parley tidak bisa memakai kamera Anda",
   "calls.micDenied": "Parley tidak bisa memakai mikrofon Anda",
   "calls.micMissing": "Mikrofon tidak ditemukan",
@@ -93,6 +108,16 @@ export const id: Translation<typeof en> = {
   "calls.mediaFailed": "Parley tidak dapat menghubungkan panggilan ini. Keluar lalu gabung lagi.",
   "calls.openLink": "Buka tautan panggilan untuk bergabung ke panggilan ini.",
   "calls.onlyCreator": "Hanya orang yang membuat tautan ini yang bisa mencabutnya.",
+  "calls.onlyCreatorApproves": "Hanya orang yang membuat tautan ini yang bisa mengizinkan orang masuk.",
+  "calls.onlyCreatorRemoves": "Hanya orang yang membuat tautan ini yang bisa mengeluarkan orang dari panggilannya.",
+  "calls.removedFromCall": "Anda dikeluarkan dari panggilan ini.",
+  "calls.waitApproval": "Menunggu host mengizinkan Anda masuk.",
+  "calls.lobbyFull": "Terlalu banyak orang menunggu untuk bergabung ke panggilan ini. Coba lagi nanti.",
+  "calls.guestSignedIn": "Anda sudah masuk ke Parley. Bergabunglah dengan akun Anda saja.",
+  "calls.guestName": "Ketik nama Anda untuk bergabung.",
+  "calls.reasonEmpty": "Sebutkan atau ketik dulu alasan Anda menelepon.",
+  "calls.reminderUnavailable": "Pengingat ini tidak dapat disetel.",
+  "calls.reminderTime": "Pilih waktu antara satu menit hingga 30 hari dari sekarang.",
   "calls.signInToJoin": "Masuk untuk bergabung ke panggilan ini.",
   "calls.notMember": "Anda tidak ada di grup ini.",
   "device.tooManyWrong_one": "Terlalu banyak kode salah. Tunggu {count} menit lalu coba lagi.",
@@ -148,6 +173,11 @@ export const id: Translation<typeof en> = {
   "chats.notInList": "Chat itu tidak ada di daftar Anda.",
   "chats.lockFromInfo": "Kunci atau buka kunci chat dari layar info-nya.",
   "chats.muteUnavailable": "Durasi bisukan itu tidak tersedia.",
+  "chats.favoritesUnavailable": "Favorit tidak dapat disimpan.",
+  "chats.reminderUnavailable": "Pengingat itu tidak dapat disetel.",
+  "chats.reminderTime": "Pilih waktu yang belum lewat.",
+  "chats.remindersFull": "Anda punya {max} pengingat yang menunggu. Hapus satu dulu.",
+  "chats.reminderLocked": "Perangkat ini belum bisa menyetel pengingat. Buka Parley di perangkat Anda yang lain dulu, agar perangkat itu bisa mengirimkan kuncinya ke sini.",
   "message.kindUnsupported": "Jenis pesan itu tidak didukung.",
   "message.tooLong": "Pesan itu terlalu panjang.",
   "message.notSent": "Belum terkirim. Periksa koneksi Anda lalu coba lagi.",
@@ -160,6 +190,9 @@ export const id: Translation<typeof en> = {
   "e2e.historyGone": "Permintaan itu sudah berakhir, jadi pesan sebelumnya tidak bisa dibagikan ke perangkat ini sekarang.",
   "e2e.historyTaken": "Perangkat lain sudah membagikan pesan sebelumnya ke perangkat ini.",
   "e2e.historyFailed": "Pesan sebelumnya tidak dapat dibagikan. Coba lagi dari perangkat ini.",
+  "e2e.groupDevices": "Seseorang di grup ini punya perangkat baru, jadi pesan tidak terkirim. Coba kirim lagi.",
+  "e2e.groupRotate": "Grup ini berubah saat pesan sedang dikirim, jadi pesan tidak terkirim. Coba kirim lagi.",
+  "e2e.groupTooMany": "Terlalu banyak kunci enkripsi baru dalam satu jam terakhir. Coba lagi nanti.",
   "message.empty": "Tulis sesuatu untuk dikirim.",
   "message.nothingToChange": "Tidak ada yang diubah.",
   "message.gone": "Pesan itu tidak ada lagi di chat ini.",
@@ -168,11 +201,13 @@ export const id: Translation<typeof en> = {
   "message.cantEdit": "Pesan itu tidak dapat diubah.",
   "message.notPoll": "Itu bukan jajak pendapat.",
   "message.notEvent": "Itu bukan acara.",
+  "message.notPayment": "Itu bukan kartu pembayaran.",
   "passkey.limit": "Anda bisa menyimpan hingga {max} passkey. Hapus satu untuk menambahkan yang lain.",
   "passkey.failed": "Passkey itu tidak dapat diperiksa. Coba lagi.",
   "passkey.notFound": "Passkey itu tidak terhubung dengan akun Anda.",
   "passkey.signInFailed": "Passkey itu tidak berhasil. Coba lagi, atau masuk dengan kata sandi Anda.",
   "message.rsvpChoice": "Jawaban itu bukan salah satu pilihan.",
+  "message.eventChatsOnly": "Acara bisa dibuat di grup dan chat pribadi.",
   "message.eventTitle": "Beri nama acara, maksimal 120 karakter.",
   "message.eventTime": "Pilih waktu yang belum lewat, dalam dua tahun ke depan.",
   "message.eventPlace": "Tempatnya terlalu panjang. Gunakan kurang dari 120 karakter.",
@@ -205,6 +240,10 @@ export const id: Translation<typeof en> = {
   "media.micMissing": "Mikrofon tidak ditemukan. Sambungkan satu lalu coba lagi.",
   "media.micUnsupported": "Browser ini tidak bisa merekam audio di sini. Pesan suara memerlukan koneksi aman (HTTPS).",
   "media.voiceLimit": "Rekaman mencapai batas {mb} MB, jadi berhenti di sana.",
+  "media.cameraDenied": "Parley tidak bisa memakai kamera atau mikrofon Anda. Izinkan keduanya untuk situs ini di pengaturan browser Anda, lalu coba lagi.",
+  "media.cameraMissing": "Kamera tidak ditemukan. Sambungkan satu lalu coba lagi.",
+  "media.cameraBusy": "Kamera Anda sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.",
+  "media.cameraUnsupported": "Browser ini tidak bisa merekam video di sini. Pesan video memerlukan koneksi aman (HTTPS).",
   "media.gifInvalid": "GIF itu tidak bisa digunakan.",
   "media.gifNotLoaded": "GIF itu tidak dapat dimuat.",
   "media.gifTooBig": "GIF itu terlalu besar.",
@@ -246,6 +285,11 @@ export const id: Translation<typeof en> = {
   "groups.pickToAdd": "Pilih seseorang untuk ditambahkan.",
   "groups.addAdminsOnly": "Hanya admin yang bisa menambahkan orang ke grup ini.",
   "groups.leaveDirect": "Anda tidak bisa keluar dari chat satu-satu.",
+  "groups.tagsUnavailable": "Tag anggota tidak tersedia di grup ini.",
+  "groups.tagNotMember": "Orang itu sudah tidak ada di grup ini.",
+  "groups.tagAdminsOnly": "Hanya admin yang bisa menyetel tag anggota di grup ini.",
+  "groups.shareUnavailable": "Pesan-pesan itu tidak dapat dibagikan.",
+  "groups.shareTooLate": "Pesan terbaru hanya bisa dibagikan saat orang ditambahkan.",
   "invite.groupsOnly": "Tautan undangan hanya untuk grup.",
   "invite.adminsOnly": "Hanya admin yang bisa mengundang orang ke grup ini.",
   "invite.pickSomeone": "Pilih seseorang untuk diundang.",
@@ -270,6 +314,12 @@ export const id: Translation<typeof en> = {
   "contacts.youBlocked": "Anda sudah memblokir kontak ini. Buka blokirnya untuk mulai chat.",
   "contacts.cantBlock": "Orang itu tidak bisa diblokir.",
   "bump.gone": "Bump itu sudah kedaluwarsa. Bump ponsel lagi.",
+  "qr.invalid": "Kode QR ini sudah tidak berlaku. Minta kode yang baru.",
+  "qr.ownCode": "Ini kode QR Anda sendiri.",
+  "qr.notParley": "Kode QR itu bukan kode Parley.",
+  "qr.noCode": "Tidak ada kode QR di foto itu. Coba foto yang kodenya tajam dan memenuhi lebih banyak bagian gambar.",
+  "qr.photoUnreadable": "Foto itu tidak bisa dibuka.",
+  "qr.cameraUnavailable": "Kamera tidak tersedia. Pindai dari foto sebagai gantinya.",
   "settings.toneUnavailable": "Nada itu tidak tersedia.",
   "settings.timerUnavailable": "Timer itu tidak tersedia.",
   "settings.downloadUnavailable": "Pilihan unduhan itu tidak tersedia.",
@@ -290,10 +340,13 @@ export const id: Translation<typeof en> = {
   "status.reactOwn": "Anda tidak bisa bereaksi terhadap pembaruan Anda sendiri.",
   "status.replyOwn": "Anda tidak bisa membalas pembaruan Anda sendiri.",
   "status.replyInChat": "Balas pembaruan di chat Anda dengan orang yang membagikannya.",
+  "status.voteOwn": "Anda tidak bisa memberi suara di jajak pendapat Anda sendiri.",
+  "status.videoTooBig": "Video itu terlalu besar untuk dibagikan, meski sudah diperkecil. Status video maksimal {mb} MB.",
   "status.cantMute": "Itu tidak bisa dibisukan.",
   "calls.pickPerson": "Pilih seseorang untuk dipanggil.",
   "calls.pickTime": "Pilih waktu.",
   "calls.scheduledGone": "Panggilan itu sudah tidak ada.",
+  "appLock.storage": "Browser ini tidak menyimpan PIN kunci aplikasi, jadi kunci aplikasi tidak bisa diaktifkan di sini.",
   "pin.notSet": "Atur PIN kunci chat dulu.",
   "pin.digitsPin": "Gunakan 4 sampai 6 angka untuk PIN Anda.",
   "pin.digitsNew": "Gunakan 4 sampai 6 angka untuk PIN baru Anda.",
@@ -302,77 +355,21 @@ export const id: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN salah. Terlalu banyak percobaan, jadi tunggu {count} detik sebelum percobaan berikutnya.",
   "pin.wrongWait_other": "PIN salah. Terlalu banyak percobaan, jadi tunggu {count} detik sebelum percobaan berikutnya.",
   "export.unreadable": "Data Anda tidak dapat dibaca.",
-  "appLock.storage": "Browser ini tidak menyimpan PIN kunci aplikasi, jadi kunci aplikasi tidak bisa diaktifkan di sini.",
-  "calls.onlyCreatorApproves": "Hanya orang yang membuat tautan ini yang bisa mengizinkan orang masuk.",
-  "calls.onlyCreatorRemoves": "Hanya orang yang membuat tautan ini yang bisa mengeluarkan orang dari panggilannya.",
-  "calls.removedFromCall": "Anda dikeluarkan dari panggilan ini.",
-  "calls.waitApproval": "Menunggu host mengizinkan Anda masuk.",
-  "calls.lobbyFull": "Terlalu banyak orang menunggu untuk bergabung ke panggilan ini. Coba lagi nanti.",
-  "calls.guestSignedIn": "Anda sudah masuk ke Parley. Bergabunglah dengan akun Anda saja.",
-  "calls.guestName": "Ketik nama Anda untuk bergabung.",
-  "calls.reasonEmpty": "Sebutkan atau ketik dulu alasan Anda menelepon.",
-  "calls.reminderUnavailable": "Pengingat ini tidak dapat disetel.",
-  "calls.reminderTime": "Pilih waktu antara satu menit hingga 30 hari dari sekarang.",
-  "media.cameraDenied": "Parley tidak bisa memakai kamera atau mikrofon Anda. Izinkan keduanya untuk situs ini di pengaturan browser Anda, lalu coba lagi.",
-  "media.cameraMissing": "Kamera tidak ditemukan. Sambungkan satu lalu coba lagi.",
-  "media.cameraBusy": "Kamera Anda sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.",
-  "media.cameraUnsupported": "Browser ini tidak bisa merekam video di sini. Pesan video memerlukan koneksi aman (HTTPS).",
-  "qr.invalid": "Kode QR ini sudah tidak berlaku. Minta kode yang baru.",
-  "qr.ownCode": "Ini kode QR Anda sendiri.",
-  "qr.notParley": "Kode QR itu bukan kode Parley.",
-  "qr.noCode": "Tidak ada kode QR di foto itu. Coba foto yang kodenya tajam dan memenuhi lebih banyak bagian gambar.",
-  "qr.photoUnreadable": "Foto itu tidak bisa dibuka.",
-  "qr.cameraUnavailable": "Kamera tidak tersedia. Pindai dari foto sebagai gantinya.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "Saluran itu sudah tidak ada. Periksa tautannya.",
+  "channels.invalid": "Tidak dapat disimpan. Periksa nama dan deskripsinya, lalu coba lagi.",
+  "channels.nameRequired": "Beri nama saluran.",
+  "channels.nameTooLong": "Nama saluran maksimal {max} karakter.",
+  "channels.descriptionTooLong": "Deskripsi maksimal {max} karakter.",
+  "channels.tooMany": "Anda sudah terlalu sering melakukannya. Tunggu sebentar, lalu coba lagi.",
+  "channels.notOwner": "Hanya pemilik yang bisa memposting di saluran ini.",
+  "channels.followFirst": "Ikuti saluran ini untuk membaca dan memberi reaksi pada postingannya.",
+  "channels.ownerCannotUnfollow": "Pemilik tidak bisa berhenti mengikuti salurannya sendiri.",
+  "channels.bodyRequired": "Tulis sesuatu, atau tambahkan gambar, sebelum memposting.",
+  "channels.bodyTooLong": "Postingan maksimal {max} karakter.",
+  "channels.mediaMissing": "Gambar itu belum selesai diunggah. Lampirkan lagi.",
+  "channels.mediaNotImage": "Hanya gambar yang bisa dilampirkan ke postingan.",
+  "channels.mediaUsed": "Gambar itu sudah pernah diposting.",
+  "channels.emojiInvalid": "Itu bukan satu emoji.",
+  "channels.postNotFound": "Postingan itu sudah tidak ada.",
+  "e2e.directDevices": "Orang ini punya perangkat baru, jadi pesan tidak terkirim. Coba kirim lagi.",
 };

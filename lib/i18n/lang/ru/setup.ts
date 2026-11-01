@@ -14,12 +14,12 @@ export const ru: Translation<typeof en> = {
   "alerts.title": "Включить уведомления?",
   "alerts.text": "Чтобы не пропустить сообщение или звонок.",
   "step.alerts": "Уведомления",
-  label: "Настройка Parley",
-  labelAgain: "Настроить Parley ещё раз",
-  close: "Закрыть настройку",
-  skipSetup: "Пропустить настройку",
-  finish: "Готово",
-  progress: "Шаг {step} из {total}",
+  "label": "Настройка Parley",
+  "labelAgain": "Настроить Parley ещё раз",
+  "close": "Закрыть настройку",
+  "skipSetup": "Пропустить настройку",
+  "finish": "Готово",
+  "progress": "Шаг {step} из {total}",
   "stepper.done": "{step}: готово. Вернуться к этому шагу",
   "stepper.current": "{step}: текущий шаг",
   "stepper.next": "{step}: ещё не пройден",
@@ -27,7 +27,7 @@ export const ru: Translation<typeof en> = {
   "alerts.list": "Вы будете получать уведомления о",
   "alerts.messages": "Новых сообщениях в личных чатах и группах",
   "alerts.calls": "Входящих и пропущенных звонках",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Напоминания, которые вы ставите на сообщения и звонки",
   "alerts.turningOn": "Включаем…",
   "alerts.turnOn": "Включить уведомления",
   "alerts.notNow": "Не сейчас",
@@ -47,6 +47,6 @@ export const ru: Translation<typeof en> = {
   "alerts.deniedText": "Чтобы получать их, разрешите уведомления для этого сайта в настройках браузера, затем включите их в разделе «Настройки → Уведомления». Parley работает и без них.",
   "alerts.unsupportedTitle": "Этот браузер не может показывать уведомления",
   "alerts.unsupportedText": "Parley работает и без них. На iPhone и iPad добавьте Parley на экран «Домой», откройте его оттуда и включите уведомления в разделе «Настройки → Уведомления».",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Переносим ваши чаты…",
+  "alerts.noneOn": "Все три выключены, поэтому Parley не будет запрашивать уведомления на этом устройстве.",
 };

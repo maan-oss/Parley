@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ja: Translation<typeof en> = {
-  "new.chooseContacts": "連絡先を選択",
-  "new.checkContacts_one": "{count} 件の連絡先を確認",
-  "new.checkContacts_other": "{count} 件の連絡先を確認",
-  "new.noNumbers": "電話番号が登録されている連絡先はありません。",
-  "new.contactsDenied": "Parley が連絡先にアクセスするには許可が必要です。スマートフォンの設定で許可してください。",
   "imported": "読み込んだチャット",
+  "new.scanQr": "QR コードをスキャン",
+  "new.scanQrHint": "相手のコードをスキャンしてメッセージを送る",
+  "contactLink.message": "メッセージ",
+  "contactLink.opening": "開いています…",
+  "contactLink.notNow": "今はしない",
+  "contactLink.self": "これはあなた自身の QR コードです。相手がこれをスキャンすると、あなたにメッセージを送れます。",
+  "contactLink.signedOut": "{name} にメッセージを送るには、Parley にサインインしてください。",
+  "contactLink.invalidTitle": "この QR コードは無効になっています",
+  "contactLink.invalidText": "リセットされた可能性があります。相手に現在のコードかリンクを聞いてください。",
+  "contactLink.openParley": "Parley を開く",
   "new.fromContacts": "スマホの連絡先から",
   "new.fromContactsHint": "連絡先の番号を確認します",
   "new.importing": "確認しています…",
   "new.importNote": "Parleyはこれらの番号を一度だけ確認し、どの番号も保存しません。",
   "new.importNone": "これらの番号は、Parleyに登録されていません。",
-  title: "チャット",
-  backToChats: "チャットに戻る",
-  archived: "アーカイブ",
-  locked: "ロックされたチャット",
-  starred: "スター付きメッセージ",
-  newChat: "新規チャット",
-  messageYourself: "自分にメッセージ",
-  messageYourselfHint: "自分用のメモやリマインダー",
-  hideList: "チャット一覧を隠す",
-  showList: "チャット一覧を表示",
-  lockAgain: "チャットを再びロック",
-  lockedHidden: "ロックされたチャットを再び非表示にしました",
-  lockedNote: "PINで開くまで、チャットと検索には表示されません。これらのチャットからの通知には、名前やメッセージは表示されません。",
-  lockedNew: "ロックされたチャット、新着メッセージ",
-  typing: "入力中",
-  typingNames_one: "{names}が入力中",
-  typingNames_other: "{names}が入力中",
-  recording: "音声を録音中",
-  recordingNames_one: "{names}が音声を録音中",
-  recordingNames_other: "{names}が音声を録音中",
-  mentionYou: "@あなた",
-  mentioned: "メンションされました",
-  unread_one: "未読 {count}件",
-  unread_other: "未読 {count}件",
-  unreadMuted_one: "未読 {count}件（ミュート中）",
-  unreadMuted_other: "未読 {count}件（ミュート中）",
-  selected_one: "{count}件選択中",
-  selected_other: "{count}件選択中",
+  "new.chooseContacts": "連絡先を選択",
+  "new.checkContacts_one": "{count} 件の連絡先を確認",
+  "new.checkContacts_other": "{count} 件の連絡先を確認",
+  "new.noNumbers": "電話番号が登録されている連絡先はありません。",
+  "new.contactsDenied": "Parley が連絡先にアクセスするには許可が必要です。スマートフォンの設定で許可してください。",
+  "title": "チャット",
+  "backToChats": "チャットに戻る",
+  "archived": "アーカイブ",
+  "locked": "ロックされたチャット",
+  "starred": "スター付きメッセージ",
+  "newChat": "新規チャット",
+  "messageYourself": "自分にメッセージ",
+  "messageYourselfHint": "自分用のメモやリマインダー",
+  "hideList": "チャット一覧を隠す",
+  "showList": "チャット一覧を表示",
+  "lockAgain": "チャットを再びロック",
+  "lockedHidden": "ロックされたチャットを再び非表示にしました",
+  "lockedNote": "PINで開くまで、チャットと検索には表示されません。これらのチャットからの通知には、名前やメッセージは表示されません。",
+  "lockedNew": "ロックされたチャット、新着メッセージ",
+  "typing": "入力中",
+  "typingNames_one": "{names}が入力中",
+  "typingNames_other": "{names}が入力中",
+  "recording": "音声を録音中",
+  "recordingNames_one": "{names}が音声を録音中",
+  "recordingNames_other": "{names}が音声を録音中",
+  "recordingVideo": "動画を録画中",
+  "recordingVideoNames_one": "{names}が動画を録画中",
+  "recordingVideoNames_other": "{names}が動画を録画中",
+  "mentionYou": "@あなた",
+  "mentioned": "メンションされました",
+  "unread_one": "未読 {count}件",
+  "unread_other": "未読 {count}件",
+  "unreadMuted_one": "未読 {count}件（ミュート中）",
+  "unreadMuted_other": "未読 {count}件（ミュート中）",
+  "selected_one": "{count}件選択中",
+  "selected_other": "{count}件選択中",
   "filter.label": "チャットを絞り込む",
   "filter.all": "すべて",
   "filter.unread": "未読",
   "filter.groups": "グループ",
   "filter.personal": "個人",
+  "filter.favorites": "お気に入り",
+  "favorites.title": "お気に入り",
+  "favorites.add": "お気に入りに追加",
+  "favorites.remove": "お気に入りから削除",
+  "favorites.added": "{name}をお気に入りに追加しました",
+  "favorites.removed": "{name}をお気に入りから削除しました",
+  "favorites.full": "お気に入りがいっぱいです（{max}件）。先に1件削除してください。",
+  "favorites.edit": "お気に入りを編集",
+  "favorites.editNote": "選んだ人やグループが、あなたの決めた順番で並びます。チャットの「お気に入り」と、通話の一番上に表示されます。移動するには、ハンドルをドラッグしてください。",
+  "favorites.none": "お気に入りはまだありません",
+  "favorites.noneHint": "よく話す人やグループを追加すると、ワンタップで開けます。",
+  "favorites.emptyText": "よく開くチャットを追加すると、あなたの決めた順番でここに並びます。",
+  "favorites.emptyAction": "お気に入りを追加",
+  "favorites.addTitle": "お気に入りに追加",
+  "favorites.addMore": "人やグループを追加",
+  "favorites.addOne": "{name}を追加",
+  "favorites.search": "チャットを検索",
+  "favorites.noMatch": "追加できるチャットはもうありません",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "{name}を移動",
+  "favorites.removeOne": "{name}をお気に入りから削除",
+  "favorites.group": "グループ",
+  "favorites.person": "連絡先",
+  "favorites.rowTitle": "お気に入り",
+  "favorites.rowHint": "お気に入りに表示中",
   "folders.new": "新規フォルダ",
   "folders.edit": "フォルダを編集",
   "folders.name": "フォルダ名",
@@ -122,7 +160,7 @@ export const ja: Translation<typeof en> = {
   "group.created": "グループ「{name}」を作成しました",
   "starredEmpty.title": "スター付きメッセージはありません",
   "starredEmpty.text": "メッセージを長押しして「スター」を選ぶと、ここに表示されます。",
-  starredUnstar: "スターを外す",
+  "starredUnstar": "スターを外す",
   "nav.label": "メイン",
   "nav.chats": "チャット",
   "nav.people": "人を探す",
@@ -140,6 +178,9 @@ export const ja: Translation<typeof en> = {
   "connection.connecting": "接続しています…",
   "connection.waiting": "ネットワークを待っています",
   "connection.back": "接続しました",
+  "update.ready": "アップデートの準備ができました",
+  "update.restart": "再起動",
+  "update.later": "後で",
   "nav.unread_one": "{label}、未読メッセージ {count}件",
   "nav.unread_other": "{label}、未読メッセージ {count}件",
   "palette.placeholder": "チャットとメッセージを検索",
@@ -156,17 +197,19 @@ export const ja: Translation<typeof en> = {
   "alert.newMessage": "新しいメッセージ",
   "alert.mentioned": "{name}が{chat}であなたをメンションしました",
   "alert.fromSender": "{name}：{text}",
-  refreshed: "最新の状態です",
+  "refreshed": "最新の状態です",
   "search.archived": "アーカイブされたチャットを検索",
   "search.messages": "メッセージ",
+  "search.groupsInCommon": "共通のグループ",
+  "search.withNames": "メンバー：{names}",
   "swipe.mute": "ミュート",
   "swipe.unmute": "ミュート解除",
   "swipe.read": "既読",
   "swipe.unread": "未読",
-  archivedKeep: "新しいメッセージが届いても、これらのチャットはアーカイブされたままです。",
-  archivedReturn: "新しいメッセージが届くと、チャットはチャット一覧に戻ります。",
+  "archivedKeep": "新しいメッセージが届いても、これらのチャットはアーカイブされたままです。",
+  "archivedReturn": "新しいメッセージが届くと、チャットはチャット一覧に戻ります。",
   "palette.recent": "最近のチャット",
-  resizeList: "チャット一覧のサイズを変更",
+  "resizeList": "チャット一覧のサイズを変更",
   "empty.showAll": "すべてのチャットを表示",
   "feedback.title": "不具合を報告",
   "feedback.intro": "何が起きたかを教えてください",
@@ -196,134 +239,92 @@ export const ja: Translation<typeof en> = {
   "nav.theme": "テーマ",
   "nav.themeLightShort": "ライト",
   "nav.themeDarkShort": "ダーク",
-  "recordingVideo": "動画を録画中",
-  "recordingVideoNames_one": "{names}が動画を録画中",
-  "recordingVideoNames_other": "{names}が動画を録画中",
-  "new.scanQr": "QR コードをスキャン",
-  "new.scanQrHint": "相手のコードをスキャンしてメッセージを送る",
-  "contactLink.message": "メッセージ",
-  "contactLink.opening": "開いています…",
-  "contactLink.notNow": "今はしない",
-  "contactLink.self": "これはあなた自身の QR コードです。相手がこれをスキャンすると、あなたにメッセージを送れます。",
-  "contactLink.signedOut": "{name} にメッセージを送るには、Parley にサインインしてください。",
-  "contactLink.invalidTitle": "この QR コードは無効になっています",
-  "contactLink.invalidText": "リセットされた可能性があります。相手に現在のコードかリンクを聞いてください。",
-  "contactLink.openParley": "Parley を開く",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "メッセージリクエスト",
+  "requests.row_one": "メッセージリクエスト、{count}件が待機中",
+  "requests.row_other": "メッセージリクエスト、{count}件が待機中",
+  "requests.note": "連絡先に登録されていない人からのメッセージです。通知音は鳴らず、あなたが承認するまで、既読になったことは送信者に知らされません。",
+  "requests.search": "リクエストを検索",
+  "requests.empty": "メッセージリクエストはありません",
+  "requests.accept": "承認",
+  "requests.delete": "削除",
+  "requests.block": "ブロック",
+  "requests.report": "報告",
+  "requests.accepted": "{name}をチャットに移動しました",
+  "requests.deleted": "リクエストを削除しました",
+  "requests.blocked": "{name}をブロックしました",
+  "requests.blockTitle": "{name}をブロックしますか？",
+  "requests.blockBody": "相手はあなたにメッセージを送ったり、電話をかけたりできなくなります。このリクエストは削除されます。",
+  "requests.panel": "メッセージリクエスト",
+  "requests.notContact": "{name}は連絡先に登録されていません",
+  "requests.noGroups": "共通のグループはありません",
+  "requests.oneGroup": "お互いに{name}のメンバーです",
+  "requests.groups_one": "共通のグループ {count}件",
+  "requests.groups_other": "共通のグループ {count}件",
+  "requests.explain": "承認するまで、既読になったことは相手に知らされません。返信した場合も承認したことになります。",
+  "requests.scam": "詐欺の可能性",
+  "requests.addedBy": "{name}が追加 · タップして確認",
+  "requests.reviewGroup": "あなたの確認待ち",
+  "reminder.alertTitle": "リマインダー",
+  "reminder.alertBody": "設定したメッセージのリマインダーです",
+  "reminder.menu": "リマインド",
+  "reminder.menuSet": "リマインダー · {when}",
+  "reminder.title": "このメッセージをリマインド",
+  "reminder.inHour": "1時間後",
+  "reminder.tonight": "今夜",
+  "reminder.tomorrow": "明日の朝",
+  "reminder.custom": "日時を選択",
+  "reminder.setAt": "{when}にリマインド",
+  "reminder.setFor": "{when}にリマインダーを設定しました",
+  "reminder.tomorrowAt": "明日 {time}",
+  "reminder.dayAt": "{day} {time}",
+  "reminder.remove": "リマインダーを削除",
+  "reminder.removed": "リマインダーを削除しました",
+  "reminder.badTime": "1分後から1年後までの時刻を選んでください。",
+  "reminder.note": "このリマインダーはあなたにしか表示されません。内容はあなたの端末で暗号化され、Parley のサーバーにはリマインドする時刻しか保存されません。",
+  "reminder.body": "{name}：{text}",
+  "reminder.bodyIn": "{chat}の{name}：{text}",
+  "reminder.from": "{name}からのメッセージ",
+  "reminder.fromIn": "{chat}での{name}からのメッセージ",
+  "reminder.yours": "あなたのメッセージ",
+  "reminder.yoursIn": "{chat}でのあなたのメッセージ",
+  "reminder.open": "メッセージに移動",
+  "reminder.dismiss": "リマインダーを閉じる",
+  "reminder.gone": "このメッセージはチャットにもうありません",
+  "reminder.set": "リマインダーを設定しました",
+  "alerts.off": "デスクトップ通知はオフです",
+  "alerts.dismiss": "閉じる",
+  "select.start": "チャットを選択",
+  "select.count": "{count}件選択中",
+  "select.cancel": "選択をキャンセル",
+  "select.bar": "選択したチャットの操作",
+  "select.read": "既読にする",
+  "select.archive": "アーカイブ",
+  "select.favourite": "お気に入り",
+  "select.unfavourite": "お気に入りから外す",
+  "select.mute": "ミュート",
+  "select.unmute": "ミュート解除",
+  "select.delete": "削除",
+  "select.deleteTitle": "選択したチャットを削除しますか？",
+  "select.deleteBody": "メッセージと一緒にチャット一覧から削除されます。グループが含まれている場合は、先に退出します。",
+  "select.deleteAction": "チャットを削除",
+  "folders.addTo": "フォルダに追加",
+  "folders.addToRow": "このチャットのフォルダを選択",
+  "folders.addToHint": "このチャットを表示するフォルダにチェックを入れてください。",
+  "folders.addToNone": "フォルダはまだありません。フォルダを作成してから、このチャットを追加してください。",
+  "folders.saved": "フォルダを保存しました",
+  "select.marked_one": "{count}件のチャットを既読にしました",
+  "select.marked_other": "{count}件のチャットを既読にしました",
+  "select.archived_one": "{count}件のチャットをアーカイブしました",
+  "select.archived_other": "{count}件のチャットをアーカイブしました",
+  "select.deleted_one": "{count}件のチャットを削除しました",
+  "select.deleted_other": "{count}件のチャットを削除しました",
+  "select.muted_one": "{count}件のチャットをミュートしました",
+  "select.muted_other": "{count}件のチャットをミュートしました",
+  "select.unmuted_one": "{count}件のチャットのミュートを解除しました",
+  "select.unmuted_other": "{count}件のチャットのミュートを解除しました",
+  "select.favourited_one": "{count}件のチャットをお気に入りに追加しました",
+  "select.favourited_other": "{count}件のチャットをお気に入りに追加しました",
+  "select.unfavourited_one": "{count}件のチャットをお気に入りから外しました",
+  "select.unfavourited_other": "{count}件のチャットをお気に入りから外しました",
+  "alert.reacted": "Reacted to your message",
 };

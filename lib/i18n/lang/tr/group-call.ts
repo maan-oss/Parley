@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const tr: Translation<typeof en> = {
-  gone: "Bu grup artık sohbetlerinizde değil.",
-  nothingHere: "Bu grupta devam eden bir arama yok",
+  "gone": "Bu grup artık sohbetlerinizde değil.",
+  "nothingHere": "Bu grupta devam eden bir arama yok",
   "end.timeout": "Yanıt yok",
   "end.permission": "Katılmak için mikrofon ve kameraya izin verin",
   "end.revoked": "Arama bağlantısı iptal edildi",
   "end.expired": "Arama bağlantısının süresi doldu",
+  "end.lobbyClosed": "Siz içeri alınmadan arama sona erdi",
+  "end.removed": "{name} sizi aramadan çıkardı",
+  "end.transferred": "Bu aramaya başka bir cihazdan katıldınız",
   "banner.label": "Grup aramasına katıl",
   "banner.title": "Grup araması sürüyor",
   "banner.count_one": "Aramada {count} kişi var",
@@ -19,9 +22,6 @@ export const tr: Translation<typeof en> = {
   "incoming.voice": "Gelen grup sesli araması",
   "incoming.video": "Gelen grup görüntülü araması",
   "incoming.from": "{name} aramayı başlattı",
-  "end.lobbyClosed": "Siz içeri alınmadan arama sona erdi",
-  "end.removed": "{name} sizi aramadan çıkardı",
-  "end.transferred": "Bu aramaya başka bir cihazdan katıldınız",
   "voiceChat.start": "Sesli sohbet",
   "voiceChat.title": "Sesli sohbet",
   "voiceChat.label": "Bu gruptaki sesli sohbet",

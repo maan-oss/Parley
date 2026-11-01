@@ -10,6 +10,7 @@ import { openOwnVote, openPollVote } from "./status-poll";
 import { grantKeylessStatus } from "./status-grant";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
+import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect } from "./client";
 import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openGroupInfo, type GroupInfoPatch } from "./group";
 import type { Lang } from "../i18n/languages";
@@ -20,7 +21,7 @@ const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 // (lib/ops.ts), each voter's sealed selection in its own copy, and so are the sealed entries on a payment card and the answers to
 // an event (sealed, or plain on an event from before events were sealed). A reply's status
 // quote is not one of these: the browser builds it and it travels sealed in the reply.
-export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes", "payStates", "rsvps", "answers"] as const;
+export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes", "payStates", "rsvps", "answers", "reacts", "voteAt"] as const;
 
 // The most a status update's words may run to, as it is typed.
 const STATUS_TEXT_MAX = 700;
@@ -142,7 +143,10 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       // A payment card's entries are sealed with its key the same way (lib/e2e/pay.ts).
       if (op.message.kind === "payment" && (typeof op.message.meta.key !== "string" || !op.message.meta.pay)) return { ok: false, code: "e2e.badEnvelope" };
       const id = op.message.id;
-      const payload = await payloadFor(op.message.body, op.message.meta, await previewCard(op.message.kind, op.message.body));
+      // Every encrypted message carries its reaction key inside it (lib/e2e/reactions.ts). One sent from a screen has it already
+      // (the provider adds it as the message is made); any other gets one here.
+      const meta = typeof op.message.meta.rk === "string" ? op.message.meta : { ...op.message.meta, rk: newReactionKey() };
+      const payload = await payloadFor(op.message.body, meta, await previewCard(op.message.kind, op.message.body));
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, id, payload, options.refresh)
         : chat.kind === "direct"
@@ -170,7 +174,8 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
     if (op.type === "broadcastMessage" && encryptsKind(op.message.kind, op.message.meta)) {
       const list = state.broadcasts.find((b) => b.id === op.listId);
       if (!list) return op;
-      const payload = await payloadFor(op.message.body, op.message.meta, await previewCard(op.message.kind, op.message.body));
+      const meta = typeof op.message.meta.rk === "string" ? op.message.meta : { ...op.message.meta, rk: newReactionKey() };
+      const payload = await payloadFor(op.message.body, meta, await previewCard(op.message.kind, op.message.body));
       const people = [state.me.id, ...list.recipients];
       const cipher = await sealFor(payload, people);
       const id = op.message.id;
@@ -187,12 +192,22 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       };
       return sealedWith({ ...op, copyIds, message: { ...op.message, body: "", meta: clearMeta(op.message.meta), cipher } }, forgetAll);
     }
+    if (op.type === "react") {
+      // A reaction to an encrypted message goes only sealed with the message's reaction key; the emoji never leaves in the clear.
+      // A message from before messages carried that key keeps taking reactions as it did.
+      const message = findMessage(state, op.messageId);
+      const key = await reactionKeyOf(message);
+      if (!key || !op.set) return op;
+      return { type: "react", messageId: op.messageId, userId: op.userId, emoji: "", set: true, cipher: await sealReaction(key, op.emoji) };
+    }
     if (op.type === "edit") {
       const message = findMessage(state, op.messageId);
       if (!message || !encryptsKind(message.kind, message.meta)) return op;
       const chat = state.chats.find((c) => c.id === message.chatId);
       if (!chat) return op;
-      const payload = await payloadFor(op.body, message.meta);
+      // The edit carries the message's reaction key on, so its reactions still open once the edit has replaced its contents.
+      const rk = await reactionKeyOf(message);
+      const payload = await payloadFor(op.body, rk ? { ...message.meta, rk } : message.meta);
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, op.messageId, payload, options.refresh)
         : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
@@ -317,7 +332,7 @@ export async function openMessage(m: Message): Promise<Message> {
   const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
   if (!payload) return { ...rest, body: "", meta: { ...rest.meta, undecryptable: true } };
   const meta: Meta = { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined };
-  return { ...rest, body: payload.body, meta };
+  return withReactions({ ...rest, body: payload.body, meta });
 }
 
 // A message as openMessage gives it, for one that may have been edited since this browser last read it (a delta sync,
@@ -328,7 +343,7 @@ export async function openEdited(m: Message): Promise<Message> {
   const { cipher, ...rest } = m;
   const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
   if (!payload) return openMessage(m);
-  return { ...rest, body: payload.body, meta: { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined } };
+  return withReactions({ ...rest, body: payload.body, meta: { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined } });
 }
 
 // A message this browser couldn't open, opened from text kept here since (earlier messages shared by another device, or
@@ -338,7 +353,7 @@ export async function openFromKept(m: Message): Promise<Message | null> {
   if (!payload) return null;
   const { undecryptable: _, ...clear } = m.meta;
   void _;
-  return { ...m, body: payload.body, meta: { ...(payload.meta as Meta), ...clear } };
+  return withReactions({ ...m, body: payload.body, meta: { ...(payload.meta as Meta), ...clear } });
 }
 
 // An update as this browser shows it. An encrypted update is opened with the key its envelope carries, and its words, look and
@@ -447,6 +462,12 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
           : await openEnvelope(op.messageId, message.senderId, op.cipher, true);
       // An edit this browser can't read is left out, so the message keeps the text it had.
       if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body });
+    } else if (op.type === "react" && op.cipher !== undefined) {
+      // A sealed reaction, opened with the message's reaction key into the person's pick. One that doesn't open still replaces
+      // their last pick (with none), and its sealed copy is kept for when the key turns up.
+      const key = await reactionKeyOf(ctx.messageOf(op.messageId));
+      const emoji = key ? await openReaction(key, op.cipher) : "";
+      out.push({ ...op, emoji, set: true });
     } else if (op.type === "delete" && op.forEveryone) {
       // Accepted by the server: the text kept here for this message is no longer needed.
       await forgetPlain(op.messageId);

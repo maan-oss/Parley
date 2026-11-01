@@ -14,12 +14,12 @@ export const tr: Translation<typeof en> = {
   "alerts.title": "Bildirimler alınsın mı?",
   "alerts.text": "Bir mesajı ya da aramayı kaçırmamanız için.",
   "step.alerts": "Bildirimler",
-  label: "Parley’i kur",
-  labelAgain: "Parley’i yeniden kur",
-  close: "Kurulumu kapat",
-  skipSetup: "Kurulumu atla",
-  finish: "Bitir",
-  progress: "{step} / {total} adım",
+  "label": "Parley’i kur",
+  "labelAgain": "Parley’i yeniden kur",
+  "close": "Kurulumu kapat",
+  "skipSetup": "Kurulumu atla",
+  "finish": "Bitir",
+  "progress": "{step} / {total} adım",
   "stepper.done": "{step}: tamamlandı. Dönmek için dokunun",
   "stepper.current": "{step}: şu anki adım",
   "stepper.next": "{step}: henüz değil",
@@ -27,7 +27,7 @@ export const tr: Translation<typeof en> = {
   "alerts.list": "Şunlardan haberdar olacaksınız",
   "alerts.messages": "Birebir ve gruplardaki yeni mesajlar",
   "alerts.calls": "Gelen ve cevapsız aramalar",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Mesajlar ve aramalar için kurduğunuz hatırlatıcılar",
   "alerts.turningOn": "Açılıyor…",
   "alerts.turnOn": "Bildirimleri aç",
   "alerts.notNow": "Şimdi değil",
@@ -47,6 +47,6 @@ export const tr: Translation<typeof en> = {
   "alerts.deniedText": "Bildirimleri almak için tarayıcınızın ayarlarında bu site için bildirimlere izin verin, ardından Ayarlar → Bildirimler bölümünden açın. Parley bildirimler olmadan da çalışır.",
   "alerts.unsupportedTitle": "Bu tarayıcı bildirim gösteremiyor",
   "alerts.unsupportedText": "Parley bildirimler olmadan da çalışır. iPhone ve iPad’de Parley’i Ana Ekran’a ekleyin, oradan açın ve Ayarlar → Bildirimler bölümünden bildirimleri açın.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Sohbetleriniz aktarılıyor…",
+  "alerts.noneOn": "Üçü de kapalı, bu yüzden Parley bu cihazda bildirim izni istemeyecek.",
 };

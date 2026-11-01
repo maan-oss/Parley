@@ -116,7 +116,7 @@ try {
   await A.goto(`${BASE}/settings/appearance`);
   await check("Settings → Appearance preferences is in Hindi", A.getByRole("heading", { name: "दिखावट की पसंद", exact: true }).waitFor({ timeout: T }));  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
   log((await hiRow.getAttribute("aria-checked")) === "true", "the new account's language is Hindi, checked in the list");
-  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 5, "the list has the five shipped languages");
+  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 21, "the list has the 21 shipped languages");
   const attrsA = await htmlAttrs(A);
   log(attrsA.lang === "hi" && attrsA.dir === "ltr", "the document has lang hi and dir ltr", JSON.stringify(attrsA));
   const devanagari = await A.evaluate(async () => {

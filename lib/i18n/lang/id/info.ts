@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const id: Translation<typeof en> = {
-  gone: "Chat ini sudah tidak ada di sini.",
-  lockedChat: "Chat terkunci",
-  groupInfo: "Info grup",
-  contactInfo: "Info kontak",
-  channelInfo: "Info saluran",
-  backToChat: "Kembali ke chat",
-  them: "mereka",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "{count} anggota",
-  members_other: "{count} anggota",
+  "gone": "Chat ini sudah tidak ada di sini.",
+  "lockedChat": "Chat terkunci",
+  "groupInfo": "Info grup",
+  "contactInfo": "Info kontak",
+  "channelInfo": "Info saluran",
+  "backToChat": "Kembali ke chat",
+  "them": "mereka",
+  "admin": "Admin",
+  "memberAdmin": "{name}, admin",
+  "members_one": "{count} anggota",
+  "members_other": "{count} anggota",
   "subtitle.group_one": "Grup · {count} anggota",
   "subtitle.group_other": "Grup · {count} anggota",
   "subtitle.channel_one": "Saluran · {count} anggota",
   "subtitle.channel_other": "Saluran · {count} anggota",
-  partOf: "Bagian dari {name}",
-  editName: "Ubah nama grup",
-  editDescription: "Ubah deskripsi grup",
+  "partOf": "Bagian dari {name}",
+  "editName": "Ubah nama grup",
+  "editDescription": "Ubah deskripsi grup",
   "description.add": "Tambahkan deskripsi grup",
   "description.addHint": "Beri tahu orang-orang untuk apa grup ini",
-  groupName: "Nama grup",
-  groupDescription: "Deskripsi grup",
-  descriptionLabel: "Deskripsi",
-  descriptionHint: "Semua anggota grup dan siapa pun yang membuka tautan undangannya dapat melihat deskripsi.",
+  "groupName": "Nama grup",
+  "groupDescription": "Deskripsi grup",
+  "descriptionLabel": "Deskripsi",
+  "descriptionHint": "Semua anggota grup dan siapa pun yang membuka tautan undangannya dapat melihat deskripsi.",
   "photo.updated": "Foto grup diperbarui",
   "photo.removed": "Foto grup dihapus",
   "action.audio": "Audio",
   "action.video": "Video",
   "action.schedule": "Jadwalkan",
   "action.addPeople": "Tambah orang",
-  addNoMatch: "Tidak ada orang di Parley yang cocok.",
-  added: "{name} ditambahkan",
-  addedSomeone: "Mereka ditambahkan",
-  shortcutAdded: "Pintasan ditambahkan ke Chat",
-  shortcutHint: "Tampil di bagian atas Chat",
-  disappearingAfter: "Setelah {length}",
-  permissions: "Izin grup",
-  export: "Ekspor chat",
+  "addNoMatch": "Tidak ada orang di Parley yang cocok.",
+  "added": "{name} ditambahkan",
+  "addedSomeone": "Mereka ditambahkan",
+  "shortcutAdded": "Pintasan ditambahkan ke Chat",
+  "shortcutHint": "Tampil di bagian atas Chat",
+  "disappearingAfter": "Setelah {length}",
+  "permissions": "Izin grup",
+  "export": "Ekspor chat",
   "joinApproval.title": "Setujui anggota baru",
   "joinApproval.onHint": "Orang yang bergabung lewat tautan menunggu admin untuk menyetujui.",
   "joinApproval.offHint": "Siapa pun yang punya tautan undangan dapat bergabung.",
@@ -52,8 +52,8 @@ export const id: Translation<typeof en> = {
   "privacy.onHint": "Ekspor, penerusan, dan penyimpanan media dimatikan di sini.",
   "privacy.offHint": "Hentikan ekspor, penerusan, dan penyimpanan media dari chat ini.",
   "privacy.adminsOnly": "Hanya admin yang bisa mengubah ini.",
-  exported: "Chat diekspor",
-  exportFile: "{name} - ekspor chat.txt",
+  "exported": "Chat diekspor",
+  "exportFile": "{name} - ekspor chat.txt",
   "media.title": "Media, tautan, dan dokumen",
   "media.none": "Belum ada foto yang dibagikan",
   "media.photos_one": "{count} foto",
@@ -71,6 +71,13 @@ export const id: Translation<typeof en> = {
   "encryption.explain": "Bandingkan angka-angka ini dengan {name} di ponsel mereka. Jika cocok, hanya Anda berdua yang bisa membaca chat ini.",
   "encryption.working": "Menghitung nomor…",
   "encryption.failed": "Nomor tidak dapat dihitung. Coba lagi sebentar lagi.",
+  "encryption.groupTitle": "Pesan dan panggilan dienkripsi secara end-to-end",
+  "encryption.groupExplain": "Hanya orang di grup ini yang bisa membaca, mendengarkan, atau membagikannya. Bahkan server Parley pun tidak bisa.",
+  "encryption.groupSealed": "Dienkripsi secara end-to-end",
+  "encryption.groupMessages": "Pesan, foto, video, pesan suara, dan dokumen",
+  "encryption.groupPolls": "Jajak pendapat dan lokasi yang dibagikan",
+  "encryption.groupCalls": "Panggilan suara dan video",
+  "encryption.groupName": "Nama dan deskripsi grup",
   "block.title": "Blokir {name}?",
   "block.body": "Mereka tidak bisa mengirim pesan atau menelepon Anda, dan Anda tidak akan melihat pembaruan satu sama lain.",
   "block.action": "Blokir",
@@ -178,7 +185,7 @@ export const id: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumen yang dibagikan di chat ini akan muncul di sini.",
   "media.emptyLinks": "Belum ada tautan",
   "media.emptyLinksText": "Tautan yang dikirim di chat ini akan muncul di sini.",
-  starredNone: "Tidak ada",
+  "starredNone": "Tidak ada",
   "bannerView": "Lihat spanduk {name}",
   "section.chat": "Pengaturan chat",
   "section.privacy": "Privasi dan keamanan",
@@ -303,37 +310,48 @@ export const id: Translation<typeof en> = {
   "delete.reportText": "Beri tahu Parley apa yang salah, lalu hapus chat.",
   "delete.groupReport": "Laporkan, keluar, dan hapus",
   "delete.groupReportText": "Beri tahu Parley apa yang salah sebelum Anda pergi.",
-  "encryption.groupTitle": "Pesan dan panggilan dienkripsi secara end-to-end",
-  "encryption.groupExplain": "Hanya orang di grup ini yang bisa membaca, mendengarkan, atau membagikannya. Bahkan server Parley pun tidak bisa.",
-  "encryption.groupSealed": "Dienkripsi secara end-to-end",
-  "encryption.groupMessages": "Pesan, foto, video, pesan suara, dan dokumen",
-  "encryption.groupPolls": "Jajak pendapat dan lokasi yang dibagikan",
-  "encryption.groupCalls": "Panggilan suara dan video",
-  "encryption.groupName": "Nama dan deskripsi grup",
-  "encryption.groupNotYet": "Belum dienkripsi: foto grup, siapa saja anggota grup dan siapa admin-nya, acara, reaksi, dan pesan yang disematkan.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "Notifikasi",
+  "notify.tone": "Nada pesan",
+  "notify.default": "Bawaan ({name})",
+  "notify.silent": "Senyap",
+  "notify.silentHint": "Tanpa suara atau getaran; notifikasi masuk diam-diam",
+  "notify.play": "Putar {name}",
+  "notify.vibrate": "Getaran",
+  "notify.vibrateDefault": "Bawaan",
+  "notify.vibrateOff": "Mati",
+  "notify.vibrateShort": "Pendek",
+  "notify.vibrateLong": "Panjang",
+  "notify.vibrateNone": "Perangkat ini tidak bergetar untuk Parley. Pilihan ini tetap berlaku di ponsel Anda.",
+  "notify.vibrateHint": "Pesan di chat ini bergetar seperti ini saat Parley terbuka, begitu juga notifikasinya jika ponsel mengizinkan.",
+  "notify.summary": "{tone} · getaran {vibration}",
+  "notify.note": "Khusus untuk chat ini, di semua perangkat Anda. Saat Parley ditutup, notifikasi memakai suara ponsel sendiri, dan masuk diam-diam jika chat disetel ke Senyap.",
+  "common.title_one": "{count} grup yang sama",
+  "common.title_other": "{count} grup yang sama",
+  "common.none": "Tidak ada grup yang sama",
+  "common.create": "Buat grup dengan {name}",
+  "common.all_one": "Lihat semua {count}",
+  "common.all_other": "Lihat semua {count}",
+  "common.less": "Tampilkan lebih sedikit",
+  "common.justYou": "Anda dan {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

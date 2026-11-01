@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const vi: Translation<typeof en> = {
-  gone: "Trò chuyện này không còn ở đây nữa.",
-  lockedChat: "Trò chuyện đã khóa",
-  groupInfo: "Thông tin nhóm",
-  contactInfo: "Thông tin liên hệ",
-  channelInfo: "Thông tin kênh",
-  backToChat: "Quay lại trò chuyện",
-  them: "họ",
-  admin: "Quản trị viên",
-  memberAdmin: "{name}, quản trị viên",
-  members_one: "{count} thành viên",
-  members_other: "{count} thành viên",
+  "gone": "Trò chuyện này không còn ở đây nữa.",
+  "lockedChat": "Trò chuyện đã khóa",
+  "groupInfo": "Thông tin nhóm",
+  "contactInfo": "Thông tin liên hệ",
+  "channelInfo": "Thông tin kênh",
+  "backToChat": "Quay lại trò chuyện",
+  "them": "họ",
+  "admin": "Quản trị viên",
+  "memberAdmin": "{name}, quản trị viên",
+  "members_one": "{count} thành viên",
+  "members_other": "{count} thành viên",
   "subtitle.group_one": "Nhóm · {count} thành viên",
   "subtitle.group_other": "Nhóm · {count} thành viên",
   "subtitle.channel_one": "Kênh · {count} thành viên",
   "subtitle.channel_other": "Kênh · {count} thành viên",
-  partOf: "Thuộc {name}",
-  editName: "Sửa tên nhóm",
-  editDescription: "Sửa mô tả nhóm",
+  "partOf": "Thuộc {name}",
+  "editName": "Sửa tên nhóm",
+  "editDescription": "Sửa mô tả nhóm",
   "description.add": "Thêm mô tả nhóm",
   "description.addHint": "Cho mọi người biết nhóm dùng để làm gì",
-  groupName: "Tên nhóm",
-  groupDescription: "Mô tả nhóm",
-  descriptionLabel: "Mô tả",
-  descriptionHint: "Mọi thành viên trong nhóm và bất kỳ ai mở liên kết mời của nhóm đều thấy mô tả.",
+  "groupName": "Tên nhóm",
+  "groupDescription": "Mô tả nhóm",
+  "descriptionLabel": "Mô tả",
+  "descriptionHint": "Mọi thành viên trong nhóm và bất kỳ ai mở liên kết mời của nhóm đều thấy mô tả.",
   "photo.updated": "Đã cập nhật ảnh nhóm",
   "photo.removed": "Đã xóa ảnh nhóm",
   "action.audio": "Âm thanh",
   "action.video": "Video",
   "action.schedule": "Lên lịch",
   "action.addPeople": "Thêm người",
-  addNoMatch: "Không có ai trên Parley khớp với nội dung đó.",
-  added: "Đã thêm {name}",
-  addedSomeone: "Đã thêm họ",
-  shortcutAdded: "Đã thêm lối tắt vào Trò chuyện",
-  shortcutHint: "Hiện ở đầu Trò chuyện",
-  disappearingAfter: "Sau {length}",
-  permissions: "Quyền của nhóm",
-  export: "Xuất trò chuyện",
+  "addNoMatch": "Không có ai trên Parley khớp với nội dung đó.",
+  "added": "Đã thêm {name}",
+  "addedSomeone": "Đã thêm họ",
+  "shortcutAdded": "Đã thêm lối tắt vào Trò chuyện",
+  "shortcutHint": "Hiện ở đầu Trò chuyện",
+  "disappearingAfter": "Sau {length}",
+  "permissions": "Quyền của nhóm",
+  "export": "Xuất trò chuyện",
   "joinApproval.title": "Duyệt thành viên mới",
   "joinApproval.onHint": "Những người tham gia bằng liên kết sẽ chờ quản trị viên duyệt.",
   "joinApproval.offHint": "Bất kỳ ai có liên kết mời đều có thể tham gia.",
@@ -52,8 +52,8 @@ export const vi: Translation<typeof en> = {
   "privacy.onHint": "Tắt tính năng xuất, chuyển tiếp và lưu phương tiện trong trò chuyện này.",
   "privacy.offHint": "Ngừng xuất, chuyển tiếp và lưu phương tiện từ trò chuyện này.",
   "privacy.adminsOnly": "Chỉ quản trị viên mới có thể thay đổi mục này.",
-  exported: "Đã xuất trò chuyện",
-  exportFile: "{name} - bản xuất trò chuyện.txt",
+  "exported": "Đã xuất trò chuyện",
+  "exportFile": "{name} - bản xuất trò chuyện.txt",
   "media.title": "Phương tiện, liên kết và tài liệu",
   "media.none": "Chưa có ảnh nào được chia sẻ",
   "media.photos_one": "{count} ảnh",
@@ -71,6 +71,13 @@ export const vi: Translation<typeof en> = {
   "encryption.explain": "Hãy so sánh các số này với {name} trên điện thoại của họ. Nếu khớp, chỉ có hai bạn mới đọc được trò chuyện này.",
   "encryption.working": "Đang tính toán số…",
   "encryption.failed": "Không thể tính được số này. Hãy thử lại sau ít phút.",
+  "encryption.groupTitle": "Tin nhắn và cuộc gọi được mã hóa đầu cuối",
+  "encryption.groupExplain": "Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ. Ngay cả máy chủ Parley cũng không thể.",
+  "encryption.groupSealed": "Được mã hóa đầu cuối",
+  "encryption.groupMessages": "Tin nhắn, ảnh, video, tin nhắn thoại và tài liệu",
+  "encryption.groupPolls": "Bình chọn và vị trí được chia sẻ",
+  "encryption.groupCalls": "Cuộc gọi thoại và video",
+  "encryption.groupName": "Tên và mô tả của nhóm",
   "block.title": "Chặn {name}?",
   "block.body": "Họ không thể nhắn tin hoặc gọi cho bạn, và bạn sẽ không thấy cập nhật của nhau.",
   "block.action": "Chặn",
@@ -178,7 +185,7 @@ export const vi: Translation<typeof en> = {
   "media.emptyDocsText": "Tài liệu được chia sẻ trong trò chuyện này sẽ hiện ở đây.",
   "media.emptyLinks": "Chưa có liên kết nào",
   "media.emptyLinksText": "Liên kết được gửi trong trò chuyện này sẽ hiện ở đây.",
-  starredNone: "Không có",
+  "starredNone": "Không có",
   "bannerView": "Xem ảnh bìa của {name}",
   "section.chat": "Cài đặt trò chuyện",
   "section.privacy": "Quyền riêng tư và bảo mật",
@@ -236,7 +243,7 @@ export const vi: Translation<typeof en> = {
   "report.introContact": "Có vấn đề gì? Hãy chọn lý do gần nhất. {name} sẽ không được thông báo rằng bạn đã báo cáo họ.",
   "report.introGroup": "Có vấn đề gì? Hãy chọn lý do gần nhất. Nhóm sẽ không được thông báo rằng bạn đã báo cáo nhóm.",
   "report.reasonLabel": "Lý do",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Tin rác",
   "report.reason.spamText": "Quảng cáo không mong muốn, liên kết, hoặc cùng một tin nhắn lặp đi lặp lại",
   "report.reason.scam": "Lừa đảo hoặc gian lận",
   "report.reason.scamText": "Yêu cầu tiền, mã hoặc mật khẩu, hoặc giả làm người khác",
@@ -303,37 +310,48 @@ export const vi: Translation<typeof en> = {
   "delete.reportText": "Hãy cho Parley biết có vấn đề gì, rồi xóa trò chuyện.",
   "delete.groupReport": "Báo cáo, rời và xóa",
   "delete.groupReportText": "Hãy cho Parley biết có vấn đề gì trước khi bạn rời đi.",
-  "encryption.groupTitle": "Tin nhắn và cuộc gọi được mã hóa đầu cuối",
-  "encryption.groupExplain": "Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ. Ngay cả máy chủ Parley cũng không thể.",
-  "encryption.groupSealed": "Được mã hóa đầu cuối",
-  "encryption.groupMessages": "Tin nhắn, ảnh, video, tin nhắn thoại và tài liệu",
-  "encryption.groupPolls": "Bình chọn và vị trí được chia sẻ",
-  "encryption.groupCalls": "Cuộc gọi thoại và video",
-  "encryption.groupName": "Tên và mô tả của nhóm",
-  "encryption.groupNotYet": "Chưa được mã hóa: ảnh nhóm, những ai trong nhóm và ai là quản trị viên, sự kiện, biểu cảm và tin nhắn đã ghim.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "Thông báo",
+  "notify.tone": "Âm báo tin nhắn",
+  "notify.default": "Mặc định ({name})",
+  "notify.silent": "Im lặng",
+  "notify.silentHint": "Không âm thanh hay rung; thông báo đến lặng lẽ",
+  "notify.play": "Phát {name}",
+  "notify.vibrate": "Rung",
+  "notify.vibrateDefault": "Mặc định",
+  "notify.vibrateOff": "Tắt",
+  "notify.vibrateShort": "Ngắn",
+  "notify.vibrateLong": "Dài",
+  "notify.vibrateNone": "Thiết bị này không rung cho Parley. Lựa chọn vẫn áp dụng trên điện thoại của bạn.",
+  "notify.vibrateHint": "Tin nhắn trong trò chuyện này sẽ rung như vậy khi Parley đang mở, và thông báo cũng vậy nếu điện thoại cho phép.",
+  "notify.summary": "{tone} · Rung {vibration}",
+  "notify.note": "Chỉ cho trò chuyện này, trên mọi thiết bị của bạn. Khi Parley đã đóng, thông báo dùng âm thanh của điện thoại, và đến lặng lẽ nếu trò chuyện được đặt là Im lặng.",
+  "common.title_one": "{count} nhóm chung",
+  "common.title_other": "{count} nhóm chung",
+  "common.none": "Không có nhóm chung",
+  "common.create": "Tạo nhóm với {name}",
+  "common.all_one": "Xem tất cả {count}",
+  "common.all_other": "Xem tất cả {count}",
+  "common.less": "Thu gọn",
+  "common.justYou": "Bạn và {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

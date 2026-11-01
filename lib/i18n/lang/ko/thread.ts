@@ -7,35 +7,43 @@ export const ko: Translation<typeof en> = {
   "scam.block": "차단",
   "scam.report": "신고",
   "scam.trust": "이 채팅 신뢰하기",
-  gone: "이 채팅은 더 이상 없어요",
+  "gone": "이 채팅은 더 이상 없어요",
   "goneText": "삭제되었거나 링크가 잘못되었을 수 있어요. 다른 채팅은 목록에 있어요.",
-  label: "{name}님과의 채팅",
-  blocked: "차단됨",
-  tapForInfo: "눌러서 정보 보기",
-  channelSubtitle_one: "멤버 {count}명 · 공지",
-  channelSubtitle_other: "멤버 {count}명 · 공지",
-  noLongerIn: "이 그룹에 더 이상 속해 있지 않아요",
-  justYou: "나만",
-  typingNames_one: "{names} 입력 중",
-  typingNames_other: "{names} 입력 중",
-  typingNamed: "{name}님이 입력 중",
-  typingSomeone: "누군가 입력 중",
-  recordingNames_one: "{names} 음성 녹음 중",
-  recordingNames_other: "{names} 음성 녹음 중",
-  moreOptions: "더 많은 옵션",
-  youBlocked: "{name}님을 차단했어요.",
-  unblock: "차단 해제",
-  adminsOnlyChannel: "관리자만 이 채널에 글을 올릴 수 있어요.",
-  adminsOnlySend: "관리자만 메시지를 보낼 수 있어요",
-  clearBody: "내 채팅 기록에서 메시지가 삭제돼요. 채팅은 목록에 그대로 남아요.",
-  edited: "수정됨",
-  forwarded: "전달됨",
-  someone: "누군가",
-  statusQuote: "{name} · 상태",
-  unreadDivider_one: "읽지 않은 메시지 {count}개",
-  unreadDivider_other: "읽지 않은 메시지 {count}개",
-  deleteMany_one: "메시지 {count}개를 삭제할까요?",
-  deleteMany_other: "메시지 {count}개를 삭제할까요?",
+  "label": "{name}님과의 채팅",
+  "blocked": "차단됨",
+  "tapForInfo": "눌러서 정보 보기",
+  "channelSubtitle_one": "멤버 {count}명 · 공지",
+  "channelSubtitle_other": "멤버 {count}명 · 공지",
+  "noLongerIn": "이 그룹에 더 이상 속해 있지 않아요",
+  "justYou": "나만",
+  "typingNames_one": "{names} 입력 중",
+  "typingNames_other": "{names} 입력 중",
+  "typingNamed": "{name}님이 입력 중",
+  "typingSomeone": "누군가 입력 중",
+  "recordingNames_one": "{names} 음성 녹음 중",
+  "recordingNames_other": "{names} 음성 녹음 중",
+  "recordingVideoNames_one": "{names} 동영상 녹화 중",
+  "recordingVideoNames_other": "{names} 동영상 녹화 중",
+  "moreOptions": "더 많은 옵션",
+  "youBlocked": "{name}님을 차단했어요.",
+  "unblock": "차단 해제",
+  "adminsOnlyChannel": "관리자만 이 채널에 글을 올릴 수 있어요.",
+  "adminsOnlySend": "관리자만 메시지를 보낼 수 있어요",
+  "clearBody": "내 채팅 기록에서 메시지가 삭제돼요. 채팅은 목록에 그대로 남아요.",
+  "edited": "수정됨",
+  "forwarded": "전달됨",
+  "someone": "누군가",
+  "statusQuote": "{name} · 상태",
+  "statusAnswer": "{name} · 질문",
+  "statusMention.label": "상태 멘션",
+  "statusMention.theirs": "{name}님이 상태에서 회원님을 멘션했어요",
+  "statusMention.mine": "내 상태에서 상대방을 멘션했어요",
+  "statusMention.view": "보기",
+  "statusMention.gone": "이 상태 업데이트는 종료됐어요.",
+  "unreadDivider_one": "읽지 않은 메시지 {count}개",
+  "unreadDivider_other": "읽지 않은 메시지 {count}개",
+  "deleteMany_one": "메시지 {count}개를 삭제할까요?",
+  "deleteMany_other": "메시지 {count}개를 삭제할까요?",
   "call.video": "영상 통화",
   "call.voice": "음성 통화",
   "search.inChat": "채팅에서 검색",
@@ -44,6 +52,11 @@ export const ko: Translation<typeof en> = {
   "search.found_other": "{count}개 찾음",
   "search.close": "검색 닫기",
   "search.none": "일치하는 메시지가 없어요.",
+  "search.byDate": "날짜로 검색",
+  "search.byDateTitle": "날짜로 이동",
+  "search.byDateEmpty": "아직 메시지가 없어요.",
+  "search.byDateNote": "메시지가 있는 날을 선택하면 그날의 첫 메시지로 이동해요({from}까지 가능).",
+  "search.filters": "검색 필터",
   "select.cancel": "선택 취소",
   "pinned.go": "고정된 메시지로 이동",
   "pinned.one": "고정된 메시지",
@@ -61,13 +74,18 @@ export const ko: Translation<typeof en> = {
   "scheduled.on": "{day} {time}에 통화",
   "scheduled.video": "영상",
   "scheduled.voice": "음성",
+  "intro.encrypted": "메시지와 통화는 종단간 암호화돼요. 이 채팅에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
+  "intro.learnMore": "자세히 알아보기",
   "intro.channel": "이 채널에는 관리자만 글을 올릴 수 있어요.",
+  "intro.encryptedGroup": "메시지와 통화는 종단간 암호화돼요. 이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
+  "intro.sealed": "메시지와 통화는 종단간 암호화돼요.",
+  "intro.sealedGroup": "이 그룹의 메시지와 통화는 종단간 암호화돼요.",
   "intro.self": "여기에 쓴 내용은 나만 읽을 수 있어요.",
   "intro.disappearing": "{length} 후 사라짐",
   "export.deleted": "(삭제됨)",
   "forward.title": "전달할 곳",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "더보기",
+  "text.less": "간단히 보기",
   "forward.done_one": "전달했어요",
   "forward.done_other": "메시지 {count}개를 전달했어요",
   "forward.partial_one": "{count}개를 전달했어요. 한 번 보기 메시지와 실시간 위치는 전달할 수 없어요.",
@@ -97,6 +115,7 @@ export const ko: Translation<typeof en> = {
   "preview.document": "문서",
   "preview.voice": "음성 메시지",
   "preview.voiceLength": "음성 메시지 · {seconds}초",
+  "preview.videoNote": "동영상 메시지",
   "preview.contact": "연락처",
   "preview.contactNamed": "연락처 · {name}",
   "preview.poll": "투표",
@@ -108,6 +127,7 @@ export const ko: Translation<typeof en> = {
   "preview.liveEnded": "실시간 위치 공유 종료",
   "preview.sticker": "스티커",
   "preview.message": "메시지",
+  "preview.statusMention": "상태 멘션",
   "waiting": "이 메시지를 기다리는 중이에요. 시간이 걸릴 수 있어요.",
   "askAgain": "다시 요청",
   "askedAgain": "다시 요청했어요. 상대 기기가 온라인이 되면 도착해요.",
@@ -116,10 +136,37 @@ export const ko: Translation<typeof en> = {
   "event.send": "일정 보내기",
   "event.title": "일정 이름",
   "event.place": "장소 (선택 사항)",
+  "event.past": "아직 지나지 않은 시간을 선택하세요.",
   "event.going": "참석",
   "event.maybe": "미정",
   "event.cantGo": "불참",
   "event.goingNames": "참석: {names}",
+  "event.remind.title": "알림 받기",
+  "event.remind.atTime": "시작 시간에",
+  "event.remind.min15": "15분 전",
+  "event.remind.hour1": "1시간 전",
+  "event.remind.day1": "1일 전",
+  "event.remind.none": "알림 받지 않기",
+  "event.remind.on": "알림 · {when}",
+  "event.remind.off": "알림 받기",
+  "event.remind.done": "{when}에 알림을 보내 드려요",
+  "event.remind.alertTitle": "일정 알림",
+  "event.remind.startsNow": "지금 시작 · {time}",
+  "event.remind.startsAt": "{time}에 시작",
+  "event.remind.startsTomorrow": "내일 {time}에 시작",
+  "event.remind.open": "일정 열기",
+  "event.remind.form": "참석하는 사람에게 알림",
+  "event.remind.formHint": "‘참석’으로 응답한 모든 사람이 그때 알림을 받아요. 각자 자신의 설정을 바꿀 수 있어요.",
+  "event.calendar.action": "캘린더에 추가",
+  "event.calendar.title": "캘린더에 추가",
+  "event.calendar.google": "Google 캘린더",
+  "event.calendar.googleHint": "일정 정보가 입력된 상태로 Google 캘린더를 열어요",
+  "event.calendar.file": "캘린더 파일(.ics)",
+  "event.calendar.fileHint": "Apple 캘린더, Outlook 및 대부분의 캘린더 앱용",
+  "event.calendar.note": "일정 이름, 시간, 장소가 Parley를 벗어나 선택한 캘린더로 전달돼요.",
+  "event.calendar.saved": "캘린더 파일을 저장했어요",
+  "event.calendar.from": "Parley 채팅에서",
+  "event.past.card": "지난 일정이에요",
   "doc.pages_one": "{count}페이지",
   "doc.pages_other": "{count}페이지",
   "doc.download": "다운로드",
@@ -174,6 +221,24 @@ export const ko: Translation<typeof en> = {
   "voice.locked": "녹음 중. 끝나면 보내세요.",
   "voice.cancelled": "녹음을 삭제했어요",
   "voice.level": "소리 크기",
+  "videoNote.record": "동영상 메시지 녹화",
+  "videoNote.holdHint": "누르고 있으면 동영상 녹화, 손을 떼면 전송",
+  "videoNote.switchToVideo": "동영상 메시지로 전환",
+  "videoNote.switchToVoice": "음성 메시지로 전환",
+  "videoNote.send": "동영상 메시지 보내기",
+  "videoNote.flip": "카메라 전환",
+  "videoNote.camera": "카메라 미리보기",
+  "videoNote.time": "녹화 시간",
+  "videoNote.locked": "동영상 메시지 녹화 중. 끝나면 보내세요.",
+  "videoNote.hold": "동영상 메시지 녹화 중. 손을 떼면 전송돼요.",
+  "videoNote.limitSent": "동영상 메시지는 최대 1분까지 녹화할 수 있어서 바로 보냈어요.",
+  "videoNote.play": "동영상 메시지 재생",
+  "videoNote.pause": "동영상 메시지 일시 정지",
+  "videoNote.length": "동영상 메시지 · {length}",
+  "videoNote.load": "동영상 메시지 불러오기",
+  "videoNote.muted": "소리 없이 재생 중",
+  "videoNote.yours": "내 동영상 메시지",
+  "videoNote.theirs": "동영상 메시지",
   "mention.message": "{name}님에게 메시지",
   "mention.everyone": "그룹의 모든 사람",
   "mention.list": "멘션할 사람 선택",
@@ -204,6 +269,21 @@ export const ko: Translation<typeof en> = {
   "location.shareLive": "실시간 위치 공유",
   "location.liveHint": "이 기기에서 Parley가 열려 있는 동안 약 15초마다 여기에서 업데이트돼요.",
   "location.liveFor": "실시간 위치를 공유할 시간",
+  "location.openGoogle": "Google 지도에서 열기",
+  "location.modes": "공유할 항목",
+  "location.mode.current": "현재 위치",
+  "location.mode.live": "실시간",
+  "location.mode.search": "검색",
+  "location.mode.pin": "위치 직접 지정",
+  "location.searchPlaceholder": "장소 검색",
+  "location.searchTitle": "장소 검색",
+  "location.searchHint": "장소나 주소를 입력하세요. 입력하는 대로 결과가 표시돼요.",
+  "location.searchEmpty": "‘{query}’와(과) 일치하는 결과가 없어요.",
+  "location.searchFailed": "지금은 장소 검색을 사용할 수 없어요. 잠시 후 다시 시도하세요.",
+  "location.sendPlace": "이 장소 보내기",
+  "location.pinHint": "보내려는 위치에 핀이 오도록 지도를 끌어 주세요.",
+  "location.sendSpot": "이 위치 보내기",
+  "location.pinned": "지정한 위치",
   "emoji.smileys": "표정",
   "emoji.gestures": "손동작",
   "emoji.hearts": "하트",
@@ -237,11 +317,53 @@ export const ko: Translation<typeof en> = {
   "contactSheet.contacts": "연락처",
   "contactSheet.noMatch": "아직 일치하는 사람이 없어요.",
   "contactSheet.empty": "누군가와 채팅하거나 통화하면 여기에 연락처가 나타나요.",
+  "sticker.search": "스티커 검색",
+  "sticker.searchNote": "스티커 이름으로 검색해요",
+  "sticker.noResults": "“{query}”에 맞는 스티커가 없어요",
+  "sticker.sections": "스티커 팩",
+  "sticker.recent": "최근 사용",
+  "sticker.favourites": "즐겨찾기",
+  "sticker.yours": "내 스티커",
+  "sticker.create": "만들기",
+  "sticker.createLabel": "사진으로 스티커 만들기",
+  "sticker.sendNamed": "스티커 보내기: {name}",
+  "sticker.sendPicture": "이 스티커 보내기",
+  "sticker.addFavourite": "즐겨찾기에 추가",
+  "sticker.removeFavourite": "즐겨찾기에서 삭제",
+  "sticker.favourited": "즐겨찾는 스티커에 추가했어요",
+  "sticker.unfavourited": "즐겨찾는 스티커에서 삭제했어요",
+  "sticker.favouriteFailed": "이 기기에 스티커를 저장하지 못했어요.",
+  "sticker.delete": "스티커 삭제",
+  "sticker.deleted": "스티커를 삭제했어요",
+  "sticker.credit": "애니메이션 스티커 제공: Google Noto Emoji, CC BY 4.0 라이선스",
+  "stickerMaker.title": "새 스티커",
+  "stickerMaker.preview": "스티커가 이렇게 보여요",
+  "stickerMaker.hint": "사진을 드래그해서 위치를 정하세요. 손가락을 벌리거나 슬라이더로 확대/축소하세요.",
+  "stickerMaker.zoom": "확대/축소",
+  "stickerMaker.zoomIn": "확대",
+  "stickerMaker.zoomOut": "축소",
+  "stickerMaker.shape": "스티커 모양",
+  "stickerMaker.rounded": "둥근 모양",
+  "stickerMaker.cutOut": "인물 오려내기",
+  "stickerMaker.cutting": "인물을 찾는 중…",
+  "stickerMaker.noPerson": "이 사진에는 오려낼 사람이 없어 둥근 모양으로 유지돼요.",
+  "stickerMaker.cutFailed": "이 기기에서는 인물 오려내기를 사용할 수 없어 둥근 모양으로 유지돼요.",
+  "stickerMaker.outline": "흰색 테두리",
+  "stickerMaker.send": "스티커 보내기",
   "wallpaper.title": "채팅 테마",
   "wallpaper.applied": "{name} 적용됨",
   "wallpaper.chatOnly": "채팅 테마는 이 채팅에만 적용돼요.",
   "wallpaper.defaultHint": "자체 테마가 없는 채팅에 사용돼요.",
   "wallpaper.default": "기본",
+  "wallpaper.doodles": "낙서",
+  "wallpaper.sage": "세이지",
+  "wallpaper.mint": "민트",
+  "wallpaper.sky": "하늘",
+  "wallpaper.iris": "아이리스",
+  "wallpaper.lavender": "라벤더",
+  "wallpaper.blush": "블러시",
+  "wallpaper.peach": "피치",
+  "wallpaper.butter": "버터",
   "wallpaper.paper": "종이",
   "wallpaper.dusk": "황혼",
   "wallpaper.ocean": "바다",
@@ -268,11 +390,11 @@ export const ko: Translation<typeof en> = {
   "info.sentToChannel_one": "이 채널의 다른 사람 {count}명에게 보냈어요.",
   "info.sentToChannel_other": "이 채널의 다른 사람 {count}명에게 보냈어요.",
   "preview.deletedYou": "내가 이 메시지를 삭제했어요",
-  deleteOne: "메시지를 삭제할까요?",
-  scrollDown: "최신 메시지로 이동",
+  "deleteOne": "메시지를 삭제할까요?",
+  "scrollDown": "최신 메시지로 이동",
   "messages": "메시지",
-  newBelow_one: "새 메시지 {count}개",
-  newBelow_other: "새 메시지 {count}개",
+  "newBelow_one": "새 메시지 {count}개",
+  "newBelow_other": "새 메시지 {count}개",
   "react.more": "더 많은 반응",
   "react.title": "반응",
   "react.all": "전체 {count}",
@@ -309,388 +431,277 @@ export const ko: Translation<typeof en> = {
   "schedule.period": "오전 또는 오후",
   "info.noTime": "시간이 기록되지 않음",
   "msg.privately": "개인 메시지 보내기",
-  "recordingVideoNames_one": "{names} 동영상 녹화 중",
-  "recordingVideoNames_other": "{names} 동영상 녹화 중",
-  "preview.videoNote": "동영상 메시지",
-  "videoNote.record": "동영상 메시지 녹화",
-  "videoNote.holdHint": "누르고 있으면 동영상 녹화, 손을 떼면 전송",
-  "videoNote.switchToVideo": "동영상 메시지로 전환",
-  "videoNote.switchToVoice": "음성 메시지로 전환",
-  "videoNote.send": "동영상 메시지 보내기",
-  "videoNote.flip": "카메라 전환",
-  "videoNote.camera": "카메라 미리보기",
-  "videoNote.time": "녹화 시간",
-  "videoNote.locked": "동영상 메시지 녹화 중. 끝나면 보내세요.",
-  "videoNote.hold": "동영상 메시지 녹화 중. 손을 떼면 전송돼요.",
-  "videoNote.limitSent": "동영상 메시지는 최대 1분까지 녹화할 수 있어서 바로 보냈어요.",
-  "videoNote.play": "동영상 메시지 재생",
-  "videoNote.pause": "동영상 메시지 일시 정지",
-  "videoNote.length": "동영상 메시지 · {length}",
-  "videoNote.load": "동영상 메시지 불러오기",
-  "videoNote.muted": "소리 없이 재생 중",
-  "videoNote.yours": "내 동영상 메시지",
-  "videoNote.theirs": "동영상 메시지",
-  "intro.encrypted": "메시지와 통화는 종단간 암호화돼요. 이 채팅에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
-  "intro.learnMore": "자세히 알아보기",
-  "intro.encryptedGroup": "메시지와 통화는 종단간 암호화돼요. 이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "아직 지나지 않은 시간을 선택하세요.",
-  "wallpaper.doodles": "낙서",
-  "wallpaper.sage": "세이지",
-  "wallpaper.mint": "민트",
-  "wallpaper.sky": "하늘",
-  "wallpaper.iris": "아이리스",
-  "wallpaper.lavender": "라벤더",
-  "wallpaper.blush": "블러시",
-  "wallpaper.peach": "피치",
-  "wallpaper.butter": "버터",
-  "sticker.search": "스티커 검색",
-  "sticker.searchNote": "스티커 이름으로 검색해요",
-  "sticker.noResults": "“{query}”에 맞는 스티커가 없어요",
-  "sticker.sections": "스티커 팩",
-  "sticker.recent": "최근 사용",
-  "sticker.favourites": "즐겨찾기",
-  "sticker.yours": "내 스티커",
-  "sticker.create": "만들기",
-  "sticker.createLabel": "사진으로 스티커 만들기",
-  "sticker.sendNamed": "스티커 보내기: {name}",
-  "sticker.addFavourite": "즐겨찾기에 추가",
-  "sticker.removeFavourite": "즐겨찾기에서 삭제",
-  "sticker.favourited": "즐겨찾는 스티커에 추가했어요",
-  "sticker.unfavourited": "즐겨찾는 스티커에서 삭제했어요",
-  "sticker.favouriteFailed": "이 기기에 스티커를 저장하지 못했어요.",
-  "sticker.delete": "스티커 삭제",
-  "sticker.deleted": "스티커를 삭제했어요",
-  "sticker.credit": "애니메이션 스티커 제공: Google Noto Emoji, CC BY 4.0 라이선스",
-  "stickerMaker.title": "새 스티커",
-  "stickerMaker.preview": "스티커가 이렇게 보여요",
-  "stickerMaker.hint": "사진을 드래그해서 위치를 정하세요. 손가락을 벌리거나 슬라이더로 확대/축소하세요.",
-  "stickerMaker.zoom": "확대/축소",
-  "stickerMaker.zoomIn": "확대",
-  "stickerMaker.zoomOut": "축소",
-  "stickerMaker.shape": "스티커 모양",
-  "stickerMaker.rounded": "둥근 모양",
-  "stickerMaker.cutOut": "인물 오려내기",
-  "stickerMaker.cutting": "인물을 찾는 중…",
-  "stickerMaker.noPerson": "이 사진에는 오려낼 사람이 없어 둥근 모양으로 유지돼요.",
-  "stickerMaker.cutFailed": "이 기기에서는 인물 오려내기를 사용할 수 없어 둥근 모양으로 유지돼요.",
-  "stickerMaker.outline": "흰색 테두리",
-  "stickerMaker.send": "스티커 보내기",
-  "sticker.sendPicture": "이 스티커 보내기",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "여러 번 전달됨",
+  "forward.search": "채팅 검색",
+  "forward.picked": "선택한 채팅",
+  "forward.chats": "채팅",
+  "forward.unpick": "{name} 빼기",
+  "forward.send": "보내기",
+  "forward.count": "{n}/{max}",
+  "forward.pickOne": "채팅 1개 선택",
+  "forward.pickUpTo": "채팅을 최대 {count}개까지 선택",
+  "forward.forwardedNote": "이미 전달된 메시지라서 한 번에 그룹 하나에만 보낼 수 있어요.",
+  "forward.manyNote": "여러 번 전달된 메시지예요. 소문이 퍼지는 것을 막기 위해 한 번에 채팅 하나에만 보낼 수 있어요.",
+  "forward.limitChats": "한 번에 최대 {count}개의 채팅으로 전달할 수 있어요",
+  "forward.limitGroups": "전달된 메시지는 한 번에 그룹 하나에만 보낼 수 있어요",
+  "forward.noMatch": "‘{query}’와(과) 일치하는 채팅이 없어요",
+  "forward.noChats": "아직 전달할 채팅이 없어요",
+  "forward.doneChats_one": "채팅 {count}개에 전달했어요",
+  "forward.doneChats_other": "채팅 {count}개에 전달했어요",
+  "searchWeb.action": "웹에서 검색",
+  "searchWeb.title": "웹에서 검색할까요?",
+  "searchWeb.body": "사실인지 확인할 수 있도록 이 메시지의 내용이 Parley 밖의 새 탭에서 Google로 전송돼요. 채팅의 다른 내용은 함께 전송되지 않아요.",
+  "searchWeb.go": "검색",
+  "preview.payment": "결제",
+  "preview.paymentRequest": "결제 요청",
+  "pay.preview.request": "{amount} 요청",
+  "pay.preview.send": "{amount} 결제",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "결제",
+  "pay.copyId": "UPI ID 복사",
+  "pay.note.unverified": "Parley는 돈을 옮기지 않으며 결제 내역을 볼 수 없어요. ‘결제함’과 ‘받음’은 사람들이 여기서 누르는 표시일 뿐이니, 믿기 전에 UPI 앱이나 은행에서 확인하세요.",
+  "pay.note.appRefuses": "UPI 앱에서 이 결제가 열리지 않으면 앱에서 직접 {id}(으)로 결제하거나 QR 코드를 스캔하세요.",
+  "pay.chooser": "결제 수단",
+  "pay.payShare": "{amount} 결제",
+  "pay.payWithUpi": "UPI로 결제",
+  "pay.iPaid": "결제했어요",
+  "pay.shareId": "내 UPI ID 공유",
+  "pay.shared": "내 UPI ID가 카드에 표시돼요",
+  "pay.received": "받았어요",
+  "pay.notReceived": "받지 못했어요",
+  "pay.label.send": "결제",
+  "pay.label.split_one": "더치페이 · {count}명",
+  "pay.label.split_other": "더치페이 · {count}명",
+  "pay.label.request": "결제 요청",
+  "pay.stranger.title": "{name}님은 연락처에 없어요.",
+  "pay.stranger.body": "아는 사람에게만 결제하세요.",
+  "pay.stranger.bodySend": "돈을 받을 때는 PIN이나 코드가 절대 필요하지 않아요.",
+  "pay.details": "상세 정보",
+  "pay.detailsTitle": "결제 상세 정보",
+  "pay.qr.title": "UPI로 결제",
+  "pay.qr.noApp": "이 휴대폰에서 UPI 앱이 열리지 않았어요. UPI 앱이 있는 휴대폰으로 이 코드를 스캔하세요.",
+  "pay.noAppToast": "이 휴대폰에 UPI 앱이 없어요. 카드의 상세 정보에 있는 QR 코드를 다른 휴대폰으로 스캔하세요.",
+  "pay.qr.to": "받는 사람: {name}",
+  "pay.qr.toFor": "받는 사람: {name} · {note}",
+  "pay.qr.label": "{name}님에게 {amount}을(를) 결제하는 UPI QR 코드",
+  "pay.qr.scan": "UPI 앱으로 스캔",
+  "pay.qr.scanShare": "다른 휴대폰으로 스캔해서 {amount} 결제",
+  "pay.upiId": "UPI ID",
+  "pay.strangerSheet.title": "모르는 사람에게 결제할까요?",
+  "pay.strangerSheet.body": "{name}님은 연락처에 없어요. 사기범은 진짜처럼 보이는 결제 요청을 보내요. 상대가 누구인지, 무엇을 위한 결제인지 알 때만 결제하세요.",
+  "pay.strangerSheet.tip1": "UPI 앱에 결제할 계좌의 예금주가 표시돼요. PIN을 입력하기 전에 이름을 확인하세요.",
+  "pay.strangerSheet.tip2": "돈을 받을 때는 절대 UPI PIN을 입력하지 않아요.",
+  "pay.strangerSheet.payAnyway": "그래도 결제",
+  "pay.cancel.title": "이 요청을 취소할까요?",
+  "pay.cancel.body": "카드에 취소됐다고 표시되며, 더 이상 Parley에서 누구도 결제할 수 없어요.",
+  "pay.cancel.action": "요청 취소",
+  "pay.cancel.sendTitle": "이 결제를 취소할까요?",
+  "pay.cancel.sendBody": "카드에 취소됐다고 표시돼요. 이미 UPI 앱에서 결제했다면 그 결제는 취소되지 않아요.",
+  "pay.cancel.sendAction": "결제 취소",
+  "pay.status.due": "아직 결제 안 됨",
+  "pay.status.dueYou": "아직 결제 안 됨",
+  "pay.status.waiting": "{name}님의 결제를 기다리는 중",
+  "pay.status.paid": "결제함 · {name}님의 확인을 기다리는 중",
+  "pay.status.paidYou": "결제함 · 내 확인을 기다리는 중",
+  "pay.status.received": "받음 · {name}님이 확인함",
+  "pay.status.receivedYou": "받음 · 내가 확인함",
+  "pay.status.missing": "{name}님이 아직 받지 못했다고 했어요",
+  "pay.status.missingYou": "아직 받지 못했다고 알렸어요",
+  "pay.status.declined": "{name}님이 거절했어요",
+  "pay.status.declinedYou": "거절했어요",
+  "pay.status.askedId": "{name}님이 나에게 결제하려고 해요. 받으려면 내 UPI ID를 공유하세요.",
+  "pay.status.waitingId": "{name}님의 UPI ID를 기다리는 중",
+  "pay.status.cancelled": "{name}님이 이 요청을 취소했어요",
+  "pay.status.cancelledYou": "이 요청을 취소했어요",
+  "pay.status.cancelledSend": "{name}님이 이 결제를 취소했어요",
+  "pay.status.cancelledSendYou": "이 결제를 취소했어요",
+  "pay.status.cancelledSplit": "취소됨",
+  "pay.tally": "{total}명 중 {received}명 받음",
+  "pay.confirmShort": "확인",
+  "pay.chip.due": "미결제",
+  "pay.chip.paid": "결제함",
+  "pay.chip.received": "받음",
+  "pay.chip.missing": "받지 못함",
+  "pay.chip.declined": "거절함",
+  "pay.paid.title": "결제 완료로 표시",
+  "pay.paid.body": "{name}님에게 {amount}을(를) 결제했다고 알려요. 상대방에게 입금 확인을 요청해요.",
+  "pay.paid.utr": "UPI 거래 ID(선택 사항)",
+  "pay.paid.utrHint": "결제 후 UPI 앱에 표시되는 12자리 UTR 또는 거래 ID예요.",
+  "pay.paid.notYet": "아직 안 함",
+  "pay.confirm.title": "{name}님의 결제",
+  "pay.confirm.said": "{name}님이 {amount}을(를) 결제했다고 해요. 계좌에 들어왔나요?",
+  "pay.confirm.notSaid": "{name}님이 아직 {amount}을(를) 결제했다고 알리지 않았어요. 다른 방법으로 받았다면 받음으로 표시하세요.",
+  "pay.confirm.check": "먼저 UPI 앱이나 은행에서 확인하세요. Parley는 결제 내역을 볼 수 없어요.",
+  "pay.utr": "거래 ID",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "결제함 · {time}",
+  "pay.detail.received": "받음 · {time}",
+  "pay.detail.missing": "받지 못함 · {time}",
+  "pay.payTo": "받는 사람",
+  "pay.noIdYet": "아직 공유된 UPI ID가 없어요",
+  "pay.from": "보내는 사람",
+  "pay.who": "결제할 사람",
+  "pay.markReceived": "받음으로 표시",
+  "pay.unpaid": "아직 결제 안 했어요",
+  "pay.decline": "요청 거절",
+  "pay.declineSend": "결제 거절",
+  "pay.sheetTitle": "결제",
+  "pay.form.request": "돈 요청",
+  "pay.form.send": "돈 보내기",
+  "pay.form.payWho": "누구에게 결제할까요?",
+  "pay.form.total": "합계",
+  "pay.form.amount": "금액",
+  "pay.form.limit": "결제 1건당 최대 {max}",
+  "pay.form.each_one": "1명에게서 {each}",
+  "pay.form.each_other": "{count}명에게서 각각 {each}",
+  "pay.form.eachWithYou_one": "나를 포함해 {count}명이 나눠 각자 {each}",
+  "pay.form.eachWithYou_other": "나를 포함해 {count}명이 나눠 각자 {each}",
+  "pay.form.notePlaceholder": "무엇을 위한 건가요? (선택 사항)",
+  "pay.form.note": "메모",
+  "pay.form.splitWith": "함께 나눌 사람",
+  "pay.form.all": "모두",
+  "pay.form.none": "없음",
+  "pay.form.equally": "똑같이",
+  "pay.form.custom": "금액 직접 입력",
+  "pay.form.withMe": "내 몫도 포함",
+  "pay.form.withMeSub": "내가 계산했고 내 몫은 내가 부담해요",
+  "pay.form.shareOf": "{name}님의 몫",
+  "pay.form.paidTo": "내 UPI ID로 받아요",
+  "pay.form.change": "변경",
+  "pay.form.savedForNext": "다음에 쓸 수 있도록 설정 → 결제에 저장돼요. 다른 사람은 내가 보낸 카드에서만 볼 수 있어요.",
+  "pay.form.idFromCard": "{name}님이 보낸 결제 카드에서",
+  "pay.form.noIdKnown": "{name}님이 아직 UPI ID를 공유하지 않았어요. Parley가 카드에서 UPI ID를 요청하며, 공유되면 결제할 수 있어요.",
+  "pay.form.footnote": "돈을 보내고 받는 것은 모두 내 UPI 앱에서 해요. Parley는 내 은행 정보나 PIN을 절대 볼 수 없어요.",
+  "pay.form.pickSomeone": "한 명 이상 선택하세요.",
+  "pay.form.pickPayee": "결제할 사람을 선택하세요.",
+  "pay.form.enterAmount": "금액을 입력하세요.",
+  "pay.form.range": "{min}에서 {max} 사이의 금액을 입력하세요.",
+  "pay.form.shareRange": "1인당 금액은 {min}에서 {max} 사이여야 해요.",
+  "pay.form.requestAmount": "{amount} 요청",
+  "pay.form.requestAction": "돈 요청",
+  "pay.form.payAmount": "{amount} 결제",
+  "pay.form.payAction": "결제",
+  "pay.form.askId": "{name}님에게 UPI ID 요청",
+  "wallpaper.tabs": "테마 섹션",
+  "wallpaper.tabBackground": "배경",
+  "wallpaper.tabChat": "채팅",
+  "wallpaper.bubble.classic": "클래식",
+  "wallpaper.bubble.soft": "소프트",
+  "wallpaper.bubble.outline": "외곽선",
+  "wallpaper.bubble.glass": "글래스",
+  "wallpaper.bubble.sharp": "샤프",
+  "wallpaper.bubble.pill": "알약",
+  "wallpaper.bubble.plain": "단순",
+  "wallpaper.bubble.original": "오리지널",
+  "wallpaper.bubble.candy": "캔디",
+  "wallpaper.bubble.forest": "숲",
+  "wallpaper.bubbleApplied": "{name} 말풍선을 적용했어요",
+  "wallpaper.bubbleGroup": "말풍선 스타일",
+  "wallpaper.bubbleColours": "색상",
+  "wallpaper.customColour": "사용자 지정 색상",
+  "wallpaper.hue": "색조",
+  "wallpaper.shade": "채도 및 밝기",
+  "wallpaper.bubbleHint": "내가 보내는 메시지와 받는 메시지 모두에 이 스타일이 적용돼요.",
+  "wallpaper.bubbleDefault": "기본({name})",
+  "wallpaper.uploadTile": "업로드",
+  "wallpaper.cat.basic": "기본",
+  "wallpaper.poppy": "양귀비",
+  "wallpaper.reeds": "갈대",
+  "wallpaper.wheat": "밀",
+  "wallpaper.dots": "물방울",
+  "wallpaper.grid": "격자",
+  "wallpaper.waves": "물결",
+  "wallpaper.rings": "고리",
+  "wallpaper.circles": "원",
+  "wallpaper.triangles": "삼각형",
+  "wallpaper.diamonds": "다이아몬드",
+  "wallpaper.cream": "크림",
+  "wallpaper.stone": "스톤",
+  "wallpaper.coral": "코랄",
+  "wallpaper.teal": "틸",
+  "wallpaper.rose": "로즈",
+  "wallpaper.fog": "안개",
+  "wallpaper.sand": "모래",
+  "wallpaper.pearl": "펄",
+  "wallpaper.cat.shapes": "도형",
+  "wallpaper.fern": "고사리",
+  "wallpaper.olive": "올리브",
+  "wallpaper.arches": "아치",
+  "wallpaper.bands": "띠",
+  "wallpaper.blocks": "블록",
+  "wallpaper.orbit": "궤도",
+  "wallpaper.cat.art": "아트워크",
+  "wallpaper.leaves": "나뭇잎",
+  "wallpaper.sleepyOtter": "잠자는 수달",
+  "wallpaper.paperBoats": "종이배",
+  "wallpaper.mossHillside": "이끼 언덕",
+  "wallpaper.tangerineDunes": "귤빛 사구",
+  "wallpaper.blueTiles": "파란 타일",
+  "wallpaper.cherryBlossom": "벚꽃",
+  "wallpaper.nightHarbour": "밤의 항구",
+  "wallpaper.lavenderClouds": "라벤더 구름",
+  "wallpaper.mistyPines": "안개 낀 소나무",
+  "wallpaper.openOcean": "탁 트인 바다",
+  "wallpaper.creamMarble": "크림 대리석",
+  "wallpaper.linenPaper": "리넨 종이",
+  "wallpaper.rainyNight": "비 오는 밤",
+  "wallpaper.desertDunes": "사막 모래언덕",
+  "wallpaper.inkMountains": "수묵 산수",
+  "wallpaper.plumSilk": "자두빛 실크",
+  "wallpaper.watercolourWash": "수채화 번짐",
+  "wallpaper.milkyWayLake": "은하수 호수",
+  "wallpaper.northernLights": "북극광",
+  "wallpaper.autumnBirches": "가을 자작나무",
+  "wallpaper.pastelTerrazzo": "파스텔 테라조",
+  "wallpaper.monsteraShadow": "몬스테라 그림자",
+  "wallpaper.monstera": "몬스테라",
+  "wallpaper.garden": "정원",
+  "wallpaper.scribbles": "스케치",
+  "wallpaper.bars": "막대",
+  "wallpaper.moon": "달",
+  "wallpaper.bubble.sticker": "스티커",
+  "wallpaper.bubble.pop": "팝",
+  "wallpaper.bubble.neon": "네온",
+  "wallpaper.bubble.auto": "테마에 맞추기",
+  "wallpaper.cat.basics": "기본",
+  "wallpaper.cat.colours": "색상",
+  "wallpaper.cat.custom": "사용자 지정 색상",
+  "wallpaper.cat.live": "라이브",
+  "wallpaper.cat.photos": "내 사진",
+  "wallpaper.custom": "사용자 지정 색상",
+  "wallpaper.custom.brightness": "밝기",
+  "wallpaper.custom.swatch": "색상 {n}",
+  "wallpaper.live": "라이브",
+  "wallpaper.aurora": "오로라",
+  "wallpaper.tide": "밀물",
+  "wallpaper.glow": "빛",
+  "wallpaper.select": "선택",
+  "wallpaper.cancel": "취소",
+  "wallpaper.selected": "{n}개 선택됨",
+  "wallpaper.deleteSelected": "삭제({n})",
+  "wallpaper.photosDeleted": "사진을 삭제했어요",
+  "wallpaper.photoN": "사진 {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "{count}페이지 중 {n}페이지",
+  "pdf.cantOpen": "이 PDF는 여기에서 열 수 없어요.",
+  "pdf.share": "공유",
+  "pdf.zoomIn": "확대",
+  "pdf.zoomOut": "축소",
+  "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley에서 표시할 수 없는 파일 형식이에요. 다른 앱에서 열거나 저장하세요.",
+  "doc.openElsewhere": "다른 앱에서 열기",
+  "doc.cantRead": "이 파일은 여기에서 표시할 수 없어요.",
+  "doc.cutShort": "긴 파일의 앞부분만 표시하고 있어요. 전체를 보려면 저장하세요.",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

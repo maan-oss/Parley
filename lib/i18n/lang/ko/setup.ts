@@ -14,12 +14,12 @@ export const ko: Translation<typeof en> = {
   "alerts.title": "알림을 받을까요?",
   "alerts.text": "메시지나 통화를 놓치지 않도록요.",
   "step.alerts": "알림",
-  label: "Parley 설정하기",
-  labelAgain: "Parley 다시 설정하기",
-  close: "설정 닫기",
-  skipSetup: "설정 건너뛰기",
-  finish: "완료",
-  progress: "{total}단계 중 {step}단계",
+  "label": "Parley 설정하기",
+  "labelAgain": "Parley 다시 설정하기",
+  "close": "설정 닫기",
+  "skipSetup": "설정 건너뛰기",
+  "finish": "완료",
+  "progress": "{total}단계 중 {step}단계",
   "stepper.done": "{step}: 완료. 다시 보기",
   "stepper.current": "{step}: 현재 단계",
   "stepper.next": "{step}: 아직 안 함",
@@ -27,7 +27,7 @@ export const ko: Translation<typeof en> = {
   "alerts.list": "받게 되는 알림",
   "alerts.messages": "새 메시지 (1:1 및 그룹)",
   "alerts.calls": "걸려 온 통화와 부재중 통화",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "메시지와 통화에 설정한 알림",
   "alerts.turningOn": "켜는 중…",
   "alerts.turnOn": "알림 받기",
   "alerts.notNow": "나중에",
@@ -47,6 +47,6 @@ export const ko: Translation<typeof en> = {
   "alerts.deniedText": "알림을 받으려면 브라우저 설정에서 이 사이트의 알림을 허용한 뒤, 설정 → 알림에서 켜 주세요. 알림이 없어도 Parley는 사용할 수 있어요.",
   "alerts.unsupportedTitle": "이 브라우저에서는 알림을 표시할 수 없어요",
   "alerts.unsupportedText": "알림이 없어도 Parley는 사용할 수 있어요. iPhone과 iPad에서는 Parley를 홈 화면에 추가한 뒤 홈 화면에서 열고, 설정 → 알림에서 알림을 켜 주세요.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "채팅을 가져오는 중…",
+  "alerts.noneOn": "세 가지 모두 꺼져 있어서 Parley가 이 기기에서 알림 권한을 요청하지 않아요.",
 };

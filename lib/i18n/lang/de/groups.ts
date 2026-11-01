@@ -25,7 +25,7 @@ export const de: Translation<typeof en> = {
   "join.requestNote": "In dieser Gruppe werden neue Mitglieder erst von einem Admin freigegeben. Der Admin entscheidet, ob Sie hineinkommen.",
   "join.requested": "Anfrage gesendet. Ein Admin prüft sie.",
   "join.requestedNote": "Sie werden hineingelassen, sobald ein Admin Sie freigibt. Sie können diese Seite schließen.",
-  "community.title": "Communities",
+  "community.title": "Communitys",
   "community.new": "Neue Community",
   "community.name": "Name der Community",
   "community.about": "Worum geht es? (optional)",
@@ -66,6 +66,35 @@ export const de: Translation<typeof en> = {
   "admin.everyone": "Alle",
   "admin.onlyAdmins": "Nur Admins",
   "admin.note": "Admins dürfen das immer. Änderungen erscheinen für alle in der Gruppe.",
+  "admin.tags": "Mitgliedslabels festlegen",
+  "admin.tagsText": "Alle: Jedes Mitglied legt sein eigenes Label fest, und Administratoren können das Label aller festlegen. Nur Administratoren: Nur Administratoren legen Labels fest.",
+  "tags.yours": "Ihr Mitgliedslabel",
+  "tags.addHint": "Ein kurzes Label neben Ihrem Namen in dieser Gruppe, z. B. „Kassenwart“",
+  "tags.label": "Mitgliedslabel",
+  "tags.hint": "Alle in der Gruppe sehen es neben dem Namen, bei Nachrichten und in der Mitgliederliste. Es ist mit dem Gruppenschlüssel verschlüsselt, genau wie der Gruppenname. Lassen Sie das Feld leer, um es zu entfernen.",
+  "tags.forName": "Mitgliedslabel von {name}",
+  "tags.set": "Mitgliedslabel festlegen",
+  "tags.edit": "Mitgliedslabel bearbeiten",
+  "tags.clear": "Mitgliedslabel entfernen",
+  "tags.saved": "Mitgliedslabel gespeichert",
+  "tags.cleared": "Mitgliedslabel entfernt",
+  "tags.noKey": "Dieses Gerät kann den Schlüssel dieser Gruppe noch nicht lesen, daher können hier keine Labels festgelegt werden.",
+  "share.title": "{name} hinzufügen?",
+  "share.lead": "{name} wird zu {group} hinzugefügt.",
+  "share.history": "Aktuelle Nachrichten teilen",
+  "share.none": "Nicht teilen",
+  "share.day": "Letzte 24 Stunden",
+  "share.week": "Letzte 7 Tage",
+  "share.hundred": "Letzte 100 Nachrichten",
+  "share.messages_one": "{count} Nachricht",
+  "share.messages_other": "{count} Nachrichten",
+  "share.countNone": "Keine",
+  "share.note": "Sie werden von diesem Gerät aus geteilt und nur für die Geräte von {name} verschlüsselt: Der Parley-Server kann sie nicht lesen. Die Gruppe sieht, dass Sie aktuelle Nachrichten geteilt haben.",
+  "share.add": "Hinzufügen",
+  "share.addShare": "Hinzufügen und teilen",
+  "share.done_one": "{name} hinzugefügt und {count} aktuelle Nachricht geteilt",
+  "share.done_other": "{name} hinzugefügt und {count} aktuelle Nachrichten geteilt",
+  "share.failed": "{name} wurde hinzugefügt, aber die aktuellen Nachrichten konnten nicht geteilt werden.",
   "summary.none": "Alle können Infos bearbeiten, senden und Personen hinzufügen",
   "summary.e": "Nur Admins können Infos bearbeiten",
   "summary.s": "Nur Admins können senden",
@@ -138,50 +167,21 @@ export const de: Translation<typeof en> = {
   "invite.scan": "Scannen Sie mit der Kamera eines Telefons, um {name} beizutreten.",
   "invite.sendTitle": "Einladung senden an…",
   "invite.sent": "Einladung an {chat} gesendet",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Jemand außerhalb Ihrer Kontakte hat Sie zu dieser Gruppe hinzugefügt",
+  "safety.about": "Über diese Gruppe",
+  "safety.addedBy": "{name} hat Sie hinzugefügt",
+  "safety.notContact": "Nicht in Ihren Kontakten",
+  "safety.members_one": "{count} Mitglied",
+  "safety.members_other": "{count} Mitglieder",
+  "safety.contactsIn_one": "{names} aus Ihren Kontakten ist dabei",
+  "safety.contactsIn_other": "{count} Ihrer Kontakte sind dabei, darunter {names}",
+  "safety.noContacts": "Keiner Ihrer Kontakte ist dabei",
+  "safety.made": "Erstellt {when}",
+  "safety.madeOn": "Erstellt am {date}",
+  "safety.community": "Teil der Community {name}",
+  "safety.warning": "Betrüger fügen Personen zu Gruppen hinzu, um gefälschte Jobangebote, Anlagetipps und Links zu verbreiten. Wenn Sie nicht wissen, wer Sie hinzugefügt hat, verlassen Sie die Gruppe, ohne sie zu öffnen.",
+  "safety.exit": "Gruppe verlassen",
+  "safety.stay": "Bleiben",
+  "safety.quiet": "Ihre Nachrichten bleiben verborgen, und sie macht keinen Ton, bis Sie sich entscheiden.",
+  "safety.left": "Sie haben die Gruppe verlassen",
 };

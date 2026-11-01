@@ -45,8 +45,8 @@ export const de: Translation<typeof en> = {
   "interestGroup.home": "Essen, Zuhause und Familie",
   "interestGroup.learn": "Lernen und Arbeit",
   "interestGroup.world": "Reisen und Gemeinschaft",
-  within: "Im Umkreis von {km} km",
-  kmUnder: "Unter 1 km",
+  "within": "Im Umkreis von {km} km",
+  "kmUnder": "Unter 1 km",
   "range.km": "{km} km",
   "range.2": "Ihre Nachbarschaft",
   "range.10": "Ihr Stadtteil",
@@ -54,7 +54,6 @@ export const de: Translation<typeof en> = {
   "range.50": "Ihre Stadt und Orte in der Nähe",
   "range.any": "Überall",
   "range.anyText": "Die Entfernung spielt keine Rolle",
-
   "speak.search": "Sprachen suchen",
   "speak.suggested": "Schnellauswahl",
   "speak.yours": "Ihre Sprachen",
@@ -65,7 +64,6 @@ export const de: Translation<typeof en> = {
   "speak.interests.text": "Wählen Sie ein paar Dinge aus, die Sie mögen. Mit Personen, die dieselben Interessen haben, kommt man leichter ins Gespräch.",
   "speak.interests.count": "{count} von {max} ausgewählt",
   "speak.interests.upTo": "Wählen Sie bis zu {max} aus.",
-
   "nearby.useLocation": "Meinen Standort verwenden",
   "nearby.locating": "Ihr Standort wird ermittelt…",
   "nearby.denied": "Ihr Browser teilt Ihren Standort nicht. Suchen Sie stattdessen Ihre Gegend.",
@@ -85,7 +83,6 @@ export const de: Translation<typeof en> = {
   "visibility.everyoneText": "Jede Person, die mit Ihnen eine Sprache, ein Interesse oder eine Gegend teilt.",
   "visibility.contactsText": "Nur Personen, die einen gemeinsamen Freund mit Ihnen haben.",
   "visibility.nobodyText": "Niemand kann Sie unter Personen finden. Ihre Chats sind davon nicht betroffen.",
-
   "transparency.title": "Was andere sehen und was Parley speichert",
   "transparency.shows": "Andere sehen",
   "transparency.showsText": "Ihren Namen, Benutzernamen, Ihr Foto und Ihre Info-Zeile (falls sie das sehen können), Ihre Nachbarschaft, Ihre Sprachen und Ihre Interessen.",
@@ -94,14 +91,12 @@ export const de: Translation<typeof en> = {
   "transparency.why": "Warum eine Person vorgeschlagen wird",
   "transparency.whyText": "Es werden nur die Angaben auf dieser Seite verwendet: Nähe, gemeinsame Sprachen, gemeinsame Interessen und gemeinsame Freunde. Jeder Vorschlag sagt, worauf er beruht.",
   "transparency.export": "Meine Daten für Personen kennenlernen herunterladen",
-
   "section.title": "Personen kennenlernen",
   "section.sub": "Personen finden nach Sprache, Gegend und Interessen",
   "section.languages": "Sprachen",
   "section.interests": "Interessen",
   "section.area": "Ihre Gegend",
   "section.none": "Nicht festgelegt",
-
   "people.title": "Personen",
   "people.forYou": "Für Sie",
   "people.requests": "Anfragen",
@@ -121,7 +116,6 @@ export const de: Translation<typeof en> = {
   "people.loading": "Personen werden gesucht…",
   "people.loadFailed": "Personen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "people.retry": "Erneut versuchen",
-
   "card.away": "{km} km entfernt",
   "card.nearAway": "Unter 1 km entfernt",
   "card.sayHi": "Hallo sagen",
@@ -129,18 +123,16 @@ export const de: Translation<typeof en> = {
   "card.requested": "Anfrage gesendet",
   "card.takeBack": "Zurückziehen",
   "card.why": "Warum Sie {name} sehen",
-
   "reason.nearby": "{km} km von Ihnen entfernt",
   "reason.nearbyUnder": "Unter 1 km von Ihnen entfernt",
   "reason.language": "Spricht {languages}",
   "reason.interest": "Mag {interests}",
   "reason.mutual_one": "1 gemeinsamer Freund",
   "reason.mutual_other": "{count} gemeinsame Freunde",
-
   "sayHi.title": "Hallo an {name} sagen",
   "sayHi.text": "Fügen Sie gern eine kurze Notiz hinzu. {name} kann annehmen oder ablehnen. Bei einer Absage erfährt niemand sonst davon, und Sie können nach {days} Tagen erneut fragen.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Die Person kann annehmen oder ablehnen. Von einem Nein erfährt sonst niemand, und Sie können nach {days} Tagen erneut fragen.",
+  "sayHi.noteLabel": "Fügen Sie bei Bedarf eine kurze Notiz hinzu",
   "sayHi.note": "Ihre Notiz",
   "sayHi.notePlaceholder": "Worüber möchten Sie sprechen?",
   "sayHi.count": "{count} von {max}",
@@ -149,7 +141,6 @@ export const de: Translation<typeof en> = {
   "sayHi.sent": "Anfrage an {name} gesendet.",
   "sayHi.cancel": "Abbrechen",
   "sayHi.whyTitle": "Warum Sie {name} sehen",
-
   "requests.incoming": "Möchte mit Ihnen sprechen",
   "requests.outgoing": "Sie haben angefragt",
   "requests.waiting": "Wartet auf eine Antwort",
@@ -168,12 +159,9 @@ export const de: Translation<typeof en> = {
   "requests.emptyText": "Wenn jemand mit Ihnen sprechen möchte, erscheint es hier. Anfragen, die Sie senden, werden hier ebenfalls angezeigt.",
   "requests.openChat": "Chat öffnen",
   "requests.more": "Weitere Optionen",
-
   "hidden": "{name} wird {days} Tage lang nicht vorgeschlagen.",
-
   "push.title": "{name} möchte reden",
   "push.body": "Öffnen Sie „Personen“, um zu antworten",
-
   "translate.action": "Übersetzen",
   "translate.showOriginal": "Original anzeigen",
   "translate.showTranslation": "Übersetzung anzeigen",

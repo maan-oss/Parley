@@ -326,4 +326,5 @@ export const fr: Translation<typeof en> = {
   "select.favourited_other": "{count} discussions ajoutées aux favoris",
   "select.unfavourited_one": "{count} discussion retirée des favoris",
   "select.unfavourited_other": "{count} discussions retirées des favoris",
+  "alert.reacted": "A réagi à votre message",
 };

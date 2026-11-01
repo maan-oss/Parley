@@ -66,6 +66,35 @@ export const vi: Translation<typeof en> = {
   "admin.everyone": "Mọi người",
   "admin.onlyAdmins": "Chỉ quản trị viên",
   "admin.note": "Quản trị viên luôn có thể làm tất cả những việc này. Thay đổi sẽ hiện trong nhóm với mọi người.",
+  "admin.tags": "Đặt thẻ thành viên",
+  "admin.tagsText": "Mọi người: mỗi thành viên tự đặt thẻ của mình, quản trị viên có thể đặt thẻ cho bất kỳ ai. Chỉ quản trị viên: chỉ quản trị viên mới đặt thẻ.",
+  "tags.yours": "Thẻ thành viên của bạn",
+  "tags.addHint": "Một nhãn ngắn bên cạnh tên bạn trong nhóm này, ví dụ “Thủ quỹ”",
+  "tags.label": "Thẻ thành viên",
+  "tags.hint": "Mọi người trong nhóm đều thấy thẻ này bên cạnh tên, trong tin nhắn và danh sách thành viên. Thẻ được mã hóa bằng khóa của nhóm, giống như tên nhóm. Để trống để xóa thẻ.",
+  "tags.forName": "Thẻ thành viên của {name}",
+  "tags.set": "Đặt thẻ thành viên",
+  "tags.edit": "Sửa thẻ thành viên",
+  "tags.clear": "Xóa thẻ thành viên",
+  "tags.saved": "Đã lưu thẻ thành viên",
+  "tags.cleared": "Đã xóa thẻ thành viên",
+  "tags.noKey": "Thiết bị này chưa đọc được khóa của nhóm, nên không thể đặt thẻ từ đây.",
+  "share.title": "Thêm {name}?",
+  "share.lead": "{name} sẽ được thêm vào {group}.",
+  "share.history": "Chia sẻ tin nhắn gần đây",
+  "share.none": "Không chia sẻ",
+  "share.day": "24 giờ qua",
+  "share.week": "7 ngày qua",
+  "share.hundred": "100 tin nhắn gần nhất",
+  "share.messages_one": "{count} tin nhắn",
+  "share.messages_other": "{count} tin nhắn",
+  "share.countNone": "Không có",
+  "share.note": "Tin nhắn được chia sẻ từ thiết bị này và chỉ được mã hóa cho các thiết bị của {name}: máy chủ Parley không thể đọc. Nhóm sẽ thấy bạn đã chia sẻ tin nhắn gần đây.",
+  "share.add": "Thêm",
+  "share.addShare": "Thêm và chia sẻ",
+  "share.done_one": "Đã thêm {name} và chia sẻ {count} tin nhắn gần đây",
+  "share.done_other": "Đã thêm {name} và chia sẻ {count} tin nhắn gần đây",
+  "share.failed": "Đã thêm {name}, nhưng không thể chia sẻ tin nhắn gần đây.",
   "summary.none": "Mọi người đều có thể sửa thông tin, gửi tin nhắn và thêm người",
   "summary.e": "Chỉ quản trị viên được sửa thông tin",
   "summary.s": "Chỉ quản trị viên được gửi tin nhắn",
@@ -138,50 +167,21 @@ export const vi: Translation<typeof en> = {
   "invite.scan": "Quét bằng camera điện thoại để tham gia {name}.",
   "invite.sendTitle": "Gửi lời mời đến…",
   "invite.sent": "Đã gửi lời mời đến {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Một người không có trong danh bạ đã thêm bạn vào nhóm này",
+  "safety.about": "Về nhóm này",
+  "safety.addedBy": "{name} đã thêm bạn",
+  "safety.notContact": "Không có trong danh bạ của bạn",
+  "safety.members_one": "{count} thành viên",
+  "safety.members_other": "{count} thành viên",
+  "safety.contactsIn_one": "{names} trong danh bạ của bạn có trong nhóm",
+  "safety.contactsIn_other": "{count} người trong danh bạ của bạn có trong nhóm, gồm cả {names}",
+  "safety.noContacts": "Không có ai trong danh bạ của bạn ở trong nhóm",
+  "safety.made": "Được tạo {when}",
+  "safety.madeOn": "Được tạo vào {date}",
+  "safety.community": "Thuộc cộng đồng {name}",
+  "safety.warning": "Kẻ lừa đảo thường thêm người vào nhóm để chia sẻ lời mời làm việc giả, mẹo đầu tư và đường liên kết. Nếu bạn không biết ai đã thêm mình, hãy rời nhóm mà không mở.",
+  "safety.exit": "Rời nhóm",
+  "safety.stay": "Ở lại",
+  "safety.quiet": "Tin nhắn của nhóm vẫn bị ẩn và không phát âm thanh cho đến khi bạn quyết định.",
+  "safety.left": "Bạn đã rời nhóm",
 };

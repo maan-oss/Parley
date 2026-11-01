@@ -14,12 +14,12 @@ export const es: Translation<typeof en> = {
   "alerts.title": "¿Activar avisos?",
   "alerts.text": "Para que no te pierdas ningún mensaje ni llamada.",
   "step.alerts": "Avisos",
-  label: "Configura Parley",
-  labelAgain: "Configura Parley de nuevo",
-  close: "Cerrar la configuración",
-  skipSetup: "Omitir configuración",
-  finish: "Terminar",
-  progress: "Paso {step} de {total}",
+  "label": "Configura Parley",
+  "labelAgain": "Configura Parley de nuevo",
+  "close": "Cerrar la configuración",
+  "skipSetup": "Omitir configuración",
+  "finish": "Terminar",
+  "progress": "Paso {step} de {total}",
   "stepper.done": "{step}: hecho. Volver a este paso",
   "stepper.current": "{step}: paso actual",
   "stepper.next": "{step}: pendiente",
@@ -27,7 +27,7 @@ export const es: Translation<typeof en> = {
   "alerts.list": "Te enterarás de",
   "alerts.messages": "Mensajes nuevos, individuales y en grupos",
   "alerts.calls": "Llamadas entrantes y perdidas",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Recordatorios que pones en mensajes y llamadas",
   "alerts.turningOn": "Activando…",
   "alerts.turnOn": "Recibir avisos",
   "alerts.notNow": "Ahora no",
@@ -47,6 +47,6 @@ export const es: Translation<typeof en> = {
   "alerts.deniedText": "Para recibirlos, permite las notificaciones de este sitio en los ajustes del navegador y luego actívalas en Ajustes → Notificaciones. Parley funciona sin ellas.",
   "alerts.unsupportedTitle": "Este navegador no puede mostrar avisos",
   "alerts.unsupportedText": "Parley funciona sin ellos. En iPhone y iPad, añade Parley a tu pantalla de inicio, ábrelo desde allí y activa los avisos en Ajustes → Notificaciones.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Trayendo tus chats…",
+  "alerts.noneOn": "Las tres opciones están desactivadas, así que Parley no pedirá permiso para enviar avisos en este dispositivo.",
 };

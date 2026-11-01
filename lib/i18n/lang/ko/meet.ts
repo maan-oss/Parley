@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ko: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, 기다리는 요청 {count}개",
   "badge_other": "{label}, 기다리는 요청 {count}개",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "음악",
   "interest.cricket": "크리켓",
   "interest.football": "축구",
@@ -26,8 +24,6 @@ export const ko: Translation<typeof en> = {
   "interest.gardening": "정원 가꾸기",
   "interest.pets": "반려동물",
   "interest.volunteering": "봉사활동",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "요가",
   "interest.hiking": "등산",
   "interest.cycling": "자전거",
@@ -43,16 +39,14 @@ export const ko: Translation<typeof en> = {
   "interest.cars": "자동차",
   "interest.chess": "체스",
   "interest.learnLanguages": "언어 배우기",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "스포츠와 운동",
   "interestGroup.screen": "음악, 영화, 게임",
   "interestGroup.create": "예술, 책, 스타일",
   "interestGroup.home": "음식, 집, 가족",
   "interestGroup.learn": "배움과 일",
   "interestGroup.world": "여행과 커뮤니티",
-  within: "{km}km 이내",
-  kmUnder: "1km 미만",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
+  "within": "{km}km 이내",
+  "kmUnder": "1km 미만",
   "range.km": "{km}km",
   "range.2": "내 동네",
   "range.10": "내가 사는 구역",
@@ -60,8 +54,6 @@ export const ko: Translation<typeof en> = {
   "range.50": "내 도시와 근처 도시",
   "range.any": "어디서나",
   "range.anyText": "거리는 상관없어요",
-
-  // Setup: languages and interests.
   "speak.search": "언어 검색",
   "speak.suggested": "빠른 선택",
   "speak.yours": "내 언어",
@@ -72,8 +64,6 @@ export const ko: Translation<typeof en> = {
   "speak.interests.text": "좋아하는 것을 몇 가지 고르세요. 같은 관심사를 가진 사람과는 대화를 시작하기 더 쉬워요.",
   "speak.interests.count": "{max}개 중 {count}개 선택됨",
   "speak.interests.upTo": "최대 {max}개까지 고를 수 있어요.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "내 위치 사용",
   "nearby.locating": "위치를 찾는 중…",
   "nearby.denied": "브라우저에서 위치를 공유하지 않고 있어요. 대신 지역을 검색해 주세요.",
@@ -93,8 +83,6 @@ export const ko: Translation<typeof en> = {
   "visibility.everyoneText": "언어, 관심사 또는 지역을 함께하는 모든 사람이 볼 수 있어요.",
   "visibility.contactsText": "공통 친구가 있는 사람만 볼 수 있어요.",
   "visibility.nobodyText": "사람 탭에서 아무도 회원님을 찾을 수 없어요. 채팅에는 영향이 없어요.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "다른 사람에게 보이는 정보와 Parley가 보관하는 정보",
   "transparency.shows": "다른 사람에게 보이는 정보",
   "transparency.showsText": "이름, 사용자 이름, 사진, 소개 한 줄(볼 수 있는 경우), 동네, 언어, 관심사.",
@@ -103,16 +91,12 @@ export const ko: Translation<typeof en> = {
   "transparency.why": "추천되는 이유",
   "transparency.whyText": "이 페이지에 있는 정보만 사용해요: 가까운 거리, 공통 언어, 공통 관심사, 공통 친구. 각 추천에는 어떤 기준으로 맞았는지 표시돼요.",
   "transparency.export": "사람 찾기 데이터 내려받기",
-
-  // Settings → Meet people.
   "section.title": "사람 찾기",
   "section.sub": "언어, 지역, 관심사로 사람 찾기",
   "section.languages": "언어",
   "section.interests": "관심사",
   "section.area": "내 지역",
   "section.none": "설정 안 함",
-
-  // The People screen.
   "people.title": "사람",
   "people.forYou": "추천",
   "people.requests": "요청",
@@ -132,8 +116,6 @@ export const ko: Translation<typeof en> = {
   "people.loading": "사람을 찾는 중…",
   "people.loadFailed": "사람 목록을 불러올 수 없었어요. 연결을 확인하고 다시 시도해 주세요.",
   "people.retry": "다시 시도",
-
-  // A person's card.
   "card.away": "{km}km 거리",
   "card.nearAway": "1km 미만 거리",
   "card.sayHi": "인사하기",
@@ -141,20 +123,16 @@ export const ko: Translation<typeof en> = {
   "card.requested": "요청 보냄",
   "card.takeBack": "요청 취소",
   "card.why": "{name}님이 추천된 이유",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "나와 {km}km 거리",
   "reason.nearbyUnder": "나와 1km 미만 거리",
   "reason.language": "{languages} 사용",
   "reason.interest": "{interests} 좋아함",
   "reason.mutual_one": "공통 친구 1명",
   "reason.mutual_other": "공통 친구 {count}명",
-
-  // Saying hi.
   "sayHi.title": "{name}님에게 인사하기",
   "sayHi.text": "원하면 짧은 메모를 남겨 주세요. {name}님이 수락하거나 거절할 수 있어요. 거절하면 다른 사람에게는 알려지지 않고, {days}일 뒤에 다시 요청할 수 있어요.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "상대방은 수락하거나 거절할 수 있어요. 거절해도 다른 사람에게 알려지지 않으며, {days}일 후에 다시 요청할 수 있어요.",
+  "sayHi.noteLabel": "원하면 짧은 메모를 추가하세요",
   "sayHi.note": "메모",
   "sayHi.notePlaceholder": "어떤 이야기를 나누고 싶으신가요?",
   "sayHi.count": "{count}/{max}",
@@ -163,8 +141,6 @@ export const ko: Translation<typeof en> = {
   "sayHi.sent": "{name}님에게 요청을 보냈어요.",
   "sayHi.cancel": "취소",
   "sayHi.whyTitle": "{name}님이 추천된 이유",
-
-  // Requests.
   "requests.incoming": "대화 요청 받음",
   "requests.outgoing": "내가 요청함",
   "requests.waiting": "응답 기다리는 중",
@@ -183,15 +159,9 @@ export const ko: Translation<typeof en> = {
   "requests.emptyText": "누군가 대화를 요청하면 여기에 표시돼요. 회원님이 보낸 요청도 여기에 표시돼요.",
   "requests.openChat": "채팅 열기",
   "requests.more": "더 많은 옵션",
-
-  // Hiding someone for a while.
   "hidden": "{name}님은 {days}일 동안 추천되지 않아요.",
-
-  // The push that announces a request.
   "push.title": "{name}님이 대화를 원해요",
   "push.body": "사람 탭을 열어 답하세요",
-
-  // Translating messages.
   "translate.action": "번역",
   "translate.showOriginal": "원문 보기",
   "translate.showTranslation": "번역 보기",

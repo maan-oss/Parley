@@ -66,6 +66,35 @@ export const ko: Translation<typeof en> = {
   "admin.everyone": "모든 멤버",
   "admin.onlyAdmins": "관리자만",
   "admin.note": "관리자는 언제나 이 모든 작업을 할 수 있어요. 변경 사항은 모든 멤버에게 그룹에 표시돼요.",
+  "admin.tags": "멤버 태그 설정",
+  "admin.tagsText": "모두: 각 멤버가 자신의 태그를 설정하고, 관리자는 누구의 태그든 설정할 수 있어요. 관리자만: 관리자만 태그를 설정해요.",
+  "tags.yours": "내 멤버 태그",
+  "tags.addHint": "이 그룹에서 이름 옆에 표시되는 짧은 라벨(예: ‘총무’)",
+  "tags.label": "멤버 태그",
+  "tags.hint": "그룹의 모든 사람이 메시지와 멤버 목록에서 이름 옆에 이 태그를 볼 수 있어요. 그룹 이름처럼 그룹 키로 암호화돼요. 지우려면 비워 두세요.",
+  "tags.forName": "{name}님의 멤버 태그",
+  "tags.set": "멤버 태그 설정",
+  "tags.edit": "멤버 태그 편집",
+  "tags.clear": "멤버 태그 삭제",
+  "tags.saved": "멤버 태그를 저장했어요",
+  "tags.cleared": "멤버 태그를 삭제했어요",
+  "tags.noKey": "이 기기에서 아직 이 그룹의 키를 읽을 수 없어서 여기에서는 태그를 설정할 수 없어요.",
+  "share.title": "{name}님을 추가할까요?",
+  "share.lead": "{name}님이 {group}에 추가돼요.",
+  "share.history": "최근 메시지 공유",
+  "share.none": "공유 안 함",
+  "share.day": "최근 24시간",
+  "share.week": "최근 7일",
+  "share.hundred": "최근 메시지 100개",
+  "share.messages_one": "메시지 {count}개",
+  "share.messages_other": "메시지 {count}개",
+  "share.countNone": "없음",
+  "share.note": "이 기기에서 공유되며 {name}님의 기기에서만 읽을 수 있도록 암호화돼요. Parley 서버는 읽을 수 없어요. 그룹에는 내가 최근 메시지를 공유했다는 사실이 표시돼요.",
+  "share.add": "추가",
+  "share.addShare": "추가하고 공유",
+  "share.done_one": "{name}님을 추가하고 최근 메시지 {count}개를 공유했어요",
+  "share.done_other": "{name}님을 추가하고 최근 메시지 {count}개를 공유했어요",
+  "share.failed": "{name}님을 추가했지만 최근 메시지를 공유하지 못했어요.",
   "summary.none": "모든 멤버가 정보 수정, 메시지 전송, 멤버 추가를 할 수 있어요",
   "summary.e": "정보 수정은 관리자만 할 수 있어요",
   "summary.s": "메시지 전송은 관리자만 할 수 있어요",
@@ -138,50 +167,21 @@ export const ko: Translation<typeof en> = {
   "invite.scan": "휴대폰 카메라로 스캔해 {name} 그룹에 참여하세요.",
   "invite.sendTitle": "초대장 보내기",
   "invite.sent": "{chat}에 초대장을 보냈어요",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "연락처에 없는 사람이 나를 이 그룹에 추가했어요",
+  "safety.about": "이 그룹 정보",
+  "safety.addedBy": "{name}님이 나를 추가했어요",
+  "safety.notContact": "연락처에 없음",
+  "safety.members_one": "멤버 {count}명",
+  "safety.members_other": "멤버 {count}명",
+  "safety.contactsIn_one": "내 연락처 중 {names}님이 있어요",
+  "safety.contactsIn_other": "내 연락처 중 {count}명이 있어요({names}님 등)",
+  "safety.noContacts": "내 연락처 중 아무도 없어요",
+  "safety.made": "{when} 생성",
+  "safety.madeOn": "{date}에 생성",
+  "safety.community": "{name} 커뮤니티 소속",
+  "safety.warning": "사기범은 가짜 채용 제안, 투자 정보, 링크를 퍼뜨리려고 사람들을 그룹에 추가해요. 누가 추가했는지 모르겠다면 열지 말고 나가세요.",
+  "safety.exit": "그룹 나가기",
+  "safety.stay": "남기",
+  "safety.quiet": "내가 선택하기 전까지 메시지는 숨겨지고 알림음도 울리지 않아요.",
+  "safety.left": "그룹에서 나갔어요",
 };

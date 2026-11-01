@@ -41,6 +41,6 @@ export const ta: Translation<typeof en> = {
   "check.twoStep": "உங்கள் ஆத்தென்டிகேட்டர் ஆப்பில் உள்ள குறியீட்டை உள்ளிடுங்கள்.",
   "recover.title": "உங்கள் கடவுச்சொல்லை மீட்டமை",
   "recover.text": "கணக்கை உருவாக்கும்போது நீங்கள் சேமித்த மீட்புக் குறியீட்டைப் பயன்படுத்துங்கள், பிறகு புதிய கடவுச்சொல்லைத் தேர்ந்தெடுங்கள்.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "முதலில் உங்கள் பயனர் பெயரை உள்ளிடுங்கள். மீட்புக் குறியீடு அது சேர்ந்த பயனர் பெயருடன் மட்டுமே வேலை செய்யும்.",
+  "recovery.downloaded": "பதிவிறக்கப்பட்டது",
 };

@@ -18,12 +18,12 @@ export const it: Translation<typeof en> = {
   "alerts.title": "Attivare le notifiche?",
   "alerts.text": "Così non perde un messaggio o una chiamata.",
   "step.alerts": "Notifiche",
-  label: "Configura Parley",
-  labelAgain: "Configura di nuovo Parley",
-  close: "Chiudi configurazione",
-  skipSetup: "Salta configurazione",
-  finish: "Fine",
-  progress: "Passo {step} di {total}",
+  "label": "Configura Parley",
+  "labelAgain": "Configura di nuovo Parley",
+  "close": "Chiudi configurazione",
+  "skipSetup": "Salta configurazione",
+  "finish": "Fine",
+  "progress": "Passo {step} di {total}",
   "stepper.done": "{step}: fatto. Torni a questo passo",
   "stepper.current": "{step}: passo attuale",
   "stepper.next": "{step}: non ancora",
@@ -31,7 +31,7 @@ export const it: Translation<typeof en> = {
   "alerts.list": "Riceverà notifiche per",
   "alerts.messages": "Nuovi messaggi, singoli e nei gruppi",
   "alerts.calls": "Chiamate in arrivo e perse",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Promemoria impostati su messaggi e chiamate",
   "alerts.turningOn": "Attivazione in corso…",
   "alerts.turnOn": "Attiva notifiche",
   "alerts.notNow": "Non ora",
@@ -51,6 +51,6 @@ export const it: Translation<typeof en> = {
   "alerts.deniedText": "Per riceverle, consenta le notifiche per questo sito nelle impostazioni del browser, poi le attivi in Impostazioni → Notifiche. Parley funziona anche senza.",
   "alerts.unsupportedTitle": "Questo browser non può mostrare notifiche",
   "alerts.unsupportedText": "Parley funziona anche senza. Su iPhone e iPad aggiunga Parley alla schermata Home, lo apra da lì e attivi le notifiche in Impostazioni → Notifiche.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Importazione delle chat…",
+  "alerts.noneOn": "Sono tutte e tre disattivate, quindi Parley non chiederà di attivare le notifiche su questo dispositivo.",
 };

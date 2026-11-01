@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zhCN: Translation<typeof en> = {
-  "new.chooseContacts": "选择联系人",
-  "new.checkContacts_one": "检查 {count} 个联系人",
-  "new.checkContacts_other": "检查 {count} 个联系人",
-  "new.noNumbers": "你的联系人中没有任何人有号码。",
-  "new.contactsDenied": "Parley 需要访问你的联系人。请在手机设置中允许访问。",
   "imported": "已导入的聊天",
+  "new.scanQr": "扫描二维码",
+  "new.scanQrHint": "扫描对方的二维码即可给对方发消息",
+  "contactLink.message": "发消息",
+  "contactLink.opening": "正在打开…",
+  "contactLink.notNow": "以后再说",
+  "contactLink.self": "这是你自己的二维码。别人扫描它即可给你发消息。",
+  "contactLink.signedOut": "登录 Parley 即可给 {name} 发消息。",
+  "contactLink.invalidTitle": "此二维码已失效",
+  "contactLink.invalidText": "它可能已被重置。请向对方索取当前的二维码或链接。",
+  "contactLink.openParley": "打开 Parley",
   "new.fromContacts": "来自手机通讯录",
   "new.fromContactsHint": "检查通讯录中的号码",
   "new.importing": "正在检查…",
   "new.importNote": "Parley 只检查这些号码一次，不会保存任何号码。",
   "new.importNone": "这些号码都没有使用 Parley。",
-  title: "聊天",
-  backToChats: "返回聊天",
-  archived: "已归档",
-  locked: "已锁定的聊天",
-  starred: "星标消息",
-  newChat: "新建聊天",
-  messageYourself: "给自己发消息",
-  messageYourselfHint: "为自己记录笔记和提醒",
-  hideList: "隐藏聊天列表",
-  showList: "显示聊天列表",
-  lockAgain: "重新锁定聊天",
-  lockedHidden: "已锁定的聊天已重新隐藏",
-  lockedNote: "在你用 PIN 码打开之前，这些聊天不会显示在聊天列表和搜索结果中。来自它们的提醒不显示名称或内容。",
-  lockedNew: "已锁定的聊天，有新消息",
-  typing: "正在输入",
-  typingNames_one: "{names} 正在输入",
-  typingNames_other: "{names} 正在输入",
-  recording: "正在录制语音",
-  recordingNames_one: "{names} 正在录制语音",
-  recordingNames_other: "{names} 正在录制语音",
-  mentionYou: "@你",
-  mentioned: "提到了你",
-  unread_one: "{count} 条未读",
-  unread_other: "{count} 条未读",
-  unreadMuted_one: "{count} 条未读，已静音",
-  unreadMuted_other: "{count} 条未读，已静音",
-  selected_one: "已选择 {count} 项",
-  selected_other: "已选择 {count} 项",
+  "new.chooseContacts": "选择联系人",
+  "new.checkContacts_one": "检查 {count} 个联系人",
+  "new.checkContacts_other": "检查 {count} 个联系人",
+  "new.noNumbers": "你的联系人中没有任何人有号码。",
+  "new.contactsDenied": "Parley 需要访问你的联系人。请在手机设置中允许访问。",
+  "title": "聊天",
+  "backToChats": "返回聊天",
+  "archived": "已归档",
+  "locked": "已锁定的聊天",
+  "starred": "星标消息",
+  "newChat": "新建聊天",
+  "messageYourself": "给自己发消息",
+  "messageYourselfHint": "为自己记录笔记和提醒",
+  "hideList": "隐藏聊天列表",
+  "showList": "显示聊天列表",
+  "lockAgain": "重新锁定聊天",
+  "lockedHidden": "已锁定的聊天已重新隐藏",
+  "lockedNote": "在你用 PIN 码打开之前，这些聊天不会显示在聊天列表和搜索结果中。来自它们的提醒不显示名称或内容。",
+  "lockedNew": "已锁定的聊天，有新消息",
+  "typing": "正在输入",
+  "typingNames_one": "{names} 正在输入",
+  "typingNames_other": "{names} 正在输入",
+  "recording": "正在录制语音",
+  "recordingNames_one": "{names} 正在录制语音",
+  "recordingNames_other": "{names} 正在录制语音",
+  "recordingVideo": "正在录制视频",
+  "recordingVideoNames_one": "{names} 正在录制视频",
+  "recordingVideoNames_other": "{names} 正在录制视频",
+  "mentionYou": "@你",
+  "mentioned": "提到了你",
+  "unread_one": "{count} 条未读",
+  "unread_other": "{count} 条未读",
+  "unreadMuted_one": "{count} 条未读，已静音",
+  "unreadMuted_other": "{count} 条未读，已静音",
+  "selected_one": "已选择 {count} 项",
+  "selected_other": "已选择 {count} 项",
   "filter.label": "筛选聊天",
   "filter.all": "全部",
   "filter.unread": "未读",
   "filter.groups": "群组",
   "filter.personal": "个人",
+  "filter.favorites": "收藏",
+  "favorites.title": "收藏",
+  "favorites.add": "添加到收藏",
+  "favorites.remove": "从收藏中移除",
+  "favorites.added": "已将 {name} 添加到收藏",
+  "favorites.removed": "已将 {name} 从收藏中移除",
+  "favorites.full": "收藏已满（{max} 个）。请先移除一个。",
+  "favorites.edit": "编辑收藏",
+  "favorites.editNote": "你选择的联系人和群组会按你设定的顺序排列，显示在“聊天”的“收藏”中，联系人还会显示在“通话”顶部。拖动手柄即可调整顺序。",
+  "favorites.none": "还没有收藏",
+  "favorites.noneHint": "添加你最常联系的人和群组，一键即可找到他们。",
+  "favorites.emptyText": "添加你最常打开的聊天，它们会按你设定的顺序显示在这里。",
+  "favorites.emptyAction": "添加收藏",
+  "favorites.addTitle": "添加到收藏",
+  "favorites.addMore": "添加联系人或群组",
+  "favorites.addOne": "添加 {name}",
+  "favorites.search": "搜索聊天",
+  "favorites.noMatch": "没有更多可添加的聊天",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "移动 {name}",
+  "favorites.removeOne": "将 {name} 从收藏中移除",
+  "favorites.group": "群组",
+  "favorites.person": "联系人",
+  "favorites.rowTitle": "收藏",
+  "favorites.rowHint": "显示在“收藏”中",
   "folders.new": "新建文件夹",
   "folders.edit": "编辑文件夹",
   "folders.name": "文件夹名称",
@@ -122,7 +160,7 @@ export const zhCN: Translation<typeof en> = {
   "group.created": "已创建群组“{name}”",
   "starredEmpty.title": "没有星标消息",
   "starredEmpty.text": "长按一条消息，然后选择“星标”。它会出现在这里。",
-  starredUnstar: "取消星标",
+  "starredUnstar": "取消星标",
   "nav.label": "主导航",
   "nav.chats": "聊天",
   "nav.people": "用户",
@@ -140,6 +178,9 @@ export const zhCN: Translation<typeof en> = {
   "connection.connecting": "正在连接…",
   "connection.waiting": "等待网络",
   "connection.back": "已连接",
+  "update.ready": "更新已就绪",
+  "update.restart": "重新启动",
+  "update.later": "以后再说",
   "nav.unread_one": "{label}，{count} 条未读消息",
   "nav.unread_other": "{label}，{count} 条未读消息",
   "palette.placeholder": "搜索聊天和消息",
@@ -159,14 +200,16 @@ export const zhCN: Translation<typeof en> = {
   "refreshed": "已是最新",
   "search.archived": "搜索已归档的聊天",
   "search.messages": "消息",
+  "search.groupsInCommon": "共同群组",
+  "search.withNames": "成员：{names}",
   "swipe.mute": "静音",
   "swipe.unmute": "取消静音",
   "swipe.read": "已读",
   "swipe.unread": "未读",
-  archivedKeep: "有新消息时，这些聊天会保持已归档。",
-  archivedReturn: "有新消息时，聊天会回到聊天列表。",
+  "archivedKeep": "有新消息时，这些聊天会保持已归档。",
+  "archivedReturn": "有新消息时，聊天会回到聊天列表。",
   "palette.recent": "最近的聊天",
-  resizeList: "调整聊天列表大小",
+  "resizeList": "调整聊天列表大小",
   "empty.showAll": "显示所有聊天",
   "feedback.title": "报告问题",
   "feedback.intro": "告诉我们哪里出了问题",
@@ -196,134 +239,92 @@ export const zhCN: Translation<typeof en> = {
   "nav.theme": "主题",
   "nav.themeLightShort": "浅色",
   "nav.themeDarkShort": "深色",
-  "recordingVideo": "正在录制视频",
-  "recordingVideoNames_one": "{names} 正在录制视频",
-  "recordingVideoNames_other": "{names} 正在录制视频",
-  "new.scanQr": "扫描二维码",
-  "new.scanQrHint": "扫描对方的二维码即可给对方发消息",
-  "contactLink.message": "发消息",
-  "contactLink.opening": "正在打开…",
-  "contactLink.notNow": "以后再说",
-  "contactLink.self": "这是你自己的二维码。别人扫描它即可给你发消息。",
-  "contactLink.signedOut": "登录 Parley 即可给 {name} 发消息。",
-  "contactLink.invalidTitle": "此二维码已失效",
-  "contactLink.invalidText": "它可能已被重置。请向对方索取当前的二维码或链接。",
-  "contactLink.openParley": "打开 Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "消息请求",
+  "requests.row_one": "消息请求，{count} 条待处理",
+  "requests.row_other": "消息请求，{count} 条待处理",
+  "requests.note": "来自非联系人的消息。这些消息不会发出提示音，在你接受之前，发送者不会知道你已读。",
+  "requests.search": "搜索请求",
+  "requests.empty": "没有消息请求",
+  "requests.accept": "接受",
+  "requests.delete": "删除",
+  "requests.block": "屏蔽",
+  "requests.report": "举报",
+  "requests.accepted": "已将 {name} 移至聊天",
+  "requests.deleted": "请求已删除",
+  "requests.blocked": "已屏蔽 {name}",
+  "requests.blockTitle": "要屏蔽 {name} 吗？",
+  "requests.blockBody": "对方将无法给你发消息或打电话，此请求也会被删除。",
+  "requests.panel": "消息请求",
+  "requests.notContact": "{name} 不在你的联系人中",
+  "requests.noGroups": "没有共同群组",
+  "requests.oneGroup": "你们都在 {name} 中",
+  "requests.groups_one": "{count} 个共同群组",
+  "requests.groups_other": "{count} 个共同群组",
+  "requests.explain": "在你接受之前，对方不会知道你已读其消息。回复也视为接受。",
+  "requests.scam": "疑似诈骗",
+  "requests.addedBy": "由 {name} 添加 · 点击查看",
+  "requests.reviewGroup": "等待你查看",
+  "reminder.alertTitle": "提醒",
+  "reminder.alertBody": "你设置了消息提醒",
+  "reminder.menu": "提醒我",
+  "reminder.menuSet": "提醒 · {when}",
+  "reminder.title": "提醒我查看这条消息",
+  "reminder.inHour": "1 小时后",
+  "reminder.tonight": "今晚",
+  "reminder.tomorrow": "明天早上",
+  "reminder.custom": "选择日期和时间",
+  "reminder.setAt": "{when}提醒我",
+  "reminder.setFor": "已设置提醒：{when}",
+  "reminder.tomorrowAt": "明天 {time}",
+  "reminder.dayAt": "{day} {time}",
+  "reminder.remove": "移除提醒",
+  "reminder.removed": "提醒已移除",
+  "reminder.badTime": "请选择 1 分钟后到 1 年内的时间。",
+  "reminder.note": "只有你能看到此提醒。提醒内容在你的设备上加密，Parley 服务器只保存提醒时间。",
+  "reminder.body": "{name}：{text}",
+  "reminder.bodyIn": "{name}（{chat}）：{text}",
+  "reminder.from": "来自 {name} 的消息",
+  "reminder.fromIn": "来自 {name} 的消息（{chat}）",
+  "reminder.yours": "你的消息",
+  "reminder.yoursIn": "你在 {chat} 中的消息",
+  "reminder.open": "前往消息",
+  "reminder.dismiss": "关闭提醒",
+  "reminder.gone": "这条消息已不在聊天中",
+  "reminder.set": "提醒已设置",
+  "alerts.off": "桌面提醒已关闭",
+  "alerts.dismiss": "关闭",
+  "select.start": "选择聊天",
+  "select.count": "已选择 {count} 个",
+  "select.cancel": "取消选择",
+  "select.bar": "所选聊天的操作",
+  "select.read": "标为已读",
+  "select.archive": "归档",
+  "select.favourite": "收藏",
+  "select.unfavourite": "取消收藏",
+  "select.mute": "静音",
+  "select.unmute": "取消静音",
+  "select.delete": "删除",
+  "select.deleteTitle": "要删除所选聊天吗？",
+  "select.deleteBody": "这些聊天及其消息将从你的聊天列表中删除。其中的群组会先退出。",
+  "select.deleteAction": "删除聊天",
+  "folders.addTo": "添加到文件夹",
+  "folders.addToRow": "为此聊天选择文件夹",
+  "folders.addToHint": "勾选要显示此聊天的文件夹。",
+  "folders.addToNone": "你还没有文件夹。先创建一个，再把此聊天添加进去。",
+  "folders.saved": "文件夹已保存",
+  "select.marked_one": "已将 {count} 个聊天标为已读",
+  "select.marked_other": "已将 {count} 个聊天标为已读",
+  "select.archived_one": "已归档 {count} 个聊天",
+  "select.archived_other": "已归档 {count} 个聊天",
+  "select.deleted_one": "已删除 {count} 个聊天",
+  "select.deleted_other": "已删除 {count} 个聊天",
+  "select.muted_one": "已将 {count} 个聊天静音",
+  "select.muted_other": "已将 {count} 个聊天静音",
+  "select.unmuted_one": "已取消 {count} 个聊天的静音",
+  "select.unmuted_other": "已取消 {count} 个聊天的静音",
+  "select.favourited_one": "已将 {count} 个聊天添加到收藏",
+  "select.favourited_other": "已将 {count} 个聊天添加到收藏",
+  "select.unfavourited_one": "已将 {count} 个聊天移出收藏",
+  "select.unfavourited_other": "已将 {count} 个聊天移出收藏",
+  "alert.reacted": "Reacted to your message",
 };

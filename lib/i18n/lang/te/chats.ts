@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const te: Translation<typeof en> = {
-  "new.chooseContacts": "కాంటాక్ట్‌లను ఎంచుకోండి",
-  "new.checkContacts_one": "{count} కాంటాక్ట్‌ను తనిఖీ చేయండి",
-  "new.checkContacts_other": "{count} కాంటాక్ట్‌లను తనిఖీ చేయండి",
-  "new.noNumbers": "మీ కాంటాక్ట్‌లలో ఎవరికీ నంబర్ లేదు.",
-  "new.contactsDenied": "Parley కి మీ కాంటాక్ట్‌లకు యాక్సెస్ అవసరం. మీ ఫోన్ సెట్టింగ్‌లలో అనుమతించండి.",
   "imported": "దిగుమతి చేసిన చాట్‌లు",
+  "new.scanQr": "QR కోడ్ స్కాన్ చేయండి",
+  "new.scanQrHint": "ఎవరి కోడ్‌నైనా స్కాన్ చేసి వారికి మెసేజ్ చేయండి",
+  "contactLink.message": "మెసేజ్",
+  "contactLink.opening": "తెరుస్తోంది…",
+  "contactLink.notNow": "ఇప్పుడు కాదు",
+  "contactLink.self": "ఇది మీ సొంత QR కోడ్. మీకు మెసేజ్ చేయడానికి ఇతరులు దీన్ని స్కాన్ చేస్తారు.",
+  "contactLink.signedOut": "{name}కి మెసేజ్ చేయడానికి Parleyకి సైన్ ఇన్ చేయండి.",
+  "contactLink.invalidTitle": "ఈ QR కోడ్ ఇక చెల్లదు",
+  "contactLink.invalidText": "దీన్ని రీసెట్ చేసి ఉండవచ్చు. వారి ప్రస్తుత కోడ్ లేదా లింక్ కోసం ఆ వ్యక్తిని అడగండి.",
+  "contactLink.openParley": "Parley తెరవండి",
   "new.fromContacts": "మీ ఫోన్ కాంటాక్ట్‌ల నుండి",
   "new.fromContactsHint": "మీ కాంటాక్ట్‌ల నుండి నంబర్లు తనిఖీ చేయండి",
   "new.importing": "తనిఖీ చేస్తోంది…",
   "new.importNote": "Parley ఈ నంబర్లను ఒక్కసారి తనిఖీ చేస్తుంది, వాటిలో ఏదీ ఉంచుకోదు.",
   "new.importNone": "ఈ నంబర్లలో ఏదీ Parleyలో లేదు.",
-  title: "చాట్‌లు",
-  backToChats: "చాట్‌లకు తిరిగి వెళ్ళండి",
-  archived: "ఆర్కైవ్ చేసినవి",
-  locked: "లాక్ చేసిన చాట్‌లు",
-  starred: "స్టార్ చేసిన మెసేజ్‌లు",
-  newChat: "కొత్త చాట్",
-  messageYourself: "మీకు మీరే మెసేజ్ చేయండి",
-  messageYourselfHint: "మీ కోసం నోట్‌లు మరియు రిమైండర్‌లు",
-  hideList: "చాట్‌లు దాచండి",
-  showList: "చాట్‌లు చూపించు",
-  lockAgain: "చాట్‌లను మళ్ళీ లాక్ చేయండి",
-  lockedHidden: "లాక్ చేసిన చాట్‌లు మళ్ళీ దాచబడ్డాయి",
-  lockedNote: "మీ PIN తో తెరిచే వరకు చాట్‌లలో మరియు వెతుకులాటలో దాచబడతాయి. వాటి నుండి వచ్చే అలర్ట్‌లలో పేర్లు లేదా టెక్స్ట్ ఉండవు.",
-  lockedNew: "లాక్ చేసిన చాట్‌లు, కొత్త మెసేజ్‌లు",
-  typing: "టైప్ చేస్తోంది",
-  typingNames_one: "{names} టైప్ చేస్తున్నారు",
-  typingNames_other: "{names} టైప్ చేస్తున్నారు",
-  recording: "ఆడియో రికార్డ్ చేస్తోంది",
-  recordingNames_one: "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
-  recordingNames_other: "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
-  mentionYou: "@మీరు",
-  mentioned: "మిమ్మల్ని ప్రస్తావించారు",
-  unread_one: "{count} చదవనిది",
-  unread_other: "{count} చదవనివి",
-  unreadMuted_one: "{count} చదవనిది, మ్యూట్ చేయబడింది",
-  unreadMuted_other: "{count} చదవనివి, మ్యూట్ చేయబడ్డాయి",
-  selected_one: "{count} ఎంచుకున్నారు",
-  selected_other: "{count} ఎంచుకున్నారు",
+  "new.chooseContacts": "కాంటాక్ట్‌లను ఎంచుకోండి",
+  "new.checkContacts_one": "{count} కాంటాక్ట్‌ను తనిఖీ చేయండి",
+  "new.checkContacts_other": "{count} కాంటాక్ట్‌లను తనిఖీ చేయండి",
+  "new.noNumbers": "మీ కాంటాక్ట్‌లలో ఎవరికీ నంబర్ లేదు.",
+  "new.contactsDenied": "Parley కి మీ కాంటాక్ట్‌లకు యాక్సెస్ అవసరం. మీ ఫోన్ సెట్టింగ్‌లలో అనుమతించండి.",
+  "title": "చాట్‌లు",
+  "backToChats": "చాట్‌లకు తిరిగి వెళ్ళండి",
+  "archived": "ఆర్కైవ్ చేసినవి",
+  "locked": "లాక్ చేసిన చాట్‌లు",
+  "starred": "స్టార్ చేసిన మెసేజ్‌లు",
+  "newChat": "కొత్త చాట్",
+  "messageYourself": "మీకు మీరే మెసేజ్ చేయండి",
+  "messageYourselfHint": "మీ కోసం నోట్‌లు మరియు రిమైండర్‌లు",
+  "hideList": "చాట్‌లు దాచండి",
+  "showList": "చాట్‌లు చూపించు",
+  "lockAgain": "చాట్‌లను మళ్ళీ లాక్ చేయండి",
+  "lockedHidden": "లాక్ చేసిన చాట్‌లు మళ్ళీ దాచబడ్డాయి",
+  "lockedNote": "మీ PIN తో తెరిచే వరకు చాట్‌లలో మరియు వెతుకులాటలో దాచబడతాయి. వాటి నుండి వచ్చే అలర్ట్‌లలో పేర్లు లేదా టెక్స్ట్ ఉండవు.",
+  "lockedNew": "లాక్ చేసిన చాట్‌లు, కొత్త మెసేజ్‌లు",
+  "typing": "టైప్ చేస్తోంది",
+  "typingNames_one": "{names} టైప్ చేస్తున్నారు",
+  "typingNames_other": "{names} టైప్ చేస్తున్నారు",
+  "recording": "ఆడియో రికార్డ్ చేస్తోంది",
+  "recordingNames_one": "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
+  "recordingNames_other": "{names} ఆడియో రికార్డ్ చేస్తున్నారు",
+  "recordingVideo": "వీడియో రికార్డ్ చేస్తోంది",
+  "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "mentionYou": "@మీరు",
+  "mentioned": "మిమ్మల్ని ప్రస్తావించారు",
+  "unread_one": "{count} చదవనిది",
+  "unread_other": "{count} చదవనివి",
+  "unreadMuted_one": "{count} చదవనిది, మ్యూట్ చేయబడింది",
+  "unreadMuted_other": "{count} చదవనివి, మ్యూట్ చేయబడ్డాయి",
+  "selected_one": "{count} ఎంచుకున్నారు",
+  "selected_other": "{count} ఎంచుకున్నారు",
   "filter.label": "చాట్‌లను ఫిల్టర్ చేయండి",
   "filter.all": "అన్నీ",
   "filter.unread": "చదవనివి",
   "filter.groups": "గ్రూప్‌లు",
   "filter.personal": "వ్యక్తిగతం",
+  "filter.favorites": "ఇష్టాలు",
+  "favorites.title": "ఇష్టాలు",
+  "favorites.add": "ఇష్టాలకు జోడించండి",
+  "favorites.remove": "ఇష్టాల నుండి తీసేయండి",
+  "favorites.added": "{name} ఇష్టాలకు జోడించబడింది",
+  "favorites.removed": "{name} ఇష్టాల నుండి తీసేయబడింది",
+  "favorites.full": "ఇష్టాలు నిండిపోయాయి ({max}). ముందు ఒకదాన్ని తీసేయండి.",
+  "favorites.edit": "ఇష్టాలను ఎడిట్ చేయండి",
+  "favorites.editNote": "మీరు ఎంచుకునే వ్యక్తులు, గ్రూప్‌లు, మీరు పెట్టిన క్రమంలో. చాట్‌లలో ఇష్టాల కింద, వ్యక్తులు కాల్స్ పైభాగంలో కనిపిస్తారు. జరపడానికి హ్యాండిల్ పట్టుకుని లాగండి.",
+  "favorites.none": "ఇంకా ఇష్టాలు లేవు",
+  "favorites.noneHint": "మీరు ఎక్కువగా మాట్లాడే వ్యక్తులను, గ్రూప్‌లను జోడించండి, ఒక్క ట్యాప్‌తో వారిని చేరుకోండి.",
+  "favorites.emptyText": "మీరు ఎక్కువగా తెరిచే చాట్‌లను జోడించండి, అవి మీ క్రమంలో ఇక్కడ ఉంటాయి.",
+  "favorites.emptyAction": "ఇష్టాలను జోడించండి",
+  "favorites.addTitle": "ఇష్టాలకు జోడించండి",
+  "favorites.addMore": "వ్యక్తులను లేదా గ్రూప్‌లను జోడించండి",
+  "favorites.addOne": "{name}ను జోడించండి",
+  "favorites.search": "చాట్‌లను వెతకండి",
+  "favorites.noMatch": "జోడించడానికి ఇంకా చాట్‌లు లేవు",
+  "favorites.count": "{max}లో {shown}",
+  "favorites.move": "{name}ను జరపండి",
+  "favorites.removeOne": "{name}ను ఇష్టాల నుండి తీసేయండి",
+  "favorites.group": "గ్రూప్",
+  "favorites.person": "కాంటాక్ట్",
+  "favorites.rowTitle": "ఇష్టం",
+  "favorites.rowHint": "ఇష్టాలలో కనిపిస్తుంది",
   "folders.new": "కొత్త ఫోల్డర్",
   "folders.edit": "ఫోల్డర్ ఎడిట్ చేయండి",
   "folders.name": "ఫోల్డర్ పేరు",
@@ -122,7 +160,7 @@ export const te: Translation<typeof en> = {
   "group.created": "గ్రూప్ “{name}” సృష్టించబడింది",
   "starredEmpty.title": "స్టార్ చేసిన మెసేజ్‌లు లేవు",
   "starredEmpty.text": "ఒక మెసేజ్‌ను నొక్కి పట్టుకుని, స్టార్ ఎంచుకోండి. అది ఇక్కడ కనిపిస్తుంది.",
-  starredUnstar: "స్టార్ తీసేయండి",
+  "starredUnstar": "స్టార్ తీసేయండి",
   "nav.label": "ప్రధానం",
   "nav.chats": "చాట్‌లు",
   "nav.people": "వ్యక్తులు",
@@ -140,6 +178,9 @@ export const te: Translation<typeof en> = {
   "connection.connecting": "కనెక్ట్ అవుతోంది…",
   "connection.waiting": "నెట్‌వర్క్ కోసం వేచి ఉంది",
   "connection.back": "కనెక్ట్ అయింది",
+  "update.ready": "అప్‌డేట్ సిద్ధంగా ఉంది",
+  "update.restart": "రీస్టార్ట్ చేయండి",
+  "update.later": "ఇప్పుడు వద్దు",
   "nav.unread_one": "{label}, {count} చదవని మెసేజ్",
   "nav.unread_other": "{label}, {count} చదవని మెసేజ్‌లు",
   "palette.placeholder": "చాట్‌లు మరియు మెసేజ్‌లను వెతకండి",
@@ -159,14 +200,16 @@ export const te: Translation<typeof en> = {
   "refreshed": "తాజాగా ఉంది",
   "search.archived": "ఆర్కైవ్ చేసిన చాట్‌లను వెతకండి",
   "search.messages": "మెసేజ్‌లు",
+  "search.groupsInCommon": "ఉమ్మడి గ్రూప్‌లు",
+  "search.withNames": "{names}తో",
   "swipe.mute": "మ్యూట్",
   "swipe.unmute": "అన్‌మ్యూట్",
   "swipe.read": "చదివాను",
   "swipe.unread": "చదవనిది",
-  archivedKeep: "కొత్త మెసేజ్‌లు వచ్చినా ఈ చాట్‌లు ఆర్కైవ్‌లోనే ఉంటాయి.",
-  archivedReturn: "కొత్త మెసేజ్ వచ్చినప్పుడు చాట్ మళ్ళీ చాట్‌లకు వెళ్తుంది.",
+  "archivedKeep": "కొత్త మెసేజ్‌లు వచ్చినా ఈ చాట్‌లు ఆర్కైవ్‌లోనే ఉంటాయి.",
+  "archivedReturn": "కొత్త మెసేజ్ వచ్చినప్పుడు చాట్ మళ్ళీ చాట్‌లకు వెళ్తుంది.",
   "palette.recent": "ఇటీవలి చాట్‌లు",
-  resizeList: "చాట్ జాబితా పరిమాణం మార్చండి",
+  "resizeList": "చాట్ జాబితా పరిమాణం మార్చండి",
   "empty.showAll": "అన్ని చాట్‌లు చూపించు",
   "feedback.title": "బగ్ నివేదించండి",
   "feedback.intro": "ఏది తప్పు జరిగిందో మాకు చెప్పండి",
@@ -196,134 +239,92 @@ export const te: Translation<typeof en> = {
   "nav.theme": "థీమ్",
   "nav.themeLightShort": "లైట్",
   "nav.themeDarkShort": "డార్క్",
-  "recordingVideo": "వీడియో రికార్డ్ చేస్తోంది",
-  "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
-  "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
-  "new.scanQr": "QR కోడ్ స్కాన్ చేయండి",
-  "new.scanQrHint": "ఎవరి కోడ్‌నైనా స్కాన్ చేసి వారికి మెసేజ్ చేయండి",
-  "contactLink.message": "మెసేజ్",
-  "contactLink.opening": "తెరుస్తోంది…",
-  "contactLink.notNow": "ఇప్పుడు కాదు",
-  "contactLink.self": "ఇది మీ సొంత QR కోడ్. మీకు మెసేజ్ చేయడానికి ఇతరులు దీన్ని స్కాన్ చేస్తారు.",
-  "contactLink.signedOut": "{name}కి మెసేజ్ చేయడానికి Parleyకి సైన్ ఇన్ చేయండి.",
-  "contactLink.invalidTitle": "ఈ QR కోడ్ ఇక చెల్లదు",
-  "contactLink.invalidText": "దీన్ని రీసెట్ చేసి ఉండవచ్చు. వారి ప్రస్తుత కోడ్ లేదా లింక్ కోసం ఆ వ్యక్తిని అడగండి.",
-  "contactLink.openParley": "Parley తెరవండి",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "మెసేజ్ అభ్యర్థనలు",
+  "requests.row_one": "మెసేజ్ అభ్యర్థనలు, {count} వేచి ఉంది",
+  "requests.row_other": "మెసేజ్ అభ్యర్థనలు, {count} వేచి ఉన్నాయి",
+  "requests.note": "మీ కాంటాక్ట్‌లలో లేనివారి నుండి వచ్చిన మెసేజ్‌లు. వీటికి శబ్దం రాదు, మీరు అంగీకరించే వరకు మీరు చదివినట్టు పంపినవారికి తెలియదు.",
+  "requests.search": "అభ్యర్థనలను వెతకండి",
+  "requests.empty": "మెసేజ్ అభ్యర్థనలు లేవు",
+  "requests.accept": "అంగీకరించండి",
+  "requests.delete": "తొలగించండి",
+  "requests.block": "బ్లాక్ చేయండి",
+  "requests.report": "నివేదించండి",
+  "requests.accepted": "{name} చాట్‌లకు జరపబడ్డారు",
+  "requests.deleted": "అభ్యర్థన తొలగించబడింది",
+  "requests.blocked": "{name} బ్లాక్ చేయబడ్డారు",
+  "requests.blockTitle": "{name}ను బ్లాక్ చేయాలా?",
+  "requests.blockBody": "వారు మీకు మెసేజ్ లేదా కాల్ చేయలేరు, ఈ అభ్యర్థన తొలగించబడుతుంది.",
+  "requests.panel": "మెసేజ్ అభ్యర్థన",
+  "requests.notContact": "{name} మీ కాంటాక్ట్‌లలో లేరు",
+  "requests.noGroups": "ఉమ్మడి గ్రూప్‌లు లేవు",
+  "requests.oneGroup": "మీరిద్దరూ {name}లో ఉన్నారు",
+  "requests.groups_one": "{count} ఉమ్మడి గ్రూప్",
+  "requests.groups_other": "{count} ఉమ్మడి గ్రూప్‌లు",
+  "requests.explain": "మీరు అంగీకరించే వరకు వారి మెసేజ్‌లు మీరు చదివినట్టు వారికి తెలియదు. రిప్లై ఇచ్చినా అంగీకరించినట్టే.",
+  "requests.scam": "మోసం కావచ్చు",
+  "requests.addedBy": "{name} జోడించారు · చూడటానికి ట్యాప్ చేయండి",
+  "requests.reviewGroup": "మీరు చూసేందుకు వేచి ఉంది",
+  "reminder.alertTitle": "రిమైండర్",
+  "reminder.alertBody": "ఒక మెసేజ్ గురించి గుర్తు చేయమని మీరు అడిగారు",
+  "reminder.menu": "నాకు గుర్తు చేయండి",
+  "reminder.menuSet": "రిమైండర్ · {when}",
+  "reminder.title": "ఈ మెసేజ్ గురించి నాకు గుర్తు చేయండి",
+  "reminder.inHour": "1 గంటలో",
+  "reminder.tonight": "ఈ రాత్రి",
+  "reminder.tomorrow": "రేపు ఉదయం",
+  "reminder.custom": "రోజు, సమయం ఎంచుకోండి",
+  "reminder.setAt": "{when} నాకు గుర్తు చేయండి",
+  "reminder.setFor": "{when}కి రిమైండర్ సెట్ అయింది",
+  "reminder.tomorrowAt": "రేపు, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "రిమైండర్ తీసేయండి",
+  "reminder.removed": "రిమైండర్ తీసేయబడింది",
+  "reminder.badTime": "ఇప్పటి నుండి ఒక నిమిషం తర్వాత నుండి ఒక సంవత్సరం లోపు సమయం ఎంచుకోండి.",
+  "reminder.note": "ఈ రిమైండర్ మీకు మాత్రమే కనిపిస్తుంది. ఇది దేని గురించో మీ పరికరాల్లోనే భద్రపరచబడుతుంది: ఎప్పుడు గుర్తు చేయాలో మాత్రమే Parley సర్వర్ ఉంచుకుంటుంది.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat}లో {name}: {text}",
+  "reminder.from": "{name} నుండి ఒక మెసేజ్",
+  "reminder.fromIn": "{chat}లో {name} నుండి ఒక మెసేజ్",
+  "reminder.yours": "మీ మెసేజ్",
+  "reminder.yoursIn": "{chat}లో మీ మెసేజ్",
+  "reminder.open": "మెసేజ్‌కి వెళ్లండి",
+  "reminder.dismiss": "రిమైండర్ మూసేయండి",
+  "reminder.gone": "ఈ మెసేజ్ ఇప్పుడు చాట్‌లో లేదు",
+  "reminder.set": "రిమైండర్ సెట్ అయింది",
+  "alerts.off": "డెస్క్‌టాప్ అలర్ట్‌లు ఆఫ్‌లో ఉన్నాయి",
+  "alerts.dismiss": "మూసేయండి",
+  "select.start": "చాట్‌లను ఎంచుకోండి",
+  "select.count": "{count} ఎంచుకున్నారు",
+  "select.cancel": "ఎంపిక రద్దు చేయండి",
+  "select.bar": "ఎంచుకున్న చాట్‌ల కోసం చర్యలు",
+  "select.read": "చదివినట్టు గుర్తించండి",
+  "select.archive": "ఆర్కైవ్",
+  "select.favourite": "ఇష్టాలకు జోడించండి",
+  "select.unfavourite": "ఇష్టాల నుండి తీసేయండి",
+  "select.mute": "మ్యూట్",
+  "select.unmute": "అన్‌మ్యూట్",
+  "select.delete": "తొలగించండి",
+  "select.deleteTitle": "ఎంచుకున్న చాట్‌లను తొలగించాలా?",
+  "select.deleteBody": "అవి వాటి మెసేజ్‌లతో పాటు మీ చాట్‌ల జాబితా నుండి వెళ్లిపోతాయి. వాటిలో గ్రూప్ ఉంటే, ముందు దాని నుండి బయటకు వెళ్తారు.",
+  "select.deleteAction": "చాట్‌లను తొలగించండి",
+  "folders.addTo": "ఫోల్డర్‌కు జోడించండి",
+  "folders.addToRow": "ఈ చాట్ కోసం ఫోల్డర్ ఎంచుకోండి",
+  "folders.addToHint": "ఈ చాట్ ఏ ఫోల్డర్‌లలో కనిపించాలో వాటిని టిక్ చేయండి.",
+  "folders.addToNone": "మీకు ఇంకా ఫోల్డర్‌లు లేవు. ఒకటి తయారు చేసి, తర్వాత ఈ చాట్‌ను దానికి జోడించండి.",
+  "folders.saved": "ఫోల్డర్‌లు సేవ్ అయ్యాయి",
+  "select.marked_one": "{count} చాట్ చదివినట్టు గుర్తించబడింది",
+  "select.marked_other": "{count} చాట్‌లు చదివినట్టు గుర్తించబడ్డాయి",
+  "select.archived_one": "{count} చాట్ ఆర్కైవ్ చేయబడింది",
+  "select.archived_other": "{count} చాట్‌లు ఆర్కైవ్ చేయబడ్డాయి",
+  "select.deleted_one": "{count} చాట్ తొలగించబడింది",
+  "select.deleted_other": "{count} చాట్‌లు తొలగించబడ్డాయి",
+  "select.muted_one": "{count} చాట్ మ్యూట్ చేయబడింది",
+  "select.muted_other": "{count} చాట్‌లు మ్యూట్ చేయబడ్డాయి",
+  "select.unmuted_one": "{count} చాట్ అన్‌మ్యూట్ చేయబడింది",
+  "select.unmuted_other": "{count} చాట్‌లు అన్‌మ్యూట్ చేయబడ్డాయి",
+  "select.favourited_one": "{count} చాట్ ఇష్టాలకు జోడించబడింది",
+  "select.favourited_other": "{count} చాట్‌లు ఇష్టాలకు జోడించబడ్డాయి",
+  "select.unfavourited_one": "{count} చాట్ ఇష్టాల నుండి తీసేయబడింది",
+  "select.unfavourited_other": "{count} చాట్‌లు ఇష్టాల నుండి తీసేయబడ్డాయి",
+  "alert.reacted": "Reacted to your message",
 };

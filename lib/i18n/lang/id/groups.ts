@@ -66,6 +66,35 @@ export const id: Translation<typeof en> = {
   "admin.everyone": "Semua orang",
   "admin.onlyAdmins": "Hanya admin",
   "admin.note": "Admin selalu bisa melakukan semua ini. Perubahan akan terlihat di grup untuk semua orang.",
+  "admin.tags": "Setel tag anggota",
+  "admin.tagsText": "Semua anggota: setiap anggota menyetel tagnya sendiri, dan admin bisa menyetel tag siapa pun. Hanya admin: hanya admin yang menyetel tag.",
+  "tags.yours": "Tag anggota Anda",
+  "tags.addHint": "Label singkat di samping nama Anda di grup ini, misalnya “Bendahara”",
+  "tags.label": "Tag anggota",
+  "tags.hint": "Semua orang di grup melihatnya di samping nama, di pesan dan di daftar anggota. Tag ini disegel dengan kunci grup, sama seperti nama grup. Kosongkan untuk menghapusnya.",
+  "tags.forName": "Tag anggota {name}",
+  "tags.set": "Setel tag anggota",
+  "tags.edit": "Edit tag anggota",
+  "tags.clear": "Hapus tag anggota",
+  "tags.saved": "Tag anggota disimpan",
+  "tags.cleared": "Tag anggota dihapus",
+  "tags.noKey": "Perangkat ini belum bisa membaca kunci grup ini, jadi tag tidak bisa disetel dari sini.",
+  "share.title": "Tambahkan {name}?",
+  "share.lead": "{name} akan ditambahkan ke {group}.",
+  "share.history": "Bagikan pesan terbaru",
+  "share.none": "Jangan bagikan",
+  "share.day": "24 jam terakhir",
+  "share.week": "7 hari terakhir",
+  "share.hundred": "100 pesan terakhir",
+  "share.messages_one": "{count} pesan",
+  "share.messages_other": "{count} pesan",
+  "share.countNone": "Tidak ada",
+  "share.note": "Pesan dibagikan dari perangkat ini dan disegel khusus untuk perangkat {name}: server Parley tidak bisa membacanya. Grup akan melihat bahwa Anda membagikan pesan terbaru.",
+  "share.add": "Tambahkan",
+  "share.addShare": "Tambahkan dan bagikan",
+  "share.done_one": "{name} ditambahkan dan {count} pesan terbaru dibagikan",
+  "share.done_other": "{name} ditambahkan dan {count} pesan terbaru dibagikan",
+  "share.failed": "{name} sudah ditambahkan, tetapi pesan terbaru tidak dapat dibagikan.",
   "summary.none": "Semua orang bisa mengedit info, mengirim pesan, dan menambah anggota",
   "summary.e": "Hanya admin yang bisa mengedit info",
   "summary.s": "Hanya admin yang bisa mengirim pesan",
@@ -138,50 +167,21 @@ export const id: Translation<typeof en> = {
   "invite.scan": "Pindai dengan kamera ponsel untuk bergabung ke {name}.",
   "invite.sendTitle": "Kirim undangan ke…",
   "invite.sent": "Undangan terkirim ke {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Seseorang di luar kontak Anda menambahkan Anda ke grup ini",
+  "safety.about": "Tentang grup ini",
+  "safety.addedBy": "{name} menambahkan Anda",
+  "safety.notContact": "Tidak ada di kontak Anda",
+  "safety.members_one": "{count} anggota",
+  "safety.members_other": "{count} anggota",
+  "safety.contactsIn_one": "{names} dari kontak Anda ada di grup ini",
+  "safety.contactsIn_other": "{count} kontak Anda ada di grup ini, termasuk {names}",
+  "safety.noContacts": "Tidak ada kontak Anda di grup ini",
+  "safety.made": "Dibuat {when}",
+  "safety.madeOn": "Dibuat pada {date}",
+  "safety.community": "Bagian dari komunitas {name}",
+  "safety.warning": "Penipu menambahkan orang ke grup untuk menyebarkan lowongan kerja palsu, tips investasi, dan tautan. Jika Anda tidak tahu siapa yang menambahkan Anda, keluarlah tanpa membukanya.",
+  "safety.exit": "Keluar dari grup",
+  "safety.stay": "Tetap di grup",
+  "safety.quiet": "Pesannya tetap disembunyikan dan tidak berbunyi sampai Anda memutuskan.",
+  "safety.left": "Anda keluar dari grup",
 };

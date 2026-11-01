@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const tr: Translation<typeof en> = {
-  privacyButton: "Durum gizliliği",
-  newText: "Yeni metin güncellemesi",
+  "privacyButton": "Durum gizliliği",
+  "newText": "Yeni metin güncellemesi",
   "mine.title": "Durumum",
   "mine.label_one": "Durumum, {count} güncelleme",
   "mine.label_other": "Durumum, {count} güncelleme",
@@ -12,16 +12,16 @@ export const tr: Translation<typeof en> = {
   "mine.summary_other": "{count} güncelleme · {time}",
   "mine.tapToAdd": "Durum güncellemesi eklemek için dokunun",
   "mine.addMore": "Durumuma ekle",
-  recent: "Son güncellemeler",
-  viewed: "Görülen güncellemeler",
-  muted: "Sessize alınan güncellemeler",
+  "recent": "Son güncellemeler",
+  "viewed": "Görülen güncellemeler",
+  "muted": "Sessize alınan güncellemeler",
   "empty.title": "Kişilerinizden henüz güncelleme yok.",
   "empty.text": "Başlamak için bir düşünce, fotoğraf ya da kısa video paylaşın.",
-  mute: "Güncellemeleri sessize al",
-  unmute: "Güncellemelerin sesini aç",
-  mutedToast: "{name} kişisinin güncellemeleri sessize alındı",
-  unmutedToast: "{name} kişisinin güncellemelerinin sesi açıldı",
-  newUpdate: "Yeni güncelleme",
+  "mute": "Güncellemeleri sessize al",
+  "unmute": "Güncellemelerin sesini aç",
+  "mutedToast": "{name} kişisinin güncellemeleri sessize alındı",
+  "unmutedToast": "{name} kişisinin güncellemelerinin sesi açıldı",
+  "newUpdate": "Yeni güncelleme",
   "tile.photo": "fotoğraf güncellemesi",
   "tile.video": "video güncellemesi",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const tr: Translation<typeof en> = {
   "compose.emoji": "Emoji",
   "compose.font": "Yazı tipi: {name}",
   "compose.backgrounds": "Arka planlar",
-  "compose.audience": "Bunu kimler görebilir: {audience}",
-  "compose.tooLongTitle": "Bu video {length} uzunluğunda",
-  "compose.tooLongText": "Video güncellemeleri en fazla {max} saniye olabilir. Daha kısa bir klip seçin.",
-  "compose.chooseAnother": "Başka bir video seçin",
-  "font.sans": "Sade",
-  "font.serif": "Serif",
-  "font.hand": "El yazısı",
-  "font.condensed": "Dar",
-  "font.mono": "Daktilo",
-  "story.more": "Diğer seçenekler",
-  "story.message": "{name} kişisine mesaj gönder",
   "bg.teal": "Petrol mavisi",
   "bg.green": "Yeşil",
   "bg.blue": "Mavi",
@@ -152,82 +141,93 @@ export const tr: Translation<typeof en> = {
   "bg.slate": "Arduvaz grisi",
   "bg.midnight": "Gece mavisi",
   "bg.cream": "Krem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Bunu kimler görebilir: {audience}",
+  "compose.tooLongTitle": "Bu video {length} uzunluğunda",
+  "compose.tooLongText": "Video güncellemeleri en fazla {max} saniye olabilir. Daha kısa bir klip seçin.",
+  "compose.chooseAnother": "Başka bir video seçin",
+  "font.sans": "Sade",
+  "font.serif": "Tırnaklı",
+  "font.hand": "El yazısı",
+  "font.condensed": "Dar",
+  "font.mono": "Daktilo",
+  "story.more": "Diğer seçenekler",
+  "story.message": "{name} kişisine mesaj gönder",
+  "story.collageFrom_one": "{name} tarafından {count} fotoğraflık kolaj",
+  "story.collageFrom_other": "{name} tarafından {count} fotoğraflık kolaj",
+  "tile.voice": "sesli güncelleme",
+  "tile.collage": "kolaj güncellemesi",
+  "compose.removeLink": "Bağlantı önizlemesini kaldır",
+  "compose.videoSmaller": "Küçültüldüğünde yaklaşık {size}",
+  "mention.list": "Bahsedilecek kişiler",
+  "mention.add": "Birinden bahset",
+  "mention.you": "Sizden bahsetti",
+  "mention.alert": "{name} durumunda sizden bahsetti",
+  "mention.alertBody": "Durum güncellemesi",
+  "reshare.from": "Yeniden paylaşım · {name}",
+  "reshare.button": "Yeniden paylaş",
+  "reshare.failed": "Bu güncelleme yeniden paylaşmak için açılamadı.",
+  "reshare.gone": "Bu güncelleme artık kullanılamıyor.",
+  "sticker.add": "Soru veya anket ekle",
+  "sticker.title": "Çıkartma ekle",
+  "sticker.editTitle": "Çıkartmayı değiştir",
+  "sticker.remove": "Çıkartmayı kaldır",
+  "sticker.kind": "Çıkartma",
+  "sticker.question": "Soru",
+  "sticker.poll": "Anket",
+  "sticker.questionDefault": "Bana bir şey sor",
+  "sticker.questionLabel": "Sorunuz",
+  "sticker.questionNote": "Yanıtlar size sohbetlerinizde özel yanıt olarak gelir. Başka kimse göremez.",
+  "sticker.pollQuestion": "Bir soru sorun",
+  "sticker.pollNote": "Sonuçları ve kimin neye oy verdiğini yalnızca siz görürsünüz. Oylar uçtan uca şifrelidir.",
+  "sticker.answerPlaceholder": "Bir şeyler yazın…",
+  "sticker.answerLabel": "{name} adlı kişinin sorusunu yanıtla",
+  "sticker.answerSend": "Yanıtı gönder",
+  "sticker.answerSent": "{name} adlı kişiye gönderildi",
+  "sticker.answersToChats": "Yanıtlar sohbetlerinize gelir",
+  "sticker.votes_one": "{count} oy",
+  "sticker.votes_other": "{count} oy",
+  "sticker.votesFor_one": "{count} oy",
+  "sticker.votesFor_other": "{count} oy",
+  "sticker.noVotes": "Henüz oy yok",
+  "sticker.onlyOwner": "Sonuçları yalnızca {name} görür",
+  "sticker.onlyYou": "Sonuçları yalnızca siz göreceksiniz",
+  "sticker.results": "Anket sonuçları",
+  "sticker.votersFor": "“{option}” seçeneğine oy verenler",
+  "sticker.voted": "“{option}” seçeneğine oy verdiniz",
+  "voice.title": "Yeni sesli güncelleme",
+  "voice.record": "Sesli güncelleme kaydet",
+  "voice.prompt": "Bir şey söyleyin",
+  "voice.hint": "En fazla {max} saniye",
+  "voice.start": "Kaydı başlat",
+  "voice.stop": "Kaydı durdur",
+  "voice.recording": "Kaydediliyor…",
+  "voice.ready": "Dinleyin, sonra paylaşın",
+  "voice.again": "Yeniden kaydet",
+  "voice.play": "Oynat",
+  "voice.pause": "Duraklat",
+  "voice.share": "Sesli güncellemeyi paylaş",
+  "collage.open": "Kolaj yap",
+  "collage.title": "Yeni kolaj",
+  "collage.layouts": "Düzenler",
+  "collage.layout.2-cols": "Yan yana",
+  "collage.layout.2-rows": "Alt alta",
+  "collage.layout.3-top": "Bir büyük, altında iki",
+  "collage.layout.3-rows": "Üç satır",
+  "collage.layout.3-side": "Bir uzun, yanında iki",
+  "collage.layout.4-grid": "Dörtlü ızgara",
+  "collage.layout.4-top": "Bir büyük, altında üç",
+  "collage.layout.4-rows": "Dört satır",
+  "collage.layout.5-split": "Üstte iki, altta üç",
+  "collage.layout.5-top": "Bir büyük, altında dört",
+  "collage.layout.6-grid": "Yatayda iki, dikeyde üç",
+  "collage.layout.6-tall": "Yatayda üç, dikeyde iki",
+  "collage.photo": "Fotoğraf {n}/{count}",
+  "collage.swap": "Sonraki fotoğrafla yer değiştir",
+  "collage.remove": "Bu fotoğrafı çıkar",
+  "collage.add": "Fotoğraf ekle",
+  "collage.share": "Kolajı paylaş",
+  "collage.tooMany": "Bir kolajda en fazla {max} fotoğraf olabilir.",
+  "collage.needTwo": "Kolaj için {min} ile {max} arasında fotoğraf seçin.",
   "strip.yourStory": "Hikayen",
   "empty.addStory": "Hikaye ekle",
   "story.replyPill": "Mesaj gönder",

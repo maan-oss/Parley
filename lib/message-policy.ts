@@ -13,7 +13,8 @@ export const PIN_DURATIONS = {
   week: 7 * 24 * 60 * 60_000,
   month: 30 * 24 * 60 * 60_000,
 } as const;
-export type PinFor = keyof typeof PIN_DURATIONS;
+// "always": until someone unpins it, as WhatsApp's pins in a chat also can be.
+export type PinFor = keyof typeof PIN_DURATIONS | "always";
 
 // A chat keeps at most this many pinned messages at once.
 export const MAX_PINS = 3;

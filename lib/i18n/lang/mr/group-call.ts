@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const mr: Translation<typeof en> = {
-  gone: "हा ग्रुप आता तुमच्या चॅटमध्ये नाही.",
-  nothingHere: "या ग्रुपमध्ये कोणताही कॉल सुरू नाही",
+  "gone": "हा ग्रुप आता तुमच्या चॅटमध्ये नाही.",
+  "nothingHere": "या ग्रुपमध्ये कोणताही कॉल सुरू नाही",
   "end.timeout": "उत्तर नाही",
   "end.permission": "सामील होण्यासाठी मायक्रोफोन आणि कॅमेऱ्याला परवानगी द्या",
   "end.revoked": "कॉल लिंक रद्द केली होती",
   "end.expired": "कॉल लिंकची मुदत संपली आहे",
+  "end.lobbyClosed": "तुम्हाला आत घेण्यापूर्वीच कॉल संपला",
+  "end.removed": "{name} यांनी तुम्हाला कॉलमधून काढले",
+  "end.transferred": "तुम्ही दुसऱ्या डिव्हाइसवर या कॉलमध्ये सामील झालात",
   "banner.label": "ग्रुप कॉलमध्ये सामील व्हा",
   "banner.title": "ग्रुप कॉल सुरू आहे",
   "banner.count_one": "कॉलमध्ये {count} व्यक्ती",
@@ -19,9 +22,6 @@ export const mr: Translation<typeof en> = {
   "incoming.voice": "येणारा ग्रुप व्हॉइस कॉल",
   "incoming.video": "येणारा ग्रुप व्हिडिओ कॉल",
   "incoming.from": "{name} ने कॉल सुरू केला",
-  "end.lobbyClosed": "तुम्हाला आत घेण्यापूर्वीच कॉल संपला",
-  "end.removed": "{name} यांनी तुम्हाला कॉलमधून काढले",
-  "end.transferred": "तुम्ही दुसऱ्या डिव्हाइसवर या कॉलमध्ये सामील झालात",
   "voiceChat.start": "व्हॉइस चॅट",
   "voiceChat.title": "व्हॉइस चॅट",
   "voiceChat.label": "या ग्रुपमधील व्हॉइस चॅट",

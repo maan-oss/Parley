@@ -350,4 +350,5 @@ export const ar: Translation<typeof en> = {
   "select.favourited_other": "تمت إضافة {count} محادثات إلى المفضلة",
   "select.unfavourited_one": "تمت إزالة محادثة واحدة من المفضلة",
   "select.unfavourited_other": "تمت إزالة {count} محادثات من المفضلة",
+  "alert.reacted": "تفاعل مع رسالتك",
 };

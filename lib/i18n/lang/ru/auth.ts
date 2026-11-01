@@ -41,6 +41,6 @@ export const ru: Translation<typeof en> = {
   "check.twoStep": "Введите код из приложения-аутентификатора.",
   "recover.title": "Сброс пароля",
   "recover.text": "Введите код восстановления, который вы сохранили при создании аккаунта, и выберите новый пароль.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Сначала введите имя пользователя. Код восстановления работает только с тем именем пользователя, к которому он привязан.",
+  "recovery.downloaded": "Скачано",
 };

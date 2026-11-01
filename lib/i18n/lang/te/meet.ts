@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const te: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} అభ్యర్థన వేచి ఉంది",
   "badge_other": "{label}, {count} అభ్యర్థనలు వేచి ఉన్నాయి",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "సంగీతం",
   "interest.cricket": "క్రికెట్",
   "interest.football": "ఫుట్‌బాల్",
@@ -26,8 +24,6 @@ export const te: Translation<typeof en> = {
   "interest.gardening": "తోటపని",
   "interest.pets": "పెంపుడు జంతువులు",
   "interest.volunteering": "స్వచ్ఛంద సేవ",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "యోగా",
   "interest.hiking": "హైకింగ్",
   "interest.cycling": "సైక్లింగ్",
@@ -43,16 +39,14 @@ export const te: Translation<typeof en> = {
   "interest.cars": "కార్లు",
   "interest.chess": "చెస్",
   "interest.learnLanguages": "భాషలు నేర్చుకోవడం",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "క్రీడ మరియు ఫిట్‌నెస్",
   "interestGroup.screen": "సంగీతం, సినిమా మరియు గేమ్‌లు",
   "interestGroup.create": "కళ, పుస్తకాలు మరియు శైలి",
   "interestGroup.home": "ఆహారం, ఇల్లు మరియు కుటుంబం",
   "interestGroup.learn": "నేర్చుకోవడం మరియు పని",
   "interestGroup.world": "ప్రయాణం మరియు సమాజం",
-  within: "{km} కి.మీ. లోపల",
-  kmUnder: "1 కి.మీ. కంటే తక్కువ",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
+  "within": "{km} కి.మీ. లోపల",
+  "kmUnder": "1 కి.మీ. కంటే తక్కువ",
   "range.km": "{km} కి.మీ.",
   "range.2": "మీ పరిసరాలు",
   "range.10": "మీ ప్రాంతం",
@@ -60,8 +54,6 @@ export const te: Translation<typeof en> = {
   "range.50": "మీ నగరం మరియు దగ్గరి పట్టణాలు",
   "range.any": "ఎక్కడైనా",
   "range.anyText": "దూరం ముఖ్యం కాదు",
-
-  // Setup: languages and interests.
   "speak.search": "భాషలను వెతకండి",
   "speak.suggested": "త్వరిత ఎంపికలు",
   "speak.yours": "మీ భాషలు",
@@ -72,8 +64,6 @@ export const te: Translation<typeof en> = {
   "speak.interests.text": "మీరు ఆనందించే కొన్ని విషయాలు ఎంచుకోండి. అవే ఇష్టపడే వారితో మాట్లాడటం సులభం అవుతుంది.",
   "speak.interests.count": "{max}లో {count} ఎంచుకున్నారు",
   "speak.interests.upTo": "గరిష్ఠంగా {max} ఎంచుకోండి.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "నా లొకేషన్ ఉపయోగించండి",
   "nearby.locating": "మిమ్మల్ని వెతుకుతోంది…",
   "nearby.denied": "మీ బ్రౌజర్ మీ లొకేషన్ షేర్ చేయడం లేదు. బదులుగా మీ ప్రాంతాన్ని వెతకండి.",
@@ -93,8 +83,6 @@ export const te: Translation<typeof en> = {
   "visibility.everyoneText": "మీతో భాష, ఆసక్తి లేదా ప్రాంతాన్ని పంచుకునే ఎవరైనా.",
   "visibility.contactsText": "మీతో ఒక స్నేహితుడిని పంచుకునే వ్యక్తులు మాత్రమే.",
   "visibility.nobodyText": "ప్రజలు విభాగంలో ఎవరూ మిమ్మల్ని కనుగొనలేరు. మీ చాట్‌లపై ప్రభావం ఉండదు.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "ఇతరులు ఏమి చూస్తారు, Parley ఏమి ఉంచుకుంటుంది",
   "transparency.shows": "ఇతరులు చూస్తారు",
   "transparency.showsText": "మీ పేరు, యూజర్‌నేమ్, ఫోటో మరియు గురించి వివరణ (వారు వాటిని చూడగలిగితే), మీ పరిసరాలు, మీ భాషలు మరియు మీ ఆసక్తులు.",
@@ -103,16 +91,12 @@ export const te: Translation<typeof en> = {
   "transparency.why": "ఒకరిని ఎందుకు సూచిస్తున్నారు",
   "transparency.whyText": "ఈ పేజీలో ఉన్నది మాత్రమే ఉపయోగిస్తారు: దగ్గరగా ఉండటం, పంచుకున్న భాషలు, పంచుకున్న ఆసక్తులు మరియు ఉమ్మడి స్నేహితులు. ప్రతి సూచన వీటిలో దేనితో సరిపోలిందో చెబుతుంది.",
   "transparency.export": "నా Meet డేటా డౌన్‌లోడ్ చేయండి",
-
-  // Settings → Meet people.
   "section.title": "వ్యక్తులను కలవండి",
   "section.sub": "భాష, ప్రాంతం మరియు ఆసక్తుల ద్వారా వ్యక్తులను కనుగొనండి",
   "section.languages": "భాషలు",
   "section.interests": "ఆసక్తులు",
   "section.area": "మీ ప్రాంతం",
   "section.none": "సెట్ చేయలేదు",
-
-  // The People screen.
   "people.title": "వ్యక్తులు",
   "people.forYou": "మీ కోసం",
   "people.requests": "అభ్యర్థనలు",
@@ -132,8 +116,6 @@ export const te: Translation<typeof en> = {
   "people.loading": "వ్యక్తులను వెతుకుతోంది…",
   "people.loadFailed": "వ్యక్తులను లోడ్ చేయలేకపోయాం. మీ కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి.",
   "people.retry": "మళ్ళీ ప్రయత్నించండి",
-
-  // A person's card.
   "card.away": "{km} కి.మీ. దూరంలో",
   "card.nearAway": "1 కి.మీ. కంటే తక్కువ దూరంలో",
   "card.sayHi": "హాయ్ చెప్పండి",
@@ -141,20 +123,16 @@ export const te: Translation<typeof en> = {
   "card.requested": "అభ్యర్థన పంపబడింది",
   "card.takeBack": "వెనక్కి తీసుకోండి",
   "card.why": "మీరు {name}ని ఎందుకు చూస్తున్నారు",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "మీ నుండి {km} కి.మీ.",
   "reason.nearbyUnder": "మీ నుండి 1 కి.మీ. కంటే తక్కువ",
   "reason.language": "{languages} మాట్లాడతారు",
   "reason.interest": "{interests} ఇష్టపడతారు",
   "reason.mutual_one": "1 ఉమ్మడి స్నేహితుడు",
   "reason.mutual_other": "{count} ఉమ్మడి స్నేహితులు",
-
-  // Saying hi.
   "sayHi.title": "{name}కి హాయ్ చెప్పండి",
   "sayHi.text": "మీకు ఇష్టమైతే చిన్న నోట్ జోడించండి. {name} అంగీకరించవచ్చు లేదా తిరస్కరించవచ్చు. వారు వద్దంటే ఎవరికీ తెలియదు, మీరు {days} రోజుల తర్వాత మళ్ళీ అడగవచ్చు.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "వారు అంగీకరించవచ్చు లేదా తిరస్కరించవచ్చు. తిరస్కరిస్తే విషయం అక్కడితో ముగుస్తుంది, {days} రోజుల తర్వాత మీరు మళ్ళీ అడగవచ్చు.",
+  "sayHi.noteLabel": "కావాలంటే చిన్న నోట్ జోడించండి",
   "sayHi.note": "మీ నోట్",
   "sayHi.notePlaceholder": "మీరు దేని గురించి మాట్లాడాలనుకుంటున్నారు?",
   "sayHi.count": "{max}లో {count}",
@@ -163,8 +141,6 @@ export const te: Translation<typeof en> = {
   "sayHi.sent": "{name}కి అభ్యర్థన పంపబడింది.",
   "sayHi.cancel": "రద్దు చేయండి",
   "sayHi.whyTitle": "మీరు {name}ని ఎందుకు చూస్తున్నారు",
-
-  // Requests.
   "requests.incoming": "మాట్లాడమని అడిగారు",
   "requests.outgoing": "మీరు అడిగారు",
   "requests.waiting": "సమాధానం కోసం ఎదురుచూస్తోంది",
@@ -183,15 +159,9 @@ export const te: Translation<typeof en> = {
   "requests.emptyText": "ఎవరైనా మాట్లాడమని అడిగినప్పుడు, అది ఇక్కడ కనిపిస్తుంది. మీరు పంపిన అభ్యర్థనలు కూడా ఇక్కడ కనిపిస్తాయి.",
   "requests.openChat": "చాట్ తెరవండి",
   "requests.more": "మరిన్ని ఎంపికలు",
-
-  // Hiding someone for a while.
   "hidden": "{name}ని {days} రోజుల పాటు సూచించరు.",
-
-  // The push that announces a request.
   "push.title": "{name} మాట్లాడాలనుకుంటున్నారు",
   "push.body": "సమాధానం ఇవ్వడానికి ప్రజలు తెరవండి",
-
-  // Translating messages.
   "translate.action": "అనువదించండి",
   "translate.showOriginal": "అసలైనది చూపించు",
   "translate.showTranslation": "అనువాదం చూపించు",

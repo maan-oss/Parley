@@ -14,6 +14,23 @@ export const ko: Translation<typeof en> = {
   "backup.mismatch": "두 암호 구문이 일치하지 않아요.",
   "backup.nothing": "이 브라우저에 백업할 메시지가 아직 없어요.",
   "backup.failed": "백업하는 중에 문제가 생겼어요. 다시 시도하세요.",
+  "cloudBackup.keyShort": "복구 키는 64자리예요. 모두 입력했는지 확인하세요.",
+  "cloudBackup.keyLong": "64자리를 넘었어요. 숫자가 더 들어갔는지 확인하세요.",
+  "cloudBackup.keyTypo": "숫자 하나가 틀렸어요. 그룹별로 확인하세요.",
+  "cloudBackup.keyLetters": "복구 키는 숫자로만 되어 있어요. 입력한 내용을 확인하세요.",
+  "cloudBackup.wrongKey": "이 키로는 백업을 열 수 없어요. 키를 바꾸기 전의 키일 수 있어요.",
+  "cloudBackup.wrongPasskey": "이 패스키로는 백업을 열 수 없어요. 백업을 잠글 때 사용한 패스키를 사용하세요.",
+  "cloudBackup.damaged": "이 백업은 손상되어 복원할 수 없어요. 채팅이 있는 기기에서 새 백업을 만드세요.",
+  "cloudBackup.newer": "이 백업은 최신 버전의 Parley에서 만들어졌어요. Parley를 업데이트한 다음 다시 시도하세요.",
+  "cloudBackup.tooOld": "이 백업은 너무 오래되어 이 버전의 Parley에서 복원할 수 없어요.",
+  "cloudBackup.none": "이 계정의 백업이 없어요.",
+  "cloudBackup.noKey": "이 기기에서는 아직 백업을 열 수 없어요. 복구 키를 입력하거나 패스키를 사용하세요.",
+  "cloudBackup.tooLarge": "백업이 Parley에서 보관할 수 있는 크기보다 커요.",
+  "cloudBackup.tooMany": "이번 시간에 백업을 너무 많이 했어요. 나중에 다시 시도하세요.",
+  "cloudBackup.network": "Parley에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요.",
+  "cloudBackup.passkeyCancelled": "패스키가 사용되지 않았어요. 준비되면 다시 시도하세요.",
+  "cloudBackup.passkeyUnsupported": "이 패스키나 브라우저로는 백업을 잠글 수 없어요. 대신 복구 키를 사용하세요.",
+  "cloudBackup.failed": "백업 중에 문제가 생겼어요. 다시 시도하세요.",
   "meet.invalid": "저장하지 못했어요. 사용 언어, 관심사, 지역을 확인한 뒤 다시 시도하세요.",
   "meet.lookupLimit": "장소 검색을 한꺼번에 너무 많이 했어요. 1분 뒤에 다시 시도하세요.",
   "meet.placeFailed": "Parley에서 그 장소를 찾을 수 없어요. 가까운 마을이나 도시 이름을 입력해 보세요.",
@@ -32,7 +49,7 @@ export const ko: Translation<typeof en> = {
   "meet.translateOff": "이 Parley 서버에서는 번역을 사용할 수 없어요.",
   "meet.translateLimit": "번역을 한꺼번에 너무 많이 했어요. 1분 뒤에 다시 시도하세요.",
   "meet.translateTooLong": "이 메시지는 너무 길어서 번역할 수 없어요.",
-  network: "문제가 생겼어요. 연결을 확인하고 다시 시도하세요.",
+  "network": "문제가 생겼어요. 연결을 확인하고 다시 시도하세요.",
   "auth.nameMissing": "이름을 입력하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자, 숫자, 점(.), 밑줄(_)을 사용해 3~24자로 입력하세요.",
   "auth.passwordShort": "비밀번호는 {min}자 이상으로 입력하세요.",
@@ -60,7 +77,6 @@ export const ko: Translation<typeof en> = {
   "media.mic": "음성 메시지를 보내려면 마이크 사용을 허용하세요.",
   "media.photoNotLoaded": "이 사진을 불러올 수 없었어요.",
   "media.videoNotLoaded": "이 동영상을 불러올 수 없었어요.",
-
   "calls.cameraDenied": "Parley가 카메라를 사용할 수 없어요",
   "calls.micDenied": "Parley가 마이크를 사용할 수 없어요",
   "calls.micMissing": "마이크를 찾을 수 없어요",
@@ -92,6 +108,16 @@ export const ko: Translation<typeof en> = {
   "calls.mediaFailed": "Parley가 이 통화를 연결하지 못했어요. 나간 뒤 다시 참여하세요.",
   "calls.openLink": "이 통화에 참여하려면 통화 링크를 여세요.",
   "calls.onlyCreator": "링크를 만든 사람만 취소할 수 있어요.",
+  "calls.onlyCreatorApproves": "링크를 만든 사람만 입장을 수락할 수 있어요.",
+  "calls.onlyCreatorRemoves": "링크를 만든 사람만 통화에서 사람을 내보낼 수 있어요.",
+  "calls.removedFromCall": "이 통화에서 내보내졌어요.",
+  "calls.waitApproval": "호스트가 입장을 수락하기를 기다리는 중이에요.",
+  "calls.lobbyFull": "이 통화에 참여하려고 기다리는 사람이 너무 많아요. 나중에 다시 시도하세요.",
+  "calls.guestSignedIn": "Parley에 로그인되어 있어요. 대신 계정으로 참여하세요.",
+  "calls.guestName": "참여하려면 이름을 입력하세요.",
+  "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
+  "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
+  "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
   "calls.signInToJoin": "이 통화에 참여하려면 로그인하세요.",
   "calls.notMember": "이 그룹의 멤버가 아니에요.",
   "device.tooManyWrong_one": "잘못된 코드를 너무 많이 입력했어요. {count}분 기다린 뒤 다시 시도하세요.",
@@ -147,6 +173,11 @@ export const ko: Translation<typeof en> = {
   "chats.notInList": "그 채팅은 내 목록에 없어요.",
   "chats.lockFromInfo": "채팅 잠금은 채팅 정보 화면에서 설정하거나 해제하세요.",
   "chats.muteUnavailable": "그 음소거 기간은 사용할 수 없어요.",
+  "chats.favoritesUnavailable": "즐겨찾기를 저장하지 못했어요.",
+  "chats.reminderUnavailable": "알림을 설정하지 못했어요.",
+  "chats.reminderTime": "아직 지나지 않은 시간을 선택하세요.",
+  "chats.remindersFull": "대기 중인 알림이 {max}개 있어요. 먼저 하나를 삭제하세요.",
+  "chats.reminderLocked": "이 기기에서는 아직 알림을 설정할 수 없어요. 먼저 다른 기기에서 Parley를 열어 이 기기로 키를 보내세요.",
   "message.kindUnsupported": "그 종류의 메시지는 지원하지 않아요.",
   "message.tooLong": "메시지가 너무 길어요.",
   "message.notSent": "보내지 않았어요. 연결을 확인하고 다시 시도하세요.",
@@ -159,6 +190,9 @@ export const ko: Translation<typeof en> = {
   "e2e.historyGone": "이 요청은 끝나서, 이전 메시지를 지금 이 기기와 공유할 수 없어요.",
   "e2e.historyTaken": "다른 기기가 이미 이 기기와 이전 메시지를 공유하고 있어요.",
   "e2e.historyFailed": "이전 메시지를 공유하지 못했어요. 이 기기에서 다시 시도하세요.",
+  "e2e.groupDevices": "이 그룹의 누군가가 새 기기를 사용하고 있어서 메시지가 전송되지 않았어요. 다시 보내 보세요.",
+  "e2e.groupRotate": "메시지를 보내는 동안 그룹이 변경되어 전송되지 않았어요. 다시 보내 보세요.",
+  "e2e.groupTooMany": "지난 1시간 동안 새 암호화 키가 너무 많아요. 나중에 다시 시도하세요.",
   "message.empty": "보낼 내용을 입력하세요.",
   "message.nothingToChange": "바꿀 내용이 없어요.",
   "message.gone": "그 메시지는 더 이상 이 채팅에 없어요.",
@@ -167,11 +201,13 @@ export const ko: Translation<typeof en> = {
   "message.cantEdit": "그 메시지는 수정할 수 없어요.",
   "message.notPoll": "투표가 아니에요.",
   "message.notEvent": "일정이 아니에요.",
+  "message.notPayment": "결제 카드가 아니에요.",
   "passkey.limit": "패스키는 최대 {max}개까지 저장할 수 있어요. 하나를 삭제한 뒤 추가하세요.",
   "passkey.failed": "그 패스키를 확인하지 못했어요. 다시 시도하세요.",
   "passkey.notFound": "그 패스키는 내 계정에 연결되어 있지 않아요.",
   "passkey.signInFailed": "그 패스키가 작동하지 않았어요. 다시 시도하거나 비밀번호로 로그인하세요.",
   "message.rsvpChoice": "그 답변은 선택지에 없어요.",
+  "message.eventChatsOnly": "일정은 그룹과 1:1 채팅에서 만들 수 있어요.",
   "message.eventTitle": "일정 이름을 120자 이내로 입력하세요.",
   "message.eventTime": "지나지 않은 시간을 2년 이내에서 선택하세요.",
   "message.eventPlace": "장소가 너무 길어요. 120자 미만으로 입력하세요.",
@@ -204,6 +240,10 @@ export const ko: Translation<typeof en> = {
   "media.micMissing": "마이크를 찾을 수 없어요. 마이크를 연결한 뒤 다시 시도하세요.",
   "media.micUnsupported": "이 브라우저에서는 여기서 오디오를 녹음할 수 없어요. 음성 메시지는 보안(HTTPS) 연결이 필요해요.",
   "media.voiceLimit": "녹음이 {mb}MB 제한에 도달해서 거기서 멈췄어요.",
+  "media.cameraDenied": "Parley가 카메라나 마이크를 사용할 수 없어요. 브라우저 설정에서 이 사이트의 카메라와 마이크를 허용한 뒤 다시 시도하세요.",
+  "media.cameraMissing": "카메라를 찾을 수 없어요. 카메라를 연결한 뒤 다시 시도하세요.",
+  "media.cameraBusy": "다른 앱이 카메라를 사용 중이에요. 그 앱을 닫고 다시 시도하세요.",
+  "media.cameraUnsupported": "이 브라우저에서는 여기서 동영상을 녹화할 수 없어요. 동영상 메시지는 보안(HTTPS) 연결이 필요해요.",
   "media.gifInvalid": "그 GIF는 사용할 수 없어요.",
   "media.gifNotLoaded": "그 GIF를 불러올 수 없었어요.",
   "media.gifTooBig": "그 GIF는 너무 커요.",
@@ -245,6 +285,11 @@ export const ko: Translation<typeof en> = {
   "groups.pickToAdd": "추가할 사람을 선택하세요.",
   "groups.addAdminsOnly": "관리자만 이 그룹에 사람을 추가할 수 있어요.",
   "groups.leaveDirect": "1:1 채팅에서는 나갈 수 없어요.",
+  "groups.tagsUnavailable": "이 그룹에서는 멤버 태그를 사용할 수 없어요.",
+  "groups.tagNotMember": "그 사람은 더 이상 이 그룹의 멤버가 아니에요.",
+  "groups.tagAdminsOnly": "이 그룹에서는 관리자만 멤버 태그를 설정할 수 있어요.",
+  "groups.shareUnavailable": "메시지를 공유하지 못했어요.",
+  "groups.shareTooLate": "최근 메시지는 멤버를 추가할 때만 공유할 수 있어요.",
   "invite.groupsOnly": "초대 링크는 그룹용이에요.",
   "invite.adminsOnly": "관리자만 이 그룹에 사람을 초대할 수 있어요.",
   "invite.pickSomeone": "초대할 사람을 선택하세요.",
@@ -269,6 +314,12 @@ export const ko: Translation<typeof en> = {
   "contacts.youBlocked": "이 연락처를 차단했어요. 채팅을 시작하려면 차단을 해제하세요.",
   "contacts.cantBlock": "그 사람은 차단할 수 없어요.",
   "bump.gone": "그 부딪힘 공유는 만료됐어요. 휴대폰을 다시 맞대 주세요.",
+  "qr.invalid": "더 이상 유효하지 않은 QR 코드예요. 새 코드를 요청하세요.",
+  "qr.ownCode": "내 QR 코드예요.",
+  "qr.notParley": "Parley QR 코드가 아니에요.",
+  "qr.noCode": "그 사진에서 QR 코드를 찾지 못했어요. 코드가 선명하고 화면을 더 많이 채우는 사진으로 다시 시도하세요.",
+  "qr.photoUnreadable": "그 사진을 열 수 없어요.",
+  "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
   "settings.toneUnavailable": "그 알림음은 사용할 수 없어요.",
   "settings.timerUnavailable": "그 타이머는 사용할 수 없어요.",
   "settings.downloadUnavailable": "그 다운로드 옵션은 사용할 수 없어요.",
@@ -289,10 +340,13 @@ export const ko: Translation<typeof en> = {
   "status.reactOwn": "내 업데이트에는 반응할 수 없어요.",
   "status.replyOwn": "내 업데이트에는 답장할 수 없어요.",
   "status.replyInChat": "업데이트를 공유한 사람과의 채팅에서 그 업데이트에 답장하세요.",
+  "status.voteOwn": "내 투표에는 투표할 수 없어요.",
+  "status.videoTooBig": "동영상을 줄여도 공유하기에 너무 커요. 동영상 업데이트는 최대 {mb}MB까지 가능해요.",
   "status.cantMute": "그것은 음소거할 수 없어요.",
   "calls.pickPerson": "통화할 사람을 선택하세요.",
   "calls.pickTime": "시간을 선택하세요.",
   "calls.scheduledGone": "그 통화는 더 이상 없어요.",
+  "appLock.storage": "이 브라우저는 앱 잠금 PIN을 저장하지 않아서 여기서는 앱 잠금을 켤 수 없어요.",
   "pin.notSet": "먼저 채팅 잠금 PIN을 설정하세요.",
   "pin.digitsPin": "PIN은 4~6자리 숫자로 입력하세요.",
   "pin.digitsNew": "새 PIN은 4~6자리 숫자로 입력하세요.",
@@ -301,77 +355,21 @@ export const ko: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN이 틀렸어요. 너무 많이 시도해서 다음 입력까지 {count}초 기다리세요.",
   "pin.wrongWait_other": "PIN이 틀렸어요. 너무 많이 시도해서 다음 입력까지 {count}초 기다리세요.",
   "export.unreadable": "데이터를 읽을 수 없었어요.",
-  "appLock.storage": "이 브라우저는 앱 잠금 PIN을 저장하지 않아서 여기서는 앱 잠금을 켤 수 없어요.",
-  "calls.onlyCreatorApproves": "링크를 만든 사람만 입장을 수락할 수 있어요.",
-  "calls.onlyCreatorRemoves": "링크를 만든 사람만 통화에서 사람을 내보낼 수 있어요.",
-  "calls.removedFromCall": "이 통화에서 내보내졌어요.",
-  "calls.waitApproval": "호스트가 입장을 수락하기를 기다리는 중이에요.",
-  "calls.lobbyFull": "이 통화에 참여하려고 기다리는 사람이 너무 많아요. 나중에 다시 시도하세요.",
-  "calls.guestSignedIn": "Parley에 로그인되어 있어요. 대신 계정으로 참여하세요.",
-  "calls.guestName": "참여하려면 이름을 입력하세요.",
-  "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
-  "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
-  "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
-  "media.cameraDenied": "Parley가 카메라나 마이크를 사용할 수 없어요. 브라우저 설정에서 이 사이트의 카메라와 마이크를 허용한 뒤 다시 시도하세요.",
-  "media.cameraMissing": "카메라를 찾을 수 없어요. 카메라를 연결한 뒤 다시 시도하세요.",
-  "media.cameraBusy": "다른 앱이 카메라를 사용 중이에요. 그 앱을 닫고 다시 시도하세요.",
-  "media.cameraUnsupported": "이 브라우저에서는 여기서 동영상을 녹화할 수 없어요. 동영상 메시지는 보안(HTTPS) 연결이 필요해요.",
-  "qr.invalid": "더 이상 유효하지 않은 QR 코드예요. 새 코드를 요청하세요.",
-  "qr.ownCode": "내 QR 코드예요.",
-  "qr.notParley": "Parley QR 코드가 아니에요.",
-  "qr.noCode": "그 사진에서 QR 코드를 찾지 못했어요. 코드가 선명하고 화면을 더 많이 채우는 사진으로 다시 시도하세요.",
-  "qr.photoUnreadable": "그 사진을 열 수 없어요.",
-  "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "이 채널은 더 이상 없어요. 링크를 확인하세요.",
+  "channels.invalid": "저장하지 못했어요. 이름과 설명을 확인하고 다시 시도하세요.",
+  "channels.nameRequired": "채널 이름을 입력하세요.",
+  "channels.nameTooLong": "채널 이름은 최대 {max}자까지 가능해요.",
+  "channels.descriptionTooLong": "설명은 최대 {max}자까지 가능해요.",
+  "channels.tooMany": "너무 많이 시도했어요. 잠시 후 다시 시도하세요.",
+  "channels.notOwner": "이 채널에는 소유자만 게시할 수 있어요.",
+  "channels.followFirst": "게시물을 읽고 반응하려면 이 채널을 팔로우하세요.",
+  "channels.ownerCannotUnfollow": "소유자는 자신의 채널 팔로우를 취소할 수 없어요.",
+  "channels.bodyRequired": "게시하기 전에 내용을 쓰거나 사진을 추가하세요.",
+  "channels.bodyTooLong": "게시물은 최대 {max}자까지 가능해요.",
+  "channels.mediaMissing": "사진 업로드가 끝나지 않았어요. 다시 첨부하세요.",
+  "channels.mediaNotImage": "게시물에는 사진만 첨부할 수 있어요.",
+  "channels.mediaUsed": "이미 게시된 사진이에요.",
+  "channels.emojiInvalid": "이모지 하나가 아니에요.",
+  "channels.postNotFound": "이 게시물은 더 이상 없어요.",
+  "e2e.directDevices": "상대방이 새 기기를 사용하고 있어서 메시지가 전송되지 않았어요. 다시 보내 보세요.",
 };

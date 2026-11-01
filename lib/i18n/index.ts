@@ -82,6 +82,22 @@ const SOURCES: Record<Exclude<Lang, "en">, () => Promise<{ default: Dict }>> = {
   "gu": () => import("./lang/gu"),
   "fr": () => import("./lang/fr"),
   "ar": () => import("./lang/ar"),
+  "bn": () => import("./lang/bn"),
+  "mr": () => import("./lang/mr"),
+  "te": () => import("./lang/te"),
+  "ta": () => import("./lang/ta"),
+  "ur": () => import("./lang/ur"),
+  "es": () => import("./lang/es"),
+  "pt": () => import("./lang/pt"),
+  "de": () => import("./lang/de"),
+  "it": () => import("./lang/it"),
+  "id": () => import("./lang/id"),
+  "ru": () => import("./lang/ru"),
+  "tr": () => import("./lang/tr"),
+  "vi": () => import("./lang/vi"),
+  "zh-CN": () => import("./lang/zh-CN"),
+  "ja": () => import("./lang/ja"),
+  "ko": () => import("./lang/ko"),
 };
 
 const pending = new Map<Lang, Promise<void>>();

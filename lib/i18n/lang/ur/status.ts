@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ur: Translation<typeof en> = {
-  privacyButton: "اسٹیٹس کی پرائیویسی",
-  newText: "نئی متنی اپ ڈیٹ",
+  "privacyButton": "اسٹیٹس کی پرائیویسی",
+  "newText": "نئی متنی اپ ڈیٹ",
   "mine.title": "میرا اسٹیٹس",
   "mine.label_one": "میرا اسٹیٹس، {count} اپ ڈیٹ",
   "mine.label_other": "میرا اسٹیٹس، {count} اپ ڈیٹس",
@@ -12,16 +12,16 @@ export const ur: Translation<typeof en> = {
   "mine.summary_other": "{count} اپ ڈیٹس · {time}",
   "mine.tapToAdd": "اسٹیٹس اپ ڈیٹ شامل کرنے کے لیے ٹیپ کریں",
   "mine.addMore": "میرے اسٹیٹس میں شامل کریں",
-  recent: "حالیہ اپ ڈیٹس",
-  viewed: "دیکھی گئی اپ ڈیٹس",
-  muted: "خاموش اپ ڈیٹس",
+  "recent": "حالیہ اپ ڈیٹس",
+  "viewed": "دیکھی گئی اپ ڈیٹس",
+  "muted": "خاموش اپ ڈیٹس",
   "empty.title": "آپ کے رابطوں کی طرف سے ابھی کوئی اپ ڈیٹ نہیں۔",
   "empty.text": "شروع کرنے کے لیے کوئی خیال، تصویر یا مختصر ویڈیو شیئر کریں۔",
-  mute: "اپ ڈیٹس خاموش کریں",
-  unmute: "اپ ڈیٹس کی آواز بحال کریں",
-  mutedToast: "{name} کی اپ ڈیٹس خاموش کر دی گئیں",
-  unmutedToast: "{name} کی اپ ڈیٹس کی آواز بحال کر دی گئی",
-  newUpdate: "نئی اپ ڈیٹ",
+  "mute": "اپ ڈیٹس خاموش کریں",
+  "unmute": "اپ ڈیٹس کی آواز بحال کریں",
+  "mutedToast": "{name} کی اپ ڈیٹس خاموش کر دی گئیں",
+  "unmutedToast": "{name} کی اپ ڈیٹس کی آواز بحال کر دی گئی",
+  "newUpdate": "نئی اپ ڈیٹ",
   "tile.photo": "تصویر کی اپ ڈیٹ",
   "tile.video": "ویڈیو کی اپ ڈیٹ",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const ur: Translation<typeof en> = {
   "compose.emoji": "ایموجی",
   "compose.font": "فونٹ: {name}",
   "compose.backgrounds": "پس منظر",
-  "compose.audience": "یہ کون دیکھ سکتا ہے: {audience}",
-  "compose.tooLongTitle": "یہ ویڈیو {length} کی ہے",
-  "compose.tooLongText": "ویڈیو اپ ڈیٹس {max} سیکنڈ تک ہو سکتی ہیں۔ کوئی چھوٹا کلپ منتخب کریں۔",
-  "compose.chooseAnother": "کوئی اور ویڈیو منتخب کریں",
-  "font.sans": "سادہ",
-  "font.serif": "سیرف",
-  "font.hand": "ہاتھ کی لکھائی",
-  "font.condensed": "تنگ",
-  "font.mono": "ٹائپ رائٹر",
-  "story.more": "مزید اختیارات",
-  "story.message": "{name} کو پیغام بھیجیں",
   "bg.teal": "نیلگوں سبز",
   "bg.green": "سبز",
   "bg.blue": "نیلا",
@@ -152,82 +141,93 @@ export const ur: Translation<typeof en> = {
   "bg.slate": "سلیٹی",
   "bg.midnight": "گہرا نیلا",
   "bg.cream": "کریم",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "یہ کون دیکھ سکتا ہے: {audience}",
+  "compose.tooLongTitle": "یہ ویڈیو {length} کی ہے",
+  "compose.tooLongText": "ویڈیو اپ ڈیٹس {max} سیکنڈ تک ہو سکتی ہیں۔ کوئی چھوٹا کلپ منتخب کریں۔",
+  "compose.chooseAnother": "کوئی اور ویڈیو منتخب کریں",
+  "font.sans": "سادہ",
+  "font.serif": "سیرف",
+  "font.hand": "ہاتھ کی لکھائی",
+  "font.condensed": "تنگ",
+  "font.mono": "ٹائپ رائٹر",
+  "story.more": "مزید اختیارات",
+  "story.message": "{name} کو پیغام بھیجیں",
+  "story.collageFrom_one": "{name} کی {count} تصویر کا کولاج",
+  "story.collageFrom_other": "{name} کی {count} تصاویر کا کولاج",
+  "tile.voice": "صوتی اپ ڈیٹ",
+  "tile.collage": "کولاج اپ ڈیٹ",
+  "compose.removeLink": "لنک کی جھلک ہٹائیں",
+  "compose.videoSmaller": "چھوٹی کرنے کے بعد تقریباً {size}",
+  "mention.list": "جن کا ذکر کیا جا سکتا ہے",
+  "mention.add": "کسی کا ذکر کریں",
+  "mention.you": "آپ کا ذکر کیا گیا",
+  "mention.alert": "{name} نے اپنے اسٹیٹس میں آپ کا ذکر کیا",
+  "mention.alertBody": "اسٹیٹس اپ ڈیٹ",
+  "reshare.from": "{name} سے دوبارہ شیئر کیا گیا",
+  "reshare.button": "دوبارہ شیئر کریں",
+  "reshare.failed": "وہ اپ ڈیٹ دوبارہ شیئر کرنے کے لیے کھل نہیں سکی۔",
+  "reshare.gone": "وہ اپ ڈیٹ اب دستیاب نہیں۔",
+  "sticker.add": "سوال یا پول شامل کریں",
+  "sticker.title": "اسٹیکر شامل کریں",
+  "sticker.editTitle": "اسٹیکر بدلیں",
+  "sticker.remove": "اسٹیکر ہٹائیں",
+  "sticker.kind": "اسٹیکر",
+  "sticker.question": "سوال",
+  "sticker.poll": "پول",
+  "sticker.questionDefault": "مجھ سے کچھ بھی پوچھیں",
+  "sticker.questionLabel": "آپ کا سوال",
+  "sticker.questionNote": "جوابات آپ کی چیٹس میں نجی جوابات کے طور پر آتے ہیں۔ کوئی اور انہیں نہیں دیکھتا۔",
+  "sticker.pollQuestion": "سوال پوچھیں",
+  "sticker.pollNote": "نتائج اور کس نے کس کو ووٹ دیا، یہ صرف آپ دیکھتے ہیں۔ ووٹ اینڈ ٹو اینڈ انکرپٹڈ ہیں۔",
+  "sticker.answerPlaceholder": "کچھ لکھیں…",
+  "sticker.answerLabel": "{name} کے سوال کا جواب دیں",
+  "sticker.answerSend": "جواب بھیجیں",
+  "sticker.answerSent": "{name} کو بھیج دیا گیا",
+  "sticker.answersToChats": "جوابات آپ کی چیٹس میں آتے ہیں",
+  "sticker.votes_one": "{count} ووٹ",
+  "sticker.votes_other": "{count} ووٹ",
+  "sticker.votesFor_one": "{count} ووٹ",
+  "sticker.votesFor_other": "{count} ووٹ",
+  "sticker.noVotes": "ابھی کوئی ووٹ نہیں",
+  "sticker.onlyOwner": "نتائج صرف {name} دیکھتا ہے",
+  "sticker.onlyYou": "نتائج صرف آپ دیکھیں گے",
+  "sticker.results": "پول کے نتائج",
+  "sticker.votersFor": "{option} کو کس نے ووٹ دیا",
+  "sticker.voted": "آپ نے {option} کو ووٹ دیا",
+  "voice.title": "نئی صوتی اپ ڈیٹ",
+  "voice.record": "صوتی اپ ڈیٹ ریکارڈ کریں",
+  "voice.prompt": "کچھ بولیں",
+  "voice.hint": "زیادہ سے زیادہ {max} سیکنڈ",
+  "voice.start": "ریکارڈنگ شروع کریں",
+  "voice.stop": "ریکارڈنگ روکیں",
+  "voice.recording": "ریکارڈ ہو رہا ہے…",
+  "voice.ready": "سن لیں، پھر شیئر کریں",
+  "voice.again": "دوبارہ ریکارڈ کریں",
+  "voice.play": "چلائیں",
+  "voice.pause": "روکیں",
+  "voice.share": "صوتی اپ ڈیٹ شیئر کریں",
+  "collage.open": "کولاج بنائیں",
+  "collage.title": "نیا کولاج",
+  "collage.layouts": "لے آؤٹس",
+  "collage.layout.2-cols": "ساتھ ساتھ",
+  "collage.layout.2-rows": "ایک کے اوپر ایک",
+  "collage.layout.3-top": "ایک بڑی، نیچے دو",
+  "collage.layout.3-rows": "تین قطاریں",
+  "collage.layout.3-side": "ایک لمبی، ساتھ میں دو",
+  "collage.layout.4-grid": "چار کا گرڈ",
+  "collage.layout.4-top": "ایک بڑی، نیچے تین",
+  "collage.layout.4-rows": "چار قطاریں",
+  "collage.layout.5-split": "اوپر دو، نیچے تین",
+  "collage.layout.5-top": "ایک بڑی، نیچے چار",
+  "collage.layout.6-grid": "دو آڑی، تین کھڑی",
+  "collage.layout.6-tall": "تین آڑی، دو کھڑی",
+  "collage.photo": "{count} میں سے تصویر {n}",
+  "collage.swap": "اگلی تصویر سے جگہ بدلیں",
+  "collage.remove": "یہ تصویر نکالیں",
+  "collage.add": "تصاویر شامل کریں",
+  "collage.share": "کولاج شیئر کریں",
+  "collage.tooMany": "کولاج میں زیادہ سے زیادہ {max} تصاویر ہو سکتی ہیں۔",
+  "collage.needTwo": "کولاج کے لیے {min} سے {max} تصاویر منتخب کریں۔",
   "strip.yourStory": "آپ کی اسٹوری",
   "empty.addStory": "اسٹوری شامل کریں",
   "story.replyPill": "پیغام بھیجیں",

@@ -11,13 +11,14 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, Send, type LucideIcon,
+  Settings as SettingsIcon, ShieldHalf, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, Send, type LucideIcon,
 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
+import { strictOff, strictOn } from "@/lib/strict-mode";
 import type { AutoMediaKind, Disappearing, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
@@ -395,9 +396,9 @@ function SecurityNotices() {
       <Row
         icon={ShieldCheck}
         title={t("settings.security.notify")}
-        subtitle={t("settings.security.notifySub")}
+        subtitle={t("settings.security.notifyOn")}
         chevron={false}
-        trailing={<Switch checked={s.securityAlerts} onChange={(v) => set({ securityAlerts: v })} label={t("settings.security.notify")} />}
+        trailing={<Switch checked={s.securityAlerts} disabled={s.strictMode === true} onChange={(v) => set({ securityAlerts: v })} label={t("settings.security.notify")} />}
       />
     </Group>
   );
@@ -975,6 +976,47 @@ function subscribeHash(cb: () => void) {
 }
 const readHash = () => window.location.hash;
 
+// What turning on strict mode changes, said plainly before it happens, as one list to agree to.
+function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay: boolean; onClose: () => void; onTurnOn: () => void }) {
+  const t = useT();
+  const lines = [
+    t("settings.strict.lineMessages"),
+    t("settings.strict.lineProfile"),
+    t("settings.strict.lineGroups"),
+    t("settings.strict.lineCalls"),
+    ...(relay ? [t("settings.strict.lineIp")] : []),
+    t("settings.strict.lineLinks"),
+    t("settings.strict.lineAlerts"),
+  ];
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("settings.strict.askTitle")}>
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-center gap-2.5 pt-1 text-center">
+          <span aria-hidden className="metal grid size-14 place-items-center rounded-full">
+            <ShieldHalf size={24} strokeWidth={1.8} />
+          </span>
+          <p className="max-w-[340px] text-[14px] leading-[1.45] text-muted-foreground">{t("settings.strict.askBody")}</p>
+        </div>
+        <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
+          {lines.map((line) => (
+            <li key={line} className="flex items-start gap-3 px-4 py-3 text-[14.5px] leading-snug">
+              <span aria-hidden className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-foreground/[0.07] text-foreground/80">
+                <Check size={12} strokeWidth={2.6} />
+              </span>
+              <span className="min-w-0">{line}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="px-1 text-[12.5px] leading-[1.5] text-muted-foreground">{t("settings.strict.askNote")}</p>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
+          <Button onClick={onTurnOn}>{t("settings.strict.turnOn")}</Button>
+        </div>
+      </div>
+    </PickerSheet>
+  );
+}
+
 function PrivacySection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
@@ -1015,31 +1057,64 @@ function PrivacySection() {
   };
   const sheet = sheets[last];
   const blocked = state.blocked.length;
+  // Strict mode holds the settings it changed: a tap on one of them says so, instead of opening its choices.
+  const strict = s.strictMode === true;
+  const [strictAsk, setStrictAsk] = useState(false);
+  const held = (go: () => void) => () => (strict ? toast(t("settings.strict.held")) : go());
 
   // WhatsApp's order: what people see of you (status included), read receipts, who can add you to groups, calls,
-  // then the people you've blocked.
+  // then the people you've blocked. Strict mode, the one switch over several of them, comes first.
   return (
     <Pad>
+      <Group title={t("settings.strict.group")} note={strict ? t("settings.strict.onNote") : t("settings.strict.offNote")}>
+        <Row
+          icon={ShieldHalf}
+          title={t("settings.strict.title")}
+          subtitle={strict ? t("settings.strict.onSub") : t("settings.strict.sub")}
+          chevron={false}
+          trailing={
+            <Switch
+              checked={strict}
+              onChange={(v) => {
+                if (v) return setStrictAsk(true);
+                set(strictOff(s));
+                toast(t("settings.strict.turnedOff"));
+              }}
+              label={t("settings.strict.title")}
+            />
+          }
+        />
+      </Group>
+      <StrictSheet
+        open={strictAsk}
+        relay={!!state.callRelay}
+        onClose={() => setStrictAsk(false)}
+        onTurnOn={() => {
+          set(strictOn(s, !!state.callRelay));
+          setStrictAsk(false);
+          toast(t("settings.strict.turnedOn"));
+        }}
+      />
       <Group title={t("settings.privacy.seen")} note={t("settings.privacy.seenNote")}>
-        <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={() => choose("lastSeen")} />
-        <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={() => choose("photo")} />
-        <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={() => choose("about")} />
+        <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={held(() => choose("lastSeen"))} />
+        <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={held(() => choose("photo"))} />
+        <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={held(() => choose("about"))} />
         <div id="status" className="scroll-mt-4">
           <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={statusAudienceLabel(s, state.users, t, locale)} onClick={() => choose("status")} />
         </div>
       </Group>
       <Group title={t("settings.privacy.messages")}>
-        <Row icon={Lock} title={t("settings.privacy.messagesQuestion")} subtitle={shown[s.messagesFrom]} onClick={() => choose("messages")} />
+        <Row icon={Lock} title={t("settings.privacy.messagesQuestion")} subtitle={shown[s.messagesFrom]} onClick={held(() => choose("messages"))} />
         <Row icon={Check} title={t("settings.privacy.readReceipts")} subtitle={t("settings.privacy.readReceiptsSub")} chevron={false} trailing={<Switch checked={s.readReceipts} onChange={(v) => set({ readReceipts: v })} label={t("settings.privacy.readReceipts")} />} />
         <Row icon={MessageCircle} title={t("settings.privacy.typing")} subtitle={t("settings.privacy.typingSub")} chevron={false} trailing={<Switch checked={s.typingIndicator} onChange={(v) => set({ typingIndicator: v })} label={t("settings.privacy.typing")} />} />
       </Group>
       <Group title={t("settings.privacy.groups")}>
-        <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={shown[s.groupsAdd]} onClick={() => choose("groups")} />
+        <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={shown[s.groupsAdd]} onClick={held(() => choose("groups"))} />
       </Group>
       <Group title={t("settings.privacy.calls")}>
-        <Row icon={PhoneOff} title={t("settings.privacy.callFiltering")} subtitle={filterShown[filtering]} onClick={() => setFilterOpen(true)} />
+        <Row icon={PhoneOff} title={t("settings.privacy.callFiltering")} subtitle={filterShown[filtering]} onClick={held(() => setFilterOpen(true))} />
         {state.callRelay && (
-          <Row icon={ShieldCheck} title={t("settings.privacy.protectIp")} subtitle={t("settings.privacy.protectIpSub")} chevron={false} trailing={<Switch checked={s.protectCallIp === true} onChange={(v) => set({ protectCallIp: v })} label={t("settings.privacy.protectIp")} />} />
+          <Row icon={ShieldCheck} title={t("settings.privacy.protectIp")} subtitle={t("settings.privacy.protectIpSub")} chevron={false} trailing={<Switch checked={s.protectCallIp === true} disabled={strict} onChange={(v) => set({ protectCallIp: v })} label={t("settings.privacy.protectIp")} />} />
         )}
         <Row icon={WandSparkles} title={t("settings.privacy.cameraEffects")} subtitle={t("settings.privacy.cameraEffectsSub")} chevron={false} trailing={<Switch checked={s.allowCameraEffects !== false} onChange={(v) => set({ allowCameraEffects: v })} label={t("settings.privacy.cameraEffects")} />} />
       </Group>
@@ -1369,7 +1444,7 @@ function ChatsSection() {
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
       <Group title={t("settings.chats.links")} note={t("settings.chats.linkPreviewsNote")}>
-        <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.linkPreviews ? t("settings.chats.linkPreviewsOn") : t("settings.chats.linkPreviewsOff")} chevron={false} trailing={<Switch checked={s.linkPreviews} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
+        <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.strictMode ? t("settings.strict.heldShort") : s.linkPreviews ? t("settings.chats.linkPreviewsOn") : t("settings.chats.linkPreviewsOff")} chevron={false} trailing={<Switch checked={s.linkPreviews} disabled={s.strictMode === true} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
       </Group>
       <LockedChatsSettings />
       <Group title={t("settings.chats.history")} className="mb-0">

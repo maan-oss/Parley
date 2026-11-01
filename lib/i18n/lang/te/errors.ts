@@ -14,7 +14,23 @@ export const te: Translation<typeof en> = {
   "backup.mismatch": "రెండు పాస్‌ఫ్రేజ్‌లు సరిపోలడం లేదు.",
   "backup.nothing": "బ్యాకప్ చేయడానికి ఈ బ్రౌజర్‌లో ఇంకా మెసేజ్‌లు లేవు.",
   "backup.failed": "బ్యాకప్‌లో ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "రికవరీ కీలో 64 అంకెలు ఉంటాయి. మొత్తం టైప్ చేశారో లేదో చూసుకోండి.",
+  "cloudBackup.keyLong": "ఇవి 64 అంకెల కంటే ఎక్కువ. కీలో అదనపు అంకెలు ఉన్నాయేమో చూసుకోండి.",
+  "cloudBackup.keyTypo": "ఒక అంకె తప్పుగా ఉంది. కీని గ్రూప్ వారీగా సరిచూసుకోండి.",
+  "cloudBackup.keyLetters": "రికవరీ కీలో అంకెలు మాత్రమే ఉంటాయి. మీరు టైప్ చేసింది చూసుకోండి.",
+  "cloudBackup.wrongKey": "ఆ కీతో ఈ బ్యాకప్ తెరుచుకోదు. అది కీ మార్చక ముందు నాటి కీ కావచ్చు.",
+  "cloudBackup.wrongPasskey": "ఆ పాస్‌కీతో ఈ బ్యాకప్ తెరుచుకోదు. మీరు లాక్ చేసిన పాస్‌కీని వాడండి.",
+  "cloudBackup.damaged": "ఈ బ్యాకప్ పాడైంది, పునరుద్ధరించలేము. మీ చాట్‌లు ఉన్న పరికరం నుండి కొత్తది తయారు చేయండి.",
+  "cloudBackup.newer": "ఈ బ్యాకప్ Parley కొత్త వెర్షన్‌లో తయారైంది. Parleyని అప్‌డేట్ చేసి, మళ్ళీ ప్రయత్నించండి.",
+  "cloudBackup.tooOld": "ఈ బ్యాకప్ చాలా పాతది, Parley ఈ వెర్షన్ దీన్ని పునరుద్ధరించలేదు.",
+  "cloudBackup.none": "ఈ ఖాతాకు బ్యాకప్ ఏదీ లేదు.",
+  "cloudBackup.noKey": "ఈ పరికరం ఇంకా బ్యాకప్‌ను తెరవలేదు. మీ రికవరీ కీ ఎంటర్ చేయండి లేదా మీ పాస్‌కీ వాడండి.",
+  "cloudBackup.tooLarge": "Parley ఉంచగలిగే దాని కంటే మీ బ్యాకప్ పెద్దది.",
+  "cloudBackup.tooMany": "ఈ గంటలో మీరు చాలాసార్లు బ్యాకప్ చేశారు. తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "cloudBackup.network": "Parleyని చేరుకోలేకపోయాం. మీ కనెక్షన్ చూసుకుని మళ్ళీ ప్రయత్నించండి.",
+  "cloudBackup.passkeyCancelled": "పాస్‌కీ వాడలేదు. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్ళీ ప్రయత్నించండి.",
+  "cloudBackup.passkeyUnsupported": "ఈ పాస్‌కీ లేదా బ్రౌజర్ బ్యాకప్‌ను లాక్ చేయలేదు. బదులుగా రికవరీ కీ వాడండి.",
+  "cloudBackup.failed": "బ్యాకప్‌లో ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
   "meet.invalid": "అది సేవ్ కాలేదు. మీ భాషలు, ఆసక్తులు మరియు ప్రాంతాన్ని తనిఖీ చేసి, మళ్ళీ ప్రయత్నించండి.",
   "meet.lookupLimit": "ఒకేసారి చాలా ప్రాంతాల వెతుకులాటలు. ఒక నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి.",
   "meet.placeFailed": "ఆ ప్రాంతాన్ని Parley కనుగొనలేకపోయింది. దగ్గరి పట్టణం లేదా నగరం పేరు ప్రయత్నించండి.",
@@ -33,7 +49,7 @@ export const te: Translation<typeof en> = {
   "meet.translateOff": "ఈ Parley సర్వర్‌లో అనువాదం సెట్ చేయబడలేదు.",
   "meet.translateLimit": "ఒకేసారి చాలా అనువాదాలు. ఒక నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి.",
   "meet.translateTooLong": "ఈ మెసేజ్ అనువదించడానికి చాలా పెద్దది.",
-  network: "ఏదో తప్పు జరిగింది. మీ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.",
+  "network": "ఏదో తప్పు జరిగింది. మీ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.",
   "auth.nameMissing": "మీ పేరు జోడించండి.",
   "auth.handleInvalid": "యూజర్‌నేమ్‌లలో 3–24 అక్షరాలు, అంకెలు, చుక్కలు లేదా అండర్‌స్కోర్‌లు ఉపయోగించండి.",
   "auth.passwordShort": "మీ పాస్‌వర్డ్ కోసం కనీసం {min} అక్షరాలు ఉపయోగించండి.",
@@ -61,7 +77,6 @@ export const te: Translation<typeof en> = {
   "media.mic": "వాయిస్ మెసేజ్‌లు పంపడానికి మైక్రోఫోన్ యాక్సెస్ అనుమతించండి.",
   "media.photoNotLoaded": "ఆ ఫోటో లోడ్ కాలేదు.",
   "media.videoNotLoaded": "ఆ వీడియో లోడ్ కాలేదు.",
-
   "calls.cameraDenied": "Parley మీ కెమెరాను ఉపయోగించలేదు",
   "calls.micDenied": "Parley మీ మైక్రోఫోన్‌ను ఉపయోగించలేదు",
   "calls.micMissing": "మైక్రోఫోన్ కనబడలేదు",
@@ -93,6 +108,16 @@ export const te: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ఈ కాల్‌ను కనెక్ట్ చేయలేకపోయింది. దాన్ని వదిలి మళ్ళీ చేరండి.",
   "calls.openLink": "ఈ కాల్‌లో చేరడానికి కాల్ లింక్ తెరవండి.",
   "calls.onlyCreator": "ఈ లింక్‌ను తయారు చేసిన వ్యక్తి మాత్రమే దాన్ని రద్దు చేయగలరు.",
+  "calls.onlyCreatorApproves": "ఈ లింక్‌ను తయారు చేసిన వ్యక్తి మాత్రమే ఇతరులను లోపలికి అనుమతించగలరు.",
+  "calls.onlyCreatorRemoves": "ఈ లింక్‌ను తయారు చేసిన వ్యక్తి మాత్రమే దాని కాల్ నుండి వ్యక్తులను తీసేయగలరు.",
+  "calls.removedFromCall": "మిమ్మల్ని ఈ కాల్ నుండి తీసేశారు.",
+  "calls.waitApproval": "హోస్ట్ మిమ్మల్ని లోపలికి అనుమతించడం కోసం వేచి ఉంది.",
+  "calls.lobbyFull": "ఈ కాల్‌లో చేరడానికి చాలా మంది వేచి ఉన్నారు. కొంచెం తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "calls.guestSignedIn": "మీరు Parleyకి సైన్ ఇన్ అయ్యారు. బదులుగా మీ ఖాతాతో చేరండి.",
+  "calls.guestName": "చేరడానికి మీ పేరు టైప్ చేయండి.",
+  "calls.reasonEmpty": "ముందుగా మీరు ఎందుకు కాల్ చేస్తున్నారో చెప్పండి లేదా టైప్ చేయండి.",
+  "calls.reminderUnavailable": "ఈ రిమైండర్‌ను సెట్ చేయలేము.",
+  "calls.reminderTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",
   "calls.signInToJoin": "ఈ కాల్‌లో చేరడానికి సైన్ ఇన్ చేయండి.",
   "calls.notMember": "మీరు ఈ గ్రూప్‌లో లేరు.",
   "device.tooManyWrong_one": "చాలా తప్పు కోడ్‌లు. {count} నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి.",
@@ -148,6 +173,11 @@ export const te: Translation<typeof en> = {
   "chats.notInList": "ఆ చాట్ మీ జాబితాలో లేదు.",
   "chats.lockFromInfo": "చాట్ సమాచార స్క్రీన్ నుండి చాట్‌ను లాక్ లేదా అన్‌లాక్ చేయండి.",
   "chats.muteUnavailable": "ఆ మ్యూట్ వ్యవధి అందుబాటులో లేదు.",
+  "chats.favoritesUnavailable": "ఇష్టాలను సేవ్ చేయలేకపోయాం.",
+  "chats.reminderUnavailable": "ఆ రిమైండర్ సెట్ చేయలేకపోయాం.",
+  "chats.reminderTime": "ఇంకా గడవని సమయాన్ని ఎంచుకోండి.",
+  "chats.remindersFull": "మీకు {max} రిమైండర్‌లు వేచి ఉన్నాయి. ముందు ఒకదాన్ని తీసేయండి.",
+  "chats.reminderLocked": "ఈ పరికరం ఇంకా రిమైండర్‌లు సెట్ చేయలేదు. ముందు మీ మరో పరికరంలో Parley తెరవండి, అది దీనికి కీ పంపగలదు.",
   "message.kindUnsupported": "ఆ రకమైన మెసేజ్‌కు మద్దతు లేదు.",
   "message.tooLong": "ఆ మెసేజ్ చాలా పెద్దది.",
   "message.notSent": "పంపబడలేదు. మీ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.",
@@ -160,6 +190,9 @@ export const te: Translation<typeof en> = {
   "e2e.historyGone": "ఆ అభ్యర్థన ముగిసింది, కాబట్టి ఇప్పుడు ఈ పరికరంతో ముందటి మెసేజ్‌లు షేర్ చేయలేము.",
   "e2e.historyTaken": "వేరే పరికరం ఇప్పటికే ఈ పరికరంతో ముందటి మెసేజ్‌లను షేర్ చేస్తోంది.",
   "e2e.historyFailed": "ముందటి మెసేజ్‌లను షేర్ చేయలేకపోయాం. ఈ పరికరం నుండి మళ్ళీ ప్రయత్నించండి.",
+  "e2e.groupDevices": "ఈ గ్రూప్‌లో ఎవరిదో కొత్త పరికరం ఉంది, అందుకే మెసేజ్ పంపబడలేదు. మళ్ళీ పంపి చూడండి.",
+  "e2e.groupRotate": "మెసేజ్ వెళ్తుండగా ఈ గ్రూప్ మారింది, అందుకే అది పంపబడలేదు. మళ్ళీ పంపి చూడండి.",
+  "e2e.groupTooMany": "గత గంటలో చాలా ఎక్కువ కొత్త ఎన్‌క్రిప్షన్ కీలు వచ్చాయి. తర్వాత మళ్ళీ ప్రయత్నించండి.",
   "message.empty": "పంపడానికి ఏదైనా రాయండి.",
   "message.nothingToChange": "మార్చడానికి ఏమీ లేదు.",
   "message.gone": "ఆ మెసేజ్ ఇక ఈ చాట్‌లో లేదు.",
@@ -168,11 +201,13 @@ export const te: Translation<typeof en> = {
   "message.cantEdit": "ఆ మెసేజ్‌ను ఎడిట్ చేయలేము.",
   "message.notPoll": "అది పోల్ కాదు.",
   "message.notEvent": "అది ఈవెంట్ కాదు.",
+  "message.notPayment": "అది పేమెంట్ కార్డ్ కాదు.",
   "passkey.limit": "మీరు గరిష్ఠంగా {max} పాస్‌కీలు ఉంచుకోవచ్చు. మరొకటి జోడించడానికి ఒకటి తీసేయండి.",
   "passkey.failed": "ఆ పాస్‌కీని తనిఖీ చేయలేకపోయాం. మళ్ళీ ప్రయత్నించండి.",
   "passkey.notFound": "ఆ పాస్‌కీ మీ ఖాతాతో లింక్ కాలేదు.",
   "passkey.signInFailed": "ఆ పాస్‌కీ పనిచేయలేదు. మళ్ళీ ప్రయత్నించండి, లేదా మీ పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.",
   "message.rsvpChoice": "ఆ సమాధానం ఎంపికలలో ఒకటి కాదు.",
+  "message.eventChatsOnly": "ఈవెంట్‌లను గ్రూప్‌లలో, వ్యక్తిగత చాట్‌లలో సృష్టించవచ్చు.",
   "message.eventTitle": "ఈవెంట్‌కు పేరు ఇవ్వండి, 120 అక్షరాల వరకు.",
   "message.eventTime": "గడిచిపోని, తర్వాతి రెండు సంవత్సరాలలోపు సమయం ఎంచుకోండి.",
   "message.eventPlace": "స్థలం చాలా పొడవుగా ఉంది. 120 అక్షరాల లోపు ఉంచండి.",
@@ -205,6 +240,10 @@ export const te: Translation<typeof en> = {
   "media.micMissing": "మైక్రోఫోన్ కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
   "media.micUnsupported": "ఈ బ్రౌజర్ ఇక్కడ ఆడియో రికార్డ్ చేయలేదు. వాయిస్ మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",
   "media.voiceLimit": "రికార్డింగ్ {mb} MB పరిమితికి చేరింది, కాబట్టి అక్కడే ఆగిపోయింది.",
+  "media.cameraDenied": "Parley మీ కెమెరాను లేదా మైక్రోఫోన్‌ను ఉపయోగించలేదు. మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం వాటికి అనుమతి ఇవ్వండి, ఆ తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraMissing": "కెమెరా కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraBusy": "మీ కెమెరా వేరే యాప్ వాడుతోంది. దాన్ని మూసివేసి మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraUnsupported": "ఈ బ్రౌజర్ ఇక్కడ వీడియో రికార్డ్ చేయలేదు. వీడియో మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",
   "media.gifInvalid": "ఆ GIFని ఉపయోగించలేము.",
   "media.gifNotLoaded": "ఆ GIF లోడ్ కాలేదు.",
   "media.gifTooBig": "ఆ GIF చాలా పెద్దది.",
@@ -246,6 +285,11 @@ export const te: Translation<typeof en> = {
   "groups.pickToAdd": "జోడించడానికి ఒకరిని ఎంచుకోండి.",
   "groups.addAdminsOnly": "ఈ గ్రూప్‌లో వ్యక్తులను అడ్మిన్‌లు మాత్రమే జోడించగలరు.",
   "groups.leaveDirect": "ఒకరితో ఒకరు చేసే చాట్ నుండి వెళ్ళలేరు.",
+  "groups.tagsUnavailable": "ఈ గ్రూప్‌లో మెంబర్ ట్యాగ్‌లు అందుబాటులో లేవు.",
+  "groups.tagNotMember": "ఆ వ్యక్తి ఇప్పుడు ఈ గ్రూప్‌లో లేరు.",
+  "groups.tagAdminsOnly": "ఈ గ్రూప్‌లో అడ్మిన్‌లు మాత్రమే మెంబర్ ట్యాగ్‌లు సెట్ చేయగలరు.",
+  "groups.shareUnavailable": "ఆ మెసేజ్‌లను షేర్ చేయలేకపోయాం.",
+  "groups.shareTooLate": "వ్యక్తులను జోడించేటప్పుడు మాత్రమే ఇటీవలి మెసేజ్‌లను షేర్ చేయవచ్చు.",
   "invite.groupsOnly": "ఇన్‌వైట్ లింక్‌లు గ్రూప్‌ల కోసం.",
   "invite.adminsOnly": "ఈ గ్రూప్‌కు వ్యక్తులను అడ్మిన్‌లు మాత్రమే ఆహ్వానించగలరు.",
   "invite.pickSomeone": "ఆహ్వానించడానికి ఒకరిని ఎంచుకోండి.",
@@ -270,6 +314,12 @@ export const te: Translation<typeof en> = {
   "contacts.youBlocked": "మీరు ఈ కాంటాక్ట్‌ను బ్లాక్ చేశారు. చాట్ ప్రారంభించడానికి వారిని అన్‌బ్లాక్ చేయండి.",
   "contacts.cantBlock": "ఆ వ్యక్తిని బ్లాక్ చేయలేము.",
   "bump.gone": "ఆ బంప్ గడువు ముగిసింది. ఫోన్‌లను మళ్ళీ బంప్ చేయండి.",
+  "qr.invalid": "ఈ QR కోడ్ ఇక చెల్లదు. కొత్తది అడగండి.",
+  "qr.ownCode": "ఇది మీ సొంత QR కోడ్.",
+  "qr.notParley": "ఆ QR కోడ్ Parley కోడ్ కాదు.",
+  "qr.noCode": "ఆ ఫోటోలో QR కోడ్ ఏదీ కనబడలేదు. కోడ్ స్పష్టంగా ఉండి, చిత్రంలో ఎక్కువ భాగం ఆక్రమించిన ఫోటోతో ప్రయత్నించండి.",
+  "qr.photoUnreadable": "ఆ ఫోటోను తెరవడం సాధ్యం కాదు.",
+  "qr.cameraUnavailable": "కెమెరా అందుబాటులో లేదు. బదులుగా ఫోటో నుండి స్కాన్ చేయండి.",
   "settings.toneUnavailable": "ఆ టోన్ అందుబాటులో లేదు.",
   "settings.timerUnavailable": "ఆ టైమర్ అందుబాటులో లేదు.",
   "settings.downloadUnavailable": "ఆ డౌన్‌లోడ్ ఎంపిక అందుబాటులో లేదు.",
@@ -290,10 +340,13 @@ export const te: Translation<typeof en> = {
   "status.reactOwn": "మీ స్వంత అప్‌డేట్‌కు మీరు రియాక్ట్ చేయలేరు.",
   "status.replyOwn": "మీ స్వంత అప్‌డేట్‌కు మీరు రిప్లై ఇవ్వలేరు.",
   "status.replyInChat": "అప్‌డేట్‌కు రిప్లై ఇవ్వాలంటే, దాన్ని షేర్ చేసిన వ్యక్తితో మీ చాట్‌లో ఇవ్వండి.",
+  "status.voteOwn": "మీ సొంత పోల్‌లో మీరు ఓటు వేయలేరు.",
+  "status.videoTooBig": "చిన్నది చేసినా ఆ వీడియో షేర్ చేయడానికి చాలా పెద్దది. వీడియో అప్‌డేట్‌లు {mb} MB వరకు ఉండవచ్చు.",
   "status.cantMute": "దాన్ని మ్యూట్ చేయలేము.",
   "calls.pickPerson": "కాల్ చేయడానికి ఒకరిని ఎంచుకోండి.",
   "calls.pickTime": "ఒక సమయం ఎంచుకోండి.",
   "calls.scheduledGone": "ఆ కాల్ ఇక లేదు.",
+  "appLock.storage": "ఈ బ్రౌజర్ యాప్ లాక్ PIN ని భద్రపరచదు, కాబట్టి ఇక్కడ యాప్ లాక్ ఆన్ చేయలేరు.",
   "pin.notSet": "ముందు చాట్ లాక్ PIN సెట్ చేయండి.",
   "pin.digitsPin": "మీ PIN కోసం 4 నుండి 6 అంకెలు ఉపయోగించండి.",
   "pin.digitsNew": "మీ కొత్త PIN కోసం 4 నుండి 6 అంకెలు ఉపయోగించండి.",
@@ -302,77 +355,21 @@ export const te: Translation<typeof en> = {
   "pin.wrongWait_one": "తప్పు PIN. చాలా ప్రయత్నాలు జరిగాయి, కాబట్టి తర్వాతది ప్రయత్నించే ముందు {count} సెకను ఆగండి.",
   "pin.wrongWait_other": "తప్పు PIN. చాలా ప్రయత్నాలు జరిగాయి, కాబట్టి తర్వాతది ప్రయత్నించే ముందు {count} సెకన్లు ఆగండి.",
   "export.unreadable": "మీ డేటాను చదవలేకపోయాం.",
-  "appLock.storage": "ఈ బ్రౌజర్ యాప్ లాక్ PIN ని భద్రపరచదు, కాబట్టి ఇక్కడ యాప్ లాక్ ఆన్ చేయలేరు.",
-  "calls.onlyCreatorApproves": "ఈ లింక్‌ను తయారు చేసిన వ్యక్తి మాత్రమే ఇతరులను లోపలికి అనుమతించగలరు.",
-  "calls.onlyCreatorRemoves": "ఈ లింక్‌ను తయారు చేసిన వ్యక్తి మాత్రమే దాని కాల్ నుండి వ్యక్తులను తీసేయగలరు.",
-  "calls.removedFromCall": "మిమ్మల్ని ఈ కాల్ నుండి తీసేశారు.",
-  "calls.waitApproval": "హోస్ట్ మిమ్మల్ని లోపలికి అనుమతించడం కోసం వేచి ఉంది.",
-  "calls.lobbyFull": "ఈ కాల్‌లో చేరడానికి చాలా మంది వేచి ఉన్నారు. కొంచెం తర్వాత మళ్ళీ ప్రయత్నించండి.",
-  "calls.guestSignedIn": "మీరు Parleyకి సైన్ ఇన్ అయ్యారు. బదులుగా మీ ఖాతాతో చేరండి.",
-  "calls.guestName": "చేరడానికి మీ పేరు టైప్ చేయండి.",
-  "calls.reasonEmpty": "ముందుగా మీరు ఎందుకు కాల్ చేస్తున్నారో చెప్పండి లేదా టైప్ చేయండి.",
-  "calls.reminderUnavailable": "ఈ రిమైండర్‌ను సెట్ చేయలేము.",
-  "calls.reminderTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",
-  "media.cameraDenied": "Parley మీ కెమెరాను లేదా మైక్రోఫోన్‌ను ఉపయోగించలేదు. మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం వాటికి అనుమతి ఇవ్వండి, ఆ తర్వాత మళ్ళీ ప్రయత్నించండి.",
-  "media.cameraMissing": "కెమెరా కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
-  "media.cameraBusy": "మీ కెమెరా వేరే యాప్ వాడుతోంది. దాన్ని మూసివేసి మళ్ళీ ప్రయత్నించండి.",
-  "media.cameraUnsupported": "ఈ బ్రౌజర్ ఇక్కడ వీడియో రికార్డ్ చేయలేదు. వీడియో మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",
-  "qr.invalid": "ఈ QR కోడ్ ఇక చెల్లదు. కొత్తది అడగండి.",
-  "qr.ownCode": "ఇది మీ సొంత QR కోడ్.",
-  "qr.notParley": "ఆ QR కోడ్ Parley కోడ్ కాదు.",
-  "qr.noCode": "ఆ ఫోటోలో QR కోడ్ ఏదీ కనబడలేదు. కోడ్ స్పష్టంగా ఉండి, చిత్రంలో ఎక్కువ భాగం ఆక్రమించిన ఫోటోతో ప్రయత్నించండి.",
-  "qr.photoUnreadable": "ఆ ఫోటోను తెరవడం సాధ్యం కాదు.",
-  "qr.cameraUnavailable": "కెమెరా అందుబాటులో లేదు. బదులుగా ఫోటో నుండి స్కాన్ చేయండి.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "ఆ ఛానల్ ఇప్పుడు ఇక్కడ లేదు. దాని లింక్ సరిచూసుకోండి.",
+  "channels.invalid": "దాన్ని సేవ్ చేయలేకపోయాం. పేరు, వివరణ సరిచూసుకుని మళ్ళీ ప్రయత్నించండి.",
+  "channels.nameRequired": "ఛానల్‌కు ఒక పేరు పెట్టండి.",
+  "channels.nameTooLong": "ఛానల్ పేరు గరిష్ఠంగా {max} అక్షరాలు ఉండవచ్చు.",
+  "channels.descriptionTooLong": "వివరణ గరిష్ఠంగా {max} అక్షరాలు ఉండవచ్చు.",
+  "channels.tooMany": "మీరు దీన్ని చాలాసార్లు చేశారు. కొంచెం ఆగి, మళ్ళీ ప్రయత్నించండి.",
+  "channels.notOwner": "ఈ ఛానల్‌లో ఓనర్ మాత్రమే పోస్ట్ చేయగలరు.",
+  "channels.followFirst": "పోస్ట్‌లు చదవడానికి, వాటికి ప్రతిస్పందించడానికి ఈ ఛానల్‌ను ఫాలో చేయండి.",
+  "channels.ownerCannotUnfollow": "ఓనర్ తన సొంత ఛానల్‌ను అన్‌ఫాలో చేయలేరు.",
+  "channels.bodyRequired": "పోస్ట్ చేసే ముందు ఏదైనా రాయండి, లేదా ఫోటో జోడించండి.",
+  "channels.bodyTooLong": "పోస్ట్ గరిష్ఠంగా {max} అక్షరాలు ఉండవచ్చు.",
+  "channels.mediaMissing": "ఆ ఫోటో అప్‌లోడ్ పూర్తి కాలేదు. మళ్ళీ జోడించండి.",
+  "channels.mediaNotImage": "పోస్ట్‌కు ఫోటోలను మాత్రమే జోడించవచ్చు.",
+  "channels.mediaUsed": "ఆ ఫోటో ఇప్పటికే పోస్ట్ చేయబడింది.",
+  "channels.emojiInvalid": "అది ఒక్క ఎమోజీ కాదు.",
+  "channels.postNotFound": "ఆ పోస్ట్ ఇప్పుడు ఇక్కడ లేదు.",
+  "e2e.directDevices": "ఈ వ్యక్తికి కొత్త పరికరం ఉంది, అందుకే మెసేజ్ పంపబడలేదు. మళ్ళీ పంపి చూడండి.",
 };

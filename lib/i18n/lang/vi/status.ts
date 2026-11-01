@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const vi: Translation<typeof en> = {
-  privacyButton: "Quyền riêng tư của trạng thái",
-  newText: "Cập nhật văn bản mới",
+  "privacyButton": "Quyền riêng tư của trạng thái",
+  "newText": "Cập nhật văn bản mới",
   "mine.title": "Trạng thái của tôi",
   "mine.label_one": "Trạng thái của tôi, {count} cập nhật",
   "mine.label_other": "Trạng thái của tôi, {count} cập nhật",
@@ -12,16 +12,16 @@ export const vi: Translation<typeof en> = {
   "mine.summary_other": "{count} cập nhật · {time}",
   "mine.tapToAdd": "Nhấn để thêm cập nhật trạng thái",
   "mine.addMore": "Thêm vào trạng thái của tôi",
-  recent: "Cập nhật gần đây",
-  viewed: "Cập nhật đã xem",
-  muted: "Cập nhật đã tắt tiếng",
+  "recent": "Cập nhật gần đây",
+  "viewed": "Cập nhật đã xem",
+  "muted": "Cập nhật đã tắt tiếng",
   "empty.title": "Chưa có cập nhật nào từ liên hệ của bạn.",
   "empty.text": "Chia sẻ một suy nghĩ, một ảnh hoặc một video ngắn để bắt đầu.",
-  mute: "Tắt tiếng cập nhật",
-  unmute: "Bật tiếng cập nhật",
-  mutedToast: "Đã tắt tiếng cập nhật của {name}",
-  unmutedToast: "Đã bật tiếng cập nhật của {name}",
-  newUpdate: "Cập nhật mới",
+  "mute": "Tắt tiếng cập nhật",
+  "unmute": "Bật tiếng cập nhật",
+  "mutedToast": "Đã tắt tiếng cập nhật của {name}",
+  "unmutedToast": "Đã bật tiếng cập nhật của {name}",
+  "newUpdate": "Cập nhật mới",
   "tile.photo": "cập nhật ảnh",
   "tile.video": "cập nhật video",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const vi: Translation<typeof en> = {
   "compose.emoji": "Biểu tượng cảm xúc",
   "compose.font": "Phông chữ: {name}",
   "compose.backgrounds": "Nền",
-  "compose.audience": "Ai có thể xem: {audience}",
-  "compose.tooLongTitle": "Video này dài {length}",
-  "compose.tooLongText": "Cập nhật video dài tối đa {max} giây. Hãy chọn một đoạn ngắn hơn.",
-  "compose.chooseAnother": "Chọn video khác",
-  "font.sans": "Gọn",
-  "font.serif": "Có chân",
-  "font.hand": "Chữ viết tay",
-  "font.condensed": "Hẹp",
-  "font.mono": "Đánh máy",
-  "story.more": "Tùy chọn khác",
-  "story.message": "Nhắn cho {name}",
   "bg.teal": "Xanh mòng két",
   "bg.green": "Xanh lá",
   "bg.blue": "Xanh dương",
@@ -152,82 +141,93 @@ export const vi: Translation<typeof en> = {
   "bg.slate": "Xám xanh",
   "bg.midnight": "Xanh đêm",
   "bg.cream": "Kem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Ai có thể xem: {audience}",
+  "compose.tooLongTitle": "Video này dài {length}",
+  "compose.tooLongText": "Cập nhật video dài tối đa {max} giây. Hãy chọn một đoạn ngắn hơn.",
+  "compose.chooseAnother": "Chọn video khác",
+  "font.sans": "Gọn",
+  "font.serif": "Có chân",
+  "font.hand": "Chữ viết tay",
+  "font.condensed": "Hẹp",
+  "font.mono": "Đánh máy",
+  "story.more": "Tùy chọn khác",
+  "story.message": "Nhắn cho {name}",
+  "story.collageFrom_one": "Ảnh ghép {count} ảnh của {name}",
+  "story.collageFrom_other": "Ảnh ghép {count} ảnh của {name}",
+  "tile.voice": "cập nhật thoại",
+  "tile.collage": "cập nhật ảnh ghép",
+  "compose.removeLink": "Xóa bản xem trước liên kết",
+  "compose.videoSmaller": "Khoảng {size} sau khi thu nhỏ",
+  "mention.list": "Người có thể nhắc đến",
+  "mention.add": "Nhắc đến ai đó",
+  "mention.you": "Đã nhắc đến bạn",
+  "mention.alert": "{name} đã nhắc đến bạn trong trạng thái",
+  "mention.alertBody": "Cập nhật trạng thái",
+  "reshare.from": "Chia sẻ lại từ {name}",
+  "reshare.button": "Chia sẻ lại",
+  "reshare.failed": "Không thể mở cập nhật đó để chia sẻ lại.",
+  "reshare.gone": "Cập nhật đó không còn nữa.",
+  "sticker.add": "Thêm câu hỏi hoặc bình chọn",
+  "sticker.title": "Thêm nhãn dán",
+  "sticker.editTitle": "Đổi nhãn dán",
+  "sticker.remove": "Xóa nhãn dán",
+  "sticker.kind": "Nhãn dán",
+  "sticker.question": "Câu hỏi",
+  "sticker.poll": "Bình chọn",
+  "sticker.questionDefault": "Hỏi tôi bất cứ điều gì",
+  "sticker.questionLabel": "Câu hỏi của bạn",
+  "sticker.questionNote": "Câu trả lời sẽ đến với bạn dưới dạng tin nhắn trả lời riêng trong trò chuyện. Không ai khác thấy được.",
+  "sticker.pollQuestion": "Đặt câu hỏi",
+  "sticker.pollNote": "Chỉ bạn thấy kết quả và ai đã chọn gì. Phiếu bầu được mã hóa đầu cuối.",
+  "sticker.answerPlaceholder": "Nhập nội dung…",
+  "sticker.answerLabel": "Trả lời câu hỏi của {name}",
+  "sticker.answerSend": "Gửi câu trả lời",
+  "sticker.answerSent": "Đã gửi cho {name}",
+  "sticker.answersToChats": "Câu trả lời sẽ đến trò chuyện của bạn",
+  "sticker.votes_one": "{count} phiếu",
+  "sticker.votes_other": "{count} phiếu",
+  "sticker.votesFor_one": "{count} phiếu",
+  "sticker.votesFor_other": "{count} phiếu",
+  "sticker.noVotes": "Chưa có phiếu nào",
+  "sticker.onlyOwner": "Chỉ {name} thấy kết quả",
+  "sticker.onlyYou": "Chỉ bạn sẽ thấy kết quả",
+  "sticker.results": "Kết quả bình chọn",
+  "sticker.votersFor": "Ai đã chọn {option}",
+  "sticker.voted": "Bạn đã chọn {option}",
+  "voice.title": "Cập nhật thoại mới",
+  "voice.record": "Ghi cập nhật thoại",
+  "voice.prompt": "Hãy nói gì đó",
+  "voice.hint": "Tối đa {max} giây",
+  "voice.start": "Bắt đầu ghi",
+  "voice.stop": "Dừng ghi",
+  "voice.recording": "Đang ghi…",
+  "voice.ready": "Nghe lại, rồi chia sẻ",
+  "voice.again": "Ghi lại",
+  "voice.play": "Phát",
+  "voice.pause": "Tạm dừng",
+  "voice.share": "Chia sẻ cập nhật thoại",
+  "collage.open": "Tạo ảnh ghép",
+  "collage.title": "Ảnh ghép mới",
+  "collage.layouts": "Bố cục",
+  "collage.layout.2-cols": "Cạnh nhau",
+  "collage.layout.2-rows": "Trên dưới",
+  "collage.layout.3-top": "Một lớn, hai bên dưới",
+  "collage.layout.3-rows": "Ba hàng",
+  "collage.layout.3-side": "Một cao, hai bên cạnh",
+  "collage.layout.4-grid": "Lưới bốn ảnh",
+  "collage.layout.4-top": "Một lớn, ba bên dưới",
+  "collage.layout.4-rows": "Bốn hàng",
+  "collage.layout.5-split": "Hai trên, ba dưới",
+  "collage.layout.5-top": "Một lớn, bốn bên dưới",
+  "collage.layout.6-grid": "Hai cột, ba hàng",
+  "collage.layout.6-tall": "Ba cột, hai hàng",
+  "collage.photo": "Ảnh {n}/{count}",
+  "collage.swap": "Đổi chỗ với ảnh tiếp theo",
+  "collage.remove": "Bỏ ảnh này",
+  "collage.add": "Thêm ảnh",
+  "collage.share": "Chia sẻ ảnh ghép",
+  "collage.tooMany": "Ảnh ghép có tối đa {max} ảnh.",
+  "collage.needTwo": "Hãy chọn từ {min} đến {max} ảnh để tạo ảnh ghép.",
   "strip.yourStory": "Story của bạn",
   "empty.addStory": "Thêm story",
   "story.replyPill": "Gửi tin nhắn",

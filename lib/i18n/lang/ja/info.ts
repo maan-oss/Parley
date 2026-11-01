@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ja: Translation<typeof en> = {
-  gone: "このチャットは、もうありません。",
-  lockedChat: "ロックされたチャット",
-  groupInfo: "グループ情報",
-  contactInfo: "連絡先情報",
-  channelInfo: "チャンネル情報",
-  backToChat: "チャットに戻る",
-  them: "相手",
-  admin: "管理者",
-  memberAdmin: "{name}、管理者",
-  members_one: "メンバー {count} 人",
-  members_other: "メンバー {count} 人",
+  "gone": "このチャットは、もうありません。",
+  "lockedChat": "ロックされたチャット",
+  "groupInfo": "グループ情報",
+  "contactInfo": "連絡先情報",
+  "channelInfo": "チャンネル情報",
+  "backToChat": "チャットに戻る",
+  "them": "相手",
+  "admin": "管理者",
+  "memberAdmin": "{name}、管理者",
+  "members_one": "メンバー {count} 人",
+  "members_other": "メンバー {count} 人",
   "subtitle.group_one": "グループ · メンバー {count} 人",
   "subtitle.group_other": "グループ · メンバー {count} 人",
   "subtitle.channel_one": "チャンネル · メンバー {count} 人",
   "subtitle.channel_other": "チャンネル · メンバー {count} 人",
-  partOf: "{name} の一部",
-  editName: "グループ名を編集",
-  editDescription: "グループの説明を編集",
+  "partOf": "{name} の一部",
+  "editName": "グループ名を編集",
+  "editDescription": "グループの説明を編集",
   "description.add": "グループの説明を追加",
   "description.addHint": "グループの目的を伝えましょう",
-  groupName: "グループ名",
-  groupDescription: "グループの説明",
-  descriptionLabel: "説明",
-  descriptionHint: "グループの全員と、招待リンクを開いた人に説明が表示されます。",
+  "groupName": "グループ名",
+  "groupDescription": "グループの説明",
+  "descriptionLabel": "説明",
+  "descriptionHint": "グループの全員と、招待リンクを開いた人に説明が表示されます。",
   "photo.updated": "グループの写真を更新しました",
   "photo.removed": "グループの写真を削除しました",
   "action.audio": "音声",
   "action.video": "ビデオ",
   "action.schedule": "予約",
   "action.addPeople": "メンバーを追加",
-  addNoMatch: "該当する人は Parley にいません。",
-  added: "{name} を追加しました",
-  addedSomeone: "追加しました",
-  shortcutAdded: "チャットにショートカットを追加しました",
-  shortcutHint: "チャット一覧の上部に表示されます",
-  disappearingAfter: "{length} 後",
-  permissions: "グループの権限",
-  export: "チャットを書き出す",
+  "addNoMatch": "該当する人は Parley にいません。",
+  "added": "{name} を追加しました",
+  "addedSomeone": "追加しました",
+  "shortcutAdded": "チャットにショートカットを追加しました",
+  "shortcutHint": "チャット一覧の上部に表示されます",
+  "disappearingAfter": "{length} 後",
+  "permissions": "グループの権限",
+  "export": "チャットを書き出す",
   "joinApproval.title": "新しいメンバーを承認",
   "joinApproval.onHint": "招待リンクから参加する人は、管理者の承認を待ちます。",
   "joinApproval.offHint": "招待リンクを持っている人は、誰でも参加できます。",
@@ -52,8 +52,8 @@ export const ja: Translation<typeof en> = {
   "privacy.onHint": "このチャットでは、書き出し、転送、メディアの保存ができません。",
   "privacy.offHint": "このチャットからの書き出し、転送、メディアの保存を止めます。",
   "privacy.adminsOnly": "この設定を変更できるのは管理者だけです。",
-  exported: "チャットを書き出しました",
-  exportFile: "{name} - チャットの書き出し.txt",
+  "exported": "チャットを書き出しました",
+  "exportFile": "{name} - チャットの書き出し.txt",
   "media.title": "メディア、リンク、ドキュメント",
   "media.none": "まだ写真は共有されていません",
   "media.photos_one": "写真 {count} 枚",
@@ -71,6 +71,13 @@ export const ja: Translation<typeof en> = {
   "encryption.explain": "この番号を、{name} のスマートフォンに表示された番号と比べてください。一致すれば、このチャットを読めるのはお二人だけです。",
   "encryption.working": "番号を計算しています…",
   "encryption.failed": "番号を計算できませんでした。少ししてから、もう一度お試しください。",
+  "encryption.groupTitle": "メッセージと通話はエンドツーエンドで暗号化されています",
+  "encryption.groupExplain": "これらを読んだり、聞いたり、共有したりできるのは、このグループのメンバーだけです。Parley のサーバーでもできません。",
+  "encryption.groupSealed": "エンドツーエンド暗号化",
+  "encryption.groupMessages": "メッセージ、写真、動画、ボイスメッセージ、ドキュメント",
+  "encryption.groupPolls": "アンケートと共有された位置情報",
+  "encryption.groupCalls": "音声通話とビデオ通話",
+  "encryption.groupName": "グループの名前と説明",
   "block.title": "{name} をブロックしますか？",
   "block.body": "相手はあなたにメッセージを送ったり通話したりできなくなり、お互いの近況も見えなくなります。",
   "block.action": "ブロック",
@@ -178,8 +185,8 @@ export const ja: Translation<typeof en> = {
   "media.emptyDocsText": "このチャットで共有されたドキュメントが、ここに表示されます。",
   "media.emptyLinks": "まだリンクはありません",
   "media.emptyLinksText": "このチャットで送られたリンクが、ここに表示されます。",
-  starredNone: "なし",
-  bannerView: "{name} のバナーを表示",
+  "starredNone": "なし",
+  "bannerView": "{name} のバナーを表示",
   "section.chat": "チャットの設定",
   "section.privacy": "プライバシーとセキュリティ",
   "mute.offHint": "音と通知はオンです",
@@ -227,11 +234,11 @@ export const ja: Translation<typeof en> = {
   "export.incEvents": "グループの出来事（誰が参加・退出したかなど）",
   "export.incMedia": "写真、動画、ファイルは名前のみ",
   "export.incPrivate": "この端末に保存されます。他の人には通知されません。",
-  addedTo: "{group} に {name} を追加しました",
-  nameHint: "グループの全員に新しい名前が表示され、あなたが変更したことを示す行も表示されます。",
-  nameSaved: "グループ名を更新しました",
-  descriptionSaved: "説明を更新しました",
-  descriptionRemoved: "説明を削除しました",
+  "addedTo": "{group} に {name} を追加しました",
+  "nameHint": "グループの全員に新しい名前が表示され、あなたが変更したことを示す行も表示されます。",
+  "nameSaved": "グループ名を更新しました",
+  "descriptionSaved": "説明を更新しました",
+  "descriptionRemoved": "説明を削除しました",
   "report.titleName": "{name} を報告",
   "report.introContact": "何が問題ですか？最も近い理由を選んでください。{name} には、あなたが報告したことは通知されません。",
   "report.introGroup": "何が問題ですか？最も近い理由を選んでください。グループには、あなたが報告したことは通知されません。",
@@ -303,37 +310,48 @@ export const ja: Translation<typeof en> = {
   "delete.reportText": "問題の内容を Parley に伝えてから、チャットを削除します。",
   "delete.groupReport": "報告して、退出して削除",
   "delete.groupReportText": "退出する前に、問題の内容を Parley に伝えてください。",
-  "encryption.groupTitle": "メッセージと通話はエンドツーエンドで暗号化されています",
-  "encryption.groupExplain": "これらを読んだり、聞いたり、共有したりできるのは、このグループのメンバーだけです。Parley のサーバーでもできません。",
-  "encryption.groupSealed": "エンドツーエンド暗号化",
-  "encryption.groupMessages": "メッセージ、写真、動画、ボイスメッセージ、ドキュメント",
-  "encryption.groupPolls": "アンケートと共有された位置情報",
-  "encryption.groupCalls": "音声通話とビデオ通話",
-  "encryption.groupName": "グループの名前と説明",
-  "encryption.groupNotYet": "まだ暗号化されていないもの：グループの写真、グループのメンバーと管理者、イベント、リアクション、固定されたメッセージ。",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "通知",
+  "notify.tone": "メッセージの通知音",
+  "notify.default": "標準（{name}）",
+  "notify.silent": "サイレント",
+  "notify.silentHint": "音もバイブレーションもなく、通知は静かに届きます",
+  "notify.play": "{name}を再生",
+  "notify.vibrate": "バイブレーション",
+  "notify.vibrateDefault": "標準",
+  "notify.vibrateOff": "オフ",
+  "notify.vibrateShort": "短い",
+  "notify.vibrateLong": "長い",
+  "notify.vibrateNone": "この端末は Parley のバイブレーションに対応していません。設定はスマートフォンでは引き続き適用されます。",
+  "notify.vibrateHint": "Parley を開いている間、このチャットのメッセージはこのパターンで振動します。スマートフォンが許可していれば、通知も同様に振動します。",
+  "notify.summary": "{tone} · バイブレーション：{vibration}",
+  "notify.note": "このチャットだけに、すべての端末で適用されます。Parley を閉じているときの通知はスマートフォン本体の通知音を使い、チャットがサイレントに設定されている場合は静かに届きます。",
+  "common.title_one": "共通のグループ {count}件",
+  "common.title_other": "共通のグループ {count}件",
+  "common.none": "共通のグループはありません",
+  "common.create": "{name}とグループを作成",
+  "common.all_one": "すべて表示（{count}）",
+  "common.all_other": "すべて表示（{count}）",
+  "common.less": "表示を減らす",
+  "common.justYou": "あなたと{name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

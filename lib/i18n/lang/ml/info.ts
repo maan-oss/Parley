@@ -310,7 +310,6 @@ export const ml: Translation<typeof en> = {
   "encryption.groupPolls": "പോളുകളും പങ്കിട്ട ലൊക്കേഷനുകളും",
   "encryption.groupCalls": "വോയ്സ്, വീഡിയോ കോളുകൾ",
   "encryption.groupName": "ഗ്രൂപ്പിന്റെ പേരും വിവരണവും",
-  "encryption.groupNotYet": "ഇതുവരെ എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ലാത്തവ: ഗ്രൂപ്പ് ഫോട്ടോ, ഗ്രൂപ്പിൽ ആരൊക്കെയുണ്ട്, അതിന്റെ അഡ്മിൻമാർ ആരൊക്കെ, ഇവന്റുകൾ, പ്രതികരണങ്ങൾ, പിൻ ചെയ്ത സന്ദേശങ്ങൾ.",
   "notify.title": "Notifications", // en
   "notify.tone": "Message tone", // en
   "notify.default": "Default ({name})", // en
@@ -336,4 +335,23 @@ export const ml: Translation<typeof en> = {
   "common.justYou": "You and {name}", // en
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

@@ -14,12 +14,12 @@ export const zhCN: Translation<typeof en> = {
   "alerts.title": "开启提醒？",
   "alerts.text": "这样你就不会错过消息或通话。",
   "step.alerts": "提醒",
-  label: "设置 Parley",
-  labelAgain: "再次设置 Parley",
-  close: "关闭设置向导",
-  skipSetup: "跳过设置",
-  finish: "完成",
-  progress: "第 {step} 步，共 {total} 步",
+  "label": "设置 Parley",
+  "labelAgain": "再次设置 Parley",
+  "close": "关闭设置向导",
+  "skipSetup": "跳过设置",
+  "finish": "完成",
+  "progress": "第 {step} 步，共 {total} 步",
   "stepper.done": "{step}：已完成。返回此步骤",
   "stepper.current": "{step}：当前步骤",
   "stepper.next": "{step}：尚未开始",
@@ -27,7 +27,7 @@ export const zhCN: Translation<typeof en> = {
   "alerts.list": "你将收到以下提醒",
   "alerts.messages": "新消息（一对一和群组）",
   "alerts.calls": "来电和未接通话",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "你为消息和通话设置的提醒",
   "alerts.turningOn": "正在开启…",
   "alerts.turnOn": "开启提醒",
   "alerts.notNow": "暂不",
@@ -47,6 +47,6 @@ export const zhCN: Translation<typeof en> = {
   "alerts.deniedText": "要接收提醒，请先在浏览器设置中允许此网站发送通知，然后在“设置 → 通知”中开启。不开启提醒，Parley 也可以正常使用。",
   "alerts.unsupportedTitle": "此浏览器无法显示提醒",
   "alerts.unsupportedText": "不开启提醒，Parley 也可以正常使用。在 iPhone 和 iPad 上，请先将 Parley 添加到主屏幕，从主屏幕打开，然后在“设置 → 通知”中开启提醒。",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "正在导入你的聊天…",
+  "alerts.noneOn": "三项均已关闭，因此 Parley 不会在此设备上请求提醒权限。",
 };

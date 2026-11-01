@@ -41,6 +41,6 @@ export const vi: Translation<typeof en> = {
   "check.twoStep": "Nhập mã từ ứng dụng xác thực của bạn.",
   "recover.title": "Đặt lại mật khẩu",
   "recover.text": "Dùng mã khôi phục bạn đã lưu khi tạo tài khoản, rồi chọn mật khẩu mới.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Hãy nhập tên người dùng trước. Mã khôi phục chỉ dùng được với tên người dùng mà nó thuộc về.",
+  "recovery.downloaded": "Đã tải xuống",
 };

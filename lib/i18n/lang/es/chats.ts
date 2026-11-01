@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const es: Translation<typeof en> = {
-  "new.chooseContacts": "Elige contactos",
-  "new.checkContacts_one": "Comprobar {count} contacto",
-  "new.checkContacts_other": "Comprobar {count} contactos",
-  "new.noNumbers": "Ninguno de tus contactos tiene número.",
-  "new.contactsDenied": "Parley necesita acceso a tus contactos. Permítelo en los ajustes de tu teléfono.",
   "imported": "Chats importados",
+  "new.scanQr": "Escanear código QR",
+  "new.scanQrHint": "Envía un mensaje a alguien escaneando su código",
+  "contactLink.message": "Enviar mensaje",
+  "contactLink.opening": "Abriendo…",
+  "contactLink.notNow": "Ahora no",
+  "contactLink.self": "Este es tu propio código QR. Otras personas lo escanean para enviarte mensajes.",
+  "contactLink.signedOut": "Inicia sesión en Parley para enviarle un mensaje a {name}.",
+  "contactLink.invalidTitle": "Este código QR ya no es válido",
+  "contactLink.invalidText": "Es posible que se haya restablecido. Pídele a la persona su código o enlace actual.",
+  "contactLink.openParley": "Abrir Parley",
   "new.fromContacts": "De los contactos de tu teléfono",
   "new.fromContactsHint": "Comprobar números de tus contactos",
   "new.importing": "Comprobando…",
   "new.importNote": "Parley comprueba estos números una vez y no guarda ninguno.",
   "new.importNone": "Ninguno de estos números está en Parley.",
-  title: "Chats",
-  backToChats: "Volver a Chats",
-  archived: "Archivados",
-  locked: "Chats bloqueados",
-  starred: "Mensajes destacados",
-  newChat: "Nuevo chat",
-  messageYourself: "Mensaje para ti",
-  messageYourselfHint: "Notas y recordatorios para ti",
-  hideList: "Ocultar chats",
-  showList: "Mostrar chats",
-  lockAgain: "Volver a bloquear los chats",
-  lockedHidden: "Los chats bloqueados vuelven a estar ocultos",
-  lockedNote: "No aparecen en Chats ni en la búsqueda hasta que los abras con tu PIN. Sus notificaciones no muestran nombres ni texto.",
-  lockedNew: "Chats bloqueados, mensajes nuevos",
-  typing: "escribiendo",
-  typingNames_one: "{names} está escribiendo",
-  typingNames_other: "{names} están escribiendo",
-  recording: "grabando audio",
-  recordingNames_one: "{names} está grabando audio",
-  recordingNames_other: "{names} están grabando audio",
-  mentionYou: "@tú",
-  mentioned: "Te mencionaron",
-  unread_one: "{count} sin leer",
-  unread_other: "{count} sin leer",
-  unreadMuted_one: "{count} sin leer, silenciado",
-  unreadMuted_other: "{count} sin leer, silenciado",
-  selected_one: "{count} seleccionado",
-  selected_other: "{count} seleccionados",
+  "new.chooseContacts": "Elige contactos",
+  "new.checkContacts_one": "Comprobar {count} contacto",
+  "new.checkContacts_other": "Comprobar {count} contactos",
+  "new.noNumbers": "Ninguno de tus contactos tiene número.",
+  "new.contactsDenied": "Parley necesita acceso a tus contactos. Permítelo en los ajustes de tu teléfono.",
+  "title": "Chats",
+  "backToChats": "Volver a Chats",
+  "archived": "Archivados",
+  "locked": "Chats bloqueados",
+  "starred": "Mensajes destacados",
+  "newChat": "Nuevo chat",
+  "messageYourself": "Mensaje para ti",
+  "messageYourselfHint": "Notas y recordatorios para ti",
+  "hideList": "Ocultar chats",
+  "showList": "Mostrar chats",
+  "lockAgain": "Volver a bloquear los chats",
+  "lockedHidden": "Los chats bloqueados vuelven a estar ocultos",
+  "lockedNote": "No aparecen en Chats ni en la búsqueda hasta que los abras con tu PIN. Sus notificaciones no muestran nombres ni texto.",
+  "lockedNew": "Chats bloqueados, mensajes nuevos",
+  "typing": "escribiendo",
+  "typingNames_one": "{names} está escribiendo",
+  "typingNames_other": "{names} están escribiendo",
+  "recording": "grabando audio",
+  "recordingNames_one": "{names} está grabando audio",
+  "recordingNames_other": "{names} están grabando audio",
+  "recordingVideo": "grabando video",
+  "recordingVideoNames_one": "{names} está grabando video",
+  "recordingVideoNames_other": "{names} están grabando video",
+  "mentionYou": "@tú",
+  "mentioned": "Te mencionaron",
+  "unread_one": "{count} sin leer",
+  "unread_other": "{count} sin leer",
+  "unreadMuted_one": "{count} sin leer, silenciado",
+  "unreadMuted_other": "{count} sin leer, silenciado",
+  "selected_one": "{count} seleccionado",
+  "selected_other": "{count} seleccionados",
   "filter.label": "Filtrar chats",
   "filter.all": "Todos",
   "filter.unread": "No leídos",
   "filter.groups": "Grupos",
   "filter.personal": "Personales",
+  "filter.favorites": "Favoritos",
+  "favorites.title": "Favoritos",
+  "favorites.add": "Añadir a Favoritos",
+  "favorites.remove": "Quitar de Favoritos",
+  "favorites.added": "{name} se añadió a Favoritos",
+  "favorites.removed": "{name} se quitó de Favoritos",
+  "favorites.full": "Ya tienes el máximo de favoritos ({max}). Quita uno primero.",
+  "favorites.edit": "Editar Favoritos",
+  "favorites.editNote": "Las personas y los grupos que elijas, en tu orden. Aparecen en Favoritos dentro de Chats, y las personas, al principio de Llamadas. Arrastra cada uno por su controlador para moverlo.",
+  "favorites.none": "Aún no hay favoritos",
+  "favorites.noneHint": "Añade a las personas y los grupos con los que más hablas para llegar a ellos con un toque.",
+  "favorites.emptyText": "Añade los chats que más abres y te esperarán aquí en tu orden.",
+  "favorites.emptyAction": "Añadir favoritos",
+  "favorites.addTitle": "Añadir a Favoritos",
+  "favorites.addMore": "Añadir personas o grupos",
+  "favorites.addOne": "Añadir a {name}",
+  "favorites.search": "Buscar chats",
+  "favorites.noMatch": "No hay más chats para añadir",
+  "favorites.count": "{shown} de {max}",
+  "favorites.move": "Mover a {name}",
+  "favorites.removeOne": "Quitar a {name} de Favoritos",
+  "favorites.group": "Grupo",
+  "favorites.person": "Contacto",
+  "favorites.rowTitle": "Favorito",
+  "favorites.rowHint": "Aparece en Favoritos",
   "folders.new": "Nueva carpeta",
   "folders.edit": "Editar carpeta",
   "folders.name": "Nombre de la carpeta",
@@ -122,7 +160,7 @@ export const es: Translation<typeof en> = {
   "group.created": "Grupo «{name}» creado",
   "starredEmpty.title": "No hay mensajes destacados",
   "starredEmpty.text": "Mantén pulsado un mensaje y elige «Destacar». Aparecerá aquí.",
-  starredUnstar: "Quitar de destacados",
+  "starredUnstar": "Quitar de destacados",
   "nav.label": "Navegación principal",
   "nav.chats": "Chats",
   "nav.people": "Personas",
@@ -140,6 +178,9 @@ export const es: Translation<typeof en> = {
   "connection.connecting": "Conectando…",
   "connection.waiting": "Esperando la red",
   "connection.back": "Conectado",
+  "update.ready": "Actualización lista",
+  "update.restart": "Reiniciar",
+  "update.later": "Ahora no",
   "nav.unread_one": "{label}, {count} mensaje sin leer",
   "nav.unread_other": "{label}, {count} mensajes sin leer",
   "palette.placeholder": "Buscar chats y mensajes",
@@ -159,14 +200,16 @@ export const es: Translation<typeof en> = {
   "refreshed": "Todo al día",
   "search.archived": "Buscar en chats archivados",
   "search.messages": "Mensajes",
+  "search.groupsInCommon": "Grupos en común",
+  "search.withNames": "Con {names}",
   "swipe.mute": "Silenciar",
   "swipe.unmute": "Activar",
   "swipe.read": "Leído",
   "swipe.unread": "No leído",
-  archivedKeep: "Estos chats siguen archivados aunque lleguen mensajes nuevos.",
-  archivedReturn: "Un chat vuelve a Chats cuando llega un mensaje nuevo.",
+  "archivedKeep": "Estos chats siguen archivados aunque lleguen mensajes nuevos.",
+  "archivedReturn": "Un chat vuelve a Chats cuando llega un mensaje nuevo.",
   "palette.recent": "Chats recientes",
-  resizeList: "Cambiar el ancho de la lista de chats",
+  "resizeList": "Cambiar el ancho de la lista de chats",
   "empty.showAll": "Ver todos los chats",
   "feedback.title": "Informar de un error",
   "feedback.intro": "Cuéntanos qué salió mal",
@@ -196,134 +239,92 @@ export const es: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Claro",
   "nav.themeDarkShort": "Oscuro",
-  "recordingVideo": "grabando video",
-  "recordingVideoNames_one": "{names} está grabando video",
-  "recordingVideoNames_other": "{names} están grabando video",
-  "new.scanQr": "Escanear código QR",
-  "new.scanQrHint": "Envía un mensaje a alguien escaneando su código",
-  "contactLink.message": "Enviar mensaje",
-  "contactLink.opening": "Abriendo…",
-  "contactLink.notNow": "Ahora no",
-  "contactLink.self": "Este es tu propio código QR. Otras personas lo escanean para enviarte mensajes.",
-  "contactLink.signedOut": "Inicia sesión en Parley para enviarle un mensaje a {name}.",
-  "contactLink.invalidTitle": "Este código QR ya no es válido",
-  "contactLink.invalidText": "Es posible que se haya restablecido. Pídele a la persona su código o enlace actual.",
-  "contactLink.openParley": "Abrir Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "Solicitudes de mensajes",
+  "requests.row_one": "Solicitudes de mensajes, {count} pendiente",
+  "requests.row_other": "Solicitudes de mensajes, {count} pendientes",
+  "requests.note": "Mensajes de personas que no están en tus contactos. No suenan, y quien los envía no sabrá que los leíste hasta que aceptes.",
+  "requests.search": "Buscar solicitudes",
+  "requests.empty": "No hay solicitudes de mensajes",
+  "requests.accept": "Aceptar",
+  "requests.delete": "Eliminar",
+  "requests.block": "Bloquear",
+  "requests.report": "Reportar",
+  "requests.accepted": "{name} se movió a Chats",
+  "requests.deleted": "Solicitud eliminada",
+  "requests.blocked": "{name} bloqueado",
+  "requests.blockTitle": "¿Bloquear a {name}?",
+  "requests.blockBody": "No podrá enviarte mensajes ni llamarte, y esta solicitud se eliminará.",
+  "requests.panel": "Solicitud de mensaje",
+  "requests.notContact": "{name} no está en tus contactos",
+  "requests.noGroups": "No hay grupos en común",
+  "requests.oneGroup": "Ambos están en {name}",
+  "requests.groups_one": "{count} grupo en común",
+  "requests.groups_other": "{count} grupos en común",
+  "requests.explain": "No sabrá que leíste sus mensajes hasta que aceptes. Responder también cuenta como aceptar.",
+  "requests.scam": "Posible estafa",
+  "requests.addedBy": "Te añadió {name} · Toca para revisar",
+  "requests.reviewGroup": "Pendiente de tu revisión",
+  "reminder.alertTitle": "Recordatorio",
+  "reminder.alertBody": "Pediste que te recordaran un mensaje",
+  "reminder.menu": "Recordármelo",
+  "reminder.menuSet": "Recordatorio · {when}",
+  "reminder.title": "Recordarme este mensaje",
+  "reminder.inHour": "En 1 hora",
+  "reminder.tonight": "Esta noche",
+  "reminder.tomorrow": "Mañana por la mañana",
+  "reminder.custom": "Elegir día y hora",
+  "reminder.setAt": "Recordármelo {when}",
+  "reminder.setFor": "Recordatorio para {when}",
+  "reminder.tomorrowAt": "Mañana, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "Eliminar recordatorio",
+  "reminder.removed": "Recordatorio eliminado",
+  "reminder.badTime": "Elige una hora entre dentro de un minuto y dentro de un año.",
+  "reminder.note": "Solo tú ves este recordatorio. Su contenido está cifrado en tus dispositivos: el servidor de Parley solo guarda cuándo avisarte.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{name} en {chat}: {text}",
+  "reminder.from": "Un mensaje de {name}",
+  "reminder.fromIn": "Un mensaje de {name} en {chat}",
+  "reminder.yours": "Tu mensaje",
+  "reminder.yoursIn": "Tu mensaje en {chat}",
+  "reminder.open": "Ir al mensaje",
+  "reminder.dismiss": "Descartar recordatorio",
+  "reminder.gone": "Este mensaje ya no está en el chat",
+  "reminder.set": "Recordatorio creado",
+  "alerts.off": "Los avisos de escritorio están desactivados",
+  "alerts.dismiss": "Descartar",
+  "select.start": "Seleccionar chats",
+  "select.count": "Seleccionados: {count}",
+  "select.cancel": "Cancelar selección",
+  "select.bar": "Acciones para los chats seleccionados",
+  "select.read": "Marcar como leído",
+  "select.archive": "Archivar",
+  "select.favourite": "Añadir a favoritos",
+  "select.unfavourite": "Quitar de favoritos",
+  "select.mute": "Silenciar",
+  "select.unmute": "Dejar de silenciar",
+  "select.delete": "Eliminar",
+  "select.deleteTitle": "¿Eliminar los chats seleccionados?",
+  "select.deleteBody": "Se quitarán de tu lista de chats junto con sus mensajes. Si hay algún grupo entre ellos, primero saldrás de él.",
+  "select.deleteAction": "Eliminar chats",
+  "folders.addTo": "Añadir a carpeta",
+  "folders.addToRow": "Elige una carpeta para este chat",
+  "folders.addToHint": "Marca las carpetas en las que debe aparecer este chat.",
+  "folders.addToNone": "Aún no tienes carpetas. Crea una y luego añade este chat.",
+  "folders.saved": "Carpetas guardadas",
+  "select.marked_one": "{count} chat marcado como leído",
+  "select.marked_other": "{count} chats marcados como leídos",
+  "select.archived_one": "{count} chat archivado",
+  "select.archived_other": "{count} chats archivados",
+  "select.deleted_one": "{count} chat eliminado",
+  "select.deleted_other": "{count} chats eliminados",
+  "select.muted_one": "{count} chat silenciado",
+  "select.muted_other": "{count} chats silenciados",
+  "select.unmuted_one": "{count} chat ya no está silenciado",
+  "select.unmuted_other": "{count} chats ya no están silenciados",
+  "select.favourited_one": "{count} chat añadido a favoritos",
+  "select.favourited_other": "{count} chats añadidos a favoritos",
+  "select.unfavourited_one": "{count} chat quitado de favoritos",
+  "select.unfavourited_other": "{count} chats quitados de favoritos",
+  "alert.reacted": "Reacted to your message",
 };

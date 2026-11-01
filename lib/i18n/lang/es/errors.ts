@@ -14,7 +14,23 @@ export const es: Translation<typeof en> = {
   "backup.mismatch": "Las dos frases de paso no coinciden.",
   "backup.nothing": "Todavía no hay mensajes en este navegador para copiar.",
   "backup.failed": "Algo salió mal con la copia. Inténtalo de nuevo.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Una clave de recuperación tiene 64 dígitos. Comprueba que la escribiste completa.",
+  "cloudBackup.keyLong": "Tiene más de 64 dígitos. Revisa si sobra algún dígito.",
+  "cloudBackup.keyTypo": "Uno de los dígitos es incorrecto. Revisa la clave grupo por grupo.",
+  "cloudBackup.keyLetters": "Una clave de recuperación solo tiene dígitos. Revisa lo que escribiste.",
+  "cloudBackup.wrongKey": "Esa clave no abre esta copia de seguridad. Puede que sea una clave anterior a su último cambio.",
+  "cloudBackup.wrongPasskey": "Esa llave de acceso no abre esta copia de seguridad. Usa la llave con la que la protegiste.",
+  "cloudBackup.damaged": "Esta copia de seguridad está dañada y no se puede restaurar. Crea una nueva desde un dispositivo que tenga tus chats.",
+  "cloudBackup.newer": "Esta copia de seguridad se creó con una versión más reciente de Parley. Actualiza Parley y vuelve a intentarlo.",
+  "cloudBackup.tooOld": "Esta copia de seguridad es demasiado antigua para restaurarla con esta versión de Parley.",
+  "cloudBackup.none": "No hay ninguna copia de seguridad para esta cuenta.",
+  "cloudBackup.noKey": "Este dispositivo aún no puede abrir la copia de seguridad. Introduce tu clave de recuperación o usa tu llave de acceso.",
+  "cloudBackup.tooLarge": "Tu copia de seguridad es más grande de lo que Parley puede guardar.",
+  "cloudBackup.tooMany": "Has hecho muchas copias de seguridad en esta hora. Vuelve a intentarlo más tarde.",
+  "cloudBackup.network": "No se pudo conectar con Parley. Revisa tu conexión y vuelve a intentarlo.",
+  "cloudBackup.passkeyCancelled": "No se usó la llave de acceso. Vuelve a intentarlo cuando quieras.",
+  "cloudBackup.passkeyUnsupported": "Esta llave de acceso o este navegador no pueden proteger una copia de seguridad. Usa una clave de recuperación.",
+  "cloudBackup.failed": "Algo salió mal con la copia de seguridad. Vuelve a intentarlo.",
   "meet.invalid": "No se pudo guardar. Revisa tus idiomas, intereses y zona, y vuelve a intentarlo.",
   "meet.lookupLimit": "Demasiadas búsquedas de lugares a la vez. Espera un minuto y vuelve a intentarlo.",
   "meet.placeFailed": "Parley no encontró ese lugar. Prueba con el nombre de un pueblo o una ciudad cercana.",
@@ -33,7 +49,7 @@ export const es: Translation<typeof en> = {
   "meet.translateOff": "La traducción no está configurada en este servidor de Parley.",
   "meet.translateLimit": "Demasiadas traducciones a la vez. Espera un minuto y vuelve a intentarlo.",
   "meet.translateTooLong": "Este mensaje es demasiado largo para traducirlo.",
-  network: "Algo salió mal. Revisa tu conexión e inténtalo de nuevo.",
+  "network": "Algo salió mal. Revisa tu conexión e inténtalo de nuevo.",
   "auth.nameMissing": "Escribe tu nombre.",
   "auth.handleInvalid": "El nombre de usuario debe tener de 3 a 24 letras, números, puntos o guiones bajos.",
   "auth.passwordShort": "Usa al menos {min} caracteres en tu contraseña.",
@@ -61,7 +77,6 @@ export const es: Translation<typeof en> = {
   "media.mic": "Permite el acceso al micrófono para enviar mensajes de voz.",
   "media.photoNotLoaded": "No se pudo cargar esa foto.",
   "media.videoNotLoaded": "No se pudo cargar ese video.",
-
   "calls.cameraDenied": "Parley no puede usar tu cámara",
   "calls.micDenied": "Parley no puede usar tu micrófono",
   "calls.micMissing": "No se encontró ningún micrófono",
@@ -93,6 +108,16 @@ export const es: Translation<typeof en> = {
   "calls.mediaFailed": "Parley no pudo conectar esta llamada. Sal de ella y vuelve a unirte.",
   "calls.openLink": "Abre el enlace de llamada para unirte a esta llamada.",
   "calls.onlyCreator": "Solo quien creó este enlace puede revocarlo.",
+  "calls.onlyCreatorApproves": "Solo quien creó este enlace puede dejar entrar a otras personas.",
+  "calls.onlyCreatorRemoves": "Solo quien creó este enlace puede quitar a personas de su llamada.",
+  "calls.removedFromCall": "Te quitaron de esta llamada.",
+  "calls.waitApproval": "Esperando a que el anfitrión te deje entrar.",
+  "calls.lobbyFull": "Hay demasiadas personas esperando para unirse a esta llamada. Inténtalo más tarde.",
+  "calls.guestSignedIn": "Ya iniciaste sesión en Parley. Únete con tu cuenta.",
+  "calls.guestName": "Escribe tu nombre para unirte.",
+  "calls.reasonEmpty": "Primero di o escribe por qué llamas.",
+  "calls.reminderUnavailable": "No se puede crear este recordatorio.",
+  "calls.reminderTime": "Elige una hora entre un minuto y 30 días a partir de ahora.",
   "calls.signInToJoin": "Inicia sesión para unirte a esta llamada.",
   "calls.notMember": "No estás en este grupo.",
   "device.tooManyWrong_one": "Demasiados códigos incorrectos. Espera {count} minuto y vuelve a intentarlo.",
@@ -148,6 +173,11 @@ export const es: Translation<typeof en> = {
   "chats.notInList": "Ese chat no está en tu lista.",
   "chats.lockFromInfo": "Bloquea o desbloquea un chat desde su pantalla de info.",
   "chats.muteUnavailable": "Esa duración de silencio no está disponible.",
+  "chats.favoritesUnavailable": "No se pudieron guardar los favoritos.",
+  "chats.reminderUnavailable": "No se pudo crear ese recordatorio.",
+  "chats.reminderTime": "Elige una hora que aún no haya pasado.",
+  "chats.remindersFull": "Tienes {max} recordatorios pendientes. Elimina uno primero.",
+  "chats.reminderLocked": "Este dispositivo aún no puede crear recordatorios. Abre primero Parley en otro de tus dispositivos para que le envíe su clave.",
   "message.kindUnsupported": "Ese tipo de mensaje no es compatible.",
   "message.tooLong": "Ese mensaje es demasiado largo.",
   "message.notSent": "No se envió. Revisa tu conexión y vuelve a intentarlo.",
@@ -160,6 +190,9 @@ export const es: Translation<typeof en> = {
   "e2e.historyGone": "Esa solicitud ya terminó, así que ahora no se pueden compartir mensajes anteriores con este dispositivo.",
   "e2e.historyTaken": "Otro dispositivo ya está compartiendo mensajes anteriores con este dispositivo.",
   "e2e.historyFailed": "No se pudieron compartir los mensajes anteriores. Vuelve a intentarlo desde este dispositivo.",
+  "e2e.groupDevices": "Alguien de este grupo tiene un dispositivo nuevo, así que el mensaje no se envió. Vuelve a enviarlo.",
+  "e2e.groupRotate": "El grupo cambió mientras se enviaba el mensaje, así que no se envió. Vuelve a enviarlo.",
+  "e2e.groupTooMany": "Demasiadas claves de cifrado nuevas en la última hora. Vuelve a intentarlo más tarde.",
   "message.empty": "Escribe algo para enviar.",
   "message.nothingToChange": "No hay nada que cambiar.",
   "message.gone": "Ese mensaje ya no está en este chat.",
@@ -168,11 +201,13 @@ export const es: Translation<typeof en> = {
   "message.cantEdit": "Ese mensaje no se puede editar.",
   "message.notPoll": "Eso no es una encuesta.",
   "message.notEvent": "Eso no es un evento.",
+  "message.notPayment": "Eso no es un mensaje de pago.",
   "passkey.limit": "Puedes guardar hasta {max} llaves de acceso. Quita una para añadir otra.",
   "passkey.failed": "No se pudo comprobar esa llave de acceso. Inténtalo de nuevo.",
   "passkey.notFound": "Esa llave de acceso no está vinculada a tu cuenta.",
   "passkey.signInFailed": "Esa llave de acceso no funcionó. Inténtalo de nuevo o inicia sesión con tu contraseña.",
   "message.rsvpChoice": "Esa respuesta no es una de las opciones.",
+  "message.eventChatsOnly": "Los eventos se pueden crear en grupos y en chats individuales.",
   "message.eventTitle": "Ponle un nombre al evento, de hasta 120 caracteres.",
   "message.eventTime": "Elige una hora que no haya pasado, dentro de los próximos dos años.",
   "message.eventPlace": "El lugar es demasiado largo. Usa menos de 120 caracteres.",
@@ -205,6 +240,10 @@ export const es: Translation<typeof en> = {
   "media.micMissing": "No se encontró ningún micrófono. Conecta uno y vuelve a intentarlo.",
   "media.micUnsupported": "Este navegador no puede grabar audio aquí. Los mensajes de voz necesitan una conexión segura (HTTPS).",
   "media.voiceLimit": "La grabación llegó al límite de {mb} MB y se detuvo ahí.",
+  "media.cameraDenied": "Parley no puede usar tu cámara ni tu micrófono. Permítelos para este sitio en los ajustes del navegador y vuelve a intentarlo.",
+  "media.cameraMissing": "No se encontró ninguna cámara. Conecta una y vuelve a intentarlo.",
+  "media.cameraBusy": "Otra app está usando tu cámara. Ciérrala y vuelve a intentarlo.",
+  "media.cameraUnsupported": "Este navegador no puede grabar video aquí. Los mensajes de video necesitan una conexión segura (HTTPS).",
   "media.gifInvalid": "Ese GIF no se puede usar.",
   "media.gifNotLoaded": "No se pudo cargar ese GIF.",
   "media.gifTooBig": "Ese GIF es demasiado grande.",
@@ -246,6 +285,11 @@ export const es: Translation<typeof en> = {
   "groups.pickToAdd": "Elige a quién añadir.",
   "groups.addAdminsOnly": "Solo los admins pueden añadir personas a este grupo.",
   "groups.leaveDirect": "No puedes salir de un chat individual.",
+  "groups.tagsUnavailable": "Las etiquetas de miembro no están disponibles en este grupo.",
+  "groups.tagNotMember": "Esa persona ya no está en este grupo.",
+  "groups.tagAdminsOnly": "En este grupo solo los admins pueden poner etiquetas de miembro.",
+  "groups.shareUnavailable": "No se pudieron compartir esos mensajes.",
+  "groups.shareTooLate": "Los mensajes recientes solo se pueden compartir al añadir a alguien.",
   "invite.groupsOnly": "Los enlaces de invitación son para grupos.",
   "invite.adminsOnly": "Solo los admins pueden invitar personas a este grupo.",
   "invite.pickSomeone": "Elige a quién invitar.",
@@ -270,6 +314,12 @@ export const es: Translation<typeof en> = {
   "contacts.youBlocked": "Bloqueaste a este contacto. Desbloquéalo para empezar un chat.",
   "contacts.cantBlock": "No se puede bloquear a esa persona.",
   "bump.gone": "Ese toque ha caducado. Vuelve a juntar los teléfonos.",
+  "qr.invalid": "Este código QR ya no es válido. Pide uno nuevo.",
+  "qr.ownCode": "Este es tu propio código QR.",
+  "qr.notParley": "Ese código QR no es un código de Parley.",
+  "qr.noCode": "No se encontró ningún código QR en esa foto. Prueba con una en la que el código se vea nítido y ocupe más de la imagen.",
+  "qr.photoUnreadable": "No se puede abrir esa foto.",
+  "qr.cameraUnavailable": "La cámara no está disponible. Escanea desde una foto.",
   "settings.toneUnavailable": "Ese tono no está disponible.",
   "settings.timerUnavailable": "Ese temporizador no está disponible.",
   "settings.downloadUnavailable": "Esa opción de descarga no está disponible.",
@@ -290,10 +340,13 @@ export const es: Translation<typeof en> = {
   "status.reactOwn": "No puedes reaccionar a tu propio estado.",
   "status.replyOwn": "No puedes responder a tu propio estado.",
   "status.replyInChat": "Responde a un estado en tu chat con la persona que lo compartió.",
+  "status.voteOwn": "No puedes votar en tu propia encuesta.",
+  "status.videoTooBig": "Ese video es demasiado grande para compartirlo, incluso reducido. Los estados de video pueden pesar hasta {mb} MB.",
   "status.cantMute": "Eso no se puede silenciar.",
   "calls.pickPerson": "Elige a quién llamar.",
   "calls.pickTime": "Elige una hora.",
   "calls.scheduledGone": "Esa llamada ya no existe.",
+  "appLock.storage": "Este navegador no guarda el PIN del bloqueo de la app, así que el bloqueo de la app no se puede activar aquí.",
   "pin.notSet": "Primero define un PIN para el bloqueo de chats.",
   "pin.digitsPin": "Usa de 4 a 6 dígitos para tu PIN.",
   "pin.digitsNew": "Usa de 4 a 6 dígitos para tu nuevo PIN.",
@@ -302,77 +355,21 @@ export const es: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN incorrecto. Demasiados intentos: espera {count} segundo antes del siguiente.",
   "pin.wrongWait_other": "PIN incorrecto. Demasiados intentos: espera {count} segundos antes del siguiente.",
   "export.unreadable": "No se pudieron leer tus datos.",
-  "appLock.storage": "Este navegador no guarda el PIN del bloqueo de la app, así que el bloqueo de la app no se puede activar aquí.",
-  "calls.onlyCreatorApproves": "Solo quien creó este enlace puede dejar entrar a otras personas.",
-  "calls.onlyCreatorRemoves": "Solo quien creó este enlace puede quitar a personas de su llamada.",
-  "calls.removedFromCall": "Te quitaron de esta llamada.",
-  "calls.waitApproval": "Esperando a que el anfitrión te deje entrar.",
-  "calls.lobbyFull": "Hay demasiadas personas esperando para unirse a esta llamada. Inténtalo más tarde.",
-  "calls.guestSignedIn": "Ya iniciaste sesión en Parley. Únete con tu cuenta.",
-  "calls.guestName": "Escribe tu nombre para unirte.",
-  "calls.reasonEmpty": "Primero di o escribe por qué llamas.",
-  "calls.reminderUnavailable": "No se puede crear este recordatorio.",
-  "calls.reminderTime": "Elige una hora entre un minuto y 30 días a partir de ahora.",
-  "media.cameraDenied": "Parley no puede usar tu cámara ni tu micrófono. Permítelos para este sitio en los ajustes del navegador y vuelve a intentarlo.",
-  "media.cameraMissing": "No se encontró ninguna cámara. Conecta una y vuelve a intentarlo.",
-  "media.cameraBusy": "Otra app está usando tu cámara. Ciérrala y vuelve a intentarlo.",
-  "media.cameraUnsupported": "Este navegador no puede grabar video aquí. Los mensajes de video necesitan una conexión segura (HTTPS).",
-  "qr.invalid": "Este código QR ya no es válido. Pide uno nuevo.",
-  "qr.ownCode": "Este es tu propio código QR.",
-  "qr.notParley": "Ese código QR no es un código de Parley.",
-  "qr.noCode": "No se encontró ningún código QR en esa foto. Prueba con una en la que el código se vea nítido y ocupe más de la imagen.",
-  "qr.photoUnreadable": "No se puede abrir esa foto.",
-  "qr.cameraUnavailable": "La cámara no está disponible. Escanea desde una foto.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.notFound": "Ese canal ya no existe. Revisa su enlace.",
+  "channels.invalid": "No se pudo guardar. Revisa el nombre y la descripción y vuelve a intentarlo.",
+  "channels.nameRequired": "Ponle un nombre al canal.",
+  "channels.nameTooLong": "El nombre de un canal puede tener como máximo {max} caracteres.",
+  "channels.descriptionTooLong": "La descripción puede tener como máximo {max} caracteres.",
+  "channels.tooMany": "Lo has hecho demasiadas veces. Espera un poco y vuelve a intentarlo.",
+  "channels.notOwner": "Solo el propietario puede publicar en este canal.",
+  "channels.followFirst": "Sigue este canal para leer sus publicaciones y reaccionar a ellas.",
+  "channels.ownerCannotUnfollow": "El propietario no puede dejar de seguir su propio canal.",
+  "channels.bodyRequired": "Escribe algo o añade una imagen antes de publicar.",
+  "channels.bodyTooLong": "Una publicación puede tener como máximo {max} caracteres.",
+  "channels.mediaMissing": "Esa imagen no terminó de subirse. Vuelve a adjuntarla.",
+  "channels.mediaNotImage": "Solo se pueden adjuntar imágenes a una publicación.",
+  "channels.mediaUsed": "Esa imagen ya se publicó.",
+  "channels.emojiInvalid": "Eso no es un solo emoji.",
+  "channels.postNotFound": "Esa publicación ya no existe.",
+  "e2e.directDevices": "Esta persona tiene un dispositivo nuevo, así que el mensaje no se envió. Vuelve a enviarlo.",
 };

@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ta: Translation<typeof en> = {
-  badge_one: "{label}, {count} கோரிக்கை காத்திருக்கிறது",
-  badge_other: "{label}, {count} கோரிக்கைகள் காத்திருக்கின்றன",
+  "badge_one": "{label}, {count} கோரிக்கை காத்திருக்கிறது",
+  "badge_other": "{label}, {count} கோரிக்கைகள் காத்திருக்கின்றன",
   "interest.music": "இசை",
   "interest.cricket": "கிரிக்கெட்",
   "interest.football": "கால்பந்து",
@@ -45,8 +45,8 @@ export const ta: Translation<typeof en> = {
   "interestGroup.home": "உணவு, வீடு மற்றும் குடும்பம்",
   "interestGroup.learn": "கற்றல் மற்றும் வேலை",
   "interestGroup.world": "பயணம் மற்றும் சமூகம்",
-  within: "{km} கி.மீ. க்குள்",
-  kmUnder: "1 கி.மீ.க்குக் குறைவு",
+  "within": "{km} கி.மீ. க்குள்",
+  "kmUnder": "1 கி.மீ.க்குக் குறைவு",
   "range.km": "{km} கி.மீ.",
   "range.2": "உங்கள் அக்கம்பக்கம்",
   "range.10": "உங்கள் நகரப் பகுதி",
@@ -131,8 +131,8 @@ export const ta: Translation<typeof en> = {
   "reason.mutual_other": "{count} பொதுவான நண்பர்கள்",
   "sayHi.title": "{name} க்கு வணக்கம் சொல்",
   "sayHi.text": "விரும்பினால் ஒரு சிறிய குறிப்பைச் சேருங்கள். {name} ஏற்கலாம் அல்லது மறுக்கலாம். மறுத்தால் வேறு யாருக்கும் தெரிவிக்கப்படாது, {days} நாட்களுக்குப் பிறகு மீண்டும் கேட்கலாம்.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "அவர் ஏற்கலாம் அல்லது மறுக்கலாம். மறுத்தால் அது அதோடு முடிந்துவிடும், {days} நாட்களுக்குப் பிறகு நீங்கள் மீண்டும் கேட்கலாம்.",
+  "sayHi.noteLabel": "விரும்பினால் ஒரு சிறு குறிப்பைச் சேருங்கள்",
   "sayHi.note": "உங்கள் குறிப்பு",
   "sayHi.notePlaceholder": "எதைப் பற்றிப் பேச விரும்புகிறீர்கள்?",
   "sayHi.count": "{max} இல் {count}",
@@ -159,7 +159,7 @@ export const ta: Translation<typeof en> = {
   "requests.emptyText": "ஒருவர் பேச விரும்பும்போது அது இங்கு தோன்றும். நீங்கள் அனுப்பும் கோரிக்கைகளும் இங்கே தெரியும்.",
   "requests.openChat": "உரையாடலைத் திற",
   "requests.more": "மேலும் விருப்பங்கள்",
-  hidden: "{name} {days} நாட்களுக்குப் பரிந்துரைக்கப்பட மாட்டார்.",
+  "hidden": "{name} {days} நாட்களுக்குப் பரிந்துரைக்கப்பட மாட்டார்.",
   "push.title": "{name} பேச விரும்புகிறார்",
   "push.body": "பதிலளிக்க நபர்கள் பகுதியைத் திறக்கவும்",
   "translate.action": "மொழிபெயர்",

@@ -71,6 +71,35 @@ export const it: Translation<typeof en> = {
   "admin.everyone": "Tutti",
   "admin.onlyAdmins": "Solo amministratori",
   "admin.note": "Gli amministratori possono sempre fare tutto questo. Le modifiche sono visibili a tutti nel gruppo.",
+  "admin.tags": "Imposta etichette dei membri",
+  "admin.tagsText": "Tutti: ogni membro imposta la propria etichetta e gli amministratori possono impostare quella di chiunque. Solo amministratori: solo gli amministratori impostano le etichette.",
+  "tags.yours": "La Sua etichetta di membro",
+  "tags.addHint": "Una breve etichetta accanto al Suo nome in questo gruppo, ad esempio “Tesoriere”",
+  "tags.label": "Etichetta di membro",
+  "tags.hint": "Tutti nel gruppo la vedono accanto al nome, nei messaggi e nell’elenco dei membri. È protetta con la chiave del gruppo, come il nome del gruppo. La lasci vuota per rimuoverla.",
+  "tags.forName": "Etichetta di membro di {name}",
+  "tags.set": "Imposta etichetta di membro",
+  "tags.edit": "Modifica etichetta di membro",
+  "tags.clear": "Rimuovi etichetta di membro",
+  "tags.saved": "Etichetta di membro salvata",
+  "tags.cleared": "Etichetta di membro rimossa",
+  "tags.noKey": "Questo dispositivo non può ancora leggere la chiave del gruppo, quindi da qui non è possibile impostare etichette.",
+  "share.title": "Aggiungere {name}?",
+  "share.lead": "{name} verrà aggiunto a {group}.",
+  "share.history": "Condividi messaggi recenti",
+  "share.none": "Non condividere",
+  "share.day": "Ultime 24 ore",
+  "share.week": "Ultimi 7 giorni",
+  "share.hundred": "Ultimi 100 messaggi",
+  "share.messages_one": "{count} messaggio",
+  "share.messages_other": "{count} messaggi",
+  "share.countNone": "Nessuno",
+  "share.note": "Vengono condivisi da questo dispositivo e protetti solo per i dispositivi di {name}: il server di Parley non può leggerli. Il gruppo vedrà che Lei ha condiviso messaggi recenti.",
+  "share.add": "Aggiungi",
+  "share.addShare": "Aggiungi e condividi",
+  "share.done_one": "{name} aggiunto e {count} messaggio recente condiviso",
+  "share.done_other": "{name} aggiunto e {count} messaggi recenti condivisi",
+  "share.failed": "{name} è stato aggiunto, ma non è stato possibile condividere i messaggi recenti.",
   "summary.none": "Tutti possono modificare le info, inviare messaggi e aggiungere persone",
   "summary.e": "Solo gli amministratori possono modificare le info",
   "summary.s": "Solo gli amministratori possono inviare messaggi",
@@ -143,50 +172,21 @@ export const it: Translation<typeof en> = {
   "invite.scan": "Inquadri con la fotocamera del telefono per entrare in {name}.",
   "invite.sendTitle": "Invia l’invito a…",
   "invite.sent": "Invito inviato a {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Qualcuno che non è tra i Suoi contatti ha aggiunto Lei a questo gruppo",
+  "safety.about": "Informazioni su questo gruppo",
+  "safety.addedBy": "{name} ha aggiunto Lei",
+  "safety.notContact": "Non è tra i Suoi contatti",
+  "safety.members_one": "{count} membro",
+  "safety.members_other": "{count} membri",
+  "safety.contactsIn_one": "{names}, tra i Suoi contatti, fa parte del gruppo",
+  "safety.contactsIn_other": "{count} dei Suoi contatti fanno parte del gruppo, tra cui {names}",
+  "safety.noContacts": "Nessuno dei Suoi contatti fa parte del gruppo",
+  "safety.made": "Creato {when}",
+  "safety.madeOn": "Creato il {date}",
+  "safety.community": "Fa parte della comunità {name}",
+  "safety.warning": "I truffatori aggiungono persone ai gruppi per condividere false offerte di lavoro, consigli di investimento e link. Se non sa chi ha aggiunto Lei, esca senza aprirlo.",
+  "safety.exit": "Esci dal gruppo",
+  "safety.stay": "Resta",
+  "safety.quiet": "I messaggi restano nascosti e il gruppo non emette suoni finché non decide.",
+  "safety.left": "Ha lasciato il gruppo",
 };

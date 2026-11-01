@@ -15,8 +15,10 @@ import { vi as settings } from "./settings";
 import { vi as setup } from "./setup";
 import { vi as status } from "./status";
 import { vi as thread } from "./thread";
+import { vi as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

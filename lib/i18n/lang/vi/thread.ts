@@ -7,35 +7,43 @@ export const vi: Translation<typeof en> = {
   "scam.block": "Chặn",
   "scam.report": "Báo cáo",
   "scam.trust": "Tin tưởng trò chuyện này",
-  gone: "Trò chuyện này không còn ở đây nữa",
+  "gone": "Trò chuyện này không còn ở đây nữa",
   "goneText": "Có thể trò chuyện đã bị xóa, hoặc liên kết không đúng. Các trò chuyện khác của bạn vẫn có trong danh sách.",
-  label: "Trò chuyện với {name}",
-  blocked: "Đã chặn",
-  tapForInfo: "Chạm để xem thông tin",
-  channelSubtitle_one: "{count} thành viên · Thông báo",
-  channelSubtitle_other: "{count} thành viên · Thông báo",
-  noLongerIn: "Bạn không còn ở trong nhóm này",
-  justYou: "Chỉ mình bạn",
-  typingNames_one: "{names} đang nhập",
-  typingNames_other: "{names} đang nhập",
-  typingNamed: "{name} đang nhập",
-  typingSomeone: "Ai đó đang nhập",
-  recordingNames_one: "{names} đang ghi âm",
-  recordingNames_other: "{names} đang ghi âm",
-  moreOptions: "Tùy chọn khác",
-  youBlocked: "Bạn đã chặn {name}.",
-  unblock: "Bỏ chặn",
-  adminsOnlyChannel: "Chỉ quản trị viên mới có thể đăng trong kênh này.",
-  adminsOnlySend: "Chỉ quản trị viên mới có thể gửi tin nhắn",
-  clearBody: "Tin nhắn sẽ bị xóa khỏi bản sao trò chuyện của bạn. Trò chuyện vẫn nằm trong danh sách của bạn.",
-  edited: "Đã chỉnh sửa",
-  forwarded: "Đã chuyển tiếp",
-  someone: "Ai đó",
-  statusQuote: "{name} · Trạng thái",
-  unreadDivider_one: "{count} tin nhắn chưa đọc",
-  unreadDivider_other: "{count} tin nhắn chưa đọc",
-  deleteMany_one: "Xóa {count} tin nhắn?",
-  deleteMany_other: "Xóa {count} tin nhắn?",
+  "label": "Trò chuyện với {name}",
+  "blocked": "Đã chặn",
+  "tapForInfo": "Chạm để xem thông tin",
+  "channelSubtitle_one": "{count} thành viên · Thông báo",
+  "channelSubtitle_other": "{count} thành viên · Thông báo",
+  "noLongerIn": "Bạn không còn ở trong nhóm này",
+  "justYou": "Chỉ mình bạn",
+  "typingNames_one": "{names} đang nhập",
+  "typingNames_other": "{names} đang nhập",
+  "typingNamed": "{name} đang nhập",
+  "typingSomeone": "Ai đó đang nhập",
+  "recordingNames_one": "{names} đang ghi âm",
+  "recordingNames_other": "{names} đang ghi âm",
+  "recordingVideoNames_one": "{names} đang quay video",
+  "recordingVideoNames_other": "{names} đang quay video",
+  "moreOptions": "Tùy chọn khác",
+  "youBlocked": "Bạn đã chặn {name}.",
+  "unblock": "Bỏ chặn",
+  "adminsOnlyChannel": "Chỉ quản trị viên mới có thể đăng trong kênh này.",
+  "adminsOnlySend": "Chỉ quản trị viên mới có thể gửi tin nhắn",
+  "clearBody": "Tin nhắn sẽ bị xóa khỏi bản sao trò chuyện của bạn. Trò chuyện vẫn nằm trong danh sách của bạn.",
+  "edited": "Đã chỉnh sửa",
+  "forwarded": "Đã chuyển tiếp",
+  "someone": "Ai đó",
+  "statusQuote": "{name} · Trạng thái",
+  "statusAnswer": "{name} · Câu hỏi",
+  "statusMention.label": "Nhắc đến trong trạng thái",
+  "statusMention.theirs": "{name} đã nhắc đến bạn trong trạng thái",
+  "statusMention.mine": "Bạn đã nhắc đến họ trong trạng thái của mình",
+  "statusMention.view": "Xem",
+  "statusMention.gone": "Cập nhật trạng thái này đã kết thúc.",
+  "unreadDivider_one": "{count} tin nhắn chưa đọc",
+  "unreadDivider_other": "{count} tin nhắn chưa đọc",
+  "deleteMany_one": "Xóa {count} tin nhắn?",
+  "deleteMany_other": "Xóa {count} tin nhắn?",
   "call.video": "Cuộc gọi video",
   "call.voice": "Cuộc gọi thoại",
   "search.inChat": "Tìm trong trò chuyện",
@@ -44,6 +52,11 @@ export const vi: Translation<typeof en> = {
   "search.found_other": "Tìm thấy {count}",
   "search.close": "Đóng tìm kiếm",
   "search.none": "Không có tin nhắn nào khớp.",
+  "search.byDate": "Tìm theo ngày",
+  "search.byDateTitle": "Đi đến ngày",
+  "search.byDateEmpty": "Chưa có tin nhắn nào ở đây.",
+  "search.byDateNote": "Chọn một ngày có tin nhắn, sớm nhất là {from}, để đi đến tin nhắn đầu tiên của ngày đó.",
+  "search.filters": "Bộ lọc tìm kiếm",
   "select.cancel": "Hủy chọn",
   "pinned.go": "Đến tin nhắn đã ghim",
   "pinned.one": "Tin nhắn đã ghim",
@@ -61,13 +74,18 @@ export const vi: Translation<typeof en> = {
   "scheduled.on": "Gọi vào {day} lúc {time}",
   "scheduled.video": "video",
   "scheduled.voice": "thoại",
+  "intro.encrypted": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong trò chuyện này mới có thể đọc, nghe hoặc chia sẻ.",
+  "intro.learnMore": "Tìm hiểu thêm",
   "intro.channel": "Chỉ quản trị viên mới đăng được trong kênh này.",
+  "intro.encryptedGroup": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ.",
+  "intro.sealed": "Tin nhắn và cuộc gọi được mã hóa đầu cuối.",
+  "intro.sealedGroup": "Tin nhắn và cuộc gọi trong nhóm này được mã hóa đầu cuối.",
   "intro.self": "Chỉ mình bạn có thể đọc những gì bạn viết ở đây.",
   "intro.disappearing": "Tự biến mất sau {length}",
   "export.deleted": "(đã xóa)",
   "forward.title": "Chuyển tiếp đến",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Xem thêm",
+  "text.less": "Thu gọn",
   "forward.done_one": "Đã chuyển tiếp",
   "forward.done_other": "Đã chuyển tiếp {count} tin nhắn",
   "forward.partial_one": "Đã chuyển tiếp {count}. Tin nhắn xem một lần và vị trí trực tiếp không thể chuyển tiếp.",
@@ -79,7 +97,7 @@ export const vi: Translation<typeof en> = {
   "msg.reply": "Trả lời",
   "msg.forward": "Chuyển tiếp",
   "msg.saveToFiles": "Lưu vào tệp của tôi",
-  "msg.star":"Gắn dấu sao",
+  "msg.star": "Gắn dấu sao",
   "msg.unstar": "Bỏ dấu sao",
   "msg.pin": "Ghim",
   "msg.unpin": "Bỏ ghim",
@@ -97,6 +115,7 @@ export const vi: Translation<typeof en> = {
   "preview.document": "Tài liệu",
   "preview.voice": "Tin nhắn thoại",
   "preview.voiceLength": "Tin nhắn thoại · {seconds} giây",
+  "preview.videoNote": "Tin nhắn video",
   "preview.contact": "Liên hệ",
   "preview.contactNamed": "Liên hệ · {name}",
   "preview.poll": "Bình chọn",
@@ -108,6 +127,7 @@ export const vi: Translation<typeof en> = {
   "preview.liveEnded": "Đã kết thúc chia sẻ vị trí trực tiếp",
   "preview.sticker": "Nhãn dán",
   "preview.message": "Tin nhắn",
+  "preview.statusMention": "Nhắc đến trong trạng thái",
   "waiting": "Đang chờ tin nhắn này. Có thể mất một lúc.",
   "askAgain": "Yêu cầu lại",
   "askedAgain": "Đã yêu cầu lại. Tin nhắn sẽ đến khi thiết bị của họ trực tuyến.",
@@ -116,10 +136,37 @@ export const vi: Translation<typeof en> = {
   "event.send": "Gửi sự kiện",
   "event.title": "Tên sự kiện",
   "event.place": "Địa điểm (không bắt buộc)",
+  "event.past": "Hãy chọn thời điểm chưa trôi qua.",
   "event.going": "Tham gia",
   "event.maybe": "Có thể",
   "event.cantGo": "Không tham gia được",
   "event.goingNames": "Tham gia: {names}",
+  "event.remind.title": "Nhắc tôi",
+  "event.remind.atTime": "Đúng giờ",
+  "event.remind.min15": "Trước 15 phút",
+  "event.remind.hour1": "Trước 1 giờ",
+  "event.remind.day1": "Trước 1 ngày",
+  "event.remind.none": "Không nhắc",
+  "event.remind.on": "Lời nhắc · {when}",
+  "event.remind.off": "Nhắc tôi",
+  "event.remind.done": "Bạn sẽ được nhắc {when}",
+  "event.remind.alertTitle": "Lời nhắc sự kiện",
+  "event.remind.startsNow": "Bắt đầu ngay · {time}",
+  "event.remind.startsAt": "Bắt đầu lúc {time}",
+  "event.remind.startsTomorrow": "Bắt đầu lúc {time} ngày mai",
+  "event.remind.open": "Mở sự kiện",
+  "event.remind.form": "Nhắc những người tham gia",
+  "event.remind.formHint": "Mọi người trả lời Tham gia sẽ được nhắc vào lúc đó. Mỗi người có thể tự đổi lời nhắc của mình.",
+  "event.calendar.action": "Thêm vào lịch",
+  "event.calendar.title": "Thêm vào lịch",
+  "event.calendar.google": "Google Lịch",
+  "event.calendar.googleHint": "Mở Google Lịch với thông tin sự kiện đã điền sẵn",
+  "event.calendar.file": "Tệp lịch (.ics)",
+  "event.calendar.fileHint": "Dùng cho Lịch Apple, Outlook và hầu hết ứng dụng lịch",
+  "event.calendar.note": "Tên, thời gian và địa điểm của sự kiện sẽ rời Parley để đến lịch bạn chọn.",
+  "event.calendar.saved": "Đã lưu tệp lịch",
+  "event.calendar.from": "Từ một trò chuyện trên Parley",
+  "event.past.card": "Sự kiện này đã qua",
   "doc.pages_one": "{count} trang",
   "doc.pages_other": "{count} trang",
   "doc.download": "Tải xuống",
@@ -174,6 +221,24 @@ export const vi: Translation<typeof en> = {
   "voice.locked": "Đang ghi. Hãy gửi khi bạn đã xong.",
   "voice.cancelled": "Đã xóa bản ghi",
   "voice.level": "Mức âm thanh",
+  "videoNote.record": "Ghi tin nhắn video",
+  "videoNote.holdHint": "Giữ để quay video, thả để gửi",
+  "videoNote.switchToVideo": "Chuyển sang tin nhắn video",
+  "videoNote.switchToVoice": "Chuyển sang tin nhắn thoại",
+  "videoNote.send": "Gửi tin nhắn video",
+  "videoNote.flip": "Đổi camera",
+  "videoNote.camera": "Xem trước camera",
+  "videoNote.time": "Thời gian đã ghi",
+  "videoNote.locked": "Đang ghi tin nhắn video. Hãy gửi khi bạn đã xong.",
+  "videoNote.hold": "Đang ghi tin nhắn video. Thả ra để gửi.",
+  "videoNote.limitSent": "Tin nhắn video dài tối đa 1 phút, nên tin nhắn của bạn đã được gửi.",
+  "videoNote.play": "Phát tin nhắn video",
+  "videoNote.pause": "Tạm dừng tin nhắn video",
+  "videoNote.length": "Tin nhắn video · {length}",
+  "videoNote.load": "Tải tin nhắn video",
+  "videoNote.muted": "Đang phát không có âm thanh",
+  "videoNote.yours": "Tin nhắn video của bạn",
+  "videoNote.theirs": "Một tin nhắn video",
   "mention.message": "Nhắn tin cho {name}",
   "mention.everyone": "Mọi người trong nhóm này",
   "mention.list": "Nhắc đến ai đó",
@@ -204,6 +269,21 @@ export const vi: Translation<typeof en> = {
   "location.shareLive": "Chia sẻ vị trí trực tiếp",
   "location.liveHint": "Cập nhật ở đây khoảng 15 giây một lần khi Parley đang mở trên thiết bị này.",
   "location.liveFor": "Chia sẻ vị trí trực tiếp trong",
+  "location.openGoogle": "Mở trong Google Maps",
+  "location.modes": "Chia sẻ gì",
+  "location.mode.current": "Hiện tại",
+  "location.mode.live": "Trực tiếp",
+  "location.mode.search": "Tìm kiếm",
+  "location.mode.pin": "Ghim vị trí",
+  "location.searchPlaceholder": "Tìm địa điểm",
+  "location.searchTitle": "Tìm địa điểm",
+  "location.searchHint": "Nhập tên địa điểm hoặc địa chỉ. Kết quả sẽ hiện khi bạn nhập.",
+  "location.searchEmpty": "Không có kết quả nào khớp với “{query}”.",
+  "location.searchFailed": "Tính năng tìm địa điểm hiện không khả dụng. Hãy thử lại sau ít phút.",
+  "location.sendPlace": "Gửi địa điểm này",
+  "location.pinHint": "Kéo bản đồ cho đến khi ghim nằm đúng vị trí bạn muốn gửi.",
+  "location.sendSpot": "Gửi vị trí này",
+  "location.pinned": "Vị trí đã ghim",
   "emoji.smileys": "Mặt cười",
   "emoji.gestures": "Cử chỉ",
   "emoji.hearts": "Trái tim",
@@ -237,11 +317,53 @@ export const vi: Translation<typeof en> = {
   "contactSheet.contacts": "Danh bạ",
   "contactSheet.noMatch": "Chưa có ai khớp với nội dung đó.",
   "contactSheet.empty": "Danh bạ của bạn sẽ hiện ở đây sau khi bạn trò chuyện hoặc gọi cho ai đó.",
+  "sticker.search": "Tìm nhãn dán",
+  "sticker.searchNote": "Tìm theo tên nhãn dán",
+  "sticker.noResults": "Không có nhãn dán nào khớp với “{query}”",
+  "sticker.sections": "Gói nhãn dán",
+  "sticker.recent": "Gần đây",
+  "sticker.favourites": "Yêu thích",
+  "sticker.yours": "Nhãn dán của bạn",
+  "sticker.create": "Tạo",
+  "sticker.createLabel": "Tạo nhãn dán từ ảnh",
+  "sticker.sendNamed": "Gửi nhãn dán: {name}",
+  "sticker.sendPicture": "Gửi nhãn dán này",
+  "sticker.addFavourite": "Thêm vào yêu thích",
+  "sticker.removeFavourite": "Bỏ khỏi yêu thích",
+  "sticker.favourited": "Đã thêm vào nhãn dán yêu thích",
+  "sticker.unfavourited": "Đã bỏ khỏi nhãn dán yêu thích",
+  "sticker.favouriteFailed": "Không thể lưu nhãn dán đó trên thiết bị này.",
+  "sticker.delete": "Xóa nhãn dán",
+  "sticker.deleted": "Đã xóa nhãn dán",
+  "sticker.credit": "Nhãn dán động từ Noto Emoji của Google, theo giấy phép CC BY 4.0",
+  "stickerMaker.title": "Nhãn dán mới",
+  "stickerMaker.preview": "Nhãn dán của bạn sẽ trông như thế này",
+  "stickerMaker.hint": "Kéo ảnh để đặt vị trí. Chụm hoặc dùng thanh trượt để thu phóng.",
+  "stickerMaker.zoom": "Thu phóng",
+  "stickerMaker.zoomIn": "Phóng to",
+  "stickerMaker.zoomOut": "Thu nhỏ",
+  "stickerMaker.shape": "Hình dạng nhãn dán",
+  "stickerMaker.rounded": "Bo tròn góc",
+  "stickerMaker.cutOut": "Tách người",
+  "stickerMaker.cutting": "Đang tìm người…",
+  "stickerMaker.noPerson": "Không có ai để tách trong ảnh này, nên nhãn dán vẫn bo tròn góc.",
+  "stickerMaker.cutFailed": "Thiết bị này không hỗ trợ tách người, nên nhãn dán vẫn bo tròn góc.",
+  "stickerMaker.outline": "Viền trắng",
+  "stickerMaker.send": "Gửi nhãn dán",
   "wallpaper.title": "Chủ đề trò chuyện",
   "wallpaper.applied": "Đã áp dụng {name}",
   "wallpaper.chatOnly": "Chủ đề trò chuyện chỉ áp dụng cho trò chuyện này.",
   "wallpaper.defaultHint": "Dùng cho các trò chuyện không có chủ đề riêng.",
   "wallpaper.default": "Mặc định",
+  "wallpaper.doodles": "Nét vẽ",
+  "wallpaper.sage": "Xô thơm",
+  "wallpaper.mint": "Bạc hà",
+  "wallpaper.sky": "Bầu trời",
+  "wallpaper.iris": "Diên vĩ",
+  "wallpaper.lavender": "Oải hương",
+  "wallpaper.blush": "Hồng phấn",
+  "wallpaper.peach": "Đào",
+  "wallpaper.butter": "Vàng bơ",
   "wallpaper.paper": "Giấy",
   "wallpaper.dusk": "Chạng vạng",
   "wallpaper.ocean": "Đại dương",
@@ -268,11 +390,11 @@ export const vi: Translation<typeof en> = {
   "info.sentToChannel_one": "Đã gửi cho {count} người khác trong kênh này.",
   "info.sentToChannel_other": "Đã gửi cho {count} người khác trong kênh này.",
   "preview.deletedYou": "Bạn đã xóa tin nhắn này",
-  deleteOne: "Xóa tin nhắn?",
-  scrollDown: "Đến tin nhắn mới nhất",
+  "deleteOne": "Xóa tin nhắn?",
+  "scrollDown": "Đến tin nhắn mới nhất",
   "messages": "Tin nhắn",
-  newBelow_one: "{count} tin nhắn mới",
-  newBelow_other: "{count} tin nhắn mới",
+  "newBelow_one": "{count} tin nhắn mới",
+  "newBelow_other": "{count} tin nhắn mới",
   "react.more": "Thêm biểu cảm",
   "react.title": "Biểu cảm",
   "react.all": "Tất cả {count}",
@@ -309,388 +431,277 @@ export const vi: Translation<typeof en> = {
   "schedule.period": "SA hoặc CH",
   "info.noTime": "Chưa ghi nhận thời gian",
   "msg.privately": "Nhắn tin riêng",
-  "recordingVideoNames_one": "{names} đang quay video",
-  "recordingVideoNames_other": "{names} đang quay video",
-  "preview.videoNote": "Tin nhắn video",
-  "videoNote.record": "Ghi tin nhắn video",
-  "videoNote.holdHint": "Giữ để quay video, thả để gửi",
-  "videoNote.switchToVideo": "Chuyển sang tin nhắn video",
-  "videoNote.switchToVoice": "Chuyển sang tin nhắn thoại",
-  "videoNote.send": "Gửi tin nhắn video",
-  "videoNote.flip": "Đổi camera",
-  "videoNote.camera": "Xem trước camera",
-  "videoNote.time": "Thời gian đã ghi",
-  "videoNote.locked": "Đang ghi tin nhắn video. Hãy gửi khi bạn đã xong.",
-  "videoNote.hold": "Đang ghi tin nhắn video. Thả ra để gửi.",
-  "videoNote.limitSent": "Tin nhắn video dài tối đa 1 phút, nên tin nhắn của bạn đã được gửi.",
-  "videoNote.play": "Phát tin nhắn video",
-  "videoNote.pause": "Tạm dừng tin nhắn video",
-  "videoNote.length": "Tin nhắn video · {length}",
-  "videoNote.load": "Tải tin nhắn video",
-  "videoNote.muted": "Đang phát không có âm thanh",
-  "videoNote.yours": "Tin nhắn video của bạn",
-  "videoNote.theirs": "Một tin nhắn video",
-  "intro.encrypted": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong trò chuyện này mới có thể đọc, nghe hoặc chia sẻ.",
-  "intro.learnMore": "Tìm hiểu thêm",
-  "intro.encryptedGroup": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Hãy chọn thời điểm chưa trôi qua.",
-  "wallpaper.doodles": "Nét vẽ",
-  "wallpaper.sage": "Xô thơm",
-  "wallpaper.mint": "Bạc hà",
-  "wallpaper.sky": "Bầu trời",
-  "wallpaper.iris": "Diên vĩ",
-  "wallpaper.lavender": "Oải hương",
-  "wallpaper.blush": "Hồng phấn",
-  "wallpaper.peach": "Đào",
-  "wallpaper.butter": "Vàng bơ",
-  "sticker.search": "Tìm nhãn dán",
-  "sticker.searchNote": "Tìm theo tên nhãn dán",
-  "sticker.noResults": "Không có nhãn dán nào khớp với “{query}”",
-  "sticker.sections": "Gói nhãn dán",
-  "sticker.recent": "Gần đây",
-  "sticker.favourites": "Yêu thích",
-  "sticker.yours": "Nhãn dán của bạn",
-  "sticker.create": "Tạo",
-  "sticker.createLabel": "Tạo nhãn dán từ ảnh",
-  "sticker.sendNamed": "Gửi nhãn dán: {name}",
-  "sticker.addFavourite": "Thêm vào yêu thích",
-  "sticker.removeFavourite": "Bỏ khỏi yêu thích",
-  "sticker.favourited": "Đã thêm vào nhãn dán yêu thích",
-  "sticker.unfavourited": "Đã bỏ khỏi nhãn dán yêu thích",
-  "sticker.favouriteFailed": "Không thể lưu nhãn dán đó trên thiết bị này.",
-  "sticker.delete": "Xóa nhãn dán",
-  "sticker.deleted": "Đã xóa nhãn dán",
-  "sticker.credit": "Nhãn dán động từ Noto Emoji của Google, theo giấy phép CC BY 4.0",
-  "stickerMaker.title": "Nhãn dán mới",
-  "stickerMaker.preview": "Nhãn dán của bạn sẽ trông như thế này",
-  "stickerMaker.hint": "Kéo ảnh để đặt vị trí. Chụm hoặc dùng thanh trượt để thu phóng.",
-  "stickerMaker.zoom": "Thu phóng",
-  "stickerMaker.zoomIn": "Phóng to",
-  "stickerMaker.zoomOut": "Thu nhỏ",
-  "stickerMaker.shape": "Hình dạng nhãn dán",
-  "stickerMaker.rounded": "Bo tròn góc",
-  "stickerMaker.cutOut": "Tách người",
-  "stickerMaker.cutting": "Đang tìm người…",
-  "stickerMaker.noPerson": "Không có ai để tách trong ảnh này, nên nhãn dán vẫn bo tròn góc.",
-  "stickerMaker.cutFailed": "Thiết bị này không hỗ trợ tách người, nên nhãn dán vẫn bo tròn góc.",
-  "stickerMaker.outline": "Viền trắng",
-  "stickerMaker.send": "Gửi nhãn dán",
-  "sticker.sendPicture": "Gửi nhãn dán này",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
-  "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
+  "forwardedMany": "Đã được chuyển tiếp nhiều lần",
+  "forward.search": "Tìm kiếm trò chuyện",
+  "forward.picked": "Trò chuyện đã chọn",
+  "forward.chats": "Trò chuyện",
+  "forward.unpick": "Bỏ {name}",
+  "forward.send": "Gửi",
+  "forward.count": "{n}/{max}",
+  "forward.pickOne": "Chọn một trò chuyện",
+  "forward.pickUpTo": "Chọn tối đa {count} trò chuyện",
+  "forward.forwardedNote": "Tin nhắn này đã được chuyển tiếp trước đó, nên mỗi lần chỉ gửi được đến một nhóm.",
+  "forward.manyNote": "Đã được chuyển tiếp nhiều lần. Để hạn chế tin đồn lan truyền, mỗi lần chỉ gửi được đến một trò chuyện.",
+  "forward.limitChats": "Mỗi lần bạn có thể chuyển tiếp đến tối đa {count} trò chuyện",
+  "forward.limitGroups": "Mỗi lần chỉ có thể chuyển tiếp tin nhắn đến một nhóm",
+  "forward.noMatch": "Không có trò chuyện nào khớp với “{query}”",
+  "forward.noChats": "Chưa có trò chuyện nào để chuyển tiếp",
+  "forward.doneChats_one": "Đã chuyển tiếp đến {count} trò chuyện",
+  "forward.doneChats_other": "Đã chuyển tiếp đến {count} trò chuyện",
+  "searchWeb.action": "Tìm trên web",
+  "searchWeb.title": "Tìm trên web?",
+  "searchWeb.body": "Nội dung của tin nhắn này sẽ được gửi đến Google trong một thẻ mới, bên ngoài Parley, để bạn kiểm tra xem có đúng không. Không có gì khác từ trò chuyện được gửi kèm.",
+  "searchWeb.go": "Tìm kiếm",
+  "preview.payment": "Thanh toán",
+  "preview.paymentRequest": "Yêu cầu thanh toán",
+  "pay.preview.request": "Yêu cầu {amount}",
+  "pay.preview.send": "Thanh toán {amount}",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "Thanh toán",
+  "pay.copyId": "Sao chép ID UPI",
+  "pay.note.unverified": "Parley không chuyển tiền và không thể thấy các khoản thanh toán. “Đã thanh toán” và “Đã nhận” chỉ là những gì mọi người chạm ở đây, vì vậy hãy kiểm tra ứng dụng UPI hoặc ngân hàng trước khi tin vào đó.",
+  "pay.note.appRefuses": "Nếu ứng dụng UPI không mở được khoản thanh toán này, hãy tự thanh toán cho {id} trong ứng dụng, hoặc quét mã QR.",
+  "pay.chooser": "Thanh toán bằng",
+  "pay.payShare": "Thanh toán {amount}",
+  "pay.payWithUpi": "Thanh toán bằng UPI",
+  "pay.iPaid": "Tôi đã thanh toán",
+  "pay.shareId": "Chia sẻ ID UPI của tôi",
+  "pay.shared": "ID UPI của bạn đã có trên thẻ",
+  "pay.received": "Đã nhận",
+  "pay.notReceived": "Chưa nhận được",
+  "pay.label.send": "Thanh toán",
+  "pay.label.split_one": "Chia hóa đơn · {count} người",
+  "pay.label.split_other": "Chia hóa đơn · {count} người",
+  "pay.label.request": "Yêu cầu thanh toán",
+  "pay.stranger.title": "{name} không có trong danh bạ của bạn.",
+  "pay.stranger.body": "Chỉ thanh toán cho người bạn quen biết.",
+  "pay.stranger.bodySend": "Bạn không bao giờ cần mã PIN hay mã nào để nhận tiền.",
+  "pay.details": "Chi tiết",
+  "pay.detailsTitle": "Chi tiết thanh toán",
+  "pay.qr.title": "Thanh toán bằng UPI",
+  "pay.qr.noApp": "Không có ứng dụng UPI nào mở được trên điện thoại này. Hãy quét mã này từ điện thoại có ứng dụng UPI.",
+  "pay.noAppToast": "Điện thoại này không có ứng dụng UPI. Mục Chi tiết của thẻ có mã QR để quét từ điện thoại khác.",
+  "pay.qr.to": "cho {name}",
+  "pay.qr.toFor": "cho {name} · {note}",
+  "pay.qr.label": "Mã QR UPI để thanh toán {amount} cho {name}",
+  "pay.qr.scan": "Quét bằng bất kỳ ứng dụng UPI nào",
+  "pay.qr.scanShare": "Quét để thanh toán {amount} từ điện thoại khác",
+  "pay.upiId": "ID UPI",
+  "pay.strangerSheet.title": "Thanh toán cho người lạ?",
+  "pay.strangerSheet.body": "{name} không có trong danh bạ của bạn. Kẻ lừa đảo gửi yêu cầu thanh toán trông như thật: chỉ thanh toán nếu bạn biết đó là ai và khoản tiền dùng cho việc gì.",
+  "pay.strangerSheet.tip1": "Ứng dụng UPI sẽ cho biết bạn đang thanh toán vào tài khoản của ai. Hãy kiểm tra tên trước khi nhập mã PIN.",
+  "pay.strangerSheet.tip2": "Bạn không bao giờ phải nhập mã PIN UPI để nhận tiền.",
+  "pay.strangerSheet.payAnyway": "Vẫn thanh toán",
+  "pay.cancel.title": "Hủy yêu cầu này?",
+  "pay.cancel.body": "Thẻ sẽ hiện là đã hủy, và không ai có thể thanh toán yêu cầu này từ Parley nữa.",
+  "pay.cancel.action": "Hủy yêu cầu",
+  "pay.cancel.sendTitle": "Hủy khoản thanh toán này?",
+  "pay.cancel.sendBody": "Thẻ sẽ hiện là đã hủy. Nếu bạn đã thanh toán trong ứng dụng UPI, thao tác này không hoàn lại tiền.",
+  "pay.cancel.sendAction": "Hủy thanh toán",
+  "pay.status.due": "Chưa thanh toán",
+  "pay.status.dueYou": "Chưa thanh toán",
+  "pay.status.waiting": "Đang chờ {name} thanh toán",
+  "pay.status.paid": "Đã thanh toán · đang chờ {name} xác nhận",
+  "pay.status.paidYou": "Đã thanh toán · đang chờ bạn xác nhận",
+  "pay.status.received": "Đã nhận · {name} đã xác nhận",
+  "pay.status.receivedYou": "Đã nhận · bạn đã xác nhận",
+  "pay.status.missing": "{name} cho biết chưa nhận được tiền",
+  "pay.status.missingYou": "Bạn đã báo chưa nhận được tiền",
+  "pay.status.declined": "{name} đã từ chối",
+  "pay.status.declinedYou": "Bạn đã từ chối",
+  "pay.status.askedId": "{name} muốn thanh toán cho bạn. Hãy chia sẻ ID UPI để nhận tiền.",
+  "pay.status.waitingId": "Đang chờ ID UPI của {name}",
+  "pay.status.cancelled": "{name} đã hủy yêu cầu này",
+  "pay.status.cancelledYou": "Bạn đã hủy yêu cầu này",
+  "pay.status.cancelledSend": "{name} đã hủy khoản thanh toán này",
+  "pay.status.cancelledSendYou": "Bạn đã hủy khoản thanh toán này",
+  "pay.status.cancelledSplit": "Đã hủy",
+  "pay.tally": "Đã nhận {received}/{total}",
+  "pay.confirmShort": "Xác nhận",
+  "pay.chip.due": "Chưa thanh toán",
+  "pay.chip.paid": "Đã thanh toán",
+  "pay.chip.received": "Đã nhận",
+  "pay.chip.missing": "Chưa nhận được",
+  "pay.chip.declined": "Đã từ chối",
+  "pay.paid.title": "Đánh dấu đã thanh toán",
+  "pay.paid.body": "Báo cho {name} biết bạn đã thanh toán {amount}. Họ sẽ được yêu cầu xác nhận đã nhận được tiền.",
+  "pay.paid.utr": "Mã giao dịch UPI (không bắt buộc)",
+  "pay.paid.utrHint": "Mã UTR hoặc mã giao dịch 12 chữ số mà ứng dụng UPI hiển thị sau khi thanh toán.",
+  "pay.paid.notYet": "Chưa",
+  "pay.confirm.title": "Khoản thanh toán từ {name}",
+  "pay.confirm.said": "{name} cho biết đã thanh toán cho bạn {amount}. Tiền đã vào tài khoản của bạn chưa?",
+  "pay.confirm.notSaid": "{name} chưa báo đã thanh toán {amount}. Hãy đánh dấu đã nhận nếu bạn nhận được tiền bằng cách khác.",
+  "pay.confirm.check": "Hãy kiểm tra ứng dụng UPI hoặc ngân hàng trước: Parley không thể thấy các khoản thanh toán.",
+  "pay.utr": "Mã giao dịch",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "Đã thanh toán · {time}",
+  "pay.detail.received": "Đã nhận · {time}",
+  "pay.detail.missing": "Chưa nhận được · {time}",
+  "pay.payTo": "Thanh toán cho",
+  "pay.noIdYet": "Chưa có ID UPI nào được chia sẻ",
+  "pay.from": "Từ",
+  "pay.who": "Ai thanh toán",
+  "pay.markReceived": "Đánh dấu đã nhận",
+  "pay.unpaid": "Tôi chưa thanh toán",
+  "pay.decline": "Từ chối yêu cầu",
+  "pay.declineSend": "Từ chối khoản thanh toán",
+  "pay.sheetTitle": "Thanh toán",
+  "pay.form.request": "Yêu cầu tiền",
+  "pay.form.send": "Gửi tiền",
+  "pay.form.payWho": "Thanh toán cho ai?",
+  "pay.form.total": "Tổng cộng",
+  "pay.form.amount": "Số tiền",
+  "pay.form.limit": "Tối đa {max} mỗi lần thanh toán",
+  "pay.form.each_one": "{each} từ 1 người",
+  "pay.form.each_other": "Mỗi người {each}, từ {count} người",
+  "pay.form.eachWithYou_one": "Mỗi người {each}, chia cho {count} người kể cả bạn",
+  "pay.form.eachWithYou_other": "Mỗi người {each}, chia cho {count} người kể cả bạn",
+  "pay.form.notePlaceholder": "Cho việc gì? (không bắt buộc)",
+  "pay.form.note": "Ghi chú",
+  "pay.form.splitWith": "Chia với",
+  "pay.form.all": "Tất cả",
+  "pay.form.none": "Không ai",
+  "pay.form.equally": "Chia đều",
+  "pay.form.custom": "Số tiền tùy chỉnh",
+  "pay.form.withMe": "Tính cả phần của tôi",
+  "pay.form.withMeSub": "Bạn đã trả hóa đơn và tự chịu phần của mình",
+  "pay.form.shareOf": "Phần của {name}",
+  "pay.form.paidTo": "Thanh toán vào ID UPI của bạn",
+  "pay.form.change": "Thay đổi",
+  "pay.form.savedForNext": "Đã lưu trong Cài đặt → Thanh toán cho lần sau. Người khác chỉ thấy trên thẻ bạn gửi cho họ.",
+  "pay.form.idFromCard": "Từ thẻ thanh toán {name} đã gửi",
+  "pay.form.noIdKnown": "{name} chưa chia sẻ ID UPI với bạn. Parley sẽ hỏi ID trên thẻ, và bạn có thể thanh toán khi họ chia sẻ.",
+  "pay.form.footnote": "Bạn thanh toán và nhận tiền trong ứng dụng UPI của chính mình. Parley không bao giờ thấy thông tin ngân hàng hay mã PIN của bạn.",
+  "pay.form.pickSomeone": "Hãy chọn ít nhất một người.",
+  "pay.form.pickPayee": "Hãy chọn người bạn muốn thanh toán.",
+  "pay.form.enterAmount": "Hãy nhập số tiền.",
+  "pay.form.range": "Hãy nhập số tiền từ {min} đến {max}.",
+  "pay.form.shareRange": "Phần của mỗi người phải từ {min} đến {max}.",
+  "pay.form.requestAmount": "Yêu cầu {amount}",
+  "pay.form.requestAction": "Yêu cầu tiền",
+  "pay.form.payAmount": "Thanh toán {amount}",
+  "pay.form.payAction": "Thanh toán",
+  "pay.form.askId": "Hỏi {name} ID UPI",
+  "wallpaper.tabs": "Các mục chủ đề",
+  "wallpaper.tabBackground": "Phông nền",
+  "wallpaper.tabChat": "Trò chuyện",
+  "wallpaper.bubble.classic": "Cổ điển",
+  "wallpaper.bubble.soft": "Mềm mại",
+  "wallpaper.bubble.outline": "Viền",
+  "wallpaper.bubble.glass": "Kính",
+  "wallpaper.bubble.sharp": "Sắc cạnh",
+  "wallpaper.bubble.pill": "Viên thuốc",
+  "wallpaper.bubble.plain": "Đơn giản",
+  "wallpaper.bubble.original": "Nguyên bản",
+  "wallpaper.bubble.candy": "Kẹo ngọt",
+  "wallpaper.bubble.forest": "Rừng",
+  "wallpaper.bubbleApplied": "Đã áp dụng bong bóng {name}",
+  "wallpaper.bubbleGroup": "Kiểu bong bóng",
+  "wallpaper.bubbleColours": "Màu sắc",
+  "wallpaper.customColour": "Màu tùy chỉnh",
+  "wallpaper.hue": "Sắc độ",
+  "wallpaper.shade": "Độ bão hòa và độ sáng",
+  "wallpaper.bubbleHint": "Tin nhắn bạn gửi và nhận sẽ dùng kiểu này.",
+  "wallpaper.bubbleDefault": "Mặc định ({name})",
+  "wallpaper.uploadTile": "Tải lên",
+  "wallpaper.cat.basic": "Cơ bản",
+  "wallpaper.poppy": "Hoa anh túc",
+  "wallpaper.reeds": "Lau sậy",
+  "wallpaper.wheat": "Lúa mì",
+  "wallpaper.dots": "Chấm bi",
+  "wallpaper.grid": "Lưới",
+  "wallpaper.waves": "Sóng",
+  "wallpaper.rings": "Vòng tròn đồng tâm",
+  "wallpaper.circles": "Hình tròn",
+  "wallpaper.triangles": "Tam giác",
+  "wallpaper.diamonds": "Hình thoi",
+  "wallpaper.cream": "Kem",
+  "wallpaper.stone": "Đá",
+  "wallpaper.coral": "San hô",
+  "wallpaper.teal": "Xanh mòng két",
+  "wallpaper.rose": "Hồng",
+  "wallpaper.fog": "Sương mù",
+  "wallpaper.sand": "Cát",
+  "wallpaper.pearl": "Ngọc trai",
+  "wallpaper.cat.shapes": "Hình khối",
+  "wallpaper.fern": "Dương xỉ",
+  "wallpaper.olive": "Ô liu",
+  "wallpaper.arches": "Mái vòm",
+  "wallpaper.bands": "Dải màu",
+  "wallpaper.blocks": "Khối",
+  "wallpaper.orbit": "Quỹ đạo",
+  "wallpaper.cat.art": "Tranh nghệ thuật",
+  "wallpaper.leaves": "Lá cây",
+  "wallpaper.sleepyOtter": "Rái cá ngái ngủ",
+  "wallpaper.paperBoats": "Thuyền giấy",
+  "wallpaper.mossHillside": "Sườn đồi rêu",
+  "wallpaper.tangerineDunes": "Đồi cát màu quýt",
+  "wallpaper.blueTiles": "Gạch xanh",
+  "wallpaper.cherryBlossom": "Hoa anh đào",
+  "wallpaper.nightHarbour": "Bến cảng về đêm",
+  "wallpaper.lavenderClouds": "Mây oải hương",
+  "wallpaper.mistyPines": "Rừng thông sương mù",
+  "wallpaper.openOcean": "Đại dương",
+  "wallpaper.creamMarble": "Đá cẩm thạch màu kem",
+  "wallpaper.linenPaper": "Giấy vải lanh",
+  "wallpaper.rainyNight": "Đêm mưa",
+  "wallpaper.desertDunes": "Đồi cát sa mạc",
+  "wallpaper.inkMountains": "Núi thủy mặc",
+  "wallpaper.plumSilk": "Lụa màu mận",
+  "wallpaper.watercolourWash": "Màu nước loang",
+  "wallpaper.milkyWayLake": "Hồ dưới dải Ngân Hà",
+  "wallpaper.northernLights": "Bắc cực quang",
+  "wallpaper.autumnBirches": "Rừng bạch dương mùa thu",
+  "wallpaper.pastelTerrazzo": "Terrazzo màu pastel",
+  "wallpaper.monsteraShadow": "Bóng lá trầu bà",
+  "wallpaper.monstera": "Lá trầu bà",
+  "wallpaper.garden": "Khu vườn",
+  "wallpaper.scribbles": "Phác họa",
+  "wallpaper.bars": "Thanh sọc",
+  "wallpaper.moon": "Mặt trăng",
+  "wallpaper.bubble.sticker": "Nhãn dán",
+  "wallpaper.bubble.pop": "Pop",
+  "wallpaper.bubble.neon": "Neon",
+  "wallpaper.bubble.auto": "Theo chủ đề",
+  "wallpaper.cat.basics": "Cơ bản",
+  "wallpaper.cat.colours": "Màu sắc",
+  "wallpaper.cat.custom": "Màu tùy chỉnh",
+  "wallpaper.cat.live": "Động",
+  "wallpaper.cat.photos": "Ảnh của bạn",
+  "wallpaper.custom": "Màu tùy chỉnh",
+  "wallpaper.custom.brightness": "Độ sáng",
+  "wallpaper.custom.swatch": "Màu {n}",
+  "wallpaper.live": "Động",
+  "wallpaper.aurora": "Cực quang",
+  "wallpaper.tide": "Thủy triều",
+  "wallpaper.glow": "Ánh sáng",
+  "wallpaper.select": "Chọn",
+  "wallpaper.cancel": "Hủy",
+  "wallpaper.selected": "Đã chọn {n}",
+  "wallpaper.deleteSelected": "Xóa ({n})",
+  "wallpaper.photosDeleted": "Đã xóa ảnh",
+  "wallpaper.photoN": "Ảnh {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "Trang {n}/{count}",
+  "pdf.cantOpen": "Không thể mở PDF này ở đây.",
+  "pdf.share": "Chia sẻ",
+  "pdf.zoomIn": "Phóng to",
+  "pdf.zoomOut": "Thu nhỏ",
+  "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley không thể hiển thị loại tệp này. Hãy mở bằng ứng dụng khác, hoặc lưu lại.",
+  "doc.openElsewhere": "Mở bằng ứng dụng khác",
+  "doc.cantRead": "Không thể hiển thị tệp này ở đây.",
+  "doc.cutShort": "Đang hiển thị phần đầu của một tệp dài. Hãy lưu tệp để xem toàn bộ.",
+  "pinSheet.always": "Until I unpin it",
+  "pinned.noEnd": "Until someone unpins it",
+  "poll.ends": "Voting closes",
+  "poll.end.never": "Never",
+  "poll.end.hour": "In 1 hour",
+  "poll.end.day": "In 24 hours",
+  "poll.end.threeDays": "In 3 days",
+  "poll.end.week": "In 7 days",
+  "poll.endsAt": "{choice} · Closes {when}",
+  "poll.closed": "Voting closed",
+  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
 };

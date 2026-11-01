@@ -66,6 +66,35 @@ export const tr: Translation<typeof en> = {
   "admin.everyone": "Herkes",
   "admin.onlyAdmins": "Yalnızca yöneticiler",
   "admin.note": "Yöneticiler bunların hepsini her zaman yapabilir. Değişiklikler herkes için grupta görünür.",
+  "admin.tags": "Üye etiketlerini ayarla",
+  "admin.tagsText": "Herkes: her üye kendi etiketini ayarlar, yöneticiler herkesinkini ayarlayabilir. Yalnızca yöneticiler: etiketleri yalnızca yöneticiler ayarlar.",
+  "tags.yours": "Üye etiketiniz",
+  "tags.addHint": "Bu grupta adınızın yanında görünen kısa bir etiket, örneğin “Sayman”",
+  "tags.label": "Üye etiketi",
+  "tags.hint": "Gruptaki herkes bunu mesajlarda ve üye listesinde adın yanında görür. Grubun adı gibi grubun anahtarıyla şifrelenir. Kaldırmak için boş bırakın.",
+  "tags.forName": "Üye etiketi: {name}",
+  "tags.set": "Üye etiketi ayarla",
+  "tags.edit": "Üye etiketini düzenle",
+  "tags.clear": "Üye etiketini kaldır",
+  "tags.saved": "Üye etiketi kaydedildi",
+  "tags.cleared": "Üye etiketi kaldırıldı",
+  "tags.noKey": "Bu cihaz henüz bu grubun anahtarını okuyamıyor, bu yüzden etiketler buradan ayarlanamaz.",
+  "share.title": "{name} eklensin mi?",
+  "share.lead": "{name}, {group} grubuna eklenecek.",
+  "share.history": "Son mesajları paylaş",
+  "share.none": "Paylaşma",
+  "share.day": "Son 24 saat",
+  "share.week": "Son 7 gün",
+  "share.hundred": "Son 100 mesaj",
+  "share.messages_one": "{count} mesaj",
+  "share.messages_other": "{count} mesaj",
+  "share.countNone": "Hiç",
+  "share.note": "Mesajlar bu cihazdan paylaşılır ve yalnızca {name} adlı kişinin cihazları için şifrelenir: Parley’in sunucusu bunları okuyamaz. Grup, son mesajları paylaştığınızı görür.",
+  "share.add": "Ekle",
+  "share.addShare": "Ekle ve paylaş",
+  "share.done_one": "{name} eklendi ve {count} son mesaj paylaşıldı",
+  "share.done_other": "{name} eklendi ve {count} son mesaj paylaşıldı",
+  "share.failed": "{name} eklendi ancak son mesajlar paylaşılamadı.",
   "summary.none": "Herkes bilgileri düzenleyebilir, mesaj gönderebilir ve kişi ekleyebilir",
   "summary.e": "Yalnızca yöneticiler bilgileri düzenleyebilir",
   "summary.s": "Yalnızca yöneticiler mesaj gönderebilir",
@@ -138,50 +167,21 @@ export const tr: Translation<typeof en> = {
   "invite.scan": "{name} grubuna katılmak için bir telefon kamerasıyla tarayın.",
   "invite.sendTitle": "Daveti şuraya gönderin…",
   "invite.sent": "Davet {chat} sohbetine gönderildi",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Kişilerinizde olmayan biri sizi bu gruba ekledi",
+  "safety.about": "Bu grup hakkında",
+  "safety.addedBy": "{name} sizi ekledi",
+  "safety.notContact": "Kişilerinizde yok",
+  "safety.members_one": "{count} üye",
+  "safety.members_other": "{count} üye",
+  "safety.contactsIn_one": "Kişilerinizden {names} bu grupta",
+  "safety.contactsIn_other": "Kişilerinizden {count} kişi bu grupta, {names} dahil",
+  "safety.noContacts": "Kişilerinizden hiçbiri bu grupta değil",
+  "safety.made": "Oluşturulma: {when}",
+  "safety.madeOn": "Oluşturulma tarihi: {date}",
+  "safety.community": "{name} topluluğunun bir parçası",
+  "safety.warning": "Dolandırıcılar sahte iş teklifleri, yatırım tavsiyeleri ve bağlantılar paylaşmak için insanları gruplara ekler. Sizi kimin eklediğini bilmiyorsanız grubu açmadan çıkın.",
+  "safety.exit": "Gruptan çık",
+  "safety.stay": "Kal",
+  "safety.quiet": "Siz karar verene kadar mesajları gizli kalır ve ses çıkarmaz.",
+  "safety.left": "Gruptan çıktınız",
 };

@@ -41,6 +41,6 @@ export const mr: Translation<typeof en> = {
   "check.twoStep": "तुमच्या ऑथेंटिकेटर ॲपमधील कोड टाका.",
   "recover.title": "तुमचा पासवर्ड रीसेट करा",
   "recover.text": "खाते तयार करताना सेव्ह केलेला रिकव्हरी कोड वापरा, आणि मग नवा पासवर्ड निवडा.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "आधी तुमचा यूजरनेम टाइप करा. रिकव्हरी कोड फक्त त्याच्याच यूजरनेमसोबत चालतो.",
+  "recovery.downloaded": "डाउनलोड झाले",
 };

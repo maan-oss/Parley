@@ -326,4 +326,5 @@ export const gu: Translation<typeof en> = {
   "select.favourited_other": "{count} ચેટ મનપસંદમાં ઉમેરી",
   "select.unfavourited_one": "{count} ચેટ મનપસંદમાંથી કાઢી",
   "select.unfavourited_other": "{count} ચેટ મનપસંદમાંથી કાઢી",
+  "alert.reacted": "તમારા મેસેજ પર રિએક્ટ કર્યું",
 };

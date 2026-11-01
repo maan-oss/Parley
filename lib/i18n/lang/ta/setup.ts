@@ -14,12 +14,12 @@ export const ta: Translation<typeof en> = {
   "alerts.title": "அறிவிப்புகள் வேண்டுமா?",
   "alerts.text": "ஒரு செய்தியோ அழைப்போ தவறிவிடாமல் இருக்க.",
   "step.alerts": "அறிவிப்புகள்",
-  label: "Parley ஐ அமையுங்கள்",
-  labelAgain: "Parley ஐ மீண்டும் அமையுங்கள்",
-  close: "அமைப்பை மூடு",
-  skipSetup: "அமைப்பைத் தவிர்",
-  finish: "முடி",
-  progress: "படி {step} / {total}",
+  "label": "Parley ஐ அமையுங்கள்",
+  "labelAgain": "Parley ஐ மீண்டும் அமையுங்கள்",
+  "close": "அமைப்பை மூடு",
+  "skipSetup": "அமைப்பைத் தவிர்",
+  "finish": "முடி",
+  "progress": "படி {step} / {total}",
   "stepper.done": "{step}: முடிந்தது. அதற்குத் திரும்பிச் செல்",
   "stepper.current": "{step}: தற்போதைய படி",
   "stepper.next": "{step}: இன்னும் இல்லை",
@@ -27,7 +27,7 @@ export const ta: Translation<typeof en> = {
   "alerts.list": "நீங்கள் இவற்றைப் பற்றி அறிவீர்கள்",
   "alerts.messages": "புதிய செய்திகள், தனிப்பட்ட மற்றும் குழு உரையாடல்களில்",
   "alerts.calls": "வரும் மற்றும் தவறிய அழைப்புகள்",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "செய்திகளிலும் அழைப்புகளிலும் நீங்கள் அமைக்கும் நினைவூட்டல்கள்",
   "alerts.turningOn": "இயக்கப்படுகிறது…",
   "alerts.turnOn": "அறிவிப்புகளைப் பெறு",
   "alerts.notNow": "இப்போது வேண்டாம்",
@@ -47,6 +47,6 @@ export const ta: Translation<typeof en> = {
   "alerts.deniedText": "அவற்றைப் பெற, உங்கள் உலாவி அமைப்புகளில் இந்தத் தளத்துக்கு அறிவிப்புகளை அனுமதியுங்கள், பிறகு அமைப்புகள் → அறிவிப்புகளில் இயக்குங்கள். அவை இல்லாமலும் Parley வேலை செய்யும்.",
   "alerts.unsupportedTitle": "இந்த உலாவியால் அறிவிப்புகளைக் காட்ட முடியாது",
   "alerts.unsupportedText": "அவை இல்லாமலும் Parley வேலை செய்யும். iPhone மற்றும் iPad-இல், Parley ஐ முகப்புத் திரையில் சேர்த்து, அங்கிருந்து திறந்து, அமைப்புகள் → அறிவிப்புகளில் அறிவிப்புகளை இயக்குங்கள்.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "உங்கள் உரையாடல்களைக் கொண்டுவருகிறது…",
+  "alerts.noneOn": "மூன்றும் முடக்கப்பட்டுள்ளன, எனவே இந்தச் சாதனத்தில் Parley அறிவிப்புகளுக்கு அனுமதி கேட்காது.",
 };

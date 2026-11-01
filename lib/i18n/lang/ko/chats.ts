@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ko: Translation<typeof en> = {
-  "new.chooseContacts": "연락처 선택",
-  "new.checkContacts_one": "연락처 {count}개 확인",
-  "new.checkContacts_other": "연락처 {count}개 확인",
-  "new.noNumbers": "연락처에 번호가 있는 사람이 없어요.",
-  "new.contactsDenied": "Parley가 연락처에 접근하려면 권한이 필요해요. 휴대폰 설정에서 허용해 주세요.",
   "imported": "가져온 채팅",
+  "new.scanQr": "QR 코드 스캔",
+  "new.scanQrHint": "상대방의 코드를 스캔해서 메시지 보내기",
+  "contactLink.message": "메시지",
+  "contactLink.opening": "여는 중…",
+  "contactLink.notNow": "나중에",
+  "contactLink.self": "내 QR 코드예요. 다른 사람이 이 코드를 스캔하면 나에게 메시지를 보낼 수 있어요.",
+  "contactLink.signedOut": "{name}님에게 메시지를 보내려면 Parley에 로그인하세요.",
+  "contactLink.invalidTitle": "더 이상 유효하지 않은 QR 코드예요",
+  "contactLink.invalidText": "재설정되었을 수 있어요. 상대방에게 현재 코드나 링크를 요청하세요.",
+  "contactLink.openParley": "Parley 열기",
   "new.fromContacts": "휴대폰 연락처에서",
   "new.fromContactsHint": "연락처의 번호를 확인해요",
   "new.importing": "확인하는 중…",
   "new.importNote": "Parley는 이 번호들을 한 번만 확인하고, 어떤 번호도 저장하지 않아요.",
   "new.importNone": "이 번호들은 모두 Parley에 없어요.",
-  title: "채팅",
-  backToChats: "채팅으로 돌아가기",
-  archived: "보관됨",
-  locked: "잠긴 채팅",
-  starred: "별표 메시지",
-  newChat: "새 채팅",
-  messageYourself: "나에게 메시지",
-  messageYourselfHint: "나를 위한 메모와 알림",
-  hideList: "채팅 목록 숨기기",
-  showList: "채팅 목록 보기",
-  lockAgain: "채팅 다시 잠그기",
-  lockedHidden: "잠긴 채팅을 다시 숨겼어요",
-  lockedNote: "PIN으로 열기 전까지 채팅 목록과 검색에서 숨겨져요. 이 채팅의 알림에는 이름이나 내용이 표시되지 않아요.",
-  lockedNew: "잠긴 채팅의 새 메시지",
-  typing: "입력 중",
-  typingNames_one: "{names} 입력 중",
-  typingNames_other: "{names} 입력 중",
-  recording: "음성 녹음 중",
-  recordingNames_one: "{names} 음성 녹음 중",
-  recordingNames_other: "{names} 음성 녹음 중",
-  mentionYou: "@나",
-  mentioned: "회원님을 멘션했어요",
-  unread_one: "읽지 않음 {count}개",
-  unread_other: "읽지 않음 {count}개",
-  unreadMuted_one: "읽지 않음 {count}개, 음소거됨",
-  unreadMuted_other: "읽지 않음 {count}개, 음소거됨",
-  selected_one: "{count}개 선택됨",
-  selected_other: "{count}개 선택됨",
+  "new.chooseContacts": "연락처 선택",
+  "new.checkContacts_one": "연락처 {count}개 확인",
+  "new.checkContacts_other": "연락처 {count}개 확인",
+  "new.noNumbers": "연락처에 번호가 있는 사람이 없어요.",
+  "new.contactsDenied": "Parley가 연락처에 접근하려면 권한이 필요해요. 휴대폰 설정에서 허용해 주세요.",
+  "title": "채팅",
+  "backToChats": "채팅으로 돌아가기",
+  "archived": "보관됨",
+  "locked": "잠긴 채팅",
+  "starred": "별표 메시지",
+  "newChat": "새 채팅",
+  "messageYourself": "나에게 메시지",
+  "messageYourselfHint": "나를 위한 메모와 알림",
+  "hideList": "채팅 목록 숨기기",
+  "showList": "채팅 목록 보기",
+  "lockAgain": "채팅 다시 잠그기",
+  "lockedHidden": "잠긴 채팅을 다시 숨겼어요",
+  "lockedNote": "PIN으로 열기 전까지 채팅 목록과 검색에서 숨겨져요. 이 채팅의 알림에는 이름이나 내용이 표시되지 않아요.",
+  "lockedNew": "잠긴 채팅의 새 메시지",
+  "typing": "입력 중",
+  "typingNames_one": "{names} 입력 중",
+  "typingNames_other": "{names} 입력 중",
+  "recording": "음성 녹음 중",
+  "recordingNames_one": "{names} 음성 녹음 중",
+  "recordingNames_other": "{names} 음성 녹음 중",
+  "recordingVideo": "동영상 녹화 중",
+  "recordingVideoNames_one": "{names} 동영상 녹화 중",
+  "recordingVideoNames_other": "{names} 동영상 녹화 중",
+  "mentionYou": "@나",
+  "mentioned": "회원님을 멘션했어요",
+  "unread_one": "읽지 않음 {count}개",
+  "unread_other": "읽지 않음 {count}개",
+  "unreadMuted_one": "읽지 않음 {count}개, 음소거됨",
+  "unreadMuted_other": "읽지 않음 {count}개, 음소거됨",
+  "selected_one": "{count}개 선택됨",
+  "selected_other": "{count}개 선택됨",
   "filter.label": "채팅 필터",
   "filter.all": "전체",
   "filter.unread": "읽지 않음",
   "filter.groups": "그룹",
   "filter.personal": "개인",
+  "filter.favorites": "즐겨찾기",
+  "favorites.title": "즐겨찾기",
+  "favorites.add": "즐겨찾기에 추가",
+  "favorites.remove": "즐겨찾기에서 삭제",
+  "favorites.added": "{name}님을 즐겨찾기에 추가했어요",
+  "favorites.removed": "{name}님을 즐겨찾기에서 삭제했어요",
+  "favorites.full": "즐겨찾기가 가득 찼어요({max}개). 먼저 하나를 삭제하세요.",
+  "favorites.edit": "즐겨찾기 편집",
+  "favorites.editNote": "선택한 사람과 그룹이 내가 정한 순서대로 표시돼요. 채팅의 즐겨찾기와 통화 맨 위에 나타나요. 손잡이를 끌어서 순서를 바꾸세요.",
+  "favorites.none": "아직 즐겨찾기가 없어요",
+  "favorites.noneHint": "자주 대화하는 사람과 그룹을 추가하면 한 번에 연결할 수 있어요.",
+  "favorites.emptyText": "자주 여는 채팅을 추가하면 내가 정한 순서대로 여기에 표시돼요.",
+  "favorites.emptyAction": "즐겨찾기 추가",
+  "favorites.addTitle": "즐겨찾기에 추가",
+  "favorites.addMore": "사람 또는 그룹 추가",
+  "favorites.addOne": "{name} 추가",
+  "favorites.search": "채팅 검색",
+  "favorites.noMatch": "더 추가할 채팅이 없어요",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "{name} 이동",
+  "favorites.removeOne": "{name}님을 즐겨찾기에서 삭제",
+  "favorites.group": "그룹",
+  "favorites.person": "연락처",
+  "favorites.rowTitle": "즐겨찾기",
+  "favorites.rowHint": "즐겨찾기에 표시됨",
   "folders.new": "새 폴더",
   "folders.edit": "폴더 편집",
   "folders.name": "폴더 이름",
@@ -122,7 +160,7 @@ export const ko: Translation<typeof en> = {
   "group.created": "“{name}” 그룹을 만들었어요",
   "starredEmpty.title": "별표 메시지가 없어요",
   "starredEmpty.text": "메시지를 길게 누른 뒤 별표를 선택하세요. 여기에 표시돼요.",
-  starredUnstar: "별표 해제",
+  "starredUnstar": "별표 해제",
   "nav.label": "기본",
   "nav.chats": "채팅",
   "nav.people": "사람",
@@ -140,6 +178,9 @@ export const ko: Translation<typeof en> = {
   "connection.connecting": "연결하는 중…",
   "connection.waiting": "네트워크 연결을 기다리는 중",
   "connection.back": "연결됨",
+  "update.ready": "업데이트 준비 완료",
+  "update.restart": "다시 시작",
+  "update.later": "나중에",
   "nav.unread_one": "{label}, 읽지 않은 메시지 {count}개",
   "nav.unread_other": "{label}, 읽지 않은 메시지 {count}개",
   "palette.placeholder": "채팅과 메시지 검색",
@@ -159,14 +200,16 @@ export const ko: Translation<typeof en> = {
   "refreshed": "최신 상태예요",
   "search.archived": "보관된 채팅 검색",
   "search.messages": "메시지",
+  "search.groupsInCommon": "공통 그룹",
+  "search.withNames": "{names}님 포함",
   "swipe.mute": "음소거",
   "swipe.unmute": "음소거 해제",
   "swipe.read": "읽음",
   "swipe.unread": "읽지 않음",
-  archivedKeep: "새 메시지가 와도 이 채팅은 보관된 상태로 남아요.",
-  archivedReturn: "새 메시지가 오면 채팅이 채팅 목록으로 돌아가요.",
+  "archivedKeep": "새 메시지가 와도 이 채팅은 보관된 상태로 남아요.",
+  "archivedReturn": "새 메시지가 오면 채팅이 채팅 목록으로 돌아가요.",
   "palette.recent": "최근 채팅",
-  resizeList: "채팅 목록 크기 조절",
+  "resizeList": "채팅 목록 크기 조절",
   "empty.showAll": "모든 채팅 보기",
   "feedback.title": "버그 신고",
   "feedback.intro": "무엇이 잘못되었는지 알려 주세요",
@@ -196,134 +239,92 @@ export const ko: Translation<typeof en> = {
   "nav.theme": "테마",
   "nav.themeLightShort": "밝게",
   "nav.themeDarkShort": "어둡게",
-  "recordingVideo": "동영상 녹화 중",
-  "recordingVideoNames_one": "{names} 동영상 녹화 중",
-  "recordingVideoNames_other": "{names} 동영상 녹화 중",
-  "new.scanQr": "QR 코드 스캔",
-  "new.scanQrHint": "상대방의 코드를 스캔해서 메시지 보내기",
-  "contactLink.message": "메시지",
-  "contactLink.opening": "여는 중…",
-  "contactLink.notNow": "나중에",
-  "contactLink.self": "내 QR 코드예요. 다른 사람이 이 코드를 스캔하면 나에게 메시지를 보낼 수 있어요.",
-  "contactLink.signedOut": "{name}님에게 메시지를 보내려면 Parley에 로그인하세요.",
-  "contactLink.invalidTitle": "더 이상 유효하지 않은 QR 코드예요",
-  "contactLink.invalidText": "재설정되었을 수 있어요. 상대방에게 현재 코드나 링크를 요청하세요.",
-  "contactLink.openParley": "Parley 열기",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "메시지 요청",
+  "requests.row_one": "메시지 요청, {count}개 대기 중",
+  "requests.row_other": "메시지 요청, {count}개 대기 중",
+  "requests.note": "연락처에 없는 사람이 보낸 메시지예요. 알림음이 울리지 않으며, 수락하기 전까지는 보낸 사람이 내가 읽었는지 알 수 없어요.",
+  "requests.search": "요청 검색",
+  "requests.empty": "메시지 요청이 없어요",
+  "requests.accept": "수락",
+  "requests.delete": "삭제",
+  "requests.block": "차단",
+  "requests.report": "신고",
+  "requests.accepted": "{name}님을 채팅으로 옮겼어요",
+  "requests.deleted": "요청을 삭제했어요",
+  "requests.blocked": "{name}님을 차단했어요",
+  "requests.blockTitle": "{name}님을 차단할까요?",
+  "requests.blockBody": "상대방이 나에게 메시지를 보내거나 전화를 걸 수 없게 되고, 이 요청은 삭제돼요.",
+  "requests.panel": "메시지 요청",
+  "requests.notContact": "{name}님은 연락처에 없어요",
+  "requests.noGroups": "공통 그룹 없음",
+  "requests.oneGroup": "두 분 모두 {name}에 있어요",
+  "requests.groups_one": "공통 그룹 {count}개",
+  "requests.groups_other": "공통 그룹 {count}개",
+  "requests.explain": "수락하기 전까지는 상대방이 내가 메시지를 읽었는지 알 수 없어요. 답장을 보내도 수락돼요.",
+  "requests.scam": "사기 의심",
+  "requests.addedBy": "{name}님이 추가함 · 눌러서 검토",
+  "requests.reviewGroup": "검토를 기다리는 중",
+  "reminder.alertTitle": "알림",
+  "reminder.alertBody": "메시지 알림을 요청하셨어요",
+  "reminder.menu": "알림 받기",
+  "reminder.menuSet": "알림 · {when}",
+  "reminder.title": "이 메시지 알림 받기",
+  "reminder.inHour": "1시간 후",
+  "reminder.tonight": "오늘 밤",
+  "reminder.tomorrow": "내일 아침",
+  "reminder.custom": "날짜와 시간 선택",
+  "reminder.setAt": "{when} 알림 받기",
+  "reminder.setFor": "{when}에 알림이 설정됐어요",
+  "reminder.tomorrowAt": "내일 {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "알림 삭제",
+  "reminder.removed": "알림을 삭제했어요",
+  "reminder.badTime": "지금부터 1분 후에서 1년 후 사이의 시간을 선택하세요.",
+  "reminder.note": "이 알림은 나만 볼 수 있어요. 내용은 내 기기에서 암호화되며, Parley 서버에는 알림 시간만 저장돼요.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat}의 {name}: {text}",
+  "reminder.from": "{name}님이 보낸 메시지",
+  "reminder.fromIn": "{chat}에서 {name}님이 보낸 메시지",
+  "reminder.yours": "내 메시지",
+  "reminder.yoursIn": "{chat}에서 보낸 내 메시지",
+  "reminder.open": "메시지로 이동",
+  "reminder.dismiss": "알림 닫기",
+  "reminder.gone": "이 메시지는 더 이상 채팅에 없어요",
+  "reminder.set": "알림을 설정했어요",
+  "alerts.off": "데스크톱 알림이 꺼져 있어요",
+  "alerts.dismiss": "닫기",
+  "select.start": "채팅 선택",
+  "select.count": "{count}개 선택됨",
+  "select.cancel": "선택 취소",
+  "select.bar": "선택한 채팅 작업",
+  "select.read": "읽음으로 표시",
+  "select.archive": "보관",
+  "select.favourite": "즐겨찾기",
+  "select.unfavourite": "즐겨찾기 해제",
+  "select.mute": "음소거",
+  "select.unmute": "음소거 해제",
+  "select.delete": "삭제",
+  "select.deleteTitle": "선택한 채팅을 삭제할까요?",
+  "select.deleteBody": "메시지와 함께 채팅 목록에서 사라져요. 그룹이 포함되어 있으면 먼저 그룹에서 나가요.",
+  "select.deleteAction": "채팅 삭제",
+  "folders.addTo": "폴더에 추가",
+  "folders.addToRow": "이 채팅의 폴더 선택",
+  "folders.addToHint": "이 채팅을 표시할 폴더를 체크하세요.",
+  "folders.addToNone": "아직 폴더가 없어요. 폴더를 만든 다음 이 채팅을 추가하세요.",
+  "folders.saved": "폴더를 저장했어요",
+  "select.marked_one": "채팅 {count}개를 읽음으로 표시했어요",
+  "select.marked_other": "채팅 {count}개를 읽음으로 표시했어요",
+  "select.archived_one": "채팅 {count}개를 보관했어요",
+  "select.archived_other": "채팅 {count}개를 보관했어요",
+  "select.deleted_one": "채팅 {count}개를 삭제했어요",
+  "select.deleted_other": "채팅 {count}개를 삭제했어요",
+  "select.muted_one": "채팅 {count}개를 음소거했어요",
+  "select.muted_other": "채팅 {count}개를 음소거했어요",
+  "select.unmuted_one": "채팅 {count}개의 음소거를 해제했어요",
+  "select.unmuted_other": "채팅 {count}개의 음소거를 해제했어요",
+  "select.favourited_one": "채팅 {count}개를 즐겨찾기에 추가했어요",
+  "select.favourited_other": "채팅 {count}개를 즐겨찾기에 추가했어요",
+  "select.unfavourited_one": "채팅 {count}개를 즐겨찾기에서 뺐어요",
+  "select.unfavourited_other": "채팅 {count}개를 즐겨찾기에서 뺐어요",
+  "alert.reacted": "Reacted to your message",
 };

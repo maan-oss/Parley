@@ -2,6 +2,7 @@
 // @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
 // has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
 // Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
+import { noteDeviceKeys } from "./key-notices";
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
@@ -279,9 +280,22 @@ async function devicesUnlocked(userIds: string[], fresh = false, maxAge = DEVICE
   if (missing.length) {
     const res = await e2eDevices(missing);
     if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
-    for (const id of missing) deviceCache.set(id, { at: now, list: res.devices.filter((d) => d.userId === id) });
+    for (const id of missing) {
+      const list = res.devices.filter((d) => d.userId === id);
+      deviceCache.set(id, { at: now, list });
+      // A change in someone's devices is a change in the safety number with them (lib/e2e/key-notices.ts).
+      void noteDeviceKeys(id, list).catch(() => undefined);
+    }
   }
   return userIds.flatMap((id) => deviceCache.get(id)?.list ?? []);
+}
+
+// Asks for some people's devices when the list kept here is older than a few minutes, so a change in their safety number shows
+// in the chat with them soon after it happens, even when nothing has been sent to them since.
+export function checkDevices(userIds: string[]): Promise<void> {
+  return exclusive(async () => {
+    await devicesUnlocked(userIds, false, 5 * 60_000);
+  }).catch(() => undefined);
 }
 
 // Encrypts a payload for every device of the given people. This browser's own device is left out, since it keeps the

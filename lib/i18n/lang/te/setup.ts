@@ -14,12 +14,12 @@ export const te: Translation<typeof en> = {
   "alerts.title": "అలర్ట్‌లు కావాలా?",
   "alerts.text": "మెసేజ్ లేదా కాల్ మిస్ కాకుండా ఉండటానికి.",
   "step.alerts": "అలర్ట్‌లు",
-  label: "Parleyని సెటప్ చేయండి",
-  labelAgain: "Parleyని మళ్ళీ సెటప్ చేయండి",
-  close: "సెటప్ మూసివేయండి",
-  skipSetup: "సెటప్ దాటవేయండి",
-  finish: "ముగించండి",
-  progress: "దశ {step} / {total}",
+  "label": "Parleyని సెటప్ చేయండి",
+  "labelAgain": "Parleyని మళ్ళీ సెటప్ చేయండి",
+  "close": "సెటప్ మూసివేయండి",
+  "skipSetup": "సెటప్ దాటవేయండి",
+  "finish": "ముగించండి",
+  "progress": "దశ {step} / {total}",
   "stepper.done": "{step}: పూర్తయింది. దానికి తిరిగి వెళ్ళండి",
   "stepper.current": "{step}: ప్రస్తుత దశ",
   "stepper.next": "{step}: ఇంకా కాలేదు",
@@ -27,7 +27,7 @@ export const te: Translation<typeof en> = {
   "alerts.list": "మీకు వచ్చేవి",
   "alerts.messages": "కొత్త మెసేజ్‌లు, ఒకరికొకరు మరియు గ్రూప్‌లలో",
   "alerts.calls": "వస్తున్న మరియు మిస్ అయిన కాల్స్",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "మెసేజ్‌లు, కాల్స్‌పై మీరు సెట్ చేసే రిమైండర్‌లు",
   "alerts.turningOn": "ఆన్ చేస్తోంది…",
   "alerts.turnOn": "అలర్ట్‌లు పొందండి",
   "alerts.notNow": "ఇప్పుడు వద్దు",
@@ -47,6 +47,6 @@ export const te: Translation<typeof en> = {
   "alerts.deniedText": "అలర్ట్‌లు పొందడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం నోటిఫికేషన్‌లకు అనుమతి ఇవ్వండి, ఆ తర్వాత సెట్టింగ్‌లు → నోటిఫికేషన్‌లలో ఆన్ చేయండి. అవి లేకుండానే Parley పని చేస్తుంది.",
   "alerts.unsupportedTitle": "ఈ బ్రౌజర్ అలర్ట్‌లు చూపించలేదు",
   "alerts.unsupportedText": "అవి లేకుండానే Parley పని చేస్తుంది. iPhone మరియు iPadలో, Parleyని మీ హోమ్ స్క్రీన్‌కి జోడించి, అక్కడి నుండి తెరిచి, సెట్టింగ్‌లు → నోటిఫికేషన్‌లలో అలర్ట్‌లు ఆన్ చేయండి.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "మీ చాట్‌లను తీసుకొస్తోంది…",
+  "alerts.noneOn": "మూడూ ఆఫ్‌లో ఉన్నాయి, కాబట్టి ఈ పరికరంలో Parley అలర్ట్‌ల కోసం అడగదు.",
 };

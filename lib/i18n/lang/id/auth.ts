@@ -41,6 +41,6 @@ export const id: Translation<typeof en> = {
   "check.twoStep": "Masukkan kode dari aplikasi autentikator Anda.",
   "recover.title": "Atur ulang kata sandi Anda",
   "recover.text": "Gunakan kode pemulihan yang Anda simpan saat membuat akun, lalu pilih kata sandi baru.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Ketik nama pengguna Anda dulu. Kode pemulihan hanya berfungsi dengan nama pengguna pemiliknya.",
+  "recovery.downloaded": "Diunduh",
 };

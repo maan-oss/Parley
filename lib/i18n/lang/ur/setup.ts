@@ -14,12 +14,12 @@ export const ur: Translation<typeof en> = {
   "alerts.title": "الرٹس چاہیے؟",
   "alerts.text": "تاکہ کوئی پیغام یا کال نہ چھوٹے۔",
   "step.alerts": "الرٹس",
-  label: "Parley ترتیب دیں",
-  labelAgain: "Parley دوبارہ ترتیب دیں",
-  close: "ترتیب بند کریں",
-  skipSetup: "ترتیب چھوڑیں",
-  finish: "مکمل کریں",
-  progress: "مرحلہ {step} از {total}",
+  "label": "Parley ترتیب دیں",
+  "labelAgain": "Parley دوبارہ ترتیب دیں",
+  "close": "ترتیب بند کریں",
+  "skipSetup": "ترتیب چھوڑیں",
+  "finish": "مکمل کریں",
+  "progress": "مرحلہ {step} از {total}",
   "stepper.done": "{step}: ہو گیا۔ اس پر واپس جائیں",
   "stepper.current": "{step}: موجودہ مرحلہ",
   "stepper.next": "{step}: ابھی نہیں",
@@ -27,7 +27,7 @@ export const ur: Translation<typeof en> = {
   "alerts.list": "آپ کو ان کی اطلاع ملے گی",
   "alerts.messages": "نئے پیغامات، انفرادی اور گروپ میں",
   "alerts.calls": "آنے والی اور چھوٹی ہوئی کالز",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "پیغامات اور کالز پر آپ کی سیٹ کی گئی یاد دہانیاں",
   "alerts.turningOn": "آن کیا جا رہا ہے…",
   "alerts.turnOn": "الرٹس حاصل کریں",
   "alerts.notNow": "ابھی نہیں",
@@ -47,6 +47,6 @@ export const ur: Translation<typeof en> = {
   "alerts.deniedText": "یہ حاصل کرنے کے لیے، اپنے براؤزر کی ترتیبات میں اس سائٹ کے لیے اطلاعات کی اجازت دیں، پھر ترتیبات → اطلاعات میں انہیں آن کریں۔ Parley ان کے بغیر بھی کام کرتا ہے۔",
   "alerts.unsupportedTitle": "یہ براؤزر الرٹس نہیں دکھا سکتا",
   "alerts.unsupportedText": "Parley ان کے بغیر بھی کام کرتا ہے۔ iPhone اور iPad پر، Parley کو ہوم اسکرین پر شامل کریں، وہاں سے کھولیں، اور ترتیبات → اطلاعات میں الرٹس آن کریں۔",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "آپ کی چیٹس لائی جا رہی ہیں…",
+  "alerts.noneOn": "تینوں بند ہیں، اس لیے Parley اس ڈیوائس پر الرٹس کی اجازت نہیں مانگے گا۔",
 };

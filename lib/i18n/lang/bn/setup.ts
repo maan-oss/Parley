@@ -14,12 +14,12 @@ export const bn: Translation<typeof en> = {
   "alerts.title": "বিজ্ঞপ্তি চালু করবেন?",
   "alerts.text": "যাতে কোনো মেসেজ বা কল আপনার নজর এড়িয়ে না যায়।",
   "step.alerts": "বিজ্ঞপ্তি",
-  label: "Parley সেট আপ করুন",
-  labelAgain: "Parley আবার সেট আপ করুন",
-  close: "সেটআপ বন্ধ করুন",
-  skipSetup: "সেটআপ এড়িয়ে যান",
-  finish: "শেষ করুন",
-  progress: "{total}টির মধ্যে {step} নম্বর ধাপ",
+  "label": "Parley সেট আপ করুন",
+  "labelAgain": "Parley আবার সেট আপ করুন",
+  "close": "সেটআপ বন্ধ করুন",
+  "skipSetup": "সেটআপ এড়িয়ে যান",
+  "finish": "শেষ করুন",
+  "progress": "{total}টির মধ্যে {step} নম্বর ধাপ",
   "stepper.done": "{step}: হয়ে গেছে। এখানে ফিরে যান",
   "stepper.current": "{step}: এখনকার ধাপ",
   "stepper.next": "{step}: এখনও নয়",
@@ -27,7 +27,7 @@ export const bn: Translation<typeof en> = {
   "alerts.list": "যা নিয়ে আপনি বিজ্ঞপ্তি পাবেন",
   "alerts.messages": "নতুন মেসেজ, একের সাথে এক ও গ্রুপে",
   "alerts.calls": "আসা ও মিস করা কল",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "মেসেজ ও কলে আপনার সেট করা রিমাইন্ডার",
   "alerts.turningOn": "চালু করা হচ্ছে…",
   "alerts.turnOn": "বিজ্ঞপ্তি চালু করুন",
   "alerts.notNow": "এখন নয়",
@@ -47,6 +47,6 @@ export const bn: Translation<typeof en> = {
   "alerts.deniedText": "এগুলো পেতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য বিজ্ঞপ্তির অনুমতি দিন, তারপর সেটিংস → বিজ্ঞপ্তি থেকে চালু করুন। এগুলো ছাড়াও Parley কাজ করে।",
   "alerts.unsupportedTitle": "এই ব্রাউজার বিজ্ঞপ্তি দেখাতে পারে না",
   "alerts.unsupportedText": "এগুলো ছাড়াও Parley কাজ করে। iPhone ও iPad-এ Parley-কে হোম স্ক্রিনে যোগ করুন, সেখান থেকে খুলুন, এবং সেটিংস → বিজ্ঞপ্তি থেকে বিজ্ঞপ্তি চালু করুন।",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "আপনার চ্যাট নিয়ে আসা হচ্ছে…",
+  "alerts.noneOn": "তিনটিই বন্ধ, তাই Parley এই ডিভাইসে অ্যালার্টের অনুমতি চাইবে না।",
 };

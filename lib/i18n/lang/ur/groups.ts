@@ -66,6 +66,35 @@ export const ur: Translation<typeof en> = {
   "admin.everyone": "سب",
   "admin.onlyAdmins": "صرف ایڈمنز",
   "admin.note": "ایڈمنز یہ سب کچھ ہمیشہ کر سکتے ہیں۔ تبدیلیاں سب کے لیے گروپ میں دکھائی دیں گی۔",
+  "admin.tags": "ممبر ٹیگز سیٹ کریں",
+  "admin.tagsText": "سب: ہر ممبر اپنا ٹیگ خود سیٹ کرتا ہے، اور ایڈمنز کسی کا بھی ٹیگ سیٹ کر سکتے ہیں۔ صرف ایڈمنز: صرف ایڈمنز ٹیگز سیٹ کرتے ہیں۔",
+  "tags.yours": "آپ کا ممبر ٹیگ",
+  "tags.addHint": "یہاں آپ کے نام کے ساتھ ایک مختصر لیبل، جیسے “خزانچی”",
+  "tags.label": "ممبر ٹیگ",
+  "tags.hint": "گروپ میں ہر کوئی اسے نام کے ساتھ دیکھتا ہے، پیغامات پر اور ارکان کی فہرست میں۔ گروپ کے نام کی طرح، یہ گروپ کی کی سے انکرپٹ ہوتا ہے۔ اسے ہٹانے کے لیے خالی چھوڑ دیں۔",
+  "tags.forName": "{name} کا ممبر ٹیگ",
+  "tags.set": "ممبر ٹیگ سیٹ کریں",
+  "tags.edit": "ممبر ٹیگ میں ترمیم کریں",
+  "tags.clear": "ممبر ٹیگ ہٹائیں",
+  "tags.saved": "ممبر ٹیگ محفوظ ہو گیا",
+  "tags.cleared": "ممبر ٹیگ ہٹا دیا گیا",
+  "tags.noKey": "یہ ڈیوائس ابھی اس گروپ کی کی نہیں پڑھ سکتی، اس لیے یہاں سے ٹیگز سیٹ نہیں کیے جا سکتے۔",
+  "share.title": "{name} کو شامل کریں؟",
+  "share.lead": "{name} کو {group} میں شامل کیا جائے گا۔",
+  "share.history": "حالیہ پیغامات شیئر کریں",
+  "share.none": "شیئر نہ کریں",
+  "share.day": "پچھلے 24 گھنٹے",
+  "share.week": "پچھلے 7 دن",
+  "share.hundred": "آخری 100 پیغامات",
+  "share.messages_one": "{count} پیغام",
+  "share.messages_other": "{count} پیغامات",
+  "share.countNone": "کوئی نہیں",
+  "share.note": "یہ اس ڈیوائس سے شیئر ہوتے ہیں اور صرف {name} کی ڈیوائسز کے لیے انکرپٹ کیے جاتے ہیں: Parley کا سرور انہیں نہیں پڑھ سکتا۔ گروپ کو نظر آتا ہے کہ آپ نے حالیہ پیغامات شیئر کیے۔",
+  "share.add": "شامل کریں",
+  "share.addShare": "شامل کریں اور شیئر کریں",
+  "share.done_one": "{name} کو شامل کیا اور {count} حالیہ پیغام شیئر کیا",
+  "share.done_other": "{name} کو شامل کیا اور {count} حالیہ پیغامات شیئر کیے",
+  "share.failed": "{name} کو شامل کر دیا گیا، لیکن حالیہ پیغامات شیئر نہیں ہو سکے۔",
   "summary.none": "سب معلومات میں ترمیم کر سکتے ہیں، پیغام بھیج سکتے ہیں اور لوگوں کو شامل کر سکتے ہیں",
   "summary.e": "صرف ایڈمنز معلومات میں ترمیم کر سکتے ہیں",
   "summary.s": "صرف ایڈمنز پیغام بھیج سکتے ہیں",
@@ -138,50 +167,21 @@ export const ur: Translation<typeof en> = {
   "invite.scan": "{name} میں شامل ہونے کے لیے فون کے کیمرے سے اسکین کریں۔",
   "invite.sendTitle": "دعوت بھیجیں…",
   "invite.sent": "{chat} کو دعوت بھیج دی گئی",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "آپ کے رابطوں سے باہر کسی نے آپ کو اس گروپ میں شامل کیا ہے",
+  "safety.about": "اس گروپ کے بارے میں",
+  "safety.addedBy": "{name} نے آپ کو شامل کیا",
+  "safety.notContact": "آپ کے رابطوں میں نہیں",
+  "safety.members_one": "{count} رکن",
+  "safety.members_other": "{count} ارکان",
+  "safety.contactsIn_one": "آپ کے رابطوں میں سے {names} اس میں ہے",
+  "safety.contactsIn_other": "آپ کے رابطوں میں سے {count} اس میں ہیں، بشمول {names}",
+  "safety.noContacts": "آپ کے رابطوں میں سے کوئی اس میں نہیں ہے",
+  "safety.made": "{when} بنایا گیا",
+  "safety.madeOn": "{date} کو بنایا گیا",
+  "safety.community": "{name} کمیونٹی کا حصہ",
+  "safety.warning": "دھوکے باز جعلی نوکریوں کی پیشکش، سرمایہ کاری کے مشورے اور لنکس پھیلانے کے لیے لوگوں کو گروپس میں شامل کرتے ہیں۔ اگر آپ نہیں جانتے کہ آپ کو کس نے شامل کیا، تو اسے کھولے بغیر چھوڑ دیں۔",
+  "safety.exit": "گروپ سے نکلیں",
+  "safety.stay": "رہیں",
+  "safety.quiet": "جب تک آپ فیصلہ نہ کریں، اس کے پیغامات چھپے رہتے ہیں اور کوئی آواز نہیں آتی۔",
+  "safety.left": "آپ نے گروپ چھوڑ دیا",
 };

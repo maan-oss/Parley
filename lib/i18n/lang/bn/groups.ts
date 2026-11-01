@@ -66,6 +66,35 @@ export const bn: Translation<typeof en> = {
   "admin.everyone": "সবাই",
   "admin.onlyAdmins": "শুধু অ্যাডমিনরা",
   "admin.note": "অ্যাডমিনরা সবসময় এসব কাজ করতে পারেন। পরিবর্তনগুলো সবার জন্য গ্রুপে দেখা যাবে।",
+  "admin.tags": "সদস্য ট্যাগ সেট করা",
+  "admin.tagsText": "সবাই: প্রত্যেক সদস্য নিজের ট্যাগ সেট করেন, আর অ্যাডমিনরা যে কারও ট্যাগ সেট করতে পারেন। শুধু অ্যাডমিন: শুধু অ্যাডমিনরা ট্যাগ সেট করেন।",
+  "tags.yours": "আপনার সদস্য ট্যাগ",
+  "tags.addHint": "এখানে আপনার নামের পাশে একটা ছোট লেবেল, যেমন “কোষাধ্যক্ষ”",
+  "tags.label": "সদস্য ট্যাগ",
+  "tags.hint": "গ্রুপের সবাই এটা নামের পাশে দেখতে পান, মেসেজে আর সদস্য তালিকায়। গ্রুপের নামের মতোই এটা গ্রুপের কী দিয়ে সিল করা থাকে। সরাতে চাইলে খালি রাখুন।",
+  "tags.forName": "{name}-এর সদস্য ট্যাগ",
+  "tags.set": "সদস্য ট্যাগ সেট করুন",
+  "tags.edit": "সদস্য ট্যাগ সম্পাদনা করুন",
+  "tags.clear": "সদস্য ট্যাগ সরান",
+  "tags.saved": "সদস্য ট্যাগ সেভ হয়েছে",
+  "tags.cleared": "সদস্য ট্যাগ সরানো হয়েছে",
+  "tags.noKey": "এই ডিভাইস এখনও এই গ্রুপের কী পড়তে পারছে না, তাই এখান থেকে ট্যাগ সেট করা যাবে না।",
+  "share.title": "{name}-কে যোগ করবেন?",
+  "share.lead": "{name}-কে {group}-এ যোগ করা হবে।",
+  "share.history": "সাম্প্রতিক মেসেজ শেয়ার করুন",
+  "share.none": "শেয়ার করবেন না",
+  "share.day": "গত 24 ঘণ্টা",
+  "share.week": "গত 7 দিন",
+  "share.hundred": "শেষ 100টি মেসেজ",
+  "share.messages_one": "{count}টি মেসেজ",
+  "share.messages_other": "{count}টি মেসেজ",
+  "share.countNone": "কোনোটি নয়",
+  "share.note": "এগুলো এই ডিভাইস থেকে শেয়ার হয় আর শুধু {name}-এর ডিভাইসের জন্য সিল করা থাকে: Parley-র সার্ভার এগুলো পড়তে পারে না। গ্রুপের সবাই দেখবেন যে আপনি সাম্প্রতিক মেসেজ শেয়ার করেছেন।",
+  "share.add": "যোগ করুন",
+  "share.addShare": "যোগ করুন ও শেয়ার করুন",
+  "share.done_one": "{name}-কে যোগ করা হয়েছে আর {count}টি সাম্প্রতিক মেসেজ শেয়ার করা হয়েছে",
+  "share.done_other": "{name}-কে যোগ করা হয়েছে আর {count}টি সাম্প্রতিক মেসেজ শেয়ার করা হয়েছে",
+  "share.failed": "{name}-কে যোগ করা হয়েছে, কিন্তু সাম্প্রতিক মেসেজ শেয়ার করা যায়নি।",
   "summary.none": "সবাই তথ্য সম্পাদনা, মেসেজ পাঠানো ও মানুষ যোগ করতে পারবেন",
   "summary.e": "শুধু অ্যাডমিনরা তথ্য সম্পাদনা করতে পারবেন",
   "summary.s": "শুধু অ্যাডমিনরা মেসেজ পাঠাতে পারবেন",
@@ -138,50 +167,21 @@ export const bn: Translation<typeof en> = {
   "invite.scan": "{name}-এ যোগ দিতে ফোনের ক্যামেরা দিয়ে স্ক্যান করুন।",
   "invite.sendTitle": "আমন্ত্রণ পাঠান…",
   "invite.sent": "{chat}-এ আমন্ত্রণ পাঠানো হয়েছে",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "আপনার কন্টাক্টের বাইরের কেউ আপনাকে এই গ্রুপে যোগ করেছেন",
+  "safety.about": "এই গ্রুপ সম্পর্কে",
+  "safety.addedBy": "{name} আপনাকে যোগ করেছেন",
+  "safety.notContact": "আপনার কন্টাক্টে নেই",
+  "safety.members_one": "{count} জন সদস্য",
+  "safety.members_other": "{count} জন সদস্য",
+  "safety.contactsIn_one": "আপনার কন্টাক্টের {names} এতে আছেন",
+  "safety.contactsIn_other": "আপনার {count} জন কন্টাক্ট এতে আছেন, {names}-সহ",
+  "safety.noContacts": "আপনার কোনো কন্টাক্ট এতে নেই",
+  "safety.made": "তৈরি হয়েছে {when}",
+  "safety.madeOn": "তৈরি হয়েছে {date}-এ",
+  "safety.community": "{name} কমিউনিটির অংশ",
+  "safety.warning": "প্রতারকেরা লোকজনকে গ্রুপে যোগ করে ভুয়া চাকরির অফার, বিনিয়োগের টিপস আর লিংক পাঠায়। কে আপনাকে যোগ করেছে না জানলে, না খুলেই গ্রুপ ছেড়ে দিন।",
+  "safety.exit": "গ্রুপ ছাড়ুন",
+  "safety.stay": "থাকুন",
+  "safety.quiet": "আপনি সিদ্ধান্ত না নেওয়া পর্যন্ত এর মেসেজ লুকানো থাকবে আর কোনো শব্দ হবে না।",
+  "safety.left": "আপনি গ্রুপটি ছেড়ে দিয়েছেন",
 };

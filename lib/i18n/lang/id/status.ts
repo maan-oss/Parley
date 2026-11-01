@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const id: Translation<typeof en> = {
-  privacyButton: "Privasi status",
-  newText: "Status teks baru",
+  "privacyButton": "Privasi status",
+  "newText": "Status teks baru",
   "mine.title": "Status saya",
   "mine.label_one": "Status saya, {count} pembaruan",
   "mine.label_other": "Status saya, {count} pembaruan",
@@ -12,16 +12,16 @@ export const id: Translation<typeof en> = {
   "mine.summary_other": "{count} pembaruan · {time}",
   "mine.tapToAdd": "Ketuk untuk menambahkan status",
   "mine.addMore": "Tambah ke status saya",
-  recent: "Status terbaru",
-  viewed: "Status yang sudah dilihat",
-  muted: "Status yang dibisukan",
+  "recent": "Status terbaru",
+  "viewed": "Status yang sudah dilihat",
+  "muted": "Status yang dibisukan",
   "empty.title": "Belum ada status dari kontak Anda.",
   "empty.text": "Bagikan pemikiran, foto, atau video singkat untuk memulai.",
-  mute: "Bisukan status",
-  unmute: "Aktifkan suara status",
-  mutedToast: "Status {name} dibisukan",
-  unmutedToast: "Status {name} diaktifkan suaranya",
-  newUpdate: "Status baru",
+  "mute": "Bisukan status",
+  "unmute": "Aktifkan suara status",
+  "mutedToast": "Status {name} dibisukan",
+  "unmutedToast": "Status {name} diaktifkan suaranya",
+  "newUpdate": "Status baru",
   "tile.photo": "status foto",
   "tile.video": "status video",
   "tile.label": "{name}: {what}",
@@ -128,17 +128,6 @@ export const id: Translation<typeof en> = {
   "compose.emoji": "Emoji",
   "compose.font": "Font: {name}",
   "compose.backgrounds": "Latar belakang",
-  "compose.audience": "Siapa yang bisa melihat ini: {audience}",
-  "compose.tooLongTitle": "Video ini berdurasi {length}",
-  "compose.tooLongText": "Status video bisa berdurasi hingga {max} detik. Pilih klip yang lebih pendek.",
-  "compose.chooseAnother": "Pilih video lain",
-  "font.sans": "Bersih",
-  "font.serif": "Serif",
-  "font.hand": "Tulisan tangan",
-  "font.condensed": "Sempit",
-  "font.mono": "Mesin tik",
-  "story.more": "Opsi lainnya",
-  "story.message": "Kirim pesan ke {name}",
   "bg.teal": "Hijau toska",
   "bg.green": "Hijau",
   "bg.blue": "Biru",
@@ -152,82 +141,93 @@ export const id: Translation<typeof en> = {
   "bg.slate": "Abu-abu biru",
   "bg.midnight": "Biru malam",
   "bg.cream": "Krem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Siapa yang bisa melihat ini: {audience}",
+  "compose.tooLongTitle": "Video ini berdurasi {length}",
+  "compose.tooLongText": "Status video bisa berdurasi hingga {max} detik. Pilih klip yang lebih pendek.",
+  "compose.chooseAnother": "Pilih video lain",
+  "font.sans": "Bersih",
+  "font.serif": "Serif",
+  "font.hand": "Tulisan tangan",
+  "font.condensed": "Sempit",
+  "font.mono": "Mesin tik",
+  "story.more": "Opsi lainnya",
+  "story.message": "Kirim pesan ke {name}",
+  "story.collageFrom_one": "Kolase {count} foto dari {name}",
+  "story.collageFrom_other": "Kolase {count} foto dari {name}",
+  "tile.voice": "status suara",
+  "tile.collage": "status kolase",
+  "compose.removeLink": "Hapus pratinjau tautan",
+  "compose.videoSmaller": "Sekitar {size} setelah diperkecil",
+  "mention.list": "Orang yang bisa disebut",
+  "mention.add": "Sebut seseorang",
+  "mention.you": "Menyebut Anda",
+  "mention.alert": "{name} menyebut Anda di statusnya",
+  "mention.alertBody": "Pembaruan status",
+  "reshare.from": "Dibagikan ulang dari {name}",
+  "reshare.button": "Bagikan ulang",
+  "reshare.failed": "Status itu tidak bisa dibuka untuk dibagikan ulang.",
+  "reshare.gone": "Status itu sudah tidak tersedia.",
+  "sticker.add": "Tambahkan pertanyaan atau jajak pendapat",
+  "sticker.title": "Tambahkan stiker",
+  "sticker.editTitle": "Ubah stiker",
+  "sticker.remove": "Hapus stiker",
+  "sticker.kind": "Stiker",
+  "sticker.question": "Pertanyaan",
+  "sticker.poll": "Jajak pendapat",
+  "sticker.questionDefault": "Tanya apa saja",
+  "sticker.questionLabel": "Pertanyaan Anda",
+  "sticker.questionNote": "Jawaban masuk kepada Anda sebagai balasan pribadi di chat. Tidak ada orang lain yang melihatnya.",
+  "sticker.pollQuestion": "Ajukan pertanyaan",
+  "sticker.pollNote": "Hanya Anda yang melihat hasil dan siapa memilih apa. Suara dienkripsi secara end-to-end.",
+  "sticker.answerPlaceholder": "Ketik sesuatu…",
+  "sticker.answerLabel": "Jawab pertanyaan {name}",
+  "sticker.answerSend": "Kirim jawaban",
+  "sticker.answerSent": "Terkirim ke {name}",
+  "sticker.answersToChats": "Jawaban masuk ke chat Anda",
+  "sticker.votes_one": "{count} suara",
+  "sticker.votes_other": "{count} suara",
+  "sticker.votesFor_one": "{count} suara",
+  "sticker.votesFor_other": "{count} suara",
+  "sticker.noVotes": "Belum ada suara",
+  "sticker.onlyOwner": "Hanya {name} yang melihat hasilnya",
+  "sticker.onlyYou": "Hanya Anda yang akan melihat hasilnya",
+  "sticker.results": "Hasil jajak pendapat",
+  "sticker.votersFor": "Yang memilih {option}",
+  "sticker.voted": "Anda memilih {option}",
+  "voice.title": "Status suara baru",
+  "voice.record": "Rekam status suara",
+  "voice.prompt": "Katakan sesuatu",
+  "voice.hint": "Hingga {max} detik",
+  "voice.start": "Mulai merekam",
+  "voice.stop": "Berhenti merekam",
+  "voice.recording": "Merekam…",
+  "voice.ready": "Dengarkan dulu, lalu bagikan",
+  "voice.again": "Rekam ulang",
+  "voice.play": "Putar",
+  "voice.pause": "Jeda",
+  "voice.share": "Bagikan status suara",
+  "collage.open": "Buat kolase",
+  "collage.title": "Kolase baru",
+  "collage.layouts": "Tata letak",
+  "collage.layout.2-cols": "Berdampingan",
+  "collage.layout.2-rows": "Atas dan bawah",
+  "collage.layout.3-top": "Satu besar, dua di bawah",
+  "collage.layout.3-rows": "Tiga baris",
+  "collage.layout.3-side": "Satu tinggi, dua di sampingnya",
+  "collage.layout.4-grid": "Kisi empat",
+  "collage.layout.4-top": "Satu besar, tiga di bawah",
+  "collage.layout.4-rows": "Empat baris",
+  "collage.layout.5-split": "Dua di atas, tiga di bawah",
+  "collage.layout.5-top": "Satu besar, empat di bawah",
+  "collage.layout.6-grid": "Dua menyamping, tiga ke bawah",
+  "collage.layout.6-tall": "Tiga menyamping, dua ke bawah",
+  "collage.photo": "Foto {n} dari {count}",
+  "collage.swap": "Tukar dengan foto berikutnya",
+  "collage.remove": "Keluarkan foto ini",
+  "collage.add": "Tambahkan foto",
+  "collage.share": "Bagikan kolase",
+  "collage.tooMany": "Kolase bisa berisi hingga {max} foto.",
+  "collage.needTwo": "Pilih {min} hingga {max} foto untuk kolase.",
   "strip.yourStory": "Story kamu",
   "empty.addStory": "Tambah story",
   "story.replyPill": "Kirim pesan",

@@ -2,50 +2,88 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const id: Translation<typeof en> = {
-  "new.chooseContacts": "Pilih kontak",
-  "new.checkContacts_one": "Periksa {count} kontak",
-  "new.checkContacts_other": "Periksa {count} kontak",
-  "new.noNumbers": "Tidak ada kontak Anda yang punya nomor.",
-  "new.contactsDenied": "Parley perlu akses ke kontak Anda. Izinkan di pengaturan ponsel Anda.",
   "imported": "Chat yang diimpor",
+  "new.scanQr": "Pindai kode QR",
+  "new.scanQrHint": "Kirim pesan ke seseorang dengan memindai kodenya",
+  "contactLink.message": "Kirim pesan",
+  "contactLink.opening": "Membuka…",
+  "contactLink.notNow": "Nanti saja",
+  "contactLink.self": "Ini kode QR Anda sendiri. Orang lain memindainya untuk mengirim pesan kepada Anda.",
+  "contactLink.signedOut": "Masuk ke Parley untuk mengirim pesan ke {name}.",
+  "contactLink.invalidTitle": "Kode QR ini sudah tidak berlaku",
+  "contactLink.invalidText": "Kode ini mungkin sudah diatur ulang. Minta kode atau tautan terbaru kepada orang tersebut.",
+  "contactLink.openParley": "Buka Parley",
   "new.fromContacts": "Dari kontak di ponsel Anda",
   "new.fromContactsHint": "Periksa nomor dari kontak Anda",
   "new.importing": "Memeriksa…",
   "new.importNote": "Parley memeriksa nomor ini sekali dan tidak menyimpan satu pun dari nomor tersebut.",
   "new.importNone": "Tidak ada nomor ini yang ada di Parley.",
-  title: "Chat",
-  backToChats: "Kembali ke chat",
-  archived: "Diarsipkan",
-  locked: "Chat terkunci",
-  starred: "Pesan berbintang",
-  newChat: "Chat baru",
-  messageYourself: "Kirim pesan ke diri sendiri",
-  messageYourselfHint: "Catatan dan pengingat untuk diri sendiri",
-  hideList: "Sembunyikan chat",
-  showList: "Tampilkan chat",
-  lockAgain: "Kunci chat lagi",
-  lockedHidden: "Chat terkunci disembunyikan lagi",
-  lockedNote: "Disembunyikan dari Chat dan pencarian sampai Anda membukanya dengan PIN. Notifikasi dari chat ini tidak menampilkan nama atau teks.",
-  lockedNew: "Chat terkunci, pesan baru",
-  typing: "mengetik",
-  typingNames_one: "{names} sedang mengetik",
-  typingNames_other: "{names} sedang mengetik",
-  recording: "merekam audio",
-  recordingNames_one: "{names} sedang merekam audio",
-  recordingNames_other: "{names} sedang merekam audio",
-  mentionYou: "@Anda",
-  mentioned: "Menyebut Anda",
-  unread_one: "{count} belum dibaca",
-  unread_other: "{count} belum dibaca",
-  unreadMuted_one: "{count} belum dibaca, dibisukan",
-  unreadMuted_other: "{count} belum dibaca, dibisukan",
-  selected_one: "{count} dipilih",
-  selected_other: "{count} dipilih",
+  "new.chooseContacts": "Pilih kontak",
+  "new.checkContacts_one": "Periksa {count} kontak",
+  "new.checkContacts_other": "Periksa {count} kontak",
+  "new.noNumbers": "Tidak ada kontak Anda yang punya nomor.",
+  "new.contactsDenied": "Parley perlu akses ke kontak Anda. Izinkan di pengaturan ponsel Anda.",
+  "title": "Chat",
+  "backToChats": "Kembali ke chat",
+  "archived": "Diarsipkan",
+  "locked": "Chat terkunci",
+  "starred": "Pesan berbintang",
+  "newChat": "Chat baru",
+  "messageYourself": "Kirim pesan ke diri sendiri",
+  "messageYourselfHint": "Catatan dan pengingat untuk diri sendiri",
+  "hideList": "Sembunyikan chat",
+  "showList": "Tampilkan chat",
+  "lockAgain": "Kunci chat lagi",
+  "lockedHidden": "Chat terkunci disembunyikan lagi",
+  "lockedNote": "Disembunyikan dari Chat dan pencarian sampai Anda membukanya dengan PIN. Notifikasi dari chat ini tidak menampilkan nama atau teks.",
+  "lockedNew": "Chat terkunci, pesan baru",
+  "typing": "mengetik",
+  "typingNames_one": "{names} sedang mengetik",
+  "typingNames_other": "{names} sedang mengetik",
+  "recording": "merekam audio",
+  "recordingNames_one": "{names} sedang merekam audio",
+  "recordingNames_other": "{names} sedang merekam audio",
+  "recordingVideo": "merekam video",
+  "recordingVideoNames_one": "{names} sedang merekam video",
+  "recordingVideoNames_other": "{names} sedang merekam video",
+  "mentionYou": "@Anda",
+  "mentioned": "Menyebut Anda",
+  "unread_one": "{count} belum dibaca",
+  "unread_other": "{count} belum dibaca",
+  "unreadMuted_one": "{count} belum dibaca, dibisukan",
+  "unreadMuted_other": "{count} belum dibaca, dibisukan",
+  "selected_one": "{count} dipilih",
+  "selected_other": "{count} dipilih",
   "filter.label": "Saring chat",
   "filter.all": "Semua",
   "filter.unread": "Belum dibaca",
   "filter.groups": "Grup",
   "filter.personal": "Pribadi",
+  "filter.favorites": "Favorit",
+  "favorites.title": "Favorit",
+  "favorites.add": "Tambahkan ke Favorit",
+  "favorites.remove": "Hapus dari Favorit",
+  "favorites.added": "{name} ditambahkan ke Favorit",
+  "favorites.removed": "{name} dihapus dari Favorit",
+  "favorites.full": "Favorit sudah penuh ({max}). Hapus satu dulu.",
+  "favorites.edit": "Edit Favorit",
+  "favorites.editNote": "Orang dan grup yang Anda pilih, sesuai urutan Anda. Mereka tampil di bagian Favorit di Chat, dan orang-orangnya tampil di bagian atas Panggilan. Seret pegangannya untuk memindahkan.",
+  "favorites.none": "Belum ada favorit",
+  "favorites.noneHint": "Tambahkan orang dan grup yang paling sering Anda hubungi, agar bisa dijangkau dengan sekali ketuk.",
+  "favorites.emptyText": "Tambahkan chat yang paling sering Anda buka, dan chat itu akan menunggu di sini sesuai urutan Anda.",
+  "favorites.emptyAction": "Tambahkan favorit",
+  "favorites.addTitle": "Tambahkan ke Favorit",
+  "favorites.addMore": "Tambahkan orang atau grup",
+  "favorites.addOne": "Tambahkan {name}",
+  "favorites.search": "Cari chat",
+  "favorites.noMatch": "Tidak ada chat lain untuk ditambahkan",
+  "favorites.count": "{shown} dari {max}",
+  "favorites.move": "Pindahkan {name}",
+  "favorites.removeOne": "Hapus {name} dari Favorit",
+  "favorites.group": "Grup",
+  "favorites.person": "Kontak",
+  "favorites.rowTitle": "Favorit",
+  "favorites.rowHint": "Tampil di Favorit",
   "folders.new": "Folder baru",
   "folders.edit": "Edit folder",
   "folders.name": "Nama folder",
@@ -122,7 +160,7 @@ export const id: Translation<typeof en> = {
   "group.created": "Grup “{name}” dibuat",
   "starredEmpty.title": "Belum ada pesan berbintang",
   "starredEmpty.text": "Tekan dan tahan pesan, lalu pilih Beri bintang. Pesan akan muncul di sini.",
-  starredUnstar: "Hapus bintang pesan",
+  "starredUnstar": "Hapus bintang pesan",
   "nav.label": "Utama",
   "nav.chats": "Chat",
   "nav.people": "Orang",
@@ -140,6 +178,9 @@ export const id: Translation<typeof en> = {
   "connection.connecting": "Menghubungkan…",
   "connection.waiting": "Menunggu jaringan",
   "connection.back": "Terhubung",
+  "update.ready": "Pembaruan siap",
+  "update.restart": "Mulai ulang",
+  "update.later": "Nanti saja",
   "nav.unread_one": "{label}, {count} pesan belum dibaca",
   "nav.unread_other": "{label}, {count} pesan belum dibaca",
   "palette.placeholder": "Cari chat dan pesan",
@@ -159,14 +200,16 @@ export const id: Translation<typeof en> = {
   "refreshed": "Sudah terbaru",
   "search.archived": "Cari chat yang diarsipkan",
   "search.messages": "Pesan",
+  "search.groupsInCommon": "Grup yang sama",
+  "search.withNames": "Dengan {names}",
   "swipe.mute": "Bisukan",
   "swipe.unmute": "Aktifkan suara",
   "swipe.read": "Baca",
   "swipe.unread": "Belum dibaca",
-  archivedKeep: "Chat ini tetap diarsipkan saat ada pesan baru.",
-  archivedReturn: "Chat kembali ke Chat saat ada pesan baru.",
+  "archivedKeep": "Chat ini tetap diarsipkan saat ada pesan baru.",
+  "archivedReturn": "Chat kembali ke Chat saat ada pesan baru.",
   "palette.recent": "Chat terbaru",
-  resizeList: "Ubah ukuran daftar chat",
+  "resizeList": "Ubah ukuran daftar chat",
   "empty.showAll": "Tampilkan semua chat",
   "feedback.title": "Laporkan masalah",
   "feedback.intro": "Beri tahu kami apa yang salah",
@@ -196,134 +239,92 @@ export const id: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Terang",
   "nav.themeDarkShort": "Gelap",
-  "recordingVideo": "merekam video",
-  "recordingVideoNames_one": "{names} sedang merekam video",
-  "recordingVideoNames_other": "{names} sedang merekam video",
-  "new.scanQr": "Pindai kode QR",
-  "new.scanQrHint": "Kirim pesan ke seseorang dengan memindai kodenya",
-  "contactLink.message": "Kirim pesan",
-  "contactLink.opening": "Membuka…",
-  "contactLink.notNow": "Nanti saja",
-  "contactLink.self": "Ini kode QR Anda sendiri. Orang lain memindainya untuk mengirim pesan kepada Anda.",
-  "contactLink.signedOut": "Masuk ke Parley untuk mengirim pesan ke {name}.",
-  "contactLink.invalidTitle": "Kode QR ini sudah tidak berlaku",
-  "contactLink.invalidText": "Kode ini mungkin sudah diatur ulang. Minta kode atau tautan terbaru kepada orang tersebut.",
-  "contactLink.openParley": "Buka Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
+  "requests.title": "Permintaan pesan",
+  "requests.row_one": "Permintaan pesan, {count} menunggu",
+  "requests.row_other": "Permintaan pesan, {count} menunggu",
+  "requests.note": "Pesan dari orang yang tidak ada di kontak Anda. Pesan ini tidak berbunyi, dan pengirim tidak akan tahu Anda sudah membacanya sampai Anda menerimanya.",
+  "requests.search": "Cari permintaan",
+  "requests.empty": "Tidak ada permintaan pesan",
+  "requests.accept": "Terima",
+  "requests.delete": "Hapus",
+  "requests.block": "Blokir",
+  "requests.report": "Laporkan",
+  "requests.accepted": "{name} dipindahkan ke Chat",
+  "requests.deleted": "Permintaan dihapus",
+  "requests.blocked": "{name} diblokir",
+  "requests.blockTitle": "Blokir {name}?",
+  "requests.blockBody": "Mereka tidak akan bisa mengirim pesan atau menelepon Anda, dan permintaan ini dihapus.",
+  "requests.panel": "Permintaan pesan",
+  "requests.notContact": "{name} tidak ada di kontak Anda",
+  "requests.noGroups": "Tidak ada grup yang sama",
+  "requests.oneGroup": "Anda berdua ada di {name}",
+  "requests.groups_one": "{count} grup yang sama",
+  "requests.groups_other": "{count} grup yang sama",
+  "requests.explain": "Mereka tidak akan tahu Anda sudah membaca pesannya sampai Anda menerimanya. Membalas juga berarti menerima.",
+  "requests.scam": "Kemungkinan penipuan",
+  "requests.addedBy": "Ditambahkan oleh {name} · Ketuk untuk meninjau",
+  "requests.reviewGroup": "Menunggu tinjauan Anda",
+  "reminder.alertTitle": "Pengingat",
+  "reminder.alertBody": "Anda minta diingatkan tentang sebuah pesan",
+  "reminder.menu": "Ingatkan saya",
+  "reminder.menuSet": "Pengingat · {when}",
+  "reminder.title": "Ingatkan saya tentang pesan ini",
+  "reminder.inHour": "Dalam 1 jam",
+  "reminder.tonight": "Nanti malam",
+  "reminder.tomorrow": "Besok pagi",
+  "reminder.custom": "Pilih hari dan waktu",
+  "reminder.setAt": "Ingatkan saya {when}",
+  "reminder.setFor": "Pengingat disetel: {when}",
+  "reminder.tomorrowAt": "Besok, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "Hapus pengingat",
+  "reminder.removed": "Pengingat dihapus",
+  "reminder.badTime": "Pilih waktu antara satu menit dari sekarang hingga satu tahun ke depan.",
+  "reminder.note": "Hanya Anda yang melihat pengingat ini. Isinya disegel di perangkat Anda: server Parley hanya menyimpan kapan harus mengingatkan Anda.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{name} di {chat}: {text}",
+  "reminder.from": "Pesan dari {name}",
+  "reminder.fromIn": "Pesan dari {name} di {chat}",
+  "reminder.yours": "Pesan Anda",
+  "reminder.yoursIn": "Pesan Anda di {chat}",
+  "reminder.open": "Buka pesan",
+  "reminder.dismiss": "Tutup pengingat",
+  "reminder.gone": "Pesan ini sudah tidak ada di chat",
+  "reminder.set": "Pengingat disetel",
+  "alerts.off": "Notifikasi desktop mati",
+  "alerts.dismiss": "Tutup",
+  "select.start": "Pilih chat",
+  "select.count": "{count} dipilih",
+  "select.cancel": "Batalkan pilihan",
+  "select.bar": "Tindakan untuk chat yang dipilih",
+  "select.read": "Tandai sudah dibaca",
+  "select.archive": "Arsipkan",
+  "select.favourite": "Jadikan favorit",
+  "select.unfavourite": "Hapus dari favorit",
+  "select.mute": "Bisukan",
+  "select.unmute": "Bunyikan",
+  "select.delete": "Hapus",
+  "select.deleteTitle": "Hapus chat yang dipilih?",
+  "select.deleteBody": "Chat ini akan hilang dari daftar Chat beserta pesannya. Jika ada grup di antaranya, Anda akan keluar dari grup itu terlebih dahulu.",
+  "select.deleteAction": "Hapus chat",
+  "folders.addTo": "Tambahkan ke folder",
+  "folders.addToRow": "Pilih folder untuk chat ini",
+  "folders.addToHint": "Centang folder tempat chat ini akan tampil.",
+  "folders.addToNone": "Anda belum punya folder. Buat satu, lalu tambahkan chat ini ke dalamnya.",
+  "folders.saved": "Folder disimpan",
+  "select.marked_one": "{count} chat ditandai sudah dibaca",
+  "select.marked_other": "{count} chat ditandai sudah dibaca",
+  "select.archived_one": "{count} chat diarsipkan",
+  "select.archived_other": "{count} chat diarsipkan",
+  "select.deleted_one": "{count} chat dihapus",
+  "select.deleted_other": "{count} chat dihapus",
+  "select.muted_one": "{count} chat dibisukan",
+  "select.muted_other": "{count} chat dibisukan",
+  "select.unmuted_one": "{count} chat dibunyikan",
+  "select.unmuted_other": "{count} chat dibunyikan",
+  "select.favourited_one": "{count} chat ditambahkan ke favorit",
+  "select.favourited_other": "{count} chat ditambahkan ke favorit",
+  "select.unfavourited_one": "{count} chat dihapus dari favorit",
+  "select.unfavourited_other": "{count} chat dihapus dari favorit",
+  "alert.reacted": "Reacted to your message",
 };

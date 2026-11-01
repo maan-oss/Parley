@@ -6,8 +6,8 @@ import type { en } from "../../ns/status";
 // under "privacy.*"). The tab's own name is chats.nav.updates.
 
 export const it: Translation<typeof en> = {
-  privacyButton: "Privacy dello stato",
-  newText: "Nuovo aggiornamento di testo",
+  "privacyButton": "Privacy dello stato",
+  "newText": "Nuovo aggiornamento di testo",
   "mine.title": "Il mio stato",
   "mine.label_one": "Il mio stato, {count} aggiornamento",
   "mine.label_other": "Il mio stato, {count} aggiornamenti",
@@ -16,16 +16,16 @@ export const it: Translation<typeof en> = {
   "mine.summary_other": "{count} aggiornamenti · {time}",
   "mine.tapToAdd": "Tocchi per aggiungere un aggiornamento di stato",
   "mine.addMore": "Aggiungi al mio stato",
-  recent: "Aggiornamenti recenti",
-  viewed: "Aggiornamenti visti",
-  muted: "Aggiornamenti silenziati",
+  "recent": "Aggiornamenti recenti",
+  "viewed": "Aggiornamenti visti",
+  "muted": "Aggiornamenti silenziati",
   "empty.title": "Nessun aggiornamento dai contatti.",
   "empty.text": "Condivida un pensiero, una foto o un breve video per iniziare.",
-  mute: "Silenzia aggiornamenti",
-  unmute: "Riattiva aggiornamenti",
-  mutedToast: "Aggiornamenti di {name} silenziati",
-  unmutedToast: "Aggiornamenti di {name} riattivati",
-  newUpdate: "Nuovo aggiornamento",
+  "mute": "Silenzia aggiornamenti",
+  "unmute": "Riattiva aggiornamenti",
+  "mutedToast": "Aggiornamenti di {name} silenziati",
+  "unmutedToast": "Aggiornamenti di {name} riattivati",
+  "newUpdate": "Nuovo aggiornamento",
   "tile.photo": "aggiornamento con foto",
   "tile.video": "aggiornamento con video",
   "tile.label": "{name}: {what}",
@@ -132,17 +132,6 @@ export const it: Translation<typeof en> = {
   "compose.emoji": "Emoji",
   "compose.font": "Carattere: {name}",
   "compose.backgrounds": "Sfondi",
-  "compose.audience": "Chi può vedere: {audience}",
-  "compose.tooLongTitle": "Questo video dura {length}",
-  "compose.tooLongText": "Gli aggiornamenti video possono durare fino a {max} secondi. Scelga una clip più breve.",
-  "compose.chooseAnother": "Scelga un altro video",
-  "font.sans": "Pulito",
-  "font.serif": "Con grazie",
-  "font.hand": "Scrittura a mano",
-  "font.condensed": "Compresso",
-  "font.mono": "Macchina da scrivere",
-  "story.more": "Altre opzioni",
-  "story.message": "Scrivi a {name}",
   "bg.teal": "Verde acqua",
   "bg.green": "Verde",
   "bg.blue": "Blu",
@@ -156,82 +145,93 @@ export const it: Translation<typeof en> = {
   "bg.slate": "Ardesia",
   "bg.midnight": "Blu notte",
   "bg.cream": "Crema",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Chi può vedere: {audience}",
+  "compose.tooLongTitle": "Questo video dura {length}",
+  "compose.tooLongText": "Gli aggiornamenti video possono durare fino a {max} secondi. Scelga una clip più breve.",
+  "compose.chooseAnother": "Scelga un altro video",
+  "font.sans": "Pulito",
+  "font.serif": "Con grazie",
+  "font.hand": "Scrittura a mano",
+  "font.condensed": "Compresso",
+  "font.mono": "Macchina da scrivere",
+  "story.more": "Altre opzioni",
+  "story.message": "Scrivi a {name}",
+  "story.collageFrom_one": "Collage di {count} foto di {name}",
+  "story.collageFrom_other": "Collage di {count} foto di {name}",
+  "tile.voice": "aggiornamento vocale",
+  "tile.collage": "aggiornamento con collage",
+  "compose.removeLink": "Rimuovi l’anteprima del link",
+  "compose.videoSmaller": "Circa {size} una volta ridotto",
+  "mention.list": "Persone da menzionare",
+  "mention.add": "Menziona qualcuno",
+  "mention.you": "Ha menzionato Lei",
+  "mention.alert": "{name} ha menzionato Lei nel suo stato",
+  "mention.alertBody": "Aggiornamento di stato",
+  "reshare.from": "Ricondiviso da {name}",
+  "reshare.button": "Ricondividi",
+  "reshare.failed": "Impossibile aprire l’aggiornamento per ricondividerlo.",
+  "reshare.gone": "Questo aggiornamento non è più disponibile.",
+  "sticker.add": "Aggiungi una domanda o un sondaggio",
+  "sticker.title": "Aggiungi un adesivo",
+  "sticker.editTitle": "Cambia l’adesivo",
+  "sticker.remove": "Rimuovi l’adesivo",
+  "sticker.kind": "Adesivo",
+  "sticker.question": "Domanda",
+  "sticker.poll": "Sondaggio",
+  "sticker.questionDefault": "Chiedimi qualsiasi cosa",
+  "sticker.questionLabel": "La Sua domanda",
+  "sticker.questionNote": "Le risposte Le arrivano come risposte private nelle Sue chat. Nessun altro le vede.",
+  "sticker.pollQuestion": "Faccia una domanda",
+  "sticker.pollNote": "Solo Lei vede i risultati e chi ha votato cosa. I voti sono protetti dalla crittografia end-to-end.",
+  "sticker.answerPlaceholder": "Scriva qualcosa…",
+  "sticker.answerLabel": "Rispondi alla domanda di {name}",
+  "sticker.answerSend": "Invia risposta",
+  "sticker.answerSent": "Inviata a {name}",
+  "sticker.answersToChats": "Le risposte arrivano nelle Sue chat",
+  "sticker.votes_one": "{count} voto",
+  "sticker.votes_other": "{count} voti",
+  "sticker.votesFor_one": "{count} voto",
+  "sticker.votesFor_other": "{count} voti",
+  "sticker.noVotes": "Ancora nessun voto",
+  "sticker.onlyOwner": "Solo {name} vede i risultati",
+  "sticker.onlyYou": "Solo Lei vedrà i risultati",
+  "sticker.results": "Risultati del sondaggio",
+  "sticker.votersFor": "Chi ha votato {option}",
+  "sticker.voted": "Ha votato {option}",
+  "voice.title": "Nuovo aggiornamento vocale",
+  "voice.record": "Registra un aggiornamento vocale",
+  "voice.prompt": "Dica qualcosa",
+  "voice.hint": "Fino a {max} secondi",
+  "voice.start": "Avvia registrazione",
+  "voice.stop": "Interrompi registrazione",
+  "voice.recording": "Registrazione…",
+  "voice.ready": "Riascolti, poi condivida",
+  "voice.again": "Registra di nuovo",
+  "voice.play": "Riproduci",
+  "voice.pause": "Pausa",
+  "voice.share": "Condividi aggiornamento vocale",
+  "collage.open": "Crea un collage",
+  "collage.title": "Nuovo collage",
+  "collage.layouts": "Layout",
+  "collage.layout.2-cols": "Affiancate",
+  "collage.layout.2-rows": "Una sopra l’altra",
+  "collage.layout.3-top": "Una grande, due sotto",
+  "collage.layout.3-rows": "Tre righe",
+  "collage.layout.3-side": "Una alta, due accanto",
+  "collage.layout.4-grid": "Griglia da quattro",
+  "collage.layout.4-top": "Una grande, tre sotto",
+  "collage.layout.4-rows": "Quattro righe",
+  "collage.layout.5-split": "Due sopra, tre sotto",
+  "collage.layout.5-top": "Una grande, quattro sotto",
+  "collage.layout.6-grid": "Due colonne, tre righe",
+  "collage.layout.6-tall": "Tre colonne, due righe",
+  "collage.photo": "Foto {n} di {count}",
+  "collage.swap": "Scambia con la foto successiva",
+  "collage.remove": "Togli questa foto",
+  "collage.add": "Aggiungi foto",
+  "collage.share": "Condividi collage",
+  "collage.tooMany": "Un collage può contenere fino a {max} foto.",
+  "collage.needTwo": "Scelga da {min} a {max} foto per un collage.",
   "strip.yourStory": "La tua storia",
   "empty.addStory": "Aggiungi una storia",
   "story.replyPill": "Invia messaggio",

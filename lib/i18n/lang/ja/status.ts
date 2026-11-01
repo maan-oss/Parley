@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ja: Translation<typeof en> = {
-  privacyButton: "ステータスのプライバシー",
-  newText: "新しいテキストのアップデート",
+  "privacyButton": "ステータスのプライバシー",
+  "newText": "新しいテキストのアップデート",
   "mine.title": "マイステータス",
   "mine.label_one": "マイステータス、アップデート{count}件",
   "mine.label_other": "マイステータス、アップデート{count}件",
@@ -12,16 +12,16 @@ export const ja: Translation<typeof en> = {
   "mine.summary_other": "アップデート{count}件 · {time}",
   "mine.tapToAdd": "タップしてアップデートを追加",
   "mine.addMore": "マイステータスに追加",
-  recent: "最近のアップデート",
-  viewed: "確認済みのアップデート",
-  muted: "ミュート中のアップデート",
+  "recent": "最近のアップデート",
+  "viewed": "確認済みのアップデート",
+  "muted": "ミュート中のアップデート",
   "empty.title": "連絡先からのアップデートはまだありません。",
   "empty.text": "考えていること、写真、短い動画を共有して始めましょう。",
-  mute: "アップデートをミュート",
-  unmute: "アップデートのミュートを解除",
-  mutedToast: "{name}のアップデートをミュートしました",
-  unmutedToast: "{name}のアップデートのミュートを解除しました",
-  newUpdate: "新しいアップデート",
+  "mute": "アップデートをミュート",
+  "unmute": "アップデートのミュートを解除",
+  "mutedToast": "{name}のアップデートをミュートしました",
+  "unmutedToast": "{name}のアップデートのミュートを解除しました",
+  "newUpdate": "新しいアップデート",
   "tile.photo": "写真のアップデート",
   "tile.video": "動画のアップデート",
   "tile.label": "{name}：{what}",
@@ -128,17 +128,6 @@ export const ja: Translation<typeof en> = {
   "compose.emoji": "絵文字",
   "compose.font": "フォント：{name}",
   "compose.backgrounds": "背景",
-  "compose.audience": "閲覧できる相手：{audience}",
-  "compose.tooLongTitle": "この動画は{length}です",
-  "compose.tooLongText": "動画のアップデートは{max}秒までです。もっと短い動画を選んでください。",
-  "compose.chooseAnother": "別の動画を選ぶ",
-  "font.sans": "シンプル",
-  "font.serif": "セリフ",
-  "font.hand": "手書き風",
-  "font.condensed": "細身",
-  "font.mono": "タイプライター",
-  "story.more": "その他のオプション",
-  "story.message": "{name}にメッセージ",
   "bg.teal": "ティール",
   "bg.green": "グリーン",
   "bg.blue": "ブルー",
@@ -152,82 +141,93 @@ export const ja: Translation<typeof en> = {
   "bg.slate": "スレート",
   "bg.midnight": "ミッドナイトブルー",
   "bg.cream": "クリーム",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "閲覧できる相手：{audience}",
+  "compose.tooLongTitle": "この動画は{length}です",
+  "compose.tooLongText": "動画のアップデートは{max}秒までです。もっと短い動画を選んでください。",
+  "compose.chooseAnother": "別の動画を選ぶ",
+  "font.sans": "シンプル",
+  "font.serif": "セリフ",
+  "font.hand": "手書き風",
+  "font.condensed": "細身",
+  "font.mono": "タイプライター",
+  "story.more": "その他のオプション",
+  "story.message": "{name}にメッセージ",
+  "story.collageFrom_one": "{name}の写真{count}枚のコラージュ",
+  "story.collageFrom_other": "{name}の写真{count}枚のコラージュ",
+  "tile.voice": "音声のアップデート",
+  "tile.collage": "コラージュのアップデート",
+  "compose.removeLink": "リンクのプレビューを削除",
+  "compose.videoSmaller": "小さくすると約{size}",
+  "mention.list": "メンションする人",
+  "mention.add": "メンションする人を選ぶ",
+  "mention.you": "メンションされました",
+  "mention.alert": "{name}がステータスであなたをメンションしました",
+  "mention.alertBody": "ステータスのアップデート",
+  "reshare.from": "{name}から再共有",
+  "reshare.button": "再共有",
+  "reshare.failed": "そのアップデートを開けなかったため、再共有できません。",
+  "reshare.gone": "そのアップデートはもう表示できません。",
+  "sticker.add": "質問や投票を追加",
+  "sticker.title": "スタンプを追加",
+  "sticker.editTitle": "スタンプを変更",
+  "sticker.remove": "スタンプを削除",
+  "sticker.kind": "スタンプ",
+  "sticker.question": "質問",
+  "sticker.poll": "投票",
+  "sticker.questionDefault": "なんでも聞いてね",
+  "sticker.questionLabel": "あなたの質問",
+  "sticker.questionNote": "回答は、チャットにあなただけへの返信として届きます。ほかの人には表示されません。",
+  "sticker.pollQuestion": "質問を入力",
+  "sticker.pollNote": "結果と誰が何に投票したかは、あなただけに表示されます。投票はエンドツーエンド暗号化されます。",
+  "sticker.answerPlaceholder": "入力してください…",
+  "sticker.answerLabel": "{name}の質問に回答",
+  "sticker.answerSend": "回答を送信",
+  "sticker.answerSent": "{name}に送信しました",
+  "sticker.answersToChats": "回答はチャットに届きます",
+  "sticker.votes_one": "{count}票",
+  "sticker.votes_other": "{count}票",
+  "sticker.votesFor_one": "{count}票",
+  "sticker.votesFor_other": "{count}票",
+  "sticker.noVotes": "まだ投票はありません",
+  "sticker.onlyOwner": "結果は{name}だけに表示されます",
+  "sticker.onlyYou": "結果はあなただけに表示されます",
+  "sticker.results": "投票結果",
+  "sticker.votersFor": "「{option}」に投票した人",
+  "sticker.voted": "「{option}」に投票しました",
+  "voice.title": "新しい音声のアップデート",
+  "voice.record": "音声のアップデートを録音",
+  "voice.prompt": "何か話してください",
+  "voice.hint": "最大{max}秒",
+  "voice.start": "録音を開始",
+  "voice.stop": "録音を停止",
+  "voice.recording": "録音中…",
+  "voice.ready": "聞き直してから共有",
+  "voice.again": "録音し直す",
+  "voice.play": "再生",
+  "voice.pause": "一時停止",
+  "voice.share": "音声のアップデートを共有",
+  "collage.open": "コラージュを作成",
+  "collage.title": "新しいコラージュ",
+  "collage.layouts": "レイアウト",
+  "collage.layout.2-cols": "左右に並べる",
+  "collage.layout.2-rows": "上下に並べる",
+  "collage.layout.3-top": "上に大きく1枚、下に2枚",
+  "collage.layout.3-rows": "3段",
+  "collage.layout.3-side": "縦長1枚、横に2枚",
+  "collage.layout.4-grid": "4分割",
+  "collage.layout.4-top": "上に大きく1枚、下に3枚",
+  "collage.layout.4-rows": "4段",
+  "collage.layout.5-split": "上に2枚、下に3枚",
+  "collage.layout.5-top": "上に大きく1枚、下に4枚",
+  "collage.layout.6-grid": "横2枚×縦3段",
+  "collage.layout.6-tall": "横3枚×縦2段",
+  "collage.photo": "写真 {n}/{count}",
+  "collage.swap": "次の写真と入れ替える",
+  "collage.remove": "この写真を外す",
+  "collage.add": "写真を追加",
+  "collage.share": "コラージュを共有",
+  "collage.tooMany": "コラージュに使える写真は最大{max}枚です。",
+  "collage.needTwo": "コラージュには{min}～{max}枚の写真を選んでください。",
   "strip.yourStory": "あなたのストーリー",
   "empty.addStory": "ストーリーを追加",
   "story.replyPill": "メッセージを送信",

@@ -66,6 +66,35 @@ export const mr: Translation<typeof en> = {
   "admin.everyone": "सर्वजण",
   "admin.onlyAdmins": "फक्त ॲडमिन",
   "admin.note": "ॲडमिन हे सर्व नेहमी करू शकतात. बदल सर्वांना ग्रुपमध्ये दिसतात.",
+  "admin.tags": "सदस्य टॅग सेट करणे",
+  "admin.tagsText": "सर्वजण: प्रत्येक सदस्य स्वतःचा टॅग सेट करतो, आणि ॲडमिन कोणाचाही सेट करू शकतात. फक्त ॲडमिन: फक्त ॲडमिनच टॅग सेट करतात.",
+  "tags.yours": "तुमचा सदस्य टॅग",
+  "tags.addHint": "इथे तुमच्या नावाशेजारी एक छोटे लेबल, जसे “खजिनदार”",
+  "tags.label": "सदस्य टॅग",
+  "tags.hint": "ग्रुपमधील सर्वांना तो नावाशेजारी, संदेशांवर आणि सदस्यांच्या यादीत दिसतो. ग्रुपच्या नावाप्रमाणेच तो ग्रुपच्या कीने सीलबंद असतो. काढायचा असल्यास रिकामा ठेवा.",
+  "tags.forName": "{name} यांचा सदस्य टॅग",
+  "tags.set": "सदस्य टॅग सेट करा",
+  "tags.edit": "सदस्य टॅग संपादित करा",
+  "tags.clear": "सदस्य टॅग काढा",
+  "tags.saved": "सदस्य टॅग सेव्ह झाला",
+  "tags.cleared": "सदस्य टॅग काढला",
+  "tags.noKey": "हे डिव्हाइस अजून या ग्रुपची की वाचू शकत नाही, त्यामुळे इथून टॅग सेट करता येणार नाहीत.",
+  "share.title": "{name} ला जोडायचे?",
+  "share.lead": "{name} यांना {group} मध्ये जोडले जाईल.",
+  "share.history": "अलीकडचे संदेश शेअर करा",
+  "share.none": "शेअर करू नका",
+  "share.day": "मागील 24 तास",
+  "share.week": "मागील 7 दिवस",
+  "share.hundred": "शेवटचे 100 संदेश",
+  "share.messages_one": "{count} संदेश",
+  "share.messages_other": "{count} संदेश",
+  "share.countNone": "काहीही नाही",
+  "share.note": "ते या डिव्हाइसवरून शेअर होतात आणि फक्त {name} यांच्या डिव्हाइससाठी सीलबंद असतात: Parley चा सर्व्हर ते वाचू शकत नाही. तुम्ही अलीकडचे संदेश शेअर केले हे ग्रुपला दिसते.",
+  "share.add": "जोडा",
+  "share.addShare": "जोडा आणि शेअर करा",
+  "share.done_one": "{name} यांना जोडले आणि {count} अलीकडचा संदेश शेअर केला",
+  "share.done_other": "{name} यांना जोडले आणि {count} अलीकडचे संदेश शेअर केले",
+  "share.failed": "{name} यांना जोडले, पण अलीकडचे संदेश शेअर करता आले नाहीत.",
   "summary.none": "सर्वजण माहिती बदलू, संदेश पाठवू आणि लोकांना जोडू शकतात",
   "summary.e": "फक्त ॲडमिन माहिती बदलू शकतात",
   "summary.s": "फक्त ॲडमिन संदेश पाठवू शकतात",
@@ -138,50 +167,21 @@ export const mr: Translation<typeof en> = {
   "invite.scan": "{name} मध्ये सामील होण्यासाठी फोन कॅमेऱ्याने स्कॅन करा.",
   "invite.sendTitle": "आमंत्रण यांना पाठवा…",
   "invite.sent": "{chat} ला आमंत्रण पाठवले",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "तुमच्या संपर्कांबाहेरील कोणीतरी तुम्हाला या ग्रुपमध्ये जोडले",
+  "safety.about": "या ग्रुपबद्दल",
+  "safety.addedBy": "{name} यांनी तुम्हाला जोडले",
+  "safety.notContact": "तुमच्या संपर्कांमध्ये नाहीत",
+  "safety.members_one": "{count} सदस्य",
+  "safety.members_other": "{count} सदस्य",
+  "safety.contactsIn_one": "तुमच्या संपर्कांपैकी {names} यात आहेत",
+  "safety.contactsIn_other": "{names} सह तुमचे {count} संपर्क यात आहेत",
+  "safety.noContacts": "तुमच्या संपर्कांपैकी कोणीही यात नाही",
+  "safety.made": "{when} तयार केला",
+  "safety.madeOn": "{date} रोजी तयार केला",
+  "safety.community": "{name} समुदायाचा भाग",
+  "safety.warning": "खोट्या नोकरीच्या ऑफर, गुंतवणुकीच्या टिप्स आणि लिंक शेअर करण्यासाठी फसवणूक करणारे लोकांना ग्रुपमध्ये जोडतात. तुम्हाला कोणी जोडले हे माहीत नसल्यास, न उघडताच ग्रुप सोडा.",
+  "safety.exit": "ग्रुपमधून बाहेर पडा",
+  "safety.stay": "राहा",
+  "safety.quiet": "तुम्ही ठरवेपर्यंत याचे संदेश लपलेले राहतात आणि आवाजही होत नाही.",
+  "safety.left": "तुम्ही ग्रुप सोडला",
 };

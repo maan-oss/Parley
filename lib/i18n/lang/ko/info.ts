@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ko: Translation<typeof en> = {
-  gone: "이 채팅은 더 이상 없어요.",
-  lockedChat: "잠긴 채팅",
-  groupInfo: "그룹 정보",
-  contactInfo: "연락처 정보",
-  channelInfo: "채널 정보",
-  backToChat: "채팅으로 돌아가기",
-  them: "상대",
-  admin: "관리자",
-  memberAdmin: "{name}, 관리자",
-  members_one: "멤버 {count}명",
-  members_other: "멤버 {count}명",
+  "gone": "이 채팅은 더 이상 없어요.",
+  "lockedChat": "잠긴 채팅",
+  "groupInfo": "그룹 정보",
+  "contactInfo": "연락처 정보",
+  "channelInfo": "채널 정보",
+  "backToChat": "채팅으로 돌아가기",
+  "them": "상대",
+  "admin": "관리자",
+  "memberAdmin": "{name}, 관리자",
+  "members_one": "멤버 {count}명",
+  "members_other": "멤버 {count}명",
   "subtitle.group_one": "그룹 · 멤버 {count}명",
   "subtitle.group_other": "그룹 · 멤버 {count}명",
   "subtitle.channel_one": "채널 · 멤버 {count}명",
   "subtitle.channel_other": "채널 · 멤버 {count}명",
-  partOf: "{name} 소속",
-  editName: "그룹 이름 수정",
-  editDescription: "그룹 설명 수정",
+  "partOf": "{name} 소속",
+  "editName": "그룹 이름 수정",
+  "editDescription": "그룹 설명 수정",
   "description.add": "그룹 설명 추가",
   "description.addHint": "이 그룹이 무엇을 위한 곳인지 알려 주세요",
-  groupName: "그룹 이름",
-  groupDescription: "그룹 설명",
-  descriptionLabel: "설명",
-  descriptionHint: "그룹의 모든 멤버와 초대 링크를 여는 사람은 설명을 볼 수 있어요.",
+  "groupName": "그룹 이름",
+  "groupDescription": "그룹 설명",
+  "descriptionLabel": "설명",
+  "descriptionHint": "그룹의 모든 멤버와 초대 링크를 여는 사람은 설명을 볼 수 있어요.",
   "photo.updated": "그룹 사진을 바꿨어요",
   "photo.removed": "그룹 사진을 삭제했어요",
   "action.audio": "음성",
   "action.video": "영상",
   "action.schedule": "예약",
   "action.addPeople": "멤버 추가",
-  addNoMatch: "Parley에서 일치하는 사람이 없어요.",
-  added: "{name}님을 추가했어요",
-  addedSomeone: "추가했어요",
-  shortcutAdded: "채팅 목록에 바로가기를 추가했어요",
-  shortcutHint: "채팅 목록 맨 위에 표시돼요",
-  disappearingAfter: "{length} 후",
-  permissions: "그룹 권한",
-  export: "채팅 내보내기",
+  "addNoMatch": "Parley에서 일치하는 사람이 없어요.",
+  "added": "{name}님을 추가했어요",
+  "addedSomeone": "추가했어요",
+  "shortcutAdded": "채팅 목록에 바로가기를 추가했어요",
+  "shortcutHint": "채팅 목록 맨 위에 표시돼요",
+  "disappearingAfter": "{length} 후",
+  "permissions": "그룹 권한",
+  "export": "채팅 내보내기",
   "joinApproval.title": "새 멤버 승인",
   "joinApproval.onHint": "초대 링크로 들어오는 사람은 관리자가 승인할 때까지 기다려요.",
   "joinApproval.offHint": "초대 링크가 있는 누구나 참여할 수 있어요.",
@@ -52,8 +52,8 @@ export const ko: Translation<typeof en> = {
   "privacy.onHint": "여기에서는 내보내기, 전달, 미디어 저장이 꺼져 있어요.",
   "privacy.offHint": "이 채팅에서 내보내기, 전달, 미디어 저장을 막아요.",
   "privacy.adminsOnly": "관리자만 바꿀 수 있어요.",
-  exported: "채팅을 내보냈어요",
-  exportFile: "{name} - 채팅 내보내기.txt",
+  "exported": "채팅을 내보냈어요",
+  "exportFile": "{name} - 채팅 내보내기.txt",
   "media.title": "미디어, 링크, 문서",
   "media.none": "아직 공유된 사진이 없어요",
   "media.photos_one": "사진 {count}장",
@@ -71,6 +71,13 @@ export const ko: Translation<typeof en> = {
   "encryption.explain": "{name}님의 휴대폰에 있는 번호와 비교하세요. 같다면 이 채팅은 두 사람만 읽을 수 있어요.",
   "encryption.working": "번호를 계산하는 중…",
   "encryption.failed": "번호를 계산하지 못했어요. 잠시 후 다시 시도하세요.",
+  "encryption.groupTitle": "메시지와 통화는 종단간 암호화돼요",
+  "encryption.groupExplain": "이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요. Parley 서버도 볼 수 없어요.",
+  "encryption.groupSealed": "종단간 암호화됨",
+  "encryption.groupMessages": "메시지, 사진, 동영상, 음성 메시지, 문서",
+  "encryption.groupPolls": "투표 및 공유된 위치",
+  "encryption.groupCalls": "음성 및 영상 통화",
+  "encryption.groupName": "그룹 이름 및 설명",
   "block.title": "{name}님을 차단할까요?",
   "block.body": "상대는 나에게 메시지를 보내거나 전화할 수 없고, 서로의 업데이트도 볼 수 없어요.",
   "block.action": "차단",
@@ -178,7 +185,7 @@ export const ko: Translation<typeof en> = {
   "media.emptyDocsText": "이 채팅에서 공유된 문서가 여기에 표시돼요.",
   "media.emptyLinks": "아직 링크가 없어요",
   "media.emptyLinksText": "이 채팅에서 보낸 링크가 여기에 표시돼요.",
-  starredNone: "없음",
+  "starredNone": "없음",
   "bannerView": "{name}님의 배너 보기",
   "section.chat": "채팅 설정",
   "section.privacy": "개인정보 및 보안",
@@ -303,37 +310,48 @@ export const ko: Translation<typeof en> = {
   "delete.reportText": "어떤 문제인지 Parley에 알린 뒤 채팅을 삭제해요.",
   "delete.groupReport": "신고하고 나가고 삭제",
   "delete.groupReportText": "나가기 전에 어떤 문제인지 Parley에 알려 주세요.",
-  "encryption.groupTitle": "메시지와 통화는 종단간 암호화돼요",
-  "encryption.groupExplain": "이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요. Parley 서버도 볼 수 없어요.",
-  "encryption.groupSealed": "종단간 암호화됨",
-  "encryption.groupMessages": "메시지, 사진, 동영상, 음성 메시지, 문서",
-  "encryption.groupPolls": "투표 및 공유된 위치",
-  "encryption.groupCalls": "음성 및 영상 통화",
-  "encryption.groupName": "그룹 이름 및 설명",
-  "encryption.groupNotYet": "아직 암호화되지 않는 항목: 그룹 사진, 그룹 멤버와 관리자, 일정, 반응, 고정된 메시지.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "알림",
+  "notify.tone": "메시지 알림음",
+  "notify.default": "기본({name})",
+  "notify.silent": "무음",
+  "notify.silentHint": "소리나 진동 없이 알림이 조용히 와요",
+  "notify.play": "{name} 재생",
+  "notify.vibrate": "진동",
+  "notify.vibrateDefault": "기본",
+  "notify.vibrateOff": "끄기",
+  "notify.vibrateShort": "짧게",
+  "notify.vibrateLong": "길게",
+  "notify.vibrateNone": "이 기기에서는 Parley 진동이 지원되지 않아요. 휴대폰에서는 이 설정이 그대로 적용돼요.",
+  "notify.vibrateHint": "Parley가 열려 있을 때 이 채팅의 메시지는 이렇게 진동하고, 휴대폰이 허용하면 알림도 같은 방식으로 진동해요.",
+  "notify.summary": "{tone} · 진동 {vibration}",
+  "notify.note": "이 채팅에만, 모든 기기에 적용돼요. Parley가 닫혀 있을 때 오는 알림은 휴대폰 자체 알림음을 사용하며, 채팅이 무음으로 설정되어 있으면 조용히 와요.",
+  "common.title_one": "공통 그룹 {count}개",
+  "common.title_other": "공통 그룹 {count}개",
+  "common.none": "공통 그룹 없음",
+  "common.create": "{name}님과 그룹 만들기",
+  "common.all_one": "{count}개 모두 보기",
+  "common.all_other": "{count}개 모두 보기",
+  "common.less": "간단히 보기",
+  "common.justYou": "나와 {name}님",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
+  "encryption.groupReactions": "Reactions", // en
+  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.tabCode": "Code", // en
+  "encryption.tabScan": "Scan", // en
+  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
+  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
+  "encryption.verified": "Verified", // en
+  "encryption.unverify": "Clear", // en
+  "encryption.markVerified": "Mark as verified", // en
+  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
+  "encryption.scanAgain": "Scan again", // en
+  "encryption.scan.match": "Safety number verified", // en
+  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
+  "encryption.scan.mismatch": "The numbers don’t match", // en
+  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
+  "encryption.scan.other": "That’s not a safety number", // en
+  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
+  "encryption.scan.noCamera": "The camera isn’t available", // en
+  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
 };

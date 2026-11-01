@@ -41,6 +41,6 @@ export const bn: Translation<typeof en> = {
   "check.twoStep": "আপনার অথেনটিকেটর অ্যাপের কোডটি লিখুন।",
   "recover.title": "আপনার পাসওয়ার্ড রিসেট করুন",
   "recover.text": "অ্যাকাউন্ট তৈরির সময় সেভ করা রিকভারি কোডটি ব্যবহার করুন, তারপর একটি নতুন পাসওয়ার্ড বেছে নিন।",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "আগে আপনার ইউজারনেম লিখুন। রিকভারি কোড শুধু তার নিজের ইউজারনেমের সঙ্গেই কাজ করে।",
+  "recovery.downloaded": "ডাউনলোড হয়েছে",
 };

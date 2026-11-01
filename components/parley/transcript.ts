@@ -4,7 +4,29 @@
 import type { Lang } from "@/lib/i18n";
 
 // The language the recognizer listens for, from the account's language.
-export const SPEECH_LANG: Record<Lang, string> = { en: "en-US", hi: "hi-IN", gu: "gu-IN", fr: "fr-FR", ar: "ar-SA" };
+export const SPEECH_LANG: Record<Lang, string> = {
+  en: "en-US",
+  hi: "hi-IN",
+  gu: "gu-IN",
+  fr: "fr-FR",
+  ar: "ar-SA",
+  bn: "bn-IN",
+  mr: "mr-IN",
+  te: "te-IN",
+  ta: "ta-IN",
+  ur: "ur-PK",
+  es: "es-ES",
+  pt: "pt-BR",
+  de: "de-DE",
+  it: "it-IT",
+  id: "id-ID",
+  ru: "ru-RU",
+  tr: "tr-TR",
+  vi: "vi-VN",
+  "zh-CN": "zh-CN",
+  ja: "ja-JP",
+  ko: "ko-KR",
+};
 
 export interface Transcript {
   // Stops listening and gives the words heard so far (at most a moment after the recording ends).
