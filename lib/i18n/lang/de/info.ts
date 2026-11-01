@@ -404,4 +404,17 @@ export const de: Translation<typeof en> = {
   "business.item.open": "Open {name}", // en
   "business.labels": "Labels", // en
   "business.labelsNone": "None", // en
+  "mediaDownload.title": "Media auto-download", // en
+  "mediaDownload.default": "Default", // en
+  "mediaDownload.always": "Always", // en
+  "mediaDownload.never": "Never", // en
+  "mediaDownload.defaultSub": "As your lists in Settings say for each network", // en
+  "mediaDownload.alwaysSub": "Photos, videos, audio and documents load by themselves on any network", // en
+  "mediaDownload.alwaysGroupSub": "Everything loads by itself on any network, from everyone here, contacts or not", // en
+  "mediaDownload.neverSub": "Everything waits until you tap it", // en
+  "mediaDownload.rowDefault": "Default: as Settings says", // en
+  "mediaDownload.rowAlways": "Always: loads by itself", // en
+  "mediaDownload.rowNever": "Never: waits for a tap", // en
+  "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
+  "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
 };

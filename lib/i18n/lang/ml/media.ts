@@ -331,4 +331,5 @@ export const ml: Translation<typeof en> = {
   "viewer.playMotion": "മോഷൻ പ്ലേ ചെയ്യുക",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

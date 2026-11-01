@@ -331,4 +331,5 @@ export const si: Translation<typeof en> = {
   "viewer.playMotion": "චලනය වාදනය කරන්න",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

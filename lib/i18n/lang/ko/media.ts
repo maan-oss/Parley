@@ -331,4 +331,5 @@ export const ko: Translation<typeof en> = {
   "viewer.playMotion": "모션 재생",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

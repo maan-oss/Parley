@@ -45,6 +45,11 @@ export type AutoMediaKind = "photos" | "videos" | "audio" | "documents";
 // the video send screen start from it, and each send can change it.
 export type MediaQuality = "standard" | "hd";
 export type MediaAutoDownload = Record<AutoMediaKind, AutoDownload>;
+// A chat's own choice for its media (Chat info → Media auto-download): as Settings says, everything by itself on any
+// network, or everything only when tapped.
+export type ChatMediaDownload = "default" | "always" | "never";
+// Settings → Your data → Remove old media from this device: never, or once it has been kept here this long.
+export type MediaCleanup = "off" | "30d" | "90d" | "1y";
 // A change to the settings. It may name one kind of media alone; the rest of the choices stay as they are.
 export type SettingsPatch = Omit<Partial<Settings>, "mediaAutoDownload"> & { mediaAutoDownload?: Partial<MediaAutoDownload> };
 // Who may see a part of someone's profile. "contacts" is defined once, in lib/server/contacts.ts.
@@ -390,6 +395,9 @@ export interface Chat {
   // alerts quiet.
   tone?: ToneName | "silent" | "default";
   vibrate?: VibrateChoice;
+  // This person's own choice for what loads by itself in this chat (Chat info → Media auto-download). Missing means
+  // "default": the lists in Settings.
+  mediaDownload?: ChatMediaDownload;
 }
 
 // A chat's own vibration for its messages: the device's default, none, or a short or long buzz.
@@ -643,6 +651,14 @@ export interface Settings {
   showUpdates: boolean;
   // When photos, voice messages, videos and documents from other people load by themselves, per kind and network.
   mediaAutoDownload: MediaAutoDownload;
+  // The kinds that load by themselves while the phone is roaming (a third list, beside mobile data and Wi-Fi). None by
+  // default: roaming data is the dearest there is. Only the Android app can tell roaming apart (lib/native/network.ts).
+  mediaRoaming: AutoMediaKind[];
+  // On: media from people who aren't your contacts (a message request, someone you only share this group with) waits for a
+  // tap whatever the lists say (lib/auto-download.ts, loadsByItself). Strict mode keeps it on.
+  mediaStrangersTap: boolean;
+  // Settings → Your data → Remove old media from this device. Each device applies it to its own copies (lib/media-cleanup.ts).
+  mediaCleanup: MediaCleanup;
   // The quality photos and videos start at when they are sent (Settings → Your data → Media upload quality).
   mediaQuality: MediaQuality;
   // On: calls send a smaller picture and sound, so they use less data. Off: the browser picks the rate, as usual.

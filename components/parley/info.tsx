@@ -7,9 +7,11 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, type LucideIcon,
 } from "lucide-react";
 import { Send } from "./glyphs";
+import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
+import { MediaFrom, mediaSourceOf } from "./media-gate";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { AddPersonSheet } from "./add-person";
@@ -95,6 +97,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // The person picked to add, while "Add Ben?" (with Share recent messages) asks.
   const [addTarget, setAddTarget] = useState<User | null>(null);
   const [notifyOpen, setNotifyOpen] = useState(false);
+  const [mediaOpen, setMediaOpen] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
   const [labelOpen, setLabelOpen] = useState(false);
   // The member whose tag is being set.
@@ -528,6 +531,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             />
           )}
           <Row icon={BellRing} title={t("info.notify.title")} subtitle={<OneLine>{notifySummary(chat, state.settings, t)}</OneLine>} onClick={() => setNotifyOpen(true)} />
+          {!selfChat && <Row icon={ImageDown} title={t("info.mediaDownload.title")} subtitle={<OneLine>{chatMediaSummary(chat, t)}</OneLine>} onClick={() => setMediaOpen(true)} />}
           <Row
             icon={Timer}
             title={t("thread.disappearing.title")}
@@ -735,6 +739,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       />
       {chat.kind === "group" && <AddPersonSheet chat={chat} person={addTarget} onClose={() => setAddTarget(null)} onAdd={(id, span) => addPeople(id, span, addTarget?.name)} />}
       <ChatNotificationsSheet open={notifyOpen} onClose={() => setNotifyOpen(false)} chat={chat} />
+      <ChatMediaSheet open={mediaOpen} onClose={() => setMediaOpen(false)} chat={chat} />
       <GroupTextSheet
         open={!!tagFor}
         onClose={() => setTagFor(null)}
@@ -1273,7 +1278,10 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
                     <span dir="auto" className="min-w-0 truncate font-medium text-foreground/80">{state.users[m.senderId]?.name ?? t("common.unknown")}</span>
                     <span suppressHydrationWarning className="shrink-0 tabular-nums">{format.date(m.createdAt)}</span>
                   </div>
-                  <VoiceNote m={m} mine={false} state={state} stamp={null} showWho={false} />
+                  {/* The same rules as in the chat for what loads by itself (media-gate.ts). */}
+                  <MediaFrom value={mediaSourceOf(state, m.chatId, m.senderId)}>
+                    <VoiceNote m={m} mine={false} state={state} stamp={null} showWho={false} />
+                  </MediaFrom>
                 </li>
               ))}
             </ul>

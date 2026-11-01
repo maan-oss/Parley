@@ -26,6 +26,8 @@ export const en = {
   playVideo: "Play video",
   videoLength: "Video · {length}",
   tapToLoad: "Tap to load",
+  // Under a placeholder that waits because the sender isn't one of your contacts (Settings → Your data → Media auto-download).
+  notContact: "Not one of your contacts",
   loadPhoto: "Load photo",
   loadPhotos_one: "Load {count} photo",
   loadPhotos_other: "Load {count} photos",

@@ -337,4 +337,5 @@ export const hr: Translation<typeof en> = {
   "viewer.playMotion": "Reproduciraj pokret",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

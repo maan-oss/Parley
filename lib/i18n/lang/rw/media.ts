@@ -331,4 +331,5 @@ export const rw: Translation<typeof en> = {
   "viewer.playMotion": "Tangiza ibigenda",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

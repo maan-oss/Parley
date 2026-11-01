@@ -331,4 +331,5 @@ export const fa: Translation<typeof en> = {
   "viewer.playMotion": "پخش حرکت",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

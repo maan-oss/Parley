@@ -46,7 +46,7 @@ import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./busi
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
 import { useStillSrc } from "./still-frame";
-import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
+import { MediaFrom, mediaSourceOf, useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
 import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
 import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
 import { forgetLiveShare } from "./live-location";
@@ -210,7 +210,7 @@ export const MessageRow = memo(MessageRowView, (a, b) => {
 // handles, colours and photos (not whether they're online), this chat's own settings that a bubble reads, your own
 // profile and the settings. MessageRow compares it by identity.
 const SHOWN: (keyof User)[] = ["name", "handle", "hue", "photo", "isMe", "guest"];
-const CHAT_SHOWN: (keyof Chat)[] = ["id", "kind", "name", "advancedPrivacy", "autoTranslate", "serverTranslate"];
+const CHAT_SHOWN: (keyof Chat)[] = ["id", "kind", "name", "advancedPrivacy", "autoTranslate", "serverTranslate", "mediaDownload"];
 const sameShownUsers = (a: State["users"], b: State["users"]) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.entries(b).every(([id, u]) => {
@@ -336,19 +336,24 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
     springTo(x, 0, spring);
   };
 
+  // Whether this message's media may load by itself: the chat's own choice, and whether the sender is one of your
+  // contacts (media-gate.ts). The same object while neither changes, so the media inside isn't drawn again.
+  const from = mediaSourceOf(state, m.chatId, m.senderId);
   const body = (
-    <Content
-      m={m}
-      state={state}
-      mine={mine}
-      tail={tail}
-      jumbo={jumbo}
-      onOpenMedia={onOpenMedia}
-      onOpenContact={onOpenContact}
-      showName={showName}
-      senderName={sender?.name ?? t("common.unknown")}
-      senderTag={tag}
-    />
+    <MediaFrom value={from}>
+      <Content
+        m={m}
+        state={state}
+        mine={mine}
+        tail={tail}
+        jumbo={jumbo}
+        onOpenMedia={onOpenMedia}
+        onOpenContact={onOpenContact}
+        showName={showName}
+        senderName={sender?.name ?? t("common.unknown")}
+        senderTag={tag}
+      />
+    </MediaFrom>
   );
 
   return (
@@ -1323,6 +1328,7 @@ function PhotoMedia({ m, items, mine, onOpen }: { m: Message; items: AlbumItem[]
         bytes={bytes}
         quiet={!gate.ready}
         onLoad={gate.load}
+        note={gate.stranger ? t("media.notContact") : undefined}
         backdrop={thumbs?.length ? n === 1 ? <BlurThumb src={thumbs[0]} /> : <AlbumBlur items={items} thumbs={thumbs} /> : null}
         pill={bytes ? (n === 1 ? format.bytes(bytes) : t("media.photosSize", { count: n, size: format.bytes(bytes) })) : label}
       />
@@ -1354,7 +1360,8 @@ function AlbumBlur({ items, thumbs }: { items: AlbumItem[]; thumbs: string[] }) 
 }
 
 // Stands in for a photo, an album or a video that auto-download didn't load. One tap loads it. With its tiny picture it
-// shows that, blurred, and a pill with its size; older messages, sent without one, show a soft pattern instead.
+// shows that, blurred, and a pill with its size; older messages, sent without one, show a soft pattern instead. `note`
+// says why it waits when that isn't the lists in Settings: it is from someone who isn't your contact.
 function MediaPlaceholder({
   label,
   aria,
@@ -1365,6 +1372,7 @@ function MediaPlaceholder({
   pill,
   onLoad,
   overlay,
+  note,
 }: {
   label: string;
   aria: string;
@@ -1376,6 +1384,7 @@ function MediaPlaceholder({
   pill?: string;
   onLoad: () => void;
   overlay?: ReactNode;
+  note?: string;
 }) {
   const { t, format } = useI18n();
   return (
@@ -1392,7 +1401,16 @@ function MediaPlaceholder({
         <>
           {backdrop}
           <span aria-hidden className="absolute inset-0 bg-black/[0.08]" />
-          {!quiet && <DownloadPill text={pill ?? label} className="relative" />}
+          {!quiet && (
+            <span className="relative flex max-w-full flex-col items-center gap-1.5 px-3">
+              <DownloadPill text={pill ?? label} className="relative" />
+              {note && (
+                <span data-media-why className="max-w-full truncate rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                  {note}
+                </span>
+              )}
+            </span>
+          )}
         </>
       ) : (
         <>
@@ -1408,6 +1426,7 @@ function MediaPlaceholder({
               </span>
               <span className="text-[13.5px] font-semibold">{label}</span>
               <span className="text-[11.5px] text-muted-foreground">{bytes ? t("media.tapToLoadSize", { size: format.bytes(bytes) }) : t("media.tapToLoad")}</span>
+              {note && <span data-media-why className="text-[11.5px] font-medium text-foreground/70">{note}</span>}
             </span>
           )}
         </>
@@ -1573,6 +1592,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
         bytes={bytes}
         quiet={!gate.ready}
         onLoad={gate.load}
+        note={gate.stranger ? t("media.notContact") : undefined}
         backdrop={m.meta.thumb ? <BlurThumb src={m.meta.thumb} /> : null}
         pill={bytes ? format.bytes(bytes) : t("thread.preview.video")}
         overlay={

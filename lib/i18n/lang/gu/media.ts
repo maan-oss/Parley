@@ -331,4 +331,5 @@ export const gu: Translation<typeof en> = {
   "viewer.playMotion": "મોશન ચલાવો",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

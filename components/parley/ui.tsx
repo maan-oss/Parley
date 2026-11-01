@@ -617,6 +617,39 @@ export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: bool
   );
 }
 
+// A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
+export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
+
+// One choice of a few, each with a line saying what it does: a round marker that fills with a tick when picked. Settings
+// and Chat info both use it inside their sheets.
+export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="divide-y divide-foreground/[0.07]">
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(o.value)}
+            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+          >
+            <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+              <Tick on={on} size={13} strokeWidth={2.6} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Segmented<T extends string>({
   options,
   value,

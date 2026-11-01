@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { Message, AutoMediaKind } from "@/lib/types";
-import { downloadsOn, type Network } from "@/lib/auto-download";
+import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { AutoMediaKind, CallLog, Chat, ChatMediaDownload, Id, Message, State } from "@/lib/types";
+import { waitReason, type MediaSource, type Network } from "@/lib/auto-download";
+import { isRequest, knownSender, onSafetyCard } from "@/lib/requests";
+import { nativeNetwork, subscribeNativeNetwork } from "@/lib/native/network";
 import { mediaKey } from "@/lib/e2e/media";
 import {
   deviceRead,
   deviceVersion,
   isOnDevice,
   markLoaded,
+  mediaIdsOf,
   noteMedia,
   prefetchMedia,
   progressOf,
@@ -22,24 +25,33 @@ import {
 import { usePrefs } from "./provider";
 
 // Media auto-download (Settings → Your data → Media auto-download), as in WhatsApp: photos, audio, videos and documents
-// from other people load by themselves on mobile data and on Wi-Fi as each list says. A file waits for a tap otherwise: it
-// shows a tiny blurred picture of itself (sealed in its message) and its size, and loads when tapped. A file already on
-// this device (lib/media-cache.ts) always shows, since it costs nothing. One taken off this device (Manage storage) doesn't
-// load again by itself until it is tapped. Your own media shows unless you took it off this device.
+// from other people load by themselves on mobile data, on Wi-Fi and while roaming as each list says. Media from someone
+// who isn't your contact waits for a tap whatever the lists say (unless that is turned off), and each chat can say Always
+// or Never for itself (lib/auto-download.ts, waitReason). A file that waits shows a tiny blurred picture of itself (sealed
+// in its message) and its size, and loads when tapped. A file already on this device (lib/media-cache.ts) always shows,
+// since it costs nothing. One taken off this device (Manage storage, or removed as old) doesn't load again by itself until
+// it is tapped. Your own media shows unless you took it off this device.
 
 type Connection = EventTarget & { type?: string };
 const connection = (): Connection | undefined => (globalThis.navigator as (Navigator & { connection?: Connection }) | undefined)?.connection;
 
-// Only some phone browsers say which network they're on (Chrome on Android, and the Android app). Everywhere else counts as
-// Wi-Fi, as a computer almost always is.
+// The Android app says whether the phone is on mobile data and whether it is roaming (lib/native/network.ts). Otherwise
+// only some phone browsers say which network they're on (Chrome on Android), and none says when it is roaming, so a phone
+// there on mobile data counts as mobile data. Everywhere else counts as Wi-Fi, as a computer almost always is.
 function networkNow(): Network {
+  const native = nativeNetwork();
+  if (native) return native.roaming ? "roaming" : native.cellular ? "mobile" : "wifi";
   return connection()?.type === "cellular" ? "mobile" : "wifi";
 }
 
 function subscribeNetwork(listener: () => void) {
   const c = connection();
   c?.addEventListener("change", listener);
-  return () => c?.removeEventListener("change", listener);
+  const stop = subscribeNativeNetwork(listener);
+  return () => {
+    c?.removeEventListener("change", listener);
+    stop();
+  };
 }
 
 export function useNetwork(): Network {
@@ -49,16 +61,32 @@ export function useNetwork(): Network {
 const MEDIA_PATH = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 const AUTO_MAX_BYTES = 100 * 1024 * 1024;
 
-// The files a message points to: its own file, its still frame, and each photo of an album.
-export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
-  const srcs = [m.meta.src, m.meta.poster, ...(m.meta.items ?? []).map((i) => i.src)];
-  const ids: string[] = [];
-  for (const s of srcs) {
-    const id = MEDIA_PATH.exec(s ?? "")?.[1];
-    if (id && !ids.includes(id)) ids.push(id);
+// ----- Where a message's media comes from -----
+
+// One object for each answer, so a row hands its media the same value while nothing about the chat or the sender changes,
+// and the bubbles under it aren't drawn again.
+const SOURCES = new Map<string, MediaSource>();
+function source(chat: ChatMediaDownload, stranger: boolean, screened: boolean): MediaSource {
+  const key = `${chat}|${stranger ? 1 : 0}|${screened ? 1 : 0}`;
+  let s = SOURCES.get(key);
+  if (!s) {
+    s = { chat, stranger, screened };
+    SOURCES.set(key, s);
   }
-  return ids;
+  return s;
 }
+
+// The chat's own choice, whether the sender is one of your contacts (lib/requests.ts, knownSender), and whether you have
+// said yes to the chat yet. A message row works it out from what it reads of the app's state (messages.tsx, useRowState).
+type SourceState = Pick<State, "me"> & { chats: readonly (Pick<Chat, "id" | "kind" | "screen" | "memberIds"> & { mediaDownload?: ChatMediaDownload })[]; calls?: readonly CallLog[] };
+export function mediaSourceOf(state: SourceState, chatId: Id, senderId: Id): MediaSource {
+  const chat = state.chats.find((c) => c.id === chatId);
+  const screened = !!chat && (isRequest(chat) || onSafetyCard(chat));
+  return source(chat?.mediaDownload ?? "default", !knownSender(state, chat, senderId), screened);
+}
+
+// Given by each message row to the media inside it. Media drawn outside a row follows the lists alone.
+export const MediaFrom = createContext<MediaSource>(source("default", false, false));
 
 export interface MediaGate {
   // Whether the media is shown (and so fetched).
@@ -68,16 +96,18 @@ export interface MediaGate {
   ready: boolean;
   // Whether any of it is already on this device.
   onDevice: boolean;
+  // It waits because the sender isn't one of your contacts, which the placeholder says.
+  stranger: boolean;
   // Loads it now (a tap).
   load: () => void;
 }
 
 export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): MediaGate {
   const { settings, strangerChats } = usePrefs();
+  const from = useContext(MediaFrom);
   // A supervised teen: media from people who aren't their contacts yet (a message request, a group on its safety card)
-  // never loads by itself, whatever auto-download says (lib/family.ts). A tap still loads it.
-  const stranger = strangerChats.has(m.chatId);
-  const pref = settings.mediaAutoDownload[kind];
+  // never loads by itself, whatever auto-download or the chat says (lib/family.ts). A tap still loads it.
+  const supervisedStranger = strangerChats.has(m.chatId);
   const network = useNetwork();
   const ids = useMemo(() => mediaIdsOf(m), [m]);
   const key = ids.join(",");
@@ -90,13 +120,16 @@ export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): Me
   // A file over 100 MB waits for a tap whatever the settings say, as in WhatsApp: it could be a 2 GB download.
   const size = useMediaSize(ids);
   const big = size !== null && size > AUTO_MAX_BYTES;
-  const auto = (mine || (downloadsOn(pref, network) && !big && !stranger)) && !freed;
+  const why = mine ? null : supervisedStranger ? "stranger" : waitReason(settings, kind, network, from);
+  const auto = (mine || (why === null && !big)) && !freed;
   const show = ready && (tapped || onDevice || auto);
-  // Shown in a chat, its files are noted with the chat, so Manage storage can sort what is kept by chat.
+  // Shown in a chat, its files are noted with the chat (and whether the message is starred), so Manage storage can sort
+  // what is kept by chat, and removing old media keeps a starred message's files.
+  const starred = !!m.starred;
   useEffect(() => {
-    if (show && key && !m.meta.viewOnce) noteMedia(key.split(","), { c: m.chatId, m: m.id, k: m.kind });
-  }, [show, key, m.chatId, m.id, m.kind, m.meta.viewOnce]);
-  return { show, ready, onDevice, load: () => markLoaded(m.id) };
+    if (show && key && !m.meta.viewOnce) noteMedia(key.split(","), { c: m.chatId, m: m.id, k: m.kind, ...(starred ? { s: 1 as const } : {}) });
+  }, [show, key, m.chatId, m.id, m.kind, m.meta.viewOnce, starred]);
+  return { show, ready, onDevice, stranger: !show && why === "stranger", load: () => markLoaded(m.id) };
 }
 
 // How far the file's download has got, while the service worker is fetching it; undefined otherwise.

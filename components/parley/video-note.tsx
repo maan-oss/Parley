@@ -6,7 +6,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { Download, Pause, Play, VolumeX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
-import { mediaIdsOf, useMediaGate, useMediaSize } from "./media-gate";
+import { useMediaGate, useMediaSize } from "./media-gate";
+import { mediaIdsOf } from "@/lib/media-cache";
 import { BlurThumb, DownloadPill } from "./media-preview";
 import { useI18n } from "./i18n";
 import { fadeFast, spring, useIsDesktop, useReduceMotion } from "./ui";

@@ -331,4 +331,5 @@ export const sv: Translation<typeof en> = {
   "viewer.playMotion": "Spela upp rörelse",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

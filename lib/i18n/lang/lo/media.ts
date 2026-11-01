@@ -331,4 +331,5 @@ export const lo: Translation<typeof en> = {
   "viewer.playMotion": "ຫຼິ້ນພາບເຄື່ອນໄຫວ",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

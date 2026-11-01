@@ -1106,4 +1106,63 @@ export const lt: Translation<typeof en> = {
   "business.items.uploading": "Adding photo…", // en
   "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
   "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
+  "autoDownload.roaming": "When roaming", // en
+  "autoDownload.roamingNote": "What’s ticked downloads by itself while your phone is roaming. Anything else waits for a tap.", // en
+  "autoDownload.roamingUnknown": "What’s ticked downloads by itself while your phone is roaming. This device can’t tell when it’s roaming, so on mobile data it follows the mobile data list. The Android app can tell.", // en
+  "autoDownload.strangers": "From people who aren’t your contacts", // en
+  "autoDownload.strangersOn": "Only when you tap", // en
+  "autoDownload.strangersOff": "As the lists above say", // en
+  "autoDownload.strangersSwitch": "Only when you tap, from people who aren’t your contacts", // en
+  "cleanup.title": "Remove old media from this device", // en
+  "cleanup.off": "Off", // en
+  "cleanup.30d": "After 30 days", // en
+  "cleanup.90d": "After 90 days", // en
+  "cleanup.1y": "After 1 year", // en
+  "cleanup.offSub": "Media stays on this device until you delete it", // en
+  "cleanup.30dSub": "For a phone that’s short on space", // en
+  "cleanup.90dSub": "Keeps about the last three months", // en
+  "cleanup.1ySub": "Keeps about the last year", // en
+  "cleanup.note": "Media this device has kept for longer goes, when Parley opens and once a day. Starred messages, your saved files and chat theme photos keep theirs. Only the copy on this device goes: the message stays, and its media downloads again when you open it.", // en
+  "cleanup.pending": "Runs when Parley opens, and once a day after that.", // en
+  "cleanup.last_one": "Last run {when}: removed {count} file, freeing {size}.", // en
+  "cleanup.last_other": "Last run {when}: removed {count} files, freeing {size}.", // en
+  "cleanup.lastNone": "Last run {when}: nothing was old enough to remove.", // en
+  "cleanup.done_one": "Removed {count} old file from this device, freeing {size}", // en
+  "cleanup.done_other": "Removed {count} old files from this device, freeing {size}", // en
+  "cleanup.doneNone": "Nothing on this device is old enough to remove yet", // en
+  "manage.legendPhotos": "Photos", // en
+  "manage.legendVideos": "Videos", // en
+  "manage.legendAudio": "Audio", // en
+  "manage.legendDocuments": "Documents", // en
+  "manage.legendOtherMedia": "Other media", // en
+  "manage.kindValue": "{kind} {size}", // en
+  "manage.barKinds": "Storage this browser gives Parley. Media: {kinds}. Other data: {other}. Free: {free}.", // en
+  "manage.biggest": "Biggest files", // en
+  "manage.biggestSub": "Everything on this device, largest first, with its chat and date", // en
+  "manage.rowLabel": "{name}, {place}, {date}, {size}", // en
+  "manage.showMore_one": "Show {count} more", // en
+  "manage.showMore_other": "Show {count} more", // en
+  "manage.dupes": "Duplicates", // en
+  "manage.dupesChecking": "Looking for copies…", // en
+  "manage.dupesCheckingCount_one": "Comparing {count} file…", // en
+  "manage.dupesCheckingCount_other": "Comparing {count} files…", // en
+  "manage.dupesNone": "None found", // en
+  "manage.dupesFound_one": "{count} extra copy · {size} to free", // en
+  "manage.dupesFound_other": "{count} extra copies · {size} to free", // en
+  "manage.dupesFree": "{size} to free", // en
+  "manage.dupesSub_one": "{count} extra copy of a file kept here", // en
+  "manage.dupesSub_other": "{count} extra copies of files kept here", // en
+  "manage.dupesAll": "Keep one of each", // en
+  "manage.dupesAllBody": "One copy of each file stays on this device. The others leave it: their messages stay, and download again when you open them.", // en
+  "manage.copies_one": "{count} copy · {size}", // en
+  "manage.copies_other": "{count} copies · {size} each", // en
+  "manage.frees": "Frees {size}", // en
+  "manage.keep": "Keep", // en
+  "manage.keepWhich": "Which copy to keep", // en
+  "manage.keepThis": "Keep this copy: {name}, {place}, {date}", // en
+  "manage.keepOne": "Keep one, delete the rest", // en
+  "manage.dupesEmptyTitle": "No duplicates on this device", // en
+  "manage.dupesEmptyText": "When the same file is kept here twice, sent in two chats or sent again, it shows here.", // en
+  "manage.dupesNote": "Copies are found by what’s in them, not their names, and only among files that are wholly on this device. The copies you delete stay in their chats and download again when you open them.", // en
+  "strict.lineMedia": "Media from strangers waits until you tap it", // en
 };

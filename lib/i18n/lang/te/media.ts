@@ -331,4 +331,5 @@ export const te: Translation<typeof en> = {
   "viewer.playMotion": "మోషన్ ప్లే చేయండి",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

@@ -331,4 +331,5 @@ export const ja: Translation<typeof en> = {
   "viewer.playMotion": "モーションを再生",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

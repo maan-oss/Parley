@@ -331,4 +331,5 @@ export const zu: Translation<typeof en> = {
   "viewer.playMotion": "Dlala ukunyakaza",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

@@ -331,4 +331,5 @@ export const pa: Translation<typeof en> = {
   "viewer.playMotion": "ਮੋਸ਼ਨ ਚਲਾਓ",
   "scan.reading": "Reading the text…", // en
   "scan.skipReading": "Skip reading the text", // en
+  "notContact": "Not one of your contacts", // en
 };

@@ -65,6 +65,12 @@ export function partKey(raw: Uint8Array, usage: "encrypt" | "decrypt"): Promise<
   return crypto.subtle.importKey("raw", new Uint8Array(raw), "AES-GCM", false, [usage]);
 }
 
+// Opens one sealed part (its ciphertext followed by its tag) into its plaintext. Throws when it doesn't open: the wrong
+// key, or a part moved, dropped or cut short.
+export async function openPart(key: CryptoKey, prefix: Uint8Array, idx: number, parts: number, size: number, sealed: Uint8Array<ArrayBuffer>): Promise<ArrayBuffer> {
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: partNonce(prefix, idx), additionalData: partAdditionalData(idx, parts, size), tagLength: 128 }, key, sealed);
+}
+
 // Seals one part (plain is its plaintext). The result is the part's ciphertext followed by its tag.
 export async function sealPart(key: CryptoKey, prefix: Uint8Array, idx: number, parts: number, size: number, plain: ArrayBuffer): Promise<Uint8Array<ArrayBuffer>> {
   const out = await crypto.subtle.encrypt({ name: "AES-GCM", iv: partNonce(prefix, idx), additionalData: partAdditionalData(idx, parts, size), tagLength: 128 }, key, plain);

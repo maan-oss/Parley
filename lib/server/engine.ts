@@ -197,7 +197,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
-const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate"]);
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate", "mediaDownload"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -1106,6 +1106,8 @@ const TONES: ToneName[] = ["glass", "pop", "chime", "drop", "silent"];
 const LIST_FILTERS: Settings["listFilter"][] = ["all", "unread", "favorites", "groups", "personal"];
 const AUTO_DOWNLOAD: readonly AutoDownload[] = AUTO_DOWNLOAD_CHOICES;
 const AUTO_KINDS: readonly string[] = AUTO_MEDIA_KINDS;
+const CLEANUPS: readonly string[] = ["off", "30d", "90d", "1y"];
+const CHAT_MEDIA: readonly string[] = ["default", "always", "never"];
 
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
@@ -1119,8 +1121,15 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     const ok = !!choices && typeof choices === "object" && Object.entries(choices).every(([k, v]) => AUTO_KINDS.includes(k) && AUTO_DOWNLOAD.includes(v as AutoDownload));
     if (!ok) return "settings.downloadUnavailable";
   }
+  // The roaming list: each kind at most once, and nothing else.
+  if (patch.mediaRoaming !== undefined) {
+    const kinds = patch.mediaRoaming as unknown;
+    const ok = Array.isArray(kinds) && kinds.length <= AUTO_KINDS.length && new Set(kinds).size === kinds.length && kinds.every((k) => typeof k === "string" && AUTO_KINDS.includes(k));
+    if (!ok) return "settings.downloadUnavailable";
+  }
+  if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
@@ -1770,6 +1779,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // A chat's own tone (or silent) and vibration.
       if (op.patch.tone !== undefined && op.patch.tone !== "silent" && op.patch.tone !== "default" && !TONES.includes(op.patch.tone)) return failure("settings.toneUnavailable");
       if (op.patch.vibrate !== undefined && !VIBRATE_CHOICES.includes(op.patch.vibrate)) return failure("settings.unavailable");
+      // What loads by itself in this chat: the Settings lists, always, or never.
+      if (op.patch.mediaDownload !== undefined && !CHAT_MEDIA.includes(op.patch.mediaDownload)) return failure("settings.unavailable");
       const patch = await checkedDraft(actor, op.patch);
       if (!patch) return failure("e2e.badEnvelope");
       // Only this person's own settings for the chat. Whether it is a request or on its safety card is the server's to

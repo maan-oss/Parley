@@ -22,6 +22,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ParleyHapticsPlugin.class);
         registerPlugin(ParleyTranslatePlugin.class);
         registerPlugin(ParleySpeechPlugin.class);
+        registerPlugin(ParleyNetworkPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

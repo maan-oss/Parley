@@ -422,6 +422,19 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     controller.setRelayOnly(protectCallIp);
     groupController.setRelayOnly(protectCallIp);
   }, [controller, groupController, protectCallIp]);
+  // Settings → Your data → Remove old media from this device (lib/media-cleanup.ts): once the app has settled after it
+  // opens, then checked each hour while it stays open, so it runs about once a day. Off, nothing runs.
+  const mediaCleanup = state.settings.mediaCleanup ?? "off";
+  useEffect(() => {
+    if (mediaCleanup === "off") return;
+    const run = () => import("@/lib/media-cleanup").then((m) => m.cleanUpIfDue(stateRef.current, mediaCleanup));
+    const stop = whenIdle(run, 10_000);
+    const hourly = window.setInterval(() => void run().catch(() => undefined), 60 * 60 * 1000);
+    return () => {
+      stop();
+      window.clearInterval(hourly);
+    };
+  }, [mediaCleanup]);
   // In the Android app, links open in a browser sheet inside Parley (lib/native/browser.ts). Loaded only there.
   useEffect(() => {
     const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
