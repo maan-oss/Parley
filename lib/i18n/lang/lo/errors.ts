@@ -14,7 +14,23 @@ export const lo: Translation<typeof en> = {
   "backup.mismatch": "ລະຫັດຜ່ານທັງສອງບໍ່ກົງກັນ.",
   "backup.nothing": "ຍັງບໍ່ມີຂໍ້ຄວາມໃນໂປຣແກຣມທ່ອງເວັບນີ້ໃຫ້ສຳຮອງ.",
   "backup.failed": "ການສຳຮອງຂໍ້ມູນມີບາງຢ່າງຜິດພາດ. ກະລຸນາລອງໃໝ່.",
-  // ພົບຄົນ (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "ກະແຈກູ້ຄືນມີ 64 ຫຼັກ. ກວດເບິ່ງວ່າທ່ານພິມຄົບທຸກຫຼັກແລ້ວ.",
+  "cloudBackup.keyLong": "ເກີນ 64 ຫຼັກ. ກວດເບິ່ງວ່າກະແຈມີຕົວເລກເກີນມາບໍ.",
+  "cloudBackup.keyTypo": "ມີຕົວເລກຫຼັກໜຶ່ງບໍ່ຖືກຕ້ອງ. ກວດກະແຈເທື່ອລະກຸ່ມ.",
+  "cloudBackup.keyLetters": "ກະແຈກູ້ຄືນມີແຕ່ຕົວເລກ. ກວດສິ່ງທີ່ທ່ານພິມ.",
+  "cloudBackup.wrongKey": "ກະແຈນີ້ເປີດການສຳຮອງຂໍ້ມູນນີ້ບໍ່ໄດ້. ອາດເປັນກະແຈເກົ່າກ່ອນທີ່ຈະມີການປ່ຽນ.",
+  "cloudBackup.wrongPasskey": "passkey ນີ້ເປີດການສຳຮອງຂໍ້ມູນນີ້ບໍ່ໄດ້. ໃຊ້ອັນທີ່ທ່ານໃຊ້ລັອກໄວ້.",
+  "cloudBackup.damaged": "ການສຳຮອງຂໍ້ມູນນີ້ເສຍຫາຍ ແລະ ກູ້ຄືນບໍ່ໄດ້. ສ້າງອັນໃໝ່ຈາກອຸປະກອນທີ່ມີແຊັດຂອງທ່ານ.",
+  "cloudBackup.newer": "ການສຳຮອງຂໍ້ມູນນີ້ຖືກສ້າງດ້ວຍ Parley ເວີຊັນໃໝ່ກວ່າ. ອັບເດດ Parley ແລ້ວລອງໃໝ່.",
+  "cloudBackup.tooOld": "ການສຳຮອງຂໍ້ມູນນີ້ເກົ່າເກີນໄປສຳລັບ Parley ເວີຊັນນີ້ທີ່ຈະກູ້ຄືນ.",
+  "cloudBackup.none": "ບໍ່ມີການສຳຮອງຂໍ້ມູນສຳລັບບັນຊີນີ້.",
+  "cloudBackup.noKey": "ອຸປະກອນນີ້ຍັງເປີດການສຳຮອງຂໍ້ມູນບໍ່ໄດ້. ໃສ່ກະແຈກູ້ຄືນ ຫຼື ໃຊ້ passkey ຂອງທ່ານ.",
+  "cloudBackup.tooLarge": "ການສຳຮອງຂໍ້ມູນຂອງທ່ານໃຫຍ່ກວ່າທີ່ Parley ຈະເກັບໄດ້.",
+  "cloudBackup.tooMany": "ທ່ານສຳຮອງຂໍ້ມູນຫຼາຍເທື່ອເກີນໄປໃນຊົ່ວໂມງນີ້. ລອງໃໝ່ພາຍຫຼັງ.",
+  "cloudBackup.network": "ເຊື່ອມຕໍ່ Parley ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.",
+  "cloudBackup.passkeyCancelled": "ບໍ່ໄດ້ໃຊ້ passkey. ລອງໃໝ່ເມື່ອທ່ານພ້ອມ.",
+  "cloudBackup.passkeyUnsupported": "passkey ນີ້ ຫຼື ໂປຣແກຣມທ່ອງເວັບນີ້ລັອກການສຳຮອງຂໍ້ມູນບໍ່ໄດ້. ໃຊ້ກະແຈກູ້ຄືນແທນ.",
+  "cloudBackup.failed": "ການສຳຮອງຂໍ້ມູນມີບາງຢ່າງຜິດພາດ. ກະລຸນາລອງໃໝ່.",
   "meet.invalid": "ບໍ່ສາມາດບັນທຶກໄດ້. ກວດພາສາ, ຄວາມສົນໃຈ ແລະ ພື້ນທີ່ຂອງທ່ານ, ແລ້ວລອງໃໝ່.",
   "meet.lookupLimit": "ການຄົ້ນຫາສະຖານທີ່ຫຼາຍເກີນໄປພ້ອມກັນ. ລໍຖ້າໜຶ່ງນາທີ ແລ້ວລອງໃໝ່.",
   "meet.placeFailed": "Parley ບໍ່ສາມາດຊອກຫາສະຖານທີ່ນັ້ນໄດ້. ລອງໃຊ້ຊື່ເມືອງ ຫຼື ນະຄອນໃກ້ຄຽງ.",
@@ -33,7 +49,7 @@ export const lo: Translation<typeof en> = {
   "meet.translateOff": "ການແປຍັງບໍ່ໄດ້ຕັ້ງຄ່າໃນເຊີບເວີ Parley ນີ້.",
   "meet.translateLimit": "ການແປຫຼາຍເກີນໄປພ້ອມກັນ. ລໍຖ້າໜຶ່ງນາທີ ແລ້ວລອງໃໝ່.",
   "meet.translateTooLong": "ຂໍ້ຄວາມນີ້ຍາວເກີນໄປທີ່ຈະແປ.",
-  network: "ມີບາງຢ່າງຜິດພາດ. ກວດການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່.",
+  "network": "ມີບາງຢ່າງຜິດພາດ. ກວດການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່.",
   "auth.nameMissing": "ກະລຸນາໃສ່ຊື່ຂອງທ່ານ.",
   "auth.handleInvalid": "ຊື່ຜູ້ໃຊ້ໃຊ້ໄດ້ 3–24 ຕົວອັກສອນ, ຕົວເລກ, ຈຸດ ຫຼື ຂີດກ້ອງ.",
   "auth.passwordShort": "ກະລຸນາໃຊ້ລະຫັດຜ່ານຢ່າງໜ້ອຍ {min} ຕົວອັກສອນ.",
@@ -61,7 +77,6 @@ export const lo: Translation<typeof en> = {
   "media.mic": "ອະນຸຍາດການເຂົ້າເຖິງໄມໂຄຣໂຟນເພື່ອສົ່ງຂໍ້ຄວາມສຽງ.",
   "media.photoNotLoaded": "ບໍ່ສາມາດໂຫຼດຮູບນັ້ນໄດ້.",
   "media.videoNotLoaded": "ບໍ່ສາມາດໂຫຼດວິດີໂອນັ້ນໄດ້.",
-
   "calls.cameraDenied": "Parley ບໍ່ສາມາດໃຊ້ກ້ອງຂອງທ່ານໄດ້",
   "calls.micDenied": "Parley ບໍ່ສາມາດໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານໄດ້",
   "calls.micMissing": "ບໍ່ພົບໄມໂຄຣໂຟນ",
@@ -93,6 +108,16 @@ export const lo: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ບໍ່ສາມາດເຊື່ອມຕໍ່ການໂທນີ້ໄດ້. ອອກຈາກນັ້ນ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.",
   "calls.openLink": "ເປີດລິ້ງການໂທເພື່ອເຂົ້າຮ່ວມການໂທນີ້.",
   "calls.onlyCreator": "ມີແຕ່ຜູ້ທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ຍົກເລີກມັນໄດ້.",
+  "calls.onlyCreatorApproves": "ມີແຕ່ຜູ້ທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ອະນຸຍາດໃຫ້ຄົນເຂົ້າໄດ້.",
+  "calls.onlyCreatorRemoves": "ມີແຕ່ຜູ້ທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ລຶບຄົນອອກຈາກການໂທຂອງມັນໄດ້.",
+  "calls.removedFromCall": "ທ່ານຖືກລຶບອອກຈາກການໂທນີ້.",
+  "calls.waitApproval": "ກຳລັງລໍຖ້າເຈົ້າພາບອະນຸຍາດໃຫ້ທ່ານເຂົ້າ.",
+  "calls.lobbyFull": "ມີຄົນລໍຖ້າເຂົ້າຮ່ວມການໂທນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນພາຍຫຼັງ.",
+  "calls.guestSignedIn": "ທ່ານເຂົ້າສູ່ລະບົບ Parley ຢູ່ແລ້ວ. ກະລຸນາເຂົ້າຮ່ວມດ້ວຍບັນຊີຂອງທ່ານແທນ.",
+  "calls.guestName": "ພິມຊື່ຂອງທ່ານເພື່ອເຂົ້າຮ່ວມ.",
+  "calls.reasonEmpty": "ກະລຸນາເວົ້າ ຫຼື ພິມເຫດຜົນທີ່ທ່ານໂທກ່ອນ.",
+  "calls.reminderUnavailable": "ບໍ່ສາມາດຕັ້ງການເຕືອນນີ້ໄດ້.",
+  "calls.reminderTime": "ເລືອກເວລາຕັ້ງແຕ່ໜຶ່ງນາທີ ຫາ 30 ວັນນັບຈາກນີ້.",
   "calls.signInToJoin": "ເຂົ້າສູ່ລະບົບເພື່ອເຂົ້າຮ່ວມການໂທນີ້.",
   "calls.notMember": "ທ່ານບໍ່ໄດ້ຢູ່ໃນກຸ່ມນີ້.",
   "device.tooManyWrong_one": "ໃສ່ລະຫັດຜິດຫຼາຍເກີນໄປ. ລໍຖ້າ {count} ນາທີ ແລ້ວລອງໃໝ່.",
@@ -148,6 +173,11 @@ export const lo: Translation<typeof en> = {
   "chats.notInList": "ແຊັດນັ້ນບໍ່ຢູ່ໃນລາຍຊື່ຂອງທ່ານ.",
   "chats.lockFromInfo": "ລັອກ ຫຼື ປົດລັອກແຊັດຈາກໜ້າຂໍ້ມູນຂອງມັນ.",
   "chats.muteUnavailable": "ໄລຍະເວລາປິດສຽງນັ້ນບໍ່ສາມາດໃຊ້ໄດ້.",
+  "chats.favoritesUnavailable": "ບໍ່ສາມາດບັນທຶກລາຍການໂປຣດໄດ້.",
+  "chats.reminderUnavailable": "ບໍ່ສາມາດຕັ້ງການເຕືອນນັ້ນໄດ້.",
+  "chats.reminderTime": "ເລືອກເວລາທີ່ຍັງບໍ່ຜ່ານໄປ.",
+  "chats.remindersFull": "ທ່ານມີການເຕືອນທີ່ລໍຖ້າຢູ່ {max} ລາຍການແລ້ວ. ລຶບໜຶ່ງລາຍການກ່ອນ.",
+  "chats.reminderLocked": "ອຸປະກອນນີ້ຍັງຕັ້ງການເຕືອນບໍ່ໄດ້. ເປີດ Parley ໃນອຸປະກອນອື່ນຂອງທ່ານກ່ອນ ເພື່ອໃຫ້ອຸປະກອນນັ້ນສົ່ງກະແຈມາໃຫ້ອຸປະກອນນີ້.",
   "message.kindUnsupported": "ປະເພດຂໍ້ຄວາມນັ້ນບໍ່ຮອງຮັບ.",
   "message.tooLong": "ຂໍ້ຄວາມນັ້ນຍາວເກີນໄປ.",
   "message.notSent": "ບໍ່ໄດ້ສົ່ງ. ກວດການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.",
@@ -160,6 +190,9 @@ export const lo: Translation<typeof en> = {
   "e2e.historyGone": "ຄຳຂໍນັ້ນສິ້ນສຸດແລ້ວ, ດັ່ງນັ້ນຂໍ້ຄວາມກ່ອນໜ້າບໍ່ສາມາດແບ່ງປັນກັບອຸປະກອນນີ້ໄດ້ອີກ.",
   "e2e.historyTaken": "ມີອຸປະກອນອື່ນກຳລັງແບ່ງປັນຂໍ້ຄວາມກ່ອນໜ້າກັບອຸປະກອນນີ້ຢູ່ແລ້ວ.",
   "e2e.historyFailed": "ບໍ່ສາມາດແບ່ງປັນຂໍ້ຄວາມກ່ອນໜ້າໄດ້. ລອງອີກຄັ້ງຈາກອຸປະກອນນີ້.",
+  "e2e.groupDevices": "ມີຄົນໃນກຸ່ມນີ້ໃຊ້ອຸປະກອນໃໝ່, ສະນັ້ນຂໍ້ຄວາມບໍ່ໄດ້ຖືກສົ່ງ. ລອງສົ່ງອີກຄັ້ງ.",
+  "e2e.groupRotate": "ກຸ່ມນີ້ມີການປ່ຽນແປງໃນຂະນະທີ່ຂໍ້ຄວາມກຳລັງສົ່ງ, ສະນັ້ນຂໍ້ຄວາມບໍ່ໄດ້ຖືກສົ່ງ. ລອງສົ່ງອີກຄັ້ງ.",
+  "e2e.groupTooMany": "ມີກະແຈເຂົ້າລະຫັດໃໝ່ຫຼາຍເກີນໄປໃນຊົ່ວໂມງທີ່ຜ່ານມາ. ລອງໃໝ່ພາຍຫຼັງ.",
   "message.empty": "ພິມບາງຢ່າງເພື່ອສົ່ງ.",
   "message.nothingToChange": "ບໍ່ມີຫຍັງໃຫ້ປ່ຽນແປງ.",
   "message.gone": "ຂໍ້ຄວາມນັ້ນບໍ່ຢູ່ໃນແຊັດນີ້ອີກແລ້ວ.",
@@ -168,11 +201,13 @@ export const lo: Translation<typeof en> = {
   "message.cantEdit": "ບໍ່ສາມາດແກ້ໄຂຂໍ້ຄວາມນັ້ນໄດ້.",
   "message.notPoll": "ອັນນັ້ນບໍ່ແມ່ນແບບສຳຫຼວດ.",
   "message.notEvent": "ອັນນັ້ນບໍ່ແມ່ນກິດຈະກຳ.",
+  "message.notPayment": "ນັ້ນບໍ່ແມ່ນບັດຊຳລະເງິນ.",
   "passkey.limit": "ທ່ານເກັບ passkey ໄດ້ສູງສຸດ {max} ອັນ. ລຶບໜຶ່ງອັນເພື່ອເພີ່ມອີກອັນ.",
   "passkey.failed": "ບໍ່ສາມາດກວດ passkey ນັ້ນໄດ້. ລອງອີກຄັ້ງ.",
   "passkey.notFound": "passkey ນັ້ນບໍ່ໄດ້ເຊື່ອມກັບບັນຊີຂອງທ່ານ.",
   "passkey.signInFailed": "passkey ນັ້ນໃຊ້ບໍ່ໄດ້. ລອງອີກຄັ້ງ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຜ່ານ.",
   "message.rsvpChoice": "ຄຳຕອບນັ້ນບໍ່ແມ່ນໜຶ່ງໃນຕົວເລືອກ.",
+  "message.eventChatsOnly": "ສ້າງກິດຈະກຳໄດ້ໃນກຸ່ມ ແລະ ແຊັດສ່ວນຕົວ.",
   "message.eventTitle": "ຕັ້ງຊື່ໃຫ້ກິດຈະກຳ, ບໍ່ເກີນ 120 ຕົວອັກສອນ.",
   "message.eventTime": "ເລືອກເວລາທີ່ຍັງບໍ່ຜ່ານໄປ, ພາຍໃນສອງປີຂ້າງໜ້າ.",
   "message.eventPlace": "ສະຖານທີ່ຍາວເກີນໄປ. ກະລຸນາໃຫ້ຕ່ຳກວ່າ 120 ຕົວອັກສອນ.",
@@ -205,6 +240,10 @@ export const lo: Translation<typeof en> = {
   "media.micMissing": "ບໍ່ພົບໄມໂຄຣໂຟນ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
   "media.micUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກສຽງຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມສຽງຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
   "media.voiceLimit": "ການບັນທຶກເຖິງຂີດຈຳກັດ {mb} MB, ດັ່ງນັ້ນມັນຈຶ່ງຢຸດຢູ່ບ່ອນນັ້ນ.",
+  "media.cameraDenied": "Parley ບໍ່ສາມາດໃຊ້ກ້ອງ ຫຼື ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ອະນຸຍາດສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ, ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraMissing": "ບໍ່ພົບກ້ອງ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraBusy": "ກ້ອງຂອງທ່ານກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ. ປິດແອັບນັ້ນ ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກວິດີໂອຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມວິດີໂອຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
   "media.gifInvalid": "GIF ນັ້ນໃຊ້ບໍ່ໄດ້.",
   "media.gifNotLoaded": "ບໍ່ສາມາດໂຫຼດ GIF ນັ້ນໄດ້.",
   "media.gifTooBig": "GIF ນັ້ນໃຫຍ່ເກີນໄປ.",
@@ -246,6 +285,11 @@ export const lo: Translation<typeof en> = {
   "groups.pickToAdd": "ເລືອກຄົນທີ່ຈະເພີ່ມ.",
   "groups.addAdminsOnly": "ມີແຕ່ຜູ້ດູແລທີ່ເພີ່ມຄົນເຂົ້າກຸ່ມນີ້ໄດ້.",
   "groups.leaveDirect": "ທ່ານບໍ່ສາມາດອອກຈາກແຊັດສ່ວນຕົວໄດ້.",
+  "groups.tagsUnavailable": "ກຸ່ມນີ້ບໍ່ມີແທັກສະມາຊິກ.",
+  "groups.tagNotMember": "ຄົນນັ້ນບໍ່ໄດ້ຢູ່ໃນກຸ່ມນີ້ແລ້ວ.",
+  "groups.tagAdminsOnly": "ມີແຕ່ຜູ້ດູແລທີ່ຕັ້ງແທັກສະມາຊິກໃນກຸ່ມນີ້ໄດ້.",
+  "groups.shareUnavailable": "ບໍ່ສາມາດແບ່ງປັນຂໍ້ຄວາມເຫຼົ່ານັ້ນໄດ້.",
+  "groups.shareTooLate": "ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດໄດ້ສະເພາະຕອນທີ່ເພີ່ມສະມາຊິກເທົ່ານັ້ນ.",
   "invite.groupsOnly": "ລິ້ງເຊີນໃຊ້ໄດ້ສະເພາະກຸ່ມ.",
   "invite.adminsOnly": "ມີແຕ່ຜູ້ດູແລທີ່ເຊີນຄົນເຂົ້າກຸ່ມນີ້ໄດ້.",
   "invite.pickSomeone": "ເລືອກຄົນທີ່ຈະເຊີນ.",
@@ -270,6 +314,12 @@ export const lo: Translation<typeof en> = {
   "contacts.youBlocked": "ທ່ານໄດ້ບລັອກຜູ້ຕິດຕໍ່ນີ້ແລ້ວ. ປົດບລັອກເພື່ອເລີ່ມແຊັດ.",
   "contacts.cantBlock": "ບໍ່ສາມາດບລັອກຄົນນັ້ນໄດ້.",
   "bump.gone": "ການແຕະນັ້ນໝົດອາຍຸແລ້ວ. ແຕະໂທລະສັບອີກຄັ້ງ.",
+  "qr.invalid": "ລະຫັດ QR ນີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ. ຂໍລະຫັດໃໝ່.",
+  "qr.ownCode": "ນີ້ແມ່ນລະຫັດ QR ຂອງທ່ານເອງ.",
+  "qr.notParley": "ລະຫັດ QR ນັ້ນບໍ່ແມ່ນລະຫັດຂອງ Parley.",
+  "qr.noCode": "ບໍ່ພົບລະຫັດ QR ໃນຮູບນັ້ນ. ລອງໃຊ້ຮູບທີ່ລະຫັດຄົມຊັດ ແລະ ກວມເອົາພື້ນທີ່ຂອງຮູບຫຼາຍຂຶ້ນ.",
+  "qr.photoUnreadable": "ບໍ່ສາມາດເປີດຮູບນັ້ນໄດ້.",
+  "qr.cameraUnavailable": "ກ້ອງບໍ່ສາມາດໃຊ້ໄດ້. ສະແກນຈາກຮູບແທນ.",
   "settings.toneUnavailable": "ສຽງນັ້ນບໍ່ສາມາດໃຊ້ໄດ້.",
   "settings.timerUnavailable": "ໄທເມີນັ້ນບໍ່ສາມາດໃຊ້ໄດ້.",
   "settings.downloadUnavailable": "ການເລືອກດາວໂຫຼດນັ້ນບໍ່ສາມາດໃຊ້ໄດ້.",
@@ -290,10 +340,13 @@ export const lo: Translation<typeof en> = {
   "status.reactOwn": "ທ່ານບໍ່ສາມາດໃຊ້ປະຕິກິລິຍາກັບອັບເດດຂອງທ່ານເອງໄດ້.",
   "status.replyOwn": "ທ່ານບໍ່ສາມາດຕອບອັບເດດຂອງທ່ານເອງໄດ້.",
   "status.replyInChat": "ຕອບອັບເດດໃນແຊັດຂອງທ່ານກັບຄົນທີ່ແບ່ງປັນມັນ.",
+  "status.voteOwn": "ທ່ານໂຫວດໃນແບບສຳຫຼວດຂອງຕົນເອງບໍ່ໄດ້.",
+  "status.videoTooBig": "ວິດີໂອນັ້ນໃຫຍ່ເກີນໄປທີ່ຈະແບ່ງປັນ ເຖິງແມ່ນຈະຫຍໍ້ແລ້ວ. ອັບເດດວິດີໂອມີຂະໜາດໄດ້ສູງສຸດ {mb} MB.",
   "status.cantMute": "ອັນນັ້ນບໍ່ສາມາດປິດສຽງໄດ້.",
   "calls.pickPerson": "ເລືອກຄົນທີ່ຈະໂທຫາ.",
   "calls.pickTime": "ເລືອກເວລາ.",
   "calls.scheduledGone": "ການໂທນັ້ນບໍ່ມີແລ້ວ.",
+  "appLock.storage": "ບຣາວເຊີນີ້ບໍ່ເກັບ PIN ລັອກແອັບ, ສະນັ້ນບໍ່ສາມາດເປີດລັອກແອັບຢູ່ບ່ອນນີ້ໄດ້.",
   "pin.notSet": "ກະລຸນາຕັ້ງ PIN ລັອກແຊັດກ່ອນ.",
   "pin.digitsPin": "ໃຊ້ 4 ຫາ 6 ຕົວເລກສຳລັບ PIN ຂອງທ່ານ.",
   "pin.digitsNew": "ໃຊ້ 4 ຫາ 6 ຕົວເລກສຳລັບ PIN ໃໝ່ຂອງທ່ານ.",
@@ -302,78 +355,22 @@ export const lo: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN ຜິດ. ພະຍາຍາມຫຼາຍເກີນໄປ, ດັ່ງນັ້ນລໍຖ້າ {count} ວິນາທີກ່ອນຄັ້ງຕໍ່ໄປ.",
   "pin.wrongWait_other": "PIN ຜິດ. ພະຍາຍາມຫຼາຍເກີນໄປ, ດັ່ງນັ້ນລໍຖ້າ {count} ວິນາທີກ່ອນຄັ້ງຕໍ່ໄປ.",
   "export.unreadable": "ບໍ່ສາມາດອ່ານຂໍ້ມູນຂອງທ່ານໄດ້.",
-  "appLock.storage": "ບຣາວເຊີນີ້ບໍ່ເກັບ PIN ລັອກແອັບ, ສະນັ້ນບໍ່ສາມາດເປີດລັອກແອັບຢູ່ບ່ອນນີ້ໄດ້.",
-  "calls.onlyCreatorApproves": "ມີແຕ່ຜູ້ທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ອະນຸຍາດໃຫ້ຄົນເຂົ້າໄດ້.",
-  "calls.onlyCreatorRemoves": "ມີແຕ່ຜູ້ທີ່ສ້າງລິ້ງນີ້ເທົ່ານັ້ນທີ່ລຶບຄົນອອກຈາກການໂທຂອງມັນໄດ້.",
-  "calls.removedFromCall": "ທ່ານຖືກລຶບອອກຈາກການໂທນີ້.",
-  "calls.waitApproval": "ກຳລັງລໍຖ້າເຈົ້າພາບອະນຸຍາດໃຫ້ທ່ານເຂົ້າ.",
-  "calls.lobbyFull": "ມີຄົນລໍຖ້າເຂົ້າຮ່ວມການໂທນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນພາຍຫຼັງ.",
-  "calls.guestSignedIn": "ທ່ານເຂົ້າສູ່ລະບົບ Parley ຢູ່ແລ້ວ. ກະລຸນາເຂົ້າຮ່ວມດ້ວຍບັນຊີຂອງທ່ານແທນ.",
-  "calls.guestName": "ພິມຊື່ຂອງທ່ານເພື່ອເຂົ້າຮ່ວມ.",
-  "calls.reasonEmpty": "ກະລຸນາເວົ້າ ຫຼື ພິມເຫດຜົນທີ່ທ່ານໂທກ່ອນ.",
-  "calls.reminderUnavailable": "ບໍ່ສາມາດຕັ້ງການເຕືອນນີ້ໄດ້.",
-  "calls.reminderTime": "ເລືອກເວລາຕັ້ງແຕ່ໜຶ່ງນາທີ ຫາ 30 ວັນນັບຈາກນີ້.",
-  "media.cameraDenied": "Parley ບໍ່ສາມາດໃຊ້ກ້ອງ ຫຼື ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ອະນຸຍາດສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ, ແລ້ວລອງອີກຄັ້ງ.",
-  "media.cameraMissing": "ບໍ່ພົບກ້ອງ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
-  "media.cameraBusy": "ກ້ອງຂອງທ່ານກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ. ປິດແອັບນັ້ນ ແລ້ວລອງອີກຄັ້ງ.",
-  "media.cameraUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກວິດີໂອຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມວິດີໂອຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
-  "qr.invalid": "ລະຫັດ QR ນີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ. ຂໍລະຫັດໃໝ່.",
-  "qr.ownCode": "ນີ້ແມ່ນລະຫັດ QR ຂອງທ່ານເອງ.",
-  "qr.notParley": "ລະຫັດ QR ນັ້ນບໍ່ແມ່ນລະຫັດຂອງ Parley.",
-  "qr.noCode": "ບໍ່ພົບລະຫັດ QR ໃນຮູບນັ້ນ. ລອງໃຊ້ຮູບທີ່ລະຫັດຄົມຊັດ ແລະ ກວມເອົາພື້ນທີ່ຂອງຮູບຫຼາຍຂຶ້ນ.",
-  "qr.photoUnreadable": "ບໍ່ສາມາດເປີດຮູບນັ້ນໄດ້.",
-  "qr.cameraUnavailable": "ກ້ອງບໍ່ສາມາດໃຊ້ໄດ້. ສະແກນຈາກຮູບແທນ.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "ບໍ່ມີຊ່ອງນັ້ນອີກແລ້ວ. ກວດເບິ່ງລິ້ງຂອງມັນ.",
+  "channels.invalid": "ບໍ່ສາມາດບັນທຶກໄດ້. ກວດຊື່ ແລະ ຄຳອະທິບາຍ ແລ້ວລອງໃໝ່.",
+  "channels.nameRequired": "ຕັ້ງຊື່ໃຫ້ຊ່ອງ.",
+  "channels.nameTooLong": "ຊື່ຊ່ອງຍາວໄດ້ສູງສຸດ {max} ຕົວອັກສອນ.",
+  "channels.descriptionTooLong": "ຄຳອະທິບາຍຍາວໄດ້ສູງສຸດ {max} ຕົວອັກສອນ.",
+  "channels.tooMany": "ທ່ານເຮັດສິ່ງນັ້ນຫຼາຍເທື່ອເກີນໄປ. ລໍຖ້າຈັກໜ້ອຍ ແລ້ວລອງໃໝ່.",
+  "channels.notOwner": "ມີແຕ່ເຈົ້າຂອງທີ່ໂພສໃນຊ່ອງນີ້ໄດ້.",
+  "channels.followFirst": "ຕິດຕາມຊ່ອງນີ້ເພື່ອອ່ານໂພສ ແລະ ສະແດງປະຕິກິລິຍາຕໍ່ໂພສ.",
+  "channels.ownerCannotUnfollow": "ເຈົ້າຂອງເລີກຕິດຕາມຊ່ອງຂອງຕົນເອງບໍ່ໄດ້.",
+  "channels.bodyRequired": "ຂຽນບາງຢ່າງ ຫຼື ເພີ່ມຮູບກ່ອນໂພສ.",
+  "channels.bodyTooLong": "ໂພສຍາວໄດ້ສູງສຸດ {max} ຕົວອັກສອນ.",
+  "channels.mediaMissing": "ຮູບນັ້ນອັບໂຫຼດບໍ່ສຳເລັດ. ແນບອີກຄັ້ງ.",
+  "channels.mediaNotImage": "ແນບໄດ້ສະເພາະຮູບໃນໂພສ.",
+  "channels.mediaUsed": "ຮູບນັ້ນຖືກໂພສໄປແລ້ວ.",
+  "channels.emojiInvalid": "ນັ້ນບໍ່ແມ່ນອີໂມຈິຕົວດຽວ.",
+  "channels.postNotFound": "ບໍ່ມີໂພສນັ້ນອີກແລ້ວ.",
+  "e2e.directDevices": "ຄົນນີ້ໃຊ້ອຸປະກອນໃໝ່, ສະນັ້ນຂໍ້ຄວາມບໍ່ໄດ້ຖືກສົ່ງ. ລອງສົ່ງອີກຄັ້ງ.",
+  "channels.editWindowClosed": "ແກ້ໄຂໂພສໄດ້ພາຍໃນ 30 ມື້ຫຼັງຈາກໂພສ.",
 };

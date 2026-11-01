@@ -766,4 +766,12 @@ export const vi: Translation<typeof en> = {
   "strict.turnOn": "Bật",
   "strict.turnedOn": "Đã bật chế độ nghiêm ngặt",
   "strict.turnedOff": "Đã tắt chế độ nghiêm ngặt. Cài đặt của bạn đã trở lại như cũ.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

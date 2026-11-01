@@ -45,8 +45,8 @@ export const ky: Translation<typeof en> = {
   "interestGroup.home": "Тамак, үй жана үй-бүлө",
   "interestGroup.learn": "Окуу жана иш",
   "interestGroup.world": "Саякат жана коомчулук",
-  within: "{km} км ичинде",
-  kmUnder: "1 км дан аз",
+  "within": "{km} км ичинде",
+  "kmUnder": "1 км дан аз",
   "range.km": "{km} км",
   "range.2": "Сиздин коңшулук",
   "range.10": "Шаардагы сиздин бөлүгүңүз",
@@ -131,8 +131,8 @@ export const ky: Translation<typeof en> = {
   "reason.mutual_other": "{count} жалпы дос",
   "sayHi.title": "{name} адамга салам айтуу",
   "sayHi.text": "Кааласаңыз, кыска эскертме кошуңуз. {name} кабыл ала же четке кага алат. Четке какса, эч кимге айтылбайт, ал эми {days} күндөн кийин кайра суроо жөнөтсөңүз болот.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Алар кабыл алышы же четке кагышы мүмкүн. Четке кагуу эч кимге жетпейт, ал эми {days} күндөн кийин кайра сурасаңыз болот.",
+  "sayHi.noteLabel": "Кааласаңыз, кыска эскертме кошуңуз",
   "sayHi.note": "Сиздин эскертмеңиз",
   "sayHi.notePlaceholder": "Эмне жөнүндө сүйлөшкүңүз келет?",
   "sayHi.count": "{max} ичинен {count}",

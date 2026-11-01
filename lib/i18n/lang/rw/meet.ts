@@ -24,20 +24,20 @@ export const rw: Translation<typeof en> = {
   "interest.gardening": "Ubusitani",
   "interest.pets": "Amatungo yo mu rugo",
   "interest.volunteering": "Ubushake bwo gufasha",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Ingendo zo mu misozi",
   "interest.cycling": "Amagare",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Kubyina",
   "interest.singing": "Kuririmba",
   "interest.tv": "Ibiganiro bya televiziyo",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Kwandika",
   "interest.fashion": "Imideli",
   "interest.science": "Siyansi",
   "interest.history": "Amateka",
   "interest.cars": "Imodoka",
-  "interest.chess": "Chess",
+  "interest.chess": "Chess", // en
   "interest.learnLanguages": "Kwiga indimi",
   "interestGroup.sport": "Siporo n’imyitozo ngororamubiri",
   "interestGroup.screen": "Umuziki, filime n’imikino",
@@ -45,16 +45,15 @@ export const rw: Translation<typeof en> = {
   "interestGroup.home": "Ibiryo, urugo n’umuryango",
   "interestGroup.learn": "Kwiga n’akazi",
   "interestGroup.world": "Ingendo n’umuryango",
-  within: "Mu ntera ya {km} km",
-  kmUnder: "Munsi ya km 1",
-  "range.km": "{km} km",
+  "within": "Mu ntera ya {km} km",
+  "kmUnder": "Munsi ya km 1",
+  "range.km": "{km} km", // en
   "range.2": "Agace utuyemo",
   "range.10": "Igice cy’umujyi wawe",
   "range.25": "Umujyi wawe",
   "range.50": "Umujyi wawe n’imidugudu iwegereye",
   "range.any": "Aho ari ho hose",
   "range.anyText": "Intera ntabwo ari ngombwa",
-
   "speak.search": "Shakisha indimi",
   "speak.suggested": "Ibyo bahitamo vuba",
   "speak.yours": "Indimi zawe",
@@ -65,7 +64,6 @@ export const rw: Translation<typeof en> = {
   "speak.interests.text": "Hitamo ibintu bike ukunda. Abantu basangiye ibyo bakunda boroherwa no gutangira kuvugana.",
   "speak.interests.count": "{count} muri {max} byatoranyijwe",
   "speak.interests.upTo": "Hitamo ibigera kuri {max}.",
-
   "nearby.useLocation": "Koresha aho ndi",
   "nearby.locating": "Birimo gushaka aho uri…",
   "nearby.denied": "Browser yawe ntisangiza aho uri. Shakisha agace utuyemo aho.",
@@ -85,7 +83,6 @@ export const rw: Translation<typeof en> = {
   "visibility.everyoneText": "Umuntu wese usangiye ururimi, inyungu cyangwa agace na wowe.",
   "visibility.contactsText": "Gusa abantu basangiye inshuti na wowe.",
   "visibility.nobodyText": "Ntawe ushobora kukubona muri Abantu. Ibiganiro byawe ntibigira ingaruka.",
-
   "transparency.title": "Abandi babona iki, kandi Parley ibika iki",
   "transparency.shows": "Abandi babona",
   "transparency.showsText": "Izina ryawe, izina ry’ukoresha, ifoto yawe n’umurongo wawe wo kuri wowe (niba bashobora kubibona), agace utuyemo, indimi zawe n’inyungu zawe.",
@@ -94,14 +91,12 @@ export const rw: Translation<typeof en> = {
   "transparency.why": "Impamvu umuntu yasabwe",
   "transparency.whyText": "Hakoreshwa gusa ibiri kuri iyi paje: hafi, indimi basangiye, inyungu basangiye n’inshuti zihuriye. Buri gitekerezo kigaragaza icyo cyahuye na cyo.",
   "transparency.export": "Manura amakuru yanjye ya Meet",
-
   "section.title": "Hura n’abantu",
   "section.sub": "Shakisha abantu hakurikijwe ururimi, agace n’inyungu",
   "section.languages": "Indimi",
   "section.interests": "Inyungu",
   "section.area": "Agace utuyemo",
   "section.none": "Ntibyashyizweho",
-
   "people.title": "Abantu",
   "people.forYou": "Ku bwawe",
   "people.requests": "Ubusabe",
@@ -121,7 +116,6 @@ export const rw: Translation<typeof en> = {
   "people.loading": "Birimo gushakisha abantu…",
   "people.loadFailed": "Abantu ntibashoboye gupakirwa. Reba interineti yawe hanyuma ongere ugerageze.",
   "people.retry": "Ongera ugerageze",
-
   "card.away": "Ari kure ya km {km}",
   "card.nearAway": "Ari munsi ya km 1",
   "card.sayHi": "Vuga muraho",
@@ -129,18 +123,16 @@ export const rw: Translation<typeof en> = {
   "card.requested": "Ubusabe bwoherejwe",
   "card.takeBack": "Bisubize",
   "card.why": "Impamvu urimo kubona {name}",
-
   "reason.nearby": "Km {km} uvuye aho uri",
   "reason.nearbyUnder": "Munsi ya km 1 uvuye aho uri",
   "reason.language": "Avuga {languages}",
   "reason.interest": "Akunda {interests}",
   "reason.mutual_one": "Inshuti 1 muhuriyeho",
   "reason.mutual_other": "Inshuti {count} muhuriyeho",
-
   "sayHi.title": "Vuga muraho {name}",
   "sayHi.text": "Ongeraho ubutumwa buto niba ubishaka. {name} ashobora kwemera cyangwa kwanga. Niba avuze oya, ntawundi umenya, kandi ushobora kongera gusaba nyuma y’iminsi {days}.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Bashobora kwemera cyangwa kwanga. Nibavuga oya, ntawundi umenya, kandi ushobora kongera gusaba nyuma y’iminsi {days}.",
+  "sayHi.noteLabel": "Ubishaka, ongeraho ubutumwa buto",
   "sayHi.note": "Ubutumwa bwawe",
   "sayHi.notePlaceholder": "Wifuza kuvugaho iki?",
   "sayHi.count": "{count} muri {max}",
@@ -149,7 +141,6 @@ export const rw: Translation<typeof en> = {
   "sayHi.sent": "Ubusabe bwoherejwe kuri {name}.",
   "sayHi.cancel": "Hagarika",
   "sayHi.whyTitle": "Impamvu urimo kubona {name}",
-
   "requests.incoming": "Yagusabye kuvugana",
   "requests.outgoing": "Wasabye",
   "requests.waiting": "Gutegereza igisubizo",
@@ -168,12 +159,9 @@ export const rw: Translation<typeof en> = {
   "requests.emptyText": "Iyo umuntu akusabye kuvugana, bizagaragara hano. N’ubusabe wohereje buzagaragara hano.",
   "requests.openChat": "Fungura ikiganiro",
   "requests.more": "Ibindi bikubiye",
-
   "hidden": "{name} ntazasabwa mu minsi {days}.",
-
   "push.title": "{name} arashaka kuvugana",
   "push.body": "Fungura Abantu usubize",
-
   "translate.action": "Hindura ururimi",
   "translate.showOriginal": "Erekana umwimerere",
   "translate.showTranslation": "Erekana ubusobanuro",

@@ -25,7 +25,7 @@ export const nl: Translation<typeof en> = {
   "join.requestNote": "Deze groep keurt nieuwe leden goed. Een beheerder bepaalt of u mag meedoen.",
   "join.requested": "Verzoek verstuurd. Een beheerder bekijkt het.",
   "join.requestedNote": "U wordt toegelaten zodra een beheerder u goedkeurt. U kunt deze pagina sluiten.",
-  "community.title": "Communities",
+  "community.title": "Communities", // en
   "community.new": "Nieuwe community",
   "community.name": "Naam van de community",
   "community.about": "Waar gaat het over? (optioneel)",
@@ -42,7 +42,7 @@ export const nl: Translation<typeof en> = {
   "community.joined": "Lid geworden van {name}",
   "community.empty": "Nog geen communities. Maak er één aan voor een groep groepen, met een aankondigingskanaal.",
   "community.notFound": "Community niet gevonden.",
-  "community.heading": "Community",
+  "community.heading": "Community", // en
   "community.groups_one": "{count} groep",
   "community.groups_other": "{count} groepen",
   "community.groupsTitle": "Groepen",
@@ -66,6 +66,37 @@ export const nl: Translation<typeof en> = {
   "admin.everyone": "Iedereen",
   "admin.onlyAdmins": "Alleen beheerders",
   "admin.note": "Beheerders kunnen dit altijd allemaal doen. Wijzigingen zijn voor iedereen in de groep zichtbaar.",
+  "admin.tags": "Ledenlabels instellen",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Iedereen: elk lid stelt zijn eigen label in en beheerders kunnen die van iedereen instellen. Alleen beheerders: alleen beheerders stellen labels in.",
+  "tags.yours": "Uw ledenlabel",
+  "tags.addHint": "Een kort label naast uw naam hier, zoals “Penningmeester”",
+  "tags.label": "Ledenlabel",
+  "tags.hint": "Iedereen in de groep ziet het naast de naam, bij berichten en in de ledenlijst. Het is versleuteld met de sleutel van de groep, net als de naam van de groep. Laat het leeg om het te verwijderen.",
+  "tags.forName": "Ledenlabel van {name}",
+  "tags.set": "Ledenlabel instellen",
+  "tags.edit": "Ledenlabel bewerken",
+  "tags.clear": "Ledenlabel verwijderen",
+  "tags.saved": "Ledenlabel opgeslagen",
+  "tags.cleared": "Ledenlabel verwijderd",
+  "tags.noKey": "Dit apparaat kan de sleutel van deze groep nog niet lezen, dus labels kunnen hier niet worden ingesteld.",
+  "share.title": "{name} toevoegen?",
+  "share.lead": "{name} wordt toegevoegd aan {group}.",
+  "share.history": "Recente berichten delen",
+  "share.none": "Niet delen",
+  "share.day": "Laatste 24 uur",
+  "share.week": "Laatste 7 dagen",
+  "share.hundred": "Laatste 100 berichten",
+  "share.messages_one": "{count} bericht",
+  "share.messages_other": "{count} berichten",
+  "share.countNone": "Geen",
+  "share.note": "Ze worden vanaf dit apparaat gedeeld en alleen voor de apparaten van {name} versleuteld: de server van Parley kan ze niet lezen. De groep ziet dat u recente berichten heeft gedeeld.",
+  "share.add": "Toevoegen",
+  "share.addShare": "Toevoegen en delen",
+  "share.done_one": "{name} toegevoegd en {count} recent bericht gedeeld",
+  "share.done_other": "{name} toegevoegd en {count} recente berichten gedeeld",
+  "share.failed": "{name} is toegevoegd, maar de recente berichten konden niet worden gedeeld.",
   "summary.none": "Iedereen kan groepsinfo bewerken, berichten sturen en mensen toevoegen",
   "summary.e": "Alleen beheerders kunnen groepsinfo bewerken",
   "summary.s": "Alleen beheerders kunnen berichten sturen",
@@ -87,10 +118,10 @@ export const nl: Translation<typeof en> = {
   "refused.sent": "Uitnodigingslink verstuurd",
   "refused.sentTo_one": "Uitnodigingslink verstuurd naar {count} persoon",
   "refused.sentTo_other": "Uitnodigingslink verstuurd naar {count} personen",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} ontvanger",
   "broadcast.recipients_other": "{count} ontvangers",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} en nog {count}",
   "broadcast.chosen": "Gekozen",
   "broadcast.remove": "{name} verwijderen",
@@ -125,9 +156,9 @@ export const nl: Translation<typeof en> = {
   "broadcast.readBy": "Gelezen door",
   "broadcast.deliveredTo": "Afgeleverd bij",
   "broadcast.notDelivered": "Nog niet afgeleverd",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Versturen naar {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Terug naar lijst",
   "broadcast.subtitle": "Broadcastlijst · {recipients}",
   "broadcast.created": "Gemaakt {when}",
@@ -138,50 +169,21 @@ export const nl: Translation<typeof en> = {
   "invite.scan": "Scan met de camera van uw telefoon om lid te worden van {name}.",
   "invite.sendTitle": "Uitnodiging sturen naar…",
   "invite.sent": "Uitnodiging verstuurd naar {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Iemand die niet in uw contacten staat, heeft u aan deze groep toegevoegd",
+  "safety.about": "Over deze groep",
+  "safety.addedBy": "{name} heeft u toegevoegd",
+  "safety.notContact": "Niet in uw contacten",
+  "safety.members_one": "{count} lid",
+  "safety.members_other": "{count} leden",
+  "safety.contactsIn_one": "{names} uit uw contacten zit erin",
+  "safety.contactsIn_other": "{count} van uw contacten zitten erin, onder wie {names}",
+  "safety.noContacts": "Niemand uit uw contacten zit erin",
+  "safety.made": "Gemaakt {when}",
+  "safety.madeOn": "Gemaakt op {date}",
+  "safety.community": "Onderdeel van de community {name}",
+  "safety.warning": "Oplichters voegen mensen toe aan groepen om nepvacatures, beleggingstips en links te delen. Als u niet weet wie u heeft toegevoegd, verlaat de groep dan zonder hem te openen.",
+  "safety.exit": "Groep verlaten",
+  "safety.stay": "Blijven",
+  "safety.quiet": "De berichten blijven verborgen en er is geen geluid totdat u een keuze maakt.",
+  "safety.left": "U heeft de groep verlaten",
 };

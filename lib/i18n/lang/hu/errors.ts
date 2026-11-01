@@ -14,7 +14,23 @@ export const hu: Translation<typeof en> = {
   "backup.mismatch": "A két jelmondat nem egyezik.",
   "backup.nothing": "Ebben a böngészőben még nincsenek üzenetek, amelyeket biztonsági mentésbe lehetne venni.",
   "backup.failed": "A biztonsági mentés során hiba történt. Próbálja újra.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "A helyreállítási kulcs 64 számjegyből áll. Ellenőrizze, hogy mindet beírta-e.",
+  "cloudBackup.keyLong": "Ez több mint 64 számjegy. Ellenőrizze, nincs-e felesleges számjegy a kulcsban.",
+  "cloudBackup.keyTypo": "Az egyik számjegy hibás. Ellenőrizze a kulcsot csoportonként.",
+  "cloudBackup.keyLetters": "A helyreállítási kulcs csak számjegyekből áll. Ellenőrizze, mit írt be.",
+  "cloudBackup.wrongKey": "Ez a kulcs nem nyitja meg ezt a biztonsági mentést. Lehet, hogy egy módosítás előtti kulcs.",
+  "cloudBackup.wrongPasskey": "Ez a jelszókulcs nem nyitja meg ezt a biztonsági mentést. Azt használja, amellyel lezárta.",
+  "cloudBackup.damaged": "Ez a biztonsági mentés sérült, és nem állítható vissza. Készítsen újat egy olyan eszközről, amelyen megvannak a csevegései.",
+  "cloudBackup.newer": "Ezt a biztonsági mentést a Parley újabb verziója készítette. Frissítse a Parleyt, majd próbálja újra.",
+  "cloudBackup.tooOld": "Ez a biztonsági mentés túl régi ahhoz, hogy a Parley ezen verziója vissza tudja állítani.",
+  "cloudBackup.none": "Ehhez a fiókhoz nincs biztonsági mentés.",
+  "cloudBackup.noKey": "Ez az eszköz még nem tudja megnyitni a biztonsági mentést. Adja meg a helyreállítási kulcsot, vagy használja a jelszókulcsát.",
+  "cloudBackup.tooLarge": "A biztonsági mentése nagyobb, mint amennyit a Parley meg tud tartani.",
+  "cloudBackup.tooMany": "Ebben az órában már sokszor készített biztonsági mentést. Próbálja újra később.",
+  "cloudBackup.network": "Nem sikerült elérni a Parleyt. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "cloudBackup.passkeyCancelled": "A jelszókulcsot nem használták. Próbálja újra, amikor készen áll.",
+  "cloudBackup.passkeyUnsupported": "Ez a jelszókulcs vagy böngésző nem tudja lezárni a biztonsági mentést. Használjon inkább helyreállítási kulcsot.",
+  "cloudBackup.failed": "Hiba történt a biztonsági mentés során. Próbálja újra.",
   "meet.invalid": "Ezt nem sikerült menteni. Ellenőrizze a nyelveit, érdeklődési köreit és területét, majd próbálja újra.",
   "meet.lookupLimit": "Túl sok helykeresés egyszerre. Várjon egy percet, és próbálja újra.",
   "meet.placeFailed": "A Parley nem találta meg ezt a helyet. Próbálja meg egy közeli város vagy település nevét.",
@@ -33,7 +49,7 @@ export const hu: Translation<typeof en> = {
   "meet.translateOff": "A fordítás nincs beállítva ezen a Parley-szerveren.",
   "meet.translateLimit": "Túl sok fordítás egyszerre. Várjon egy percet, és próbálja újra.",
   "meet.translateTooLong": "Ez az üzenet túl hosszú a fordításhoz.",
-  network: "Valami hiba történt. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "network": "Valami hiba történt. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "auth.nameMissing": "Adja meg a nevét.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből, számból, pontból vagy aláhúzásjelből állhat.",
   "auth.passwordShort": "A jelszava legalább {min} karakterből álljon.",
@@ -61,7 +77,6 @@ export const hu: Translation<typeof en> = {
   "media.mic": "Engedélyezze a mikrofon használatát a hangüzenetek küldéséhez.",
   "media.photoNotLoaded": "Ezt a fotót nem sikerült betölteni.",
   "media.videoNotLoaded": "Ezt a videót nem sikerült betölteni.",
-
   "calls.cameraDenied": "A Parley nem használhatja a kamerát",
   "calls.micDenied": "A Parley nem használhatja a mikrofont",
   "calls.micMissing": "Nem található mikrofon",
@@ -93,6 +108,16 @@ export const hu: Translation<typeof en> = {
   "calls.mediaFailed": "A Parley nem tudta csatlakoztatni ezt a hívást. Lépjen ki belőle, és csatlakozzon újra.",
   "calls.openLink": "A hívásba való csatlakozáshoz nyissa meg a hívási hivatkozást.",
   "calls.onlyCreator": "Csak az a személy vonhatja vissza ezt a hivatkozást, aki létrehozta.",
+  "calls.onlyCreatorApproves": "Csak az engedhet be másokat, aki ezt a hivatkozást létrehozta.",
+  "calls.onlyCreatorRemoves": "Csak az távolíthat el másokat a hívásból, aki ezt a hivatkozást létrehozta.",
+  "calls.removedFromCall": "Eltávolították Önt ebből a hívásból.",
+  "calls.waitApproval": "Várakozás, hogy a házigazda beengedje.",
+  "calls.lobbyFull": "Túl sokan várnak arra, hogy csatlakozzanak ehhez a híváshoz. Próbálja újra később.",
+  "calls.guestSignedIn": "Be van jelentkezve a Parleyba. Inkább a fiókjával csatlakozzon.",
+  "calls.guestName": "A csatlakozáshoz írja be a nevét.",
+  "calls.reasonEmpty": "Először mondja el vagy írja be, miért hív.",
+  "calls.reminderUnavailable": "Ez az emlékeztető nem állítható be.",
+  "calls.reminderTime": "Válasszon mostantól számítva egy perc és 30 nap közötti időpontot.",
   "calls.signInToJoin": "A hívásba való csatlakozáshoz jelentkezzen be.",
   "calls.notMember": "Nem tagja ennek a csoportnak.",
   "device.tooManyWrong_one": "Túl sok hibás kód. Várjon {count} percet, és próbálja újra.",
@@ -148,6 +173,11 @@ export const hu: Translation<typeof en> = {
   "chats.notInList": "Ez a csevegés nincs a listáján.",
   "chats.lockFromInfo": "A csevegést az adatai képernyőjéről zárolhatja vagy oldhatja fel.",
   "chats.muteUnavailable": "Ez a némítási időtartam nem érhető el.",
+  "chats.favoritesUnavailable": "A kedvenceket nem sikerült menteni.",
+  "chats.reminderUnavailable": "Az emlékeztetőt nem sikerült beállítani.",
+  "chats.reminderTime": "Válasszon olyan időpontot, amely még nem telt el.",
+  "chats.remindersFull": "Már {max} emlékeztetője vár. Előbb távolítson el egyet.",
+  "chats.reminderLocked": "Ez az eszköz még nem tud emlékeztetőt beállítani. Nyissa meg a Parleyt egy másik eszközén, hogy az elküldhesse ennek a kulcsot.",
   "message.kindUnsupported": "Ez a fajta üzenet nem támogatott.",
   "message.tooLong": "Ez az üzenet túl hosszú.",
   "message.notSent": "Nem lett elküldve. Ellenőrizze a kapcsolatot, és próbálja újra.",
@@ -160,6 +190,9 @@ export const hu: Translation<typeof en> = {
   "e2e.historyGone": "Ez a kérés lezárult, ezért a korábbi üzenetek most nem oszthatók meg ezzel az eszközzel.",
   "e2e.historyTaken": "Egy másik eszköz már megosztja a korábbi üzeneteket ezzel az eszközzel.",
   "e2e.historyFailed": "A korábbi üzeneteket nem sikerült megosztani. Próbálja újra erről az eszközről.",
+  "e2e.groupDevices": "A csoport egyik tagjának új eszköze van, ezért az üzenet nem lett elküldve. Próbálja újra elküldeni.",
+  "e2e.groupRotate": "A csoport megváltozott, miközben az üzenet úton volt, ezért nem lett elküldve. Próbálja újra elküldeni.",
+  "e2e.groupTooMany": "Túl sok új titkosítási kulcs az elmúlt órában. Próbálja újra később.",
   "message.empty": "Írjon be valamit az elküldéshez.",
   "message.nothingToChange": "Nincs módosítani való.",
   "message.gone": "Ez az üzenet már nincs ebben a csevegésben.",
@@ -168,11 +201,13 @@ export const hu: Translation<typeof en> = {
   "message.cantEdit": "Ez az üzenet nem szerkeszthető.",
   "message.notPoll": "Ez nem szavazás.",
   "message.notEvent": "Ez nem esemény.",
+  "message.notPayment": "Ez nem fizetési kártya.",
   "passkey.limit": "Legfeljebb {max} jelszókulcsot tarthat meg. Egy új hozzáadásához távolítson el egyet.",
   "passkey.failed": "Ezt a jelszókulcsot nem sikerült ellenőrizni. Próbálja újra.",
   "passkey.notFound": "Ez a jelszókulcs nincs a fiókjához kapcsolva.",
   "passkey.signInFailed": "Ez a jelszókulcs nem működött. Próbálja újra, vagy jelentkezzen be jelszóval.",
   "message.rsvpChoice": "Ez a válasz nincs a lehetőségek között.",
+  "message.eventChatsOnly": "Eseményeket csoportokban és személyes csevegésekben lehet létrehozni.",
   "message.eventTitle": "Adjon nevet az eseménynek, legfeljebb 120 karakterben.",
   "message.eventTime": "Válasszon olyan időpontot, amely még nem telt el, és legfeljebb két éven belül van.",
   "message.eventPlace": "A helyszín túl hosszú. Tartsa 120 karakter alatt.",
@@ -205,6 +240,10 @@ export const hu: Translation<typeof en> = {
   "media.micMissing": "Nem található mikrofon. Csatlakoztasson egyet, és próbálja újra.",
   "media.micUnsupported": "Ez a böngésző itt nem tud hangot rögzíteni. A hangüzenetekhez biztonságos (HTTPS) kapcsolat szükséges.",
   "media.voiceLimit": "A felvétel elérte a {mb} MB-os korlátot, ezért ott megállt.",
+  "media.cameraDenied": "A Parley nem használhatja a kamerát vagy a mikrofont. A böngésző beállításaiban engedélyezze őket ehhez a webhelyhez, majd próbálja újra.",
+  "media.cameraMissing": "Nem található kamera. Csatlakoztasson egyet, és próbálja újra.",
+  "media.cameraBusy": "A kamerát egy másik alkalmazás használja. Zárja be, és próbálja újra.",
+  "media.cameraUnsupported": "Ez a böngésző itt nem tud videót rögzíteni. A videóüzenetekhez biztonságos (HTTPS) kapcsolat szükséges.",
   "media.gifInvalid": "Ez a GIF nem használható.",
   "media.gifNotLoaded": "Ezt a GIF-et nem sikerült betölteni.",
   "media.gifTooBig": "Ez a GIF túl nagy.",
@@ -246,6 +285,11 @@ export const hu: Translation<typeof en> = {
   "groups.pickToAdd": "Válasszon egy személyt a hozzáadáshoz.",
   "groups.addAdminsOnly": "Csak adminisztrátorok adhatnak személyeket ehhez a csoporthoz.",
   "groups.leaveDirect": "Egy az egyben csevegésből nem léphet ki.",
+  "groups.tagsUnavailable": "A tagcímkék nem érhetők el ebben a csoportban.",
+  "groups.tagNotMember": "Ez a személy már nem tagja ennek a csoportnak.",
+  "groups.tagAdminsOnly": "Ebben a csoportban csak az adminisztrátorok állíthatnak be tagcímkéket.",
+  "groups.shareUnavailable": "Ezeket az üzeneteket nem sikerült megosztani.",
+  "groups.shareTooLate": "A legutóbbi üzeneteket csak a tagok hozzáadásakor lehet megosztani.",
   "invite.groupsOnly": "A meghívó hivatkozások csoportokhoz tartoznak.",
   "invite.adminsOnly": "Csak adminisztrátorok hívhatnak meg személyeket ebbe a csoportba.",
   "invite.pickSomeone": "Válasszon meghívandó személyt.",
@@ -270,6 +314,12 @@ export const hu: Translation<typeof en> = {
   "contacts.youBlocked": "Letiltotta ezt a névjegyet. Oldja fel a letiltást, hogy csevegést indíthasson.",
   "contacts.cantBlock": "Ezt a személyt nem lehet letiltani.",
   "bump.gone": "Ez a koppintás lejárt. Koppintsa egymáshoz a telefonokat újra.",
+  "qr.invalid": "Ez a QR-kód már nem érvényes. Kérjen újat.",
+  "qr.ownCode": "Ez az Ön saját QR-kódja.",
+  "qr.notParley": "Ez a QR-kód nem Parley-kód.",
+  "qr.noCode": "Ezen a fényképen nem található QR-kód. Próbáljon olyat, amelyen a kód éles, és a kép nagyobb részét kitölti.",
+  "qr.photoUnreadable": "Ezt a fényképet nem lehet megnyitni.",
+  "qr.cameraUnavailable": "A kamera nem érhető el. Olvassa be helyette egy fényképről.",
   "settings.toneUnavailable": "Ez a hangjelzés nem érhető el.",
   "settings.timerUnavailable": "Ez az időzítő nem érhető el.",
   "settings.downloadUnavailable": "Ez a letöltési beállítás nem érhető el.",
@@ -290,10 +340,13 @@ export const hu: Translation<typeof en> = {
   "status.reactOwn": "Nem reagálhat a saját állapotfrissítésére.",
   "status.replyOwn": "Nem válaszolhat a saját állapotfrissítésére.",
   "status.replyInChat": "Válaszoljon az állapotfrissítésre a megosztó személlyel folytatott csevegésében.",
+  "status.voteOwn": "A saját szavazására nem szavazhat.",
+  "status.videoTooBig": "Ez a videó még kisebbre tömörítve is túl nagy a megosztáshoz. A videós állapotok legfeljebb {mb} MB méretűek lehetnek.",
   "status.cantMute": "Ezt nem lehet némítani.",
   "calls.pickPerson": "Válasszon valakit, akit hívhat.",
   "calls.pickTime": "Válasszon időpontot.",
   "calls.scheduledGone": "Ez a hívás már nem létezik.",
+  "appLock.storage": "Ez a böngésző nem tárolja az alkalmazászár PIN-kódját, ezért az alkalmazászár itt nem kapcsolható be.",
   "pin.notSet": "Előbb állítson be egy PIN-kódot a csevegés zárolásához.",
   "pin.digitsPin": "A PIN-kódja 4–6 számjegyből álljon.",
   "pin.digitsNew": "Az új PIN-kódja 4–6 számjegyből álljon.",
@@ -302,78 +355,22 @@ export const hu: Translation<typeof en> = {
   "pin.wrongWait_one": "Hibás PIN-kód. Túl sok próbálkozás, ezért várjon {count} másodpercet a következő előtt.",
   "pin.wrongWait_other": "Hibás PIN-kód. Túl sok próbálkozás, ezért várjon {count} másodpercet a következő előtt.",
   "export.unreadable": "Az adatait nem sikerült beolvasni.",
-  "appLock.storage": "Ez a böngésző nem tárolja az alkalmazászár PIN-kódját, ezért az alkalmazászár itt nem kapcsolható be.",
-  "calls.onlyCreatorApproves": "Csak az engedhet be másokat, aki ezt a hivatkozást létrehozta.",
-  "calls.onlyCreatorRemoves": "Csak az távolíthat el másokat a hívásból, aki ezt a hivatkozást létrehozta.",
-  "calls.removedFromCall": "Eltávolították Önt ebből a hívásból.",
-  "calls.waitApproval": "Várakozás, hogy a házigazda beengedje.",
-  "calls.lobbyFull": "Túl sokan várnak arra, hogy csatlakozzanak ehhez a híváshoz. Próbálja újra később.",
-  "calls.guestSignedIn": "Be van jelentkezve a Parleyba. Inkább a fiókjával csatlakozzon.",
-  "calls.guestName": "A csatlakozáshoz írja be a nevét.",
-  "calls.reasonEmpty": "Először mondja el vagy írja be, miért hív.",
-  "calls.reminderUnavailable": "Ez az emlékeztető nem állítható be.",
-  "calls.reminderTime": "Válasszon mostantól számítva egy perc és 30 nap közötti időpontot.",
-  "media.cameraDenied": "A Parley nem használhatja a kamerát vagy a mikrofont. A böngésző beállításaiban engedélyezze őket ehhez a webhelyhez, majd próbálja újra.",
-  "media.cameraMissing": "Nem található kamera. Csatlakoztasson egyet, és próbálja újra.",
-  "media.cameraBusy": "A kamerát egy másik alkalmazás használja. Zárja be, és próbálja újra.",
-  "media.cameraUnsupported": "Ez a böngésző itt nem tud videót rögzíteni. A videóüzenetekhez biztonságos (HTTPS) kapcsolat szükséges.",
-  "qr.invalid": "Ez a QR-kód már nem érvényes. Kérjen újat.",
-  "qr.ownCode": "Ez az Ön saját QR-kódja.",
-  "qr.notParley": "Ez a QR-kód nem Parley-kód.",
-  "qr.noCode": "Ezen a fényképen nem található QR-kód. Próbáljon olyat, amelyen a kód éles, és a kép nagyobb részét kitölti.",
-  "qr.photoUnreadable": "Ezt a fényképet nem lehet megnyitni.",
-  "qr.cameraUnavailable": "A kamera nem érhető el. Olvassa be helyette egy fényképről.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Ez a csatorna már nincs itt. Ellenőrizze a hivatkozását.",
+  "channels.invalid": "Ezt nem sikerült menteni. Ellenőrizze a nevet és a leírást, majd próbálja újra.",
+  "channels.nameRequired": "Adjon nevet a csatornának.",
+  "channels.nameTooLong": "A csatorna neve legfeljebb {max} karakter lehet.",
+  "channels.descriptionTooLong": "A leírás legfeljebb {max} karakter lehet.",
+  "channels.tooMany": "Túl sokszor tette ezt. Várjon egy kicsit, majd próbálja újra.",
+  "channels.notOwner": "Ebben a csatornában csak a tulajdonos tehet közzé bejegyzést.",
+  "channels.followFirst": "Kövesse ezt a csatornát, hogy olvashassa a bejegyzéseit, és reagálhasson rájuk.",
+  "channels.ownerCannotUnfollow": "A tulajdonos nem szüntetheti meg a saját csatornájának követését.",
+  "channels.bodyRequired": "A közzététel előtt írjon valamit, vagy adjon hozzá egy képet.",
+  "channels.bodyTooLong": "Egy bejegyzés legfeljebb {max} karakter lehet.",
+  "channels.mediaMissing": "A kép feltöltése nem fejeződött be. Csatolja újra.",
+  "channels.mediaNotImage": "Egy bejegyzéshez csak képet lehet csatolni.",
+  "channels.mediaUsed": "Ez a kép már közzé lett téve.",
+  "channels.emojiInvalid": "Ez nem egyetlen emoji.",
+  "channels.postNotFound": "Ez a bejegyzés már nincs itt.",
+  "e2e.directDevices": "Ennek a személynek új eszköze van, ezért az üzenet nem lett elküldve. Próbálja újra elküldeni.",
+  "channels.editWindowClosed": "A bejegyzés a közzététel után 30 napig szerkeszthető.",
 };

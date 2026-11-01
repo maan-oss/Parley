@@ -14,7 +14,23 @@ export const fil: Translation<typeof en> = {
   "backup.mismatch": "Hindi magkatugma ang dalawang passphrase.",
   "backup.nothing": "Wala pang mensahe sa browser na ito na maba-backup.",
   "backup.failed": "May nangyaring problema sa backup. Subukan ulit.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Ang recovery key ay may 64 na digit. Tiyaking nai-type mo ang lahat.",
+  "cloudBackup.keyLong": "Higit sa 64 na digit iyan. Tingnan ang key kung may sobrang digit.",
+  "cloudBackup.keyTypo": "May maling digit. Suriin ang key nang grupo-grupo.",
+  "cloudBackup.keyLetters": "Puro digit lang ang recovery key. Tingnan ang na-type mo.",
+  "cloudBackup.wrongKey": "Hindi nabubuksan ng key na iyon ang backup na ito. Maaaring key iyon mula bago ito napalitan.",
+  "cloudBackup.wrongPasskey": "Hindi nabubuksan ng passkey na iyon ang backup na ito. Gamitin ang ginamit mong pang-lock nito.",
+  "cloudBackup.damaged": "Sira ang backup na ito at hindi na maibabalik. Gumawa ng bago mula sa device na may mga chat mo.",
+  "cloudBackup.newer": "Ginawa ang backup na ito ng mas bagong bersyon ng Parley. I-update ang Parley, saka subukan ulit.",
+  "cloudBackup.tooOld": "Masyadong luma ang backup na ito para maibalik ng bersyong ito ng Parley.",
+  "cloudBackup.none": "Walang backup para sa account na ito.",
+  "cloudBackup.noKey": "Hindi pa mabuksan ng device na ito ang backup. Ilagay ang recovery key mo o gamitin ang passkey mo.",
+  "cloudBackup.tooLarge": "Mas malaki ang backup mo kaysa sa kayang itago ng Parley.",
+  "cloudBackup.tooMany": "Maraming beses ka nang nag-backup ngayong oras. Subukan ulit mamaya.",
+  "cloudBackup.network": "Hindi maabot ang Parley. Tingnan ang koneksyon mo at subukan ulit.",
+  "cloudBackup.passkeyCancelled": "Hindi nagamit ang passkey. Subukan ulit kapag handa ka na.",
+  "cloudBackup.passkeyUnsupported": "Hindi kayang i-lock ng passkey o browser na ito ang backup. Gumamit na lang ng recovery key.",
+  "cloudBackup.failed": "May nangyaring mali sa backup. Subukan ulit.",
   "meet.invalid": "Hindi ito na-save. Tingnan ang iyong mga wika, interes at lugar, saka subukang muli.",
   "meet.lookupLimit": "Napakaraming paghahanap ng lugar nang sabay-sabay. Maghintay ng isang minuto at subukang muli.",
   "meet.placeFailed": "Hindi mahanap ng Parley ang lugar na iyon. Subukan ang pangalan ng malapit na bayan o lungsod.",
@@ -33,7 +49,7 @@ export const fil: Translation<typeof en> = {
   "meet.translateOff": "Hindi naka-set up ang pagsasalin sa server na ito ng Parley.",
   "meet.translateLimit": "Napakaraming pagsasalin nang sabay-sabay. Maghintay ng isang minuto at subukang muli.",
   "meet.translateTooLong": "Masyadong mahaba ang mensaheng ito para maisalin.",
-  network: "May nangyaring problema. Tingnan ang koneksyon sa internet at subukang muli.",
+  "network": "May nangyaring problema. Tingnan ang koneksyon sa internet at subukang muli.",
   "auth.nameMissing": "Ilagay ang iyong pangalan.",
   "auth.handleInvalid": "Ang username ay gumagamit ng 3–24 na letra, numero, tuldok o underscore.",
   "auth.passwordShort": "Gumamit ng hindi bababa sa {min} na karakter para sa iyong password.",
@@ -61,7 +77,6 @@ export const fil: Translation<typeof en> = {
   "media.mic": "Payagan ang access sa mikropono para makapagpadala ng voice message.",
   "media.photoNotLoaded": "Hindi ma-load ang larawang iyon.",
   "media.videoNotLoaded": "Hindi ma-load ang video na iyon.",
-
   "calls.cameraDenied": "Hindi magamit ng Parley ang iyong camera",
   "calls.micDenied": "Hindi magamit ng Parley ang iyong mikropono",
   "calls.micMissing": "Walang nakitang mikropono",
@@ -93,6 +108,16 @@ export const fil: Translation<typeof en> = {
   "calls.mediaFailed": "Hindi maikonekta ng Parley ang tawag na ito. Umalis dito at sumali muli.",
   "calls.openLink": "Buksan ang link ng tawag para sumali sa tawag na ito.",
   "calls.onlyCreator": "Ang gumawa lang ng link na ito ang maaaring magbawi nito.",
+  "calls.onlyCreatorApproves": "Ang gumawa lang ng link na ito ang makakapagpapasok ng mga tao.",
+  "calls.onlyCreatorRemoves": "Ang gumawa lang ng link na ito ang makakapag-alis ng mga tao sa tawag nito.",
+  "calls.removedFromCall": "Inalis kayo sa tawag na ito.",
+  "calls.waitApproval": "Hinihintay na papasukin kayo ng host.",
+  "calls.lobbyFull": "Masyadong maraming tao ang naghihintay na sumali sa tawag na ito. Subukan ulit mamaya.",
+  "calls.guestSignedIn": "Naka-sign in ka sa Parley. Sumali na lang gamit ang iyong account.",
+  "calls.guestName": "I-type ang iyong pangalan para sumali.",
+  "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
+  "calls.reminderUnavailable": "Hindi maitakda ang paalalang ito.",
+  "calls.reminderTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",
   "calls.signInToJoin": "Mag-sign in para sumali sa tawag na ito.",
   "calls.notMember": "Wala kayo sa grupong ito.",
   "device.tooManyWrong_one": "Napakaraming maling code. Maghintay ng {count} minuto at subukang muli.",
@@ -148,6 +173,11 @@ export const fil: Translation<typeof en> = {
   "chats.notInList": "Wala sa iyong listahan ang chat na iyon.",
   "chats.lockFromInfo": "I-lock o i-unlock ang chat mula sa screen ng impormasyon nito.",
   "chats.muteUnavailable": "Hindi available ang haba ng mute na iyon.",
+  "chats.favoritesUnavailable": "Hindi na-save ang mga paborito.",
+  "chats.reminderUnavailable": "Hindi naitakda ang paalalang iyon.",
+  "chats.reminderTime": "Pumili ng oras na hindi pa lumilipas.",
+  "chats.remindersFull": "Mayroon kang {max} paalalang naghihintay. Mag-alis muna ng isa.",
+  "chats.reminderLocked": "Hindi pa makapagtakda ng mga paalala ang device na ito. Buksan muna ang Parley sa isa pa sa mga device mo para maipadala nito ang key sa device na ito.",
   "message.kindUnsupported": "Hindi suportado ang ganyang uri ng mensahe.",
   "message.tooLong": "Masyadong mahaba ang mensaheng iyon.",
   "message.notSent": "Hindi naipadala. Tingnan ang koneksyon at subukang muli.",
@@ -160,6 +190,9 @@ export const fil: Translation<typeof en> = {
   "e2e.historyGone": "Tapos na ang hiling na iyon, kaya hindi na maibabahagi sa device na ito ang mga naunang mensahe.",
   "e2e.historyTaken": "May ibang device na nagbabahagi na ng mga naunang mensahe sa device na ito.",
   "e2e.historyFailed": "Hindi naibahagi ang mga naunang mensahe. Subukan ulit mula sa device na ito.",
+  "e2e.groupDevices": "May bagong device ang isang tao sa grupong ito, kaya hindi naipadala ang mensahe. Subukan ulit ipadala.",
+  "e2e.groupRotate": "Nagbago ang grupong ito habang papunta pa ang mensahe, kaya hindi ito naipadala. Subukan ulit ipadala.",
+  "e2e.groupTooMany": "Masyadong maraming bagong encryption key sa nakaraang oras. Subukan ulit mamaya.",
   "message.empty": "Magsulat ng isang bagay na ipapadala.",
   "message.nothingToChange": "Walang babaguhin.",
   "message.gone": "Wala na sa chat na ito ang mensaheng iyon.",
@@ -168,11 +201,13 @@ export const fil: Translation<typeof en> = {
   "message.cantEdit": "Hindi maaaring i-edit ang mensaheng iyon.",
   "message.notPoll": "Hindi poll iyon.",
   "message.notEvent": "Hindi event iyon.",
+  "message.notPayment": "Hindi iyan payment card.",
   "passkey.limit": "Hanggang {max} passkey lang ang maaaring itago. Mag-alis muna ng isa para makapagdagdag ng iba.",
   "passkey.failed": "Hindi ma-verify ang passkey na iyon. Subukan ulit.",
   "passkey.notFound": "Hindi naka-link sa iyong account ang passkey na iyon.",
   "passkey.signInFailed": "Hindi gumana ang passkey na iyon. Subukan ulit, o mag-sign in gamit ang password.",
   "message.rsvpChoice": "Hindi kabilang sa mga pagpipilian ang sagot na iyon.",
+  "message.eventChatsOnly": "Maaaring gumawa ng event sa mga grupo at one-on-one na chat.",
   "message.eventTitle": "Bigyan ng pangalan ang event, hanggang 120 karakter.",
   "message.eventTime": "Pumili ng oras na hindi pa lumilipas, sa loob ng susunod na dalawang taon.",
   "message.eventPlace": "Masyadong mahaba ang lugar. Gawing wala pang 120 karakter.",
@@ -205,6 +240,10 @@ export const fil: Translation<typeof en> = {
   "media.micMissing": "Walang nakitang mikropono. Magkabit ng isa at subukang muli.",
   "media.micUnsupported": "Hindi kayang mag-record ng audio dito ng browser na ito. Kailangan ng voice message ang secure (HTTPS) na koneksyon.",
   "media.voiceLimit": "Umabot sa limitasyong {mb} MB ang recording, kaya dito ito huminto.",
+  "media.cameraDenied": "Hindi magamit ng Parley ang iyong camera o mikropono. Payagan ang mga ito para sa site na ito sa mga setting ng browser, saka subukang muli.",
+  "media.cameraMissing": "Walang nakitang camera. Magkabit ng isa at subukang muli.",
+  "media.cameraBusy": "Ginagamit ng ibang app ang iyong camera. Isara ito at subukang muli.",
+  "media.cameraUnsupported": "Hindi kayang mag-record ng video dito ng browser na ito. Kailangan ng video message ang secure (HTTPS) na koneksyon.",
   "media.gifInvalid": "Hindi magamit ang GIF na iyan.",
   "media.gifNotLoaded": "Hindi ma-load ang GIF na iyon.",
   "media.gifTooBig": "Masyadong malaki ang GIF na iyon.",
@@ -246,6 +285,11 @@ export const fil: Translation<typeof en> = {
   "groups.pickToAdd": "Pumili ng taong idadagdag.",
   "groups.addAdminsOnly": "Mga admin lang ang maaaring magdagdag ng tao sa grupong ito.",
   "groups.leaveDirect": "Hindi maaaring umalis sa one-to-one chat.",
+  "groups.tagsUnavailable": "Hindi available ang mga tag ng miyembro sa grupong ito.",
+  "groups.tagNotMember": "Wala na sa grupong ito ang taong iyon.",
+  "groups.tagAdminsOnly": "Admin lang ang makapagtakda ng mga tag ng miyembro sa grupong ito.",
+  "groups.shareUnavailable": "Hindi naibahagi ang mga mensaheng iyon.",
+  "groups.shareTooLate": "Maibabahagi lang ang mga kamakailang mensahe habang may idinadagdag na tao.",
   "invite.groupsOnly": "Para sa mga grupo lang ang invite link.",
   "invite.adminsOnly": "Mga admin lang ang maaaring mag-imbita ng tao sa grupong ito.",
   "invite.pickSomeone": "Pumili ng taong iimbitahan.",
@@ -270,6 +314,12 @@ export const fil: Translation<typeof en> = {
   "contacts.youBlocked": "Na-block ninyo ang contact na ito. I-unblock muna para makapagsimula ng chat.",
   "contacts.cantBlock": "Hindi maaaring i-block ang taong iyon.",
   "bump.gone": "Lumipas na ang bump na iyon. I-bump muli ang mga telepono.",
+  "qr.invalid": "Hindi na valid ang QR code na ito. Humingi ng bago.",
+  "qr.ownCode": "Ito ang sarili mong QR code.",
+  "qr.notParley": "Hindi Parley code ang QR code na iyan.",
+  "qr.noCode": "Walang nakitang QR code sa larawang iyan. Subukan ang larawang malinaw ang code at mas malaki ang sakop nito sa larawan.",
+  "qr.photoUnreadable": "Hindi mabuksan ang larawang iyan.",
+  "qr.cameraUnavailable": "Hindi available ang camera. Mag-scan na lang mula sa isang larawan.",
   "settings.toneUnavailable": "Hindi available ang tono na iyon.",
   "settings.timerUnavailable": "Hindi available ang timer na iyon.",
   "settings.downloadUnavailable": "Hindi available ang pagpipiliang download na iyon.",
@@ -290,10 +340,13 @@ export const fil: Translation<typeof en> = {
   "status.reactOwn": "Hindi maaaring mag-react sa sariling update.",
   "status.replyOwn": "Hindi maaaring mag-reply sa sariling update.",
   "status.replyInChat": "Mag-reply sa update sa chat kasama ang taong nagbahagi nito.",
+  "status.voteOwn": "Hindi ka maaaring bumoto sa sarili mong poll.",
+  "status.videoTooBig": "Masyadong malaki ang video na iyon para i-share, kahit paliitin pa. Hanggang {mb} MB ang video update.",
   "status.cantMute": "Hindi maaaring i-mute ito.",
   "calls.pickPerson": "Pumili ng tatawagan.",
   "calls.pickTime": "Pumili ng oras.",
   "calls.scheduledGone": "Wala na ang tawag na iyon.",
+  "appLock.storage": "Hindi nagse-save ng PIN ng app lock ang browser na ito, kaya hindi ma-on dito ang app lock.",
   "pin.notSet": "Magtakda muna ng PIN para sa chat lock.",
   "pin.digitsPin": "Gumamit ng 4 hanggang 6 na digit para sa iyong PIN.",
   "pin.digitsNew": "Gumamit ng 4 hanggang 6 na digit para sa iyong bagong PIN.",
@@ -302,78 +355,22 @@ export const fil: Translation<typeof en> = {
   "pin.wrongWait_one": "Maling PIN. Napakaraming pagtatangka, kaya maghintay ng {count} segundo bago ang susunod.",
   "pin.wrongWait_other": "Maling PIN. Napakaraming pagtatangka, kaya maghintay ng {count} segundo bago ang susunod.",
   "export.unreadable": "Hindi mabasa ang iyong data.",
-  "appLock.storage": "Hindi nagse-save ng PIN ng app lock ang browser na ito, kaya hindi ma-on dito ang app lock.",
-  "calls.onlyCreatorApproves": "Ang gumawa lang ng link na ito ang makakapagpapasok ng mga tao.",
-  "calls.onlyCreatorRemoves": "Ang gumawa lang ng link na ito ang makakapag-alis ng mga tao sa tawag nito.",
-  "calls.removedFromCall": "Inalis kayo sa tawag na ito.",
-  "calls.waitApproval": "Hinihintay na papasukin kayo ng host.",
-  "calls.lobbyFull": "Masyadong maraming tao ang naghihintay na sumali sa tawag na ito. Subukan ulit mamaya.",
-  "calls.guestSignedIn": "Naka-sign in ka sa Parley. Sumali na lang gamit ang iyong account.",
-  "calls.guestName": "I-type ang iyong pangalan para sumali.",
-  "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
-  "calls.reminderUnavailable": "Hindi maitakda ang paalalang ito.",
-  "calls.reminderTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",
-  "media.cameraDenied": "Hindi magamit ng Parley ang iyong camera o mikropono. Payagan ang mga ito para sa site na ito sa mga setting ng browser, saka subukang muli.",
-  "media.cameraMissing": "Walang nakitang camera. Magkabit ng isa at subukang muli.",
-  "media.cameraBusy": "Ginagamit ng ibang app ang iyong camera. Isara ito at subukang muli.",
-  "media.cameraUnsupported": "Hindi kayang mag-record ng video dito ng browser na ito. Kailangan ng video message ang secure (HTTPS) na koneksyon.",
-  "qr.invalid": "Hindi na valid ang QR code na ito. Humingi ng bago.",
-  "qr.ownCode": "Ito ang sarili mong QR code.",
-  "qr.notParley": "Hindi Parley code ang QR code na iyan.",
-  "qr.noCode": "Walang nakitang QR code sa larawang iyan. Subukan ang larawang malinaw ang code at mas malaki ang sakop nito sa larawan.",
-  "qr.photoUnreadable": "Hindi mabuksan ang larawang iyan.",
-  "qr.cameraUnavailable": "Hindi available ang camera. Mag-scan na lang mula sa isang larawan.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Wala na rito ang channel na iyon. Tingnan ang link nito.",
+  "channels.invalid": "Hindi iyon na-save. Tingnan ang pangalan at paglalarawan, saka subukan ulit.",
+  "channels.nameRequired": "Bigyan ng pangalan ang channel.",
+  "channels.nameTooLong": "Hanggang {max} character lang ang pangalan ng channel.",
+  "channels.descriptionTooLong": "Hanggang {max} character lang ang paglalarawan.",
+  "channels.tooMany": "Masyadong maraming beses mo na itong ginawa. Maghintay sandali, saka subukan ulit.",
+  "channels.notOwner": "Ang may-ari lang ang maaaring mag-post sa channel na ito.",
+  "channels.followFirst": "Sundan ang channel na ito para mabasa ang mga post nito at makapag-react sa mga ito.",
+  "channels.ownerCannotUnfollow": "Hindi maaaring huminto sa pagsunod ang may-ari sa sarili niyang channel.",
+  "channels.bodyRequired": "Magsulat ng kahit ano, o magdagdag ng larawan, bago mag-post.",
+  "channels.bodyTooLong": "Hanggang {max} character lang ang isang post.",
+  "channels.mediaMissing": "Hindi natapos i-upload ang larawang iyon. I-attach ulit.",
+  "channels.mediaNotImage": "Mga larawan lang ang maaaring i-attach sa post.",
+  "channels.mediaUsed": "Na-post na ang larawang iyon.",
+  "channels.emojiInvalid": "Hindi iyan iisang emoji.",
+  "channels.postNotFound": "Wala na rito ang post na iyon.",
+  "e2e.directDevices": "May bagong device ang taong ito, kaya hindi naipadala ang mensahe. Subukan ulit ipadala.",
+  "channels.editWindowClosed": "Maaaring i-edit ang post sa loob ng 30 araw pagkatapos itong i-post.",
 };

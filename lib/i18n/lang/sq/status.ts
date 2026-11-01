@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const sq: Translation<typeof en> = {
-  privacyButton: "Privatësia e statusit",
-  newText: "Përditësim i ri me tekst",
+  "privacyButton": "Privatësia e statusit",
+  "newText": "Përditësim i ri me tekst",
   "mine.title": "Statusi im",
   "mine.label_one": "Statusi im, {count} përditësim",
   "mine.label_other": "Statusi im, {count} përditësime",
@@ -12,19 +12,19 @@ export const sq: Translation<typeof en> = {
   "mine.summary_other": "{count} përditësime · {time}",
   "mine.tapToAdd": "Prek për të shtuar një përditësim statusi",
   "mine.addMore": "Shto te statusi im",
-  recent: "Përditësime të fundit",
-  viewed: "Përditësime të shikuara",
-  muted: "Përditësime të heshtura",
+  "recent": "Përditësime të fundit",
+  "viewed": "Përditësime të shikuara",
+  "muted": "Përditësime të heshtura",
   "empty.title": "Ende asnjë përditësim nga kontaktet tuaja",
   "empty.text": "Ndani një mendim, një foto ose një video të shkurtër për të filluar.",
-  mute: "Heshto përditësimet",
-  unmute: "Hiq heshtjen e përditësimeve",
-  mutedToast: "Përditësimet e {name} u heshtën",
-  unmutedToast: "Heshtja për përditësimet e {name} u hoq",
-  newUpdate: "Përditësim i ri",
+  "mute": "Heshto përditësimet",
+  "unmute": "Hiq heshtjen e përditësimeve",
+  "mutedToast": "Përditësimet e {name} u heshtën",
+  "unmutedToast": "Heshtja për përditësimet e {name} u hoq",
+  "newUpdate": "Përditësim i ri",
   "tile.photo": "përditësim me foto",
   "tile.video": "përditësim me video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} përditësim",
   "tile.labelMany_other": "{name}: {what}, {count} përditësime",
   "tile.more": "Më shumë për {name}",
@@ -72,7 +72,7 @@ export const sq: Translation<typeof en> = {
   "story.views_other": "{count} shikime",
   "story.reactions_one": "{count} reagim",
   "story.reactions_other": "{count} reagime",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reagime të shpejta",
   "story.reactWith": "Reago me {emoji}",
   "story.moreReactions": "Më shumë reagime",
@@ -99,7 +99,7 @@ export const sq: Translation<typeof en> = {
   "privacy.only": "Ndaj vetëm me…",
   "privacy.onlySub": "Ndarë me {who}",
   "privacy.onlyEmpty": "Zgjidhni kush i sheh përditësimet tuaja",
-  "privacy.people_one": "{count} person",
+  "privacy.people_one": "{count} person", // en
   "privacy.people_other": "{count} persona",
   "privacy.sharedAll": "Statusi u ndahet të gjithë kontakteve tuaja",
   "privacy.hiddenFrom": "Statusi është fshehur nga {who}",
@@ -123,28 +123,17 @@ export const sq: Translation<typeof en> = {
   "mine.retryLabel": "Statusi im: një përditësim nuk u dërgua. Provo përsëri",
   "mine.discard": "Hiq përditësimin që nuk u dërgua",
   "time.justNow": "Tani pak",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Mbyll pa ndarë",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Shkronjat: {name}",
   "compose.backgrounds": "Sfondet",
-  "compose.audience": "Kush mund ta shohë këtë: {audience}",
-  "compose.tooLongTitle": "Ky video është {length}",
-  "compose.tooLongText": "Përditësimet me video mund të jenë deri në {max} sekonda. Zgjidhni një klip më të shkurtër.",
-  "compose.chooseAnother": "Zgjidh një video tjetër",
-  "font.sans": "E pastër",
-  "font.serif": "Serif",
-  "font.hand": "Dorëshkrim",
-  "font.condensed": "E ngjeshur",
-  "font.mono": "Makinë shkrimi",
-  "story.more": "Opsione të tjera",
-  "story.message": "Shkruaj {name}",
   "bg.teal": "Blu-jeshile",
   "bg.green": "E gjelbër",
   "bg.blue": "Blu",
-  "bg.indigo": "Indigo",
+  "bg.indigo": "Indigo", // en
   "bg.violet": "Manushaqe",
-  "bg.magenta": "Magenta",
+  "bg.magenta": "Magenta", // en
   "bg.rose": "Rozë",
   "bg.coral": "Koral",
   "bg.orange": "Portokalli",
@@ -152,98 +141,109 @@ export const sq: Translation<typeof en> = {
   "bg.slate": "Gri e kaltër",
   "bg.midnight": "Blu e errët",
   "bg.cream": "Krem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Kush mund ta shohë këtë: {audience}",
+  "compose.tooLongTitle": "Ky video është {length}",
+  "compose.tooLongText": "Përditësimet me video mund të jenë deri në {max} sekonda. Zgjidhni një klip më të shkurtër.",
+  "compose.chooseAnother": "Zgjidh një video tjetër",
+  "font.sans": "E pastër",
+  "font.serif": "Serif", // en
+  "font.hand": "Dorëshkrim",
+  "font.condensed": "E ngjeshur",
+  "font.mono": "Makinë shkrimi",
+  "story.more": "Opsione të tjera",
+  "story.message": "Shkruaj {name}",
+  "story.collageFrom_one": "Kolazh me {count} foto nga {name}",
+  "story.collageFrom_other": "Kolazh me {count} foto nga {name}",
+  "tile.voice": "përditësim zanor",
+  "tile.collage": "përditësim me kolazh",
+  "compose.removeLink": "Hiq pamjen paraprake të linkut",
+  "compose.videoSmaller": "Rreth {size} pasi të zvogëlohet",
+  "mention.list": "Persona për t’u përmendur",
+  "mention.add": "Përmend dikë",
+  "mention.you": "Ju ka përmendur",
+  "mention.alert": "{name} ju përmendi në statusin e tij",
+  "mention.alertBody": "Përditësim statusi",
+  "reshare.from": "Rindarë nga {name}",
+  "reshare.button": "Ndaj përsëri",
+  "reshare.failed": "Ai përditësim nuk mund të hapej për t’u ndarë përsëri.",
+  "reshare.gone": "Ai përditësim nuk është më i disponueshëm.",
+  "sticker.add": "Shto një pyetje ose anketë",
+  "sticker.title": "Shto një ngjitëse",
+  "sticker.editTitle": "Ndrysho ngjitësen",
+  "sticker.remove": "Hiq ngjitësen",
+  "sticker.kind": "Ngjitëse",
+  "sticker.question": "Pyetje",
+  "sticker.poll": "Anketë",
+  "sticker.questionDefault": "Më pyesni çfarëdo gjëje",
+  "sticker.questionLabel": "Pyetja juaj",
+  "sticker.questionNote": "Përgjigjet vijnë te ju si përgjigje private në bisedat tuaja. Askush tjetër nuk i sheh.",
+  "sticker.pollQuestion": "Bëni një pyetje",
+  "sticker.pollNote": "Vetëm ju i shihni rezultatet dhe kush votoi për çfarë. Votat janë të enkriptuara nga skaji në skaj.",
+  "sticker.answerPlaceholder": "Shkruani diçka…",
+  "sticker.answerLabel": "Përgjigjuni pyetjes së {name}",
+  "sticker.answerSend": "Dërgo përgjigjen",
+  "sticker.answerSent": "U dërgua te {name}",
+  "sticker.answersToChats": "Përgjigjet vijnë te bisedat tuaja",
+  "sticker.votes_one": "{count} votë",
+  "sticker.votes_other": "{count} vota",
+  "sticker.votesFor_one": "{count} votë",
+  "sticker.votesFor_other": "{count} vota",
+  "sticker.noVotes": "Ende asnjë votë",
+  "sticker.onlyOwner": "Vetëm {name} i sheh rezultatet",
+  "sticker.onlyYou": "Vetëm ju do t’i shihni rezultatet",
+  "sticker.results": "Rezultatet e anketës",
+  "sticker.votersFor": "Kush votoi për {option}",
+  "sticker.voted": "Votuat për {option}",
+  "voice.title": "Përditësim i ri zanor",
+  "voice.record": "Regjistro një përditësim zanor",
+  "voice.prompt": "Thoni diçka",
+  "voice.hint": "Deri në {max} sekonda",
+  "voice.start": "Nis regjistrimin",
+  "voice.stop": "Ndalo regjistrimin",
+  "voice.recording": "Po regjistrohet…",
+  "voice.ready": "Dëgjojeni përsëri, pastaj ndajeni",
+  "voice.again": "Regjistro përsëri",
+  "voice.play": "Luaj",
+  "voice.pause": "Pauzë",
+  "voice.share": "Ndaj përditësimin zanor",
+  "collage.open": "Bëj një kolazh",
+  "collage.title": "Kolazh i ri",
+  "collage.layouts": "Shtrimet",
+  "collage.layout.2-cols": "Pranë njëri-tjetrit",
+  "collage.layout.2-rows": "Njëra mbi tjetrën",
+  "collage.layout.3-top": "Një e madhe, dy poshtë",
+  "collage.layout.3-rows": "Tre rreshta",
+  "collage.layout.3-side": "Një e gjatë, dy pranë saj",
+  "collage.layout.4-grid": "Rrjet me katër",
+  "collage.layout.4-top": "Një e madhe, tre poshtë",
+  "collage.layout.4-rows": "Katër rreshta",
+  "collage.layout.5-split": "Dy sipër, tre poshtë",
+  "collage.layout.5-top": "Një e madhe, katër poshtë",
+  "collage.layout.6-grid": "Dy kolona, tre rreshta",
+  "collage.layout.6-tall": "Tre kolona, dy rreshta",
+  "collage.photo": "Foto {n} nga {count}",
+  "collage.swap": "Këmbe me foton e radhës",
+  "collage.remove": "Hiq këtë foto",
+  "collage.add": "Shto foto",
+  "collage.share": "Ndaj kolazhin",
+  "collage.tooMany": "Një kolazh mund të ketë deri në {max} foto.",
+  "collage.needTwo": "Zgjidhni nga {min} deri në {max} foto për një kolazh.",
   "strip.yourStory": "Historia jote",
   "empty.addStory": "Shto një histori",
   "story.replyPill": "Dërgo mesazh",
   "story.seenBy": "Shikuar nga",
   "compose.tools": "Veglat e historisë",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muzika",
+  "music.add": "Shto muzikë",
+  "music.change": "Muzika: {title}. Ndryshoje",
+  "music.remove": "Hiq muzikën",
+  "music.choose": "Zgjidhni një këngë",
+  "music.chooseNote": "Nga muzika në telefonin ose kompjuterin tuaj. 15 sekondat që zgjidhni luhen me përditësimin tuaj.",
+  "music.tooBig": "Ai skedar është shumë i madh. Zgjidhni një këngë nën 60 MB.",
+  "music.unreadable": "Ai skedar nuk mund të luhet. Zgjidhni një këngë tjetër.",
+  "music.listen": "Dëgjo",
+  "music.stop": "Ndalo",
+  "music.part": "Pjesa e këngës që luhet",
+  "music.dragNote": "Tërhiqeni përgjatë këngës për të zgjedhur 15 sekondat që do të luhen.",
+  "music.another": "Zgjidh tjetër",
 };

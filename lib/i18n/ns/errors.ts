@@ -219,7 +219,7 @@ export const en = {
   "message.eventPlace": "The place is too long. Keep it under 120 characters.",
   "message.editWindowClosed": "A message can be edited for 15 minutes after it’s sent.",
   "message.unsendWindowClosed": "A message can be deleted for everyone within 60 hours of sending it.",
-  "message.pinLimit": "A chat can have up to 3 pinned messages. Unpin one first.",
+  "message.pinLimit": "A chat can have up to {count} pinned messages. Unpin one first.",
   "message.pinUnavailable": "That pin time isn’t available.",
   "groups.requestGone": "That request isn’t waiting any more.",
   "folders.tooMany": "You have reached the limit for chat folders.",

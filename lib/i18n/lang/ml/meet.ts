@@ -45,8 +45,8 @@ export const ml: Translation<typeof en> = {
   "interestGroup.home": "ഭക്ഷണം, വീട്, കുടുംബം",
   "interestGroup.learn": "പഠനവും ജോലിയും",
   "interestGroup.world": "യാത്രയും കമ്മ്യൂണിറ്റിയും",
-  within: "{km} കിലോമീറ്ററിനുള്ളിൽ",
-  kmUnder: "1 കിലോമീറ്ററിൽ താഴെ",
+  "within": "{km} കിലോമീറ്ററിനുള്ളിൽ",
+  "kmUnder": "1 കിലോമീറ്ററിൽ താഴെ",
   "range.km": "{km} കിലോമീറ്റർ",
   "range.2": "നിങ്ങളുടെ അയൽപക്കം",
   "range.10": "നിങ്ങളുടെ നഗരഭാഗം",
@@ -131,8 +131,8 @@ export const ml: Translation<typeof en> = {
   "reason.mutual_other": "{count} പൊതു സുഹൃത്തുക്കൾ",
   "sayHi.title": "{name} നോട് ഹായ് പറയുക",
   "sayHi.text": "വേണമെങ്കിൽ ഒരു ചെറിയ കുറിപ്പ് ചേർക്കുക. {name} ന് സ്വീകരിക്കാം അല്ലെങ്കിൽ നിരസിക്കാം. വേണ്ടെന്ന് പറഞ്ഞാൽ മറ്റാരെയും അറിയിക്കില്ല, {days} ദിവസം കഴിഞ്ഞ് നിങ്ങൾക്ക് വീണ്ടും ചോദിക്കാം.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "അവർക്ക് സ്വീകരിക്കാം അല്ലെങ്കിൽ നിരസിക്കാം. വേണ്ടെന്ന് പറഞ്ഞാൽ അവിടെ തീരും, {days} ദിവസം കഴിഞ്ഞ് നിങ്ങൾക്ക് വീണ്ടും ചോദിക്കാം.",
+  "sayHi.noteLabel": "വേണമെങ്കിൽ ഒരു ചെറിയ കുറിപ്പ് ചേർക്കുക",
   "sayHi.note": "നിങ്ങളുടെ കുറിപ്പ്",
   "sayHi.notePlaceholder": "എന്തിനെക്കുറിച്ചാണ് സംസാരിക്കാൻ ആഗ്രഹിക്കുന്നത്?",
   "sayHi.count": "{max} ൽ {count}",

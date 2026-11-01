@@ -7,35 +7,43 @@ export const ca: Translation<typeof en> = {
   "scam.block": "Bloqueja",
   "scam.report": "Informa",
   "scam.trust": "Confia en aquest xat",
-  gone: "Aquest xat ja no és aquí",
+  "gone": "Aquest xat ja no és aquí",
   "goneText": "Potser s’ha eliminat, o l’enllaç pot ser incorrecte. Els seus altres xats són a la llista.",
-  label: "Xat amb {name}",
-  blocked: "Bloquejat",
-  tapForInfo: "Toqui per veure la informació",
-  channelSubtitle_one: "{count} membre · Anuncis",
-  channelSubtitle_other: "{count} membres · Anuncis",
-  noLongerIn: "Ja no és en aquest grup",
-  justYou: "Només vostè",
-  typingNames_one: "{names} està escrivint",
-  typingNames_other: "{names} estan escrivint",
-  typingNamed: "{name} està escrivint",
-  typingSomeone: "Algú està escrivint",
-  recordingNames_one: "{names} està gravant àudio",
-  recordingNames_other: "{names} estan gravant àudio",
-  moreOptions: "Més opcions",
-  youBlocked: "Ha bloquejat {name}.",
-  unblock: "Desbloqueja",
-  adminsOnlyChannel: "Només els administradors poden publicar en aquest canal.",
-  adminsOnlySend: "Només els administradors poden enviar missatges",
-  clearBody: "Els missatges s’eliminen de la seva còpia d’aquest xat. El xat es queda a la seva llista.",
-  edited: "Editat",
-  forwarded: "Reenviat",
-  someone: "Algú",
-  statusQuote: "{name} · Estat",
-  unreadDivider_one: "{count} missatge no llegit",
-  unreadDivider_other: "{count} missatges no llegits",
-  deleteMany_one: "Vol eliminar {count} missatge?",
-  deleteMany_other: "Vol eliminar {count} missatges?",
+  "label": "Xat amb {name}",
+  "blocked": "Bloquejat",
+  "tapForInfo": "Toqui per veure la informació",
+  "channelSubtitle_one": "{count} membre · Anuncis",
+  "channelSubtitle_other": "{count} membres · Anuncis",
+  "noLongerIn": "Ja no és en aquest grup",
+  "justYou": "Només vostè",
+  "typingNames_one": "{names} està escrivint",
+  "typingNames_other": "{names} estan escrivint",
+  "typingNamed": "{name} està escrivint",
+  "typingSomeone": "Algú està escrivint",
+  "recordingNames_one": "{names} està gravant àudio",
+  "recordingNames_other": "{names} estan gravant àudio",
+  "recordingVideoNames_one": "{names} està gravant vídeo",
+  "recordingVideoNames_other": "{names} estan gravant vídeo",
+  "moreOptions": "Més opcions",
+  "youBlocked": "Ha bloquejat {name}.",
+  "unblock": "Desbloqueja",
+  "adminsOnlyChannel": "Només els administradors poden publicar en aquest canal.",
+  "adminsOnlySend": "Només els administradors poden enviar missatges",
+  "clearBody": "Els missatges s’eliminen de la seva còpia d’aquest xat. El xat es queda a la seva llista.",
+  "edited": "Editat",
+  "forwarded": "Reenviat",
+  "someone": "Algú",
+  "statusQuote": "{name} · Estat",
+  "statusAnswer": "{name} · Pregunta",
+  "statusMention.label": "Menció a l’estat",
+  "statusMention.theirs": "{name} l’ha esmentat al seu estat",
+  "statusMention.mine": "Ha esmentat aquesta persona al seu estat",
+  "statusMention.view": "Mostra",
+  "statusMention.gone": "Aquesta actualització d’estat ha acabat.",
+  "unreadDivider_one": "{count} missatge no llegit",
+  "unreadDivider_other": "{count} missatges no llegits",
+  "deleteMany_one": "Vol eliminar {count} missatge?",
+  "deleteMany_other": "Vol eliminar {count} missatges?",
   "call.video": "Videotrucada",
   "call.voice": "Trucada de veu",
   "search.inChat": "Cerca al xat",
@@ -44,6 +52,11 @@ export const ca: Translation<typeof en> = {
   "search.found_other": "{count} trobats",
   "search.close": "Tanca la cerca",
   "search.none": "Cap missatge coincideix.",
+  "search.byDate": "Cerca per data",
+  "search.byDateTitle": "Ves a una data",
+  "search.byDateEmpty": "Encara no hi ha missatges.",
+  "search.byDateNote": "Triï un dia amb missatges, des del {from}, per anar al primer missatge d’aquell dia.",
+  "search.filters": "Filtres de cerca",
   "select.cancel": "Cancel·la la selecció",
   "pinned.go": "Vés al missatge fixat",
   "pinned.one": "Missatge fixat",
@@ -61,13 +74,18 @@ export const ca: Translation<typeof en> = {
   "scheduled.on": "Trucada el {day} a les {time}",
   "scheduled.video": "vídeo",
   "scheduled.voice": "veu",
+  "intro.encrypted": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest xat els poden llegir, escoltar o compartir.",
+  "intro.learnMore": "Més informació",
   "intro.channel": "Només els administradors publiquen en aquest canal.",
+  "intro.encryptedGroup": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest grup els poden llegir, escoltar o compartir.",
+  "intro.sealed": "Els missatges i les trucades estan xifrats d’extrem a extrem.",
+  "intro.sealedGroup": "Els missatges i les trucades d’aquest grup estan xifrats d’extrem a extrem.",
   "intro.self": "Només vostè pot llegir el que escriu aquí.",
   "intro.disappearing": "Desapareix després de {length}",
   "export.deleted": "(eliminat)",
   "forward.title": "Reenvia a",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Mostra’n més",
+  "text.less": "Mostra’n menys",
   "forward.done_one": "Reenviat",
   "forward.done_other": "{count} missatges reenviats",
   "forward.partial_one": "S’ha reenviat {count}. Els missatges de visualització única i les ubicacions en directe no es poden reenviar.",
@@ -94,9 +112,10 @@ export const ca: Translation<typeof en> = {
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} fotos",
   "preview.video": "Vídeo",
-  "preview.document": "Document",
+  "preview.document": "Document", // en
   "preview.voice": "Missatge de veu",
   "preview.voiceLength": "Missatge de veu · {seconds} s",
+  "preview.videoNote": "Missatge de vídeo",
   "preview.contact": "Contacte",
   "preview.contactNamed": "Contacte · {name}",
   "preview.poll": "Enquesta",
@@ -108,6 +127,7 @@ export const ca: Translation<typeof en> = {
   "preview.liveEnded": "La ubicació en directe ha acabat",
   "preview.sticker": "Adhesiu",
   "preview.message": "Missatge",
+  "preview.statusMention": "Menció a l’estat",
   "waiting": "S’espera aquest missatge. Pot trigar una estona.",
   "askAgain": "Torna a demanar",
   "askedAgain": "S’ha tornat a demanar. Arribarà quan el seu dispositiu estigui en línia.",
@@ -116,10 +136,57 @@ export const ca: Translation<typeof en> = {
   "event.send": "Envia l’esdeveniment",
   "event.title": "Nom de l’esdeveniment",
   "event.place": "Lloc (opcional)",
+  "event.past": "Triï una hora que encara no hagi passat.",
   "event.going": "Hi aniré",
   "event.maybe": "Potser",
   "event.cantGo": "No hi puc anar",
   "event.goingNames": "Hi van: {names}",
+  "event.remind.title": "Recorda-m’ho",
+  "event.remind.atTime": "A l’hora",
+  "event.remind.min15": "15 minuts abans",
+  "event.remind.hour1": "1 hora abans",
+  "event.remind.day1": "1 dia abans",
+  "event.remind.none": "No m’ho recordis",
+  "event.remind.on": "Recordatori · {when}",
+  "event.remind.off": "Recorda-m’ho",
+  "event.remind.done": "Se li recordarà {when}",
+  "event.remind.alertTitle": "Recordatori d’esdeveniment",
+  "event.remind.startsNow": "Comença ara · {time}",
+  "event.remind.startsAt": "Comença a les {time}",
+  "event.remind.startsTomorrow": "Comença demà a les {time}",
+  "event.remind.open": "Obre l’esdeveniment",
+  "event.remind.form": "Recorda-ho a qui hi va",
+  "event.remind.formHint": "Tothom qui respon «Hi aniré» rep un recordatori en aquell moment. Cadascú pot canviar el seu.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Afegeix al calendari",
+  "event.calendar.title": "Afegeix al calendari",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Obre Google Calendar amb l’esdeveniment ja emplenat",
+  "event.calendar.file": "Fitxer de calendari (.ics)",
+  "event.calendar.fileHint": "Per a Apple Calendar, Outlook i la majoria d’aplicacions de calendari",
+  "event.calendar.note": "El nom, l’hora i el lloc de l’esdeveniment surten de Parley cap al calendari que triï.",
+  "event.calendar.saved": "Fitxer de calendari desat",
+  "event.calendar.from": "D’un xat de Parley",
+  "event.past.card": "Aquest esdeveniment ja ha passat",
   "doc.pages_one": "{count} pàgina",
   "doc.pages_other": "{count} pàgines",
   "doc.download": "Descarrega",
@@ -174,6 +241,24 @@ export const ca: Translation<typeof en> = {
   "voice.locked": "Gravant. Envii-la quan hagi acabat.",
   "voice.cancelled": "Gravació eliminada",
   "voice.level": "Nivell de so",
+  "videoNote.record": "Grava un missatge de vídeo",
+  "videoNote.holdHint": "Mantingui premut per gravar vídeo, i deixi anar per enviar",
+  "videoNote.switchToVideo": "Canvia a missatge de vídeo",
+  "videoNote.switchToVoice": "Canvia a missatge de veu",
+  "videoNote.send": "Envia el missatge de vídeo",
+  "videoNote.flip": "Canvia de càmera",
+  "videoNote.camera": "Previsualització de la càmera",
+  "videoNote.time": "Temps gravat",
+  "videoNote.locked": "Gravant un missatge de vídeo. Enviï’l quan hagi acabat.",
+  "videoNote.hold": "Gravant un missatge de vídeo. Deixi anar per enviar-lo.",
+  "videoNote.limitSent": "Els missatges de vídeo poden durar fins a 1 minut, així que s’ha enviat el seu.",
+  "videoNote.play": "Reprodueix el missatge de vídeo",
+  "videoNote.pause": "Atura el missatge de vídeo",
+  "videoNote.length": "Missatge de vídeo · {length}",
+  "videoNote.load": "Carrega el missatge de vídeo",
+  "videoNote.muted": "Es reprodueix sense so",
+  "videoNote.yours": "El seu missatge de vídeo",
+  "videoNote.theirs": "Un missatge de vídeo",
   "mention.message": "Envia un missatge a {name}",
   "mention.everyone": "Tothom d’aquest grup",
   "mention.list": "Menciona algú",
@@ -204,6 +289,21 @@ export const ca: Translation<typeof en> = {
   "location.shareLive": "Comparteix la ubicació en directe",
   "location.liveHint": "S’actualitza aquí aproximadament cada 15 segons mentre Parley estigui obert en aquest dispositiu.",
   "location.liveFor": "Comparteix la ubicació en directe durant",
+  "location.openGoogle": "Obre a Google Maps",
+  "location.modes": "Què compartir",
+  "location.mode.current": "Actual",
+  "location.mode.live": "En directe",
+  "location.mode.search": "Cerca",
+  "location.mode.pin": "Fixa un punt",
+  "location.searchPlaceholder": "Cerca un lloc",
+  "location.searchTitle": "Cerca un lloc",
+  "location.searchHint": "Escrigui un lloc o una adreça. Els resultats apareixen mentre escriu.",
+  "location.searchEmpty": "Res no coincideix amb «{query}».",
+  "location.searchFailed": "La cerca de llocs no està disponible ara mateix. Torni-ho a provar d’aquí a una estona.",
+  "location.sendPlace": "Envia aquest lloc",
+  "location.pinHint": "Arrossegui el mapa fins que l’agulla quedi sobre el punt que vol enviar.",
+  "location.sendSpot": "Envia aquest punt",
+  "location.pinned": "Punt fixat",
   "emoji.smileys": "Cares",
   "emoji.gestures": "Gestos",
   "emoji.hearts": "Cors",
@@ -213,7 +313,7 @@ export const ca: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Adhesius",
   "emoji.insert": "Insereix {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Cerca emojis",
   "emoji.recent": "Usats recentment",
   "emoji.activities": "Activitats",
@@ -237,12 +337,54 @@ export const ca: Translation<typeof en> = {
   "contactSheet.contacts": "Contactes",
   "contactSheet.noMatch": "Encara no coincideix ningú.",
   "contactSheet.empty": "Els seus contactes apareixen aquí quan hagi xatejat o trucat a algú.",
+  "sticker.search": "Cerca adhesius",
+  "sticker.searchNote": "Cerca pels noms dels adhesius",
+  "sticker.noResults": "Cap adhesiu coincideix amb “{query}”",
+  "sticker.sections": "Paquets d’adhesius",
+  "sticker.recent": "Recents",
+  "sticker.favourites": "Preferits",
+  "sticker.yours": "Els seus adhesius",
+  "sticker.create": "Crea",
+  "sticker.createLabel": "Crea un adhesiu a partir d’una foto",
+  "sticker.sendNamed": "Envia l’adhesiu: {name}",
+  "sticker.sendPicture": "Envia aquest adhesiu",
+  "sticker.addFavourite": "Afegeix a preferits",
+  "sticker.removeFavourite": "Treu de preferits",
+  "sticker.favourited": "S’ha afegit als adhesius preferits",
+  "sticker.unfavourited": "S’ha tret dels adhesius preferits",
+  "sticker.favouriteFailed": "No s’ha pogut desar aquest adhesiu en aquest dispositiu.",
+  "sticker.delete": "Elimina l’adhesiu",
+  "sticker.deleted": "S’ha eliminat l’adhesiu",
+  "sticker.credit": "Adhesius animats de Noto Emoji de Google, amb llicència CC BY 4.0",
+  "stickerMaker.title": "Adhesiu nou",
+  "stickerMaker.preview": "Així es veurà el seu adhesiu",
+  "stickerMaker.hint": "Arrossegui la foto per col·locar-la. Pessigui o faci servir el control lliscant per ampliar.",
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Apropa",
+  "stickerMaker.zoomOut": "Allunya",
+  "stickerMaker.shape": "Forma de l’adhesiu",
+  "stickerMaker.rounded": "Arrodonit",
+  "stickerMaker.cutOut": "Retalla la persona",
+  "stickerMaker.cutting": "Cercant la persona…",
+  "stickerMaker.noPerson": "En aquesta foto no hi ha ningú per retallar, així que l’adhesiu queda arrodonit.",
+  "stickerMaker.cutFailed": "El retall no està disponible en aquest dispositiu, així que l’adhesiu queda arrodonit.",
+  "stickerMaker.outline": "Contorn blanc",
+  "stickerMaker.send": "Envia l’adhesiu",
   "wallpaper.title": "Tema del xat",
   "wallpaper.applied": "S’ha aplicat {name}",
   "wallpaper.chatOnly": "Els temes del xat només s’apliquen a aquest xat.",
   "wallpaper.defaultHint": "S’utilitza per als xats sense tema propi.",
   "wallpaper.default": "Per defecte",
-  "wallpaper.paper": "Paper",
+  "wallpaper.doodles": "Gargots",
+  "wallpaper.sage": "Sàlvia",
+  "wallpaper.mint": "Menta",
+  "wallpaper.sky": "Cel",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Rosa pàl·lid",
+  "wallpaper.peach": "Préssec",
+  "wallpaper.butter": "Mantega",
+  "wallpaper.paper": "Paper", // en
   "wallpaper.dusk": "Crepuscle",
   "wallpaper.ocean": "Oceà",
   "wallpaper.ember": "Brasa",
@@ -268,11 +410,11 @@ export const ca: Translation<typeof en> = {
   "info.sentToChannel_one": "Enviat a {count} altra persona d’aquest canal.",
   "info.sentToChannel_other": "Enviat a {count} altres persones d’aquest canal.",
   "preview.deletedYou": "Ha eliminat aquest missatge",
-  deleteOne: "Vol eliminar el missatge?",
-  scrollDown: "Vés al missatge més recent",
+  "deleteOne": "Vol eliminar el missatge?",
+  "scrollDown": "Vés al missatge més recent",
   "messages": "Missatges",
-  newBelow_one: "{count} missatge nou",
-  newBelow_other: "{count} missatges nous",
+  "newBelow_one": "{count} missatge nou",
+  "newBelow_other": "{count} missatges nous",
   "react.more": "Més reaccions",
   "react.title": "Reaccions",
   "react.all": "Totes {count}",
@@ -309,399 +451,302 @@ export const ca: Translation<typeof en> = {
   "schedule.period": "AM o PM",
   "info.noTime": "Hora no registrada",
   "msg.privately": "Envia un missatge en privat",
-  "recordingVideoNames_one": "{names} està gravant vídeo",
-  "recordingVideoNames_other": "{names} estan gravant vídeo",
-  "preview.videoNote": "Missatge de vídeo",
-  "videoNote.record": "Grava un missatge de vídeo",
-  "videoNote.holdHint": "Mantingui premut per gravar vídeo, i deixi anar per enviar",
-  "videoNote.switchToVideo": "Canvia a missatge de vídeo",
-  "videoNote.switchToVoice": "Canvia a missatge de veu",
-  "videoNote.send": "Envia el missatge de vídeo",
-  "videoNote.flip": "Canvia de càmera",
-  "videoNote.camera": "Previsualització de la càmera",
-  "videoNote.time": "Temps gravat",
-  "videoNote.locked": "Gravant un missatge de vídeo. Enviï’l quan hagi acabat.",
-  "videoNote.hold": "Gravant un missatge de vídeo. Deixi anar per enviar-lo.",
-  "videoNote.limitSent": "Els missatges de vídeo poden durar fins a 1 minut, així que s’ha enviat el seu.",
-  "videoNote.play": "Reprodueix el missatge de vídeo",
-  "videoNote.pause": "Atura el missatge de vídeo",
-  "videoNote.length": "Missatge de vídeo · {length}",
-  "videoNote.load": "Carrega el missatge de vídeo",
-  "videoNote.muted": "Es reprodueix sense so",
-  "videoNote.yours": "El seu missatge de vídeo",
-  "videoNote.theirs": "Un missatge de vídeo",
-  "intro.encrypted": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest xat els poden llegir, escoltar o compartir.",
-  "intro.learnMore": "Més informació",
-  "intro.encryptedGroup": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest grup els poden llegir, escoltar o compartir.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Triï una hora que encara no hagi passat.",
-  "wallpaper.doodles": "Gargots",
-  "wallpaper.sage": "Sàlvia",
-  "wallpaper.mint": "Menta",
-  "wallpaper.sky": "Cel",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavanda",
-  "wallpaper.blush": "Rosa pàl·lid",
-  "wallpaper.peach": "Préssec",
-  "wallpaper.butter": "Mantega",
-  "sticker.search": "Cerca adhesius",
-  "sticker.searchNote": "Cerca pels noms dels adhesius",
-  "sticker.noResults": "Cap adhesiu coincideix amb “{query}”",
-  "sticker.sections": "Paquets d’adhesius",
-  "sticker.recent": "Recents",
-  "sticker.favourites": "Preferits",
-  "sticker.yours": "Els seus adhesius",
-  "sticker.create": "Crea",
-  "sticker.createLabel": "Crea un adhesiu a partir d’una foto",
-  "sticker.sendNamed": "Envia l’adhesiu: {name}",
-  "sticker.addFavourite": "Afegeix a preferits",
-  "sticker.removeFavourite": "Treu de preferits",
-  "sticker.favourited": "S’ha afegit als adhesius preferits",
-  "sticker.unfavourited": "S’ha tret dels adhesius preferits",
-  "sticker.favouriteFailed": "No s’ha pogut desar aquest adhesiu en aquest dispositiu.",
-  "sticker.delete": "Elimina l’adhesiu",
-  "sticker.deleted": "S’ha eliminat l’adhesiu",
-  "sticker.credit": "Adhesius animats de Noto Emoji de Google, amb llicència CC BY 4.0",
-  "stickerMaker.title": "Adhesiu nou",
-  "stickerMaker.preview": "Així es veurà el seu adhesiu",
-  "stickerMaker.hint": "Arrossegui la foto per col·locar-la. Pessigui o faci servir el control lliscant per ampliar.",
-  "stickerMaker.zoom": "Zoom",
-  "stickerMaker.zoomIn": "Apropa",
-  "stickerMaker.zoomOut": "Allunya",
-  "stickerMaker.shape": "Forma de l’adhesiu",
-  "stickerMaker.rounded": "Arrodonit",
-  "stickerMaker.cutOut": "Retalla la persona",
-  "stickerMaker.cutting": "Cercant la persona…",
-  "stickerMaker.noPerson": "En aquesta foto no hi ha ningú per retallar, així que l’adhesiu queda arrodonit.",
-  "stickerMaker.cutFailed": "El retall no està disponible en aquest dispositiu, així que l’adhesiu queda arrodonit.",
-  "stickerMaker.outline": "Contorn blanc",
-  "stickerMaker.send": "Envia l’adhesiu",
-  "sticker.sendPicture": "Envia aquest adhesiu",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Reenviat moltes vegades",
+  "forward.search": "Cerca xats",
+  "forward.picked": "Xats triats",
+  "forward.chats": "Xats",
+  "forward.unpick": "Treu {name}",
+  "forward.send": "Envia",
+  "forward.count": "{n} de {max}",
+  "forward.pickOne": "Triï un xat",
+  "forward.pickUpTo": "Triï fins a {count} xats",
+  "forward.forwardedNote": "Aquest missatge ja s’havia reenviat, així que només es pot enviar a un grup alhora.",
+  "forward.manyNote": "Reenviat moltes vegades. Per frenar els rumors, només es pot enviar a un xat alhora.",
+  "forward.limitChats": "Pot reenviar a un màxim de {count} xats alhora",
+  "forward.limitGroups": "Un missatge reenviat només es pot enviar a un grup alhora",
+  "forward.noMatch": "Cap xat coincideix amb «{query}»",
+  "forward.noChats": "Encara no hi ha xats on reenviar",
+  "forward.doneChats_one": "Reenviat a {count} xat",
+  "forward.doneChats_other": "Reenviat a {count} xats",
+  "forward.doneChats_many": "Reenviat a {count} de xats",
+  "searchWeb.action": "Cerca al web",
+  "searchWeb.title": "Vol cercar al web?",
+  "searchWeb.body": "Les paraules d’aquest missatge s’envien a Google en una pestanya nova, fora de Parley, perquè pugui comprovar si són certes. No s’hi envia res més del xat.",
+  "searchWeb.go": "Cerca",
+  "preview.payment": "Pagament",
+  "preview.paymentRequest": "Sol·licitud de pagament",
+  "pay.preview.request": "Sol·licitud de {amount}",
+  "pay.preview.send": "Pagament de {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Pagament",
+  "pay.copyId": "Copia l’ID d’UPI",
+  "pay.note.unverified": "Parley no mou diners i no pot veure els pagaments. «Pagat» i «Rebut» són el que la gent toca aquí, així que comprovi l’aplicació d’UPI o el banc abans de fiar-s’hi.",
+  "pay.note.appRefuses": "Si l’aplicació d’UPI no vol obrir aquest pagament, pagui {id} des de l’aplicació vostè mateix o escanegi el codi QR.",
+  "pay.chooser": "Paga amb",
+  "pay.payShare": "Paga {amount}",
+  "pay.payWithUpi": "Paga amb UPI",
+  "pay.iPaid": "Ja he pagat",
+  "pay.shareId": "Comparteix el meu ID d’UPI",
+  "pay.shared": "El seu ID d’UPI és a la targeta",
+  "pay.received": "Rebut",
+  "pay.notReceived": "No rebut",
+  "pay.label.send": "Pagament",
+  "pay.label.split_one": "Repartir la despesa · {count} persona",
+  "pay.label.split_other": "Repartir la despesa · {count} persones",
+  "pay.label.split_many": "Repartir la despesa · {count} de persones",
+  "pay.label.request": "Sol·licitud de pagament",
+  "pay.stranger.title": "{name} no és als seus contactes.",
+  "pay.stranger.body": "Pagui només persones que conegui.",
+  "pay.stranger.bodySend": "Mai no necessita un PIN ni un codi per rebre diners.",
+  "pay.details": "Detalls",
+  "pay.detailsTitle": "Detalls del pagament",
+  "pay.qr.title": "Paga amb UPI",
+  "pay.qr.noApp": "No s’ha obert cap aplicació d’UPI en aquest telèfon. Escanegi aquest codi des d’un telèfon que en tingui una.",
+  "pay.noAppToast": "Aquest telèfon no té cap aplicació d’UPI. Als Detalls de la targeta hi ha el codi QR per escanejar des d’un altre telèfon.",
+  "pay.qr.to": "a {name}",
+  "pay.qr.toFor": "a {name} · {note}",
+  "pay.qr.label": "Codi QR d’UPI per pagar {amount} a {name}",
+  "pay.qr.scan": "Escanegi’l amb qualsevol aplicació d’UPI",
+  "pay.qr.scanShare": "Escanegi per pagar {amount} des d’un altre telèfon",
+  "pay.upiId": "ID d’UPI",
+  "pay.strangerSheet.title": "Vol pagar algú que no coneix?",
+  "pay.strangerSheet.body": "{name} no és als seus contactes. Els estafadors envien sol·licituds de pagament que semblen reals: pagui només si sap qui és i per a què és.",
+  "pay.strangerSheet.tip1": "L’aplicació d’UPI mostra a quin compte paga. Comprovi el nom abans d’introduir el PIN.",
+  "pay.strangerSheet.tip2": "Mai no cal introduir el PIN d’UPI per rebre diners.",
+  "pay.strangerSheet.payAnyway": "Paga igualment",
+  "pay.cancel.title": "Vol cancel·lar aquesta sol·licitud?",
+  "pay.cancel.body": "La targeta indicarà que s’ha cancel·lat, i ningú no podrà pagar-la des de Parley.",
+  "pay.cancel.action": "Cancel·la la sol·licitud",
+  "pay.cancel.sendTitle": "Vol cancel·lar aquest pagament?",
+  "pay.cancel.sendBody": "La targeta indicarà que s’ha cancel·lat. Si ja ha pagat a l’aplicació d’UPI, això no ho desfà.",
+  "pay.cancel.sendAction": "Cancel·la el pagament",
+  "pay.status.due": "Encara no pagat",
+  "pay.status.dueYou": "Encara no pagat",
+  "pay.status.waiting": "Esperant que {name} pagui",
+  "pay.status.paid": "Pagat · esperant que {name} ho confirmi",
+  "pay.status.paidYou": "Pagat · esperant que ho confirmi",
+  "pay.status.received": "Rebut · confirmat per {name}",
+  "pay.status.receivedYou": "Rebut · vostè ho ha confirmat",
+  "pay.status.missing": "{name} diu que no ha arribat",
+  "pay.status.missingYou": "Ha dit que no ha arribat",
+  "pay.status.declined": "{name} ho ha rebutjat",
+  "pay.status.declinedYou": "Ho ha rebutjat",
+  "pay.status.askedId": "{name} vol pagar-li. Comparteixi el seu ID d’UPI per rebre el pagament.",
+  "pay.status.waitingId": "Esperant l’ID d’UPI de {name}",
+  "pay.status.cancelled": "{name} ha cancel·lat aquesta sol·licitud",
+  "pay.status.cancelledYou": "Ha cancel·lat aquesta sol·licitud",
+  "pay.status.cancelledSend": "{name} ha cancel·lat aquest pagament",
+  "pay.status.cancelledSendYou": "Ha cancel·lat aquest pagament",
+  "pay.status.cancelledSplit": "Cancel·lat",
+  "pay.tally": "{received} de {total} rebuts",
+  "pay.confirmShort": "Confirma",
+  "pay.chip.due": "No pagat",
+  "pay.chip.paid": "Pagat",
+  "pay.chip.received": "Rebut",
+  "pay.chip.missing": "No rebut",
+  "pay.chip.declined": "Rebutjat",
+  "pay.paid.title": "Marca com a pagat",
+  "pay.paid.body": "Faci saber a {name} que ha pagat {amount}. Se li demanarà que confirmi que ha arribat.",
+  "pay.paid.utr": "ID de transacció d’UPI (opcional)",
+  "pay.paid.utrHint": "L’UTR de 12 dígits o l’ID de transacció que mostra l’aplicació d’UPI després de pagar.",
+  "pay.paid.notYet": "Encara no",
+  "pay.confirm.title": "Pagament de {name}",
+  "pay.confirm.said": "{name} diu que li ha pagat {amount}. Ha arribat al seu compte?",
+  "pay.confirm.notSaid": "{name} encara no ha dit que li hagi pagat {amount}. Marqui-ho com a rebut si li ha arribat d’una altra manera.",
+  "pay.confirm.check": "Comprovi primer l’aplicació d’UPI o el banc: Parley no pot veure els pagaments.",
+  "pay.utr": "ID de transacció",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
+  "pay.detail.paid": "Pagat · {time}",
+  "pay.detail.received": "Rebut · {time}",
+  "pay.detail.missing": "No rebut · {time}",
+  "pay.payTo": "Pagar a",
+  "pay.noIdYet": "Encara no s’ha compartit cap ID d’UPI",
+  "pay.from": "De",
+  "pay.who": "Qui paga",
+  "pay.markReceived": "Marca com a rebut",
+  "pay.unpaid": "Encara no he pagat",
+  "pay.decline": "Rebutja la sol·licitud",
+  "pay.declineSend": "Rebutja el pagament",
+  "pay.sheetTitle": "Pagament",
+  "pay.form.request": "Demana diners",
+  "pay.form.send": "Envia diners",
+  "pay.form.payWho": "A qui paga?",
   "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
+  "pay.form.amount": "Import",
+  "pay.form.limit": "Fins a {max} per pagament",
+  "pay.form.each_one": "{each} d’una persona",
+  "pay.form.each_other": "{each} de cada una de les {count} persones",
+  "pay.form.each_many": "{each} de cada una de les {count} de persones",
+  "pay.form.eachWithYou_one": "{each} cadascú, dividit en {count} part amb vostè",
+  "pay.form.eachWithYou_other": "{each} cadascú, dividit en {count} parts amb vostè",
+  "pay.form.eachWithYou_many": "{each} cadascú, dividit en {count} de parts amb vostè",
+  "pay.form.notePlaceholder": "Per a què és? (opcional)",
+  "pay.form.note": "Nota",
+  "pay.form.splitWith": "Repartir amb",
+  "pay.form.all": "Tots",
+  "pay.form.none": "Cap",
+  "pay.form.equally": "A parts iguals",
+  "pay.form.custom": "Imports personalitzats",
+  "pay.form.withMe": "Incloure la meva part",
+  "pay.form.withMeSub": "Ha pagat el compte i es queda la seva part",
+  "pay.form.shareOf": "Part de {name}",
+  "pay.form.paidTo": "Es paga al seu ID d’UPI",
+  "pay.form.change": "Canvia",
+  "pay.form.savedForNext": "Desat a Configuració → Pagaments per a la propera vegada. Les persones només el veuen a les targetes que els enviï.",
+  "pay.form.idFromCard": "D’una targeta de pagament que {name} ha enviat",
+  "pay.form.noIdKnown": "{name} encara no ha compartit cap ID d’UPI amb vostè. Parley el demanarà a la targeta i podrà pagar quan el comparteixi.",
+  "pay.form.footnote": "Paga i cobra a la seva pròpia aplicació d’UPI. Parley mai no veu les seves dades bancàries ni el seu PIN.",
+  "pay.form.pickSomeone": "Triï almenys una persona.",
+  "pay.form.pickPayee": "Triï a qui paga.",
+  "pay.form.enterAmount": "Introdueixi un import.",
+  "pay.form.range": "Introdueixi un import entre {min} i {max}.",
+  "pay.form.shareRange": "La part de cada persona ha d’estar entre {min} i {max}.",
+  "pay.form.requestAmount": "Demana {amount}",
+  "pay.form.requestAction": "Demana diners",
+  "pay.form.payAmount": "Paga {amount}",
+  "pay.form.payAction": "Paga",
+  "pay.form.askId": "Demana a {name} el seu ID d’UPI",
+  "wallpaper.tabs": "Seccions del tema",
+  "wallpaper.tabBackground": "Fons",
+  "wallpaper.tabChat": "Xat",
+  "wallpaper.bubble.classic": "Clàssic",
+  "wallpaper.bubble.soft": "Suau",
+  "wallpaper.bubble.outline": "Contorn",
+  "wallpaper.bubble.glass": "Vidre",
+  "wallpaper.bubble.sharp": "Angular",
+  "wallpaper.bubble.pill": "Arrodonit",
+  "wallpaper.bubble.plain": "Simple",
   "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
+  "wallpaper.bubble.candy": "Caramel",
+  "wallpaper.bubble.forest": "Bosc",
+  "wallpaper.bubbleApplied": "S’han aplicat les bombolles {name}",
+  "wallpaper.bubbleGroup": "Estils de bombolla",
+  "wallpaper.bubbleColours": "Colors",
+  "wallpaper.customColour": "Color personalitzat",
+  "wallpaper.hue": "To",
+  "wallpaper.shade": "Saturació i brillantor",
+  "wallpaper.bubbleHint": "Els seus missatges i els que rep adopten aquest estil.",
+  "wallpaper.bubbleDefault": "Per defecte ({name})",
+  "wallpaper.uploadTile": "Puja",
+  "wallpaper.cat.basic": "Bàsic",
+  "wallpaper.poppy": "Rosella",
+  "wallpaper.reeds": "Canyes",
+  "wallpaper.wheat": "Blat",
+  "wallpaper.dots": "Punts",
+  "wallpaper.grid": "Quadrícula",
+  "wallpaper.waves": "Ones",
+  "wallpaper.rings": "Anells",
+  "wallpaper.circles": "Cercles",
   "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
+  "wallpaper.diamonds": "Rombes",
+  "wallpaper.cream": "Crema",
+  "wallpaper.stone": "Pedra",
   "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.teal": "Verd blavós",
+  "wallpaper.rose": "Rosa",
+  "wallpaper.fog": "Boira",
+  "wallpaper.sand": "Sorra",
+  "wallpaper.pearl": "Perla",
+  "wallpaper.cat.shapes": "Formes",
+  "wallpaper.fern": "Falguera",
+  "wallpaper.olive": "Oliva",
+  "wallpaper.arches": "Arcs",
+  "wallpaper.bands": "Bandes",
+  "wallpaper.blocks": "Blocs",
+  "wallpaper.orbit": "Òrbita",
+  "wallpaper.cat.art": "Il·lustracions",
+  "wallpaper.leaves": "Fulles",
+  "wallpaper.sleepyOtter": "Llúdria endormiscada",
+  "wallpaper.paperBoats": "Vaixells de paper",
+  "wallpaper.mossHillside": "Vessant cobert de molsa",
+  "wallpaper.tangerineDunes": "Dunes mandarina",
+  "wallpaper.blueTiles": "Rajoles blaves",
+  "wallpaper.cherryBlossom": "Flor de cirerer",
+  "wallpaper.nightHarbour": "Port de nit",
+  "wallpaper.lavenderClouds": "Núvols de lavanda",
+  "wallpaper.mistyPines": "Pins entre la boira",
+  "wallpaper.openOcean": "Oceà obert",
+  "wallpaper.creamMarble": "Marbre crema",
+  "wallpaper.linenPaper": "Paper de lli",
+  "wallpaper.rainyNight": "Nit plujosa",
+  "wallpaper.desertDunes": "Dunes del desert",
+  "wallpaper.inkMountains": "Muntanyes de tinta",
+  "wallpaper.plumSilk": "Seda de pruna",
+  "wallpaper.watercolourWash": "Aquarel·la",
+  "wallpaper.milkyWayLake": "Llac amb la Via Làctia",
+  "wallpaper.northernLights": "Aurora boreal",
+  "wallpaper.autumnBirches": "Bedolls de tardor",
+  "wallpaper.pastelTerrazzo": "Terrazzo pastel",
+  "wallpaper.monsteraShadow": "Ombra de monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Jardí",
+  "wallpaper.scribbles": "Esbós",
+  "wallpaper.bars": "Barres",
+  "wallpaper.moon": "Lluna",
+  "wallpaper.bubble.sticker": "Adhesiu",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.neon": "Neó",
+  "wallpaper.bubble.auto": "Segons el tema",
+  "wallpaper.cat.basics": "Bàsics",
+  "wallpaper.cat.colours": "Colors",
+  "wallpaper.cat.custom": "Color personalitzat",
+  "wallpaper.cat.live": "Animats",
+  "wallpaper.cat.photos": "Les seves fotos",
+  "wallpaper.custom": "Color personalitzat",
+  "wallpaper.custom.brightness": "Brillantor",
+  "wallpaper.custom.swatch": "Color {n}",
+  "wallpaper.live": "Animat",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Marea",
+  "wallpaper.glow": "Resplendor",
+  "wallpaper.select": "Selecciona",
+  "wallpaper.cancel": "Cancel·la",
+  "wallpaper.selected": "Seleccionades: {n}",
+  "wallpaper.deleteSelected": "Elimina ({n})",
+  "wallpaper.photosDeleted": "Fotos eliminades",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Pàgina {n} de {count}",
+  "pdf.cantOpen": "Aquest PDF no es pot obrir aquí.",
+  "pdf.share": "Comparteix",
+  "pdf.zoomIn": "Amplia",
+  "pdf.zoomOut": "Redueix",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley no pot mostrar aquest tipus de fitxer. Obri’l en una altra aplicació o desi’l.",
+  "doc.openElsewhere": "Obre en una altra aplicació",
+  "doc.cantRead": "Aquest fitxer no es pot mostrar aquí.",
+  "doc.cutShort": "Es mostra l’inici d’un fitxer llarg. Desi’l per veure’l sencer.",
+  "pinSheet.always": "Fins que el desfixi",
+  "pinned.noEnd": "Fins que algú el desfixi",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Tancament de la votació",
+  "poll.end.never": "Mai",
+  "poll.end.hour": "D’aquí a 1 hora",
+  "poll.end.day": "D’aquí a 24 hores",
+  "poll.end.threeDays": "D’aquí a 3 dies",
+  "poll.end.week": "D’aquí a 7 dies",
+  "poll.endsAt": "{choice} · Es tanca {when}",
+  "poll.closed": "Votació tancada",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "El número de seguretat de {name} ha canviat. Toqui per comprovar-lo.",
 };

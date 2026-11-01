@@ -14,6 +14,23 @@ export const sw: Translation<typeof en> = {
   "backup.mismatch": "Manenosiri mawili ya siri hayalingani.",
   "backup.nothing": "Bado hakuna ujumbe kwenye kivinjari hiki wa kuhifadhi nakala.",
   "backup.failed": "Kuna tatizo lilitokea kwenye nakala rudufu. Jaribu tena.",
+  "cloudBackup.keyShort": "Ufunguo wa kurejesha una tarakimu 64. Hakikisha umeandika zote.",
+  "cloudBackup.keyLong": "Hizo ni zaidi ya tarakimu 64. Angalia ufunguo kama una tarakimu za ziada.",
+  "cloudBackup.keyTypo": "Moja ya tarakimu si sahihi. Angalia ufunguo kundi kwa kundi.",
+  "cloudBackup.keyLetters": "Ufunguo wa kurejesha una tarakimu pekee. Angalia ulichoandika.",
+  "cloudBackup.wrongKey": "Ufunguo huo haufungui nakala rudufu hii. Huenda ni ufunguo wa kabla haujabadilishwa.",
+  "cloudBackup.wrongPasskey": "Passkey hiyo haifungui nakala rudufu hii. Tumia ile uliyoifungia nayo.",
+  "cloudBackup.damaged": "Nakala rudufu hii imeharibika na haiwezi kurejeshwa. Tengeneza mpya kutoka kwenye kifaa chenye mazungumzo yako.",
+  "cloudBackup.newer": "Nakala rudufu hii ilitengenezwa na toleo jipya zaidi la Parley. Sasisha Parley, kisha ujaribu tena.",
+  "cloudBackup.tooOld": "Nakala rudufu hii ni ya zamani mno kwa toleo hili la Parley kuirejesha.",
+  "cloudBackup.none": "Hakuna nakala rudufu ya akaunti hii.",
+  "cloudBackup.noKey": "Kifaa hiki bado hakiwezi kufungua nakala rudufu. Weka ufunguo wako wa kurejesha au tumia passkey yako.",
+  "cloudBackup.tooLarge": "Nakala rudufu yako ni kubwa kuliko Parley inavyoweza kuhifadhi.",
+  "cloudBackup.tooMany": "Umehifadhi nakala rudufu mara nyingi saa hii. Jaribu tena baadaye.",
+  "cloudBackup.network": "Imeshindwa kufikia Parley. Angalia muunganisho wako kisha ujaribu tena.",
+  "cloudBackup.passkeyCancelled": "Passkey haikutumika. Jaribu tena ukiwa tayari.",
+  "cloudBackup.passkeyUnsupported": "Passkey hii au kivinjari hiki hakiwezi kufunga nakala rudufu. Tumia ufunguo wa kurejesha badala yake.",
+  "cloudBackup.failed": "Kuna tatizo lililotokea kwenye nakala rudufu. Jaribu tena.",
   "meet.invalid": "Haikuweza kuhifadhiwa. Angalia lugha, mambo unayopenda na eneo lako, kisha ujaribu tena.",
   "meet.lookupLimit": "Utafutaji wa maeneo umefanyika mara nyingi kwa wakati mmoja. Subiri dakika moja kisha ujaribu tena.",
   "meet.placeFailed": "Parley haikuweza kupata mahali hapo. Jaribu jina la mji au jiji la karibu.",
@@ -32,7 +49,7 @@ export const sw: Translation<typeof en> = {
   "meet.translateOff": "Tafsiri haijasanidiwa kwenye seva hii ya Parley.",
   "meet.translateLimit": "Tafsiri nyingi kwa wakati mmoja. Subiri dakika moja kisha ujaribu tena.",
   "meet.translateTooLong": "Ujumbe huu ni mrefu mno kutafsiriwa.",
-  network: "Kuna tatizo lililotokea. Angalia muunganisho wako kisha ujaribu tena.",
+  "network": "Kuna tatizo lililotokea. Angalia muunganisho wako kisha ujaribu tena.",
   "auth.nameMissing": "Ongeza jina lako.",
   "auth.handleInvalid": "Majina ya watumiaji yanatumia herufi 3–24, namba, nukta au mstari wa chini.",
   "auth.passwordShort": "Tumia angalau herufi {min} kwa nenosiri lako.",
@@ -91,6 +108,16 @@ export const sw: Translation<typeof en> = {
   "calls.mediaFailed": "Parley haikuweza kuunganisha simu hii. Ondoka kisha ujiunge tena.",
   "calls.openLink": "Fungua kiungo cha simu ili ujiunge na simu hii.",
   "calls.onlyCreator": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kukibatilisha.",
+  "calls.onlyCreatorApproves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaruhusu watu waingie.",
+  "calls.onlyCreatorRemoves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaondoa watu kwenye simu yake.",
+  "calls.removedFromCall": "Umeondolewa kwenye simu hii.",
+  "calls.waitApproval": "Inasubiri mwenyeji akuruhusu uingie.",
+  "calls.lobbyFull": "Watu wengi mno wanasubiri kujiunga na simu hii. Jaribu tena baadaye.",
+  "calls.guestSignedIn": "Umeingia kwenye Parley. Jiunge kwa akaunti yako badala yake.",
+  "calls.guestName": "Andika jina lako ili ujiunge.",
+  "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
+  "calls.reminderUnavailable": "Kikumbusho hiki hakiwezi kuwekwa.",
+  "calls.reminderTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",
   "calls.signInToJoin": "Ingia ili ujiunge na simu hii.",
   "calls.notMember": "Hauko kwenye kikundi hiki.",
   "device.tooManyWrong_one": "Misimbo isiyo sahihi mingi mno. Subiri dakika {count} kisha ujaribu tena.",
@@ -146,6 +173,11 @@ export const sw: Translation<typeof en> = {
   "chats.notInList": "Mazungumzo hayo hayamo kwenye orodha yako.",
   "chats.lockFromInfo": "Funga au fungua mazungumzo kutoka kwenye skrini ya taarifa zake.",
   "chats.muteUnavailable": "Muda huo wa kunyamazisha haupatikani.",
+  "chats.favoritesUnavailable": "Vipendwa havikuweza kuhifadhiwa.",
+  "chats.reminderUnavailable": "Kikumbusho hicho hakikuweza kuwekwa.",
+  "chats.reminderTime": "Chagua wakati ambao haujapita.",
+  "chats.remindersFull": "Una vikumbusho {max} vinavyosubiri. Ondoa kimoja kwanza.",
+  "chats.reminderLocked": "Kifaa hiki hakiwezi kuweka vikumbusho bado. Fungua Parley kwenye kifaa chako kingine kwanza, ili kikitumie ufunguo wake.",
   "message.kindUnsupported": "Aina hiyo ya ujumbe haitumiki.",
   "message.tooLong": "Ujumbe huo ni mrefu mno.",
   "message.notSent": "Haijatumwa. Angalia muunganisho wako kisha ujaribu tena.",
@@ -158,6 +190,9 @@ export const sw: Translation<typeof en> = {
   "e2e.historyGone": "Ombi hilo limekwisha, kwa hiyo ujumbe wa awali hauwezi kushirikiwa na kifaa hiki sasa.",
   "e2e.historyTaken": "Kifaa kingine tayari kinashiriki ujumbe wa awali na kifaa hiki.",
   "e2e.historyFailed": "Ujumbe wa awali haukuweza kushirikiwa. Jaribu tena kutoka kwenye kifaa hiki.",
+  "e2e.groupDevices": "Mtu fulani kwenye kikundi hiki ana kifaa kipya, kwa hiyo ujumbe haukutumwa. Jaribu kuutuma tena.",
+  "e2e.groupRotate": "Kikundi hiki kilibadilika ujumbe ukiwa njiani, kwa hiyo haukutumwa. Jaribu kuutuma tena.",
+  "e2e.groupTooMany": "Funguo mpya nyingi mno za usimbaji fiche katika saa iliyopita. Jaribu tena baadaye.",
   "message.empty": "Andika kitu cha kutuma.",
   "message.nothingToChange": "Hakuna cha kubadilisha.",
   "message.gone": "Ujumbe huo haupo tena kwenye mazungumzo haya.",
@@ -166,11 +201,13 @@ export const sw: Translation<typeof en> = {
   "message.cantEdit": "Ujumbe huo hauwezi kuhaririwa.",
   "message.notPoll": "Hiyo si kura.",
   "message.notEvent": "Hilo si tukio.",
+  "message.notPayment": "Hicho si kadi ya malipo.",
   "passkey.limit": "Unaweza kuweka passkey hadi {max}. Ondoa moja ili kuongeza nyingine.",
   "passkey.failed": "Passkey hiyo haikuweza kuthibitishwa. Jaribu tena.",
   "passkey.notFound": "Passkey hiyo haijaunganishwa na akaunti yako.",
   "passkey.signInFailed": "Passkey hiyo haikufanya kazi. Jaribu tena, au ingia kwa nenosiri lako.",
   "message.rsvpChoice": "Jibu hilo si mojawapo ya chaguo.",
+  "message.eventChatsOnly": "Matukio yanaweza kuundwa kwenye vikundi na kwenye mazungumzo ya watu wawili.",
   "message.eventTitle": "Lipe tukio jina, lisizidi herufi 120.",
   "message.eventTime": "Chagua muda ambao haujapita, ndani ya miaka miwili ijayo.",
   "message.eventPlace": "Mahali ni refu mno. Weka chini ya herufi 120.",
@@ -203,6 +240,10 @@ export const sw: Translation<typeof en> = {
   "media.micMissing": "Maikrofoni haikupatikana. Iunganishe kisha ujaribu tena.",
   "media.micUnsupported": "Kivinjari hiki hakiwezi kurekodi sauti hapa. Ujumbe wa sauti unahitaji muunganisho salama (HTTPS).",
   "media.voiceLimit": "Rekodi imefikia kikomo cha MB {mb}, kwa hiyo imesimama hapo.",
+  "media.cameraDenied": "Parley haiwezi kutumia kamera au maikrofoni yako. Ziruhusu kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha ujaribu tena.",
+  "media.cameraMissing": "Kamera haikupatikana. Unganisha kamera kisha ujaribu tena.",
+  "media.cameraBusy": "Kamera yako inatumiwa na programu nyingine. Ifunge kisha ujaribu tena.",
+  "media.cameraUnsupported": "Kivinjari hiki hakiwezi kurekodi video hapa. Ujumbe wa video unahitaji muunganisho salama (HTTPS).",
   "media.gifInvalid": "GIF hiyo haiwezi kutumika.",
   "media.gifNotLoaded": "GIF hiyo haikuweza kupakiwa.",
   "media.gifTooBig": "GIF hiyo ni kubwa mno.",
@@ -244,6 +285,11 @@ export const sw: Translation<typeof en> = {
   "groups.pickToAdd": "Chagua mtu wa kuongeza.",
   "groups.addAdminsOnly": "Wasimamizi pekee wanaweza kuwaongeza watu kwenye kikundi hiki.",
   "groups.leaveDirect": "Huwezi kuondoka kwenye mazungumzo ya watu wawili.",
+  "groups.tagsUnavailable": "Lebo za wanachama hazipatikani kwenye kikundi hiki.",
+  "groups.tagNotMember": "Mtu huyo hayumo tena kwenye kikundi hiki.",
+  "groups.tagAdminsOnly": "Wasimamizi pekee wanaweza kuweka lebo za wanachama kwenye kikundi hiki.",
+  "groups.shareUnavailable": "Ujumbe huo haukuweza kushirikiwa.",
+  "groups.shareTooLate": "Ujumbe wa hivi karibuni unaweza kushirikiwa tu watu wanapoongezwa.",
   "invite.groupsOnly": "Viungo vya mwaliko ni kwa vikundi.",
   "invite.adminsOnly": "Wasimamizi pekee wanaweza kuwaalika watu kwenye kikundi hiki.",
   "invite.pickSomeone": "Chagua mtu wa kumwalika.",
@@ -268,6 +314,12 @@ export const sw: Translation<typeof en> = {
   "contacts.youBlocked": "Umemzuia mwasiliani huyu. Acha kumzuia ili uanze mazungumzo.",
   "contacts.cantBlock": "Mtu huyo hawezi kuzuiwa.",
   "bump.gone": "Mguso huo umekwisha muda. Gusanisha simu tena.",
+  "qr.invalid": "Msimbo huu wa QR si halali tena. Omba mpya.",
+  "qr.ownCode": "Huu ni msimbo wako wa QR.",
+  "qr.notParley": "Msimbo huo wa QR si msimbo wa Parley.",
+  "qr.noCode": "Hakuna msimbo wa QR uliopatikana kwenye picha hiyo. Jaribu picha ambayo msimbo uko wazi na unajaza sehemu kubwa zaidi ya picha.",
+  "qr.photoUnreadable": "Picha hiyo haiwezi kufunguliwa.",
+  "qr.cameraUnavailable": "Kamera haipatikani. Changanua kutoka kwenye picha badala yake.",
   "settings.toneUnavailable": "Sauti hiyo haipatikani.",
   "settings.timerUnavailable": "Kipima muda hicho hakipatikani.",
   "settings.downloadUnavailable": "Chaguo hilo la upakuaji halipatikani.",
@@ -288,10 +340,13 @@ export const sw: Translation<typeof en> = {
   "status.reactOwn": "Huwezi kujibu sasisho lako mwenyewe.",
   "status.replyOwn": "Huwezi kujibu sasisho lako mwenyewe.",
   "status.replyInChat": "Jibu sasisho kwenye mazungumzo yako na mtu aliyeshiriki.",
+  "status.voteOwn": "Huwezi kupiga kura kwenye kura yako mwenyewe.",
+  "status.videoTooBig": "Video hiyo ni kubwa mno kushirikiwa, hata ikipunguzwa. Masasisho ya video yanaweza kuwa hadi MB {mb}.",
   "status.cantMute": "Hilo haliwezi kunyamazishwa.",
   "calls.pickPerson": "Chagua mtu wa kumpigia simu.",
   "calls.pickTime": "Chagua muda.",
   "calls.scheduledGone": "Simu hiyo haipo tena.",
+  "appLock.storage": "Kivinjari hiki hakihifadhi PIN ya kufuli ya programu, kwa hivyo kufuli ya programu haiwezi kuwashwa hapa.",
   "pin.notSet": "Weka kwanza PIN ya kufunga mazungumzo.",
   "pin.digitsPin": "Tumia tarakimu 4 hadi 6 kwa PIN yako.",
   "pin.digitsNew": "Tumia tarakimu 4 hadi 6 kwa PIN yako mpya.",
@@ -300,78 +355,22 @@ export const sw: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN si sahihi. Majaribio mengi mno, kwa hiyo subiri sekunde {count} kabla ya jingine.",
   "pin.wrongWait_other": "PIN si sahihi. Majaribio mengi mno, kwa hiyo subiri sekunde {count} kabla ya jingine.",
   "export.unreadable": "Data yako haikuweza kusomwa.",
-  "appLock.storage": "Kivinjari hiki hakihifadhi PIN ya kufuli ya programu, kwa hivyo kufuli ya programu haiwezi kuwashwa hapa.",
-  "calls.onlyCreatorApproves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaruhusu watu waingie.",
-  "calls.onlyCreatorRemoves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaondoa watu kwenye simu yake.",
-  "calls.removedFromCall": "Umeondolewa kwenye simu hii.",
-  "calls.waitApproval": "Inasubiri mwenyeji akuruhusu uingie.",
-  "calls.lobbyFull": "Watu wengi mno wanasubiri kujiunga na simu hii. Jaribu tena baadaye.",
-  "calls.guestSignedIn": "Umeingia kwenye Parley. Jiunge kwa akaunti yako badala yake.",
-  "calls.guestName": "Andika jina lako ili ujiunge.",
-  "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
-  "calls.reminderUnavailable": "Kikumbusho hiki hakiwezi kuwekwa.",
-  "calls.reminderTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",
-  "media.cameraDenied": "Parley haiwezi kutumia kamera au maikrofoni yako. Ziruhusu kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha ujaribu tena.",
-  "media.cameraMissing": "Kamera haikupatikana. Unganisha kamera kisha ujaribu tena.",
-  "media.cameraBusy": "Kamera yako inatumiwa na programu nyingine. Ifunge kisha ujaribu tena.",
-  "media.cameraUnsupported": "Kivinjari hiki hakiwezi kurekodi video hapa. Ujumbe wa video unahitaji muunganisho salama (HTTPS).",
-  "qr.invalid": "Msimbo huu wa QR si halali tena. Omba mpya.",
-  "qr.ownCode": "Huu ni msimbo wako wa QR.",
-  "qr.notParley": "Msimbo huo wa QR si msimbo wa Parley.",
-  "qr.noCode": "Hakuna msimbo wa QR uliopatikana kwenye picha hiyo. Jaribu picha ambayo msimbo uko wazi na unajaza sehemu kubwa zaidi ya picha.",
-  "qr.photoUnreadable": "Picha hiyo haiwezi kufunguliwa.",
-  "qr.cameraUnavailable": "Kamera haipatikani. Changanua kutoka kwenye picha badala yake.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Chaneli hiyo haipo tena. Angalia kiungo chake.",
+  "channels.invalid": "Hilo halikuweza kuhifadhiwa. Angalia jina na maelezo, kisha ujaribu tena.",
+  "channels.nameRequired": "Ipe chaneli jina.",
+  "channels.nameTooLong": "Jina la chaneli linaweza kuwa na herufi zisizozidi {max}.",
+  "channels.descriptionTooLong": "Maelezo yanaweza kuwa na herufi zisizozidi {max}.",
+  "channels.tooMany": "Umefanya hivyo mara nyingi mno. Subiri kidogo, kisha ujaribu tena.",
+  "channels.notOwner": "Ni mmiliki pekee anayeweza kuchapisha kwenye chaneli hii.",
+  "channels.followFirst": "Fuata chaneli hii ili usome machapisho yake na kuyajibu.",
+  "channels.ownerCannotUnfollow": "Mmiliki hawezi kuacha kufuata chaneli yake mwenyewe.",
+  "channels.bodyRequired": "Andika kitu, au ongeza picha, kabla ya kuchapisha.",
+  "channels.bodyTooLong": "Chapisho linaweza kuwa na herufi zisizozidi {max}.",
+  "channels.mediaMissing": "Picha hiyo haikumaliza kupakiwa. Iambatishe tena.",
+  "channels.mediaNotImage": "Ni picha pekee zinazoweza kuambatishwa kwenye chapisho.",
+  "channels.mediaUsed": "Picha hiyo tayari imechapishwa.",
+  "channels.emojiInvalid": "Hiyo si emoji moja.",
+  "channels.postNotFound": "Chapisho hilo halipo tena.",
+  "e2e.directDevices": "Mtu huyu ana kifaa kipya, kwa hiyo ujumbe haukutumwa. Jaribu kuutuma tena.",
+  "channels.editWindowClosed": "Chapisho linaweza kuhaririwa ndani ya siku 30 baada ya kuchapishwa.",
 };

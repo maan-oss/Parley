@@ -66,6 +66,37 @@ export const sw: Translation<typeof en> = {
   "admin.everyone": "Kila mtu",
   "admin.onlyAdmins": "Wasimamizi pekee",
   "admin.note": "Wasimamizi wanaweza kufanya haya yote kila wakati. Mabadiliko yanaonekana kwenye kikundi kwa kila mtu.",
+  "admin.tags": "Weka lebo za wanachama",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Kila mtu: kila mwanachama anaweka lebo yake mwenyewe, na wasimamizi wanaweza kuweka ya yeyote. Wasimamizi pekee: ni wasimamizi tu wanaoweka lebo.",
+  "tags.yours": "Lebo yako ya mwanachama",
+  "tags.addHint": "Maelezo mafupi kando ya jina lako hapa, kama “Mweka hazina”",
+  "tags.label": "Lebo ya mwanachama",
+  "tags.hint": "Kila mtu kwenye kikundi anaiona kando ya jina, kwenye ujumbe na kwenye orodha ya wanachama. Imesimbwa fiche kwa ufunguo wa kikundi, kama jina la kikundi. Iache wazi ili kuiondoa.",
+  "tags.forName": "Lebo ya mwanachama ya {name}",
+  "tags.set": "Weka lebo ya mwanachama",
+  "tags.edit": "Hariri lebo ya mwanachama",
+  "tags.clear": "Ondoa lebo ya mwanachama",
+  "tags.saved": "Lebo ya mwanachama imehifadhiwa",
+  "tags.cleared": "Lebo ya mwanachama imeondolewa",
+  "tags.noKey": "Kifaa hiki bado hakiwezi kusoma ufunguo wa kikundi hiki, kwa hiyo lebo haziwezi kuwekwa kutoka hapa.",
+  "share.title": "Umwongeze {name}?",
+  "share.lead": "{name} ataongezwa kwenye {group}.",
+  "share.history": "Shiriki ujumbe wa hivi karibuni",
+  "share.none": "Usishiriki",
+  "share.day": "Saa 24 zilizopita",
+  "share.week": "Siku 7 zilizopita",
+  "share.hundred": "Ujumbe 100 wa mwisho",
+  "share.messages_one": "Ujumbe {count}",
+  "share.messages_other": "Ujumbe {count}",
+  "share.countNone": "Hakuna",
+  "share.note": "Unashirikiwa kutoka kwenye kifaa hiki na kusimbwa fiche kwa ajili ya vifaa vya {name} pekee: seva ya Parley haiwezi kuusoma. Kikundi kinaona kwamba ulishiriki ujumbe wa hivi karibuni.",
+  "share.add": "Ongeza",
+  "share.addShare": "Ongeza na ushiriki",
+  "share.done_one": "{name} ameongezwa na ujumbe {count} wa hivi karibuni umeshirikiwa",
+  "share.done_other": "{name} ameongezwa na ujumbe {count} wa hivi karibuni umeshirikiwa",
+  "share.failed": "{name} ameongezwa, lakini ujumbe wa hivi karibuni haukuweza kushirikiwa.",
   "summary.none": "Kila mtu anaweza kuhariri taarifa, kutuma na kuongeza watu",
   "summary.e": "Wasimamizi pekee wanaweza kuhariri taarifa",
   "summary.s": "Wasimamizi pekee wanaweza kutuma",
@@ -90,7 +121,7 @@ export const sw: Translation<typeof en> = {
   "refused.ok": "Sawa",
   "broadcast.recipients_one": "Mpokeaji {count}",
   "broadcast.recipients_other": "Wapokeaji {count}",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} na wengine {count}",
   "broadcast.chosen": "Waliochaguliwa",
   "broadcast.remove": "Ondoa {name}",
@@ -125,9 +156,9 @@ export const sw: Translation<typeof en> = {
   "broadcast.readBy": "Imesomwa na",
   "broadcast.deliveredTo": "Imewasilishwa kwa",
   "broadcast.notDelivered": "Bado haijawasilishwa",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Inatuma kwa {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Rudi kwenye orodha",
   "broadcast.subtitle": "Orodha ya matangazo · {recipients}",
   "broadcast.created": "Imeundwa {when}",
@@ -138,50 +169,21 @@ export const sw: Translation<typeof en> = {
   "invite.scan": "Changanua kwa kamera ya simu ili ujiunge na {name}.",
   "invite.sendTitle": "Tuma mwaliko kwa…",
   "invite.sent": "Mwaliko umetumwa kwa {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Mtu asiye kwenye anwani zako amekuongeza kwenye kikundi hiki",
+  "safety.about": "Kuhusu kikundi hiki",
+  "safety.addedBy": "{name} amekuongeza",
+  "safety.notContact": "Hayumo kwenye anwani zako",
+  "safety.members_one": "Mwanachama {count}",
+  "safety.members_other": "Wanachama {count}",
+  "safety.contactsIn_one": "{names} kutoka kwenye anwani zako yumo",
+  "safety.contactsIn_other": "Anwani zako {count} wamo, wakiwemo {names}",
+  "safety.noContacts": "Hakuna hata mmoja wa anwani zako aliye ndani yake",
+  "safety.made": "Kiliundwa {when}",
+  "safety.madeOn": "Kiliundwa tarehe {date}",
+  "safety.community": "Sehemu ya jumuiya ya {name}",
+  "safety.warning": "Walaghai huwaongeza watu kwenye vikundi ili kushiriki ofa bandia za kazi, ushauri wa uwekezaji na viungo. Kama humjui aliyekuongeza, ondoka bila kukifungua.",
+  "safety.exit": "Ondoka kwenye kikundi",
+  "safety.stay": "Baki",
+  "safety.quiet": "Ujumbe wake unabaki umefichwa na hakitoi sauti hadi utakapochagua.",
+  "safety.left": "Umeondoka kwenye kikundi",
 };

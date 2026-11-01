@@ -61,4 +61,8 @@ export const it: Translation<typeof en> = {
   "historyShared": "{who} ha condiviso messaggi recenti con {names}",
   "historySharedYou": "Ha condiviso messaggi recenti con {names}",
   "historySharedWithYou": "{who} ha condiviso messaggi recenti con Lei",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

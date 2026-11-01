@@ -14,7 +14,23 @@ export const sq: Translation<typeof en> = {
   "backup.mismatch": "Dy frazat e kalimit nuk përputhen.",
   "backup.nothing": "Nuk ka ende mesazhe në këtë shfletues për t’u bërë kopje rezervë.",
   "backup.failed": "Diçka shkoi keq me kopjen rezervë. Provoni përsëri.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Çelësi i rikuperimit ka 64 shifra. Kontrolloni që e keni shkruar të plotë.",
+  "cloudBackup.keyLong": "Kjo është më shumë se 64 shifra. Kontrolloni çelësin për shifra të tepërta.",
+  "cloudBackup.keyTypo": "Njëra nga shifrat është e gabuar. Kontrolloni çelësin grup pas grupi.",
+  "cloudBackup.keyLetters": "Çelësi i rikuperimit përmban vetëm shifra. Kontrolloni çfarë keni shkruar.",
+  "cloudBackup.wrongKey": "Ky çelës nuk e hap këtë kopje rezervë. Mund të jetë një çelës nga para se të ndryshohej.",
+  "cloudBackup.wrongPasskey": "Ky çelës kalimi nuk e hap këtë kopje rezervë. Përdorni atë me të cilin e keni kyçur.",
+  "cloudBackup.damaged": "Kjo kopje rezervë është e dëmtuar dhe nuk mund të rikthehet. Krijoni një të re nga një pajisje që ka bisedat tuaja.",
+  "cloudBackup.newer": "Kjo kopje rezervë është bërë nga një version më i ri i Parley. Përditësoni Parley dhe provoni përsëri.",
+  "cloudBackup.tooOld": "Kjo kopje rezervë është shumë e vjetër për t’u rikthyer nga ky version i Parley.",
+  "cloudBackup.none": "Nuk ka kopje rezervë për këtë llogari.",
+  "cloudBackup.noKey": "Kjo pajisje nuk e hap dot ende kopjen rezervë. Shkruani çelësin e rikuperimit ose përdorni çelësin tuaj të kalimit.",
+  "cloudBackup.tooLarge": "Kopja juaj rezervë është më e madhe sesa mund të mbajë Parley.",
+  "cloudBackup.tooMany": "Keni bërë kopje rezervë shumë herë këtë orë. Provoni përsëri më vonë.",
+  "cloudBackup.network": "Nuk u arrit Parley. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
+  "cloudBackup.passkeyCancelled": "Çelësi i kalimit nuk u përdor. Provoni përsëri kur të jeni gati.",
+  "cloudBackup.passkeyUnsupported": "Ky çelës kalimi ose shfletues nuk mund ta kyçë një kopje rezervë. Përdorni në vend të tij një çelës rikuperimi.",
+  "cloudBackup.failed": "Diçka shkoi keq me kopjen rezervë. Provoni përsëri.",
   "meet.invalid": "Nuk u ruajt dot. Kontrolloni gjuhët, interesat dhe zonën tuaj, pastaj provoni përsëri.",
   "meet.lookupLimit": "Shumë kërkime vendesh njëherësh. Prisni një minutë dhe provoni përsëri.",
   "meet.placeFailed": "Parley nuk e gjeti dot këtë vend. Provoni emrin e një qyteti ose fshati aty afër.",
@@ -33,7 +49,7 @@ export const sq: Translation<typeof en> = {
   "meet.translateOff": "Përkthimi nuk është vendosur në këtë server të Parley.",
   "meet.translateLimit": "Shumë përkthime njëherësh. Prisni një minutë dhe provoni përsëri.",
   "meet.translateTooLong": "Ky mesazh është shumë i gjatë për t’u përkthyer.",
-  network: "Diçka shkoi keq. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
+  "network": "Diçka shkoi keq. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
   "auth.nameMissing": "Shkruani emrin tuaj.",
   "auth.handleInvalid": "Emrat e përdoruesit përdorin 3–24 shkronja, numra, pika ose nënvija.",
   "auth.passwordShort": "Përdorni të paktën {min} karaktere për fjalëkalimin tuaj.",
@@ -61,7 +77,6 @@ export const sq: Translation<typeof en> = {
   "media.mic": "Lejoni qasjen në mikrofon për të dërguar mesazhe zanore.",
   "media.photoNotLoaded": "Kjo foto nuk u ngarkua dot.",
   "media.videoNotLoaded": "Ky video nuk u ngarkua dot.",
-
   "calls.cameraDenied": "Parley nuk mund të përdorë kamerën tuaj",
   "calls.micDenied": "Parley nuk mund të përdorë mikrofonin tuaj",
   "calls.micMissing": "Nuk u gjet asnjë mikrofon",
@@ -93,6 +108,16 @@ export const sq: Translation<typeof en> = {
   "calls.mediaFailed": "Parley nuk arriti ta lidhë këtë telefonatë. Largohuni dhe bashkohuni sërish.",
   "calls.openLink": "Hapni linkun e telefonatës për t’u bashkuar me këtë telefonatë.",
   "calls.onlyCreator": "Vetëm personi që e krijoi këtë link mund ta tërheqë.",
+  "calls.onlyCreatorApproves": "Vetëm personi që e krijoi këtë link mund t’i lejojë të tjerët të hyjnë.",
+  "calls.onlyCreatorRemoves": "Vetëm personi që e krijoi këtë link mund të heqë persona nga telefonata.",
+  "calls.removedFromCall": "U hoqët nga kjo telefonatë.",
+  "calls.waitApproval": "Po pritet që organizatori t’ju lejojë të hyni.",
+  "calls.lobbyFull": "Shumë persona po presin të bashkohen me këtë telefonatë. Provoni përsëri më vonë.",
+  "calls.guestSignedIn": "Keni hyrë në Parley. Bashkohuni më mirë me llogarinë tuaj.",
+  "calls.guestName": "Shkruani emrin tuaj për t’u bashkuar.",
+  "calls.reasonEmpty": "Fillimisht thoni ose shkruani pse po telefononi.",
+  "calls.reminderUnavailable": "Kjo kujtesë nuk mund të vendoset.",
+  "calls.reminderTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",
   "calls.signInToJoin": "Hyni në llogari për t’u bashkuar me këtë telefonatë.",
   "calls.notMember": "Ju nuk jeni në këtë grup.",
   "device.tooManyWrong_one": "Shumë kode të gabuara. Prisni {count} minutë dhe provoni përsëri.",
@@ -148,6 +173,11 @@ export const sq: Translation<typeof en> = {
   "chats.notInList": "Kjo bisedë nuk është në listën tuaj.",
   "chats.lockFromInfo": "Kyçni ose zhkyçni një bisedë nga ekrani i saj i informacionit.",
   "chats.muteUnavailable": "Kjo kohëzgjatje heshtjeje nuk është e disponueshme.",
+  "chats.favoritesUnavailable": "Të preferuarat nuk u ruajtën dot.",
+  "chats.reminderUnavailable": "Ajo kujtesë nuk u vendos dot.",
+  "chats.reminderTime": "Zgjidhni një orë që nuk ka kaluar ende.",
+  "chats.remindersFull": "Keni {max} kujtesa në pritje. Hiqni një prej tyre së pari.",
+  "chats.reminderLocked": "Kjo pajisje nuk mund të vendosë ende kujtesa. Hapni fillimisht Parley në një pajisje tjetër tuajën, që t’i dërgojë këtij çelësin e saj.",
   "message.kindUnsupported": "Ky lloj mesazhi nuk mbështetet.",
   "message.tooLong": "Ky mesazh është shumë i gjatë.",
   "message.notSent": "Nuk u dërgua. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
@@ -160,6 +190,9 @@ export const sq: Translation<typeof en> = {
   "e2e.historyGone": "Kjo kërkesë ka përfunduar, ndaj mesazhet e mëparshme nuk mund t’i ndahen tani me këtë pajisje.",
   "e2e.historyTaken": "Një pajisje tjetër po ndan tashmë mesazhet e mëparshme me këtë pajisje.",
   "e2e.historyFailed": "Mesazhet e mëparshme nuk u ndanë dot. Provoni përsëri nga kjo pajisje.",
+  "e2e.groupDevices": "Dikush në këtë grup ka një pajisje të re, ndaj mesazhi nuk u dërgua. Provoni ta dërgoni përsëri.",
+  "e2e.groupRotate": "Ky grup ndryshoi ndërsa mesazhi ishte rrugës, ndaj nuk u dërgua. Provoni ta dërgoni përsëri.",
+  "e2e.groupTooMany": "Shumë çelësa të rinj enkriptimi në orën e fundit. Provoni përsëri më vonë.",
   "message.empty": "Shkruani diçka për ta dërguar.",
   "message.nothingToChange": "Nuk ka asgjë për të ndryshuar.",
   "message.gone": "Ky mesazh nuk është më në këtë bisedë.",
@@ -168,11 +201,13 @@ export const sq: Translation<typeof en> = {
   "message.cantEdit": "Ky mesazh nuk mund të redaktohet.",
   "message.notPoll": "Kjo nuk është anketë.",
   "message.notEvent": "Kjo nuk është ngjarje.",
+  "message.notPayment": "Ajo nuk është kartë pagese.",
   "passkey.limit": "Mund të mbani deri në {max} çelësa kalimi. Hiqni një për të shtuar një tjetër.",
   "passkey.failed": "Ky çelës kalimi nuk u kontrollua dot. Provoni përsëri.",
   "passkey.notFound": "Ky çelës kalimi nuk është i lidhur me llogarinë tuaj.",
   "passkey.signInFailed": "Ky çelës kalimi nuk funksionoi. Provoni përsëri, ose hyni me fjalëkalimin tuaj.",
   "message.rsvpChoice": "Kjo përgjigje nuk është një nga zgjedhjet.",
+  "message.eventChatsOnly": "Ngjarjet mund të krijohen në grupe dhe në biseda një për një.",
   "message.eventTitle": "Vendosni një emër për ngjarjen, deri në 120 karaktere.",
   "message.eventTime": "Zgjidhni një kohë që nuk ka kaluar, brenda dy viteve të ardhshme.",
   "message.eventPlace": "Vendi është shumë i gjatë. Mbajeni nën 120 karaktere.",
@@ -205,6 +240,10 @@ export const sq: Translation<typeof en> = {
   "media.micMissing": "Nuk u gjet asnjë mikrofon. Lidheni një dhe provoni përsëri.",
   "media.micUnsupported": "Ky shfletues nuk mund të regjistrojë audio këtu. Mesazhet zanore kërkojnë një lidhje të sigurt (HTTPS).",
   "media.voiceLimit": "Regjistrimi arriti kufirin prej {mb} MB, ndaj u ndal aty.",
+  "media.cameraDenied": "Parley nuk mund të përdorë kamerën ose mikrofonin tuaj. Lejojini për këtë faqe te cilësimet e shfletuesit tuaj, pastaj provoni përsëri.",
+  "media.cameraMissing": "Nuk u gjet asnjë kamerë. Lidheni një dhe provoni përsëri.",
+  "media.cameraBusy": "Kamera juaj është në përdorim nga një aplikacion tjetër. Mbylleni dhe provoni përsëri.",
+  "media.cameraUnsupported": "Ky shfletues nuk mund të regjistrojë video këtu. Mesazhet video kërkojnë një lidhje të sigurt (HTTPS).",
   "media.gifInvalid": "Ky GIF nuk mund të përdoret.",
   "media.gifNotLoaded": "Ky GIF nuk u ngarkua dot.",
   "media.gifTooBig": "Ky GIF është shumë i madh.",
@@ -246,6 +285,11 @@ export const sq: Translation<typeof en> = {
   "groups.pickToAdd": "Zgjidhni dikë për ta shtuar.",
   "groups.addAdminsOnly": "Vetëm administratorët mund t’i shtojnë persona këtij grupi.",
   "groups.leaveDirect": "Nuk mund të largoheni nga një bisedë me dy persona.",
+  "groups.tagsUnavailable": "Etiketat e anëtarëve nuk janë të disponueshme në këtë grup.",
+  "groups.tagNotMember": "Ai person nuk është më në këtë grup.",
+  "groups.tagAdminsOnly": "Vetëm administratorët mund të vendosin etiketa për anëtarët në këtë grup.",
+  "groups.shareUnavailable": "Ato mesazhe nuk u ndanë dot.",
+  "groups.shareTooLate": "Mesazhet e fundit mund të ndahen vetëm kur shtohen persona.",
   "invite.groupsOnly": "Linqet e ftesës janë për grupet.",
   "invite.adminsOnly": "Vetëm administratorët mund të fusin persona në këtë grup.",
   "invite.pickSomeone": "Zgjidhni dikë për ta ftuar.",
@@ -270,6 +314,12 @@ export const sq: Translation<typeof en> = {
   "contacts.youBlocked": "E keni bllokuar këtë kontakt. Zhbllokojeni për të filluar një bisedë.",
   "contacts.cantBlock": "Ky person nuk mund të bllokohet.",
   "bump.gone": "Ky përplasje ka skaduar. Përplasni sërish telefonat.",
+  "qr.invalid": "Ky kod QR nuk është më i vlefshëm. Kërkoni një të ri.",
+  "qr.ownCode": "Ky është kodi juaj QR.",
+  "qr.notParley": "Ai kod QR nuk është kod i Parley.",
+  "qr.noCode": "Nuk u gjet asnjë kod QR në atë foto. Provoni një ku kodi është i qartë dhe zë më shumë vend në figurë.",
+  "qr.photoUnreadable": "Ajo foto nuk mund të hapet.",
+  "qr.cameraUnavailable": "Kamera nuk është e disponueshme. Skanoni nga një foto në vend të saj.",
   "settings.toneUnavailable": "Ky ton nuk është i disponueshëm.",
   "settings.timerUnavailable": "Ky kohëmatës nuk është i disponueshëm.",
   "settings.downloadUnavailable": "Ky zgjedhje shkarkimi nuk është e disponueshme.",
@@ -290,10 +340,13 @@ export const sq: Translation<typeof en> = {
   "status.reactOwn": "Nuk mund të reagoni ndaj përditësimit tuaj.",
   "status.replyOwn": "Nuk mund t’i përgjigjeni përditësimit tuaj.",
   "status.replyInChat": "Përgjigjuni një përditësimi në bisedën tuaj me personin që e ndau.",
+  "status.voteOwn": "Nuk mund të votoni në anketën tuaj.",
+  "status.videoTooBig": "Ai video është shumë i madh për t’u ndarë, edhe pasi u zvogëlua. Përditësimet me video mund të jenë deri në {mb} MB.",
   "status.cantMute": "Kjo nuk mund të heshtohet.",
   "calls.pickPerson": "Zgjidhni dikë për ta telefonuar.",
   "calls.pickTime": "Zgjidhni një kohë.",
   "calls.scheduledGone": "Kjo telefonatë nuk ekziston më.",
+  "appLock.storage": "Ky shfletues nuk e ruan PIN-in e kyçjes së aplikacionit, ndaj kyçja e aplikacionit nuk mund të aktivizohet këtu.",
   "pin.notSet": "Vendosni së pari një PIN për kyçjen e bisedës.",
   "pin.digitsPin": "Përdorni 4 deri në 6 shifra për PIN-in tuaj.",
   "pin.digitsNew": "Përdorni 4 deri në 6 shifra për PIN-in tuaj të ri.",
@@ -302,78 +355,22 @@ export const sq: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN i gabuar. Shumë përpjekje, prandaj prisni {count} sekondë para tjetrës.",
   "pin.wrongWait_other": "PIN i gabuar. Shumë përpjekje, prandaj prisni {count} sekonda para tjetrës.",
   "export.unreadable": "Të dhënat tuaja nuk u lexuan dot.",
-  "appLock.storage": "Ky shfletues nuk e ruan PIN-in e kyçjes së aplikacionit, ndaj kyçja e aplikacionit nuk mund të aktivizohet këtu.",
-  "calls.onlyCreatorApproves": "Vetëm personi që e krijoi këtë link mund t’i lejojë të tjerët të hyjnë.",
-  "calls.onlyCreatorRemoves": "Vetëm personi që e krijoi këtë link mund të heqë persona nga telefonata.",
-  "calls.removedFromCall": "U hoqët nga kjo telefonatë.",
-  "calls.waitApproval": "Po pritet që organizatori t’ju lejojë të hyni.",
-  "calls.lobbyFull": "Shumë persona po presin të bashkohen me këtë telefonatë. Provoni përsëri më vonë.",
-  "calls.guestSignedIn": "Keni hyrë në Parley. Bashkohuni më mirë me llogarinë tuaj.",
-  "calls.guestName": "Shkruani emrin tuaj për t’u bashkuar.",
-  "calls.reasonEmpty": "Fillimisht thoni ose shkruani pse po telefononi.",
-  "calls.reminderUnavailable": "Kjo kujtesë nuk mund të vendoset.",
-  "calls.reminderTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",
-  "media.cameraDenied": "Parley nuk mund të përdorë kamerën ose mikrofonin tuaj. Lejojini për këtë faqe te cilësimet e shfletuesit tuaj, pastaj provoni përsëri.",
-  "media.cameraMissing": "Nuk u gjet asnjë kamerë. Lidheni një dhe provoni përsëri.",
-  "media.cameraBusy": "Kamera juaj është në përdorim nga një aplikacion tjetër. Mbylleni dhe provoni përsëri.",
-  "media.cameraUnsupported": "Ky shfletues nuk mund të regjistrojë video këtu. Mesazhet video kërkojnë një lidhje të sigurt (HTTPS).",
-  "qr.invalid": "Ky kod QR nuk është më i vlefshëm. Kërkoni një të ri.",
-  "qr.ownCode": "Ky është kodi juaj QR.",
-  "qr.notParley": "Ai kod QR nuk është kod i Parley.",
-  "qr.noCode": "Nuk u gjet asnjë kod QR në atë foto. Provoni një ku kodi është i qartë dhe zë më shumë vend në figurë.",
-  "qr.photoUnreadable": "Ajo foto nuk mund të hapet.",
-  "qr.cameraUnavailable": "Kamera nuk është e disponueshme. Skanoni nga një foto në vend të saj.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Ai kanal nuk është më këtu. Kontrolloni linkun e tij.",
+  "channels.invalid": "Kjo nuk u ruajt dot. Kontrolloni emrin dhe përshkrimin, pastaj provoni përsëri.",
+  "channels.nameRequired": "Vendosni një emër për kanalin.",
+  "channels.nameTooLong": "Emri i një kanali mund të ketë më së shumti {max} karaktere.",
+  "channels.descriptionTooLong": "Përshkrimi mund të ketë më së shumti {max} karaktere.",
+  "channels.tooMany": "E keni bërë këtë shumë herë. Prisni pak, pastaj provoni përsëri.",
+  "channels.notOwner": "Vetëm pronari mund të postojë në këtë kanal.",
+  "channels.followFirst": "Ndiqni këtë kanal për të lexuar postimet e tij dhe për të reaguar ndaj tyre.",
+  "channels.ownerCannotUnfollow": "Pronari nuk mund ta ndalojë ndjekjen e kanalit të vet.",
+  "channels.bodyRequired": "Shkruani diçka, ose shtoni një imazh, para se të postoni.",
+  "channels.bodyTooLong": "Një postim mund të ketë më së shumti {max} karaktere.",
+  "channels.mediaMissing": "Ai imazh nuk përfundoi së ngarkuari. Bashkëngjiteni përsëri.",
+  "channels.mediaNotImage": "Në një postim mund të bashkëngjiten vetëm imazhe.",
+  "channels.mediaUsed": "Ai imazh është postuar tashmë.",
+  "channels.emojiInvalid": "Ai nuk është një emoji i vetëm.",
+  "channels.postNotFound": "Ai postim nuk është më këtu.",
+  "e2e.directDevices": "Ky person ka një pajisje të re, ndaj mesazhi nuk u dërgua. Provoni ta dërgoni përsëri.",
+  "channels.editWindowClosed": "Një postim mund të redaktohet për 30 ditë pasi të postohet.",
 };

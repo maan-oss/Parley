@@ -327,4 +327,11 @@ export const pt: Translation<typeof en> = {
   "select.unfavourited_one": "{count} conversa removida dos favoritos",
   "select.unfavourited_other": "{count} conversas removidas dos favoritos",
   "alert.reacted": "Reagiu à sua mensagem",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

@@ -41,6 +41,6 @@ export const uk: Translation<typeof en> = {
   "check.twoStep": "Введіть код із застосунку-автентифікатора.",
   "recover.title": "Скиньте пароль",
   "recover.text": "Скористайтеся кодом відновлення, який ви зберегли під час створення облікового запису, і виберіть новий пароль.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Спочатку введіть своє ім’я користувача. Код відновлення працює лише з тим іменем користувача, до якого він належить.",
+  "recovery.downloaded": "Завантажено",
 };

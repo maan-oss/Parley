@@ -15,8 +15,8 @@ export const lv: Translation<typeof en> = {
   "join.invalidTitle": "Šī uzaicinājuma saite vairs nav derīga",
   "join.invalidText": "Lūdziet kādam no grupas jaunu saiti.",
   "join.members_one": "{count} dalībnieks",
-  "join.members_zero": "{count} dalībnieku",
   "join.members_other": "{count} dalībnieki",
+  "join.members_zero": "{count} dalībnieku",
   "join.already": "Jūs jau esat šajā grupā.",
   "join.note": "Jūs pievienosieties ar savu vārdu, lai grupa redzētu, ka esat šeit.",
   "join.open": "Atvērt grupu",
@@ -38,21 +38,21 @@ export const lv: Translation<typeof en> = {
   "community.noDescription": "Nav apraksta",
   "community.discover": "Atklāt",
   "community.members_one": "{count} dalībnieks",
-  "community.members_zero": "{count} dalībnieku",
   "community.members_other": "{count} dalībnieki",
+  "community.members_zero": "{count} dalībnieku",
   "community.joinButton": "Pievienoties",
   "community.joined": "Jūs pievienojāties kopienai „{name}“",
   "community.empty": "Vēl nav kopienu. Izveidojiet jaunu kopienu grupām ar paziņojumu kanālu.",
   "community.notFound": "Kopiena nav atrasta.",
   "community.heading": "Kopiena",
   "community.groups_one": "{count} grupa",
-  "community.groups_zero": "{count} grupu",
   "community.groups_other": "{count} grupas",
+  "community.groups_zero": "{count} grupu",
   "community.groupsTitle": "Grupas",
   "community.announcements": "Paziņojumi · publicē tikai administratori",
   "community.tapToJoin_one": "{count} dalībnieks · pieskarieties, lai pievienotos",
-  "community.tapToJoin_zero": "{count} dalībnieku · pieskarieties, lai pievienotos",
   "community.tapToJoin_other": "{count} dalībnieki · pieskarieties, lai pievienotos",
+  "community.tapToJoin_zero": "{count} dalībnieku · pieskarieties, lai pievienotos",
   "community.noGroups": "Vēl nav grupu.",
   "community.newGroup": "Jauna grupa šajā kopienā",
   "community.leaveConfirm": "Vai atstāt kopienu „{name}“? Jūs atstāsiet arī tās grupas.",
@@ -70,6 +70,39 @@ export const lv: Translation<typeof en> = {
   "admin.everyone": "Visi",
   "admin.onlyAdmins": "Tikai administratori",
   "admin.note": "Administratori vienmēr var visu to darīt. Izmaiņas grupā redz visi.",
+  "admin.tags": "Iestatīt dalībnieku birkas",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Visi: katrs dalībnieks iestata savu birku, un administratori var iestatīt jebkura dalībnieka birku. Tikai administratori: birkas iestata tikai administratori.",
+  "tags.yours": "Jūsu dalībnieka birka",
+  "tags.addHint": "Īsa birka blakus jūsu vārdam šeit, piemēram, „Kasieris“",
+  "tags.label": "Dalībnieka birka",
+  "tags.hint": "Visi grupā to redz blakus vārdam, ziņās un dalībnieku sarakstā. Tā ir šifrēta ar grupas atslēgu, tāpat kā grupas nosaukums. Atstājiet tukšu, lai noņemtu.",
+  "tags.forName": "Dalībnieka birka: {name}",
+  "tags.set": "Iestatīt dalībnieka birku",
+  "tags.edit": "Rediģēt dalībnieka birku",
+  "tags.clear": "Noņemt dalībnieka birku",
+  "tags.saved": "Dalībnieka birka saglabāta",
+  "tags.cleared": "Dalībnieka birka noņemta",
+  "tags.noKey": "Šī ierīce vēl nevar nolasīt šīs grupas atslēgu, tāpēc birkas no šejienes iestatīt nevar.",
+  "share.title": "Pievienot {name}?",
+  "share.lead": "Grupai {group} tiks pievienota persona: {name}.",
+  "share.history": "Kopīgot nesenās ziņas",
+  "share.none": "Nekopīgot",
+  "share.day": "Pēdējās 24 stundas",
+  "share.week": "Pēdējās 7 dienas",
+  "share.hundred": "Pēdējās 100 ziņas",
+  "share.messages_one": "{count} ziņa",
+  "share.messages_other": "{count} ziņas",
+  "share.messages_zero": "{count} ziņu",
+  "share.countNone": "Nekā",
+  "share.note": "Tās tiek kopīgotas no šīs ierīces un šifrētas tikai {name} ierīcēm: Parley serveris tās nevar nolasīt. Grupa redz, ka kopīgojāt nesenās ziņas.",
+  "share.add": "Pievienot",
+  "share.addShare": "Pievienot un kopīgot",
+  "share.done_one": "Pievienota persona {name}. Kopīgotās nesenās ziņas: {count}",
+  "share.done_other": "Pievienota persona {name}. Kopīgotās nesenās ziņas: {count}",
+  "share.done_zero": "Pievienota persona {name}. Kopīgotās nesenās ziņas: {count}",
+  "share.failed": "Persona {name} tika pievienota, bet nesenās ziņas nevarēja kopīgot.",
   "summary.none": "Ikviens var rediģēt informāciju, sūtīt ziņas un pievienot cilvēkus",
   "summary.e": "Tikai administratori var rediģēt informāciju",
   "summary.s": "Tikai administratori var sūtīt ziņas",
@@ -80,8 +113,8 @@ export const lv: Translation<typeof en> = {
   "summary.esa": "Tikai administratori var rediģēt informāciju, sūtīt ziņas un pievienot cilvēkus",
   "refused.titleOne": "Nevarēja pievienot: {name}",
   "refused.titleMany_one": "Nevarēja pievienot {count} cilvēku",
-  "refused.titleMany_zero": "Nevarēja pievienot {count} cilvēku",
   "refused.titleMany_other": "Nevarēja pievienot {count} cilvēkus",
+  "refused.titleMany_zero": "Nevarēja pievienot {count} cilvēku",
   "refused.list": "Cilvēki, kurus nevarēja pievienot",
   "refused.text_one": "Privātuma iestatījumu dēļ nevar pievienot: {names}.",
   "refused.text_other": "Privātuma iestatījumu dēļ nevar pievienot: {names}.",
@@ -91,13 +124,13 @@ export const lv: Translation<typeof en> = {
   "refused.send": "Nosūtīt uzaicinājuma saiti",
   "refused.sent": "Uzaicinājuma saite nosūtīta",
   "refused.sentTo_one": "Uzaicinājuma saite nosūtīta {count} cilvēkam",
-  "refused.sentTo_zero": "Uzaicinājuma saite nosūtīta {count} cilvēkiem",
   "refused.sentTo_other": "Uzaicinājuma saite nosūtīta {count} cilvēkiem",
-  "refused.ok": "OK",
+  "refused.sentTo_zero": "Uzaicinājuma saite nosūtīta {count} cilvēkiem",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} saņēmējs",
-  "broadcast.recipients_zero": "{count} saņēmēju",
   "broadcast.recipients_other": "{count} saņēmēji",
-  "broadcast.separator": ", ",
+  "broadcast.recipients_zero": "{count} saņēmēju",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} un vēl {count}",
   "broadcast.chosen": "Izvēlētie",
   "broadcast.remove": "Noņemt: {name}",
@@ -132,9 +165,9 @@ export const lv: Translation<typeof en> = {
   "broadcast.readBy": "Lasījuši",
   "broadcast.deliveredTo": "Piegādāts",
   "broadcast.notDelivered": "Vēl nav piegādāts",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Sūta: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Atpakaļ uz sarakstu",
   "broadcast.subtitle": "Izplatīšanas saraksts · {recipients}",
   "broadcast.created": "Izveidots {when}",
@@ -145,50 +178,23 @@ export const lv: Translation<typeof en> = {
   "invite.scan": "Skenējiet ar tālruņa kameru, lai pievienotos grupai „{name}“.",
   "invite.sendTitle": "Nosūtīt uzaicinājumu…",
   "invite.sent": "Uzaicinājums nosūtīts: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Kāds ārpus jūsu kontaktiem jūs pievienoja šai grupai",
+  "safety.about": "Par šo grupu",
+  "safety.addedBy": "{name} jūs pievienoja",
+  "safety.notContact": "Nav jūsu kontaktos",
+  "safety.members_one": "{count} dalībnieks",
+  "safety.members_other": "{count} dalībnieki",
+  "safety.members_zero": "{count} dalībnieku",
+  "safety.contactsIn_one": "Tajā ir {names} no jūsu kontaktiem",
+  "safety.contactsIn_other": "Tajā ir {count} jūsu kontakti, tostarp {names}",
+  "safety.contactsIn_zero": "Tajā ir {count} jūsu kontaktu, tostarp {names}",
+  "safety.noContacts": "Tajā nav neviena jūsu kontakta",
+  "safety.made": "Izveidota {when}",
+  "safety.madeOn": "Izveidota {date}",
+  "safety.community": "Daļa no kopienas {name}",
+  "safety.warning": "Krāpnieki pievieno cilvēkus grupām, lai izplatītu viltotus darba piedāvājumus, investīciju padomus un saites. Ja nezināt, kas jūs pievienoja, izejiet, to neatverot.",
+  "safety.exit": "Iziet no grupas",
+  "safety.stay": "Palikt",
+  "safety.quiet": "Tās ziņas paliek paslēptas, un tā neizdod skaņu, kamēr nolemjat citādi.",
+  "safety.left": "Jūs izgājāt no grupas",
 };

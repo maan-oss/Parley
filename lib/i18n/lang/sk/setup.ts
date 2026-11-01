@@ -2,7 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const sk: Translation<typeof en> = {
-  "step.chats": "Import",
+  "step.chats": "Import", // en
   "chats.title": "Importovať vaše konverzácie?",
   "chats.text": "Importujte chaty z WhatsAppu alebo Telegramu. Sú šifrované end-to-end a zobrazujú sa na všetkých vašich zariadeniach.",
   "step.name": "Meno",
@@ -14,12 +14,12 @@ export const sk: Translation<typeof en> = {
   "alerts.title": "Chcete upozornenia?",
   "alerts.text": "Aby ste nezmeškali správu ani hovor.",
   "step.alerts": "Upozornenia",
-  label: "Nastaviť Parley",
-  labelAgain: "Nastaviť Parley znova",
-  close: "Zavrieť nastavenie",
-  skipSetup: "Preskočiť nastavenie",
-  finish: "Dokončiť",
-  progress: "Krok {step} z {total}",
+  "label": "Nastaviť Parley",
+  "labelAgain": "Nastaviť Parley znova",
+  "close": "Zavrieť nastavenie",
+  "skipSetup": "Preskočiť nastavenie",
+  "finish": "Dokončiť",
+  "progress": "Krok {step} z {total}",
   "stepper.done": "{step}: hotovo. Vrátiť sa k nemu",
   "stepper.current": "{step}: aktuálny krok",
   "stepper.next": "{step}: ešte nie",
@@ -27,7 +27,7 @@ export const sk: Translation<typeof en> = {
   "alerts.list": "Budete dostávať upozornenia na",
   "alerts.messages": "Nové správy v chatoch jeden na jedného aj v skupinách",
   "alerts.calls": "Prichádzajúce a zmeškané hovory",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Pripomienky, ktoré nastavíte pri správach a hovoroch",
   "alerts.turningOn": "Zapína sa…",
   "alerts.turnOn": "Zapnúť upozornenia",
   "alerts.notNow": "Teraz nie",
@@ -47,6 +47,6 @@ export const sk: Translation<typeof en> = {
   "alerts.deniedText": "Ak ich chcete dostávať, v nastaveniach prehliadača povoľte oznámenia pre túto stránku a potom ich zapnite v Nastavenia → Oznámenia. Parley funguje aj bez nich.",
   "alerts.unsupportedTitle": "Tento prehliadač nedokáže zobrazovať upozornenia",
   "alerts.unsupportedText": "Parley funguje aj bez nich. Na iPhone a iPade pridajte Parley na plochu, otvorte ho odtiaľ a upozornenia zapnite v Nastavenia → Oznámenia.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Prenášame vaše konverzácie…",
+  "alerts.noneOn": "Všetky tri sú vypnuté, takže Parley na tomto zariadení nebude žiadať o upozornenia.",
 };

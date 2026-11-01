@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhTW: Translation<typeof en> = {
-  "appLock.biometric": "使用指紋或臉部解除鎖定",
-  "appLock.useBiometric": "使用指紋或臉部",
-  "appLock.biometricReason": "解除 Parley 鎖定",
-  "import.media.clear": "清除媒體",
-  "import.media.clearTitle": "要從所有裝置刪除媒體嗎？",
-  "import.media.clearText": "此對話中的圖片、影片和檔案將從所有裝置中移除，訊息會保留。",
-  "import.media.clearConfirm": "清除媒體",
-  "import.media.cleared": "媒體已刪除",
   "import.contacts.title": "來自檔案的聯絡人",
   "import.contacts.text": "使用來自手機、iCloud 或 Google Contacts 的聯絡人檔案（.vcf）。",
   "import.contacts.choose": "選擇聯絡人檔案",
@@ -54,18 +46,8 @@ export const zhTW: Translation<typeof en> = {
   "import.how.title": "如何匯出",
   "import.how.whatsapp": "在 WhatsApp 中開啟聊天，選擇「匯出聊天」。選擇「包括媒體」即可匯入照片和語音訊息，然後儲存檔案。",
   "import.how.telegram": "在 Telegram Desktop 中選擇「匯出聊天記錄」，然後選擇 JSON。接著在這裡選擇該檔案。",
-  "chats.showUpdates": "顯示動態",
-  "chats.showUpdatesOn": "動態會顯示在你的聊天清單中",
-  "chats.showUpdatesOff": "動態已從你的聊天清單中隱藏",
-  "notify.testAlert": "傳送測試提醒",
-  "notify.testAlertSub": "會向你的每台裝置各傳送一則",
-  "notify.testAlertOff": "請先開啟上方的提醒",
-  "notify.testAlertSend": "傳送",
-  "notify.testSent": "測試提醒已傳送，應會在幾秒內送達。",
-  "notify.testNone": "尚未設定任何裝置接收提醒。",
-  "notify.testBody": "此裝置上的提醒功能正常。",
   "privacy.messagesQuestion": "誰可以傳訊給你",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "無法傳訊息給你的人，在嘗試開始聊天時會收到通知。",
   "privacy.noMessagesSub": "沒有人可以與你開始聊天",
   "backup.sub": "將你的訊息保存在只有通關密語才能開啟的檔案中",
   "backup.saveTitle": "儲存備份",
@@ -83,14 +65,134 @@ export const zhTW: Translation<typeof en> = {
   "backup.restoring": "正在還原…",
   "backup.restored_one": "已還原 {count} 則訊息。正在重新載入…",
   "backup.restored_other": "已還原 {count} 則訊息。正在重新載入…",
-  back: "返回設定",
-  title: "設定",
+  "section.chatBackup": "聊天備份",
+  "chatBackup.row": "聊天備份",
+  "chatBackup.rowOff": "關閉",
+  "chatBackup.rowLast": "上次備份：{when}",
+  "chatBackup.rowNone": "已開啟，第一次備份尚未完成",
+  "chatBackup.offTitle": "備份你的聊天",
+  "chatBackup.offBody": "即使遺失或更換手機，也能找回你的訊息，不需要其他裝置。只有你的復原金鑰或通行金鑰能開啟備份，Parley 無法開啟。",
+  "chatBackup.turnOn": "開啟備份",
+  "chatBackup.onTitle": "你的聊天已備份",
+  "chatBackup.noneYetTitle": "備份已開啟",
+  "chatBackup.noneYet": "第一次備份尚未完成。",
+  "chatBackup.lastBackup": "上次備份",
+  "chatBackup.size": "大小",
+  "chatBackup.when": "{day} {time}",
+  "chatBackup.madeHere": "在這台裝置上建立",
+  "chatBackup.madeOn": "在 {device} 上建立",
+  "chatBackup.otherDevice": "{device} 負責建立你的備份。立即備份即可改由這台裝置建立。",
+  "chatBackup.deviceGone": "負責建立備份的裝置已登出。立即備份即可從這台裝置繼續。",
+  "chatBackup.olderOnServer": "Parley 伺服器上記錄的備份比這台裝置最近建立的備份更舊，因此現在需要建立新的備份。",
+  "chatBackup.backUpNow": "立即備份",
+  "chatBackup.preparing": "正在加密你的訊息…",
+  "chatBackup.backingUp": "正在備份… {percent}",
+  "chatBackup.sent": "已傳送 {size}，採用端對端加密",
+  "chatBackup.finishing": "即將完成…",
+  "chatBackup.doneToast": "你的聊天已備份。",
+  "chatBackup.settings": "備份",
+  "chatBackup.frequency": "自動備份",
+  "chatBackup.daily": "每天",
+  "chatBackup.dailySub": "每天一次，在 Parley 開啟時進行",
+  "chatBackup.weekly": "每週",
+  "chatBackup.weeklySub": "每週一次，在 Parley 開啟時進行",
+  "chatBackup.monthly": "每月",
+  "chatBackup.monthlySub": "每月一次，在 Parley 開啟時進行",
+  "chatBackup.off": "關閉",
+  "chatBackup.offSub": "僅在你點選「立即備份」時進行",
+  "chatBackup.videos": "包含影片",
+  "chatBackup.videosOn": "影片可在新手機上播放",
+  "chatBackup.videosOff": "影片在新手機上會保持鎖定",
+  "chatBackup.wifi": "僅透過 Wi-Fi 備份",
+  "chatBackup.wifiOn": "自動備份會等到連上 Wi-Fi",
+  "chatBackup.wifiOff": "自動備份也會使用行動數據",
+  "chatBackup.settingsNote": "備份包含你訊息的文字，以及照片、影片和文件的金鑰。檔案本身會加密後保留在 Parley 的伺服器上，因此備份檔案很小。",
+  "chatBackup.protection": "端對端加密",
+  "chatBackup.byKey": "以復原金鑰保護",
+  "chatBackup.byKeySub": "由你的 64 位數字金鑰開啟",
+  "chatBackup.byPasskey": "以通行金鑰保護",
+  "chatBackup.byPasskeySub": "由你的指紋、臉部或螢幕鎖定開啟",
+  "chatBackup.protectionNote": "Parley 無法開啟你的備份，也無法重設其金鑰。沒有金鑰或通行金鑰，就無法還原備份。",
+  "chatBackup.changeTitle": "變更保護方式",
+  "chatBackup.changeKey": "變更復原金鑰",
+  "chatBackup.changeKeySub": "取得新金鑰，舊金鑰將失效。",
+  "chatBackup.usePasskey": "改用通行金鑰",
+  "chatBackup.usePasskeySub": "用指紋、臉部或螢幕鎖定來解鎖",
+  "chatBackup.useKey": "改用復原金鑰",
+  "chatBackup.useKeySub": "適用於任何手機的 64 位數字金鑰",
+  "chatBackup.changeNote": "你的備份會立即重新加密。完成後，舊的保護方式即失效。",
+  "chatBackup.restoreRow": "從備份還原",
+  "chatBackup.restoreRowSub": "將備份中的訊息還原到這台裝置",
+  "chatBackup.fileGroup": "備份檔案",
+  "chatBackup.fileRow": "備份檔案",
+  "chatBackup.turnOff": "關閉備份",
+  "chatBackup.turnOffSub": "會從 Parley 伺服器刪除你的備份",
+  "chatBackup.turnOffTitle": "要關閉聊天備份嗎？",
+  "chatBackup.turnOffBody": "你的備份會立即從 Parley 伺服器刪除。你裝置上的訊息會保留。",
+  "chatBackup.turnOffAction": "關閉",
+  "chatBackup.turnedOff": "聊天備份已關閉，你的備份已刪除。",
+  "chatBackup.protectTitle": "保護你的備份",
+  "chatBackup.protectBody": "選擇用什麼來開啟備份。Parley 無法開啟，也無法替你重設。",
+  "chatBackup.passkeyOption": "通行金鑰",
+  "chatBackup.passkeyOptionSub": "你的指紋、臉部或螢幕鎖定。當你的通行金鑰會隨你換到新手機時最適合。",
+  "chatBackup.passkeyNo": "此瀏覽器無法以通行金鑰鎖定備份。",
+  "chatBackup.keyOption": "64 位數字復原金鑰",
+  "chatBackup.keyOptionSub": "把它寫下來，或存放在密碼管理工具中。適用於任何手機。",
+  "chatBackup.recommended": "建議",
+  "chatBackup.continue": "繼續",
+  "chatBackup.keyTitle": "你的復原金鑰",
+  "chatBackup.keyBody": "請把它寫下來，或存放在遠離這支手機的安全地方。還原聊天時需要用到它，而且 Parley 無法再次顯示。",
+  "chatBackup.keyAria": "復原金鑰，共 16 組，每組 4 位數字",
+  "chatBackup.copy": "複製",
+  "chatBackup.copied": "已複製金鑰。請貼到安全的地方。",
+  "chatBackup.download": "儲存為檔案",
+  "chatBackup.saved": "我已經儲存了",
+  "chatBackup.group": "第 {n} 組",
+  "chatBackup.groupDigits": "第 {n} 組：{digits}",
+  "chatBackup.confirmTitle": "確認你的金鑰",
+  "chatBackup.confirmBody": "請輸入復原金鑰的第 {a} 組和第 {b} 組，確認你已妥善保存。",
+  "chatBackup.confirmWrong": "與你的金鑰不符。請檢查這兩組後再試一次。",
+  "chatBackup.showAgain": "顯示金鑰",
+  "chatBackup.confirm": "開啟備份",
+  "chatBackup.confirmChange": "使用新金鑰",
+  "chatBackup.passkeyWaiting": "請使用你的通行金鑰來鎖定備份…",
+  "chatBackup.passkeyName": "聊天備份",
+  "chatBackup.keyFileTitle": "Parley 聊天備份：@{handle} 的復原金鑰",
+  "chatBackup.keyFileNote": "請存放在遠離手機的安全地方。它可以開啟你的聊天備份，而 Parley 無法重設它。",
+  "chatBackup.restoreTitle": "還原你的聊天",
+  "chatBackup.restoreFrom": "{when} 的備份",
+  "chatBackup.restoreSize": "{size}，在 {device} 上建立",
+  "chatBackup.restoreBody": "請輸入你開啟備份時儲存的復原金鑰。",
+  "chatBackup.restorePasskeyBody": "此備份已用通行金鑰鎖定。請使用它來還原你的聊天。",
+  "chatBackup.keyLabel": "復原金鑰",
+  "chatBackup.keyPlaceholder": "64 位數字",
+  "chatBackup.keyCount": "已輸入 {count} / 64 位數字",
+  "chatBackup.restore": "還原",
+  "chatBackup.restorePasskey": "以通行金鑰還原",
+  "chatBackup.notNow": "暫時不要",
+  "chatBackup.checking": "正在檢查你的金鑰…",
+  "chatBackup.downloading": "{got} / {total}",
+  "chatBackup.restoring": "正在還原… {percent}",
+  "chatBackup.restoredTitle": "聊天已還原",
+  "chatBackup.restored_one": "已從備份找回 {count} 則訊息。",
+  "chatBackup.restored_other": "已從備份找回 {count} 則訊息。",
+  "chatBackup.restoredNone": "備份中的所有內容已經在這台裝置上了。",
+  "chatBackup.restoredNote": "在 {when} 之後收到的訊息會顯示「正在等待此訊息」，直到你點選「再次索取」，讓對方的手機重新傳送。",
+  "chatBackup.close": "完成",
+  "chatBackup.unlockTitle": "從這台裝置備份",
+  "chatBackup.unlockBody": "請輸入一次復原金鑰，讓這台裝置可以建立你的備份。",
+  "chatBackup.unlockPasskeyBody": "請使用一次通行金鑰，讓這台裝置可以建立你的備份。",
+  "chatBackup.unlock": "繼續",
+  "chatBackup.unlockPasskey": "使用通行金鑰",
+  "chatBackup.offerOther": "你也可以在已登入的手機或電腦上核准這台裝置。",
+  "back": "返回設定",
+  "title": "設定",
   "section.account": "帳號",
   "section.privacy": "隱私權",
   "section.devices": "已連結的裝置",
   "section.chats": "聊天",
   "section.notifications": "通知",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "無障礙",
   "section.storage": "你的資料",
   "section.help": "說明與關於",
@@ -127,6 +229,26 @@ export const zhTW: Translation<typeof en> = {
   "profile.hint": "點選你的名稱、自我介紹或橫幅即可變更。",
   "profile.bannerUpdated": "已更新橫幅",
   "profile.bannerRemoved": "已移除橫幅",
+  "qr.open": "QR code", // en
+  "qr.title": "QR code", // en
+  "qr.mine": "我的 QR code",
+  "qr.scan": "掃描 QR code",
+  "qr.contact": "Parley 聯絡人",
+  "qr.codeLabel": "在 Parley 上傳訊息給 {name} 的 QR code",
+  "qr.private": "你的 QR code 是私人的。你分享給的任何人都能掃描它來傳訊息給你，即使你設定只有聯絡人可以傳訊給你。",
+  "qr.copyLink": "複製連結",
+  "qr.copied": "已複製連結",
+  "qr.shareText": "在 Parley 上傳訊息給 {name}",
+  "qr.reset": "重設 QR code",
+  "qr.resetTitle": "要重設你的 QR code 嗎？",
+  "qr.resetBody": "你目前的 QR code 和連結將會失效。持有它們的人都需要你的新 QR code。",
+  "qr.resetAction": "重設",
+  "qr.resetDone": "已重設 QR code",
+  "qr.pointCamera": "將相機對準 Parley QR code",
+  "qr.scanHint": "掃描對方的 Parley QR code，即可查看對方是誰並傳訊息給對方。",
+  "qr.fromPhoto": "從照片掃描",
+  "qr.scanAgain": "重新掃描",
+  "qr.reading": "正在讀取照片…",
   "bump.open": "碰觸分享",
   "bump.title": "碰觸分享",
   "bump.listenTitle": "請將兩支手機碰在一起",
@@ -183,7 +305,7 @@ export const zhTW: Translation<typeof en> = {
   "twoStep.passwordLabel": "關閉兩步驟驗證所需的密碼",
   "twoStep.turnOff": "關閉",
   "twoStep.turnOffButton": "關閉兩步驟驗證",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "將此金鑰新增至驗證器應用程式，然後輸入它顯示的六位數驗證碼。",
   "twoStep.copyKey": "複製設定金鑰",
   "twoStep.keyCopied": "已複製設定金鑰",
   "twoStep.codePlaceholder": "六位數代碼",
@@ -215,17 +337,27 @@ export const zhTW: Translation<typeof en> = {
   "visibility.nobody": "無人",
   "privacy.lastSeen": "上次上線時間",
   "privacy.lastSeenQuestion": "誰可以看到你上次上線的時間",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "選擇「無人」時，你也會看不到其他人的上次上線時間。",
   "privacy.photo": "大頭貼",
   "privacy.photoQuestion": "誰可以看到你的大頭貼",
   "privacy.about": "自我介紹",
   "privacy.aboutQuestion": "誰可以看到你的自我介紹",
   "privacy.groups": "群組",
   "privacy.groupsQuestion": "誰可以將你加入群組",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "無法將你加入群組的人，可以改為傳送加入連結給你。",
   "privacy.calls": "通話",
+  "privacy.callFiltering": "陌生人來電",
+  "privacy.callFilteringNote": "聯絡人的來電一律會響鈴。",
+  "privacy.filterNever": "照常響鈴",
+  "privacy.filterNeverSub": "任何可以撥打給你的人來電時都會照常響鈴。",
+  "privacy.filterAsk": "詢問來電原因",
+  "privacy.filterAskSub": "對方會先說明身分和來電原因，才會響鈴。",
   "privacy.silenceCalls": "靜音未知來電",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "不會響鈴，並顯示為未接來電。",
+  "privacy.protectIp": "在通話中保護 IP 位址",
+  "privacy.protectIpSub": "通話會經由 Parley 的中繼伺服器，因此你的 IP 位址會保持隱藏。",
+  "privacy.cameraEffects": "允許相機特效",
+  "privacy.cameraEffectsSub": "視訊通話中的濾鏡和背景。",
   "privacy.messages": "訊息",
   "privacy.readReceipts": "已讀回條",
   "privacy.readReceiptsSub": "你讀取訊息後顯示藍色勾勾",
@@ -268,11 +400,14 @@ export const zhTW: Translation<typeof en> = {
   "chats.timerOffSub": "已關閉。新聊天會保留其訊息",
   "chats.timerOn": "新聊天預設為 {length}",
   "chats.timerOff": "新聊天會保留其訊息",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "每個聊天都可以在其資訊畫面中變更自己的計時器。",
   "chats.archive": "封存",
   "chats.keepArchived": "保持聊天為封存狀態",
   "chats.keepArchivedOn": "新訊息不會將其取消封存",
   "chats.keepArchivedOff": "新訊息會將其移回",
+  "chats.showUpdates": "顯示動態",
+  "chats.showUpdatesOn": "動態會顯示在你的聊天清單中",
+  "chats.showUpdatesOff": "動態已從你的聊天清單中隱藏",
   "chats.links": "連結",
   "chats.linkPreviews": "連結預覽",
   "chats.linkPreviewsOn": "聊天中的網頁連結顯示卡片",
@@ -280,8 +415,8 @@ export const zhTW: Translation<typeof en> = {
   "chats.voiceTranscripts": "語音訊息逐字稿",
   "chats.voiceTranscriptsOn": "語音訊息會附上文字版本一併傳送。",
   "chats.voiceTranscriptsOff": "語音訊息會在沒有文字版本的情況下傳送。",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome 和 Edge 會將音訊傳送到其語音服務。其他瀏覽器不會傳送任何文字。",
+  "chats.linkPreviewsNote": "Parley 的伺服器會對每個連結擷取一次，以製作其預覽卡片。",
   "chats.history": "紀錄",
   "chats.clearAll": "清除所有聊天",
   "chats.clearAllSub": "清空所有聊天。聊天仍會保留在你的清單中。",
@@ -301,6 +436,7 @@ export const zhTW: Translation<typeof en> = {
   "locked.changePinSub": "可開啟所有已鎖定聊天的 PIN 碼",
   "locked.turnOff": "關閉聊天鎖定",
   "locked.turnOffSub": "解除所有聊天的鎖定，並清除 PIN 碼",
+  "locked.note": "聊天鎖定會讓聊天不顯示在你的畫面上，其通知也不會顯示名稱或內容。已鎖定的聊天和其他所有聊天一樣採用端對端加密；PIN 碼只會在此裝置上隱藏這些聊天。",
   "locked.currentPin": "輸入目前的 PIN 碼",
   "locked.currentPinHint": "用來開啟已鎖定聊天的 PIN 碼。",
   "locked.newPin": "選擇新的 PIN 碼",
@@ -315,6 +451,13 @@ export const zhTW: Translation<typeof en> = {
   "notify.pushOff": "此瀏覽器已關閉通知",
   "notify.closedOn": "此瀏覽器已開啟，即使 Parley 已關閉",
   "notify.closedOff": "Parley 關閉時，在此瀏覽器接收訊息和通話",
+  "notify.testAlert": "傳送測試提醒",
+  "notify.testAlertSub": "會向你的每台裝置各傳送一則",
+  "notify.testAlertOff": "請先開啟上方的提醒",
+  "notify.testAlertSend": "傳送",
+  "notify.testSent": "測試提醒已傳送，應會在幾秒內送達。",
+  "notify.testNone": "尚未設定任何裝置接收提醒。",
+  "notify.testBody": "此裝置上的提醒功能正常。",
   "notify.blocked": "已在瀏覽器的網站設定中封鎖",
   "notify.closedUnsupported": "此瀏覽器無法在 Parley 關閉時顯示通知",
   "notify.messages": "訊息",
@@ -323,99 +466,7 @@ export const zhTW: Translation<typeof en> = {
   "notify.groupsSub": "群組和公告中的新訊息",
   "notify.calls": "通話",
   "notify.callsSub": "來電的語音和視訊通話",
-  "notify.previews": "顯示預覽",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "聲音",
-  "notify.soundsSub": "每則通知都附帶聲音",
-  "notify.permGranted": "在另一個分頁開啟 Parley 時會顯示",
-  "notify.permUnsupported": "此瀏覽器不支援",
-  "notify.permDefault": "允許在你離開時顯示通知",
-  "notify.desktop": "桌面通知",
-  "notify.allow": "允許",
-  "notify.on": "開啟",
-  "notify.off": "關閉",
-  "notify.closed": "Parley 關閉時的通知",
-  "notify.sendFor": "接收以下內容的通知",
-  "notify.tone": "訊息提示音",
-  "notify.play": "播放 {tone}",
-  "notify.toneOn": "Parley 開啟時收到訊息會播放提示音，但若該聊天正在畫面上或已靜音則不會播放。",
-  "notify.toneOff": "聲音已關閉，因此訊息會無聲送達。請開啟上方的「聲音」以聽到此提示音。",
-  "notify.footer": "桌面通知會在 Parley 於背景分頁開啟時顯示。Parley 關閉時的通知需於各瀏覽器分別設定。在 iPhone 和 iPad 上，請先將 Parley 加入主畫面，再於該處開啟通知。",
-  "tone.glass": "玻璃",
-  "tone.glassHint": "兩聲清脆輕敲",
-  "tone.pop": "泡泡",
-  "tone.popHint": "一聲短促上揚的音",
-  "tone.chime": "鐘聲",
-  "tone.chimeHint": "三個上揚的音符",
-  "tone.drop": "水滴",
-  "tone.dropHint": "一滴下墜的水滴聲",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "已儲存於你的帳號",
-  "storage.chats": "聊天",
-  "storage.texts": "文字訊息",
-  "storage.media": "照片、語音訊息和貼圖",
-  "storage.documents": "文件",
-  "storage.none": "無",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "動態",
-  "storage.statusesValue": "你的 {mine} 則 · 他人的 {others} 則",
-  "storage.calls": "通話紀錄項目",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "動態效果與對比",
-  "a11y.reduceMotion": "減少動態效果",
-  "a11y.reduceMotionSub": "關閉大部分動畫",
-  "a11y.highContrast": "高對比",
-  "a11y.highContrastSub": "加強邊框和文字",
-  "a11y.textSize": "文字大小",
-  "a11y.sizeDefault": "預設",
-  "a11y.sizeLarger": "較大",
-  "a11y.sizeLargest": "最大",
-  "a11y.textNote": "文字會在整個應用程式中放大。",
-  "help.shortcutsSub": "搜尋、新聊天、已封存、傳送",
-  "help.questions": "常見問題",
-  "help.q1": "如何找到某人？",
-  "help.a1": "在「聊天」中點選撰寫按鈕，然後依名稱、使用者名稱或電話號碼搜尋。只有擁有 Parley 帳號的人才會出現。",
-  "help.q2": "如何建立群組？",
-  "help.a2": "點選撰寫按鈕，選擇「新增群組」，挑選成員，然後為群組命名。",
-  "help.q3": "什麼是社群？",
-  "help.a3": "社群包含一個公告頻道（只有管理員可以發文），以及其成員建立的任何群組。你可以從「社群」加入。",
-  "help.q4": "排程通話如何運作？",
-  "help.q5": "群組通話如何運作？",
-  "help.q6": "如何隱藏聊天？",
-  "help.a6": "開啟其資訊畫面並開啟聊天鎖定。聊天會移到「聊天」頂端的「已鎖定的聊天」，需以你的 PIN 碼開啟。",
-  "help.version": "Parley {version}",
-  "home.pick": "請選擇一個項目以查看並變更其設定。",
-  "chats.theme": "聊天主題",
-  "wallpaper.plain": "純色",
-  "wallpaper.photo": "你的照片",
-  "wallpaper.upload": "上傳照片",
-  "wallpaper.change": "變更照片",
-  "wallpaper.uploading": "正在上傳照片…",
-  "wallpaper.photoSet": "已將照片設為聊天主題",
-  "wallpaper.photoRemoved": "已移除照片",
-  "wallpaper.remove": "移除照片",
-  "privacy.seen": "其他人能看到的內容",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Parley 上的所有人",
-  "privacy.contactsSub": "你曾與其聊天或通話的人",
-  "privacy.hiddenSub": "對所有人隱藏",
-  "privacy.noAddSub": "沒有人可以將你加入",
-  "privacy.photoNote": "無法看到你大頭貼的人會看到你的姓名縮寫。",
-  "privacy.blockedTitle": "已封鎖",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "如要封鎖某人，請開啟其聊天資訊。",
-  "privacy.unblock": "解除封鎖",
-  "privacy.unblockName": "解除封鎖 {name}",
-  "notify.style": "通知樣式",
-  "notify.reactions": "回應",
-  "notify.reactionsSub": "有人回應你的訊息時",
-  "chats.callLog": "通話紀錄",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "通話紀錄會保留，直到你將其刪除",
-  "chats.callLogOn": "通話紀錄將在 {length} 後刪除",
-  "chats.fullQuality": "以原始畫質傳送照片",
-  "chats.fullQualitySub": "照片保留原本的大小和細節",
+  "clockOff": "你的裝置時鐘快了或慢了 {minutes} 分鐘，因此你傳送的訊息時間可能不準確。請在裝置設定中開啟自動設定日期和時間。",
   "appLock.title": "應用程式鎖定",
   "appLock.note": "在此裝置上開啟 Parley 時需要輸入 PIN 碼。這不是手機的鎖定。PIN 碼只存在此裝置上，用來鎖定畫面；聊天內容維持不變。",
   "appLock.onSub": "已開啟。Parley 離開一段時間後會要求輸入 PIN 碼",
@@ -443,13 +494,61 @@ export const zhTW: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley 已鎖定",
   "appLock.lockedSub": "輸入應用程式鎖定 PIN 碼以開啟",
   "appLock.unlock": "解除鎖定",
-  "clockOff": "你的裝置時鐘快了或慢了 {minutes} 分鐘，因此你傳送的訊息時間可能不準確。請在裝置設定中開啟自動設定日期和時間。",
-  "home.invite": "邀請朋友",
-  "home.inviteSub": "把 Parley 的連結傳給別人",
-  "home.inviteText": "來 Parley 和我一起聊吧",
-  "help.feedbackSub": "告訴團隊哪些地方好用，哪些不好用",
-  "help.privacy": "隱私權政策",
-  "help.privacySub": "Parley 如何處理你的資料",
+  "appLock.biometric": "使用指紋或臉部解除鎖定",
+  "appLock.useBiometric": "使用指紋或臉部",
+  "appLock.biometricReason": "解除 Parley 鎖定",
+  "import.media.clear": "清除媒體",
+  "import.media.clearTitle": "要從所有裝置刪除媒體嗎？",
+  "import.media.clearText": "此對話中的圖片、影片和檔案將從所有裝置中移除，訊息會保留。",
+  "import.media.clearConfirm": "清除媒體",
+  "import.media.cleared": "媒體已刪除",
+  "chats.callLog": "通話紀錄",
+  "chats.fullQuality": "以原始畫質傳送照片",
+  "chats.fullQualitySub": "照片保留原本的大小和細節",
+  "chats.callLogOff": "通話紀錄會保留，直到你將其刪除",
+  "chats.callLogOn": "通話紀錄將在 {length} 後刪除",
+  "chats.callLogNote": "較舊的通話會自動刪除。",
+  "notify.reactions": "回應",
+  "notify.reactionsSub": "有人回應你的訊息時",
+  "notify.previews": "顯示預覽",
+  "notify.previewsSub": "在通知中顯示新訊息的內容",
+  "notify.sounds": "聲音",
+  "notify.soundsSub": "每則通知都附帶聲音",
+  "notify.permGranted": "在另一個分頁開啟 Parley 時會顯示",
+  "notify.permUnsupported": "此瀏覽器不支援",
+  "notify.permDefault": "允許在你離開時顯示通知",
+  "notify.desktop": "桌面通知",
+  "notify.allow": "允許",
+  "notify.on": "開啟",
+  "notify.off": "關閉",
+  "notify.closed": "Parley 關閉時的通知",
+  "notify.sendFor": "接收以下內容的通知",
+  "notify.tone": "訊息提示音",
+  "notify.play": "播放 {tone}",
+  "notify.toneOn": "Parley 開啟時收到訊息會播放提示音，但若該聊天正在畫面上或已靜音則不會播放。",
+  "notify.toneOff": "聲音已關閉，因此訊息會無聲送達。請開啟上方的「聲音」以聽到此提示音。",
+  "notify.footer": "桌面通知會在 Parley 於背景分頁開啟時顯示。Parley 關閉時的通知需於各瀏覽器分別設定。在 iPhone 和 iPad 上，請先將 Parley 加入主畫面，再於該處開啟通知。",
+  "tone.glass": "玻璃",
+  "tone.glassHint": "兩聲清脆輕敲",
+  "tone.pop": "泡泡",
+  "tone.popHint": "一聲短促上揚的音",
+  "tone.chime": "鐘聲",
+  "tone.chimeHint": "三個上揚的音符",
+  "tone.drop": "水滴",
+  "tone.dropHint": "一滴下墜的水滴聲",
+  "tone.silent": "無聲",
+  "tone.silentHint": "沒有聲音",
+  "storage.saved": "已儲存於你的帳號",
+  "storage.chats": "聊天",
+  "storage.texts": "文字訊息",
+  "storage.media": "照片、語音訊息和貼圖",
+  "storage.documents": "文件",
+  "storage.none": "無",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "動態",
+  "storage.statusesValue": "你的 {mine} 則 · 他人的 {others} 則",
+  "storage.calls": "通話紀錄項目",
+  "storage.note": "聊天保存在 Parley 的伺服器上，因此你登入的每台裝置都能看到。",
   "storage.sent": "已傳送",
   "storage.received": "已接收",
   "storage.mediaSent": "已傳送的照片、影片、語音和檔案",
@@ -457,313 +556,222 @@ export const zhTW: Translation<typeof en> = {
   "storage.lessData": "通話少用流量",
   "storage.lessDataOn": "較低畫質，少用流量",
   "storage.lessDataOff": "原始畫質",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "降低通話品質，讓通話使用較少的行動數據。",
   "storage.usage": "網路用量",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "在通話中保護 IP 位址",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "允許相機特效",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "陌生人來電",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "照常響鈴",
-  "privacy.filterNeverSub": "任何可以撥打給你的人來電時都會照常響鈴。",
-  "privacy.filterAsk": "詢問來電原因",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "自 {date} 起計算，不包含通話。",
+  "storage.resetUsage": "重設統計資料",
+  "storage.power": "省電模式",
+  "storage.powerOff": "關閉",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "自動",
+  "storage.powerNote": "停止大部分動態效果和圖片，讓 Parley 更省電。",
+  "storage.powerAutoNote": "電量低於 {percent} 且未充電時自動開啟。",
+  "storage.powerAutoNow": "目前已開啟：電量為 {percent}。",
+  "storage.powerAutoUnknown": "此瀏覽器不會提供電量資訊，因此「自動」在這裡會保持關閉。",
+  "a11y.motion": "動態效果與對比",
+  "a11y.reduceMotion": "減少動態效果",
+  "a11y.reduceMotionSub": "關閉大部分動畫",
+  "a11y.highContrast": "高對比",
+  "a11y.highContrastSub": "加強邊框和文字",
+  "a11y.textSize": "文字大小",
+  "a11y.sizeDefault": "預設",
+  "a11y.sizeLarger": "較大",
+  "a11y.sizeLargest": "最大",
+  "a11y.textNote": "文字會在整個應用程式中放大。",
   "help.setupSub": "你的名稱和照片、要匯入的聊天，以及通知",
+  "help.shortcutsSub": "搜尋、新聊天、已封存、傳送",
+  "help.questions": "常見問題",
+  "help.q1": "如何找到某人？",
+  "help.a1": "在「聊天」中點選撰寫按鈕，然後依名稱、使用者名稱或電話號碼搜尋。只有擁有 Parley 帳號的人才會出現。",
+  "help.q2": "如何建立群組？",
+  "help.a2": "點選撰寫按鈕，選擇「新增群組」，挑選成員，然後為群組命名。",
+  "help.q3": "什麼是社群？",
+  "help.a3": "社群包含一個公告頻道（只有管理員可以發文），以及其成員建立的任何群組。你可以從「社群」加入。",
+  "help.q4": "排程通話如何運作？",
   "help.a4": "開啟「通話」並點選「排程」，或在某人的資訊畫面中點選「排程」。選擇對象、日期和時間。Parley 會在五分鐘前提醒你，通話可從「即將到來」下方的卡片開始。",
+  "help.q5": "群組通話如何運作？",
   "help.a5": "在群組中點選通話按鈕。語音或視訊通話會撥給群組中所有有空的人；語音聊天不會撥給任何人，其他人可隨時加入。群組中的任何人都能從聊天頂端的橫幅加入進行中的通話。最多 16 人。",
-  "locked.note": "聊天鎖定會讓聊天不顯示在你的畫面上，其通知也不會顯示名稱或內容。已鎖定的聊天和其他所有聊天一樣採用端對端加密；PIN 碼只會在此裝置上隱藏這些聊天。",
-  "qr.open": "QR code",
-  "qr.title": "QR code",
-  "qr.mine": "我的 QR code",
-  "qr.scan": "掃描 QR code",
-  "qr.contact": "Parley 聯絡人",
-  "qr.codeLabel": "在 Parley 上傳訊息給 {name} 的 QR code",
-  "qr.private": "你的 QR code 是私人的。你分享給的任何人都能掃描它來傳訊息給你，即使你設定只有聯絡人可以傳訊給你。",
-  "qr.copyLink": "複製連結",
-  "qr.copied": "已複製連結",
-  "qr.shareText": "在 Parley 上傳訊息給 {name}",
-  "qr.reset": "重設 QR code",
-  "qr.resetTitle": "要重設你的 QR code 嗎？",
-  "qr.resetBody": "你目前的 QR code 和連結將會失效。持有它們的人都需要你的新 QR code。",
-  "qr.resetAction": "重設",
-  "qr.resetDone": "已重設 QR code",
-  "qr.pointCamera": "將相機對準 Parley QR code",
-  "qr.scanHint": "掃描對方的 Parley QR code，即可查看對方是誰並傳訊息給對方。",
-  "qr.fromPhoto": "從照片掃描",
-  "qr.scanAgain": "重新掃描",
-  "qr.reading": "正在讀取照片…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "如何隱藏聊天？",
+  "help.a6": "開啟其資訊畫面並開啟聊天鎖定。聊天會移到「聊天」頂端的「已鎖定的聊天」，需以你的 PIN 碼開啟。",
+  "help.version": "Parley {version}", // en
+  "home.pick": "請選擇一個項目以查看並變更其設定。",
+  "chats.theme": "聊天主題",
+  "wallpaper.plain": "純色",
+  "wallpaper.photo": "你的照片",
+  "wallpaper.upload": "上傳照片",
+  "wallpaper.change": "變更照片",
+  "wallpaper.uploading": "正在上傳照片…",
+  "wallpaper.photoSet": "已將照片設為聊天主題",
+  "wallpaper.photoRemoved": "已移除照片",
+  "wallpaper.remove": "移除照片",
+  "privacy.seen": "其他人能看到的內容",
+  "privacy.seenNote": "「我的聯絡人」是指你聊過天或通過話的人。",
+  "privacy.everyoneSub": "Parley 上的所有人",
+  "privacy.contactsSub": "你曾與其聊天或通話的人",
+  "privacy.hiddenSub": "對所有人隱藏",
+  "privacy.noAddSub": "沒有人可以將你加入",
+  "privacy.photoNote": "無法看到你大頭貼的人會看到你的姓名縮寫。",
+  "privacy.blockedTitle": "已封鎖",
+  "privacy.blockedNote": "已封鎖的人無法傳訊息、打電話給你，也看不到你的個人檔案。",
+  "privacy.howToBlock": "如要封鎖某人，請開啟其聊天資訊。",
+  "privacy.unblock": "解除封鎖",
+  "privacy.unblockName": "解除封鎖 {name}",
+  "notify.style": "通知樣式",
+  "home.invite": "邀請朋友",
+  "home.inviteSub": "把 Parley 的連結傳給別人",
+  "home.inviteText": "來 Parley 和我一起聊吧",
+  "help.feedbackSub": "告訴團隊哪些地方好用，哪些不好用",
+  "help.privacy": "隱私權政策",
+  "help.privacySub": "Parley 如何處理你的資料",
+  "section.manageStorage": "管理儲存空間",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "關閉時，照片會先縮小再傳送。",
+  "storage.device": "在這台裝置上",
+  "storage.manage": "管理儲存空間",
+  "storage.manageSub": "這台裝置上有 {size} 的媒體",
+  "storage.manageSubNone": "這台裝置上尚未保留任何媒體",
+  "storage.network": "網路",
+  "autoDownload.title": "媒體自動下載",
+  "autoDownload.mobile": "使用行動數據時",
+  "autoDownload.wifi": "連接 Wi-Fi 時",
+  "autoDownload.none": "無媒體",
+  "autoDownload.all": "所有媒體",
+  "autoDownload.photos": "照片",
+  "autoDownload.audio": "音訊",
+  "autoDownload.videos": "影片",
+  "autoDownload.documents": "文件",
+  "autoDownload.audioSub": "語音訊息和音訊檔案",
+  "autoDownload.documentsSub": "保留在這台裝置上，因此可立即開啟",
+  "autoDownload.note": "你自己的媒體一律會顯示。電腦一律視為 Wi-Fi。",
+  "autoDownload.sheetNote": "已勾選的項目會在此網路下自動下載，其他項目需點選才會下載。",
+  "quality.title": "媒體上傳品質",
+  "quality.row": "照片和影片",
+  "quality.standard": "標準畫質",
+  "quality.standardSub": "檔案較小、傳送較快，最適合使用行動數據時",
+  "quality.hd": "HD 畫質",
+  "quality.hdSub": "更清晰，檔案約大四倍",
+  "quality.note": "每張照片和影片仍可個別調整：傳送前點選 HD 即可。",
+  "manage.onDevice": "這台裝置上的媒體",
+  "manage.legendMedia": "媒體",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "此瀏覽器提供給 Parley 的儲存空間：媒體 {media}、其他資料 {other}、可用 {free}",
+  "manage.honest": "在這裡刪除只會釋放這台裝置的空間。檔案在你開啟時會重新下載。",
+  "manage.review": "檢視並刪除項目",
+  "manage.large": "大於 5 MB",
+  "manage.chats": "聊天",
+  "manage.statuses": "動態",
+  "manage.other": "Other media",
+  "manage.otherSub": "來自此瀏覽器最近沒有開啟過的聊天",
+  "manage.count_one": "{count} 個檔案 · {size}",
+  "manage.count_other": "{count} 個檔案 · {size}",
+  "manage.files_one": "{count} 個檔案",
+  "manage.files_other": "{count} 個檔案",
+  "manage.emptyTitle": "這裡還沒有保留任何項目",
+  "manage.emptyText": "你開啟過的媒體會保留在這台裝置上，因此不會重複下載。",
+  "manage.sort": "排序",
+  "manage.largest": "最大",
+  "manage.newest": "最新",
+  "manage.selectAll": "全選",
+  "manage.selectNone": "全不選",
+  "manage.selected_one": "已選取 {count} 個 · {size}",
+  "manage.selected_other": "已選取 {count} 個 · {size}",
+  "manage.delete": "從這台裝置刪除",
+  "manage.deleteTitle_one": "要從這台裝置刪除 {count} 個檔案嗎？",
+  "manage.deleteTitle_other": "要從這台裝置刪除 {count} 個檔案嗎？",
+  "manage.deleteBody": "它們會保留在聊天中。你開啟時會從 Parley 伺服器重新下載。",
+  "manage.freeUp": "釋放空間",
+  "manage.freeUpTitle": "要釋放 {size} 嗎？",
+  "manage.freeUpBody": "訊息會保留。此聊天的照片、影片、語音訊息和文件會從這台裝置移除，並在你開啟時重新下載。",
+  "manage.freed": "已釋放 {size}",
+  "manage.pick": "選取 {name}",
+  "manage.chatEmpty": "這台裝置上沒有此聊天的任何內容",
+  "manage.back": "返回管理儲存空間",
+  "manage.file": "檔案",
+  "section.payments": "付款",
+  "home.paymentsSub": "用於付款請求的 UPI ID",
+  "payments.yourId": "你的 UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "請輸入像 name@bank 這樣的 UPI ID。",
+  "payments.nameLabel": "顯示給付款人的名稱",
+  "payments.sealedNote": "已為你自己的裝置加密。其他人只會在你傳送給他們的付款卡片上看到。",
+  "payments.saved": "UPI ID 已儲存",
+  "payments.cantSave": "這台裝置目前還無法儲存。請在你的其他裝置上開啟 Parley，然後再試一次。",
+  "payments.emptyTitle": "新增你的 UPI ID",
+  "payments.emptyBody": "讓大家可以從付款請求，在自己的 UPI 應用程式中付款給你。它已為你的裝置加密；其他人只會在你傳送的卡片上看到。",
+  "payments.add": "新增 UPI ID",
+  "payments.change": "變更 UPI ID",
+  "payments.shownAs": "顯示為 {name}",
+  "payments.idNote": "你傳送的付款請求會帶有這個 UPI ID，並加密在卡片中。",
+  "payments.showQr": "顯示我的 UPI QR code",
+  "payments.showQrSub": "任何人都能掃描並付款給你的代碼",
+  "payments.qrLabel": "付款給 {name} 的 UPI QR code",
+  "payments.qrScan": "使用任何 UPI 應用程式掃描即可付款",
+  "payments.remove": "移除 UPI ID",
+  "payments.removeTitle": "要移除你的 UPI ID 嗎？",
+  "payments.removeBody": "會從你的所有裝置移除。已傳送的卡片仍會保留其中的 UPI ID。",
+  "payments.lockedTitle": "已儲存在你的其他裝置上",
+  "payments.lockedSub": "已加密，只有你的裝置能讀取",
+  "payments.lockedNote": "當你已開啟 Parley 的其他裝置把金鑰傳給這台裝置後，就會顯示在這裡。",
+  "payments.lockedForm": "你已儲存的 UPI ID 已為你的其他裝置加密，這裡暫時無法讀取。請在其中一台裝置上開啟 Parley，或直接在這裡輸入。",
+  "payments.howTitle": "付款運作方式",
+  "payments.how1": "在聊天中選擇「附加 → 付款」，可以請對方付款、在群組中分攤帳單，或付款給某人。「以 UPI 付款」會開啟付款人自己的 UPI 應用程式，並自動填入金額；在電腦上則會顯示 UPI QR code 供掃描。",
+  "payments.how2": "Parley 不會轉移金錢，也看不到付款內容。「我已付款」和「已收到」是大家在卡片上自行點選的，所以請務必查看你的 UPI 應用程式或銀行確認。",
+  "payments.how3": "卡片採用端對端加密：伺服器永遠看不到金額、備註或任何人的 UPI ID。",
+  "import.auto": "檔案中的每個聊天會一次匯入。Parley 會在每個聊天中找出你的名字。",
+  "import.source.whatsapp": "選擇你匯出的 .zip 或 .txt 檔",
+  "import.source.telegram": "選擇你匯出的 result.json 檔",
+  "chatBackup.downloaded": "已下載",
+  "chats.callLogKeep": "保留到刪除為止",
+  "chats.callLogKeepSub": "通話會保留到你刪除為止。",
+  "chats.callLogDay": "1 天",
+  "chats.callLogDaySub": "通話會在一天後刪除。",
+  "chats.callLogWeek": "1 週",
+  "chats.callLogWeekSub": "通話會在一週後刪除。",
+  "chats.callLogQuarter": "3 個月",
+  "chats.callLogQuarterSub": "通話會在三個月後刪除。",
+  "data.downloadAction": "下載",
+  "data.started": "已開始下載",
   "data.preparing": "正在準備下載",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "動態",
+  "notify.statusSub": "有人在動態中提到你時通知",
+  "notify.outgoingSound": "傳出訊息的音效",
+  "notify.outgoingSoundSub": "傳送訊息時播放該聊天的提示音",
+  "security.title": "安全性",
+  "security.notify": "安全通知",
+  "appearance.themeAuto": "自動",
+  "appearance.themeNote": "「自動」會跟隨手機的淺色或深色設定。",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "當你的帳號在新的地方登入時，在你的其他裝置上收到通知。",
+  "security.alertTitle": "你的帳號有新的登入",
+  "security.alertBody": "{device}。如果不是你本人，請在「設定 → 已連結的裝置」中將其登出。",
+  "strict.group": "嚴格模式",
+  "strict.title": "嚴格模式",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "適合可能成為攻擊目標的人：記者、行動主義者、公眾人物，或正遭到騷擾的人。",
+  "strict.onNote": "它所更改的設定會在開啟期間維持不變。關閉後會恢復原狀。",
+  "strict.held": "此項由嚴格模式設定。關閉嚴格模式即可變更。",
+  "strict.heldShort": "嚴格模式開啟時為關閉",
+  "strict.askTitle": "要開啟嚴格模式嗎？",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "安全通知會保持開啟",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "開啟",
+  "strict.turnedOn": "嚴格模式已開啟",
+  "strict.turnedOff": "嚴格模式已關閉。你的設定已恢復原狀。",
 };

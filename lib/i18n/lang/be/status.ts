@@ -6,47 +6,47 @@ import type { en } from "../../ns/status";
 // under "privacy.*"). The tab's own name is chats.nav.updates.
 
 export const be: Translation<typeof en> = {
-  privacyButton: "Прыватнасць статусаў",
-  newText: "Новы тэкставы статус",
+  "privacyButton": "Прыватнасць статусаў",
+  "newText": "Новы тэкставы статус",
   "mine.title": "Мой статус",
   "mine.label_one": "Мой статус, {count} абнаўленне",
+  "mine.label_other": "Мой статус, {count} абнаўленняў",
   "mine.label_few": "Мой статус, {count} абнаўленні",
   "mine.label_many": "Мой статус, {count} абнаўленняў",
-  "mine.label_other": "Мой статус, {count} абнаўленняў",
   "mine.add": "Мой статус: дадаць статус",
   "mine.summary_one": "{count} абнаўленне · {time}",
+  "mine.summary_other": "{count} абнаўленняў · {time}",
   "mine.summary_few": "{count} абнаўленні · {time}",
   "mine.summary_many": "{count} абнаўленняў · {time}",
-  "mine.summary_other": "{count} абнаўленняў · {time}",
   "mine.tapToAdd": "Націсніце, каб дадаць статус",
   "mine.addMore": "Дадаць у мой статус",
-  recent: "Апошнія абнаўленні",
-  viewed: "Прагледжаныя абнаўленні",
-  muted: "Адключаныя абнаўленні",
+  "recent": "Апошнія абнаўленні",
+  "viewed": "Прагледжаныя абнаўленні",
+  "muted": "Адключаныя абнаўленні",
   "empty.title": "Пакуль няма абнаўленняў ад вашых кантактаў",
   "empty.text": "Падзяліцеся думкай, фота або кароткім відэа, каб пачаць.",
-  mute: "Адключыць абнаўленні",
-  unmute: "Уключыць абнаўленні",
-  mutedToast: "Абнаўленні: {name} адключаны",
-  unmutedToast: "Абнаўленні: {name} уключаны",
-  newUpdate: "Новае абнаўленне",
+  "mute": "Адключыць абнаўленні",
+  "unmute": "Уключыць абнаўленні",
+  "mutedToast": "Абнаўленні: {name} адключаны",
+  "unmutedToast": "Абнаўленні: {name} уключаны",
+  "newUpdate": "Новае абнаўленне",
   "tile.photo": "абнаўленне з фота",
   "tile.video": "абнаўленне з відэа",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} абнаўленне",
+  "tile.labelMany_other": "{name}: {what}, {count} абнаўленняў",
   "tile.labelMany_few": "{name}: {what}, {count} абнаўленні",
   "tile.labelMany_many": "{name}: {what}, {count} абнаўленняў",
-  "tile.labelMany_other": "{name}: {what}, {count} абнаўленняў",
   "tile.more": "Яшчэ для: {name}",
   "audience.contacts": "Вашы кантакты",
   "audience.except_one": "Вашы кантакты, акрамя {count} чалавека",
+  "audience.except_other": "Вашы кантакты, акрамя {count} чалавек",
   "audience.except_few": "Вашы кантакты, акрамя {count} чалавек",
   "audience.except_many": "Вашы кантакты, акрамя {count} чалавек",
-  "audience.except_other": "Вашы кантакты, акрамя {count} чалавек",
   "audience.only_one": "Толькі {count} чалавек",
+  "audience.only_other": "Толькі {count} чалавек",
   "audience.only_few": "Толькі {count} чалавекі",
   "audience.only_many": "Толькі {count} чалавек",
-  "audience.only_other": "Толькі {count} чалавек",
   "audience.noOne": "Пакуль ніхто",
   "audience.change": "Змяніць",
   "compose.videoType": "Падзяліцеся відэа ў фармаце MP4, WebM або QuickTime.",
@@ -83,14 +83,14 @@ export const be: Translation<typeof en> = {
   "story.next": "Наступнае абнаўленне",
   "story.noViews": "Праглядаў пакуль няма",
   "story.views_one": "{count} прагляд",
+  "story.views_other": "{count} праглядаў",
   "story.views_few": "{count} прагляды",
   "story.views_many": "{count} праглядаў",
-  "story.views_other": "{count} праглядаў",
   "story.reactions_one": "{count} рэакцыя",
+  "story.reactions_other": "{count} рэакцый",
   "story.reactions_few": "{count} рэакцыі",
   "story.reactions_many": "{count} рэакцый",
-  "story.reactions_other": "{count} рэакцый",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Хуткія рэакцыі",
   "story.reactWith": "Рэагаваць: {emoji}",
   "story.moreReactions": "Яшчэ рэакцыі",
@@ -118,9 +118,9 @@ export const be: Translation<typeof en> = {
   "privacy.onlySub": "Падзелена з: {who}",
   "privacy.onlyEmpty": "Выберыце, хто будзе бачыць вашыя абнаўленні",
   "privacy.people_one": "{count} чалавек",
+  "privacy.people_other": "{count} чалавек",
   "privacy.people_few": "{count} чалавекі",
   "privacy.people_many": "{count} чалавек",
-  "privacy.people_other": "{count} чалавек",
   "privacy.sharedAll": "Статус падзелены з усімі вашымі кантактамі",
   "privacy.hiddenFrom": "Статус схаваны ад: {who}",
   "privacy.sharedOnly": "Статус падзелены толькі з: {who}",
@@ -128,14 +128,14 @@ export const be: Translation<typeof en> = {
   "privacy.note": "Змены дзейнічаюць і для абнаўленняў, якімі вы ўжо падзяліліся. Той, каго прапусцілі, адразу перастане іх бачыць.",
   "privacy.exceptAll": "Усе вашы кантакты будуць бачыць вашыя абнаўленні",
   "privacy.exceptCount_one": "{count} чалавек не будзе бачыць вашыя абнаўленні",
+  "privacy.exceptCount_other": "{count} чалавек не будуць бачыць вашыя абнаўленні",
   "privacy.exceptCount_few": "{count} чалавекі не будуць бачыць вашыя абнаўленні",
   "privacy.exceptCount_many": "{count} чалавек не будуць бачыць вашыя абнаўленні",
-  "privacy.exceptCount_other": "{count} чалавек не будуць бачыць вашыя абнаўленні",
   "privacy.onlyNone": "Ніхто не будзе бачыць вашыя абнаўленні",
   "privacy.onlyCount_one": "{count} чалавек будзе бачыць вашыя абнаўленні",
+  "privacy.onlyCount_other": "{count} чалавек будуць бачыць вашыя абнаўленні",
   "privacy.onlyCount_few": "{count} чалавекі будуць бачыць вашыя абнаўленні",
   "privacy.onlyCount_many": "{count} чалавек будуць бачыць вашыя абнаўленні",
-  "privacy.onlyCount_other": "{count} чалавек будуць бачыць вашыя абнаўленні",
   "privacy.hideFrom": "Схаваць статус ад…",
   "privacy.shareWith": "Падзяліцца статусам з…",
   "privacy.search": "Пошук у кантактах",
@@ -147,22 +147,11 @@ export const be: Translation<typeof en> = {
   "mine.retryLabel": "Мой статус: абнаўленне не адправілася. Паспрабуйце яшчэ раз",
   "mine.discard": "Адкінуць абнаўленне, якое не адправілася",
   "time.justNow": "Толькі што",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Зачыніць без адпраўкі",
   "compose.emoji": "Эмодзі",
   "compose.font": "Шрыфт: {name}",
   "compose.backgrounds": "Фоны",
-  "compose.audience": "Хто гэта бачыць: {audience}",
-  "compose.tooLongTitle": "Гэта відэа доўжыцца {length}",
-  "compose.tooLongText": "Відэа ў статусах можа доўжыцца да {max} секунд. Выберыце карацейшы ўрывак.",
-  "compose.chooseAnother": "Выберыце іншае відэа",
-  "font.sans": "Просты",
-  "font.serif": "З засечкамі",
-  "font.hand": "Рукапісны",
-  "font.condensed": "Вузкі",
-  "font.mono": "Машынапіс",
-  "story.more": "Яшчэ параметры",
-  "story.message": "Напісаць: {name}",
   "bg.teal": "Бірузовы",
   "bg.green": "Зялёны",
   "bg.blue": "Сіні",
@@ -176,98 +165,115 @@ export const be: Translation<typeof en> = {
   "bg.slate": "Шыферны",
   "bg.midnight": "Цёмна-сіні",
   "bg.cream": "Крэмавы",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Хто гэта бачыць: {audience}",
+  "compose.tooLongTitle": "Гэта відэа доўжыцца {length}",
+  "compose.tooLongText": "Відэа ў статусах можа доўжыцца да {max} секунд. Выберыце карацейшы ўрывак.",
+  "compose.chooseAnother": "Выберыце іншае відэа",
+  "font.sans": "Просты",
+  "font.serif": "З засечкамі",
+  "font.hand": "Рукапісны",
+  "font.condensed": "Вузкі",
+  "font.mono": "Машынапіс",
+  "story.more": "Яшчэ параметры",
+  "story.message": "Напісаць: {name}",
+  "story.collageFrom_one": "Калаж з {count} фота ад {name}",
+  "story.collageFrom_other": "Калаж з {count} фота ад {name}",
+  "story.collageFrom_few": "Калаж з {count} фота ад {name}",
+  "story.collageFrom_many": "Калаж з {count} фота ад {name}",
+  "tile.voice": "галасавое абнаўленне",
+  "tile.collage": "абнаўленне-калаж",
+  "compose.removeLink": "Выдаліць папярэдні прагляд спасылкі",
+  "compose.videoSmaller": "Каля {size} пасля сціскання",
+  "mention.list": "Людзі для згадвання",
+  "mention.add": "Згадаць каго-небудзь",
+  "mention.you": "Згадалі вас",
+  "mention.alert": "{name} згадаў(-ла) вас у сваім статусе",
+  "mention.alertBody": "Абнаўленне статусу",
+  "reshare.from": "Перапублікавана: {name}",
+  "reshare.button": "Перапублікаваць",
+  "reshare.failed": "Не ўдалося адкрыць гэтае абнаўленне, каб перапублікаваць яго.",
+  "reshare.gone": "Гэтае абнаўленне больш недаступнае.",
+  "sticker.add": "Дадаць пытанне або апытанне",
+  "sticker.title": "Дадаць стыкер",
+  "sticker.editTitle": "Змяніць стыкер",
+  "sticker.remove": "Выдаліць стыкер",
+  "sticker.kind": "Стыкер",
+  "sticker.question": "Пытанне",
+  "sticker.poll": "Апытанне",
+  "sticker.questionDefault": "Пытайце мяне пра што заўгодна",
+  "sticker.questionLabel": "Ваша пытанне",
+  "sticker.questionNote": "Адказы прыходзяць вам асабістымі паведамленнямі ў чатах. Больш іх ніхто не бачыць.",
+  "sticker.pollQuestion": "Задайце пытанне",
+  "sticker.pollNote": "Вынікі і тое, хто за што прагаласаваў, бачыце толькі вы. Галасы маюць скразное шыфраванне.",
+  "sticker.answerPlaceholder": "Напішыце што-небудзь…",
+  "sticker.answerLabel": "Адказаць на пытанне: {name}",
+  "sticker.answerSend": "Адправіць адказ",
+  "sticker.answerSent": "Адпраўлена: {name}",
+  "sticker.answersToChats": "Адказы прыходзяць у вашы чаты",
+  "sticker.votes_one": "{count} голас",
+  "sticker.votes_other": "{count} голасу",
+  "sticker.votes_few": "{count} галасы",
+  "sticker.votes_many": "{count} галасоў",
+  "sticker.votesFor_one": "{count} голас",
+  "sticker.votesFor_other": "{count} голасу",
+  "sticker.votesFor_few": "{count} галасы",
+  "sticker.votesFor_many": "{count} галасоў",
+  "sticker.noVotes": "Галасоў пакуль няма",
+  "sticker.onlyOwner": "Вынікі бачыць толькі {name}",
+  "sticker.onlyYou": "Вынікі будзеце бачыць толькі вы",
+  "sticker.results": "Вынікі апытання",
+  "sticker.votersFor": "Хто прагаласаваў за «{option}»",
+  "sticker.voted": "Вы прагаласавалі за «{option}»",
+  "voice.title": "Новае галасавое абнаўленне",
+  "voice.record": "Запісаць галасавое абнаўленне",
+  "voice.prompt": "Скажыце што-небудзь",
+  "voice.hint": "Да {max} секунд",
+  "voice.start": "Пачаць запіс",
+  "voice.stop": "Спыніць запіс",
+  "voice.recording": "Ідзе запіс…",
+  "voice.ready": "Праслухайце, а потым падзяліцеся",
+  "voice.again": "Запісаць яшчэ раз",
+  "voice.play": "Прайграць",
+  "voice.pause": "Паўза",
+  "voice.share": "Падзяліцца галасавым абнаўленнем",
+  "collage.open": "Стварыць калаж",
+  "collage.title": "Новы калаж",
+  "collage.layouts": "Макеты",
+  "collage.layout.2-cols": "Побач",
+  "collage.layout.2-rows": "Адно над другім",
+  "collage.layout.3-top": "Адно вялікае, два ўнізе",
+  "collage.layout.3-rows": "Тры радкі",
+  "collage.layout.3-side": "Адно высокае, два збоку",
+  "collage.layout.4-grid": "Сетка з чатырох",
+  "collage.layout.4-top": "Адно вялікае, тры ўнізе",
+  "collage.layout.4-rows": "Чатыры радкі",
+  "collage.layout.5-split": "Два зверху, тры ўнізе",
+  "collage.layout.5-top": "Адно вялікае, чатыры ўнізе",
+  "collage.layout.6-grid": "Два ў шырыню, тры ўніз",
+  "collage.layout.6-tall": "Тры ў шырыню, два ўніз",
+  "collage.photo": "Фота {n} з {count}",
+  "collage.swap": "Памяняць месцамі з наступным фота",
+  "collage.remove": "Прыбраць гэта фота",
+  "collage.add": "Дадаць фота",
+  "collage.share": "Падзяліцца калажам",
+  "collage.tooMany": "У калажы можа быць не больш за {max} фота.",
+  "collage.needTwo": "Абярыце ад {min} да {max} фота для калажа.",
   "strip.yourStory": "Ваша гісторыя",
   "empty.addStory": "Дадаць гісторыю",
   "story.replyPill": "Адправіць паведамленне",
   "story.seenBy": "Праглядзелі",
   "compose.tools": "Інструменты гісторыі",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Музыка",
+  "music.add": "Дадаць музыку",
+  "music.change": "Музыка: {title}. Змяніць",
+  "music.remove": "Выдаліць музыку",
+  "music.choose": "Выберыце песню",
+  "music.chooseNote": "З музыкі на вашым тэлефоне або кампутары. 15 секунд, якія вы абярэце, будуць гучаць разам з вашым абнаўленнем.",
+  "music.tooBig": "Файл занадта вялікі. Выберыце песню менш за 60 МБ.",
+  "music.unreadable": "Гэты файл нельга прайграць. Выберыце іншую песню.",
+  "music.listen": "Праслухаць",
+  "music.stop": "Спыніць",
+  "music.part": "Фрагмент песні, які будзе гучаць",
+  "music.dragNote": "Правядзіце па песні, каб выбраць 15 секунд, якія будуць гучаць.",
+  "music.another": "Выбраць іншую",
 };

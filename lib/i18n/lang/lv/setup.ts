@@ -14,12 +14,12 @@ export const lv: Translation<typeof en> = {
   "alerts.title": "Saņemt paziņojumus?",
   "alerts.text": "Lai nepalaistu garām ziņu vai zvanu.",
   "step.alerts": "Paziņojumi",
-  label: "Iestatīt Parley",
-  labelAgain: "Iestatīt Parley vēlreiz",
-  close: "Aizvērt iestatīšanu",
-  skipSetup: "Izlaist iestatīšanu",
-  finish: "Pabeigt",
-  progress: "{step}. solis no {total}",
+  "label": "Iestatīt Parley",
+  "labelAgain": "Iestatīt Parley vēlreiz",
+  "close": "Aizvērt iestatīšanu",
+  "skipSetup": "Izlaist iestatīšanu",
+  "finish": "Pabeigt",
+  "progress": "{step}. solis no {total}",
   "stepper.done": "{step}: pabeigts. Atgriezties",
   "stepper.current": "{step}: pašreizējais solis",
   "stepper.next": "{step}: vēl nav",
@@ -27,7 +27,7 @@ export const lv: Translation<typeof en> = {
   "alerts.list": "Jūs saņemsiet paziņojumus par",
   "alerts.messages": "Jaunas ziņas, personīgi un grupās",
   "alerts.calls": "Ienākoši un neatbildēti zvani",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Atgādinājumi, ko iestatāt ziņām un zvaniem",
   "alerts.turningOn": "Ieslēdz…",
   "alerts.turnOn": "Saņemt paziņojumus",
   "alerts.notNow": "Ne tagad",
@@ -47,6 +47,6 @@ export const lv: Translation<typeof en> = {
   "alerts.deniedText": "Lai tos saņemtu, pārlūkprogrammas iestatījumos atļaujiet šai vietnei paziņojumus un pēc tam ieslēdziet tos iestatījumos → Paziņojumi. Parley darbojas arī bez paziņojumu.",
   "alerts.unsupportedTitle": "Šī pārlūkprogramma nevar rādīt paziņojumus",
   "alerts.unsupportedText": "Parley darbojas arī bez paziņojumu. Savukārt iPhone un iPad ierīcēs pievienojiet Parley sākuma ekrānam, atveriet to no turienes un ieslēdziet paziņojumus iestatījumos → Paziņojumi.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Notiek jūsu tērzēšanu importēšana…",
+  "alerts.noneOn": "Visi trīs ir izslēgti, tāpēc Parley šajā ierīcē neprasīs atļauju paziņojumiem.",
 };

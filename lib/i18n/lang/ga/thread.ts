@@ -7,44 +7,52 @@ export const ga: Translation<typeof en> = {
   "scam.block": "Cuir bac ar",
   "scam.report": "Tuairisc",
   "scam.trust": "Iontaobhaigh an comhrá seo",
-  gone: "Níl an comhrá seo ann a thuilleadh",
+  "gone": "Níl an comhrá seo ann a thuilleadh",
   "goneText": "B’fhéidir gur scriosadh é, nó b’fhéidir go bhfuil an nasc mícheart. Tá do chomhráite eile sa liosta.",
-  label: "Comhrá le {name}",
-  blocked: "Bactha",
-  tapForInfo: "Tapáil le haghaidh eolais",
-  channelSubtitle_one: "{count} ball · Fógairtí",
-  channelSubtitle_two: "{count} bhall · Fógairtí",
-  channelSubtitle_few: "{count} bhall · Fógairtí",
-  channelSubtitle_many: "{count} mball · Fógairtí",
-  channelSubtitle_other: "{count} ball · Fógairtí",
-  noLongerIn: "Níl tú sa ghrúpa seo a thuilleadh",
-  justYou: "Tusa amháin",
-  typingNames_one: "Tá {names} ag scríobh",
-  typingNames_other: "Tá {names} ag scríobh",
-  typingNamed: "Tá {name} ag scríobh",
-  typingSomeone: "Tá duine éigin ag scríobh",
-  recordingNames_one: "Tá {names} ag taifeadadh fuaime",
-  recordingNames_other: "Tá {names} ag taifeadadh fuaime",
-  moreOptions: "Roghanna eile",
-  youBlocked: "Chuir tú bac ar {name}.",
-  unblock: "Bain an bac de",
-  adminsOnlyChannel: "Ní féidir ach le riarthóirí postáil sa chainéal seo.",
-  adminsOnlySend: "Ní féidir ach le riarthóirí teachtaireachtaí a sheoladh",
-  clearBody: "Baintear teachtaireachtaí ó do chóip den chomhrá seo. Fanann an comhrá i do liosta.",
-  edited: "Athraithe",
-  forwarded: "Seoladh ar aghaidh",
-  someone: "Duine éigin",
-  statusQuote: "{name} · Stádas",
-  unreadDivider_one: "{count} teachtaireacht gan léamh",
-  unreadDivider_two: "{count} theachtaireacht gan léamh",
-  unreadDivider_few: "{count} theachtaireacht gan léamh",
-  unreadDivider_many: "{count} dteachtaireacht gan léamh",
-  unreadDivider_other: "{count} teachtaireacht gan léamh",
-  deleteMany_one: "Scrios {count} teachtaireacht?",
-  deleteMany_two: "Scrios {count} theachtaireacht?",
-  deleteMany_few: "Scrios {count} theachtaireacht?",
-  deleteMany_many: "Scrios {count} dteachtaireacht?",
-  deleteMany_other: "Scrios {count} teachtaireacht?",
+  "label": "Comhrá le {name}",
+  "blocked": "Bactha",
+  "tapForInfo": "Tapáil le haghaidh eolais",
+  "channelSubtitle_one": "{count} ball · Fógairtí",
+  "channelSubtitle_other": "{count} ball · Fógairtí",
+  "channelSubtitle_two": "{count} bhall · Fógairtí",
+  "channelSubtitle_few": "{count} bhall · Fógairtí",
+  "channelSubtitle_many": "{count} mball · Fógairtí",
+  "noLongerIn": "Níl tú sa ghrúpa seo a thuilleadh",
+  "justYou": "Tusa amháin",
+  "typingNames_one": "Tá {names} ag scríobh",
+  "typingNames_other": "Tá {names} ag scríobh",
+  "typingNamed": "Tá {name} ag scríobh",
+  "typingSomeone": "Tá duine éigin ag scríobh",
+  "recordingNames_one": "Tá {names} ag taifeadadh fuaime",
+  "recordingNames_other": "Tá {names} ag taifeadadh fuaime",
+  "recordingVideoNames_one": "Tá {names} ag taifeadadh físe",
+  "recordingVideoNames_other": "Tá {names} ag taifeadadh físe",
+  "moreOptions": "Roghanna eile",
+  "youBlocked": "Chuir tú bac ar {name}.",
+  "unblock": "Bain an bac de",
+  "adminsOnlyChannel": "Ní féidir ach le riarthóirí postáil sa chainéal seo.",
+  "adminsOnlySend": "Ní féidir ach le riarthóirí teachtaireachtaí a sheoladh",
+  "clearBody": "Baintear teachtaireachtaí ó do chóip den chomhrá seo. Fanann an comhrá i do liosta.",
+  "edited": "Athraithe",
+  "forwarded": "Seoladh ar aghaidh",
+  "someone": "Duine éigin",
+  "statusQuote": "{name} · Stádas",
+  "statusAnswer": "{name} · Ceist",
+  "statusMention.label": "Lua i stádas",
+  "statusMention.theirs": "Luaigh {name} thú ina stádas",
+  "statusMention.mine": "Luaigh tú iad i do stádas",
+  "statusMention.view": "Féach",
+  "statusMention.gone": "Tá deireadh leis an nuashonrú stádais seo.",
+  "unreadDivider_one": "{count} teachtaireacht gan léamh",
+  "unreadDivider_other": "{count} teachtaireacht gan léamh",
+  "unreadDivider_two": "{count} theachtaireacht gan léamh",
+  "unreadDivider_few": "{count} theachtaireacht gan léamh",
+  "unreadDivider_many": "{count} dteachtaireacht gan léamh",
+  "deleteMany_one": "Scrios {count} teachtaireacht?",
+  "deleteMany_other": "Scrios {count} teachtaireacht?",
+  "deleteMany_two": "Scrios {count} theachtaireacht?",
+  "deleteMany_few": "Scrios {count} theachtaireacht?",
+  "deleteMany_many": "Scrios {count} dteachtaireacht?",
   "call.video": "Glao físe",
   "call.voice": "Glao gutha",
   "search.inChat": "Cuardaigh sa chomhrá",
@@ -53,14 +61,19 @@ export const ga: Translation<typeof en> = {
   "search.found_other": "{count} aimsithe",
   "search.close": "Dún an cuardach",
   "search.none": "Níl aon teachtaireacht ag teacht leis.",
+  "search.byDate": "Cuardaigh de réir dáta",
+  "search.byDateTitle": "Téigh go dáta",
+  "search.byDateEmpty": "Níl aon teachtaireacht anseo go fóill.",
+  "search.byDateNote": "Roghnaigh lá a bhfuil teachtaireachtaí air, siar go {from}, chun dul chuig an gcéad teachtaireacht de.",
+  "search.filters": "Scagairí cuardaigh",
   "select.cancel": "Cealaigh an roghnú",
   "pinned.go": "Téigh go dtí an teachtaireacht ghreamaithe",
   "pinned.one": "Teachtaireacht ghreamaithe",
   "pinned.many_one": "Greamaithe · {count} teachtaireacht",
+  "pinned.many_other": "Greamaithe · {count} teachtaireacht",
   "pinned.many_two": "Greamaithe · {count} theachtaireacht",
   "pinned.many_few": "Greamaithe · {count} theachtaireacht",
   "pinned.many_many": "Greamaithe · {count} dteachtaireacht",
-  "pinned.many_other": "Greamaithe · {count} teachtaireacht",
   "pinSheet.title": "Greamaigh teachtaireacht",
   "pinSheet.day": "Ar feadh 24 uair an chloig",
   "pinSheet.week": "Ar feadh 7 lá",
@@ -73,18 +86,23 @@ export const ga: Translation<typeof en> = {
   "scheduled.on": "Glao ar {day} ag {time}",
   "scheduled.video": "físe",
   "scheduled.voice": "gutha",
+  "intro.encrypted": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa chomhrá seo iad a léamh, éisteacht leo nó iad a roinnt.",
+  "intro.learnMore": "Tuilleadh eolais",
   "intro.channel": "Ní féidir ach le riarthóirí postáil sa chainéal seo.",
+  "intro.encryptedGroup": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt.",
+  "intro.sealed": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann.",
+  "intro.sealedGroup": "Tá teachtaireachtaí agus glaonna sa ghrúpa seo criptithe ó cheann go ceann.",
   "intro.self": "Ní féidir ach leatsa an méid a scríobhann tú anseo a léamh.",
   "intro.disappearing": "Imíonn sé i ndiaidh {length}",
   "export.deleted": "(scriosta)",
   "forward.title": "Seol ar aghaidh chuig",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Taispeáin níos mó",
+  "text.less": "Taispeáin níos lú",
   "forward.done_one": "Seoladh ar aghaidh",
+  "forward.done_other": "Seoladh {count} teachtaireacht ar aghaidh",
   "forward.done_two": "Seoladh {count} theachtaireacht ar aghaidh",
   "forward.done_few": "Seoladh {count} theachtaireacht ar aghaidh",
   "forward.done_many": "Seoladh {count} dteachtaireacht ar aghaidh",
-  "forward.done_other": "Seoladh {count} teachtaireacht ar aghaidh",
   "forward.partial_one": "Seoladh {count}. Ní féidir teachtaireachtaí a fheictear uair amháin agus suíomhanna beo a sheoladh ar aghaidh.",
   "forward.partial_other": "Seoladh {count}. Ní féidir teachtaireachtaí a fheictear uair amháin agus suíomhanna beo a sheoladh ar aghaidh.",
   "forward.none": "Ní féidir teachtaireachtaí a fheictear uair amháin agus suíomhanna beo a sheoladh ar aghaidh.",
@@ -107,14 +125,15 @@ export const ga: Translation<typeof en> = {
   "preview.deleted": "Scriosadh an teachtaireacht seo",
   "preview.photo": "Grianghraf",
   "preview.photos_one": "{count} grianghraf",
+  "preview.photos_other": "{count} grianghraf",
   "preview.photos_two": "{count} ghrianghraf",
   "preview.photos_few": "{count} ghrianghraf",
   "preview.photos_many": "{count} ngrianghraf",
-  "preview.photos_other": "{count} grianghraf",
   "preview.video": "Físeán",
   "preview.document": "Doiciméad",
   "preview.voice": "Nóta gutha",
   "preview.voiceLength": "Nóta gutha · {seconds} s",
+  "preview.videoNote": "Nóta físe",
   "preview.contact": "Teagmháil",
   "preview.contactNamed": "Teagmháil · {name}",
   "preview.poll": "Suirbhé",
@@ -126,6 +145,7 @@ export const ga: Translation<typeof en> = {
   "preview.liveEnded": "Críochnaíodh an suíomh beo",
   "preview.sticker": "Greamán",
   "preview.message": "Teachtaireacht",
+  "preview.statusMention": "Lua i stádas",
   "waiting": "Ag fanacht leis an teachtaireacht seo. D’fhéadfadh sé tamall a thógáil.",
   "askAgain": "Iarr arís",
   "askedAgain": "Iarradh arís é. Tiocfaidh sé nuair a bheidh a ghléas ar líne.",
@@ -134,10 +154,57 @@ export const ga: Translation<typeof en> = {
   "event.send": "Seol an t-imeacht",
   "event.title": "Ainm an imeachta",
   "event.place": "Áit (roghnach)",
+  "event.past": "Roghnaigh am nach bhfuil caite fós.",
   "event.going": "Ag dul",
   "event.maybe": "B’fhéidir",
   "event.cantGo": "Ní féidir liom dul",
   "event.goingNames": "Ag dul: {names}",
+  "event.remind.title": "Meabhraigh dom",
+  "event.remind.atTime": "Ag an am",
+  "event.remind.min15": "15 nóiméad roimh ré",
+  "event.remind.hour1": "1 uair roimh ré",
+  "event.remind.day1": "1 lá roimh ré",
+  "event.remind.none": "Ná meabhraigh dom",
+  "event.remind.on": "Meabhrúchán · {when}",
+  "event.remind.off": "Meabhraigh dom",
+  "event.remind.done": "Meabhrófar duit {when}",
+  "event.remind.alertTitle": "Meabhrúchán imeachta",
+  "event.remind.startsNow": "Ag tosú anois · {time}",
+  "event.remind.startsAt": "Tosaíonn ag {time}",
+  "event.remind.startsTomorrow": "Tosaíonn amárach ag {time}",
+  "event.remind.open": "Oscail an t-imeacht",
+  "event.remind.form": "Meabhraigh do dhaoine atá ag dul",
+  "event.remind.formHint": "Meabhrófar do gach duine a fhreagraíonn Ag dul ansin. Is féidir le gach duine a mheabhrúchán féin a athrú.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Cuir leis an bhféilire",
+  "event.calendar.title": "Cuir leis an bhféilire",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Osclaíonn sé Google Calendar leis an imeacht líonta isteach",
+  "event.calendar.file": "Comhad féilire (.ics)",
+  "event.calendar.fileHint": "Do Apple Calendar, Outlook agus an chuid is mó d’aipeanna féilire",
+  "event.calendar.note": "Fágann ainm, am agus áit an imeachta Parley chuig an bhféilire a roghnaíonn tú.",
+  "event.calendar.saved": "Sábháladh an comhad féilire",
+  "event.calendar.from": "Ó chomhrá Parley",
+  "event.past.card": "Tá an t-imeacht seo caite",
   "doc.pages_one": "{count} leathanach",
   "doc.pages_other": "{count} leathanach",
   "doc.download": "Íoslódáil",
@@ -146,10 +213,10 @@ export const ga: Translation<typeof en> = {
   "poll.single": "Roghnaigh ceann amháin",
   "poll.multi": "Roghnaigh ceann amháin nó níos mó",
   "poll.votes_one": "{count} vóta",
+  "poll.votes_other": "{count} vóta",
   "poll.votes_two": "{count} vóta",
   "poll.votes_few": "{count} vóta",
   "poll.votes_many": "{count} n-vóta",
-  "poll.votes_other": "{count} vóta",
   "poll.new": "Suirbhé nua",
   "poll.send": "Seol an suirbhé",
   "schedule.menu": "Sceidealaigh teachtaireacht",
@@ -195,6 +262,24 @@ export const ga: Translation<typeof en> = {
   "voice.locked": "Taifeadadh. Seol é nuair a bheidh tú críochnaithe.",
   "voice.cancelled": "Scriosadh an taifeadadh",
   "voice.level": "Leibhéal fuaime",
+  "videoNote.record": "Taifead nóta físe",
+  "videoNote.holdHint": "Coinnigh chun físeán a thaifeadadh, scaoil chun seoladh",
+  "videoNote.switchToVideo": "Athraigh go nóta físe",
+  "videoNote.switchToVoice": "Athraigh go nóta gutha",
+  "videoNote.send": "Seol nóta físe",
+  "videoNote.flip": "Athraigh an ceamara",
+  "videoNote.camera": "Réamhamharc ceamara",
+  "videoNote.time": "Am taifeadta",
+  "videoNote.locked": "Nóta físe á thaifeadadh. Seol é nuair a bheidh tú críochnaithe.",
+  "videoNote.hold": "Nóta físe á thaifeadadh. Scaoil chun é a sheoladh.",
+  "videoNote.limitSent": "Is féidir le nótaí físe a bheith suas le 1 nóiméad ar fad, mar sin seoladh do cheann féin.",
+  "videoNote.play": "Seinn an nóta físe",
+  "videoNote.pause": "Cuir an nóta físe ar sos",
+  "videoNote.length": "Nóta físe · {length}",
+  "videoNote.load": "Lódáil an nóta físe",
+  "videoNote.muted": "Á sheinm gan fuaim",
+  "videoNote.yours": "Do nóta físe",
+  "videoNote.theirs": "Nóta físe",
   "mention.message": "Teachtaireacht {name}",
   "mention.everyone": "Gach duine sa ghrúpa seo",
   "mention.list": "Luaigh duine",
@@ -225,6 +310,21 @@ export const ga: Translation<typeof en> = {
   "location.shareLive": "Roinn suíomh beo",
   "location.liveHint": "Nuashonraítear anseo thart ar gach 15 soicind agus Parley oscailte ar an ngléas seo.",
   "location.liveFor": "Roinn suíomh beo ar feadh",
+  "location.openGoogle": "Oscail i Google Maps",
+  "location.modes": "Cad atá le roinnt",
+  "location.mode.current": "Reatha",
+  "location.mode.live": "Beo",
+  "location.mode.search": "Cuardaigh",
+  "location.mode.pin": "Greamaigh áit",
+  "location.searchPlaceholder": "Cuardaigh áit",
+  "location.searchTitle": "Cuardaigh áit",
+  "location.searchHint": "Scríobh áit nó seoladh. Taispeántar torthaí agus tú ag scríobh.",
+  "location.searchEmpty": "Níl aon rud ag teacht le “{query}”.",
+  "location.searchFailed": "Níl cuardach áite ar fáil faoi láthair. Bain triail eile as i gceann tamaill.",
+  "location.sendPlace": "Seol an áit seo",
+  "location.pinHint": "Tarraing an léarscáil go dtí go mbeidh an bioráin ar an áit a theastaíonn uait a sheoladh.",
+  "location.sendSpot": "Seol an áit seo",
+  "location.pinned": "Áit ghreamaithe",
   "emoji.smileys": "Aghaidheanna gáire",
   "emoji.gestures": "Gothaí",
   "emoji.hearts": "Croíthe",
@@ -234,7 +334,7 @@ export const ga: Translation<typeof en> = {
   "emoji.gifs": "GIFanna",
   "emoji.stickers": "Greamáin",
   "emoji.insert": "Cuir {emoji} isteach",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Cuardaigh emoji",
   "emoji.recent": "Úsáidte le déanaí",
   "emoji.activities": "Gníomhaíochtaí",
@@ -258,129 +358,6 @@ export const ga: Translation<typeof en> = {
   "contactSheet.contacts": "Teagmhálacha",
   "contactSheet.noMatch": "Níl aon duine ag teacht leis sin fós.",
   "contactSheet.empty": "Taispeánfar do theagmhálacha anseo nuair a bheidh comhrá nó glao déanta agat le duine.",
-  "wallpaper.title": "Téama an chomhrá",
-  "wallpaper.applied": "Cuireadh {name} i bhfeidhm",
-  "wallpaper.chatOnly": "Níl téamaí comhrá ann ach don chomhrá seo.",
-  "wallpaper.defaultHint": "Úsáidtear é le haghaidh comhráite nach bhfuil téama acu féin.",
-  "wallpaper.default": "Réamhshocraithe",
-  "wallpaper.paper": "Páipéar",
-  "wallpaper.dusk": "Clapsholas",
-  "wallpaper.ocean": "Aigéan",
-  "wallpaper.ember": "Gríosach",
-  "wallpaper.moss": "Caonach",
-  "background.label": "Cúlra {name}",
-  "disappearing.title": "Teachtaireachtaí a imíonn",
-  "disappearing.off": "As",
-  "disappearing.offHint": "Fanann teachtaireachtaí go scriosann tú iad",
-  "disappearing.dayHint": "Imíonn teachtaireachtaí tar éis lae",
-  "disappearing.weekHint": "Imíonn teachtaireachtaí tar éis seachtaine",
-  "disappearing.monthsHint": "Imíonn teachtaireachtaí tar éis trí mhí",
-  "disappearing.note": "Leanann teachtaireachtaí nua an socrú seo. Ní théann sé i bhfeidhm ar theachtaireachtaí atá ann cheana.",
-  "disappearing.offToast": "Teachtaireachtaí a imíonn: as",
-  "disappearing.onToast": "Imíonn teachtaireachtaí tar éis {length}",
-  "info.sent": "Seoladh",
-  "info.sending": "Ag seoladh",
-  "info.delivered": "Seachadta",
-  "info.notDelivered": "Níl seachadta fós",
-  "info.read": "Léite",
-  "info.notRead": "Níl léite fós",
-  "info.sentToGroup_one": "Seoladh chuig {count} duine eile sa ghrúpa seo.",
-  "info.sentToGroup_two": "Seoladh chuig beirt eile sa ghrúpa seo.",
-  "info.sentToGroup_few": "Seoladh chuig {count} dhuine eile sa ghrúpa seo.",
-  "info.sentToGroup_many": "Seoladh chuig {count} nduine eile sa ghrúpa seo.",
-  "info.sentToGroup_other": "Seoladh chuig {count} duine eile sa ghrúpa seo.",
-  "info.sentToChannel_one": "Seoladh chuig {count} duine eile sa chainéal seo.",
-  "info.sentToChannel_two": "Seoladh chuig beirt eile sa chainéal seo.",
-  "info.sentToChannel_few": "Seoladh chuig {count} dhuine eile sa chainéal seo.",
-  "info.sentToChannel_many": "Seoladh chuig {count} nduine eile sa chainéal seo.",
-  "info.sentToChannel_other": "Seoladh chuig {count} duine eile sa chainéal seo.",
-  "preview.deletedYou": "Scrios tú an teachtaireacht seo",
-  deleteOne: "An scriosfaidh tú an teachtaireacht?",
-  scrollDown: "Téigh go dtí an teachtaireacht is nuaí",
-  "messages": "Teachtaireachtaí",
-  newBelow_one: "{count} teachtaireacht nua",
-  newBelow_two: "{count} theachtaireacht nua",
-  newBelow_few: "{count} theachtaireacht nua",
-  newBelow_many: "{count} dteachtaireacht nua",
-  newBelow_other: "{count} teachtaireacht nua",
-  "react.more": "Tuilleadh freagraí",
-  "react.title": "Freagraí",
-  "react.all": "Gach {count}",
-  "react.tapToRemove": "Tapáil chun a bhaint",
-  "react.summary_one": "{count} freagra. Taispeáin cé a d’fhreagair",
-  "react.summary_two": "{count} fhreagra. Taispeáin cé a d’fhreagair",
-  "react.summary_few": "{count} fhreagra. Taispeáin cé a d’fhreagair",
-  "react.summary_many": "{count} bhfreagra. Taispeáin cé a d’fhreagair",
-  "react.summary_other": "{count} freagra. Taispeáin cé a d’fhreagair",
-  "voice.speed": "Luas seinnte {speed}",
-  "voice.position": "Suíomh an nóta ghutha",
-  "doc.open": "Oscail {name}",
-  "poll.viewVotes": "Féach ar na vótaí",
-  "poll.noVotes": "Gan vótaí",
-  "reply.label": "Mar fhreagra ar {name}: {text}",
-  "reply.labelYou": "Mar fhreagra ar do theachtaireacht: {text}",
-  "contact.saveName": "Sábháil {name} i do theagmhálacha",
-  "pinned.of": "Teachtaireacht ghreamaithe {index} de {total}",
-  "pinned.all": "Teachtaireachtaí ghreamaithe",
-  "pinned.until": "Greamaithe go dtí {when}",
-  "tray.remove": "Bain an grianghraf seo",
-  "tray.photo": "Grianghraf {index} de {total}",
-  "tray.previous": "An grianghraf roimhe",
-  "tray.next": "An grianghraf eile",
-  "tray.show": "Taispeáin grianghraf {index} de {total}",
-  "tray.add": "Cuir grianghraif leis",
-  "tray.caption": "Cuir clibíocht leis",
-  "contactSheet.unpick": "Bain {name}",
-  "contactSheet.send_one": "Seol teagmháil",
-  "contactSheet.send_two": "Seol 2 theagmháil",
-  "contactSheet.send_few": "Seol {count} theagmháil",
-  "contactSheet.send_many": "Seol {count} dteagmháil",
-  "contactSheet.send_other": "Seol {count} teagmháil",
-  "contactSheet.pick": "Roghnaigh cé le roinnt",
-  "schedule.actionAt": "Sceidealaigh do {when}",
-  "schedule.prevMonth": "An mhí roimhe",
-  "schedule.nextMonth": "An mhí eile",
-  "schedule.hour": "Uair",
-  "schedule.minute": "Nóiméad",
-  "schedule.period": "AM nó PM",
-  "info.noTime": "Ní taifeadadh an t-am",
-  "msg.privately": "Teachtaireacht phríobháideach",
-  "recordingVideoNames_one": "Tá {names} ag taifeadadh físe",
-  "recordingVideoNames_other": "Tá {names} ag taifeadadh físe",
-  "preview.videoNote": "Nóta físe",
-  "videoNote.record": "Taifead nóta físe",
-  "videoNote.holdHint": "Coinnigh chun físeán a thaifeadadh, scaoil chun seoladh",
-  "videoNote.switchToVideo": "Athraigh go nóta físe",
-  "videoNote.switchToVoice": "Athraigh go nóta gutha",
-  "videoNote.send": "Seol nóta físe",
-  "videoNote.flip": "Athraigh an ceamara",
-  "videoNote.camera": "Réamhamharc ceamara",
-  "videoNote.time": "Am taifeadta",
-  "videoNote.locked": "Nóta físe á thaifeadadh. Seol é nuair a bheidh tú críochnaithe.",
-  "videoNote.hold": "Nóta físe á thaifeadadh. Scaoil chun é a sheoladh.",
-  "videoNote.limitSent": "Is féidir le nótaí físe a bheith suas le 1 nóiméad ar fad, mar sin seoladh do cheann féin.",
-  "videoNote.play": "Seinn an nóta físe",
-  "videoNote.pause": "Cuir an nóta físe ar sos",
-  "videoNote.length": "Nóta físe · {length}",
-  "videoNote.load": "Lódáil an nóta físe",
-  "videoNote.muted": "Á sheinm gan fuaim",
-  "videoNote.yours": "Do nóta físe",
-  "videoNote.theirs": "Nóta físe",
-  "intro.encrypted": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa chomhrá seo iad a léamh, éisteacht leo nó iad a roinnt.",
-  "intro.learnMore": "Tuilleadh eolais",
-  "intro.encryptedGroup": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Roghnaigh am nach bhfuil caite fós.",
-  "wallpaper.doodles": "Scriblíní",
-  "wallpaper.sage": "Sáiste",
-  "wallpaper.mint": "Miontas",
-  "wallpaper.sky": "Spéir",
-  "wallpaper.iris": "Goirmín",
-  "wallpaper.lavender": "Labhandar",
-  "wallpaper.blush": "Luisne",
-  "wallpaper.peach": "Péitseog",
-  "wallpaper.butter": "Im",
   "sticker.search": "Cuardaigh greamáin",
   "sticker.searchNote": "Cuardaíonn sé ainmneacha na ngreamán",
   "sticker.noResults": "Níl aon ghreamán ag teacht le “{query}”",
@@ -391,6 +368,7 @@ export const ga: Translation<typeof en> = {
   "sticker.create": "Cruthaigh",
   "sticker.createLabel": "Déan greamán as grianghraf",
   "sticker.sendNamed": "Seol greamán: {name}",
+  "sticker.sendPicture": "Seol an greamán seo",
   "sticker.addFavourite": "Cuir le ceanáin",
   "sticker.removeFavourite": "Bain de na ceanáin",
   "sticker.favourited": "Cuireadh an greamán le ceanáin",
@@ -413,331 +391,406 @@ export const ga: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Níl gearradh amach ar fáil ar an ngléas seo, mar sin fanfaidh sé cruinn.",
   "stickerMaker.outline": "Imlíne bhán",
   "stickerMaker.send": "Seol an greamán",
-  "sticker.sendPicture": "Seol an greamán seo",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Téama an chomhrá",
+  "wallpaper.applied": "Cuireadh {name} i bhfeidhm",
+  "wallpaper.chatOnly": "Níl téamaí comhrá ann ach don chomhrá seo.",
+  "wallpaper.defaultHint": "Úsáidtear é le haghaidh comhráite nach bhfuil téama acu féin.",
+  "wallpaper.default": "Réamhshocraithe",
+  "wallpaper.doodles": "Scriblíní",
+  "wallpaper.sage": "Sáiste",
+  "wallpaper.mint": "Miontas",
+  "wallpaper.sky": "Spéir",
+  "wallpaper.iris": "Goirmín",
+  "wallpaper.lavender": "Labhandar",
+  "wallpaper.blush": "Luisne",
+  "wallpaper.peach": "Péitseog",
+  "wallpaper.butter": "Im",
+  "wallpaper.paper": "Páipéar",
+  "wallpaper.dusk": "Clapsholas",
+  "wallpaper.ocean": "Aigéan",
+  "wallpaper.ember": "Gríosach",
+  "wallpaper.moss": "Caonach",
+  "background.label": "Cúlra {name}",
+  "disappearing.title": "Teachtaireachtaí a imíonn",
+  "disappearing.off": "As",
+  "disappearing.offHint": "Fanann teachtaireachtaí go scriosann tú iad",
+  "disappearing.dayHint": "Imíonn teachtaireachtaí tar éis lae",
+  "disappearing.weekHint": "Imíonn teachtaireachtaí tar éis seachtaine",
+  "disappearing.monthsHint": "Imíonn teachtaireachtaí tar éis trí mhí",
+  "disappearing.note": "Leanann teachtaireachtaí nua an socrú seo. Ní théann sé i bhfeidhm ar theachtaireachtaí atá ann cheana.",
+  "disappearing.offToast": "Teachtaireachtaí a imíonn: as",
+  "disappearing.onToast": "Imíonn teachtaireachtaí tar éis {length}",
+  "info.sent": "Seoladh",
+  "info.sending": "Ag seoladh",
+  "info.delivered": "Seachadta",
+  "info.notDelivered": "Níl seachadta fós",
+  "info.read": "Léite",
+  "info.notRead": "Níl léite fós",
+  "info.sentToGroup_one": "Seoladh chuig {count} duine eile sa ghrúpa seo.",
+  "info.sentToGroup_other": "Seoladh chuig {count} duine eile sa ghrúpa seo.",
+  "info.sentToGroup_two": "Seoladh chuig beirt eile sa ghrúpa seo.",
+  "info.sentToGroup_few": "Seoladh chuig {count} dhuine eile sa ghrúpa seo.",
+  "info.sentToGroup_many": "Seoladh chuig {count} nduine eile sa ghrúpa seo.",
+  "info.sentToChannel_one": "Seoladh chuig {count} duine eile sa chainéal seo.",
+  "info.sentToChannel_other": "Seoladh chuig {count} duine eile sa chainéal seo.",
+  "info.sentToChannel_two": "Seoladh chuig beirt eile sa chainéal seo.",
+  "info.sentToChannel_few": "Seoladh chuig {count} dhuine eile sa chainéal seo.",
+  "info.sentToChannel_many": "Seoladh chuig {count} nduine eile sa chainéal seo.",
+  "preview.deletedYou": "Scrios tú an teachtaireacht seo",
+  "deleteOne": "An scriosfaidh tú an teachtaireacht?",
+  "scrollDown": "Téigh go dtí an teachtaireacht is nuaí",
+  "messages": "Teachtaireachtaí",
+  "newBelow_one": "{count} teachtaireacht nua",
+  "newBelow_other": "{count} teachtaireacht nua",
+  "newBelow_two": "{count} theachtaireacht nua",
+  "newBelow_few": "{count} theachtaireacht nua",
+  "newBelow_many": "{count} dteachtaireacht nua",
+  "react.more": "Tuilleadh freagraí",
+  "react.title": "Freagraí",
+  "react.all": "Gach {count}",
+  "react.tapToRemove": "Tapáil chun a bhaint",
+  "react.summary_one": "{count} freagra. Taispeáin cé a d’fhreagair",
+  "react.summary_other": "{count} freagra. Taispeáin cé a d’fhreagair",
+  "react.summary_two": "{count} fhreagra. Taispeáin cé a d’fhreagair",
+  "react.summary_few": "{count} fhreagra. Taispeáin cé a d’fhreagair",
+  "react.summary_many": "{count} bhfreagra. Taispeáin cé a d’fhreagair",
+  "voice.speed": "Luas seinnte {speed}",
+  "voice.position": "Suíomh an nóta ghutha",
+  "doc.open": "Oscail {name}",
+  "poll.viewVotes": "Féach ar na vótaí",
+  "poll.noVotes": "Gan vótaí",
+  "reply.label": "Mar fhreagra ar {name}: {text}",
+  "reply.labelYou": "Mar fhreagra ar do theachtaireacht: {text}",
+  "contact.saveName": "Sábháil {name} i do theagmhálacha",
+  "pinned.of": "Teachtaireacht ghreamaithe {index} de {total}",
+  "pinned.all": "Teachtaireachtaí ghreamaithe",
+  "pinned.until": "Greamaithe go dtí {when}",
+  "tray.remove": "Bain an grianghraf seo",
+  "tray.photo": "Grianghraf {index} de {total}",
+  "tray.previous": "An grianghraf roimhe",
+  "tray.next": "An grianghraf eile",
+  "tray.show": "Taispeáin grianghraf {index} de {total}",
+  "tray.add": "Cuir grianghraif leis",
+  "tray.caption": "Cuir clibíocht leis",
+  "contactSheet.unpick": "Bain {name}",
+  "contactSheet.send_one": "Seol teagmháil",
+  "contactSheet.send_other": "Seol {count} teagmháil",
+  "contactSheet.send_two": "Seol 2 theagmháil",
+  "contactSheet.send_few": "Seol {count} theagmháil",
+  "contactSheet.send_many": "Seol {count} dteagmháil",
+  "contactSheet.pick": "Roghnaigh cé le roinnt",
+  "schedule.actionAt": "Sceidealaigh do {when}",
+  "schedule.prevMonth": "An mhí roimhe",
+  "schedule.nextMonth": "An mhí eile",
+  "schedule.hour": "Uair",
+  "schedule.minute": "Nóiméad",
+  "schedule.period": "AM nó PM",
+  "info.noTime": "Ní taifeadadh an t-am",
+  "msg.privately": "Teachtaireacht phríobháideach",
+  "forwardedMany": "Seoladh ar aghaidh go minic",
+  "forward.search": "Cuardaigh comhráite",
+  "forward.picked": "Comhráite roghnaithe",
+  "forward.chats": "Comhráite",
+  "forward.unpick": "Bain {name}",
+  "forward.send": "Seol",
+  "forward.count": "{n} as {max}",
+  "forward.pickOne": "Roghnaigh comhrá amháin",
+  "forward.pickUpTo": "Roghnaigh suas le {count} comhrá",
+  "forward.forwardedNote": "Seoladh é seo ar aghaidh cheana, mar sin ní féidir é a sheoladh ach chuig grúpa amháin ag an am.",
+  "forward.manyNote": "Seoladh ar aghaidh go minic. Chun ráflaí a mhoilliú, ní féidir é a sheoladh ach chuig comhrá amháin ag an am.",
+  "forward.limitChats": "Is féidir leat seoladh ar aghaidh chuig suas le {count} comhrá ag an am",
+  "forward.limitGroups": "Ní féidir teachtaireacht atá seolta ar aghaidh a sheoladh ach chuig grúpa amháin ag an am",
+  "forward.noMatch": "Níl aon chomhrá ag teacht le “{query}”",
+  "forward.noChats": "Níl aon chomhrá ann le seoladh ar aghaidh chuige go fóill",
+  "forward.doneChats_one": "Seoladh ar aghaidh chuig {count} comhrá",
+  "forward.doneChats_other": "Seoladh ar aghaidh chuig {count} comhrá",
+  "forward.doneChats_two": "Seoladh ar aghaidh chuig {count} chomhrá",
+  "forward.doneChats_few": "Seoladh ar aghaidh chuig {count} chomhrá",
+  "forward.doneChats_many": "Seoladh ar aghaidh chuig {count} gcomhrá",
+  "searchWeb.action": "Cuardaigh an gréasán",
+  "searchWeb.title": "An gcuardóidh tú an gréasán?",
+  "searchWeb.body": "Téann focail na teachtaireachta seo chuig Google i gcluaisín nua, lasmuigh de Parley, ionas gur féidir leat seiceáil an bhfuil siad fíor. Ní théann aon rud eile ón gcomhrá leo.",
+  "searchWeb.go": "Cuardaigh",
+  "preview.payment": "Íocaíocht",
+  "preview.paymentRequest": "Iarratas íocaíochta",
+  "pay.preview.request": "Iarratas {amount}",
+  "pay.preview.send": "Íocaíocht {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Íocaíocht",
+  "pay.copyId": "Cóipeáil ID UPI",
+  "pay.note.unverified": "Ní ghluaiseann Parley airgead agus ní féidir leis íocaíochtaí a fheiceáil. Is iad “Íoctha” agus “Faighte” an méid a thapálann daoine anseo, mar sin seiceáil d’aip UPI nó do bhanc sula mbraitheann tú orthu.",
+  "pay.note.appRefuses": "Mura n-osclóidh d’aip UPI an íocaíocht seo, íoc {id} ón aip tú féin, nó scan an cód QR.",
+  "pay.chooser": "Íoc le",
+  "pay.payShare": "Íoc {amount}",
+  "pay.payWithUpi": "Íoc le UPI",
+  "pay.iPaid": "D’íoc mé",
+  "pay.shareId": "Roinn mo ID UPI",
+  "pay.shared": "Tá do ID UPI ar an gcárta",
+  "pay.received": "Faighte",
+  "pay.notReceived": "Gan faighte",
+  "pay.label.send": "Íocaíocht",
+  "pay.label.split_one": "Roinn an bille · {count} duine",
+  "pay.label.split_other": "Roinn an bille · {count} duine",
+  "pay.label.split_two": "Roinn an bille · {count} dhuine",
+  "pay.label.split_few": "Roinn an bille · {count} dhuine",
+  "pay.label.split_many": "Roinn an bille · {count} nduine",
+  "pay.label.request": "Iarratas íocaíochta",
+  "pay.stranger.title": "Níl {name} i do theagmhálacha.",
+  "pay.stranger.body": "Ná híoc ach daoine a bhfuil aithne agat orthu.",
+  "pay.stranger.bodySend": "Ní bheidh PIN ná cód uait riamh chun airgead a fháil.",
+  "pay.details": "Sonraí",
+  "pay.detailsTitle": "Sonraí na híocaíochta",
+  "pay.qr.title": "Íoc le UPI",
+  "pay.qr.noApp": "Níor oscail aip UPI ar an nguthán seo. Scan an cód seo ó ghuthán a bhfuil ceann air.",
+  "pay.noAppToast": "Níl aon aip UPI ar an nguthán seo. Tá a chód QR i Sonraí an chárta, le scanadh ó ghuthán eile.",
+  "pay.qr.to": "chuig {name}",
+  "pay.qr.toFor": "chuig {name} · {note}",
+  "pay.qr.label": "Cód QR UPI chun {amount} a íoc le {name}",
+  "pay.qr.scan": "Scan le haip UPI ar bith",
+  "pay.qr.scanShare": "Scan chun {amount} a íoc ó ghuthán eile",
+  "pay.upiId": "ID UPI",
+  "pay.strangerSheet.title": "An íocfaidh tú duine nach bhfuil aithne agat air?",
+  "pay.strangerSheet.body": "Níl {name} i do theagmhálacha. Seolann caimiléirí iarratais íocaíochta a bhfuil cuma fíor orthu: ná híoc ach má tá a fhios agat cé atá ann agus cad chuige é.",
+  "pay.strangerSheet.tip1": "Taispeánann d’aip UPI cé leis an cuntas a bhfuil tú ag íoc. Seiceáil an t-ainm sula gcuireann tú isteach do PIN.",
+  "pay.strangerSheet.tip2": "Ní chuireann tú isteach do PIN UPI riamh chun airgead a fháil.",
+  "pay.strangerSheet.payAnyway": "Íoc ar aon nós",
+  "pay.cancel.title": "An gcealóidh tú an t-iarratas seo?",
+  "pay.cancel.body": "Taispeánfaidh an cárta gur cealaíodh é, agus ní féidir le haon duine é a íoc ó Parley a thuilleadh.",
+  "pay.cancel.action": "Cealaigh an t-iarratas",
+  "pay.cancel.sendTitle": "An gcealóidh tú an íocaíocht seo?",
+  "pay.cancel.sendBody": "Taispeánfaidh an cárta gur cealaíodh é. Má d’íoc tú cheana in d’aip UPI, ní chealaíonn sé sin é.",
+  "pay.cancel.sendAction": "Cealaigh an íocaíocht",
+  "pay.status.due": "Gan íoc fós",
+  "pay.status.dueYou": "Gan íoc fós",
+  "pay.status.waiting": "Ag fanacht le {name} íoc",
+  "pay.status.paid": "Íoctha · ag fanacht le {name} dearbhú",
+  "pay.status.paidYou": "Íoctha · ag fanacht leatsa dearbhú",
+  "pay.status.received": "Faighte · dearbhaithe ag {name}",
+  "pay.status.receivedYou": "Faighte · dhearbhaigh tú é",
+  "pay.status.missing": "Deir {name} nár tháinig sé",
+  "pay.status.missingYou": "Dúirt tú nár tháinig sé",
+  "pay.status.declined": "Dhiúltaigh {name}",
+  "pay.status.declinedYou": "Dhiúltaigh tú",
+  "pay.status.askedId": "Ba mhaith le {name} íoc leat. Roinn do ID UPI chun é a fháil.",
+  "pay.status.waitingId": "Ag fanacht le ID UPI {name}",
+  "pay.status.cancelled": "Chealaigh {name} an t-iarratas seo",
+  "pay.status.cancelledYou": "Chealaigh tú an t-iarratas seo",
+  "pay.status.cancelledSend": "Chealaigh {name} an íocaíocht seo",
+  "pay.status.cancelledSendYou": "Chealaigh tú an íocaíocht seo",
+  "pay.status.cancelledSplit": "Cealaithe",
+  "pay.tally": "{received} as {total} faighte",
+  "pay.confirmShort": "Dearbhaigh",
+  "pay.chip.due": "Gan íoc",
+  "pay.chip.paid": "Íoctha",
+  "pay.chip.received": "Faighte",
+  "pay.chip.missing": "Gan faighte",
+  "pay.chip.declined": "Diúltaithe",
+  "pay.paid.title": "Marcáil mar íoctha",
+  "pay.paid.body": "Cuir in iúl do {name} gur íoc tú {amount}. Iarrfar orthu a dhearbhú gur tháinig sé.",
+  "pay.paid.utr": "ID idirbhirt UPI (roghnach)",
+  "pay.paid.utrHint": "An UTR 12 dhigit nó an ID idirbhirt a thaispeánann d’aip UPI tar éis duit íoc.",
+  "pay.paid.notYet": "Ní fóill",
+  "pay.confirm.title": "Íocaíocht ó {name}",
+  "pay.confirm.said": "Deir {name} gur íoc siad {amount} leat. Ar shroich sé do chuntas?",
+  "pay.confirm.notSaid": "Níor dhúirt {name} go fóill gur íoc siad {amount}. Marcáil mar fhaighte é má shroich sé thú ar bhealach eile.",
+  "pay.confirm.check": "Seiceáil d’aip UPI nó do bhanc ar dtús: ní féidir le Parley íocaíochtaí a fheiceáil.",
+  "pay.utr": "ID idirbhirt",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Íoctha · {time}",
+  "pay.detail.received": "Faighte · {time}",
+  "pay.detail.missing": "Gan faighte · {time}",
+  "pay.payTo": "Íoc le",
+  "pay.noIdYet": "Níor roinneadh ID UPI go fóill",
+  "pay.from": "Ó",
+  "pay.who": "Cé a íocann",
+  "pay.markReceived": "Marcáil mar fhaighte",
+  "pay.unpaid": "Níor íoc mé go fóill",
+  "pay.decline": "Diúltaigh don iarratas",
+  "pay.declineSend": "Diúltaigh don íocaíocht",
+  "pay.sheetTitle": "Íocaíocht",
+  "pay.form.request": "Iarr airgead",
+  "pay.form.send": "Seol airgead",
+  "pay.form.payWho": "Íoc le cé?",
+  "pay.form.total": "Iomlán",
+  "pay.form.amount": "Méid",
+  "pay.form.limit": "Suas le {max} in aghaidh na híocaíochta",
+  "pay.form.each_one": "{each} ó 1 duine",
+  "pay.form.each_other": "{each} an duine ó {count} duine",
+  "pay.form.each_two": "{each} an duine ó {count} dhuine",
+  "pay.form.each_few": "{each} an duine ó {count} dhuine",
+  "pay.form.each_many": "{each} an duine ó {count} nduine",
+  "pay.form.eachWithYou_one": "{each} an duine, roinnte {count} bealach leat",
+  "pay.form.eachWithYou_other": "{each} an duine, roinnte {count} bealach leat",
+  "pay.form.eachWithYou_two": "{each} an duine, roinnte {count} bhealach leat",
+  "pay.form.eachWithYou_few": "{each} an duine, roinnte {count} bhealach leat",
+  "pay.form.eachWithYou_many": "{each} an duine, roinnte {count} mbealach leat",
+  "pay.form.notePlaceholder": "Cad chuige é? (roghnach)",
+  "pay.form.note": "Nóta",
+  "pay.form.splitWith": "Roinn le",
+  "pay.form.all": "Gach duine",
+  "pay.form.none": "Duine ar bith",
+  "pay.form.equally": "Cothrom",
+  "pay.form.custom": "Méideanna saincheaptha",
+  "pay.form.withMe": "Áirigh mo chuid",
+  "pay.form.withMeSub": "D’íoc tú an bille agus coinníonn tú do chuid féin",
+  "pay.form.shareOf": "Cuid {name}",
+  "pay.form.paidTo": "Íoctha le do ID UPI",
+  "pay.form.change": "Athraigh",
+  "pay.form.savedForNext": "Sábháilte i Socruithe → Íocaíochtaí don chéad uair eile. Ní fheiceann daoine é ach ar chártaí a sheolann tú chucu.",
+  "pay.form.idFromCard": "Ó chárta íocaíochta a sheol {name}",
+  "pay.form.noIdKnown": "Níor roinn {name} ID UPI leat go fóill. Iarrfaidh Parley air ar an gcárta é, agus is féidir leat íoc nuair a roinnfidh siad é.",
+  "pay.form.footnote": "Íocann tú agus íoctar leat i d’aip UPI féin. Ní fheiceann Parley do shonraí bainc ná do PIN riamh.",
+  "pay.form.pickSomeone": "Roghnaigh duine amháin ar a laghad.",
+  "pay.form.pickPayee": "Roghnaigh cé atá tú ag íoc.",
+  "pay.form.enterAmount": "Cuir isteach méid.",
+  "pay.form.range": "Cuir isteach méid idir {min} agus {max}.",
+  "pay.form.shareRange": "Caithfidh cuid gach duine a bheith idir {min} agus {max}.",
+  "pay.form.requestAmount": "Iarr {amount}",
+  "pay.form.requestAction": "Iarr airgead",
+  "pay.form.payAmount": "Íoc {amount}",
+  "pay.form.payAction": "Íoc",
+  "pay.form.askId": "Iarr ID UPI ar {name}",
+  "wallpaper.tabs": "Rannáin téama",
+  "wallpaper.tabBackground": "Cúlra",
+  "wallpaper.tabChat": "Comhrá",
+  "wallpaper.bubble.classic": "Clasaiceach",
+  "wallpaper.bubble.soft": "Bog",
+  "wallpaper.bubble.outline": "Imlíne",
+  "wallpaper.bubble.glass": "Gloine",
+  "wallpaper.bubble.sharp": "Géar",
+  "wallpaper.bubble.pill": "Piolla",
+  "wallpaper.bubble.plain": "Simplí",
+  "wallpaper.bubble.original": "Bunaidh",
+  "wallpaper.bubble.candy": "Milseán",
+  "wallpaper.bubble.forest": "Foraoise",
+  "wallpaper.bubbleApplied": "Cuireadh builíní {name} i bhfeidhm",
+  "wallpaper.bubbleGroup": "Stíleanna builíní",
+  "wallpaper.bubbleColours": "Dathanna",
+  "wallpaper.customColour": "Dath saincheaptha",
+  "wallpaper.hue": "Lí",
+  "wallpaper.shade": "Sáithiúlacht agus gile",
+  "wallpaper.bubbleHint": "Glacann do theachtaireachtaí agus na cinn a fhaigheann tú leis an stíl seo.",
+  "wallpaper.bubbleDefault": "Réamhshocrú ({name})",
+  "wallpaper.uploadTile": "Uaslódáil",
+  "wallpaper.cat.basic": "Bunúsach",
+  "wallpaper.poppy": "Poipín",
+  "wallpaper.reeds": "Giolcach",
+  "wallpaper.wheat": "Cruithneacht",
+  "wallpaper.dots": "Poncanna",
+  "wallpaper.grid": "Eangach",
+  "wallpaper.waves": "Tonnta",
+  "wallpaper.rings": "Fáinní",
+  "wallpaper.circles": "Ciorcail",
+  "wallpaper.triangles": "Triantáin",
+  "wallpaper.diamonds": "Diamaint",
+  "wallpaper.cream": "Uachtar",
+  "wallpaper.stone": "Cloch",
+  "wallpaper.coral": "Coiréal",
+  "wallpaper.teal": "Gormghlas",
+  "wallpaper.rose": "Rós",
+  "wallpaper.fog": "Ceo",
+  "wallpaper.sand": "Gaineamh",
+  "wallpaper.pearl": "Péarla",
+  "wallpaper.cat.shapes": "Cruthanna",
+  "wallpaper.fern": "Raithneach",
+  "wallpaper.olive": "Ológ",
+  "wallpaper.arches": "Áirsí",
+  "wallpaper.bands": "Bandaí",
+  "wallpaper.blocks": "Bloic",
+  "wallpaper.orbit": "Fithis",
+  "wallpaper.cat.art": "Ealaín",
+  "wallpaper.leaves": "Duilleoga",
+  "wallpaper.sleepyOtter": "Dobharchú codlatach",
+  "wallpaper.paperBoats": "Báid pháipéir",
+  "wallpaper.mossHillside": "Fána chaonaigh",
+  "wallpaper.tangerineDunes": "Dumhcha tangairín",
+  "wallpaper.blueTiles": "Leaca gorma",
+  "wallpaper.cherryBlossom": "Bláth silíní",
+  "wallpaper.nightHarbour": "Cuan san oíche",
+  "wallpaper.lavenderClouds": "Scamaill labhandair",
+  "wallpaper.mistyPines": "Giúiseanna ceomhara",
+  "wallpaper.openOcean": "Aigéan oscailte",
+  "wallpaper.creamMarble": "Marmar uachtair",
+  "wallpaper.linenPaper": "Páipéar línéadaigh",
+  "wallpaper.rainyNight": "Oíche bháistí",
+  "wallpaper.desertDunes": "Dumhcha fásaigh",
+  "wallpaper.inkMountains": "Sléibhte dúigh",
+  "wallpaper.plumSilk": "Síoda pluma",
+  "wallpaper.watercolourWash": "Níochán uiscedhathanna",
+  "wallpaper.milkyWayLake": "Loch Bhealach na Bó Finne",
+  "wallpaper.northernLights": "Solas an Tuaiscirt",
+  "wallpaper.autumnBirches": "Beithe an fhómhair",
+  "wallpaper.pastelTerrazzo": "Terrazzo pastail",
+  "wallpaper.monsteraShadow": "Scáth monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Gairdín",
+  "wallpaper.scribbles": "Sceitse",
+  "wallpaper.bars": "Barraí",
+  "wallpaper.moon": "Gealach",
+  "wallpaper.bubble.sticker": "Greamán",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Ag teacht leis an téama",
+  "wallpaper.cat.basics": "Bunúsacha",
+  "wallpaper.cat.colours": "Dathanna",
+  "wallpaper.cat.custom": "Dath saincheaptha",
+  "wallpaper.cat.live": "Beo",
+  "wallpaper.cat.photos": "Do ghrianghraif",
+  "wallpaper.custom": "Dath saincheaptha",
+  "wallpaper.custom.brightness": "Gile",
+  "wallpaper.custom.swatch": "Dath {n}",
+  "wallpaper.live": "Beo",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Taoide",
+  "wallpaper.glow": "Lonradh",
+  "wallpaper.select": "Roghnaigh",
+  "wallpaper.cancel": "Cealaigh",
+  "wallpaper.selected": "{n} roghnaithe",
+  "wallpaper.deleteSelected": "Scrios ({n})",
+  "wallpaper.photosDeleted": "Scriosadh na grianghraif",
+  "wallpaper.photoN": "Grianghraf {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Leathanach {n} de {count}",
+  "pdf.cantOpen": "Ní féidir an PDF seo a oscailt anseo.",
+  "pdf.share": "Roinn",
+  "pdf.zoomIn": "Zúmáil isteach",
+  "pdf.zoomOut": "Zúmáil amach",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Ní féidir le Parley an cineál comhaid seo a thaispeáint. Oscail in aip eile é, nó sábháil é.",
+  "doc.openElsewhere": "Oscail in aip eile",
+  "doc.cantRead": "Ní féidir an comhad seo a thaispeáint anseo.",
+  "doc.cutShort": "Ag taispeáint thús comhaid fhada. Sábháil é chun é ar fad a fheiceáil.",
+  "pinSheet.always": "Go dtí go ndíghreamóidh mé é",
+  "pinned.noEnd": "Go dtí go ndíghreamóidh duine éigin é",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Dúnann an vótáil",
+  "poll.end.never": "Choíche",
+  "poll.end.hour": "I gceann 1 uair",
+  "poll.end.day": "I gceann 24 uair",
+  "poll.end.threeDays": "I gceann 3 lá",
+  "poll.end.week": "I gceann 7 lá",
+  "poll.endsAt": "{choice} · Dúnann {when}",
+  "poll.closed": "Dúnadh an vótáil",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Athraíodh uimhir shábháilteachta {name}. Tapáil chun é a sheiceáil.",
 };

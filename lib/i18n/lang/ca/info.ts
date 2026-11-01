@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ca: Translation<typeof en> = {
-  gone: "Aquest xat ja no és aquí.",
-  lockedChat: "Xat bloquejat",
-  groupInfo: "Informació del grup",
-  contactInfo: "Informació del contacte",
-  channelInfo: "Informació del canal",
-  backToChat: "Torna al xat",
-  them: "ells",
-  admin: "Administrador",
-  memberAdmin: "{name}, administrador",
-  members_one: "{count} membre",
-  members_other: "{count} membres",
+  "gone": "Aquest xat ja no és aquí.",
+  "lockedChat": "Xat bloquejat",
+  "groupInfo": "Informació del grup",
+  "contactInfo": "Informació del contacte",
+  "channelInfo": "Informació del canal",
+  "backToChat": "Torna al xat",
+  "them": "ells",
+  "admin": "Administrador",
+  "memberAdmin": "{name}, administrador",
+  "members_one": "{count} membre",
+  "members_other": "{count} membres",
   "subtitle.group_one": "Grup · {count} membre",
   "subtitle.group_other": "Grup · {count} membres",
   "subtitle.channel_one": "Canal · {count} membre",
   "subtitle.channel_other": "Canal · {count} membres",
-  partOf: "Forma part de {name}",
-  editName: "Edita el nom del grup",
-  editDescription: "Edita la descripció del grup",
+  "partOf": "Forma part de {name}",
+  "editName": "Edita el nom del grup",
+  "editDescription": "Edita la descripció del grup",
   "description.add": "Afegeix una descripció al grup",
   "description.addHint": "Expliqui a la gent per a què serveix el grup",
-  groupName: "Nom del grup",
-  groupDescription: "Descripció del grup",
-  descriptionLabel: "Descripció",
-  descriptionHint: "Tothom del grup veu la descripció, i també qui obri el seu enllaç d’invitació.",
+  "groupName": "Nom del grup",
+  "groupDescription": "Descripció del grup",
+  "descriptionLabel": "Descripció",
+  "descriptionHint": "Tothom del grup veu la descripció, i també qui obri el seu enllaç d’invitació.",
   "photo.updated": "Foto del grup actualitzada",
   "photo.removed": "Foto del grup eliminada",
   "action.audio": "Àudio",
   "action.video": "Vídeo",
   "action.schedule": "Programa",
   "action.addPeople": "Afegeix persones",
-  addNoMatch: "Ningú de Parley coincideix amb això.",
-  added: "S’ha afegit {name}",
-  addedSomeone: "S’han afegit",
-  shortcutAdded: "Drecera afegida a Xats",
-  shortcutHint: "Apareix a la part superior de Xats",
-  disappearingAfter: "Després de {length}",
-  permissions: "Permisos del grup",
-  export: "Exporta el xat",
+  "addNoMatch": "Ningú de Parley coincideix amb això.",
+  "added": "S’ha afegit {name}",
+  "addedSomeone": "S’han afegit",
+  "shortcutAdded": "Drecera afegida a Xats",
+  "shortcutHint": "Apareix a la part superior de Xats",
+  "disappearingAfter": "Després de {length}",
+  "permissions": "Permisos del grup",
+  "export": "Exporta el xat",
   "joinApproval.title": "Aprova els membres nous",
   "joinApproval.onHint": "Les persones que s’uneixin amb l’enllaç esperen que un administrador les aprovi.",
   "joinApproval.offHint": "Qualsevol persona amb l’enllaç d’invitació pot unir-se.",
@@ -52,14 +52,15 @@ export const ca: Translation<typeof en> = {
   "privacy.onHint": "L’exportació, el reenviament i el desament de fitxers multimèdia estan desactivats aquí.",
   "privacy.offHint": "Atura l’exportació, el reenviament i el desament de fitxers multimèdia d’aquest xat.",
   "privacy.adminsOnly": "Només els administradors poden canviar això.",
-  exported: "Xat exportat",
-  exportFile: "{name} - exportació del xat.txt",
+  "exported": "Xat exportat",
+  "exportFile": "{name} - exportació del xat.txt",
   "media.title": "Fitxers multimèdia, enllaços i documents",
   "media.none": "Encara no s’han compartit fotos",
   "media.photos_one": "{count} foto",
   "media.photos_other": "{count} fotos",
-  "media.documents_one": "{count} document",
-  "media.documents_other": "{count} documents",
+  "media.documents_one": "{count} document", // en
+  "media.documents_other": "{count} documents", // en
+  "media.documents_many": "{count} de documents",
   "clear.title": "Buidar aquest xat?",
   "clear.body": "Els missatges s’eliminen de la seva còpia d’aquest xat.",
   "clear.action": "Buida el xat",
@@ -71,6 +72,13 @@ export const ca: Translation<typeof en> = {
   "encryption.explain": "Compari aquests números amb {name} al seu telèfon. Si coincideixen, només vostès dos poden llegir aquest xat.",
   "encryption.working": "Calculant el número…",
   "encryption.failed": "No s’ha pogut calcular el número. Torni-ho a provar d’aquí a un moment.",
+  "encryption.groupTitle": "Els missatges i les trucades estan xifrats d’extrem a extrem",
+  "encryption.groupExplain": "Només les persones d’aquest grup els poden llegir, escoltar o compartir. Ni tan sols el servidor de Parley.",
+  "encryption.groupSealed": "Xifrat d’extrem a extrem",
+  "encryption.groupMessages": "Missatges, fotos, vídeos, missatges de veu i documents",
+  "encryption.groupPolls": "Enquestes i ubicacions compartides",
+  "encryption.groupCalls": "Trucades de veu i videotrucades",
+  "encryption.groupName": "El nom i la descripció del grup",
   "block.title": "Vol bloquejar {name}?",
   "block.body": "No us podran enviar missatges ni trucar, i no veureu les actualitzacions de l’altre.",
   "block.action": "Bloqueja",
@@ -178,7 +186,7 @@ export const ca: Translation<typeof en> = {
   "media.emptyDocsText": "Aquí apareixen els documents compartits en aquest xat.",
   "media.emptyLinks": "Encara no hi ha enllaços",
   "media.emptyLinksText": "Aquí apareixen els enllaços enviats en aquest xat.",
-  starredNone: "Cap",
+  "starredNone": "Cap",
   "bannerView": "Mostra la imatge de capçalera de {name}",
   "section.chat": "Configuració del xat",
   "section.privacy": "Privadesa i seguretat",
@@ -303,55 +311,51 @@ export const ca: Translation<typeof en> = {
   "delete.reportText": "Expliqui a Parley què passa, i després elimini el xat.",
   "delete.groupReport": "Informa, surt i elimina",
   "delete.groupReportText": "Expliqui a Parley què passa abans de marxar.",
-  "encryption.groupTitle": "Els missatges i les trucades estan xifrats d’extrem a extrem",
-  "encryption.groupExplain": "Només les persones d’aquest grup els poden llegir, escoltar o compartir. Ni tan sols el servidor de Parley.",
-  "encryption.groupSealed": "Xifrat d’extrem a extrem",
-  "encryption.groupMessages": "Missatges, fotos, vídeos, missatges de veu i documents",
-  "encryption.groupPolls": "Enquestes i ubicacions compartides",
-  "encryption.groupCalls": "Trucades de veu i videotrucades",
-  "encryption.groupName": "El nom i la descripció del grup",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Notificacions",
+  "notify.tone": "To de missatge",
+  "notify.default": "Per defecte ({name})",
+  "notify.silent": "Silenci",
+  "notify.silentHint": "Sense so ni vibració; els avisos arriben en silenci",
+  "notify.play": "Reproduir {name}",
+  "notify.vibrate": "Vibració",
+  "notify.vibrateDefault": "Per defecte",
+  "notify.vibrateOff": "Desactivada",
+  "notify.vibrateShort": "Curta",
+  "notify.vibrateLong": "Llarga",
+  "notify.vibrateNone": "Aquest dispositiu no vibra per a Parley. L’opció continua aplicant-se al seu telèfon.",
+  "notify.vibrateHint": "Un missatge d’aquest xat vibra així mentre Parley és obert, i els seus avisos també ho fan on el telèfon ho permet.",
+  "notify.summary": "{tone} · vibració {vibration}",
+  "notify.note": "Només per a aquest xat, en tots els seus dispositius. Els avisos amb Parley tancat fan servir el so del telèfon i arriben en silenci quan el xat està en mode silenci.",
+  "common.title_one": "{count} grup en comú",
+  "common.title_other": "{count} grups en comú",
+  "common.title_many": "{count} de grups en comú",
+  "common.none": "Cap grup en comú",
+  "common.create": "Crear un grup amb {name}",
+  "common.all_one": "Veure {count}",
+  "common.all_other": "Veure tots ({count})",
+  "common.all_many": "Veure tots ({count})",
+  "common.less": "Mostrar-ne menys",
+  "common.justYou": "Vostè i {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reaccions",
+  "encryption.groupOpen": "Encara no xifrat d’extrem a extrem: la foto del grup, qui és al grup i qui n’és administrador, i quins missatges estan fixats (no pas què diuen).",
+  "encryption.tabCode": "Codi",
+  "encryption.tabScan": "Escanejar",
+  "encryption.qrLabel": "El seu número de seguretat amb {name}, com a codi QR",
+  "encryption.explainScan": "Escanegi el codi al telèfon de {name} o comparin els números. Si coincideixen, només vostès dos poden llegir aquest xat.",
+  "encryption.verified": "Verificat",
+  "encryption.unverify": "Esborrar",
+  "encryption.markVerified": "Marcar com a verificat",
+  "encryption.pointCamera": "Apunti al codi del telèfon de {name}",
+  "encryption.scanAgain": "Escanejar de nou",
+  "encryption.scan.match": "Número de seguretat verificat",
+  "encryption.scan.matchBody": "Coincideix amb el de {name}. No hi ha ningú entre vostès dos.",
+  "encryption.scan.mismatch": "Els números no coincideixen",
+  "encryption.scan.mismatchBody": "Asseguri’s que és el codi del xat de {name} amb vostè. Si algun dels dos acaba d’iniciar sessió en un lloc nou, tanqui això i torni-ho a obrir als dos telèfons.",
+  "encryption.scan.other": "Això no és un número de seguretat",
+  "encryption.scan.otherBody": "Demani a {name} que obri el número de seguretat del xat i que mostri el codi.",
+  "encryption.scan.noCamera": "La càmera no està disponible",
+  "encryption.scan.noCameraBody": "Permeti la càmera per a Parley o compari els números amb {name}.",
 };

@@ -14,12 +14,12 @@ export const th: Translation<typeof en> = {
   "alerts.title": "ต้องการรับการแจ้งเตือนหรือไม่",
   "alerts.text": "เพื่อไม่ให้พลาดข้อความหรือการโทร",
   "step.alerts": "การแจ้งเตือน",
-  label: "ตั้งค่า Parley",
-  labelAgain: "ตั้งค่า Parley อีกครั้ง",
-  close: "ปิดการตั้งค่า",
-  skipSetup: "ข้ามการตั้งค่า",
-  finish: "เสร็จสิ้น",
-  progress: "ขั้นตอนที่ {step} จาก {total}",
+  "label": "ตั้งค่า Parley",
+  "labelAgain": "ตั้งค่า Parley อีกครั้ง",
+  "close": "ปิดการตั้งค่า",
+  "skipSetup": "ข้ามการตั้งค่า",
+  "finish": "เสร็จสิ้น",
+  "progress": "ขั้นตอนที่ {step} จาก {total}",
   "stepper.done": "{step}: เสร็จแล้ว กลับไปที่ขั้นตอนนี้",
   "stepper.current": "{step}: ขั้นตอนปัจจุบัน",
   "stepper.next": "{step}: ยังไม่ถึง",
@@ -27,7 +27,7 @@ export const th: Translation<typeof en> = {
   "alerts.list": "คุณจะได้รับการแจ้งเตือนเกี่ยวกับ",
   "alerts.messages": "ข้อความใหม่ ทั้งแชทส่วนตัวและในกลุ่ม",
   "alerts.calls": "การโทรเข้าและสายที่ไม่ได้รับ",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "การเตือนที่คุณตั้งไว้บนข้อความและการโทร",
   "alerts.turningOn": "กำลังเปิด…",
   "alerts.turnOn": "เปิดการแจ้งเตือน",
   "alerts.notNow": "ไว้ทีหลัง",
@@ -47,6 +47,6 @@ export const th: Translation<typeof en> = {
   "alerts.deniedText": "หากต้องการรับการแจ้งเตือน กรุณาอนุญาตการแจ้งเตือนสำหรับเว็บไซต์นี้ในการตั้งค่าเบราว์เซอร์ แล้วเปิดการแจ้งเตือนที่การตั้งค่า → การแจ้งเตือน Parley ใช้งานได้ตามปกติแม้ไม่มีการแจ้งเตือน",
   "alerts.unsupportedTitle": "เบราว์เซอร์นี้แสดงการแจ้งเตือนไม่ได้",
   "alerts.unsupportedText": "Parley ใช้งานได้ตามปกติ บน iPhone และ iPad ให้เพิ่ม Parley ไปที่หน้าจอโฮม เปิดจากตรงนั้น แล้วเปิดการแจ้งเตือนที่การตั้งค่า → การแจ้งเตือน",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "กำลังนำแชทของคุณเข้ามา…",
+  "alerts.noneOn": "ปิดทั้งสามอย่าง Parley จึงจะไม่ขอสิทธิ์การแจ้งเตือนบนอุปกรณ์นี้",
 };

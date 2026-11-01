@@ -14,12 +14,12 @@ export const zhTW: Translation<typeof en> = {
   "alerts.title": "要開啟通知嗎？",
   "alerts.text": "這樣你就不會錯過任何訊息或來電。",
   "step.alerts": "通知",
-  label: "設定 Parley",
-  labelAgain: "重新設定 Parley",
-  close: "關閉設定",
-  skipSetup: "略過設定",
-  finish: "完成",
-  progress: "第 {step} 步，共 {total} 步",
+  "label": "設定 Parley",
+  "labelAgain": "重新設定 Parley",
+  "close": "關閉設定",
+  "skipSetup": "略過設定",
+  "finish": "完成",
+  "progress": "第 {step} 步，共 {total} 步",
   "stepper.done": "{step}：已完成。返回此步驟",
   "stepper.current": "{step}：目前步驟",
   "stepper.next": "{step}：尚未開始",
@@ -27,7 +27,7 @@ export const zhTW: Translation<typeof en> = {
   "alerts.list": "你會收到以下通知",
   "alerts.messages": "新訊息，包括一對一和群組訊息",
   "alerts.calls": "來電和未接來電",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "你為訊息和通話設定的提醒",
   "alerts.turningOn": "正在開啟…",
   "alerts.turnOn": "開啟通知",
   "alerts.notNow": "暫時不要",
@@ -47,6 +47,6 @@ export const zhTW: Translation<typeof en> = {
   "alerts.deniedText": "若要接收通知，請在瀏覽器設定中允許此網站的通知，然後到「設定」→「通知」中開啟。不開啟通知，Parley 仍可正常使用。",
   "alerts.unsupportedTitle": "此瀏覽器無法顯示通知",
   "alerts.unsupportedText": "不開啟通知，Parley 仍可正常使用。在 iPhone 和 iPad 上，請將 Parley 加入主畫面，從主畫面開啟，然後到「設定」→「通知」中開啟通知。",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "正在匯入你的聊天…",
+  "alerts.noneOn": "三項都已關閉，因此 Parley 不會在此裝置上要求開啟通知。",
 };

@@ -2,55 +2,100 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lv: Translation<typeof en> = {
-  "new.chooseContacts": "Izvēlieties kontaktus",
-  "new.checkContacts_zero": "Pārbaudīt {count} kontaktu",
-  "new.checkContacts_one": "Pārbaudīt {count} kontaktu",
-  "new.checkContacts_other": "Pārbaudīt {count} kontaktus",
-  "new.noNumbers": "Nevienam no jūsu kontaktiem nav numura.",
-  "new.contactsDenied": "Parley vajag piekļuvi jūsu kontaktiem. Atļaujiet to tālruņa iestatījumos.",
   "imported": "Importētās tērzēšanas",
+  "new.scanQr": "Skenēt QR kodu",
+  "new.scanQrHint": "Rakstiet kādam, noskenējot viņa kodu",
+  "contactLink.message": "Rakstīt ziņu",
+  "contactLink.opening": "Atver…",
+  "contactLink.notNow": "Ne tagad",
+  "contactLink.self": "Šis ir jūsu QR kods. Cilvēki to skenē, lai jums rakstītu.",
+  "contactLink.signedOut": "Pierakstieties Parley, lai sarakstītos ar {name}.",
+  "contactLink.invalidTitle": "Šis QR kods vairs nav derīgs",
+  "contactLink.invalidText": "Iespējams, tas ir atiestatīts. Palūdziet personai tās pašreizējo kodu vai saiti.",
+  "contactLink.openParley": "Atvērt Parley",
   "new.fromContacts": "No jūsu tālruņa kontaktiem",
   "new.fromContactsHint": "Pārbaudiet numurus no kontaktiem",
   "new.importing": "Pārbauda…",
   "new.importNote": "Parley pārbauda šos numurus vienu reizi un nevienu no tiem neglabā.",
   "new.importNone": "Neviens no šiem numuriem Parley nav reģistrēts.",
-  title: "Tērzēšanas",
-  backToChats: "Atpakaļ uz tērzēšanām",
-  archived: "Arhivētās",
-  locked: "Slēgtās tērzēšanas",
-  starred: "Atzīmētās ziņas",
-  newChat: "Jauna tērzēšana",
-  messageYourself: "Rakstīt sev",
-  messageYourselfHint: "Piezīmes un atgādinājumi sev",
-  hideList: "Paslēpt tērzēšanas",
-  showList: "Rādīt tērzēšanas",
-  lockAgain: "Atkal slēgt tērzēšanas",
-  lockedHidden: "Slēgtās tērzēšanas atkal ir paslēptas",
-  lockedNote: "Paslēptas no tērzēšanām un meklēšanas, līdz tās atverat ar savu PIN kodu. Paziņojumos no tām nav redzami ne vārdi, ne teksts.",
-  lockedNew: "Slēgtās tērzēšanas, jaunas ziņas",
-  typing: "raksta",
-  typingNames_one: "{names} raksta",
-  typingNames_other: "{names} raksta",
-  recording: "ieraksta audio",
-  recordingNames_one: "{names} ieraksta audio",
-  recordingNames_other: "{names} ieraksta audio",
-  mentionYou: "@jūs",
-  mentioned: "Pieminēja jūs",
-  unread_one: "{count} nelasīta ziņa",
-  unread_zero: "{count} nelasītu ziņu",
-  unread_other: "{count} nelasītas ziņas",
-  unreadMuted_one: "{count} nelasīta ziņa, paziņojumi izslēgti",
-  unreadMuted_zero: "{count} nelasītu ziņu, paziņojumi izslēgti",
-  unreadMuted_other: "{count} nelasītas ziņas, paziņojumi izslēgti",
-  selected_one: "{count} atlasīta",
-  selected_zero: "{count} atlasītu",
-  selected_other: "{count} atlasītas",
+  "new.chooseContacts": "Izvēlieties kontaktus",
+  "new.checkContacts_one": "Pārbaudīt {count} kontaktu",
+  "new.checkContacts_other": "Pārbaudīt {count} kontaktus",
+  "new.checkContacts_zero": "Pārbaudīt {count} kontaktu",
+  "new.noNumbers": "Nevienam no jūsu kontaktiem nav numura.",
+  "new.contactsDenied": "Parley vajag piekļuvi jūsu kontaktiem. Atļaujiet to tālruņa iestatījumos.",
+  "title": "Tērzēšanas",
+  "backToChats": "Atpakaļ uz tērzēšanām",
+  "archived": "Arhivētās",
+  "locked": "Slēgtās tērzēšanas",
+  "starred": "Atzīmētās ziņas",
+  "newChat": "Jauna tērzēšana",
+  "messageYourself": "Rakstīt sev",
+  "messageYourselfHint": "Piezīmes un atgādinājumi sev",
+  "hideList": "Paslēpt tērzēšanas",
+  "showList": "Rādīt tērzēšanas",
+  "lockAgain": "Atkal slēgt tērzēšanas",
+  "lockedHidden": "Slēgtās tērzēšanas atkal ir paslēptas",
+  "lockedNote": "Paslēptas no tērzēšanām un meklēšanas, līdz tās atverat ar savu PIN kodu. Paziņojumos no tām nav redzami ne vārdi, ne teksts.",
+  "lockedNew": "Slēgtās tērzēšanas, jaunas ziņas",
+  "typing": "raksta",
+  "typingNames_one": "{names} raksta",
+  "typingNames_other": "{names} raksta",
+  "recording": "ieraksta audio",
+  "recordingNames_one": "{names} ieraksta audio",
+  "recordingNames_other": "{names} ieraksta audio",
+  "recordingVideo": "ieraksta video",
+  "recordingVideoNames_one": "{names} ieraksta video",
+  "recordingVideoNames_other": "{names} ieraksta video",
+  "mentionYou": "@jūs",
+  "mentioned": "Pieminēja jūs",
+  "unread_one": "{count} nelasīta ziņa",
+  "unread_other": "{count} nelasītas ziņas",
+  "unread_zero": "{count} nelasītu ziņu",
+  "unreadMuted_one": "{count} nelasīta ziņa, paziņojumi izslēgti",
+  "unreadMuted_other": "{count} nelasītas ziņas, paziņojumi izslēgti",
+  "unreadMuted_zero": "{count} nelasītu ziņu, paziņojumi izslēgti",
+  "selected_one": "{count} atlasīta",
+  "selected_other": "{count} atlasītas",
+  "selected_zero": "{count} atlasītu",
   "filter.label": "Filtrēt tērzēšanas",
   "filter.all": "Visas",
   "filter.unread": "Nelasītās",
   "filter.groups": "Grupas",
   "filter.personal": "Personīgās",
+  "filter.favorites": "Izlase",
+  "favorites.title": "Izlase",
+  "favorites.add": "Pievienot izlasei",
+  "favorites.remove": "Noņemt no izlases",
+  "favorites.added": "Izlasei pievienots: {name}",
+  "favorites.removed": "No izlases noņemts: {name}",
+  "favorites.full": "Izlase ir pilna ({max}). Vispirms noņemiet vienu.",
+  "favorites.edit": "Rediģēt izlasi",
+  "favorites.editNote": "Jūsu izvēlētie cilvēki un grupas jūsu secībā. Tie tiek rādīti sadaļā „Izlase“ tērzēšanu sarakstā, bet cilvēki — arī zvanu augšdaļā. Lai pārvietotu, velciet aiz roktura.",
+  "favorites.none": "Vēl nav izlases",
+  "favorites.noneHint": "Pievienojiet cilvēkus un grupas, ar kuriem sarunājaties visbiežāk, lai tiem piekļūtu ar vienu pieskārienu.",
+  "favorites.emptyText": "Pievienojiet tērzēšanas, ko atverat visbiežāk, un tās gaidīs šeit jūsu secībā.",
+  "favorites.emptyAction": "Pievienot izlasei",
+  "favorites.addTitle": "Pievienot izlasei",
+  "favorites.addMore": "Pievienot cilvēkus vai grupas",
+  "favorites.addOne": "Pievienot: {name}",
+  "favorites.search": "Meklēt tērzēšanas",
+  "favorites.noMatch": "Vairs nav tērzēšanu, ko pievienot",
+  "favorites.count": "{shown} no {max}",
+  "favorites.move": "Pārvietot: {name}",
+  "favorites.removeOne": "Noņemt {name} no izlases",
+  "favorites.group": "Grupa",
+  "favorites.person": "Kontakts",
+  "favorites.rowTitle": "Izlase",
+  "favorites.rowHint": "Rādīts sadaļā „Izlase“",
   "folders.new": "Jauna mape",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Rediģēt mapi",
   "folders.name": "Mapes nosaukums",
   "folders.chats": "Šajā mapē esošās tērzēšanas",
@@ -99,11 +144,11 @@ export const lv: Translation<typeof en> = {
   "desktop.title": "Parley darbvirsmai",
   "desktop.hint": "Izvēlieties tērzēšanu, lai sāktu. Lai meklētu visās tērzēšanās un ziņās, nospiediet {keys}.",
   "desktop.signedIn": "Pierakstīts kā {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Atstarpe",
   "new.search": "Vārds, lietotājvārds vai tālrunis",
   "new.broadcastHint": "Viena ziņa, katram nosūtīta atsevišķi",
@@ -120,14 +165,14 @@ export const lv: Translation<typeof en> = {
   "group.description": "Apraksts (neobligāts)",
   "group.inCommunity": "Šī grupa būs kopienā {name}.",
   "group.members_one": "Dalībnieks · {count}",
-  "group.members_zero": "Dalībnieku · {count}",
   "group.members_other": "Dalībnieki · {count}",
+  "group.members_zero": "Dalībnieku · {count}",
   "group.creating": "Izveido…",
   "group.create": "Izveidot grupu",
   "group.created": "Grupa „{name}“ izveidota",
   "starredEmpty.title": "Nav atzīmētu ziņu",
   "starredEmpty.text": "Nospiediet un turiet ziņu, pēc tam izvēlieties Atzīmēt. Tā parādīsies šeit.",
-  starredUnstar: "Noņemt atzīmi",
+  "starredUnstar": "Noņemt atzīmi",
   "nav.label": "Galvenā navigācija",
   "nav.chats": "Tērzēšanas",
   "nav.people": "Cilvēki",
@@ -136,7 +181,7 @@ export const lv: Translation<typeof en> = {
   "nav.calls": "Zvani",
   "nav.settings": "Iestatījumi",
   "nav.updatesNew": "{label}, jauni atjauninājumi",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Jūsu profils",
   "nav.search": "Meklēt (Ctrl K)",
   "nav.themeLight": "Motīvs: gaišs",
@@ -145,15 +190,18 @@ export const lv: Translation<typeof en> = {
   "connection.connecting": "Savienojas…",
   "connection.waiting": "Gaida tīklu",
   "connection.back": "Savienots",
+  "update.ready": "Atjauninājums ir gatavs",
+  "update.restart": "Restartēt",
+  "update.later": "Ne tagad",
   "nav.unread_one": "{label}, {count} nelasīta ziņa",
-  "nav.unread_zero": "{label}, {count} nelasītu ziņu",
   "nav.unread_other": "{label}, {count} nelasītas ziņas",
+  "nav.unread_zero": "{label}, {count} nelasītu ziņu",
   "palette.placeholder": "Meklēt tērzēšanās un ziņās",
   "palette.noMessages": "Vēl nav ziņu",
   "palette.fromYou": "Jūs: {text}",
   "palette.contact": "Kontakts",
   "palette.group": "Grupa",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nekas neatbilst vaicājumam „{query}“.",
   "palette.move": "pārvietot",
   "palette.open": "atvērt",
@@ -161,18 +209,20 @@ export const lv: Translation<typeof en> = {
   "alert.locked": "Jauna ziņa slēgtā tērzēšanā",
   "alert.newMessage": "Jauna ziņa",
   "alert.mentioned": "{name} jūs pieminēja tērzēšanā {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Atjaunināts",
   "search.archived": "Meklēt arhivētajās tērzēšanās",
   "search.messages": "Ziņas",
+  "search.groupsInCommon": "Kopīgās grupas",
+  "search.withNames": "Kopā ar: {names}",
   "swipe.mute": "Izslēgt paziņojumus",
   "swipe.unmute": "Ieslēgt paziņojumus",
   "swipe.read": "Atzīmēt lasītu",
   "swipe.unread": "Atzīmēt nelasītu",
-  archivedKeep: "Šīs tērzēšanas paliek arhivētas, kad ienāk jaunas ziņas.",
-  archivedReturn: "Tērzēšana atgriežas sarakstā, kad ienāk jauna ziņa.",
+  "archivedKeep": "Šīs tērzēšanas paliek arhivētas, kad ienāk jaunas ziņas.",
+  "archivedReturn": "Tērzēšana atgriežas sarakstā, kad ienāk jauna ziņa.",
   "palette.recent": "Pēdējās tērzēšanas",
-  resizeList: "Mainīt tērzēšanu saraksta izmēru",
+  "resizeList": "Mainīt tērzēšanu saraksta izmēru",
   "empty.showAll": "Rādīt visas tērzēšanas",
   "feedback.title": "Ziņot par kļūdu",
   "feedback.intro": "Pastāstiet, kas nogāja greizi",
@@ -202,135 +252,101 @@ export const lv: Translation<typeof en> = {
   "nav.theme": "Motīvs",
   "nav.themeLightShort": "Gaišs",
   "nav.themeDarkShort": "Tumšs",
-  "recordingVideo": "ieraksta video",
-  "recordingVideoNames_one": "{names} ieraksta video",
-  "recordingVideoNames_other": "{names} ieraksta video",
-  "new.scanQr": "Skenēt QR kodu",
-  "new.scanQrHint": "Rakstiet kādam, noskenējot viņa kodu",
-  "contactLink.message": "Rakstīt ziņu",
-  "contactLink.opening": "Atver…",
-  "contactLink.notNow": "Ne tagad",
-  "contactLink.self": "Šis ir jūsu QR kods. Cilvēki to skenē, lai jums rakstītu.",
-  "contactLink.signedOut": "Pierakstieties Parley, lai sarakstītos ar {name}.",
-  "contactLink.invalidTitle": "Šis QR kods vairs nav derīgs",
-  "contactLink.invalidText": "Iespējams, tas ir atiestatīts. Palūdziet personai tās pašreizējo kodu vai saiti.",
-  "contactLink.openParley": "Atvērt Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Ziņu pieprasījumi",
+  "requests.row_one": "Ziņu pieprasījumi, gaida {count}",
+  "requests.row_other": "Ziņu pieprasījumi, gaida {count}",
+  "requests.row_zero": "Ziņu pieprasījumi, gaida {count}",
+  "requests.note": "Ziņas no cilvēkiem, kas nav jūsu kontaktos. Tās neizdod skaņu, un sūtītājs nezinās, ka esat tās izlasījis, kamēr nepieņemat.",
+  "requests.search": "Meklēt pieprasījumus",
+  "requests.empty": "Nav ziņu pieprasījumu",
+  "requests.accept": "Pieņemt",
+  "requests.delete": "Dzēst",
+  "requests.block": "Bloķēt",
+  "requests.report": "Ziņot",
+  "requests.accepted": "Pārvietots uz tērzēšanām: {name}",
+  "requests.deleted": "Pieprasījums izdzēsts",
+  "requests.blocked": "Bloķēts: {name}",
+  "requests.blockTitle": "Bloķēt {name}?",
+  "requests.blockBody": "Šis cilvēks nevarēs jums rakstīt vai zvanīt, un šis pieprasījums tiks izdzēsts.",
+  "requests.panel": "Ziņu pieprasījums",
+  "requests.notContact": "{name} nav jūsu kontaktos",
+  "requests.noGroups": "Nav kopīgu grupu",
+  "requests.oneGroup": "Jūs abi esat grupā {name}",
+  "requests.groups_one": "{count} kopīga grupa",
+  "requests.groups_other": "{count} kopīgas grupas",
+  "requests.groups_zero": "{count} kopīgu grupu",
+  "requests.explain": "Šis cilvēks nezinās, ka esat izlasījis viņa ziņas, kamēr nepieņemat. Arī atbildot jūs pieņemat pieprasījumu.",
+  "requests.scam": "Iespējama krāpšana",
+  "requests.addedBy": "Pievienoja {name} · Pieskarieties, lai pārskatītu",
+  "requests.reviewGroup": "Gaida jūsu pārskatīšanu",
+  "reminder.alertTitle": "Atgādinājums",
+  "reminder.alertBody": "Jūs lūdzāt atgādināt par ziņu",
+  "reminder.menu": "Atgādināt man",
+  "reminder.menuSet": "Atgādinājums · {when}",
+  "reminder.title": "Atgādināt man par šo ziņu",
+  "reminder.inHour": "Pēc 1 stundas",
+  "reminder.tonight": "Šovakar",
+  "reminder.tomorrow": "Rīt no rīta",
+  "reminder.custom": "Izvēlēties dienu un laiku",
+  "reminder.setAt": "Atgādināt man {when}",
+  "reminder.setFor": "Atgādinājums iestatīts: {when}",
+  "reminder.tomorrowAt": "Rīt, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Noņemt atgādinājumu",
+  "reminder.removed": "Atgādinājums noņemts",
+  "reminder.badTime": "Izvēlieties laiku no vienas minūtes līdz gadam uz priekšu.",
+  "reminder.note": "Šo atgādinājumu redzat tikai jūs. Tas, par ko tas ir, ir šifrēts jūsu ierīcēs: Parley serveris glabā tikai to, kad jums atgādināt.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} tērzēšanā {chat}: {text}",
+  "reminder.from": "Ziņa no {name}",
+  "reminder.fromIn": "Ziņa no {name} tērzēšanā {chat}",
+  "reminder.yours": "Jūsu ziņa",
+  "reminder.yoursIn": "Jūsu ziņa tērzēšanā {chat}",
+  "reminder.open": "Doties uz ziņu",
+  "reminder.dismiss": "Aizvērt atgādinājumu",
+  "reminder.gone": "Šīs ziņas tērzēšanā vairs nav",
+  "reminder.set": "Atgādinājums iestatīts",
+  "alerts.off": "Darbvirsmas paziņojumi ir izslēgti",
+  "alerts.dismiss": "Aizvērt",
+  "select.start": "Atlasīt tērzēšanas",
+  "select.count": "Atlasīts: {count}",
+  "select.cancel": "Atcelt atlasi",
+  "select.bar": "Darbības ar atlasītajām tērzēšanām",
+  "select.read": "Atzīmēt kā lasītas",
+  "select.archive": "Arhivēt",
+  "select.favourite": "Pievienot izlasei",
+  "select.unfavourite": "Noņemt no izlases",
+  "select.mute": "Izslēgt paziņojumus",
+  "select.unmute": "Ieslēgt paziņojumus",
+  "select.delete": "Dzēst",
+  "select.deleteTitle": "Dzēst atlasītās tērzēšanas?",
+  "select.deleteBody": "Tās pazūd no jūsu tērzēšanu saraksta kopā ar ziņām. Ja starp tām ir grupa, no tās vispirms tiek izieta.",
+  "select.deleteAction": "Dzēst tērzēšanas",
+  "folders.addTo": "Pievienot mapei",
+  "folders.addToRow": "Izvēlieties šai tērzēšanai mapi",
+  "folders.addToHint": "Atzīmējiet mapes, kurās šai tērzēšanai jābūt redzamai.",
+  "folders.addToNone": "Jums vēl nav mapju. Izveidojiet mapi un pievienojiet tai šo tērzēšanu.",
+  "folders.saved": "Mapes saglabātas",
+  "select.marked_one": "Tērzēšana atzīmēta kā lasīta: {count}",
+  "select.marked_other": "Tērzēšanas atzīmētas kā lasītas: {count}",
+  "select.marked_zero": "Tērzēšanas atzīmētas kā lasītas: {count}",
+  "select.archived_one": "Tērzēšana arhivēta: {count}",
+  "select.archived_other": "Tērzēšanas arhivētas: {count}",
+  "select.archived_zero": "Tērzēšanas arhivētas: {count}",
+  "select.deleted_one": "Tērzēšana izdzēsta: {count}",
+  "select.deleted_other": "Tērzēšanas izdzēstas: {count}",
+  "select.deleted_zero": "Tērzēšanas izdzēstas: {count}",
+  "select.muted_one": "Tērzēšanas paziņojumi izslēgti: {count}",
+  "select.muted_other": "Tērzēšanu paziņojumi izslēgti: {count}",
+  "select.muted_zero": "Tērzēšanu paziņojumi izslēgti: {count}",
+  "select.unmuted_one": "Tērzēšanas paziņojumi ieslēgti: {count}",
+  "select.unmuted_other": "Tērzēšanu paziņojumi ieslēgti: {count}",
+  "select.unmuted_zero": "Tērzēšanu paziņojumi ieslēgti: {count}",
+  "select.favourited_one": "Tērzēšana pievienota izlasei: {count}",
+  "select.favourited_other": "Tērzēšanas pievienotas izlasei: {count}",
+  "select.favourited_zero": "Tērzēšanas pievienotas izlasei: {count}",
+  "select.unfavourited_one": "Tērzēšana noņemta no izlases: {count}",
+  "select.unfavourited_other": "Tērzēšanas noņemtas no izlases: {count}",
+  "select.unfavourited_zero": "Tērzēšanas noņemtas no izlases: {count}",
+  "alert.reacted": "Reaģēja uz jūsu ziņu",
 };

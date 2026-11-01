@@ -315,6 +315,9 @@ const solid = (id: string) => `linear-gradient(var(--wp-${id}), var(--wp-${id}))
 // A light tint of a hue, with dark text on it: the outgoing bubble that matches a pale theme, as WhatsApp's pale green does.
 // At night it is a deep shade of the hue with ivory words instead (--tint-*, app/globals.css), as WhatsApp's deep green is.
 const tint = (hue: number) => `oklch(var(--tint-l) var(--tint-c) ${hue})`;
+// A theme's tint for a hue: the pale colour "Match theme" gives sent bubbles (a photo of the person's own gets one picked from
+// the picture, components/parley/photo-accent.ts).
+export const tintOf = tint;
 
 // ----- Artwork -----
 // Real illustrations and pictures, shipped in public/wallpapers, drawn as they are so their colours show. No veil: the bars and

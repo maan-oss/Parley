@@ -14,12 +14,12 @@ export const sv: Translation<typeof en> = {
   "alerts.title": "Vill ni ha aviseringar?",
   "alerts.text": "Så att ni inte missar ett meddelande eller ett samtal.",
   "step.alerts": "Aviseringar",
-  label: "Ställ in Parley",
-  labelAgain: "Ställ in Parley igen",
-  close: "Stäng inställningen",
-  skipSetup: "Hoppa över inställningen",
-  finish: "Klar",
-  progress: "Steg {step} av {total}",
+  "label": "Ställ in Parley",
+  "labelAgain": "Ställ in Parley igen",
+  "close": "Stäng inställningen",
+  "skipSetup": "Hoppa över inställningen",
+  "finish": "Klar",
+  "progress": "Steg {step} av {total}",
   "stepper.done": "{step}: klart. Gå tillbaka till steget",
   "stepper.current": "{step}: aktuellt steg",
   "stepper.next": "{step}: inte än",
@@ -27,7 +27,7 @@ export const sv: Translation<typeof en> = {
   "alerts.list": "Ni får veta om",
   "alerts.messages": "Nya meddelanden, enskilda och i grupper",
   "alerts.calls": "Inkommande och missade samtal",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Påminnelser ni ställer in på meddelanden och samtal",
   "alerts.turningOn": "Slår på…",
   "alerts.turnOn": "Aktivera aviseringar",
   "alerts.notNow": "Inte nu",
@@ -47,6 +47,6 @@ export const sv: Translation<typeof en> = {
   "alerts.deniedText": "För att få dem, tillåt aviseringar för den här sidan i webbläsarens inställningar och slå sedan på dem i Inställningar → Aviseringar. Parley fungerar utan dem.",
   "alerts.unsupportedTitle": "Den här webbläsaren kan inte visa aviseringar",
   "alerts.unsupportedText": "Parley fungerar utan dem. På iPhone och iPad lägger ni till Parley på hemskärmen, öppnar det därifrån och slår på aviseringar i Inställningar → Aviseringar.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Hämtar in era chattar…",
+  "alerts.noneOn": "Alla tre är avstängda, så Parley ber inte om aviseringar på den här enheten.",
 };

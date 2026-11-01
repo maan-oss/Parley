@@ -7,35 +7,43 @@ export const fa: Translation<typeof en> = {
   "scam.block": "مسدود کردن",
   "scam.report": "گزارش",
   "scam.trust": "به این گفتگو اعتماد کن",
-  gone: "این گفتگو دیگر اینجا نیست",
-  goneText: "ممکن است حذف شده باشد، یا پیوند اشتباه باشد. گفتگوهای دیگر شما در فهرست هستند.",
-  label: "گفتگو با {name}",
-  blocked: "مسدود",
-  tapForInfo: "برای اطلاعات ضربه بزنید",
-  channelSubtitle_one: "{count} عضو · اعلان‌ها",
-  channelSubtitle_other: "{count} عضو · اعلان‌ها",
-  noLongerIn: "دیگر در این گروه نیستید",
-  justYou: "فقط شما",
-  typingNames_one: "{names} در حال تایپ است",
-  typingNames_other: "{names} در حال تایپ هستند",
-  typingNamed: "{name} در حال تایپ است",
-  typingSomeone: "کسی در حال تایپ است",
-  recordingNames_one: "{names} در حال ضبط صدا است",
-  recordingNames_other: "{names} در حال ضبط صدا هستند",
-  moreOptions: "گزینه‌های بیشتر",
-  youBlocked: "شما {name} را مسدود کرده‌اید.",
-  unblock: "رفع انسداد",
-  adminsOnlyChannel: "فقط مدیران می‌توانند در این کانال پست بگذارند.",
-  adminsOnlySend: "فقط مدیران می‌توانند پیام بفرستند",
-  clearBody: "پیام‌ها از نسخه شما از این گفتگو حذف می‌شوند. گفتگو در فهرست شما می‌ماند.",
-  edited: "ویرایش شده",
-  forwarded: "هدایت شده",
-  someone: "کسی",
-  statusQuote: "{name} · وضعیت",
-  unreadDivider_one: "{count} پیام خوانده‌نشده",
-  unreadDivider_other: "{count} پیام خوانده‌نشده",
-  deleteMany_one: "{count} پیام حذف شود؟",
-  deleteMany_other: "{count} پیام حذف شود؟",
+  "gone": "این گفتگو دیگر اینجا نیست",
+  "goneText": "ممکن است حذف شده باشد، یا پیوند اشتباه باشد. گفتگوهای دیگر شما در فهرست هستند.",
+  "label": "گفتگو با {name}",
+  "blocked": "مسدود",
+  "tapForInfo": "برای اطلاعات ضربه بزنید",
+  "channelSubtitle_one": "{count} عضو · اعلان‌ها",
+  "channelSubtitle_other": "{count} عضو · اعلان‌ها",
+  "noLongerIn": "دیگر در این گروه نیستید",
+  "justYou": "فقط شما",
+  "typingNames_one": "{names} در حال تایپ است",
+  "typingNames_other": "{names} در حال تایپ هستند",
+  "typingNamed": "{name} در حال تایپ است",
+  "typingSomeone": "کسی در حال تایپ است",
+  "recordingNames_one": "{names} در حال ضبط صدا است",
+  "recordingNames_other": "{names} در حال ضبط صدا هستند",
+  "recordingVideoNames_one": "{names} در حال ضبط ویدیو است",
+  "recordingVideoNames_other": "{names} در حال ضبط ویدیو هستند",
+  "moreOptions": "گزینه‌های بیشتر",
+  "youBlocked": "شما {name} را مسدود کرده‌اید.",
+  "unblock": "رفع انسداد",
+  "adminsOnlyChannel": "فقط مدیران می‌توانند در این کانال پست بگذارند.",
+  "adminsOnlySend": "فقط مدیران می‌توانند پیام بفرستند",
+  "clearBody": "پیام‌ها از نسخه شما از این گفتگو حذف می‌شوند. گفتگو در فهرست شما می‌ماند.",
+  "edited": "ویرایش شده",
+  "forwarded": "هدایت شده",
+  "someone": "کسی",
+  "statusQuote": "{name} · وضعیت",
+  "statusAnswer": "{name} · پرسش",
+  "statusMention.label": "منشن در وضعیت",
+  "statusMention.theirs": "{name} شما را در وضعیت خود منشن کرد",
+  "statusMention.mine": "شما او را در وضعیت خود منشن کردید",
+  "statusMention.view": "مشاهده",
+  "statusMention.gone": "این به‌روزرسانی وضعیت پایان یافته است.",
+  "unreadDivider_one": "{count} پیام خوانده‌نشده",
+  "unreadDivider_other": "{count} پیام خوانده‌نشده",
+  "deleteMany_one": "{count} پیام حذف شود؟",
+  "deleteMany_other": "{count} پیام حذف شود؟",
   "call.video": "تماس تصویری",
   "call.voice": "تماس صوتی",
   "search.inChat": "جستجو در گفتگو",
@@ -44,6 +52,11 @@ export const fa: Translation<typeof en> = {
   "search.found_other": "{count} مورد پیدا شد",
   "search.close": "بستن جستجو",
   "search.none": "پیامی مطابقت ندارد.",
+  "search.byDate": "جستجو بر اساس تاریخ",
+  "search.byDateTitle": "رفتن به تاریخ",
+  "search.byDateEmpty": "هنوز پیامی اینجا نیست.",
+  "search.byDateNote": "روزی را که پیام دارد انتخاب کنید، تا {from} به عقب، تا به اولین پیام آن بروید.",
+  "search.filters": "فیلترهای جستجو",
   "select.cancel": "لغو انتخاب",
   "pinned.go": "رفتن به پیام سنجاق‌شده",
   "pinned.one": "پیام سنجاق‌شده",
@@ -61,13 +74,18 @@ export const fa: Translation<typeof en> = {
   "scheduled.on": "تماس {day} ساعت {time}",
   "scheduled.video": "تصویری",
   "scheduled.voice": "صوتی",
+  "intro.encrypted": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گفتگو می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
+  "intro.learnMore": "بیشتر بدانید",
   "intro.channel": "فقط مدیران در این کانال پست می‌گذارند.",
+  "intro.encryptedGroup": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
+  "intro.sealed": "پیام‌ها و تماس‌ها سرتاسری رمزگذاری شده‌اند.",
+  "intro.sealedGroup": "پیام‌ها و تماس‌ها در این گروه سرتاسری رمزگذاری شده‌اند.",
   "intro.self": "فقط شما می‌توانید آنچه اینجا می‌نویسید را بخوانید.",
   "intro.disappearing": "ناپدید شدن بعد از {length}",
   "export.deleted": "(حذف شده)",
   "forward.title": "هدایت به",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "نمایش بیشتر",
+  "text.less": "نمایش کمتر",
   "forward.done_one": "هدایت شد",
   "forward.done_other": "{count} پیام هدایت شد",
   "forward.partial_one": "{count} هدایت شد. پیام‌های یک‌بار‌مشاهده و مکان‌های زنده را نمی‌توان هدایت کرد.",
@@ -97,6 +115,7 @@ export const fa: Translation<typeof en> = {
   "preview.document": "سند",
   "preview.voice": "پیام صوتی",
   "preview.voiceLength": "پیام صوتی · {seconds} ثانیه",
+  "preview.videoNote": "پیام ویدیویی",
   "preview.contact": "مخاطب",
   "preview.contactNamed": "مخاطب · {name}",
   "preview.poll": "نظرسنجی",
@@ -108,18 +127,66 @@ export const fa: Translation<typeof en> = {
   "preview.liveEnded": "مکان زنده پایان یافت",
   "preview.sticker": "استیکر",
   "preview.message": "پیام",
-  waiting: "در انتظار این پیام. ممکن است کمی طول بکشد.",
-  askAgain: "دوباره درخواست کنید",
-  askedAgain: "دوباره درخواست شد. وقتی دستگاه آن‌ها آنلاین شود می‌رسد.",
-  askAgainFailed: "از اینجا نمی‌توان دوباره برای این پیام درخواست داد.",
+  "preview.statusMention": "منشن در وضعیت",
+  "waiting": "در انتظار این پیام. ممکن است کمی طول بکشد.",
+  "askAgain": "دوباره درخواست کنید",
+  "askedAgain": "دوباره درخواست شد. وقتی دستگاه آن‌ها آنلاین شود می‌رسد.",
+  "askAgainFailed": "از اینجا نمی‌توان دوباره برای این پیام درخواست داد.",
   "event.new": "رویداد جدید",
   "event.send": "ارسال رویداد",
   "event.title": "نام رویداد",
   "event.place": "مکان (اختیاری)",
+  "event.past": "زمانی را انتخاب کنید که هنوز نگذشته باشد.",
   "event.going": "می‌آیم",
   "event.maybe": "شاید",
   "event.cantGo": "نمی‌آیم",
   "event.goingNames": "می‌آیند: {names}",
+  "event.remind.title": "یادآوری به من",
+  "event.remind.atTime": "همان زمان",
+  "event.remind.min15": "۱۵ دقیقه قبل",
+  "event.remind.hour1": "۱ ساعت قبل",
+  "event.remind.day1": "۱ روز قبل",
+  "event.remind.none": "یادآوری نکن",
+  "event.remind.on": "یادآور · {when}",
+  "event.remind.off": "یادآوری به من",
+  "event.remind.done": "{when} به شما یادآوری می‌شود",
+  "event.remind.alertTitle": "یادآور رویداد",
+  "event.remind.startsNow": "اکنون شروع می‌شود · {time}",
+  "event.remind.startsAt": "ساعت {time} شروع می‌شود",
+  "event.remind.startsTomorrow": "فردا ساعت {time} شروع می‌شود",
+  "event.remind.open": "باز کردن رویداد",
+  "event.remind.form": "یادآوری به کسانی که می‌آیند",
+  "event.remind.formHint": "به همه کسانی که «می‌آیم» پاسخ می‌دهند همان موقع یادآوری می‌شود. هر نفر می‌تواند مال خودش را تغییر دهد.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "افزودن به تقویم",
+  "event.calendar.title": "افزودن به تقویم",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Google Calendar را با رویداد پرشده باز می‌کند",
+  "event.calendar.file": "فایل تقویم (.ics)",
+  "event.calendar.fileHint": "برای Apple Calendar، Outlook و بیشتر برنامه‌های تقویم",
+  "event.calendar.note": "نام، زمان و مکان رویداد از Parley به تقویمی که انتخاب می‌کنید می‌رود.",
+  "event.calendar.saved": "فایل تقویم ذخیره شد",
+  "event.calendar.from": "از یک گفتگوی Parley",
+  "event.past.card": "این رویداد گذشته است",
   "doc.pages_one": "{count} صفحه",
   "doc.pages_other": "{count} صفحه",
   "doc.download": "دانلود",
@@ -174,6 +241,24 @@ export const fa: Translation<typeof en> = {
   "voice.locked": "در حال ضبط. وقتی تمام شد ارسالش کنید.",
   "voice.cancelled": "ضبط حذف شد",
   "voice.level": "سطح صدا",
+  "videoNote.record": "ضبط پیام ویدیویی",
+  "videoNote.holdHint": "برای ضبط ویدیو نگه دارید، برای ارسال رها کنید",
+  "videoNote.switchToVideo": "تغییر به پیام ویدیویی",
+  "videoNote.switchToVoice": "تغییر به پیام صوتی",
+  "videoNote.send": "ارسال پیام ویدیویی",
+  "videoNote.flip": "تغییر دوربین",
+  "videoNote.camera": "پیش‌نمایش دوربین",
+  "videoNote.time": "مدت ضبط",
+  "videoNote.locked": "در حال ضبط پیام ویدیویی. وقتی تمام شد ارسالش کنید.",
+  "videoNote.hold": "در حال ضبط پیام ویدیویی. برای ارسال رها کنید.",
+  "videoNote.limitSent": "پیام ویدیویی حداکثر می‌تواند ۱ دقیقه باشد، بنابراین پیام شما ارسال شد.",
+  "videoNote.play": "پخش پیام ویدیویی",
+  "videoNote.pause": "مکث پیام ویدیویی",
+  "videoNote.length": "پیام ویدیویی · {length}",
+  "videoNote.load": "بارگذاری پیام ویدیویی",
+  "videoNote.muted": "در حال پخش بدون صدا",
+  "videoNote.yours": "پیام ویدیویی شما",
+  "videoNote.theirs": "یک پیام ویدیویی",
   "mention.message": "پیام به {name}",
   "mention.everyone": "همه اعضای این گروه",
   "mention.list": "منشن کردن کسی",
@@ -204,6 +289,21 @@ export const fa: Translation<typeof en> = {
   "location.shareLive": "اشتراک‌گذاری مکان زنده",
   "location.liveHint": "تقریباً هر ۱۵ ثانیه، تا وقتی Parley روی این دستگاه باز است، اینجا به‌روز می‌شود.",
   "location.liveFor": "اشتراک‌گذاری مکان زنده برای",
+  "location.openGoogle": "باز کردن در Google Maps",
+  "location.modes": "چه چیزی به اشتراک گذاشته شود",
+  "location.mode.current": "فعلی",
+  "location.mode.live": "زنده",
+  "location.mode.search": "جستجو",
+  "location.mode.pin": "انتخاب نقطه",
+  "location.searchPlaceholder": "جستجوی مکان",
+  "location.searchTitle": "جستجوی مکان",
+  "location.searchHint": "یک مکان یا آدرس بنویسید. نتایج هنگام تایپ نمایش داده می‌شوند.",
+  "location.searchEmpty": "چیزی با «{query}» مطابقت ندارد.",
+  "location.searchFailed": "جستجوی مکان فعلاً در دسترس نیست. کمی بعد دوباره امتحان کنید.",
+  "location.sendPlace": "ارسال این مکان",
+  "location.pinHint": "نقشه را بکشید تا سنجاق روی نقطه‌ای که می‌خواهید بفرستید قرار گیرد.",
+  "location.sendSpot": "ارسال این نقطه",
+  "location.pinned": "نقطه سنجاق‌شده",
   "emoji.smileys": "شکلک‌های چهره",
   "emoji.gestures": "حرکات دست",
   "emoji.hearts": "قلب‌ها",
@@ -237,11 +337,53 @@ export const fa: Translation<typeof en> = {
   "contactSheet.contacts": "مخاطبین",
   "contactSheet.noMatch": "هنوز کسی با این مشخصات پیدا نشد.",
   "contactSheet.empty": "وقتی با کسی گفتگو کنید یا تماس بگیرید، مخاطبین شما اینجا نشان داده می‌شوند.",
+  "sticker.search": "جستجوی استیکر",
+  "sticker.searchNote": "جستجو در نام استیکرها",
+  "sticker.noResults": "هیچ استیکری با «{query}» مطابقت ندارد",
+  "sticker.sections": "بسته‌های استیکر",
+  "sticker.recent": "اخیر",
+  "sticker.favourites": "علاقه‌مندی‌ها",
+  "sticker.yours": "استیکرهای شما",
+  "sticker.create": "ساخت",
+  "sticker.createLabel": "ساخت استیکر از عکس",
+  "sticker.sendNamed": "ارسال استیکر: {name}",
+  "sticker.sendPicture": "ارسال این استیکر",
+  "sticker.addFavourite": "افزودن به علاقه‌مندی‌ها",
+  "sticker.removeFavourite": "حذف از علاقه‌مندی‌ها",
+  "sticker.favourited": "به استیکرهای مورد علاقه اضافه شد",
+  "sticker.unfavourited": "از استیکرهای مورد علاقه حذف شد",
+  "sticker.favouriteFailed": "این استیکر در این دستگاه ذخیره نشد.",
+  "sticker.delete": "حذف استیکر",
+  "sticker.deleted": "استیکر حذف شد",
+  "sticker.credit": "استیکرهای متحرک از Noto Emoji ساخت Google، با مجوز CC BY 4.0",
+  "stickerMaker.title": "استیکر جدید",
+  "stickerMaker.preview": "استیکر شما این‌طور دیده می‌شود",
+  "stickerMaker.hint": "عکس را بکشید تا در جای خود قرار گیرد. برای بزرگ‌نمایی با دو انگشت باز و بسته کنید یا از نوار لغزنده استفاده کنید.",
+  "stickerMaker.zoom": "بزرگ‌نمایی",
+  "stickerMaker.zoomIn": "بزرگ‌نمایی",
+  "stickerMaker.zoomOut": "کوچک‌نمایی",
+  "stickerMaker.shape": "شکل استیکر",
+  "stickerMaker.rounded": "گوشه‌گرد",
+  "stickerMaker.cutOut": "جدا کردن شخص",
+  "stickerMaker.cutting": "در حال پیدا کردن شخص…",
+  "stickerMaker.noPerson": "در این عکس کسی برای جدا کردن نیست، بنابراین استیکر گرد می‌ماند.",
+  "stickerMaker.cutFailed": "جدا کردن در این دستگاه در دسترس نیست، بنابراین استیکر گرد می‌ماند.",
+  "stickerMaker.outline": "حاشیه سفید",
+  "stickerMaker.send": "ارسال استیکر",
   "wallpaper.title": "تم گفتگو",
   "wallpaper.applied": "{name} اعمال شد",
   "wallpaper.chatOnly": "تم‌های گفتگو فقط برای این گفتگو اعمال می‌شوند.",
   "wallpaper.defaultHint": "برای گفتگوهایی که تم اختصاصی ندارند استفاده می‌شود.",
   "wallpaper.default": "پیش‌فرض",
+  "wallpaper.doodles": "خط‌خطی",
+  "wallpaper.sage": "مریم‌گلی",
+  "wallpaper.mint": "نعنایی",
+  "wallpaper.sky": "آسمانی",
+  "wallpaper.iris": "زنبقی",
+  "wallpaper.lavender": "اسطوخودوسی",
+  "wallpaper.blush": "صورتی ملایم",
+  "wallpaper.peach": "هلویی",
+  "wallpaper.butter": "کره‌ای",
   "wallpaper.paper": "کاغذی",
   "wallpaper.dusk": "غروب",
   "wallpaper.ocean": "اقیانوس",
@@ -268,11 +410,11 @@ export const fa: Translation<typeof en> = {
   "info.sentToChannel_one": "برای {count} نفر دیگر در این کانال ارسال شد.",
   "info.sentToChannel_other": "برای {count} نفر دیگر در این کانال ارسال شد.",
   "preview.deletedYou": "شما این پیام را حذف کردید",
-  deleteOne: "پیام حذف شود؟",
-  scrollDown: "رفتن به جدیدترین پیام",
-  messages: "پیام‌ها",
-  newBelow_one: "{count} پیام جدید",
-  newBelow_other: "{count} پیام جدید",
+  "deleteOne": "پیام حذف شود؟",
+  "scrollDown": "رفتن به جدیدترین پیام",
+  "messages": "پیام‌ها",
+  "newBelow_one": "{count} پیام جدید",
+  "newBelow_other": "{count} پیام جدید",
   "react.more": "واکنش‌های بیشتر",
   "react.title": "واکنش‌ها",
   "react.all": "همه {count}",
@@ -309,399 +451,298 @@ export const fa: Translation<typeof en> = {
   "schedule.period": "قبل از ظهر یا بعد از ظهر",
   "info.noTime": "زمان ثبت نشده",
   "msg.privately": "ارسال پیام خصوصی",
-  "recordingVideoNames_one": "{names} در حال ضبط ویدیو است",
-  "recordingVideoNames_other": "{names} در حال ضبط ویدیو هستند",
-  "preview.videoNote": "پیام ویدیویی",
-  "videoNote.record": "ضبط پیام ویدیویی",
-  "videoNote.holdHint": "برای ضبط ویدیو نگه دارید، برای ارسال رها کنید",
-  "videoNote.switchToVideo": "تغییر به پیام ویدیویی",
-  "videoNote.switchToVoice": "تغییر به پیام صوتی",
-  "videoNote.send": "ارسال پیام ویدیویی",
-  "videoNote.flip": "تغییر دوربین",
-  "videoNote.camera": "پیش‌نمایش دوربین",
-  "videoNote.time": "مدت ضبط",
-  "videoNote.locked": "در حال ضبط پیام ویدیویی. وقتی تمام شد ارسالش کنید.",
-  "videoNote.hold": "در حال ضبط پیام ویدیویی. برای ارسال رها کنید.",
-  "videoNote.limitSent": "پیام ویدیویی حداکثر می‌تواند ۱ دقیقه باشد، بنابراین پیام شما ارسال شد.",
-  "videoNote.play": "پخش پیام ویدیویی",
-  "videoNote.pause": "مکث پیام ویدیویی",
-  "videoNote.length": "پیام ویدیویی · {length}",
-  "videoNote.load": "بارگذاری پیام ویدیویی",
-  "videoNote.muted": "در حال پخش بدون صدا",
-  "videoNote.yours": "پیام ویدیویی شما",
-  "videoNote.theirs": "یک پیام ویدیویی",
-  "intro.encrypted": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گفتگو می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
-  "intro.learnMore": "بیشتر بدانید",
-  "intro.encryptedGroup": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "زمانی را انتخاب کنید که هنوز نگذشته باشد.",
-  "wallpaper.doodles": "خط‌خطی",
-  "wallpaper.sage": "مریم‌گلی",
-  "wallpaper.mint": "نعنایی",
-  "wallpaper.sky": "آسمانی",
-  "wallpaper.iris": "زنبقی",
-  "wallpaper.lavender": "اسطوخودوسی",
-  "wallpaper.blush": "صورتی ملایم",
-  "wallpaper.peach": "هلویی",
-  "wallpaper.butter": "کره‌ای",
-  "sticker.search": "جستجوی استیکر",
-  "sticker.searchNote": "جستجو در نام استیکرها",
-  "sticker.noResults": "هیچ استیکری با «{query}» مطابقت ندارد",
-  "sticker.sections": "بسته‌های استیکر",
-  "sticker.recent": "اخیر",
-  "sticker.favourites": "علاقه‌مندی‌ها",
-  "sticker.yours": "استیکرهای شما",
-  "sticker.create": "ساخت",
-  "sticker.createLabel": "ساخت استیکر از عکس",
-  "sticker.sendNamed": "ارسال استیکر: {name}",
-  "sticker.addFavourite": "افزودن به علاقه‌مندی‌ها",
-  "sticker.removeFavourite": "حذف از علاقه‌مندی‌ها",
-  "sticker.favourited": "به استیکرهای مورد علاقه اضافه شد",
-  "sticker.unfavourited": "از استیکرهای مورد علاقه حذف شد",
-  "sticker.favouriteFailed": "این استیکر در این دستگاه ذخیره نشد.",
-  "sticker.delete": "حذف استیکر",
-  "sticker.deleted": "استیکر حذف شد",
-  "sticker.credit": "استیکرهای متحرک از Noto Emoji ساخت Google، با مجوز CC BY 4.0",
-  "stickerMaker.title": "استیکر جدید",
-  "stickerMaker.preview": "استیکر شما این‌طور دیده می‌شود",
-  "stickerMaker.hint": "عکس را بکشید تا در جای خود قرار گیرد. برای بزرگ‌نمایی با دو انگشت باز و بسته کنید یا از نوار لغزنده استفاده کنید.",
-  "stickerMaker.zoom": "بزرگ‌نمایی",
-  "stickerMaker.zoomIn": "بزرگ‌نمایی",
-  "stickerMaker.zoomOut": "کوچک‌نمایی",
-  "stickerMaker.shape": "شکل استیکر",
-  "stickerMaker.rounded": "گوشه‌گرد",
-  "stickerMaker.cutOut": "جدا کردن شخص",
-  "stickerMaker.cutting": "در حال پیدا کردن شخص…",
-  "stickerMaker.noPerson": "در این عکس کسی برای جدا کردن نیست، بنابراین استیکر گرد می‌ماند.",
-  "stickerMaker.cutFailed": "جدا کردن در این دستگاه در دسترس نیست، بنابراین استیکر گرد می‌ماند.",
-  "stickerMaker.outline": "حاشیه سفید",
-  "stickerMaker.send": "ارسال استیکر",
-  "sticker.sendPicture": "ارسال این استیکر",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "بارها هدایت شده",
+  "forward.search": "جستجوی گفتگوها",
+  "forward.picked": "گفتگوهای انتخاب‌شده",
+  "forward.chats": "گفتگوها",
+  "forward.unpick": "حذف {name}",
+  "forward.send": "ارسال",
+  "forward.count": "{n} از {max}",
+  "forward.pickOne": "یک گفتگو انتخاب کنید",
+  "forward.pickUpTo": "تا {count} گفتگو انتخاب کنید",
+  "forward.forwardedNote": "این پیام قبلاً هدایت شده است، پس هر بار فقط به یک گروه می‌تواند برود.",
+  "forward.manyNote": "بارها هدایت شده. برای کند کردن شایعه‌ها، هر بار فقط به یک گفتگو می‌تواند برود.",
+  "forward.limitChats": "هر بار تا {count} گفتگو می‌توانید هدایت کنید",
+  "forward.limitGroups": "پیام هدایت‌شده هر بار فقط به یک گروه می‌تواند برود",
+  "forward.noMatch": "هیچ گفتگویی با «{query}» مطابقت ندارد",
+  "forward.noChats": "هنوز گفتگویی برای هدایت نیست",
+  "forward.doneChats_one": "به {count} گفتگو هدایت شد",
+  "forward.doneChats_other": "به {count} گفتگو هدایت شد",
+  "searchWeb.action": "جستجو در وب",
+  "searchWeb.title": "در وب جستجو شود؟",
+  "searchWeb.body": "کلمات این پیام در یک برگه جدید، بیرون از Parley، به Google فرستاده می‌شوند تا بتوانید درستی آن‌ها را بررسی کنید. چیز دیگری از گفتگو با آن‌ها نمی‌رود.",
+  "searchWeb.go": "جستجو",
+  "preview.payment": "پرداخت",
+  "preview.paymentRequest": "درخواست پرداخت",
+  "pay.preview.request": "درخواست {amount}",
+  "pay.preview.send": "پرداخت {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "پرداخت",
+  "pay.copyId": "کپی شناسه UPI",
+  "pay.note.unverified": "Parley پول جابه‌جا نمی‌کند و پرداخت‌ها را نمی‌بیند. «پرداخت شد» و «دریافت شد» چیزی است که افراد اینجا می‌زنند، پس پیش از اتکا به آن‌ها برنامه UPI یا بانک خود را بررسی کنید.",
+  "pay.note.appRefuses": "اگر برنامه UPI شما این پرداخت را باز نمی‌کند، خودتان از برنامه به {id} پرداخت کنید، یا کد QR را اسکن کنید.",
+  "pay.chooser": "پرداخت با",
+  "pay.payShare": "پرداخت {amount}",
+  "pay.payWithUpi": "پرداخت با UPI",
+  "pay.iPaid": "پرداخت کردم",
+  "pay.shareId": "اشتراک‌گذاری شناسه UPI من",
+  "pay.shared": "شناسه UPI شما روی کارت است",
+  "pay.received": "دریافت شد",
+  "pay.notReceived": "دریافت نشد",
+  "pay.label.send": "پرداخت",
+  "pay.label.split_one": "تقسیم هزینه · {count} نفر",
+  "pay.label.split_other": "تقسیم هزینه · {count} نفر",
+  "pay.label.request": "درخواست پرداخت",
+  "pay.stranger.title": "{name} در مخاطبین شما نیست.",
+  "pay.stranger.body": "فقط به افرادی که می‌شناسید پرداخت کنید.",
+  "pay.stranger.bodySend": "برای دریافت پول هرگز به PIN یا کد نیازی نیست.",
+  "pay.details": "جزئیات",
+  "pay.detailsTitle": "جزئیات پرداخت",
+  "pay.qr.title": "پرداخت با UPI",
+  "pay.qr.noApp": "هیچ برنامه UPI روی این تلفن باز نشد. این کد را از تلفنی که یکی دارد اسکن کنید.",
+  "pay.noAppToast": "برنامه UPI روی این تلفن نیست. جزئیات کارت کد QR آن را دارد تا از تلفن دیگری اسکن کنید.",
+  "pay.qr.to": "به {name}",
+  "pay.qr.toFor": "به {name} · {note}",
+  "pay.qr.label": "کد QR UPI برای پرداخت {amount} به {name}",
+  "pay.qr.scan": "با هر برنامه UPI اسکن کنید",
+  "pay.qr.scanShare": "برای پرداخت {amount} از تلفن دیگر اسکن کنید",
+  "pay.upiId": "شناسه UPI",
+  "pay.strangerSheet.title": "به کسی که نمی‌شناسید پرداخت می‌کنید؟",
+  "pay.strangerSheet.body": "{name} در مخاطبین شما نیست. کلاهبرداران درخواست‌های پرداختی می‌فرستند که واقعی به نظر می‌رسند: فقط وقتی پرداخت کنید که می‌دانید این شخص کیست و برای چیست.",
+  "pay.strangerSheet.tip1": "برنامه UPI شما نشان می‌دهد به حساب چه کسی پرداخت می‌کنید. پیش از وارد کردن PIN نام را بررسی کنید.",
+  "pay.strangerSheet.tip2": "برای دریافت پول هرگز PIN مربوط به UPI را وارد نمی‌کنید.",
+  "pay.strangerSheet.payAnyway": "به هر حال پرداخت کن",
+  "pay.cancel.title": "این درخواست لغو شود؟",
+  "pay.cancel.body": "روی کارت نوشته می‌شود که لغو شده و دیگر هیچ‌کس نمی‌تواند از Parley آن را پرداخت کند.",
+  "pay.cancel.action": "لغو درخواست",
+  "pay.cancel.sendTitle": "این پرداخت لغو شود؟",
+  "pay.cancel.sendBody": "روی کارت نوشته می‌شود که لغو شده. اگر قبلاً در برنامه UPI خود پرداخت کرده‌اید، این کار آن را برنمی‌گرداند.",
+  "pay.cancel.sendAction": "لغو پرداخت",
+  "pay.status.due": "هنوز پرداخت نشده",
+  "pay.status.dueYou": "هنوز پرداخت نشده",
+  "pay.status.waiting": "منتظر پرداخت {name}",
+  "pay.status.paid": "پرداخت شد · منتظر تأیید {name}",
+  "pay.status.paidYou": "پرداخت شد · منتظر تأیید شما",
+  "pay.status.received": "دریافت شد · تأییدشده توسط {name}",
+  "pay.status.receivedYou": "دریافت شد · شما تأیید کردید",
+  "pay.status.missing": "{name} می‌گوید به دستش نرسیده",
+  "pay.status.missingYou": "شما گفتید به دستتان نرسیده",
+  "pay.status.declined": "{name} رد کرد",
+  "pay.status.declinedYou": "شما رد کردید",
+  "pay.status.askedId": "{name} می‌خواهد به شما پرداخت کند. برای دریافت، شناسه UPI خود را به اشتراک بگذارید.",
+  "pay.status.waitingId": "منتظر شناسه UPI {name}",
+  "pay.status.cancelled": "{name} این درخواست را لغو کرد",
+  "pay.status.cancelledYou": "شما این درخواست را لغو کردید",
+  "pay.status.cancelledSend": "{name} این پرداخت را لغو کرد",
+  "pay.status.cancelledSendYou": "شما این پرداخت را لغو کردید",
+  "pay.status.cancelledSplit": "لغو شد",
+  "pay.tally": "{received} از {total} دریافت شد",
+  "pay.confirmShort": "تأیید",
+  "pay.chip.due": "پرداخت‌نشده",
+  "pay.chip.paid": "پرداخت شد",
+  "pay.chip.received": "دریافت شد",
+  "pay.chip.missing": "دریافت نشد",
+  "pay.chip.declined": "ردشده",
+  "pay.paid.title": "علامت‌گذاری به‌عنوان پرداخت‌شده",
+  "pay.paid.body": "به {name} اطلاع دهید که {amount} پرداخت کرده‌اید. از او خواسته می‌شود تأیید کند که رسیده است.",
+  "pay.paid.utr": "شناسه تراکنش UPI (اختیاری)",
+  "pay.paid.utrHint": "UTR ۱۲ رقمی یا شناسه تراکنشی که برنامه UPI شما پس از پرداخت نشان می‌دهد.",
+  "pay.paid.notYet": "هنوز نه",
+  "pay.confirm.title": "پرداخت از {name}",
+  "pay.confirm.said": "{name} می‌گوید {amount} به شما پرداخت کرده است. آیا به حساب شما رسیده؟",
+  "pay.confirm.notSaid": "{name} هنوز نگفته که {amount} پرداخت کرده است. اگر از راه دیگری به شما رسیده، آن را دریافت‌شده علامت بزنید.",
+  "pay.confirm.check": "ابتدا برنامه UPI یا بانک خود را بررسی کنید: Parley پرداخت‌ها را نمی‌بیند.",
+  "pay.utr": "شناسه تراکنش",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "پرداخت شد · {time}",
+  "pay.detail.received": "دریافت شد · {time}",
+  "pay.detail.missing": "دریافت نشد · {time}",
+  "pay.payTo": "پرداخت به",
+  "pay.noIdYet": "هنوز شناسه UPI به اشتراک گذاشته نشده",
+  "pay.from": "از",
+  "pay.who": "چه کسی پرداخت می‌کند",
+  "pay.markReceived": "علامت‌گذاری به‌عنوان دریافت‌شده",
+  "pay.unpaid": "هنوز پرداخت نکرده‌ام",
+  "pay.decline": "رد درخواست",
+  "pay.declineSend": "رد پرداخت",
+  "pay.sheetTitle": "پرداخت",
+  "pay.form.request": "درخواست پول",
+  "pay.form.send": "ارسال پول",
+  "pay.form.payWho": "به چه کسی پرداخت شود؟",
+  "pay.form.total": "مجموع",
+  "pay.form.amount": "مبلغ",
+  "pay.form.limit": "تا {max} برای هر پرداخت",
+  "pay.form.each_one": "{each} از ۱ نفر",
+  "pay.form.each_other": "{each} از هر یک از {count} نفر",
+  "pay.form.eachWithYou_one": "{each} برای هر نفر، تقسیم {count} نفره با شما",
+  "pay.form.eachWithYou_other": "{each} برای هر نفر، تقسیم {count} نفره با شما",
+  "pay.form.notePlaceholder": "برای چیست؟ (اختیاری)",
+  "pay.form.note": "یادداشت",
+  "pay.form.splitWith": "تقسیم با",
+  "pay.form.all": "همه",
+  "pay.form.none": "هیچ‌کس",
+  "pay.form.equally": "مساوی",
+  "pay.form.custom": "مبلغ‌های دلخواه",
+  "pay.form.withMe": "سهم من هم حساب شود",
+  "pay.form.withMeSub": "شما صورت‌حساب را پرداخت کرده‌اید و سهم خودتان را نگه می‌دارید",
+  "pay.form.shareOf": "سهم {name}",
+  "pay.form.paidTo": "پرداخت به شناسه UPI شما",
+  "pay.form.change": "تغییر",
+  "pay.form.savedForNext": "برای دفعه بعد در تنظیمات ← پرداخت‌ها ذخیره شد. افراد آن را فقط روی کارت‌هایی که برایشان می‌فرستید می‌بینند.",
+  "pay.form.idFromCard": "از کارت پرداختی که {name} فرستاد",
+  "pay.form.noIdKnown": "{name} هنوز شناسه UPI خود را با شما به اشتراک نگذاشته است. Parley آن را روی کارت درخواست می‌کند و وقتی به اشتراک گذاشت می‌توانید پرداخت کنید.",
+  "pay.form.footnote": "شما در برنامه UPI خودتان پرداخت می‌کنید و پول می‌گیرید. Parley هرگز اطلاعات بانکی یا PIN شما را نمی‌بیند.",
+  "pay.form.pickSomeone": "دست‌کم یک نفر را انتخاب کنید.",
+  "pay.form.pickPayee": "انتخاب کنید به چه کسی پرداخت می‌کنید.",
+  "pay.form.enterAmount": "یک مبلغ وارد کنید.",
+  "pay.form.range": "مبلغی بین {min} و {max} وارد کنید.",
+  "pay.form.shareRange": "سهم هر نفر باید بین {min} و {max} باشد.",
+  "pay.form.requestAmount": "درخواست {amount}",
+  "pay.form.requestAction": "درخواست پول",
+  "pay.form.payAmount": "پرداخت {amount}",
+  "pay.form.payAction": "پرداخت",
+  "pay.form.askId": "درخواست شناسه UPI از {name}",
+  "wallpaper.tabs": "بخش‌های تم",
+  "wallpaper.tabBackground": "پس‌زمینه",
+  "wallpaper.tabChat": "گفتگو",
+  "wallpaper.bubble.classic": "کلاسیک",
+  "wallpaper.bubble.soft": "نرم",
+  "wallpaper.bubble.outline": "حاشیه‌دار",
+  "wallpaper.bubble.glass": "شیشه‌ای",
+  "wallpaper.bubble.sharp": "تیز",
+  "wallpaper.bubble.pill": "قرصی",
+  "wallpaper.bubble.plain": "ساده",
+  "wallpaper.bubble.original": "اصلی",
+  "wallpaper.bubble.candy": "آب‌نباتی",
+  "wallpaper.bubble.forest": "جنگلی",
+  "wallpaper.bubbleApplied": "حباب‌های {name} اعمال شد",
+  "wallpaper.bubbleGroup": "سبک‌های حباب",
+  "wallpaper.bubbleColours": "رنگ‌ها",
+  "wallpaper.customColour": "رنگ دلخواه",
+  "wallpaper.hue": "طیف رنگ",
+  "wallpaper.shade": "اشباع و روشنایی",
+  "wallpaper.bubbleHint": "پیام‌های شما و پیام‌هایی که دریافت می‌کنید از این سبک استفاده می‌کنند.",
+  "wallpaper.bubbleDefault": "پیش‌فرض ({name})",
+  "wallpaper.uploadTile": "بارگذاری",
+  "wallpaper.cat.basic": "پایه",
+  "wallpaper.poppy": "شقایق",
+  "wallpaper.reeds": "نی",
+  "wallpaper.wheat": "گندم",
+  "wallpaper.dots": "نقطه‌ها",
+  "wallpaper.grid": "شبکه",
+  "wallpaper.waves": "موج‌ها",
+  "wallpaper.rings": "حلقه‌ها",
+  "wallpaper.circles": "دایره‌ها",
+  "wallpaper.triangles": "مثلث‌ها",
+  "wallpaper.diamonds": "لوزی‌ها",
+  "wallpaper.cream": "کرم",
+  "wallpaper.stone": "سنگی",
+  "wallpaper.coral": "مرجانی",
+  "wallpaper.teal": "سبزآبی",
+  "wallpaper.rose": "رز",
+  "wallpaper.fog": "مه",
+  "wallpaper.sand": "ماسه‌ای",
+  "wallpaper.pearl": "مرواریدی",
+  "wallpaper.cat.shapes": "شکل‌ها",
+  "wallpaper.fern": "سرخس",
+  "wallpaper.olive": "زیتونی",
+  "wallpaper.arches": "طاق‌ها",
+  "wallpaper.bands": "نوارها",
+  "wallpaper.blocks": "بلوک‌ها",
+  "wallpaper.orbit": "مدار",
+  "wallpaper.cat.art": "آثار هنری",
+  "wallpaper.leaves": "برگ‌ها",
+  "wallpaper.sleepyOtter": "سمور آبی خواب‌آلود",
+  "wallpaper.paperBoats": "قایق‌های کاغذی",
+  "wallpaper.mossHillside": "دامنه خزه‌پوش",
+  "wallpaper.tangerineDunes": "تپه‌های ماسه‌ای نارنجی",
+  "wallpaper.blueTiles": "کاشی‌های آبی",
+  "wallpaper.cherryBlossom": "شکوفه گیلاس",
+  "wallpaper.nightHarbour": "بندر شب",
+  "wallpaper.lavenderClouds": "ابرهای اسطوخودوسی",
+  "wallpaper.mistyPines": "کاج‌های مه‌آلود",
+  "wallpaper.openOcean": "اقیانوس باز",
+  "wallpaper.creamMarble": "مرمر کرم",
+  "wallpaper.linenPaper": "کاغذ کتانی",
+  "wallpaper.rainyNight": "شب بارانی",
+  "wallpaper.desertDunes": "تپه‌های ماسه‌ای بیابان",
+  "wallpaper.inkMountains": "کوه‌های مرکبی",
+  "wallpaper.plumSilk": "ابریشم آلویی",
+  "wallpaper.watercolourWash": "لکه آبرنگ",
+  "wallpaper.milkyWayLake": "دریاچه راه شیری",
+  "wallpaper.northernLights": "شفق قطبی",
+  "wallpaper.autumnBirches": "غان‌های پاییزی",
+  "wallpaper.pastelTerrazzo": "تراتزوی پاستلی",
+  "wallpaper.monsteraShadow": "سایه مانسترا",
+  "wallpaper.monstera": "مانسترا",
+  "wallpaper.garden": "باغ",
+  "wallpaper.scribbles": "طرح",
+  "wallpaper.bars": "میله‌ها",
+  "wallpaper.moon": "ماه",
+  "wallpaper.bubble.sticker": "استیکر",
+  "wallpaper.bubble.pop": "پاپ",
+  "wallpaper.bubble.neon": "نئون",
+  "wallpaper.bubble.auto": "هماهنگ با تم",
+  "wallpaper.cat.basics": "پایه‌ای",
+  "wallpaper.cat.colours": "رنگ‌ها",
+  "wallpaper.cat.custom": "رنگ دلخواه",
+  "wallpaper.cat.live": "زنده",
+  "wallpaper.cat.photos": "عکس‌های شما",
+  "wallpaper.custom": "رنگ دلخواه",
+  "wallpaper.custom.brightness": "روشنایی",
+  "wallpaper.custom.swatch": "رنگ {n}",
+  "wallpaper.live": "زنده",
+  "wallpaper.aurora": "شفق",
+  "wallpaper.tide": "جزر و مد",
+  "wallpaper.glow": "درخشش",
+  "wallpaper.select": "انتخاب",
+  "wallpaper.cancel": "لغو",
+  "wallpaper.selected": "{n} انتخاب شد",
+  "wallpaper.deleteSelected": "حذف ({n})",
+  "wallpaper.photosDeleted": "عکس‌ها حذف شدند",
+  "wallpaper.photoN": "عکس {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
+  "pdf.pageOf": "صفحه {n} از {count}",
+  "pdf.cantOpen": "این PDF در اینجا باز نمی‌شود.",
+  "pdf.share": "اشتراک‌گذاری",
+  "pdf.zoomIn": "بزرگ‌نمایی",
+  "pdf.zoomOut": "کوچک‌نمایی",
+  "pdf.label": "{name}، PDF",
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley نمی‌تواند این نوع فایل را نشان دهد. آن را در برنامه دیگری باز کنید یا ذخیره کنید.",
+  "doc.openElsewhere": "باز کردن در برنامه دیگر",
+  "doc.cantRead": "این فایل در اینجا نمایش داده نمی‌شود.",
+  "doc.cutShort": "ابتدای یک فایل طولانی نمایش داده می‌شود. برای دیدن همه آن، ذخیره‌اش کنید.",
+  "pinSheet.always": "تا وقتی خودم سنجاق را بردارم",
+  "pinned.noEnd": "تا وقتی کسی سنجاق را بردارد",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "پایان رأی‌گیری",
+  "poll.end.never": "هرگز",
+  "poll.end.hour": "۱ ساعت دیگر",
+  "poll.end.day": "۲۴ ساعت دیگر",
+  "poll.end.threeDays": "۳ روز دیگر",
+  "poll.end.week": "۷ روز دیگر",
+  "poll.endsAt": "{choice} · پایان {when}",
+  "poll.closed": "رأی‌گیری بسته شد",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "شماره امنیتی {name} تغییر کرد. برای بررسی ضربه بزنید.",
 };

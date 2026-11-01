@@ -41,6 +41,6 @@ export const lo: Translation<typeof en> = {
   "check.twoStep": "ກະລຸນາໃສ່ລະຫັດຈາກແອບຢືນຢັນຂອງທ່ານ.",
   "recover.title": "ຕັ້ງລະຫັດຜ່ານໃໝ່",
   "recover.text": "ໃຊ້ລະຫັດກູ້ຄືນທີ່ທ່ານບັນທຶກໄວ້ຕອນສ້າງບັນຊີ ແລ້ວເລືອກລະຫັດຜ່ານໃໝ່.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "ພິມຊື່ຜູ້ໃຊ້ຂອງທ່ານກ່ອນ. ລະຫັດກູ້ຄືນໃຊ້ໄດ້ກັບຊື່ຜູ້ໃຊ້ທີ່ເປັນເຈົ້າຂອງມັນເທົ່ານັ້ນ.",
+  "recovery.downloaded": "ດາວໂຫຼດແລ້ວ",
 };

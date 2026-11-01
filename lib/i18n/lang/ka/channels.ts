@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const ka: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "არხები",
+  "title": "არხები",
+  "create": "არხის შექმნა",
+  "filter": "არხების ფილტრი",
+  "following": "გამოწერილი",
+  "discover": "აღმოჩენა",
+  "followingEmpty": "თქვენ მიერ გამოწერილი არხები აქ გამოჩნდება.",
+  "discoverEmpty": "აღმოსაჩენი არხები ჯერ არ არის.",
+  "noMatch": "„{query}“-ს არცერთი არხი არ ემთხვევა.",
+  "noPosts": "პოსტები ჯერ არ არის",
+  "picture": "სურათი",
+  "unread": "ახალი პოსტები",
+  "muted": "დადუმებული",
+  "followers_one": "{count} გამომწერი",
+  "followers_other": "{count} გამომწერი",
+  "follow": "გამოწერა",
+  "emptyTitle": "არცერთი არხი არ არის გახსნილი",
+  "emptyText": "არხი არის ლენტა, რომელსაც ადამიანები გამოიწერენ თქვენი პოსტების წასაკითხად. მარცხნივ აირჩიეთ ერთ-ერთი ან შექმენით საკუთარი.",
+  "feed.ownerTag": "თქვენი არხი",
+  "feed.unfollow": "გამოწერის გაუქმება",
+  "feed.mute": "არხის დადუმება",
+  "feed.unmute": "არხის დადუმების მოხსნა",
+  "feed.more": "მეტი",
+  "feed.copyLink": "ბმულის კოპირება",
+  "feed.linkCopied": "ბმული დაკოპირდა",
+  "feed.linkFailed": "ბმულის კოპირება ვერ მოხერხდა. დააკოპირეთ მისამართის ველიდან.",
+  "feed.report": "არხზე საჩივარი",
+  "feed.followHint": "არხის პოსტების წასაკითხად გამოიწერეთ ის.",
+  "feed.emptyOwner": "ჯერ არაფერი გამოქვეყნებულა. ამ არხის გამომწერები აქ დაინახავენ თქვენს პოსტებს.",
+  "feed.emptyFollower": "ჯერ არაფერი გამოქვეყნებულა.",
+  "feed.missingTitle": "არხი ვერ მოიძებნა",
+  "feed.missingText": "შეამოწმეთ ბმული ან აირჩიეთ სხვა არხი.",
+  "feed.unfollowTitle": "გაუქმდეს {name}-ის გამოწერა?",
+  "feed.unfollowText": "მის პოსტებს აღარ დაინახავთ, სანამ ისევ არ გამოიწერთ.",
+  "feed.reportTitle": "{name}-ზე საჩივარი შევიტანოთ?",
+  "feed.reportText": "თქვენი საჩივარი განსახილველად Parley-ის გუნდს გადაეცემა. არხის მფლობელს არ ეცნობება, ვინ გააგზავნა ის.",
+  "feed.reportSend": "საჩივარი",
+  "feed.reported": "გმადლობთ. თქვენი საჩივარი გაგზავნილია.",
+  "feed.followed": "გამოწერილია: {name}",
+  "feed.unfollowed": "გამოწერა გაუქმებულია: {name}",
+  "feed.muted": "{name} დადუმებულია",
+  "feed.unmuted": "{name}-ის დადუმება მოხსნილია",
+  "post.picture": "სურათი: {name}",
+  "post.addReaction": "რეაქციის დამატება",
+  "post.chooseReaction": "აირჩიეთ რეაქცია",
+  "composer.placeholder": "დაწერეთ პოსტი",
+  "composer.attach": "სურათის მიმაგრება",
+  "composer.remove": "სურათის წაშლა",
+  "composer.post": "გამოქვეყნება",
+  "composer.posting": "ქვეყნდება…",
+  "create.title": "არხის შექმნა",
+  "create.name": "არხის სახელი",
+  "create.description": "აღწერა (არასავალდებულო)",
+  "create.visibility": "ვის შეუძლია მისი პოვნა",
+  "create.discoverable": "აღმოსაჩენი",
+  "create.discoverableText": "აღმოჩენაში ჩანს Parley-ის ყველა მომხმარებლისთვის.",
+  "create.linkOnly": "მხოლოდ მოსაწვევი ბმულით",
+  "create.linkOnlyText": "მის პოვნას მხოლოდ ისინი შეძლებენ, ვისაც ბმული აქვთ.",
+  "create.note": "ამ არხის ყველა გამომწერს შეუძლია მისი პოსტების წაკითხვა. პოსტები ბოლომდე დაშიფრული არ არის, ჩატებისგან განსხვავებით.",
+  "create.submit": "შექმნა",
+  "create.creating": "იქმნება…",
+  "create.ready": "{name} მზადაა",
+  "post.menu": "პოსტის პარამეტრები",
+  "post.edit": "რედაქტირება",
+  "post.editTitle": "პოსტის რედაქტირება",
+  "post.editNote": "გამომწერები დაინახავენ, რომ ის რედაქტირებულია.",
+  "post.edited": "პოსტი განახლდა",
+  "post.editedAt": "რედაქტირებულია · {time}",
+  "post.deleteTitle": "წაიშალოს ეს პოსტი?",
+  "post.deleteText": "ის წაიშლება ამ არხის ყველა გამომწერისთვის, რეაქციებიანად.",
+  "post.deleted": "პოსტი წაიშალა",
+  "post.copied": "დაკოპირდა",
+  "post.views_one": "ნახა {count} გამომწერმა",
+  "post.views_other": "ნახა {count} გამომწერმა",
 };

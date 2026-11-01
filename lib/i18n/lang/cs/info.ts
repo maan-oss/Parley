@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const cs: Translation<typeof en> = {
-  gone: "Tento chat tu už není.",
-  lockedChat: "Zamčený chat",
-  groupInfo: "Informace o skupině",
-  contactInfo: "Informace o kontaktu",
-  channelInfo: "Informace o kanálu",
-  backToChat: "Zpět do chatu",
-  them: "tato osoba",
-  admin: "Správce",
-  memberAdmin: "{name}, správce",
-  members_one: "{count} člen",
-  members_few: "{count} členové",
-  members_other: "{count} členů",
+  "gone": "Tento chat tu už není.",
+  "lockedChat": "Zamčený chat",
+  "groupInfo": "Informace o skupině",
+  "contactInfo": "Informace o kontaktu",
+  "channelInfo": "Informace o kanálu",
+  "backToChat": "Zpět do chatu",
+  "them": "tato osoba",
+  "admin": "Správce",
+  "memberAdmin": "{name}, správce",
+  "members_one": "{count} člen",
+  "members_other": "{count} členů",
+  "members_few": "{count} členové",
   "subtitle.group_one": "Skupina · {count} člen",
-  "subtitle.group_few": "Skupina · {count} členové",
   "subtitle.group_other": "Skupina · {count} členů",
+  "subtitle.group_few": "Skupina · {count} členové",
   "subtitle.channel_one": "Kanál · {count} člen",
-  "subtitle.channel_few": "Kanál · {count} členové",
   "subtitle.channel_other": "Kanál · {count} členů",
-  partOf: "Součást: {name}",
-  editName: "Upravit název skupiny",
-  editDescription: "Upravit popis skupiny",
+  "subtitle.channel_few": "Kanál · {count} členové",
+  "partOf": "Součást: {name}",
+  "editName": "Upravit název skupiny",
+  "editDescription": "Upravit popis skupiny",
   "description.add": "Přidat popis skupiny",
   "description.addHint": "Řekněte lidem, k čemu skupina slouží",
-  groupName: "Název skupiny",
-  groupDescription: "Popis skupiny",
-  descriptionLabel: "Popis",
-  descriptionHint: "Popis vidí všichni ve skupině a každý, kdo otevře její odkaz s pozvánkou.",
+  "groupName": "Název skupiny",
+  "groupDescription": "Popis skupiny",
+  "descriptionLabel": "Popis",
+  "descriptionHint": "Popis vidí všichni ve skupině a každý, kdo otevře její odkaz s pozvánkou.",
   "photo.updated": "Fotka skupiny byla aktualizována",
   "photo.removed": "Fotka skupiny byla odebrána",
   "action.audio": "Zvuk",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Naplánovat",
   "action.addPeople": "Přidat lidi",
-  addNoMatch: "Na Parley nikdo takový není.",
-  added: "Přidáno: {name}",
-  addedSomeone: "Přidáno",
-  shortcutAdded: "Zkratka přidána do Chatů",
-  shortcutHint: "Zobrazí se nahoře v Chatech",
-  disappearingAfter: "Po {length}",
-  permissions: "Oprávnění skupiny",
-  export: "Exportovat chat",
+  "addNoMatch": "Na Parley nikdo takový není.",
+  "added": "Přidáno: {name}",
+  "addedSomeone": "Přidáno",
+  "shortcutAdded": "Zkratka přidána do Chatů",
+  "shortcutHint": "Zobrazí se nahoře v Chatech",
+  "disappearingAfter": "Po {length}",
+  "permissions": "Oprávnění skupiny",
+  "export": "Exportovat chat",
   "joinApproval.title": "Schvalovat nové členy",
   "joinApproval.onHint": "Lidé, kteří se připojí přes odkaz, čekají, až je správce schválí.",
   "joinApproval.offHint": "Kdo má odkaz s pozvánkou, může se připojit.",
@@ -55,16 +55,16 @@ export const cs: Translation<typeof en> = {
   "privacy.onHint": "Export, přeposílání a ukládání médií jsou tady vypnuté.",
   "privacy.offHint": "Zakázat export, přeposílání a ukládání médií z tohoto chatu.",
   "privacy.adminsOnly": "Změnit to mohou jen správci.",
-  exported: "Chat exportován",
-  exportFile: "{name} - export chatu.txt",
+  "exported": "Chat exportován",
+  "exportFile": "{name} - export chatu.txt",
   "media.title": "Média, odkazy a dokumenty",
   "media.none": "Zatím nejsou sdílené žádné fotky",
   "media.photos_one": "{count} fotka",
-  "media.photos_few": "{count} fotky",
   "media.photos_other": "{count} fotek",
+  "media.photos_few": "{count} fotky",
   "media.documents_one": "{count} dokument",
-  "media.documents_few": "{count} dokumenty",
   "media.documents_other": "{count} dokumentů",
+  "media.documents_few": "{count} dokumenty",
   "clear.title": "Vymazat tento chat?",
   "clear.body": "Zprávy se odeberou z vaší kopie tohoto chatu.",
   "clear.action": "Vymazat chat",
@@ -76,6 +76,13 @@ export const cs: Translation<typeof en> = {
   "encryption.explain": "Porovnejte tato čísla s {name} na jeho telefonu. Pokud se shodují, může tento chat číst jen vy dva.",
   "encryption.working": "Zjišťování čísla…",
   "encryption.failed": "Číslo nešlo zjistit. Zkuste to za chvíli znovu.",
+  "encryption.groupTitle": "Zprávy a hovory jsou šifrované end-to-end",
+  "encryption.groupExplain": "Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině. Ani server Parley to nedokáže.",
+  "encryption.groupSealed": "Šifrováno end-to-end",
+  "encryption.groupMessages": "Zprávy, fotky, videa, hlasové zprávy a dokumenty",
+  "encryption.groupPolls": "Ankety a sdílené polohy",
+  "encryption.groupCalls": "Hlasové hovory a videohovory",
+  "encryption.groupName": "Název a popis skupiny",
   "block.title": "Zablokovat {name}?",
   "block.body": "Nemohou vám psát ani vám volat a neuvidíte si navzájem aktualizace.",
   "block.action": "Zablokovat",
@@ -183,7 +190,7 @@ export const cs: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumenty sdílené v tomto chatu se zobrazí tady.",
   "media.emptyLinks": "Zatím žádné odkazy",
   "media.emptyLinksText": "Odkazy poslané v tomto chatu se zobrazí tady.",
-  starredNone: "Žádné",
+  "starredNone": "Žádné",
   "bannerView": "Zobrazit banner: {name}",
   "section.chat": "Nastavení chatu",
   "section.privacy": "Soukromí a zabezpečení",
@@ -221,13 +228,13 @@ export const cs: Translation<typeof en> = {
   "export.hint": "Uložit zprávy jako textový soubor",
   "export.intro": "Kopie tohoto chatu jako textový soubor",
   "export.count_one": "{count} zpráva",
-  "export.count_few": "{count} zprávy",
   "export.count_other": "{count} zpráv",
+  "export.count_few": "{count} zprávy",
   "export.range": "{from} až {to}",
   "export.preview": "Záznam chatu",
   "export.more_one": "{count} starší řádek se nezobrazuje",
-  "export.more_few": "{count} starší řádky se nezobrazují",
   "export.more_other": "{count} starších řádků se nezobrazuje",
+  "export.more_few": "{count} starší řádky se nezobrazují",
   "export.emptyTitle": "Zatím není co exportovat",
   "export.emptyText": "Jakmile se v tomto chatu odešlou zprávy, zobrazí se tady jako záznam.",
   "export.incText": "Každá zpráva, s uvedením odesílatele a času",
@@ -243,7 +250,7 @@ export const cs: Translation<typeof en> = {
   "report.introContact": "Co je špatně? Vyberte nejbližší důvod. {name} se nedozví, že jste ho nahlásili.",
   "report.introGroup": "Co je špatně? Vyberte nejbližší důvod. Skupina se nedozví, že jste ji nahlásili.",
   "report.reasonLabel": "Důvod",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Nevyžádaná reklama, odkazy nebo stejná zpráva pořád dokola",
   "report.reason.scam": "Podvod",
   "report.reason.scamText": "Žádá peníze, kódy nebo hesla, nebo se vydává za někoho jiného",
@@ -310,55 +317,54 @@ export const cs: Translation<typeof en> = {
   "delete.reportText": "Řekněte Parley, co je špatně, a pak chat smažte.",
   "delete.groupReport": "Nahlásit, opustit a smazat",
   "delete.groupReportText": "Než odejdete, řekněte Parley, co je špatně.",
-  "encryption.groupTitle": "Zprávy a hovory jsou šifrované end-to-end",
-  "encryption.groupExplain": "Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině. Ani server Parley to nedokáže.",
-  "encryption.groupSealed": "Šifrováno end-to-end",
-  "encryption.groupMessages": "Zprávy, fotky, videa, hlasové zprávy a dokumenty",
-  "encryption.groupPolls": "Ankety a sdílené polohy",
-  "encryption.groupCalls": "Hlasové hovory a videohovory",
-  "encryption.groupName": "Název a popis skupiny",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Oznámení",
+  "notify.tone": "Tón zprávy",
+  "notify.default": "Výchozí ({name})",
+  "notify.silent": "Tichý",
+  "notify.silentHint": "Bez zvuku a vibrací; upozornění přicházejí potichu",
+  "notify.play": "Přehrát: {name}",
+  "notify.vibrate": "Vibrace",
+  "notify.vibrateDefault": "Výchozí",
+  "notify.vibrateOff": "Vypnuto",
+  "notify.vibrateShort": "Krátké",
+  "notify.vibrateLong": "Dlouhé",
+  "notify.vibrateNone": "Toto zařízení pro Parley nevibruje. Volba se přesto uplatní na vašem telefonu.",
+  "notify.vibrateHint": "Zpráva v tomto chatu takto zavibruje, když je Parley otevřený, a upozornění také, kde to telefon umožňuje.",
+  "notify.summary": "{tone} · vibrace: {vibration}",
+  "notify.note": "Platí jen pro tento chat, na všech vašich zařízeních. Upozornění při zavřeném Parley používají vlastní zvuk telefonu a při nastavení Tichý přicházejí potichu.",
+  "common.title_one": "{count} společná skupina",
+  "common.title_other": "{count} společných skupin",
+  "common.title_few": "{count} společné skupiny",
+  "common.title_many": "{count} společné skupiny",
+  "common.none": "Žádné společné skupiny",
+  "common.create": "Vytvořit skupinu s {name}",
+  "common.all_one": "Zobrazit všechny: {count}",
+  "common.all_other": "Zobrazit všechny: {count}",
+  "common.all_few": "Zobrazit všechny: {count}",
+  "common.all_many": "Zobrazit všechny: {count}",
+  "common.less": "Zobrazit méně",
+  "common.justYou": "Vy a {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reakce",
+  "encryption.groupOpen": "Zatím nešifrováno end-to-end: fotka skupiny, kdo ve skupině je a kdo jsou její správci, a které zprávy jsou připnuté (ne jejich obsah).",
+  "encryption.tabCode": "Kód",
+  "encryption.tabScan": "Skenovat",
+  "encryption.qrLabel": "Vaše bezpečnostní číslo s {name} jako QR kód",
+  "encryption.explainScan": "Naskenujte kód na telefonu uživatele {name}, nebo porovnejte čísla. Pokud se shodují, může tento chat číst jen vy dva.",
+  "encryption.verified": "Ověřeno",
+  "encryption.unverify": "Zrušit",
+  "encryption.markVerified": "Označit jako ověřené",
+  "encryption.pointCamera": "Zamiřte na kód na telefonu uživatele {name}",
+  "encryption.scanAgain": "Skenovat znovu",
+  "encryption.scan.match": "Bezpečnostní číslo ověřeno",
+  "encryption.scan.matchBody": "Shoduje se s číslem uživatele {name}. Mezi vámi dvěma nikdo není.",
+  "encryption.scan.mismatch": "Čísla se neshodují",
+  "encryption.scan.mismatchBody": "Ujistěte se, že jde o kód z chatu uživatele {name} s vámi. Pokud se někdo z vás právě přihlásil na novém místě, zavřete toto okno a otevřete ho znovu na obou telefonech.",
+  "encryption.scan.other": "Toto není bezpečnostní číslo",
+  "encryption.scan.otherBody": "Požádejte uživatele {name}, aby otevřel bezpečnostní číslo vašeho chatu a ukázal kód.",
+  "encryption.scan.noCamera": "Kamera není k dispozici",
+  "encryption.scan.noCameraBody": "Povolte Parley přístup ke kameře, nebo místo toho porovnejte čísla s uživatelem {name}.",
 };

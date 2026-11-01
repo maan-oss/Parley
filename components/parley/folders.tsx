@@ -4,10 +4,10 @@ import { useMemo, useState, type KeyboardEvent } from "react";
 import { Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
-import type { ChatFolder, Id } from "@/lib/types";
+import type { ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { uid, useApp } from "./provider";
-import { Avatar, Button, SectionLabel, Sheet, Tick } from "./ui";
+import { Avatar, Button, SectionLabel, Sheet, Switch, Tick } from "./ui";
 
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),
 // which confirms first.
@@ -25,6 +25,8 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
   const { t } = useI18n();
   const [name, setName] = useState(folder?.name ?? "");
   const [picked, setPicked] = useState<Id[]>(folder?.chatIds ?? []);
+  const [rules, setRules] = useState<FolderRules>(folder?.rules ?? {});
+  const rule = (k: keyof FolderRules) => (on: boolean) => setRules((r) => ({ ...r, [k]: on }));
   // Locked chats stay out of folders (they only appear in Locked chats), and so do chats you've left.
   const chats = useMemo(() => state.chats.filter((c) => !c.locked && !c.exited).sort((a, b) => a.name.localeCompare(b.name)), [state.chats]);
   const clean = name.trim();
@@ -36,8 +38,8 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
   const save = () => {
     if (!valid) return;
     const folders = folder
-      ? state.folders.map((f) => (f.id === folder.id ? { ...f, name: clean, chatIds: picked } : f))
-      : [...state.folders, { id: uid(), name: clean, chatIds: picked }];
+      ? state.folders.map((f) => (f.id === folder.id ? withRules({ ...f, name: clean, chatIds: picked }, rules) : f))
+      : [...state.folders, withRules({ id: uid(), name: clean, chatIds: picked }, rules)];
     act({ type: "folders", folders });
     onClose();
   };
@@ -71,6 +73,21 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
         >
           {t("chats.folders.name")}
         </label>
+      </div>
+
+      {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. */}
+      <div className="flex flex-col gap-2">
+        <SectionLabel>{t("chats.folders.auto")}</SectionLabel>
+        <div className="glass flex flex-col rounded-[20px]">
+          <RuleRow label={t("chats.folders.rule.groups")} checked={!!rules.groups} onChange={rule("groups")} />
+          <RuleRow label={t("chats.folders.rule.direct")} checked={!!rules.direct} onChange={rule("direct")} />
+          <RuleRow label={t("chats.folders.rule.unread")} checked={!!rules.unread} onChange={rule("unread")} />
+        </div>
+        <SectionLabel>{t("chats.folders.leaveOut")}</SectionLabel>
+        <div className="glass flex flex-col rounded-[20px]">
+          <RuleRow label={t("chats.folders.rule.excludeMuted")} checked={!!rules.excludeMuted} onChange={rule("excludeMuted")} />
+          <RuleRow label={t("chats.folders.rule.excludeRead")} checked={!!rules.excludeRead} onChange={rule("excludeRead")} />
+        </div>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -125,6 +142,24 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
           <Trash2 size={16} aria-hidden /> {t("chats.folders.delete")}
         </Button>
       )}
+    </div>
+  );
+}
+
+// A folder's rules as they are kept: only the ones that are on, or none.
+function withRules(folder: ChatFolder, rules: FolderRules): ChatFolder {
+  const on = Object.fromEntries(Object.entries(rules).filter(([, v]) => v === true)) as FolderRules;
+  const next = { ...folder };
+  if (Object.keys(on).length) next.rules = on;
+  else delete next.rules;
+  return next;
+}
+
+function RuleRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className="flex min-h-[52px] items-center justify-between gap-3 border-b border-foreground/[0.07] px-4 py-2.5 last:border-b-0">
+      <span className="text-[15px]">{label}</span>
+      <Switch checked={checked} onChange={onChange} label={label} />
     </div>
   );
 }

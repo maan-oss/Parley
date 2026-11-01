@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zu: Translation<typeof en> = {
-  "appLock.biometric": "Vula ngesigxivizo somunwe noma ngobuso",
-  "appLock.useBiometric": "Sebenzisa isigxivizo somunwe noma ubuso",
-  "appLock.biometricReason": "Vula i-Parley",
-  "import.media.clear": "Sula imidiya",
-  "import.media.clearTitle": "Sula imidiya kuzo zonke izinsiza zakho?",
-  "import.media.clearText": "Izithombe, amavidiyo namafayela alolu xhumano zizosuswa kuzo zonke izinsiza zakho. Imiyalezo izohlala.",
-  "import.media.clearConfirm": "Sula imidiya",
-  "import.media.cleared": "Imidiya isusiwe",
   "import.contacts.title": "Oxhumana ngefayela",
   "import.contacts.text": "Sebenzisa ifayela loxhumana (.vcf) elivela efonini yakho, ku-iCloud noma ku-Google Contacts.",
   "import.contacts.choose": "Khetha ifayela loxhumana",
@@ -54,18 +46,8 @@ export const zu: Translation<typeof en> = {
   "import.how.title": "Indlela yokuthumela",
   "import.how.whatsapp": "Ku-WhatsApp, vula ingxoxo bese ukhetha Export chat. Khetha Include media ukuze uletha izithombe namanothi omsindo, bese ulondoloza ifayela.",
   "import.how.telegram": "Ku-Telegram Desktop, khetha Export chat history bese ukhetha JSON. Bese ukhetha leli fayela lapha.",
-  "chats.showUpdates": "Bonisa izibuyekezo",
-  "chats.showUpdatesOn": "Izibuyekezo zivela ohlwini lwakho lwezingxoxo",
-  "chats.showUpdatesOff": "Izibuyekezo zifihliwe ohlwini lwakho lwezingxoxo",
-  "notify.testAlert": "Thumela isexwayiso sokuhlola",
-  "notify.testAlertSub": "Ithunyelwa eyodwa kwidivayisi ngayinye yakho",
-  "notify.testAlertOff": "Vula kuqala izexwayiso ezingenhla",
-  "notify.testAlertSend": "Thumela",
-  "notify.testSent": "Isexwayiso sokuhlola sithunyelwe. Kufanele sifike emasekhondeni ambalwa.",
-  "notify.testNone": "Asikho idivayisi esethelwe izexwayiso okwamanje.",
-  "notify.testBody": "Izexwayiso ziyasebenza kule divayisi.",
   "privacy.messagesQuestion": "Ubani ongakuthumelela imilayezo",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Umuntu ongakwazi ukukuthumelela umlayezo uyatshelwa uma ezama ukuqala ingxoxo.",
   "privacy.noMessagesSub": "Akekho ongaqala ingxoxo nawe",
   "backup.sub": "Gcina imilayezo yakho kwifayela elivulwa iphasiphrezi yakho kuphela",
   "backup.saveTitle": "Gcina ikhophi yokugcina",
@@ -83,14 +65,134 @@ export const zu: Translation<typeof en> = {
   "backup.restoring": "Iyabuyisela…",
   "backup.restored_one": "Ibuyisele umlayezo ongu-{count}. Iyalayisha kabusha…",
   "backup.restored_other": "Ibuyisele imilayezo engu-{count}. Iyalayisha kabusha…",
-  back: "Buyela kuzilungiselelo",
-  title: "Izilungiselelo",
+  "section.chatBackup": "Ikhophi yokugcina yezingxoxo",
+  "chatBackup.row": "Ikhophi yokugcina yezingxoxo",
+  "chatBackup.rowOff": "Kuvaliwe",
+  "chatBackup.rowLast": "Ikhophi yokugcina yakamuva: {when}",
+  "chatBackup.rowNone": "Kuvuliwe, ikhophi yokuqala ayiqedile",
+  "chatBackup.offTitle": "Gcina ikhophi yezingxoxo zakho",
+  "chatBackup.offBody": "Buyisela imilayezo yakho uma ulahlekelwa noma ushintsha ifoni yakho, ngaphandle kokudinga elinye idivayisi. Ukhiye wakho wokubuyisa noma i-passkey kuphela okungavula ikhophi. I-Parley ayikwazi.",
+  "chatBackup.turnOn": "Vula ikhophi yokugcina",
+  "chatBackup.onTitle": "Izingxoxo zakho zigciniwe",
+  "chatBackup.noneYetTitle": "Ikhophi yokugcina ivuliwe",
+  "chatBackup.noneYet": "Ikhophi yokuqala ayikaqedi.",
+  "chatBackup.lastBackup": "Ikhophi yokugcina yakamuva",
+  "chatBackup.size": "Usayizi",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Yenziwe kule divayisi",
+  "chatBackup.madeOn": "Yenziwe ku-{device}",
+  "chatBackup.otherDevice": "I-{device} yenza amakhophi akho okugcina. Gcina ikhophi manje ukuze ayenziwe kule divayisi esikhundleni.",
+  "chatBackup.deviceGone": "Idivayisi eyenza amakhophi akho okugcina iphumile. Gcina ikhophi manje ukuze uqhubeke usuka kule divayisi.",
+  "chatBackup.olderOnServer": "Iseva ye-Parley ibonisa ikhophi endala kunokugcina okwenziwe yile divayisi, ngakho entsha kufanele yenziwe manje.",
+  "chatBackup.backUpNow": "Gcina ikhophi manje",
+  "chatBackup.preparing": "Iyabethela imilayezo yakho…",
+  "chatBackup.backingUp": "Iyagcina ikhophi… {percent}",
+  "chatBackup.sent": "{size} kuthunyelwe, kubethelwe ngokuphelele",
+  "chatBackup.finishing": "Iyaqeda…",
+  "chatBackup.doneToast": "Izingxoxo zakho zigciniwe.",
+  "chatBackup.settings": "Gcina ikhophi",
+  "chatBackup.frequency": "Gcina ikhophi ngokuzenzakalelayo",
+  "chatBackup.daily": "Zonke izinsuku",
+  "chatBackup.dailySub": "Kanye ngosuku, kuyilapho i-Parley ivuliwe",
+  "chatBackup.weekly": "Ngamasonto onke",
+  "chatBackup.weeklySub": "Kanye ngesonto, kuyilapho i-Parley ivuliwe",
+  "chatBackup.monthly": "Ngezinyanga zonke",
+  "chatBackup.monthlySub": "Kanye ngenyanga, kuyilapho i-Parley ivuliwe",
+  "chatBackup.off": "Kuvaliwe",
+  "chatBackup.offSub": "Uma uthepha Gcina ikhophi manje kuphela",
+  "chatBackup.videos": "Faka amavidiyo",
+  "chatBackup.videosOn": "Amavidiyo adlala efonini entsha",
+  "chatBackup.videosOff": "Amavidiyo ahlala ekhiyiwe efonini entsha",
+  "chatBackup.wifi": "Gcina ikhophi nge-Wi-Fi kuphela",
+  "chatBackup.wifiOn": "Amakhophi okugcina azenzakalelayo alinda i-Wi-Fi",
+  "chatBackup.wifiOff": "Amakhophi okugcina azenzakalelayo asebenzisa nedatha yefoni",
+  "chatBackup.settingsNote": "Ikhophi yokugcina iqukethe umbhalo wemilayezo yakho nokhiye bezithombe, amavidiyo namadokhumenti akho. Amafayela ngokwawo ahlala kuseva ye-Parley, ebethelwe, ngakho ikhophi ihlala incane.",
+  "chatBackup.protection": "Ukubethela ngokuphelele",
+  "chatBackup.byKey": "Ivikelwe ngokhiye wokubuyisa",
+  "chatBackup.byKeySub": "Ukhiye wakho onamadijithi angu-64 uyayivula",
+  "chatBackup.byPasskey": "Ivikelwe nge-passkey",
+  "chatBackup.byPasskeySub": "Isigxivizo somunwe, ubuso noma ukukhiya kwesikrini kuyayivula",
+  "chatBackup.protectionNote": "I-Parley ayikwazi ukuvula ikhophi yakho yokugcina noma ukusetha kabusha ukhiye wayo. Ngaphandle kokhiye noma i-passkey, ikhophi ayikwazi ukubuyiswa.",
+  "chatBackup.changeTitle": "Shintsha ukuvikela",
+  "chatBackup.changeKey": "Shintsha ukhiye wokubuyisa",
+  "chatBackup.changeKeySub": "Thola ukhiye omusha. Omdala uyayeka ukusebenza.",
+  "chatBackup.usePasskey": "Sebenzisa i-passkey esikhundleni",
+  "chatBackup.usePasskeySub": "Yivule ngesigxivizo somunwe, ubuso noma ukukhiya kwesikrini",
+  "chatBackup.useKey": "Sebenzisa ukhiye wokubuyisa esikhundleni",
+  "chatBackup.useKeySub": "Ukhiye onamadijithi angu-64 osebenza kunoma iyiphi ifoni",
+  "chatBackup.changeNote": "Ikhophi yakho yokugcina ibethelwa kabusha ngokushesha. Ukuvikela okudala kuyayeka ukusebenza uma sekuqediwe.",
+  "chatBackup.restoreRow": "Buyisela ekhophini yokugcina",
+  "chatBackup.restoreRowSub": "Buyisa imilayezo evela ekhophini yakho yokugcina kule divayisi",
+  "chatBackup.fileGroup": "Ifayela lekhophi yokugcina",
+  "chatBackup.fileRow": "Ifayela lekhophi yokugcina",
+  "chatBackup.turnOff": "Vala ikhophi yokugcina",
+  "chatBackup.turnOffSub": "Isusa ikhophi yakho kuseva ye-Parley",
+  "chatBackup.turnOffTitle": "Vala ikhophi yokugcina yezingxoxo?",
+  "chatBackup.turnOffBody": "Ikhophi yakho isuswa kuseva ye-Parley manje. Imilayezo esemadivayisini akho iyahlala.",
+  "chatBackup.turnOffAction": "Vala",
+  "chatBackup.turnedOff": "Ikhophi yokugcina yezingxoxo ivaliwe. Ikhophi yakho isusiwe.",
+  "chatBackup.protectTitle": "Vikela ikhophi yakho yokugcina",
+  "chatBackup.protectBody": "Khetha ukuthi yini evula ikhophi yakho yokugcina. I-Parley ayikwazi ukuyivula, futhi ayikwazi ukuyisetha kabusha ngenxa yakho.",
+  "chatBackup.passkeyOption": "I-passkey",
+  "chatBackup.passkeyOptionSub": "Isigxivizo somunwe, ubuso noma ukukhiya kwesikrini. Kungcono uma ama-passkey akho ehamba nawe uye efonini entsha.",
+  "chatBackup.passkeyNo": "Lesi siphequluli asikwazi ukukhiya ikhophi yokugcina nge-passkey.",
+  "chatBackup.keyOption": "Ukhiye wokubuyisa onamadijithi angu-64",
+  "chatBackup.keyOptionSub": "Wubhale phansi noma uwugcine kumphathi wamaphasiwedi. Usebenza kunoma iyiphi ifoni.",
+  "chatBackup.recommended": "Kunconyiwe",
+  "chatBackup.continue": "Qhubeka",
+  "chatBackup.keyTitle": "Ukhiye wakho wokubuyisa",
+  "chatBackup.keyBody": "Wubhale phansi noma uwugcine endaweni ephephile, kude nale foni. Uzowudinga ukuze ubuyisele izingxoxo zakho, futhi i-Parley ayikwazi ukuphinda iwubonise.",
+  "chatBackup.keyAria": "Ukhiye wokubuyisa, amaqembu angu-16 amadijithi angu-4",
+  "chatBackup.copy": "Kopisha",
+  "chatBackup.copied": "Ukhiye ukopishiwe. Uwunamathelise endaweni ephephile.",
+  "chatBackup.download": "Gcina njengefayela",
+  "chatBackup.saved": "Ngiwugcinile",
+  "chatBackup.group": "Iqembu {n}",
+  "chatBackup.groupDigits": "Iqembu {n}: {digits}",
+  "chatBackup.confirmTitle": "Qinisekisa ukhiye wakho",
+  "chatBackup.confirmBody": "Thayipha amaqembu {a} no-{b} okhiye wakho wokubuyisa, ukuze wazi ukuthi unawo.",
+  "chatBackup.confirmWrong": "Lokho akufani nokhiye wakho. Hlola lawo maqembu amabili bese uzama futhi.",
+  "chatBackup.showAgain": "Bonisa ukhiye",
+  "chatBackup.confirm": "Vula ikhophi yokugcina",
+  "chatBackup.confirmChange": "Sebenzisa ukhiye omusha",
+  "chatBackup.passkeyWaiting": "Sebenzisa i-passkey yakho ukukhiya ikhophi yokugcina…",
+  "chatBackup.passkeyName": "Ikhophi yokugcina yezingxoxo",
+  "chatBackup.keyFileTitle": "Ikhophi yokugcina yezingxoxo ze-Parley: ukhiye wokubuyisa ka-@{handle}",
+  "chatBackup.keyFileNote": "Gcina lokhu endaweni ephephile, kude nefoni yakho. Kuvula ikhophi yakho yokugcina yezingxoxo, futhi i-Parley ayikwazi ukukusetha kabusha.",
+  "chatBackup.restoreTitle": "Buyisela izingxoxo zakho",
+  "chatBackup.restoreFrom": "Ikhophi yokugcina yango-{when}",
+  "chatBackup.restoreSize": "{size}, yenziwe ku-{device}",
+  "chatBackup.restoreBody": "Faka ukhiye wokubuyisa owugcinile lapho uvula ikhophi yokugcina.",
+  "chatBackup.restorePasskeyBody": "Le khophi yokugcina ikhiywe nge-passkey. Yisebenzise ukubuyisela izingxoxo zakho.",
+  "chatBackup.keyLabel": "Ukhiye wokubuyisa",
+  "chatBackup.keyPlaceholder": "Amadijithi angu-64",
+  "chatBackup.keyCount": "{count} kwamadijithi angu-64",
+  "chatBackup.restore": "Buyisela",
+  "chatBackup.restorePasskey": "Buyisela nge-passkey",
+  "chatBackup.notNow": "Hhayi manje",
+  "chatBackup.checking": "Iyahlola ukhiye wakho…",
+  "chatBackup.downloading": "{got} kwangu-{total}",
+  "chatBackup.restoring": "Iyabuyisela… {percent}",
+  "chatBackup.restoredTitle": "Izingxoxo zibuyisiwe",
+  "chatBackup.restored_one": "Umlayezo ongu-{count} ubuyile ekhophini yakho yokugcina.",
+  "chatBackup.restored_other": "Imilayezo engu-{count} ibuyile ekhophini yakho yokugcina.",
+  "chatBackup.restoredNone": "Konke okusekhophini yakho yokugcina bekuvele kusekule divayisi.",
+  "chatBackup.restoredNote": "Umlayezo osufike ngemva kuka-{when} ubonisa “Silinda lo mlayezo” uze uthephe Cela futhi, ukuze ifoni yothumelayo iphinde iwuthumele.",
+  "chatBackup.close": "Kwenziwe",
+  "chatBackup.unlockTitle": "Gcina ikhophi usuka kule divayisi",
+  "chatBackup.unlockBody": "Faka ukhiye wakho wokubuyisa kanye, ukuze le divayisi yenze amakhophi akho okugcina.",
+  "chatBackup.unlockPasskeyBody": "Sebenzisa i-passkey yakho kanye, ukuze le divayisi yenze amakhophi akho okugcina.",
+  "chatBackup.unlock": "Qhubeka",
+  "chatBackup.unlockPasskey": "Sebenzisa i-passkey",
+  "chatBackup.offerOther": "Ungavuma nale divayisi efonini noma ekhompyutheni esingenile.",
+  "back": "Buyela kuzilungiselelo",
+  "title": "Izilungiselelo",
   "section.account": "I-akhawunti",
   "section.privacy": "Ubumfihlo",
   "section.devices": "Amadivayisi axhunyiwe",
   "section.chats": "Izingxoxo",
   "section.notifications": "Izaziso",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Ukufinyeleleka",
   "section.storage": "Idatha yakho",
   "section.help": "Usizo nolwazi",
@@ -127,6 +229,26 @@ export const zu: Translation<typeof en> = {
   "profile.hint": "Thepha igama lakho, umugqa wakho noma ibhena lakho ukuze uyishintshe.",
   "profile.bannerUpdated": "Ibhena libuyekeziwe",
   "profile.bannerRemoved": "Ibhena lisusiwe",
+  "qr.open": "Ikhodi ye-QR",
+  "qr.title": "Ikhodi ye-QR",
+  "qr.mine": "Ikhodi yami",
+  "qr.scan": "Skena ikhodi",
+  "qr.contact": "Oxhumana naye ku-Parley",
+  "qr.codeLabel": "Ikhodi ye-QR yokuthumelela u-{name} umlayezo ku-Parley",
+  "qr.private": "Ikhodi yakho ye-QR iyimfihlo. Noma ubani owabelana naye ngayo angayiskena ukuze akuthumelele umlayezo, ngisho noma oxhumana nabo kuphela abangakuthumelela.",
+  "qr.copyLink": "Kopisha ixhumanisi",
+  "qr.copied": "Ixhumanisi likopishiwe",
+  "qr.shareText": "Thumelela u-{name} umlayezo ku-Parley",
+  "qr.reset": "Setha kabusha ikhodi ye-QR",
+  "qr.resetTitle": "Setha kabusha ikhodi yakho ye-QR?",
+  "qr.resetBody": "Ikhodi yakho ye-QR yamanje nexhumanisi kuzoyeka ukusebenza. Noma ubani onakho uzodinga ikhodi yakho entsha.",
+  "qr.resetAction": "Setha kabusha",
+  "qr.resetDone": "Ikhodi ye-QR isethwe kabusha",
+  "qr.pointCamera": "Khombisa ikhamera kukhodi ye-QR ye-Parley",
+  "qr.scanHint": "Skena ikhodi ye-QR ye-Parley yomuntu ukuze ubone ukuthi ungubani futhi umthumelele umlayezo.",
+  "qr.fromPhoto": "Skena esithombeni",
+  "qr.scanAgain": "Skena futhi",
+  "qr.reading": "Kufundwa isithombe…",
   "bump.open": "Shaya ukuze wabelane",
   "bump.title": "Shaya ukuze wabelane",
   "bump.listenTitle": "Thinta amafoni ndawonye",
@@ -183,7 +305,7 @@ export const zu: Translation<typeof en> = {
   "twoStep.passwordLabel": "Iphasiwedi ukuvala ukuqinisekisa ngezinyathelo ezimbili",
   "twoStep.turnOff": "Vala",
   "twoStep.turnOffButton": "Vala ukuqinisekisa ngezinyathelo ezimbili",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Engeza lolu khiye ku-app ye-authenticator, bese ufaka ikhodi yamadijithi ayisithupha ekubonisayo.",
   "twoStep.copyKey": "Kopisha ukhiye wokusetha",
   "twoStep.keyCopied": "Ukhiye wokusetha ukopishiwe",
   "twoStep.codePlaceholder": "Ikhodi yamadijithi ayisithupha",
@@ -215,17 +337,27 @@ export const zu: Translation<typeof en> = {
   "visibility.nobody": "Akekho",
   "privacy.lastSeen": "Ukubonwa ku-inthanethi ekugcineni",
   "privacy.lastSeenQuestion": "Ubani ongabona ukuthi ubonwe nini ku-inthanethi ekugcineni",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Ukukhetha Akekho kufihla nezikhathi zokugcina ukubonwa kwabanye kuwe.",
   "privacy.photo": "Isithombe sephrofayili",
   "privacy.photoQuestion": "Ubani ongabona isithombe sephrofayili yakho",
   "privacy.about": "Mayelana",
   "privacy.aboutQuestion": "Ubani ongabona umugqa wakho wemayelana",
   "privacy.groups": "Amaqembu",
   "privacy.groupsQuestion": "Ubani ongakwengeza emaqenjini",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Noma ubani ongakwazi ukukwengeza angakuthumelela isixhumanisi sokujoyina esikhundleni.",
   "privacy.calls": "Amakholi",
+  "privacy.callFiltering": "Amakholi avela kubantu abangaziwa",
+  "privacy.callFilteringNote": "Amakholi avela koxhumana nabo bakho ahlala eklinga.",
+  "privacy.filterNever": "Klinga njengokujwayelekile",
+  "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
+  "privacy.filterAsk": "Buza ukuthi kungani beshayela",
+  "privacy.filterAskSub": "Batshela ukuthi bangobani nokuthi bashayelelani ngaphambi kokuthi iklinge.",
   "privacy.silenceCalls": "Thulisa abashayeli abangaziwa",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Ayiklingi futhi ibonakala njengamakholi aphuthile.",
+  "privacy.protectIp": "Vikela ikheli le-IP kumakholi",
+  "privacy.protectIpSub": "Amakholi adlula kurelay ye-Parley, ngakho ikheli lakho le-IP lihlala lifihlekile.",
+  "privacy.cameraEffects": "Vumela imiphumela yekhamera",
+  "privacy.cameraEffectsSub": "Izihlungi nezingemuva kumakholi evidiyo.",
   "privacy.messages": "Imilayezo",
   "privacy.readReceipts": "Izinkomba zokufunda",
   "privacy.readReceiptsSub": "Amatiki aluhlaza lapho ufundile umlayezo",
@@ -268,11 +400,14 @@ export const zu: Translation<typeof en> = {
   "chats.timerOffSub": "Kuvaliwe. Izingxoxo ezintsha zigcina imilayezo yazo",
   "chats.timerOn": "Izingxoxo ezintsha ziqala ngo-{length}",
   "chats.timerOff": "Izingxoxo ezintsha zigcina imilayezo yazo",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Ingxoxo ngayinye ingashintsha isibali sayo ekhasini lolwazi lwayo.",
   "chats.archive": "Ukugcina",
   "chats.keepArchived": "Gcina izingxoxo zigciniwe",
   "chats.keepArchivedOn": "Imilayezo emisha ayiziveli",
   "chats.keepArchivedOff": "Imilayezo emisha iyazibuyisela",
+  "chats.showUpdates": "Bonisa izibuyekezo",
+  "chats.showUpdatesOn": "Izibuyekezo zivela ohlwini lwakho lwezingxoxo",
+  "chats.showUpdatesOff": "Izibuyekezo zifihliwe ohlwini lwakho lwezingxoxo",
   "chats.links": "Amaxhumanisi",
   "chats.linkPreviews": "Ukubukwa kwamaxhumanisi",
   "chats.linkPreviewsOn": "Amakhadi amaxhumanisi ewebhu engxoxweni",
@@ -280,8 +415,8 @@ export const zu: Translation<typeof en> = {
   "chats.voiceTranscripts": "Imibhalo yemilayezo yezwi",
   "chats.voiceTranscriptsOn": "Imilayezo yezwi ithola inguqulo ebhaliwe, ithunyelwa nayo.",
   "chats.voiceTranscriptsOff": "Imilayezo yezwi ithunyelwa ngaphandle kwenguqulo ebhaliwe.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "I-Chrome ne-Edge zithumela umsindo kusevisi yazo yokukhuluma. Ezinye iziphequluli aziyithumeli imibhalo.",
+  "chats.linkPreviewsNote": "Iseva ye-Parley ilanda isixhumanisi ngasinye kanye ukuze yenze ikhadi laso.",
   "chats.history": "Umlando",
   "chats.clearAll": "Sula zonke izingxoxo",
   "chats.clearAllSub": "Ihlanza zonke izingxoxo. Izingxoxo zihlala ohlwini lwakho.",
@@ -301,6 +436,7 @@ export const zu: Translation<typeof en> = {
   "locked.changePinSub": "I-PIN evula zonke izingxoxo ezikhiyiwe",
   "locked.turnOff": "Vala ukukhiya kwengxoxo",
   "locked.turnOffSub": "Ivula zonke izingxoxo futhi ikhohlwe i-PIN",
+  "locked.note": "Ukukhiya kwengxoxo kufihla izingxoxo ezikrinini zakho, futhi izaziso zazo azikhombisi amagama noma umbhalo. Izingxoxo ezikhiyiwe zibethelwe ukusukela esandleni kuya esandleni njengazo zonke ezinye izingxoxo; i-PIN izifihla kule divayisi kuphela.",
   "locked.currentPin": "Faka i-PIN yakho yamanje",
   "locked.currentPinHint": "Leyo oyisebenzisayo ukuvula izingxoxo ezikhiyiwe.",
   "locked.newPin": "Khetha i-PIN entsha",
@@ -315,6 +451,13 @@ export const zu: Translation<typeof en> = {
   "notify.pushOff": "Izaziso zivaliwe kulesi siphequluli",
   "notify.closedOn": "Kuvuliwe kulesi siphequluli, nangesikhathi i-Parley ivaliwe",
   "notify.closedOff": "Thola imilayezo namakholi kulesi siphequluli lapho i-Parley ivaliwe",
+  "notify.testAlert": "Thumela isexwayiso sokuhlola",
+  "notify.testAlertSub": "Ithunyelwa eyodwa kwidivayisi ngayinye yakho",
+  "notify.testAlertOff": "Vula kuqala izexwayiso ezingenhla",
+  "notify.testAlertSend": "Thumela",
+  "notify.testSent": "Isexwayiso sokuhlola sithunyelwe. Kufanele sifike emasekhondeni ambalwa.",
+  "notify.testNone": "Asikho idivayisi esethelwe izexwayiso okwamanje.",
+  "notify.testBody": "Izexwayiso ziyasebenza kule divayisi.",
   "notify.blocked": "Ivinjelwe ezilungiselelweni zesayithi lesiphequluli sakho",
   "notify.closedUnsupported": "Lesi siphequluli asikwazi ukukhombisa izaziso ngenkathi i-Parley ivaliwe",
   "notify.messages": "Imilayezo",
@@ -323,99 +466,7 @@ export const zu: Translation<typeof en> = {
   "notify.groupsSub": "Imilayezo emisha emaqenjini nasezimemezelweni",
   "notify.calls": "Amakholi",
   "notify.callsSub": "Amakholi ezwi namavidiyo angenayo",
-  "notify.previews": "Bonisa okubukwayo",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Imisindo",
-  "notify.soundsSub": "Umsindo ngesexwayiso ngasinye",
-  "notify.permGranted": "Kuvuliwe ngenkathi i-Parley ivulekile kwenye ithebhu",
-  "notify.permUnsupported": "Akusekelwa kulesi siphequluli",
-  "notify.permDefault": "Vumela izexwayiso zivele uma usekwenye indawo",
-  "notify.desktop": "Izaziso zekhompyutha",
-  "notify.allow": "Vumela",
-  "notify.on": "Kuvuliwe",
-  "notify.off": "Kuvaliwe",
-  "notify.closed": "Izaziso lapho i-Parley ivaliwe",
-  "notify.sendFor": "Ngithumelele izaziso ngalokhu",
-  "notify.tone": "Ithoni yomlayezo",
-  "notify.play": "Dlala {tone}",
-  "notify.toneOn": "Idlala lapho umlayezo ufika ngenkathi i-Parley ivulekile, ngaphandle uma leyo ngxoxo ikhona esikrinini noma ithuliswe.",
-  "notify.toneOff": "Imisindo ivaliwe, ngakho imilayezo ifika ngokuthula. Vula Imisindo ngenhla ukuze uzwe le thoni.",
-  "notify.footer": "Izaziso zekhompyutha zivela ngenkathi i-Parley ivulekile ethebhini engemuva. Izaziso lapho i-Parley ivaliwe zisethwa ngesiphequluli ngasinye. Ku-iPhone ne-iPad, engeza i-Parley kusikrini sakho sokuqala kuqala, bese uyivula khona.",
-  "tone.glass": "Ingilazi",
-  "tone.glassHint": "Ukushaya okubili okukhanyayo",
-  "tone.pop": "Pop",
-  "tone.popHint": "Umsindo osheshayo ophakamayo",
-  "tone.chime": "Ichime",
-  "tone.chimeHint": "Amanothi amathathu akhuphukayo",
-  "tone.drop": "Iconsi",
-  "tone.dropHint": "Iconsi lamanzi elehlayo",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Kugcinelwe i-akhawunti yakho",
-  "storage.chats": "Izingxoxo",
-  "storage.texts": "Imilayezo yombhalo",
-  "storage.media": "Izithombe, amanothi ezwi nezitika",
-  "storage.documents": "Amadokhumenti",
-  "storage.none": "Lutho",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Izimo",
-  "storage.statusesValue": "{mine} zakho · {others} zabanye",
-  "storage.calls": "Okungeniswe kulogu yamakholi",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Ukunyakaza nokuqhathanisa",
-  "a11y.reduceMotion": "Nciphisa ukunyakaza",
-  "a11y.reduceMotionSub": "Vala izithombe eziningi ezinyakazayo",
-  "a11y.highContrast": "Ukuqhathanisa okuphezulu",
-  "a11y.highContrastSub": "Imingcele nombhalo okuqinile",
-  "a11y.textSize": "Usayizi wombhalo",
-  "a11y.sizeDefault": "Okuzenzakalelayo",
-  "a11y.sizeLarger": "Okukhulu",
-  "a11y.sizeLargest": "Okukhulu kakhulu",
-  "a11y.textNote": "Umbhalo ukhula kuyo yonke i-app.",
-  "help.shortcutsSub": "Ukusesha, ingxoxo entsha, egcinwe, nokuthumela",
-  "help.questions": "Imibuzo ejwayelekile",
-  "help.q1": "Ngithola kanjani umuntu?",
-  "help.a1": "Thepha inkinobho yokubhala ezingxoxweni bese usesha ngegama, igama lomsebenzisi noma inombolo yefoni. Umuntu uvela kuphela uma enawo i-akhawunti ye-Parley.",
-  "help.q2": "Ngiqala kanjani iqembu?",
-  "help.a2": "Thepha inkinobho yokubhala, khetha Iqembu elisha, khetha abantu, bese uliqamba.",
-  "help.q3": "Imiphakathi iyini?",
-  "help.a3": "Umphakathi unechaneli yezimemezelo abaphathi bawo kuphela ababhala kuyo, namanoma yiphi amaqembu amalungu awo aqala. Joyina enye kusuka ku-Imiphakathi.",
-  "help.q4": "Amakholi ahlelwe asebenza kanjani?",
-  "help.q5": "Amakholi eqembu asebenza kanjani?",
-  "help.q6": "Ngifihla kanjani ingxoxo?",
-  "help.a6": "Vula iskrini solwazi lwayo bese uvula Ukukhiya kwengxoxo. Iya ku-Izingxoxo ezikhiyiwe phezulu kohlu lwezingxoxo, ivulwa nge-PIN yakho.",
-  "help.version": "I-Parley {version}",
-  "home.pick": "Khetha isigaba ukuze ubone futhi ushintshe izilungiselelo zaso.",
-  "chats.theme": "Itimu yengxoxo",
-  "wallpaper.plain": "Okulula",
-  "wallpaper.photo": "Isithombe sakho",
-  "wallpaper.upload": "Layisha isithombe",
-  "wallpaper.change": "Shintsha isithombe",
-  "wallpaper.uploading": "Iyalayisha isithombe…",
-  "wallpaper.photoSet": "Isithombe sisethwe njengetimu yengxoxo",
-  "wallpaper.photoRemoved": "Isithombe sisusiwe",
-  "wallpaper.remove": "Susa isithombe",
-  "privacy.seen": "Okubonwa abanye",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Noma ngubani ku-Parley",
-  "privacy.contactsSub": "Abantu osoxoxe nabo noma obashayele",
-  "privacy.hiddenSub": "Kufihliwe kwabawonke",
-  "privacy.noAddSub": "Akekho ongakwengeza",
-  "privacy.photoNote": "Abantu abangakwazi ukubona isithombe sakho babona izinhlamvu zakho zokuqala.",
-  "privacy.blockedTitle": "Ovinjiwe",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Ukuze uvinjele umuntu, vula ulwazi lwengxoxo yakhe.",
-  "privacy.unblock": "Susa ukuvinjelwa",
-  "privacy.unblockName": "Susa ukuvinjelwa kuka-{name}",
-  "notify.style": "Isitayela sesexwayiso",
-  "notify.reactions": "Izimpendulo",
-  "notify.reactionsSub": "Lapho umuntu esabela emlayezweni wakho",
-  "chats.callLog": "Umlando wamakholi",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Umlando wamakholi ugcinwa kuze kususwe",
-  "chats.callLogOn": "Amarekhodi amakholi asuswa ngemva kwe-{length}",
-  "chats.fullQuality": "Thumela izithombe ngekhwalithi ephelele",
-  "chats.fullQualitySub": "Izithombe zigcina usayizi nemininingwane yazo",
+  "clockOff": "Iwashi ledivayisi yakho lilahlekile ngemizuzu engu-{minutes}, ngakho isikhathi emilayezweni oyithumelayo singase singabi yiso. Vula usuku nesikhathi ngokuzenzakalelayo kuzilungiselelo zedivayisi yakho.",
   "appLock.title": "Ukukhiya uhlelo lokusebenza",
   "appLock.note": "Icela i-PIN ukuze kuvulwe i-Parley kule divayisi. Akuyona ukukhiya kwefoni yakho. Igcinwa kule divayisi kuphela futhi ikhiya isikrini; izingxoxo zihlala njengoba zinjalo.",
   "appLock.onSub": "Kuvuliwe. I-Parley icela i-PIN yayo ngemva kokuba ungekho isikhathi esithile",
@@ -443,13 +494,61 @@ export const zu: Translation<typeof en> = {
   "appLock.lockedTitle": "I-Parley ikhiyiwe",
   "appLock.lockedSub": "Faka i-PIN yokukhiya uhlelo lokusebenza ukuze uyivule",
   "appLock.unlock": "Vula ukukhiya",
-  "clockOff": "Iwashi ledivayisi yakho lilahlekile ngemizuzu engu-{minutes}, ngakho isikhathi emilayezweni oyithumelayo singase singabi yiso. Vula usuku nesikhathi ngokuzenzakalelayo kuzilungiselelo zedivayisi yakho.",
-  "home.invite": "Mema umngane",
-  "home.inviteSub": "Thumela umuntu isixhumanisi se-Parley",
-  "home.inviteText": "Joyina mina ku-Parley",
-  "help.feedbackSub": "Tshela ithimba okusebenza nokungasebenzi",
-  "help.privacy": "Inqubomgomo yobumfihlo",
-  "help.privacySub": "Indlela i-Parley ephatha ngayo idatha yakho",
+  "appLock.biometric": "Vula ngesigxivizo somunwe noma ngobuso",
+  "appLock.useBiometric": "Sebenzisa isigxivizo somunwe noma ubuso",
+  "appLock.biometricReason": "Vula i-Parley",
+  "import.media.clear": "Sula imidiya",
+  "import.media.clearTitle": "Sula imidiya kuzo zonke izinsiza zakho?",
+  "import.media.clearText": "Izithombe, amavidiyo namafayela alolu xhumano zizosuswa kuzo zonke izinsiza zakho. Imiyalezo izohlala.",
+  "import.media.clearConfirm": "Sula imidiya",
+  "import.media.cleared": "Imidiya isusiwe",
+  "chats.callLog": "Umlando wamakholi",
+  "chats.fullQuality": "Thumela izithombe ngekhwalithi ephelele",
+  "chats.fullQualitySub": "Izithombe zigcina usayizi nemininingwane yazo",
+  "chats.callLogOff": "Umlando wamakholi ugcinwa kuze kususwe",
+  "chats.callLogOn": "Amarekhodi amakholi asuswa ngemva kwe-{length}",
+  "chats.callLogNote": "Amakholi amadala asuswa ngokuzenzakalelayo.",
+  "notify.reactions": "Izimpendulo",
+  "notify.reactionsSub": "Lapho umuntu esabela emlayezweni wakho",
+  "notify.previews": "Bonisa okubukwayo",
+  "notify.previewsSub": "Bonisa umbhalo wemilayezo emisha esexwayisweni",
+  "notify.sounds": "Imisindo",
+  "notify.soundsSub": "Umsindo ngesexwayiso ngasinye",
+  "notify.permGranted": "Kuvuliwe ngenkathi i-Parley ivulekile kwenye ithebhu",
+  "notify.permUnsupported": "Akusekelwa kulesi siphequluli",
+  "notify.permDefault": "Vumela izexwayiso zivele uma usekwenye indawo",
+  "notify.desktop": "Izaziso zekhompyutha",
+  "notify.allow": "Vumela",
+  "notify.on": "Kuvuliwe",
+  "notify.off": "Kuvaliwe",
+  "notify.closed": "Izaziso lapho i-Parley ivaliwe",
+  "notify.sendFor": "Ngithumelele izaziso ngalokhu",
+  "notify.tone": "Ithoni yomlayezo",
+  "notify.play": "Dlala {tone}",
+  "notify.toneOn": "Idlala lapho umlayezo ufika ngenkathi i-Parley ivulekile, ngaphandle uma leyo ngxoxo ikhona esikrinini noma ithuliswe.",
+  "notify.toneOff": "Imisindo ivaliwe, ngakho imilayezo ifika ngokuthula. Vula Imisindo ngenhla ukuze uzwe le thoni.",
+  "notify.footer": "Izaziso zekhompyutha zivela ngenkathi i-Parley ivulekile ethebhini engemuva. Izaziso lapho i-Parley ivaliwe zisethwa ngesiphequluli ngasinye. Ku-iPhone ne-iPad, engeza i-Parley kusikrini sakho sokuqala kuqala, bese uyivula khona.",
+  "tone.glass": "Ingilazi",
+  "tone.glassHint": "Ukushaya okubili okukhanyayo",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Umsindo osheshayo ophakamayo",
+  "tone.chime": "Ichime",
+  "tone.chimeHint": "Amanothi amathathu akhuphukayo",
+  "tone.drop": "Iconsi",
+  "tone.dropHint": "Iconsi lamanzi elehlayo",
+  "tone.silent": "Kuthulile",
+  "tone.silentHint": "Asikho isandi",
+  "storage.saved": "Kugcinelwe i-akhawunti yakho",
+  "storage.chats": "Izingxoxo",
+  "storage.texts": "Imilayezo yombhalo",
+  "storage.media": "Izithombe, amanothi ezwi nezitika",
+  "storage.documents": "Amadokhumenti",
+  "storage.none": "Lutho",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Izimo",
+  "storage.statusesValue": "{mine} zakho · {others} zabanye",
+  "storage.calls": "Okungeniswe kulogu yamakholi",
+  "storage.note": "Izingxoxo zihlala kuseva ye-Parley, ngakho yonke idivayisi osingena kuyo iyazibonisa.",
   "storage.sent": "Okuthunyelwe",
   "storage.received": "Okutholiwe",
   "storage.mediaSent": "Izithombe, amavidiyo, amanothi omsindo namafayela okuthunyelwe",
@@ -457,313 +556,222 @@ export const zu: Translation<typeof en> = {
   "storage.lessData": "Sebenzisa idatha encane ocingweni",
   "storage.lessDataOn": "Ikhwalithi ephansi, idatha encane",
   "storage.lessDataOff": "Ikhwalithi ephelele",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Yehlisa ikhwalithi yamakholi ukuze asebenzise idatha encane yefoni.",
   "storage.usage": "Ukusetshenziswa kwenethiwekhi",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Vikela ikheli le-IP kumakholi",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Vumela imiphumela yekhamera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Amakholi avela kubantu abangaziwa",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Klinga njengokujwayelekile",
-  "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
-  "privacy.filterAsk": "Buza ukuthi kungani beshayela",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "Igama nesithombe sakho, izingxoxo ozozingenisa, nezaziso",
-  "help.a4": "Vula Amakholi bese uthepha Hlela, noma uthephe Hlela olwazini lomuntu. Khetha ubani, usuku nesikhathi. I-Parley izokukhumbuza imizuzu emihlanu ngaphambili, futhi ikholi iqala ekhadini layo ngaphansi kokuthi Azayo.",
-  "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-16.",
-  "locked.note": "Ukukhiya kwengxoxo kufihla izingxoxo ezikrinini zakho, futhi izaziso zazo azikhombisi amagama noma umbhalo. Izingxoxo ezikhiyiwe zibethelwe ukusukela esandleni kuya esandleni njengazo zonke ezinye izingxoxo; i-PIN izifihla kule divayisi kuphela.",
-  "qr.open": "Ikhodi ye-QR",
-  "qr.title": "Ikhodi ye-QR",
-  "qr.mine": "Ikhodi yami",
-  "qr.scan": "Skena ikhodi",
-  "qr.contact": "Oxhumana naye ku-Parley",
-  "qr.codeLabel": "Ikhodi ye-QR yokuthumelela u-{name} umlayezo ku-Parley",
-  "qr.private": "Ikhodi yakho ye-QR iyimfihlo. Noma ubani owabelana naye ngayo angayiskena ukuze akuthumelele umlayezo, ngisho noma oxhumana nabo kuphela abangakuthumelela.",
-  "qr.copyLink": "Kopisha ixhumanisi",
-  "qr.copied": "Ixhumanisi likopishiwe",
-  "qr.shareText": "Thumelela u-{name} umlayezo ku-Parley",
-  "qr.reset": "Setha kabusha ikhodi ye-QR",
-  "qr.resetTitle": "Setha kabusha ikhodi yakho ye-QR?",
-  "qr.resetBody": "Ikhodi yakho ye-QR yamanje nexhumanisi kuzoyeka ukusebenza. Noma ubani onakho uzodinga ikhodi yakho entsha.",
-  "qr.resetAction": "Setha kabusha",
-  "qr.resetDone": "Ikhodi ye-QR isethwe kabusha",
-  "qr.pointCamera": "Khombisa ikhamera kukhodi ye-QR ye-Parley",
-  "qr.scanHint": "Skena ikhodi ye-QR ye-Parley yomuntu ukuze ubone ukuthi ungubani futhi umthumelele umlayezo.",
-  "qr.fromPhoto": "Skena esithombeni",
-  "qr.scanAgain": "Skena futhi",
-  "qr.reading": "Kufundwa isithombe…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Kubaliwe kusukela ku-{date}. Amakholi awafakiwe.",
+  "storage.resetUsage": "Setha kabusha izibalo",
+  "storage.power": "Ukonga ibhethri",
+  "storage.powerOff": "Kuvaliwe",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Ngokuzenzakalelayo",
+  "storage.powerNote": "Imisa ukunyakaza nezithombe eziningi ukuze i-Parley isebenzise ibhethri elincane.",
+  "storage.powerAutoNote": "Ivuleka yodwa uma ibhethri liphansi kuka-{percent} futhi lingashajwa.",
+  "storage.powerAutoNow": "Ivuliwe manje: ibhethri liku-{percent}.",
+  "storage.powerAutoUnknown": "Lesi siphequluli asitsheli ukuthi ibhethri ligcwele kangakanani, ngakho Ngokuzenzakalelayo kuhlala kuvaliwe lapha.",
+  "a11y.motion": "Ukunyakaza nokuqhathanisa",
+  "a11y.reduceMotion": "Nciphisa ukunyakaza",
+  "a11y.reduceMotionSub": "Vala izithombe eziningi ezinyakazayo",
+  "a11y.highContrast": "Ukuqhathanisa okuphezulu",
+  "a11y.highContrastSub": "Imingcele nombhalo okuqinile",
+  "a11y.textSize": "Usayizi wombhalo",
+  "a11y.sizeDefault": "Okuzenzakalelayo",
+  "a11y.sizeLarger": "Okukhulu",
+  "a11y.sizeLargest": "Okukhulu kakhulu",
+  "a11y.textNote": "Umbhalo ukhula kuyo yonke i-app.",
+  "help.setupSub": "Igama nesithombe sakho, izingxoxo ozozingenisa, nezaziso",
+  "help.shortcutsSub": "Ukusesha, ingxoxo entsha, egcinwe, nokuthumela",
+  "help.questions": "Imibuzo ejwayelekile",
+  "help.q1": "Ngithola kanjani umuntu?",
+  "help.a1": "Thepha inkinobho yokubhala ezingxoxweni bese usesha ngegama, igama lomsebenzisi noma inombolo yefoni. Umuntu uvela kuphela uma enawo i-akhawunti ye-Parley.",
+  "help.q2": "Ngiqala kanjani iqembu?",
+  "help.a2": "Thepha inkinobho yokubhala, khetha Iqembu elisha, khetha abantu, bese uliqamba.",
+  "help.q3": "Imiphakathi iyini?",
+  "help.a3": "Umphakathi unechaneli yezimemezelo abaphathi bawo kuphela ababhala kuyo, namanoma yiphi amaqembu amalungu awo aqala. Joyina enye kusuka ku-Imiphakathi.",
+  "help.q4": "Amakholi ahlelwe asebenza kanjani?",
+  "help.a4": "Vula Amakholi bese uthepha Hlela, noma uthephe Hlela olwazini lomuntu. Khetha ubani, usuku nesikhathi. I-Parley izokukhumbuza imizuzu emihlanu ngaphambili, futhi ikholi iqala ekhadini layo ngaphansi kokuthi Azayo.",
+  "help.q5": "Amakholi eqembu asebenza kanjani?",
+  "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-16.",
+  "help.q6": "Ngifihla kanjani ingxoxo?",
+  "help.a6": "Vula iskrini solwazi lwayo bese uvula Ukukhiya kwengxoxo. Iya ku-Izingxoxo ezikhiyiwe phezulu kohlu lwezingxoxo, ivulwa nge-PIN yakho.",
+  "help.version": "I-Parley {version}",
+  "home.pick": "Khetha isigaba ukuze ubone futhi ushintshe izilungiselelo zaso.",
+  "chats.theme": "Itimu yengxoxo",
+  "wallpaper.plain": "Okulula",
+  "wallpaper.photo": "Isithombe sakho",
+  "wallpaper.upload": "Layisha isithombe",
+  "wallpaper.change": "Shintsha isithombe",
+  "wallpaper.uploading": "Iyalayisha isithombe…",
+  "wallpaper.photoSet": "Isithombe sisethwe njengetimu yengxoxo",
+  "wallpaper.photoRemoved": "Isithombe sisusiwe",
+  "wallpaper.remove": "Susa isithombe",
+  "privacy.seen": "Okubonwa abanye",
+  "privacy.seenNote": "Oxhumana nabo bami yibantu osoxoxe nabo noma obashayele.",
+  "privacy.everyoneSub": "Noma ngubani ku-Parley",
+  "privacy.contactsSub": "Abantu osoxoxe nabo noma obashayele",
+  "privacy.hiddenSub": "Kufihliwe kwabawonke",
+  "privacy.noAddSub": "Akekho ongakwengeza",
+  "privacy.photoNote": "Abantu abangakwazi ukubona isithombe sakho babona izinhlamvu zakho zokuqala.",
+  "privacy.blockedTitle": "Ovinjiwe",
+  "privacy.blockedNote": "Abantu abavinjiwe abakwazi ukukuthumelela imilayezo, ukukushayela noma ukubona iphrofayela yakho.",
+  "privacy.howToBlock": "Ukuze uvinjele umuntu, vula ulwazi lwengxoxo yakhe.",
+  "privacy.unblock": "Susa ukuvinjelwa",
+  "privacy.unblockName": "Susa ukuvinjelwa kuka-{name}",
+  "notify.style": "Isitayela sesexwayiso",
+  "home.invite": "Mema umngane",
+  "home.inviteSub": "Thumela umuntu isixhumanisi se-Parley",
+  "home.inviteText": "Joyina mina ku-Parley",
+  "help.feedbackSub": "Tshela ithimba okusebenza nokungasebenzi",
+  "help.privacy": "Inqubomgomo yobumfihlo",
+  "help.privacySub": "Indlela i-Parley ephatha ngayo idatha yakho",
+  "section.manageStorage": "Phatha isitoreji",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kuvaliwe, izithombe zenziwa zincane ngaphambi kokuthunyelwa.",
+  "storage.device": "Kule divayisi",
+  "storage.manage": "Phatha isitoreji",
+  "storage.manageSub": "{size} yemidiya kule divayisi",
+  "storage.manageSubNone": "Ayikho imidiya egciniwe kule divayisi okwamanje",
+  "storage.network": "Inethiwekhi",
+  "autoDownload.title": "Ukulanda imidiya ngokuzenzakalelayo",
+  "autoDownload.mobile": "Uma usebenzisa idatha yefoni",
+  "autoDownload.wifi": "Uma uxhumeke ku-Wi-Fi",
+  "autoDownload.none": "Ayikho imidiya",
+  "autoDownload.all": "Yonke imidiya",
+  "autoDownload.photos": "Izithombe",
+  "autoDownload.audio": "Umsindo",
+  "autoDownload.videos": "Amavidiyo",
+  "autoDownload.documents": "Amadokhumenti",
+  "autoDownload.audioSub": "Imilayezo yezwi namafayela omsindo",
+  "autoDownload.documentsSub": "Agcinwa kule divayisi, ngakho avuleka ngokushesha",
+  "autoDownload.note": "Imidiya yakho ihlala iboniswa. Amakhompyutha ahlala ebalwa njenge-Wi-Fi.",
+  "autoDownload.sheetNote": "Okumakiwe kulandwa ngokwako kule nethiwekhi. Konke okunye kulinda ukuthepha.",
+  "quality.title": "Ikhwalithi yokulayisha imidiya",
+  "quality.row": "Izithombe namavidiyo",
+  "quality.standard": "Ikhwalithi ejwayelekile",
+  "quality.standardSub": "Incane futhi ithunyelwa ngokushesha, kungcono ngedatha yefoni",
+  "quality.hd": "Ikhwalithi ye-HD",
+  "quality.hdSub": "Icacile kakhulu, futhi ikhulu cishe izikhathi ezine",
+  "quality.note": "Isithombe ngasinye nevidiyo ngayinye kusengahamba ngenye indlela: thepha i-HD ngaphambi kokuthumela.",
+  "manage.onDevice": "Imidiya kule divayisi",
+  "manage.legendMedia": "Imidiya",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Isitoreji lesi siphequluli esinikeza i-Parley sona: {media} yemidiya, {other} yenye idatha, {free} yesikhala",
+  "manage.honest": "Ukususa lapha kukhulula isikhala kule divayisi kuphela. Amafayela alandwa futhi uma uwavula.",
+  "manage.review": "Hlola futhi ususe izinto",
+  "manage.large": "Ikhulu kuno-5 MB",
+  "manage.chats": "Izingxoxo",
+  "manage.statuses": "Izibuyekezo zesimo",
+  "manage.other": "Other media",
+  "manage.otherSub": "Kusuka ezingxoxweni lesi siphequluli esingazivulanga muva nje",
+  "manage.count_one": "ifayela elingu-{count} · {size}",
+  "manage.count_other": "amafayela angu-{count} · {size}",
+  "manage.files_one": "ifayela elingu-{count}",
+  "manage.files_other": "amafayela angu-{count}",
+  "manage.emptyTitle": "Akukho okugciniwe lapha okwamanje",
+  "manage.emptyText": "Imidiya oyivulayo igcinwa kule divayisi, ngakho ayilandwa kabili.",
+  "manage.sort": "Hlela",
+  "manage.largest": "Okukhulu kakhulu",
+  "manage.newest": "Okusha kakhulu",
+  "manage.selectAll": "Khetha konke",
+  "manage.selectNone": "Ungakhethi lutho",
+  "manage.selected_one": "okukhethiwe: {count} · {size}",
+  "manage.selected_other": "okukhethiwe: {count} · {size}",
+  "manage.delete": "Susa kule divayisi",
+  "manage.deleteTitle_one": "Susa ifayela elingu-{count} kule divayisi?",
+  "manage.deleteTitle_other": "Susa amafayela angu-{count} kule divayisi?",
+  "manage.deleteBody": "Ahlala engxoxweni. Alandwa futhi kuseva ye-Parley uma uwavula.",
+  "manage.freeUp": "Khulula isikhala",
+  "manage.freeUpTitle": "Khulula u-{size}?",
+  "manage.freeUpBody": "Imilayezo iyahlala. Izithombe, amavidiyo, imilayezo yezwi namadokhumenti alengxoxo ashiya le divayisi, futhi alandwa futhi uma uwavula.",
+  "manage.freed": "Kukhululwe {size}",
+  "manage.pick": "Khetha {name}",
+  "manage.chatEmpty": "Akukho okuvela kule ngxoxo okukule divayisi",
+  "manage.back": "Buyela ku-Phatha isitoreji",
+  "manage.file": "Ifayela",
+  "section.payments": "Izinkokhelo",
+  "home.paymentsSub": "I-UPI ID yakho yezicelo zokukhokha",
+  "payments.yourId": "I-UPI ID yakho",
+  "payments.idLabel": "I-UPI ID",
+  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idInvalid": "Faka i-UPI ID efana ne-name@bank.",
+  "payments.nameLabel": "Igama elibonwa abakhokhayo",
+  "payments.sealedNote": "Ibethelwe amadivayisi akho kuphela. Abanye bayibona kumakhadi okukhokha owathumela kubo kuphela.",
+  "payments.saved": "I-UPI ID igciniwe",
+  "payments.cantSave": "Le divayisi ayikwazi ukuyigcina okwamanje. Vula i-Parley kolunye lwamadivayisi akho, bese uzama futhi.",
+  "payments.emptyTitle": "Engeza i-UPI ID yakho",
+  "payments.emptyBody": "Ukuze abantu bakwazi ukukukhokhela ngesicelo sokukhokha, ku-app yabo ye-UPI. Ibethelwe amadivayisi akho; abanye bayibona kumakhadi owathumela kuphela.",
+  "payments.add": "Engeza i-UPI ID",
+  "payments.change": "Shintsha i-UPI ID",
+  "payments.shownAs": "Iboniswa njengo-{name}",
+  "payments.idNote": "Izicelo zokukhokha ozithumelayo zithwala le UPI ID, ebethelwe ekhadini.",
+  "payments.showQr": "Bonisa i-UPI QR yami",
+  "payments.showQrSub": "Ikhodi noma ubani angayiskena ukuze akukhokhele",
+  "payments.qrLabel": "Ikhodi ye-UPI QR yokukhokhela u-{name}",
+  "payments.qrScan": "Skena nganoma iyiphi i-app ye-UPI ukuze ukhokhe",
+  "payments.remove": "Susa i-UPI ID",
+  "payments.removeTitle": "Susa i-UPI ID yakho?",
+  "payments.removeBody": "Isuswa kumadivayisi akho wonke. Amakhadi osewathumele agcina i-UPI ID ewathwele.",
+  "payments.lockedTitle": "Kugcinwe kumadivayisi akho amanye",
+  "payments.lockedSub": "Kubethelwe ukuze amadivayisi akho kuphela angakufunda",
+  "payments.lockedNote": "Kuboniswa lapha uma elinye ledivayisi yakho ene-Parley evuliwe selithumele lena ukhiye.",
+  "payments.lockedForm": "I-UPI ID yakho egciniwe ibethelwe amanye amadivayisi akho futhi ayikwazi ukufundwa lapha okwamanje. Vula i-Parley kolunye lwawo, noma uyithayiphe lapha.",
+  "payments.howTitle": "Indlela izinkokhelo ezisebenza ngayo",
+  "payments.how1": "Namathisela → Inkokhelo engxoxweni icela othile ukuthi akukhokhele, yehlukanisa ibhili eqenjini, noma ikhokhela othile. Khokha nge-UPI ivula i-app ye-UPI yomkhokhi kunani selifakiwe; ekhompyutheni ibonisa ikhodi ye-UPI QR ozoyiskena.",
+  "payments.how2": "I-Parley ayihambisi mali futhi ayikwazi ukubona izinkokhelo. “Ngikhokhile” no-“Kutholakele” yilokho abantu abakuthephayo ekhadini, ngakho hlola i-app yakho ye-UPI noma ibhange ukuze uqiniseke.",
+  "payments.how3": "Amakhadi abethelwe ngokuphelele: iseva ayiboni inani, inothi noma i-UPI ID yanoma ubani.",
+  "import.auto": "Ingxoxo ngayinye esefayelini ingena ngesikhathi esisodwa. I-Parley ithola igama lakho kwenye nenye.",
+  "import.source.whatsapp": "Khetha i-.zip noma i-.txt oyithumele ngaphandle",
+  "import.source.telegram": "Khetha i-result.json oyithumele ngaphandle",
+  "chatBackup.downloaded": "Kulandiwe",
+  "chats.callLogKeep": "Gcina kuze kusulwe",
+  "chats.callLogKeepSub": "Amakholi ahlala uze uwasule.",
+  "chats.callLogDay": "Usuku olu-1",
+  "chats.callLogDaySub": "Amakholi asuswa ngemva kosuku.",
+  "chats.callLogWeek": "Isonto elingu-1",
+  "chats.callLogWeekSub": "Amakholi asuswa ngemva kwesonto.",
+  "chats.callLogQuarter": "Izinyanga ezingu-3",
+  "chats.callLogQuarterSub": "Amakholi asuswa ngemva kwezinyanga ezintathu.",
+  "data.downloadAction": "Landa",
+  "data.started": "Ukulanda kuqalile",
   "data.preparing": "Silungiselela ukulanda kwakho",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Isimo",
+  "notify.statusSub": "Izexwayiso uma othile ekubhekisela esibuyekezweni sesimo",
+  "notify.outgoingSound": "Umsindo wemilayezo ephumayo",
+  "notify.outgoingSoundSub": "Udlala ithoni yengxoxo uma uthumela umlayezo",
+  "security.title": "Ukuphepha",
+  "security.notify": "Izaziso zokuphepha",
+  "appearance.themeAuto": "Ngokuzenzakalelayo",
+  "appearance.themeNote": "Ngokuzenzakalelayo kulandela ukusetha kwefoni yakho kokukhanya noma ubumnyama.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Thola isexwayiso kumadivayisi akho amanye uma i-akhawunti yakho ingena endaweni entsha.",
+  "security.alertTitle": "Ukungena okusha ku-akhawunti yakho",
+  "security.alertBody": "{device}. Uma bekungewona wena, yikhiphe kokuthi Izilungiselelo → Amadivayisi axhunyiwe.",
+  "strict.group": "Imodi eqinile",
+  "strict.title": "Imodi eqinile",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Kwanoma ubani ongaba yisiqondiso: abezindaba, abalwela amalungelo, abantu bomphakathi, noma othile oxhashazwayo.",
+  "strict.onNote": "Izilungiselelo eziyishintshile ziyabanjwa kuyilapho ivuliwe. Ukuyivala kuzibuyisela njengoba zazinjalo.",
+  "strict.held": "Imodi eqinile iyasetha lokhu. Yivale ukuze ukushintshe.",
+  "strict.heldShort": "Kuvaliwe kuyilapho imodi eqinile ivuliwe",
+  "strict.askTitle": "Vula imodi eqinile?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Izaziso zokuphepha ziyahlala zivuliwe",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Vula",
+  "strict.turnedOn": "Imodi eqinile ivuliwe",
+  "strict.turnedOff": "Imodi eqinile ivaliwe. Izilungiselelo zakho zibuyile njengoba zazinjalo.",
 };

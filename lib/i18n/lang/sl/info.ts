@@ -8,50 +8,50 @@ import type { en } from "../../ns/info";
 // chat-controls.tsx); "share.*" the contact card with its QR code; "export.*" the chat log sheet.
 
 export const sl: Translation<typeof en> = {
-  gone: "Ta klepet ni več tukaj.",
-  lockedChat: "Zaklenjen klepet",
-  groupInfo: "Podatki o skupini",
-  contactInfo: "Podatki o stiku",
-  channelInfo: "Podatki o kanalu",
-  backToChat: "Nazaj v klepet",
-  them: "oseba",
-  admin: "Skrbnik",
-  memberAdmin: "{name}, skrbnik",
-  members_one: "{count} član",
-  members_two: "{count} člana",
-  members_few: "{count} člani",
-  members_other: "{count} članov",
+  "gone": "Ta klepet ni več tukaj.",
+  "lockedChat": "Zaklenjen klepet",
+  "groupInfo": "Podatki o skupini",
+  "contactInfo": "Podatki o stiku",
+  "channelInfo": "Podatki o kanalu",
+  "backToChat": "Nazaj v klepet",
+  "them": "oseba",
+  "admin": "Skrbnik",
+  "memberAdmin": "{name}, skrbnik",
+  "members_one": "{count} član",
+  "members_other": "{count} članov",
+  "members_two": "{count} člana",
+  "members_few": "{count} člani",
   "subtitle.group_one": "Skupina · {count} član",
+  "subtitle.group_other": "Skupina · {count} članov",
   "subtitle.group_two": "Skupina · {count} člana",
   "subtitle.group_few": "Skupina · {count} člani",
-  "subtitle.group_other": "Skupina · {count} članov",
   "subtitle.channel_one": "Kanal · {count} član",
+  "subtitle.channel_other": "Kanal · {count} članov",
   "subtitle.channel_two": "Kanal · {count} člana",
   "subtitle.channel_few": "Kanal · {count} člani",
-  "subtitle.channel_other": "Kanal · {count} članov",
-  partOf: "Del skupnosti {name}",
-  editName: "Urediti ime skupine",
-  editDescription: "Urediti opis skupine",
+  "partOf": "Del skupnosti {name}",
+  "editName": "Urediti ime skupine",
+  "editDescription": "Urediti opis skupine",
   "description.add": "Dodati opis skupine",
   "description.addHint": "Povejte, čemu je skupina namenjena",
-  groupName: "Ime skupine",
-  groupDescription: "Opis skupine",
-  descriptionLabel: "Opis",
-  descriptionHint: "Opis vidijo vsi v skupini in vsak, ki odpre njeno povezavo za povabilo.",
+  "groupName": "Ime skupine",
+  "groupDescription": "Opis skupine",
+  "descriptionLabel": "Opis",
+  "descriptionHint": "Opis vidijo vsi v skupini in vsak, ki odpre njeno povezavo za povabilo.",
   "photo.updated": "Fotografija skupine je posodobljena",
   "photo.removed": "Fotografija skupine je odstranjena",
   "action.audio": "Zvok",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Načrtovati",
   "action.addPeople": "Dodati osebe",
-  addNoMatch: "Nihče na Parleyju ne ustreza iskanju.",
-  added: "Dodano: {name}",
-  addedSomeone: "Osebe so dodane",
-  shortcutAdded: "Bližnjica je dodana v Klepete",
-  shortcutHint: "Prikaže se na vrhu Klepetov",
-  disappearingAfter: "Po {length}",
-  permissions: "Dovoljenja skupine",
-  export: "Izvozi klepet",
+  "addNoMatch": "Nihče na Parleyju ne ustreza iskanju.",
+  "added": "Dodano: {name}",
+  "addedSomeone": "Osebe so dodane",
+  "shortcutAdded": "Bližnjica je dodana v Klepete",
+  "shortcutHint": "Prikaže se na vrhu Klepetov",
+  "disappearingAfter": "Po {length}",
+  "permissions": "Dovoljenja skupine",
+  "export": "Izvozi klepet",
   "joinApproval.title": "Odobri nove člane",
   "joinApproval.onHint": "Osebe, ki se pridružijo prek povezave, čakajo, da skrbnik njihovo prošnjo odobri.",
   "joinApproval.offHint": "Vsak, ki ima povezavo za povabilo, se lahko pridruži.",
@@ -64,18 +64,18 @@ export const sl: Translation<typeof en> = {
   "privacy.onHint": "Izvoz, posredovanje in shranjevanje predstavnosti so tukaj izklopljeni.",
   "privacy.offHint": "Ustavite izvoz, posredovanje in shranjevanje predstavnosti iz tega klepeta.",
   "privacy.adminsOnly": "To lahko spremenijo le skrbniki.",
-  exported: "Klepet je izvožen",
-  exportFile: "{name} - izvoz klepeta.txt",
+  "exported": "Klepet je izvožen",
+  "exportFile": "{name} - izvoz klepeta.txt",
   "media.title": "Predstavnosti, povezave in dokumenti",
   "media.none": "Še ni deljenih fotografij",
   "media.photos_one": "{count} fotografija",
+  "media.photos_other": "{count} fotografij",
   "media.photos_two": "{count} fotografiji",
   "media.photos_few": "{count} fotografije",
-  "media.photos_other": "{count} fotografij",
   "media.documents_one": "{count} dokument",
+  "media.documents_other": "{count} dokumentov",
   "media.documents_two": "{count} dokumenta",
   "media.documents_few": "{count} dokumenti",
-  "media.documents_other": "{count} dokumentov",
   "clear.title": "Ali želite počistiti ta klepet?",
   "clear.body": "Sporočila bodo odstranjena iz vaše kopije tega klepeta.",
   "clear.action": "Počistiti klepet",
@@ -87,6 +87,13 @@ export const sl: Translation<typeof en> = {
   "encryption.explain": "Primerjajte te številke z osebo {name} na njenem telefonu. Če se ujemajo, lahko ta klepet berete samo vi in ta oseba.",
   "encryption.working": "Številka se izračunava…",
   "encryption.failed": "Številke ni bilo mogoče izračunati. Poskusite znova čez trenutek.",
+  "encryption.groupTitle": "Sporočila in klici so šifrirani od konca do konca",
+  "encryption.groupExplain": "Brati, poslušati ali deliti jih lahko samo osebe v tej skupini. Tega ne more niti strežnik Parleyja.",
+  "encryption.groupSealed": "Šifrirano od konca do konca",
+  "encryption.groupMessages": "Sporočila, fotografije, videoposnetki, glasovna sporočila in dokumenti",
+  "encryption.groupPolls": "Ankete in deljene lokacije",
+  "encryption.groupCalls": "Glasovni klici in videoklici",
+  "encryption.groupName": "Ime in opis skupine",
   "block.title": "Ali želite blokirati {name}?",
   "block.body": "Ne morejo vam pisati ali vas klicati, ne boste pa videli posodobitev drug drugega.",
   "block.action": "Blokirati",
@@ -194,7 +201,7 @@ export const sl: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumenti, poslani v tem klepetu, se prikažejo tukaj.",
   "media.emptyLinks": "Še ni povezav",
   "media.emptyLinksText": "Povezave, poslane v tem klepetu, se prikažejo tukaj.",
-  starredNone: "Brez",
+  "starredNone": "Brez",
   "bannerView": "Oglejte si naslovno sliko osebe {name}",
   "section.chat": "Nastavitve klepeta",
   "section.privacy": "Zasebnost in varnost",
@@ -232,15 +239,15 @@ export const sl: Translation<typeof en> = {
   "export.hint": "Shranite sporočila kot besedilno datoteko",
   "export.intro": "Kopija tega klepeta kot besedilna datoteka",
   "export.count_one": "{count} sporočilo",
+  "export.count_other": "{count} sporočil",
   "export.count_two": "{count} sporočili",
   "export.count_few": "{count} sporočila",
-  "export.count_other": "{count} sporočil",
   "export.range": "Od {from} do {to}",
   "export.preview": "Dnevnik klepeta",
   "export.more_one": "Še {count} prejšnja vrstica ni prikazana",
+  "export.more_other": "Še {count} prejšnjih vrstic ni prikazanih",
   "export.more_two": "Še {count} prejšnji vrstici nista prikazani",
   "export.more_few": "Še {count} prejšnje vrstice niso prikazane",
-  "export.more_other": "Še {count} prejšnjih vrstic ni prikazanih",
   "export.emptyTitle": "Za izvoz še ni ničesar",
   "export.emptyText": "Ko bodo v tem klepetu poslana sporočila, se bodo prikazala tukaj kot dnevnik.",
   "export.incText": "Vsako sporočilo, s podatkom, kdo ga je poslal in kdaj",
@@ -323,55 +330,54 @@ export const sl: Translation<typeof en> = {
   "delete.reportText": "Povejte Parleyju, kaj je narobe, nato izbrišite klepet.",
   "delete.groupReport": "Prijaviti, zapustiti in izbrisati",
   "delete.groupReportText": "Pred odhodom povejte Parleyju, kaj je narobe.",
-  "encryption.groupTitle": "Sporočila in klici so šifrirani od konca do konca",
-  "encryption.groupExplain": "Brati, poslušati ali deliti jih lahko samo osebe v tej skupini. Tega ne more niti strežnik Parleyja.",
-  "encryption.groupSealed": "Šifrirano od konca do konca",
-  "encryption.groupMessages": "Sporočila, fotografije, videoposnetki, glasovna sporočila in dokumenti",
-  "encryption.groupPolls": "Ankete in deljene lokacije",
-  "encryption.groupCalls": "Glasovni klici in videoklici",
-  "encryption.groupName": "Ime in opis skupine",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Obvestila",
+  "notify.tone": "Zvok sporočila",
+  "notify.default": "Privzeto ({name})",
+  "notify.silent": "Tiho",
+  "notify.silentHint": "Brez zvoka in vibriranja; obvestila prispejo tiho",
+  "notify.play": "Predvajaj {name}",
+  "notify.vibrate": "Vibriranje",
+  "notify.vibrateDefault": "Privzeto",
+  "notify.vibrateOff": "Izklopljeno",
+  "notify.vibrateShort": "Kratko",
+  "notify.vibrateLong": "Dolgo",
+  "notify.vibrateNone": "Ta naprava za Parley ne vibrira. Izbira še vedno velja na vašem telefonu.",
+  "notify.vibrateHint": "Sporočilo v tem klepetu tako vibrira, ko je Parley odprt, enako pa velja tudi za obvestila, če telefon to dovoljuje.",
+  "notify.summary": "{tone} · vibriranje: {vibration}",
+  "notify.note": "Samo za ta klepet, v vseh vaših napravah. Obvestila, ko je Parley zaprt, uporabljajo zvok samega telefona in prispejo tiho, ko je klepet nastavljen na Tiho.",
+  "common.title_one": "{count} skupna skupina",
+  "common.title_other": "{count} skupnih skupin",
+  "common.title_two": "{count} skupni skupini",
+  "common.title_few": "{count} skupne skupine",
+  "common.none": "Ni skupnih skupin",
+  "common.create": "Ustvari skupino z osebo {name}",
+  "common.all_one": "Pokaži vse ({count})",
+  "common.all_other": "Pokaži vse ({count})",
+  "common.all_two": "Pokaži vse ({count})",
+  "common.all_few": "Pokaži vse ({count})",
+  "common.less": "Pokaži manj",
+  "common.justYou": "Vi in {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_two": "{names} +{count}",
+  "common.withMore_few": "{names} +{count}",
+  "encryption.groupReactions": "Odzivi",
+  "encryption.groupOpen": "Še ni šifrirano od konca do konca: fotografija skupine, kdo je v skupini in kdo so njeni skrbniki ter katera sporočila so pripeta (ne pa, kaj pišejo).",
+  "encryption.tabCode": "Koda",
+  "encryption.tabScan": "Skeniraj",
+  "encryption.qrLabel": "Vaša varnostna številka z osebo {name} kot koda QR",
+  "encryption.explainScan": "Skenirajte kodo na telefonu osebe {name} ali primerjajte številke. Če se ujemajo, lahko ta klepet berete samo vidva.",
+  "encryption.verified": "Preverjeno",
+  "encryption.unverify": "Prekliči",
+  "encryption.markVerified": "Označi kot preverjeno",
+  "encryption.pointCamera": "Usmerite kamero proti kodi na telefonu osebe {name}",
+  "encryption.scanAgain": "Znova skeniraj",
+  "encryption.scan.match": "Varnostna številka je preverjena",
+  "encryption.scan.matchBody": "Ujema se s številko osebe {name}. Med vama ni nikogar.",
+  "encryption.scan.mismatch": "Številke se ne ujemajo",
+  "encryption.scan.mismatchBody": "Preverite, ali je to koda iz klepeta osebe {name} z vami. Če se je eden od vaju pravkar prijavil na novi napravi, to zaprite in znova odprite na obeh telefonih.",
+  "encryption.scan.other": "To ni varnostna številka",
+  "encryption.scan.otherBody": "Prosite osebo {name}, naj odpre varnostno številko vajinega klepeta in pokaže kodo.",
+  "encryption.scan.noCamera": "Kamera ni na voljo",
+  "encryption.scan.noCameraBody": "Parleyju dovolite uporabo kamere ali pa številke primerjajte z osebo {name}.",
 };

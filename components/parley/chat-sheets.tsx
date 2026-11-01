@@ -848,7 +848,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
   const { t, lang, locale, format } = useI18n();
   // Choose what goes in the file: the words, the events (joins, renames), or the media's names and times.
   const [parts, setParts] = useState<Record<ExportPart, boolean>>({ text: true, events: true, media: true });
-  const messages = (state.messages[chat.id] ?? []).filter((m) => parts[m.kind === "text" ? "text" : m.kind === "system" ? "events" : "media"]);
+  const messages = (state.messages[chat.id] ?? []).filter((m) => m.kind !== "pin" && parts[m.kind === "text" ? "text" : m.kind === "system" ? "events" : "media"]);
   const lines = chatLog(messages, state, t, locale, lang);
   const first = messages[0];
   const last = messages.at(-1);

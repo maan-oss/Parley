@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const kn: Translation<typeof en> = {
-  badge_one: "{label}, {count} ವಿನಂತಿ ಕಾಯುತ್ತಿದೆ",
-  badge_other: "{label}, {count} ವಿನಂತಿಗಳು ಕಾಯುತ್ತಿವೆ",
+  "badge_one": "{label}, {count} ವಿನಂತಿ ಕಾಯುತ್ತಿದೆ",
+  "badge_other": "{label}, {count} ವಿನಂತಿಗಳು ಕಾಯುತ್ತಿವೆ",
   "interest.music": "ಸಂಗೀತ",
   "interest.cricket": "ಕ್ರಿಕೆಟ್",
   "interest.football": "ಫುಟ್‌ಬಾಲ್",
@@ -45,8 +45,8 @@ export const kn: Translation<typeof en> = {
   "interestGroup.home": "ಆಹಾರ, ಮನೆ ಮತ್ತು ಕುಟುಂಬ",
   "interestGroup.learn": "ಕಲಿಕೆ ಮತ್ತು ಕೆಲಸ",
   "interestGroup.world": "ಪ್ರವಾಸ ಮತ್ತು ಸಮುದಾಯ",
-  within: "{km} ಕಿ.ಮೀ. ಒಳಗೆ",
-  kmUnder: "1 ಕಿ.ಮೀ. ಕ್ಕಿಂತ ಕಡಿಮೆ",
+  "within": "{km} ಕಿ.ಮೀ. ಒಳಗೆ",
+  "kmUnder": "1 ಕಿ.ಮೀ. ಕ್ಕಿಂತ ಕಡಿಮೆ",
   "range.km": "{km} ಕಿ.ಮೀ.",
   "range.2": "ನಿಮ್ಮ ನೆರೆಹೊರೆ",
   "range.10": "ನಿಮ್ಮ ನಗರದ ಭಾಗ",
@@ -97,7 +97,7 @@ export const kn: Translation<typeof en> = {
   "section.interests": "ಆಸಕ್ತಿಗಳು",
   "section.area": "ನಿಮ್ಮ ಪ್ರದೇಶ",
   "section.none": "ಹೊಂದಿಸಿಲ್ಲ",
-  "people.title": "People",
+  "people.title": "ಜನರು",
   "people.forYou": "ನಿಮಗಾಗಿ",
   "people.requests": "ವಿನಂತಿಗಳು",
   "people.filter": "ಜನರನ್ನು ತೋರಿಸಿ",
@@ -131,8 +131,8 @@ export const kn: Translation<typeof en> = {
   "reason.mutual_other": "{count} ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತರು",
   "sayHi.title": "{name} ಅವರಿಗೆ ಹಾಯ್ ಹೇಳಿ",
   "sayHi.text": "ಬಯಸಿದರೆ ಒಂದು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ. {name} ಒಪ್ಪಬಹುದು ಅಥವಾ ತಿರಸ್ಕರಿಸಬಹುದು. ಅವರು ಬೇಡ ಎಂದರೆ ಬೇರೆ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು {days} ದಿನಗಳ ನಂತರ ನೀವು ಮತ್ತೆ ಕೇಳಬಹುದು.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "ಅವರು ಒಪ್ಪಬಹುದು ಅಥವಾ ತಿರಸ್ಕರಿಸಬಹುದು. ಬೇಡ ಎಂದರೆ ಅದು ಅಲ್ಲಿಗೇ ನಿಲ್ಲುತ್ತದೆ, ಮತ್ತು {days} ದಿನಗಳ ನಂತರ ನೀವು ಮತ್ತೆ ಕೇಳಬಹುದು.",
+  "sayHi.noteLabel": "ಬಯಸಿದರೆ ಒಂದು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ",
   "sayHi.note": "ನಿಮ್ಮ ಟಿಪ್ಪಣಿ",
   "sayHi.notePlaceholder": "ನೀವು ಏನು ಮಾತನಾಡಲು ಬಯಸುತ್ತೀರಿ?",
   "sayHi.count": "{max} ರಲ್ಲಿ {count}",
@@ -159,7 +159,7 @@ export const kn: Translation<typeof en> = {
   "requests.emptyText": "ಯಾರಾದರೂ ಮಾತನಾಡಲು ಕೇಳಿದಾಗ, ಅದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ. ನೀವು ಕಳುಹಿಸಿದ ವಿನಂತಿಗಳೂ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
   "requests.openChat": "ಚಾಟ್ ತೆರೆಯಿರಿ",
   "requests.more": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
-  hidden: "{name} ಅವರನ್ನು {days} ದಿನಗಳ ಕಾಲ ಸೂಚಿಸಲಾಗುವುದಿಲ್ಲ.",
+  "hidden": "{name} ಅವರನ್ನು {days} ದಿನಗಳ ಕಾಲ ಸೂಚಿಸಲಾಗುವುದಿಲ್ಲ.",
   "push.title": "{name} ಮಾತನಾಡಲು ಬಯಸುತ್ತಾರೆ",
   "push.body": "ಉತ್ತರಿಸಲು People ತೆರೆಯಿರಿ",
   "translate.action": "ಅನುವಾದಿಸಿ",

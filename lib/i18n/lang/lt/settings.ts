@@ -2,20 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lt: Translation<typeof en> = {
-  "appLock.biometric": "Atrakinti pirštų atspaudu arba veidu",
-  "appLock.useBiometric": "Naudoti pirštų atspaudą arba veidą",
-  "appLock.biometricReason": "Atrakinti Parley",
-  "import.media.clear": "Išvalyti mediją",
-  "import.media.clearTitle": "Ištrinti mediją iš visų jūsų įrenginių?",
-  "import.media.clearText": "Šio pokalbio nuotraukos, vaizdo įrašai ir failai bus pašalinti iš visų jūsų įrenginių. Žinutės liks.",
-  "import.media.clearConfirm": "Išvalyti mediją",
-  "import.media.cleared": "Medija ištrinta",
   "import.contacts.title": "Kontaktai iš failo",
   "import.contacts.text": "Naudokite kontaktų failą (.vcf) iš telefono, iCloud arba Google Contacts.",
   "import.contacts.choose": "Pasirinkite kontaktų failą",
   "import.contacts.count_one": "{count} kontaktas su numeriu",
-  "import.contacts.count_few": "{count} kontaktai su numeriu",
   "import.contacts.count_other": "{count} kontaktų su numeriu",
+  "import.contacts.count_few": "{count} kontaktai su numeriu",
   "import.contacts.find": "Ieškoti Parley",
   "import.contacts.error": "Šiame faile nėra kontaktų su numeriu.",
   "import.row.title": "Importuoti pokalbius",
@@ -24,11 +16,11 @@ export const lt: Translation<typeof en> = {
   "import.empty.title": "Importuotų pokalbių nėra",
   "import.empty.text": "Importuojami pokalbiai šifruojami visu kelių. Jie rodomi visuose jūsų įrenginiuose, o „Parley“ negali jų perskaityti.",
   "import.count_one": "{count} žinutė",
-  "import.count_few": "{count} žinutės",
   "import.count_other": "{count} žinučių",
+  "import.count_few": "{count} žinutės",
   "import.files_one": "{count} failas",
-  "import.files_few": "{count} failai",
   "import.files_other": "{count} failų",
+  "import.files_few": "{count} failai",
   "import.choose": "Pasirinkti failą",
   "import.another": "Pasirinkti kitą failą",
   "import.reading": "Skaitomas failas…",
@@ -37,15 +29,15 @@ export const lt: Translation<typeof en> = {
   "import.review.me": "Kuris vardas yra jūsų?",
   "import.review.notSure": "Nežinau",
   "import.review.import_one": "Importuoti {count} pokalbį",
-  "import.review.import_few": "Importuoti {count} pokalbius",
   "import.review.import_other": "Importuoti {count} pokalbių",
+  "import.review.import_few": "Importuoti {count} pokalbius",
   "import.review.none": "Pasirinkite pokalbį",
   "import.saving": "Importuojama… {done} / {total}",
   "import.done.title": "Pokalbiai importuoti",
   "import.done.text": "Jie jau čia ir pasieks kitus jūsų įrenginius sinchronizuojant.",
   "import.missing_one": "{count} failas nebuvo eksporte, todėl jo negalima rodyti.",
-  "import.missing_few": "{count} failai nebuvo eksporte, todėl jų negalima rodyti.",
   "import.missing_other": "{count} failų nebuvo eksporte, todėl jų negalima rodyti.",
+  "import.missing_few": "{count} failai nebuvo eksporte, todėl jų negalima rodyti.",
   "import.error.notExport": "Tai nėra WhatsApp arba Telegram eksportas.",
   "import.error.read": "Parley nepavyko perskaityti to failo.",
   "import.viewer.note": "Šifruota visu kelių. „Parley“ negali skaityti šių pokalbių, o jie rodomi visuose jūsų įrenginiuose.",
@@ -59,18 +51,8 @@ export const lt: Translation<typeof en> = {
   "import.how.title": "Kaip eksportuoti",
   "import.how.whatsapp": "WhatsApp atidarykite pokalbį ir pasirinkite Eksportuoti pokalbį. Norėdami importuoti nuotraukas ir balso žinutes, pasirinkite Įtraukti mediją, tada išsaugokite failą.",
   "import.how.telegram": "Telegram Desktop pasirinkite Eksportuoti pokalbių istoriją ir pasirinkite JSON. Tada čia pasirinkite tą failą.",
-  "chats.showUpdates": "Rodyti atnaujinimus",
-  "chats.showUpdatesOn": "Atnaujinimai rodomi pokalbių sąraše",
-  "chats.showUpdatesOff": "Atnaujinimai paslėpti iš pokalbių sąrašo",
-  "notify.testAlert": "Siųsti bandomąjį pranešimą",
-  "notify.testAlertSub": "Po vieną išsiunčiama į kiekvieną jūsų įrenginį",
-  "notify.testAlertOff": "Pirmiausia įjunkite pranešimus aukščiau",
-  "notify.testAlertSend": "Siųsti",
-  "notify.testSent": "Bandomasis pranešimas išsiųstas. Jis turėtų pasiekti per kelias sekundes.",
-  "notify.testNone": "Nė vienas įrenginys dar nenustatytas pranešimams gauti.",
-  "notify.testBody": "Pranešimai veikia šiame įrenginyje.",
   "privacy.messagesQuestion": "Kas gali jums rašyti",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Jei kas nors negali jums rašyti, jam pranešama, kai jis bando pradėti pokalbį.",
   "privacy.noMessagesSub": "Niekas negali pradėti pokalbio su jumis",
   "backup.sub": "Laikykite žinutes faile, kurį atrakina tik jūsų slaptafrazė",
   "backup.saveTitle": "Išsaugoti atsarginę kopiją",
@@ -80,24 +62,146 @@ export const lt: Translation<typeof en> = {
   "backup.save": "Išsaugoti atsarginę kopiją",
   "backup.saving": "Kuriama atsarginė kopija…",
   "backup.saved_one": "Išsaugota atsarginė kopija: {count} žinutė.",
-  "backup.saved_few": "Išsaugota atsarginė kopija: {count} žinutės.",
   "backup.saved_other": "Išsaugota atsarginė kopija: {count} žinučių.",
+  "backup.saved_few": "Išsaugota atsarginė kopija: {count} žinutės.",
   "backup.restoreTitle": "Atkurti atsarginę kopiją",
   "backup.restoreBody": "Pasirinkite atsarginės kopijos failą ir įveskite jo slaptafrazę. Žinutės grįš į šią naršyklę, o puslapis persikraus.",
   "backup.file": "Atsarginės kopijos failas",
   "backup.restore": "Atkurti",
   "backup.restoring": "Atkuriama…",
   "backup.restored_one": "Atkurta {count} žinutė. Perkraunama…",
-  "backup.restored_few": "Atkurtos {count} žinutės. Perkraunama…",
   "backup.restored_other": "Atkurta {count} žinučių. Perkraunama…",
-  back: "Atgal į nustatymus",
-  title: "Nustatymai",
+  "backup.restored_few": "Atkurtos {count} žinutės. Perkraunama…",
+  "section.chatBackup": "Pokalbių atsarginė kopija",
+  "chatBackup.row": "Pokalbių atsarginė kopija",
+  "chatBackup.rowOff": "Išjungta",
+  "chatBackup.rowLast": "Paskutinė atsarginė kopija: {when}",
+  "chatBackup.rowNone": "Įjungta, pirmoji atsarginė kopija dar nebaigta",
+  "chatBackup.offTitle": "Kurkite atsarginę pokalbių kopiją",
+  "chatBackup.offBody": "Susigrąžinkite savo žinutes, jei prarasite ar pakeisite telefoną, nereikalaujant kito įrenginio. Atsarginę kopiją gali atidaryti tik jūsų atkūrimo raktas arba prieigos raktas. Parley to padaryti negali.",
+  "chatBackup.turnOn": "Įjungti atsarginį kopijavimą",
+  "chatBackup.onTitle": "Jūsų pokalbių atsarginė kopija sukurta",
+  "chatBackup.noneYetTitle": "Atsarginis kopijavimas įjungtas",
+  "chatBackup.noneYet": "Pirmoji atsarginė kopija dar nebaigta.",
+  "chatBackup.lastBackup": "Paskutinė atsarginė kopija",
+  "chatBackup.size": "Dydis",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Sukurta šiame įrenginyje",
+  "chatBackup.madeOn": "Sukurta įrenginyje {device}",
+  "chatBackup.otherDevice": "Jūsų atsargines kopijas kuria {device}. Sukurkite atsarginę kopiją dabar, kad jos būtų kuriamos šiame įrenginyje.",
+  "chatBackup.deviceGone": "Įrenginys, kuris kūrė jūsų atsargines kopijas, buvo atjungtas. Sukurkite atsarginę kopiją dabar, kad tęstumėte iš šio įrenginio.",
+  "chatBackup.olderOnServer": "Parley serveryje nurodyta senesnė atsarginė kopija nei paskutinė, kurią sukūrė šis įrenginys, todėl dabar reikia sukurti naują.",
+  "chatBackup.backUpNow": "Kurti atsarginę kopiją dabar",
+  "chatBackup.preparing": "Šifruojamos jūsų žinutės…",
+  "chatBackup.backingUp": "Kuriama atsarginė kopija… {percent}",
+  "chatBackup.sent": "Išsiųsta: {size}, šifruota nuo galo iki galo",
+  "chatBackup.finishing": "Baigiama…",
+  "chatBackup.doneToast": "Jūsų pokalbių atsarginė kopija sukurta.",
+  "chatBackup.settings": "Atsarginė kopija",
+  "chatBackup.frequency": "Kurti atsarginę kopiją automatiškai",
+  "chatBackup.daily": "Kasdien",
+  "chatBackup.dailySub": "Kartą per dieną, kol Parley atidarytas",
+  "chatBackup.weekly": "Kas savaitę",
+  "chatBackup.weeklySub": "Kartą per savaitę, kol Parley atidarytas",
+  "chatBackup.monthly": "Kas mėnesį",
+  "chatBackup.monthlySub": "Kartą per mėnesį, kol Parley atidarytas",
+  "chatBackup.off": "Išjungta",
+  "chatBackup.offSub": "Tik kai paliečiate „Kurti atsarginę kopiją dabar“",
+  "chatBackup.videos": "Įtraukti vaizdo įrašus",
+  "chatBackup.videosOn": "Vaizdo įrašai groja naujame telefone",
+  "chatBackup.videosOff": "Vaizdo įrašai naujame telefone lieka užrakinti",
+  "chatBackup.wifi": "Kurti atsarginę kopiją tik per Wi-Fi",
+  "chatBackup.wifiOn": "Automatinės atsarginės kopijos laukia Wi-Fi",
+  "chatBackup.wifiOff": "Automatinės atsarginės kopijos naudoja ir mobiliuosius duomenis",
+  "chatBackup.settingsNote": "Atsarginėje kopijoje yra jūsų žinučių tekstas ir raktai į jūsų nuotraukas, vaizdo įrašus ir dokumentus. Patys failai lieka Parley serveryje užšifruoti, todėl atsarginė kopija išlieka maža.",
+  "chatBackup.protection": "Šifravimas nuo galo iki galo",
+  "chatBackup.byKey": "Apsaugota atkūrimo raktu",
+  "chatBackup.byKeySub": "Ją atrakina jūsų 64 skaitmenų raktas",
+  "chatBackup.byPasskey": "Apsaugota prieigos raktu",
+  "chatBackup.byPasskeySub": "Ją atrakina jūsų piršto antspaudas, veidas ar ekrano užraktas",
+  "chatBackup.protectionNote": "Parley negali atidaryti jūsų atsarginės kopijos ar nustatyti jos rakto iš naujo. Be jūsų rakto ar prieigos rakto atsarginės kopijos atkurti neįmanoma.",
+  "chatBackup.changeTitle": "Keisti apsaugą",
+  "chatBackup.changeKey": "Keisti atkūrimo raktą",
+  "chatBackup.changeKeySub": "Gaukite naują raktą. Senasis nustos veikti.",
+  "chatBackup.usePasskey": "Vietoj to naudoti prieigos raktą",
+  "chatBackup.usePasskeySub": "Atrakinkite piršto antspaudu, veidu ar ekrano užraktu",
+  "chatBackup.useKey": "Vietoj to naudoti atkūrimo raktą",
+  "chatBackup.useKeySub": "64 skaitmenų raktas, veikiantis bet kuriame telefone",
+  "chatBackup.changeNote": "Jūsų atsarginė kopija iš karto užšifruojama iš naujo. Kai tai atlikta, senoji apsauga nustoja veikti.",
+  "chatBackup.restoreRow": "Atkurti iš atsarginės kopijos",
+  "chatBackup.restoreRowSub": "Susigrąžinkite žinutes šiame įrenginyje iš savo atsarginės kopijos",
+  "chatBackup.fileGroup": "Atsarginės kopijos failas",
+  "chatBackup.fileRow": "Atsarginės kopijos failas",
+  "chatBackup.turnOff": "Išjungti atsarginį kopijavimą",
+  "chatBackup.turnOffSub": "Ištrina jūsų atsarginę kopiją iš Parley serverio",
+  "chatBackup.turnOffTitle": "Išjungti pokalbių atsarginį kopijavimą?",
+  "chatBackup.turnOffBody": "Jūsų atsarginė kopija dabar ištrinama iš Parley serverio. Žinutės jūsų įrenginiuose lieka.",
+  "chatBackup.turnOffAction": "Išjungti",
+  "chatBackup.turnedOff": "Pokalbių atsarginis kopijavimas išjungtas. Jūsų atsarginė kopija ištrinta.",
+  "chatBackup.protectTitle": "Apsaugokite savo atsarginę kopiją",
+  "chatBackup.protectBody": "Pasirinkite, kas atidaro jūsų atsarginę kopiją. Parley jos atidaryti negali ir negali jums nustatyti iš naujo.",
+  "chatBackup.passkeyOption": "Prieigos raktas",
+  "chatBackup.passkeyOptionSub": "Jūsų piršto antspaudas, veidas ar ekrano užraktas. Geriausia, kai jūsų prieigos raktai persikelia kartu su jumis į naują telefoną.",
+  "chatBackup.passkeyNo": "Ši naršyklė negali užrakinti atsarginės kopijos prieigos raktu.",
+  "chatBackup.keyOption": "64 skaitmenų atkūrimo raktas",
+  "chatBackup.keyOptionSub": "Užsirašykite jį arba laikykite slaptažodžių tvarkyklėje. Veikia bet kuriame telefone.",
+  "chatBackup.recommended": "Rekomenduojama",
+  "chatBackup.continue": "Tęsti",
+  "chatBackup.keyTitle": "Jūsų atkūrimo raktas",
+  "chatBackup.keyBody": "Užsirašykite jį arba išsaugokite saugioje vietoje, toliau nuo šio telefono. Jo prireiks pokalbiams atkurti, o Parley jo pakartotinai parodyti negali.",
+  "chatBackup.keyAria": "Atkūrimo raktas, 16 grupių po 4 skaitmenis",
+  "chatBackup.copy": "Kopijuoti",
+  "chatBackup.copied": "Raktas nukopijuotas. Įklijuokite jį saugioje vietoje.",
+  "chatBackup.download": "Išsaugoti kaip failą",
+  "chatBackup.saved": "Raktas išsaugotas",
+  "chatBackup.group": "{n} grupė",
+  "chatBackup.groupDigits": "{n} grupė: {digits}",
+  "chatBackup.confirmTitle": "Patvirtinkite savo raktą",
+  "chatBackup.confirmBody": "Įveskite savo atkūrimo rakto {a} ir {b} grupes, kad žinotumėte, jog jį turite.",
+  "chatBackup.confirmWrong": "Tai nesutampa su jūsų raktu. Patikrinkite tas dvi grupes ir bandykite dar kartą.",
+  "chatBackup.showAgain": "Rodyti raktą",
+  "chatBackup.confirm": "Įjungti atsarginį kopijavimą",
+  "chatBackup.confirmChange": "Naudoti naująjį raktą",
+  "chatBackup.passkeyWaiting": "Naudokite savo prieigos raktą atsarginei kopijai užrakinti…",
+  "chatBackup.passkeyName": "Pokalbių atsarginė kopija",
+  "chatBackup.keyFileTitle": "Parley pokalbių atsarginė kopija: atkūrimo raktas naudotojui @{handle}",
+  "chatBackup.keyFileNote": "Laikykite tai saugioje vietoje, toliau nuo telefono. Tai atidaro jūsų pokalbių atsarginę kopiją, o Parley jos nustatyti iš naujo negali.",
+  "chatBackup.restoreTitle": "Atkurkite savo pokalbius",
+  "chatBackup.restoreFrom": "Atsarginė kopija iš {when}",
+  "chatBackup.restoreSize": "{size}, sukurta įrenginyje {device}",
+  "chatBackup.restoreBody": "Įveskite atkūrimo raktą, kurį išsaugojote įjungdami atsarginį kopijavimą.",
+  "chatBackup.restorePasskeyBody": "Ši atsarginė kopija užrakinta prieigos raktu. Naudokite jį pokalbiams atkurti.",
+  "chatBackup.keyLabel": "Atkūrimo raktas",
+  "chatBackup.keyPlaceholder": "64 skaitmenys",
+  "chatBackup.keyCount": "{count} iš 64 skaitmenų",
+  "chatBackup.restore": "Atkurti",
+  "chatBackup.restorePasskey": "Atkurti prieigos raktu",
+  "chatBackup.notNow": "Ne dabar",
+  "chatBackup.checking": "Tikrinamas jūsų raktas…",
+  "chatBackup.downloading": "{got} iš {total}",
+  "chatBackup.restoring": "Atkuriama… {percent}",
+  "chatBackup.restoredTitle": "Pokalbiai atkurti",
+  "chatBackup.restored_one": "Iš jūsų atsarginės kopijos grįžo {count} žinutė.",
+  "chatBackup.restored_other": "Iš jūsų atsarginės kopijos grįžo {count} žinučių.",
+  "chatBackup.restored_few": "Iš jūsų atsarginės kopijos grįžo {count} žinutės.",
+  "chatBackup.restored_many": "Iš jūsų atsarginės kopijos grįžo {count} žinutės.",
+  "chatBackup.restoredNone": "Viskas, kas buvo jūsų atsarginėje kopijoje, jau buvo šiame įrenginyje.",
+  "chatBackup.restoredNote": "Žinutė, atėjusi po {when}, rodo „Laukiama šios žinutės“, kol bakstelėsite „Paprašyti dar kartą“, kad siuntėjo telefonas ją išsiųstų iš naujo.",
+  "chatBackup.close": "Atlikta",
+  "chatBackup.unlockTitle": "Kurti atsarginę kopiją iš šio įrenginio",
+  "chatBackup.unlockBody": "Vieną kartą įveskite atkūrimo raktą, kad šis įrenginys galėtų kurti jūsų atsargines kopijas.",
+  "chatBackup.unlockPasskeyBody": "Vieną kartą naudokite prieigos raktą, kad šis įrenginys galėtų kurti jūsų atsargines kopijas.",
+  "chatBackup.unlock": "Tęsti",
+  "chatBackup.unlockPasskey": "Naudoti prieigos raktą",
+  "chatBackup.offerOther": "Šį įrenginį taip pat galite patvirtinti telefone ar kompiuteryje, kuriame esate prisijungę.",
+  "back": "Atgal į nustatymus",
+  "title": "Nustatymai",
   "section.account": "Paskyra",
   "section.privacy": "Privatumas",
   "section.devices": "Susieti įrenginiai",
   "section.chats": "Pokalbiai",
   "section.notifications": "Pranešimai",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Prieinamumas",
   "section.storage": "Jūsų duomenys",
   "section.help": "Pagalba ir apie",
@@ -134,6 +238,26 @@ export const lt: Translation<typeof en> = {
   "profile.hint": "Palieskite savo vardą, eilutę ar baneris, kad jį pakeistumėte.",
   "profile.bannerUpdated": "Baneris atnaujintas",
   "profile.bannerRemoved": "Baneris pašalintas",
+  "qr.open": "QR kodas",
+  "qr.title": "QR kodas",
+  "qr.mine": "Mano kodas",
+  "qr.scan": "Nuskaityti kodą",
+  "qr.contact": "Parley kontaktas",
+  "qr.codeLabel": "QR kodas, skirtas rašyti {name} Parley",
+  "qr.private": "Jūsų QR kodas yra privatus. Bet kas, su kuo juo pasidalysite, gali jį nuskaityti ir jums parašyti, net jei rašyti jums gali tik jūsų kontaktai.",
+  "qr.copyLink": "Kopijuoti nuorodą",
+  "qr.copied": "Nuoroda nukopijuota",
+  "qr.shareText": "Parašykite {name} Parley",
+  "qr.reset": "Nustatyti QR kodą iš naujo",
+  "qr.resetTitle": "Nustatyti QR kodą iš naujo?",
+  "qr.resetBody": "Dabartinis jūsų QR kodas ir nuoroda nustos veikti. Visiems, kas juos turi, reikės jūsų naujo kodo.",
+  "qr.resetAction": "Nustatyti iš naujo",
+  "qr.resetDone": "QR kodas nustatytas iš naujo",
+  "qr.pointCamera": "Nukreipkite kamerą į Parley QR kodą",
+  "qr.scanHint": "Nuskaitykite kieno nors Parley QR kodą, kad pamatytumėte, kas tai, ir parašytumėte jam.",
+  "qr.fromPhoto": "Nuskaityti iš nuotraukos",
+  "qr.scanAgain": "Nuskaityti dar kartą",
+  "qr.reading": "Skaitoma nuotrauka…",
   "bump.open": "Susiduokite, kad bendrintumėte",
   "bump.title": "Susiduokite, kad bendrintumėte",
   "bump.listenTitle": "Palieskite telefonus vieną prie kito",
@@ -190,7 +314,7 @@ export const lt: Translation<typeof en> = {
   "twoStep.passwordLabel": "Slaptažodis dviejų žingsnių patvirtinimui išjungti",
   "twoStep.turnOff": "Išjungti",
   "twoStep.turnOffButton": "Išjungti dviejų žingsnių patvirtinimą",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Pridėkite šį raktą į autentifikavimo programėlę, tada įveskite joje rodomą šešių skaitmenų kodą.",
   "twoStep.copyKey": "Kopijuoti sąrankos raktą",
   "twoStep.keyCopied": "Sąrankos raktas nukopijuotas",
   "twoStep.codePlaceholder": "6 skaitmenų kodas",
@@ -222,17 +346,27 @@ export const lt: Translation<typeof en> = {
   "visibility.nobody": "Niekas",
   "privacy.lastSeen": "Paskutinis apsilankymas internete",
   "privacy.lastSeenQuestion": "Kas gali matyti, kada paskutinį kartą buvote prisijungę",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Pasirinkus „Niekas“, jūs taip pat nematysite kitų žmonių paskutinio apsilankymo laiko.",
   "privacy.photo": "Profilio nuotrauka",
   "privacy.photoQuestion": "Kas gali matyti jūsų profilio nuotrauką",
   "privacy.about": "Apie",
   "privacy.aboutQuestion": "Kas gali matyti jūsų eilutę „Apie“",
   "privacy.groups": "Grupės",
   "privacy.groupsQuestion": "Kas gali pridėti jus į grupes",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Kas negali jūsų pridėti, vietoj to gali atsiųsti nuorodą prisijungti.",
   "privacy.calls": "Skambučiai",
+  "privacy.callFiltering": "Skambučiai iš nežinomų žmonių",
+  "privacy.callFilteringNote": "Skambučiai iš jūsų kontaktų visada skamba.",
+  "privacy.filterNever": "Skambėti kaip įprasta",
+  "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
+  "privacy.filterAsk": "Klausti, kodėl skambina",
+  "privacy.filterAskSub": "Skambintojai prisistato ir pasako, kodėl skambina, kol dar neskamba telefonas.",
   "privacy.silenceCalls": "Nutildyti nežinomus skambinančiuosius",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Jie neskamba ir rodomi kaip praleisti skambučiai.",
+  "privacy.protectIp": "Apsaugoti IP adresą skambučiuose",
+  "privacy.protectIpSub": "Skambučiai eina per Parley relę, todėl jūsų IP adresas lieka paslėptas.",
+  "privacy.cameraEffects": "Leisti kameros efektus",
+  "privacy.cameraEffectsSub": "Filtrai ir fonai vaizdo skambučiuose.",
   "privacy.messages": "Žinutės",
   "privacy.readReceipts": "Perskaitymo patvirtinimai",
   "privacy.readReceiptsSub": "Mėlynos varnelės, kai perskaitėte žinutę",
@@ -275,11 +409,14 @@ export const lt: Translation<typeof en> = {
   "chats.timerOffSub": "Išjungta. Naujuose pokalbiuose žinutės lieka",
   "chats.timerOn": "Naujuose pokalbiuose taikoma: {length}",
   "chats.timerOff": "Naujuose pokalbiuose žinutės lieka",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Kiekvienas pokalbis gali pakeisti savo laikmatį informacijos ekrane.",
   "chats.archive": "Archyvas",
   "chats.keepArchived": "Palikti pokalbius archyvuotus",
   "chats.keepArchivedOn": "Naujos žinutės jų neišarchyvuoja",
   "chats.keepArchivedOff": "Naujos žinutės juos grąžina",
+  "chats.showUpdates": "Rodyti atnaujinimus",
+  "chats.showUpdatesOn": "Atnaujinimai rodomi pokalbių sąraše",
+  "chats.showUpdatesOff": "Atnaujinimai paslėpti iš pokalbių sąrašo",
   "chats.links": "Nuorodos",
   "chats.linkPreviews": "Nuorodų peržiūros",
   "chats.linkPreviewsOn": "Kortelės žiniatinklio nuorodoms pokalbiuose",
@@ -287,8 +424,8 @@ export const lt: Translation<typeof en> = {
   "chats.voiceTranscripts": "Balso žinučių transkripcijos",
   "chats.voiceTranscriptsOn": "Balso žinutės gauna rašytinę versiją, siunčiamą kartu su jomis.",
   "chats.voiceTranscriptsOff": "Balso žinutės siunčiamos be rašytinės versijos.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome ir Edge siunčia garsą savo kalbos paslaugai. Kitos naršyklės teksto neteikia.",
+  "chats.linkPreviewsNote": "Parley serveris kiekvieną nuorodą įkelia vieną kartą, kad sukurtų jos kortelę.",
   "chats.history": "Istorija",
   "chats.clearAll": "Išvalyti visus pokalbius",
   "chats.clearAllSub": "Išvalo kiekvieną pokalbį. Pokalbiai lieka jūsų sąraše.",
@@ -297,8 +434,8 @@ export const lt: Translation<typeof en> = {
   "chats.clearAllAction": "Išvalyti visus",
   "chats.cleared": "Visi pokalbiai išvalyti",
   "locked.count_one": "{count} pokalbis, atidaromas su jūsų PIN kodu",
-  "locked.count_few": "{count} pokalbiai, atidaromi su jūsų PIN kodu",
   "locked.count_other": "{count} pokalbių, atidaromų su jūsų PIN kodu",
+  "locked.count_few": "{count} pokalbiai, atidaromi su jūsų PIN kodu",
   "locked.none": "Šiuo metu nieko neužrakinta",
   "locked.start": "Norėdami pradėti, užrakinkite pokalbį iš jo informacijos ekrano",
   "locked.show": "Rodyti pokalbių sąraše",
@@ -309,6 +446,7 @@ export const lt: Translation<typeof en> = {
   "locked.changePinSub": "PIN kodas, kuris atveria visus užrakintus pokalbius",
   "locked.turnOff": "Išjungti pokalbio užraktą",
   "locked.turnOffSub": "Atrakina visus pokalbius ir pamiršta PIN kodą",
+  "locked.note": "Pokalbio užraktas slepia pokalbius nuo pašalinių akių jūsų ekranuose, o jų pranešimuose nerodomi vardai ar tekstas. Užrakinti pokalbiai šifruojami nuo galo iki galo kaip ir visi kiti pokalbiai; PIN kodas juos tik paslepia šiame įrenginyje.",
   "locked.currentPin": "Įveskite dabartinį PIN kodą",
   "locked.currentPinHint": "Tas, kurį naudojate užrakintiems pokalbiams atidaryti.",
   "locked.newPin": "Pasirinkite naują PIN kodą",
@@ -323,6 +461,13 @@ export const lt: Translation<typeof en> = {
   "notify.pushOff": "Įspėjimai išjungti šiai naršyklei",
   "notify.closedOn": "Įjungta šiai naršyklei, net kai Parley uždarytas",
   "notify.closedOff": "Gaukite žinutes ir skambučius šioje naršyklėje, kai Parley uždarytas",
+  "notify.testAlert": "Siųsti bandomąjį pranešimą",
+  "notify.testAlertSub": "Po vieną išsiunčiama į kiekvieną jūsų įrenginį",
+  "notify.testAlertOff": "Pirmiausia įjunkite pranešimus aukščiau",
+  "notify.testAlertSend": "Siųsti",
+  "notify.testSent": "Bandomasis pranešimas išsiųstas. Jis turėtų pasiekti per kelias sekundes.",
+  "notify.testNone": "Nė vienas įrenginys dar nenustatytas pranešimams gauti.",
+  "notify.testBody": "Pranešimai veikia šiame įrenginyje.",
   "notify.blocked": "Užblokuota jūsų naršyklės svetainės nustatymuose",
   "notify.closedUnsupported": "Ši naršyklė negali rodyti įspėjimų, kai Parley uždarytas",
   "notify.messages": "Žinutės",
@@ -331,99 +476,7 @@ export const lt: Translation<typeof en> = {
   "notify.groupsSub": "Naujos žinutės grupėse ir skelbimuose",
   "notify.calls": "Skambučiai",
   "notify.callsSub": "Gaunami balso ir vaizdo skambučiai",
-  "notify.previews": "Rodyti peržiūras",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Garsai",
-  "notify.soundsSub": "Garsas su kiekvienu įspėjimu",
-  "notify.permGranted": "Įjungta, kol Parley atidarytas kitame skirtuke",
-  "notify.permUnsupported": "Šioje naršyklėje nepalaikoma",
-  "notify.permDefault": "Leiskite įspėjimus, kad jie rodytųsi, kai esate kitur",
-  "notify.desktop": "Darbalaukio įspėjimai",
-  "notify.allow": "Leisti",
-  "notify.on": "Įjungta",
-  "notify.off": "Išjungta",
-  "notify.closed": "Įspėjimai, kai Parley uždarytas",
-  "notify.sendFor": "Siųsti man įspėjimus apie",
-  "notify.tone": "Žinutės signalas",
-  "notify.play": "Groti: {tone}",
-  "notify.toneOn": "Groja, kai ateina žinutė, kol Parley atidarytas, nebent tas pokalbis rodomas ekrane arba nutildytas.",
-  "notify.toneOff": "Garsai išjungti, todėl žinutės ateina tyliai. Įjunkite garsus aukščiau, kad girdėtumėte šį signalą.",
-  "notify.footer": "Darbalaukio įspėjimai rodomi, kai Parley atidarytas fono skirtuke. Įspėjimai, kai Parley uždarytas, nustatomi kiekvienai naršyklei atskirai. „iPhone“ ir „iPad“ įrenginiuose pirma pridėkite Parley prie pagrindinio ekrano, tada ten juos įjunkite.",
-  "tone.glass": "Stiklas",
-  "tone.glassHint": "Du ryškūs bakstelėjimai",
-  "tone.pop": "Pop",
-  "tone.popHint": "Greitas kylantis pyptelėjimas",
-  "tone.chime": "Varpelis",
-  "tone.chimeHint": "Trys kylantys garsai",
-  "tone.drop": "Lašas",
-  "tone.dropHint": "Krintantis vandens lašas",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Išsaugota jūsų paskyrai",
-  "storage.chats": "Pokalbiai",
-  "storage.texts": "Tekstinės žinutės",
-  "storage.media": "Nuotraukos, balso žinutės ir lipdukai",
-  "storage.documents": "Dokumentai",
-  "storage.none": "Nėra",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Būsenos",
-  "storage.statusesValue": "{mine} jūsų · {others} iš kitų",
-  "storage.calls": "Skambučių žurnalo įrašai",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Judesys ir kontrastas",
-  "a11y.reduceMotion": "Mažinti judesį",
-  "a11y.reduceMotionSub": "Išjungti daugumą animacijų",
-  "a11y.highContrast": "Didelis kontrastas",
-  "a11y.highContrastSub": "Ryškesni rėmeliai ir tekstas",
-  "a11y.textSize": "Teksto dydis",
-  "a11y.sizeDefault": "Numatytasis",
-  "a11y.sizeLarger": "Didesnis",
-  "a11y.sizeLargest": "Didžiausias",
-  "a11y.textNote": "Tekstas didėja visoje programėlėje.",
-  "help.shortcutsSub": "Paieška, naujas pokalbis, archyvas, siuntimas",
-  "help.questions": "Dažni klausimai",
-  "help.q1": "Kaip surasti kitą žmogų?",
-  "help.a1": "Pokalbių skiltyje bakstelėkite rašymo mygtuką ir ieškokite pagal vardą, naudotojo vardą ar telefono numerį. Žmogus rodomas tik tuo atveju, jei turi Parley paskyrą.",
-  "help.q2": "Kaip pradėti grupę?",
-  "help.a2": "Bakstelėkite rašymo mygtuką, pasirinkite „Nauja grupė“, pasirinkite žmones, tada suteikite grupei pavadinimą.",
-  "help.q3": "Kas yra bendruomenės?",
-  "help.a3": "Bendruomenėje yra skelbimų kanalas, kuriame skelbti gali tik jos administratoriai, ir bet kokios grupės, kurias pradeda jos nariai. Prisijunkite skiltyje Bendruomenės.",
-  "help.q4": "Kaip veikia suplanuoti skambučiai?",
-  "help.q5": "Kaip veikia grupiniai skambučiai?",
-  "help.q6": "Kaip paslėpti pokalbį?",
-  "help.a6": "Atidarykite jo informacijos ekraną ir įjunkite Pokalbio užraktą. Jis perkeliamas į Užrakintus pokalbius pokalbių viršuje, kurie atidaromi su jūsų PIN kodu.",
-  "help.version": "Parley {version}",
-  "home.pick": "Pasirinkite skiltį, kad pamatytumėte ir pakeistumėte jos nustatymus.",
-  "chats.theme": "Pokalbio tema",
-  "wallpaper.plain": "Paprasta",
-  "wallpaper.photo": "Jūsų nuotrauka",
-  "wallpaper.upload": "Įkelti nuotrauką",
-  "wallpaper.change": "Keisti nuotrauką",
-  "wallpaper.uploading": "Nuotrauka įkeliama…",
-  "wallpaper.photoSet": "Nuotrauka nustatyta kaip pokalbio tema",
-  "wallpaper.photoRemoved": "Nuotrauka pašalinta",
-  "wallpaper.remove": "Pašalinti nuotrauką",
-  "privacy.seen": "Ką mato kiti",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Bet kas Parley",
-  "privacy.contactsSub": "Žmonės, su kuriais esate kalbėję ar skambinę",
-  "privacy.hiddenSub": "Paslėpta visiems",
-  "privacy.noAddSub": "Niekas negali jūsų pridėti",
-  "privacy.photoNote": "Žmonės, kurie negali matyti jūsų nuotraukos, mato jūsų inicialus.",
-  "privacy.blockedTitle": "Užblokuoti",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Norėdami kam nors užblokuoti, atidarykite jo pokalbio informaciją.",
-  "privacy.unblock": "Atblokuoti",
-  "privacy.unblockName": "Atblokuoti {name}",
-  "notify.style": "Įspėjimo stilius",
-  "notify.reactions": "Reakcijos",
-  "notify.reactionsSub": "Kai kas nors reaguoja į jūsų žinutę",
-  "chats.callLog": "Skambučių istorija",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Skambučių istorija saugoma, kol ji ištrinama",
-  "chats.callLogOn": "Skambučių įrašai ištrinami po {length}",
-  "chats.fullQuality": "Siųsti nuotraukas visa kokybe",
-  "chats.fullQualitySub": "Nuotraukos išlaiko dydį ir detales",
+  "clockOff": "Jūsų įrenginio laikrodis rodo {minutes} min. neteisingą laiką, todėl jūsų siunčiamų žinučių laikas gali būti neteisingas. Įjunkite automatinę datą ir laiką įrenginio nustatymuose.",
   "appLock.title": "Programėlės užraktas",
   "appLock.note": "Reikalauja PIN kodo, kad šiame įrenginyje atidarytumėte Parley. Tai ne jūsų telefono užraktas. PIN kodas saugomas tik šiame įrenginyje ir užrakina ekraną; pokalbiai lieka tokie, kokie buvo.",
   "appLock.onSub": "Įjungta. Parley prašo savo PIN kodo po to, kai buvote išėję",
@@ -451,13 +504,61 @@ export const lt: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley užrakintas",
   "appLock.lockedSub": "Įveskite programėlės užrakto PIN kodą, kad atidarytumėte",
   "appLock.unlock": "Atrakinti",
-  "clockOff": "Jūsų įrenginio laikrodis rodo {minutes} min. neteisingą laiką, todėl jūsų siunčiamų žinučių laikas gali būti neteisingas. Įjunkite automatinę datą ir laiką įrenginio nustatymuose.",
-  "home.invite": "Pakviesti draugą",
-  "home.inviteSub": "Nusiųsti kam nors Parley nuorodą",
-  "home.inviteText": "Prisijunk prie manęs Parley",
-  "help.feedbackSub": "Pasakykite komandai, kas veikia, o kas ne",
-  "help.privacy": "Privatumo politika",
-  "help.privacySub": "Kaip Parley tvarko jūsų duomenis",
+  "appLock.biometric": "Atrakinti pirštų atspaudu arba veidu",
+  "appLock.useBiometric": "Naudoti pirštų atspaudą arba veidą",
+  "appLock.biometricReason": "Atrakinti Parley",
+  "import.media.clear": "Išvalyti mediją",
+  "import.media.clearTitle": "Ištrinti mediją iš visų jūsų įrenginių?",
+  "import.media.clearText": "Šio pokalbio nuotraukos, vaizdo įrašai ir failai bus pašalinti iš visų jūsų įrenginių. Žinutės liks.",
+  "import.media.clearConfirm": "Išvalyti mediją",
+  "import.media.cleared": "Medija ištrinta",
+  "chats.callLog": "Skambučių istorija",
+  "chats.fullQuality": "Siųsti nuotraukas visa kokybe",
+  "chats.fullQualitySub": "Nuotraukos išlaiko dydį ir detales",
+  "chats.callLogOff": "Skambučių istorija saugoma, kol ji ištrinama",
+  "chats.callLogOn": "Skambučių įrašai ištrinami po {length}",
+  "chats.callLogNote": "Senesni skambučiai ištrinami automatiškai.",
+  "notify.reactions": "Reakcijos",
+  "notify.reactionsSub": "Kai kas nors reaguoja į jūsų žinutę",
+  "notify.previews": "Rodyti peržiūras",
+  "notify.previewsSub": "Rodyti naujų žinučių tekstą pranešime",
+  "notify.sounds": "Garsai",
+  "notify.soundsSub": "Garsas su kiekvienu įspėjimu",
+  "notify.permGranted": "Įjungta, kol Parley atidarytas kitame skirtuke",
+  "notify.permUnsupported": "Šioje naršyklėje nepalaikoma",
+  "notify.permDefault": "Leiskite įspėjimus, kad jie rodytųsi, kai esate kitur",
+  "notify.desktop": "Darbalaukio įspėjimai",
+  "notify.allow": "Leisti",
+  "notify.on": "Įjungta",
+  "notify.off": "Išjungta",
+  "notify.closed": "Įspėjimai, kai Parley uždarytas",
+  "notify.sendFor": "Siųsti man įspėjimus apie",
+  "notify.tone": "Žinutės signalas",
+  "notify.play": "Groti: {tone}",
+  "notify.toneOn": "Groja, kai ateina žinutė, kol Parley atidarytas, nebent tas pokalbis rodomas ekrane arba nutildytas.",
+  "notify.toneOff": "Garsai išjungti, todėl žinutės ateina tyliai. Įjunkite garsus aukščiau, kad girdėtumėte šį signalą.",
+  "notify.footer": "Darbalaukio įspėjimai rodomi, kai Parley atidarytas fono skirtuke. Įspėjimai, kai Parley uždarytas, nustatomi kiekvienai naršyklei atskirai. „iPhone“ ir „iPad“ įrenginiuose pirma pridėkite Parley prie pagrindinio ekrano, tada ten juos įjunkite.",
+  "tone.glass": "Stiklas",
+  "tone.glassHint": "Du ryškūs bakstelėjimai",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Greitas kylantis pyptelėjimas",
+  "tone.chime": "Varpelis",
+  "tone.chimeHint": "Trys kylantys garsai",
+  "tone.drop": "Lašas",
+  "tone.dropHint": "Krintantis vandens lašas",
+  "tone.silent": "Be garso",
+  "tone.silentHint": "Be garso",
+  "storage.saved": "Išsaugota jūsų paskyrai",
+  "storage.chats": "Pokalbiai",
+  "storage.texts": "Tekstinės žinutės",
+  "storage.media": "Nuotraukos, balso žinutės ir lipdukai",
+  "storage.documents": "Dokumentai",
+  "storage.none": "Nėra",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Būsenos",
+  "storage.statusesValue": "{mine} jūsų · {others} iš kitų",
+  "storage.calls": "Skambučių žurnalo įrašai",
+  "storage.note": "Pokalbiai saugomi Parley serveryje, todėl juos rodo kiekvienas įrenginys, kuriame prisijungiate.",
   "storage.sent": "Išsiųsta",
   "storage.received": "Gauta",
   "storage.mediaSent": "Išsiųstos nuotraukos, vaizdo įrašai, balso žinutės ir failai",
@@ -465,313 +566,230 @@ export const lt: Translation<typeof en> = {
   "storage.lessData": "Skambučiams naudoti mažiau duomenų",
   "storage.lessDataOn": "Žemesnė kokybė, mažiau duomenų",
   "storage.lessDataOff": "Visa kokybė",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Sumažina skambučių kokybę, kad skambučiai naudotų mažiau mobiliųjų duomenų.",
   "storage.usage": "Tinklo naudojimas",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Apsaugoti IP adresą skambučiuose",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Leisti kameros efektus",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Skambučiai iš nežinomų žmonių",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Skambėti kaip įprasta",
-  "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
-  "privacy.filterAsk": "Klausti, kodėl skambina",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Skaičiuojama nuo {date}. Skambučiai neįtraukti.",
+  "storage.resetUsage": "Nustatyti statistiką iš naujo",
+  "storage.power": "Energijos taupymas",
+  "storage.powerOff": "Išjungta",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automatinis",
+  "storage.powerNote": "Sustabdo daugumą judesio ir paveikslėlių, kad Parley naudotų mažiau akumuliatoriaus energijos.",
+  "storage.powerAutoNote": "Įsijungia pats, kai akumuliatoriaus įkrova mažesnė nei {percent} ir įrenginys nekraunamas.",
+  "storage.powerAutoNow": "Įjungta dabar: akumuliatoriaus įkrova {percent}.",
+  "storage.powerAutoUnknown": "Ši naršyklė nenurodo akumuliatoriaus įkrovos, todėl „Automatinis“ čia lieka išjungtas.",
+  "a11y.motion": "Judesys ir kontrastas",
+  "a11y.reduceMotion": "Mažinti judesį",
+  "a11y.reduceMotionSub": "Išjungti daugumą animacijų",
+  "a11y.highContrast": "Didelis kontrastas",
+  "a11y.highContrastSub": "Ryškesni rėmeliai ir tekstas",
+  "a11y.textSize": "Teksto dydis",
+  "a11y.sizeDefault": "Numatytasis",
+  "a11y.sizeLarger": "Didesnis",
+  "a11y.sizeLargest": "Didžiausias",
+  "a11y.textNote": "Tekstas didėja visoje programėlėje.",
   "help.setupSub": "Jūsų vardas ir nuotrauka, pokalbiai, kuriuos norite perkelti, ir pranešimai",
+  "help.shortcutsSub": "Paieška, naujas pokalbis, archyvas, siuntimas",
+  "help.questions": "Dažni klausimai",
+  "help.q1": "Kaip surasti kitą žmogų?",
+  "help.a1": "Pokalbių skiltyje bakstelėkite rašymo mygtuką ir ieškokite pagal vardą, naudotojo vardą ar telefono numerį. Žmogus rodomas tik tuo atveju, jei turi Parley paskyrą.",
+  "help.q2": "Kaip pradėti grupę?",
+  "help.a2": "Bakstelėkite rašymo mygtuką, pasirinkite „Nauja grupė“, pasirinkite žmones, tada suteikite grupei pavadinimą.",
+  "help.q3": "Kas yra bendruomenės?",
+  "help.a3": "Bendruomenėje yra skelbimų kanalas, kuriame skelbti gali tik jos administratoriai, ir bet kokios grupės, kurias pradeda jos nariai. Prisijunkite skiltyje Bendruomenės.",
+  "help.q4": "Kaip veikia suplanuoti skambučiai?",
   "help.a4": "Atidarykite Skambučius ir palieskite „Suplanuoti“ arba palieskite „Suplanuoti“ kieno nors informacijoje. Pasirinkite, su kuo, dieną ir laiką. Parley jums primins likus penkioms minutėms, o skambutis pradedamas iš jo kortelės skiltyje „Artėjantys“.",
+  "help.q5": "Kaip veikia grupiniai skambučiai?",
   "help.a5": "Grupėje palieskite skambučio mygtuką. Balso ar vaizdo skambutis skambina visiems laisviems grupės nariams; balso pokalbis neskambina niekam, o kiti prisijungia, kada nori. Bet kuris grupės narys gali prisijungti prie vykstančio skambučio iš juostos pokalbio viršuje. Iki 16 žmonių.",
-  "locked.note": "Pokalbio užraktas slepia pokalbius nuo pašalinių akių jūsų ekranuose, o jų pranešimuose nerodomi vardai ar tekstas. Užrakinti pokalbiai šifruojami nuo galo iki galo kaip ir visi kiti pokalbiai; PIN kodas juos tik paslepia šiame įrenginyje.",
-  "qr.open": "QR kodas",
-  "qr.title": "QR kodas",
-  "qr.mine": "Mano kodas",
-  "qr.scan": "Nuskaityti kodą",
-  "qr.contact": "Parley kontaktas",
-  "qr.codeLabel": "QR kodas, skirtas rašyti {name} Parley",
-  "qr.private": "Jūsų QR kodas yra privatus. Bet kas, su kuo juo pasidalysite, gali jį nuskaityti ir jums parašyti, net jei rašyti jums gali tik jūsų kontaktai.",
-  "qr.copyLink": "Kopijuoti nuorodą",
-  "qr.copied": "Nuoroda nukopijuota",
-  "qr.shareText": "Parašykite {name} Parley",
-  "qr.reset": "Nustatyti QR kodą iš naujo",
-  "qr.resetTitle": "Nustatyti QR kodą iš naujo?",
-  "qr.resetBody": "Dabartinis jūsų QR kodas ir nuoroda nustos veikti. Visiems, kas juos turi, reikės jūsų naujo kodo.",
-  "qr.resetAction": "Nustatyti iš naujo",
-  "qr.resetDone": "QR kodas nustatytas iš naujo",
-  "qr.pointCamera": "Nukreipkite kamerą į Parley QR kodą",
-  "qr.scanHint": "Nuskaitykite kieno nors Parley QR kodą, kad pamatytumėte, kas tai, ir parašytumėte jam.",
-  "qr.fromPhoto": "Nuskaityti iš nuotraukos",
-  "qr.scanAgain": "Nuskaityti dar kartą",
-  "qr.reading": "Skaitoma nuotrauka…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "Kaip paslėpti pokalbį?",
+  "help.a6": "Atidarykite jo informacijos ekraną ir įjunkite Pokalbio užraktą. Jis perkeliamas į Užrakintus pokalbius pokalbių viršuje, kurie atidaromi su jūsų PIN kodu.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Pasirinkite skiltį, kad pamatytumėte ir pakeistumėte jos nustatymus.",
+  "chats.theme": "Pokalbio tema",
+  "wallpaper.plain": "Paprasta",
+  "wallpaper.photo": "Jūsų nuotrauka",
+  "wallpaper.upload": "Įkelti nuotrauką",
+  "wallpaper.change": "Keisti nuotrauką",
+  "wallpaper.uploading": "Nuotrauka įkeliama…",
+  "wallpaper.photoSet": "Nuotrauka nustatyta kaip pokalbio tema",
+  "wallpaper.photoRemoved": "Nuotrauka pašalinta",
+  "wallpaper.remove": "Pašalinti nuotrauką",
+  "privacy.seen": "Ką mato kiti",
+  "privacy.seenNote": "Mano kontaktai yra žmonės, su kuriais esate kalbėję ar skambinę.",
+  "privacy.everyoneSub": "Bet kas Parley",
+  "privacy.contactsSub": "Žmonės, su kuriais esate kalbėję ar skambinę",
+  "privacy.hiddenSub": "Paslėpta visiems",
+  "privacy.noAddSub": "Niekas negali jūsų pridėti",
+  "privacy.photoNote": "Žmonės, kurie negali matyti jūsų nuotraukos, mato jūsų inicialus.",
+  "privacy.blockedTitle": "Užblokuoti",
+  "privacy.blockedNote": "Užblokuoti žmonės negali jums rašyti, skambinti ar matyti jūsų profilio.",
+  "privacy.howToBlock": "Norėdami kam nors užblokuoti, atidarykite jo pokalbio informaciją.",
+  "privacy.unblock": "Atblokuoti",
+  "privacy.unblockName": "Atblokuoti {name}",
+  "notify.style": "Įspėjimo stilius",
+  "home.invite": "Pakviesti draugą",
+  "home.inviteSub": "Nusiųsti kam nors Parley nuorodą",
+  "home.inviteText": "Prisijunk prie manęs Parley",
+  "help.feedbackSub": "Pasakykite komandai, kas veikia, o kas ne",
+  "help.privacy": "Privatumo politika",
+  "help.privacySub": "Kaip Parley tvarko jūsų duomenis",
+  "section.manageStorage": "Tvarkyti saugyklą",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kai išjungta, nuotraukos prieš siunčiant sumažinamos.",
+  "storage.device": "Šiame įrenginyje",
+  "storage.manage": "Tvarkyti saugyklą",
+  "storage.manageSub": "{size} medijos šiame įrenginyje",
+  "storage.manageSubNone": "Šiame įrenginyje dar nėra išsaugotos medijos",
+  "storage.network": "Tinklas",
+  "autoDownload.title": "Automatinis medijos atsisiuntimas",
+  "autoDownload.mobile": "Naudojant mobiliuosius duomenis",
+  "autoDownload.wifi": "Prisijungus prie Wi-Fi",
+  "autoDownload.none": "Jokios medijos",
+  "autoDownload.all": "Visa medija",
+  "autoDownload.photos": "Nuotraukos",
+  "autoDownload.audio": "Garsas",
+  "autoDownload.videos": "Vaizdo įrašai",
+  "autoDownload.documents": "Dokumentai",
+  "autoDownload.audioSub": "Balso žinutės ir garso failai",
+  "autoDownload.documentsSub": "Laikomi šiame įrenginyje, todėl atsidaro iš karto",
+  "autoDownload.note": "Jūsų pačių medija rodoma visada. Kompiuteriai visada laikomi Wi-Fi.",
+  "autoDownload.sheetNote": "Tai, kas pažymėta, šiame tinkle atsisiunčiama automatiškai. Kita laukia palietimo.",
+  "quality.title": "Medijos įkėlimo kokybė",
+  "quality.row": "Nuotraukos ir vaizdo įrašai",
+  "quality.standard": "Standartinė kokybė",
+  "quality.standardSub": "Mažesnė ir greičiau išsiunčiama, geriausia mobiliesiems duomenims",
+  "quality.hd": "HD kokybė",
+  "quality.hdSub": "Ryškesnė ir maždaug keturis kartus didesnė",
+  "quality.note": "Kiekvieną nuotrauką ir vaizdo įrašą vis tiek galima išsiųsti kitaip: prieš siųsdami palieskite HD.",
+  "manage.onDevice": "Medija šiame įrenginyje",
+  "manage.legendMedia": "Medija",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Saugykla, kurią ši naršyklė suteikia Parley: {media} medijos, {other} kitų duomenų, {free} laisva",
+  "manage.honest": "Ištrynus čia atlaisvinama vietos tik šiame įrenginyje. Failai atsisiunčiami iš naujo, kai juos atidarote.",
+  "manage.review": "Peržiūrėti ir ištrinti elementus",
+  "manage.large": "Didesni nei 5 MB",
+  "manage.chats": "Pokalbiai",
+  "manage.statuses": "Būsenos atnaujinimai",
+  "manage.other": "Other media",
+  "manage.otherSub": "Iš pokalbių, kurių ši naršyklė neseniai neatidarė",
+  "manage.count_one": "{count} failas · {size}",
+  "manage.count_other": "{count} failų · {size}",
+  "manage.count_few": "{count} failai · {size}",
+  "manage.count_many": "{count} failo · {size}",
+  "manage.files_one": "{count} failas",
+  "manage.files_other": "{count} failų",
+  "manage.files_few": "{count} failai",
+  "manage.files_many": "{count} failo",
+  "manage.emptyTitle": "Čia dar nieko nėra",
+  "manage.emptyText": "Medija, kurią atidarote, laikoma šiame įrenginyje, todėl niekada neatsisiunčiama du kartus.",
+  "manage.sort": "Rūšiuoti",
+  "manage.largest": "Didžiausi",
+  "manage.newest": "Naujausi",
+  "manage.selectAll": "Pasirinkti visus",
+  "manage.selectNone": "Nepasirinkti nė vieno",
+  "manage.selected_one": "Pasirinktas {count} · {size}",
+  "manage.selected_other": "Pasirinkta {count} · {size}",
+  "manage.selected_few": "Pasirinkti {count} · {size}",
+  "manage.selected_many": "Pasirinkta {count} · {size}",
+  "manage.delete": "Ištrinti iš šio įrenginio",
+  "manage.deleteTitle_one": "Ištrinti {count} failą iš šio įrenginio?",
+  "manage.deleteTitle_other": "Ištrinti {count} failų iš šio įrenginio?",
+  "manage.deleteTitle_few": "Ištrinti {count} failus iš šio įrenginio?",
+  "manage.deleteTitle_many": "Ištrinti {count} failo iš šio įrenginio?",
+  "manage.deleteBody": "Jie lieka pokalbyje. Atidarius jie atsisiunčiami iš Parley serverio iš naujo.",
+  "manage.freeUp": "Atlaisvinti vietos",
+  "manage.freeUpTitle": "Atlaisvinti {size}?",
+  "manage.freeUpBody": "Žinutės lieka. Šio pokalbio nuotraukos, vaizdo įrašai, balso žinutės ir dokumentai pašalinami iš šio įrenginio ir atsisiunčiami iš naujo, kai juos atidarote.",
+  "manage.freed": "Atlaisvinta: {size}",
+  "manage.pick": "Pasirinkti: {name}",
+  "manage.chatEmpty": "Iš šio pokalbio šiame įrenginyje nieko nėra",
+  "manage.back": "Atgal į Tvarkyti saugyklą",
+  "manage.file": "Failas",
+  "section.payments": "Mokėjimai",
+  "home.paymentsSub": "Jūsų UPI ID mokėjimo užklausoms",
+  "payments.yourId": "Jūsų UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Įveskite UPI ID, pavyzdžiui, name@bank.",
+  "payments.nameLabel": "Mokėtojams rodomas vardas",
+  "payments.sealedNote": "Užšifruota tik jūsų pačių įrenginiams. Kiti jį mato tik jūsų siunčiamose mokėjimo kortelėse.",
+  "payments.saved": "UPI ID išsaugotas",
+  "payments.cantSave": "Šis įrenginys dar negali jo išsaugoti. Atidarykite Parley viename iš kitų savo įrenginių ir bandykite dar kartą.",
+  "payments.emptyTitle": "Pridėkite savo UPI ID",
+  "payments.emptyBody": "Kad žmonės galėtų jums sumokėti iš mokėjimo užklausos savo UPI programėlėje. Jis užšifruotas jūsų įrenginiams; kiti jį mato tik jūsų siunčiamose kortelėse.",
+  "payments.add": "Pridėti UPI ID",
+  "payments.change": "Keisti UPI ID",
+  "payments.shownAs": "Rodoma kaip {name}",
+  "payments.idNote": "Jūsų siunčiamose mokėjimo užklausose yra šis UPI ID, užšifruotas kortelėje.",
+  "payments.showQr": "Rodyti mano UPI QR kodą",
+  "payments.showQrSub": "Kodas, kurį kiekvienas gali nuskaityti, kad jums sumokėtų",
+  "payments.qrLabel": "UPI QR kodas mokėjimui {name}",
+  "payments.qrScan": "Nuskaitykite bet kuria UPI programėle, kad sumokėtumėte",
+  "payments.remove": "Pašalinti UPI ID",
+  "payments.removeTitle": "Pašalinti jūsų UPI ID?",
+  "payments.removeBody": "Jis pašalinamas iš visų jūsų įrenginių. Jau išsiųstos kortelės išsaugo jose esantį UPI ID.",
+  "payments.lockedTitle": "Išsaugota jūsų kituose įrenginiuose",
+  "payments.lockedSub": "Užšifruota, kad ją galėtų perskaityti tik jūsų įrenginiai",
+  "payments.lockedNote": "Jis bus rodomas čia, kai vienas iš jūsų kitų įrenginių su atidarytu Parley atsiųs šiam raktą.",
+  "payments.lockedForm": "Jūsų išsaugotas UPI ID užšifruotas jūsų kitiems įrenginiams ir čia dar negali būti perskaitytas. Atidarykite Parley viename iš jų arba įveskite jį čia.",
+  "payments.howTitle": "Kaip veikia mokėjimai",
+  "payments.how1": "Pasirinkus Pridėti → Mokėjimas pokalbyje prašoma, kad kas nors jums sumokėtų, padalijama sąskaita grupėje arba sumokama kam nors. „Mokėti per UPI“ atidaro paties mokėtojo UPI programėlę su jau įvesta suma; kompiuteryje rodomas nuskaitomas UPI QR kodas.",
+  "payments.how2": "Parley neperveda pinigų ir nemato mokėjimų. „Sumokėta“ ir „Gauta“ yra tai, ką žmonės paliečia kortelėje, todėl patikrinkite savo UPI programėlę ar banką.",
+  "payments.how3": "Kortelės šifruojamos nuo galo iki galo: serveris niekada nemato sumos, pastabos ar niekieno UPI ID.",
+  "import.auto": "Kiekvienas failo pokalbis importuojamas iš karto. Parley kiekviename suranda jūsų vardą.",
+  "import.source.whatsapp": "Pasirinkite eksportuotą .zip arba .txt",
+  "import.source.telegram": "Pasirinkite eksportuotą result.json",
+  "chatBackup.downloaded": "Atsisiųsta",
+  "chats.callLogKeep": "Laikyti, kol ištrinsiu",
+  "chats.callLogKeepSub": "Skambučiai lieka, kol juos ištrinate.",
+  "chats.callLogDay": "1 diena",
+  "chats.callLogDaySub": "Skambučiai ištrinami po vienos dienos.",
+  "chats.callLogWeek": "1 savaitė",
+  "chats.callLogWeekSub": "Skambučiai ištrinami po savaitės.",
+  "chats.callLogQuarter": "3 mėnesiai",
+  "chats.callLogQuarterSub": "Skambučiai ištrinami po trijų mėnesių.",
+  "data.downloadAction": "Atsisiųsti",
+  "data.started": "Atsisiuntimas pradėtas",
   "data.preparing": "Ruošiama jūsų atsisiuntimo kopija",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Būsena",
+  "notify.statusSub": "Pranešimai, kai kas nors jus mini būsenos atnaujinime",
+  "notify.outgoingSound": "Siunčiamų žinučių garsas",
+  "notify.outgoingSoundSub": "Paleidžia pokalbio toną, kai siunčiate žinutę",
+  "security.title": "Sauga",
+  "security.notify": "Saugos pranešimai",
+  "appearance.themeAuto": "Automatinė",
+  "appearance.themeNote": "Automatinė seka jūsų telefono šviesaus ar tamsaus režimo nustatymą.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Gaukite pranešimą kituose savo įrenginiuose, kai kas nors prisijungia prie jūsų paskyros naujoje vietoje.",
+  "security.alertTitle": "Naujas prisijungimas prie jūsų paskyros",
+  "security.alertBody": "{device}. Jei tai nebuvote jūs, atjunkite jį skiltyje Nustatymai → Susieti įrenginiai.",
+  "strict.group": "Griežtasis režimas",
+  "strict.title": "Griežtasis režimas",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Tiems, kurie gali tapti taikiniu: žurnalistams, aktyvistams, visuomenės veikėjams ar žmonėms, kurie yra persekiojami.",
+  "strict.onNote": "Jo pakeisti nustatymai užfiksuojami, kol jis įjungtas. Išjungus jie grįžta į ankstesnę būseną.",
+  "strict.held": "Tai nustato griežtasis režimas. Išjunkite jį, jei norite pakeisti.",
+  "strict.heldShort": "Išjungta, kol įjungtas griežtasis režimas",
+  "strict.askTitle": "Įjungti griežtąjį režimą?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Saugos pranešimai lieka įjungti",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Įjungti",
+  "strict.turnedOn": "Griežtasis režimas įjungtas",
+  "strict.turnedOff": "Griežtasis režimas išjungtas. Jūsų nustatymai grįžo į ankstesnę būseną.",
 };

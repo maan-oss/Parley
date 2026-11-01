@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const kk: Translation<typeof en> = {
-  "new.chooseContacts": "Контактілерді таңдаңыз",
-  "new.checkContacts_one": "{count} контактіні тексеріңіз",
-  "new.checkContacts_other": "{count} контактіні тексеріңіз",
-  "new.noNumbers": "Контактілеріңіздің ешқайсысында нөмір жоқ.",
-  "new.contactsDenied": "Parley-ге контактілеріңізге қол жеткізу керек. Телефон параметрлерінде рұқсат беріңіз.",
   "imported": "Импортталған чаттар",
+  "new.scanQr": "QR кодын сканерлеу",
+  "new.scanQrHint": "Біреудің кодын сканерлеп, оған хабар жазыңыз",
+  "contactLink.message": "Хабар жазу",
+  "contactLink.opening": "Ашылуда…",
+  "contactLink.notNow": "Қазір емес",
+  "contactLink.self": "Бұл — өзіңіздің QR кодыңыз. Адамдар сізге хабар жазу үшін оны сканерлейді.",
+  "contactLink.signedOut": "{name} адамына хабар жазу үшін Parley-ге кіріңіз.",
+  "contactLink.invalidTitle": "Бұл QR коды енді жарамсыз",
+  "contactLink.invalidText": "Ол қайта орнатылған болуы мүмкін. Адамнан оның қазіргі кодын не сілтемесін сұраңыз.",
+  "contactLink.openParley": "Parley ашу",
   "new.fromContacts": "Телефон контактілерінен",
   "new.fromContactsHint": "Контактілеріңіздегі нөмірлерді тексеру",
   "new.importing": "Тексерілуде…",
   "new.importNote": "Parley бұл нөмірлерді бір рет тексереді және ешқайсысын сақтамайды.",
   "new.importNone": "Бұл нөмірлердің ешқайсысы Parley-де жоқ.",
-  title: "Чаттар",
-  backToChats: "Чаттарға қайту",
-  archived: "Мұрағат",
-  locked: "Құлыпталған чаттар",
-  starred: "Жұлдызшаланған хабарлар",
-  newChat: "Жаңа чат",
-  messageYourself: "Өзіңізге хабар жазу",
-  messageYourselfHint: "Өзіңізге арналған жазбалар мен еске салғыштар",
-  hideList: "Чаттарды жасыру",
-  showList: "Чаттарды көрсету",
-  lockAgain: "Чаттарды қайта құлыптау",
-  lockedHidden: "Құлыпталған чаттар қайтадан жасырылды",
-  lockedNote: "PIN-кодпен ашпайынша, олар Чаттар мен іздеуде көрінбейді. Олардың хабарландыруында аты немесе мәтіні көрсетілмейді.",
-  lockedNew: "Құлыпталған чаттар, жаңа хабарлар",
-  typing: "жазып жатыр",
-  typingNames_one: "{names} жазып жатыр",
-  typingNames_other: "{names} жазып жатыр",
-  recording: "аудио жазып жатыр",
-  recordingNames_one: "{names} аудио жазып жатыр",
-  recordingNames_other: "{names} аудио жазып жатыр",
-  mentionYou: "@сіз",
-  mentioned: "Сізді атады",
-  unread_one: "{count} оқылмаған",
-  unread_other: "{count} оқылмаған",
-  unreadMuted_one: "{count} оқылмаған, дыбысы өшірілген",
-  unreadMuted_other: "{count} оқылмаған, дыбысы өшірілген",
-  selected_one: "{count} таңдалды",
-  selected_other: "{count} таңдалды",
+  "new.chooseContacts": "Контактілерді таңдаңыз",
+  "new.checkContacts_one": "{count} контактіні тексеріңіз",
+  "new.checkContacts_other": "{count} контактіні тексеріңіз",
+  "new.noNumbers": "Контактілеріңіздің ешқайсысында нөмір жоқ.",
+  "new.contactsDenied": "Parley-ге контактілеріңізге қол жеткізу керек. Телефон параметрлерінде рұқсат беріңіз.",
+  "title": "Чаттар",
+  "backToChats": "Чаттарға қайту",
+  "archived": "Мұрағат",
+  "locked": "Құлыпталған чаттар",
+  "starred": "Жұлдызшаланған хабарлар",
+  "newChat": "Жаңа чат",
+  "messageYourself": "Өзіңізге хабар жазу",
+  "messageYourselfHint": "Өзіңізге арналған жазбалар мен еске салғыштар",
+  "hideList": "Чаттарды жасыру",
+  "showList": "Чаттарды көрсету",
+  "lockAgain": "Чаттарды қайта құлыптау",
+  "lockedHidden": "Құлыпталған чаттар қайтадан жасырылды",
+  "lockedNote": "PIN-кодпен ашпайынша, олар Чаттар мен іздеуде көрінбейді. Олардың хабарландыруында аты немесе мәтіні көрсетілмейді.",
+  "lockedNew": "Құлыпталған чаттар, жаңа хабарлар",
+  "typing": "жазып жатыр",
+  "typingNames_one": "{names} жазып жатыр",
+  "typingNames_other": "{names} жазып жатыр",
+  "recording": "аудио жазып жатыр",
+  "recordingNames_one": "{names} аудио жазып жатыр",
+  "recordingNames_other": "{names} аудио жазып жатыр",
+  "recordingVideo": "бейне жазып жатыр",
+  "recordingVideoNames_one": "{names} бейне жазып жатыр",
+  "recordingVideoNames_other": "{names} бейне жазып жатыр",
+  "mentionYou": "@сіз",
+  "mentioned": "Сізді атады",
+  "unread_one": "{count} оқылмаған",
+  "unread_other": "{count} оқылмаған",
+  "unreadMuted_one": "{count} оқылмаған, дыбысы өшірілген",
+  "unreadMuted_other": "{count} оқылмаған, дыбысы өшірілген",
+  "selected_one": "{count} таңдалды",
+  "selected_other": "{count} таңдалды",
   "filter.label": "Чаттарды сүзу",
   "filter.all": "Барлығы",
   "filter.unread": "Оқылмаған",
   "filter.groups": "Топтар",
   "filter.personal": "Жеке",
+  "filter.favorites": "Таңдаулылар",
+  "favorites.title": "Таңдаулылар",
+  "favorites.add": "Таңдаулыларға қосу",
+  "favorites.remove": "Таңдаулылардан алып тастау",
+  "favorites.added": "{name} таңдаулыларға қосылды",
+  "favorites.removed": "{name} таңдаулылардан алынды",
+  "favorites.full": "Таңдаулылар толы ({max}). Алдымен біреуін алып тастаңыз.",
+  "favorites.edit": "Таңдаулыларды өңдеу",
+  "favorites.editNote": "Таңдаған адамдар мен топтар сіз қойған ретпен тұрады. Олар Чаттардағы “Таңдаулылар” бөлімінде және Қоңыраулардың жоғарғы жағында көрінеді. Жылжыту үшін тұтқасынан сүйреңіз.",
+  "favorites.none": "Әзірге таңдаулылар жоқ",
+  "favorites.noneHint": "Жиі сөйлесетін адамдар мен топтарды қосыңыз, сонда оларға бір түртумен жетесіз.",
+  "favorites.emptyText": "Ең жиі ашатын чаттарыңызды қосыңыз, олар осында сіз қойған ретпен тұрады.",
+  "favorites.emptyAction": "Таңдаулыларды қосу",
+  "favorites.addTitle": "Таңдаулыларға қосу",
+  "favorites.addMore": "Адамдарды немесе топтарды қосу",
+  "favorites.addOne": "{name} қосу",
+  "favorites.search": "Чаттарды іздеу",
+  "favorites.noMatch": "Қосатын чат қалмады",
+  "favorites.count": "{max} ішінен {shown}",
+  "favorites.move": "{name} жылжыту",
+  "favorites.removeOne": "{name} адамын таңдаулылардан алып тастау",
+  "favorites.group": "Топ",
+  "favorites.person": "Контакт",
+  "favorites.rowTitle": "Таңдаулы",
+  "favorites.rowHint": "Таңдаулыларда көрсетіледі",
   "folders.new": "Жаңа қалта",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Қалтаны өңдеу",
   "folders.name": "Қалта атауы",
   "folders.chats": "Осы қалтадағы чаттар",
@@ -95,12 +140,12 @@ export const kk: Translation<typeof en> = {
   "desktop.title": "Компьютерге арналған Parley",
   "desktop.hint": "Бастау үшін чатты таңдаңыз. Барлық чат пен хабарды іздеу үшін {keys} басыңыз.",
   "desktop.signedIn": "{name} ретінде кірдіңіз",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "Аты, пайдаланушы аты немесе телефон нөмірі",
   "new.broadcastHint": "Бір хабар, әр адамға жеке жіберіледі",
   "new.contacts": "Контактілеріңіз",
@@ -122,7 +167,7 @@ export const kk: Translation<typeof en> = {
   "group.created": "“{name}” тобы құрылды",
   "starredEmpty.title": "Жұлдызшаланған хабарлар жоқ",
   "starredEmpty.text": "Хабарды басып тұрыңыз, содан кейін Жұлдызша қоюды таңдаңыз. Ол осында көрінеді.",
-  starredUnstar: "Жұлдызшаны алу",
+  "starredUnstar": "Жұлдызшаны алу",
   "nav.label": "Негізгі",
   "nav.chats": "Чаттар",
   "nav.people": "Адамдар",
@@ -131,7 +176,7 @@ export const kk: Translation<typeof en> = {
   "nav.calls": "Қоңыраулар",
   "nav.settings": "Баптаулар",
   "nav.updatesNew": "{label}, жаңа жаңалықтар",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Сіздің профиліңіз",
   "nav.search": "Іздеу (Ctrl K)",
   "nav.themeLight": "Тақырып: ашық",
@@ -140,6 +185,9 @@ export const kk: Translation<typeof en> = {
   "connection.connecting": "Қосылуда…",
   "connection.waiting": "Желіні күтуде",
   "connection.back": "Қосылды",
+  "update.ready": "Жаңарту дайын",
+  "update.restart": "Қайта іске қосу",
+  "update.later": "Қазір емес",
   "nav.unread_one": "{label}, {count} оқылмаған хабар",
   "nav.unread_other": "{label}, {count} оқылмаған хабар",
   "palette.placeholder": "Чаттар мен хабарларды іздеу",
@@ -147,7 +195,7 @@ export const kk: Translation<typeof en> = {
   "palette.fromYou": "Сіз: {text}",
   "palette.contact": "Контакт",
   "palette.group": "Топ",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” сұранысына ешқандай сәйкестік жоқ.",
   "palette.move": "жылжыту",
   "palette.open": "ашу",
@@ -155,18 +203,20 @@ export const kk: Translation<typeof en> = {
   "alert.locked": "Құлыпталған чаттағы жаңа хабар",
   "alert.newMessage": "Жаңа хабар",
   "alert.mentioned": "{name} сізді {chat} чатында атады",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Жаңартылды",
   "search.archived": "Мұрағатталған чаттарда іздеу",
   "search.messages": "Хабарлар",
+  "search.groupsInCommon": "Ортақ топтар",
+  "search.withNames": "Қатысушылар: {names}",
   "swipe.mute": "Дыбысын өшіру",
   "swipe.unmute": "Дыбысын қосу",
   "swipe.read": "Оқылған",
   "swipe.unread": "Оқылмаған",
-  archivedKeep: "Жаңа хабарлар келгенде бұл чаттар мұрағатта қалады.",
-  archivedReturn: "Жаңа хабар келгенде чат Чаттарға қайтады.",
+  "archivedKeep": "Жаңа хабарлар келгенде бұл чаттар мұрағатта қалады.",
+  "archivedReturn": "Жаңа хабар келгенде чат Чаттарға қайтады.",
   "palette.recent": "Соңғы чаттар",
-  resizeList: "Чаттар тізімінің енін өзгерту",
+  "resizeList": "Чаттар тізімінің енін өзгерту",
   "empty.showAll": "Барлық чаттарды көрсету",
   "feedback.title": "Қатені хабарлау",
   "feedback.intro": "Не дұрыс болмағанын айтыңыз",
@@ -196,135 +246,92 @@ export const kk: Translation<typeof en> = {
   "nav.theme": "Тақырып",
   "nav.themeLightShort": "Ашық",
   "nav.themeDarkShort": "Қараңғы",
-  "recordingVideo": "бейне жазып жатыр",
-  "recordingVideoNames_one": "{names} бейне жазып жатыр",
-  "recordingVideoNames_other": "{names} бейне жазып жатыр",
-  "new.scanQr": "QR кодын сканерлеу",
-  "new.scanQrHint": "Біреудің кодын сканерлеп, оған хабар жазыңыз",
-  "contactLink.message": "Хабар жазу",
-  "contactLink.opening": "Ашылуда…",
-  "contactLink.notNow": "Қазір емес",
-  "contactLink.self": "Бұл — өзіңіздің QR кодыңыз. Адамдар сізге хабар жазу үшін оны сканерлейді.",
-  "contactLink.signedOut": "{name} адамына хабар жазу үшін Parley-ге кіріңіз.",
-  "contactLink.invalidTitle": "Бұл QR коды енді жарамсыз",
-  "contactLink.invalidText": "Ол қайта орнатылған болуы мүмкін. Адамнан оның қазіргі кодын не сілтемесін сұраңыз.",
-  "contactLink.openParley": "Parley ашу",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Хабар сұраныстары",
+  "requests.row_one": "Хабар сұраныстары, {count} күтуде",
+  "requests.row_other": "Хабар сұраныстары, {count} күтуде",
+  "requests.note": "Контактілеріңізде жоқ адамдардан келген хабарлар. Олар дыбыс шығармайды, ал сіз қабылдағанша жіберуші оларды оқығаныңызды білмейді.",
+  "requests.search": "Сұраныстарды іздеу",
+  "requests.empty": "Хабар сұраныстары жоқ",
+  "requests.accept": "Қабылдау",
+  "requests.delete": "Жою",
+  "requests.block": "Бөгеу",
+  "requests.report": "Шағымдану",
+  "requests.accepted": "{name} Чаттарға көшірілді",
+  "requests.deleted": "Сұраныс жойылды",
+  "requests.blocked": "{name} бөгелді",
+  "requests.blockTitle": "{name} адамын бөгеу керек пе?",
+  "requests.blockBody": "Олар сізге хабар жібере де, қоңырау шала да алмайды, ал бұл сұраныс жойылады.",
+  "requests.panel": "Хабар сұранысы",
+  "requests.notContact": "{name} контактілеріңізде жоқ",
+  "requests.noGroups": "Ортақ топтар жоқ",
+  "requests.oneGroup": "Екеуіңіз де {name} тобындасыздар",
+  "requests.groups_one": "{count} ортақ топ",
+  "requests.groups_other": "{count} ортақ топ",
+  "requests.explain": "Сіз қабылдағанша олар хабарларын оқығаныңызды білмейді. Жауап беру де сұранысты қабылдайды.",
+  "requests.scam": "Алаяқтық болуы мүмкін",
+  "requests.addedBy": "Қосқан: {name} · Қарау үшін түртіңіз",
+  "requests.reviewGroup": "Сіздің қарауыңызды күтуде",
+  "reminder.alertTitle": "Еске салғыш",
+  "reminder.alertBody": "Сіз бір хабар туралы еске салуды сұрағансыз",
+  "reminder.menu": "Еске салу",
+  "reminder.menuSet": "Еске салғыш · {when}",
+  "reminder.title": "Осы хабар туралы еске салу",
+  "reminder.inHour": "1 сағаттан кейін",
+  "reminder.tonight": "Бүгін кешке",
+  "reminder.tomorrow": "Ертең таңертең",
+  "reminder.custom": "Күн мен уақытты таңдау",
+  "reminder.setAt": "{when} еске салу",
+  "reminder.setFor": "Еске салғыш орнатылды: {when}",
+  "reminder.tomorrowAt": "Ертең, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Еске салғышты жою",
+  "reminder.removed": "Еске салғыш жойылды",
+  "reminder.badTime": "Қазірден бастап бір минуттан бір жылға дейінгі уақытты таңдаңыз.",
+  "reminder.note": "Бұл еске салғышты тек сіз көресіз. Оның не туралы екені құрылғыларыңызда шифрланған: Parley сервері тек қашан еске салу керегін ғана сақтайды.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name}, “{chat}” чатында: {text}",
+  "reminder.from": "{name} жіберген хабар",
+  "reminder.fromIn": "{name} жіберген хабар, “{chat}” чатында",
+  "reminder.yours": "Сіздің хабарыңыз",
+  "reminder.yoursIn": "Сіздің хабарыңыз, “{chat}” чатында",
+  "reminder.open": "Хабарға өту",
+  "reminder.dismiss": "Еске салғышты жабу",
+  "reminder.gone": "Бұл хабар енді чатта жоқ",
+  "reminder.set": "Еске салғыш орнатылды",
+  "alerts.off": "Жұмыс үстеліндегі хабарландырулар өшірулі",
+  "alerts.dismiss": "Жабу",
+  "select.start": "Чаттарды таңдау",
+  "select.count": "{count} таңдалды",
+  "select.cancel": "Таңдауды болдырмау",
+  "select.bar": "Таңдалған чаттарға арналған әрекеттер",
+  "select.read": "Оқылған деп белгілеу",
+  "select.archive": "Мұрағатқа салу",
+  "select.favourite": "Таңдаулыға қосу",
+  "select.unfavourite": "Таңдаулыдан алу",
+  "select.mute": "Дыбысын өшіру",
+  "select.unmute": "Дыбысын қосу",
+  "select.delete": "Жою",
+  "select.deleteTitle": "Таңдалған чаттар жойылсын ба?",
+  "select.deleteBody": "Олар хабарларымен бірге Чаттар тізімінен кетеді. Олардың ішіндегі топтан алдымен шығасыз.",
+  "select.deleteAction": "Чаттарды жою",
+  "folders.addTo": "Қалтаға қосу",
+  "folders.addToRow": "Осы чат үшін қалта таңдаңыз",
+  "folders.addToHint": "Осы чат көрінуі тиіс қалталарды белгілеңіз.",
+  "folders.addToNone": "Сізде әлі қалта жоқ. Қалта жасап, осы чатты оған қосыңыз.",
+  "folders.saved": "Қалталар сақталды",
+  "select.marked_one": "{count} чат оқылған деп белгіленді",
+  "select.marked_other": "{count} чат оқылған деп белгіленді",
+  "select.archived_one": "{count} чат мұрағатқа салынды",
+  "select.archived_other": "{count} чат мұрағатқа салынды",
+  "select.deleted_one": "{count} чат жойылды",
+  "select.deleted_other": "{count} чат жойылды",
+  "select.muted_one": "{count} чаттың дыбысы өшірілді",
+  "select.muted_other": "{count} чаттың дыбысы өшірілді",
+  "select.unmuted_one": "{count} чаттың дыбысы қосылды",
+  "select.unmuted_other": "{count} чаттың дыбысы қосылды",
+  "select.favourited_one": "{count} чат таңдаулыларға қосылды",
+  "select.favourited_other": "{count} чат таңдаулыларға қосылды",
+  "select.unfavourited_one": "{count} чат таңдаулылардан алынды",
+  "select.unfavourited_other": "{count} чат таңдаулылардан алынды",
+  "alert.reacted": "Хабарыңызға реакция қойды",
 };

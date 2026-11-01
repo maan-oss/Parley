@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sq: Translation<typeof en> = {
-  "new.chooseContacts": "Zgjidh kontaktet",
-  "new.checkContacts_one": "Kontrollo {count} kontakt",
-  "new.checkContacts_other": "Kontrollo {count} kontakte",
-  "new.noNumbers": "Asnjë nga kontaktet tuaja nuk ka numër.",
-  "new.contactsDenied": "Parley ka nevojë për qasje te kontaktet tuaja. Lejoje në cilësimet e telefonit tuaj.",
   "imported": "Biseda të importuara",
+  "new.scanQr": "Skano kodin QR",
+  "new.scanQrHint": "Shkruajini dikujt duke skanuar kodin e tij",
+  "contactLink.message": "Mesazh",
+  "contactLink.opening": "Duke hapur…",
+  "contactLink.notNow": "Jo tani",
+  "contactLink.self": "Ky është kodi juaj QR. Të tjerët e skanojnë për t’ju shkruar.",
+  "contactLink.signedOut": "Hyni në Parley për t’i shkruar {name}.",
+  "contactLink.invalidTitle": "Ky kod QR nuk është më i vlefshëm",
+  "contactLink.invalidText": "Mund të jetë rivendosur. Kërkojini personit kodin ose linkun e tij aktual.",
+  "contactLink.openParley": "Hap Parley",
   "new.fromContacts": "Nga kontaktet e telefonit tuaj",
   "new.fromContactsHint": "Kontrolloni numrat nga kontaktet tuaja",
   "new.importing": "Duke kontrolluar…",
   "new.importNote": "Parley i kontrollon këta numra vetëm një herë dhe nuk mban asnjërin prej tyre.",
   "new.importNone": "Asnjë prej këtyre numrave nuk është në Parley.",
-  title: "Bisedat",
-  backToChats: "Kthehu te bisedat",
-  archived: "Të arkivuara",
-  locked: "Bisedat e kyçura",
-  starred: "Mesazhet me yll",
-  newChat: "Bisedë e re",
-  messageYourself: "Shkruaj vetes",
-  messageYourselfHint: "Shënime dhe kujtesa për veten",
-  hideList: "Fshih bisedat",
-  showList: "Shfaq bisedat",
-  lockAgain: "Kyç përsëri bisedat",
-  lockedHidden: "Bisedat e kyçura janë fshehur përsëri",
-  lockedNote: "Fshihen nga Bisedat dhe kërkimi, derisa t’i hapni me PIN-in tuaj. Njoftimet prej tyre nuk shfaqin emra apo tekst.",
-  lockedNew: "Biseda të kyçura, mesazhe të reja",
-  typing: "po shkruan",
-  typingNames_one: "{names} po shkruan",
-  typingNames_other: "{names} po shkruajnë",
-  recording: "po regjistron audio",
-  recordingNames_one: "{names} po regjistron audio",
-  recordingNames_other: "{names} po regjistrojnë audio",
-  mentionYou: "@ju",
-  mentioned: "Të ka përmendur",
-  unread_one: "{count} i palexuar",
-  unread_other: "{count} të palexuara",
-  unreadMuted_one: "{count} i palexuar, i heshtur",
-  unreadMuted_other: "{count} të palexuara, të heshtura",
-  selected_one: "{count} e zgjedhur",
-  selected_other: "{count} të zgjedhura",
+  "new.chooseContacts": "Zgjidh kontaktet",
+  "new.checkContacts_one": "Kontrollo {count} kontakt",
+  "new.checkContacts_other": "Kontrollo {count} kontakte",
+  "new.noNumbers": "Asnjë nga kontaktet tuaja nuk ka numër.",
+  "new.contactsDenied": "Parley ka nevojë për qasje te kontaktet tuaja. Lejoje në cilësimet e telefonit tuaj.",
+  "title": "Bisedat",
+  "backToChats": "Kthehu te bisedat",
+  "archived": "Të arkivuara",
+  "locked": "Bisedat e kyçura",
+  "starred": "Mesazhet me yll",
+  "newChat": "Bisedë e re",
+  "messageYourself": "Shkruaj vetes",
+  "messageYourselfHint": "Shënime dhe kujtesa për veten",
+  "hideList": "Fshih bisedat",
+  "showList": "Shfaq bisedat",
+  "lockAgain": "Kyç përsëri bisedat",
+  "lockedHidden": "Bisedat e kyçura janë fshehur përsëri",
+  "lockedNote": "Fshihen nga Bisedat dhe kërkimi, derisa t’i hapni me PIN-in tuaj. Njoftimet prej tyre nuk shfaqin emra apo tekst.",
+  "lockedNew": "Biseda të kyçura, mesazhe të reja",
+  "typing": "po shkruan",
+  "typingNames_one": "{names} po shkruan",
+  "typingNames_other": "{names} po shkruajnë",
+  "recording": "po regjistron audio",
+  "recordingNames_one": "{names} po regjistron audio",
+  "recordingNames_other": "{names} po regjistrojnë audio",
+  "recordingVideo": "po regjistron video",
+  "recordingVideoNames_one": "{names} po regjistron video",
+  "recordingVideoNames_other": "{names} po regjistrojnë video",
+  "mentionYou": "@ju",
+  "mentioned": "Të ka përmendur",
+  "unread_one": "{count} i palexuar",
+  "unread_other": "{count} të palexuara",
+  "unreadMuted_one": "{count} i palexuar, i heshtur",
+  "unreadMuted_other": "{count} të palexuara, të heshtura",
+  "selected_one": "{count} e zgjedhur",
+  "selected_other": "{count} të zgjedhura",
   "filter.label": "Filtro bisedat",
   "filter.all": "Të gjitha",
   "filter.unread": "Të palexuara",
   "filter.groups": "Grupet",
   "filter.personal": "Personale",
+  "filter.favorites": "Të preferuarat",
+  "favorites.title": "Të preferuarat",
+  "favorites.add": "Shto te të preferuarat",
+  "favorites.remove": "Hiq nga të preferuarat",
+  "favorites.added": "{name} u shtua te të preferuarat",
+  "favorites.removed": "{name} u hoq nga të preferuarat",
+  "favorites.full": "Të preferuarat janë plot ({max}). Hiqni një së pari.",
+  "favorites.edit": "Redakto të preferuarat",
+  "favorites.editNote": "Personat dhe grupet që zgjidhni, sipas radhës suaj. Shfaqen te Të preferuarat në Bisedat, dhe personat në krye të Telefonatave. Tërhiqni një prej tyre nga doreza për ta zhvendosur.",
+  "favorites.none": "Ende asnjë e preferuar",
+  "favorites.noneHint": "Shtoni personat dhe grupet me të cilët flisni më shumë, që t’i arrini me një prekje.",
+  "favorites.emptyText": "Shtoni bisedat që hapni më shpesh dhe ato presin këtu sipas radhës suaj.",
+  "favorites.emptyAction": "Shto të preferuara",
+  "favorites.addTitle": "Shto te të preferuarat",
+  "favorites.addMore": "Shto persona ose grupe",
+  "favorites.addOne": "Shto {name}",
+  "favorites.search": "Kërko bisedat",
+  "favorites.noMatch": "Nuk ka më biseda për të shtuar",
+  "favorites.count": "{shown} nga {max}",
+  "favorites.move": "Zhvendos {name}",
+  "favorites.removeOne": "Hiq {name} nga të preferuarat",
+  "favorites.group": "Grup",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "E preferuar",
+  "favorites.rowHint": "Shfaqet te Të preferuarat",
   "folders.new": "Dosje e re",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Redakto dosjen",
   "folders.name": "Emri i dosjes",
   "folders.chats": "Bisedat në këtë dosje",
@@ -95,11 +140,11 @@ export const sq: Translation<typeof en> = {
   "desktop.title": "Parley për desktop",
   "desktop.hint": "Zgjidhni një bisedë për të filluar. Përdorni {keys} për të kërkuar në çdo bisedë dhe mesazh.",
   "desktop.signedIn": "Keni hyrë si {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Hapësirë",
   "new.search": "Emri, emri i përdoruesit ose numri i telefonit",
   "new.broadcastHint": "Një mesazh, i dërguar secilit veç e veç",
@@ -122,7 +167,7 @@ export const sq: Translation<typeof en> = {
   "group.created": "Grupi “{name}” u krijua",
   "starredEmpty.title": "Nuk ka mesazhe me yll",
   "starredEmpty.text": "Shtypni dhe mbani mesazhin, pastaj zgjidhni “Vëri yll”. Do të shfaqet këtu.",
-  starredUnstar: "Hiq yllin nga mesazhi",
+  "starredUnstar": "Hiq yllin nga mesazhi",
   "nav.label": "Kryesore",
   "nav.chats": "Biseda",
   "nav.people": "Persona",
@@ -131,7 +176,7 @@ export const sq: Translation<typeof en> = {
   "nav.calls": "Telefonata",
   "nav.settings": "Cilësimet",
   "nav.updatesNew": "{label}, përditësime të reja",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profili juaj",
   "nav.search": "Kërko (Ctrl K)",
   "nav.themeLight": "Tema: e çelët",
@@ -140,6 +185,9 @@ export const sq: Translation<typeof en> = {
   "connection.connecting": "Duke u lidhur…",
   "connection.waiting": "Duke pritur rrjetin",
   "connection.back": "I lidhur",
+  "update.ready": "Përditësimi është gati",
+  "update.restart": "Rinis",
+  "update.later": "Jo tani",
   "nav.unread_one": "{label}, {count} mesazh i palexuar",
   "nav.unread_other": "{label}, {count} mesazhe të palexuara",
   "palette.placeholder": "Kërko bisedat dhe mesazhet",
@@ -147,7 +195,7 @@ export const sq: Translation<typeof en> = {
   "palette.fromYou": "Ju: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Grup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Asgjë nuk përputhet me “{query}”.",
   "palette.move": "lëviz",
   "palette.open": "hap",
@@ -155,18 +203,20 @@ export const sq: Translation<typeof en> = {
   "alert.locked": "Mesazh i ri në një bisedë të kyçur",
   "alert.newMessage": "Mesazh i ri",
   "alert.mentioned": "{name} të ka përmendur në {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Gjithçka është e përditësuar",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Gjithçka është e përditësuar",
   "search.archived": "Kërko në bisedat e arkivuara",
   "search.messages": "Mesazhet",
+  "search.groupsInCommon": "Grupe të përbashkëta",
+  "search.withNames": "Me {names}",
   "swipe.mute": "Heshto",
   "swipe.unmute": "Hiq heshtjen",
   "swipe.read": "Lexuar",
   "swipe.unread": "Palexuar",
-  archivedKeep: "Këto biseda mbeten të arkivuara kur vijnë mesazhe të reja.",
-  archivedReturn: "Një bisedë kthehet te Bisedat kur vjen një mesazh i ri.",
+  "archivedKeep": "Këto biseda mbeten të arkivuara kur vijnë mesazhe të reja.",
+  "archivedReturn": "Një bisedë kthehet te Bisedat kur vjen një mesazh i ri.",
   "palette.recent": "Bisedat e fundit",
-  resizeList: "Ndrysho madhësinë e listës së bisedave",
+  "resizeList": "Ndrysho madhësinë e listës së bisedave",
   "empty.showAll": "Shfaq të gjitha bisedat",
   "feedback.title": "Raporto një gabim",
   "feedback.intro": "Na tregoni çfarë shkoi keq",
@@ -196,135 +246,92 @@ export const sq: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "E çelët",
   "nav.themeDarkShort": "E errët",
-  "recordingVideo": "po regjistron video",
-  "recordingVideoNames_one": "{names} po regjistron video",
-  "recordingVideoNames_other": "{names} po regjistrojnë video",
-  "new.scanQr": "Skano kodin QR",
-  "new.scanQrHint": "Shkruajini dikujt duke skanuar kodin e tij",
-  "contactLink.message": "Mesazh",
-  "contactLink.opening": "Duke hapur…",
-  "contactLink.notNow": "Jo tani",
-  "contactLink.self": "Ky është kodi juaj QR. Të tjerët e skanojnë për t’ju shkruar.",
-  "contactLink.signedOut": "Hyni në Parley për t’i shkruar {name}.",
-  "contactLink.invalidTitle": "Ky kod QR nuk është më i vlefshëm",
-  "contactLink.invalidText": "Mund të jetë rivendosur. Kërkojini personit kodin ose linkun e tij aktual.",
-  "contactLink.openParley": "Hap Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Kërkesat për mesazhe",
+  "requests.row_one": "Kërkesat për mesazhe, {count} në pritje",
+  "requests.row_other": "Kërkesat për mesazhe, {count} në pritje",
+  "requests.note": "Mesazhe nga persona që nuk janë në kontaktet tuaja. Nuk bëjnë zë, dhe dërguesi nuk do ta dijë që i keni lexuar derisa t’i pranoni.",
+  "requests.search": "Kërko kërkesat",
+  "requests.empty": "Asnjë kërkesë për mesazhe",
+  "requests.accept": "Prano",
+  "requests.delete": "Fshi",
+  "requests.block": "Blloko",
+  "requests.report": "Raporto",
+  "requests.accepted": "{name} u zhvendos te Bisedat",
+  "requests.deleted": "Kërkesa u fshi",
+  "requests.blocked": "{name} u bllokua",
+  "requests.blockTitle": "Të bllokohet {name}?",
+  "requests.blockBody": "Nuk do të mund t’ju shkruajë ose t’ju telefonojë, dhe kjo kërkesë fshihet.",
+  "requests.panel": "Kërkesë për mesazh",
+  "requests.notContact": "{name} nuk është në kontaktet tuaja",
+  "requests.noGroups": "Asnjë grup i përbashkët",
+  "requests.oneGroup": "Të dy jeni në {name}",
+  "requests.groups_one": "{count} grup i përbashkët",
+  "requests.groups_other": "{count} grupe të përbashkëta",
+  "requests.explain": "Nuk do ta dinë që i keni lexuar mesazhet e tyre derisa të pranoni. Edhe përgjigjja e pranon.",
+  "requests.scam": "Mashtrim i mundshëm",
+  "requests.addedBy": "Shtuar nga {name} · Prekni për ta shqyrtuar",
+  "requests.reviewGroup": "Pret shqyrtimin tuaj",
+  "reminder.alertTitle": "Kujtesë",
+  "reminder.alertBody": "Keni kërkuar të kujtoheni për një mesazh",
+  "reminder.menu": "Më kujto",
+  "reminder.menuSet": "Kujtesë · {when}",
+  "reminder.title": "Më kujto për këtë mesazh",
+  "reminder.inHour": "Pas 1 ore",
+  "reminder.tonight": "Sonte",
+  "reminder.tomorrow": "Nesër në mëngjes",
+  "reminder.custom": "Zgjidh ditën dhe orën",
+  "reminder.setAt": "Më kujto {when}",
+  "reminder.setFor": "Kujtesa u vendos për {when}",
+  "reminder.tomorrowAt": "Nesër, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Hiq kujtesën",
+  "reminder.removed": "Kujtesa u hoq",
+  "reminder.badTime": "Zgjidhni një orë nga një minutë nga tani deri në një vit përpara.",
+  "reminder.note": "Vetëm ju e shihni këtë kujtesë. Për çfarë bëhet fjalë është e mbyllur në pajisjet tuaja: serveri i Parley mban vetëm kur të kujtoheni.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} në {chat}: {text}",
+  "reminder.from": "Një mesazh nga {name}",
+  "reminder.fromIn": "Një mesazh nga {name} në {chat}",
+  "reminder.yours": "Mesazhi juaj",
+  "reminder.yoursIn": "Mesazhi juaj në {chat}",
+  "reminder.open": "Shko te mesazhi",
+  "reminder.dismiss": "Mbyll kujtesën",
+  "reminder.gone": "Ky mesazh nuk është më në bisedë",
+  "reminder.set": "Kujtesa u vendos",
+  "alerts.off": "Njoftimet e desktopit janë të çaktivizuara",
+  "alerts.dismiss": "Mbyll",
+  "select.start": "Zgjidh bisedat",
+  "select.count": "{count} të zgjedhura",
+  "select.cancel": "Anulo zgjedhjen",
+  "select.bar": "Veprime për bisedat e zgjedhura",
+  "select.read": "Shëno si të lexuara",
+  "select.archive": "Arkivo",
+  "select.favourite": "E preferuar",
+  "select.unfavourite": "Jo e preferuar",
+  "select.mute": "Hesht",
+  "select.unmute": "Hiq heshtjen",
+  "select.delete": "Fshi",
+  "select.deleteTitle": "Të fshihen bisedat e zgjedhura?",
+  "select.deleteBody": "Largohen nga lista e Bisedave tuaja bashkë me mesazhet e tyre. Nëse mes tyre ka një grup, largoheni fillimisht prej tij.",
+  "select.deleteAction": "Fshi bisedat",
+  "folders.addTo": "Shto në dosje",
+  "folders.addToRow": "Zgjidhni një dosje për këtë bisedë",
+  "folders.addToHint": "Shënoni dosjet nën të cilat duhet të shfaqet kjo bisedë.",
+  "folders.addToNone": "Nuk keni ende dosje. Krijoni një dhe shtojeni këtë bisedë në të.",
+  "folders.saved": "Dosjet u ruajtën",
+  "select.marked_one": "{count} bisedë u shënua si e lexuar",
+  "select.marked_other": "{count} biseda u shënuan si të lexuara",
+  "select.archived_one": "{count} bisedë u arkivua",
+  "select.archived_other": "{count} biseda u arkivuan",
+  "select.deleted_one": "{count} bisedë u fshi",
+  "select.deleted_other": "{count} biseda u fshinë",
+  "select.muted_one": "{count} bisedë u heshtua",
+  "select.muted_other": "{count} biseda u heshtën",
+  "select.unmuted_one": "U hoq heshtja për {count} bisedë",
+  "select.unmuted_other": "U hoq heshtja për {count} biseda",
+  "select.favourited_one": "{count} bisedë u shtua te të preferuarat",
+  "select.favourited_other": "{count} biseda u shtuan te të preferuarat",
+  "select.unfavourited_one": "{count} bisedë u hoq nga të preferuarat",
+  "select.unfavourited_other": "{count} biseda u hoqën nga të preferuarat",
+  "alert.reacted": "Reagoi ndaj mesazhit tuaj",
 };

@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const et: Translation<typeof en> = {
-  privacyButton: "Oleku privaatsus",
-  newText: "Uus tekstiline olek",
+  "privacyButton": "Oleku privaatsus",
+  "newText": "Uus tekstiline olek",
   "mine.title": "Minu olek",
   "mine.label_one": "Minu olek, {count} uuendus",
   "mine.label_other": "Minu olek, {count} uuendust",
@@ -12,19 +12,19 @@ export const et: Translation<typeof en> = {
   "mine.summary_other": "{count} uuendust · {time}",
   "mine.tapToAdd": "Olekuuenduse lisamiseks puudutage",
   "mine.addMore": "Lisa minu olekule",
-  recent: "Hiljutised uuendused",
-  viewed: "Vaadatud uuendused",
-  muted: "Vaigistatud uuendused",
+  "recent": "Hiljutised uuendused",
+  "viewed": "Vaadatud uuendused",
+  "muted": "Vaigistatud uuendused",
   "empty.title": "Teie kontaktidelt pole veel uuendusi",
   "empty.text": "Alustamiseks jagage mõtet, fotot või lühikest videot.",
-  mute: "Vaigista uuendused",
-  unmute: "Tühista uuenduste vaigistus",
-  mutedToast: "{name} uuendused vaigistatud",
-  unmutedToast: "{name} uuenduste vaigistus tühistatud",
-  newUpdate: "Uus uuendus",
+  "mute": "Vaigista uuendused",
+  "unmute": "Tühista uuenduste vaigistus",
+  "mutedToast": "{name} uuendused vaigistatud",
+  "unmutedToast": "{name} uuenduste vaigistus tühistatud",
+  "newUpdate": "Uus uuendus",
   "tile.photo": "fotouuendus",
   "tile.video": "videouuendus",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} uuendus",
   "tile.labelMany_other": "{name}: {what}, {count} uuendust",
   "tile.more": "Veel: {name}",
@@ -72,7 +72,7 @@ export const et: Translation<typeof en> = {
   "story.views_other": "{count} vaatamist",
   "story.reactions_one": "{count} reaktsioon",
   "story.reactions_other": "{count} reaktsiooni",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Kiirreaktsioonid",
   "story.reactWith": "Reageeri: {emoji}",
   "story.moreReactions": "Rohkem reaktsioone",
@@ -123,11 +123,24 @@ export const et: Translation<typeof en> = {
   "mine.retryLabel": "Minu olek: uuendust ei saadetud. Proovige uuesti",
   "mine.discard": "Loobu saatmata uuendusest",
   "time.justNow": "Just praegu",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Sulge jagamata",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Kirjatüüp: {name}",
   "compose.backgrounds": "Taustad",
+  "bg.teal": "Sinakasroheline",
+  "bg.green": "Roheline",
+  "bg.blue": "Sinine",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violetne",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Roosa",
+  "bg.coral": "Korall",
+  "bg.orange": "Oranž",
+  "bg.amber": "Merevaik",
+  "bg.slate": "Hallikassinine",
+  "bg.midnight": "Tumesinine",
+  "bg.cream": "Kreem",
   "compose.audience": "Kes seda näeb: {audience}",
   "compose.tooLongTitle": "See video on {length}",
   "compose.tooLongText": "Videouuendus võib olla kuni {max} sekundit. Valige lühem klipp.",
@@ -139,111 +152,98 @@ export const et: Translation<typeof en> = {
   "font.mono": "Kirjutusmasin",
   "story.more": "Veel valikuid",
   "story.message": "Saada sõnum: {name}",
-  "bg.teal": "Sinakasroheline",
-  "bg.green": "Roheline",
-  "bg.blue": "Sinine",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violetne",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Roosa",
-  "bg.coral": "Korall",
-  "bg.orange": "Oranž",
-  "bg.amber": "Merevaik",
-  "bg.slate": "Hallikassinine",
-  "bg.midnight": "Tumesinine",
-  "bg.cream": "Kreem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Kollaaž {count} fotost kasutajalt {name}",
+  "story.collageFrom_other": "Kollaaž {count} fotost kasutajalt {name}",
+  "tile.voice": "häälikuuendus",
+  "tile.collage": "kollaažiuuendus",
+  "compose.removeLink": "Eemalda lingi eelvaade",
+  "compose.videoSmaller": "Umbes {size} pärast vähendamist",
+  "mention.list": "Mainitavad inimesed",
+  "mention.add": "Maini kedagi",
+  "mention.you": "Mainis teid",
+  "mention.alert": "{name} mainis teid oma olekus",
+  "mention.alertBody": "Olekuuendus",
+  "reshare.from": "Edasi jagatud kasutajalt {name}",
+  "reshare.button": "Jaga edasi",
+  "reshare.failed": "Seda uuendust ei õnnestunud edasijagamiseks avada.",
+  "reshare.gone": "See uuendus ei ole enam saadaval.",
+  "sticker.add": "Lisa küsimus või küsitlus",
+  "sticker.title": "Lisa kleeps",
+  "sticker.editTitle": "Muuda kleepsu",
+  "sticker.remove": "Eemalda kleeps",
+  "sticker.kind": "Kleeps",
+  "sticker.question": "Küsimus",
+  "sticker.poll": "Küsitlus",
+  "sticker.questionDefault": "Küsi minult ükskõik mida",
+  "sticker.questionLabel": "Teie küsimus",
+  "sticker.questionNote": "Vastused tulevad teile privaatsete vastustena teie vestlustesse. Keegi teine neid ei näe.",
+  "sticker.pollQuestion": "Esitage küsimus",
+  "sticker.pollNote": "Tulemusi ja seda, kes mille poolt hääletas, näete ainult teie. Hääled on otsast-lõpuni krüptitud.",
+  "sticker.answerPlaceholder": "Kirjutage midagi…",
+  "sticker.answerLabel": "Vastake kasutaja {name} küsimusele",
+  "sticker.answerSend": "Saada vastus",
+  "sticker.answerSent": "Saadetud kasutajale {name}",
+  "sticker.answersToChats": "Vastused tulevad teie vestlustesse",
+  "sticker.votes_one": "{count} hääl",
+  "sticker.votes_other": "{count} häält",
+  "sticker.votesFor_one": "{count} hääl",
+  "sticker.votesFor_other": "{count} häält",
+  "sticker.noVotes": "Hääli pole veel",
+  "sticker.onlyOwner": "Tulemusi näeb ainult {name}",
+  "sticker.onlyYou": "Tulemusi näete ainult teie",
+  "sticker.results": "Küsitluse tulemused",
+  "sticker.votersFor": "Kes hääletas valiku {option} poolt",
+  "sticker.voted": "Hääletasite valiku {option} poolt",
+  "voice.title": "Uus häälikuuendus",
+  "voice.record": "Salvesta häälikuuendus",
+  "voice.prompt": "Öelge midagi",
+  "voice.hint": "Kuni {max} sekundit",
+  "voice.start": "Alusta salvestamist",
+  "voice.stop": "Lõpeta salvestamine",
+  "voice.recording": "Salvestamine…",
+  "voice.ready": "Kuulake üle ja jagage siis",
+  "voice.again": "Salvesta uuesti",
+  "voice.play": "Esita",
+  "voice.pause": "Paus",
+  "voice.share": "Jaga häälikuuendust",
+  "collage.open": "Tee kollaaž",
+  "collage.title": "Uus kollaaž",
+  "collage.layouts": "Paigutused",
+  "collage.layout.2-cols": "Kõrvuti",
+  "collage.layout.2-rows": "Üksteise all",
+  "collage.layout.3-top": "Üks suur, kaks all",
+  "collage.layout.3-rows": "Kolm rida",
+  "collage.layout.3-side": "Üks kõrge, kaks selle kõrval",
+  "collage.layout.4-grid": "Neljane ruudustik",
+  "collage.layout.4-top": "Üks suur, kolm all",
+  "collage.layout.4-rows": "Neli rida",
+  "collage.layout.5-split": "Kaks üleval, kolm all",
+  "collage.layout.5-top": "Üks suur, neli all",
+  "collage.layout.6-grid": "Kaks veergu, kolm rida",
+  "collage.layout.6-tall": "Kolm veergu, kaks rida",
+  "collage.photo": "Foto {n} / {count}",
+  "collage.swap": "Vaheta järgmise fotoga",
+  "collage.remove": "Võta see foto välja",
+  "collage.add": "Lisa fotosid",
+  "collage.share": "Jaga kollaaži",
+  "collage.tooMany": "Kollaažis võib olla kuni {max} fotot.",
+  "collage.needTwo": "Valige kollaaži jaoks {min} kuni {max} fotot.",
   "strip.yourStory": "Sinu lugu",
   "empty.addStory": "Lisa lugu",
   "story.replyPill": "Saada sõnum",
   "story.seenBy": "Vaatas",
   "compose.tools": "Loo tööriistad",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muusika",
+  "music.add": "Lisa muusikat",
+  "music.change": "Muusika: {title}. Muuda seda",
+  "music.remove": "Eemalda muusika",
+  "music.choose": "Vali laul",
+  "music.chooseNote": "Teie telefonis või arvutis olevast muusikast. Teie valitud 15 sekundit mängivad koos teie uuendusega.",
+  "music.tooBig": "See fail on liiga suur. Valige alla 60 MB suurune laul.",
+  "music.unreadable": "Seda faili ei saa esitada. Valige mõni teine laul.",
+  "music.listen": "Kuula",
+  "music.stop": "Peata",
+  "music.part": "Laulu osa, mis mängib",
+  "music.dragNote": "Lohistage mööda laulu, et valida 15 sekundit, mis mängivad.",
+  "music.another": "Vali mõni teine",
 };

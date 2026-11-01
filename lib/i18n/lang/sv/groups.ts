@@ -66,6 +66,37 @@ export const sv: Translation<typeof en> = {
   "admin.everyone": "Alla",
   "admin.onlyAdmins": "Bara admins",
   "admin.note": "Admins kan alltid göra allt det här. Ändringar syns i gruppen för alla.",
+  "admin.tags": "Ange medlemsetiketter",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Alla: varje medlem anger sin egen etikett, och admins kan ange alla andras. Bara admins: bara admins anger etiketter.",
+  "tags.yours": "Er medlemsetikett",
+  "tags.addHint": "En kort etikett vid ert namn här, till exempel ”Kassör”",
+  "tags.label": "Medlemsetikett",
+  "tags.hint": "Alla i gruppen ser den vid namnet, på meddelanden och i medlemslistan. Den krypteras med gruppens nyckel, precis som gruppens namn. Lämna fältet tomt för att ta bort den.",
+  "tags.forName": "Medlemsetikett för {name}",
+  "tags.set": "Ange medlemsetikett",
+  "tags.edit": "Redigera medlemsetikett",
+  "tags.clear": "Ta bort medlemsetikett",
+  "tags.saved": "Medlemsetiketten sparades",
+  "tags.cleared": "Medlemsetiketten togs bort",
+  "tags.noKey": "Den här enheten kan inte läsa gruppens nyckel än, så etiketter kan inte anges härifrån.",
+  "share.title": "Lägga till {name}?",
+  "share.lead": "{name} läggs till i {group}.",
+  "share.history": "Dela senaste meddelanden",
+  "share.none": "Dela inte",
+  "share.day": "Senaste 24 timmarna",
+  "share.week": "Senaste 7 dagarna",
+  "share.hundred": "Senaste 100 meddelandena",
+  "share.messages_one": "{count} meddelande",
+  "share.messages_other": "{count} meddelanden",
+  "share.countNone": "Inga",
+  "share.note": "De delas från den här enheten och krypteras bara för enheterna som tillhör {name}: Parleys server kan inte läsa dem. Gruppen ser att ni delade senaste meddelanden.",
+  "share.add": "Lägg till",
+  "share.addShare": "Lägg till och dela",
+  "share.done_one": "Lade till {name} och delade {count} senaste meddelande",
+  "share.done_other": "Lade till {name} och delade {count} senaste meddelanden",
+  "share.failed": "{name} lades till, men de senaste meddelandena kunde inte delas.",
   "summary.none": "Alla kan redigera info, skicka meddelanden och lägga till personer",
   "summary.e": "Bara admins kan redigera info",
   "summary.s": "Bara admins kan skicka meddelanden",
@@ -87,10 +118,10 @@ export const sv: Translation<typeof en> = {
   "refused.sent": "Inbjudningslänken är skickad",
   "refused.sentTo_one": "Inbjudningslänken är skickad till {count} person",
   "refused.sentTo_other": "Inbjudningslänken är skickad till {count} personer",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} mottagare",
   "broadcast.recipients_other": "{count} mottagare",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} och {count} till",
   "broadcast.chosen": "Valda",
   "broadcast.remove": "Ta bort {name}",
@@ -125,9 +156,9 @@ export const sv: Translation<typeof en> = {
   "broadcast.readBy": "Läst av",
   "broadcast.deliveredTo": "Levererat till",
   "broadcast.notDelivered": "Inte levererat än",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Skickar till {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Tillbaka till listan",
   "broadcast.subtitle": "Sändlista · {recipients}",
   "broadcast.created": "Skapad {when}",
@@ -138,50 +169,21 @@ export const sv: Translation<typeof en> = {
   "invite.scan": "Skanna med en telefonkamera för att gå med i {name}.",
   "invite.sendTitle": "Skicka inbjudan till…",
   "invite.sent": "Inbjudan skickad till {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Någon utanför era kontakter lade till er i den här gruppen",
+  "safety.about": "Om den här gruppen",
+  "safety.addedBy": "{name} lade till er",
+  "safety.notContact": "Finns inte bland era kontakter",
+  "safety.members_one": "{count} medlem",
+  "safety.members_other": "{count} medlemmar",
+  "safety.contactsIn_one": "{names} från era kontakter är med i den",
+  "safety.contactsIn_other": "{count} av era kontakter är med i den, bland andra {names}",
+  "safety.noContacts": "Ingen av era kontakter är med i den",
+  "safety.made": "Skapades {when}",
+  "safety.madeOn": "Skapades {date}",
+  "safety.community": "Del av gemenskapen {name}",
+  "safety.warning": "Bedragare lägger till människor i grupper för att sprida falska jobberbjudanden, investeringstips och länkar. Om ni inte vet vem som lade till er, lämna gruppen utan att öppna den.",
+  "safety.exit": "Lämna gruppen",
+  "safety.stay": "Stanna",
+  "safety.quiet": "Dess meddelanden förblir dolda och gruppen är tyst tills ni väljer något annat.",
+  "safety.left": "Ni lämnade gruppen",
 };

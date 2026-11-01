@@ -766,4 +766,12 @@ export const te: Translation<typeof en> = {
   "strict.turnOn": "ఆన్ చేయండి",
   "strict.turnedOn": "కఠిన మోడ్ ఆన్‌లో ఉంది",
   "strict.turnedOff": "కఠిన మోడ్ ఆఫ్ అయింది. మీ సెట్టింగ్‌లు మునుపటిలా తిరిగి వచ్చాయి.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

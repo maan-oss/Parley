@@ -7,43 +7,56 @@ export const fil: Translation<typeof en> = {
   "scam.block": "I-block",
   "scam.report": "I-report",
   "scam.trust": "Pagkatiwalaan ang chat na ito",
-  gone: "Wala na ang chat na ito",
-  goneText: "Maaaring nabura ito, o mali ang link. Nasa listahan pa rin ang iba ninyong chat.",
-  label: "Chat kay {name}",
-  blocked: "Naka-block",
-  tapForInfo: "I-tap para sa impormasyon",
-  channelSubtitle_one: "{count} miyembro · Announcements",
-  channelSubtitle_other: "{count} miyembro · Announcements",
-  noLongerIn: "Wala na kayo sa grupong ito",
-  justYou: "Ikaw lang",
-  typingNames_one: "Nagta-type si {names}",
-  typingNames_other: "Nagta-type sina {names}",
-  typingNamed: "Nagta-type si {name}",
-  typingSomeone: "May nagta-type",
-  recordingNames_one: "Nagre-record ng audio si {names}",
-  recordingNames_other: "Nagre-record ng audio sina {names}",
-  moreOptions: "Higit pang opsyon",
-  youBlocked: "Na-block ninyo si {name}.",
-  unblock: "I-unblock",
-  adminsOnlyChannel: "Mga admin lang ang maaaring mag-post sa channel na ito.",
-  adminsOnlySend: "Mga admin lang ang maaaring magpadala ng mensahe",
-  clearBody: "Mabubura ang mga mensahe sa iyong kopya ng chat na ito. Mananatili ang chat sa iyong listahan.",
-  edited: "Na-edit",
-  forwarded: "Na-forward",
-  someone: "Isang tao",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "{count} hindi pa nababasang mensahe",
-  unreadDivider_other: "{count} hindi pa nababasang mensahe",
-  deleteMany_one: "Burahin ang {count} mensahe?",
-  deleteMany_other: "Burahin ang {count} mensahe?",
-  "call.video": "Video call",
-  "call.voice": "Voice call",
+  "gone": "Wala na ang chat na ito",
+  "goneText": "Maaaring nabura ito, o mali ang link. Nasa listahan pa rin ang iba ninyong chat.",
+  "label": "Chat kay {name}",
+  "blocked": "Naka-block",
+  "tapForInfo": "I-tap para sa impormasyon",
+  "channelSubtitle_one": "{count} miyembro · Announcements",
+  "channelSubtitle_other": "{count} miyembro · Announcements",
+  "noLongerIn": "Wala na kayo sa grupong ito",
+  "justYou": "Ikaw lang",
+  "typingNames_one": "Nagta-type si {names}",
+  "typingNames_other": "Nagta-type sina {names}",
+  "typingNamed": "Nagta-type si {name}",
+  "typingSomeone": "May nagta-type",
+  "recordingNames_one": "Nagre-record ng audio si {names}",
+  "recordingNames_other": "Nagre-record ng audio sina {names}",
+  "recordingVideoNames_one": "Nagre-record ng video si {names}",
+  "recordingVideoNames_other": "Nagre-record ng video sina {names}",
+  "moreOptions": "Higit pang opsyon",
+  "youBlocked": "Na-block ninyo si {name}.",
+  "unblock": "I-unblock",
+  "adminsOnlyChannel": "Mga admin lang ang maaaring mag-post sa channel na ito.",
+  "adminsOnlySend": "Mga admin lang ang maaaring magpadala ng mensahe",
+  "clearBody": "Mabubura ang mga mensahe sa iyong kopya ng chat na ito. Mananatili ang chat sa iyong listahan.",
+  "edited": "Na-edit",
+  "forwarded": "Na-forward",
+  "someone": "Isang tao",
+  "statusQuote": "Status ni {name}",
+  "statusAnswer": "{name} · Tanong",
+  "statusMention.label": "Banggit sa status",
+  "statusMention.theirs": "Binanggit ka ni {name} sa kanyang status",
+  "statusMention.mine": "Binanggit mo sila sa status mo",
+  "statusMention.view": "Tingnan",
+  "statusMention.gone": "Tapos na ang status update na ito.",
+  "unreadDivider_one": "{count} hindi pa nababasang mensahe",
+  "unreadDivider_other": "{count} hindi pa nababasang mensahe",
+  "deleteMany_one": "Burahin ang {count} mensahe?",
+  "deleteMany_other": "Burahin ang {count} mensahe?",
+  "call.video": "Video call", // en
+  "call.voice": "Voice call", // en
   "search.inChat": "Maghanap sa chat",
   "search.placeholder": "Maghanap sa chat na ito",
   "search.found_one": "{count} ang nakita",
   "search.found_other": "{count} ang nakita",
   "search.close": "Isara ang paghahanap",
   "search.none": "Walang tumutugmang mensahe.",
+  "search.byDate": "Maghanap ayon sa petsa",
+  "search.byDateTitle": "Pumunta sa petsa",
+  "search.byDateEmpty": "Wala pang mensahe rito.",
+  "search.byDateNote": "Pumili ng araw na may mga mensahe, hanggang {from}, para pumunta sa unang mensahe nito.",
+  "search.filters": "Mga filter sa paghahanap",
   "select.cancel": "Kanselahin ang pagpili",
   "pinned.go": "Pumunta sa naka-pin na mensahe",
   "pinned.one": "Naka-pin na mensahe",
@@ -59,15 +72,20 @@ export const fil: Translation<typeof en> = {
   "scheduled.today": "Tawag ngayong araw, {time}",
   "scheduled.tomorrow": "Tawag bukas, {time}",
   "scheduled.on": "Tawag sa {day}, {time}",
-  "scheduled.video": "video",
-  "scheduled.voice": "voice",
+  "scheduled.video": "video", // en
+  "scheduled.voice": "voice", // en
+  "intro.encrypted": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa chat na ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "intro.learnMore": "Matuto pa",
   "intro.channel": "Mga admin lang ang nagpo-post sa channel na ito.",
+  "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "intro.sealed": "End-to-end encrypted ang mga mensahe at tawag.",
+  "intro.sealedGroup": "End-to-end encrypted ang mga mensahe at tawag sa grupong ito.",
   "intro.self": "Kayo lang ang makakabasa ng isinusulat ninyo rito.",
   "intro.disappearing": "Mawawala pagkatapos ng {length}",
   "export.deleted": "(binura)",
   "forward.title": "I-forward sa",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Magpakita pa",
+  "text.less": "Magpakita ng mas kaunti",
   "forward.done_one": "Na-forward",
   "forward.done_other": "Na-forward ang {count} mensahe",
   "forward.partial_one": "Na-forward ang {count}. Hindi maaaring i-forward ang view once na mensahe at live location.",
@@ -93,33 +111,82 @@ export const fil: Translation<typeof en> = {
   "preview.photo": "Larawan",
   "preview.photos_one": "{count} larawan",
   "preview.photos_other": "{count} larawan",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokumento",
-  "preview.voice": "Voice message",
+  "preview.voice": "Mensaheng boses",
   "preview.voiceLength": "Voice message · {seconds} seg",
-  "preview.contact": "Contact",
-  "preview.contactNamed": "Contact · {name}",
-  "preview.poll": "Poll",
-  "preview.event": "Event",
-  "preview.eventNamed": "Event · {title}",
-  "preview.pollNamed": "Poll · {question}",
+  "preview.videoNote": "Mensaheng video",
+  "preview.contact": "Kontak",
+  "preview.contactNamed": "Kontak · {name}",
+  "preview.poll": "Botohan",
+  "preview.event": "Kaganapan",
+  "preview.eventNamed": "Kaganapan · {title}",
+  "preview.pollNamed": "Botohan · {question}",
   "preview.location": "Lokasyon",
-  "preview.live": "Live location",
+  "preview.live": "Live na lokasyon",
   "preview.liveEnded": "Natapos na ang live location",
-  "preview.sticker": "Sticker",
+  "preview.sticker": "Sticker", // en
   "preview.message": "Mensahe",
-  waiting: "Hinihintay ang mensaheng ito. Maaaring tumagal ito.",
-  askAgain: "Humingi ulit",
-  askedAgain: "Muling hiniling. Darating ito kapag online na ang device ng nagpadala.",
-  askAgainFailed: "Hindi maaaring hingin ulit ang mensaheng ito mula rito.",
+  "preview.statusMention": "Banggit sa status",
+  "waiting": "Hinihintay ang mensaheng ito. Maaaring tumagal ito.",
+  "askAgain": "Humingi ulit",
+  "askedAgain": "Muling hiniling. Darating ito kapag online na ang device ng nagpadala.",
+  "askAgainFailed": "Hindi maaaring hingin ulit ang mensaheng ito mula rito.",
   "event.new": "Bagong event",
   "event.send": "Ipadala ang event",
   "event.title": "Pangalan ng event",
   "event.place": "Lugar (opsyonal)",
+  "event.past": "Pumili ng oras na hindi pa lumilipas.",
   "event.going": "Pupunta",
   "event.maybe": "Baka",
   "event.cantGo": "Hindi makakapunta",
   "event.goingNames": "Pupunta: {names}",
+  "event.remind.title": "Paalalahanan ako",
+  "event.remind.atTime": "Sa mismong oras",
+  "event.remind.min15": "15 minuto bago",
+  "event.remind.hour1": "1 oras bago",
+  "event.remind.day1": "1 araw bago",
+  "event.remind.none": "Huwag akong paalalahanan",
+  "event.remind.on": "Paalala · {when}",
+  "event.remind.off": "Paalalahanan ako",
+  "event.remind.done": "Papaalalahanan ka {when}",
+  "event.remind.alertTitle": "Paalala sa event",
+  "event.remind.startsNow": "Nagsisimula na ngayon · {time}",
+  "event.remind.startsAt": "Magsisimula sa {time}",
+  "event.remind.startsTomorrow": "Magsisimula bukas sa {time}",
+  "event.remind.open": "Buksan ang event",
+  "event.remind.form": "Paalalahanan ang mga pupunta",
+  "event.remind.formHint": "Papaalalahanan sa oras na iyon ang lahat ng sumagot ng Pupunta. Maaaring baguhin ng bawat isa ang sarili nilang paalala.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Idagdag sa kalendaryo",
+  "event.calendar.title": "Idagdag sa kalendaryo",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Binubuksan ang Google Calendar na may nakalagay nang event",
+  "event.calendar.file": "File ng kalendaryo (.ics)",
+  "event.calendar.fileHint": "Para sa Apple Calendar, Outlook at karamihan ng calendar app",
+  "event.calendar.note": "Ang pangalan, oras at lugar ng event ay lalabas sa Parley papunta sa kalendaryong pipiliin mo.",
+  "event.calendar.saved": "Na-save ang calendar file",
+  "event.calendar.from": "Mula sa isang chat sa Parley",
+  "event.past.card": "Tapos na ang event na ito",
   "doc.pages_one": "{count} pahina",
   "doc.pages_other": "{count} pahina",
   "doc.download": "I-download",
@@ -154,7 +221,7 @@ export const fil: Translation<typeof en> = {
   "voice.play": "I-play ang voice message",
   "voice.pause": "I-pause ang voice message",
   "voice.yours": "Ang iyong voice message",
-  "voice.transcript": "Transcript",
+  "voice.transcript": "Transkripsyon",
   "voice.theirs": "Isang voice message",
   "voice.record": "Mag-record ng voice message",
   "voice.recording": "Nagre-record…",
@@ -174,6 +241,24 @@ export const fil: Translation<typeof en> = {
   "voice.locked": "Nagre-record. Ipadala kapag tapos na.",
   "voice.cancelled": "Nabura ang recording",
   "voice.level": "Lakas ng tunog",
+  "videoNote.record": "Mag-record ng video message",
+  "videoNote.holdHint": "Pindutin nang matagal para mag-record ng video, bitawan para ipadala",
+  "videoNote.switchToVideo": "Lumipat sa video message",
+  "videoNote.switchToVoice": "Lumipat sa voice message",
+  "videoNote.send": "Ipadala ang video message",
+  "videoNote.flip": "Palitan ang camera",
+  "videoNote.camera": "Preview ng camera",
+  "videoNote.time": "Tagal ng pag-record",
+  "videoNote.locked": "Nagre-record ng video message. Ipadala kapag tapos na.",
+  "videoNote.hold": "Nagre-record ng video message. Bitawan para ipadala.",
+  "videoNote.limitSent": "Hanggang 1 minuto lang ang video message, kaya naipadala na ang sa iyo.",
+  "videoNote.play": "I-play ang video message",
+  "videoNote.pause": "I-pause ang video message",
+  "videoNote.length": "Mensaheng video · {length}",
+  "videoNote.load": "I-load ang video message",
+  "videoNote.muted": "Nagpe-play nang walang tunog",
+  "videoNote.yours": "Ang iyong video message",
+  "videoNote.theirs": "Isang video message",
   "mention.message": "Mag-message kay {name}",
   "mention.everyone": "Lahat sa grupong ito",
   "mention.list": "Mag-mention ng isang tao",
@@ -204,6 +289,21 @@ export const fil: Translation<typeof en> = {
   "location.shareLive": "I-share ang live location",
   "location.liveHint": "Dito mag-a-update tuwing mga 15 segundo habang bukas ang Parley sa device na ito.",
   "location.liveFor": "I-share ang live location nang",
+  "location.openGoogle": "Buksan sa Google Maps",
+  "location.modes": "Ano ang ibabahagi",
+  "location.mode.current": "Kasalukuyan",
+  "location.mode.live": "Live", // en
+  "location.mode.search": "Maghanap",
+  "location.mode.pin": "Mag-pin ng lugar",
+  "location.searchPlaceholder": "Maghanap ng lugar",
+  "location.searchTitle": "Maghanap ng lugar",
+  "location.searchHint": "Mag-type ng lugar o address. Lalabas ang mga resulta habang nagta-type ka.",
+  "location.searchEmpty": "Walang tumutugma sa “{query}”.",
+  "location.searchFailed": "Hindi available ang paghahanap ng lugar sa ngayon. Subukan ulit sa ilang sandali.",
+  "location.sendPlace": "Ipadala ang lugar na ito",
+  "location.pinHint": "I-drag ang mapa hanggang nasa lugar na gusto mong ipadala ang pin.",
+  "location.sendSpot": "Ipadala ang lugar na ito",
+  "location.pinned": "Naka-pin na lugar",
   "emoji.smileys": "Smiley",
   "emoji.gestures": "Mga kilos",
   "emoji.hearts": "Puso",
@@ -213,7 +313,7 @@ export const fil: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Sticker",
   "emoji.insert": "Ilagay ang {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Maghanap ng emoji",
   "emoji.recent": "Kamakailang ginamit",
   "emoji.activities": "Mga aktibidad",
@@ -221,7 +321,7 @@ export const fil: Translation<typeof en> = {
   "emoji.noResults": "Walang emoji na tumutugma sa “{query}”",
   "emoji.searchNote": "Naghahanap sa mga pangalang Ingles",
   "emoji.skinTone": "Kulay ng balat",
-  "emoji.tone0": "Default",
+  "emoji.tone0": "Default", // en
   "emoji.tone1": "Maliwanag",
   "emoji.tone2": "Katamtamang maliwanag",
   "emoji.tone3": "Katamtaman",
@@ -237,17 +337,59 @@ export const fil: Translation<typeof en> = {
   "contactSheet.contacts": "Mga contact",
   "contactSheet.noMatch": "Wala pang tumutugma roon.",
   "contactSheet.empty": "Lalabas dito ang inyong mga contact kapag nakapag-chat o nakatawag na kayo ng isang tao.",
+  "sticker.search": "Maghanap ng sticker",
+  "sticker.searchNote": "Naghahanap sa mga pangalan ng sticker",
+  "sticker.noResults": "Walang sticker na tumutugma sa “{query}”",
+  "sticker.sections": "Mga sticker pack",
+  "sticker.recent": "Kamakailan",
+  "sticker.favourites": "Mga paborito",
+  "sticker.yours": "Iyong mga sticker",
+  "sticker.create": "Gumawa",
+  "sticker.createLabel": "Gumawa ng sticker mula sa larawan",
+  "sticker.sendNamed": "Ipadala ang sticker: {name}",
+  "sticker.sendPicture": "Ipadala ang sticker na ito",
+  "sticker.addFavourite": "Idagdag sa mga paborito",
+  "sticker.removeFavourite": "Alisin sa mga paborito",
+  "sticker.favourited": "Naidagdag sa mga paboritong sticker",
+  "sticker.unfavourited": "Inalis sa mga paboritong sticker",
+  "sticker.favouriteFailed": "Hindi ma-save ang sticker na iyon sa device na ito.",
+  "sticker.delete": "Burahin ang sticker",
+  "sticker.deleted": "Nabura ang sticker",
+  "sticker.credit": "Mga animated na sticker mula sa Noto Emoji ng Google, lisensyado sa ilalim ng CC BY 4.0",
+  "stickerMaker.title": "Bagong sticker",
+  "stickerMaker.preview": "Ganito ang magiging hitsura ng sticker mo",
+  "stickerMaker.hint": "I-drag ang larawan para ilagay ito. I-pinch o gamitin ang slider para mag-zoom.",
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Mag-zoom in",
+  "stickerMaker.zoomOut": "Mag-zoom out",
+  "stickerMaker.shape": "Hugis ng sticker",
+  "stickerMaker.rounded": "Bilugan",
+  "stickerMaker.cutOut": "I-cut out ang tao",
+  "stickerMaker.cutting": "Hinahanap ang tao…",
+  "stickerMaker.noPerson": "Walang taong mai-cut out sa larawang ito, kaya mananatiling bilugan ang sticker.",
+  "stickerMaker.cutFailed": "Hindi available sa device na ito ang pag-cut out, kaya mananatiling bilugan ang sticker.",
+  "stickerMaker.outline": "Puting outline",
+  "stickerMaker.send": "Ipadala ang sticker",
   "wallpaper.title": "Tema ng chat",
   "wallpaper.applied": "Nilagay ang {name}",
   "wallpaper.chatOnly": "Ang tema ng chat ay nalalapat sa chat na ito lang.",
   "wallpaper.defaultHint": "Ginagamit para sa mga chat na walang sariling tema.",
-  "wallpaper.default": "Default",
+  "wallpaper.default": "Default", // en
+  "wallpaper.doodles": "Mga guhit",
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Langit",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Pamumula",
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Mantikilya",
   "wallpaper.paper": "Papel",
   "wallpaper.dusk": "Dapithapon",
   "wallpaper.ocean": "Dagat",
   "wallpaper.ember": "Baga",
   "wallpaper.moss": "Lumot",
-  "background.label": "Background {name}",
+  "background.label": "Background na {name}",
   "disappearing.title": "Mga mensaheng nawawala",
   "disappearing.off": "Naka-off",
   "disappearing.offHint": "Mananatili ang mga mensahe hanggang burahin ninyo ang mga ito",
@@ -268,11 +410,11 @@ export const fil: Translation<typeof en> = {
   "info.sentToChannel_one": "Naipadala sa {count} pang tao sa channel na ito.",
   "info.sentToChannel_other": "Naipadala sa {count} pang tao sa channel na ito.",
   "preview.deletedYou": "Binura ninyo ang mensaheng ito",
-  deleteOne: "Burahin ang mensahe?",
-  scrollDown: "Pumunta sa pinakabagong mensahe",
-  messages: "Mga mensahe",
-  newBelow_one: "{count} bagong mensahe",
-  newBelow_other: "{count} bagong mensahe",
+  "deleteOne": "Burahin ang mensahe?",
+  "scrollDown": "Pumunta sa pinakabagong mensahe",
+  "messages": "Mga mensahe",
+  "newBelow_one": "{count} bagong mensahe",
+  "newBelow_other": "{count} bagong mensahe",
   "react.more": "Higit pang reaksyon",
   "react.title": "Mga reaksyon",
   "react.all": "Lahat ng {count}",
@@ -309,399 +451,298 @@ export const fil: Translation<typeof en> = {
   "schedule.period": "AM o PM",
   "info.noTime": "Hindi naitala ang oras",
   "msg.privately": "Mag-mensahe nang pribado",
-  "recordingVideoNames_one": "Nagre-record ng video si {names}",
-  "recordingVideoNames_other": "Nagre-record ng video sina {names}",
-  "preview.videoNote": "Video message",
-  "videoNote.record": "Mag-record ng video message",
-  "videoNote.holdHint": "Pindutin nang matagal para mag-record ng video, bitawan para ipadala",
-  "videoNote.switchToVideo": "Lumipat sa video message",
-  "videoNote.switchToVoice": "Lumipat sa voice message",
-  "videoNote.send": "Ipadala ang video message",
-  "videoNote.flip": "Palitan ang camera",
-  "videoNote.camera": "Preview ng camera",
-  "videoNote.time": "Tagal ng pag-record",
-  "videoNote.locked": "Nagre-record ng video message. Ipadala kapag tapos na.",
-  "videoNote.hold": "Nagre-record ng video message. Bitawan para ipadala.",
-  "videoNote.limitSent": "Hanggang 1 minuto lang ang video message, kaya naipadala na ang sa iyo.",
-  "videoNote.play": "I-play ang video message",
-  "videoNote.pause": "I-pause ang video message",
-  "videoNote.length": "Video message · {length}",
-  "videoNote.load": "I-load ang video message",
-  "videoNote.muted": "Nagpe-play nang walang tunog",
-  "videoNote.yours": "Ang iyong video message",
-  "videoNote.theirs": "Isang video message",
-  "intro.encrypted": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa chat na ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
-  "intro.learnMore": "Matuto pa",
-  "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Pumili ng oras na hindi pa lumilipas.",
-  "wallpaper.doodles": "Mga guhit",
-  "wallpaper.sage": "Sage",
-  "wallpaper.mint": "Mint",
-  "wallpaper.sky": "Langit",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavender",
-  "wallpaper.blush": "Pamumula",
-  "wallpaper.peach": "Peach",
-  "wallpaper.butter": "Mantikilya",
-  "sticker.search": "Maghanap ng sticker",
-  "sticker.searchNote": "Naghahanap sa mga pangalan ng sticker",
-  "sticker.noResults": "Walang sticker na tumutugma sa “{query}”",
-  "sticker.sections": "Mga sticker pack",
-  "sticker.recent": "Kamakailan",
-  "sticker.favourites": "Mga paborito",
-  "sticker.yours": "Iyong mga sticker",
-  "sticker.create": "Gumawa",
-  "sticker.createLabel": "Gumawa ng sticker mula sa larawan",
-  "sticker.sendNamed": "Ipadala ang sticker: {name}",
-  "sticker.addFavourite": "Idagdag sa mga paborito",
-  "sticker.removeFavourite": "Alisin sa mga paborito",
-  "sticker.favourited": "Naidagdag sa mga paboritong sticker",
-  "sticker.unfavourited": "Inalis sa mga paboritong sticker",
-  "sticker.favouriteFailed": "Hindi ma-save ang sticker na iyon sa device na ito.",
-  "sticker.delete": "Burahin ang sticker",
-  "sticker.deleted": "Nabura ang sticker",
-  "sticker.credit": "Mga animated na sticker mula sa Noto Emoji ng Google, lisensyado sa ilalim ng CC BY 4.0",
-  "stickerMaker.title": "Bagong sticker",
-  "stickerMaker.preview": "Ganito ang magiging hitsura ng sticker mo",
-  "stickerMaker.hint": "I-drag ang larawan para ilagay ito. I-pinch o gamitin ang slider para mag-zoom.",
-  "stickerMaker.zoom": "Zoom",
-  "stickerMaker.zoomIn": "Mag-zoom in",
-  "stickerMaker.zoomOut": "Mag-zoom out",
-  "stickerMaker.shape": "Hugis ng sticker",
-  "stickerMaker.rounded": "Bilugan",
-  "stickerMaker.cutOut": "I-cut out ang tao",
-  "stickerMaker.cutting": "Hinahanap ang tao…",
-  "stickerMaker.noPerson": "Walang taong mai-cut out sa larawang ito, kaya mananatiling bilugan ang sticker.",
-  "stickerMaker.cutFailed": "Hindi available sa device na ito ang pag-cut out, kaya mananatiling bilugan ang sticker.",
-  "stickerMaker.outline": "Puting outline",
-  "stickerMaker.send": "Ipadala ang sticker",
-  "sticker.sendPicture": "Ipadala ang sticker na ito",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Maraming beses na na-forward",
+  "forward.search": "Maghanap sa mga chat",
+  "forward.picked": "Mga napiling chat",
+  "forward.chats": "Mga chat",
+  "forward.unpick": "Alisin si {name}",
+  "forward.send": "Ipadala",
+  "forward.count": "{n} sa {max}",
+  "forward.pickOne": "Pumili ng isang chat",
+  "forward.pickUpTo": "Pumili ng hanggang {count} chat",
+  "forward.forwardedNote": "Na-forward na ito dati, kaya sa isang grupo lang ito maipapadala sa bawat pagkakataon.",
+  "forward.manyNote": "Maraming beses nang na-forward. Para pabagalin ang mga tsismis, sa isang chat lang ito maipapadala sa bawat pagkakataon.",
+  "forward.limitChats": "Puwede kang mag-forward sa hanggang {count} chat sa bawat pagkakataon",
+  "forward.limitGroups": "Sa isang grupo lang maipapadala ang na-forward na mensahe sa bawat pagkakataon",
+  "forward.noMatch": "Walang chat na tumutugma sa “{query}”",
+  "forward.noChats": "Wala pang chat na mapagpapadalhan ng forward",
+  "forward.doneChats_one": "Na-forward sa {count} chat",
+  "forward.doneChats_other": "Na-forward sa {count} chat",
+  "searchWeb.action": "Maghanap sa web",
+  "searchWeb.title": "Maghanap sa web?",
+  "searchWeb.body": "Pupunta sa Google ang mga salita ng mensaheng ito sa bagong tab, sa labas ng Parley, para makita mo kung totoo ang mga ito. Wala nang iba pang mula sa chat ang sasama.",
+  "searchWeb.go": "Maghanap",
+  "preview.payment": "Bayad",
+  "preview.paymentRequest": "Hiling ng bayad",
+  "pay.preview.request": "Hiling na {amount}",
+  "pay.preview.send": "Bayad na {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Bayad",
+  "pay.copyId": "Kopyahin ang UPI ID",
+  "pay.note.unverified": "Hindi naglilipat ng pera ang Parley at hindi nito nakikita ang mga bayad. Ang “Nabayaran” at “Natanggap” ay tina-tap lang ng mga tao rito, kaya tingnan ang UPI app o bangko mo bago ka umasa sa mga ito.",
+  "pay.note.appRefuses": "Kung hindi mabuksan ng UPI app mo ang bayad na ito, bayaran mo mismo ang {id} mula sa app, o i-scan ang QR code.",
+  "pay.chooser": "Magbayad gamit ang",
+  "pay.payShare": "Bayaran ang {amount}",
+  "pay.payWithUpi": "Magbayad gamit ang UPI",
+  "pay.iPaid": "Nabayaran ko na",
+  "pay.shareId": "Ibahagi ang UPI ID ko",
+  "pay.shared": "Nasa card ang UPI ID mo",
+  "pay.received": "Natanggap",
+  "pay.notReceived": "Hindi natanggap",
+  "pay.label.send": "Bayad",
+  "pay.label.split_one": "Hatiin ang bill · {count} tao",
+  "pay.label.split_other": "Hatiin ang bill · {count} tao",
+  "pay.label.request": "Hiling ng bayad",
+  "pay.stranger.title": "Wala si {name} sa iyong mga contact.",
+  "pay.stranger.body": "Magbayad lang sa mga taong kilala mo.",
+  "pay.stranger.bodySend": "Hindi mo kailanman kailangan ng PIN o code para tumanggap ng pera.",
+  "pay.details": "Mga detalye",
+  "pay.detailsTitle": "Mga detalye ng bayad",
+  "pay.qr.title": "Magbayad gamit ang UPI",
+  "pay.qr.noApp": "Walang nabuksang UPI app sa telepono na ito. I-scan ang code na ito mula sa teleponong may isa.",
+  "pay.noAppToast": "Walang UPI app sa telepono na ito. Nasa Mga detalye ng card ang QR code nito, para i-scan mula sa ibang telepono.",
+  "pay.qr.to": "kay {name}",
+  "pay.qr.toFor": "kay {name} · {note}",
+  "pay.qr.label": "UPI QR code para magbayad ng {amount} kay {name}",
+  "pay.qr.scan": "I-scan gamit ang kahit anong UPI app",
+  "pay.qr.scanShare": "I-scan para magbayad ng {amount} mula sa ibang telepono",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
+  "pay.strangerSheet.title": "Magbabayad ka ba sa taong hindi mo kilala?",
+  "pay.strangerSheet.body": "Wala si {name} sa iyong mga contact. Nagpapadala ang mga scammer ng mga hiling ng bayad na mukhang totoo: magbayad lang kung alam mo kung sino ito at para saan ito.",
+  "pay.strangerSheet.tip1": "Ipinapakita ng UPI app mo kung kaninong account ang binabayaran mo. Tingnan ang pangalan bago ilagay ang PIN mo.",
+  "pay.strangerSheet.tip2": "Hindi mo kailanman inilalagay ang UPI PIN mo para tumanggap ng pera.",
+  "pay.strangerSheet.payAnyway": "Magbayad pa rin",
+  "pay.cancel.title": "Kanselahin ang hiling na ito?",
+  "pay.cancel.body": "Sasabihin ng card na kinansela ito, at wala nang makakabayad nito mula sa Parley.",
+  "pay.cancel.action": "Kanselahin ang hiling",
+  "pay.cancel.sendTitle": "Kanselahin ang bayad na ito?",
+  "pay.cancel.sendBody": "Sasabihin ng card na kinansela ito. Kung nagbayad ka na sa UPI app mo, hindi ito mababawi nito.",
+  "pay.cancel.sendAction": "Kanselahin ang bayad",
+  "pay.status.due": "Hindi pa bayad",
+  "pay.status.dueYou": "Hindi pa bayad",
+  "pay.status.waiting": "Naghihintay na magbayad si {name}",
+  "pay.status.paid": "Bayad na · naghihintay na kumpirmahin ni {name}",
+  "pay.status.paidYou": "Bayad na · naghihintay ng kumpirmasyon mo",
+  "pay.status.received": "Natanggap · kinumpirma ni {name}",
+  "pay.status.receivedYou": "Natanggap · kinumpirma mo ito",
+  "pay.status.missing": "Sabi ni {name} ay hindi pa ito dumarating",
+  "pay.status.missingYou": "Sinabi mong hindi pa ito dumarating",
+  "pay.status.declined": "Tumanggi si {name}",
+  "pay.status.declinedYou": "Tumanggi ka",
+  "pay.status.askedId": "Gusto kang bayaran ni {name}. Ibahagi ang UPI ID mo para matanggap ito.",
+  "pay.status.waitingId": "Naghihintay sa UPI ID ni {name}",
+  "pay.status.cancelled": "Kinansela ni {name} ang hiling na ito",
+  "pay.status.cancelledYou": "Kinansela mo ang hiling na ito",
+  "pay.status.cancelledSend": "Kinansela ni {name} ang bayad na ito",
+  "pay.status.cancelledSendYou": "Kinansela mo ang bayad na ito",
+  "pay.status.cancelledSplit": "Kinansela",
+  "pay.tally": "{received} sa {total} ang natanggap",
+  "pay.confirmShort": "Kumpirmahin",
+  "pay.chip.due": "Hindi pa bayad",
+  "pay.chip.paid": "Bayad na",
+  "pay.chip.received": "Natanggap",
+  "pay.chip.missing": "Hindi natanggap",
+  "pay.chip.declined": "Tinanggihan",
+  "pay.paid.title": "Markahan bilang bayad na",
+  "pay.paid.body": "Ipaalam kay {name} na nabayaran mo na ang {amount}. Hihilingin sa kanila na kumpirmahin kung dumating ito.",
+  "pay.paid.utr": "UPI transaction ID (opsyonal)",
+  "pay.paid.utrHint": "Ang 12-digit na UTR o transaction ID na ipinapakita ng UPI app mo pagkatapos magbayad.",
+  "pay.paid.notYet": "Hindi pa",
+  "pay.confirm.title": "Bayad mula kay {name}",
+  "pay.confirm.said": "Sabi ni {name} ay nabayaran ka na niya ng {amount}. Dumating ba ito sa account mo?",
+  "pay.confirm.notSaid": "Hindi pa sinasabi ni {name} na nabayaran na niya ang {amount}. Markahan itong natanggap kung dumating ito sa iyo sa ibang paraan.",
+  "pay.confirm.check": "Tingnan muna ang UPI app o bangko mo: hindi nakikita ng Parley ang mga bayad.",
   "pay.utr": "Transaction ID", // en
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
+  "pay.detail.paid": "Bayad na · {time}",
+  "pay.detail.received": "Natanggap · {time}",
+  "pay.detail.missing": "Hindi natanggap · {time}",
+  "pay.payTo": "Bayaran kay",
+  "pay.noIdYet": "Wala pang naibahaging UPI ID",
+  "pay.from": "Mula kay",
+  "pay.who": "Sino ang magbabayad",
+  "pay.markReceived": "Markahan bilang natanggap",
+  "pay.unpaid": "Hindi pa ako nagbabayad",
+  "pay.decline": "Tanggihan ang hiling",
+  "pay.declineSend": "Tanggihan ang bayad",
+  "pay.sheetTitle": "Bayad",
+  "pay.form.request": "Humingi ng pera",
+  "pay.form.send": "Magpadala ng pera",
+  "pay.form.payWho": "Kanino magbabayad?",
+  "pay.form.total": "Kabuuan",
+  "pay.form.amount": "Halaga",
+  "pay.form.limit": "Hanggang {max} bawat bayad",
+  "pay.form.each_one": "{each} mula sa 1 tao",
+  "pay.form.each_other": "{each} bawat isa mula sa {count} tao",
+  "pay.form.eachWithYou_one": "{each} bawat isa, hinati sa {count} kasama ka",
+  "pay.form.eachWithYou_other": "{each} bawat isa, hinati sa {count} kasama ka",
+  "pay.form.notePlaceholder": "Para saan ito? (opsyonal)",
   "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
+  "pay.form.splitWith": "Hatiin kasama ang",
+  "pay.form.all": "Lahat",
+  "pay.form.none": "Wala",
+  "pay.form.equally": "Pantay-pantay",
+  "pay.form.custom": "Mga custom na halaga",
+  "pay.form.withMe": "Isama ang bahagi ko",
+  "pay.form.withMeSub": "Ikaw ang nagbayad ng bill at itinatago mo ang sarili mong bahagi",
+  "pay.form.shareOf": "Bahagi ni {name}",
+  "pay.form.paidTo": "Binabayaran sa UPI ID mo",
+  "pay.form.change": "Palitan",
+  "pay.form.savedForNext": "Naka-save sa Mga setting → Mga bayad para sa susunod. Makikita lang ito ng mga tao sa mga card na ipinapadala mo sa kanila.",
+  "pay.form.idFromCard": "Mula sa payment card na ipinadala ni {name}",
+  "pay.form.noIdKnown": "Hindi pa nagbahagi si {name} ng UPI ID sa iyo. Hihingin ito ng Parley sa card, at makakapagbayad ka kapag ibinahagi na niya ito.",
+  "pay.form.footnote": "Nagbabayad at nababayaran ka sa sarili mong UPI app. Hindi kailanman nakikita ng Parley ang bank details o PIN mo.",
+  "pay.form.pickSomeone": "Pumili ng kahit isang tao.",
+  "pay.form.pickPayee": "Piliin kung sino ang babayaran mo.",
+  "pay.form.enterAmount": "Maglagay ng halaga.",
+  "pay.form.range": "Maglagay ng halagang nasa pagitan ng {min} at {max}.",
+  "pay.form.shareRange": "Dapat nasa pagitan ng {min} at {max} ang bahagi ng bawat isa.",
+  "pay.form.requestAmount": "Humingi ng {amount}",
+  "pay.form.requestAction": "Humingi ng pera",
+  "pay.form.payAmount": "Bayaran ang {amount}",
+  "pay.form.payAction": "Magbayad",
+  "pay.form.askId": "Hingin kay {name} ang UPI ID niya",
+  "wallpaper.tabs": "Mga seksyon ng tema",
   "wallpaper.tabBackground": "Background", // en
   "wallpaper.tabChat": "Chat", // en
   "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
+  "wallpaper.bubble.soft": "Malambot",
   "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
+  "wallpaper.bubble.glass": "Salamin",
+  "wallpaper.bubble.sharp": "Matulis",
   "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
+  "wallpaper.bubble.plain": "Payak",
+  "wallpaper.bubble.original": "Orihinal",
+  "wallpaper.bubble.candy": "Kendi",
+  "wallpaper.bubble.forest": "Kagubatan",
+  "wallpaper.bubbleApplied": "Nilagay ang mga bubble na {name}",
+  "wallpaper.bubbleGroup": "Mga istilo ng bubble",
+  "wallpaper.bubbleColours": "Mga kulay",
+  "wallpaper.customColour": "Custom na kulay",
   "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
+  "wallpaper.shade": "Saturation at liwanag",
+  "wallpaper.bubbleHint": "Ito ang istilo ng mga mensaheng ipinapadala at natatanggap mo.",
   "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
+  "wallpaper.uploadTile": "I-upload",
   "wallpaper.cat.basic": "Basic", // en
   "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
+  "wallpaper.reeds": "Tambo",
+  "wallpaper.wheat": "Trigo",
+  "wallpaper.dots": "Mga tuldok",
   "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
+  "wallpaper.waves": "Mga alon",
+  "wallpaper.rings": "Mga singsing",
+  "wallpaper.circles": "Mga bilog",
+  "wallpaper.triangles": "Mga tatsulok",
+  "wallpaper.diamonds": "Mga diyamante",
+  "wallpaper.cream": "Krema",
+  "wallpaper.stone": "Bato",
   "wallpaper.coral": "Coral", // en
   "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
+  "wallpaper.rose": "Rosas",
+  "wallpaper.fog": "Hamog",
+  "wallpaper.sand": "Buhangin",
+  "wallpaper.pearl": "Perlas",
+  "wallpaper.cat.shapes": "Mga hugis",
+  "wallpaper.fern": "Pako",
+  "wallpaper.olive": "Olibo",
+  "wallpaper.arches": "Mga arko",
+  "wallpaper.bands": "Mga banda",
+  "wallpaper.blocks": "Mga bloke",
   "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.cat.art": "Likhang-sining",
+  "wallpaper.leaves": "Mga dahon",
+  "wallpaper.sleepyOtter": "Inaantok na otter",
+  "wallpaper.paperBoats": "Mga bangkang papel",
+  "wallpaper.mossHillside": "Burol na may lumot",
+  "wallpaper.tangerineDunes": "Mga buhanginan ng tangerine",
+  "wallpaper.blueTiles": "Mga asul na tile",
+  "wallpaper.cherryBlossom": "Bulaklak ng cherry",
+  "wallpaper.nightHarbour": "Daungan sa gabi",
+  "wallpaper.lavenderClouds": "Mga ulap na lavender",
+  "wallpaper.mistyPines": "Mga pino sa hamog",
+  "wallpaper.openOcean": "Bukas na karagatan",
+  "wallpaper.creamMarble": "Cream na marmol",
+  "wallpaper.linenPaper": "Papel na linen",
+  "wallpaper.rainyNight": "Gabing maulan",
+  "wallpaper.desertDunes": "Mga buhanginan sa disyerto",
+  "wallpaper.inkMountains": "Mga bundok na tinta",
+  "wallpaper.plumSilk": "Plum na seda",
+  "wallpaper.watercolourWash": "Hugas ng watercolor",
+  "wallpaper.milkyWayLake": "Lawa ng Milky Way",
+  "wallpaper.northernLights": "Mga ilaw sa hilaga",
+  "wallpaper.autumnBirches": "Mga birch sa taglagas",
+  "wallpaper.pastelTerrazzo": "Pastel na terrazzo",
+  "wallpaper.monsteraShadow": "Anino ng monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
+  "wallpaper.garden": "Hardin",
   "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
+  "wallpaper.bars": "Mga bar",
+  "wallpaper.moon": "Buwan",
   "wallpaper.bubble.sticker": "Sticker", // en
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
+  "wallpaper.bubble.auto": "Tugma sa tema",
+  "wallpaper.cat.basics": "Mga basic",
+  "wallpaper.cat.colours": "Mga kulay",
+  "wallpaper.cat.custom": "Custom na kulay",
   "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
+  "wallpaper.cat.photos": "Mga larawan mo",
+  "wallpaper.custom": "Custom na kulay",
+  "wallpaper.custom.brightness": "Liwanag",
+  "wallpaper.custom.swatch": "Kulay {n}",
   "wallpaper.live": "Live", // en
   "wallpaper.aurora": "Aurora", // en
   "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.glow": "Ningning",
+  "wallpaper.select": "Pumili",
+  "wallpaper.cancel": "Kanselahin",
+  "wallpaper.selected": "{n} ang napili",
+  "wallpaper.deleteSelected": "Burahin ({n})",
+  "wallpaper.photosDeleted": "Nabura ang mga larawan",
+  "wallpaper.photoN": "Larawan {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Pahina {n} sa {count}",
+  "pdf.cantOpen": "Hindi mabuksan dito ang PDF na ito.",
+  "pdf.share": "I-share",
+  "pdf.zoomIn": "I-zoom in",
+  "pdf.zoomOut": "I-zoom out",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Hindi maipakita ng Parley ang ganitong uri ng file. Buksan ito sa ibang app, o i-save.",
+  "doc.openElsewhere": "Buksan sa ibang app",
+  "doc.cantRead": "Hindi maipapakita rito ang file na ito.",
+  "doc.cutShort": "Ipinapakita ang simula ng mahabang file. I-save ito para makita ang kabuuan.",
+  "pinSheet.always": "Hanggang i-unpin ko ito",
+  "pinned.noEnd": "Hanggang may mag-unpin nito",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Magsasara ang botohan",
+  "poll.end.never": "Hindi kailanman",
+  "poll.end.hour": "Sa loob ng 1 oras",
+  "poll.end.day": "Sa loob ng 24 oras",
+  "poll.end.threeDays": "Sa loob ng 3 araw",
+  "poll.end.week": "Sa loob ng 7 araw",
+  "poll.endsAt": "{choice} · Magsasara {when}",
+  "poll.closed": "Sarado na ang botohan",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Nagbago ang safety number ni {name}. I-tap para tingnan.",
 };

@@ -14,12 +14,12 @@ export const rw: Translation<typeof en> = {
   "alerts.title": "Ushaka amatangazo?",
   "alerts.text": "Kugira ngo utabura ubutumwa cyangwa ihamagarwa.",
   "step.alerts": "Amatangazo",
-  label: "Shyiraho Parley",
-  labelAgain: "Ongera ushyireho Parley",
-  close: "Funga igenamiterere",
-  skipSetup: "Simbuka igenamiterere",
-  finish: "Rangiza",
-  progress: "Intambwe {step} muri {total}",
+  "label": "Shyiraho Parley",
+  "labelAgain": "Ongera ushyireho Parley",
+  "close": "Funga igenamiterere",
+  "skipSetup": "Simbuka igenamiterere",
+  "finish": "Rangiza",
+  "progress": "Intambwe {step} muri {total}",
   "stepper.done": "{step}: byarangiye. Subira hano",
   "stepper.current": "{step}: intambwe iriho ubu",
   "stepper.next": "{step}: ntirarenga",
@@ -27,7 +27,7 @@ export const rw: Translation<typeof en> = {
   "alerts.list": "Uzajya wumva ibijyanye na",
   "alerts.messages": "Ubutumwa bushya, ubw’umuntu umwe n’ubw’amatsinda",
   "alerts.calls": "Amahamagarwa yinjira n’ayabuze",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Ibyibutsa washyizeho ku butumwa no ku mahamagarwa",
   "alerts.turningOn": "Birimo gufungurwa…",
   "alerts.turnOn": "Tangira amatangazo",
   "alerts.notNow": "Ntabwo ubu",
@@ -47,6 +47,6 @@ export const rw: Translation<typeof en> = {
   "alerts.deniedText": "Kugira ngo uyabone, emerera amamenyesha kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma uyafungure mu Igenamiterere → Amatangazo. Parley ikomeza gukora utayafite.",
   "alerts.unsupportedTitle": "Iyi browser ntishobora kwerekana amatangazo",
   "alerts.unsupportedText": "Parley ikomeza gukora utayafite. Kuri iPhone na iPad, shyira Parley ku Home Screen yawe, uyifungure uhereyo, hanyuma ufungure amatangazo mu Igenamiterere → Amatangazo.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Birimo kwinjiza ibiganiro byawe…",
+  "alerts.noneOn": "Byose uko ari bitatu birazimye, bityo Parley ntizasaba amatangazo kuri iki gikoresho.",
 };

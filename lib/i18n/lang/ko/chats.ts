@@ -327,4 +327,11 @@ export const ko: Translation<typeof en> = {
   "select.unfavourited_one": "채팅 {count}개를 즐겨찾기에서 뺐어요",
   "select.unfavourited_other": "채팅 {count}개를 즐겨찾기에서 뺐어요",
   "alert.reacted": "회원님의 메시지에 반응했어요",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

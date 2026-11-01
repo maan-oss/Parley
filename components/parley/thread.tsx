@@ -1,7 +1,8 @@
 "use client";
 
 import { JUMP_EVENT, useAppRouter } from "./app-nav";
-import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, type PinFor } from "@/lib/message-policy";
+import { EDIT_WINDOW_MS, MAX_PINS, UNSEND_WINDOW_MS, type PinFor } from "@/lib/message-policy";
+import { isPinMessage, pinChange, pinnedNow } from "@/lib/pins";
 import { AnimatePresence } from "motion/react";
 import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
@@ -32,6 +33,7 @@ import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { buzz } from "@/lib/buzz";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
+import { usePhotoAccent } from "./photo-accent";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
@@ -143,7 +145,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [unreadAnchor] = useState<Id | null>(() => {
     const n = chat?.unread ?? 0;
     if (!chat || n <= 0) return null;
-    const list = (state.messages[chat.id] ?? []).filter((m) => m.senderId !== state.me.id && m.kind !== "system");
+    const list = (state.messages[chat.id] ?? []).filter((m) => m.senderId !== state.me.id && m.kind !== "system" && m.kind !== "pin");
     return list[Math.max(0, list.length - n)]?.id ?? null;
   });
   const [unreadAtOpen] = useState(() => chat?.unread ?? 0);
@@ -302,7 +304,11 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec"),
   // and the safety number lines where they happened.
   const messages = useMemo(() => {
-    const list = chat ? (state.messages[chat.id] ?? []) : [];
+    const raw = chat ? (state.messages[chat.id] ?? []) : [];
+    // Pin messages (lib/pins.ts) show as a line where someone pinned, pointing at the message; an unpin shows nothing.
+    const list = raw.some(isPinMessage)
+      ? raw.flatMap((m): Message[] => (!isPinMessage(m) ? [m] : m.meta.pin?.value && !m.deleted ? [{ ...m, kind: "system", body: "", meta: { pinNotice: m.meta.pin.target } }] : []))
+      : raw;
     const withPending = pending.length ? [...list, ...pending.map((o) => o.message)] : list;
     const calls = chat ? callRows(chat, state.calls, state.me.id) : [];
     const keys: Message[] =
@@ -540,9 +546,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   const now = useNow(60_000);
   // Pinned messages that are still pinned, newest pin first. The banner shows the latest one.
-  const pinnedList = useMemo(
-    () => messages.filter((m) => !m.deleted && isPinned(m, now ?? nowAtMount)).sort((a, b) => (b.pinnedAt ?? 0) - (a.pinnedAt ?? 0)),
-    [messages, now, nowAtMount],
+  const chatMessages = chat ? state.messages[chat.id] : undefined;
+  const pinnedList = useMemo(() => {
+    const list = chatMessages ?? [];
+    const pins = pinnedNow(list, now ?? nowAtMount);
+    if (pins.size === 0) return [];
+    return list
+      .filter((m) => pins.has(m.id))
+      .map((m) => ({ ...m, pinnedAt: pins.get(m.id)!.at, pinnedUntil: pins.get(m.id)!.until }))
+      .sort((a, b) => b.pinnedAt - a.pinnedAt);
+  }, [chatMessages, now, nowAtMount]);
+  // Pinning and unpinning send a pin message, sealed to the chat like any other, so the server never learns which message it is.
+  const sendPin = useCallback(
+    (target: Id, value: boolean, span?: PinFor) => {
+      if (chat) send(chat.id, { kind: "pin", meta: pinChange(target, value, span) });
+    },
+    [chat, send],
   );
   const pinnedIds = useMemo(() => new Set(pinnedList.map((m) => m.id)), [pinnedList]);
   const [editCall, setEditCall] = useState<{ open: boolean; call: ScheduledCall | null }>({ open: false, call: null });
@@ -621,6 +640,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // props change (MessageRow in messages.tsx), not on every typing dot, toast or message elsewhere in the chat.
   const rowState = useRowState(state, chatId);
 
+  // The chat's theme. A photo theme's bubbles match the photo's own colour (photo-accent.ts).
+  const photoWall = usePhotoAccent(chat ? findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper) : undefined);
   if (!chat) {
     return (
       <StatusScreen
@@ -674,8 +695,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     await sync();
     router.push(`/chats/${res.chatId}`);
   };
-  const wallpaperId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
-  const wall = findWallpaper(wallpaperId);
+  const wall = photoWall;
   const bubbleChoice = chatBubble(chat.bubble, state.settings.bubbleDefault);
 
   // The messages a day at a time, as indexes into `visible`.
@@ -945,8 +965,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     }
     if (!chat.exited) {
       // Unpinning is at once; pinning asks for how long it should stay at the top.
-      const pinned = isPinned(m, now ?? nowAtMount);
-      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? act({ type: "pin", messageId: m.id, value: false, at: Date.now() }) : (hold(), setPinning(m))) });
+      const pinned = pinnedIds.has(m.id);
+      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? sendPin(m.id, false) : (hold(), setPinning(m))) });
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
@@ -1307,6 +1327,20 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                             <span dir="auto">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
                           </button>
                         </div>
+                      ) : m.meta.pinNotice ? (
+                        <div className="my-2 flex justify-center">
+                          <button
+                            type="button"
+                            data-pin-line
+                            onClick={() => jump(m.meta.pinNotice!)}
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08]"
+                          >
+                            <Pin size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
+                            <span dir="auto" className="truncate">
+                              {m.senderId === state.me.id ? t("thread.pinNoticeYou") : t("thread.pinNotice", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}
+                            </span>
+                          </button>
+                        </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
                           <span data-system-line dir="auto" className="rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground">{systemText(m, lang)}</span>
@@ -1514,8 +1548,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         }}
         onPin={(span: PinFor) => {
           release();
-          const at = Date.now();
-          if (pinning) act({ type: "pin", messageId: pinning.id, value: true, at, ...(span === "always" ? {} : { until: at + PIN_DURATIONS[span] }) });
+          if (pinning) sendPin(pinning.id, true, span);
           setPinning(null);
         }}
       />
@@ -1526,7 +1559,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         canUnpin={!chat.exited}
         onClose={() => setPinsOpen(false)}
         onJump={(id) => jump(id)}
-        onUnpin={(id) => act({ type: "pin", messageId: id, value: false, at: Date.now() })}
+        onUnpin={(id) => sendPin(id, false)}
       />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
       {chat.kind === "direct" && partner && !selfChat && (

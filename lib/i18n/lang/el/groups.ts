@@ -66,6 +66,37 @@ export const el: Translation<typeof en> = {
   "admin.everyone": "Όλοι",
   "admin.onlyAdmins": "Μόνο διαχειριστές",
   "admin.note": "Οι διαχειριστές μπορούν πάντα να κάνουν όλα αυτά. Οι αλλαγές εμφανίζονται στην ομάδα για όλους.",
+  "admin.tags": "Ορισμός ετικετών μελών",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Όλοι: κάθε μέλος ορίζει τη δική του ετικέτα και οι διαχειριστές μπορούν να ορίζουν την ετικέτα οποιουδήποτε. Μόνο διαχειριστές: μόνο οι διαχειριστές ορίζουν ετικέτες.",
+  "tags.yours": "Η ετικέτα μέλους σας",
+  "tags.addHint": "Μια σύντομη ετικέτα δίπλα στο όνομά σας εδώ, όπως «Ταμίας»",
+  "tags.label": "Ετικέτα μέλους",
+  "tags.hint": "Όλοι στην ομάδα τη βλέπουν δίπλα στο όνομα, στα μηνύματα και στη λίστα μελών. Είναι κρυπτογραφημένη με το κλειδί της ομάδας, όπως και το όνομα της ομάδας. Αφήστε το κενό για να την αφαιρέσετε.",
+  "tags.forName": "Ετικέτα μέλους για τον/την {name}",
+  "tags.set": "Ορισμός ετικέτας μέλους",
+  "tags.edit": "Επεξεργασία ετικέτας μέλους",
+  "tags.clear": "Αφαίρεση ετικέτας μέλους",
+  "tags.saved": "Η ετικέτα μέλους αποθηκεύτηκε",
+  "tags.cleared": "Η ετικέτα μέλους αφαιρέθηκε",
+  "tags.noKey": "Αυτή η συσκευή δεν μπορεί ακόμη να διαβάσει το κλειδί αυτής της ομάδας, επομένως δεν μπορείτε να ορίσετε ετικέτες από εδώ.",
+  "share.title": "Προσθήκη του/της {name};",
+  "share.lead": "Ο/Η {name} θα προστεθεί στην ομάδα {group}.",
+  "share.history": "Κοινοποίηση πρόσφατων μηνυμάτων",
+  "share.none": "Να μην γίνει κοινοποίηση",
+  "share.day": "Τελευταίες 24 ώρες",
+  "share.week": "Τελευταίες 7 ημέρες",
+  "share.hundred": "Τελευταία 100 μηνύματα",
+  "share.messages_one": "{count} μήνυμα",
+  "share.messages_other": "{count} μηνύματα",
+  "share.countNone": "Κανένα",
+  "share.note": "Κοινοποιούνται από αυτή τη συσκευή και κρυπτογραφούνται μόνο για τις συσκευές του/της {name}: ο διακομιστής του Parley δεν μπορεί να τα διαβάσει. Η ομάδα βλέπει ότι κοινοποιήσατε πρόσφατα μηνύματα.",
+  "share.add": "Προσθήκη",
+  "share.addShare": "Προσθήκη και κοινοποίηση",
+  "share.done_one": "Προστέθηκε ο/η {name} και κοινοποιήθηκε {count} πρόσφατο μήνυμα",
+  "share.done_other": "Προστέθηκε ο/η {name} και κοινοποιήθηκαν {count} πρόσφατα μηνύματα",
+  "share.failed": "Ο/Η {name} προστέθηκε, αλλά δεν ήταν δυνατή η κοινοποίηση των πρόσφατων μηνυμάτων.",
   "summary.none": "Όλοι μπορούν να επεξεργάζονται τις πληροφορίες, να στέλνουν και να προσθέτουν άτομα",
   "summary.e": "Μόνο οι διαχειριστές μπορούν να επεξεργάζονται τις πληροφορίες",
   "summary.s": "Μόνο οι διαχειριστές μπορούν να στέλνουν",
@@ -87,10 +118,10 @@ export const el: Translation<typeof en> = {
   "refused.sent": "Ο σύνδεσμος πρόσκλησης στάλθηκε",
   "refused.sentTo_one": "Ο σύνδεσμος πρόσκλησης στάλθηκε σε {count} άτομο",
   "refused.sentTo_other": "Ο σύνδεσμος πρόσκλησης στάλθηκε σε {count} άτομα",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} παραλήπτης",
   "broadcast.recipients_other": "{count} παραλήπτες",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} και {count} ακόμη",
   "broadcast.chosen": "Επιλεγμένοι",
   "broadcast.remove": "Αφαίρεση: {name}",
@@ -125,9 +156,9 @@ export const el: Translation<typeof en> = {
   "broadcast.readBy": "Διαβάστηκε από",
   "broadcast.deliveredTo": "Παραδόθηκε σε",
   "broadcast.notDelivered": "Δεν έχει παραδοθεί ακόμη",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Αποστολή σε {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Πίσω στη λίστα",
   "broadcast.subtitle": "Λίστα εκπομπής · {recipients}",
   "broadcast.created": "Δημιουργήθηκε {when}",
@@ -138,50 +169,21 @@ export const el: Translation<typeof en> = {
   "invite.scan": "Σαρώστε με την κάμερα ενός τηλεφώνου για να συμμετάσχετε στο «{name}».",
   "invite.sendTitle": "Αποστολή της πρόσκλησης σε…",
   "invite.sent": "Η πρόσκληση στάλθηκε στη συνομιλία «{chat}»",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Κάποιος εκτός των επαφών σας σάς πρόσθεσε σε αυτή την ομάδα",
+  "safety.about": "Σχετικά με αυτή την ομάδα",
+  "safety.addedBy": "Ο/Η {name} σας πρόσθεσε",
+  "safety.notContact": "Δεν είναι στις επαφές σας",
+  "safety.members_one": "{count} μέλος",
+  "safety.members_other": "{count} μέλη",
+  "safety.contactsIn_one": "Ο/Η {names} από τις επαφές σας είναι μέλος",
+  "safety.contactsIn_other": "{count} από τις επαφές σας είναι μέλη, μεταξύ αυτών οι {names}",
+  "safety.noContacts": "Καμία από τις επαφές σας δεν είναι μέλος",
+  "safety.made": "Δημιουργήθηκε {when}",
+  "safety.madeOn": "Δημιουργήθηκε στις {date}",
+  "safety.community": "Μέλος της κοινότητας {name}",
+  "safety.warning": "Οι απατεώνες προσθέτουν άτομα σε ομάδες για να μοιραστούν ψεύτικες προσφορές εργασίας, επενδυτικές συμβουλές και συνδέσμους. Αν δεν γνωρίζετε ποιος σας πρόσθεσε, αποχωρήστε χωρίς να την ανοίξετε.",
+  "safety.exit": "Έξοδος από την ομάδα",
+  "safety.stay": "Παραμονή",
+  "safety.quiet": "Τα μηνύματά της μένουν κρυφά και δεν κάνει ήχο μέχρι να αποφασίσετε εσείς.",
+  "safety.left": "Αποχωρήσατε από την ομάδα",
 };

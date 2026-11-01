@@ -184,4 +184,6 @@ export const vi: Translation<typeof en> = {
   "safety.stay": "Ở lại",
   "safety.quiet": "Tin nhắn của nhóm vẫn bị ẩn và không phát âm thanh cho đến khi bạn quyết định.",
   "safety.left": "Bạn đã rời nhóm",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

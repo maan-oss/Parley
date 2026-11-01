@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const zu: Translation<typeof en> = {
-  privacyButton: "Ubumfihlo besimo",
-  newText: "Isibuyekezo sombhalo esisha",
+  "privacyButton": "Ubumfihlo besimo",
+  "newText": "Isibuyekezo sombhalo esisha",
   "mine.title": "Isimo sami",
   "mine.label_one": "Isimo sami, isibuyekezo esingu-{count}",
   "mine.label_other": "Isimo sami, izibuyekezo ezingu-{count}",
@@ -12,19 +12,19 @@ export const zu: Translation<typeof en> = {
   "mine.summary_other": "{count} izibuyekezo · {time}",
   "mine.tapToAdd": "Thepha ukuze wengeze isibuyekezo sesimo",
   "mine.addMore": "Engeza esimweni sami",
-  recent: "Izibuyekezo zakamuva",
-  viewed: "Izibuyekezo ezibukiwe",
-  muted: "Izibuyekezo ezithulisiwe",
+  "recent": "Izibuyekezo zakamuva",
+  "viewed": "Izibuyekezo ezibukiwe",
+  "muted": "Izibuyekezo ezithulisiwe",
   "empty.title": "Azikho izibuyekezo ezivela kuoxhumana nabo okwamanje",
   "empty.text": "Yabelana ngombono, isithombe noma ividiyo emfushane ukuze uqale.",
-  mute: "Thulisa izibuyekezo",
-  unmute: "Vula izibuyekezo",
-  mutedToast: "Izibuyekezo zika-{name} zithulisiwe",
-  unmutedToast: "Izibuyekezo zika-{name} zivuliwe",
-  newUpdate: "Isibuyekezo esisha",
+  "mute": "Thulisa izibuyekezo",
+  "unmute": "Vula izibuyekezo",
+  "mutedToast": "Izibuyekezo zika-{name} zithulisiwe",
+  "unmutedToast": "Izibuyekezo zika-{name} zivuliwe",
+  "newUpdate": "Isibuyekezo esisha",
   "tile.photo": "isibuyekezo sesithombe",
   "tile.video": "isibuyekezo sevidiyo",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, isibuyekezo esingu-{count}",
   "tile.labelMany_other": "{name}: {what}, izibuyekezo ezingu-{count}",
   "tile.more": "Okwengeziwe ka-{name}",
@@ -72,7 +72,7 @@ export const zu: Translation<typeof en> = {
   "story.views_other": "Ukubuka okungu-{count}",
   "story.reactions_one": "Ukuphendula okungu-{count}",
   "story.reactions_other": "Ukuphendula okungu-{count}",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Izimpendulo ezisheshayo",
   "story.reactWith": "Phendula ngo-{emoji}",
   "story.moreReactions": "Izimpendulo eziningi",
@@ -123,22 +123,11 @@ export const zu: Translation<typeof en> = {
   "mine.retryLabel": "Isimo sami: isibuyekezo asithumelanga. Zama futhi",
   "mine.discard": "Lahla isibuyekezo esingazange sithunyelwe",
   "time.justNow": "Manje nje",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Vala ungabelanga",
   "compose.emoji": "Ama-emoji",
   "compose.font": "Uhlobo lombhalo: {name}",
   "compose.backgrounds": "Izingemuva",
-  "compose.audience": "Ubani obona lokhu: {audience}",
-  "compose.tooLongTitle": "Le vidiyo inde ngu-{length}",
-  "compose.tooLongText": "Izibuyekezo zevidiyo zingafika kumasekhondi angu-{max}. Khetha into emfushane.",
-  "compose.chooseAnother": "Khetha enye ividiyo",
-  "font.sans": "Okuhlanzekile",
-  "font.serif": "Serif",
-  "font.hand": "Ukubhala ngesandla",
-  "font.condensed": "Okunciphisiwe",
-  "font.mono": "Umshini wokubhala",
-  "story.more": "Okunye okungakhethwa",
-  "story.message": "Thumela umlayezo ku-{name}",
   "bg.teal": "Okuluhlaza-okwesibhakabhaka",
   "bg.green": "Okuluhlaza",
   "bg.blue": "Okwesibhakabhaka",
@@ -152,98 +141,109 @@ export const zu: Translation<typeof en> = {
   "bg.slate": "Okumpunga",
   "bg.midnight": "Okwesibhakabhaka okumnyama",
   "bg.cream": "Ukhilimu",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Ubani obona lokhu: {audience}",
+  "compose.tooLongTitle": "Le vidiyo inde ngu-{length}",
+  "compose.tooLongText": "Izibuyekezo zevidiyo zingafika kumasekhondi angu-{max}. Khetha into emfushane.",
+  "compose.chooseAnother": "Khetha enye ividiyo",
+  "font.sans": "Okuhlanzekile",
+  "font.serif": "Serif", // en
+  "font.hand": "Ukubhala ngesandla",
+  "font.condensed": "Okunciphisiwe",
+  "font.mono": "Umshini wokubhala",
+  "story.more": "Okunye okungakhethwa",
+  "story.message": "Thumela umlayezo ku-{name}",
+  "story.collageFrom_one": "I-collage yesithombe esingu-{count} esivela ku-{name}",
+  "story.collageFrom_other": "I-collage yezithombe ezingu-{count} ezivela ku-{name}",
+  "tile.voice": "isibuyekezo sezwi",
+  "tile.collage": "isibuyekezo se-collage",
+  "compose.removeLink": "Susa ukubuka kuqala kwesixhumanisi",
+  "compose.videoSmaller": "Cishe {size} uma sesincishisiwe",
+  "mention.list": "Abantu abangabhekiselwa",
+  "mention.add": "Bhekisela umuntu",
+  "mention.you": "Ikubhekisele",
+  "mention.alert": "U-{name} ukubhekisele esimweni sakhe",
+  "mention.alertBody": "Isibuyekezo sesimo",
+  "reshare.from": "Yabelwe kabusha kusuka ku-{name}",
+  "reshare.button": "Yabelana kabusha",
+  "reshare.failed": "Leso sibuyekezo asikwazanga ukuvulwa ukuze sabelwe kabusha.",
+  "reshare.gone": "Leso sibuyekezo asisatholakali.",
+  "sticker.add": "Engeza umbuzo noma inhlolovo",
+  "sticker.title": "Engeza isitika",
+  "sticker.editTitle": "Shintsha isitika",
+  "sticker.remove": "Susa isitika",
+  "sticker.kind": "Isitika",
+  "sticker.question": "Umbuzo",
+  "sticker.poll": "Inhlolovo",
+  "sticker.questionDefault": "Ngibuze noma yini",
+  "sticker.questionLabel": "Umbuzo wakho",
+  "sticker.questionNote": "Izimpendulo zifika kuwe njengezimpendulo eziyimfihlo ezingxoxweni zakho. Akekho omunye ozibonayo.",
+  "sticker.pollQuestion": "Buza umbuzo",
+  "sticker.pollNote": "Wena wedwa obona imiphumela nokuthi ubani avotele kuphi. Amavoti abethelwe ngokuphelele.",
+  "sticker.answerPlaceholder": "Thayipha okuthile…",
+  "sticker.answerLabel": "Phendula umbuzo ka-{name}",
+  "sticker.answerSend": "Thumela impendulo",
+  "sticker.answerSent": "Kuthunyelwe ku-{name}",
+  "sticker.answersToChats": "Izimpendulo zifika ezingxoxweni zakho",
+  "sticker.votes_one": "ivoti elingu-{count}",
+  "sticker.votes_other": "amavoti angu-{count}",
+  "sticker.votesFor_one": "ivoti elingu-{count}",
+  "sticker.votesFor_other": "amavoti angu-{count}",
+  "sticker.noVotes": "Awekho amavoti okwamanje",
+  "sticker.onlyOwner": "U-{name} kuphela obona imiphumela",
+  "sticker.onlyYou": "Wena wedwa ozobona imiphumela",
+  "sticker.results": "Imiphumela yenhlolovo",
+  "sticker.votersFor": "Obavotele u-{option}",
+  "sticker.voted": "Uvotele u-{option}",
+  "voice.title": "Isibuyekezo esisha sezwi",
+  "voice.record": "Rekhoda isibuyekezo sezwi",
+  "voice.prompt": "Zwakalisa okuthile",
+  "voice.hint": "Kufika emasekhondini angu-{max}",
+  "voice.start": "Qala ukurekhoda",
+  "voice.stop": "Misa ukurekhoda",
+  "voice.recording": "Iyarekhoda…",
+  "voice.ready": "Lalela kabusha, bese wabelana",
+  "voice.again": "Rekhoda futhi",
+  "voice.play": "Dlala",
+  "voice.pause": "Misa",
+  "voice.share": "Yabelana ngesibuyekezo sezwi",
+  "collage.open": "Yenza i-collage",
+  "collage.title": "I-collage entsha",
+  "collage.layouts": "Ukuhleleka",
+  "collage.layout.2-cols": "Eceleni komunye",
+  "collage.layout.2-rows": "Esisodwa ngaphezu kwesinye",
+  "collage.layout.3-top": "Esisodwa esikhulu, ezimbili ngezansi",
+  "collage.layout.3-rows": "Imigqa emithathu",
+  "collage.layout.3-side": "Esisodwa eside, ezimbili eceleni kwaso",
+  "collage.layout.4-grid": "Igridi yezine",
+  "collage.layout.4-top": "Esisodwa esikhulu, ezintathu ngezansi",
+  "collage.layout.4-rows": "Imigqa emine",
+  "collage.layout.5-split": "Ezimbili ngaphezulu, ezintathu ngezansi",
+  "collage.layout.5-top": "Esisodwa esikhulu, ezine ngezansi",
+  "collage.layout.6-grid": "Ezimbili ngaphesheya, ezintathu phansi",
+  "collage.layout.6-tall": "Ezintathu ngaphesheya, ezimbili phansi",
+  "collage.photo": "Isithombe {n} kwezingu-{count}",
+  "collage.swap": "Shintshana nesithombe esilandelayo",
+  "collage.remove": "Khipha lesi sithombe",
+  "collage.add": "Engeza izithombe",
+  "collage.share": "Yabelana nge-collage",
+  "collage.tooMany": "I-collage ingaba nezithombe ezifika ku-{max}.",
+  "collage.needTwo": "Khetha izithombe ezingu-{min} kuya kwezingu-{max} ze-collage.",
   "strip.yourStory": "Indaba yakho",
   "empty.addStory": "Engeza indaba",
   "story.replyPill": "Thumela umyalezo",
   "story.seenBy": "Ibonwe yi",
   "compose.tools": "Amathuluzi endaba",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Umculo",
+  "music.add": "Engeza umculo",
+  "music.change": "Umculo: {title}. Wushintshe",
+  "music.remove": "Susa umculo",
+  "music.choose": "Khetha ingoma",
+  "music.chooseNote": "Kusuka emculweni osefonini noma ekhompyutheni yakho. Amasekhondi angu-15 owakhethayo adlala nesibuyekezo sakho.",
+  "music.tooBig": "Leli fayela likhulu kakhulu. Khetha ingoma engaphansi kwe-60 MB.",
+  "music.unreadable": "Leli fayela alikwazi ukudlalwa. Khetha enye ingoma.",
+  "music.listen": "Lalela",
+  "music.stop": "Misa",
+  "music.part": "Ingxenye yengoma edlalwayo",
+  "music.dragNote": "Hudula endleleni yengoma ukuze ukhethe amasekhondi angu-15 adlalwayo.",
+  "music.another": "Khetha enye",
 };

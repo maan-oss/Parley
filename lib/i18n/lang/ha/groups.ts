@@ -66,6 +66,37 @@ export const ha: Translation<typeof en> = {
   "admin.everyone": "Kowa",
   "admin.onlyAdmins": "Masu gudanarwa kawai",
   "admin.note": "Masu gudanarwa koyaushe za su iya yin duka waɗannan. Canje-canje suna bayyana a rukuni ga kowa.",
+  "admin.tags": "Saita lakabin mambobi",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Kowa: kowane mamba yana saita lakabinsa, masu gudanarwa kuma za su iya saita na kowa. Masu gudanarwa kawai: masu gudanarwa ne kaɗai ke saita lakabi.",
+  "tags.yours": "Lakabinku na mamba",
+  "tags.addHint": "Gajeren lakabi kusa da sunanku a nan, kamar “Ma'aji”",
+  "tags.label": "Lakabin mamba",
+  "tags.hint": "Kowa a cikin rukunin yana ganinsa kusa da suna, a kan saƙonni da cikin jerin mambobi. An ɓoye shi da makullin rukunin, kamar yadda ake ɓoye sunan rukunin. Ku bar shi babu komai don cire shi.",
+  "tags.forName": "Lakabin mamba na {name}",
+  "tags.set": "Saita lakabin mamba",
+  "tags.edit": "Gyara lakabin mamba",
+  "tags.clear": "Cire lakabin mamba",
+  "tags.saved": "An ajiye lakabin mamba",
+  "tags.cleared": "An cire lakabin mamba",
+  "tags.noKey": "Wannan na'urar ba ta iya karanta makullin wannan rukuni ba tukuna, don haka ba za a iya saita lakabi daga nan ba.",
+  "share.title": "A ƙara {name}?",
+  "share.lead": "Za a ƙara {name} a {group}.",
+  "share.history": "Raba saƙonnin kwanan nan",
+  "share.none": "Kada a raba",
+  "share.day": "Awa 24 da suka wuce",
+  "share.week": "Kwanaki 7 da suka wuce",
+  "share.hundred": "Saƙonni 100 na ƙarshe",
+  "share.messages_one": "Saƙo {count}",
+  "share.messages_other": "Saƙonni {count}",
+  "share.countNone": "Babu",
+  "share.note": "Ana raba su daga wannan na'urar kuma a ɓoye su ga na'urorin {name} kaɗai: sabar Parley ba za ta iya karanta su ba. Rukunin yana ganin cewa kun raba saƙonnin kwanan nan.",
+  "share.add": "Ƙara",
+  "share.addShare": "Ƙara da raba",
+  "share.done_one": "An ƙara {name} kuma an raba saƙo {count} na kwanan nan",
+  "share.done_other": "An ƙara {name} kuma an raba saƙonni {count} na kwanan nan",
+  "share.failed": "An ƙara {name}, amma ba a iya raba saƙonnin kwanan nan ba.",
   "summary.none": "Kowa zai iya gyara bayani, aika saƙo da ƙara mutane",
   "summary.e": "Masu gudanarwa kawai za su iya gyara bayani",
   "summary.s": "Masu gudanarwa kawai za su iya aika saƙo",
@@ -90,7 +121,7 @@ export const ha: Translation<typeof en> = {
   "refused.ok": "To",
   "broadcast.recipients_one": "Mai karɓa {count}",
   "broadcast.recipients_other": "Masu karɓa {count}",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} da wasu {count}",
   "broadcast.chosen": "Waɗanda aka zaɓa",
   "broadcast.remove": "Cire {name}",
@@ -125,9 +156,9 @@ export const ha: Translation<typeof en> = {
   "broadcast.readBy": "Wanda ya karanta",
   "broadcast.deliveredTo": "An kai wa",
   "broadcast.notDelivered": "Ba a kai ba tukuna",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Ana aika wa {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Koma jeri",
   "broadcast.subtitle": "Jerin watsawa · {recipients}",
   "broadcast.created": "An ƙirƙira {when}",
@@ -138,50 +169,21 @@ export const ha: Translation<typeof en> = {
   "invite.scan": "Duba da kyamarar waya don shiga {name}.",
   "invite.sendTitle": "Aika gayyatar ga…",
   "invite.sent": "An aika gayyata zuwa {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Wani da ba ya cikin lambobin sadarwarku ne ya ƙara ku a wannan rukuni",
+  "safety.about": "Game da wannan rukuni",
+  "safety.addedBy": "{name} ya ƙara ku",
+  "safety.notContact": "Ba ya cikin lambobin sadarwarku",
+  "safety.members_one": "Mamba {count}",
+  "safety.members_other": "Mambobi {count}",
+  "safety.contactsIn_one": "{names} daga lambobin sadarwarku yana ciki",
+  "safety.contactsIn_other": "Lambobin sadarwarku {count} suna ciki, har da {names}",
+  "safety.noContacts": "Babu ɗaya daga cikin lambobin sadarwarku a ciki",
+  "safety.made": "An ƙirƙiri {when}",
+  "safety.madeOn": "An ƙirƙiri a {date}",
+  "safety.community": "Wani ɓangare na al'ummar {name}",
+  "safety.warning": "Mazambata suna ƙara mutane a rukunoni don raba tayin aiki na ƙarya, shawarwarin zuba jari da hanyoyin haɗi. Idan ba ku san wanda ya ƙara ku ba, ku fita ba tare da buɗe shi ba.",
+  "safety.exit": "Fita daga rukuni",
+  "safety.stay": "Ku zauna",
+  "safety.quiet": "Saƙonninsa suna nan a ɓoye kuma ba ya yin sauti har sai kun zaɓa.",
+  "safety.left": "Kun fita daga rukunin",
 };

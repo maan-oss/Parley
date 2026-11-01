@@ -2,78 +2,80 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const hr: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Kanali",
+  "title": "Kanali",
+  "create": "Stvori kanal",
+  "filter": "Filtriraj kanale",
+  "following": "Pratim",
+  "discover": "Otkrij",
+  "followingEmpty": "Ovdje će se prikazivati kanali koje pratite.",
+  "discoverEmpty": "Još nema kanala za otkrivanje.",
+  "noMatch": "Nijedan kanal ne odgovara upitu „{query}“.",
+  "noPosts": "Još nema objava",
+  "picture": "Slika",
+  "unread": "Nove objave",
+  "muted": "Utišano",
+  "followers_one": "{count} pratitelj",
+  "followers_other": "{count} pratitelja",
+  "followers_few": "{count} pratitelja",
+  "follow": "Prati",
+  "emptyTitle": "Nijedan kanal nije otvoren",
+  "emptyText": "Kanal je tok objava koji ljudi prate kako bi čitali što objavljujete. Odaberite jedan s lijeve strane ili napravite svoj.",
+  "feed.ownerTag": "Vaš kanal",
+  "feed.unfollow": "Prestani pratiti",
+  "feed.mute": "Utišaj kanal",
+  "feed.unmute": "Uključi zvuk kanala",
+  "feed.more": "Više",
+  "feed.copyLink": "Kopiraj poveznicu",
+  "feed.linkCopied": "Poveznica kopirana",
+  "feed.linkFailed": "Poveznicu nije bilo moguće kopirati. Kopirajte je iz adresne trake.",
+  "feed.report": "Prijavi kanal",
+  "feed.followHint": "Pratite ovaj kanal da biste čitali njegove objave.",
+  "feed.emptyOwner": "Još ništa nije objavljeno. Ljudi koji prate ovaj kanal vidjet će ovdje ono što objavite.",
+  "feed.emptyFollower": "Još ništa nije objavljeno.",
+  "feed.missingTitle": "Kanal nije pronađen",
+  "feed.missingText": "Provjerite poveznicu ili odaberite drugi kanal.",
+  "feed.unfollowTitle": "Prestati pratiti kanal {name}?",
+  "feed.unfollowText": "Nećete vidjeti njegove objave dok ga ponovo ne počnete pratiti.",
+  "feed.reportTitle": "Prijaviti kanal {name}?",
+  "feed.reportText": "Vaša prijava ide timu Parleyja na pregled. Vlasnik kanala neće saznati tko je poslao prijavu.",
+  "feed.reportSend": "Prijavi",
+  "feed.reported": "Hvala. Vaša je prijava poslana.",
+  "feed.followed": "Pratite {name}",
+  "feed.unfollowed": "Više ne pratite {name}",
+  "feed.muted": "Utišano: {name}",
+  "feed.unmuted": "Zvuk uključen: {name}",
+  "post.picture": "Slika: {name}",
+  "post.addReaction": "Dodaj reakciju",
+  "post.chooseReaction": "Odaberite reakciju",
+  "composer.placeholder": "Napišite objavu",
+  "composer.attach": "Priložite sliku",
+  "composer.remove": "Ukloni sliku",
+  "composer.post": "Objavi",
+  "composer.posting": "Objavljivanje…",
+  "create.title": "Stvori kanal",
+  "create.name": "Naziv kanala",
+  "create.description": "Opis (nije obavezno)",
+  "create.visibility": "Tko ga može pronaći",
+  "create.discoverable": "Može se otkriti",
+  "create.discoverableText": "Prikazuje se u dijelu Otkrij svima na Parleyju.",
+  "create.linkOnly": "Samo poveznica za pozivnicu",
+  "create.linkOnlyText": "Pronaći ga mogu samo osobe koje imaju poveznicu.",
+  "create.note": "Svatko tko prati ovaj kanal može čitati njegove objave. Objave nisu šifrirane od kraja do kraja kao razgovori.",
+  "create.submit": "Stvori",
+  "create.creating": "Stvaranje…",
+  "create.ready": "Kanal {name} je spreman",
+  "post.menu": "Opcije objave",
+  "post.edit": "Uredi",
+  "post.editTitle": "Uredi objavu",
+  "post.editNote": "Pratitelji vide da je objava uređena.",
+  "post.edited": "Objava ažurirana",
+  "post.editedAt": "Uređeno · {time}",
+  "post.deleteTitle": "Izbrisati ovu objavu?",
+  "post.deleteText": "Uklanja se za sve koji prate ovaj kanal, zajedno s reakcijama.",
+  "post.deleted": "Objava izbrisana",
+  "post.copied": "Kopirano",
+  "post.views_one": "Vidio {count} pratitelj",
+  "post.views_other": "Vidjelo {count} pratitelja",
+  "post.views_few": "Vidjela {count} pratitelja",
 };

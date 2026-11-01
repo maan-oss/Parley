@@ -15,9 +15,9 @@ export const pl: Translation<typeof en> = {
   "join.invalidTitle": "Ten link z zaproszeniem już nie działa",
   "join.invalidText": "Poproś kogoś z grupy o nowy.",
   "join.members_one": "{count} członek",
+  "join.members_other": "{count} członków",
   "join.members_few": "{count} członkowie",
   "join.members_many": "{count} członków",
-  "join.members_other": "{count} członków",
   "join.already": "Jesteś już w tej grupie.",
   "join.note": "Dołączysz pod swoim imieniem, aby grupa wiedziała, że tu jesteś.",
   "join.open": "Otwórz grupę",
@@ -39,24 +39,24 @@ export const pl: Translation<typeof en> = {
   "community.noDescription": "Brak opisu",
   "community.discover": "Odkrywaj",
   "community.members_one": "{count} członek",
+  "community.members_other": "{count} członków",
   "community.members_few": "{count} członkowie",
   "community.members_many": "{count} członków",
-  "community.members_other": "{count} członków",
   "community.joinButton": "Dołącz",
   "community.joined": "Dołączono do: {name}",
   "community.empty": "Nie ma jeszcze społeczności. Utwórz ją dla grupy grup z kanałem ogłoszeń.",
   "community.notFound": "Nie znaleziono społeczności.",
   "community.heading": "Społeczność",
   "community.groups_one": "{count} grupa",
+  "community.groups_other": "{count} grupy",
   "community.groups_few": "{count} grupy",
   "community.groups_many": "{count} grup",
-  "community.groups_other": "{count} grupy",
   "community.groupsTitle": "Grupy",
   "community.announcements": "Ogłoszenia · piszą tylko administratorzy",
   "community.tapToJoin_one": "{count} członek · dotknij, aby dołączyć",
+  "community.tapToJoin_other": "{count} członków · dotknij, aby dołączyć",
   "community.tapToJoin_few": "{count} członkowie · dotknij, aby dołączyć",
   "community.tapToJoin_many": "{count} członków · dotknij, aby dołączyć",
-  "community.tapToJoin_other": "{count} członków · dotknij, aby dołączyć",
   "community.noGroups": "Nie ma jeszcze grup.",
   "community.newGroup": "Nowa grupa w tej społeczności",
   "community.leaveConfirm": "Opuścić {name}? Opuścisz też jej grupy.",
@@ -74,6 +74,41 @@ export const pl: Translation<typeof en> = {
   "admin.everyone": "Wszyscy",
   "admin.onlyAdmins": "Tylko administratorzy",
   "admin.note": "Administratorzy zawsze mogą robić wszystkie te rzeczy. Zmiany są widoczne w grupie dla wszystkich.",
+  "admin.tags": "Ustawianie etykiet członków",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Wszyscy: każdy członek ustawia własną etykietę, a administratorzy mogą ustawić etykietę komukolwiek. Tylko administratorzy: etykiety ustawiają wyłącznie administratorzy.",
+  "tags.yours": "Twoja etykieta członka",
+  "tags.addHint": "Krótki opis obok Twojej nazwy w tej grupie, np. „Skarbnik”",
+  "tags.label": "Etykieta członka",
+  "tags.hint": "Widzą ją wszyscy w grupie obok nazwy, przy wiadomościach i na liście członków. Jest zaszyfrowana kluczem grupy, tak jak nazwa grupy. Zostaw pole puste, aby ją usunąć.",
+  "tags.forName": "Etykieta członka: {name}",
+  "tags.set": "Ustaw etykietę członka",
+  "tags.edit": "Edytuj etykietę członka",
+  "tags.clear": "Usuń etykietę członka",
+  "tags.saved": "Etykieta członka zapisana",
+  "tags.cleared": "Etykieta członka usunięta",
+  "tags.noKey": "To urządzenie nie może jeszcze odczytać klucza tej grupy, więc nie można stąd ustawiać etykiet.",
+  "share.title": "Dodać {name}?",
+  "share.lead": "Do grupy {group} zostanie dodany(a) {name}.",
+  "share.history": "Udostępnij ostatnie wiadomości",
+  "share.none": "Nie udostępniaj",
+  "share.day": "Ostatnie 24 godziny",
+  "share.week": "Ostatnie 7 dni",
+  "share.hundred": "Ostatnie 100 wiadomości",
+  "share.messages_one": "{count} wiadomość",
+  "share.messages_other": "{count} wiadomości",
+  "share.messages_few": "{count} wiadomości",
+  "share.messages_many": "{count} wiadomości",
+  "share.countNone": "Brak",
+  "share.note": "Są udostępniane z tego urządzenia i zaszyfrowane tylko dla urządzeń użytkownika {name}: serwer Parley nie może ich odczytać. Grupa zobaczy, że udostępniono ostatnie wiadomości.",
+  "share.add": "Dodaj",
+  "share.addShare": "Dodaj i udostępnij",
+  "share.done_one": "Dodano: {name}, udostępniono {count} ostatnią wiadomość",
+  "share.done_other": "Dodano: {name}, udostępniono {count} ostatniej wiadomości",
+  "share.done_few": "Dodano: {name}, udostępniono {count} ostatnie wiadomości",
+  "share.done_many": "Dodano: {name}, udostępniono {count} ostatnich wiadomości",
+  "share.failed": "Dodano: {name}, ale nie udało się udostępnić ostatnich wiadomości.",
   "summary.none": "Wszyscy mogą edytować informacje, wysyłać wiadomości i dodawać osoby",
   "summary.e": "Tylko administratorzy mogą edytować informacje",
   "summary.s": "Tylko administratorzy mogą wysyłać wiadomości",
@@ -84,29 +119,29 @@ export const pl: Translation<typeof en> = {
   "summary.esa": "Tylko administratorzy mogą edytować informacje, wysyłać wiadomości i dodawać osoby",
   "refused.titleOne": "Nie udało się dodać: {name}",
   "refused.titleMany_one": "Nie udało się dodać 1 osoby",
+  "refused.titleMany_other": "Nie udało się dodać {count} osoby",
   "refused.titleMany_few": "Nie udało się dodać {count} osoby",
   "refused.titleMany_many": "Nie udało się dodać {count} osób",
-  "refused.titleMany_other": "Nie udało się dodać {count} osoby",
   "refused.list": "Osoby, których nie udało się dodać",
   "refused.text_one": "{names} nie można dodać ze względu na ustawienia prywatności.",
+  "refused.text_other": "{names} nie można dodać ze względu na ustawienia prywatności.",
   "refused.text_few": "{names} nie można dodać ze względu na ustawienia prywatności.",
   "refused.text_many": "{names} nie można dodać ze względu na ustawienia prywatności.",
-  "refused.text_other": "{names} nie można dodać ze względu na ustawienia prywatności.",
   "refused.invite": "Zamiast tego możesz wysłać im prywatny link, aby mogli dołączyć.",
   "refused.notNow": "Nie teraz",
   "refused.sending": "Wysyłanie…",
   "refused.send": "Wyślij link z zaproszeniem",
   "refused.sent": "Link z zaproszeniem wysłany",
   "refused.sentTo_one": "Wysłano link z zaproszeniem do {count} osoby",
+  "refused.sentTo_other": "Wysłano link z zaproszeniem do {count} osób",
   "refused.sentTo_few": "Wysłano link z zaproszeniem do {count} osób",
   "refused.sentTo_many": "Wysłano link z zaproszeniem do {count} osób",
-  "refused.sentTo_other": "Wysłano link z zaproszeniem do {count} osób",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} odbiorca",
+  "broadcast.recipients_other": "{count} odbiorcy",
   "broadcast.recipients_few": "{count} odbiorcy",
   "broadcast.recipients_many": "{count} odbiorców",
-  "broadcast.recipients_other": "{count} odbiorcy",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} i {count} więcej",
   "broadcast.chosen": "Wybrani",
   "broadcast.remove": "Usuń: {name}",
@@ -141,9 +176,9 @@ export const pl: Translation<typeof en> = {
   "broadcast.readBy": "Przeczytali",
   "broadcast.deliveredTo": "Dostarczono do",
   "broadcast.notDelivered": "Jeszcze nie dostarczono",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Wysyłanie do: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Wróć do listy",
   "broadcast.subtitle": "Lista rozsyłania · {recipients}",
   "broadcast.created": "Utworzono: {when}",
@@ -154,50 +189,25 @@ export const pl: Translation<typeof en> = {
   "invite.scan": "Zeskanuj aparatem telefonu, aby dołączyć do: {name}.",
   "invite.sendTitle": "Wyślij zaproszenie do…",
   "invite.sent": "Zaproszenie wysłano do: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Ktoś spoza Twoich kontaktów dodał Cię do tej grupy",
+  "safety.about": "O tej grupie",
+  "safety.addedBy": "Dodał(a) Cię {name}",
+  "safety.notContact": "Nie ma w Twoich kontaktach",
+  "safety.members_one": "{count} członek",
+  "safety.members_other": "{count} członka",
+  "safety.members_few": "{count} członkowie",
+  "safety.members_many": "{count} członków",
+  "safety.contactsIn_one": "W grupie jest {names} z Twoich kontaktów",
+  "safety.contactsIn_other": "W grupie jest {count} Twojego kontaktu, m.in. {names}",
+  "safety.contactsIn_few": "W grupie są {count} Twoje kontakty, m.in. {names}",
+  "safety.contactsIn_many": "W grupie jest {count} Twoich kontaktów, m.in. {names}",
+  "safety.noContacts": "Nikogo z Twoich kontaktów nie ma w tej grupie",
+  "safety.made": "Utworzono {when}",
+  "safety.madeOn": "Utworzono {date}",
+  "safety.community": "Część społeczności {name}",
+  "safety.warning": "Oszuści dodają ludzi do grup, aby rozsyłać fałszywe oferty pracy, wskazówki inwestycyjne i linki. Jeśli nie wiesz, kto Cię dodał, wyjdź, nie otwierając grupy.",
+  "safety.exit": "Opuść grupę",
+  "safety.stay": "Zostań",
+  "safety.quiet": "Jej wiadomości pozostają ukryte, a grupa nie wydaje dźwięku, dopóki nie zdecydujesz inaczej.",
+  "safety.left": "Opuszczono grupę",
 };

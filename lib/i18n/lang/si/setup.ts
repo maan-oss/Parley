@@ -14,12 +14,12 @@ export const si: Translation<typeof en> = {
   "alerts.title": "දැනුම්දීම් ලබා ගන්නද?",
   "alerts.text": "පණිවිඩයක් හෝ ඇමතුමක් මග නොහැරෙන පිණිස.",
   "step.alerts": "දැනුම්දීම්",
-  label: "Parley සකසන්න",
-  labelAgain: "Parley නැවත සකසන්න",
-  close: "සැකසීම වසන්න",
-  skipSetup: "සැකසීම මඟ හරින්න",
-  finish: "අවසන් කරන්න",
-  progress: "පියවර {step}/{total}",
+  "label": "Parley සකසන්න",
+  "labelAgain": "Parley නැවත සකසන්න",
+  "close": "සැකසීම වසන්න",
+  "skipSetup": "සැකසීම මඟ හරින්න",
+  "finish": "අවසන් කරන්න",
+  "progress": "පියවර {step}/{total}",
   "stepper.done": "{step}: අවසන්. එයට ආපසු යන්න",
   "stepper.current": "{step}: වර්තමාන පියවර",
   "stepper.next": "{step}: තවම නැත",
@@ -27,7 +27,7 @@ export const si: Translation<typeof en> = {
   "alerts.list": "ඔබට දැනගන්නට ලැබෙන්නේ",
   "alerts.messages": "නව පණිවිඩ, එක් එක් පුද්ගලයා සමඟ සහ ග්‍රූප් වල",
   "alerts.calls": "එන සහ මග හැරුණු ඇමතුම්",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "පණිවිඩ සහ ඇමතුම් සඳහා ඔබ සකසන මතක් කිරීම්",
   "alerts.turningOn": "ක්‍රියාත්මක කරමින්…",
   "alerts.turnOn": "දැනුම්දීම් ලබා ගන්න",
   "alerts.notNow": "දැන් නොවේ",
@@ -47,6 +47,6 @@ export const si: Translation<typeof en> = {
   "alerts.deniedText": "ඒවා ලබා ගැනීමට, බ්‍රව්සරයේ සැකසීම් වලින් මෙම අඩවියට දැනුම්දීම් වලට ඉඩ දී, ඉන්පසු සැකසීම් → දැනුම්දීම් වලින් ක්‍රියාත්මක කරන්න. දැනුම්දීම් නොමැතිවද Parley ක්‍රියා කරයි.",
   "alerts.unsupportedTitle": "මෙම බ්‍රව්සරයට දැනුම්දීම් පෙන්විය නොහැක",
   "alerts.unsupportedText": "දැනුම්දීම් නොමැතිවද Parley ක්‍රියා කරයි. iPhone සහ iPad හි, Parley ඔබේ මුල් තිරයට එකතු කර, එතැනින් විවෘත කර, සැකසීම් → දැනුම්දීම් වලින් දැනුම්දීම් ක්‍රියාත්මක කරන්න.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "ඔබේ චැට් ගෙන එමින්…",
+  "alerts.noneOn": "තුනම ක්‍රියාවිරහිතයි, එබැවින් Parley මෙම උපාංගයේ දැනුම්දීම් ඉල්ලන්නේ නැත.",
 };

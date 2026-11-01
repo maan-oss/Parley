@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const pa: Translation<typeof en> = {
-  gone: "ਇਹ ਚੈਟ ਹੁਣ ਇੱਥੇ ਨਹੀਂ ਹੈ।",
-  lockedChat: "ਲੌਕ ਕੀਤੀ ਚੈਟ",
-  groupInfo: "ਗਰੁੱਪ ਦੀ ਜਾਣਕਾਰੀ",
-  contactInfo: "ਸੰਪਰਕ ਦੀ ਜਾਣਕਾਰੀ",
-  channelInfo: "ਚੈਨਲ ਦੀ ਜਾਣਕਾਰੀ",
-  backToChat: "ਚੈਟ 'ਤੇ ਵਾਪਸ ਜਾਓ",
-  them: "ਉਹਨਾਂ ਨੂੰ",
-  admin: "ਐਡਮਿਨ",
-  memberAdmin: "{name}, ਐਡਮਿਨ",
-  members_one: "{count} ਮੈਂਬਰ",
-  members_other: "{count} ਮੈਂਬਰ",
+  "gone": "ਇਹ ਚੈਟ ਹੁਣ ਇੱਥੇ ਨਹੀਂ ਹੈ।",
+  "lockedChat": "ਲੌਕ ਕੀਤੀ ਚੈਟ",
+  "groupInfo": "ਗਰੁੱਪ ਦੀ ਜਾਣਕਾਰੀ",
+  "contactInfo": "ਸੰਪਰਕ ਦੀ ਜਾਣਕਾਰੀ",
+  "channelInfo": "ਚੈਨਲ ਦੀ ਜਾਣਕਾਰੀ",
+  "backToChat": "ਚੈਟ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+  "them": "ਉਹਨਾਂ ਨੂੰ",
+  "admin": "ਐਡਮਿਨ",
+  "memberAdmin": "{name}, ਐਡਮਿਨ",
+  "members_one": "{count} ਮੈਂਬਰ",
+  "members_other": "{count} ਮੈਂਬਰ",
   "subtitle.group_one": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.group_other": "ਗਰੁੱਪ · {count} ਮੈਂਬਰ",
   "subtitle.channel_one": "ਚੈਨਲ · {count} ਮੈਂਬਰ",
   "subtitle.channel_other": "ਚੈਨਲ · {count} ਮੈਂਬਰ",
-  partOf: "{name} ਦਾ ਹਿੱਸਾ",
-  editName: "ਗਰੁੱਪ ਦਾ ਨਾਮ ਬਦਲੋ",
-  editDescription: "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ ਬਦਲੋ",
+  "partOf": "{name} ਦਾ ਹਿੱਸਾ",
+  "editName": "ਗਰੁੱਪ ਦਾ ਨਾਮ ਬਦਲੋ",
+  "editDescription": "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ ਬਦਲੋ",
   "description.add": "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ ਜੋੜੋ",
   "description.addHint": "ਲੋਕਾਂ ਨੂੰ ਦੱਸੋ ਕਿ ਗਰੁੱਪ ਕਿਸ ਲਈ ਹੈ",
-  groupName: "ਗਰੁੱਪ ਦਾ ਨਾਮ",
-  groupDescription: "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ",
-  descriptionLabel: "ਵੇਰਵਾ",
-  descriptionHint: "ਗਰੁੱਪ ਦਾ ਹਰ ਮੈਂਬਰ ਅਤੇ ਇਸਦਾ ਸੱਦਾ ਲਿੰਕ ਖੋਲ੍ਹਣ ਵਾਲਾ ਹਰ ਕੋਈ ਵੇਰਵਾ ਦੇਖਦਾ ਹੈ।",
+  "groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ",
+  "groupDescription": "ਗਰੁੱਪ ਦਾ ਵੇਰਵਾ",
+  "descriptionLabel": "ਵੇਰਵਾ",
+  "descriptionHint": "ਗਰੁੱਪ ਦਾ ਹਰ ਮੈਂਬਰ ਅਤੇ ਇਸਦਾ ਸੱਦਾ ਲਿੰਕ ਖੋਲ੍ਹਣ ਵਾਲਾ ਹਰ ਕੋਈ ਵੇਰਵਾ ਦੇਖਦਾ ਹੈ।",
   "photo.updated": "ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ ਅੱਪਡੇਟ ਹੋਈ",
   "photo.removed": "ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ ਹਟਾਈ ਗਈ",
   "action.audio": "ਆਡੀਓ",
   "action.video": "ਵੀਡੀਓ",
   "action.schedule": "ਤਹਿ ਕਰੋ",
   "action.addPeople": "ਲੋਕ ਜੋੜੋ",
-  addNoMatch: "Parley 'ਤੇ ਇਸ ਨਾਲ ਕੋਈ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
-  added: "{name} ਨੂੰ ਜੋੜਿਆ ਗਿਆ",
-  addedSomeone: "ਉਹਨਾਂ ਨੂੰ ਜੋੜਿਆ ਗਿਆ",
-  shortcutAdded: "ਚੈਟਾਂ ਵਿੱਚ ਸ਼ਾਰਟਕੱਟ ਜੋੜਿਆ ਗਿਆ",
-  shortcutHint: "ਚੈਟਾਂ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰ ਦਿਖਦਾ ਹੈ",
-  disappearingAfter: "{length} ਬਾਅਦ",
-  permissions: "ਗਰੁੱਪ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",
-  export: "ਚੈਟ ਐਕਸਪੋਰਟ ਕਰੋ",
+  "addNoMatch": "Parley 'ਤੇ ਇਸ ਨਾਲ ਕੋਈ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
+  "added": "{name} ਨੂੰ ਜੋੜਿਆ ਗਿਆ",
+  "addedSomeone": "ਉਹਨਾਂ ਨੂੰ ਜੋੜਿਆ ਗਿਆ",
+  "shortcutAdded": "ਚੈਟਾਂ ਵਿੱਚ ਸ਼ਾਰਟਕੱਟ ਜੋੜਿਆ ਗਿਆ",
+  "shortcutHint": "ਚੈਟਾਂ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰ ਦਿਖਦਾ ਹੈ",
+  "disappearingAfter": "{length} ਬਾਅਦ",
+  "permissions": "ਗਰੁੱਪ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ",
+  "export": "ਚੈਟ ਐਕਸਪੋਰਟ ਕਰੋ",
   "joinApproval.title": "ਨਵੇਂ ਮੈਂਬਰਾਂ ਨੂੰ ਮਨਜ਼ੂਰੀ ਦਿਓ",
   "joinApproval.onHint": "ਜਿਹੜੇ ਲੋਕ ਲਿੰਕ ਰਾਹੀਂ ਸ਼ਾਮਲ ਹੁੰਦੇ ਹਨ, ਉਹ ਇੱਕ ਐਡਮਿਨ ਦੀ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ।",
   "joinApproval.offHint": "ਸੱਦਾ ਲਿੰਕ ਵਾਲਾ ਕੋਈ ਵੀ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ।",
@@ -52,8 +52,8 @@ export const pa: Translation<typeof en> = {
   "privacy.onHint": "ਇੱਥੇ ਐਕਸਪੋਰਟ, ਫ਼ਾਰਵਰਡ ਕਰਨਾ ਅਤੇ ਮੀਡੀਆ ਸੇਵ ਕਰਨਾ ਬੰਦ ਹੈ।",
   "privacy.offHint": "ਇਸ ਚੈਟ ਤੋਂ ਐਕਸਪੋਰਟ, ਫ਼ਾਰਵਰਡ ਅਤੇ ਮੀਡੀਆ ਸੇਵ ਕਰਨਾ ਬੰਦ ਕਰੋ।",
   "privacy.adminsOnly": "ਇਹ ਸਿਰਫ਼ ਐਡਮਿਨ ਬਦਲ ਸਕਦੇ ਹਨ।",
-  exported: "ਚੈਟ ਐਕਸਪੋਰਟ ਹੋ ਗਈ",
-  exportFile: "{name} - ਚੈਟ ਐਕਸਪੋਰਟ.txt",
+  "exported": "ਚੈਟ ਐਕਸਪੋਰਟ ਹੋ ਗਈ",
+  "exportFile": "{name} - ਚੈਟ ਐਕਸਪੋਰਟ.txt",
   "media.title": "ਮੀਡੀਆ, ਲਿੰਕ ਅਤੇ ਦਸਤਾਵੇਜ਼",
   "media.none": "ਅਜੇ ਕੋਈ ਫ਼ੋਟੋ ਸਾਂਝੀ ਨਹੀਂ ਕੀਤੀ ਗਈ",
   "media.photos_one": "{count} ਫ਼ੋਟੋ",
@@ -71,6 +71,13 @@ export const pa: Translation<typeof en> = {
   "encryption.explain": "ਇਹਨਾਂ ਨੰਬਰਾਂ ਨੂੰ {name} ਦੇ ਫ਼ੋਨ 'ਤੇ ਵਾਲੇ ਨੰਬਰਾਂ ਨਾਲ ਮਿਲਾਓ। ਜੇ ਇਹ ਮਿਲਦੇ ਹਨ, ਤਾਂ ਸਿਰਫ਼ ਤੁਸੀਂ ਦੋਵੇਂ ਇਹ ਚੈਟ ਪੜ੍ਹ ਸਕਦੇ ਹੋ।",
   "encryption.working": "ਨੰਬਰ ਕੱਢਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
   "encryption.failed": "ਨੰਬਰ ਕੱਢਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "encryption.groupTitle": "ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ",
+  "encryption.groupExplain": "ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਦੇ ਲੋਕ ਹੀ ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹ, ਸੁਣ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹਨ। Parley ਸਰਵਰ ਵੀ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
+  "encryption.groupSealed": "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ",
+  "encryption.groupMessages": "ਸੁਨੇਹੇ, ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਵੌਇਸ ਸੁਨੇਹੇ ਅਤੇ ਦਸਤਾਵੇਜ਼",
+  "encryption.groupPolls": "ਪੋਲ ਅਤੇ ਸਾਂਝੇ ਕੀਤੇ ਟਿਕਾਣੇ",
+  "encryption.groupCalls": "ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ",
+  "encryption.groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ ਅਤੇ ਵੇਰਵਾ",
   "block.title": "{name} ਨੂੰ ਬਲੌਕ ਕਰਨਾ ਹੈ?",
   "block.body": "ਉਹ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਜਾਂ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਣਗੇ, ਅਤੇ ਤੁਸੀਂ ਇੱਕ-ਦੂਜੇ ਦੇ ਅੱਪਡੇਟ ਨਹੀਂ ਦੇਖ ਸਕੋਗੇ।",
   "block.action": "ਬਲੌਕ ਕਰੋ",
@@ -178,7 +185,7 @@ export const pa: Translation<typeof en> = {
   "media.emptyDocsText": "ਇਸ ਚੈਟ ਵਿੱਚ ਸਾਂਝੇ ਕੀਤੇ ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਦਿਖਣਗੇ।",
   "media.emptyLinks": "ਅਜੇ ਕੋਈ ਲਿੰਕ ਨਹੀਂ",
   "media.emptyLinksText": "ਇਸ ਚੈਟ ਵਿੱਚ ਭੇਜੇ ਗਏ ਲਿੰਕ ਇੱਥੇ ਦਿਖਣਗੇ।",
-  starredNone: "ਕੋਈ ਨਹੀਂ",
+  "starredNone": "ਕੋਈ ਨਹੀਂ",
   "bannerView": "{name} ਦਾ ਬੈਨਰ ਦੇਖੋ",
   "section.chat": "ਚੈਟ ਸੈਟਿੰਗਾਂ",
   "section.privacy": "ਗੋਪਨੀਅਤਾ ਅਤੇ ਸੁਰੱਖਿਆ",
@@ -303,55 +310,48 @@ export const pa: Translation<typeof en> = {
   "delete.reportText": "Parley ਨੂੰ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੈ, ਫਿਰ ਚੈਟ ਮਿਟਾਓ।",
   "delete.groupReport": "ਰਿਪੋਰਟ ਕਰੋ, ਛੱਡੋ ਅਤੇ ਮਿਟਾਓ",
   "delete.groupReportText": "ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ Parley ਨੂੰ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੈ।",
-  "encryption.groupTitle": "ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ",
-  "encryption.groupExplain": "ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਦੇ ਲੋਕ ਹੀ ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹ, ਸੁਣ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹਨ। Parley ਸਰਵਰ ਵੀ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
-  "encryption.groupSealed": "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ",
-  "encryption.groupMessages": "ਸੁਨੇਹੇ, ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਵੌਇਸ ਸੁਨੇਹੇ ਅਤੇ ਦਸਤਾਵੇਜ਼",
-  "encryption.groupPolls": "ਪੋਲ ਅਤੇ ਸਾਂਝੇ ਕੀਤੇ ਟਿਕਾਣੇ",
-  "encryption.groupCalls": "ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ",
-  "encryption.groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ ਅਤੇ ਵੇਰਵਾ",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "ਸੂਚਨਾਵਾਂ",
+  "notify.tone": "ਸੁਨੇਹੇ ਦੀ ਟੋਨ",
+  "notify.default": "ਡਿਫ਼ਾਲਟ ({name})",
+  "notify.silent": "ਚੁੱਪ",
+  "notify.silentHint": "ਕੋਈ ਆਵਾਜ਼ ਜਾਂ ਵਾਈਬ੍ਰੇਸ਼ਨ ਨਹੀਂ; ਅਲਰਟ ਚੁੱਪ-ਚਾਪ ਆਉਂਦੇ ਹਨ",
+  "notify.play": "{name} ਚਲਾਓ",
+  "notify.vibrate": "ਵਾਈਬ੍ਰੇਸ਼ਨ",
+  "notify.vibrateDefault": "ਡਿਫ਼ਾਲਟ",
+  "notify.vibrateOff": "ਬੰਦ",
+  "notify.vibrateShort": "ਛੋਟੀ",
+  "notify.vibrateLong": "ਲੰਮੀ",
+  "notify.vibrateNone": "ਇਹ ਡਿਵਾਈਸ Parley ਲਈ ਵਾਈਬ੍ਰੇਟ ਨਹੀਂ ਕਰਦਾ। ਇਹ ਚੋਣ ਤੁਹਾਡੇ ਫ਼ੋਨ 'ਤੇ ਫਿਰ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।",
+  "notify.vibrateHint": "Parley ਖੁੱਲ੍ਹਾ ਹੋਣ ਦੌਰਾਨ ਇਸ ਚੈਟ ਵਿੱਚ ਸੁਨੇਹਾ ਆਉਣ 'ਤੇ ਇਸ ਤਰ੍ਹਾਂ ਵਾਈਬ੍ਰੇਟ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਫ਼ੋਨ ਇਜਾਜ਼ਤ ਦੇਵੇ ਉੱਥੇ ਇਸਦੇ ਅਲਰਟ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਵਾਈਬ੍ਰੇਟ ਕਰਦੇ ਹਨ।",
+  "notify.summary": "{tone} · {vibration} ਵਾਈਬ੍ਰੇਸ਼ਨ",
+  "notify.note": "ਸਿਰਫ਼ ਇਸ ਚੈਟ ਲਈ, ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ 'ਤੇ। Parley ਬੰਦ ਹੋਣ 'ਤੇ ਅਲਰਟ ਫ਼ੋਨ ਦੀ ਆਪਣੀ ਆਵਾਜ਼ ਵਰਤਦੇ ਹਨ, ਅਤੇ ਜਦੋਂ ਚੈਟ ਚੁੱਪ 'ਤੇ ਹੋਵੇ ਤਾਂ ਚੁੱਪ-ਚਾਪ ਆਉਂਦੇ ਹਨ।",
+  "common.title_one": "{count} ਸਾਂਝਾ ਗਰੁੱਪ",
+  "common.title_other": "{count} ਸਾਂਝੇ ਗਰੁੱਪ",
+  "common.none": "ਕੋਈ ਸਾਂਝਾ ਗਰੁੱਪ ਨਹੀਂ",
+  "common.create": "{name} ਨਾਲ ਗਰੁੱਪ ਬਣਾਓ",
+  "common.all_one": "ਸਾਰੇ {count} ਦੇਖੋ",
+  "common.all_other": "ਸਾਰੇ {count} ਦੇਖੋ",
+  "common.less": "ਘੱਟ ਦਿਖਾਓ",
+  "common.justYou": "ਤੁਸੀਂ ਅਤੇ {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "ਰਿਐਕਸ਼ਨ",
+  "encryption.groupOpen": "ਅਜੇ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਨਹੀਂ: ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ, ਗਰੁੱਪ ਵਿੱਚ ਕੌਣ ਹੈ ਅਤੇ ਇਸਦੇ ਐਡਮਿਨ ਕੌਣ ਹਨ, ਅਤੇ ਕਿਹੜੇ ਸੁਨੇਹੇ ਪਿੰਨ ਕੀਤੇ ਹਨ (ਉਹਨਾਂ ਵਿੱਚ ਕੀ ਲਿਖਿਆ ਹੈ, ਇਹ ਨਹੀਂ)।",
+  "encryption.tabCode": "ਕੋਡ",
+  "encryption.tabScan": "ਸਕੈਨ ਕਰੋ",
+  "encryption.qrLabel": "{name} ਨਾਲ ਤੁਹਾਡਾ ਸੁਰੱਖਿਆ ਨੰਬਰ, QR ਕੋਡ ਵਜੋਂ",
+  "encryption.explainScan": "{name} ਦੇ ਫ਼ੋਨ 'ਤੇ ਕੋਡ ਸਕੈਨ ਕਰੋ, ਜਾਂ ਨੰਬਰ ਮਿਲਾਓ। ਜੇ ਇਹ ਮਿਲਦੇ ਹਨ, ਤਾਂ ਇਹ ਚੈਟ ਸਿਰਫ਼ ਤੁਸੀਂ ਦੋਵੇਂ ਪੜ੍ਹ ਸਕਦੇ ਹੋ।",
+  "encryption.verified": "ਪੁਸ਼ਟੀ ਹੋ ਗਈ",
+  "encryption.unverify": "ਸਾਫ਼ ਕਰੋ",
+  "encryption.markVerified": "ਪੁਸ਼ਟੀ ਹੋਈ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਾਓ",
+  "encryption.pointCamera": "{name} ਦੇ ਫ਼ੋਨ 'ਤੇ ਕੋਡ ਵੱਲ ਕੈਮਰਾ ਕਰੋ",
+  "encryption.scanAgain": "ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ",
+  "encryption.scan.match": "ਸੁਰੱਖਿਆ ਨੰਬਰ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ",
+  "encryption.scan.matchBody": "ਇਹ {name} ਦੇ ਨੰਬਰ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਤੁਹਾਡੇ ਦੋਵਾਂ ਵਿਚਕਾਰ ਕੋਈ ਹੋਰ ਨਹੀਂ ਹੈ।",
+  "encryption.scan.mismatch": "ਨੰਬਰ ਨਹੀਂ ਮਿਲਦੇ",
+  "encryption.scan.mismatchBody": "ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਇਹ {name} ਦੀ ਤੁਹਾਡੇ ਨਾਲ ਚੈਟ ਦਾ ਕੋਡ ਹੈ। ਜੇ ਤੁਹਾਡੇ ਵਿੱਚੋਂ ਕਿਸੇ ਨੇ ਹੁਣੇ ਕਿਸੇ ਨਵੀਂ ਥਾਂ 'ਤੇ ਸਾਈਨ ਇਨ ਕੀਤਾ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਦੋਵਾਂ ਫ਼ੋਨਾਂ 'ਤੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।",
+  "encryption.scan.other": "ਇਹ ਸੁਰੱਖਿਆ ਨੰਬਰ ਨਹੀਂ ਹੈ",
+  "encryption.scan.otherBody": "{name} ਨੂੰ ਕਹੋ ਕਿ ਤੁਹਾਡੀ ਚੈਟ ਦਾ ਸੁਰੱਖਿਆ ਨੰਬਰ ਖੋਲ੍ਹ ਕੇ ਕੋਡ ਦਿਖਾਏ।",
+  "encryption.scan.noCamera": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
+  "encryption.scan.noCameraBody": "Parley ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਇਸ ਦੀ ਥਾਂ {name} ਨਾਲ ਨੰਬਰ ਮਿਲਾਓ।",
 };

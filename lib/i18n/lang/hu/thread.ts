@@ -7,35 +7,43 @@ export const hu: Translation<typeof en> = {
   "scam.block": "Letiltás",
   "scam.report": "Jelentés",
   "scam.trust": "Csevegés megbízhatónak jelölése",
-  gone: "Ez a csevegés már nincs itt",
+  "gone": "Ez a csevegés már nincs itt",
   "goneText": "Lehet, hogy törölték, vagy a hivatkozás hibás. A többi csevegése a listában található.",
-  label: "Csevegés: {name}",
-  blocked: "Letiltva",
-  tapForInfo: "Koppintson az adatokért",
-  channelSubtitle_one: "{count} tag · Közlemények",
-  channelSubtitle_other: "{count} tag · Közlemények",
-  noLongerIn: "Már nem tagja ennek a csoportnak",
-  justYou: "Csak Ön",
-  typingNames_one: "{names} gépel",
-  typingNames_other: "{names} gépelnek",
-  typingNamed: "{name} gépel",
-  typingSomeone: "Valaki gépel",
-  recordingNames_one: "{names} hangot rögzít",
-  recordingNames_other: "{names} hangot rögzítenek",
-  moreOptions: "További lehetőségek",
-  youBlocked: "Ön letiltotta: {name}.",
-  unblock: "Letiltás feloldása",
-  adminsOnlyChannel: "Ebbe a csatornába csak adminisztrátorok írhatnak.",
-  adminsOnlySend: "Csak adminisztrátorok küldhetnek üzeneteket",
-  clearBody: "Az üzenetek törlődnek a csevegés Ön által látható példányából. A csevegés megmarad a listájában.",
-  edited: "Szerkesztve",
-  forwarded: "Továbbítva",
-  someone: "Valaki",
-  statusQuote: "{name} · Állapot",
-  unreadDivider_one: "{count} olvasatlan üzenet",
-  unreadDivider_other: "{count} olvasatlan üzenet",
-  deleteMany_one: "Törli a(z) {count} üzenetet?",
-  deleteMany_other: "Törli a(z) {count} üzenetet?",
+  "label": "Csevegés: {name}",
+  "blocked": "Letiltva",
+  "tapForInfo": "Koppintson az adatokért",
+  "channelSubtitle_one": "{count} tag · Közlemények",
+  "channelSubtitle_other": "{count} tag · Közlemények",
+  "noLongerIn": "Már nem tagja ennek a csoportnak",
+  "justYou": "Csak Ön",
+  "typingNames_one": "{names} gépel",
+  "typingNames_other": "{names} gépelnek",
+  "typingNamed": "{name} gépel",
+  "typingSomeone": "Valaki gépel",
+  "recordingNames_one": "{names} hangot rögzít",
+  "recordingNames_other": "{names} hangot rögzítenek",
+  "recordingVideoNames_one": "{names} videót rögzít",
+  "recordingVideoNames_other": "{names} videót rögzítenek",
+  "moreOptions": "További lehetőségek",
+  "youBlocked": "Ön letiltotta: {name}.",
+  "unblock": "Letiltás feloldása",
+  "adminsOnlyChannel": "Ebbe a csatornába csak adminisztrátorok írhatnak.",
+  "adminsOnlySend": "Csak adminisztrátorok küldhetnek üzeneteket",
+  "clearBody": "Az üzenetek törlődnek a csevegés Ön által látható példányából. A csevegés megmarad a listájában.",
+  "edited": "Szerkesztve",
+  "forwarded": "Továbbítva",
+  "someone": "Valaki",
+  "statusQuote": "{name} · Állapot",
+  "statusAnswer": "{name} · Kérdés",
+  "statusMention.label": "Megemlítés állapotban",
+  "statusMention.theirs": "{name} megemlítette Önt az állapotában",
+  "statusMention.mine": "Ön megemlítette őt az állapotában",
+  "statusMention.view": "Megtekintés",
+  "statusMention.gone": "Ez az állapotfrissítés lejárt.",
+  "unreadDivider_one": "{count} olvasatlan üzenet",
+  "unreadDivider_other": "{count} olvasatlan üzenet",
+  "deleteMany_one": "Törli a(z) {count} üzenetet?",
+  "deleteMany_other": "Törli a(z) {count} üzenetet?",
   "call.video": "Videóhívás",
   "call.voice": "Hanghívás",
   "search.inChat": "Keresés a csevegésben",
@@ -44,6 +52,11 @@ export const hu: Translation<typeof en> = {
   "search.found_other": "{count} találat",
   "search.close": "Keresés bezárása",
   "search.none": "Nincs egyező üzenet.",
+  "search.byDate": "Keresés dátum szerint",
+  "search.byDateTitle": "Ugrás dátumra",
+  "search.byDateEmpty": "Itt még nincsenek üzenetek.",
+  "search.byDateNote": "Válasszon egy napot, amelyen vannak üzenetek, {from} napig visszamenőleg, hogy az első üzenetére ugorjon.",
+  "search.filters": "Keresési szűrők",
   "select.cancel": "Kijelölés megszakítása",
   "pinned.go": "Ugrás a rögzített üzenethez",
   "pinned.one": "Rögzített üzenet",
@@ -61,13 +74,18 @@ export const hu: Translation<typeof en> = {
   "scheduled.on": "Hívás ekkor: {day}, {time}",
   "scheduled.video": "videó",
   "scheduled.voice": "hang",
+  "intro.encrypted": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csevegés résztvevői olvashatják, hallgathatják meg vagy oszthatják meg őket.",
+  "intro.learnMore": "További információ",
   "intro.channel": "Ebbe a csatornába csak adminisztrátorok írhatnak.",
+  "intro.encryptedGroup": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket.",
+  "intro.sealed": "Az üzenetek és hívások végpontok közötti titkosításúak.",
+  "intro.sealedGroup": "A csoport üzenetei és hívásai végpontok közötti titkosításúak.",
   "intro.self": "Csak Ön olvashatja, amit itt ír.",
   "intro.disappearing": "{length} után eltűnik",
   "export.deleted": "(törölve)",
   "forward.title": "Továbbítás ide",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Továbbiak megjelenítése",
+  "text.less": "Kevesebb megjelenítése",
   "forward.done_one": "Továbbítva",
   "forward.done_other": "{count} üzenet továbbítva",
   "forward.partial_one": "{count} továbbítva. Az egyszeri megtekintésű üzenetek és az élő helyzetek nem továbbíthatók.",
@@ -97,6 +115,7 @@ export const hu: Translation<typeof en> = {
   "preview.document": "Dokumentum",
   "preview.voice": "Hangüzenet",
   "preview.voiceLength": "Hangüzenet · {seconds} mp",
+  "preview.videoNote": "Videóüzenet",
   "preview.contact": "Névjegy",
   "preview.contactNamed": "Névjegy · {name}",
   "preview.poll": "Szavazás",
@@ -108,18 +127,66 @@ export const hu: Translation<typeof en> = {
   "preview.liveEnded": "Az élő helyzetmegosztás véget ért",
   "preview.sticker": "Matrica",
   "preview.message": "Üzenet",
-  waiting: "Erre az üzenetre várunk. Ez eltarthat egy ideig.",
-  askAgain: "Kérés újra",
-  askedAgain: "Újra kérve. Akkor érkezik meg, amikor az eszköze online lesz.",
-  askAgainFailed: "Ezt az üzenetet innen nem lehet újra kérni.",
+  "preview.statusMention": "Megemlítés állapotban",
+  "waiting": "Erre az üzenetre várunk. Ez eltarthat egy ideig.",
+  "askAgain": "Kérés újra",
+  "askedAgain": "Újra kérve. Akkor érkezik meg, amikor az eszköze online lesz.",
+  "askAgainFailed": "Ezt az üzenetet innen nem lehet újra kérni.",
   "event.new": "Új esemény",
   "event.send": "Esemény küldése",
   "event.title": "Esemény neve",
   "event.place": "Helyszín (nem kötelező)",
+  "event.past": "Olyan időpontot válasszon, amely még nem múlt el.",
   "event.going": "Részt veszek",
   "event.maybe": "Talán",
   "event.cantGo": "Nem tudok menni",
   "event.goingNames": "Részt vesz: {names}",
+  "event.remind.title": "Emlékeztessen",
+  "event.remind.atTime": "A kezdéskor",
+  "event.remind.min15": "15 perccel előtte",
+  "event.remind.hour1": "1 órával előtte",
+  "event.remind.day1": "1 nappal előtte",
+  "event.remind.none": "Ne emlékeztessen",
+  "event.remind.on": "Emlékeztető · {when}",
+  "event.remind.off": "Emlékeztessen",
+  "event.remind.done": "Emlékeztetjük: {when}",
+  "event.remind.alertTitle": "Eseményemlékeztető",
+  "event.remind.startsNow": "Most kezdődik · {time}",
+  "event.remind.startsAt": "Kezdés: {time}",
+  "event.remind.startsTomorrow": "Holnap {time}-kor kezdődik",
+  "event.remind.open": "Esemény megnyitása",
+  "event.remind.form": "Emlékeztető a részt vevőknek",
+  "event.remind.formHint": "Mindenki, aki a Részt veszek lehetőséget választja, ekkor kap emlékeztetőt. Mindenki módosíthatja a sajátját.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Hozzáadás a naptárhoz",
+  "event.calendar.title": "Hozzáadás a naptárhoz",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Megnyitja a Google Calendart a kitöltött eseménnyel",
+  "event.calendar.file": "Naptárfájl (.ics)",
+  "event.calendar.fileHint": "Apple Calendarhoz, Outlookhoz és a legtöbb naptáralkalmazáshoz",
+  "event.calendar.note": "Az esemény neve, időpontja és helyszíne elhagyja a Parleyt, és a kiválasztott naptárba kerül.",
+  "event.calendar.saved": "Naptárfájl mentve",
+  "event.calendar.from": "Parley-csevegésből",
+  "event.past.card": "Ez az esemény már lezajlott",
   "doc.pages_one": "{count} oldal",
   "doc.pages_other": "{count} oldal",
   "doc.download": "Letöltés",
@@ -174,6 +241,24 @@ export const hu: Translation<typeof en> = {
   "voice.locked": "Felvétel. Küldje el, ha végzett.",
   "voice.cancelled": "Felvétel törölve",
   "voice.level": "Hangerő",
+  "videoNote.record": "Videóüzenet rögzítése",
+  "videoNote.holdHint": "Tartsa lenyomva a videó rögzítéséhez, engedje el a küldéshez",
+  "videoNote.switchToVideo": "Váltás videóüzenetre",
+  "videoNote.switchToVoice": "Váltás hangüzenetre",
+  "videoNote.send": "Videóüzenet küldése",
+  "videoNote.flip": "Kamera váltása",
+  "videoNote.camera": "Kamera előnézete",
+  "videoNote.time": "Felvétel hossza",
+  "videoNote.locked": "Videóüzenet rögzítése folyamatban. Küldje el, ha végzett.",
+  "videoNote.hold": "Videóüzenet rögzítése folyamatban. Engedje el a küldéshez.",
+  "videoNote.limitSent": "A videóüzenetek legfeljebb 1 percesek lehetnek, ezért az üzenetét elküldtük.",
+  "videoNote.play": "Videóüzenet lejátszása",
+  "videoNote.pause": "Videóüzenet szüneteltetése",
+  "videoNote.length": "Videóüzenet · {length}",
+  "videoNote.load": "Videóüzenet betöltése",
+  "videoNote.muted": "Lejátszás hang nélkül",
+  "videoNote.yours": "Az Ön videóüzenete",
+  "videoNote.theirs": "Egy videóüzenet",
   "mention.message": "Üzenetküldés: {name}",
   "mention.everyone": "Mindenki ebben a csoportban",
   "mention.list": "Említsen meg valakit",
@@ -204,6 +289,21 @@ export const hu: Translation<typeof en> = {
   "location.shareLive": "Élő helyzet megosztása",
   "location.liveHint": "Itt kb. 15 másodpercenként frissül, amíg a Parley nyitva van ezen az eszközön.",
   "location.liveFor": "Élő helyzet megosztása ideig:",
+  "location.openGoogle": "Megnyitás a Google Maps-ben",
+  "location.modes": "Mit szeretne megosztani",
+  "location.mode.current": "Jelenlegi",
+  "location.mode.live": "Élő",
+  "location.mode.search": "Keresés",
+  "location.mode.pin": "Hely kijelölése",
+  "location.searchPlaceholder": "Hely keresése",
+  "location.searchTitle": "Hely keresése",
+  "location.searchHint": "Írjon be egy helyet vagy címet. Az eredmények gépelés közben jelennek meg.",
+  "location.searchEmpty": "Semmi sem egyezik a következővel: „{query}”.",
+  "location.searchFailed": "A helykeresés jelenleg nem érhető el. Próbálja újra egy kis idő múlva.",
+  "location.sendPlace": "Hely küldése",
+  "location.pinHint": "Húzza a térképet, amíg a jelölő a küldeni kívánt helyre nem kerül.",
+  "location.sendSpot": "Pont küldése",
+  "location.pinned": "Kijelölt hely",
   "emoji.smileys": "Mosolygós arcok",
   "emoji.gestures": "Gesztusok",
   "emoji.hearts": "Szívek",
@@ -237,11 +337,53 @@ export const hu: Translation<typeof en> = {
   "contactSheet.contacts": "Névjegyek",
   "contactSheet.noMatch": "Még senki sem illik erre.",
   "contactSheet.empty": "A névjegyei itt jelennek meg, miután csevegett vagy hívott valakit.",
+  "sticker.search": "Matricák keresése",
+  "sticker.searchNote": "A matricák neveiben keres",
+  "sticker.noResults": "Nincs matrica, amely illik ide: „{query}”",
+  "sticker.sections": "Matricacsomagok",
+  "sticker.recent": "Legutóbbiak",
+  "sticker.favourites": "Kedvencek",
+  "sticker.yours": "Saját matricák",
+  "sticker.create": "Létrehozás",
+  "sticker.createLabel": "Matrica készítése fotóból",
+  "sticker.sendNamed": "Matrica küldése: {name}",
+  "sticker.sendPicture": "A matrica elküldése",
+  "sticker.addFavourite": "Hozzáadás a kedvencekhez",
+  "sticker.removeFavourite": "Eltávolítás a kedvencek közül",
+  "sticker.favourited": "Hozzáadva a kedvenc matricákhoz",
+  "sticker.unfavourited": "Eltávolítva a kedvenc matricák közül",
+  "sticker.favouriteFailed": "Ezt a matricát nem sikerült menteni ezen az eszközön.",
+  "sticker.delete": "Matrica törlése",
+  "sticker.deleted": "Matrica törölve",
+  "sticker.credit": "Animált matricák a Google Noto Emoji készletéből, CC BY 4.0 licenc alatt",
+  "stickerMaker.title": "Új matrica",
+  "stickerMaker.preview": "Így fog kinézni a matricája",
+  "stickerMaker.hint": "Húzással helyezze el a fotót. Csippentsen vagy használja a csúszkát a nagyításhoz.",
+  "stickerMaker.zoom": "Nagyítás",
+  "stickerMaker.zoomIn": "Nagyítás",
+  "stickerMaker.zoomOut": "Kicsinyítés",
+  "stickerMaker.shape": "Matrica alakja",
+  "stickerMaker.rounded": "Lekerekített",
+  "stickerMaker.cutOut": "Személy kivágása",
+  "stickerMaker.cutting": "Személy keresése…",
+  "stickerMaker.noPerson": "Ezen a fotón nincs kivágható személy, ezért lekerekített marad.",
+  "stickerMaker.cutFailed": "A kivágás ezen az eszközön nem érhető el, ezért lekerekített marad.",
+  "stickerMaker.outline": "Fehér körvonal",
+  "stickerMaker.send": "Matrica küldése",
   "wallpaper.title": "Csevegés témája",
   "wallpaper.applied": "{name} alkalmazva",
   "wallpaper.chatOnly": "A csevegés-témák csak ennél a csevegésnél érvényesek.",
   "wallpaper.defaultHint": "Azoknál a csevegéseknél használatos, amelyeknek nincs saját témájuk.",
   "wallpaper.default": "Alapértelmezett",
+  "wallpaper.doodles": "Firkák",
+  "wallpaper.sage": "Zsálya",
+  "wallpaper.mint": "Menta",
+  "wallpaper.sky": "Égbolt",
+  "wallpaper.iris": "Írisz",
+  "wallpaper.lavender": "Levendula",
+  "wallpaper.blush": "Pír",
+  "wallpaper.peach": "Barack",
+  "wallpaper.butter": "Vaj",
   "wallpaper.paper": "Papír",
   "wallpaper.dusk": "Alkony",
   "wallpaper.ocean": "Óceán",
@@ -268,11 +410,11 @@ export const hu: Translation<typeof en> = {
   "info.sentToChannel_one": "A csatorna {count} másik tagjának elküldve.",
   "info.sentToChannel_other": "A csatorna {count} másik tagjának elküldve.",
   "preview.deletedYou": "Ön törölte ezt az üzenetet",
-  deleteOne: "Törli az üzenetet?",
-  scrollDown: "Ugrás a legújabb üzenethez",
+  "deleteOne": "Törli az üzenetet?",
+  "scrollDown": "Ugrás a legújabb üzenethez",
   "messages": "Üzenetek",
-  newBelow_one: "{count} új üzenet",
-  newBelow_other: "{count} új üzenet",
+  "newBelow_one": "{count} új üzenet",
+  "newBelow_other": "{count} új üzenet",
   "react.more": "További reakciók",
   "react.title": "Reakciók",
   "react.all": "Mind {count}",
@@ -309,399 +451,298 @@ export const hu: Translation<typeof en> = {
   "schedule.period": "de. vagy du.",
   "info.noTime": "Az időpont nincs feljegyezve",
   "msg.privately": "Üzenet privátban",
-  "recordingVideoNames_one": "{names} videót rögzít",
-  "recordingVideoNames_other": "{names} videót rögzítenek",
-  "preview.videoNote": "Videóüzenet",
-  "videoNote.record": "Videóüzenet rögzítése",
-  "videoNote.holdHint": "Tartsa lenyomva a videó rögzítéséhez, engedje el a küldéshez",
-  "videoNote.switchToVideo": "Váltás videóüzenetre",
-  "videoNote.switchToVoice": "Váltás hangüzenetre",
-  "videoNote.send": "Videóüzenet küldése",
-  "videoNote.flip": "Kamera váltása",
-  "videoNote.camera": "Kamera előnézete",
-  "videoNote.time": "Felvétel hossza",
-  "videoNote.locked": "Videóüzenet rögzítése folyamatban. Küldje el, ha végzett.",
-  "videoNote.hold": "Videóüzenet rögzítése folyamatban. Engedje el a küldéshez.",
-  "videoNote.limitSent": "A videóüzenetek legfeljebb 1 percesek lehetnek, ezért az üzenetét elküldtük.",
-  "videoNote.play": "Videóüzenet lejátszása",
-  "videoNote.pause": "Videóüzenet szüneteltetése",
-  "videoNote.length": "Videóüzenet · {length}",
-  "videoNote.load": "Videóüzenet betöltése",
-  "videoNote.muted": "Lejátszás hang nélkül",
-  "videoNote.yours": "Az Ön videóüzenete",
-  "videoNote.theirs": "Egy videóüzenet",
-  "intro.encrypted": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csevegés résztvevői olvashatják, hallgathatják meg vagy oszthatják meg őket.",
-  "intro.learnMore": "További információ",
-  "intro.encryptedGroup": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Olyan időpontot válasszon, amely még nem múlt el.",
-  "wallpaper.doodles": "Firkák",
-  "wallpaper.sage": "Zsálya",
-  "wallpaper.mint": "Menta",
-  "wallpaper.sky": "Égbolt",
-  "wallpaper.iris": "Írisz",
-  "wallpaper.lavender": "Levendula",
-  "wallpaper.blush": "Pír",
-  "wallpaper.peach": "Barack",
-  "wallpaper.butter": "Vaj",
-  "sticker.search": "Matricák keresése",
-  "sticker.searchNote": "A matricák neveiben keres",
-  "sticker.noResults": "Nincs matrica, amely illik ide: „{query}”",
-  "sticker.sections": "Matricacsomagok",
-  "sticker.recent": "Legutóbbiak",
-  "sticker.favourites": "Kedvencek",
-  "sticker.yours": "Saját matricák",
-  "sticker.create": "Létrehozás",
-  "sticker.createLabel": "Matrica készítése fotóból",
-  "sticker.sendNamed": "Matrica küldése: {name}",
-  "sticker.addFavourite": "Hozzáadás a kedvencekhez",
-  "sticker.removeFavourite": "Eltávolítás a kedvencek közül",
-  "sticker.favourited": "Hozzáadva a kedvenc matricákhoz",
-  "sticker.unfavourited": "Eltávolítva a kedvenc matricák közül",
-  "sticker.favouriteFailed": "Ezt a matricát nem sikerült menteni ezen az eszközön.",
-  "sticker.delete": "Matrica törlése",
-  "sticker.deleted": "Matrica törölve",
-  "sticker.credit": "Animált matricák a Google Noto Emoji készletéből, CC BY 4.0 licenc alatt",
-  "stickerMaker.title": "Új matrica",
-  "stickerMaker.preview": "Így fog kinézni a matricája",
-  "stickerMaker.hint": "Húzással helyezze el a fotót. Csippentsen vagy használja a csúszkát a nagyításhoz.",
-  "stickerMaker.zoom": "Nagyítás",
-  "stickerMaker.zoomIn": "Nagyítás",
-  "stickerMaker.zoomOut": "Kicsinyítés",
-  "stickerMaker.shape": "Matrica alakja",
-  "stickerMaker.rounded": "Lekerekített",
-  "stickerMaker.cutOut": "Személy kivágása",
-  "stickerMaker.cutting": "Személy keresése…",
-  "stickerMaker.noPerson": "Ezen a fotón nincs kivágható személy, ezért lekerekített marad.",
-  "stickerMaker.cutFailed": "A kivágás ezen az eszközön nem érhető el, ezért lekerekített marad.",
-  "stickerMaker.outline": "Fehér körvonal",
-  "stickerMaker.send": "Matrica küldése",
-  "sticker.sendPicture": "A matrica elküldése",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Sokszor továbbítva",
+  "forward.search": "Csevegések keresése",
+  "forward.picked": "Kiválasztott csevegések",
+  "forward.chats": "Csevegések",
+  "forward.unpick": "{name} eltávolítása",
+  "forward.send": "Küldés",
+  "forward.count": "{n} / {max}",
+  "forward.pickOne": "Válasszon egy csevegést",
+  "forward.pickUpTo": "Legfeljebb {count} csevegést válasszon",
+  "forward.forwardedNote": "Ezt már továbbították, ezért egyszerre csak egy csoportnak küldhető el.",
+  "forward.manyNote": "Sokszor továbbították. A pletykák terjedésének lassítása érdekében egyszerre csak egy csevegésbe küldhető el.",
+  "forward.limitChats": "Egyszerre legfeljebb {count} csevegésbe továbbíthat",
+  "forward.limitGroups": "A továbbított üzenet egyszerre csak egy csoportnak küldhető",
+  "forward.noMatch": "Egyetlen csevegés sem egyezik a következővel: „{query}”",
+  "forward.noChats": "Még nincs csevegés, amelybe továbbíthatna",
+  "forward.doneChats_one": "Továbbítva {count} csevegésbe",
+  "forward.doneChats_other": "Továbbítva {count} csevegésbe",
+  "searchWeb.action": "Keresés a weben",
+  "searchWeb.title": "Keres a weben?",
+  "searchWeb.body": "Ennek az üzenetnek a szavai a Google-hoz kerülnek egy új lapon, a Parleyn kívül, hogy ellenőrizhesse, igazak-e. A csevegésből semmi más nem megy velük.",
+  "searchWeb.go": "Keresés",
+  "preview.payment": "Fizetés",
+  "preview.paymentRequest": "Fizetési kérés",
+  "pay.preview.request": "{amount} kérés",
+  "pay.preview.send": "{amount} fizetés",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Fizetés",
+  "pay.copyId": "UPI-azonosító másolása",
+  "pay.note.unverified": "A Parley nem mozgat pénzt, és nem látja a fizetéseket. A „Kifizetve” és a „Megkapva” azt jelzi, amire itt az emberek koppintanak, ezért ellenőrizze az UPI-alkalmazását vagy a bankját, mielőtt támaszkodna rájuk.",
+  "pay.note.appRefuses": "Ha az UPI-alkalmazása nem nyitja meg ezt a fizetést, fizessen a(z) {id} azonosítóra az alkalmazásból saját maga, vagy olvassa be a QR-kódot.",
+  "pay.chooser": "Fizetés ezzel",
+  "pay.payShare": "{amount} kifizetése",
+  "pay.payWithUpi": "Fizetés UPI-val",
+  "pay.iPaid": "Kifizettem",
+  "pay.shareId": "UPI-azonosítóm megosztása",
+  "pay.shared": "Az UPI-azonosítója szerepel a kártyán",
+  "pay.received": "Megkapva",
+  "pay.notReceived": "Nem érkezett meg",
+  "pay.label.send": "Fizetés",
+  "pay.label.split_one": "Számla felosztása · {count} személy",
+  "pay.label.split_other": "Számla felosztása · {count} személy",
+  "pay.label.request": "Fizetési kérés",
+  "pay.stranger.title": "{name} nincs a névjegyei között.",
+  "pay.stranger.body": "Csak olyannak fizessen, akit ismer.",
+  "pay.stranger.bodySend": "Pénz fogadásához soha nincs szükség PIN-kódra vagy kódra.",
+  "pay.details": "Részletek",
+  "pay.detailsTitle": "Fizetés részletei",
+  "pay.qr.title": "Fizetés UPI-val",
+  "pay.qr.noApp": "Ezen a telefonon nem nyílt meg UPI-alkalmazás. Olvassa be ezt a kódot olyan telefonnal, amelyen van ilyen.",
+  "pay.noAppToast": "Nincs UPI-alkalmazás ezen a telefonon. A kártya Részletek részében található a QR-kód, amelyet másik telefonról beolvashat.",
+  "pay.qr.to": "címzett: {name}",
+  "pay.qr.toFor": "címzett: {name} · {note}",
+  "pay.qr.label": "UPI QR-kód {amount} kifizetéséhez, címzett: {name}",
+  "pay.qr.scan": "Olvassa be bármely UPI-alkalmazással",
+  "pay.qr.scanShare": "Olvassa be a(z) {amount} másik telefonról való kifizetéséhez",
+  "pay.upiId": "UPI-azonosító",
+  "pay.strangerSheet.title": "Fizet egy ismeretlen személynek?",
+  "pay.strangerSheet.body": "{name} nincs a névjegyei között. A csalók valódinak tűnő fizetési kéréseket küldenek: csak akkor fizessen, ha tudja, kicsoda ez, és mire szól.",
+  "pay.strangerSheet.tip1": "Az UPI-alkalmazása megmutatja, kinek a számlájára fizet. Ellenőrizze a nevet, mielőtt megadja a PIN-kódját.",
+  "pay.strangerSheet.tip2": "Pénz fogadásához soha nem kell megadnia az UPI PIN-kódját.",
+  "pay.strangerSheet.payAnyway": "Fizetés mindenképp",
+  "pay.cancel.title": "Visszavonja ezt a kérést?",
+  "pay.cancel.body": "A kártyán az fog szerepelni, hogy vissza lett vonva, és a Parleyből már senki nem fizethet.",
+  "pay.cancel.action": "Kérés visszavonása",
+  "pay.cancel.sendTitle": "Visszavonja ezt a fizetést?",
+  "pay.cancel.sendBody": "A kártyán az fog szerepelni, hogy vissza lett vonva. Ha már kifizette az UPI-alkalmazásában, ez nem vonja vissza.",
+  "pay.cancel.sendAction": "Fizetés visszavonása",
+  "pay.status.due": "Még nincs kifizetve",
+  "pay.status.dueYou": "Még nincs kifizetve",
+  "pay.status.waiting": "Várakozás {name} fizetésére",
+  "pay.status.paid": "Kifizetve · {name} megerősítésére vár",
+  "pay.status.paidYou": "Kifizetve · az Ön megerősítésére vár",
+  "pay.status.received": "Megkapva · {name} megerősítette",
+  "pay.status.receivedYou": "Megkapva · Ön megerősítette",
+  "pay.status.missing": "{name} szerint nem érkezett meg",
+  "pay.status.missingYou": "Ön jelezte, hogy nem érkezett meg",
+  "pay.status.declined": "{name} elutasította",
+  "pay.status.declinedYou": "Ön elutasította",
+  "pay.status.askedId": "{name} fizetni szeretne Önnek. Ossza meg az UPI-azonosítóját, hogy megkaphassa.",
+  "pay.status.waitingId": "Várakozás {name} UPI-azonosítójára",
+  "pay.status.cancelled": "{name} visszavonta ezt a kérést",
+  "pay.status.cancelledYou": "Ön visszavonta ezt a kérést",
+  "pay.status.cancelledSend": "{name} visszavonta ezt a fizetést",
+  "pay.status.cancelledSendYou": "Ön visszavonta ezt a fizetést",
+  "pay.status.cancelledSplit": "Visszavonva",
+  "pay.tally": "{received} / {total} megkapva",
+  "pay.confirmShort": "Megerősítés",
+  "pay.chip.due": "Nincs kifizetve",
+  "pay.chip.paid": "Kifizetve",
+  "pay.chip.received": "Megkapva",
+  "pay.chip.missing": "Nem érkezett meg",
+  "pay.chip.declined": "Elutasítva",
+  "pay.paid.title": "Megjelölés kifizetettként",
+  "pay.paid.body": "Jelezze {name} számára, hogy kifizette a következőt: {amount}. Megkérik, hogy erősítse meg az érkezést.",
+  "pay.paid.utr": "UPI tranzakcióazonosító (nem kötelező)",
+  "pay.paid.utrHint": "A 12 számjegyű UTR vagy tranzakcióazonosító, amelyet az UPI-alkalmazása a fizetés után megjelenít.",
+  "pay.paid.notYet": "Még nem",
+  "pay.confirm.title": "Fizetés tőle: {name}",
+  "pay.confirm.said": "{name} azt mondja, hogy kifizette Önnek: {amount}. Megérkezett a számlájára?",
+  "pay.confirm.notSaid": "{name} még nem jelezte, hogy kifizette: {amount}. Jelölje megkapottnak, ha más úton megérkezett Önhöz.",
+  "pay.confirm.check": "Először ellenőrizze az UPI-alkalmazását vagy a bankját: a Parley nem látja a fizetéseket.",
+  "pay.utr": "Tranzakcióazonosító",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Kifizetve · {time}",
+  "pay.detail.received": "Megkapva · {time}",
+  "pay.detail.missing": "Nem érkezett meg · {time}",
+  "pay.payTo": "Címzett",
+  "pay.noIdYet": "Még nincs megosztott UPI-azonosító",
+  "pay.from": "Feladó",
+  "pay.who": "Ki fizet",
+  "pay.markReceived": "Megjelölés megkapottként",
+  "pay.unpaid": "Még nem fizettem ki",
+  "pay.decline": "Kérés elutasítása",
+  "pay.declineSend": "Fizetés elutasítása",
+  "pay.sheetTitle": "Fizetés",
+  "pay.form.request": "Pénz kérése",
+  "pay.form.send": "Pénz küldése",
+  "pay.form.payWho": "Kinek fizet?",
+  "pay.form.total": "Összesen",
+  "pay.form.amount": "Összeg",
+  "pay.form.limit": "Fizetésenként legfeljebb {max}",
+  "pay.form.each_one": "{each} 1 személytől",
+  "pay.form.each_other": "{each} személyenként, {count} személytől",
+  "pay.form.eachWithYou_one": "{each} fejenként, {count} részre osztva Önnel együtt",
+  "pay.form.eachWithYou_other": "{each} fejenként, {count} részre osztva Önnel együtt",
+  "pay.form.notePlaceholder": "Mire való? (nem kötelező)",
+  "pay.form.note": "Megjegyzés",
+  "pay.form.splitWith": "Felosztás a következőkkel",
+  "pay.form.all": "Mind",
+  "pay.form.none": "Egyik sem",
+  "pay.form.equally": "Egyenlően",
+  "pay.form.custom": "Egyedi összegek",
+  "pay.form.withMe": "Az én részem is",
+  "pay.form.withMeSub": "Ön fizette a számlát, és a saját részét megtartja",
+  "pay.form.shareOf": "{name} része",
+  "pay.form.paidTo": "Az Ön UPI-azonosítójára fizetve",
+  "pay.form.change": "Módosítás",
+  "pay.form.savedForNext": "Elmentve a Beállítások → Fizetések menüpontban a következő alkalomra. Csak az Ön által küldött kártyákon látják.",
+  "pay.form.idFromCard": "{name} által küldött fizetési kártyáról",
+  "pay.form.noIdKnown": "{name} még nem osztott meg Önnel UPI-azonosítót. A Parley elkéri a kártyán, és kifizetheti, amint megosztja.",
+  "pay.form.footnote": "A fizetés és a fizetések fogadása a saját UPI-alkalmazásában történik. A Parley soha nem látja a bankadatait vagy a PIN-kódját.",
+  "pay.form.pickSomeone": "Válasszon ki legalább egy személyt.",
+  "pay.form.pickPayee": "Válassza ki, kinek fizet.",
+  "pay.form.enterAmount": "Adjon meg egy összeget.",
+  "pay.form.range": "Adjon meg egy összeget {min} és {max} között.",
+  "pay.form.shareRange": "Mindenkinek a részének {min} és {max} között kell lennie.",
+  "pay.form.requestAmount": "{amount} kérése",
+  "pay.form.requestAction": "Pénz kérése",
+  "pay.form.payAmount": "{amount} kifizetése",
+  "pay.form.payAction": "Fizetés",
+  "pay.form.askId": "{name} UPI-azonosítójának elkérése",
+  "wallpaper.tabs": "Téma szakaszai",
+  "wallpaper.tabBackground": "Háttér",
+  "wallpaper.tabChat": "Csevegés",
+  "wallpaper.bubble.classic": "Klasszikus",
+  "wallpaper.bubble.soft": "Lágy",
+  "wallpaper.bubble.outline": "Körvonalas",
+  "wallpaper.bubble.glass": "Üveg",
+  "wallpaper.bubble.sharp": "Éles",
+  "wallpaper.bubble.pill": "Kapszula",
+  "wallpaper.bubble.plain": "Egyszerű",
+  "wallpaper.bubble.original": "Eredeti",
+  "wallpaper.bubble.candy": "Cukorka",
+  "wallpaper.bubble.forest": "Erdő",
+  "wallpaper.bubbleApplied": "{name} buborékok alkalmazva",
+  "wallpaper.bubbleGroup": "Buborékstílusok",
+  "wallpaper.bubbleColours": "Színek",
+  "wallpaper.customColour": "Egyedi szín",
+  "wallpaper.hue": "Árnyalat",
+  "wallpaper.shade": "Telítettség és fényerő",
+  "wallpaper.bubbleHint": "Az Ön üzenetei és a kapott üzenetek is ezt a stílust kapják.",
+  "wallpaper.bubbleDefault": "Alapértelmezett ({name})",
+  "wallpaper.uploadTile": "Feltöltés",
+  "wallpaper.cat.basic": "Alap",
+  "wallpaper.poppy": "Pipacs",
+  "wallpaper.reeds": "Nádas",
+  "wallpaper.wheat": "Búza",
+  "wallpaper.dots": "Pöttyök",
+  "wallpaper.grid": "Rács",
+  "wallpaper.waves": "Hullámok",
+  "wallpaper.rings": "Gyűrűk",
+  "wallpaper.circles": "Körök",
+  "wallpaper.triangles": "Háromszögek",
+  "wallpaper.diamonds": "Rombuszok",
+  "wallpaper.cream": "Krém",
+  "wallpaper.stone": "Kő",
+  "wallpaper.coral": "Korall",
+  "wallpaper.teal": "Kékeszöld",
+  "wallpaper.rose": "Rózsa",
+  "wallpaper.fog": "Köd",
+  "wallpaper.sand": "Homok",
+  "wallpaper.pearl": "Gyöngy",
+  "wallpaper.cat.shapes": "Formák",
+  "wallpaper.fern": "Páfrány",
+  "wallpaper.olive": "Olíva",
+  "wallpaper.arches": "Ívek",
+  "wallpaper.bands": "Sávok",
+  "wallpaper.blocks": "Blokkok",
+  "wallpaper.orbit": "Pálya",
+  "wallpaper.cat.art": "Műalkotások",
+  "wallpaper.leaves": "Levelek",
+  "wallpaper.sleepyOtter": "Álmos vidra",
+  "wallpaper.paperBoats": "Papírhajók",
+  "wallpaper.mossHillside": "Mohás domboldal",
+  "wallpaper.tangerineDunes": "Mandarinszínű dűnék",
+  "wallpaper.blueTiles": "Kék csempék",
+  "wallpaper.cherryBlossom": "Cseresznyevirág",
+  "wallpaper.nightHarbour": "Éjszakai kikötő",
+  "wallpaper.lavenderClouds": "Levendulafelhők",
+  "wallpaper.mistyPines": "Ködös fenyők",
+  "wallpaper.openOcean": "Nyílt óceán",
+  "wallpaper.creamMarble": "Krémszínű márvány",
+  "wallpaper.linenPaper": "Vászonpapír",
+  "wallpaper.rainyNight": "Esős éjszaka",
+  "wallpaper.desertDunes": "Sivatagi dűnék",
+  "wallpaper.inkMountains": "Tusrajzú hegyek",
+  "wallpaper.plumSilk": "Szilvaselyem",
+  "wallpaper.watercolourWash": "Akvarell színfolt",
+  "wallpaper.milkyWayLake": "Tejút a tó felett",
+  "wallpaper.northernLights": "Északi fény",
+  "wallpaper.autumnBirches": "Őszi nyírfák",
+  "wallpaper.pastelTerrazzo": "Pasztell teraco",
+  "wallpaper.monsteraShadow": "Monstera árnyéka",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Kert",
+  "wallpaper.scribbles": "Vázlat",
+  "wallpaper.bars": "Csíkok",
+  "wallpaper.moon": "Hold",
+  "wallpaper.bubble.sticker": "Matrica",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Igazodás a témához",
+  "wallpaper.cat.basics": "Alapok",
+  "wallpaper.cat.colours": "Színek",
+  "wallpaper.cat.custom": "Egyedi szín",
+  "wallpaper.cat.live": "Élő",
+  "wallpaper.cat.photos": "Saját fotók",
+  "wallpaper.custom": "Egyedi szín",
+  "wallpaper.custom.brightness": "Fényerő",
+  "wallpaper.custom.swatch": "{n}. szín",
+  "wallpaper.live": "Élő",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Dagály",
+  "wallpaper.glow": "Izzás",
+  "wallpaper.select": "Kiválasztás",
+  "wallpaper.cancel": "Mégse",
+  "wallpaper.selected": "{n} kiválasztva",
+  "wallpaper.deleteSelected": "Törlés ({n})",
+  "wallpaper.photosDeleted": "A fotók törölve",
+  "wallpaper.photoN": "{n}. fotó",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "{n}. oldal / {count}",
+  "pdf.cantOpen": "Ezt a PDF-et itt nem lehet megnyitni.",
+  "pdf.share": "Megosztás",
+  "pdf.zoomIn": "Nagyítás",
+  "pdf.zoomOut": "Kicsinyítés",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "A Parley nem tudja megjeleníteni ezt a fájltípust. Nyissa meg másik alkalmazásban, vagy mentse el.",
+  "doc.openElsewhere": "Megnyitás másik alkalmazásban",
+  "doc.cantRead": "Ez a fájl itt nem jeleníthető meg.",
+  "doc.cutShort": "Egy hosszú fájl elejét látja. Mentse el, hogy az egészet megnézhesse.",
+  "pinSheet.always": "Amíg fel nem oldom a rögzítést",
+  "pinned.noEnd": "Amíg valaki fel nem oldja a rögzítést",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "A szavazás lezárul",
+  "poll.end.never": "Soha",
+  "poll.end.hour": "1 óra múlva",
+  "poll.end.day": "24 óra múlva",
+  "poll.end.threeDays": "3 nap múlva",
+  "poll.end.week": "7 nap múlva",
+  "poll.endsAt": "{choice} · Lezárul: {when}",
+  "poll.closed": "A szavazás lezárult",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} biztonsági száma megváltozott. Koppintson az ellenőrzéshez.",
 };

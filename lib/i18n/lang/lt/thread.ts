@@ -7,38 +7,46 @@ export const lt: Translation<typeof en> = {
   "scam.block": "Blokuoti",
   "scam.report": "Pranešti",
   "scam.trust": "Patikėti šiuo pokalbiu",
-  gone: "Šio pokalbio čia nebėra",
+  "gone": "Šio pokalbio čia nebėra",
   "goneText": "Jis galėjo būti ištrintas arba nuoroda gali būti neteisinga. Kiti jūsų pokalbiai yra sąraše.",
-  label: "Pokalbis su {name}",
-  blocked: "Užblokuota",
-  tapForInfo: "Bakstelėkite informacijai",
-  channelSubtitle_one: "{count} narys · Skelbimai",
-  channelSubtitle_few: "{count} nariai · Skelbimai",
-  channelSubtitle_other: "{count} narių · Skelbimai",
-  noLongerIn: "Jūs nebesate šioje grupėje",
-  justYou: "Tik jūs",
-  typingNames_one: "{names} rašo",
-  typingNames_other: "{names} rašo",
-  typingNamed: "{name} rašo",
-  typingSomeone: "Kažkas rašo",
-  recordingNames_one: "{names} įrašo garsą",
-  recordingNames_other: "{names} įrašo garsą",
-  moreOptions: "Daugiau parinkčių",
-  youBlocked: "Jūs užblokavote {name}.",
-  unblock: "Atblokuoti",
-  adminsOnlyChannel: "Šiame kanale rašyti gali tik administratoriai.",
-  adminsOnlySend: "Žinutes gali siųsti tik administratoriai",
-  clearBody: "Žinutės pašalinamos iš jūsų šio pokalbio kopijos. Pokalbis lieka jūsų sąraše.",
-  edited: "Redaguota",
-  forwarded: "Persiųsta",
-  someone: "Kažkas",
-  statusQuote: "{name} · Būsena",
-  unreadDivider_one: "{count} neperskaityta žinutė",
-  unreadDivider_few: "{count} neperskaitytos žinutės",
-  unreadDivider_other: "{count} neperskaitytų žinučių",
-  deleteMany_one: "Ištrinti {count} žinutę?",
-  deleteMany_few: "Ištrinti {count} žinutes?",
-  deleteMany_other: "Ištrinti {count} žinučių?",
+  "label": "Pokalbis su {name}",
+  "blocked": "Užblokuota",
+  "tapForInfo": "Bakstelėkite informacijai",
+  "channelSubtitle_one": "{count} narys · Skelbimai",
+  "channelSubtitle_other": "{count} narių · Skelbimai",
+  "channelSubtitle_few": "{count} nariai · Skelbimai",
+  "noLongerIn": "Jūs nebesate šioje grupėje",
+  "justYou": "Tik jūs",
+  "typingNames_one": "{names} rašo",
+  "typingNames_other": "{names} rašo",
+  "typingNamed": "{name} rašo",
+  "typingSomeone": "Kažkas rašo",
+  "recordingNames_one": "{names} įrašo garsą",
+  "recordingNames_other": "{names} įrašo garsą",
+  "recordingVideoNames_one": "{names} įrašo vaizdą",
+  "recordingVideoNames_other": "{names} įrašo vaizdą",
+  "moreOptions": "Daugiau parinkčių",
+  "youBlocked": "Jūs užblokavote {name}.",
+  "unblock": "Atblokuoti",
+  "adminsOnlyChannel": "Šiame kanale rašyti gali tik administratoriai.",
+  "adminsOnlySend": "Žinutes gali siųsti tik administratoriai",
+  "clearBody": "Žinutės pašalinamos iš jūsų šio pokalbio kopijos. Pokalbis lieka jūsų sąraše.",
+  "edited": "Redaguota",
+  "forwarded": "Persiųsta",
+  "someone": "Kažkas",
+  "statusQuote": "{name} · Būsena",
+  "statusAnswer": "{name} · Klausimas",
+  "statusMention.label": "Paminėjimas būsenoje",
+  "statusMention.theirs": "{name} paminėjo jus savo būsenoje",
+  "statusMention.mine": "Paminėjote šį asmenį savo būsenoje",
+  "statusMention.view": "Žiūrėti",
+  "statusMention.gone": "Šis būsenos atnaujinimas baigėsi.",
+  "unreadDivider_one": "{count} neperskaityta žinutė",
+  "unreadDivider_other": "{count} neperskaitytų žinučių",
+  "unreadDivider_few": "{count} neperskaitytos žinutės",
+  "deleteMany_one": "Ištrinti {count} žinutę?",
+  "deleteMany_other": "Ištrinti {count} žinučių?",
+  "deleteMany_few": "Ištrinti {count} žinutes?",
   "call.video": "Vaizdo skambutis",
   "call.voice": "Balso skambutis",
   "search.inChat": "Ieškoti pokalbyje",
@@ -47,12 +55,17 @@ export const lt: Translation<typeof en> = {
   "search.found_other": "Rasta: {count}",
   "search.close": "Uždaryti paiešką",
   "search.none": "Nėra atitinkančių žinučių.",
+  "search.byDate": "Ieškoti pagal datą",
+  "search.byDateTitle": "Eiti į datą",
+  "search.byDateEmpty": "Čia dar nėra žinučių.",
+  "search.byDateNote": "Pasirinkite dieną su žinutėmis, nuo {from}, kad pereitumėte prie jos pirmosios žinutės.",
+  "search.filters": "Paieškos filtrai",
   "select.cancel": "Atšaukti žymėjimą",
   "pinned.go": "Eiti į prisegtą žinutę",
   "pinned.one": "Prisegta žinutė",
   "pinned.many_one": "Prisegta · {count} žinutė",
-  "pinned.many_few": "Prisegta · {count} žinutės",
   "pinned.many_other": "Prisegta · {count} žinučių",
+  "pinned.many_few": "Prisegta · {count} žinutės",
   "pinSheet.title": "Prisegti žinutę",
   "pinSheet.day": "24 valandoms",
   "pinSheet.week": "7 dienoms",
@@ -65,19 +78,24 @@ export const lt: Translation<typeof en> = {
   "scheduled.on": "Skambutis {day}, {time}",
   "scheduled.video": "vaizdo",
   "scheduled.voice": "balso",
+  "intro.encrypted": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šio pokalbio dalyviai.",
+  "intro.learnMore": "Sužinoti daugiau",
   "intro.channel": "Šiame kanale skelbti gali tik administratoriai.",
+  "intro.encryptedGroup": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai.",
+  "intro.sealed": "Žinutės ir skambučiai šifruojami nuo galo iki galo.",
+  "intro.sealedGroup": "Žinutės ir skambučiai šioje grupėje šifruojami nuo galo iki galo.",
   "intro.self": "Tik jūs galite skaityti tai, ką čia rašote.",
   "intro.disappearing": "Išnyks po {length}",
   "export.deleted": "(ištrinta)",
   "forward.title": "Persiųsti",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Rodyti daugiau",
+  "text.less": "Rodyti mažiau",
   "forward.done_one": "Persiųsta",
-  "forward.done_few": "Persiųsta {count} žinutes",
   "forward.done_other": "Persiųsta {count} žinučių",
+  "forward.done_few": "Persiųsta {count} žinutes",
   "forward.partial_one": "Persiųsta {count}. Vienkartinio peržiūrėjimo žinučių ir tiesioginių vietų persiųsti negalima.",
-  "forward.partial_few": "Persiųsta {count}. Vienkartinio peržiūrėjimo žinučių ir tiesioginių vietų persiųsti negalima.",
   "forward.partial_other": "Persiųsta {count}. Vienkartinio peržiūrėjimo žinučių ir tiesioginių vietų persiųsti negalima.",
+  "forward.partial_few": "Persiųsta {count}. Vienkartinio peržiūrėjimo žinučių ir tiesioginių vietų persiųsti negalima.",
   "forward.none": "Vienkartinio peržiūrėjimo žinučių ir tiesioginių vietų persiųsti negalima.",
   "react.bar": "Reaguoti į žinutę",
   "react.with": "Reaguoti su {emoji}",
@@ -98,12 +116,13 @@ export const lt: Translation<typeof en> = {
   "preview.deleted": "Ši žinutė ištrinta",
   "preview.photo": "Nuotrauka",
   "preview.photos_one": "{count} nuotrauka",
-  "preview.photos_few": "{count} nuotraukos",
   "preview.photos_other": "{count} nuotraukų",
+  "preview.photos_few": "{count} nuotraukos",
   "preview.video": "Vaizdo įrašas",
   "preview.document": "Dokumentas",
   "preview.voice": "Balso žinutė",
   "preview.voiceLength": "Balso žinutė · {seconds} s",
+  "preview.videoNote": "Vaizdo žinutė",
   "preview.contact": "Kontaktas",
   "preview.contactNamed": "Kontaktas · {name}",
   "preview.poll": "Apklausa",
@@ -115,29 +134,77 @@ export const lt: Translation<typeof en> = {
   "preview.liveEnded": "Tiesioginės vietos bendrinimas baigtas",
   "preview.sticker": "Lipdukas",
   "preview.message": "Žinutė",
-  waiting: "Laukiama šios žinutės. Tai gali užtrukti.",
-  askAgain: "Paprašyti dar kartą",
-  askedAgain: "Paprašyta dar kartą. Žinutė atkeliaus, kai jų įrenginys bus prisijungęs.",
-  askAgainFailed: "Šios žinutės čia dar kartą paprašyti negalima.",
+  "preview.statusMention": "Paminėjimas būsenoje",
+  "waiting": "Laukiama šios žinutės. Tai gali užtrukti.",
+  "askAgain": "Paprašyti dar kartą",
+  "askedAgain": "Paprašyta dar kartą. Žinutė atkeliaus, kai jų įrenginys bus prisijungęs.",
+  "askAgainFailed": "Šios žinutės čia dar kartą paprašyti negalima.",
   "event.new": "Naujas įvykis",
   "event.send": "Siųsti įvykį",
   "event.title": "Įvykio pavadinimas",
   "event.place": "Vieta (neprivaloma)",
+  "event.past": "Pasirinkite laiką, kuris dar nepraėjo.",
   "event.going": "Dalyvausiu",
   "event.maybe": "Galbūt",
   "event.cantGo": "Negaliu",
   "event.goingNames": "Dalyvauja: {names}",
+  "event.remind.title": "Priminti man",
+  "event.remind.atTime": "Įvykio metu",
+  "event.remind.min15": "Likus 15 minučių",
+  "event.remind.hour1": "Likus 1 valandai",
+  "event.remind.day1": "Likus 1 dienai",
+  "event.remind.none": "Nepriminti",
+  "event.remind.on": "Priminimas · {when}",
+  "event.remind.off": "Priminti man",
+  "event.remind.done": "Jums bus priminta {when}",
+  "event.remind.alertTitle": "Įvykio priminimas",
+  "event.remind.startsNow": "Prasideda dabar · {time}",
+  "event.remind.startsAt": "Prasideda {time}",
+  "event.remind.startsTomorrow": "Prasideda rytoj {time}",
+  "event.remind.open": "Atidaryti įvykį",
+  "event.remind.form": "Priminti dalyvausiantiems žmonėms",
+  "event.remind.formHint": "Visiems, kurie atsako „Dalyvausiu“, tada primenama. Kiekvienas gali pakeisti savo priminimą.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Pridėti į kalendorių",
+  "event.calendar.title": "Pridėti į kalendorių",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Atidaro Google Calendar su užpildytu įvykiu",
+  "event.calendar.file": "Kalendoriaus failas (.ics)",
+  "event.calendar.fileHint": "Skirta Apple Calendar, Outlook ir daugumai kalendoriaus programėlių",
+  "event.calendar.note": "Įvykio pavadinimas, laikas ir vieta iš Parley patenka į jūsų pasirinktą kalendorių.",
+  "event.calendar.saved": "Kalendoriaus failas išsaugotas",
+  "event.calendar.from": "Iš Parley pokalbio",
+  "event.past.card": "Šis įvykis jau praėjo",
   "doc.pages_one": "{count} puslapis",
-  "doc.pages_few": "{count} puslapiai",
   "doc.pages_other": "{count} puslapių",
+  "doc.pages_few": "{count} puslapiai",
   "doc.download": "Atsisiųsti",
   "contact.unavailable": "Kontaktas nepasiekiamas",
   "contact.message": "Žinutė",
   "poll.single": "Pasirinkite vieną",
   "poll.multi": "Pasirinkite vieną ar daugiau",
   "poll.votes_one": "{count} balsas",
-  "poll.votes_few": "{count} balsai",
   "poll.votes_other": "{count} balsų",
+  "poll.votes_few": "{count} balsai",
   "poll.new": "Nauja apklausa",
   "poll.send": "Siųsti apklausą",
   "schedule.menu": "Suplanuoti žinutę",
@@ -183,6 +250,24 @@ export const lt: Translation<typeof en> = {
   "voice.locked": "Įrašoma. Išsiųskite, kai baigsite.",
   "voice.cancelled": "Įrašas ištrintas",
   "voice.level": "Garso lygis",
+  "videoNote.record": "Įrašyti vaizdo žinutę",
+  "videoNote.holdHint": "Laikykite, kad įrašytumėte vaizdą, atleiskite, kad išsiųstumėte",
+  "videoNote.switchToVideo": "Perjungti į vaizdo žinutę",
+  "videoNote.switchToVoice": "Perjungti į balso žinutę",
+  "videoNote.send": "Siųsti vaizdo žinutę",
+  "videoNote.flip": "Perjungti kamerą",
+  "videoNote.camera": "Kameros peržiūra",
+  "videoNote.time": "Įrašymo laikas",
+  "videoNote.locked": "Įrašoma vaizdo žinutė. Išsiųskite ją, kai baigsite.",
+  "videoNote.hold": "Įrašoma vaizdo žinutė. Atleiskite, kad išsiųstumėte.",
+  "videoNote.limitSent": "Vaizdo žinutė gali trukti iki 1 minutės, todėl jūsų žinutė išsiųsta.",
+  "videoNote.play": "Paleisti vaizdo žinutę",
+  "videoNote.pause": "Pristabdyti vaizdo žinutę",
+  "videoNote.length": "Vaizdo žinutė · {length}",
+  "videoNote.load": "Įkelti vaizdo žinutę",
+  "videoNote.muted": "Atkuriama be garso",
+  "videoNote.yours": "Jūsų vaizdo žinutė",
+  "videoNote.theirs": "Vaizdo žinutė",
   "mention.message": "Rašyti {name}",
   "mention.everyone": "Visi šioje grupėje",
   "mention.list": "Paminėti ką nors",
@@ -213,6 +298,21 @@ export const lt: Translation<typeof en> = {
   "location.shareLive": "Bendrinti tiesioginę vietą",
   "location.liveHint": "Čia atnaujinama maždaug kas 15 sekundžių, kol Parley atidarytas šiame įrenginyje.",
   "location.liveFor": "Bendrinti tiesioginę vietą",
+  "location.openGoogle": "Atidaryti Google Maps",
+  "location.modes": "Ką bendrinti",
+  "location.mode.current": "Dabartinė",
+  "location.mode.live": "Realiuoju laiku",
+  "location.mode.search": "Paieška",
+  "location.mode.pin": "Pažymėti vietą",
+  "location.searchPlaceholder": "Ieškoti vietos",
+  "location.searchTitle": "Ieškoti vietos",
+  "location.searchHint": "Įveskite vietą arba adresą. Rezultatai rodomi jums rašant.",
+  "location.searchEmpty": "Niekas neatitinka „{query}“.",
+  "location.searchFailed": "Vietų paieška šiuo metu nepasiekiama. Pabandykite dar kartą po akimirkos.",
+  "location.sendPlace": "Siųsti šią vietą",
+  "location.pinHint": "Vilkite žemėlapį, kol smeigtukas atsidurs vietoje, kurią norite siųsti.",
+  "location.sendSpot": "Siųsti šią vietą",
+  "location.pinned": "Pažymėta vieta",
   "emoji.smileys": "Veideliai",
   "emoji.gestures": "Gestai",
   "emoji.hearts": "Širdelės",
@@ -246,119 +346,6 @@ export const lt: Translation<typeof en> = {
   "contactSheet.contacts": "Kontaktai",
   "contactSheet.noMatch": "Dar niekas neatitinka.",
   "contactSheet.empty": "Jūsų kontaktai rodomi čia, kai su kuo nors pokalbiavote ar skambinote.",
-  "wallpaper.title": "Pokalbio tema",
-  "wallpaper.applied": "Pritaikyta: {name}",
-  "wallpaper.chatOnly": "Pokalbio temos taikomos tik šiam pokalbiui.",
-  "wallpaper.defaultHint": "Naudojama pokalbiams, kurie neturi savo temos.",
-  "wallpaper.default": "Numatytoji",
-  "wallpaper.paper": "Popierius",
-  "wallpaper.dusk": "Prieblanda",
-  "wallpaper.ocean": "Vandenynas",
-  "wallpaper.ember": "Žarijos",
-  "wallpaper.moss": "Samanos",
-  "background.label": "Fonas: {name}",
-  "disappearing.title": "Išnykstančios žinutės",
-  "disappearing.off": "Išjungta",
-  "disappearing.offHint": "Žinutės lieka, kol jų neištrinsite",
-  "disappearing.dayHint": "Žinutės išnyksta po dienos",
-  "disappearing.weekHint": "Žinutės išnyksta po savaitės",
-  "disappearing.monthsHint": "Žinutės išnyksta po trijų mėnesių",
-  "disappearing.note": "Naujos žinutės seka šį nustatymą. Esamos žinutės nepaveikiamos.",
-  "disappearing.offToast": "Išnykstančios žinutės išjungtos",
-  "disappearing.onToast": "Žinutės išnyks po {length}",
-  "info.sent": "Išsiųsta",
-  "info.sending": "Siunčiama",
-  "info.delivered": "Pristatyta",
-  "info.notDelivered": "Dar nepristatyta",
-  "info.read": "Perskaityta",
-  "info.notRead": "Dar neperskaityta",
-  "info.sentToGroup_one": "Išsiųsta {count} kitam šios grupės nariui.",
-  "info.sentToGroup_few": "Išsiųsta {count} kitiems šios grupės nariams.",
-  "info.sentToGroup_other": "Išsiųsta {count} kitų šios grupės narių.",
-  "info.sentToChannel_one": "Išsiųsta {count} kitam šio kanalo nariui.",
-  "info.sentToChannel_few": "Išsiųsta {count} kitiems šio kanalo nariams.",
-  "info.sentToChannel_other": "Išsiųsta {count} kitų šio kanalo narių.",
-  "preview.deletedYou": "Jūs ištrynėte šią žinutę",
-  deleteOne: "Ištrinti žinutę?",
-  scrollDown: "Eiti prie naujausios žinutės",
-  messages: "Žinutės",
-  newBelow_one: "{count} nauja žinutė",
-  newBelow_few: "{count} naujos žinutės",
-  newBelow_other: "{count} naujų žinučių",
-  "react.more": "Daugiau reakcijų",
-  "react.title": "Reakcijos",
-  "react.all": "Visos {count}",
-  "react.tapToRemove": "Bakstelėkite, kad pašalintumėte",
-  "react.summary_one": "{count} reakcija. Rodyti, kas reagavo",
-  "react.summary_few": "{count} reakcijos. Rodyti, kas reagavo",
-  "react.summary_other": "{count} reakcijų. Rodyti, kas reagavo",
-  "voice.speed": "Atkūrimo greitis {speed}",
-  "voice.position": "Balso žinutės pozicija",
-  "doc.open": "Atidaryti {name}",
-  "poll.viewVotes": "Rodyti balsus",
-  "poll.noVotes": "Balsų nėra",
-  "reply.label": "Atsakymas {name}: {text}",
-  "reply.labelYou": "Atsakymas į jūsų žinutę: {text}",
-  "contact.saveName": "Išsaugoti {name} į kontaktus",
-  "pinned.of": "Prisegta žinutė {index} iš {total}",
-  "pinned.all": "Prisegtos žinutės",
-  "pinned.until": "Prisegta iki {when}",
-  "tray.remove": "Pašalinti šią nuotrauką",
-  "tray.photo": "Nuotrauka {index} iš {total}",
-  "tray.previous": "Ankstesnė nuotrauka",
-  "tray.next": "Kita nuotrauka",
-  "tray.show": "Rodyti nuotrauką {index} iš {total}",
-  "tray.add": "Pridėti nuotraukų",
-  "tray.caption": "Pridėti antraštę",
-  "contactSheet.unpick": "Pašalinti {name}",
-  "contactSheet.send_one": "Siųsti kontaktą",
-  "contactSheet.send_few": "Siųsti {count} kontaktus",
-  "contactSheet.send_other": "Siųsti {count} kontaktų",
-  "contactSheet.pick": "Pasirinkite, kam bendrinti",
-  "schedule.actionAt": "Suplanuoti {when}",
-  "schedule.prevMonth": "Ankstesnis mėnuo",
-  "schedule.nextMonth": "Kitas mėnuo",
-  "schedule.hour": "Valanda",
-  "schedule.minute": "Minutė",
-  "schedule.period": "AM arba PM",
-  "info.noTime": "Laikas neįrašytas",
-  "msg.privately": "Rašyti privačiai",
-  "recordingVideoNames_one": "{names} įrašo vaizdą",
-  "recordingVideoNames_other": "{names} įrašo vaizdą",
-  "preview.videoNote": "Vaizdo žinutė",
-  "videoNote.record": "Įrašyti vaizdo žinutę",
-  "videoNote.holdHint": "Laikykite, kad įrašytumėte vaizdą, atleiskite, kad išsiųstumėte",
-  "videoNote.switchToVideo": "Perjungti į vaizdo žinutę",
-  "videoNote.switchToVoice": "Perjungti į balso žinutę",
-  "videoNote.send": "Siųsti vaizdo žinutę",
-  "videoNote.flip": "Perjungti kamerą",
-  "videoNote.camera": "Kameros peržiūra",
-  "videoNote.time": "Įrašymo laikas",
-  "videoNote.locked": "Įrašoma vaizdo žinutė. Išsiųskite ją, kai baigsite.",
-  "videoNote.hold": "Įrašoma vaizdo žinutė. Atleiskite, kad išsiųstumėte.",
-  "videoNote.limitSent": "Vaizdo žinutė gali trukti iki 1 minutės, todėl jūsų žinutė išsiųsta.",
-  "videoNote.play": "Paleisti vaizdo žinutę",
-  "videoNote.pause": "Pristabdyti vaizdo žinutę",
-  "videoNote.length": "Vaizdo žinutė · {length}",
-  "videoNote.load": "Įkelti vaizdo žinutę",
-  "videoNote.muted": "Atkuriama be garso",
-  "videoNote.yours": "Jūsų vaizdo žinutė",
-  "videoNote.theirs": "Vaizdo žinutė",
-  "intro.encrypted": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šio pokalbio dalyviai.",
-  "intro.learnMore": "Sužinoti daugiau",
-  "intro.encryptedGroup": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Pasirinkite laiką, kuris dar nepraėjo.",
-  "wallpaper.doodles": "Piešinukai",
-  "wallpaper.sage": "Šalavijas",
-  "wallpaper.mint": "Mėta",
-  "wallpaper.sky": "Dangus",
-  "wallpaper.iris": "Vilkdalgis",
-  "wallpaper.lavender": "Levanda",
-  "wallpaper.blush": "Skaistalai",
-  "wallpaper.peach": "Persikas",
-  "wallpaper.butter": "Sviestas",
   "sticker.search": "Ieškoti lipdukų",
   "sticker.searchNote": "Ieško pagal lipdukų pavadinimus",
   "sticker.noResults": "Jokio lipduko neatitinka „{query}“",
@@ -369,6 +356,7 @@ export const lt: Translation<typeof en> = {
   "sticker.create": "Sukurti",
   "sticker.createLabel": "Sukurti lipduką iš nuotraukos",
   "sticker.sendNamed": "Siųsti lipduką: {name}",
+  "sticker.sendPicture": "Siųsti šį lipduką",
   "sticker.addFavourite": "Pridėti prie mėgstamiausių",
   "sticker.removeFavourite": "Pašalinti iš mėgstamiausių",
   "sticker.favourited": "Pridėta prie mėgstamiausių lipdukų",
@@ -391,331 +379,392 @@ export const lt: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Iškirpimas šiame įrenginyje nepasiekiamas, todėl lipdukas lieka suapvalintas.",
   "stickerMaker.outline": "Baltas kontūras",
   "stickerMaker.send": "Siųsti lipduką",
-  "sticker.sendPicture": "Siųsti šį lipduką",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Pokalbio tema",
+  "wallpaper.applied": "Pritaikyta: {name}",
+  "wallpaper.chatOnly": "Pokalbio temos taikomos tik šiam pokalbiui.",
+  "wallpaper.defaultHint": "Naudojama pokalbiams, kurie neturi savo temos.",
+  "wallpaper.default": "Numatytoji",
+  "wallpaper.doodles": "Piešinukai",
+  "wallpaper.sage": "Šalavijas",
+  "wallpaper.mint": "Mėta",
+  "wallpaper.sky": "Dangus",
+  "wallpaper.iris": "Vilkdalgis",
+  "wallpaper.lavender": "Levanda",
+  "wallpaper.blush": "Skaistalai",
+  "wallpaper.peach": "Persikas",
+  "wallpaper.butter": "Sviestas",
+  "wallpaper.paper": "Popierius",
+  "wallpaper.dusk": "Prieblanda",
+  "wallpaper.ocean": "Vandenynas",
+  "wallpaper.ember": "Žarijos",
+  "wallpaper.moss": "Samanos",
+  "background.label": "Fonas: {name}",
+  "disappearing.title": "Išnykstančios žinutės",
+  "disappearing.off": "Išjungta",
+  "disappearing.offHint": "Žinutės lieka, kol jų neištrinsite",
+  "disappearing.dayHint": "Žinutės išnyksta po dienos",
+  "disappearing.weekHint": "Žinutės išnyksta po savaitės",
+  "disappearing.monthsHint": "Žinutės išnyksta po trijų mėnesių",
+  "disappearing.note": "Naujos žinutės seka šį nustatymą. Esamos žinutės nepaveikiamos.",
+  "disappearing.offToast": "Išnykstančios žinutės išjungtos",
+  "disappearing.onToast": "Žinutės išnyks po {length}",
+  "info.sent": "Išsiųsta",
+  "info.sending": "Siunčiama",
+  "info.delivered": "Pristatyta",
+  "info.notDelivered": "Dar nepristatyta",
+  "info.read": "Perskaityta",
+  "info.notRead": "Dar neperskaityta",
+  "info.sentToGroup_one": "Išsiųsta {count} kitam šios grupės nariui.",
+  "info.sentToGroup_other": "Išsiųsta {count} kitų šios grupės narių.",
+  "info.sentToGroup_few": "Išsiųsta {count} kitiems šios grupės nariams.",
+  "info.sentToChannel_one": "Išsiųsta {count} kitam šio kanalo nariui.",
+  "info.sentToChannel_other": "Išsiųsta {count} kitų šio kanalo narių.",
+  "info.sentToChannel_few": "Išsiųsta {count} kitiems šio kanalo nariams.",
+  "preview.deletedYou": "Jūs ištrynėte šią žinutę",
+  "deleteOne": "Ištrinti žinutę?",
+  "scrollDown": "Eiti prie naujausios žinutės",
+  "messages": "Žinutės",
+  "newBelow_one": "{count} nauja žinutė",
+  "newBelow_other": "{count} naujų žinučių",
+  "newBelow_few": "{count} naujos žinutės",
+  "react.more": "Daugiau reakcijų",
+  "react.title": "Reakcijos",
+  "react.all": "Visos {count}",
+  "react.tapToRemove": "Bakstelėkite, kad pašalintumėte",
+  "react.summary_one": "{count} reakcija. Rodyti, kas reagavo",
+  "react.summary_other": "{count} reakcijų. Rodyti, kas reagavo",
+  "react.summary_few": "{count} reakcijos. Rodyti, kas reagavo",
+  "voice.speed": "Atkūrimo greitis {speed}",
+  "voice.position": "Balso žinutės pozicija",
+  "doc.open": "Atidaryti {name}",
+  "poll.viewVotes": "Rodyti balsus",
+  "poll.noVotes": "Balsų nėra",
+  "reply.label": "Atsakymas {name}: {text}",
+  "reply.labelYou": "Atsakymas į jūsų žinutę: {text}",
+  "contact.saveName": "Išsaugoti {name} į kontaktus",
+  "pinned.of": "Prisegta žinutė {index} iš {total}",
+  "pinned.all": "Prisegtos žinutės",
+  "pinned.until": "Prisegta iki {when}",
+  "tray.remove": "Pašalinti šią nuotrauką",
+  "tray.photo": "Nuotrauka {index} iš {total}",
+  "tray.previous": "Ankstesnė nuotrauka",
+  "tray.next": "Kita nuotrauka",
+  "tray.show": "Rodyti nuotrauką {index} iš {total}",
+  "tray.add": "Pridėti nuotraukų",
+  "tray.caption": "Pridėti antraštę",
+  "contactSheet.unpick": "Pašalinti {name}",
+  "contactSheet.send_one": "Siųsti kontaktą",
+  "contactSheet.send_other": "Siųsti {count} kontaktų",
+  "contactSheet.send_few": "Siųsti {count} kontaktus",
+  "contactSheet.pick": "Pasirinkite, kam bendrinti",
+  "schedule.actionAt": "Suplanuoti {when}",
+  "schedule.prevMonth": "Ankstesnis mėnuo",
+  "schedule.nextMonth": "Kitas mėnuo",
+  "schedule.hour": "Valanda",
+  "schedule.minute": "Minutė",
+  "schedule.period": "AM arba PM",
+  "info.noTime": "Laikas neįrašytas",
+  "msg.privately": "Rašyti privačiai",
+  "forwardedMany": "Persiųsta daug kartų",
+  "forward.search": "Ieškoti pokalbių",
+  "forward.picked": "Pasirinkti pokalbiai",
+  "forward.chats": "Pokalbiai",
+  "forward.unpick": "Pašalinti: {name}",
+  "forward.send": "Siųsti",
+  "forward.count": "{n} iš {max}",
+  "forward.pickOne": "Pasirinkite vieną pokalbį",
+  "forward.pickUpTo": "Pasirinkite iki {count} pokalbių",
+  "forward.forwardedNote": "Tai jau buvo persiųsta, todėl ją galima siųsti tik į vieną grupę vienu metu.",
+  "forward.manyNote": "Persiųsta daug kartų. Siekiant sulėtinti gandų plitimą, ją galima siųsti tik į vieną pokalbį vienu metu.",
+  "forward.limitChats": "Vienu metu galima persiųsti ne daugiau kaip į {count} pokalbių",
+  "forward.limitGroups": "Persiųstą žinutę galima siųsti tik į vieną grupę vienu metu",
+  "forward.noMatch": "Nė vienas pokalbis neatitinka „{query}“",
+  "forward.noChats": "Dar nėra pokalbių, į kuriuos būtų galima persiųsti",
+  "forward.doneChats_one": "Persiųsta į {count} pokalbį",
+  "forward.doneChats_other": "Persiųsta į {count} pokalbių",
+  "forward.doneChats_few": "Persiųsta į {count} pokalbius",
+  "forward.doneChats_many": "Persiųsta į {count} pokalbio",
+  "searchWeb.action": "Ieškoti internete",
+  "searchWeb.title": "Ieškoti internete?",
+  "searchWeb.body": "Šios žinutės žodžiai bus išsiųsti „Google“ naujame skirtuke, už Parley ribų, kad galėtumėte patikrinti, ar jie teisingi. Daugiau nieko iš pokalbio kartu nesiunčiama.",
+  "searchWeb.go": "Ieškoti",
+  "preview.payment": "Mokėjimas",
+  "preview.paymentRequest": "Mokėjimo užklausa",
+  "pay.preview.request": "Užklausa: {amount}",
+  "pay.preview.send": "Mokėjimas: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Mokėjimas",
+  "pay.copyId": "Kopijuoti UPI ID",
+  "pay.note.unverified": "Parley neperveda pinigų ir nemato mokėjimų. „Sumokėta“ ir „Gauta“ yra tai, ką žmonės čia paliečia, todėl patikrinkite savo UPI programėlę ar banką, prieš pasikliaudami.",
+  "pay.note.appRefuses": "Jei jūsų UPI programėlė neatidaro šio mokėjimo, sumokėkite {id} programėlėje patys arba nuskaitykite QR kodą.",
+  "pay.chooser": "Mokėti per",
+  "pay.payShare": "Mokėti {amount}",
+  "pay.payWithUpi": "Mokėti per UPI",
+  "pay.iPaid": "Sumokėta",
+  "pay.shareId": "Bendrinti mano UPI ID",
+  "pay.shared": "Jūsų UPI ID yra kortelėje",
+  "pay.received": "Gauta",
+  "pay.notReceived": "Negauta",
+  "pay.label.send": "Mokėjimas",
+  "pay.label.split_one": "Sąskaitos dalijimas · {count} žmogus",
+  "pay.label.split_other": "Sąskaitos dalijimas · {count} žmonių",
+  "pay.label.split_few": "Sąskaitos dalijimas · {count} žmonės",
+  "pay.label.split_many": "Sąskaitos dalijimas · {count} žmogaus",
+  "pay.label.request": "Mokėjimo užklausa",
+  "pay.stranger.title": "{name} nėra jūsų kontaktuose.",
+  "pay.stranger.body": "Mokėkite tik žmonėms, kuriuos pažįstate.",
+  "pay.stranger.bodySend": "Norint gauti pinigus, niekada nereikia PIN ar kodo.",
+  "pay.details": "Išsami informacija",
+  "pay.detailsTitle": "Mokėjimo informacija",
+  "pay.qr.title": "Mokėti per UPI",
+  "pay.qr.noApp": "Šiame telefone neatsidarė jokia UPI programėlė. Nuskaitykite šį kodą telefonu, kuriame ji yra.",
+  "pay.noAppToast": "Šiame telefone nėra UPI programėlės. Kortelės skiltyje „Išsami informacija“ yra QR kodas, kurį galima nuskaityti iš kito telefono.",
+  "pay.qr.to": "Gavėjas: {name}",
+  "pay.qr.toFor": "Gavėjas: {name} · {note}",
+  "pay.qr.label": "UPI QR kodas, skirtas {amount} sumokėti {name}",
+  "pay.qr.scan": "Nuskaitykite bet kuria UPI programėle",
+  "pay.qr.scanShare": "Nuskaitykite, kad sumokėtumėte {amount} iš kito telefono",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Mokėti nepažįstamam žmogui?",
+  "pay.strangerSheet.body": "{name} nėra jūsų kontaktuose. Sukčiai siunčia mokėjimo užklausas, kurios atrodo tikros: mokėkite tik tada, jei žinote, kas tai ir kam tai skirta.",
+  "pay.strangerSheet.tip1": "Jūsų UPI programėlė rodo, kieno sąskaitą mokate. Patikrinkite vardą prieš įvesdami PIN.",
+  "pay.strangerSheet.tip2": "Norint gauti pinigus, UPI PIN niekada nereikia įvesti.",
+  "pay.strangerSheet.payAnyway": "Vis tiek mokėti",
+  "pay.cancel.title": "Atšaukti šią užklausą?",
+  "pay.cancel.body": "Kortelėje bus nurodyta, kad ji atšaukta, ir niekas daugiau negalės jos apmokėti per Parley.",
+  "pay.cancel.action": "Atšaukti užklausą",
+  "pay.cancel.sendTitle": "Atšaukti šį mokėjimą?",
+  "pay.cancel.sendBody": "Kortelėje bus nurodyta, kad jis atšauktas. Jei jau sumokėjote savo UPI programėlėje, tai jo neatšaukia.",
+  "pay.cancel.sendAction": "Atšaukti mokėjimą",
+  "pay.status.due": "Dar nesumokėta",
+  "pay.status.dueYou": "Dar nesumokėta",
+  "pay.status.waiting": "Laukiama, kol {name} sumokės",
+  "pay.status.paid": "Sumokėta · laukiama {name} patvirtinimo",
+  "pay.status.paidYou": "Sumokėta · laukiama jūsų patvirtinimo",
+  "pay.status.received": "Gauta · patvirtino {name}",
+  "pay.status.receivedYou": "Gauta · jūs tai patvirtinote",
+  "pay.status.missing": "{name} sako, kad pinigai neatėjo",
+  "pay.status.missingYou": "Jūs sakėte, kad pinigai neatėjo",
+  "pay.status.declined": "{name} atsisakė",
+  "pay.status.declinedYou": "Jūs atsisakėte",
+  "pay.status.askedId": "{name} nori jums sumokėti. Bendrinkite savo UPI ID, kad gautumėte.",
+  "pay.status.waitingId": "Laukiama {name} UPI ID",
+  "pay.status.cancelled": "{name} atšaukė šią užklausą",
+  "pay.status.cancelledYou": "Jūs atšaukėte šią užklausą",
+  "pay.status.cancelledSend": "{name} atšaukė šį mokėjimą",
+  "pay.status.cancelledSendYou": "Jūs atšaukėte šį mokėjimą",
+  "pay.status.cancelledSplit": "Atšaukta",
+  "pay.tally": "Gauta: {received} iš {total}",
+  "pay.confirmShort": "Patvirtinti",
+  "pay.chip.due": "Nesumokėta",
+  "pay.chip.paid": "Sumokėta",
+  "pay.chip.received": "Gauta",
+  "pay.chip.missing": "Negauta",
+  "pay.chip.declined": "Atmesta",
+  "pay.paid.title": "Pažymėti kaip sumokėtą",
+  "pay.paid.body": "Pranešite {name}, kad sumokėjote {amount}. Šio žmogaus bus paprašyta patvirtinti, kad pinigai atėjo.",
+  "pay.paid.utr": "UPI operacijos ID (neprivaloma)",
+  "pay.paid.utrHint": "12 skaitmenų UTR arba operacijos ID, kurį jūsų UPI programėlė parodo po mokėjimo.",
+  "pay.paid.notYet": "Dar ne",
+  "pay.confirm.title": "Mokėjimas iš {name}",
+  "pay.confirm.said": "{name} sako, kad jums sumokėjo {amount}. Ar jis pasiekė jūsų sąskaitą?",
+  "pay.confirm.notSaid": "Dėl {amount} mokėjimo {name} dar nieko nepranešė. Pažymėkite kaip gautą, jei jis atėjo kitu būdu.",
+  "pay.confirm.check": "Pirmiausia patikrinkite savo UPI programėlę ar banką: Parley nemato mokėjimų.",
+  "pay.utr": "Operacijos ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Sumokėta · {time}",
+  "pay.detail.received": "Gauta · {time}",
+  "pay.detail.missing": "Negauta · {time}",
+  "pay.payTo": "Gavėjas",
+  "pay.noIdYet": "UPI ID dar nebendrintas",
+  "pay.from": "Nuo",
+  "pay.who": "Kas moka",
+  "pay.markReceived": "Pažymėti kaip gautą",
+  "pay.unpaid": "Dar nesumokėjau",
+  "pay.decline": "Atmesti užklausą",
+  "pay.declineSend": "Atmesti mokėjimą",
+  "pay.sheetTitle": "Mokėjimas",
+  "pay.form.request": "Prašyti pinigų",
+  "pay.form.send": "Siųsti pinigus",
+  "pay.form.payWho": "Kam mokėti?",
+  "pay.form.total": "Iš viso",
+  "pay.form.amount": "Suma",
+  "pay.form.limit": "Iki {max} už mokėjimą",
+  "pay.form.each_one": "{each} iš kiekvieno žmogaus",
+  "pay.form.each_other": "{each} iš kiekvieno iš {count} žmonių",
+  "pay.form.each_few": "{each} iš kiekvieno iš {count} žmonių",
+  "pay.form.each_many": "{each} iš kiekvieno iš {count} žmonių",
+  "pay.form.eachWithYou_one": "{each} kiekvienam, dalijama kartu su jumis (žmonių: {count})",
+  "pay.form.eachWithYou_other": "{each} kiekvienam, dalijama kartu su jumis (žmonių: {count})",
+  "pay.form.eachWithYou_few": "{each} kiekvienam, dalijama kartu su jumis (žmonių: {count})",
+  "pay.form.eachWithYou_many": "{each} kiekvienam, dalijama kartu su jumis (žmonių: {count})",
+  "pay.form.notePlaceholder": "Kam tai skirta? (neprivaloma)",
+  "pay.form.note": "Pastaba",
+  "pay.form.splitWith": "Dalyti su",
+  "pay.form.all": "Visi",
+  "pay.form.none": "Nė vienas",
+  "pay.form.equally": "Po lygiai",
+  "pay.form.custom": "Pasirinktos sumos",
+  "pay.form.withMe": "Įskaičiuoti mano dalį",
+  "pay.form.withMeSub": "Jūs sumokėjote sąskaitą ir pasiliekate savo dalį",
+  "pay.form.shareOf": "{name} dalis",
+  "pay.form.paidTo": "Mokama į jūsų UPI ID",
+  "pay.form.change": "Keisti",
+  "pay.form.savedForNext": "Išsaugota skiltyje Nustatymai → Mokėjimai kitam kartui. Žmonės jį mato tik jūsų siunčiamose kortelėse.",
+  "pay.form.idFromCard": "Iš mokėjimo kortelės, kurią atsiuntė {name}",
+  "pay.form.noIdKnown": "{name} dar nesidalijo su jumis UPI ID. Parley paprašys jo kortelėje, ir galėsite sumokėti, kai jis bus bendrintas.",
+  "pay.form.footnote": "Mokate ir gaunate pinigus savo UPI programėlėje. Parley niekada nemato jūsų banko duomenų ar PIN.",
+  "pay.form.pickSomeone": "Pasirinkite bent vieną žmogų.",
+  "pay.form.pickPayee": "Pasirinkite, kam mokate.",
+  "pay.form.enterAmount": "Įveskite sumą.",
+  "pay.form.range": "Įveskite sumą nuo {min} iki {max}.",
+  "pay.form.shareRange": "Kiekvieno žmogaus dalis turi būti nuo {min} iki {max}.",
+  "pay.form.requestAmount": "Prašyti {amount}",
+  "pay.form.requestAction": "Prašyti pinigų",
+  "pay.form.payAmount": "Mokėti {amount}",
+  "pay.form.payAction": "Mokėti",
+  "pay.form.askId": "Paprašyti {name} UPI ID",
+  "wallpaper.tabs": "Temų skiltys",
+  "wallpaper.tabBackground": "Fonas",
+  "wallpaper.tabChat": "Pokalbis",
+  "wallpaper.bubble.classic": "Klasikinis",
+  "wallpaper.bubble.soft": "Švelnus",
+  "wallpaper.bubble.outline": "Kontūras",
+  "wallpaper.bubble.glass": "Stiklas",
+  "wallpaper.bubble.sharp": "Aštrus",
+  "wallpaper.bubble.pill": "Kapsulė",
+  "wallpaper.bubble.plain": "Paprastas",
+  "wallpaper.bubble.original": "Originalus",
+  "wallpaper.bubble.candy": "Saldainis",
+  "wallpaper.bubble.forest": "Miškas",
+  "wallpaper.bubbleApplied": "Burbuliukų stilius „{name}“ pritaikytas",
+  "wallpaper.bubbleGroup": "Burbuliukų stiliai",
+  "wallpaper.bubbleColours": "Spalvos",
+  "wallpaper.customColour": "Pasirinkta spalva",
+  "wallpaper.hue": "Atspalvis",
+  "wallpaper.shade": "Sodrumas ir ryškumas",
+  "wallpaper.bubbleHint": "Jūsų ir gautos žinutės naudoja šį stilių.",
+  "wallpaper.bubbleDefault": "Numatytasis ({name})",
+  "wallpaper.uploadTile": "Įkelti",
+  "wallpaper.cat.basic": "Pagrindiniai",
+  "wallpaper.poppy": "Aguona",
+  "wallpaper.reeds": "Nendrės",
+  "wallpaper.wheat": "Kviečiai",
+  "wallpaper.dots": "Taškai",
+  "wallpaper.grid": "Tinklelis",
+  "wallpaper.waves": "Bangos",
+  "wallpaper.rings": "Žiedai",
+  "wallpaper.circles": "Apskritimai",
+  "wallpaper.triangles": "Trikampiai",
+  "wallpaper.diamonds": "Rombai",
+  "wallpaper.cream": "Kremas",
+  "wallpaper.stone": "Akmuo",
+  "wallpaper.coral": "Koralas",
+  "wallpaper.teal": "Žalsvai mėlyna",
+  "wallpaper.rose": "Rožė",
+  "wallpaper.fog": "Rūkas",
+  "wallpaper.sand": "Smėlis",
+  "wallpaper.pearl": "Perlas",
+  "wallpaper.cat.shapes": "Formos",
+  "wallpaper.fern": "Papartis",
+  "wallpaper.olive": "Alyvuogė",
+  "wallpaper.arches": "Arkos",
+  "wallpaper.bands": "Juostos",
+  "wallpaper.blocks": "Blokai",
+  "wallpaper.orbit": "Orbita",
+  "wallpaper.cat.art": "Meno kūriniai",
+  "wallpaper.leaves": "Lapai",
+  "wallpaper.sleepyOtter": "Mieguista ūdra",
+  "wallpaper.paperBoats": "Popieriniai laiveliai",
+  "wallpaper.mossHillside": "Samanotas šlaitas",
+  "wallpaper.tangerineDunes": "Mandarinų kopos",
+  "wallpaper.blueTiles": "Mėlynos plytelės",
+  "wallpaper.cherryBlossom": "Vyšnių žiedai",
+  "wallpaper.nightHarbour": "Nakties uostas",
+  "wallpaper.lavenderClouds": "Levandų debesys",
+  "wallpaper.mistyPines": "Miglotos pušys",
+  "wallpaper.openOcean": "Atviras vandenynas",
+  "wallpaper.creamMarble": "Kreminis marmuras",
+  "wallpaper.linenPaper": "Lininis popierius",
+  "wallpaper.rainyNight": "Lietinga naktis",
+  "wallpaper.desertDunes": "Dykumos kopos",
+  "wallpaper.inkMountains": "Tušo kalnai",
+  "wallpaper.plumSilk": "Slyvų šilkas",
+  "wallpaper.watercolourWash": "Akvarelės tonavimas",
+  "wallpaper.milkyWayLake": "Paukščių Tako ežeras",
+  "wallpaper.northernLights": "Šiaurės pašvaistė",
+  "wallpaper.autumnBirches": "Rudens beržai",
+  "wallpaper.pastelTerrazzo": "Pastelinis terrazzo",
+  "wallpaper.monsteraShadow": "Monsteros šešėlis",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Sodas",
+  "wallpaper.scribbles": "Eskizas",
+  "wallpaper.bars": "Stulpeliai",
+  "wallpaper.moon": "Mėnulis",
+  "wallpaper.bubble.sticker": "Lipdukas",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.neon": "Neonas",
+  "wallpaper.bubble.auto": "Pagal temą",
+  "wallpaper.cat.basics": "Pagrindiniai",
+  "wallpaper.cat.colours": "Spalvos",
+  "wallpaper.cat.custom": "Pasirinkta spalva",
+  "wallpaper.cat.live": "Gyvi",
+  "wallpaper.cat.photos": "Jūsų nuotraukos",
+  "wallpaper.custom": "Pasirinkta spalva",
+  "wallpaper.custom.brightness": "Ryškumas",
+  "wallpaper.custom.swatch": "{n} spalva",
+  "wallpaper.live": "Gyvas",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Potvynis",
+  "wallpaper.glow": "Švytėjimas",
+  "wallpaper.select": "Pasirinkti",
+  "wallpaper.cancel": "Atšaukti",
+  "wallpaper.selected": "Pasirinkta: {n}",
+  "wallpaper.deleteSelected": "Ištrinti ({n})",
+  "wallpaper.photosDeleted": "Nuotraukos ištrintos",
+  "wallpaper.photoN": "{n} nuotrauka",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "{n} puslapis iš {count}",
+  "pdf.cantOpen": "Šio PDF čia atidaryti negalima.",
+  "pdf.share": "Bendrinti",
+  "pdf.zoomIn": "Padidinti",
+  "pdf.zoomOut": "Sumažinti",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley negali parodyti šio tipo failo. Atidarykite jį kitoje programėlėje arba išsaugokite.",
+  "doc.openElsewhere": "Atidaryti kitoje programėlėje",
+  "doc.cantRead": "Šio failo čia parodyti negalima.",
+  "doc.cutShort": "Rodoma ilgo failo pradžia. Išsaugokite jį, kad matytumėte viską.",
+  "pinSheet.always": "Kol atsegsiu",
+  "pinned.noEnd": "Kol kas nors atsegs",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Balsavimas baigiasi",
+  "poll.end.never": "Niekada",
+  "poll.end.hour": "Po 1 valandos",
+  "poll.end.day": "Po 24 valandų",
+  "poll.end.threeDays": "Po 3 dienų",
+  "poll.end.week": "Po 7 dienų",
+  "poll.endsAt": "{choice} · Baigiasi {when}",
+  "poll.closed": "Balsavimas baigtas",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} saugos numeris pasikeitė. Bakstelėkite, kad jį patikrintumėte.",
 };

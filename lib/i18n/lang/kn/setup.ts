@@ -14,12 +14,12 @@ export const kn: Translation<typeof en> = {
   "alerts.title": "ಅಧಿಸೂಚನೆಗಳು ಬೇಕೇ?",
   "alerts.text": "ಒಂದು ಸಂದೇಶ ಅಥವಾ ಕರೆಯನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು.",
   "step.alerts": "ಅಧಿಸೂಚನೆಗಳು",
-  label: "Parley ಸೆಟ್ ಅಪ್ ಮಾಡಿ",
-  labelAgain: "Parley ಅನ್ನು ಮತ್ತೆ ಸೆಟ್ ಅಪ್ ಮಾಡಿ",
-  close: "ಸೆಟ್ ಅಪ್ ಮುಚ್ಚಿ",
-  skipSetup: "ಸೆಟ್ ಅಪ್ ಬಿಟ್ಟುಬಿಡಿ",
-  finish: "ಮುಗಿಸಿ",
-  progress: "ಹಂತ {step} / {total}",
+  "label": "Parley ಸೆಟ್ ಅಪ್ ಮಾಡಿ",
+  "labelAgain": "Parley ಅನ್ನು ಮತ್ತೆ ಸೆಟ್ ಅಪ್ ಮಾಡಿ",
+  "close": "ಸೆಟ್ ಅಪ್ ಮುಚ್ಚಿ",
+  "skipSetup": "ಸೆಟ್ ಅಪ್ ಬಿಟ್ಟುಬಿಡಿ",
+  "finish": "ಮುಗಿಸಿ",
+  "progress": "ಹಂತ {step} / {total}",
   "stepper.done": "{step}: ಮುಗಿದಿದೆ. ಅದಕ್ಕೆ ಹಿಂತಿರುಗಿ",
   "stepper.current": "{step}: ಪ್ರಸ್ತುತ ಹಂತ",
   "stepper.next": "{step}: ಇನ್ನೂ ಇಲ್ಲ",
@@ -27,7 +27,7 @@ export const kn: Translation<typeof en> = {
   "alerts.list": "ನಿಮಗೆ ತಿಳಿಯುವವು",
   "alerts.messages": "ಹೊಸ ಸಂದೇಶಗಳು, ವೈಯಕ್ತಿಕ ಮತ್ತು ಗುಂಪುಗಳಲ್ಲಿ",
   "alerts.calls": "ಒಳಬರುವ ಮತ್ತು ತಪ್ಪಿದ ಕರೆಗಳು",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳ ಮೇಲೆ ನೀವು ಹೊಂದಿಸುವ ರಿಮೈಂಡರ್‌ಗಳು",
   "alerts.turningOn": "ಆನ್ ಮಾಡಲಾಗುತ್ತಿದೆ…",
   "alerts.turnOn": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯಿರಿ",
   "alerts.notNow": "ಈಗ ಬೇಡ",
@@ -47,6 +47,6 @@ export const kn: Translation<typeof en> = {
   "alerts.deniedText": "ಅವುಗಳನ್ನು ಪಡೆಯಲು, ನಿಮ್ಮ ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಸೈಟ್‌ಗೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ, ನಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಅಧಿಸೂಚನೆಗಳಲ್ಲಿ ಆನ್ ಮಾಡಿ. ಅವು ಇಲ್ಲದೆಯೂ Parley ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
   "alerts.unsupportedTitle": "ಈ ಬ್ರೌಸರ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಲಾಗದು",
   "alerts.unsupportedText": "ಅವು ಇಲ್ಲದೆಯೂ Parley ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಐಫೋನ್ ಮತ್ತು ಐಪ್ಯಾಡ್‌ನಲ್ಲಿ, Parley ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ, ಅಲ್ಲಿಂದ ತೆರೆದು, ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಅಧಿಸೂಚನೆಗಳಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "ನಿಮ್ಮ ಚಾಟ್‌ಗಳನ್ನು ತರಲಾಗುತ್ತಿದೆ…",
+  "alerts.noneOn": "ಮೂರೂ ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ಈ ಸಾಧನದಲ್ಲಿ Parley ಅಧಿಸೂಚನೆಗಳನ್ನು ಕೇಳುವುದಿಲ್ಲ.",
 };

@@ -7,55 +7,69 @@ export const ro: Translation<typeof en> = {
   "scam.block": "Blocați",
   "scam.report": "Raportați",
   "scam.trust": "Aveți încredere în această conversație",
-  gone: "Această conversație nu mai există",
+  "gone": "Această conversație nu mai există",
   "goneText": "Poate că a fost ștearsă sau linkul este greșit. Celelalte conversații sunt în listă.",
-  label: "Conversație cu {name}",
-  blocked: "Blocat",
-  tapForInfo: "Atingeți pentru informații",
-  channelSubtitle_one: "{count} membru · Anunțuri",
-  channelSubtitle_few: "{count} membri · Anunțuri",
-  channelSubtitle_other: "{count} de membri · Anunțuri",
-  noLongerIn: "Nu mai sunteți în acest grup",
-  justYou: "Doar dumneavoastră",
-  typingNames_one: "{names} scrie…",
-  typingNames_few: "{names} scriu…",
-  typingNames_other: "{names} scriu…",
-  typingNamed: "{name} scrie…",
-  typingSomeone: "Cineva scrie…",
-  recordingNames_one: "{names} înregistrează un mesaj vocal…",
-  recordingNames_few: "{names} înregistrează mesaje vocale…",
-  recordingNames_other: "{names} înregistrează mesaje vocale…",
-  moreOptions: "Mai multe opțiuni",
-  youBlocked: "Ați blocat pe {name}.",
-  unblock: "Deblocați",
-  adminsOnlyChannel: "Doar administratorii pot posta în acest canal.",
-  adminsOnlySend: "Doar administratorii pot trimite mesaje",
-  clearBody: "Mesajele sunt eliminate din copia dumneavoastră a conversației. Conversația rămâne în lista dumneavoastră.",
-  edited: "Editat",
-  forwarded: "Redirecționat",
-  someone: "Cineva",
-  statusQuote: "{name} · Stare",
-  unreadDivider_one: "{count} mesaj necitit",
-  unreadDivider_few: "{count} mesaje necitite",
-  unreadDivider_other: "{count} de mesaje necitite",
-  deleteMany_one: "Ștergeți {count} mesaj?",
-  deleteMany_few: "Ștergeți {count} mesaje?",
-  deleteMany_other: "Ștergeți {count} de mesaje?",
+  "label": "Conversație cu {name}",
+  "blocked": "Blocat",
+  "tapForInfo": "Atingeți pentru informații",
+  "channelSubtitle_one": "{count} membru · Anunțuri",
+  "channelSubtitle_other": "{count} de membri · Anunțuri",
+  "channelSubtitle_few": "{count} membri · Anunțuri",
+  "noLongerIn": "Nu mai sunteți în acest grup",
+  "justYou": "Doar dumneavoastră",
+  "typingNames_one": "{names} scrie…",
+  "typingNames_other": "{names} scriu…",
+  "typingNames_few": "{names} scriu…",
+  "typingNamed": "{name} scrie…",
+  "typingSomeone": "Cineva scrie…",
+  "recordingNames_one": "{names} înregistrează un mesaj vocal…",
+  "recordingNames_other": "{names} înregistrează mesaje vocale…",
+  "recordingNames_few": "{names} înregistrează mesaje vocale…",
+  "recordingVideoNames_one": "{names} înregistrează un mesaj video…",
+  "recordingVideoNames_other": "{names} înregistrează mesaje video…",
+  "recordingVideoNames_few": "{names} înregistrează mesaje video…",
+  "moreOptions": "Mai multe opțiuni",
+  "youBlocked": "Ați blocat pe {name}.",
+  "unblock": "Deblocați",
+  "adminsOnlyChannel": "Doar administratorii pot posta în acest canal.",
+  "adminsOnlySend": "Doar administratorii pot trimite mesaje",
+  "clearBody": "Mesajele sunt eliminate din copia dumneavoastră a conversației. Conversația rămâne în lista dumneavoastră.",
+  "edited": "Editat",
+  "forwarded": "Redirecționat",
+  "someone": "Cineva",
+  "statusQuote": "{name} · Stare",
+  "statusAnswer": "{name} · Întrebare",
+  "statusMention.label": "Mențiune în stare",
+  "statusMention.theirs": "{name} v-a menționat în starea sa",
+  "statusMention.mine": "Ați menționat această persoană în starea dumneavoastră",
+  "statusMention.view": "Vedeți",
+  "statusMention.gone": "Această actualizare de stare s-a încheiat.",
+  "unreadDivider_one": "{count} mesaj necitit",
+  "unreadDivider_other": "{count} de mesaje necitite",
+  "unreadDivider_few": "{count} mesaje necitite",
+  "deleteMany_one": "Ștergeți {count} mesaj?",
+  "deleteMany_other": "Ștergeți {count} de mesaje?",
+  "deleteMany_few": "Ștergeți {count} mesaje?",
   "call.video": "Apel video",
   "call.voice": "Apel vocal",
   "search.inChat": "Căutați în conversație",
   "search.placeholder": "Căutați în această conversație",
   "search.found_one": "{count} mesaj găsit",
-  "search.found_few": "{count} mesaje găsite",
   "search.found_other": "{count} de mesaje găsite",
+  "search.found_few": "{count} mesaje găsite",
   "search.close": "Închideți căutarea",
   "search.none": "Niciun mesaj nu se potrivește.",
+  "search.byDate": "Căutare după dată",
+  "search.byDateTitle": "Mergeți la dată",
+  "search.byDateEmpty": "Încă nu există mesaje aici.",
+  "search.byDateNote": "Alegeți o zi cu mesaje, începând din {from}, ca să ajungeți la primul mesaj din ea.",
+  "search.filters": "Filtre de căutare",
   "select.cancel": "Anulați selecția",
   "pinned.go": "Mergeți la mesajul fixat",
   "pinned.one": "Mesaj fixat",
   "pinned.many_one": "Fixat · {count} mesaj",
-  "pinned.many_few": "Fixate · {count} mesaje",
   "pinned.many_other": "Fixate · {count} de mesaje",
+  "pinned.many_few": "Fixate · {count} mesaje",
   "pinSheet.title": "Fixați mesajul",
   "pinSheet.day": "Pentru 24 de ore",
   "pinSheet.week": "Pentru 7 zile",
@@ -66,21 +80,26 @@ export const ro: Translation<typeof en> = {
   "scheduled.today": "Apel azi la {time}",
   "scheduled.tomorrow": "Apel mâine la {time}",
   "scheduled.on": "Apel {day} la {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "vocal",
+  "intro.encrypted": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din această conversație le pot citi, asculta sau distribui.",
+  "intro.learnMore": "Aflați mai multe",
   "intro.channel": "Doar administratorii postează în acest canal.",
+  "intro.encryptedGroup": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din acest grup le pot citi, asculta sau distribui.",
+  "intro.sealed": "Mesajele și apelurile sunt criptate cap-coadă.",
+  "intro.sealedGroup": "Mesajele și apelurile din acest grup sunt criptate cap-coadă.",
   "intro.self": "Doar dumneavoastră puteți citi ce scrieți aici.",
   "intro.disappearing": "Dispar după {length}",
   "export.deleted": "(șters)",
   "forward.title": "Redirecționați către",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Afișați mai mult",
+  "text.less": "Afișați mai puțin",
   "forward.done_one": "Redirecționat",
-  "forward.done_few": "Redirecționate {count} mesaje",
   "forward.done_other": "Redirecționate {count} de mesaje",
+  "forward.done_few": "Redirecționate {count} mesaje",
   "forward.partial_one": "Redirecționat {count}. Mesajele cu vizualizare unică și locațiile în timp real nu pot fi redirecționate.",
-  "forward.partial_few": "Redirecționate {count}. Mesajele cu vizualizare unică și locațiile în timp real nu pot fi redirecționate.",
   "forward.partial_other": "Redirecționate {count}. Mesajele cu vizualizare unică și locațiile în timp real nu pot fi redirecționate.",
+  "forward.partial_few": "Redirecționate {count}. Mesajele cu vizualizare unică și locațiile în timp real nu pot fi redirecționate.",
   "forward.none": "Mesajele cu vizualizare unică și locațiile în timp real nu pot fi redirecționate.",
   "react.bar": "Reacționați la mesaj",
   "react.with": "Reacționați cu {emoji}",
@@ -101,14 +120,15 @@ export const ro: Translation<typeof en> = {
   "preview.deleted": "Acest mesaj a fost șters",
   "preview.photo": "Fotografie",
   "preview.photos_one": "{count} fotografie",
-  "preview.photos_few": "{count} fotografii",
   "preview.photos_other": "{count} de fotografii",
-  "preview.video": "Video",
-  "preview.document": "Document",
+  "preview.photos_few": "{count} fotografii",
+  "preview.video": "Video", // en
+  "preview.document": "Document", // en
   "preview.voice": "Mesaj vocal",
   "preview.voiceLength": "Mesaj vocal · {seconds} s",
-  "preview.contact": "Contact",
-  "preview.contactNamed": "Contact · {name}",
+  "preview.videoNote": "Mesaj video",
+  "preview.contact": "Contact", // en
+  "preview.contactNamed": "Contact: {name}",
   "preview.poll": "Sondaj",
   "preview.event": "Eveniment",
   "preview.eventNamed": "Eveniment · {title}",
@@ -118,6 +138,7 @@ export const ro: Translation<typeof en> = {
   "preview.liveEnded": "Locația în timp real s-a încheiat",
   "preview.sticker": "Autocolant",
   "preview.message": "Mesaj",
+  "preview.statusMention": "Mențiune în stare",
   "waiting": "Se așteaptă acest mesaj. Poate dura puțin.",
   "askAgain": "Cereți din nou",
   "askedAgain": "Cerut din nou. Ajunge când dispozitivul lor este online.",
@@ -126,21 +147,68 @@ export const ro: Translation<typeof en> = {
   "event.send": "Trimiteți evenimentul",
   "event.title": "Numele evenimentului",
   "event.place": "Locul (opțional)",
+  "event.past": "Alegeți o oră care nu a trecut încă.",
   "event.going": "Particip",
   "event.maybe": "Poate",
   "event.cantGo": "Nu pot participa",
   "event.goingNames": "Participanți: {names}",
+  "event.remind.title": "Amintiți-mi",
+  "event.remind.atTime": "La ora evenimentului",
+  "event.remind.min15": "Cu 15 minute înainte",
+  "event.remind.hour1": "Cu 1 oră înainte",
+  "event.remind.day1": "Cu 1 zi înainte",
+  "event.remind.none": "Nu-mi amintiți",
+  "event.remind.on": "Memento · {when}",
+  "event.remind.off": "Amintiți-mi",
+  "event.remind.done": "Veți primi un memento {when}",
+  "event.remind.alertTitle": "Memento eveniment",
+  "event.remind.startsNow": "Începe acum · {time}",
+  "event.remind.startsAt": "Începe la {time}",
+  "event.remind.startsTomorrow": "Începe mâine la {time}",
+  "event.remind.open": "Deschideți evenimentul",
+  "event.remind.form": "Amintiți-le celor care participă",
+  "event.remind.formHint": "Toți cei care răspund „Particip” primesc un memento atunci. Fiecare persoană îl poate modifica pe al său.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Adăugați în calendar",
+  "event.calendar.title": "Adăugați în calendar",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Deschide Google Calendar cu evenimentul completat",
+  "event.calendar.file": "Fișier de calendar (.ics)",
+  "event.calendar.fileHint": "Pentru Apple Calendar, Outlook și majoritatea aplicațiilor de calendar",
+  "event.calendar.note": "Numele, ora și locul evenimentului părăsesc Parley și ajung în calendarul ales de dumneavoastră.",
+  "event.calendar.saved": "Fișierul de calendar a fost salvat",
+  "event.calendar.from": "Dintr-o conversație Parley",
+  "event.past.card": "Acest eveniment a trecut",
   "doc.pages_one": "{count} pagină",
-  "doc.pages_few": "{count} pagini",
   "doc.pages_other": "{count} de pagini",
+  "doc.pages_few": "{count} pagini",
   "doc.download": "Descărcați",
   "contact.unavailable": "Contact indisponibil",
   "contact.message": "Mesaj",
   "poll.single": "Alegeți unul",
   "poll.multi": "Alegeți unul sau mai multe",
   "poll.votes_one": "{count} vot",
-  "poll.votes_few": "{count} voturi",
   "poll.votes_other": "{count} de voturi",
+  "poll.votes_few": "{count} voturi",
   "poll.new": "Sondaj nou",
   "poll.send": "Trimiteți sondajul",
   "schedule.menu": "Programați mesajul",
@@ -186,6 +254,24 @@ export const ro: Translation<typeof en> = {
   "voice.locked": "Se înregistrează. Trimiteți-o când ați terminat.",
   "voice.cancelled": "Înregistrarea a fost ștearsă",
   "voice.level": "Nivelul sunetului",
+  "videoNote.record": "Înregistrați un mesaj video",
+  "videoNote.holdHint": "Țineți apăsat ca să înregistrați video, eliberați ca să trimiteți",
+  "videoNote.switchToVideo": "Treceți la mesaj video",
+  "videoNote.switchToVoice": "Treceți la mesaj vocal",
+  "videoNote.send": "Trimiteți mesajul video",
+  "videoNote.flip": "Schimbați camera",
+  "videoNote.camera": "Previzualizarea camerei",
+  "videoNote.time": "Durata înregistrării",
+  "videoNote.locked": "Se înregistrează un mesaj video. Trimiteți-l când ați terminat.",
+  "videoNote.hold": "Se înregistrează un mesaj video. Eliberați ca să trimiteți.",
+  "videoNote.limitSent": "Mesajele video pot avea cel mult 1 minut, așa că mesajul dumneavoastră a fost trimis.",
+  "videoNote.play": "Redați mesajul video",
+  "videoNote.pause": "Întrerupeți mesajul video",
+  "videoNote.length": "Mesaj video · {length}",
+  "videoNote.load": "Încărcați mesajul video",
+  "videoNote.muted": "Se redă fără sunet",
+  "videoNote.yours": "Mesajul dumneavoastră video",
+  "videoNote.theirs": "Un mesaj video",
   "mention.message": "Mesaj către {name}",
   "mention.everyone": "Toți din acest grup",
   "mention.list": "Menționați pe cineva",
@@ -216,6 +302,21 @@ export const ro: Translation<typeof en> = {
   "location.shareLive": "Partajați locația în timp real",
   "location.liveHint": "Se actualizează aici aproximativ la fiecare 15 secunde, cât timp Parley este deschis pe acest dispozitiv.",
   "location.liveFor": "Partajați locația în timp real pentru",
+  "location.openGoogle": "Deschideți în Google Maps",
+  "location.modes": "Ce partajați",
+  "location.mode.current": "Actuală",
+  "location.mode.live": "În timp real",
+  "location.mode.search": "Căutare",
+  "location.mode.pin": "Fixați un punct",
+  "location.searchPlaceholder": "Căutați un loc",
+  "location.searchTitle": "Căutați un loc",
+  "location.searchHint": "Scrieți un loc sau o adresă. Rezultatele apar pe măsură ce scrieți.",
+  "location.searchEmpty": "Nimic nu corespunde cu „{query}”.",
+  "location.searchFailed": "Căutarea de locuri nu este disponibilă momentan. Încercați din nou peste puțin timp.",
+  "location.sendPlace": "Trimiteți acest loc",
+  "location.pinHint": "Trageți harta până când pinul ajunge pe locul pe care doriți să îl trimiteți.",
+  "location.sendSpot": "Trimiteți acest punct",
+  "location.pinned": "Punct fixat",
   "emoji.smileys": "Fețe",
   "emoji.gestures": "Gesturi",
   "emoji.hearts": "Inimi",
@@ -225,7 +326,7 @@ export const ro: Translation<typeof en> = {
   "emoji.gifs": "GIF-uri",
   "emoji.stickers": "Autocolante",
   "emoji.insert": "Inserați {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Căutați emoji",
   "emoji.recent": "Folosite recent",
   "emoji.activities": "Activități",
@@ -249,14 +350,56 @@ export const ro: Translation<typeof en> = {
   "contactSheet.contacts": "Contacte",
   "contactSheet.noMatch": "Nimeni nu se potrivește încă.",
   "contactSheet.empty": "Contactele dumneavoastră apar aici după ce ați vorbit sau ați sunat pe cineva.",
+  "sticker.search": "Căutați autocolante",
+  "sticker.searchNote": "Caută după numele autocolantelor",
+  "sticker.noResults": "Niciun autocolant nu se potrivește cu „{query}”",
+  "sticker.sections": "Pachete de autocolante",
+  "sticker.recent": "Recente",
+  "sticker.favourites": "Favorite",
+  "sticker.yours": "Autocolantele dumneavoastră",
+  "sticker.create": "Creați",
+  "sticker.createLabel": "Creați un autocolant dintr-o fotografie",
+  "sticker.sendNamed": "Trimiteți autocolantul: {name}",
+  "sticker.sendPicture": "Trimiteți acest autocolant",
+  "sticker.addFavourite": "Adăugați la favorite",
+  "sticker.removeFavourite": "Eliminați din favorite",
+  "sticker.favourited": "Adăugat la autocolantele favorite",
+  "sticker.unfavourited": "Eliminat din autocolantele favorite",
+  "sticker.favouriteFailed": "Autocolantul nu a putut fi salvat pe acest dispozitiv.",
+  "sticker.delete": "Ștergeți autocolantul",
+  "sticker.deleted": "Autocolantul a fost șters",
+  "sticker.credit": "Autocolante animate din Noto Emoji de la Google, sub licența CC BY 4.0",
+  "stickerMaker.title": "Autocolant nou",
+  "stickerMaker.preview": "Așa va arăta autocolantul dumneavoastră",
+  "stickerMaker.hint": "Trageți fotografia ca s-o poziționați. Ciupiți sau folosiți glisorul ca să măriți.",
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Măriți",
+  "stickerMaker.zoomOut": "Micșorați",
+  "stickerMaker.shape": "Forma autocolantului",
+  "stickerMaker.rounded": "Rotunjit",
+  "stickerMaker.cutOut": "Decupați persoana",
+  "stickerMaker.cutting": "Se caută persoana…",
+  "stickerMaker.noPerson": "Nu este nimeni de decupat în această fotografie, așa că autocolantul rămâne rotunjit.",
+  "stickerMaker.cutFailed": "Decuparea nu este disponibilă pe acest dispozitiv, așa că autocolantul rămâne rotunjit.",
+  "stickerMaker.outline": "Contur alb",
+  "stickerMaker.send": "Trimiteți autocolantul",
   "wallpaper.title": "Tema conversației",
   "wallpaper.applied": "{name} a fost aplicată",
   "wallpaper.chatOnly": "Temele conversațiilor se aplică doar acestei conversații.",
   "wallpaper.defaultHint": "Folosită pentru conversațiile fără temă proprie.",
   "wallpaper.default": "Implicită",
+  "wallpaper.doodles": "Mâzgălituri",
+  "wallpaper.sage": "Salvie",
+  "wallpaper.mint": "Mentă",
+  "wallpaper.sky": "Cer",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavandă",
+  "wallpaper.blush": "Roz pal",
+  "wallpaper.peach": "Piersică",
+  "wallpaper.butter": "Unt",
   "wallpaper.paper": "Hârtie",
   "wallpaper.dusk": "Amurg",
-  "wallpaper.ocean": "Ocean",
+  "wallpaper.ocean": "Ocean", // en
   "wallpaper.ember": "Jar",
   "wallpaper.moss": "Mușchi",
   "background.label": "Fundal {name}",
@@ -276,25 +419,25 @@ export const ro: Translation<typeof en> = {
   "info.read": "Citit",
   "info.notRead": "Încă necitit",
   "info.sentToGroup_one": "Trimis unei alte persoane din acest grup.",
-  "info.sentToGroup_few": "Trimis către alte {count} persoane din acest grup.",
   "info.sentToGroup_other": "Trimis către alte {count} de persoane din acest grup.",
+  "info.sentToGroup_few": "Trimis către alte {count} persoane din acest grup.",
   "info.sentToChannel_one": "Trimis unei alte persoane din acest canal.",
-  "info.sentToChannel_few": "Trimis către alte {count} persoane din acest canal.",
   "info.sentToChannel_other": "Trimis către alte {count} de persoane din acest canal.",
+  "info.sentToChannel_few": "Trimis către alte {count} persoane din acest canal.",
   "preview.deletedYou": "Ați șters acest mesaj",
-  deleteOne: "Ștergeți mesajul?",
-  scrollDown: "Mergeți la cel mai nou mesaj",
+  "deleteOne": "Ștergeți mesajul?",
+  "scrollDown": "Mergeți la cel mai nou mesaj",
   "messages": "Mesaje",
-  newBelow_one: "{count} mesaj nou",
-  newBelow_few: "{count} mesaje noi",
-  newBelow_other: "{count} de mesaje noi",
+  "newBelow_one": "{count} mesaj nou",
+  "newBelow_other": "{count} de mesaje noi",
+  "newBelow_few": "{count} mesaje noi",
   "react.more": "Mai multe reacții",
   "react.title": "Reacții",
   "react.all": "Toate {count}",
   "react.tapToRemove": "Atingeți ca să eliminați",
   "react.summary_one": "{count} reacție. Arată cine a reacționat",
-  "react.summary_few": "{count} reacții. Arată cine a reacționat",
   "react.summary_other": "{count} de reacții. Arată cine a reacționat",
+  "react.summary_few": "{count} reacții. Arată cine a reacționat",
   "voice.speed": "Viteza de redare {speed}",
   "voice.position": "Poziția mesajului vocal",
   "doc.open": "Deschideți {name}",
@@ -315,8 +458,8 @@ export const ro: Translation<typeof en> = {
   "tray.caption": "Adăugați o legendă",
   "contactSheet.unpick": "Eliminați pe {name}",
   "contactSheet.send_one": "Trimiteți contactul",
-  "contactSheet.send_few": "Trimiteți {count} contacte",
   "contactSheet.send_other": "Trimiteți {count} de contacte",
+  "contactSheet.send_few": "Trimiteți {count} contacte",
   "contactSheet.pick": "Alegeți cui să partajați",
   "schedule.actionAt": "Programați pentru {when}",
   "schedule.prevMonth": "Luna anterioară",
@@ -326,400 +469,302 @@ export const ro: Translation<typeof en> = {
   "schedule.period": "AM sau PM",
   "info.noTime": "Ora nu a fost înregistrată",
   "msg.privately": "Scrie în privat",
-  "recordingVideoNames_one": "{names} înregistrează un mesaj video…",
-  "recordingVideoNames_other": "{names} înregistrează mesaje video…",
-  "recordingVideoNames_few": "{names} înregistrează mesaje video…",
-  "preview.videoNote": "Mesaj video",
-  "videoNote.record": "Înregistrați un mesaj video",
-  "videoNote.holdHint": "Țineți apăsat ca să înregistrați video, eliberați ca să trimiteți",
-  "videoNote.switchToVideo": "Treceți la mesaj video",
-  "videoNote.switchToVoice": "Treceți la mesaj vocal",
-  "videoNote.send": "Trimiteți mesajul video",
-  "videoNote.flip": "Schimbați camera",
-  "videoNote.camera": "Previzualizarea camerei",
-  "videoNote.time": "Durata înregistrării",
-  "videoNote.locked": "Se înregistrează un mesaj video. Trimiteți-l când ați terminat.",
-  "videoNote.hold": "Se înregistrează un mesaj video. Eliberați ca să trimiteți.",
-  "videoNote.limitSent": "Mesajele video pot avea cel mult 1 minut, așa că mesajul dumneavoastră a fost trimis.",
-  "videoNote.play": "Redați mesajul video",
-  "videoNote.pause": "Întrerupeți mesajul video",
-  "videoNote.length": "Mesaj video · {length}",
-  "videoNote.load": "Încărcați mesajul video",
-  "videoNote.muted": "Se redă fără sunet",
-  "videoNote.yours": "Mesajul dumneavoastră video",
-  "videoNote.theirs": "Un mesaj video",
-  "intro.encrypted": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din această conversație le pot citi, asculta sau distribui.",
-  "intro.learnMore": "Aflați mai multe",
-  "intro.encryptedGroup": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din acest grup le pot citi, asculta sau distribui.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Alegeți o oră care nu a trecut încă.",
-  "wallpaper.doodles": "Mâzgălituri",
-  "wallpaper.sage": "Salvie",
-  "wallpaper.mint": "Mentă",
-  "wallpaper.sky": "Cer",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavandă",
-  "wallpaper.blush": "Roz pal",
-  "wallpaper.peach": "Piersică",
-  "wallpaper.butter": "Unt",
-  "sticker.search": "Căutați autocolante",
-  "sticker.searchNote": "Caută după numele autocolantelor",
-  "sticker.noResults": "Niciun autocolant nu se potrivește cu „{query}”",
-  "sticker.sections": "Pachete de autocolante",
-  "sticker.recent": "Recente",
-  "sticker.favourites": "Favorite",
-  "sticker.yours": "Autocolantele dumneavoastră",
-  "sticker.create": "Creați",
-  "sticker.createLabel": "Creați un autocolant dintr-o fotografie",
-  "sticker.sendNamed": "Trimiteți autocolantul: {name}",
-  "sticker.addFavourite": "Adăugați la favorite",
-  "sticker.removeFavourite": "Eliminați din favorite",
-  "sticker.favourited": "Adăugat la autocolantele favorite",
-  "sticker.unfavourited": "Eliminat din autocolantele favorite",
-  "sticker.favouriteFailed": "Autocolantul nu a putut fi salvat pe acest dispozitiv.",
-  "sticker.delete": "Ștergeți autocolantul",
-  "sticker.deleted": "Autocolantul a fost șters",
-  "sticker.credit": "Autocolante animate din Noto Emoji de la Google, sub licența CC BY 4.0",
-  "stickerMaker.title": "Autocolant nou",
-  "stickerMaker.preview": "Așa va arăta autocolantul dumneavoastră",
-  "stickerMaker.hint": "Trageți fotografia ca s-o poziționați. Ciupiți sau folosiți glisorul ca să măriți.",
-  "stickerMaker.zoom": "Zoom",
-  "stickerMaker.zoomIn": "Măriți",
-  "stickerMaker.zoomOut": "Micșorați",
-  "stickerMaker.shape": "Forma autocolantului",
-  "stickerMaker.rounded": "Rotunjit",
-  "stickerMaker.cutOut": "Decupați persoana",
-  "stickerMaker.cutting": "Se caută persoana…",
-  "stickerMaker.noPerson": "Nu este nimeni de decupat în această fotografie, așa că autocolantul rămâne rotunjit.",
-  "stickerMaker.cutFailed": "Decuparea nu este disponibilă pe acest dispozitiv, așa că autocolantul rămâne rotunjit.",
-  "stickerMaker.outline": "Contur alb",
-  "stickerMaker.send": "Trimiteți autocolantul",
-  "sticker.sendPicture": "Trimiteți acest autocolant",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Redirecționat de multe ori",
+  "forward.search": "Căutați conversații",
+  "forward.picked": "Conversații alese",
+  "forward.chats": "Conversații",
+  "forward.unpick": "Eliminați pe {name}",
+  "forward.send": "Trimiteți",
+  "forward.count": "{n} din {max}",
+  "forward.pickOne": "Alegeți o conversație",
+  "forward.pickUpTo": "Alegeți până la {count} conversații",
+  "forward.forwardedNote": "Acest mesaj a mai fost redirecționat, așa că poate fi trimis doar către un grup o dată.",
+  "forward.manyNote": "Redirecționat de multe ori. Pentru a încetini răspândirea zvonurilor, poate fi trimis doar către o conversație o dată.",
+  "forward.limitChats": "Puteți redirecționa către cel mult {count} conversații o dată",
+  "forward.limitGroups": "Un mesaj redirecționat poate fi trimis doar către un grup o dată",
+  "forward.noMatch": "Nicio conversație nu corespunde „{query}”",
+  "forward.noChats": "Încă nu există conversații către care să redirecționați",
+  "forward.doneChats_one": "Redirecționat către {count} conversație",
+  "forward.doneChats_other": "Redirecționat către {count} de conversații",
+  "forward.doneChats_few": "Redirecționat către {count} conversații",
+  "searchWeb.action": "Căutați pe web",
+  "searchWeb.title": "Căutați pe web?",
+  "searchWeb.body": "Textul acestui mesaj ajunge la Google într-o filă nouă, în afara Parley, ca să puteți verifica dacă este adevărat. Nimic altceva din conversație nu pleacă odată cu el.",
+  "searchWeb.go": "Căutați",
+  "preview.payment": "Plată",
+  "preview.paymentRequest": "Cerere de plată",
+  "pay.preview.request": "Cerere de {amount}",
+  "pay.preview.send": "Plată de {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Plată",
+  "pay.copyId": "Copiați ID-ul UPI",
+  "pay.note.unverified": "Parley nu mută bani și nu poate vedea plățile. „Plătit” și „Primit” sunt ceea ce apasă oamenii aici, așa că verificați aplicația UPI sau banca înainte de a vă baza pe ele.",
+  "pay.note.appRefuses": "Dacă aplicația UPI nu deschide această plată, plătiți chiar dumneavoastră lui {id} din aplicație sau scanați codul QR.",
+  "pay.chooser": "Plătiți cu",
+  "pay.payShare": "Plătiți {amount}",
+  "pay.payWithUpi": "Plătiți cu UPI",
+  "pay.iPaid": "Am plătit",
+  "pay.shareId": "Partajați ID-ul meu UPI",
+  "pay.shared": "ID-ul dumneavoastră UPI se află pe card",
+  "pay.received": "Primit",
+  "pay.notReceived": "Neprimit",
+  "pay.label.send": "Plată",
+  "pay.label.split_one": "Împărțirea notei · {count} persoană",
+  "pay.label.split_other": "Împărțirea notei · {count} de persoane",
+  "pay.label.split_few": "Împărțirea notei · {count} persoane",
+  "pay.label.request": "Cerere de plată",
+  "pay.stranger.title": "{name} nu se află în contactele dumneavoastră.",
+  "pay.stranger.body": "Plătiți doar persoane pe care le cunoașteți.",
+  "pay.stranger.bodySend": "Nu aveți niciodată nevoie de PIN sau de cod pentru a primi bani.",
+  "pay.details": "Detalii",
+  "pay.detailsTitle": "Detaliile plății",
+  "pay.qr.title": "Plătiți cu UPI",
+  "pay.qr.noApp": "Nicio aplicație UPI nu s-a deschis pe acest telefon. Scanați acest cod de pe un telefon care are una.",
+  "pay.noAppToast": "Acest telefon nu are nicio aplicație UPI. În Detaliile cardului găsiți codul QR, de scanat de pe alt telefon.",
+  "pay.qr.to": "către {name}",
+  "pay.qr.toFor": "către {name} · {note}",
+  "pay.qr.label": "Cod QR UPI pentru a plăti {amount} către {name}",
+  "pay.qr.scan": "Scanați cu orice aplicație UPI",
+  "pay.qr.scanShare": "Scanați pentru a plăti {amount} de pe alt telefon",
+  "pay.upiId": "ID UPI",
+  "pay.strangerSheet.title": "Plătiți pe cineva pe care nu îl cunoașteți?",
+  "pay.strangerSheet.body": "{name} nu se află în contactele dumneavoastră. Escrocii trimit cereri de plată care par reale: plătiți doar dacă știți cine este și pentru ce este plata.",
+  "pay.strangerSheet.tip1": "Aplicația UPI arată în al cui cont plătiți. Verificați numele înainte de a introduce PIN-ul.",
+  "pay.strangerSheet.tip2": "Nu introduceți niciodată PIN-ul UPI pentru a primi bani.",
+  "pay.strangerSheet.payAnyway": "Plătiți oricum",
+  "pay.cancel.title": "Anulați această cerere?",
+  "pay.cancel.body": "Cardul va indica faptul că a fost anulat, iar nimeni nu îl va mai putea plăti din Parley.",
+  "pay.cancel.action": "Anulați cererea",
+  "pay.cancel.sendTitle": "Anulați această plată?",
+  "pay.cancel.sendBody": "Cardul va indica faptul că a fost anulat. Dacă ați plătit deja în aplicația UPI, aceasta nu anulează plata.",
+  "pay.cancel.sendAction": "Anulați plata",
+  "pay.status.due": "Neplătit încă",
+  "pay.status.dueYou": "Neplătit încă",
+  "pay.status.waiting": "Se așteaptă ca {name} să plătească",
+  "pay.status.paid": "Plătit · se așteaptă confirmarea lui {name}",
+  "pay.status.paidYou": "Plătit · se așteaptă confirmarea dumneavoastră",
+  "pay.status.received": "Primit · confirmat de {name}",
+  "pay.status.receivedYou": "Primit · ați confirmat dumneavoastră",
+  "pay.status.missing": "{name} spune că nu a ajuns",
+  "pay.status.missingYou": "Ați spus că nu a ajuns",
+  "pay.status.declined": "{name} a refuzat",
+  "pay.status.declinedYou": "Ați refuzat",
+  "pay.status.askedId": "{name} vrea să vă plătească. Partajați ID-ul dumneavoastră UPI pentru a primi plata.",
+  "pay.status.waitingId": "Se așteaptă ID-ul UPI al lui {name}",
+  "pay.status.cancelled": "{name} a anulat această cerere",
+  "pay.status.cancelledYou": "Ați anulat această cerere",
+  "pay.status.cancelledSend": "{name} a anulat această plată",
+  "pay.status.cancelledSendYou": "Ați anulat această plată",
+  "pay.status.cancelledSplit": "Anulat",
+  "pay.tally": "{received} din {total} primite",
+  "pay.confirmShort": "Confirmați",
+  "pay.chip.due": "Neplătit",
+  "pay.chip.paid": "Plătit",
+  "pay.chip.received": "Primit",
+  "pay.chip.missing": "Neprimit",
+  "pay.chip.declined": "Refuzat",
+  "pay.paid.title": "Marcați ca plătit",
+  "pay.paid.body": "Anunțați-l pe {name} că ați plătit {amount}. I se va cere să confirme că a ajuns.",
+  "pay.paid.utr": "ID tranzacție UPI (opțional)",
+  "pay.paid.utrHint": "UTR-ul de 12 cifre sau ID-ul tranzacției afișat de aplicația UPI după plată.",
+  "pay.paid.notYet": "Încă nu",
+  "pay.confirm.title": "Plată de la {name}",
+  "pay.confirm.said": "{name} spune că v-a plătit {amount}. A ajuns în contul dumneavoastră?",
+  "pay.confirm.notSaid": "{name} nu a spus încă ce v-a plătit {amount}. Marcați ca primit dacă suma v-a ajuns pe altă cale.",
+  "pay.confirm.check": "Verificați mai întâi aplicația UPI sau banca: Parley nu poate vedea plățile.",
+  "pay.utr": "ID tranzacție",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
+  "pay.detail.paid": "Plătit · {time}",
+  "pay.detail.received": "Primit · {time}",
+  "pay.detail.missing": "Neprimit · {time}",
+  "pay.payTo": "Plătiți către",
+  "pay.noIdYet": "Niciun ID UPI partajat încă",
+  "pay.from": "De la",
+  "pay.who": "Cine plătește",
+  "pay.markReceived": "Marcați ca primit",
+  "pay.unpaid": "Nu am plătit încă",
+  "pay.decline": "Refuzați cererea",
+  "pay.declineSend": "Refuzați plata",
+  "pay.sheetTitle": "Plată",
+  "pay.form.request": "Solicitați bani",
+  "pay.form.send": "Trimiteți bani",
+  "pay.form.payWho": "Cui plătiți?",
   "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
+  "pay.form.amount": "Sumă",
+  "pay.form.limit": "Până la {max} per plată",
+  "pay.form.each_one": "{each} de la o persoană",
+  "pay.form.each_other": "{each} de la fiecare dintre cele {count} de persoane",
+  "pay.form.each_few": "{each} de la fiecare dintre cele {count} persoane",
+  "pay.form.eachWithYou_one": "{each} fiecare, împărțit în {count} parte cu dumneavoastră",
+  "pay.form.eachWithYou_other": "{each} fiecare, împărțit în {count} de părți cu dumneavoastră",
+  "pay.form.eachWithYou_few": "{each} fiecare, împărțit în {count} părți cu dumneavoastră",
+  "pay.form.notePlaceholder": "Pentru ce este? (opțional)",
+  "pay.form.note": "Notă",
+  "pay.form.splitWith": "Împărțiți cu",
+  "pay.form.all": "Toți",
+  "pay.form.none": "Niciunul",
+  "pay.form.equally": "În mod egal",
+  "pay.form.custom": "Sume personalizate",
+  "pay.form.withMe": "Includeți partea mea",
+  "pay.form.withMeSub": "Ați plătit nota și vă păstrați partea dumneavoastră",
+  "pay.form.shareOf": "Partea lui {name}",
+  "pay.form.paidTo": "Se plătește la ID-ul dumneavoastră UPI",
+  "pay.form.change": "Schimbați",
+  "pay.form.savedForNext": "Salvat în Setări → Plăți pentru data viitoare. Persoanele îl văd doar pe cardurile pe care le trimiteți.",
+  "pay.form.idFromCard": "De pe un card de plată trimis de {name}",
+  "pay.form.noIdKnown": "{name} nu a partajat încă un ID UPI cu dumneavoastră. Parley îl va cere pe card, iar veți putea plăti după ce îl partajează.",
+  "pay.form.footnote": "Plătiți și primiți bani în propria aplicație UPI. Parley nu vă vede niciodată datele bancare sau PIN-ul.",
+  "pay.form.pickSomeone": "Alegeți cel puțin o persoană.",
+  "pay.form.pickPayee": "Alegeți pe cine plătiți.",
+  "pay.form.enterAmount": "Introduceți o sumă.",
+  "pay.form.range": "Introduceți o sumă între {min} și {max}.",
+  "pay.form.shareRange": "Partea fiecărei persoane trebuie să fie între {min} și {max}.",
+  "pay.form.requestAmount": "Solicitați {amount}",
+  "pay.form.requestAction": "Solicitați bani",
+  "pay.form.payAmount": "Plătiți {amount}",
+  "pay.form.payAction": "Plătiți",
+  "pay.form.askId": "Cereți-i lui {name} ID-ul UPI",
+  "wallpaper.tabs": "Secțiunile temei",
+  "wallpaper.tabBackground": "Fundal",
+  "wallpaper.tabChat": "Conversație",
+  "wallpaper.bubble.classic": "Clasic",
+  "wallpaper.bubble.soft": "Moale",
+  "wallpaper.bubble.outline": "Contur",
+  "wallpaper.bubble.glass": "Sticlă",
+  "wallpaper.bubble.sharp": "Colțuros",
+  "wallpaper.bubble.pill": "Rotunjit",
+  "wallpaper.bubble.plain": "Simplu",
   "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
+  "wallpaper.bubble.candy": "Bomboană",
+  "wallpaper.bubble.forest": "Pădure",
+  "wallpaper.bubbleApplied": "Baloanele {name} au fost aplicate",
+  "wallpaper.bubbleGroup": "Stiluri de baloane",
+  "wallpaper.bubbleColours": "Culori",
+  "wallpaper.customColour": "Culoare personalizată",
+  "wallpaper.hue": "Nuanță",
+  "wallpaper.shade": "Saturație și luminozitate",
+  "wallpaper.bubbleHint": "Mesajele dumneavoastră și cele primite folosesc acest stil.",
+  "wallpaper.bubbleDefault": "Implicit ({name})",
+  "wallpaper.uploadTile": "Încărcați",
+  "wallpaper.cat.basic": "De bază",
+  "wallpaper.poppy": "Mac",
+  "wallpaper.reeds": "Stuf",
+  "wallpaper.wheat": "Grâu",
+  "wallpaper.dots": "Puncte",
+  "wallpaper.grid": "Grilă",
+  "wallpaper.waves": "Valuri",
+  "wallpaper.rings": "Inele",
+  "wallpaper.circles": "Cercuri",
+  "wallpaper.triangles": "Triunghiuri",
+  "wallpaper.diamonds": "Romburi",
+  "wallpaper.cream": "Cremă",
+  "wallpaper.stone": "Piatră",
   "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.teal": "Verde-albăstrui",
+  "wallpaper.rose": "Roz",
+  "wallpaper.fog": "Ceață",
+  "wallpaper.sand": "Nisip",
+  "wallpaper.pearl": "Perlă",
+  "wallpaper.cat.shapes": "Forme",
+  "wallpaper.fern": "Ferigă",
+  "wallpaper.olive": "Măsliniu",
+  "wallpaper.arches": "Arcade",
+  "wallpaper.bands": "Benzi",
+  "wallpaper.blocks": "Blocuri",
+  "wallpaper.orbit": "Orbită",
+  "wallpaper.cat.art": "Ilustrații",
+  "wallpaper.leaves": "Frunze",
+  "wallpaper.sleepyOtter": "Vidră adormită",
+  "wallpaper.paperBoats": "Bărci de hârtie",
+  "wallpaper.mossHillside": "Versant acoperit de mușchi",
+  "wallpaper.tangerineDunes": "Dune mandarină",
+  "wallpaper.blueTiles": "Plăci albastre",
+  "wallpaper.cherryBlossom": "Flori de cireș",
+  "wallpaper.nightHarbour": "Port noaptea",
+  "wallpaper.lavenderClouds": "Nori lavandă",
+  "wallpaper.mistyPines": "Pini în ceață",
+  "wallpaper.openOcean": "Ocean deschis",
+  "wallpaper.creamMarble": "Marmură crem",
+  "wallpaper.linenPaper": "Hârtie de in",
+  "wallpaper.rainyNight": "Noapte ploioasă",
+  "wallpaper.desertDunes": "Dunele deșertului",
+  "wallpaper.inkMountains": "Munți în tuș",
+  "wallpaper.plumSilk": "Mătase de prună",
+  "wallpaper.watercolourWash": "Acuarelă",
+  "wallpaper.milkyWayLake": "Lac sub Calea Lactee",
+  "wallpaper.northernLights": "Aurora boreală",
+  "wallpaper.autumnBirches": "Mesteceni de toamnă",
+  "wallpaper.pastelTerrazzo": "Terrazzo pastel",
+  "wallpaper.monsteraShadow": "Umbră de monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Grădină",
+  "wallpaper.scribbles": "Schiță",
+  "wallpaper.bars": "Bare",
+  "wallpaper.moon": "Lună",
+  "wallpaper.bubble.sticker": "Autocolant",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Potrivit cu tema",
+  "wallpaper.cat.basics": "Elemente de bază",
+  "wallpaper.cat.colours": "Culori",
+  "wallpaper.cat.custom": "Culoare personalizată",
+  "wallpaper.cat.live": "Animate",
+  "wallpaper.cat.photos": "Fotografiile dumneavoastră",
+  "wallpaper.custom": "Culoare personalizată",
+  "wallpaper.custom.brightness": "Luminozitate",
+  "wallpaper.custom.swatch": "Culoarea {n}",
+  "wallpaper.live": "Animat",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Maree",
+  "wallpaper.glow": "Strălucire",
+  "wallpaper.select": "Selectați",
+  "wallpaper.cancel": "Anulați",
+  "wallpaper.selected": "Selectate: {n}",
+  "wallpaper.deleteSelected": "Ștergeți ({n})",
+  "wallpaper.photosDeleted": "Fotografii șterse",
+  "wallpaper.photoN": "Fotografia {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Pagina {n} din {count}",
+  "pdf.cantOpen": "Acest PDF nu poate fi deschis aici.",
+  "pdf.share": "Distribuiți",
+  "pdf.zoomIn": "Măriți",
+  "pdf.zoomOut": "Micșorați",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley nu poate afișa acest tip de fișier. Deschideți-l în altă aplicație sau salvați-l.",
+  "doc.openElsewhere": "Deschideți în altă aplicație",
+  "doc.cantRead": "Acest fișier nu poate fi afișat aici.",
+  "doc.cutShort": "Se afișează începutul unui fișier lung. Salvați-l pentru a-l vedea în întregime.",
+  "pinSheet.always": "Până anulez fixarea",
+  "pinned.noEnd": "Până când cineva anulează fixarea",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Închiderea votului",
+  "poll.end.never": "Niciodată",
+  "poll.end.hour": "Peste 1 oră",
+  "poll.end.day": "Peste 24 de ore",
+  "poll.end.threeDays": "Peste 3 zile",
+  "poll.end.week": "Peste 7 zile",
+  "poll.endsAt": "{choice} · Se închide {when}",
+  "poll.closed": "Votare încheiată",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Numărul de siguranță al lui {name} s-a schimbat. Atingeți pentru a-l verifica.",
 };

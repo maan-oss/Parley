@@ -184,4 +184,6 @@ export const mr: Translation<typeof en> = {
   "safety.stay": "राहा",
   "safety.quiet": "तुम्ही ठरवेपर्यंत याचे संदेश लपलेले राहतात आणि आवाजही होत नाही.",
   "safety.left": "तुम्ही ग्रुप सोडला",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

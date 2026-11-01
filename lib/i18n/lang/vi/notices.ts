@@ -55,4 +55,8 @@ export const vi: Translation<typeof en> = {
   "historyShared": "{who} đã chia sẻ tin nhắn gần đây với {names}",
   "historySharedYou": "Bạn đã chia sẻ tin nhắn gần đây với {names}",
   "historySharedWithYou": "{who} đã chia sẻ tin nhắn gần đây với bạn",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

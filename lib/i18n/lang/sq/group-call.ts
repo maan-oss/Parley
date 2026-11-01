@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const sq: Translation<typeof en> = {
-  gone: "Ky grup nuk është më në bisedat tuaja.",
-  nothingHere: "Asnjë telefonatë nuk po zhvillohet në këtë grup",
+  "gone": "Ky grup nuk është më në bisedat tuaja.",
+  "nothingHere": "Asnjë telefonatë nuk po zhvillohet në këtë grup",
   "end.timeout": "Nuk u përgjigj askush",
   "end.permission": "Lejoni mikrofonin dhe kamerën për t’u bashkuar",
   "end.revoked": "Lidhja e telefonatës u anulua",
   "end.expired": "Lidhja e telefonatës ka skaduar",
+  "end.lobbyClosed": "Telefonata përfundoi para se t’ju lejonin të hyni",
+  "end.removed": "{name} ju hoqi nga telefonata",
+  "end.transferred": "U bashkuat me këtë telefonatë në një pajisje tjetër",
   "banner.label": "Bashkohu me telefonatën e grupit",
   "banner.title": "Telefonatë grupi në vazhdim",
   "banner.count_one": "{count} person në telefonatë",
@@ -19,9 +22,6 @@ export const sq: Translation<typeof en> = {
   "incoming.voice": "Telefonatë grupi me zë në hyrje",
   "incoming.video": "Telefonatë grupi me video në hyrje",
   "incoming.from": "{name} filloi telefonatën",
-  "end.lobbyClosed": "Telefonata përfundoi para se t’ju lejonin të hyni",
-  "end.removed": "{name} ju hoqi nga telefonata",
-  "end.transferred": "U bashkuat me këtë telefonatë në një pajisje tjetër",
   "voiceChat.start": "Bisedë zanore",
   "voiceChat.title": "Bisedë zanore",
   "voiceChat.label": "Bisedë zanore në këtë grup",

@@ -327,4 +327,11 @@ export const vi: Translation<typeof en> = {
   "select.unfavourited_one": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
   "select.unfavourited_other": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
   "alert.reacted": "Đã bày tỏ cảm xúc về tin nhắn của bạn",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

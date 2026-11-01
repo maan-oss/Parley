@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const ms: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
+  "navLabel": "Saluran",
+  "title": "Saluran",
+  "create": "Cipta saluran",
+  "filter": "Tapis saluran",
+  "following": "Mengikuti",
+  "discover": "Terokai",
+  "followingEmpty": "Saluran yang anda ikuti akan dipaparkan di sini.",
+  "discoverEmpty": "Belum ada saluran untuk diterokai.",
+  "noMatch": "Tiada saluran yang sepadan dengan “{query}”.",
+  "noPosts": "Belum ada hantaran",
+  "picture": "Gambar",
+  "unread": "Hantaran baharu",
+  "muted": "Disenyapkan",
+  "followers_one": "{count} pengikut",
+  "followers_other": "{count} pengikut",
+  "follow": "Ikuti",
+  "emptyTitle": "Tiada saluran dibuka",
+  "emptyText": "Saluran ialah suapan yang diikuti orang untuk membaca apa yang anda hantar. Pilih satu di sebelah kiri, atau buat saluran anda sendiri.",
+  "feed.ownerTag": "Saluran anda",
+  "feed.unfollow": "Berhenti mengikuti",
+  "feed.mute": "Senyapkan saluran",
+  "feed.unmute": "Nyahsenyapkan saluran",
+  "feed.more": "Lagi",
+  "feed.copyLink": "Salin pautan",
+  "feed.linkCopied": "Pautan disalin",
+  "feed.linkFailed": "Pautan tidak dapat disalin. Salin daripada bar alamat.",
+  "feed.report": "Laporkan saluran",
+  "feed.followHint": "Ikuti saluran ini untuk membaca hantarannya.",
+  "feed.emptyOwner": "Belum ada apa-apa dihantar. Orang yang mengikuti saluran ini akan melihat apa yang anda hantar di sini.",
+  "feed.emptyFollower": "Belum ada apa-apa dihantar.",
+  "feed.missingTitle": "Saluran tidak ditemui",
+  "feed.missingText": "Semak pautan, atau pilih saluran lain.",
+  "feed.unfollowTitle": "Berhenti mengikuti {name}?",
+  "feed.unfollowText": "Anda tidak akan melihat hantarannya sehingga anda mengikutinya semula.",
+  "feed.reportTitle": "Laporkan {name}?",
+  "feed.reportText": "Laporan anda dihantar kepada pasukan Parley untuk disemak. Pemilik saluran tidak diberitahu siapa yang menghantarnya.",
+  "feed.reportSend": "Laporkan",
+  "feed.reported": "Terima kasih. Laporan anda telah dihantar.",
+  "feed.followed": "Mengikuti {name}",
+  "feed.unfollowed": "Berhenti mengikuti {name}",
+  "feed.muted": "{name} disenyapkan",
+  "feed.unmuted": "{name} dinyahsenyapkan",
+  "post.picture": "Gambar daripada {name}",
+  "post.addReaction": "Tambah reaksi",
+  "post.chooseReaction": "Pilih reaksi",
+  "composer.placeholder": "Tulis hantaran",
+  "composer.attach": "Lampirkan gambar",
+  "composer.remove": "Alih keluar gambar",
+  "composer.post": "Siarkan",
+  "composer.posting": "Menyiarkan…",
+  "create.title": "Cipta saluran",
+  "create.name": "Nama saluran",
+  "create.description": "Perihal (pilihan)",
+  "create.visibility": "Siapa yang boleh menemuinya",
+  "create.discoverable": "Boleh ditemui",
+  "create.discoverableText": "Dipaparkan dalam Terokai untuk semua orang di Parley.",
+  "create.linkOnly": "Pautan jemputan sahaja",
+  "create.linkOnlyText": "Hanya orang yang mempunyai pautan boleh menemuinya.",
+  "create.note": "Sesiapa yang mengikuti saluran ini boleh membaca hantarannya. Hantaran tidak disulitkan hujung ke hujung seperti sembang.",
+  "create.submit": "Cipta",
+  "create.creating": "Mencipta…",
+  "create.ready": "{name} sudah sedia",
+  "post.menu": "Pilihan hantaran",
   "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "post.editTitle": "Edit hantaran",
+  "post.editNote": "Pengikut akan melihat bahawa ia telah diedit.",
+  "post.edited": "Hantaran dikemas kini",
+  "post.editedAt": "Diedit · {time}",
+  "post.deleteTitle": "Padam hantaran ini?",
+  "post.deleteText": "Ia dialih keluar untuk semua orang yang mengikuti saluran ini, bersama reaksinya.",
+  "post.deleted": "Hantaran dipadam",
+  "post.copied": "Disalin",
+  "post.views_one": "Dilihat oleh {count} pengikut",
+  "post.views_other": "Dilihat oleh {count} pengikut",
 };

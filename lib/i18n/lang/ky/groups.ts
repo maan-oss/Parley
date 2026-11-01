@@ -66,6 +66,37 @@ export const ky: Translation<typeof en> = {
   "admin.everyone": "Баары",
   "admin.onlyAdmins": "Болгону админдер",
   "admin.note": "Админдер бул иштердин баарын ар дайым жасай алышат. Өзгөртүүлөр топтогу бардыгына көрүнөт.",
+  "admin.tags": "Мүчө белгилерин коюу",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Баары: ар бир мүчө өз белгисин коёт, ал эми админдер каалаган адамдыкын коё алат. Админдер гана: белгилерди админдер гана коёт.",
+  "tags.yours": "Сиздин мүчө белгиңиз",
+  "tags.addHint": "Бул жерде атыңыздын жанындагы кыска белги, мисалы, «Казыначы»",
+  "tags.label": "Мүчө белгиси",
+  "tags.hint": "Топтогулардын баары аны аттын жанында, билдирүүлөрдө жана мүчөлөр тизмесинде көрөт. Ал топтун аты сыяктуу эле топтун ачкычы менен шифрленген. Өчүрүү үчүн бош калтырыңыз.",
+  "tags.forName": "{name} мүчөсүнүн белгиси",
+  "tags.set": "Мүчө белгисин коюу",
+  "tags.edit": "Мүчө белгисин өзгөртүү",
+  "tags.clear": "Мүчө белгисин өчүрүү",
+  "tags.saved": "Мүчө белгиси сакталды",
+  "tags.cleared": "Мүчө белгиси өчүрүлдү",
+  "tags.noKey": "Бул түзмөк бул топтун ачкычын азырынча окуй албайт, ошондуктан белгилерди бул жерден коюу мүмкүн эмес.",
+  "share.title": "{name} кошулсунбу?",
+  "share.lead": "{name} {group} тобуна кошулат.",
+  "share.history": "Акыркы билдирүүлөрдү бөлүшүү",
+  "share.none": "Бөлүшпөө",
+  "share.day": "Акыркы 24 саат",
+  "share.week": "Акыркы 7 күн",
+  "share.hundred": "Акыркы 100 билдирүү",
+  "share.messages_one": "{count} билдирүү",
+  "share.messages_other": "{count} билдирүү",
+  "share.countNone": "Жок",
+  "share.note": "Алар ушул түзмөктөн бөлүшүлөт жана болгону {name} түзмөктөрү үчүн шифрленет: Parley сервери аларды окуй албайт. Топ сиз акыркы билдирүүлөрдү бөлүшкөнүңүздү көрөт.",
+  "share.add": "Кошуу",
+  "share.addShare": "Кошуп, бөлүшүү",
+  "share.done_one": "{name} кошулду, акыркы {count} билдирүү бөлүшүлдү",
+  "share.done_other": "{name} кошулду, акыркы {count} билдирүү бөлүшүлдү",
+  "share.failed": "{name} кошулду, бирок акыркы билдирүүлөрдү бөлүшүү мүмкүн болгон жок.",
   "summary.none": "Баары маалыматты түзөтө, билдирүү жөнөтө жана адамдарды коша алат",
   "summary.e": "Болгону админдер маалыматты түзөтө алат",
   "summary.s": "Болгону админдер билдирүү жөнөтө алат",
@@ -90,7 +121,7 @@ export const ky: Translation<typeof en> = {
   "refused.ok": "Макул",
   "broadcast.recipients_one": "{count} алуучу",
   "broadcast.recipients_other": "{count} алуучу",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} жана дагы {count}",
   "broadcast.chosen": "Тандалган",
   "broadcast.remove": "{name} алып салуу",
@@ -125,9 +156,9 @@ export const ky: Translation<typeof en> = {
   "broadcast.readBy": "Окуду",
   "broadcast.deliveredTo": "Жеткирилди",
   "broadcast.notDelivered": "Али жеткирилген жок",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} жөнөтүлүүдө…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Тизмеге кайтуу",
   "broadcast.subtitle": "Таратуу тизмеси · {recipients}",
   "broadcast.created": "Түзүлгөн: {when}",
@@ -138,50 +169,21 @@ export const ky: Translation<typeof en> = {
   "invite.scan": "{name} тобуна кошулуу үчүн телефондун камерасы менен сканерлеңиз.",
   "invite.sendTitle": "Чакырууну жөнөтүү…",
   "invite.sent": "Чакыруу {chat} чатына жөнөтүлдү",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Байланыштарыңызда жок бирөө сизди бул топко кошту",
+  "safety.about": "Бул топ жөнүндө",
+  "safety.addedBy": "{name} сизди кошту",
+  "safety.notContact": "Байланыштарыңызда жок",
+  "safety.members_one": "{count} мүчө",
+  "safety.members_other": "{count} мүчө",
+  "safety.contactsIn_one": "Байланыштарыңыздан {names} бул топто",
+  "safety.contactsIn_other": "Байланыштарыңыздан {count} адам бул топто, анын ичинде {names}",
+  "safety.noContacts": "Байланыштарыңыздан эч ким бул топто жок",
+  "safety.made": "Түзүлгөн убактысы: {when}",
+  "safety.madeOn": "Түзүлгөн күнү: {date}",
+  "safety.community": "{name} коомчулугунун бир бөлүгү",
+  "safety.warning": "Алдамчылар жалган жумуш сунуштарын, инвестиция кеңештерин жана шилтемелерди жөнөтүү үчүн адамдарды топторго кошушат. Сизди ким кошконун билбесеңиз, топту ачпай эле чыгып кетиңиз.",
+  "safety.exit": "Топтон чыгуу",
+  "safety.stay": "Калуу",
+  "safety.quiet": "Сиз тандамайынча анын билдирүүлөрү жашыруун болот жана үн чыгарбайт.",
+  "safety.left": "Сиз топтон чыктыңыз",
 };

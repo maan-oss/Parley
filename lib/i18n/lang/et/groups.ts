@@ -66,6 +66,37 @@ export const et: Translation<typeof en> = {
   "admin.everyone": "Kõik",
   "admin.onlyAdmins": "Ainult haldajad",
   "admin.note": "Haldajad saavad neid kõiki alati teha. Muudatused kuvatakse kõigile grupis.",
+  "admin.tags": "Määra liikmesildid",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Kõik: iga liige määrab oma sildi ja haldajad saavad määrata igaühe oma. Ainult haldajad: silte määravad ainult haldajad.",
+  "tags.yours": "Teie liikmesilt",
+  "tags.addHint": "Lühike silt teie nime kõrval siin, näiteks „Laekur“",
+  "tags.label": "Liikmesilt",
+  "tags.hint": "Kõik grupis näevad seda nime kõrval, sõnumites ja liikmete loendis. See on krüptitud grupi võtmega, nagu grupi nimigi. Eemaldamiseks jätke tühjaks.",
+  "tags.forName": "Liikmesilt: {name}",
+  "tags.set": "Määra liikmesilt",
+  "tags.edit": "Muuda liikmesilti",
+  "tags.clear": "Eemalda liikmesilt",
+  "tags.saved": "Liikmesilt salvestatud",
+  "tags.cleared": "Liikmesilt eemaldatud",
+  "tags.noKey": "See seade ei saa veel selle grupi võtit lugeda, seega silte ei saa siit määrata.",
+  "share.title": "Kas lisada {name}?",
+  "share.lead": "{name} lisatakse gruppi {group}.",
+  "share.history": "Jaga hiljutisi sõnumeid",
+  "share.none": "Ära jaga",
+  "share.day": "Viimased 24 tundi",
+  "share.week": "Viimased 7 päeva",
+  "share.hundred": "Viimased 100 sõnumit",
+  "share.messages_one": "{count} sõnum",
+  "share.messages_other": "{count} sõnumit",
+  "share.countNone": "Pole",
+  "share.note": "Need jagatakse sellest seadmest ja krüptitakse ainult kasutaja {name} seadmetele: Parley server ei saa neid lugeda. Grupp näeb, et jagasite hiljutisi sõnumeid.",
+  "share.add": "Lisa",
+  "share.addShare": "Lisa ja jaga",
+  "share.done_one": "{name} lisati ja jagati {count} hiljutine sõnum",
+  "share.done_other": "{name} lisati ja jagati {count} hiljutist sõnumit",
+  "share.failed": "{name} lisati, kuid hiljutisi sõnumeid ei õnnestunud jagada.",
   "summary.none": "Kõik saavad muuta teavet, saata sõnumeid ja lisada inimesi",
   "summary.e": "Ainult haldajad saavad muuta teavet",
   "summary.s": "Ainult haldajad saavad sõnumeid saata",
@@ -87,10 +118,10 @@ export const et: Translation<typeof en> = {
   "refused.sent": "Kutselink saadetud",
   "refused.sentTo_one": "Kutselink saadeti {count} inimesele",
   "refused.sentTo_other": "Kutselink saadeti {count} inimesele",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} adressaat",
   "broadcast.recipients_other": "{count} adressaati",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ja veel {count}",
   "broadcast.chosen": "Valitud",
   "broadcast.remove": "Eemalda {name}",
@@ -125,9 +156,9 @@ export const et: Translation<typeof en> = {
   "broadcast.readBy": "Lugenud",
   "broadcast.deliveredTo": "Kätte toimetatud",
   "broadcast.notDelivered": "Pole veel kätte toimetatud",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Saatmine adressaatidele: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Tagasi nimekirja",
   "broadcast.subtitle": "Ringkirja nimekiri · {recipients}",
   "broadcast.created": "Loodud {when}",
@@ -138,50 +169,21 @@ export const et: Translation<typeof en> = {
   "invite.scan": "Grupiga {name} liitumiseks skannige telefoni kaameraga.",
   "invite.sendTitle": "Saada kutse…",
   "invite.sent": "Kutse saadeti vestlusesse {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Keegi väljastpoolt teie kontakte lisas teid sellesse gruppi",
+  "safety.about": "Selle grupi kohta",
+  "safety.addedBy": "{name} lisas teid",
+  "safety.notContact": "Ei ole teie kontaktide hulgas",
+  "safety.members_one": "{count} liige",
+  "safety.members_other": "{count} liiget",
+  "safety.contactsIn_one": "Seal on {names} teie kontaktide hulgast",
+  "safety.contactsIn_other": "Seal on {count} teie kontakti, sealhulgas {names}",
+  "safety.noContacts": "Seal ei ole ühtegi teie kontakti",
+  "safety.made": "Loodud {when}",
+  "safety.madeOn": "Loodud {date}",
+  "safety.community": "Kogukonna {name} osa",
+  "safety.warning": "Petturid lisavad inimesi gruppidesse, et jagada võltstööpakkumisi, investeerimisnippe ja linke. Kui te ei tea, kes teid lisas, lahkuge seda avamata.",
+  "safety.exit": "Lahku grupist",
+  "safety.stay": "Jää",
+  "safety.quiet": "Selle sõnumid jäävad peidetuks ja see ei tee häält, kuni te otsustate.",
+  "safety.left": "Lahkusite grupist",
 };

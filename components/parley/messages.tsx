@@ -7,13 +7,13 @@ import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
 import { isLive } from "@/lib/status";
-import { castAnswer, openAnswers, sealAnswer } from "@/lib/e2e/event";
-import { beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
+import { castAnswer, openAnswers, sealAnswer, type EventAnswer } from "@/lib/e2e/event";
+import { EVENT_GUESTS_MAX, beforeLabel, deviceZone, eventLength, eventPast, eventStart, googleCalendarUrl, icsFor, icsName, zoneCity, zonesDiffer, type CalendarEvent } from "@/lib/events";
 import { EventReminderSheet, useEventReminder, useReminderFor } from "./reminders";
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
@@ -26,7 +26,7 @@ import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { openWith } from "@/lib/e2e/secret";
-import { castVote, openVotes, sealVote } from "@/lib/e2e/poll";
+import { ADDED_OPTIONS_MAX, EMPTY_BALLOT, OPTION_TEXT_MAX, addedId, addedOptions, castBallot, openBallots, sealBallot, type Ballot } from "@/lib/e2e/poll";
 import { MotionGlyph } from "./motion-glyph";
 import type { AlbumItem, Chat, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-meta";
@@ -1784,10 +1784,10 @@ const RSVP_OPTIONS = [
 
 // The answers to an event: an encrypted event's, opened with its key (lib/e2e/event.ts), or a plain event's as they are. Null
 // while an encrypted event's answers open, which keeps the last counts on screen meanwhile.
-function useEventAnswers(m: Message): Record<Id, RsvpChoice> | null {
+function useEventAnswers(m: Message): Record<Id, EventAnswer> | null {
   const answers = m.meta.answers;
   const key = m.meta.key;
-  const [opened, setOpened] = useState<Record<Id, RsvpChoice> | null>(null);
+  const [opened, setOpened] = useState<Record<Id, EventAnswer> | null>(null);
   useEffect(() => {
     if (!answers || key === undefined) return;
     let alive = true;
@@ -1798,16 +1798,18 @@ function useEventAnswers(m: Message): Record<Id, RsvpChoice> | null {
       alive = false;
     };
   }, [answers, key]);
-  if (key === undefined) return m.meta.rsvps ?? {};
+  if (key === undefined) return Object.fromEntries(Object.entries(m.meta.rsvps ?? {}).map(([id, choice]) => [id, { choice, guests: 0 }]));
   return answers ? opened : {};
 }
 
-// An event: its name, day and time, and place; Going, Maybe and Can't go with their counts, and who is going; then this
-// person's reminder and Add to calendar. An encrypted event sends each answer sealed (lib/e2e/event.ts). Answering Going to an
-// event that reminds those going sets this person's reminder, unless they have one; leaving Going takes back one Parley set.
+// An event: its name, day and time (and end), what it's about, and place; for one that repeats, the next time it's on; for
+// someone in another time zone from its maker, the time where the maker is too. Then Going, Maybe and Can't go with their
+// counts, who is going (and the guests they bring, when it allows guests), Join call when it has a call link, this person's
+// reminder and Add to calendar. An encrypted event sends each answer sealed (lib/e2e/event.ts). Answering Going to an event
+// that reminds those going sets this person's reminder, unless they have one; leaving Going takes back one Parley set.
 function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: ReactNode }) {
   const { act, toast } = useApp();
-  const { t, format } = useI18n();
+  const { t, format, locale } = useI18n();
   const answers = useEventAnswers(m);
   const reminder = useReminderFor(m.id);
   const remind = useEventReminder();
@@ -1816,21 +1818,45 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
   const [calendarOpen, setCalendarOpen] = useState(false);
   const rsvps = answers ?? {};
   const counts: Record<RsvpChoice, number> = { yes: 0, maybe: 0, no: 0 };
-  for (const choice of Object.values(rsvps)) counts[choice] += 1;
-  const mineChoice = rsvps[state.me.id] ?? null;
+  let guestCount = 0;
+  for (const a of Object.values(rsvps)) {
+    counts[a.choice] += 1;
+    guestCount += a.guests;
+  }
+  const mine = rsvps[state.me.id];
+  const mineChoice = mine?.choice ?? null;
+  const myGuests = mine?.guests ?? 0;
   const going = Object.entries(rsvps)
-    .filter(([, choice]) => choice === "yes")
-    .map(([id]) => (id === state.me.id ? t("common.you") : (state.users[id]?.name ?? t("common.unknown"))));
-  const startsAt = m.meta.startsAt;
+    .filter(([, a]) => a.choice === "yes")
+    .map(([id, a]) => {
+      const name = id === state.me.id ? t("common.you") : (state.users[id]?.name ?? t("common.unknown"));
+      return a.guests > 0 ? t("thread.event.withGuests", { name, count: a.guests }) : name;
+    });
   const key = m.meta.key;
   const sending = m.ticks === "sending";
-  const past = now !== null && startsAt !== undefined && startsAt < now;
-  const answer = (choice: RsvpChoice | null) => {
+  const at = now ?? m.createdAt;
+  const startsAt = m.meta.startsAt === undefined ? undefined : eventStart(m.meta, at);
+  const endsAt = startsAt !== undefined ? startsAt + eventLength(m.meta) : undefined;
+  const hasEnd = m.meta.eventEnds !== undefined;
+  const past = now !== null && eventPast(m.meta, now);
+  const sameDay = startsAt !== undefined && endsAt !== undefined && new Date(startsAt).toDateString() === new Date(endsAt).toDateString();
+  // Where its maker is, when that shows a different time from here.
+  const myZone = deviceZone();
+  const theirZone = m.meta.tz && startsAt !== undefined && zonesDiffer(m.meta.tz, myZone, startsAt) ? m.meta.tz : undefined;
+  const theirTime =
+    theirZone && startsAt !== undefined
+      ? new Intl.DateTimeFormat(locale, { timeZone: theirZone, weekday: "short", hour: "numeric", minute: "2-digit" }).format(startsAt)
+      : null;
+  const maker = m.senderId === state.me.id ? null : (state.users[m.senderId]?.name ?? "").split(" ")[0];
+  const send = (choice: RsvpChoice | null, guests: number) => {
     if (key === undefined) {
       act({ type: "rsvp", messageId: m.id, userId: state.me.id, choice });
     } else {
-      castAnswer(m.id, choice, async (c) => act({ type: "rsvp", messageId: m.id, userId: state.me.id, cipher: await sealAnswer(key, c) }));
+      castAnswer(m.id, choice, async (c) => act({ type: "rsvp", messageId: m.id, userId: state.me.id, cipher: await sealAnswer(key, c, guests) }));
     }
+  };
+  const answer = (choice: RsvpChoice | null) => {
+    send(choice, choice === "yes" ? myGuests : 0);
     if (choice === "yes" && !reminder && typeof m.meta.remind === "number") {
       void remind(m, m.meta.remind, undefined, true).then((res) => {
         if (res === "set") toast(t("thread.event.remind.done", { when: beforeLabel(m.meta.remind ?? 0, t) }));
@@ -1839,6 +1865,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       act({ type: "unremind", id: reminder.id });
     }
   };
+  const allowsGuests = m.meta.guests === true && key !== undefined;
   return (
     <div className="flex w-[268px] max-w-full flex-col">
       <p dir="auto" className="text-start text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{m.meta.title}</p>
@@ -1846,7 +1873,22 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
         <p suppressHydrationWarning className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] opacity-80">
           <CalendarDays size={13} className="shrink-0" />
           <span>{format.date(startsAt)}</span>
-          <span>{format.clock(startsAt)}</span>
+          <span>
+            {format.clock(startsAt)}
+            {hasEnd && endsAt !== undefined && (sameDay ? ` – ${format.clock(endsAt)}` : ` – ${format.date(endsAt)} ${format.clock(endsAt)}`)}
+          </span>
+        </p>
+      )}
+      {m.meta.repeat && (
+        <p className="mt-1 flex items-center gap-1.5 text-[13px] opacity-80">
+          <Repeat2 size={13} className="shrink-0" />
+          <span>{t(m.meta.repeat === "weekly" ? "thread.event.repeat.weekly" : "thread.event.repeat.monthly")}</span>
+        </p>
+      )}
+      {theirTime && (
+        <p suppressHydrationWarning dir="auto" className="mt-1 flex items-center gap-1.5 text-start text-[12.5px] opacity-70">
+          <Globe size={13} className="shrink-0" />
+          <span className="min-w-0">{maker ? t("thread.event.theirTime", { time: theirTime, place: zoneCity(theirZone!), name: maker }) : t("thread.event.yourZoneTime", { time: theirTime, place: zoneCity(theirZone!) })}</span>
         </p>
       )}
       {m.meta.place && (
@@ -1854,6 +1896,9 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
           <MapPin size={13} className="mt-[2px] shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{m.meta.place}</span>
         </p>
+      )}
+      {m.meta.details && (
+        <p dir="auto" className="mt-2 text-start text-[13.5px] leading-snug whitespace-pre-line opacity-90 [overflow-wrap:anywhere]">{m.meta.details}</p>
       )}
       <div className="mt-3 grid grid-cols-3 gap-1.5" role="group" aria-label={m.meta.title}>
         {RSVP_OPTIONS.map(({ choice, label }) => {
@@ -1871,21 +1916,45 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
               )}
             >
               <span>{t(label)}</span>
-              <span className="text-[12px] font-normal tabular-nums opacity-75">{format.number(counts[choice])}</span>
+              <span className="text-[12px] font-normal tabular-nums opacity-75">{choice === "yes" && guestCount > 0 ? `${format.number(counts.yes)} +${format.number(guestCount)}` : format.number(counts[choice])}</span>
             </button>
           );
         })}
       </div>
+      {/* Guests, for someone going to an event that allows them: how many they bring. */}
+      <AnimatePresence initial={false}>
+        {allowsGuests && mineChoice === "yes" && (
+          <motion.div key="guests" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-2xl bg-current/[0.07] py-1 ps-3 pe-1">
+              <span className="text-[12.5px] font-semibold">{t("thread.event.guests", { count: myGuests })}</span>
+              <span className="flex items-center gap-1">
+                <button type="button" aria-label={t("thread.event.guestLess")} disabled={myGuests <= 0} onClick={() => send("yes", myGuests - 1)} className="grid size-8 place-items-center rounded-full transition-colors hover:bg-current/10 disabled:opacity-35">
+                  <Minus size={15} strokeWidth={2.4} />
+                </button>
+                <button type="button" aria-label={t("thread.event.guestMore")} disabled={myGuests >= EVENT_GUESTS_MAX} onClick={() => send("yes", myGuests + 1)} className="grid size-8 place-items-center rounded-full transition-colors hover:bg-current/10 disabled:opacity-35">
+                  <Plus size={15} strokeWidth={2.4} />
+                </button>
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       {going.length > 0 && (
         <p dir="auto" className="mt-2 text-start text-[12.5px] opacity-80 [overflow-wrap:anywhere]">{t("thread.event.goingNames", { names: going.join(", ") })}</p>
       )}
-      {/* This person's reminder, and the event into their calendar. */}
+      {/* This person's reminder, the call, and the event into their calendar. */}
       {past ? (
         <p data-event-past className="mt-2.5 text-[12.5px] italic opacity-70">{t("thread.event.past.card")}</p>
       ) : (
         startsAt !== undefined &&
         !sending && (
           <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {m.meta.callUrl && /^https?:\/\//.test(m.meta.callUrl) && (
+              <a href={m.meta.callUrl} data-event-call className="inline-flex h-8 items-center gap-1.5 rounded-full bg-current/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-current/[0.12]">
+                <Video size={14} aria-hidden className="shrink-0" />
+                {t("thread.event.joinCall")}
+              </a>
+            )}
             <button
               type="button"
               data-event-remind
@@ -1916,7 +1985,19 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
   const { t } = useI18n();
   const event: CalendarEvent | null =
     message && message.meta.startsAt !== undefined
-      ? { id: message.id, title: message.meta.title ?? t("thread.preview.event"), startsAt: message.meta.startsAt, place: message.meta.place, note: t("thread.event.calendar.from"), before }
+      ? {
+          id: message.id,
+          title: message.meta.title ?? t("thread.preview.event"),
+          // The series from its first time, so a calendar repeats it the same way.
+          startsAt: message.meta.startsAt,
+          endsAt: message.meta.startsAt + eventLength(message.meta),
+          repeat: message.meta.repeat,
+          place: message.meta.place,
+          details: message.meta.details,
+          callUrl: message.meta.callUrl,
+          note: t("thread.event.calendar.from"),
+          before,
+        }
       : null;
   const download = () => {
     if (!event) return;
@@ -1964,24 +2045,24 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
   );
 }
 
-// The votes of an encrypted poll, opened with its key (lib/e2e/poll.ts): each voter's selection as option indexes. Null until
-// they have opened, which keeps the last tally on screen meanwhile. A poll with no votes has nothing to open.
-// A poll that closes counts only the selections the server took by its end (meta.voteAt); later ones are left out.
-function usePollVotes(m: Message): Record<Id, number[]> | null {
+// The ballots of an encrypted poll, opened with its key (lib/e2e/poll.ts). Null until they have opened, which keeps the last
+// tally on screen meanwhile. A poll with no votes has nothing to open.
+// A poll that closes counts only the ballots the server took by its end (meta.voteAt); later ones are left out.
+function usePollBallots(m: Message): Record<Id, Ballot> | null {
   const votes = m.meta.votes;
   const key = m.meta.key;
   const endsAt = m.meta.endsAt;
   const voteAt = m.meta.voteAt;
-  const [opened, setOpened] = useState<Record<Id, number[]> | null>(null);
+  const [opened, setOpened] = useState<Record<Id, Ballot> | null>(null);
   useEffect(() => {
     if (!votes || key === undefined) return;
     let alive = true;
-    void openVotes(key, votes).then((picks) => {
+    void openBallots(key, votes).then((ballots) => {
       if (!alive) return;
       if (typeof endsAt === "number" && voteAt) {
-        for (const id of Object.keys(picks)) if ((voteAt[id] ?? 0) > endsAt) delete picks[id];
+        for (const id of Object.keys(ballots)) if ((voteAt[id] ?? 0) > endsAt) delete ballots[id];
       }
-      setOpened(picks);
+      setOpened(ballots);
     });
     return () => {
       alive = false;
@@ -2005,102 +2086,178 @@ function usePollClosed(endsAt: number | undefined): boolean {
   return typeof endsAt === "number" && now >= endsAt;
 }
 
-// Who chose an option, from each voter's selection.
-function votersOf(picks: Record<Id, number[]> | null, index: number): Id[] {
-  return picks ? Object.keys(picks).filter((id) => picks[id].includes(index)) : [];
+// One option as the poll shows it: the poll's own (by index) or one someone added (by id), and who chose it.
+interface PollRow {
+  key: string;
+  text: string;
+  votes: Id[];
+  index?: number;
+  added?: string;
+  by?: Id;
 }
 
-// A poll: the question, each option with its share of the votes as a bar, the count, and once anyone has
-// voted, who voted for what.
+function pollRows(m: Message, ballots: Record<Id, Ballot> | null): PollRow[] {
+  const plain = m.meta.key === undefined;
+  const own: PollRow[] = (m.meta.options ?? []).map((o, i) => ({
+    key: `o${i}`,
+    text: o.text,
+    index: i,
+    votes: plain ? o.votes : ballots ? Object.keys(ballots).filter((id) => ballots[id].choices.includes(i)) : [],
+  }));
+  if (plain || !m.meta.addable || !ballots) return own;
+  const extra: PollRow[] = addedOptions(ballots).map((o) => ({
+    key: o.id,
+    text: o.text,
+    added: o.id,
+    by: o.by,
+    votes: Object.keys(ballots).filter((id) => ballots[id].extra.includes(o.id)),
+  }));
+  return [...own, ...extra];
+}
+
+// A poll: the question, each option with its share of the votes as a bar, the count, and once anyone has voted, who voted for
+// what. A quiz shows, once you have answered, which answer was right and why; until then it keeps the counts to itself, so the
+// crowd doesn't give the answer away. A poll that hides who voted shows only how many. One people can add options to ends with
+// "Add option".
 function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: State; stamp: ReactNode }) {
-  const { act } = useApp();
+  const { act, toast } = useApp();
   const { t, format } = useI18n();
   const [results, setResults] = useState(false);
-  // An encrypted poll (its key is in its payload) counts the votes it opens. A plain poll counts the votes in its options.
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState("");
+  // An encrypted poll (its key is in its payload) counts the ballots it opens. A plain poll counts the votes in its options.
   const key = m.meta.key;
-  const picks = usePollVotes(m);
+  const ballots = usePollBallots(m);
   const endsAt = typeof m.meta.endsAt === "number" ? m.meta.endsAt : undefined;
   const closed = usePollClosed(endsAt);
-  const ready = (key === undefined || (picks !== null && m.ticks !== "sending")) && !closed;
-  const options = (m.meta.options ?? []).map((o, i) => (key === undefined ? o : { ...o, votes: votersOf(picks, i) }));
+  const quiz = key !== undefined && m.meta.quiz && Number.isInteger(m.meta.quiz.answer) ? m.meta.quiz : undefined;
+  const hidden = key !== undefined && m.meta.hideVoters === true;
+  const multi = !quiz && !!m.meta.multi;
+  const options = pollRows(m, ballots);
+  const myBallot = ballots?.[state.me.id] ?? EMPTY_BALLOT;
+  const answered = !!quiz && (myBallot.choices.length > 0 || myBallot.extra.length > 0);
+  // A quiz takes one answer for good.
+  const ready = (key === undefined || (ballots !== null && m.ticks !== "sending")) && !closed && !answered;
   const total = options.reduce((n, o) => n + o.votes.length, 0);
+  // A quiz's counts show once you have answered it, or once it has closed.
+  const showCounts = !quiz || answered || closed;
   // The most votes any option has: once the poll has closed, the options with that many are its result.
   const top = Math.max(0, ...options.map((o) => o.votes.length));
+  const canAdd = !!m.meta.addable && key !== undefined && !quiz && !closed && ballots !== null && myBallot.added.length < ADDED_OPTIONS_MAX && options.length < 30;
   // When the poll closes, as the person would say it: a time today, or a day and a time.
   const whenOf = (at: number) => {
     const d = new Date(at);
     const today = new Date();
     return d.toDateString() === today.toDateString() ? format.clock(at) : `${format.date(at)}, ${format.clock(at)}`;
   };
+  const sendBallot = (change: (b: Ballot) => Ballot) => {
+    if (key === undefined) return;
+    castBallot(m.id, myBallot, change, async (ballot) => {
+      const cipher = await sealBallot(key, ballot);
+      act({ type: "vote", messageId: m.id, cipher, userId: state.me.id });
+    });
+  };
   // Ticking an option adds it (multi) or moves the vote to it (single); ticking the one already picked takes it back. An
-  // encrypted poll sends the voter's whole selection, sealed.
-  const choose = (i: number) => {
+  // encrypted poll sends the voter's whole ballot, sealed.
+  const choose = (o: PollRow) => {
     if (key === undefined) {
-      act({ type: "vote", messageId: m.id, index: i, userId: state.me.id });
+      if (o.index !== undefined) act({ type: "vote", messageId: m.id, index: o.index, userId: state.me.id });
       return;
     }
-    const multi = !!m.meta.multi;
-    castVote(
-      m.id,
-      picks?.[state.me.id] ?? [],
-      (current) => (multi ? (current.includes(i) ? current.filter((x) => x !== i) : [...current, i]) : current.includes(i) ? [] : [i]),
-      async (choices) => {
-        const cipher = await sealVote(key, choices);
-        act({ type: "vote", messageId: m.id, cipher, userId: state.me.id });
-      },
-    );
+    sendBallot((b) => {
+      const on = o.index !== undefined ? b.choices.includes(o.index) : b.extra.includes(o.added!);
+      if (multi) {
+        return o.index !== undefined
+          ? { ...b, choices: on ? b.choices.filter((x) => x !== o.index) : [...b.choices, o.index] }
+          : { ...b, extra: on ? b.extra.filter((x) => x !== o.added) : [...b.extra, o.added!] };
+      }
+      if (on) return { ...b, choices: [], extra: [] };
+      return o.index !== undefined ? { ...b, choices: [o.index], extra: [] } : { ...b, choices: [], extra: [o.added!] };
+    });
+    // A quiz answer you can feel: one tick for right, two for wrong.
+    if (quiz && o.index !== undefined) buzz(o.index === quiz.answer ? 12 : [14, 70, 14]);
   };
+  // Adding an option picks it too (in a single-choice poll, instead of what was picked).
+  const addOption = () => {
+    const text = draft.replace(/\s+/g, " ").trim().slice(0, OPTION_TEXT_MAX);
+    if (!text) return;
+    if (options.some((o) => o.text.toLocaleLowerCase() === text.toLocaleLowerCase())) {
+      toast(t("thread.poll.optionExists"));
+      return;
+    }
+    sendBallot((b) => {
+      const id = addedId(state.me.id, b.added.length);
+      const added = [...b.added, { text, at: Date.now() }];
+      return multi ? { ...b, added, extra: [...b.extra, id] } : { choices: [], extra: [id], added };
+    });
+    setDraft("");
+    setAdding(false);
+  };
+  const subtitle = [
+    closed ? t("thread.poll.closed") : quiz ? t("thread.poll.quiz") : multi ? t("thread.poll.multi") : t("thread.poll.single"),
+    hidden ? t("thread.poll.hiddenVoters") : null,
+    !closed && endsAt !== undefined ? t("thread.poll.closes", { when: whenOf(endsAt) }) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <div className="flex w-[268px] max-w-full flex-col">
       <p dir="auto" className="text-start text-[15px] leading-snug font-semibold">{m.meta.question}</p>
       <p className="mt-0.5 flex items-center gap-1 text-[12px] opacity-70">
-        {closed ? <Lock size={11} strokeWidth={2.2} className="shrink-0" /> : <BarChart3 size={12} className="shrink-0" />}
-        <span suppressHydrationWarning className="min-w-0 truncate">
-          {closed
-            ? t("thread.poll.closed")
-            : endsAt !== undefined
-              ? t("thread.poll.endsAt", { choice: m.meta.multi ? t("thread.poll.multi") : t("thread.poll.single"), when: whenOf(endsAt) })
-              : m.meta.multi
-                ? t("thread.poll.multi")
-                : t("thread.poll.single")}
-        </span>
+        {closed ? <Lock size={11} strokeWidth={2.2} className="shrink-0" /> : quiz ? <GraduationCap size={12} className="shrink-0" /> : hidden ? <EyeOff size={12} className="shrink-0" /> : <BarChart3 size={12} className="shrink-0" />}
+        <span suppressHydrationWarning className="min-w-0 truncate">{subtitle}</span>
       </p>
       <div className="mt-3 flex flex-col gap-3" role="group" aria-label={m.meta.question}>
-        {options.map((o, i) => {
-          const share = total ? o.votes.length / total : 0;
+        {options.map((o) => {
+          const share = total && showCounts ? o.votes.length / total : 0;
           const voted = o.votes.includes(state.me.id);
+          // A quiz, once answered: the right answer gets a tick, a wrong pick a cross.
+          const right = !!quiz && (answered || closed) && o.index === quiz.answer;
+          const wrong = !!quiz && answered && voted && o.index !== quiz.answer;
           return (
             <button
-              key={i}
+              key={o.key}
               type="button"
-              role={m.meta.multi ? "checkbox" : "radio"}
+              role={multi ? "checkbox" : "radio"}
               aria-checked={voted}
               disabled={!ready}
-              onClick={() => choose(i)}
-              className="group/opt flex flex-col gap-1.5 rounded-lg text-start"
+              onClick={() => choose(o)}
+              data-quiz={right ? "right" : wrong ? "wrong" : undefined}
+              className="group/opt flex flex-col gap-1.5 rounded-lg text-start disabled:cursor-default"
             >
               <span className="flex w-full items-center gap-2.5">
                 <span
                   className={cn(
                     "grid size-5 shrink-0 place-items-center border-[1.5px] transition-[background-color,border-color] duration-200",
-                    m.meta.multi ? "rounded-[6px]" : "rounded-full",
-                    voted ? (mine ? "border-current bg-current" : "metal border-transparent") : "border-current/40 group-hover/opt:border-current/70",
+                    multi ? "rounded-[6px]" : "rounded-full",
+                    right
+                      ? "border-transparent bg-[#22A06B] text-white"
+                      : wrong
+                        ? "border-transparent bg-[#E5484D] text-white"
+                        : voted
+                          ? mine
+                            ? "border-current bg-current"
+                            : "metal border-transparent"
+                          : "border-current/40 group-hover/opt:border-current/70 group-disabled/opt:border-current/30",
                   )}
                 >
                   <AnimatePresence initial={false}>
-                    {voted && (
-                      <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
-                        <Check size={12} strokeWidth={3} className={mine ? "text-(--bubble-out)" : undefined} />
+                    {(voted || right) && (
+                      <motion.span key={wrong ? "x" : "on"} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                        {wrong ? <X size={12} strokeWidth={3} /> : <Check size={12} strokeWidth={3} className={mine && !right ? "text-(--bubble-out)" : undefined} />}
                       </motion.span>
                     )}
                   </AnimatePresence>
                 </span>
-                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-snug [overflow-wrap:anywhere]", closed && o.votes.length > 0 && o.votes.length === top && "font-semibold")}>{o.text}</span>
-                <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />
+                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-snug [overflow-wrap:anywhere]", ((closed && !quiz && o.votes.length > 0 && o.votes.length === top) || right) && "font-semibold")}>
+                  {o.text}
+                  {o.by && o.by !== state.me.id && !hidden && <span className="ms-1.5 text-[11.5px] font-normal opacity-60">{t("thread.poll.addedBy", { name: (state.users[o.by]?.name ?? t("common.unknown")).split(" ")[0] })}</span>}
+                </span>
+                {showCounts && <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />}
               </span>
               <span className="ms-[30px] h-[5px] overflow-hidden rounded-full bg-current/15">
                 <motion.span
-                  className="block h-full rounded-full bg-current"
+                  className={cn("block h-full rounded-full", right ? "bg-[#22A06B]" : wrong ? "bg-[#E5484D]" : "bg-current")}
                   initial={false}
                   animate={{ width: `${share * 100}%` }}
                   transition={progressSpring}
@@ -2109,12 +2266,58 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
             </button>
           );
         })}
+        {canAdd &&
+          (adding ? (
+            <form
+              className="flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                addOption();
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <input
+                autoFocus
+                value={draft}
+                maxLength={OPTION_TEXT_MAX}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setAdding(false);
+                }}
+                placeholder={t("thread.poll.addYours")}
+                aria-label={t("thread.poll.addYours")}
+                className="h-9 min-w-0 flex-1 rounded-full bg-current/10 px-3.5 text-[14px] outline-none placeholder:text-current/50"
+              />
+              <button type="submit" disabled={!draft.trim()} aria-label={t("thread.poll.addOption")} className="grid size-9 shrink-0 place-items-center rounded-full bg-current/15 transition-opacity disabled:opacity-40">
+                <Check size={16} strokeWidth={2.6} />
+              </button>
+            </form>
+          ) : (
+            <button type="button" onClick={() => setAdding(true)} className="-ms-0.5 flex h-8 items-center gap-2 self-start rounded-full pe-2 text-[13.5px] font-medium opacity-75 transition-opacity hover:opacity-100">
+              <Plus size={16} strokeWidth={2.2} className="ms-0.5" /> {t("thread.poll.addOption")}
+            </button>
+          ))}
       </div>
+      <AnimatePresence initial={false}>
+        {quiz?.explain && (answered || closed) && (
+          <motion.p
+            key="why"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            transition={spring}
+            dir="auto"
+            className="mt-3 overflow-hidden rounded-xl bg-current/[0.08] px-3 py-2 text-start text-[13.5px] leading-snug"
+          >
+            <span className="font-semibold">{t("thread.poll.why")} </span>
+            {quiz.explain}
+          </motion.p>
+        )}
+      </AnimatePresence>
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <span className="text-[12px] opacity-70">{t("thread.poll.votes", { count: total })}</span>
+        <span className="text-[12px] opacity-70">{quiz && !showCounts ? t("thread.poll.answerToSee") : t("thread.poll.votes", { count: total })}</span>
         {stamp}
       </div>
-      {total > 0 && (
+      {total > 0 && showCounts && (
         <>
           <span className="-mx-3 mt-1.5 h-px bg-current opacity-[0.12]" />
           <button
@@ -2125,22 +2328,28 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
               mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
             )}
           >
-            {t("thread.poll.viewVotes")}
+            {hidden ? t("thread.poll.viewResults") : t("thread.poll.viewVotes")}
           </button>
         </>
       )}
       {/* The sheet is drawn over the page, but its touches would still reach the bubble's long press. */}
       <div onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
-        <Sheet open={results} onClose={() => setResults(false)} title={t("thread.poll.viewVotes")}>
+        <Sheet open={results} onClose={() => setResults(false)} title={hidden ? t("thread.poll.viewResults") : t("thread.poll.viewVotes")}>
           <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
             <p dir="auto" className="text-start text-[15.5px] leading-snug font-semibold">{m.meta.question}</p>
-            {options.map((o, i) => (
-              <section key={i} className="glass rounded-[20px] px-4 py-3">
+            {hidden && (
+              <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                <EyeOff size={14} className="shrink-0" /> {t("thread.poll.hiddenNote")}
+              </p>
+            )}
+            {options.map((o) => (
+              <section key={o.key} className="glass rounded-[20px] px-4 py-3">
                 <div className="flex items-center gap-3">
+                  {quiz && o.index === quiz.answer && <Check size={16} strokeWidth={2.6} className="shrink-0 text-[#22A06B]" aria-label={t("thread.poll.rightAnswer")} />}
                   <span dir="auto" className="min-w-0 flex-1 text-start text-[15px] font-medium [overflow-wrap:anywhere]">{o.text}</span>
                   <span className="shrink-0 text-[13px] text-muted-foreground">{t("thread.poll.votes", { count: o.votes.length })}</span>
                 </div>
-                {o.votes.length > 0 ? (
+                {hidden ? null : o.votes.length > 0 ? (
                   <ul role="list" className="mt-2.5 flex flex-col gap-2.5">
                     {o.votes.map((id) => {
                       const u = state.users[id];

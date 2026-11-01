@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ms: Translation<typeof en> = {
-  "appLock.biometric": "Buka kunci dengan cap jari atau wajah",
-  "appLock.useBiometric": "Guna cap jari atau wajah",
-  "appLock.biometricReason": "Buka kunci Parley",
-  "import.media.clear": "Kosongkan media",
-  "import.media.clearTitle": "Padam media dari semua peranti anda?",
-  "import.media.clearText": "Foto, video dan fail dalam sembang ini akan dialih keluar daripada semua peranti anda. Mesej akan kekal.",
-  "import.media.clearConfirm": "Kosongkan media",
-  "import.media.cleared": "Media dipadam",
   "import.contacts.title": "Kenalan daripada fail",
   "import.contacts.text": "Gunakan fail kenalan (.vcf) daripada telefon, iCloud atau Google Contacts anda.",
   "import.contacts.choose": "Pilih fail kenalan",
@@ -54,18 +46,8 @@ export const ms: Translation<typeof en> = {
   "import.how.title": "Cara eksport",
   "import.how.whatsapp": "Dalam WhatsApp, buka sembang dan pilih Eksport sembang. Pilih Sertakan media untuk import foto dan nota suara, kemudian simpan fail.",
   "import.how.telegram": "Dalam Telegram Desktop, pilih Eksport sejarah sembang dan pilih JSON. Kemudian pilih fail itu di sini.",
-  "chats.showUpdates": "Tunjukkan Kemas Kini",
-  "chats.showUpdatesOn": "Kemas kini muncul dalam senarai sembang anda",
-  "chats.showUpdatesOff": "Kemas kini disembunyikan daripada senarai sembang anda",
-  "notify.testAlert": "Hantar amaran ujian",
-  "notify.testAlertSub": "Menghantar satu kepada setiap peranti anda",
-  "notify.testAlertOff": "Hidupkan amaran di atas dahulu",
-  "notify.testAlertSend": "Hantar",
-  "notify.testSent": "Amaran ujian telah dihantar. Ia sepatutnya tiba dalam beberapa saat.",
-  "notify.testNone": "Belum ada peranti yang disediakan untuk amaran.",
-  "notify.testBody": "Amaran berfungsi pada peranti ini.",
   "privacy.messagesQuestion": "Siapa boleh menghantar mesej kepada anda",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Seseorang yang tidak boleh menghantar mesej kepada anda akan diberitahu apabila mereka cuba memulakan sembang.",
   "privacy.noMessagesSub": "Tiada sesiapa boleh memulakan sembang dengan anda",
   "backup.sub": "Simpan mesej anda dalam fail yang hanya boleh dibuka dengan frasa laluan anda",
   "backup.saveTitle": "Simpan sandaran",
@@ -83,14 +65,134 @@ export const ms: Translation<typeof en> = {
   "backup.restoring": "Sedang memulihkan…",
   "backup.restored_one": "{count} mesej dipulihkan. Sedang memuat semula…",
   "backup.restored_other": "{count} mesej dipulihkan. Sedang memuat semula…",
-  back: "Kembali ke tetapan",
-  title: "Tetapan",
+  "section.chatBackup": "Sandaran sembang",
+  "chatBackup.row": "Sandaran sembang",
+  "chatBackup.rowOff": "Mati",
+  "chatBackup.rowLast": "Sandaran terakhir: {when}",
+  "chatBackup.rowNone": "Hidup, sandaran pertama belum selesai",
+  "chatBackup.offTitle": "Sandarkan sembang anda",
+  "chatBackup.offBody": "Dapatkan semula mesej anda jika anda kehilangan atau menukar telefon, tanpa perlu peranti lain. Hanya kunci pemulihan atau kunci laluan anda boleh membuka sandaran. Parley tidak boleh.",
+  "chatBackup.turnOn": "Hidupkan sandaran",
+  "chatBackup.onTitle": "Sembang anda telah disandarkan",
+  "chatBackup.noneYetTitle": "Sandaran dihidupkan",
+  "chatBackup.noneYet": "Sandaran pertama belum selesai.",
+  "chatBackup.lastBackup": "Sandaran terakhir",
+  "chatBackup.size": "Saiz",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Dibuat pada peranti ini",
+  "chatBackup.madeOn": "Dibuat pada {device}",
+  "chatBackup.otherDevice": "{device} membuat sandaran anda. Buat sandaran sekarang untuk membuatnya pada peranti ini sebaliknya.",
+  "chatBackup.deviceGone": "Peranti yang membuat sandaran anda telah log keluar. Buat sandaran sekarang untuk meneruskan dari peranti ini.",
+  "chatBackup.olderOnServer": "Pelayan Parley menyenaraikan sandaran yang lebih lama daripada yang terakhir dibuat oleh peranti ini, jadi sandaran baharu perlu dibuat sekarang.",
+  "chatBackup.backUpNow": "Sandarkan sekarang",
+  "chatBackup.preparing": "Menyulitkan mesej anda…",
+  "chatBackup.backingUp": "Membuat sandaran… {percent}",
+  "chatBackup.sent": "{size} dihantar, disulitkan hujung ke hujung",
+  "chatBackup.finishing": "Menyiapkan…",
+  "chatBackup.doneToast": "Sembang anda telah disandarkan.",
+  "chatBackup.settings": "Sandaran",
+  "chatBackup.frequency": "Sandarkan secara automatik",
+  "chatBackup.daily": "Harian",
+  "chatBackup.dailySub": "Sekali sehari, semasa Parley dibuka",
+  "chatBackup.weekly": "Mingguan",
+  "chatBackup.weeklySub": "Sekali seminggu, semasa Parley dibuka",
+  "chatBackup.monthly": "Bulanan",
+  "chatBackup.monthlySub": "Sekali sebulan, semasa Parley dibuka",
+  "chatBackup.off": "Mati",
+  "chatBackup.offSub": "Hanya apabila anda mengetik Sandarkan sekarang",
+  "chatBackup.videos": "Sertakan video",
+  "chatBackup.videosOn": "Video dimainkan pada telefon baharu",
+  "chatBackup.videosOff": "Video kekal terkunci pada telefon baharu",
+  "chatBackup.wifi": "Sandarkan melalui Wi-Fi sahaja",
+  "chatBackup.wifiOn": "Sandaran automatik menunggu Wi-Fi",
+  "chatBackup.wifiOff": "Sandaran automatik turut menggunakan data mudah alih",
+  "chatBackup.settingsNote": "Sandaran mengandungi teks mesej anda dan kunci kepada foto, video dan dokumen anda. Fail itu sendiri kekal pada pelayan Parley, disulitkan, jadi sandaran kekal kecil.",
+  "chatBackup.protection": "Penyulitan hujung ke hujung",
+  "chatBackup.byKey": "Dilindungi dengan kunci pemulihan",
+  "chatBackup.byKeySub": "Kunci 64 digit anda membukanya",
+  "chatBackup.byPasskey": "Dilindungi dengan kunci laluan",
+  "chatBackup.byPasskeySub": "Cap jari, wajah atau kunci skrin anda membukanya",
+  "chatBackup.protectionNote": "Parley tidak boleh membuka sandaran anda atau menetapkan semula kuncinya. Tanpa kunci atau kunci laluan anda, sandaran tidak boleh dipulihkan.",
+  "chatBackup.changeTitle": "Tukar perlindungan",
+  "chatBackup.changeKey": "Tukar kunci pemulihan",
+  "chatBackup.changeKeySub": "Dapatkan kunci baharu. Yang lama berhenti berfungsi.",
+  "chatBackup.usePasskey": "Gunakan kunci laluan sebaliknya",
+  "chatBackup.usePasskeySub": "Buka kuncinya dengan cap jari, wajah atau kunci skrin anda",
+  "chatBackup.useKey": "Gunakan kunci pemulihan sebaliknya",
+  "chatBackup.useKeySub": "Kunci 64 digit yang berfungsi pada mana-mana telefon",
+  "chatBackup.changeNote": "Sandaran anda disulitkan semula serta-merta. Perlindungan lama berhenti berfungsi sebaik sahaja ia selesai.",
+  "chatBackup.restoreRow": "Pulihkan daripada sandaran",
+  "chatBackup.restoreRowSub": "Dapatkan semula mesej daripada sandaran anda pada peranti ini",
+  "chatBackup.fileGroup": "Fail sandaran",
+  "chatBackup.fileRow": "Fail sandaran",
+  "chatBackup.turnOff": "Matikan sandaran",
+  "chatBackup.turnOffSub": "Memadam sandaran anda daripada pelayan Parley",
+  "chatBackup.turnOffTitle": "Matikan sandaran sembang?",
+  "chatBackup.turnOffBody": "Sandaran anda dipadam daripada pelayan Parley sekarang. Mesej pada peranti anda kekal.",
+  "chatBackup.turnOffAction": "Matikan",
+  "chatBackup.turnedOff": "Sandaran sembang dimatikan. Sandaran anda telah dipadam.",
+  "chatBackup.protectTitle": "Lindungi sandaran anda",
+  "chatBackup.protectBody": "Pilih apa yang membuka sandaran anda. Parley tidak boleh membukanya, dan tidak boleh menetapkannya semula untuk anda.",
+  "chatBackup.passkeyOption": "Kunci laluan",
+  "chatBackup.passkeyOptionSub": "Cap jari, wajah atau kunci skrin anda. Terbaik apabila kunci laluan anda berpindah bersama anda ke telefon baharu.",
+  "chatBackup.passkeyNo": "Pelayar ini tidak boleh mengunci sandaran dengan kunci laluan.",
+  "chatBackup.keyOption": "Kunci pemulihan 64 digit",
+  "chatBackup.keyOptionSub": "Tulis atau simpan dalam pengurus kata laluan. Berfungsi pada mana-mana telefon.",
+  "chatBackup.recommended": "Disyorkan",
+  "chatBackup.continue": "Teruskan",
+  "chatBackup.keyTitle": "Kunci pemulihan anda",
+  "chatBackup.keyBody": "Tulis atau simpan di tempat selamat, jauh daripada telefon ini. Anda memerlukannya untuk memulihkan sembang anda, dan Parley tidak boleh menunjukkannya lagi.",
+  "chatBackup.keyAria": "Kunci pemulihan, 16 kumpulan 4 digit",
+  "chatBackup.copy": "Salin",
+  "chatBackup.copied": "Kunci disalin. Tampal di tempat yang selamat.",
+  "chatBackup.download": "Simpan sebagai fail",
+  "chatBackup.saved": "Saya telah menyimpannya",
+  "chatBackup.group": "Kumpulan {n}",
+  "chatBackup.groupDigits": "Kumpulan {n}: {digits}",
+  "chatBackup.confirmTitle": "Sahkan kunci anda",
+  "chatBackup.confirmBody": "Taip kumpulan {a} dan {b} kunci pemulihan anda, supaya anda tahu anda memilikinya.",
+  "chatBackup.confirmWrong": "Itu tidak sepadan dengan kunci anda. Semak dua kumpulan itu dan cuba lagi.",
+  "chatBackup.showAgain": "Tunjukkan kunci",
+  "chatBackup.confirm": "Hidupkan sandaran",
+  "chatBackup.confirmChange": "Gunakan kunci baharu",
+  "chatBackup.passkeyWaiting": "Gunakan kunci laluan anda untuk mengunci sandaran…",
+  "chatBackup.passkeyName": "Sandaran sembang",
+  "chatBackup.keyFileTitle": "Sandaran sembang Parley: kunci pemulihan untuk @{handle}",
+  "chatBackup.keyFileNote": "Simpan ini di tempat selamat, jauh daripada telefon anda. Ia membuka sandaran sembang anda, dan Parley tidak boleh menetapkannya semula.",
+  "chatBackup.restoreTitle": "Pulihkan sembang anda",
+  "chatBackup.restoreFrom": "Sandaran dari {when}",
+  "chatBackup.restoreSize": "{size}, dibuat pada {device}",
+  "chatBackup.restoreBody": "Masukkan kunci pemulihan yang anda simpan semasa anda menghidupkan sandaran.",
+  "chatBackup.restorePasskeyBody": "Sandaran ini dikunci dengan kunci laluan. Gunakannya untuk memulihkan sembang anda.",
+  "chatBackup.keyLabel": "Kunci pemulihan",
+  "chatBackup.keyPlaceholder": "64 digit",
+  "chatBackup.keyCount": "{count} daripada 64 digit",
+  "chatBackup.restore": "Pulihkan",
+  "chatBackup.restorePasskey": "Pulihkan dengan kunci laluan",
+  "chatBackup.notNow": "Bukan sekarang",
+  "chatBackup.checking": "Menyemak kunci anda…",
+  "chatBackup.downloading": "{got} daripada {total}",
+  "chatBackup.restoring": "Memulihkan… {percent}",
+  "chatBackup.restoredTitle": "Sembang dipulihkan",
+  "chatBackup.restored_one": "{count} mesej dipulihkan daripada sandaran anda.",
+  "chatBackup.restored_other": "{count} mesej dipulihkan daripada sandaran anda.",
+  "chatBackup.restoredNone": "Semua dalam sandaran anda sudah ada pada peranti ini.",
+  "chatBackup.restoredNote": "Mesej yang tiba selepas {when} menunjukkan “Menunggu mesej ini” sehingga anda mengetik Minta lagi, supaya telefon penghantar menghantarnya semula.",
+  "chatBackup.close": "Selesai",
+  "chatBackup.unlockTitle": "Buat sandaran daripada peranti ini",
+  "chatBackup.unlockBody": "Masukkan kunci pemulihan anda sekali, supaya peranti ini dapat membuat sandaran anda.",
+  "chatBackup.unlockPasskeyBody": "Gunakan kunci laluan anda sekali, supaya peranti ini dapat membuat sandaran anda.",
+  "chatBackup.unlock": "Teruskan",
+  "chatBackup.unlockPasskey": "Gunakan kunci laluan",
+  "chatBackup.offerOther": "Anda juga boleh meluluskan peranti ini pada telefon atau komputer yang telah log masuk.",
+  "back": "Kembali ke tetapan",
+  "title": "Tetapan",
   "section.account": "Akaun",
   "section.privacy": "Privasi",
   "section.devices": "Peranti dipautkan",
   "section.chats": "Sembang",
   "section.notifications": "Pemberitahuan",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Kebolehcapaian",
   "section.storage": "Data anda",
   "section.help": "Bantuan dan perihal",
@@ -127,6 +229,26 @@ export const ms: Translation<typeof en> = {
   "profile.hint": "Ketik nama, baris atau sepanduk anda untuk menukarnya.",
   "profile.bannerUpdated": "Sepanduk dikemas kini",
   "profile.bannerRemoved": "Sepanduk dialih keluar",
+  "qr.open": "Kod QR",
+  "qr.title": "Kod QR",
+  "qr.mine": "Kod saya",
+  "qr.scan": "Imbas kod",
+  "qr.contact": "Kenalan Parley",
+  "qr.codeLabel": "Kod QR untuk menghantar mesej kepada {name} di Parley",
+  "qr.private": "Kod QR anda adalah peribadi. Sesiapa yang anda kongsikan dengannya boleh mengimbasnya untuk menghantar mesej kepada anda, walaupun hanya kenalan anda yang boleh berbuat demikian.",
+  "qr.copyLink": "Salin pautan",
+  "qr.copied": "Pautan disalin",
+  "qr.shareText": "Hantar mesej kepada {name} di Parley",
+  "qr.reset": "Tetapkan semula kod QR",
+  "qr.resetTitle": "Tetapkan semula kod QR anda?",
+  "qr.resetBody": "Kod QR dan pautan semasa anda akan berhenti berfungsi. Sesiapa yang memilikinya akan memerlukan kod baharu anda.",
+  "qr.resetAction": "Tetapkan semula",
+  "qr.resetDone": "Kod QR ditetapkan semula",
+  "qr.pointCamera": "Halakan kamera pada kod QR Parley",
+  "qr.scanHint": "Imbas kod QR Parley seseorang untuk melihat siapa dia dan menghantar mesej kepadanya.",
+  "qr.fromPhoto": "Imbas daripada foto",
+  "qr.scanAgain": "Imbas lagi",
+  "qr.reading": "Sedang membaca foto…",
   "bump.open": "Hentak untuk berkongsi",
   "bump.title": "Hentak untuk berkongsi",
   "bump.listenTitle": "Sentuhkan telefon bersama-sama",
@@ -183,7 +305,7 @@ export const ms: Translation<typeof en> = {
   "twoStep.passwordLabel": "Kata laluan untuk mematikan pengesahan dua langkah",
   "twoStep.turnOff": "Matikan",
   "twoStep.turnOffButton": "Matikan pengesahan dua langkah",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Tambah kunci ini ke aplikasi pengesah, kemudian masukkan kod enam digit yang dipaparkannya.",
   "twoStep.copyKey": "Salin kunci persediaan",
   "twoStep.keyCopied": "Kunci persediaan disalin",
   "twoStep.codePlaceholder": "Kod 6 digit",
@@ -215,17 +337,27 @@ export const ms: Translation<typeof en> = {
   "visibility.nobody": "Tiada sesiapa",
   "privacy.lastSeen": "Kali terakhir dalam talian",
   "privacy.lastSeenQuestion": "Siapa boleh melihat bila anda kali terakhir dalam talian",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Memilih Tiada sesiapa juga menyembunyikan masa kali terakhir dalam talian orang lain daripada anda.",
   "privacy.photo": "Foto profil",
   "privacy.photoQuestion": "Siapa boleh melihat foto profil anda",
   "privacy.about": "Perihal",
   "privacy.aboutQuestion": "Siapa boleh melihat baris perihal anda",
   "privacy.groups": "Kumpulan",
   "privacy.groupsQuestion": "Siapa boleh menambah anda ke dalam kumpulan",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Sesiapa yang tidak boleh menambah anda boleh menghantar pautan kepada anda untuk menyertai sebaliknya.",
   "privacy.calls": "Panggilan",
+  "privacy.callFiltering": "Panggilan daripada orang tidak dikenali",
+  "privacy.callFilteringNote": "Panggilan daripada kenalan anda sentiasa berdering.",
+  "privacy.filterNever": "Berdering seperti biasa",
+  "privacy.filterNeverSub": "Panggilan daripada sesiapa yang boleh memanggil anda akan berdering.",
+  "privacy.filterAsk": "Tanya sebab mereka memanggil",
+  "privacy.filterAskSub": "Mereka menyatakan siapa mereka dan sebab memanggil sebelum ia berdering.",
   "privacy.silenceCalls": "Senyapkan pemanggil tidak dikenali",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Ia tidak berdering dan dipaparkan sebagai panggilan tidak dijawab.",
+  "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
+  "privacy.protectIpSub": "Panggilan melalui geganti Parley, jadi alamat IP anda kekal tersembunyi.",
+  "privacy.cameraEffects": "Benarkan kesan kamera",
+  "privacy.cameraEffectsSub": "Penapis dan latar belakang dalam panggilan video.",
   "privacy.messages": "Mesej",
   "privacy.readReceipts": "Resit baca",
   "privacy.readReceiptsSub": "Tanda biru apabila anda telah membaca mesej",
@@ -268,11 +400,14 @@ export const ms: Translation<typeof en> = {
   "chats.timerOffSub": "Mati. Sembang baharu mengekalkan mesejnya",
   "chats.timerOn": "Sembang baharu bermula dengan {length}",
   "chats.timerOff": "Sembang baharu mengekalkan mesej mereka",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Setiap sembang boleh menukar pemasanya sendiri daripada skrin maklumatnya.",
   "chats.archive": "Arkib",
   "chats.keepArchived": "Kekalkan sembang diarkibkan",
   "chats.keepArchivedOn": "Mesej baharu tidak menyahkan arkibnya",
   "chats.keepArchivedOff": "Mesej baharu membawanya kembali",
+  "chats.showUpdates": "Tunjukkan Kemas Kini",
+  "chats.showUpdatesOn": "Kemas kini muncul dalam senarai sembang anda",
+  "chats.showUpdatesOff": "Kemas kini disembunyikan daripada senarai sembang anda",
   "chats.links": "Pautan",
   "chats.linkPreviews": "Pratonton pautan",
   "chats.linkPreviewsOn": "Kad untuk pautan web dalam sembang",
@@ -280,8 +415,8 @@ export const ms: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transkrip mesej suara",
   "chats.voiceTranscriptsOn": "Mesej suara mendapat versi bertulis, dihantar bersamanya.",
   "chats.voiceTranscriptsOff": "Mesej suara dihantar tanpa versi bertulis.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome dan Edge menghantar audio ke perkhidmatan pertuturan mereka. Pelayar lain tidak menghantar sebarang teks.",
+  "chats.linkPreviewsNote": "Pelayan Parley mengambil setiap pautan sekali untuk membuat kadnya.",
   "chats.history": "Sejarah",
   "chats.clearAll": "Kosongkan semua sembang",
   "chats.clearAllSub": "Mengosongkan setiap sembang. Sembang kekal dalam senarai anda.",
@@ -301,6 +436,7 @@ export const ms: Translation<typeof en> = {
   "locked.changePinSub": "PIN yang membuka setiap sembang berkunci",
   "locked.turnOff": "Matikan kunci sembang",
   "locked.turnOffSub": "Membuka kunci setiap sembang dan melupakan PIN",
+  "locked.note": "Kunci sembang menyembunyikan sembang daripada skrin anda, dan pemberitahuannya tidak menunjukkan nama atau teks. Sembang berkunci disulitkan dari hujung ke hujung seperti setiap sembang lain; PIN hanya menyembunyikannya pada peranti ini.",
   "locked.currentPin": "Masukkan PIN semasa anda",
   "locked.currentPinHint": "PIN yang anda gunakan untuk membuka sembang berkunci.",
   "locked.newPin": "Pilih PIN baharu",
@@ -315,6 +451,13 @@ export const ms: Translation<typeof en> = {
   "notify.pushOff": "Makluman dimatikan untuk pelayar ini",
   "notify.closedOn": "Dihidupkan untuk pelayar ini, walaupun apabila Parley ditutup",
   "notify.closedOff": "Dapatkan mesej dan panggilan pada pelayar ini apabila Parley ditutup",
+  "notify.testAlert": "Hantar amaran ujian",
+  "notify.testAlertSub": "Menghantar satu kepada setiap peranti anda",
+  "notify.testAlertOff": "Hidupkan amaran di atas dahulu",
+  "notify.testAlertSend": "Hantar",
+  "notify.testSent": "Amaran ujian telah dihantar. Ia sepatutnya tiba dalam beberapa saat.",
+  "notify.testNone": "Belum ada peranti yang disediakan untuk amaran.",
+  "notify.testBody": "Amaran berfungsi pada peranti ini.",
   "notify.blocked": "Disekat dalam tetapan laman pelayar anda",
   "notify.closedUnsupported": "Pelayar ini tidak boleh memaparkan makluman semasa Parley ditutup",
   "notify.messages": "Mesej",
@@ -323,99 +466,7 @@ export const ms: Translation<typeof en> = {
   "notify.groupsSub": "Mesej baharu dalam kumpulan dan pengumuman",
   "notify.calls": "Panggilan",
   "notify.callsSub": "Panggilan suara dan video masuk",
-  "notify.previews": "Tunjukkan pratonton",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Bunyi",
-  "notify.soundsSub": "Bunyi bersama setiap makluman",
-  "notify.permGranted": "Dihidupkan semasa Parley dibuka dalam tab lain",
-  "notify.permUnsupported": "Tidak disokong dalam pelayar ini",
-  "notify.permDefault": "Benarkan makluman dipaparkan apabila anda berada di tempat lain",
-  "notify.desktop": "Makluman desktop",
-  "notify.allow": "Benarkan",
-  "notify.on": "Hidup",
-  "notify.off": "Mati",
-  "notify.closed": "Makluman apabila Parley ditutup",
-  "notify.sendFor": "Hantar makluman kepada saya untuk",
-  "notify.tone": "Nada mesej",
-  "notify.play": "Main {tone}",
-  "notify.toneOn": "Dimainkan apabila mesej tiba semasa Parley dibuka, melainkan sembang itu sedang dipaparkan atau disenyapkan.",
-  "notify.toneOff": "Bunyi dimatikan, jadi mesej tiba secara senyap. Hidupkan Bunyi di atas untuk mendengar nada ini.",
-  "notify.footer": "Makluman desktop dipaparkan semasa Parley dibuka dalam tab latar belakang. Makluman apabila Parley ditutup ditetapkan bagi setiap pelayar. Pada iPhone dan iPad, tambahkan Parley ke Skrin Utama dahulu, kemudian hidupkannya di sana.",
-  "tone.glass": "Kaca",
-  "tone.glassHint": "Dua ketukan terang",
-  "tone.pop": "Pop",
-  "tone.popHint": "Bunyi naik yang pantas",
-  "tone.chime": "Loceng",
-  "tone.chimeHint": "Tiga nota naik",
-  "tone.drop": "Titisan",
-  "tone.dropHint": "Titisan air jatuh",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Disimpan untuk akaun anda",
-  "storage.chats": "Sembang",
-  "storage.texts": "Mesej teks",
-  "storage.media": "Foto, nota suara dan pelekat",
-  "storage.documents": "Dokumen",
-  "storage.none": "Tiada",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Status",
-  "storage.statusesValue": "{mine} milik anda · {others} daripada orang lain",
-  "storage.calls": "Entri log panggilan",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Pergerakan dan kontras",
-  "a11y.reduceMotion": "Kurangkan pergerakan",
-  "a11y.reduceMotionSub": "Matikan kebanyakan animasi",
-  "a11y.highContrast": "Kontras tinggi",
-  "a11y.highContrastSub": "Sempadan dan teks yang lebih tegas",
-  "a11y.textSize": "Saiz teks",
-  "a11y.sizeDefault": "Lalai",
-  "a11y.sizeLarger": "Lebih besar",
-  "a11y.sizeLargest": "Paling besar",
-  "a11y.textNote": "Teks membesar di seluruh aplikasi.",
-  "help.shortcutsSub": "Cari, sembang baharu, diarkibkan, menghantar",
-  "help.questions": "Soalan lazim",
-  "help.q1": "Bagaimana saya mencari seseorang?",
-  "help.a1": "Ketik butang tulis dalam Sembang dan cari mengikut nama, nama pengguna atau nombor telefon. Seseorang hanya muncul jika mereka mempunyai akaun Parley.",
-  "help.q2": "Bagaimana saya memulakan kumpulan?",
-  "help.a2": "Ketik butang tulis, pilih Kumpulan baharu, pilih orang, kemudian namakannya.",
-  "help.q3": "Apakah komuniti?",
-  "help.a3": "Komuniti mempunyai saluran pengumuman yang hanya admin menghantar mesej di dalamnya, dan sebarang kumpulan yang dimulakan oleh ahlinya. Sertai salah satu daripada Komuniti.",
-  "help.q4": "Bagaimana panggilan yang dijadualkan berfungsi?",
-  "help.q5": "Bagaimana panggilan kumpulan berfungsi?",
-  "help.q6": "Bagaimana saya menyembunyikan sembang?",
-  "help.a6": "Buka skrin maklumatnya dan hidupkan Kunci sembang. Ia berpindah ke Sembang berkunci di bahagian atas Sembang, yang dibuka dengan PIN anda.",
-  "help.version": "Parley {version}",
-  "home.pick": "Pilih satu bahagian untuk melihat dan menukar tetapannya.",
-  "chats.theme": "Tema sembang",
-  "wallpaper.plain": "Biasa",
-  "wallpaper.photo": "Foto anda",
-  "wallpaper.upload": "Muat naik foto",
-  "wallpaper.change": "Tukar foto",
-  "wallpaper.uploading": "Sedang memuat naik foto…",
-  "wallpaper.photoSet": "Foto ditetapkan sebagai tema sembang",
-  "wallpaper.photoRemoved": "Foto dialih keluar",
-  "wallpaper.remove": "Alih keluar foto",
-  "privacy.seen": "Apa yang dilihat orang lain",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Sesiapa sahaja di Parley",
-  "privacy.contactsSub": "Orang yang anda pernah bersembang atau memanggil",
-  "privacy.hiddenSub": "Disembunyikan daripada semua orang",
-  "privacy.noAddSub": "Tiada sesiapa boleh menambah anda",
-  "privacy.photoNote": "Orang yang tidak dapat melihat foto anda akan melihat inisial anda.",
-  "privacy.blockedTitle": "Disekat",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Untuk menyekat seseorang, buka maklumat sembang mereka.",
-  "privacy.unblock": "Nyahsekat",
-  "privacy.unblockName": "Nyahsekat {name}",
-  "notify.style": "Gaya makluman",
-  "notify.reactions": "Reaksi",
-  "notify.reactionsSub": "Apabila seseorang bertindak balas kepada mesej anda",
-  "chats.callLog": "Sejarah panggilan",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Sejarah panggilan disimpan sehingga dipadamkan",
-  "chats.callLogOn": "Log panggilan dipadam selepas {length}",
-  "chats.fullQuality": "Hantar foto dalam kualiti penuh",
-  "chats.fullQualitySub": "Foto mengekalkan saiz dan perincian asalnya",
+  "clockOff": "Jam peranti anda tersasar {minutes} minit, jadi masa pada mesej yang anda hantar mungkin salah. Hidupkan tarikh dan masa automatik dalam tetapan peranti anda.",
   "appLock.title": "Kunci apl",
   "appLock.note": "Meminta PIN untuk membuka Parley pada peranti ini. Ini bukan kunci telefon anda. Ia disimpan hanya pada peranti ini dan mengunci skrin; sembang kekal seperti biasa.",
   "appLock.onSub": "Hidup. Parley meminta PIN-nya selepas anda tidak aktif untuk seketika",
@@ -443,13 +494,61 @@ export const ms: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley dikunci",
   "appLock.lockedSub": "Masukkan PIN kunci apl untuk membukanya",
   "appLock.unlock": "Buka kunci",
-  "clockOff": "Jam peranti anda tersasar {minutes} minit, jadi masa pada mesej yang anda hantar mungkin salah. Hidupkan tarikh dan masa automatik dalam tetapan peranti anda.",
-  "home.invite": "Jemput rakan",
-  "home.inviteSub": "Hantar pautan Parley kepada seseorang",
-  "home.inviteText": "Sertai saya di Parley",
-  "help.feedbackSub": "Beritahu pasukan apa yang berfungsi dan apa yang tidak",
-  "help.privacy": "Dasar privasi",
-  "help.privacySub": "Cara Parley mengendalikan data anda",
+  "appLock.biometric": "Buka kunci dengan cap jari atau wajah",
+  "appLock.useBiometric": "Guna cap jari atau wajah",
+  "appLock.biometricReason": "Buka kunci Parley",
+  "import.media.clear": "Kosongkan media",
+  "import.media.clearTitle": "Padam media dari semua peranti anda?",
+  "import.media.clearText": "Foto, video dan fail dalam sembang ini akan dialih keluar daripada semua peranti anda. Mesej akan kekal.",
+  "import.media.clearConfirm": "Kosongkan media",
+  "import.media.cleared": "Media dipadam",
+  "chats.callLog": "Sejarah panggilan",
+  "chats.fullQuality": "Hantar foto dalam kualiti penuh",
+  "chats.fullQualitySub": "Foto mengekalkan saiz dan perincian asalnya",
+  "chats.callLogOff": "Sejarah panggilan disimpan sehingga dipadamkan",
+  "chats.callLogOn": "Log panggilan dipadam selepas {length}",
+  "chats.callLogNote": "Panggilan lama dipadam secara automatik.",
+  "notify.reactions": "Reaksi",
+  "notify.reactionsSub": "Apabila seseorang bertindak balas kepada mesej anda",
+  "notify.previews": "Tunjukkan pratonton",
+  "notify.previewsSub": "Tunjukkan teks mesej baharu dalam makluman",
+  "notify.sounds": "Bunyi",
+  "notify.soundsSub": "Bunyi bersama setiap makluman",
+  "notify.permGranted": "Dihidupkan semasa Parley dibuka dalam tab lain",
+  "notify.permUnsupported": "Tidak disokong dalam pelayar ini",
+  "notify.permDefault": "Benarkan makluman dipaparkan apabila anda berada di tempat lain",
+  "notify.desktop": "Makluman desktop",
+  "notify.allow": "Benarkan",
+  "notify.on": "Hidup",
+  "notify.off": "Mati",
+  "notify.closed": "Makluman apabila Parley ditutup",
+  "notify.sendFor": "Hantar makluman kepada saya untuk",
+  "notify.tone": "Nada mesej",
+  "notify.play": "Main {tone}",
+  "notify.toneOn": "Dimainkan apabila mesej tiba semasa Parley dibuka, melainkan sembang itu sedang dipaparkan atau disenyapkan.",
+  "notify.toneOff": "Bunyi dimatikan, jadi mesej tiba secara senyap. Hidupkan Bunyi di atas untuk mendengar nada ini.",
+  "notify.footer": "Makluman desktop dipaparkan semasa Parley dibuka dalam tab latar belakang. Makluman apabila Parley ditutup ditetapkan bagi setiap pelayar. Pada iPhone dan iPad, tambahkan Parley ke Skrin Utama dahulu, kemudian hidupkannya di sana.",
+  "tone.glass": "Kaca",
+  "tone.glassHint": "Dua ketukan terang",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Bunyi naik yang pantas",
+  "tone.chime": "Loceng",
+  "tone.chimeHint": "Tiga nota naik",
+  "tone.drop": "Titisan",
+  "tone.dropHint": "Titisan air jatuh",
+  "tone.silent": "Senyap",
+  "tone.silentHint": "Tiada bunyi",
+  "storage.saved": "Disimpan untuk akaun anda",
+  "storage.chats": "Sembang",
+  "storage.texts": "Mesej teks",
+  "storage.media": "Foto, nota suara dan pelekat",
+  "storage.documents": "Dokumen",
+  "storage.none": "Tiada",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Status",
+  "storage.statusesValue": "{mine} milik anda · {others} daripada orang lain",
+  "storage.calls": "Entri log panggilan",
+  "storage.note": "Sembang disimpan pada pelayan Parley, jadi setiap peranti yang anda log masuk memaparkannya.",
   "storage.sent": "Dihantar",
   "storage.received": "Diterima",
   "storage.mediaSent": "Foto, video, nota suara dan fail yang dihantar",
@@ -457,313 +556,222 @@ export const ms: Translation<typeof en> = {
   "storage.lessData": "Gunakan data kurang untuk panggilan",
   "storage.lessDataOn": "Kualiti lebih rendah, data kurang",
   "storage.lessDataOff": "Kualiti penuh",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Merendahkan kualiti panggilan supaya panggilan menggunakan kurang data mudah alih.",
   "storage.usage": "Penggunaan rangkaian",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Benarkan kesan kamera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Panggilan daripada orang tidak dikenali",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Berdering seperti biasa",
-  "privacy.filterNeverSub": "Panggilan daripada sesiapa yang boleh memanggil anda akan berdering.",
-  "privacy.filterAsk": "Tanya sebab mereka memanggil",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "Nama dan foto anda, sembang untuk dibawa masuk dan pemberitahuan",
-  "help.a4": "Buka Panggilan dan ketik Jadualkan, atau ketik Jadualkan dalam maklumat seseorang. Pilih siapa, hari dan masa. Parley mengingatkan anda lima minit sebelumnya, dan panggilan bermula daripada kadnya di bawah Akan datang.",
-  "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 16 orang.",
-  "locked.note": "Kunci sembang menyembunyikan sembang daripada skrin anda, dan pemberitahuannya tidak menunjukkan nama atau teks. Sembang berkunci disulitkan dari hujung ke hujung seperti setiap sembang lain; PIN hanya menyembunyikannya pada peranti ini.",
-  "qr.open": "Kod QR",
-  "qr.title": "Kod QR",
-  "qr.mine": "Kod saya",
-  "qr.scan": "Imbas kod",
-  "qr.contact": "Kenalan Parley",
-  "qr.codeLabel": "Kod QR untuk menghantar mesej kepada {name} di Parley",
-  "qr.private": "Kod QR anda adalah peribadi. Sesiapa yang anda kongsikan dengannya boleh mengimbasnya untuk menghantar mesej kepada anda, walaupun hanya kenalan anda yang boleh berbuat demikian.",
-  "qr.copyLink": "Salin pautan",
-  "qr.copied": "Pautan disalin",
-  "qr.shareText": "Hantar mesej kepada {name} di Parley",
-  "qr.reset": "Tetapkan semula kod QR",
-  "qr.resetTitle": "Tetapkan semula kod QR anda?",
-  "qr.resetBody": "Kod QR dan pautan semasa anda akan berhenti berfungsi. Sesiapa yang memilikinya akan memerlukan kod baharu anda.",
-  "qr.resetAction": "Tetapkan semula",
-  "qr.resetDone": "Kod QR ditetapkan semula",
-  "qr.pointCamera": "Halakan kamera pada kod QR Parley",
-  "qr.scanHint": "Imbas kod QR Parley seseorang untuk melihat siapa dia dan menghantar mesej kepadanya.",
-  "qr.fromPhoto": "Imbas daripada foto",
-  "qr.scanAgain": "Imbas lagi",
-  "qr.reading": "Sedang membaca foto…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Dikira sejak {date}. Panggilan tidak termasuk.",
+  "storage.resetUsage": "Tetapkan semula statistik",
+  "storage.power": "Penjimatan kuasa",
+  "storage.powerOff": "Mati",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Automatik",
+  "storage.powerNote": "Menghentikan kebanyakan gerakan dan imej supaya Parley menggunakan kurang bateri.",
+  "storage.powerAutoNote": "Hidup sendiri apabila bateri di bawah {percent} dan tidak sedang dicas.",
+  "storage.powerAutoNow": "Hidup sekarang: bateri berada pada {percent}.",
+  "storage.powerAutoUnknown": "Pelayar ini tidak memberitahu tahap cas bateri, jadi Automatik kekal mati di sini.",
+  "a11y.motion": "Pergerakan dan kontras",
+  "a11y.reduceMotion": "Kurangkan pergerakan",
+  "a11y.reduceMotionSub": "Matikan kebanyakan animasi",
+  "a11y.highContrast": "Kontras tinggi",
+  "a11y.highContrastSub": "Sempadan dan teks yang lebih tegas",
+  "a11y.textSize": "Saiz teks",
+  "a11y.sizeDefault": "Lalai",
+  "a11y.sizeLarger": "Lebih besar",
+  "a11y.sizeLargest": "Paling besar",
+  "a11y.textNote": "Teks membesar di seluruh aplikasi.",
+  "help.setupSub": "Nama dan foto anda, sembang untuk dibawa masuk dan pemberitahuan",
+  "help.shortcutsSub": "Cari, sembang baharu, diarkibkan, menghantar",
+  "help.questions": "Soalan lazim",
+  "help.q1": "Bagaimana saya mencari seseorang?",
+  "help.a1": "Ketik butang tulis dalam Sembang dan cari mengikut nama, nama pengguna atau nombor telefon. Seseorang hanya muncul jika mereka mempunyai akaun Parley.",
+  "help.q2": "Bagaimana saya memulakan kumpulan?",
+  "help.a2": "Ketik butang tulis, pilih Kumpulan baharu, pilih orang, kemudian namakannya.",
+  "help.q3": "Apakah komuniti?",
+  "help.a3": "Komuniti mempunyai saluran pengumuman yang hanya admin menghantar mesej di dalamnya, dan sebarang kumpulan yang dimulakan oleh ahlinya. Sertai salah satu daripada Komuniti.",
+  "help.q4": "Bagaimana panggilan yang dijadualkan berfungsi?",
+  "help.a4": "Buka Panggilan dan ketik Jadualkan, atau ketik Jadualkan dalam maklumat seseorang. Pilih siapa, hari dan masa. Parley mengingatkan anda lima minit sebelumnya, dan panggilan bermula daripada kadnya di bawah Akan datang.",
+  "help.q5": "Bagaimana panggilan kumpulan berfungsi?",
+  "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 16 orang.",
+  "help.q6": "Bagaimana saya menyembunyikan sembang?",
+  "help.a6": "Buka skrin maklumatnya dan hidupkan Kunci sembang. Ia berpindah ke Sembang berkunci di bahagian atas Sembang, yang dibuka dengan PIN anda.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Pilih satu bahagian untuk melihat dan menukar tetapannya.",
+  "chats.theme": "Tema sembang",
+  "wallpaper.plain": "Biasa",
+  "wallpaper.photo": "Foto anda",
+  "wallpaper.upload": "Muat naik foto",
+  "wallpaper.change": "Tukar foto",
+  "wallpaper.uploading": "Sedang memuat naik foto…",
+  "wallpaper.photoSet": "Foto ditetapkan sebagai tema sembang",
+  "wallpaper.photoRemoved": "Foto dialih keluar",
+  "wallpaper.remove": "Alih keluar foto",
+  "privacy.seen": "Apa yang dilihat orang lain",
+  "privacy.seenNote": "Kenalan saya ialah orang yang pernah anda bersembang atau panggil.",
+  "privacy.everyoneSub": "Sesiapa sahaja di Parley",
+  "privacy.contactsSub": "Orang yang anda pernah bersembang atau memanggil",
+  "privacy.hiddenSub": "Disembunyikan daripada semua orang",
+  "privacy.noAddSub": "Tiada sesiapa boleh menambah anda",
+  "privacy.photoNote": "Orang yang tidak dapat melihat foto anda akan melihat inisial anda.",
+  "privacy.blockedTitle": "Disekat",
+  "privacy.blockedNote": "Orang yang disekat tidak boleh menghantar mesej, memanggil atau melihat profil anda.",
+  "privacy.howToBlock": "Untuk menyekat seseorang, buka maklumat sembang mereka.",
+  "privacy.unblock": "Nyahsekat",
+  "privacy.unblockName": "Nyahsekat {name}",
+  "notify.style": "Gaya makluman",
+  "home.invite": "Jemput rakan",
+  "home.inviteSub": "Hantar pautan Parley kepada seseorang",
+  "home.inviteText": "Sertai saya di Parley",
+  "help.feedbackSub": "Beritahu pasukan apa yang berfungsi dan apa yang tidak",
+  "help.privacy": "Dasar privasi",
+  "help.privacySub": "Cara Parley mengendalikan data anda",
+  "section.manageStorage": "Urus storan",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Apabila dimatikan, foto dikecilkan sebelum dihantar.",
+  "storage.device": "Pada peranti ini",
+  "storage.manage": "Urus storan",
+  "storage.manageSub": "{size} media pada peranti ini",
+  "storage.manageSubNone": "Belum ada media disimpan pada peranti ini",
+  "storage.network": "Rangkaian",
+  "autoDownload.title": "Muat turun automatik media",
+  "autoDownload.mobile": "Apabila menggunakan data mudah alih",
+  "autoDownload.wifi": "Apabila disambungkan pada Wi-Fi",
+  "autoDownload.none": "Tiada media",
+  "autoDownload.all": "Semua media",
+  "autoDownload.photos": "Foto",
+  "autoDownload.audio": "Audio", // en
+  "autoDownload.videos": "Video",
+  "autoDownload.documents": "Dokumen",
+  "autoDownload.audioSub": "Mesej suara dan fail audio",
+  "autoDownload.documentsSub": "Disimpan pada peranti ini, jadi ia dibuka serta-merta",
+  "autoDownload.note": "Media anda sendiri sentiasa dipaparkan. Komputer sentiasa dikira sebagai Wi-Fi.",
+  "autoDownload.sheetNote": "Apa yang ditandakan dimuat turun sendiri pada rangkaian ini. Yang lain menunggu ketikan.",
+  "quality.title": "Kualiti muat naik media",
+  "quality.row": "Foto dan video",
+  "quality.standard": "Kualiti standard",
+  "quality.standardSub": "Lebih kecil dan lebih cepat dihantar, terbaik untuk data mudah alih",
+  "quality.hd": "Kualiti HD",
+  "quality.hdSub": "Lebih tajam, dan kira-kira empat kali ganda lebih besar",
+  "quality.note": "Setiap foto dan video masih boleh dihantar dengan cara lain: ketik HD sebelum anda menghantarnya.",
+  "manage.onDevice": "Media pada peranti ini",
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Storan yang diberikan pelayar ini kepada Parley: {media} media, {other} data lain, {free} kosong",
+  "manage.honest": "Memadam di sini hanya mengosongkan ruang pada peranti ini. Fail dimuat turun semula apabila anda membukanya.",
+  "manage.review": "Semak dan padam item",
+  "manage.large": "Lebih besar daripada 5 MB",
+  "manage.chats": "Sembang",
+  "manage.statuses": "Kemas kini status",
+  "manage.other": "Other media",
+  "manage.otherSub": "Daripada sembang yang tidak dibuka pelayar ini kebelakangan ini",
+  "manage.count_one": "{count} fail · {size}",
+  "manage.count_other": "{count} fail · {size}",
+  "manage.files_one": "{count} fail",
+  "manage.files_other": "{count} fail",
+  "manage.emptyTitle": "Belum ada apa-apa disimpan di sini",
+  "manage.emptyText": "Media yang anda buka disimpan pada peranti ini, jadi ia tidak dimuat turun dua kali.",
+  "manage.sort": "Isih",
+  "manage.largest": "Terbesar",
+  "manage.newest": "Terbaharu",
+  "manage.selectAll": "Pilih semua",
+  "manage.selectNone": "Nyahpilih semua",
+  "manage.selected_one": "{count} dipilih · {size}",
+  "manage.selected_other": "{count} dipilih · {size}",
+  "manage.delete": "Padam daripada peranti ini",
+  "manage.deleteTitle_one": "Padam {count} fail daripada peranti ini?",
+  "manage.deleteTitle_other": "Padam {count} fail daripada peranti ini?",
+  "manage.deleteBody": "Ia kekal dalam sembang. Ia dimuat turun semula daripada pelayan Parley apabila anda membukanya.",
+  "manage.freeUp": "Kosongkan ruang",
+  "manage.freeUpTitle": "Kosongkan {size}?",
+  "manage.freeUpBody": "Mesej kekal. Foto, video, mesej suara dan dokumen sembang ini keluar daripada peranti ini, dan dimuat turun semula apabila anda membukanya.",
+  "manage.freed": "{size} dikosongkan",
+  "manage.pick": "Pilih {name}",
+  "manage.chatEmpty": "Tiada apa-apa daripada sembang ini pada peranti ini",
+  "manage.back": "Kembali ke Urus storan",
+  "manage.file": "Fail",
+  "section.payments": "Pembayaran",
+  "home.paymentsSub": "ID UPI anda untuk permintaan pembayaran",
+  "payments.yourId": "ID UPI anda",
+  "payments.idLabel": "ID UPI",
+  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idInvalid": "Masukkan ID UPI seperti name@bank.",
+  "payments.nameLabel": "Nama yang ditunjukkan kepada pembayar",
+  "payments.sealedNote": "Disulitkan untuk peranti anda sendiri. Orang lain hanya melihatnya pada kad pembayaran yang anda hantar kepada mereka.",
+  "payments.saved": "ID UPI disimpan",
+  "payments.cantSave": "Peranti ini belum dapat menyimpannya. Buka Parley pada salah satu peranti anda yang lain, kemudian cuba lagi.",
+  "payments.emptyTitle": "Tambah ID UPI anda",
+  "payments.emptyBody": "Supaya orang boleh membayar anda daripada permintaan pembayaran, dalam aplikasi UPI mereka sendiri. Ia disulitkan untuk peranti anda; orang lain hanya melihatnya pada kad yang anda hantar kepada mereka.",
+  "payments.add": "Tambah ID UPI",
+  "payments.change": "Tukar ID UPI",
+  "payments.shownAs": "Dipaparkan sebagai {name}",
+  "payments.idNote": "Permintaan pembayaran yang anda hantar membawa ID UPI ini, disulitkan dalam kad.",
+  "payments.showQr": "Tunjukkan QR UPI saya",
+  "payments.showQrSub": "Kod yang boleh diimbas sesiapa untuk membayar anda",
+  "payments.qrLabel": "Kod QR UPI untuk membayar {name}",
+  "payments.qrScan": "Imbas dengan mana-mana aplikasi UPI untuk membayar",
+  "payments.remove": "Alih keluar ID UPI",
+  "payments.removeTitle": "Alih keluar ID UPI anda?",
+  "payments.removeBody": "Ia dialih keluar daripada semua peranti anda. Kad yang telah anda hantar mengekalkan ID UPI yang dibawanya.",
+  "payments.lockedTitle": "Disimpan pada peranti anda yang lain",
+  "payments.lockedSub": "Disulitkan supaya hanya peranti anda yang boleh membacanya",
+  "payments.lockedNote": "Ia dipaparkan di sini sebaik sahaja salah satu peranti anda yang lain dengan Parley dibuka menghantar kuncinya kepada peranti ini.",
+  "payments.lockedForm": "ID UPI anda yang disimpan disulitkan untuk peranti anda yang lain dan belum dapat dibaca di sini. Buka Parley pada salah satu daripadanya, atau taip di sini.",
+  "payments.howTitle": "Cara pembayaran berfungsi",
+  "payments.how1": "Lampir → Pembayaran dalam sembang meminta seseorang membayar anda, membahagi bil dalam kumpulan, atau membayar seseorang. Bayar dengan UPI membuka aplikasi UPI pembayar sendiri dengan jumlah yang telah diisi; pada komputer ia menunjukkan kod QR UPI untuk diimbas.",
+  "payments.how2": "Parley tidak memindahkan wang dan tidak dapat melihat pembayaran. “Saya telah membayar” dan “Diterima” ialah apa yang diketik orang pada kad, jadi semak aplikasi UPI atau bank anda untuk memastikan.",
+  "payments.how3": "Kad disulitkan hujung ke hujung: pelayan tidak pernah melihat jumlah, nota atau ID UPI sesiapa.",
+  "import.auto": "Setiap sembang dalam fail dibawa masuk serentak. Parley mencari nama anda dalam setiap satu.",
+  "import.source.whatsapp": "Pilih .zip atau .txt yang anda eksport",
+  "import.source.telegram": "Pilih result.json yang anda eksport",
+  "chatBackup.downloaded": "Dimuat turun",
+  "chats.callLogKeep": "Simpan sehingga dipadam",
+  "chats.callLogKeepSub": "Panggilan kekal sehingga anda memadamnya.",
+  "chats.callLogDay": "1 hari",
+  "chats.callLogDaySub": "Panggilan dipadam selepas sehari.",
+  "chats.callLogWeek": "1 minggu",
+  "chats.callLogWeekSub": "Panggilan dipadam selepas seminggu.",
+  "chats.callLogQuarter": "3 bulan",
+  "chats.callLogQuarterSub": "Panggilan dipadam selepas tiga bulan.",
+  "data.downloadAction": "Muat turun",
+  "data.started": "Muat turun dimulakan",
   "data.preparing": "Menyediakan muat turun anda",
   "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.statusSub": "Makluman apabila seseorang menyebut anda dalam kemas kini status",
+  "notify.outgoingSound": "Bunyi untuk mesej keluar",
+  "notify.outgoingSoundSub": "Memainkan nada sembang apabila anda menghantar mesej",
+  "security.title": "Keselamatan",
+  "security.notify": "Pemberitahuan keselamatan",
+  "appearance.themeAuto": "Automatik",
+  "appearance.themeNote": "Automatik mengikut tetapan terang atau gelap telefon anda.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Dapatkan makluman pada peranti anda yang lain apabila akaun anda log masuk di tempat baharu.",
+  "security.alertTitle": "Log masuk baharu ke akaun anda",
+  "security.alertBody": "{device}. Jika ini bukan anda, log keluarkannya dalam Tetapan → Peranti dipautkan.",
+  "strict.group": "Mod ketat",
+  "strict.title": "Mod ketat",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Untuk sesiapa yang mungkin disasarkan: wartawan, aktivis, tokoh awam, atau seseorang yang diganggu.",
+  "strict.onNote": "Tetapan yang diubahnya ditahan semasa ia hidup. Mematikannya mengembalikannya seperti asal.",
+  "strict.held": "Mod ketat menetapkan ini. Matikannya untuk mengubahnya.",
+  "strict.heldShort": "Mati semasa mod ketat dihidupkan",
+  "strict.askTitle": "Hidupkan mod ketat?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Pemberitahuan keselamatan kekal hidup",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Hidupkan",
+  "strict.turnedOn": "Mod ketat dihidupkan",
+  "strict.turnedOff": "Mod ketat dimatikan. Tetapan anda dikembalikan seperti asal.",
 };

@@ -66,6 +66,37 @@ export const fil: Translation<typeof en> = {
   "admin.everyone": "Lahat",
   "admin.onlyAdmins": "Admin lang",
   "admin.note": "Laging magagawa ng mga admin ang lahat ng ito. Makikita ng lahat sa grupo ang mga pagbabago.",
+  "admin.tags": "Itakda ang mga tag ng miyembro",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Lahat: bawat miyembro ang magtatakda ng sarili niyang tag, at maitatakda ng mga admin ang tag ng kahit sino. Admin lang: admin lang ang magtatakda ng mga tag.",
+  "tags.yours": "Ang iyong tag ng miyembro",
+  "tags.addHint": "Maikling label sa tabi ng pangalan mo rito, gaya ng “Ingat-yaman”",
+  "tags.label": "Tag ng miyembro",
+  "tags.hint": "Nakikita ito ng lahat sa grupo sa tabi ng pangalan, sa mga mensahe at sa listahan ng miyembro. Nakasara ito gamit ang key ng grupo, tulad ng pangalan ng grupo. Iwanang walang laman para alisin ito.",
+  "tags.forName": "Tag ng miyembro ni {name}",
+  "tags.set": "Itakda ang tag ng miyembro",
+  "tags.edit": "I-edit ang tag ng miyembro",
+  "tags.clear": "Alisin ang tag ng miyembro",
+  "tags.saved": "Na-save ang tag ng miyembro",
+  "tags.cleared": "Naalis ang tag ng miyembro",
+  "tags.noKey": "Hindi pa mabasa ng device na ito ang key ng grupong ito, kaya hindi makapagtakda ng mga tag mula rito.",
+  "share.title": "Idagdag si {name}?",
+  "share.lead": "Idadagdag si {name} sa {group}.",
+  "share.history": "Ibahagi ang mga kamakailang mensahe",
+  "share.none": "Huwag ibahagi",
+  "share.day": "Huling 24 oras",
+  "share.week": "Huling 7 araw",
+  "share.hundred": "Huling 100 mensahe",
+  "share.messages_one": "{count} mensahe",
+  "share.messages_other": "{count} mensahe",
+  "share.countNone": "Wala",
+  "share.note": "Ibinabahagi ang mga ito mula sa device na ito at nakasara para sa mga device ni {name} lang: hindi mababasa ng server ng Parley ang mga ito. Makikita ng grupo na nagbahagi ka ng mga kamakailang mensahe.",
+  "share.add": "Idagdag",
+  "share.addShare": "Idagdag at ibahagi",
+  "share.done_one": "Naidagdag si {name} at naibahagi ang {count} kamakailang mensahe",
+  "share.done_other": "Naidagdag si {name} at naibahagi ang {count} kamakailang mensahe",
+  "share.failed": "Naidagdag si {name}, pero hindi naibahagi ang mga kamakailang mensahe.",
   "summary.none": "Lahat ay maaaring mag-edit ng impormasyon, magpadala at magdagdag ng tao",
   "summary.e": "Admin lang ang maaaring mag-edit ng impormasyon",
   "summary.s": "Admin lang ang maaaring magpadala",
@@ -87,10 +118,10 @@ export const fil: Translation<typeof en> = {
   "refused.sent": "Naipadala na ang invite link",
   "refused.sentTo_one": "Naipadala ang invite link sa {count} tao",
   "refused.sentTo_other": "Naipadala ang invite link sa {count} tao",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} tatanggap",
   "broadcast.recipients_other": "{count} tatanggap",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} at {count} pa",
   "broadcast.chosen": "Napili",
   "broadcast.remove": "Alisin si {name}",
@@ -118,18 +149,18 @@ export const fil: Translation<typeof en> = {
   "broadcast.info": "Impormasyon ng broadcast list",
   "broadcast.rename": "Palitan ang pangalan ng listahan",
   "broadcast.delete": "Burahin ang broadcast list",
-  "broadcast.label": "Broadcast list {name}",
+  "broadcast.label": "Broadcast list na {name}",
   "broadcast.sendingTo": "Nagpapadala ka sa {recipients}. Makakatanggap ang bawat isa ng mensahe mo sa sarili nilang chat sa iyo, at walang makakakita kung sino pa ang nasa listahan.",
   "broadcast.emptyTitle": "Wala pang naipapadala",
   "broadcast.emptyText": "Magsulat sa ibaba para magpadala ng mensahe, larawan o voice message sa lahat ng nasa listahang ito nang sabay-sabay.",
   "broadcast.readBy": "Nabasa ng",
   "broadcast.deliveredTo": "Naihatid sa",
   "broadcast.notDelivered": "Hindi pa naihahatid",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Nagpapadala sa {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Bumalik sa listahan",
-  "broadcast.subtitle": "Broadcast list · {recipients}",
+  "broadcast.subtitle": "Listahan ng broadcast · {recipients}",
   "broadcast.created": "Nagawa {when}",
   "broadcast.infoNote": "Ang mga mensaheng ipinapadala sa listahang ito ay napupunta sa bawat tao sa sarili nilang chat sa iyo. Walang makakakita kung sino pa ang nasa listahan, at sa iyo lang babalik ang kanilang mga sagot.",
   "broadcast.lists": "Mga broadcast list",
@@ -138,50 +169,21 @@ export const fil: Translation<typeof en> = {
   "invite.scan": "I-scan gamit ang camera ng telepono para sumali sa {name}.",
   "invite.sendTitle": "Ipadala ang imbitasyon sa…",
   "invite.sent": "Naipadala ang imbitasyon sa {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Isang taong wala sa iyong mga contact ang nagdagdag sa iyo sa grupong ito",
+  "safety.about": "Tungkol sa grupong ito",
+  "safety.addedBy": "Idinagdag ka ni {name}",
+  "safety.notContact": "Wala sa iyong mga contact",
+  "safety.members_one": "{count} miyembro",
+  "safety.members_other": "{count} miyembro",
+  "safety.contactsIn_one": "Nasa grupo si {names} mula sa iyong mga contact",
+  "safety.contactsIn_other": "{count} sa iyong mga contact ang nasa grupo, kasama sina {names}",
+  "safety.noContacts": "Walang sinuman sa iyong mga contact ang nasa grupo",
+  "safety.made": "Ginawa {when}",
+  "safety.madeOn": "Ginawa noong {date}",
+  "safety.community": "Bahagi ng komunidad na {name}",
+  "safety.warning": "Nagdaragdag ang mga scammer ng mga tao sa mga grupo para magbahagi ng pekeng alok na trabaho, tip sa pamumuhunan at mga link. Kung hindi mo alam kung sino ang nagdagdag sa iyo, umalis nang hindi ito binubuksan.",
+  "safety.exit": "Umalis sa grupo",
+  "safety.stay": "Manatili",
+  "safety.quiet": "Mananatiling nakatago ang mga mensahe nito at hindi ito tutunog hanggang sa piliin mo.",
+  "safety.left": "Umalis ka sa grupo",
 };

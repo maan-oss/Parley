@@ -66,6 +66,39 @@ export const ptPT: Translation<typeof en> = {
   "admin.everyone": "Todos",
   "admin.onlyAdmins": "Só administradores",
   "admin.note": "Os administradores podem sempre fazer tudo isto. As alterações aparecem no grupo para todos.",
+  "admin.tags": "Definir etiquetas de membro",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Todos: cada membro define a sua própria etiqueta e os administradores podem definir a de qualquer pessoa. Só administradores: só estes definem as etiquetas.",
+  "tags.yours": "A sua etiqueta de membro",
+  "tags.addHint": "Uma etiqueta curta junto ao seu nome aqui, como “Tesoureiro”",
+  "tags.label": "Etiqueta de membro",
+  "tags.hint": "Todos no grupo veem-na junto ao nome, nas mensagens e na lista de membros. Está encriptada com a chave do grupo, tal como o nome do grupo. Deixe-a vazia para a remover.",
+  "tags.forName": "Etiqueta de membro de {name}",
+  "tags.set": "Definir etiqueta de membro",
+  "tags.edit": "Editar etiqueta de membro",
+  "tags.clear": "Remover etiqueta de membro",
+  "tags.saved": "Etiqueta de membro guardada",
+  "tags.cleared": "Etiqueta de membro removida",
+  "tags.noKey": "Este dispositivo ainda não consegue ler a chave deste grupo, por isso não é possível definir etiquetas a partir daqui.",
+  "share.title": "Adicionar {name}?",
+  "share.lead": "{name} será adicionado a {group}.",
+  "share.history": "Partilhar mensagens recentes",
+  "share.none": "Não partilhar",
+  "share.day": "Últimas 24 horas",
+  "share.week": "Últimos 7 dias",
+  "share.hundred": "Últimas 100 mensagens",
+  "share.messages_one": "{count} mensagem",
+  "share.messages_other": "{count} mensagens",
+  "share.messages_many": "{count} de mensagens",
+  "share.countNone": "Nenhuma",
+  "share.note": "São partilhadas a partir deste dispositivo e encriptadas apenas para os dispositivos de {name}: o servidor do Parley não as consegue ler. O grupo vê que partilhou mensagens recentes.",
+  "share.add": "Adicionar",
+  "share.addShare": "Adicionar e partilhar",
+  "share.done_one": "Adicionou {name} e partilhou {count} mensagem recente",
+  "share.done_other": "Adicionou {name} e partilhou {count} mensagens recentes",
+  "share.done_many": "Adicionou {name} e partilhou {count} de mensagens recentes",
+  "share.failed": "{name} foi adicionado, mas não foi possível partilhar as mensagens recentes.",
   "summary.none": "Todos podem editar as informações, enviar mensagens e adicionar pessoas",
   "summary.e": "Só os administradores podem editar as informações",
   "summary.s": "Só os administradores podem enviar mensagens",
@@ -87,10 +120,10 @@ export const ptPT: Translation<typeof en> = {
   "refused.sent": "Ligação de convite enviada",
   "refused.sentTo_one": "Ligação de convite enviada a {count} pessoa",
   "refused.sentTo_other": "Ligação de convite enviada a {count} pessoas",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinatário",
   "broadcast.recipients_other": "{count} destinatários",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} e mais {count}",
   "broadcast.chosen": "Escolhidos",
   "broadcast.remove": "Remover {name}",
@@ -125,9 +158,9 @@ export const ptPT: Translation<typeof en> = {
   "broadcast.readBy": "Lida por",
   "broadcast.deliveredTo": "Entregue a",
   "broadcast.notDelivered": "Ainda não entregue",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "A enviar para {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Voltar à lista",
   "broadcast.subtitle": "Lista de transmissão · {recipients}",
   "broadcast.created": "Criada {when}",
@@ -138,50 +171,23 @@ export const ptPT: Translation<typeof en> = {
   "invite.scan": "Leia com a câmara de um telemóvel para entrar em {name}.",
   "invite.sendTitle": "Enviar o convite a…",
   "invite.sent": "Convite enviado para {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Alguém fora dos seus contactos adicionou-o a este grupo",
+  "safety.about": "Sobre este grupo",
+  "safety.addedBy": "{name} adicionou-o",
+  "safety.notContact": "Não está nos seus contactos",
+  "safety.members_one": "{count} membro",
+  "safety.members_other": "{count} membros",
+  "safety.members_many": "{count} de membros",
+  "safety.contactsIn_one": "{names}, dos seus contactos, está no grupo",
+  "safety.contactsIn_other": "{count} dos seus contactos estão no grupo, incluindo {names}",
+  "safety.contactsIn_many": "{count} dos seus contactos estão no grupo, incluindo {names}",
+  "safety.noContacts": "Nenhum dos seus contactos está no grupo",
+  "safety.made": "Criado {when}",
+  "safety.madeOn": "Criado a {date}",
+  "safety.community": "Faz parte da comunidade {name}",
+  "safety.warning": "Os burlões adicionam pessoas a grupos para partilhar ofertas de emprego falsas, dicas de investimento e ligações. Se não sabe quem o adicionou, saia sem abrir o grupo.",
+  "safety.exit": "Sair do grupo",
+  "safety.stay": "Ficar",
+  "safety.quiet": "As mensagens ficam ocultas e não faz qualquer som até decidir.",
+  "safety.left": "Saiu do grupo",
 };

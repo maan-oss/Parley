@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const lo: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "ຊ່ອງ",
+  "title": "ຊ່ອງ",
+  "create": "ສ້າງຊ່ອງ",
+  "filter": "ກອງຊ່ອງ",
+  "following": "ກຳລັງຕິດຕາມ",
+  "discover": "ຄົ້ນພົບ",
+  "followingEmpty": "ຊ່ອງທີ່ທ່ານຕິດຕາມຈະສະແດງຢູ່ທີ່ນີ້.",
+  "discoverEmpty": "ຍັງບໍ່ມີຊ່ອງໃຫ້ຄົ້ນພົບເທື່ອ.",
+  "noMatch": "ບໍ່ມີຊ່ອງທີ່ກົງກັບ “{query}”.",
+  "noPosts": "ຍັງບໍ່ມີໂພສ",
+  "picture": "ຮູບ",
+  "unread": "ໂພສໃໝ່",
+  "muted": "ປິດສຽງ",
+  "followers_one": "ຜູ້ຕິດຕາມ {count} ຄົນ",
+  "followers_other": "ຜູ້ຕິດຕາມ {count} ຄົນ",
+  "follow": "ຕິດຕາມ",
+  "emptyTitle": "ຍັງບໍ່ໄດ້ເປີດຊ່ອງ",
+  "emptyText": "ຊ່ອງຄືຟີດທີ່ຜູ້ຄົນຕິດຕາມເພື່ອອ່ານສິ່ງທີ່ທ່ານໂພສ. ເລືອກຊ່ອງທາງຊ້າຍ ຫຼື ສ້າງຊ່ອງຂອງທ່ານເອງ.",
+  "feed.ownerTag": "ຊ່ອງຂອງທ່ານ",
+  "feed.unfollow": "ເລີກຕິດຕາມ",
+  "feed.mute": "ປິດສຽງຊ່ອງ",
+  "feed.unmute": "ເປີດສຽງຊ່ອງ",
+  "feed.more": "ເພີ່ມເຕີມ",
+  "feed.copyLink": "ຄັດລອກລິ້ງ",
+  "feed.linkCopied": "ຄັດລອກລິ້ງແລ້ວ",
+  "feed.linkFailed": "ບໍ່ສາມາດຄັດລອກລິ້ງໄດ້. ໃຫ້ຄັດລອກຈາກແຖບທີ່ຢູ່.",
+  "feed.report": "ລາຍງານຊ່ອງ",
+  "feed.followHint": "ຕິດຕາມຊ່ອງນີ້ເພື່ອອ່ານໂພສຂອງມັນ.",
+  "feed.emptyOwner": "ຍັງບໍ່ມີໂພສ. ຄົນທີ່ຕິດຕາມຊ່ອງນີ້ຈະເຫັນສິ່ງທີ່ທ່ານໂພສຢູ່ທີ່ນີ້.",
+  "feed.emptyFollower": "ຍັງບໍ່ມີໃຜໂພສເທື່ອ.",
+  "feed.missingTitle": "ບໍ່ພົບຊ່ອງ",
+  "feed.missingText": "ກວດເບິ່ງລິ້ງ ຫຼື ເລືອກຊ່ອງອື່ນ.",
+  "feed.unfollowTitle": "ເລີກຕິດຕາມ {name} ບໍ?",
+  "feed.unfollowText": "ທ່ານຈະບໍ່ເຫັນໂພສຂອງມັນຈົນກວ່າຈະຕິດຕາມອີກຄັ້ງ.",
+  "feed.reportTitle": "ລາຍງານ {name} ບໍ?",
+  "feed.reportText": "ລາຍງານຂອງທ່ານຈະສົ່ງໃຫ້ທີມງານ Parley ກວດສອບ. ເຈົ້າຂອງຊ່ອງຈະບໍ່ຮູ້ວ່າໃຜເປັນຜູ້ສົ່ງ.",
+  "feed.reportSend": "ລາຍງານ",
+  "feed.reported": "ຂອບໃຈ. ສົ່ງລາຍງານຂອງທ່ານແລ້ວ.",
+  "feed.followed": "ກຳລັງຕິດຕາມ {name}",
+  "feed.unfollowed": "ເລີກຕິດຕາມ {name} ແລ້ວ",
+  "feed.muted": "ປິດສຽງ {name} ແລ້ວ",
+  "feed.unmuted": "ເປີດສຽງ {name} ແລ້ວ",
+  "post.picture": "ຮູບຈາກ {name}",
+  "post.addReaction": "ເພີ່ມປະຕິກິລິຍາ",
+  "post.chooseReaction": "ເລືອກປະຕິກິລິຍາ",
+  "composer.placeholder": "ຂຽນໂພສ",
+  "composer.attach": "ແນບຮູບ",
+  "composer.remove": "ລຶບຮູບ",
+  "composer.post": "ໂພສ",
+  "composer.posting": "ກຳລັງໂພສ…",
+  "create.title": "ສ້າງຊ່ອງ",
+  "create.name": "ຊື່ຊ່ອງ",
+  "create.description": "ຄຳອະທິບາຍ (ບໍ່ບັງຄັບ)",
+  "create.visibility": "ໃຜຊອກຫາຊ່ອງນີ້ເຫັນໄດ້",
+  "create.discoverable": "ຄົ້ນພົບໄດ້",
+  "create.discoverableText": "ສະແດງໃນ ຄົ້ນພົບ ສຳລັບທຸກຄົນໃນ Parley.",
+  "create.linkOnly": "ສະເພາະລິ້ງເຊີນ",
+  "create.linkOnlyText": "ມີແຕ່ຄົນທີ່ມີລິ້ງເທົ່ານັ້ນທີ່ຊອກຫາຊ່ອງນີ້ເຫັນ.",
+  "create.note": "ທຸກຄົນທີ່ຕິດຕາມຊ່ອງນີ້ອ່ານໂພສໄດ້. ໂພສບໍ່ໄດ້ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງຄືກັບແຊັດ.",
+  "create.submit": "ສ້າງ",
+  "create.creating": "ກຳລັງສ້າງ…",
+  "create.ready": "{name} ພ້ອມໃຊ້ງານແລ້ວ",
+  "post.menu": "ຕົວເລືອກໂພສ",
+  "post.edit": "ແກ້ໄຂ",
+  "post.editTitle": "ແກ້ໄຂໂພສ",
+  "post.editNote": "ຜູ້ຕິດຕາມຈະເຫັນວ່າໂພສນີ້ຖືກແກ້ໄຂ.",
+  "post.edited": "ອັບເດດໂພສແລ້ວ",
+  "post.editedAt": "ແກ້ໄຂແລ້ວ · {time}",
+  "post.deleteTitle": "ລຶບໂພສນີ້ບໍ?",
+  "post.deleteText": "ໂພສ ແລະ ປະຕິກິລິຍາຈະຖືກລຶບສຳລັບທຸກຄົນທີ່ຕິດຕາມຊ່ອງນີ້.",
+  "post.deleted": "ລຶບໂພສແລ້ວ",
+  "post.copied": "ຄັດລອກແລ້ວ",
+  "post.views_one": "ຜູ້ຕິດຕາມ {count} ຄົນເບິ່ງແລ້ວ",
+  "post.views_other": "ຜູ້ຕິດຕາມ {count} ຄົນເບິ່ງແລ້ວ",
 };

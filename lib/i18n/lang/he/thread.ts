@@ -7,35 +7,43 @@ export const he: Translation<typeof en> = {
   "scam.block": "חסום",
   "scam.report": "דווח",
   "scam.trust": "סמוך על הצ'אט הזה",
-  gone: "הצ'אט הזה כבר אינו כאן",
+  "gone": "הצ'אט הזה כבר אינו כאן",
   "goneText": "ייתכן שהוא נמחק, או שהקישור שגוי. שאר הצ'אטים שלך נמצאים ברשימה.",
-  label: "צ'אט עם {name}",
-  blocked: "חסום",
-  tapForInfo: "הקש לפרטים",
-  channelSubtitle_one: "{count} חבר · הכרזות",
-  channelSubtitle_other: "{count} חברים · הכרזות",
-  noLongerIn: "אינך חבר בקבוצה הזו יותר",
-  justYou: "רק אתה",
-  typingNames_one: "{names} מקליד",
-  typingNames_other: "{names} מקלידים",
-  typingNamed: "{name} מקליד",
-  typingSomeone: "מישהו מקליד",
-  recordingNames_one: "{names} מקליט אודיו",
-  recordingNames_other: "{names} מקליטים אודיו",
-  moreOptions: "אפשרויות נוספות",
-  youBlocked: "חסמת את {name}.",
-  unblock: "בטל חסימה",
-  adminsOnlyChannel: "רק מנהלים יכולים לפרסם בערוץ הזה.",
-  adminsOnlySend: "רק מנהלים יכולים לשלוח הודעות",
-  clearBody: "ההודעות יוסרו מהעותק שלך של הצ'אט. הצ'אט נשאר ברשימה שלך.",
-  edited: "נערך",
-  forwarded: "הועבר הלאה",
-  someone: "מישהו",
-  statusQuote: "{name} · סטטוס",
-  unreadDivider_one: "{count} הודעה שלא נקראה",
-  unreadDivider_other: "{count} הודעות שלא נקראו",
-  deleteMany_one: "למחוק {count} הודעה?",
-  deleteMany_other: "למחוק {count} הודעות?",
+  "label": "צ'אט עם {name}",
+  "blocked": "חסום",
+  "tapForInfo": "הקש לפרטים",
+  "channelSubtitle_one": "{count} חבר · הכרזות",
+  "channelSubtitle_other": "{count} חברים · הכרזות",
+  "noLongerIn": "אינך חבר בקבוצה הזו יותר",
+  "justYou": "רק אתה",
+  "typingNames_one": "{names} מקליד",
+  "typingNames_other": "{names} מקלידים",
+  "typingNamed": "{name} מקליד",
+  "typingSomeone": "מישהו מקליד",
+  "recordingNames_one": "{names} מקליט אודיו",
+  "recordingNames_other": "{names} מקליטים אודיו",
+  "recordingVideoNames_one": "{names} מקליט וידאו",
+  "recordingVideoNames_other": "{names} מקליטים וידאו",
+  "moreOptions": "אפשרויות נוספות",
+  "youBlocked": "חסמת את {name}.",
+  "unblock": "בטל חסימה",
+  "adminsOnlyChannel": "רק מנהלים יכולים לפרסם בערוץ הזה.",
+  "adminsOnlySend": "רק מנהלים יכולים לשלוח הודעות",
+  "clearBody": "ההודעות יוסרו מהעותק שלך של הצ'אט. הצ'אט נשאר ברשימה שלך.",
+  "edited": "נערך",
+  "forwarded": "הועבר הלאה",
+  "someone": "מישהו",
+  "statusQuote": "{name} · סטטוס",
+  "statusAnswer": "{name} · שאלה",
+  "statusMention.label": "אזכור בסטטוס",
+  "statusMention.theirs": "{name} תייג/ה אותך בסטטוס",
+  "statusMention.mine": "תייגת אותו/ה בסטטוס שלך",
+  "statusMention.view": "הצג",
+  "statusMention.gone": "עדכון הסטטוס הזה הסתיים.",
+  "unreadDivider_one": "{count} הודעה שלא נקראה",
+  "unreadDivider_other": "{count} הודעות שלא נקראו",
+  "deleteMany_one": "למחוק {count} הודעה?",
+  "deleteMany_other": "למחוק {count} הודעות?",
   "call.video": "שיחת וידאו",
   "call.voice": "שיחה קולית",
   "search.inChat": "חפש בצ'אט",
@@ -44,6 +52,11 @@ export const he: Translation<typeof en> = {
   "search.found_other": "נמצאו {count} תוצאות",
   "search.close": "סגור חיפוש",
   "search.none": "אין הודעות תואמות.",
+  "search.byDate": "חיפוש לפי תאריך",
+  "search.byDateTitle": "עבור לתאריך",
+  "search.byDateEmpty": "עדיין אין כאן הודעות.",
+  "search.byDateNote": "בחר יום עם הודעות, אחורה עד {from}, כדי לעבור להודעה הראשונה בו.",
+  "search.filters": "מסנני חיפוש",
   "select.cancel": "בטל בחירה",
   "pinned.go": "עבור להודעה המוצמדת",
   "pinned.one": "הודעה מוצמדת",
@@ -61,13 +74,18 @@ export const he: Translation<typeof en> = {
   "scheduled.on": "שיחה ביום {day} בשעה {time}",
   "scheduled.video": "וידאו",
   "scheduled.voice": "קולית",
+  "intro.encrypted": "ההודעות והשיחות מוצפנות מקצה לקצה. רק האנשים בצ'אט הזה יכולים לקרוא אותן, להאזין להן או לשתף אותן.",
+  "intro.learnMore": "מידע נוסף",
   "intro.channel": "רק מנהלים מפרסמים בערוץ הזה.",
+  "intro.encryptedGroup": "ההודעות והשיחות מוצפנות מקצה לקצה. רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן.",
+  "intro.sealed": "הודעות ושיחות מוצפנות מקצה לקצה.",
+  "intro.sealedGroup": "הודעות ושיחות בקבוצה הזו מוצפנות מקצה לקצה.",
   "intro.self": "רק אתה יכול לקרוא את מה שאתה כותב כאן.",
   "intro.disappearing": "נעלמות אחרי {length}",
   "export.deleted": "(נמחקה)",
   "forward.title": "העבר אל",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "הצג עוד",
+  "text.less": "הצג פחות",
   "forward.done_one": "הועברה",
   "forward.done_other": "הועברו {count} הודעות",
   "forward.partial_one": "הועברה {count}. הודעות לצפייה חד-פעמית ומיקומים חיים אי אפשר להעביר הלאה.",
@@ -97,6 +115,7 @@ export const he: Translation<typeof en> = {
   "preview.document": "מסמך",
   "preview.voice": "הודעה קולית",
   "preview.voiceLength": "הודעה קולית · {seconds} שנ׳",
+  "preview.videoNote": "הודעת וידאו",
   "preview.contact": "איש קשר",
   "preview.contactNamed": "איש קשר · {name}",
   "preview.poll": "סקר",
@@ -108,6 +127,7 @@ export const he: Translation<typeof en> = {
   "preview.liveEnded": "המיקום החי הסתיים",
   "preview.sticker": "סטיקר",
   "preview.message": "הודעה",
+  "preview.statusMention": "אזכור בסטטוס",
   "waiting": "ממתין להודעה הזו. זה יכול לקחת זמן.",
   "askAgain": "בקש שוב",
   "askedAgain": "נשאל שוב. ההודעה תגיע כשהמכשיר שלהם יהיה מחובר.",
@@ -116,10 +136,57 @@ export const he: Translation<typeof en> = {
   "event.send": "שלח אירוע",
   "event.title": "שם האירוע",
   "event.place": "מקום (לא חובה)",
+  "event.past": "בחר שעה שעדיין לא עברה.",
   "event.going": "מגיע",
   "event.maybe": "אולי",
   "event.cantGo": "לא מגיע",
   "event.goingNames": "מגיעים: {names}",
+  "event.remind.title": "הזכר לי",
+  "event.remind.atTime": "בזמן האירוע",
+  "event.remind.min15": "15 דקות לפני",
+  "event.remind.hour1": "שעה לפני",
+  "event.remind.day1": "יום לפני",
+  "event.remind.none": "אל תזכיר לי",
+  "event.remind.on": "תזכורת · {when}",
+  "event.remind.off": "הזכר לי",
+  "event.remind.done": "תקבל תזכורת {when}",
+  "event.remind.alertTitle": "תזכורת לאירוע",
+  "event.remind.startsNow": "מתחיל עכשיו · {time}",
+  "event.remind.startsAt": "מתחיל ב-{time}",
+  "event.remind.startsTomorrow": "מתחיל מחר ב-{time}",
+  "event.remind.open": "פתח אירוע",
+  "event.remind.form": "הזכר למי שמגיעים",
+  "event.remind.formHint": "כל מי שענה “מגיע” יקבל תזכורת בזמן הזה. כל אחד יכול לשנות את שלו.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "הוסף ליומן",
+  "event.calendar.title": "הוספה ליומן",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "פותח את Google Calendar עם פרטי האירוע ממולאים",
+  "event.calendar.file": "קובץ יומן (.ics)",
+  "event.calendar.fileHint": "עבור Apple Calendar, Outlook ורוב אפליקציות היומן",
+  "event.calendar.note": "השם, השעה והמקום של האירוע יוצאים מ-Parley אל היומן שתבחר.",
+  "event.calendar.saved": "קובץ היומן נשמר",
+  "event.calendar.from": "מצ'אט ב-Parley",
+  "event.past.card": "האירוע הזה כבר עבר",
   "doc.pages_one": "{count} עמוד",
   "doc.pages_other": "{count} עמודים",
   "doc.download": "הורד",
@@ -174,6 +241,24 @@ export const he: Translation<typeof en> = {
   "voice.locked": "מקליט. שלח אותה כשתסיים.",
   "voice.cancelled": "ההקלטה נמחקה",
   "voice.level": "עוצמת קול",
+  "videoNote.record": "הקלט הודעת וידאו",
+  "videoNote.holdHint": "החזק כדי להקליט וידאו, שחרר כדי לשלוח",
+  "videoNote.switchToVideo": "עבור להודעת וידאו",
+  "videoNote.switchToVoice": "עבור להודעה קולית",
+  "videoNote.send": "שלח הודעת וידאו",
+  "videoNote.flip": "החלף מצלמה",
+  "videoNote.camera": "תצוגה מקדימה של המצלמה",
+  "videoNote.time": "זמן הקלטה",
+  "videoNote.locked": "מקליט הודעת וידאו. שלח אותה כשתסיים.",
+  "videoNote.hold": "מקליט הודעת וידאו. שחרר כדי לשלוח.",
+  "videoNote.limitSent": "הודעות וידאו יכולות להיות באורך של עד דקה אחת, ולכן ההודעה שלך נשלחה.",
+  "videoNote.play": "נגן הודעת וידאו",
+  "videoNote.pause": "השהה הודעת וידאו",
+  "videoNote.length": "הודעת וידאו · {length}",
+  "videoNote.load": "טען הודעת וידאו",
+  "videoNote.muted": "מתנגן ללא קול",
+  "videoNote.yours": "הודעת הווידאו שלך",
+  "videoNote.theirs": "הודעת וידאו",
   "mention.message": "שלח הודעה ל-{name}",
   "mention.everyone": "כל מי שבקבוצה הזו",
   "mention.list": "תייג מישהו",
@@ -204,6 +289,21 @@ export const he: Translation<typeof en> = {
   "location.shareLive": "שתף מיקום חי",
   "location.liveHint": "מתעדכן כאן בערך כל 15 שניות, כש-Parley פתוח במכשיר הזה.",
   "location.liveFor": "שתף מיקום חי למשך",
+  "location.openGoogle": "פתח ב-Google Maps",
+  "location.modes": "מה לשתף",
+  "location.mode.current": "נוכחי",
+  "location.mode.live": "חי",
+  "location.mode.search": "חיפוש",
+  "location.mode.pin": "סמן נקודה",
+  "location.searchPlaceholder": "חפש מקום",
+  "location.searchTitle": "חיפוש מקום",
+  "location.searchHint": "הקלד מקום או כתובת. התוצאות מופיעות תוך כדי הקלדה.",
+  "location.searchEmpty": "אין תוצאות ל-“{query}”.",
+  "location.searchFailed": "חיפוש מקומות לא זמין כרגע. נסה שוב בעוד רגע.",
+  "location.sendPlace": "שלח את המקום הזה",
+  "location.pinHint": "גרור את המפה עד שהסיכה נמצאת על הנקודה שברצונך לשלוח.",
+  "location.sendSpot": "שלח את הנקודה הזו",
+  "location.pinned": "נקודה מסומנת",
   "emoji.smileys": "פרצופים",
   "emoji.gestures": "תנועות יד",
   "emoji.hearts": "לבבות",
@@ -237,11 +337,53 @@ export const he: Translation<typeof en> = {
   "contactSheet.contacts": "אנשי קשר",
   "contactSheet.noMatch": "אף אחד לא תואם לזה עדיין.",
   "contactSheet.empty": "אנשי הקשר שלך יופיעו כאן אחרי שצ'טת או התקשרת למישהו.",
+  "sticker.search": "חפש סטיקרים",
+  "sticker.searchNote": "החיפוש מתבצע לפי שמות הסטיקרים",
+  "sticker.noResults": "אין סטיקרים שתואמים ל-“{query}”",
+  "sticker.sections": "חבילות סטיקרים",
+  "sticker.recent": "אחרונים",
+  "sticker.favourites": "מועדפים",
+  "sticker.yours": "הסטיקרים שלך",
+  "sticker.create": "צור",
+  "sticker.createLabel": "צור סטיקר מתמונה",
+  "sticker.sendNamed": "שלח סטיקר: {name}",
+  "sticker.sendPicture": "שלח את הסטיקר הזה",
+  "sticker.addFavourite": "הוסף למועדפים",
+  "sticker.removeFavourite": "הסר מהמועדפים",
+  "sticker.favourited": "נוסף לסטיקרים המועדפים",
+  "sticker.unfavourited": "הוסר מהסטיקרים המועדפים",
+  "sticker.favouriteFailed": "לא ניתן היה לשמור את הסטיקר הזה במכשיר הזה.",
+  "sticker.delete": "מחק סטיקר",
+  "sticker.deleted": "הסטיקר נמחק",
+  "sticker.credit": "סטיקרים מונפשים מ-Noto Emoji של Google, ברישיון CC BY 4.0",
+  "stickerMaker.title": "סטיקר חדש",
+  "stickerMaker.preview": "כך ייראה הסטיקר שלך",
+  "stickerMaker.hint": "גרור את התמונה כדי למקם אותה. צבוט או השתמש במחוון כדי להגדיל.",
+  "stickerMaker.zoom": "זום",
+  "stickerMaker.zoomIn": "הגדל",
+  "stickerMaker.zoomOut": "הקטן",
+  "stickerMaker.shape": "צורת הסטיקר",
+  "stickerMaker.rounded": "מעוגל",
+  "stickerMaker.cutOut": "גזירת דמות",
+  "stickerMaker.cutting": "מאתר את הדמות…",
+  "stickerMaker.noPerson": "אין בתמונה הזו אף אחד לגזור, לכן הסטיקר יישאר מעוגל.",
+  "stickerMaker.cutFailed": "גזירה לא זמינה במכשיר הזה, לכן הסטיקר יישאר מעוגל.",
+  "stickerMaker.outline": "קו מתאר לבן",
+  "stickerMaker.send": "שלח סטיקר",
   "wallpaper.title": "ערכת נושא לצ'אט",
   "wallpaper.applied": "{name} הוחל",
   "wallpaper.chatOnly": "ערכות נושא חלות על הצ'אט הזה בלבד.",
   "wallpaper.defaultHint": "משמש לצ'אטים בלי ערכת נושא משלהם.",
   "wallpaper.default": "ברירת מחדל",
+  "wallpaper.doodles": "שרבוטים",
+  "wallpaper.sage": "מרווה",
+  "wallpaper.mint": "מנטה",
+  "wallpaper.sky": "שמיים",
+  "wallpaper.iris": "אירוס",
+  "wallpaper.lavender": "לבנדר",
+  "wallpaper.blush": "סומק",
+  "wallpaper.peach": "אפרסק",
+  "wallpaper.butter": "חמאה",
   "wallpaper.paper": "נייר",
   "wallpaper.dusk": "דמדומים",
   "wallpaper.ocean": "אוקיינוס",
@@ -268,11 +410,11 @@ export const he: Translation<typeof en> = {
   "info.sentToChannel_one": "נשלחה ל-{count} אדם נוסף בערוץ הזה.",
   "info.sentToChannel_other": "נשלחה ל-{count} אנשים נוספים בערוץ הזה.",
   "preview.deletedYou": "מחקת את ההודעה הזו",
-  deleteOne: "למחוק הודעה?",
-  scrollDown: "עבור להודעה החדשה ביותר",
+  "deleteOne": "למחוק הודעה?",
+  "scrollDown": "עבור להודעה החדשה ביותר",
   "messages": "הודעות",
-  newBelow_one: "{count} הודעה חדשה",
-  newBelow_other: "{count} הודעות חדשות",
+  "newBelow_one": "{count} הודעה חדשה",
+  "newBelow_other": "{count} הודעות חדשות",
   "react.more": "תגובות נוספות",
   "react.title": "תגובות",
   "react.all": "הכול {count}",
@@ -309,399 +451,302 @@ export const he: Translation<typeof en> = {
   "schedule.period": "AM או PM",
   "info.noTime": "הזמן לא נרשם",
   "msg.privately": "שלח הודעה בפרטי",
-  "recordingVideoNames_one": "{names} מקליט וידאו",
-  "recordingVideoNames_other": "{names} מקליטים וידאו",
-  "preview.videoNote": "הודעת וידאו",
-  "videoNote.record": "הקלט הודעת וידאו",
-  "videoNote.holdHint": "החזק כדי להקליט וידאו, שחרר כדי לשלוח",
-  "videoNote.switchToVideo": "עבור להודעת וידאו",
-  "videoNote.switchToVoice": "עבור להודעה קולית",
-  "videoNote.send": "שלח הודעת וידאו",
-  "videoNote.flip": "החלף מצלמה",
-  "videoNote.camera": "תצוגה מקדימה של המצלמה",
-  "videoNote.time": "זמן הקלטה",
-  "videoNote.locked": "מקליט הודעת וידאו. שלח אותה כשתסיים.",
-  "videoNote.hold": "מקליט הודעת וידאו. שחרר כדי לשלוח.",
-  "videoNote.limitSent": "הודעות וידאו יכולות להיות באורך של עד דקה אחת, ולכן ההודעה שלך נשלחה.",
-  "videoNote.play": "נגן הודעת וידאו",
-  "videoNote.pause": "השהה הודעת וידאו",
-  "videoNote.length": "הודעת וידאו · {length}",
-  "videoNote.load": "טען הודעת וידאו",
-  "videoNote.muted": "מתנגן ללא קול",
-  "videoNote.yours": "הודעת הווידאו שלך",
-  "videoNote.theirs": "הודעת וידאו",
-  "intro.encrypted": "ההודעות והשיחות מוצפנות מקצה לקצה. רק האנשים בצ'אט הזה יכולים לקרוא אותן, להאזין להן או לשתף אותן.",
-  "intro.learnMore": "מידע נוסף",
-  "intro.encryptedGroup": "ההודעות והשיחות מוצפנות מקצה לקצה. רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "בחר שעה שעדיין לא עברה.",
-  "wallpaper.doodles": "שרבוטים",
-  "wallpaper.sage": "מרווה",
-  "wallpaper.mint": "מנטה",
-  "wallpaper.sky": "שמיים",
-  "wallpaper.iris": "אירוס",
-  "wallpaper.lavender": "לבנדר",
-  "wallpaper.blush": "סומק",
-  "wallpaper.peach": "אפרסק",
-  "wallpaper.butter": "חמאה",
-  "sticker.search": "חפש סטיקרים",
-  "sticker.searchNote": "החיפוש מתבצע לפי שמות הסטיקרים",
-  "sticker.noResults": "אין סטיקרים שתואמים ל-“{query}”",
-  "sticker.sections": "חבילות סטיקרים",
-  "sticker.recent": "אחרונים",
-  "sticker.favourites": "מועדפים",
-  "sticker.yours": "הסטיקרים שלך",
-  "sticker.create": "צור",
-  "sticker.createLabel": "צור סטיקר מתמונה",
-  "sticker.sendNamed": "שלח סטיקר: {name}",
-  "sticker.addFavourite": "הוסף למועדפים",
-  "sticker.removeFavourite": "הסר מהמועדפים",
-  "sticker.favourited": "נוסף לסטיקרים המועדפים",
-  "sticker.unfavourited": "הוסר מהסטיקרים המועדפים",
-  "sticker.favouriteFailed": "לא ניתן היה לשמור את הסטיקר הזה במכשיר הזה.",
-  "sticker.delete": "מחק סטיקר",
-  "sticker.deleted": "הסטיקר נמחק",
-  "sticker.credit": "סטיקרים מונפשים מ-Noto Emoji של Google, ברישיון CC BY 4.0",
-  "stickerMaker.title": "סטיקר חדש",
-  "stickerMaker.preview": "כך ייראה הסטיקר שלך",
-  "stickerMaker.hint": "גרור את התמונה כדי למקם אותה. צבוט או השתמש במחוון כדי להגדיל.",
-  "stickerMaker.zoom": "זום",
-  "stickerMaker.zoomIn": "הגדל",
-  "stickerMaker.zoomOut": "הקטן",
-  "stickerMaker.shape": "צורת הסטיקר",
-  "stickerMaker.rounded": "מעוגל",
-  "stickerMaker.cutOut": "גזירת דמות",
-  "stickerMaker.cutting": "מאתר את הדמות…",
-  "stickerMaker.noPerson": "אין בתמונה הזו אף אחד לגזור, לכן הסטיקר יישאר מעוגל.",
-  "stickerMaker.cutFailed": "גזירה לא זמינה במכשיר הזה, לכן הסטיקר יישאר מעוגל.",
-  "stickerMaker.outline": "קו מתאר לבן",
-  "stickerMaker.send": "שלח סטיקר",
-  "sticker.sendPicture": "שלח את הסטיקר הזה",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "הועברה פעמים רבות",
+  "forward.search": "חפש צ'אטים",
+  "forward.picked": "צ'אטים שנבחרו",
+  "forward.chats": "צ'אטים",
+  "forward.unpick": "הסר את {name}",
+  "forward.send": "שלח",
+  "forward.count": "{n} מתוך {max}",
+  "forward.pickOne": "בחר צ'אט אחד",
+  "forward.pickUpTo": "בחר עד {count} צ'אטים",
+  "forward.forwardedNote": "ההודעה הזו כבר הועברה בעבר, ולכן אפשר להעביר אותה לקבוצה אחת בכל פעם.",
+  "forward.manyNote": "הועברה פעמים רבות. כדי להאט שמועות, אפשר להעביר אותה לצ'אט אחד בכל פעם.",
+  "forward.limitChats": "אפשר להעביר לעד {count} צ'אטים בכל פעם",
+  "forward.limitGroups": "הודעה שהועברה אפשר להעביר לקבוצה אחת בכל פעם",
+  "forward.noMatch": "אין צ'אטים שתואמים ל-“{query}”",
+  "forward.noChats": "עדיין אין צ'אטים להעברה",
+  "forward.doneChats_one": "הועברה ל-{count} צ'אט",
+  "forward.doneChats_other": "הועברה ל-{count} צ'אטים",
+  "forward.doneChats_two": "הועברה ל-{count} צ'אטים",
+  "searchWeb.action": "חפש באינטרנט",
+  "searchWeb.title": "לחפש באינטרנט?",
+  "searchWeb.body": "המילים של ההודעה הזו נשלחות ל-Google בלשונית חדשה, מחוץ ל-Parley, כדי שתוכל לבדוק אם הן נכונות. שום דבר אחר מהצ'אט לא נשלח איתן.",
+  "searchWeb.go": "חפש",
+  "preview.payment": "תשלום",
+  "preview.paymentRequest": "בקשת תשלום",
+  "pay.preview.request": "בקשה ל-{amount}",
+  "pay.preview.send": "תשלום של {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "תשלום",
+  "pay.copyId": "העתק מזהה UPI",
+  "pay.note.unverified": "Parley לא מעביר כסף ולא רואה תשלומים. “שולם” ו“התקבל” הם מה שאנשים מקישים כאן, אז בדוק באפליקציית UPI או בבנק לפני שאתה סומך עליהם.",
+  "pay.note.appRefuses": "אם אפליקציית UPI שלך לא פותחת את התשלום הזה, שלם ל-{id} מהאפליקציה בעצמך, או סרוק את קוד ה-QR.",
+  "pay.chooser": "שלם באמצעות",
+  "pay.payShare": "שלם {amount}",
+  "pay.payWithUpi": "שלם עם UPI",
+  "pay.iPaid": "שילמתי",
+  "pay.shareId": "שתף את מזהה ה-UPI שלי",
+  "pay.shared": "מזהה ה-UPI שלך נמצא בכרטיס",
+  "pay.received": "התקבל",
+  "pay.notReceived": "לא התקבל",
+  "pay.label.send": "תשלום",
+  "pay.label.split_one": "חלוקת חשבון · {count} אדם",
+  "pay.label.split_other": "חלוקת חשבון · {count} אנשים",
+  "pay.label.split_two": "חלוקת חשבון · {count} אנשים",
+  "pay.label.request": "בקשת תשלום",
+  "pay.stranger.title": "{name} אינו באנשי הקשר שלך.",
+  "pay.stranger.body": "שלם רק לאנשים שאתה מכיר.",
+  "pay.stranger.bodySend": "אף פעם אין צורך ב-PIN או בקוד כדי לקבל כסף.",
+  "pay.details": "פרטים",
+  "pay.detailsTitle": "פרטי התשלום",
+  "pay.qr.title": "תשלום עם UPI",
+  "pay.qr.noApp": "לא נפתחה אפליקציית UPI בטלפון הזה. סרוק את הקוד הזה מטלפון שיש בו אחת.",
+  "pay.noAppToast": "אין אפליקציית UPI בטלפון הזה. בפרטי הכרטיס יש קוד QR לסריקה מטלפון אחר.",
+  "pay.qr.to": "אל {name}",
+  "pay.qr.toFor": "אל {name} · {note}",
+  "pay.qr.label": "קוד QR של UPI לתשלום {amount} אל {name}",
+  "pay.qr.scan": "סרוק עם כל אפליקציית UPI",
+  "pay.qr.scanShare": "סרוק כדי לשלם {amount} מטלפון אחר",
+  "pay.upiId": "מזהה UPI",
+  "pay.strangerSheet.title": "לשלם למישהו שאינך מכיר?",
+  "pay.strangerSheet.body": "{name} אינו באנשי הקשר שלך. נוכלים שולחים בקשות תשלום שנראות אמיתיות: שלם רק אם אתה יודע מי זה ולמה זה.",
+  "pay.strangerSheet.tip1": "אפליקציית UPI שלך מציגה את החשבון שאליו אתה משלם. בדוק את השם לפני שאתה מזין את ה-PIN.",
+  "pay.strangerSheet.tip2": "אף פעם לא מזינים PIN של UPI כדי לקבל כסף.",
+  "pay.strangerSheet.payAnyway": "שלם בכל זאת",
+  "pay.cancel.title": "לבטל את הבקשה הזו?",
+  "pay.cancel.body": "בכרטיס יופיע שהיא בוטלה, ואף אחד לא יוכל לשלם אותה מ-Parley יותר.",
+  "pay.cancel.action": "בטל בקשה",
+  "pay.cancel.sendTitle": "לבטל את התשלום הזה?",
+  "pay.cancel.sendBody": "בכרטיס יופיע שהוא בוטל. אם כבר שילמת באפליקציית UPI שלך, זה לא מבטל את התשלום.",
+  "pay.cancel.sendAction": "בטל תשלום",
+  "pay.status.due": "טרם שולם",
+  "pay.status.dueYou": "טרם שולם",
+  "pay.status.waiting": "ממתין ש-{name} ישלם",
+  "pay.status.paid": "שולם · ממתין לאישור של {name}",
+  "pay.status.paidYou": "שולם · ממתין לאישור שלך",
+  "pay.status.received": "התקבל · אושר על ידי {name}",
+  "pay.status.receivedYou": "התקבל · אישרת",
+  "pay.status.missing": "{name} אומר/ת שזה לא הגיע",
+  "pay.status.missingYou": "אמרת שזה לא הגיע",
+  "pay.status.declined": "{name} דחה/תה",
+  "pay.status.declinedYou": "דחית",
+  "pay.status.askedId": "{name} רוצה לשלם לך. שתף את מזהה ה-UPI שלך כדי לקבל.",
+  "pay.status.waitingId": "ממתין למזהה ה-UPI של {name}",
+  "pay.status.cancelled": "{name} ביטל/ה את הבקשה הזו",
+  "pay.status.cancelledYou": "ביטלת את הבקשה הזו",
+  "pay.status.cancelledSend": "{name} ביטל/ה את התשלום הזה",
+  "pay.status.cancelledSendYou": "ביטלת את התשלום הזה",
+  "pay.status.cancelledSplit": "בוטל",
+  "pay.tally": "{received} מתוך {total} התקבלו",
+  "pay.confirmShort": "אשר",
+  "pay.chip.due": "לא שולם",
+  "pay.chip.paid": "שולם",
+  "pay.chip.received": "התקבל",
+  "pay.chip.missing": "לא התקבל",
+  "pay.chip.declined": "נדחה",
+  "pay.paid.title": "סמן כשולם",
+  "pay.paid.body": "הודע ל-{name} ששילמת {amount}. יתבקש אישור שהתשלום הגיע.",
+  "pay.paid.utr": "מזהה עסקת UPI (לא חובה)",
+  "pay.paid.utrHint": "מספר UTR בן 12 ספרות או מזהה העסקה שאפליקציית UPI שלך מציגה אחרי התשלום.",
+  "pay.paid.notYet": "עדיין לא",
+  "pay.confirm.title": "תשלום מ-{name}",
+  "pay.confirm.said": "{name} אומר/ת ששילם/ה לך {amount}. האם זה הגיע לחשבון שלך?",
+  "pay.confirm.notSaid": "{name} עדיין לא אמר/ה ששילם/ה {amount}. סמן כהתקבל אם זה הגיע אליך בדרך אחרת.",
+  "pay.confirm.check": "בדוק קודם באפליקציית UPI או בבנק: Parley לא רואה תשלומים.",
+  "pay.utr": "מזהה עסקה",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "שולם · {time}",
+  "pay.detail.received": "התקבל · {time}",
+  "pay.detail.missing": "לא התקבל · {time}",
+  "pay.payTo": "שלם אל",
+  "pay.noIdYet": "עדיין לא שותף מזהה UPI",
+  "pay.from": "מאת",
+  "pay.who": "מי משלם",
+  "pay.markReceived": "סמן כהתקבל",
+  "pay.unpaid": "עדיין לא שילמתי",
+  "pay.decline": "דחה בקשה",
+  "pay.declineSend": "דחה תשלום",
+  "pay.sheetTitle": "תשלום",
+  "pay.form.request": "בקשת כסף",
+  "pay.form.send": "שליחת כסף",
+  "pay.form.payWho": "למי לשלם?",
+  "pay.form.total": "סך הכול",
+  "pay.form.amount": "סכום",
+  "pay.form.limit": "עד {max} לתשלום",
+  "pay.form.each_one": "{each} מאדם אחד",
+  "pay.form.each_other": "{each} מכל אחד מ-{count} אנשים",
+  "pay.form.each_two": "{each} מכל אחד מ-{count} אנשים",
+  "pay.form.eachWithYou_one": "{each} לכל אחד, חלוקה ל-{count} כולל אותך",
+  "pay.form.eachWithYou_other": "{each} לכל אחד, חלוקה ל-{count} כולל אותך",
+  "pay.form.eachWithYou_two": "{each} לכל אחד, חלוקה ל-{count} כולל אותך",
+  "pay.form.notePlaceholder": "בשביל מה זה? (לא חובה)",
+  "pay.form.note": "הערה",
+  "pay.form.splitWith": "חלק עם",
+  "pay.form.all": "הכול",
+  "pay.form.none": "ללא",
+  "pay.form.equally": "שווה בשווה",
+  "pay.form.custom": "סכומים מותאמים",
+  "pay.form.withMe": "כלול את החלק שלי",
+  "pay.form.withMeSub": "שילמת את החשבון ושומר את החלק שלך",
+  "pay.form.shareOf": "החלק של {name}",
+  "pay.form.paidTo": "שולם למזהה ה-UPI שלך",
+  "pay.form.change": "שנה",
+  "pay.form.savedForNext": "נשמר בהגדרות ← תשלומים לפעם הבאה. אנשים רואים אותו רק בכרטיסים ששלחת להם.",
+  "pay.form.idFromCard": "מכרטיס תשלום ש-{name} שלח",
+  "pay.form.noIdKnown": "{name} עדיין לא שיתף/ה איתך מזהה UPI. Parley יבקש אותו בכרטיס, ותוכל לשלם ברגע שישתף/תשתף.",
+  "pay.form.footnote": "אתה משלם ומקבל תשלום באפליקציית UPI שלך. Parley אף פעם לא רואה את פרטי הבנק או ה-PIN שלך.",
+  "pay.form.pickSomeone": "בחר לפחות אדם אחד.",
+  "pay.form.pickPayee": "בחר למי אתה משלם.",
+  "pay.form.enterAmount": "הזן סכום.",
+  "pay.form.range": "הזן סכום בין {min} ל-{max}.",
+  "pay.form.shareRange": "החלק של כל אדם חייב להיות בין {min} ל-{max}.",
+  "pay.form.requestAmount": "בקש {amount}",
+  "pay.form.requestAction": "בקש כסף",
+  "pay.form.payAmount": "שלם {amount}",
+  "pay.form.payAction": "שלם",
+  "pay.form.askId": "בקש מ-{name} את מזהה ה-UPI",
+  "wallpaper.tabs": "חלקי ערכת הנושא",
+  "wallpaper.tabBackground": "רקע",
+  "wallpaper.tabChat": "צ'אט",
+  "wallpaper.bubble.classic": "קלאסי",
+  "wallpaper.bubble.soft": "רך",
+  "wallpaper.bubble.outline": "קו מתאר",
+  "wallpaper.bubble.glass": "זכוכית",
+  "wallpaper.bubble.sharp": "חד",
+  "wallpaper.bubble.pill": "גלולה",
+  "wallpaper.bubble.plain": "פשוט",
+  "wallpaper.bubble.original": "מקורי",
+  "wallpaper.bubble.candy": "ממתק",
+  "wallpaper.bubble.forest": "יער",
+  "wallpaper.bubbleApplied": "בועות {name} הוחלו",
+  "wallpaper.bubbleGroup": "סגנונות בועה",
+  "wallpaper.bubbleColours": "צבעים",
+  "wallpaper.customColour": "צבע מותאם",
+  "wallpaper.hue": "גוון",
+  "wallpaper.shade": "רוויה ובהירות",
+  "wallpaper.bubbleHint": "ההודעות שלך וההודעות שאתה מקבל יופיעו בסגנון הזה.",
+  "wallpaper.bubbleDefault": "ברירת מחדל ({name})",
+  "wallpaper.uploadTile": "העלאה",
+  "wallpaper.cat.basic": "בסיסי",
+  "wallpaper.poppy": "פרג",
+  "wallpaper.reeds": "קנים",
+  "wallpaper.wheat": "חיטה",
+  "wallpaper.dots": "נקודות",
+  "wallpaper.grid": "רשת",
+  "wallpaper.waves": "גלים",
+  "wallpaper.rings": "טבעות",
+  "wallpaper.circles": "עיגולים",
+  "wallpaper.triangles": "משולשים",
+  "wallpaper.diamonds": "מעוינים",
+  "wallpaper.cream": "שמנת",
+  "wallpaper.stone": "אבן",
+  "wallpaper.coral": "אלמוג",
+  "wallpaper.teal": "ירוק-כחול",
+  "wallpaper.rose": "ורד",
+  "wallpaper.fog": "ערפל",
+  "wallpaper.sand": "חול",
+  "wallpaper.pearl": "פנינה",
+  "wallpaper.cat.shapes": "צורות",
+  "wallpaper.fern": "שרך",
+  "wallpaper.olive": "זית",
+  "wallpaper.arches": "קשתות",
+  "wallpaper.bands": "פסים",
+  "wallpaper.blocks": "קוביות",
+  "wallpaper.orbit": "מסלול",
+  "wallpaper.cat.art": "יצירות",
+  "wallpaper.leaves": "עלים",
+  "wallpaper.sleepyOtter": "לוטרה מנומנמת",
+  "wallpaper.paperBoats": "סירות נייר",
+  "wallpaper.mossHillside": "גבעה מכוסה טחב",
+  "wallpaper.tangerineDunes": "דיונות מנדרינה",
+  "wallpaper.blueTiles": "אריחים כחולים",
+  "wallpaper.cherryBlossom": "פריחת דובדבן",
+  "wallpaper.nightHarbour": "נמל בלילה",
+  "wallpaper.lavenderClouds": "עננים בצבע לבנדר",
+  "wallpaper.mistyPines": "אורנים בערפל",
+  "wallpaper.openOcean": "ים פתוח",
+  "wallpaper.creamMarble": "שיש שמנת",
+  "wallpaper.linenPaper": "נייר פשתן",
+  "wallpaper.rainyNight": "לילה גשום",
+  "wallpaper.desertDunes": "דיונות מדבר",
+  "wallpaper.inkMountains": "הרי דיו",
+  "wallpaper.plumSilk": "משי שזיף",
+  "wallpaper.watercolourWash": "שטף צבעי מים",
+  "wallpaper.milkyWayLake": "אגם שביל החלב",
+  "wallpaper.northernLights": "זוהר צפוני",
+  "wallpaper.autumnBirches": "ליבנים בסתיו",
+  "wallpaper.pastelTerrazzo": "טראצו פסטל",
+  "wallpaper.monsteraShadow": "צל מונסטרה",
+  "wallpaper.monstera": "מונסטרה",
+  "wallpaper.garden": "גינה",
+  "wallpaper.scribbles": "סקיצה",
+  "wallpaper.bars": "מוטות",
+  "wallpaper.moon": "ירח",
+  "wallpaper.bubble.sticker": "סטיקר",
+  "wallpaper.bubble.pop": "פופ",
+  "wallpaper.bubble.neon": "ניאון",
+  "wallpaper.bubble.auto": "התאם לערכת הנושא",
+  "wallpaper.cat.basics": "בסיסיים",
+  "wallpaper.cat.colours": "צבעים",
+  "wallpaper.cat.custom": "צבע מותאם",
+  "wallpaper.cat.live": "חי",
+  "wallpaper.cat.photos": "התמונות שלך",
+  "wallpaper.custom": "צבע מותאם",
+  "wallpaper.custom.brightness": "בהירות",
+  "wallpaper.custom.swatch": "צבע {n}",
+  "wallpaper.live": "חי",
+  "wallpaper.aurora": "אורורה",
+  "wallpaper.tide": "גאות",
+  "wallpaper.glow": "הילה",
+  "wallpaper.select": "בחר",
+  "wallpaper.cancel": "ביטול",
+  "wallpaper.selected": "{n} נבחרו",
+  "wallpaper.deleteSelected": "מחק ({n})",
+  "wallpaper.photosDeleted": "התמונות נמחקו",
+  "wallpaper.photoN": "תמונה {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "עמוד {n} מתוך {count}",
+  "pdf.cantOpen": "אי אפשר לפתוח את ה-PDF הזה כאן.",
+  "pdf.share": "שתף",
+  "pdf.zoomIn": "הגדל",
+  "pdf.zoomOut": "הקטן",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley לא יכול להציג סוג קובץ כזה. פתח אותו באפליקציה אחרת, או שמור אותו.",
+  "doc.openElsewhere": "פתח באפליקציה אחרת",
+  "doc.cantRead": "אי אפשר להציג את הקובץ הזה כאן.",
+  "doc.cutShort": "מוצג תחילת קובץ ארוך. שמור אותו כדי לראות את כולו.",
+  "pinSheet.always": "עד שאבטל את ההצמדה",
+  "pinned.noEnd": "עד שמישהו יבטל את ההצמדה",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "ההצבעה נסגרת",
+  "poll.end.never": "אף פעם",
+  "poll.end.hour": "בעוד שעה",
+  "poll.end.day": "בעוד 24 שעות",
+  "poll.end.threeDays": "בעוד 3 ימים",
+  "poll.end.week": "בעוד 7 ימים",
+  "poll.endsAt": "{choice} · נסגרת {when}",
+  "poll.closed": "ההצבעה נסגרה",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "מספר הבטיחות של {name} השתנה. הקש כדי לבדוק.",
 };

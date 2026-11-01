@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ky: Translation<typeof en> = {
-  gone: "Бул чат мындан ары жок.",
-  lockedChat: "Кулпуланган чат",
-  groupInfo: "Топ жөнүндө маалымат",
-  contactInfo: "Байланыш жөнүндө маалымат",
-  channelInfo: "Канал жөнүндө маалымат",
-  backToChat: "Чатка кайтуу",
-  them: "алар",
-  admin: "Админ",
-  memberAdmin: "{name}, админ",
-  members_one: "{count} мүчө",
-  members_other: "{count} мүчө",
+  "gone": "Бул чат мындан ары жок.",
+  "lockedChat": "Кулпуланган чат",
+  "groupInfo": "Топ жөнүндө маалымат",
+  "contactInfo": "Байланыш жөнүндө маалымат",
+  "channelInfo": "Канал жөнүндө маалымат",
+  "backToChat": "Чатка кайтуу",
+  "them": "алар",
+  "admin": "Админ",
+  "memberAdmin": "{name}, админ",
+  "members_one": "{count} мүчө",
+  "members_other": "{count} мүчө",
   "subtitle.group_one": "Топ · {count} мүчө",
   "subtitle.group_other": "Топ · {count} мүчө",
   "subtitle.channel_one": "Канал · {count} мүчө",
   "subtitle.channel_other": "Канал · {count} мүчө",
-  partOf: "{name} курамында",
-  editName: "Топтун атын түзөтүү",
-  editDescription: "Топтун сүрөттөмөсүн түзөтүү",
+  "partOf": "{name} курамында",
+  "editName": "Топтун атын түзөтүү",
+  "editDescription": "Топтун сүрөттөмөсүн түзөтүү",
   "description.add": "Топтун сүрөттөмөсүн кошуу",
   "description.addHint": "Топтун эмне үчүн экенин адамдарга айтыңыз",
-  groupName: "Топтун аты",
-  groupDescription: "Топтун сүрөттөмөсү",
-  descriptionLabel: "Сүрөттөмө",
-  descriptionHint: "Топтогу бардыгы сүрөттөмөнү көрөт, ошондой эле чакыруу шилтемесин ачкан ар ким да көрөт.",
+  "groupName": "Топтун аты",
+  "groupDescription": "Топтун сүрөттөмөсү",
+  "descriptionLabel": "Сүрөттөмө",
+  "descriptionHint": "Топтогу бардыгы сүрөттөмөнү көрөт, ошондой эле чакыруу шилтемесин ачкан ар ким да көрөт.",
   "photo.updated": "Топтун сүрөтү жаңыланды",
   "photo.removed": "Топтун сүрөтү алып салынды",
   "action.audio": "Аудио",
   "action.video": "Видео",
   "action.schedule": "Пландоо",
   "action.addPeople": "Адамдарды кошуу",
-  addNoMatch: "Parley'де ушундай адам жок.",
-  added: "{name} кошулду",
-  addedSomeone: "Кошулду",
-  shortcutAdded: "Кыска жол Чаттарга кошулду",
-  shortcutHint: "Чаттардын жогору жагында көрүнөт",
-  disappearingAfter: "{length} кийин",
-  permissions: "Топтун укуктары",
-  export: "Чатты экспорттоо",
+  "addNoMatch": "Parley'де ушундай адам жок.",
+  "added": "{name} кошулду",
+  "addedSomeone": "Кошулду",
+  "shortcutAdded": "Кыска жол Чаттарга кошулду",
+  "shortcutHint": "Чаттардын жогору жагында көрүнөт",
+  "disappearingAfter": "{length} кийин",
+  "permissions": "Топтун укуктары",
+  "export": "Чатты экспорттоо",
   "joinApproval.title": "Жаңы мүчөлөрдү макулдашуу",
   "joinApproval.onHint": "Шилтеме менен кошулгандар админ макулдук бергенче күтөт.",
   "joinApproval.offHint": "Чакыруу шилтемеси бар ар ким кошула алат.",
@@ -52,8 +52,8 @@ export const ky: Translation<typeof en> = {
   "privacy.onHint": "Бул жерде экспорттоо, жөнөтүү жана медиаларды сактоо өчүк.",
   "privacy.offHint": "Бул чаттан экспорттоону, жөнөтүүнү жана медиаларды сактоону токтотуу.",
   "privacy.adminsOnly": "Муну болгону админдер өзгөртө алат.",
-  exported: "Чат экспортталды",
-  exportFile: "{name} - чаттын экспорту.txt",
+  "exported": "Чат экспортталды",
+  "exportFile": "{name} - чаттын экспорту.txt",
   "media.title": "Медиа, шилтемелер жана документтер",
   "media.none": "Азырынча сүрөттөр бөлүшүлгөн жок",
   "media.photos_one": "{count} сүрөт",
@@ -71,6 +71,13 @@ export const ky: Translation<typeof en> = {
   "encryption.explain": "Бул номерлерди {name} адамынын телефонундагылар менен салыштырыңыз. Дал келсе, бул чатты болгону сиз экөөңүз окуй аласыз.",
   "encryption.working": "Номер эсептелүүдө…",
   "encryption.failed": "Номер эсептелген жок. Бир аздан кийин кайра аракет кылыңыз.",
+  "encryption.groupTitle": "Билдирүүлөр жана чалуулар башынан аягына чейин шифрленген",
+  "encryption.groupExplain": "Аларды ушул топтогу адамдар гана окуй, уга же бөлүшө алат. Ал тургай Parley'дин сервери да муну кыла албайт.",
+  "encryption.groupSealed": "Башынан аягына чейин шифрленген",
+  "encryption.groupMessages": "Билдирүүлөр, сүрөттөр, видеолор, үн билдирүүлөрү жана документтер",
+  "encryption.groupPolls": "Сурамжылоолор жана бөлүшүлгөн жайгашкан жерлер",
+  "encryption.groupCalls": "Үн жана видео чалуулар",
+  "encryption.groupName": "Топтун аты жана сүрөттөмөсү",
   "block.title": "{name} бөгөттөлсүнбү?",
   "block.body": "Алар сизге жаза же чала алышпайт, ал эми сиз бири-биригиздин жаңылыктарыңызды көрбөйсүңөр.",
   "block.action": "Бөгөттөө",
@@ -178,7 +185,7 @@ export const ky: Translation<typeof en> = {
   "media.emptyDocsText": "Бул чатта бөлүшүлгөн документтер ушул жерде көрүнөт.",
   "media.emptyLinks": "Азырынча шилтемелер жок",
   "media.emptyLinksText": "Бул чатта жөнөтүлгөн шилтемелер ушул жерде көрүнөт.",
-  starredNone: "Жок",
+  "starredNone": "Жок",
   "bannerView": "{name} адамынын баннерин көрүү",
   "section.chat": "Чат жөндөөлөрү",
   "section.privacy": "Купуялык жана коопсуздук",
@@ -303,55 +310,48 @@ export const ky: Translation<typeof en> = {
   "delete.reportText": "Parley'ге эмне туура эмес экенин айтып, андан кийин чатты өчүрүңүз.",
   "delete.groupReport": "Кабарлоо, чыгуу жана өчүрүү",
   "delete.groupReportText": "Кетпестен мурун Parley'ге эмне туура эмес экенин айтыңыз.",
-  "encryption.groupTitle": "Билдирүүлөр жана чалуулар башынан аягына чейин шифрленген",
-  "encryption.groupExplain": "Аларды ушул топтогу адамдар гана окуй, уга же бөлүшө алат. Ал тургай Parley'дин сервери да муну кыла албайт.",
-  "encryption.groupSealed": "Башынан аягына чейин шифрленген",
-  "encryption.groupMessages": "Билдирүүлөр, сүрөттөр, видеолор, үн билдирүүлөрү жана документтер",
-  "encryption.groupPolls": "Сурамжылоолор жана бөлүшүлгөн жайгашкан жерлер",
-  "encryption.groupCalls": "Үн жана видео чалуулар",
-  "encryption.groupName": "Топтун аты жана сүрөттөмөсү",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Билдирмелер",
+  "notify.tone": "Билдирүү үнү",
+  "notify.default": "Демейки ({name})",
+  "notify.silent": "Үнсүз",
+  "notify.silentHint": "Үн да, дирилдөө да жок; билдирмелер үнсүз келет",
+  "notify.play": "{name} ойнотуу",
+  "notify.vibrate": "Дирилдөө",
+  "notify.vibrateDefault": "Демейки",
+  "notify.vibrateOff": "Өчүк",
+  "notify.vibrateShort": "Кыска",
+  "notify.vibrateLong": "Узун",
+  "notify.vibrateNone": "Бул түзмөк Parley үчүн дирилдебейт. Тандоо телефонуңузда баары бир иштейт.",
+  "notify.vibrateHint": "Parley ачык турганда бул чаттагы билдирүү ушундай дирилдейт, ал эми билдирмелер телефон уруксат берген жерде ушундай дирилдейт.",
+  "notify.summary": "{tone} · дирилдөө: {vibration}",
+  "notify.note": "Бул чат үчүн гана, бардык түзмөктөрүңүздө. Parley жабык болгондо билдирмелер телефондун өз үнү менен келет, ал эми чат «Үнсүз» кылынса, үнсүз келет.",
+  "common.title_one": "{count} жалпы топ",
+  "common.title_other": "{count} жалпы топ",
+  "common.none": "Жалпы топтор жок",
+  "common.create": "{name} менен топ түзүү",
+  "common.all_one": "Баарын көрүү ({count})",
+  "common.all_other": "Баарын көрүү ({count})",
+  "common.less": "Азыраак көрсөтүү",
+  "common.justYou": "Сиз жана {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Реакциялар",
+  "encryption.groupOpen": "Азырынча башынан аягына чейин шифрленген эмес: топтун сүрөтү, топто кимдер бар жана анын админдери ким экени, ошондой эле кайсы билдирүүлөр кадалганы (алардын мазмуну эмес).",
+  "encryption.tabCode": "Код",
+  "encryption.tabScan": "Сканерлөө",
+  "encryption.qrLabel": "{name} менен коопсуздук номериңиз QR код түрүндө",
+  "encryption.explainScan": "{name} телефонундагы кодду сканерлеңиз же номерлерди салыштырыңыз. Алар дал келсе, бул чатты экөөңүздөн башка эч ким окуй албайт.",
+  "encryption.verified": "Текшерилген",
+  "encryption.unverify": "Тазалоо",
+  "encryption.markVerified": "Текшерилген деп белгилөө",
+  "encryption.pointCamera": "Камераны {name} телефонундагы кодго багыттаңыз",
+  "encryption.scanAgain": "Кайра сканерлөө",
+  "encryption.scan.match": "Коопсуздук номери текшерилди",
+  "encryption.scan.matchBody": "Ал {name} номерине дал келет. Экөөңүздүн ортоңузда эч ким жок.",
+  "encryption.scan.mismatch": "Номерлер дал келбейт",
+  "encryption.scan.mismatchBody": "Бул {name} менен чатыңыздын коду экенин текшериңиз. Бириңиз жаңы жерге жаңы эле кирген болсо, муну жаап, эки телефондо тең кайра ачыңыз.",
+  "encryption.scan.other": "Бул коопсуздук номери эмес",
+  "encryption.scan.otherBody": "{name} адамдан чатыңыздын коопсуздук номерин ачып, кодду көрсөтүүсүн сураңыз.",
+  "encryption.scan.noCamera": "Камера жеткиликсиз",
+  "encryption.scan.noCameraBody": "Parley үчүн камерага уруксат бериңиз же номерлерди {name} менен салыштырыңыз.",
 };

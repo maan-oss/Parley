@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const zu: Translation<typeof en> = {
-  gone: "Leli qembu alisasekho ezingxoxweni zakho.",
-  nothingHere: "Akukho kholi eqhubekayo kuleli qembu",
+  "gone": "Leli qembu alisasekho ezingxoxweni zakho.",
+  "nothingHere": "Akukho kholi eqhubekayo kuleli qembu",
   "end.timeout": "Akuphendulwanga",
   "end.permission": "Vumela imakrofoni nekhamera ukuze ujoyine",
   "end.revoked": "Ixhumanisi lekholi lihoxisiwe",
   "end.expired": "Ixhumanisi lekholi liphelelwe yisikhathi",
+  "end.lobbyClosed": "Ikholi iphele ngaphambi kokuthi ungeniswe",
+  "end.removed": "U-{name} ukususile ekholini",
+  "end.transferred": "Ujoyine le kholi kwenye idivayisi",
   "banner.label": "Joyina ikholi yeqembu",
   "banner.title": "Ikholi yeqembu iyaqhubeka",
   "banner.count_one": "{count} umuntu ekholini",
@@ -19,9 +22,6 @@ export const zu: Translation<typeof en> = {
   "incoming.voice": "Ikholi yezwi yeqembu engenayo",
   "incoming.video": "Ikholi yevidiyo yeqembu engenayo",
   "incoming.from": "{name} uqalise ikholi",
-  "end.lobbyClosed": "Ikholi iphele ngaphambi kokuthi ungeniswe",
-  "end.removed": "U-{name} ukususile ekholini",
-  "end.transferred": "Ujoyine le kholi kwenye idivayisi",
   "voiceChat.start": "Ingxoxo yezwi",
   "voiceChat.title": "Ingxoxo yezwi",
   "voiceChat.label": "Ingxoxo yezwi kuleli qembu",

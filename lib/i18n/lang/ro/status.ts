@@ -2,42 +2,42 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ro: Translation<typeof en> = {
-  privacyButton: "Confidențialitatea stărilor",
-  newText: "Actualizare nouă cu text",
+  "privacyButton": "Confidențialitatea stărilor",
+  "newText": "Actualizare nouă cu text",
   "mine.title": "Starea mea",
   "mine.label_one": "Starea mea, {count} actualizare",
-  "mine.label_few": "Starea mea, {count} actualizări",
   "mine.label_other": "Starea mea, {count} de actualizări",
+  "mine.label_few": "Starea mea, {count} actualizări",
   "mine.add": "Starea mea: adăugați o actualizare de stare",
   "mine.summary_one": "{count} actualizare · {time}",
-  "mine.summary_few": "{count} actualizări · {time}",
   "mine.summary_other": "{count} de actualizări · {time}",
+  "mine.summary_few": "{count} actualizări · {time}",
   "mine.tapToAdd": "Atingeți ca să adăugați o actualizare de stare",
   "mine.addMore": "Adăugați la starea mea",
-  recent: "Actualizări recente",
-  viewed: "Actualizări vizualizate",
-  muted: "Actualizări pe silențios",
+  "recent": "Actualizări recente",
+  "viewed": "Actualizări vizualizate",
+  "muted": "Actualizări pe silențios",
   "empty.title": "Nicio actualizare de la contactele dumneavoastră deocamdată",
   "empty.text": "Împărtășiți un gând, o fotografie sau un videoclip scurt ca să începeți.",
-  mute: "Puneți actualizările pe silențios",
-  unmute: "Scoateți actualizările de pe silențios",
-  mutedToast: "Actualizările lui {name} sunt pe silențios",
-  unmutedToast: "Actualizările lui {name} nu mai sunt pe silențios",
-  newUpdate: "Actualizare nouă",
+  "mute": "Puneți actualizările pe silențios",
+  "unmute": "Scoateți actualizările de pe silențios",
+  "mutedToast": "Actualizările lui {name} sunt pe silențios",
+  "unmutedToast": "Actualizările lui {name} nu mai sunt pe silențios",
+  "newUpdate": "Actualizare nouă",
   "tile.photo": "actualizare cu fotografie",
   "tile.video": "actualizare cu videoclip",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} actualizare",
-  "tile.labelMany_few": "{name}: {what}, {count} actualizări",
   "tile.labelMany_other": "{name}: {what}, {count} de actualizări",
+  "tile.labelMany_few": "{name}: {what}, {count} actualizări",
   "tile.more": "Mai multe pentru {name}",
   "audience.contacts": "Contactele dumneavoastră",
   "audience.except_one": "Contactele dumneavoastră, exceptând {count} persoană",
-  "audience.except_few": "Contactele dumneavoastră, exceptând {count} persoane",
   "audience.except_other": "Contactele dumneavoastră, exceptând {count} de persoane",
+  "audience.except_few": "Contactele dumneavoastră, exceptând {count} persoane",
   "audience.only_one": "Doar {count} persoană",
-  "audience.only_few": "Doar {count} persoane",
   "audience.only_other": "Doar {count} de persoane",
+  "audience.only_few": "Doar {count} persoane",
   "audience.noOne": "Nimeni deocamdată",
   "audience.change": "Schimbați",
   "compose.videoType": "Trimiteți un videoclip MP4, WebM sau QuickTime.",
@@ -74,12 +74,12 @@ export const ro: Translation<typeof en> = {
   "story.next": "Actualizarea următoare",
   "story.noViews": "Nu există încă vizualizări",
   "story.views_one": "{count} vizualizare",
-  "story.views_few": "{count} vizualizări",
   "story.views_other": "{count} de vizualizări",
+  "story.views_few": "{count} vizualizări",
   "story.reactions_one": "{count} reacție",
-  "story.reactions_few": "{count} reacții",
   "story.reactions_other": "{count} de reacții",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.reactions_few": "{count} reacții",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reacții rapide",
   "story.reactWith": "Reacționați cu {emoji}",
   "story.moreReactions": "Mai multe reacții",
@@ -92,8 +92,8 @@ export const ro: Translation<typeof en> = {
   "story.deleteBody": "Dispare imediat pentru toți cei care o pot vedea. Răspunsurile deja trimise rămân în conversațiile lor.",
   "story.deleted": "Actualizarea a fost ștearsă",
   "viewers.title_one": "Vizualizată de {count} persoană",
-  "viewers.title_few": "Vizualizată de {count} persoane",
   "viewers.title_other": "Vizualizată de {count} de persoane",
+  "viewers.title_few": "Vizualizată de {count} persoane",
   "viewers.views": "Vizualizări",
   "viewers.reactions": "Reacții",
   "viewers.none": "Încă nimeni nu a văzut această actualizare.",
@@ -108,8 +108,8 @@ export const ro: Translation<typeof en> = {
   "privacy.onlySub": "Distribuită către {who}",
   "privacy.onlyEmpty": "Alegeți cine vă vede actualizările",
   "privacy.people_one": "{count} persoană",
-  "privacy.people_few": "{count} persoane",
   "privacy.people_other": "{count} de persoane",
+  "privacy.people_few": "{count} persoane",
   "privacy.sharedAll": "Starea este distribuită tuturor contactelor dumneavoastră",
   "privacy.hiddenFrom": "Starea este ascunsă de la {who}",
   "privacy.sharedOnly": "Starea este distribuită doar către {who}",
@@ -117,12 +117,12 @@ export const ro: Translation<typeof en> = {
   "privacy.note": "Modificările se aplică și actualizărilor deja trimise. Cei excluși încetează imediat să le mai vadă.",
   "privacy.exceptAll": "Toate contactele dumneavoastră vor vedea actualizările",
   "privacy.exceptCount_one": "{count} persoană nu va vedea actualizările",
-  "privacy.exceptCount_few": "{count} persoane nu vor vedea actualizările",
   "privacy.exceptCount_other": "{count} de persoane nu vor vedea actualizările",
+  "privacy.exceptCount_few": "{count} persoane nu vor vedea actualizările",
   "privacy.onlyNone": "Nimeni nu va vedea actualizările",
   "privacy.onlyCount_one": "{count} persoană va vedea actualizările",
-  "privacy.onlyCount_few": "{count} persoane vor vedea actualizările",
   "privacy.onlyCount_other": "{count} de persoane vor vedea actualizările",
+  "privacy.onlyCount_few": "{count} persoane vor vedea actualizările",
   "privacy.hideFrom": "Ascundeți starea de la…",
   "privacy.shareWith": "Distribuiți starea către…",
   "privacy.search": "Căutați în contactele dumneavoastră",
@@ -134,11 +134,24 @@ export const ro: Translation<typeof en> = {
   "mine.retryLabel": "Starea mea: o actualizare nu a fost trimisă. Încercați din nou",
   "mine.discard": "Renunțați la actualizarea care nu a fost trimisă",
   "time.justNow": "Chiar acum",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Închideți fără să trimiteți",
-  "compose.emoji": "Emoji",
-  "compose.font": "Font: {name}",
+  "compose.emoji": "Emoji", // en
+  "compose.font": "Font: {name}", // en
   "compose.backgrounds": "Fundaluri",
+  "bg.teal": "Verde-albăstrui",
+  "bg.green": "Verde",
+  "bg.blue": "Albastru",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Roz",
+  "bg.coral": "Coral", // en
+  "bg.orange": "Portocaliu",
+  "bg.amber": "Chihlimbar",
+  "bg.slate": "Ardezie",
+  "bg.midnight": "Miezul nopții",
+  "bg.cream": "Crem",
   "compose.audience": "Cine poate vedea: {audience}",
   "compose.tooLongTitle": "Acest videoclip are {length}",
   "compose.tooLongText": "Actualizările video pot dura până la {max} secunde. Alegeți un clip mai scurt.",
@@ -150,111 +163,101 @@ export const ro: Translation<typeof en> = {
   "font.mono": "Mașină de scris",
   "story.more": "Mai multe opțiuni",
   "story.message": "Trimiteți un mesaj către {name}",
-  "bg.teal": "Verde-albăstrui",
-  "bg.green": "Verde",
-  "bg.blue": "Albastru",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violet",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Roz",
-  "bg.coral": "Coral",
-  "bg.orange": "Portocaliu",
-  "bg.amber": "Chihlimbar",
-  "bg.slate": "Ardezie",
-  "bg.midnight": "Miezul nopții",
-  "bg.cream": "Crem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Colaj cu {count} fotografie de la {name}",
+  "story.collageFrom_other": "Colaj cu {count} de fotografii de la {name}",
+  "story.collageFrom_few": "Colaj cu {count} fotografii de la {name}",
+  "tile.voice": "actualizare vocală",
+  "tile.collage": "actualizare cu colaj",
+  "compose.removeLink": "Eliminați previzualizarea linkului",
+  "compose.videoSmaller": "Aproximativ {size} după micșorare",
+  "mention.list": "Persoane de menționat",
+  "mention.add": "Menționați pe cineva",
+  "mention.you": "V-a menționat",
+  "mention.alert": "{name} v-a menționat în starea sa",
+  "mention.alertBody": "Actualizare de stare",
+  "reshare.from": "Repartajat de la {name}",
+  "reshare.button": "Repartajați",
+  "reshare.failed": "Actualizarea nu a putut fi deschisă pentru a fi repartajată.",
+  "reshare.gone": "Actualizarea respectivă nu mai este disponibilă.",
+  "sticker.add": "Adăugați o întrebare sau un sondaj",
+  "sticker.title": "Adăugați un autocolant",
+  "sticker.editTitle": "Schimbați autocolantul",
+  "sticker.remove": "Eliminați autocolantul",
+  "sticker.kind": "Autocolant",
+  "sticker.question": "Întrebare",
+  "sticker.poll": "Sondaj",
+  "sticker.questionDefault": "Întreabă-mă orice",
+  "sticker.questionLabel": "Întrebarea dumneavoastră",
+  "sticker.questionNote": "Răspunsurile vă ajung ca răspunsuri private în conversațiile dumneavoastră. Nimeni altcineva nu le vede.",
+  "sticker.pollQuestion": "Puneți o întrebare",
+  "sticker.pollNote": "Doar dumneavoastră vedeți rezultatele și cine a votat ce. Voturile sunt criptate cap-coadă.",
+  "sticker.answerPlaceholder": "Scrieți ceva…",
+  "sticker.answerLabel": "Răspundeți la întrebarea lui {name}",
+  "sticker.answerSend": "Trimiteți răspunsul",
+  "sticker.answerSent": "Trimis către {name}",
+  "sticker.answersToChats": "Răspunsurile ajung în conversațiile dumneavoastră",
+  "sticker.votes_one": "{count} vot",
+  "sticker.votes_other": "{count} de voturi",
+  "sticker.votes_few": "{count} voturi",
+  "sticker.votesFor_one": "{count} vot",
+  "sticker.votesFor_other": "{count} de voturi",
+  "sticker.votesFor_few": "{count} voturi",
+  "sticker.noVotes": "Niciun vot deocamdată",
+  "sticker.onlyOwner": "Doar {name} vede rezultatele",
+  "sticker.onlyYou": "Doar dumneavoastră veți vedea rezultatele",
+  "sticker.results": "Rezultatele sondajului",
+  "sticker.votersFor": "Cine a votat pentru {option}",
+  "sticker.voted": "Ați votat pentru {option}",
+  "voice.title": "Actualizare vocală nouă",
+  "voice.record": "Înregistrați o actualizare vocală",
+  "voice.prompt": "Spuneți ceva",
+  "voice.hint": "Până la {max} de secunde",
+  "voice.start": "Începeți înregistrarea",
+  "voice.stop": "Opriți înregistrarea",
+  "voice.recording": "Se înregistrează…",
+  "voice.ready": "Ascultați și apoi partajați",
+  "voice.again": "Înregistrați din nou",
+  "voice.play": "Redați",
+  "voice.pause": "Pauză",
+  "voice.share": "Partajați actualizarea vocală",
+  "collage.open": "Creați un colaj",
+  "collage.title": "Colaj nou",
+  "collage.layouts": "Aranjamente",
+  "collage.layout.2-cols": "Una lângă alta",
+  "collage.layout.2-rows": "Una deasupra celeilalte",
+  "collage.layout.3-top": "Una mare, două dedesubt",
+  "collage.layout.3-rows": "Trei rânduri",
+  "collage.layout.3-side": "Una înaltă, două alături",
+  "collage.layout.4-grid": "Grilă de patru",
+  "collage.layout.4-top": "Una mare, trei dedesubt",
+  "collage.layout.4-rows": "Patru rânduri",
+  "collage.layout.5-split": "Două sus, trei jos",
+  "collage.layout.5-top": "Una mare, patru dedesubt",
+  "collage.layout.6-grid": "Două pe lățime, trei pe înălțime",
+  "collage.layout.6-tall": "Trei pe lățime, două pe înălțime",
+  "collage.photo": "Fotografia {n} din {count}",
+  "collage.swap": "Schimbați cu fotografia următoare",
+  "collage.remove": "Scoateți această fotografie",
+  "collage.add": "Adăugați fotografii",
+  "collage.share": "Partajați colajul",
+  "collage.tooMany": "Un colaj poate avea cel mult {max} fotografii.",
+  "collage.needTwo": "Alegeți între {min} și {max} fotografii pentru un colaj.",
   "strip.yourStory": "Povestea ta",
   "empty.addStory": "Adaugă o poveste",
   "story.replyPill": "Trimite mesaj",
   "story.seenBy": "Văzut de",
   "compose.tools": "Instrumente pentru poveste",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muzică",
+  "music.add": "Adăugați muzică",
+  "music.change": "Muzică: {title}. Schimbați",
+  "music.remove": "Eliminați muzica",
+  "music.choose": "Alegeți o melodie",
+  "music.chooseNote": "Din muzica de pe telefonul sau computerul dumneavoastră. Cele 15 secunde alese se redau împreună cu actualizarea.",
+  "music.tooBig": "Fișierul este prea mare. Alegeți o melodie de sub 60 MB.",
+  "music.unreadable": "Fișierul nu poate fi redat. Alegeți altă melodie.",
+  "music.listen": "Ascultați",
+  "music.stop": "Opriți",
+  "music.part": "Fragmentul din melodie care se redă",
+  "music.dragNote": "Trageți de-a lungul melodiei pentru a alege cele 15 secunde care se redau.",
+  "music.another": "Alegeți alta",
 };

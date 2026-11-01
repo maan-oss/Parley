@@ -1253,13 +1253,13 @@ async function logLinkCall(grp: LiveGroup) {
   for (const id of grp.attended) await upsertLinkLog(row, id, { at: grp.startedAt, duration });
 }
 
-function createCallLink$impl(userId: string, media: CallMedia, approval?: boolean): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+function createCallLink$impl(userId: string, media: CallMedia, approval?: boolean, until?: number): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
   if (media !== "voice" && media !== "video") return Promise.resolve(failure("calls.pickMedia"));
   // The count of recent links, the insert and the log entry are one write, so the limit holds under concurrency.
   return tx(async (): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> => {
     const recent = await one<{ n: number }>("SELECT COUNT(*) AS n FROM call_links WHERE creator_id = ? AND created_at > ?", [userId, Date.now() - 3_600_000]);
     if ((recent?.n ?? 0) >= 30) return failure("calls.tooManyLinks");
-    const { row, token } = await insertLink(userId, media, approval === true);
+    const { row, token } = await insertLink(userId, media, approval === true, until);
     await upsertLinkLog(row, userId);
     return { ok: true, linkId: row.id, token, expiresAt: row.expires_at, media };
   });

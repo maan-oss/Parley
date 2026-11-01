@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ml: Translation<typeof en> = {
-  "appLock.biometric": "ഫിംഗർപ്രിന്റോ മുഖമോ ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക",
-  "appLock.useBiometric": "ഫിംഗർപ്രിന്റോ മുഖമോ ഉപയോഗിക്കുക",
-  "appLock.biometricReason": "Parley അൺലോക്ക് ചെയ്യുക",
-  "import.media.clear": "മീഡിയ മായ്ക്കുക",
-  "import.media.clearTitle": "നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും മീഡിയ നീക്കം ചെയ്യണോ?",
-  "import.media.clearText": "ഈ ചാറ്റിലെ ചിത്രങ്ങളും വീഡിയോകളും ഫയലുകളും നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നീക്കം ചെയ്യും. സന്ദേശങ്ങൾ നിലനിൽക്കും.",
-  "import.media.clearConfirm": "മീഡിയ മായ്ക്കുക",
-  "import.media.cleared": "മീഡിയ നീക്കം ചെയ്തു",
   "import.contacts.title": "ഫയലിൽ നിന്നുള്ള കോൺടാക്റ്റുകൾ",
   "import.contacts.text": "നിങ്ങളുടെ ഫോൺ, iCloud അല്ലെങ്കിൽ Google Contacts-ൽ നിന്നുള്ള കോൺടാക്റ്റ് ഫയൽ (.vcf) ഉപയോഗിക്കുക.",
   "import.contacts.choose": "കോൺടാക്റ്റ് ഫയൽ തിരഞ്ഞെടുക്കുക",
@@ -54,18 +46,8 @@ export const ml: Translation<typeof en> = {
   "import.how.title": "കയറ്റുമതി ചെയ്യുന്ന വിധം",
   "import.how.whatsapp": "WhatsApp-ൽ ചാറ്റ് തുറന്ന് ചാറ്റ് എക്സ്പോർട്ട് ചെയ്യുക തിരഞ്ഞെടുക്കുക. ഫോട്ടോകളും വോയ്സ് നോട്ടുകളും കൊണ്ടുവരാൻ മീഡിയ ഉൾപ്പെടുത്തുക തിരഞ്ഞെടുത്ത് ഫയൽ സേവ് ചെയ്യുക.",
   "import.how.telegram": "Telegram Desktop-ൽ ചാറ്റ് ഹിസ്റ്ററി എക്സ്പോർട്ട് ചെയ്യുക തിരഞ്ഞെടുത്ത് JSON തിരഞ്ഞെടുക്കുക. പിന്നെ ആ ഫയൽ ഇവിടെ തിരഞ്ഞെടുക്കുക.",
-  "chats.showUpdates": "അപ്ഡേറ്റുകൾ കാണിക്കുക",
-  "chats.showUpdatesOn": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ കാണിക്കും",
-  "chats.showUpdatesOff": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ നിന്ന് മറച്ചിരിക്കുന്നു",
-  "notify.testAlert": "ടെസ്റ്റ് അലേർട്ട് അയയ്ക്കുക",
-  "notify.testAlertSub": "നിങ്ങളുടെ ഓരോ ഉപകരണത്തിലേക്കും ഓരോന്ന് വീതം അയയ്ക്കും",
-  "notify.testAlertOff": "ആദ്യം മുകളിലുള്ള അലേർട്ടുകൾ ഓൺ ചെയ്യുക",
-  "notify.testAlertSend": "അയയ്ക്കുക",
-  "notify.testSent": "ടെസ്റ്റ് അലേർട്ട് അയച്ചു. കുറച്ച് സെക്കൻഡുകൾക്കുള്ളിൽ എത്തണം.",
-  "notify.testNone": "അലേർട്ടുകൾക്കായി ഇതുവരെ ഉപകരണമൊന്നും സജ്ജീകരിച്ചിട്ടില്ല.",
-  "notify.testBody": "ഈ ഉപകരണത്തിൽ അലേർട്ടുകൾ പ്രവർത്തിക്കുന്നു.",
   "privacy.messagesQuestion": "ആർക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാൻ കഴിയാത്ത ഒരാൾ ചാറ്റ് തുടങ്ങാൻ ശ്രമിക്കുമ്പോൾ അവരെ അറിയിക്കും.",
   "privacy.noMessagesSub": "ആർക്കും നിങ്ങളുമായി ചാറ്റ് തുടങ്ങാനാകില്ല",
   "backup.sub": "നിങ്ങളുടെ പാസ്‌ഫ്രേസ് മാത്രം തുറക്കുന്ന ഒരു ഫയലിൽ സന്ദേശങ്ങൾ സൂക്ഷിക്കുക",
   "backup.saveTitle": "ബാക്കപ്പ് സേവ് ചെയ്യുക",
@@ -83,14 +65,134 @@ export const ml: Translation<typeof en> = {
   "backup.restoring": "പുനഃസ്ഥാപിക്കുന്നു…",
   "backup.restored_one": "{count} സന്ദേശം പുനഃസ്ഥാപിച്ചു. റീലോഡ് ചെയ്യുന്നു…",
   "backup.restored_other": "{count} സന്ദേശങ്ങൾ പുനഃസ്ഥാപിച്ചു. റീലോഡ് ചെയ്യുന്നു…",
-  back: "സെറ്റിംഗ്സിലേക്ക് മടങ്ങുക",
-  title: "സെറ്റിംഗ്സ്",
+  "section.chatBackup": "ചാറ്റ് ബാക്കപ്പ്",
+  "chatBackup.row": "ചാറ്റ് ബാക്കപ്പ്",
+  "chatBackup.rowOff": "ഓഫ്",
+  "chatBackup.rowLast": "അവസാന ബാക്കപ്പ്: {when}",
+  "chatBackup.rowNone": "ഓണാണ്, ആദ്യ ബാക്കപ്പ് പൂർത്തിയായിട്ടില്ല",
+  "chatBackup.offTitle": "നിങ്ങളുടെ ചാറ്റുകൾ ബാക്കപ്പ് ചെയ്യുക",
+  "chatBackup.offBody": "ഫോൺ നഷ്ടപ്പെട്ടാലോ മാറ്റിയാലോ, മറ്റൊരു ഉപകരണം ഇല്ലാതെ തന്നെ നിങ്ങളുടെ സന്ദേശങ്ങൾ തിരികെ നേടാം. നിങ്ങളുടെ റിക്കവറി കീയ്ക്കോ പാസ്‌കീയ്ക്കോ മാത്രമേ ബാക്കപ്പ് തുറക്കാനാകൂ. Parley-ക്ക് കഴിയില്ല.",
+  "chatBackup.turnOn": "ബാക്കപ്പ് ഓൺ ചെയ്യുക",
+  "chatBackup.onTitle": "നിങ്ങളുടെ ചാറ്റുകൾ ബാക്കപ്പ് ചെയ്തിട്ടുണ്ട്",
+  "chatBackup.noneYetTitle": "ബാക്കപ്പ് ഓണാണ്",
+  "chatBackup.noneYet": "ആദ്യ ബാക്കപ്പ് ഇതുവരെ പൂർത്തിയായിട്ടില്ല.",
+  "chatBackup.lastBackup": "അവസാന ബാക്കപ്പ്",
+  "chatBackup.size": "വലുപ്പം",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "ഈ ഉപകരണത്തിൽ ഉണ്ടാക്കിയത്",
+  "chatBackup.madeOn": "{device} ൽ ഉണ്ടാക്കിയത്",
+  "chatBackup.otherDevice": "{device} ആണ് നിങ്ങളുടെ ബാക്കപ്പുകൾ ഉണ്ടാക്കുന്നത്. അവ ഈ ഉപകരണത്തിൽ ഉണ്ടാക്കാൻ ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക.",
+  "chatBackup.deviceGone": "നിങ്ങളുടെ ബാക്കപ്പുകൾ ഉണ്ടാക്കിയിരുന്ന ഉപകരണം സൈൻ ഔട്ട് ചെയ്തു. ഈ ഉപകരണത്തിൽ നിന്ന് തുടരാൻ ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക.",
+  "chatBackup.olderOnServer": "ഈ ഉപകരണം ഒടുവിൽ ഉണ്ടാക്കിയ ബാക്കപ്പിനേക്കാൾ പഴയ ഒന്നാണ് Parley-യുടെ സെർവറിൽ കാണിക്കുന്നത്, അതിനാൽ ഇപ്പോൾ പുതിയ ബാക്കപ്പ് വേണം.",
+  "chatBackup.backUpNow": "ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക",
+  "chatBackup.preparing": "നിങ്ങളുടെ സന്ദേശങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്യുന്നു…",
+  "chatBackup.backingUp": "ബാക്കപ്പ് ചെയ്യുന്നു… {percent}",
+  "chatBackup.sent": "{size} അയച്ചു, എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
+  "chatBackup.finishing": "പൂർത്തിയാക്കുന്നു…",
+  "chatBackup.doneToast": "നിങ്ങളുടെ ചാറ്റുകൾ ബാക്കപ്പ് ചെയ്തു.",
+  "chatBackup.settings": "ബാക്കപ്പ്",
+  "chatBackup.frequency": "സ്വയം ബാക്കപ്പ് ചെയ്യുക",
+  "chatBackup.daily": "ദിവസവും",
+  "chatBackup.dailySub": "Parley തുറന്നിരിക്കുമ്പോൾ ദിവസത്തിൽ ഒരിക്കൽ",
+  "chatBackup.weekly": "ആഴ്ചതോറും",
+  "chatBackup.weeklySub": "Parley തുറന്നിരിക്കുമ്പോൾ ആഴ്ചയിൽ ഒരിക്കൽ",
+  "chatBackup.monthly": "മാസംതോറും",
+  "chatBackup.monthlySub": "Parley തുറന്നിരിക്കുമ്പോൾ മാസത്തിൽ ഒരിക്കൽ",
+  "chatBackup.off": "ഓഫ്",
+  "chatBackup.offSub": "ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക ടാപ്പ് ചെയ്യുമ്പോൾ മാത്രം",
+  "chatBackup.videos": "വീഡിയോകൾ ഉൾപ്പെടുത്തുക",
+  "chatBackup.videosOn": "പുതിയ ഫോണിൽ വീഡിയോകൾ പ്ലേ ചെയ്യും",
+  "chatBackup.videosOff": "പുതിയ ഫോണിൽ വീഡിയോകൾ ലോക്ക് ആയിരിക്കും",
+  "chatBackup.wifi": "Wi-Fi-യിൽ മാത്രം ബാക്കപ്പ് ചെയ്യുക",
+  "chatBackup.wifiOn": "സ്വയമുള്ള ബാക്കപ്പുകൾ Wi-Fi-ക്കായി കാത്തിരിക്കും",
+  "chatBackup.wifiOff": "സ്വയമുള്ള ബാക്കപ്പുകൾ മൊബൈൽ ഡാറ്റയും ഉപയോഗിക്കും",
+  "chatBackup.settingsNote": "ബാക്കപ്പിൽ നിങ്ങളുടെ സന്ദേശങ്ങളുടെ ടെക്സ്റ്റും ഫോട്ടോകൾ, വീഡിയോകൾ, ഡോക്യുമെന്റുകൾ എന്നിവയുടെ കീകളും ഉണ്ടാകും. ഫയലുകൾ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ Parley-യുടെ സെർവറിൽ തന്നെ തുടരും, അതിനാൽ ബാക്കപ്പ് ചെറുതായിരിക്കും.",
+  "chatBackup.protection": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്ഷൻ",
+  "chatBackup.byKey": "റിക്കവറി കീ ഉപയോഗിച്ച് സംരക്ഷിച്ചിരിക്കുന്നു",
+  "chatBackup.byKeySub": "നിങ്ങളുടെ 64 അക്ക കീ ഇത് തുറക്കും",
+  "chatBackup.byPasskey": "പാസ്‌കീ ഉപയോഗിച്ച് സംരക്ഷിച്ചിരിക്കുന്നു",
+  "chatBackup.byPasskeySub": "നിങ്ങളുടെ ഫിംഗർപ്രിന്റ്, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഇത് തുറക്കും",
+  "chatBackup.protectionNote": "Parley-ക്ക് നിങ്ങളുടെ ബാക്കപ്പ് തുറക്കാനോ അതിന്റെ കീ റീസെറ്റ് ചെയ്യാനോ കഴിയില്ല. നിങ്ങളുടെ കീയോ പാസ്‌കീയോ ഇല്ലാതെ ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്യാനാവില്ല.",
+  "chatBackup.changeTitle": "സംരക്ഷണം മാറ്റുക",
+  "chatBackup.changeKey": "റിക്കവറി കീ മാറ്റുക",
+  "chatBackup.changeKeySub": "പുതിയ കീ നേടുക. പഴയത് പ്രവർത്തിക്കില്ല.",
+  "chatBackup.usePasskey": "പകരം പാസ്‌കീ ഉപയോഗിക്കുക",
+  "chatBackup.usePasskeySub": "ഫിംഗർപ്രിന്റ്, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക",
+  "chatBackup.useKey": "പകരം റിക്കവറി കീ ഉപയോഗിക്കുക",
+  "chatBackup.useKeySub": "ഏത് ഫോണിലും പ്രവർത്തിക്കുന്ന 64 അക്ക കീ",
+  "chatBackup.changeNote": "നിങ്ങളുടെ ബാക്കപ്പ് ഉടൻ വീണ്ടും എൻക്രിപ്റ്റ് ചെയ്യും. അത് കഴിഞ്ഞാൽ പഴയ സംരക്ഷണം പ്രവർത്തിക്കില്ല.",
+  "chatBackup.restoreRow": "ബാക്കപ്പിൽ നിന്ന് റീസ്റ്റോർ ചെയ്യുക",
+  "chatBackup.restoreRowSub": "ഈ ഉപകരണത്തിൽ നിങ്ങളുടെ ബാക്കപ്പിൽ നിന്ന് സന്ദേശങ്ങൾ തിരികെ കൊണ്ടുവരിക",
+  "chatBackup.fileGroup": "ബാക്കപ്പ് ഫയൽ",
+  "chatBackup.fileRow": "ബാക്കപ്പ് ഫയൽ",
+  "chatBackup.turnOff": "ബാക്കപ്പ് ഓഫ് ചെയ്യുക",
+  "chatBackup.turnOffSub": "Parley-യുടെ സെർവറിൽ നിന്ന് നിങ്ങളുടെ ബാക്കപ്പ് ഡിലീറ്റ് ചെയ്യും",
+  "chatBackup.turnOffTitle": "ചാറ്റ് ബാക്കപ്പ് ഓഫ് ചെയ്യണോ?",
+  "chatBackup.turnOffBody": "നിങ്ങളുടെ ബാക്കപ്പ് ഇപ്പോൾ തന്നെ Parley-യുടെ സെർവറിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യും. നിങ്ങളുടെ ഉപകരണങ്ങളിലെ സന്ദേശങ്ങൾ നിലനിൽക്കും.",
+  "chatBackup.turnOffAction": "ഓഫ് ചെയ്യുക",
+  "chatBackup.turnedOff": "ചാറ്റ് ബാക്കപ്പ് ഓഫാണ്. നിങ്ങളുടെ ബാക്കപ്പ് ഡിലീറ്റ് ചെയ്തു.",
+  "chatBackup.protectTitle": "നിങ്ങളുടെ ബാക്കപ്പ് സംരക്ഷിക്കുക",
+  "chatBackup.protectBody": "ബാക്കപ്പ് തുറക്കാൻ എന്ത് വേണമെന്ന് തിരഞ്ഞെടുക്കുക. Parley-ക്ക് അത് തുറക്കാനോ നിങ്ങൾക്കായി റീസെറ്റ് ചെയ്യാനോ കഴിയില്ല.",
+  "chatBackup.passkeyOption": "പാസ്‌കീ",
+  "chatBackup.passkeyOptionSub": "നിങ്ങളുടെ ഫിംഗർപ്രിന്റ്, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക്. നിങ്ങളുടെ പാസ്‌കീകൾ പുതിയ ഫോണിലേക്കും വരുമ്പോൾ ഏറ്റവും നല്ലത്.",
+  "chatBackup.passkeyNo": "ഈ ബ്രൗസറിന് പാസ്‌കീ ഉപയോഗിച്ച് ബാക്കപ്പ് ലോക്ക് ചെയ്യാനാവില്ല.",
+  "chatBackup.keyOption": "64 അക്ക റിക്കവറി കീ",
+  "chatBackup.keyOptionSub": "എഴുതി വെക്കുക, അല്ലെങ്കിൽ പാസ്‌വേഡ് മാനേജറിൽ സൂക്ഷിക്കുക. ഏത് ഫോണിലും പ്രവർത്തിക്കും.",
+  "chatBackup.recommended": "ശുപാർശ ചെയ്യുന്നത്",
+  "chatBackup.continue": "തുടരുക",
+  "chatBackup.keyTitle": "നിങ്ങളുടെ റിക്കവറി കീ",
+  "chatBackup.keyBody": "ഇത് എഴുതി വെക്കുക അല്ലെങ്കിൽ ഈ ഫോണിൽ നിന്ന് അകലെ സുരക്ഷിതമായ ഇടത്ത് സേവ് ചെയ്യുക. നിങ്ങളുടെ ചാറ്റുകൾ റീസ്റ്റോർ ചെയ്യാൻ ഇത് വേണം, Parley-ക്ക് ഇത് വീണ്ടും കാണിക്കാനാവില്ല.",
+  "chatBackup.keyAria": "റിക്കവറി കീ, 4 അക്കങ്ങളുള്ള 16 ഗ്രൂപ്പുകൾ",
+  "chatBackup.copy": "കോപ്പി ചെയ്യുക",
+  "chatBackup.copied": "കീ കോപ്പി ചെയ്തു. സുരക്ഷിതമായ ഇടത്ത് പേസ്റ്റ് ചെയ്യുക.",
+  "chatBackup.download": "ഫയലായി സേവ് ചെയ്യുക",
+  "chatBackup.saved": "ഞാൻ സേവ് ചെയ്തു",
+  "chatBackup.group": "ഗ്രൂപ്പ് {n}",
+  "chatBackup.groupDigits": "ഗ്രൂപ്പ് {n}: {digits}",
+  "chatBackup.confirmTitle": "നിങ്ങളുടെ കീ സ്ഥിരീകരിക്കുക",
+  "chatBackup.confirmBody": "നിങ്ങളുടെ കയ്യിൽ കീ ഉണ്ടെന്ന് ഉറപ്പാക്കാൻ, റിക്കവറി കീയുടെ {a}, {b} ഗ്രൂപ്പുകൾ ടൈപ്പ് ചെയ്യുക.",
+  "chatBackup.confirmWrong": "അത് നിങ്ങളുടെ കീയുമായി ഒത്തുപോകുന്നില്ല. ആ രണ്ട് ഗ്രൂപ്പുകളും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+  "chatBackup.showAgain": "കീ കാണിക്കുക",
+  "chatBackup.confirm": "ബാക്കപ്പ് ഓൺ ചെയ്യുക",
+  "chatBackup.confirmChange": "പുതിയ കീ ഉപയോഗിക്കുക",
+  "chatBackup.passkeyWaiting": "ബാക്കപ്പ് ലോക്ക് ചെയ്യാൻ നിങ്ങളുടെ പാസ്‌കീ ഉപയോഗിക്കുക…",
+  "chatBackup.passkeyName": "ചാറ്റ് ബാക്കപ്പ്",
+  "chatBackup.keyFileTitle": "Parley ചാറ്റ് ബാക്കപ്പ്: @{handle} ന്റെ റിക്കവറി കീ",
+  "chatBackup.keyFileNote": "ഇത് നിങ്ങളുടെ ഫോണിൽ നിന്ന് അകലെ സുരക്ഷിതമായ ഇടത്ത് സൂക്ഷിക്കുക. ഇത് നിങ്ങളുടെ ചാറ്റ് ബാക്കപ്പ് തുറക്കും, Parley-ക്ക് ഇത് റീസെറ്റ് ചെയ്യാനാവില്ല.",
+  "chatBackup.restoreTitle": "നിങ്ങളുടെ ചാറ്റുകൾ റീസ്റ്റോർ ചെയ്യുക",
+  "chatBackup.restoreFrom": "{when} ലെ ബാക്കപ്പ്",
+  "chatBackup.restoreSize": "{size}, {device} ൽ ഉണ്ടാക്കിയത്",
+  "chatBackup.restoreBody": "ബാക്കപ്പ് ഓൺ ചെയ്തപ്പോൾ നിങ്ങൾ സേവ് ചെയ്ത റിക്കവറി കീ നൽകുക.",
+  "chatBackup.restorePasskeyBody": "ഈ ബാക്കപ്പ് പാസ്‌കീ ഉപയോഗിച്ച് ലോക്ക് ചെയ്തതാണ്. നിങ്ങളുടെ ചാറ്റുകൾ റീസ്റ്റോർ ചെയ്യാൻ അത് ഉപയോഗിക്കുക.",
+  "chatBackup.keyLabel": "റിക്കവറി കീ",
+  "chatBackup.keyPlaceholder": "64 അക്കങ്ങൾ",
+  "chatBackup.keyCount": "64 അക്കങ്ങളിൽ {count}",
+  "chatBackup.restore": "റീസ്റ്റോർ ചെയ്യുക",
+  "chatBackup.restorePasskey": "പാസ്‌കീ ഉപയോഗിച്ച് റീസ്റ്റോർ ചെയ്യുക",
+  "chatBackup.notNow": "ഇപ്പോൾ വേണ്ട",
+  "chatBackup.checking": "നിങ്ങളുടെ കീ പരിശോധിക്കുന്നു…",
+  "chatBackup.downloading": "{total} ൽ {got}",
+  "chatBackup.restoring": "റീസ്റ്റോർ ചെയ്യുന്നു… {percent}",
+  "chatBackup.restoredTitle": "ചാറ്റുകൾ റീസ്റ്റോർ ചെയ്തു",
+  "chatBackup.restored_one": "നിങ്ങളുടെ ബാക്കപ്പിൽ നിന്ന് {count} സന്ദേശം തിരികെ വന്നു.",
+  "chatBackup.restored_other": "നിങ്ങളുടെ ബാക്കപ്പിൽ നിന്ന് {count} സന്ദേശങ്ങൾ തിരികെ വന്നു.",
+  "chatBackup.restoredNone": "നിങ്ങളുടെ ബാക്കപ്പിലുള്ളതെല്ലാം ഈ ഉപകരണത്തിൽ നേരത്തേ തന്നെ ഉണ്ടായിരുന്നു.",
+  "chatBackup.restoredNote": "{when} ന് ശേഷം വന്ന സന്ദേശം, നിങ്ങൾ വീണ്ടും ചോദിക്കുക ടാപ്പ് ചെയ്യുന്നതുവരെ “ഈ സന്ദേശത്തിനായി കാത്തിരിക്കുന്നു” എന്ന് കാണിക്കും; അപ്പോൾ അയച്ചയാളുടെ ഫോൺ അത് വീണ്ടും അയയ്ക്കും.",
+  "chatBackup.close": "പൂർത്തിയായി",
+  "chatBackup.unlockTitle": "ഈ ഉപകരണത്തിൽ നിന്ന് ബാക്കപ്പ് ചെയ്യുക",
+  "chatBackup.unlockBody": "ഈ ഉപകരണത്തിന് നിങ്ങളുടെ ബാക്കപ്പുകൾ ഉണ്ടാക്കാനാകാൻ, റിക്കവറി കീ ഒരു തവണ നൽകുക.",
+  "chatBackup.unlockPasskeyBody": "ഈ ഉപകരണത്തിന് നിങ്ങളുടെ ബാക്കപ്പുകൾ ഉണ്ടാക്കാനാകാൻ, പാസ്‌കീ ഒരു തവണ ഉപയോഗിക്കുക.",
+  "chatBackup.unlock": "തുടരുക",
+  "chatBackup.unlockPasskey": "പാസ്‌കീ ഉപയോഗിക്കുക",
+  "chatBackup.offerOther": "സൈൻ ഇൻ ചെയ്തിട്ടുള്ള ഒരു ഫോണിലോ കമ്പ്യൂട്ടറിലോ നിന്ന് ഈ ഉപകരണം അംഗീകരിക്കാനുമാകും.",
+  "back": "സെറ്റിംഗ്സിലേക്ക് മടങ്ങുക",
+  "title": "സെറ്റിംഗ്സ്",
   "section.account": "അക്കൗണ്ട്",
   "section.privacy": "സ്വകാര്യത",
   "section.devices": "ലിങ്ക് ചെയ്ത ഉപകരണങ്ങൾ",
   "section.chats": "ചാറ്റുകൾ",
   "section.notifications": "അറിയിപ്പുകൾ",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "പ്രവേശനക്ഷമത",
   "section.storage": "നിങ്ങളുടെ ഡാറ്റ",
   "section.help": "സഹായവും വിവരങ്ങളും",
@@ -127,6 +229,26 @@ export const ml: Translation<typeof en> = {
   "profile.hint": "മാറ്റാൻ നിങ്ങളുടെ പേരോ വരിയോ ബാനറോ ടാപ്പ് ചെയ്യുക.",
   "profile.bannerUpdated": "ബാനർ അപ്‌ഡേറ്റ് ചെയ്തു",
   "profile.bannerRemoved": "ബാനർ നീക്കം ചെയ്തു",
+  "qr.open": "QR കോഡ്",
+  "qr.title": "QR കോഡ്",
+  "qr.mine": "എന്റെ കോഡ്",
+  "qr.scan": "കോഡ് സ്കാൻ ചെയ്യുക",
+  "qr.contact": "Parley കോൺടാക്റ്റ്",
+  "qr.codeLabel": "Parley-യിൽ {name} ന് സന്ദേശം അയയ്ക്കാനുള്ള QR കോഡ്",
+  "qr.private": "നിങ്ങളുടെ QR കോഡ് സ്വകാര്യമാണ്. നിങ്ങൾ ഇത് പങ്കിടുന്ന ആർക്കും ഇത് സ്കാൻ ചെയ്ത് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം, നിങ്ങളുടെ കോൺടാക്റ്റുകൾക്ക് മാത്രമേ സന്ദേശം അയയ്ക്കാനാകൂ എന്ന് സജ്ജമാക്കിയിട്ടുണ്ടെങ്കിൽ പോലും.",
+  "qr.copyLink": "ലിങ്ക് കോപ്പി ചെയ്യുക",
+  "qr.copied": "ലിങ്ക് കോപ്പി ചെയ്തു",
+  "qr.shareText": "Parley-യിൽ {name} ന് സന്ദേശം അയയ്ക്കുക",
+  "qr.reset": "QR കോഡ് റീസെറ്റ് ചെയ്യുക",
+  "qr.resetTitle": "നിങ്ങളുടെ QR കോഡ് റീസെറ്റ് ചെയ്യണോ?",
+  "qr.resetBody": "നിങ്ങളുടെ നിലവിലെ QR കോഡും ലിങ്കും പ്രവർത്തിക്കാതാകും. അവ കൈവശമുള്ള ആർക്കും നിങ്ങളുടെ പുതിയ കോഡ് വേണ്ടിവരും.",
+  "qr.resetAction": "റീസെറ്റ് ചെയ്യുക",
+  "qr.resetDone": "QR കോഡ് റീസെറ്റ് ചെയ്തു",
+  "qr.pointCamera": "ഒരു Parley QR കോഡിലേക്ക് ക്യാമറ ചൂണ്ടുക",
+  "qr.scanHint": "ഒരാളുടെ Parley QR കോഡ് സ്കാൻ ചെയ്ത് അത് ആരാണെന്ന് കണ്ട് അവർക്ക് സന്ദേശം അയയ്ക്കുക.",
+  "qr.fromPhoto": "ഫോട്ടോയിൽ നിന്ന് സ്കാൻ ചെയ്യുക",
+  "qr.scanAgain": "വീണ്ടും സ്കാൻ ചെയ്യുക",
+  "qr.reading": "ഫോട്ടോ വായിക്കുന്നു…",
   "bump.open": "പങ്കിടാൻ ബമ്പ് ചെയ്യുക",
   "bump.title": "പങ്കിടാൻ ബമ്പ് ചെയ്യുക",
   "bump.listenTitle": "ഫോണുകൾ ഒന്നിച്ചു തൊടുവിക്കുക",
@@ -183,7 +305,7 @@ export const ml: Translation<typeof en> = {
   "twoStep.passwordLabel": "ടു-സ്റ്റെപ് ഓഫ് ചെയ്യാനുള്ള പാസ്‌വേഡ്",
   "twoStep.turnOff": "ഓഫ് ചെയ്യുക",
   "twoStep.turnOffButton": "ടു-സ്റ്റെപ് ഓഫ് ചെയ്യുക",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "ഈ കീ ഒരു ഓതന്റിക്കേറ്റർ ആപ്പിലേക്ക് ചേർക്കുക, എന്നിട്ട് അത് കാണിക്കുന്ന ആറ് അക്ക കോഡ് നൽകുക.",
   "twoStep.copyKey": "സെറ്റപ്പ് കീ കോപ്പി ചെയ്യുക",
   "twoStep.keyCopied": "സെറ്റപ്പ് കീ കോപ്പി ചെയ്തു",
   "twoStep.codePlaceholder": "6 അക്ക കോഡ്",
@@ -215,17 +337,27 @@ export const ml: Translation<typeof en> = {
   "visibility.nobody": "ആരുമില്ല",
   "privacy.lastSeen": "അവസാനം ഓൺലൈനിൽ കണ്ടത്",
   "privacy.lastSeenQuestion": "നിങ്ങൾ അവസാനം ഓൺലൈനിൽ ഉണ്ടായിരുന്നത് ആർക്ക് കാണാം",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "“ആരുമില്ല” തിരഞ്ഞെടുത്താൽ, മറ്റുള്ളവർ അവസാനം ഓൺലൈനിൽ ഉണ്ടായിരുന്ന സമയവും നിങ്ങൾക്ക് കാണാനാകില്ല.",
   "privacy.photo": "പ്രൊഫൈൽ ഫോട്ടോ",
   "privacy.photoQuestion": "നിങ്ങളുടെ പ്രൊഫൈൽ ഫോട്ടോ ആർക്ക് കാണാം",
   "privacy.about": "വിവരം",
   "privacy.aboutQuestion": "നിങ്ങളുടെ വിവര വരി ആർക്ക് കാണാം",
   "privacy.groups": "ഗ്രൂപ്പുകൾ",
   "privacy.groupsQuestion": "ആർക്ക് നിങ്ങളെ ഗ്രൂപ്പുകളിൽ ചേർക്കാം",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "നിങ്ങളെ ചേർക്കാൻ കഴിയാത്തവർക്ക് പകരം ചേരാനുള്ള ലിങ്ക് അയയ്ക്കാം.",
   "privacy.calls": "കോളുകൾ",
+  "privacy.callFiltering": "അറിയാത്തവരിൽ നിന്നുള്ള കോളുകൾ",
+  "privacy.callFilteringNote": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ നിന്നുള്ള കോളുകൾ എപ്പോഴും റിങ് ചെയ്യും.",
+  "privacy.filterNever": "സാധാരണ പോലെ റിംഗ് ചെയ്യുക",
+  "privacy.filterNeverSub": "നിങ്ങളെ വിളിക്കാൻ കഴിയുന്ന എല്ലാവരുടെയും കോളുകൾ റിംഗ് ചെയ്യും.",
+  "privacy.filterAsk": "എന്തിനാണ് വിളിക്കുന്നതെന്ന് ചോദിക്കുക",
+  "privacy.filterAskSub": "റിങ് ചെയ്യുന്നതിന് മുമ്പ് അവർ ആരാണെന്നും എന്തിനാണ് വിളിക്കുന്നതെന്നും പറയും.",
   "privacy.silenceCalls": "അറിയാത്ത വിളിക്കുന്നവരെ നിശ്ശബ്ദമാക്കുക",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "അവ റിങ് ചെയ്യില്ല, മിസ്ഡ് കോളുകളായി കാണിക്കും.",
+  "privacy.protectIp": "കോളുകളിൽ IP വിലാസം സംരക്ഷിക്കുക",
+  "privacy.protectIpSub": "കോളുകൾ Parley-യുടെ റിലേ വഴി പോകുന്നതിനാൽ നിങ്ങളുടെ IP വിലാസം മറഞ്ഞിരിക്കും.",
+  "privacy.cameraEffects": "ക്യാമറ ഇഫക്റ്റുകൾ അനുവദിക്കുക",
+  "privacy.cameraEffectsSub": "വീഡിയോ കോളുകളിലെ ഫിൽട്ടറുകളും പശ്ചാത്തലങ്ങളും.",
   "privacy.messages": "സന്ദേശങ്ങൾ",
   "privacy.readReceipts": "റീഡ് റസീപ്റ്റുകൾ",
   "privacy.readReceiptsSub": "നിങ്ങൾ ഒരു സന്ദേശം വായിക്കുമ്പോൾ നീല ടിക്കുകൾ",
@@ -268,11 +400,14 @@ export const ml: Translation<typeof en> = {
   "chats.timerOffSub": "ഓഫ്. പുതിയ ചാറ്റുകൾ സന്ദേശങ്ങൾ സൂക്ഷിക്കും",
   "chats.timerOn": "പുതിയ ചാറ്റുകൾ {length} മുതൽ തുടങ്ങും",
   "chats.timerOff": "പുതിയ ചാറ്റുകൾ സന്ദേശങ്ങൾ സൂക്ഷിക്കും",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "ഓരോ ചാറ്റിനും അതിന്റെ വിവര സ്ക്രീനിൽ നിന്ന് സ്വന്തം ടൈമർ മാറ്റാം.",
   "chats.archive": "ആർക്കൈവ്",
   "chats.keepArchived": "ചാറ്റുകൾ ആർക്കൈവിൽ തന്നെ സൂക്ഷിക്കുക",
   "chats.keepArchivedOn": "പുതിയ സന്ദേശങ്ങൾ അവയെ ആർക്കൈവിൽ നിന്ന് മാറ്റില്ല",
   "chats.keepArchivedOff": "പുതിയ സന്ദേശങ്ങൾ അവയെ തിരികെ കൊണ്ടുവരും",
+  "chats.showUpdates": "അപ്ഡേറ്റുകൾ കാണിക്കുക",
+  "chats.showUpdatesOn": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ കാണിക്കും",
+  "chats.showUpdatesOff": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ നിന്ന് മറച്ചിരിക്കുന്നു",
   "chats.links": "ലിങ്കുകൾ",
   "chats.linkPreviews": "ലിങ്ക് പ്രിവ്യൂകൾ",
   "chats.linkPreviewsOn": "ചാറ്റുകളിലെ വെബ് ലിങ്കുകൾക്കുള്ള കാർഡുകൾ",
@@ -280,8 +415,8 @@ export const ml: Translation<typeof en> = {
   "chats.voiceTranscripts": "വോയ്സ് സന്ദേശങ്ങളുടെ ട്രാൻസ്ക്രിപ്റ്റുകൾ",
   "chats.voiceTranscriptsOn": "വോയ്സ് സന്ദേശങ്ങൾക്ക് എഴുതിയ പതിപ്പ് ലഭിക്കും, അവയോടൊപ്പം അയയ്ക്കും.",
   "chats.voiceTranscriptsOff": "വോയ്സ് സന്ദേശങ്ങൾ എഴുതിയ പതിപ്പില്ലാതെ അയയ്ക്കും.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome-ഉം Edge-ഉം ഓഡിയോ അവയുടെ സ്പീച്ച് സേവനത്തിലേക്ക് അയയ്ക്കുന്നു. മറ്റ് ബ്രൗസറുകൾ ടെക്സ്റ്റ് ഒന്നും അയയ്ക്കില്ല.",
+  "chats.linkPreviewsNote": "ഓരോ ലിങ്കിന്റെയും കാർഡ് ഉണ്ടാക്കാൻ Parley-യുടെ സെർവർ അത് ഒരിക്കൽ എടുക്കുന്നു.",
   "chats.history": "ചരിത്രം",
   "chats.clearAll": "എല്ലാ ചാറ്റുകളും മായ്ക്കുക",
   "chats.clearAllSub": "എല്ലാ ചാറ്റുകളും ശൂന്യമാക്കും. ചാറ്റുകൾ നിങ്ങളുടെ പട്ടികയിൽ തന്നെയുണ്ടാകും.",
@@ -301,6 +436,7 @@ export const ml: Translation<typeof en> = {
   "locked.changePinSub": "ലോക്ക് ചെയ്ത എല്ലാ ചാറ്റുകളും തുറക്കുന്ന PIN",
   "locked.turnOff": "ചാറ്റ് ലോക്ക് ഓഫ് ചെയ്യുക",
   "locked.turnOffSub": "എല്ലാ ചാറ്റുകളും അൺലോക്ക് ചെയ്ത് PIN മറക്കും",
+  "locked.note": "ചാറ്റ് ലോക്ക് ചാറ്റുകളെ നിങ്ങളുടെ സ്ക്രീനുകളിൽ നിന്ന് മറച്ചുവയ്ക്കുന്നു, അവയുടെ അറിയിപ്പുകളിൽ പേരുകളോ ടെക്സ്റ്റോ കാണിക്കില്ല. ലോക്ക് ചെയ്ത ചാറ്റുകൾ മറ്റെല്ലാ ചാറ്റുകളെയും പോലെ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്; PIN അവയെ ഈ ഉപകരണത്തിൽ മറയ്ക്കുക മാത്രമാണ് ചെയ്യുന്നത്.",
   "locked.currentPin": "നിലവിലെ PIN നൽകുക",
   "locked.currentPinHint": "ലോക്ക് ചെയ്ത ചാറ്റുകൾ തുറക്കാൻ നിങ്ങൾ ഉപയോഗിക്കുന്നത്.",
   "locked.newPin": "പുതിയ PIN തിരഞ്ഞെടുക്കുക",
@@ -315,6 +451,13 @@ export const ml: Translation<typeof en> = {
   "notify.pushOff": "ഈ ബ്രൗസറിന് അലേർട്ടുകൾ ഓഫാണ്",
   "notify.closedOn": "ഈ ബ്രൗസറിന് ഓൺ, Parley അടച്ചിരിക്കുമ്പോഴും",
   "notify.closedOff": "Parley അടച്ചിരിക്കുമ്പോൾ ഈ ബ്രൗസറിൽ സന്ദേശങ്ങളും കോളുകളും ലഭിക്കാൻ",
+  "notify.testAlert": "ടെസ്റ്റ് അലേർട്ട് അയയ്ക്കുക",
+  "notify.testAlertSub": "നിങ്ങളുടെ ഓരോ ഉപകരണത്തിലേക്കും ഓരോന്ന് വീതം അയയ്ക്കും",
+  "notify.testAlertOff": "ആദ്യം മുകളിലുള്ള അലേർട്ടുകൾ ഓൺ ചെയ്യുക",
+  "notify.testAlertSend": "അയയ്ക്കുക",
+  "notify.testSent": "ടെസ്റ്റ് അലേർട്ട് അയച്ചു. കുറച്ച് സെക്കൻഡുകൾക്കുള്ളിൽ എത്തണം.",
+  "notify.testNone": "അലേർട്ടുകൾക്കായി ഇതുവരെ ഉപകരണമൊന്നും സജ്ജീകരിച്ചിട്ടില്ല.",
+  "notify.testBody": "ഈ ഉപകരണത്തിൽ അലേർട്ടുകൾ പ്രവർത്തിക്കുന്നു.",
   "notify.blocked": "നിങ്ങളുടെ ബ്രൗസറിന്റെ സൈറ്റ് സെറ്റിംഗ്സിൽ തടഞ്ഞിരിക്കുന്നു",
   "notify.closedUnsupported": "Parley അടച്ചിരിക്കുമ്പോൾ ഈ ബ്രൗസറിന് അലേർട്ടുകൾ കാണിക്കാനാകില്ല",
   "notify.messages": "സന്ദേശങ്ങൾ",
@@ -323,99 +466,7 @@ export const ml: Translation<typeof en> = {
   "notify.groupsSub": "ഗ്രൂപ്പുകളിലെയും അറിയിപ്പുകളിലെയും പുതിയ സന്ദേശങ്ങൾ",
   "notify.calls": "കോളുകൾ",
   "notify.callsSub": "വരുന്ന വോയ്സ്, വീഡിയോ കോളുകൾ",
-  "notify.previews": "പ്രിവ്യൂ കാണിക്കുക",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "ശബ്ദങ്ങൾ",
-  "notify.soundsSub": "ഓരോ അലേർട്ടിനൊപ്പവും ഒരു ശബ്ദം",
-  "notify.permGranted": "Parley മറ്റൊരു ടാബിൽ തുറന്നിരിക്കുമ്പോൾ ഓൺ",
-  "notify.permUnsupported": "ഈ ബ്രൗസറിൽ പിന്തുണയ്ക്കുന്നില്ല",
-  "notify.permDefault": "നിങ്ങൾ മറ്റെവിടെയെങ്കിലും ആയിരിക്കുമ്പോൾ അലേർട്ടുകൾ കാണിക്കാൻ അനുവദിക്കുക",
-  "notify.desktop": "ഡെസ്ക്ടോപ്പ് അലേർട്ടുകൾ",
-  "notify.allow": "അനുവദിക്കുക",
-  "notify.on": "ഓൺ",
-  "notify.off": "ഓഫ്",
-  "notify.closed": "Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ",
-  "notify.sendFor": "ഇവയ്ക്ക് അലേർട്ടുകൾ അയയ്ക്കുക",
-  "notify.tone": "സന്ദേശ ടോൺ",
-  "notify.play": "{tone} പ്ലേ ചെയ്യുക",
-  "notify.toneOn": "Parley തുറന്നിരിക്കുമ്പോൾ ഒരു സന്ദേശം വരുമ്പോൾ പ്ലേ ചെയ്യും, ആ ചാറ്റ് സ്ക്രീനിലില്ലെങ്കിലോ മ്യൂട്ട് ചെയ്തിട്ടില്ലെങ്കിലോ മാത്രം.",
-  "notify.toneOff": "ശബ്ദങ്ങൾ ഓഫാണ്, അതിനാൽ സന്ദേശങ്ങൾ നിശ്ശബ്ദമായി വരും. ഈ ടോൺ കേൾക്കാൻ മുകളിൽ ശബ്ദങ്ങൾ ഓൺ ചെയ്യുക.",
-  "notify.footer": "Parley ഒരു പശ്ചാത്തല ടാബിൽ തുറന്നിരിക്കുമ്പോൾ ഡെസ്ക്ടോപ്പ് അലേർട്ടുകൾ കാണിക്കും. Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ ഓരോ ബ്രൗസറിനും പ്രത്യേകം സെറ്റ് ചെയ്യുന്നു. iPhone, iPad എന്നിവയിൽ, ആദ്യം Parley നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ചേർക്കുക, തുടർന്ന് അവിടെ ഓൺ ചെയ്യുക.",
-  "tone.glass": "ഗ്ലാസ്",
-  "tone.glassHint": "രണ്ട് തെളിഞ്ഞ ടാപ്പുകൾ",
-  "tone.pop": "പോപ്പ്",
-  "tone.popHint": "ഒരു ചെറിയ ഉയരുന്ന ശബ്ദം",
-  "tone.chime": "ചൈം",
-  "tone.chimeHint": "ഉയരുന്ന മൂന്ന് നോട്ടുകൾ",
-  "tone.drop": "ഡ്രോപ്പ്",
-  "tone.dropHint": "താഴേക്ക് വീഴുന്ന ഒരു വെള്ളത്തുള്ളി",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "നിങ്ങളുടെ അക്കൗണ്ടിനായി സേവ് ചെയ്തത്",
-  "storage.chats": "ചാറ്റുകൾ",
-  "storage.texts": "ടെക്സ്റ്റ് സന്ദേശങ്ങൾ",
-  "storage.media": "ഫോട്ടോകൾ, വോയ്സ് നോട്ടുകൾ, സ്റ്റിക്കറുകൾ",
-  "storage.documents": "ഡോക്യുമെന്റുകൾ",
-  "storage.none": "ഒന്നുമില്ല",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "സ്റ്റാറ്റസുകൾ",
-  "storage.statusesValue": "{mine} നിങ്ങളുടേത് · {others} മറ്റുള്ളവരിൽ നിന്ന്",
-  "storage.calls": "കോൾ ലോഗ് എൻട്രികൾ",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "ചലനവും കോൺട്രാസ്റ്റും",
-  "a11y.reduceMotion": "ചലനം കുറയ്ക്കുക",
-  "a11y.reduceMotionSub": "മിക്ക ആനിമേഷനുകളും ഓഫാക്കുക",
-  "a11y.highContrast": "ഹൈ കോൺട്രാസ്റ്റ്",
-  "a11y.highContrastSub": "ശക്തമായ ബോർഡറുകളും ടെക്സ്റ്റും",
-  "a11y.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
-  "a11y.sizeDefault": "സ്ഥിരം",
-  "a11y.sizeLarger": "വലുത്",
-  "a11y.sizeLargest": "ഏറ്റവും വലുത്",
-  "a11y.textNote": "ആപ്പിൽ ഉടനീളം ടെക്സ്റ്റ് വലുതാകും.",
-  "help.shortcutsSub": "തിരയൽ, പുതിയ ചാറ്റ്, ആർക്കൈവ്, അയയ്ക്കൽ",
-  "help.questions": "സാധാരണ ചോദ്യങ്ങൾ",
-  "help.q1": "ഒരാളെ എങ്ങനെ കണ്ടെത്താം?",
-  "help.a1": "ചാറ്റുകളിലെ കമ്പോസ് ബട്ടൺ ടാപ്പ് ചെയ്ത് പേര്, യൂസർനെയിം അല്ലെങ്കിൽ ഫോൺ നമ്പർ വെച്ച് തിരയുക. Parley അക്കൗണ്ടുള്ളവർ മാത്രമേ കാണിക്കൂ.",
-  "help.q2": "ഒരു ഗ്രൂപ്പ് എങ്ങനെ തുടങ്ങാം?",
-  "help.a2": "കമ്പോസ് ബട്ടൺ ടാപ്പ് ചെയ്യുക, പുതിയ ഗ്രൂപ്പ് തിരഞ്ഞെടുക്കുക, ആളുകളെ തിരഞ്ഞെടുക്കുക, തുടർന്ന് പേര് നൽകുക.",
-  "help.q3": "കമ്മ്യൂണിറ്റികൾ എന്താണ്?",
-  "help.a3": "ഒരു കമ്മ്യൂണിറ്റിയിൽ അഡ്മിൻമാർ മാത്രം പോസ്റ്റ് ചെയ്യുന്ന ഒരു അറിയിപ്പ് ചാനലും, അംഗങ്ങൾ തുടങ്ങുന്ന ഏത് ഗ്രൂപ്പുകളും ഉണ്ടാകും. കമ്മ്യൂണിറ്റികളിൽ നിന്ന് ഒന്നിൽ ചേരുക.",
-  "help.q4": "ഷെഡ്യൂൾ ചെയ്ത കോളുകൾ എങ്ങനെ പ്രവർത്തിക്കും?",
-  "help.q5": "ഗ്രൂപ്പ് കോളുകൾ എങ്ങനെ പ്രവർത്തിക്കും?",
-  "help.q6": "ഒരു ചാറ്റ് എങ്ങനെ മറയ്ക്കാം?",
-  "help.a6": "അതിന്റെ വിവര സ്ക്രീൻ തുറന്ന് ചാറ്റ് ലോക്ക് ഓൺ ചെയ്യുക. അത് ചാറ്റുകളുടെ മുകളിലുള്ള ലോക്ക് ചെയ്ത ചാറ്റുകളിലേക്ക് മാറും, അത് നിങ്ങളുടെ PIN ഉപയോഗിച്ചാണ് തുറക്കുന്നത്.",
-  "help.version": "Parley {version}",
-  "home.pick": "അതിന്റെ സെറ്റിംഗ്സ് കാണാനും മാറ്റാനും ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.",
-  "chats.theme": "ചാറ്റ് തീം",
-  "wallpaper.plain": "സാധാരണ",
-  "wallpaper.photo": "നിങ്ങളുടെ ഫോട്ടോ",
-  "wallpaper.upload": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക",
-  "wallpaper.change": "ഫോട്ടോ മാറ്റുക",
-  "wallpaper.uploading": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നു…",
-  "wallpaper.photoSet": "ഫോട്ടോ ചാറ്റ് തീമായി സെറ്റ് ചെയ്തു",
-  "wallpaper.photoRemoved": "ഫോട്ടോ നീക്കം ചെയ്തു",
-  "wallpaper.remove": "ഫോട്ടോ നീക്കം ചെയ്യുക",
-  "privacy.seen": "മറ്റുള്ളവർ കാണുന്നത്",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Parley-യിലുള്ള ആരും",
-  "privacy.contactsSub": "നിങ്ങൾ ചാറ്റ് ചെയ്തതോ വിളിച്ചതോ ആയവർ",
-  "privacy.hiddenSub": "എല്ലാവരിൽ നിന്നും മറച്ചിരിക്കുന്നു",
-  "privacy.noAddSub": "ആർക്കും നിങ്ങളെ ചേർക്കാനാകില്ല",
-  "privacy.photoNote": "നിങ്ങളുടെ ഫോട്ടോ കാണാൻ കഴിയാത്തവർ നിങ്ങളുടെ പേരിന്റെ ആദ്യ അക്ഷരങ്ങൾ കാണും.",
-  "privacy.blockedTitle": "ബ്ലോക്ക് ചെയ്തവർ",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "ഒരാളെ ബ്ലോക്ക് ചെയ്യാൻ, അവരുടെ ചാറ്റ് വിവരങ്ങൾ തുറക്കുക.",
-  "privacy.unblock": "അൺബ്ലോക്ക് ചെയ്യുക",
-  "privacy.unblockName": "{name} നെ അൺബ്ലോക്ക് ചെയ്യുക",
-  "notify.style": "അലേർട്ട് ശൈലി",
-  "notify.reactions": "പ്രതികരണങ്ങൾ",
-  "notify.reactionsSub": "ആരെങ്കിലും നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിക്കുമ്പോൾ",
-  "chats.callLog": "കോൾ ചരിത്രം",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "കോൾ ചരിത്രം ഇല്ലാതാക്കുന്നതുവരെ സൂക്ഷിക്കും",
-  "chats.callLogOn": "{length} കഴിഞ്ഞാൽ കോൾ ലോഗുകൾ ഇല്ലാതാകും",
-  "chats.fullQuality": "ഫോട്ടോകൾ പൂർണ നിലവാരത്തിൽ അയയ്ക്കുക",
-  "chats.fullQualitySub": "ഫോട്ടോകൾ അവയുടെ വലുപ്പവും വിശദാംശങ്ങളും നിലനിർത്തുന്നു",
+  "clockOff": "നിങ്ങളുടെ ഉപകരണത്തിലെ ക്ലോക്ക് {minutes} മിനിറ്റ് തെറ്റാണ്, അതിനാൽ നിങ്ങൾ അയയ്ക്കുന്ന സന്ദേശങ്ങളിലെ സമയം തെറ്റാനിടയുണ്ട്. ഉപകരണ ക്രമീകരണങ്ങളിൽ ഓട്ടോമാറ്റിക് തീയതിയും സമയവും ഓണാക്കുക.",
   "appLock.title": "ആപ്പ് ലോക്ക്",
   "appLock.note": "ഈ ഉപകരണത്തിൽ Parley തുറക്കാൻ PIN ആവശ്യപ്പെടും. ഇത് നിങ്ങളുടെ ഫോണിന്റെ ലോക്ക് അല്ല. ഇത് ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുകയും സ്ക്രീൻ ലോക്ക് ചെയ്യുകയും ചെയ്യും; ചാറ്റുകൾ പഴയതുപോലെ തുടരും.",
   "appLock.onSub": "ഓൺ. കുറച്ചുനേരം മാറിനിന്ന ശേഷം Parley അതിന്റെ PIN ആവശ്യപ്പെടും",
@@ -443,13 +494,61 @@ export const ml: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley ലോക്ക് ചെയ്തിരിക്കുന്നു",
   "appLock.lockedSub": "തുറക്കാൻ ആപ്പ് ലോക്ക് PIN നൽകുക",
   "appLock.unlock": "അൺലോക്ക് ചെയ്യുക",
-  "clockOff": "നിങ്ങളുടെ ഉപകരണത്തിലെ ക്ലോക്ക് {minutes} മിനിറ്റ് തെറ്റാണ്, അതിനാൽ നിങ്ങൾ അയയ്ക്കുന്ന സന്ദേശങ്ങളിലെ സമയം തെറ്റാനിടയുണ്ട്. ഉപകരണ ക്രമീകരണങ്ങളിൽ ഓട്ടോമാറ്റിക് തീയതിയും സമയവും ഓണാക്കുക.",
-  "home.invite": "ഒരു സുഹൃത്തിനെ ക്ഷണിക്കുക",
-  "home.inviteSub": "ആർക്കെങ്കിലും Parley ലിങ്ക് അയയ്ക്കുക",
-  "home.inviteText": "Parley-ൽ എന്നോടൊപ്പം ചേരൂ",
-  "help.feedbackSub": "എന്താണ് നന്നായി പ്രവർത്തിക്കുന്നതെന്നും എന്താണ് പ്രവർത്തിക്കാത്തതെന്നും ടീമിനെ അറിയിക്കുക",
-  "help.privacy": "സ്വകാര്യതാ നയം",
-  "help.privacySub": "Parley നിങ്ങളുടെ ഡാറ്റ കൈകാര്യം ചെയ്യുന്ന രീതി",
+  "appLock.biometric": "ഫിംഗർപ്രിന്റോ മുഖമോ ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക",
+  "appLock.useBiometric": "ഫിംഗർപ്രിന്റോ മുഖമോ ഉപയോഗിക്കുക",
+  "appLock.biometricReason": "Parley അൺലോക്ക് ചെയ്യുക",
+  "import.media.clear": "മീഡിയ മായ്ക്കുക",
+  "import.media.clearTitle": "നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും മീഡിയ നീക്കം ചെയ്യണോ?",
+  "import.media.clearText": "ഈ ചാറ്റിലെ ചിത്രങ്ങളും വീഡിയോകളും ഫയലുകളും നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നീക്കം ചെയ്യും. സന്ദേശങ്ങൾ നിലനിൽക്കും.",
+  "import.media.clearConfirm": "മീഡിയ മായ്ക്കുക",
+  "import.media.cleared": "മീഡിയ നീക്കം ചെയ്തു",
+  "chats.callLog": "കോൾ ചരിത്രം",
+  "chats.fullQuality": "ഫോട്ടോകൾ പൂർണ നിലവാരത്തിൽ അയയ്ക്കുക",
+  "chats.fullQualitySub": "ഫോട്ടോകൾ അവയുടെ വലുപ്പവും വിശദാംശങ്ങളും നിലനിർത്തുന്നു",
+  "chats.callLogOff": "കോൾ ചരിത്രം ഇല്ലാതാക്കുന്നതുവരെ സൂക്ഷിക്കും",
+  "chats.callLogOn": "{length} കഴിഞ്ഞാൽ കോൾ ലോഗുകൾ ഇല്ലാതാകും",
+  "chats.callLogNote": "പഴയ കോളുകൾ സ്വയം ഡിലീറ്റ് ആകും.",
+  "notify.reactions": "പ്രതികരണങ്ങൾ",
+  "notify.reactionsSub": "ആരെങ്കിലും നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിക്കുമ്പോൾ",
+  "notify.previews": "പ്രിവ്യൂ കാണിക്കുക",
+  "notify.previewsSub": "അലേർട്ടിൽ പുതിയ സന്ദേശങ്ങളുടെ ടെക്സ്റ്റ് കാണിക്കുക",
+  "notify.sounds": "ശബ്ദങ്ങൾ",
+  "notify.soundsSub": "ഓരോ അലേർട്ടിനൊപ്പവും ഒരു ശബ്ദം",
+  "notify.permGranted": "Parley മറ്റൊരു ടാബിൽ തുറന്നിരിക്കുമ്പോൾ ഓൺ",
+  "notify.permUnsupported": "ഈ ബ്രൗസറിൽ പിന്തുണയ്ക്കുന്നില്ല",
+  "notify.permDefault": "നിങ്ങൾ മറ്റെവിടെയെങ്കിലും ആയിരിക്കുമ്പോൾ അലേർട്ടുകൾ കാണിക്കാൻ അനുവദിക്കുക",
+  "notify.desktop": "ഡെസ്ക്ടോപ്പ് അലേർട്ടുകൾ",
+  "notify.allow": "അനുവദിക്കുക",
+  "notify.on": "ഓൺ",
+  "notify.off": "ഓഫ്",
+  "notify.closed": "Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ",
+  "notify.sendFor": "ഇവയ്ക്ക് അലേർട്ടുകൾ അയയ്ക്കുക",
+  "notify.tone": "സന്ദേശ ടോൺ",
+  "notify.play": "{tone} പ്ലേ ചെയ്യുക",
+  "notify.toneOn": "Parley തുറന്നിരിക്കുമ്പോൾ ഒരു സന്ദേശം വരുമ്പോൾ പ്ലേ ചെയ്യും, ആ ചാറ്റ് സ്ക്രീനിലില്ലെങ്കിലോ മ്യൂട്ട് ചെയ്തിട്ടില്ലെങ്കിലോ മാത്രം.",
+  "notify.toneOff": "ശബ്ദങ്ങൾ ഓഫാണ്, അതിനാൽ സന്ദേശങ്ങൾ നിശ്ശബ്ദമായി വരും. ഈ ടോൺ കേൾക്കാൻ മുകളിൽ ശബ്ദങ്ങൾ ഓൺ ചെയ്യുക.",
+  "notify.footer": "Parley ഒരു പശ്ചാത്തല ടാബിൽ തുറന്നിരിക്കുമ്പോൾ ഡെസ്ക്ടോപ്പ് അലേർട്ടുകൾ കാണിക്കും. Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ ഓരോ ബ്രൗസറിനും പ്രത്യേകം സെറ്റ് ചെയ്യുന്നു. iPhone, iPad എന്നിവയിൽ, ആദ്യം Parley നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ചേർക്കുക, തുടർന്ന് അവിടെ ഓൺ ചെയ്യുക.",
+  "tone.glass": "ഗ്ലാസ്",
+  "tone.glassHint": "രണ്ട് തെളിഞ്ഞ ടാപ്പുകൾ",
+  "tone.pop": "പോപ്പ്",
+  "tone.popHint": "ഒരു ചെറിയ ഉയരുന്ന ശബ്ദം",
+  "tone.chime": "ചൈം",
+  "tone.chimeHint": "ഉയരുന്ന മൂന്ന് നോട്ടുകൾ",
+  "tone.drop": "ഡ്രോപ്പ്",
+  "tone.dropHint": "താഴേക്ക് വീഴുന്ന ഒരു വെള്ളത്തുള്ളി",
+  "tone.silent": "നിശ്ശബ്ദം",
+  "tone.silentHint": "ശബ്ദമില്ല",
+  "storage.saved": "നിങ്ങളുടെ അക്കൗണ്ടിനായി സേവ് ചെയ്തത്",
+  "storage.chats": "ചാറ്റുകൾ",
+  "storage.texts": "ടെക്സ്റ്റ് സന്ദേശങ്ങൾ",
+  "storage.media": "ഫോട്ടോകൾ, വോയ്സ് നോട്ടുകൾ, സ്റ്റിക്കറുകൾ",
+  "storage.documents": "ഡോക്യുമെന്റുകൾ",
+  "storage.none": "ഒന്നുമില്ല",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "സ്റ്റാറ്റസുകൾ",
+  "storage.statusesValue": "{mine} നിങ്ങളുടേത് · {others} മറ്റുള്ളവരിൽ നിന്ന്",
+  "storage.calls": "കോൾ ലോഗ് എൻട്രികൾ",
+  "storage.note": "ചാറ്റുകൾ Parley-യുടെ സെർവറിലാണ്, അതിനാൽ നിങ്ങൾ സൈൻ ഇൻ ചെയ്യുന്ന എല്ലാ ഉപകരണങ്ങളിലും അവ കാണാം.",
   "storage.sent": "അയച്ചത്",
   "storage.received": "ലഭിച്ചത്",
   "storage.mediaSent": "അയച്ച ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് നോട്ടുകൾ, ഫയലുകൾ",
@@ -457,313 +556,222 @@ export const ml: Translation<typeof en> = {
   "storage.lessData": "കോളുകൾക്ക് കുറഞ്ഞ ഡാറ്റ ഉപയോഗിക്കുക",
   "storage.lessDataOn": "കുറഞ്ഞ നിലവാരം, കുറഞ്ഞ ഡാറ്റ",
   "storage.lessDataOff": "പൂർണ്ണ നിലവാരം",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "കോളുകൾ കുറച്ച് മൊബൈൽ ഡാറ്റ മാത്രം ഉപയോഗിക്കാൻ കോളിന്റെ നിലവാരം കുറയ്ക്കും.",
   "storage.usage": "നെറ്റ്‌വർക്ക് ഉപയോഗം",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "കോളുകളിൽ IP വിലാസം സംരക്ഷിക്കുക",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "ക്യാമറ ഇഫക്റ്റുകൾ അനുവദിക്കുക",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "അറിയാത്തവരിൽ നിന്നുള്ള കോളുകൾ",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "സാധാരണ പോലെ റിംഗ് ചെയ്യുക",
-  "privacy.filterNeverSub": "നിങ്ങളെ വിളിക്കാൻ കഴിയുന്ന എല്ലാവരുടെയും കോളുകൾ റിംഗ് ചെയ്യും.",
-  "privacy.filterAsk": "എന്തിനാണ് വിളിക്കുന്നതെന്ന് ചോദിക്കുക",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "നിങ്ങളുടെ പേരും ഫോട്ടോയും, കൊണ്ടുവരേണ്ട ചാറ്റുകൾ, അറിയിപ്പുകൾ",
-  "help.a4": "കോളുകൾ തുറന്ന് ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരാളുടെ വിവരങ്ങളിൽ ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക. ആരെ, ഏത് ദിവസം, ഏത് സമയം എന്ന് തിരഞ്ഞെടുക്കുക. അഞ്ച് മിനിറ്റ് മുമ്പ് Parley നിങ്ങളെ ഓർമ്മിപ്പിക്കും, വരാനിരിക്കുന്നവ എന്നതിന് താഴെയുള്ള അതിന്റെ കാർഡിൽ നിന്ന് കോൾ തുടങ്ങാം.",
-  "help.a5": "ഒരു ഗ്രൂപ്പിലെ കോൾ ബട്ടൺ ടാപ്പ് ചെയ്യുക. വോയ്സ് അല്ലെങ്കിൽ വീഡിയോ കോൾ ഗ്രൂപ്പിൽ ഒഴിവുള്ള എല്ലാവരെയും റിംഗ് ചെയ്യും; വോയ്സ് ചാറ്റ് ആരെയും റിംഗ് ചെയ്യില്ല, മറ്റുള്ളവർക്ക് ഇഷ്ടമുള്ളപ്പോൾ ചേരാം. നടക്കുന്ന ഒരു കോളിൽ ഗ്രൂപ്പിലെ ആർക്കും ചാറ്റിന്റെ മുകളിലുള്ള ബാനറിൽ നിന്ന് ചേരാം. 16 പേർ വരെ.",
-  "locked.note": "ചാറ്റ് ലോക്ക് ചാറ്റുകളെ നിങ്ങളുടെ സ്ക്രീനുകളിൽ നിന്ന് മറച്ചുവയ്ക്കുന്നു, അവയുടെ അറിയിപ്പുകളിൽ പേരുകളോ ടെക്സ്റ്റോ കാണിക്കില്ല. ലോക്ക് ചെയ്ത ചാറ്റുകൾ മറ്റെല്ലാ ചാറ്റുകളെയും പോലെ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്; PIN അവയെ ഈ ഉപകരണത്തിൽ മറയ്ക്കുക മാത്രമാണ് ചെയ്യുന്നത്.",
-  "qr.open": "QR കോഡ്",
-  "qr.title": "QR കോഡ്",
-  "qr.mine": "എന്റെ കോഡ്",
-  "qr.scan": "കോഡ് സ്കാൻ ചെയ്യുക",
-  "qr.contact": "Parley കോൺടാക്റ്റ്",
-  "qr.codeLabel": "Parley-യിൽ {name} ന് സന്ദേശം അയയ്ക്കാനുള്ള QR കോഡ്",
-  "qr.private": "നിങ്ങളുടെ QR കോഡ് സ്വകാര്യമാണ്. നിങ്ങൾ ഇത് പങ്കിടുന്ന ആർക്കും ഇത് സ്കാൻ ചെയ്ത് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം, നിങ്ങളുടെ കോൺടാക്റ്റുകൾക്ക് മാത്രമേ സന്ദേശം അയയ്ക്കാനാകൂ എന്ന് സജ്ജമാക്കിയിട്ടുണ്ടെങ്കിൽ പോലും.",
-  "qr.copyLink": "ലിങ്ക് കോപ്പി ചെയ്യുക",
-  "qr.copied": "ലിങ്ക് കോപ്പി ചെയ്തു",
-  "qr.shareText": "Parley-യിൽ {name} ന് സന്ദേശം അയയ്ക്കുക",
-  "qr.reset": "QR കോഡ് റീസെറ്റ് ചെയ്യുക",
-  "qr.resetTitle": "നിങ്ങളുടെ QR കോഡ് റീസെറ്റ് ചെയ്യണോ?",
-  "qr.resetBody": "നിങ്ങളുടെ നിലവിലെ QR കോഡും ലിങ്കും പ്രവർത്തിക്കാതാകും. അവ കൈവശമുള്ള ആർക്കും നിങ്ങളുടെ പുതിയ കോഡ് വേണ്ടിവരും.",
-  "qr.resetAction": "റീസെറ്റ് ചെയ്യുക",
-  "qr.resetDone": "QR കോഡ് റീസെറ്റ് ചെയ്തു",
-  "qr.pointCamera": "ഒരു Parley QR കോഡിലേക്ക് ക്യാമറ ചൂണ്ടുക",
-  "qr.scanHint": "ഒരാളുടെ Parley QR കോഡ് സ്കാൻ ചെയ്ത് അത് ആരാണെന്ന് കണ്ട് അവർക്ക് സന്ദേശം അയയ്ക്കുക.",
-  "qr.fromPhoto": "ഫോട്ടോയിൽ നിന്ന് സ്കാൻ ചെയ്യുക",
-  "qr.scanAgain": "വീണ്ടും സ്കാൻ ചെയ്യുക",
-  "qr.reading": "ഫോട്ടോ വായിക്കുന്നു…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "{date} മുതൽ കണക്കാക്കിയത്. കോളുകൾ ഉൾപ്പെടുന്നില്ല.",
+  "storage.resetUsage": "സ്ഥിതിവിവരക്കണക്കുകൾ റീസെറ്റ് ചെയ്യുക",
+  "storage.power": "പവർ സേവിംഗ്",
+  "storage.powerOff": "ഓഫ്",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "സ്വയമേവ",
+  "storage.powerNote": "Parley കുറച്ച് ബാറ്ററി ഉപയോഗിക്കാൻ മിക്ക ചലനങ്ങളും ചിത്രങ്ങളും നിർത്തുന്നു.",
+  "storage.powerAutoNote": "ബാറ്ററി {percent}-ന് താഴെയായിരിക്കുകയും ചാർജ് ചെയ്യാതിരിക്കുകയും ചെയ്യുമ്പോൾ തനിയെ ഓണാകും.",
+  "storage.powerAutoNow": "ഇപ്പോൾ ഓണാണ്: ബാറ്ററി {percent} ആണ്.",
+  "storage.powerAutoUnknown": "ബാറ്ററി എത്ര ചാർജ് ഉണ്ടെന്ന് ഈ ബ്രൗസർ പറയില്ല, അതിനാൽ ഇവിടെ സ്വയമേവ ഓഫായി തന്നെ തുടരും.",
+  "a11y.motion": "ചലനവും കോൺട്രാസ്റ്റും",
+  "a11y.reduceMotion": "ചലനം കുറയ്ക്കുക",
+  "a11y.reduceMotionSub": "മിക്ക ആനിമേഷനുകളും ഓഫാക്കുക",
+  "a11y.highContrast": "ഹൈ കോൺട്രാസ്റ്റ്",
+  "a11y.highContrastSub": "ശക്തമായ ബോർഡറുകളും ടെക്സ്റ്റും",
+  "a11y.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
+  "a11y.sizeDefault": "സ്ഥിരം",
+  "a11y.sizeLarger": "വലുത്",
+  "a11y.sizeLargest": "ഏറ്റവും വലുത്",
+  "a11y.textNote": "ആപ്പിൽ ഉടനീളം ടെക്സ്റ്റ് വലുതാകും.",
+  "help.setupSub": "നിങ്ങളുടെ പേരും ഫോട്ടോയും, കൊണ്ടുവരേണ്ട ചാറ്റുകൾ, അറിയിപ്പുകൾ",
+  "help.shortcutsSub": "തിരയൽ, പുതിയ ചാറ്റ്, ആർക്കൈവ്, അയയ്ക്കൽ",
+  "help.questions": "സാധാരണ ചോദ്യങ്ങൾ",
+  "help.q1": "ഒരാളെ എങ്ങനെ കണ്ടെത്താം?",
+  "help.a1": "ചാറ്റുകളിലെ കമ്പോസ് ബട്ടൺ ടാപ്പ് ചെയ്ത് പേര്, യൂസർനെയിം അല്ലെങ്കിൽ ഫോൺ നമ്പർ വെച്ച് തിരയുക. Parley അക്കൗണ്ടുള്ളവർ മാത്രമേ കാണിക്കൂ.",
+  "help.q2": "ഒരു ഗ്രൂപ്പ് എങ്ങനെ തുടങ്ങാം?",
+  "help.a2": "കമ്പോസ് ബട്ടൺ ടാപ്പ് ചെയ്യുക, പുതിയ ഗ്രൂപ്പ് തിരഞ്ഞെടുക്കുക, ആളുകളെ തിരഞ്ഞെടുക്കുക, തുടർന്ന് പേര് നൽകുക.",
+  "help.q3": "കമ്മ്യൂണിറ്റികൾ എന്താണ്?",
+  "help.a3": "ഒരു കമ്മ്യൂണിറ്റിയിൽ അഡ്മിൻമാർ മാത്രം പോസ്റ്റ് ചെയ്യുന്ന ഒരു അറിയിപ്പ് ചാനലും, അംഗങ്ങൾ തുടങ്ങുന്ന ഏത് ഗ്രൂപ്പുകളും ഉണ്ടാകും. കമ്മ്യൂണിറ്റികളിൽ നിന്ന് ഒന്നിൽ ചേരുക.",
+  "help.q4": "ഷെഡ്യൂൾ ചെയ്ത കോളുകൾ എങ്ങനെ പ്രവർത്തിക്കും?",
+  "help.a4": "കോളുകൾ തുറന്ന് ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരാളുടെ വിവരങ്ങളിൽ ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക. ആരെ, ഏത് ദിവസം, ഏത് സമയം എന്ന് തിരഞ്ഞെടുക്കുക. അഞ്ച് മിനിറ്റ് മുമ്പ് Parley നിങ്ങളെ ഓർമ്മിപ്പിക്കും, വരാനിരിക്കുന്നവ എന്നതിന് താഴെയുള്ള അതിന്റെ കാർഡിൽ നിന്ന് കോൾ തുടങ്ങാം.",
+  "help.q5": "ഗ്രൂപ്പ് കോളുകൾ എങ്ങനെ പ്രവർത്തിക്കും?",
+  "help.a5": "ഒരു ഗ്രൂപ്പിലെ കോൾ ബട്ടൺ ടാപ്പ് ചെയ്യുക. വോയ്സ് അല്ലെങ്കിൽ വീഡിയോ കോൾ ഗ്രൂപ്പിൽ ഒഴിവുള്ള എല്ലാവരെയും റിംഗ് ചെയ്യും; വോയ്സ് ചാറ്റ് ആരെയും റിംഗ് ചെയ്യില്ല, മറ്റുള്ളവർക്ക് ഇഷ്ടമുള്ളപ്പോൾ ചേരാം. നടക്കുന്ന ഒരു കോളിൽ ഗ്രൂപ്പിലെ ആർക്കും ചാറ്റിന്റെ മുകളിലുള്ള ബാനറിൽ നിന്ന് ചേരാം. 16 പേർ വരെ.",
+  "help.q6": "ഒരു ചാറ്റ് എങ്ങനെ മറയ്ക്കാം?",
+  "help.a6": "അതിന്റെ വിവര സ്ക്രീൻ തുറന്ന് ചാറ്റ് ലോക്ക് ഓൺ ചെയ്യുക. അത് ചാറ്റുകളുടെ മുകളിലുള്ള ലോക്ക് ചെയ്ത ചാറ്റുകളിലേക്ക് മാറും, അത് നിങ്ങളുടെ PIN ഉപയോഗിച്ചാണ് തുറക്കുന്നത്.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "അതിന്റെ സെറ്റിംഗ്സ് കാണാനും മാറ്റാനും ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.",
+  "chats.theme": "ചാറ്റ് തീം",
+  "wallpaper.plain": "സാധാരണ",
+  "wallpaper.photo": "നിങ്ങളുടെ ഫോട്ടോ",
+  "wallpaper.upload": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക",
+  "wallpaper.change": "ഫോട്ടോ മാറ്റുക",
+  "wallpaper.uploading": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നു…",
+  "wallpaper.photoSet": "ഫോട്ടോ ചാറ്റ് തീമായി സെറ്റ് ചെയ്തു",
+  "wallpaper.photoRemoved": "ഫോട്ടോ നീക്കം ചെയ്തു",
+  "wallpaper.remove": "ഫോട്ടോ നീക്കം ചെയ്യുക",
+  "privacy.seen": "മറ്റുള്ളവർ കാണുന്നത്",
+  "privacy.seenNote": "“എന്റെ കോൺടാക്റ്റുകൾ” എന്നാൽ നിങ്ങൾ ചാറ്റ് ചെയ്തതോ വിളിച്ചതോ ആയ ആളുകളാണ്.",
+  "privacy.everyoneSub": "Parley-യിലുള്ള ആരും",
+  "privacy.contactsSub": "നിങ്ങൾ ചാറ്റ് ചെയ്തതോ വിളിച്ചതോ ആയവർ",
+  "privacy.hiddenSub": "എല്ലാവരിൽ നിന്നും മറച്ചിരിക്കുന്നു",
+  "privacy.noAddSub": "ആർക്കും നിങ്ങളെ ചേർക്കാനാകില്ല",
+  "privacy.photoNote": "നിങ്ങളുടെ ഫോട്ടോ കാണാൻ കഴിയാത്തവർ നിങ്ങളുടെ പേരിന്റെ ആദ്യ അക്ഷരങ്ങൾ കാണും.",
+  "privacy.blockedTitle": "ബ്ലോക്ക് ചെയ്തവർ",
+  "privacy.blockedNote": "ബ്ലോക്ക് ചെയ്തവർക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാനോ വിളിക്കാനോ നിങ്ങളുടെ പ്രൊഫൈൽ കാണാനോ കഴിയില്ല.",
+  "privacy.howToBlock": "ഒരാളെ ബ്ലോക്ക് ചെയ്യാൻ, അവരുടെ ചാറ്റ് വിവരങ്ങൾ തുറക്കുക.",
+  "privacy.unblock": "അൺബ്ലോക്ക് ചെയ്യുക",
+  "privacy.unblockName": "{name} നെ അൺബ്ലോക്ക് ചെയ്യുക",
+  "notify.style": "അലേർട്ട് ശൈലി",
+  "home.invite": "ഒരു സുഹൃത്തിനെ ക്ഷണിക്കുക",
+  "home.inviteSub": "ആർക്കെങ്കിലും Parley ലിങ്ക് അയയ്ക്കുക",
+  "home.inviteText": "Parley-ൽ എന്നോടൊപ്പം ചേരൂ",
+  "help.feedbackSub": "എന്താണ് നന്നായി പ്രവർത്തിക്കുന്നതെന്നും എന്താണ് പ്രവർത്തിക്കാത്തതെന്നും ടീമിനെ അറിയിക്കുക",
+  "help.privacy": "സ്വകാര്യതാ നയം",
+  "help.privacySub": "Parley നിങ്ങളുടെ ഡാറ്റ കൈകാര്യം ചെയ്യുന്ന രീതി",
+  "section.manageStorage": "സ്റ്റോറേജ് മാനേജ് ചെയ്യുക",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "ഓഫ് ആണെങ്കിൽ, ഫോട്ടോകൾ അയയ്ക്കുന്നതിന് മുമ്പ് ചെറുതാക്കും.",
+  "storage.device": "ഈ ഉപകരണത്തിൽ",
+  "storage.manage": "സ്റ്റോറേജ് മാനേജ് ചെയ്യുക",
+  "storage.manageSub": "ഈ ഉപകരണത്തിൽ {size} മീഡിയ ഉണ്ട്",
+  "storage.manageSubNone": "ഈ ഉപകരണത്തിൽ ഇതുവരെ മീഡിയ ഒന്നും സൂക്ഷിച്ചിട്ടില്ല",
+  "storage.network": "നെറ്റ്‌വർക്ക്",
+  "autoDownload.title": "മീഡിയ ഓട്ടോ-ഡൗൺലോഡ്",
+  "autoDownload.mobile": "മൊബൈൽ ഡാറ്റ ഉപയോഗിക്കുമ്പോൾ",
+  "autoDownload.wifi": "Wi-Fi-യിൽ കണക്റ്റ് ചെയ്തിരിക്കുമ്പോൾ",
+  "autoDownload.none": "മീഡിയ ഒന്നുമില്ല",
+  "autoDownload.all": "എല്ലാ മീഡിയയും",
+  "autoDownload.photos": "ഫോട്ടോകൾ",
+  "autoDownload.audio": "ഓഡിയോ",
+  "autoDownload.videos": "വീഡിയോകൾ",
+  "autoDownload.documents": "ഡോക്യുമെന്റുകൾ",
+  "autoDownload.audioSub": "വോയ്സ് സന്ദേശങ്ങളും ഓഡിയോ ഫയലുകളും",
+  "autoDownload.documentsSub": "ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും, അതിനാൽ തൽക്ഷണം തുറക്കും",
+  "autoDownload.note": "നിങ്ങളുടെ സ്വന്തം മീഡിയ എപ്പോഴും കാണിക്കും. കമ്പ്യൂട്ടറുകളെ എപ്പോഴും Wi-Fi ആയി കണക്കാക്കും.",
+  "autoDownload.sheetNote": "ടിക്ക് ചെയ്തവ ഈ നെറ്റ്‌വർക്കിൽ തനിയെ ഡൗൺലോഡ് ആകും. മറ്റുള്ളവ ടാപ്പ് ചെയ്യുന്നതുവരെ കാത്തിരിക്കും.",
+  "quality.title": "മീഡിയ അപ്‌ലോഡ് നിലവാരം",
+  "quality.row": "ഫോട്ടോകളും വീഡിയോകളും",
+  "quality.standard": "സ്റ്റാൻഡേർഡ് നിലവാരം",
+  "quality.standardSub": "ചെറുതും വേഗത്തിൽ അയയ്ക്കാവുന്നതും, മൊബൈൽ ഡാറ്റയ്ക്ക് ഏറ്റവും നല്ലത്",
+  "quality.hd": "HD നിലവാരം",
+  "quality.hdSub": "കൂടുതൽ വ്യക്തത, ഏകദേശം നാലിരട്ടി വലുപ്പം",
+  "quality.note": "ഓരോ ഫോട്ടോയും വീഡിയോയും മറിച്ചും അയയ്ക്കാം: അയയ്ക്കുന്നതിന് മുമ്പ് HD ടാപ്പ് ചെയ്യുക.",
+  "manage.onDevice": "ഈ ഉപകരണത്തിലെ മീഡിയ",
+  "manage.legendMedia": "മീഡിയ",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "ഈ ബ്രൗസർ Parley-ക്ക് നൽകുന്ന സ്റ്റോറേജ്: {media} മീഡിയ, {other} മറ്റ് ഡാറ്റ, {free} ഒഴിവ്",
+  "manage.honest": "ഇവിടെ ഡിലീറ്റ് ചെയ്താൽ ഈ ഉപകരണത്തിൽ മാത്രമേ സ്ഥലം ഒഴിയൂ. നിങ്ങൾ തുറക്കുമ്പോൾ ഫയലുകൾ വീണ്ടും ഡൗൺലോഡ് ആകും.",
+  "manage.review": "ഇനങ്ങൾ പരിശോധിച്ച് ഡിലീറ്റ് ചെയ്യുക",
+  "manage.large": "5 MB-യിൽ വലുത്",
+  "manage.chats": "ചാറ്റുകൾ",
+  "manage.statuses": "സ്റ്റാറ്റസ് അപ്‌ഡേറ്റുകൾ",
+  "manage.other": "Other media",
+  "manage.otherSub": "ഈ ബ്രൗസർ അടുത്തിടെ തുറക്കാത്ത ചാറ്റുകളിൽ നിന്ന്",
+  "manage.count_one": "{count} ഫയൽ · {size}",
+  "manage.count_other": "{count} ഫയലുകൾ · {size}",
+  "manage.files_one": "{count} ഫയൽ",
+  "manage.files_other": "{count} ഫയലുകൾ",
+  "manage.emptyTitle": "ഇവിടെ ഇതുവരെ ഒന്നും സൂക്ഷിച്ചിട്ടില്ല",
+  "manage.emptyText": "നിങ്ങൾ തുറക്കുന്ന മീഡിയ ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും, അതിനാൽ അത് രണ്ടുതവണ ഡൗൺലോഡ് ആകില്ല.",
+  "manage.sort": "ക്രമീകരിക്കുക",
+  "manage.largest": "ഏറ്റവും വലുത്",
+  "manage.newest": "ഏറ്റവും പുതിയത്",
+  "manage.selectAll": "എല്ലാം തിരഞ്ഞെടുക്കുക",
+  "manage.selectNone": "ഒന്നും തിരഞ്ഞെടുക്കേണ്ട",
+  "manage.selected_one": "{count} തിരഞ്ഞെടുത്തു · {size}",
+  "manage.selected_other": "{count} തിരഞ്ഞെടുത്തു · {size}",
+  "manage.delete": "ഈ ഉപകരണത്തിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യുക",
+  "manage.deleteTitle_one": "{count} ഫയൽ ഈ ഉപകരണത്തിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യണോ?",
+  "manage.deleteTitle_other": "{count} ഫയലുകൾ ഈ ഉപകരണത്തിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യണോ?",
+  "manage.deleteBody": "അവ ചാറ്റിൽ തന്നെ തുടരും. നിങ്ങൾ തുറക്കുമ്പോൾ Parley-യുടെ സെർവറിൽ നിന്ന് വീണ്ടും ഡൗൺലോഡ് ആകും.",
+  "manage.freeUp": "സ്ഥലം ഒഴിവാക്കുക",
+  "manage.freeUpTitle": "{size} ഒഴിവാക്കണോ?",
+  "manage.freeUpBody": "സന്ദേശങ്ങൾ തുടരും. ഈ ചാറ്റിലെ ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് സന്ദേശങ്ങൾ, ഡോക്യുമെന്റുകൾ എന്നിവ ഈ ഉപകരണത്തിൽ നിന്ന് പോകും, നിങ്ങൾ തുറക്കുമ്പോൾ വീണ്ടും ഡൗൺലോഡ് ആകും.",
+  "manage.freed": "{size} ഒഴിവാക്കി",
+  "manage.pick": "{name} തിരഞ്ഞെടുക്കുക",
+  "manage.chatEmpty": "ഈ ചാറ്റിൽ നിന്നുള്ളതൊന്നും ഈ ഉപകരണത്തിൽ ഇല്ല",
+  "manage.back": "സ്റ്റോറേജ് മാനേജ്മെന്റിലേക്ക് മടങ്ങുക",
+  "manage.file": "ഫയൽ",
+  "section.payments": "പേയ്‌മെന്റുകൾ",
+  "home.paymentsSub": "പേയ്‌മെന്റ് അഭ്യർത്ഥനകൾക്കുള്ള നിങ്ങളുടെ UPI ഐഡി",
+  "payments.yourId": "നിങ്ങളുടെ UPI ഐഡി",
+  "payments.idLabel": "UPI ഐഡി",
+  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idInvalid": "name@bank പോലെയുള്ള UPI ഐഡി നൽകുക.",
+  "payments.nameLabel": "പണം നൽകുന്നവർക്ക് കാണിക്കുന്ന പേര്",
+  "payments.sealedNote": "നിങ്ങളുടെ സ്വന്തം ഉപകരണങ്ങൾക്കായി സീൽ ചെയ്തിരിക്കുന്നു. നിങ്ങൾ അയയ്ക്കുന്ന പേയ്‌മെന്റ് കാർഡുകളിൽ മാത്രമേ മറ്റുള്ളവർ ഇത് കാണൂ.",
+  "payments.saved": "UPI ഐഡി സേവ് ചെയ്തു",
+  "payments.cantSave": "ഈ ഉപകരണത്തിന് ഇത് ഇതുവരെ സേവ് ചെയ്യാനാകില്ല. നിങ്ങളുടെ മറ്റൊരു ഉപകരണത്തിൽ Parley തുറന്ന് വീണ്ടും ശ്രമിക്കുക.",
+  "payments.emptyTitle": "നിങ്ങളുടെ UPI ഐഡി ചേർക്കുക",
+  "payments.emptyBody": "ആളുകൾക്ക് പേയ്‌മെന്റ് അഭ്യർത്ഥനയിൽ നിന്ന്, സ്വന്തം UPI ആപ്പിൽ നിങ്ങൾക്ക് പണം നൽകാൻ. ഇത് നിങ്ങളുടെ ഉപകരണങ്ങൾക്കായി സീൽ ചെയ്തതാണ്; നിങ്ങൾ അയയ്ക്കുന്ന കാർഡുകളിൽ മാത്രമേ മറ്റുള്ളവർ ഇത് കാണൂ.",
+  "payments.add": "UPI ഐഡി ചേർക്കുക",
+  "payments.change": "UPI ഐഡി മാറ്റുക",
+  "payments.shownAs": "{name} എന്ന് കാണിക്കും",
+  "payments.idNote": "നിങ്ങൾ അയയ്ക്കുന്ന പേയ്‌മെന്റ് അഭ്യർത്ഥനകൾ ഈ UPI ഐഡി കാർഡിൽ സീൽ ചെയ്ത് വഹിക്കുന്നു.",
+  "payments.showQr": "എന്റെ UPI QR കാണിക്കുക",
+  "payments.showQrSub": "ആർക്കും സ്കാൻ ചെയ്ത് നിങ്ങൾക്ക് പണം നൽകാവുന്ന കോഡ്",
+  "payments.qrLabel": "{name}-ന് പണം നൽകാനുള്ള UPI QR കോഡ്",
+  "payments.qrScan": "പണം നൽകാൻ ഏത് UPI ആപ്പിലും സ്കാൻ ചെയ്യുക",
+  "payments.remove": "UPI ഐഡി നീക്കം ചെയ്യുക",
+  "payments.removeTitle": "നിങ്ങളുടെ UPI ഐഡി നീക്കം ചെയ്യണോ?",
+  "payments.removeBody": "ഇത് നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നീക്കം ചെയ്യും. നിങ്ങൾ ഇതിനകം അയച്ച കാർഡുകൾ അവ വഹിക്കുന്ന UPI ഐഡി നിലനിർത്തും.",
+  "payments.lockedTitle": "നിങ്ങളുടെ മറ്റ് ഉപകരണങ്ങളിൽ സേവ് ചെയ്തിരിക്കുന്നു",
+  "payments.lockedSub": "നിങ്ങളുടെ ഉപകരണങ്ങൾക്ക് മാത്രം വായിക്കാവുന്ന വിധം സീൽ ചെയ്തു",
+  "payments.lockedNote": "Parley തുറന്നിരിക്കുന്ന നിങ്ങളുടെ മറ്റൊരു ഉപകരണം ഈ ഉപകരണത്തിന് കീ അയച്ചുകഴിഞ്ഞാൽ ഇത് ഇവിടെ കാണിക്കും.",
+  "payments.lockedForm": "നിങ്ങൾ സേവ് ചെയ്ത UPI ഐഡി നിങ്ങളുടെ മറ്റ് ഉപകരണങ്ങൾക്കായി സീൽ ചെയ്തതാണ്, ഇവിടെ ഇതുവരെ വായിക്കാനാകില്ല. അവയിലൊന്നിൽ Parley തുറക്കുക, അല്ലെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യുക.",
+  "payments.howTitle": "പേയ്‌മെന്റുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+  "payments.how1": "ചാറ്റിൽ അറ്റാച്ച് ചെയ്യുക → പേയ്‌മെന്റ് ഉപയോഗിച്ച് ഒരാളോട് നിങ്ങൾക്ക് പണം നൽകാൻ ആവശ്യപ്പെടാം, ഗ്രൂപ്പിൽ ബിൽ പങ്കിടാം, അല്ലെങ്കിൽ ഒരാൾക്ക് പണം നൽകാം. UPI ഉപയോഗിച്ച് പണമടയ്ക്കുക എന്നത് പണം നൽകുന്നയാളുടെ സ്വന്തം UPI ആപ്പ് തുക പൂരിപ്പിച്ച് തുറക്കും; കമ്പ്യൂട്ടറിൽ സ്കാൻ ചെയ്യാൻ UPI QR കോഡ് കാണിക്കും.",
+  "payments.how2": "Parley പണം കൈമാറുന്നില്ല, പേയ്‌മെന്റുകൾ കാണാനും കഴിയില്ല. “ഞാൻ പണമടച്ചു”, “ലഭിച്ചു” എന്നിവ ആളുകൾ കാർഡിൽ ടാപ്പ് ചെയ്യുന്നതാണ്, അതിനാൽ ഉറപ്പിക്കാൻ നിങ്ങളുടെ UPI ആപ്പോ ബാങ്കോ പരിശോധിക്കുക.",
+  "payments.how3": "കാർഡുകൾ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്: തുകയോ കുറിപ്പോ ആരുടെയും UPI ഐഡിയോ സെർവർ കാണില്ല.",
+  "import.auto": "ഫയലിലെ ഓരോ ചാറ്റും ഉടൻ വരും. ഓരോന്നിലും നിങ്ങളുടെ പേര് Parley കണ്ടെത്തും.",
+  "import.source.whatsapp": "നിങ്ങൾ എക്സ്പോർട്ട് ചെയ്ത .zip അല്ലെങ്കിൽ .txt തിരഞ്ഞെടുക്കുക",
+  "import.source.telegram": "നിങ്ങൾ എക്സ്പോർട്ട് ചെയ്ത result.json തിരഞ്ഞെടുക്കുക",
+  "chatBackup.downloaded": "ഡൗൺലോഡ് ചെയ്തു",
+  "chats.callLogKeep": "ഡിലീറ്റ് ചെയ്യുന്നതുവരെ സൂക്ഷിക്കുക",
+  "chats.callLogKeepSub": "നിങ്ങൾ ഡിലീറ്റ് ചെയ്യുന്നതുവരെ കോളുകൾ നിലനിൽക്കും.",
+  "chats.callLogDay": "1 ദിവസം",
+  "chats.callLogDaySub": "ഒരു ദിവസത്തിന് ശേഷം കോളുകൾ ഡിലീറ്റ് ചെയ്യും.",
+  "chats.callLogWeek": "1 ആഴ്ച",
+  "chats.callLogWeekSub": "ഒരു ആഴ്ചയ്ക്ക് ശേഷം കോളുകൾ ഡിലീറ്റ് ചെയ്യും.",
+  "chats.callLogQuarter": "3 മാസം",
+  "chats.callLogQuarterSub": "മൂന്ന് മാസത്തിന് ശേഷം കോളുകൾ ഡിലീറ്റ് ചെയ്യും.",
+  "data.downloadAction": "ഡൗൺലോഡ്",
+  "data.started": "ഡൗൺലോഡ് തുടങ്ങി",
   "data.preparing": "നിങ്ങളുടെ ഡൗൺലോഡ് തയ്യാറാക്കുന്നു",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "സ്റ്റാറ്റസ്",
+  "notify.statusSub": "ആരെങ്കിലും ഒരു സ്റ്റാറ്റസ് അപ്‌ഡേറ്റിൽ നിങ്ങളെ പരാമർശിക്കുമ്പോൾ അലേർട്ട്",
+  "notify.outgoingSound": "അയയ്ക്കുന്ന സന്ദേശങ്ങളുടെ ശബ്ദം",
+  "notify.outgoingSoundSub": "നിങ്ങൾ സന്ദേശം അയയ്ക്കുമ്പോൾ ചാറ്റിന്റെ ടോൺ പ്ലേ ചെയ്യും",
+  "security.title": "സുരക്ഷ",
+  "security.notify": "സുരക്ഷാ അറിയിപ്പുകൾ",
+  "appearance.themeAuto": "സ്വയമേവ",
+  "appearance.themeNote": "സ്വയമേവ എന്നാൽ നിങ്ങളുടെ ഫോണിന്റെ ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് ക്രമീകരണം പിന്തുടരും.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "നിങ്ങളുടെ അക്കൗണ്ട് പുതിയ ഇടത്ത് സൈൻ ഇൻ ചെയ്യുമ്പോൾ നിങ്ങളുടെ മറ്റ് ഉപകരണങ്ങളിൽ അലേർട്ട് ലഭിക്കും.",
+  "security.alertTitle": "നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് പുതിയ സൈൻ-ഇൻ",
+  "security.alertBody": "{device}. ഇത് നിങ്ങളല്ലെങ്കിൽ, ക്രമീകരണങ്ങൾ → ലിങ്ക് ചെയ്ത ഉപകരണങ്ങളിൽ അത് സൈൻ ഔട്ട് ചെയ്യുക.",
+  "strict.group": "സ്ട്രിക്റ്റ് മോഡ്",
+  "strict.title": "സ്ട്രിക്റ്റ് മോഡ്",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "ലക്ഷ്യമിടപ്പെടാൻ സാധ്യതയുള്ള ആർക്കും: മാധ്യമപ്രവർത്തകർ, ആക്ടിവിസ്റ്റുകൾ, പൊതുവ്യക്തികൾ, അല്ലെങ്കിൽ ശല്യപ്പെടുത്തലിന് ഇരയാകുന്നവർ.",
+  "strict.onNote": "ഇത് മാറ്റിയ ക്രമീകരണങ്ങൾ ഇത് ഓണായിരിക്കുന്ന സമയത്ത് മാറ്റമില്ലാതെ നിൽക്കും. ഓഫ് ചെയ്താൽ അവ പഴയതുപോലെയാകും.",
+  "strict.held": "സ്ട്രിക്റ്റ് മോഡ് ഇത് സജ്ജമാക്കുന്നു. മാറ്റാൻ അത് ഓഫ് ചെയ്യുക.",
+  "strict.heldShort": "സ്ട്രിക്റ്റ് മോഡ് ഓണായിരിക്കുമ്പോൾ ഓഫ്",
+  "strict.askTitle": "സ്ട്രിക്റ്റ് മോഡ് ഓണാക്കണോ?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "സുരക്ഷാ അറിയിപ്പുകൾ ഓണായി തുടരും",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "ഓണാക്കുക",
+  "strict.turnedOn": "സ്ട്രിക്റ്റ് മോഡ് ഓണാണ്",
+  "strict.turnedOff": "സ്ട്രിക്റ്റ് മോഡ് ഓഫാണ്. നിങ്ങളുടെ ക്രമീകരണങ്ങൾ പഴയതുപോലെയായി.",
 };

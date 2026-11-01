@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const sw: Translation<typeof en> = {
-  privacyButton: "Faragha ya hali",
-  newText: "Sasisho jipya la maandishi",
+  "privacyButton": "Faragha ya hali",
+  "newText": "Sasisho jipya la maandishi",
   "mine.title": "Hali yangu",
   "mine.label_one": "Hali yangu, sasisho {count}",
   "mine.label_other": "Hali yangu, masasisho {count}",
@@ -12,19 +12,19 @@ export const sw: Translation<typeof en> = {
   "mine.summary_other": "Masasisho {count} · {time}",
   "mine.tapToAdd": "Gusa ili uongeze sasisho la hali",
   "mine.addMore": "Ongeza kwenye hali yangu",
-  recent: "Masasisho ya hivi karibuni",
-  viewed: "Masasisho uliyoyaona",
-  muted: "Masasisho yaliyonyamazishwa",
+  "recent": "Masasisho ya hivi karibuni",
+  "viewed": "Masasisho uliyoyaona",
+  "muted": "Masasisho yaliyonyamazishwa",
   "empty.title": "Bado hakuna masasisho kutoka kwa anwani zako",
   "empty.text": "Shiriki wazo, picha au video fupi ili kuanza.",
-  mute: "Nyamazisha masasisho",
-  unmute: "Washa sauti ya masasisho",
-  mutedToast: "Masasisho ya {name} yamenyamazishwa",
-  unmutedToast: "Sauti ya masasisho ya {name} imewashwa",
-  newUpdate: "Sasisho jipya",
+  "mute": "Nyamazisha masasisho",
+  "unmute": "Washa sauti ya masasisho",
+  "mutedToast": "Masasisho ya {name} yamenyamazishwa",
+  "unmutedToast": "Sauti ya masasisho ya {name} imewashwa",
+  "newUpdate": "Sasisho jipya",
   "tile.photo": "sasisho la picha",
   "tile.video": "sasisho la video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, sasisho {count}",
   "tile.labelMany_other": "{name}: {what}, masasisho {count}",
   "tile.more": "Zaidi kwa ajili ya {name}",
@@ -72,7 +72,7 @@ export const sw: Translation<typeof en> = {
   "story.views_other": "Mitazamo {count}",
   "story.reactions_one": "Jibu {count}",
   "story.reactions_other": "Majibu {count}",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Majibu ya haraka",
   "story.reactWith": "Jibu kwa {emoji}",
   "story.moreReactions": "Majibu zaidi",
@@ -123,22 +123,11 @@ export const sw: Translation<typeof en> = {
   "mine.retryLabel": "Hali yangu: sasisho halikutumwa. Jaribu tena",
   "mine.discard": "Ondoa sasisho ambalo halikutumwa",
   "time.justNow": "Sasa hivi",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Funga bila kushiriki",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Fonti: {name}",
   "compose.backgrounds": "Mandhari ya nyuma",
-  "compose.audience": "Anayeweza kuona hili: {audience}",
-  "compose.tooLongTitle": "Video hii ina urefu wa {length}",
-  "compose.tooLongText": "Masasisho ya video yanaweza kuwa hadi sekunde {max}. Chagua kipande kifupi zaidi.",
-  "compose.chooseAnother": "Chagua video nyingine",
-  "font.sans": "Safi",
-  "font.serif": "Serif",
-  "font.hand": "Mwandiko",
-  "font.condensed": "Nyembamba",
-  "font.mono": "Taipureta",
-  "story.more": "Chaguo zaidi",
-  "story.message": "Tuma ujumbe kwa {name}",
   "bg.teal": "Kijani-bluu",
   "bg.green": "Kijani",
   "bg.blue": "Bluu",
@@ -152,98 +141,109 @@ export const sw: Translation<typeof en> = {
   "bg.slate": "Kijivu-bluu",
   "bg.midnight": "Bluu iliyokolea",
   "bg.cream": "Krimu",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Anayeweza kuona hili: {audience}",
+  "compose.tooLongTitle": "Video hii ina urefu wa {length}",
+  "compose.tooLongText": "Masasisho ya video yanaweza kuwa hadi sekunde {max}. Chagua kipande kifupi zaidi.",
+  "compose.chooseAnother": "Chagua video nyingine",
+  "font.sans": "Safi",
+  "font.serif": "Serif", // en
+  "font.hand": "Mwandiko",
+  "font.condensed": "Nyembamba",
+  "font.mono": "Taipureta",
+  "story.more": "Chaguo zaidi",
+  "story.message": "Tuma ujumbe kwa {name}",
+  "story.collageFrom_one": "Kolaji ya picha {count} kutoka kwa {name}",
+  "story.collageFrom_other": "Kolaji ya picha {count} kutoka kwa {name}",
+  "tile.voice": "sasisho la sauti",
+  "tile.collage": "sasisho la kolaji",
+  "compose.removeLink": "Ondoa onyesho la kiungo",
+  "compose.videoSmaller": "Takriban {size} baada ya kupunguzwa",
+  "mention.list": "Watu wa kutaja",
+  "mention.add": "Mtaje mtu",
+  "mention.you": "Amekutaja",
+  "mention.alert": "{name} amekutaja kwenye hali yake",
+  "mention.alertBody": "Sasisho la hali",
+  "reshare.from": "Imeshirikiwa tena kutoka kwa {name}",
+  "reshare.button": "Shiriki tena",
+  "reshare.failed": "Sasisho hilo halikuweza kufunguliwa ili lishirikiwe tena.",
+  "reshare.gone": "Sasisho hilo halipatikani tena.",
+  "sticker.add": "Ongeza swali au kura",
+  "sticker.title": "Ongeza stika",
+  "sticker.editTitle": "Badilisha stika",
+  "sticker.remove": "Ondoa stika",
+  "sticker.kind": "Stika",
+  "sticker.question": "Swali",
+  "sticker.poll": "Kura",
+  "sticker.questionDefault": "Niulize chochote",
+  "sticker.questionLabel": "Swali lako",
+  "sticker.questionNote": "Majibu yanakuja kwako kama majibu ya faragha kwenye mazungumzo yako. Hakuna mwingine anayeyaona.",
+  "sticker.pollQuestion": "Uliza swali",
+  "sticker.pollNote": "Ni wewe pekee unayeona matokeo na nani alipigia nini kura. Kura zimesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "sticker.answerPlaceholder": "Andika kitu…",
+  "sticker.answerLabel": "Jibu swali la {name}",
+  "sticker.answerSend": "Tuma jibu",
+  "sticker.answerSent": "Imetumwa kwa {name}",
+  "sticker.answersToChats": "Majibu yanakuja kwenye mazungumzo yako",
+  "sticker.votes_one": "Kura {count}",
+  "sticker.votes_other": "Kura {count}",
+  "sticker.votesFor_one": "Kura {count}",
+  "sticker.votesFor_other": "Kura {count}",
+  "sticker.noVotes": "Bado hakuna kura",
+  "sticker.onlyOwner": "Ni {name} pekee anayeona matokeo",
+  "sticker.onlyYou": "Ni wewe pekee utakayeona matokeo",
+  "sticker.results": "Matokeo ya kura",
+  "sticker.votersFor": "Waliopigia {option} kura",
+  "sticker.voted": "Umepigia {option} kura",
+  "voice.title": "Sasisho jipya la sauti",
+  "voice.record": "Rekodi sasisho la sauti",
+  "voice.prompt": "Sema kitu",
+  "voice.hint": "Hadi sekunde {max}",
+  "voice.start": "Anza kurekodi",
+  "voice.stop": "Acha kurekodi",
+  "voice.recording": "Inarekodi…",
+  "voice.ready": "Sikiliza tena, kisha ushiriki",
+  "voice.again": "Rekodi tena",
+  "voice.play": "Cheza",
+  "voice.pause": "Simamisha",
+  "voice.share": "Shiriki sasisho la sauti",
+  "collage.open": "Tengeneza kolaji",
+  "collage.title": "Kolaji mpya",
+  "collage.layouts": "Miundo",
+  "collage.layout.2-cols": "Kando kwa kando",
+  "collage.layout.2-rows": "Moja juu ya nyingine",
+  "collage.layout.3-top": "Moja kubwa, mbili chini",
+  "collage.layout.3-rows": "Safu tatu",
+  "collage.layout.3-side": "Moja ndefu, mbili kando yake",
+  "collage.layout.4-grid": "Gridi ya picha nne",
+  "collage.layout.4-top": "Moja kubwa, tatu chini",
+  "collage.layout.4-rows": "Safu nne",
+  "collage.layout.5-split": "Mbili juu, tatu chini",
+  "collage.layout.5-top": "Moja kubwa, nne chini",
+  "collage.layout.6-grid": "Mbili kwa mlalo, tatu kwa wima",
+  "collage.layout.6-tall": "Tatu kwa mlalo, mbili kwa wima",
+  "collage.photo": "Picha {n} kati ya {count}",
+  "collage.swap": "Badilishana na picha inayofuata",
+  "collage.remove": "Ondoa picha hii",
+  "collage.add": "Ongeza picha",
+  "collage.share": "Shiriki kolaji",
+  "collage.tooMany": "Kolaji inaweza kuwa na hadi picha {max}.",
+  "collage.needTwo": "Chagua picha {min} hadi {max} kwa kolaji.",
   "strip.yourStory": "Hadithi yako",
   "empty.addStory": "Ongeza hadithi",
   "story.replyPill": "Tuma ujumbe",
   "story.seenBy": "Imetazamwa na",
   "compose.tools": "Zana za hadithi",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muziki",
+  "music.add": "Ongeza muziki",
+  "music.change": "Muziki: {title}. Ubadilishe",
+  "music.remove": "Ondoa muziki",
+  "music.choose": "Chagua wimbo",
+  "music.chooseNote": "Kutoka kwenye muziki ulio kwenye simu au kompyuta yako. Sekunde 15 utakazochagua zitachezwa pamoja na sasisho lako.",
+  "music.tooBig": "Faili hilo ni kubwa mno. Chagua wimbo usiozidi MB 60.",
+  "music.unreadable": "Faili hilo haliwezi kuchezwa. Chagua wimbo mwingine.",
+  "music.listen": "Sikiliza",
+  "music.stop": "Simamisha",
+  "music.part": "Sehemu ya wimbo inayochezwa",
+  "music.dragNote": "Buruta kwenye wimbo ili uchague sekunde 15 zitakazochezwa.",
+  "music.another": "Chagua mwingine",
 };

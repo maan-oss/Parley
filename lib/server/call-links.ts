@@ -47,10 +47,12 @@ export async function linkByToken(token: string): Promise<CallLinkRow | undefine
 }
 
 // Makes a link. The token is returned once, to the person who made it, and never stored.
-export async function insertLink(creatorId: string, media: CallMedia, approval = false): Promise<{ row: CallLinkRow; token: string }> {
+// A link lasts a day, or (for an event's link, `until`) until a few hours after the event ends, up to two years ahead.
+const LINK_MAX_MS = 2 * 365 * 24 * 3_600_000;
+export async function insertLink(creatorId: string, media: CallMedia, approval = false, until?: number): Promise<{ row: CallLinkRow; token: string }> {
   const token = randomToken();
   const now = Date.now();
-  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: now + CALL_LINK_HOURS * 3_600_000, ended_at: null, approval };
+  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: Math.max(now + CALL_LINK_HOURS * 3_600_000, typeof until === "number" && Number.isFinite(until) ? Math.min(until + 6 * 3_600_000, now + LINK_MAX_MS) : 0), ended_at: null, approval };
   await run("INSERT INTO call_links (id, token_hash, creator_id, media, created_at, expires_at, approval) VALUES (?, ?, ?, ?, ?, ?, ?)", [row.id, sha256(token), creatorId, media, row.created_at, row.expires_at, approval]);
   return { row, token };
 }

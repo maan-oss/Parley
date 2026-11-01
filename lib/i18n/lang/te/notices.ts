@@ -55,4 +55,8 @@ export const te: Translation<typeof en> = {
   "historyShared": "{who} ఇటీవలి మెసేజ్‌లను {names}తో షేర్ చేశారు",
   "historySharedYou": "మీరు ఇటీవలి మెసేజ్‌లను {names}తో షేర్ చేశారు",
   "historySharedWithYou": "{who} ఇటీవలి మెసేజ్‌లను మీతో షేర్ చేశారు",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

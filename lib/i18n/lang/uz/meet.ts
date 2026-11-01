@@ -24,14 +24,14 @@ export const uz: Translation<typeof en> = {
   "interest.gardening": "Bog‘dorchilik",
   "interest.pets": "Uy hayvonlari",
   "interest.volunteering": "Ko‘ngilli ish",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Piyoda sayohat",
   "interest.cycling": "Velosiped",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Raqs",
   "interest.singing": "Qo‘shiq aytish",
   "interest.tv": "Teleko‘rsatuvlar",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Yozish",
   "interest.fashion": "Moda",
   "interest.science": "Fan",
@@ -45,9 +45,9 @@ export const uz: Translation<typeof en> = {
   "interestGroup.home": "Ovqat, uy va oila",
   "interestGroup.learn": "O‘qish va ish",
   "interestGroup.world": "Sayohat va hamjamiyat",
-  within: "{km} km ichida",
-  kmUnder: "1 km dan kam",
-  "range.km": "{km} km",
+  "within": "{km} km ichida",
+  "kmUnder": "1 km dan kam",
+  "range.km": "{km} km", // en
   "range.2": "Sizning mahallangiz",
   "range.10": "Shahringizning sizga yaqin tumani",
   "range.25": "Sizning shahringiz",
@@ -131,8 +131,8 @@ export const uz: Translation<typeof en> = {
   "reason.mutual_other": "{count} ta umumiy do‘st",
   "sayHi.title": "{name} ga salom yuborish",
   "sayHi.text": "Xohlasangiz, qisqa izoh qo‘shing. {name} qabul qilishi yoki rad etishi mumkin. Rad etsa, boshqa hech kimga xabar berilmaydi va {days} kundan keyin yana so‘rashingiz mumkin.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Ular qabul qilishi yoki rad etishi mumkin. Rad etsa, boshqa hech kimga xabar berilmaydi va {days} kundan keyin yana so‘rashingiz mumkin.",
+  "sayHi.noteLabel": "Xohlasangiz, qisqa izoh qo‘shing",
   "sayHi.note": "Izohingiz",
   "sayHi.notePlaceholder": "Nima haqida gaplashmoqchisiz?",
   "sayHi.count": "{max} tadan {count}",

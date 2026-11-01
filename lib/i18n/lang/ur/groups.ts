@@ -184,4 +184,6 @@ export const ur: Translation<typeof en> = {
   "safety.stay": "رہیں",
   "safety.quiet": "جب تک آپ فیصلہ نہ کریں، اس کے پیغامات چھپے رہتے ہیں اور کوئی آواز نہیں آتی۔",
   "safety.left": "آپ نے گروپ چھوڑ دیا",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const uz: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Kanallar",
+  "title": "Kanallar",
+  "create": "Kanal yaratish",
+  "filter": "Kanallarni filtrlash",
+  "following": "Kuzatilayotganlar",
+  "discover": "Kashf etish",
+  "followingEmpty": "Siz kuzatadigan kanallar shu yerda ko‘rinadi.",
+  "discoverEmpty": "Kashf etish uchun hali kanallar yo‘q.",
+  "noMatch": "“{query}” ga mos kanal yo‘q.",
+  "noPosts": "Hali postlar yo‘q",
+  "picture": "Rasm",
+  "unread": "Yangi postlar",
+  "muted": "Ovozsiz",
+  "followers_one": "{count} ta kuzatuvchi",
+  "followers_other": "{count} ta kuzatuvchi",
+  "follow": "Kuzatish",
+  "emptyTitle": "Hech qanday kanal ochilmagan",
+  "emptyText": "Kanal — odamlar siz joylagan narsalarni o‘qish uchun kuzatadigan lenta. Chapdan birini tanlang yoki o‘zingiznikini yarating.",
+  "feed.ownerTag": "Sizning kanalingiz",
+  "feed.unfollow": "Kuzatishni bekor qilish",
+  "feed.mute": "Kanalni ovozsiz qilish",
+  "feed.unmute": "Kanal ovozini yoqish",
+  "feed.more": "Yana",
+  "feed.copyLink": "Havolani nusxalash",
+  "feed.linkCopied": "Havola nusxalandi",
+  "feed.linkFailed": "Havolani nusxalab bo‘lmadi. Uni manzil satridan nusxalang.",
+  "feed.report": "Kanal haqida shikoyat",
+  "feed.followHint": "Postlarni o‘qish uchun bu kanalni kuzating.",
+  "feed.emptyOwner": "Hali hech narsa joylanmagan. Bu kanalni kuzatuvchilar siz joylagan narsalarni shu yerda ko‘radi.",
+  "feed.emptyFollower": "Hali hech narsa joylanmagan.",
+  "feed.missingTitle": "Kanal topilmadi",
+  "feed.missingText": "Havolani tekshiring yoki boshqa kanalni tanlang.",
+  "feed.unfollowTitle": "{name} ni kuzatishni bekor qilasizmi?",
+  "feed.unfollowText": "Qayta kuzatmaguningizcha uning postlarini ko‘rmaysiz.",
+  "feed.reportTitle": "{name} haqida shikoyat qilinsinmi?",
+  "feed.reportText": "Shikoyatingiz ko‘rib chiqish uchun Parley jamoasiga yuboriladi. Kanal egasiga kim yuborgani aytilmaydi.",
+  "feed.reportSend": "Shikoyat qilish",
+  "feed.reported": "Rahmat. Shikoyatingiz yuborildi.",
+  "feed.followed": "{name} kuzatilmoqda",
+  "feed.unfollowed": "{name} kuzatuvi bekor qilindi",
+  "feed.muted": "{name} ovozsiz qilindi",
+  "feed.unmuted": "{name} ovozi yoqildi",
+  "post.picture": "{name} dan rasm",
+  "post.addReaction": "Reaksiya qo‘shish",
+  "post.chooseReaction": "Reaksiyani tanlash",
+  "composer.placeholder": "Post yozing",
+  "composer.attach": "Rasm biriktirish",
+  "composer.remove": "Rasmni olib tashlash",
+  "composer.post": "Joylash",
+  "composer.posting": "Joylanmoqda…",
+  "create.title": "Kanal yaratish",
+  "create.name": "Kanal nomi",
+  "create.description": "Tavsif (ixtiyoriy)",
+  "create.visibility": "Uni kim topa oladi",
+  "create.discoverable": "Qidiruvda ko‘rinadigan",
+  "create.discoverableText": "Parley’dagi hamma uchun Kashf etish bo‘limida ko‘rinadi.",
+  "create.linkOnly": "Faqat taklif havolasi",
+  "create.linkOnlyText": "Uni faqat havolasi borlar topa oladi.",
+  "create.note": "Bu kanalni kuzatgan har kim uning postlarini o‘qiy oladi. Postlar suhbatlar kabi uchidan uchigacha shifrlanmaydi.",
+  "create.submit": "Yaratish",
+  "create.creating": "Yaratilmoqda…",
+  "create.ready": "{name} tayyor",
+  "post.menu": "Post sozlamalari",
+  "post.edit": "Tahrirlash",
+  "post.editTitle": "Postni tahrirlash",
+  "post.editNote": "Kuzatuvchilar uning tahrirlanganini ko‘radi.",
+  "post.edited": "Post yangilandi",
+  "post.editedAt": "Tahrirlangan · {time}",
+  "post.deleteTitle": "Bu post o‘chirilsinmi?",
+  "post.deleteText": "U bu kanalni kuzatuvchi hamma uchun reaksiyalari bilan birga olib tashlanadi.",
+  "post.deleted": "Post o‘chirildi",
+  "post.copied": "Nusxalandi",
+  "post.views_one": "{count} ta kuzatuvchi ko‘rdi",
+  "post.views_other": "{count} ta kuzatuvchi ko‘rdi",
 };

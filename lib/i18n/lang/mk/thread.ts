@@ -7,35 +7,43 @@ export const mk: Translation<typeof en> = {
   "scam.block": "Блокирај",
   "scam.report": "Пријави",
   "scam.trust": "Верувај му на овој разговор",
-  gone: "Овој разговор повеќе не е тука",
+  "gone": "Овој разговор повеќе не е тука",
   "goneText": "Можеби е избришан, или врската е погрешна. Вашите други разговори се во листата.",
-  label: "Разговор со {name}",
-  blocked: "Блокиран",
-  tapForInfo: "Допрете за информации",
-  channelSubtitle_one: "{count} член · Известувања",
-  channelSubtitle_other: "{count} членови · Известувања",
-  noLongerIn: "Повеќе не сте во оваа група",
-  justYou: "Само вие",
-  typingNames_one: "{names} пишува",
-  typingNames_other: "{names} пишуваат",
-  typingNamed: "{name} пишува",
-  typingSomeone: "Некој пишува",
-  recordingNames_one: "{names} снима аудио",
-  recordingNames_other: "{names} снимаат аудио",
-  moreOptions: "Повеќе опции",
-  youBlocked: "Го блокиравте {name}.",
-  unblock: "Одблокирај",
-  adminsOnlyChannel: "Само администраторите можат да објавуваат во овој канал.",
-  adminsOnlySend: "Само администраторите можат да испраќаат пораки",
-  clearBody: "Пораките се отстрануваат од вашата копија на овој разговор. Разговорот останува во вашата листа.",
-  edited: "Уредено",
-  forwarded: "Проследено",
-  someone: "Некој",
-  statusQuote: "{name} · Статус",
-  unreadDivider_one: "{count} непрочитана порака",
-  unreadDivider_other: "{count} непрочитани пораки",
-  deleteMany_one: "Да се избрише {count} порака?",
-  deleteMany_other: "Да се избришат {count} пораки?",
+  "label": "Разговор со {name}",
+  "blocked": "Блокиран",
+  "tapForInfo": "Допрете за информации",
+  "channelSubtitle_one": "{count} член · Известувања",
+  "channelSubtitle_other": "{count} членови · Известувања",
+  "noLongerIn": "Повеќе не сте во оваа група",
+  "justYou": "Само вие",
+  "typingNames_one": "{names} пишува",
+  "typingNames_other": "{names} пишуваат",
+  "typingNamed": "{name} пишува",
+  "typingSomeone": "Некој пишува",
+  "recordingNames_one": "{names} снима аудио",
+  "recordingNames_other": "{names} снимаат аудио",
+  "recordingVideoNames_one": "{names} снима видео",
+  "recordingVideoNames_other": "{names} снимаат видео",
+  "moreOptions": "Повеќе опции",
+  "youBlocked": "Го блокиравте {name}.",
+  "unblock": "Одблокирај",
+  "adminsOnlyChannel": "Само администраторите можат да објавуваат во овој канал.",
+  "adminsOnlySend": "Само администраторите можат да испраќаат пораки",
+  "clearBody": "Пораките се отстрануваат од вашата копија на овој разговор. Разговорот останува во вашата листа.",
+  "edited": "Уредено",
+  "forwarded": "Проследено",
+  "someone": "Некој",
+  "statusQuote": "{name} · Статус",
+  "statusAnswer": "{name} · Прашање",
+  "statusMention.label": "Спомнување во новост",
+  "statusMention.theirs": "{name} ве спомна во својата новост",
+  "statusMention.mine": "Ја спомнавте оваа личност во вашата новост",
+  "statusMention.view": "Види",
+  "statusMention.gone": "Оваа новост заврши.",
+  "unreadDivider_one": "{count} непрочитана порака",
+  "unreadDivider_other": "{count} непрочитани пораки",
+  "deleteMany_one": "Да се избрише {count} порака?",
+  "deleteMany_other": "Да се избришат {count} пораки?",
   "call.video": "Видео повик",
   "call.voice": "Гласовен повик",
   "search.inChat": "Пребарај во разговорот",
@@ -44,6 +52,11 @@ export const mk: Translation<typeof en> = {
   "search.found_other": "Најдени {count}",
   "search.close": "Затвори пребарување",
   "search.none": "Нема пораки што одговараат.",
+  "search.byDate": "Пребарај по датум",
+  "search.byDateTitle": "Оди на датум",
+  "search.byDateEmpty": "Тука сè уште нема пораки.",
+  "search.byDateNote": "Изберете ден со пораки, наназад до {from}, за да одите до неговата прва порака.",
+  "search.filters": "Филтри за пребарување",
   "select.cancel": "Откажи избор",
   "pinned.go": "Оди до закачената порака",
   "pinned.one": "Закачена порака",
@@ -61,13 +74,18 @@ export const mk: Translation<typeof en> = {
   "scheduled.on": "Повик на {day} во {time}",
   "scheduled.video": "видео",
   "scheduled.voice": "гласовен",
+  "intro.encrypted": "Пораките и повиците се шифрирани од крај до крај. Само луѓето во овој разговор можат да ги читаат, слушаат или споделуваат.",
+  "intro.learnMore": "Дознајте повеќе",
   "intro.channel": "Само администраторите објавуваат во овој канал.",
+  "intro.encryptedGroup": "Пораките и повиците се шифрирани од крај до крај. Само луѓето во оваа група можат да ги читаат, слушаат или споделуваат.",
+  "intro.sealed": "Пораките и повиците се шифрирани од крај до крај.",
+  "intro.sealedGroup": "Пораките и повиците во оваа група се шифрирани од крај до крај.",
   "intro.self": "Само вие можете да го читате она што го пишувате овде.",
   "intro.disappearing": "Исчезнува по {length}",
   "export.deleted": "(избришано)",
   "forward.title": "Проследи до",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Прикажи повеќе",
+  "text.less": "Прикажи помалку",
   "forward.done_one": "Проследено",
   "forward.done_other": "Проследени {count} пораки",
   "forward.partial_one": "Проследено {count}. Пораките за еднократен преглед и живите локации не можат да се проследуваат.",
@@ -97,6 +115,7 @@ export const mk: Translation<typeof en> = {
   "preview.document": "Документ",
   "preview.voice": "Гласовна порака",
   "preview.voiceLength": "Гласовна порака · {seconds} с",
+  "preview.videoNote": "Видео порака",
   "preview.contact": "Контакт",
   "preview.contactNamed": "Контакт · {name}",
   "preview.poll": "Анкета",
@@ -108,6 +127,7 @@ export const mk: Translation<typeof en> = {
   "preview.liveEnded": "Живата локација заврши",
   "preview.sticker": "Налепница",
   "preview.message": "Порака",
+  "preview.statusMention": "Спомнување во новост",
   "waiting": "Се чека оваа порака. Може да потрае.",
   "askAgain": "Побарај повторно",
   "askedAgain": "Побарано повторно. Ќе пристигне кога нивниот уред ќе биде на линија.",
@@ -116,10 +136,57 @@ export const mk: Translation<typeof en> = {
   "event.send": "Испрати настан",
   "event.title": "Име на настанот",
   "event.place": "Место (по избор)",
+  "event.past": "Изберете време што сè уште не поминало.",
   "event.going": "Доаѓам",
   "event.maybe": "Можеби",
   "event.cantGo": "Не можам",
   "event.goingNames": "Доаѓаат: {names}",
+  "event.remind.title": "Потсети ме",
+  "event.remind.atTime": "Во времето на настанот",
+  "event.remind.min15": "15 минути пред",
+  "event.remind.hour1": "1 час пред",
+  "event.remind.day1": "1 ден пред",
+  "event.remind.none": "Не ме потсетувај",
+  "event.remind.on": "Потсетник · {when}",
+  "event.remind.off": "Потсети ме",
+  "event.remind.done": "Ќе ве потсетиме {when}",
+  "event.remind.alertTitle": "Потсетник за настан",
+  "event.remind.startsNow": "Почнува сега · {time}",
+  "event.remind.startsAt": "Почнува во {time}",
+  "event.remind.startsTomorrow": "Почнува утре во {time}",
+  "event.remind.open": "Отвори настан",
+  "event.remind.form": "Потсетувај ги луѓето што доаѓаат",
+  "event.remind.formHint": "Сите што ќе одговорат „Доаѓам“ се потсетуваат тогаш. Секој може да го смени своето.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Додај во календар",
+  "event.calendar.title": "Додај во календар",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Го отвора Google Calendar со пополнет настан",
+  "event.calendar.file": "Датотека на календар (.ics)",
+  "event.calendar.fileHint": "За Apple Calendar, Outlook и повеќето апликации за календар",
+  "event.calendar.note": "Името, времето и местото на настанот излегуваат од Parley кон календарот што ќе го изберете.",
+  "event.calendar.saved": "Датотеката на календарот е зачувана",
+  "event.calendar.from": "Од разговор во Parley",
+  "event.past.card": "Овој настан е завршен",
   "doc.pages_one": "{count} страница",
   "doc.pages_other": "{count} страници",
   "doc.download": "Преземи",
@@ -174,6 +241,24 @@ export const mk: Translation<typeof en> = {
   "voice.locked": "Се снима. Испратете ја кога ќе завршите.",
   "voice.cancelled": "Снимката е избришана",
   "voice.level": "Ниво на звук",
+  "videoNote.record": "Снимете видео порака",
+  "videoNote.holdHint": "Држете за да снимате видео, пуштете за да испратите",
+  "videoNote.switchToVideo": "Префрли на видео порака",
+  "videoNote.switchToVoice": "Префрли на гласовна порака",
+  "videoNote.send": "Испрати видео порака",
+  "videoNote.flip": "Смени камера",
+  "videoNote.camera": "Преглед од камерата",
+  "videoNote.time": "Време на снимање",
+  "videoNote.locked": "Се снима видео порака. Испратете ја кога ќе завршите.",
+  "videoNote.hold": "Се снима видео порака. Пуштете за да испратите.",
+  "videoNote.limitSent": "Видео пораките можат да траат до 1 минута, па вашата е испратена.",
+  "videoNote.play": "Пушти видео порака",
+  "videoNote.pause": "Паузирај видео порака",
+  "videoNote.length": "Видео порака · {length}",
+  "videoNote.load": "Вчитај видео порака",
+  "videoNote.muted": "Се пушта без звук",
+  "videoNote.yours": "Вашата видео порака",
+  "videoNote.theirs": "Видео порака",
   "mention.message": "Порака до {name}",
   "mention.everyone": "Сите во оваа група",
   "mention.list": "Спомнете некого",
@@ -204,6 +289,21 @@ export const mk: Translation<typeof en> = {
   "location.shareLive": "Сподели жива локација",
   "location.liveHint": "Се ажурира овде секои 15 секунди додека Parley е отворен на овој уред.",
   "location.liveFor": "Сподели жива локација за",
+  "location.openGoogle": "Отвори во Google Maps",
+  "location.modes": "Што да споделите",
+  "location.mode.current": "Тековна",
+  "location.mode.live": "Во живо",
+  "location.mode.search": "Пребарување",
+  "location.mode.pin": "Закачи место",
+  "location.searchPlaceholder": "Пребарај место",
+  "location.searchTitle": "Пребарај место",
+  "location.searchHint": "Внесете место или адреса. Резултатите се прикажуваат додека пишувате.",
+  "location.searchEmpty": "Ништо не одговара на „{query}“.",
+  "location.searchFailed": "Пребарувањето места моментално не е достапно. Обидете се повторно за малку.",
+  "location.sendPlace": "Испрати го ова место",
+  "location.pinHint": "Повлечете ја картата додека иглата не биде на местото што сакате да го испратите.",
+  "location.sendSpot": "Испрати го ова место",
+  "location.pinned": "Означено место",
   "emoji.smileys": "Смешковци",
   "emoji.gestures": "Гестови",
   "emoji.hearts": "Срца",
@@ -237,11 +337,53 @@ export const mk: Translation<typeof en> = {
   "contactSheet.contacts": "Контакти",
   "contactSheet.noMatch": "Уште никој не одговара на тоа.",
   "contactSheet.empty": "Вашите контакти се прикажуваат овде штом ќе разговарате или ќе повикате некого.",
+  "sticker.search": "Пребарај налепници",
+  "sticker.searchNote": "Пребарува по имињата на налепниците",
+  "sticker.noResults": "Нема налепници што одговараат на „{query}“",
+  "sticker.sections": "Пакети налепници",
+  "sticker.recent": "Неодамнешни",
+  "sticker.favourites": "Омилени",
+  "sticker.yours": "Ваши налепници",
+  "sticker.create": "Создај",
+  "sticker.createLabel": "Направи налепница од фотографија",
+  "sticker.sendNamed": "Испрати налепница: {name}",
+  "sticker.sendPicture": "Испрати ја оваа налепница",
+  "sticker.addFavourite": "Додај во омилени",
+  "sticker.removeFavourite": "Отстрани од омилени",
+  "sticker.favourited": "Додадена во омилени налепници",
+  "sticker.unfavourited": "Отстранета од омилени налепници",
+  "sticker.favouriteFailed": "Таа налепница не можеше да се зачува на овој уред.",
+  "sticker.delete": "Избриши налепница",
+  "sticker.deleted": "Налепницата е избришана",
+  "sticker.credit": "Анимирани налепници од Noto Emoji на Google, под лиценца CC BY 4.0",
+  "stickerMaker.title": "Нова налепница",
+  "stickerMaker.preview": "Вака ќе изгледа вашата налепница",
+  "stickerMaker.hint": "Повлечете ја фотографијата за да ја поставите. Штипнете или користете го лизгачот за зум.",
+  "stickerMaker.zoom": "Зум",
+  "stickerMaker.zoomIn": "Приближи",
+  "stickerMaker.zoomOut": "Отдалечи",
+  "stickerMaker.shape": "Облик на налепницата",
+  "stickerMaker.rounded": "Заоблена",
+  "stickerMaker.cutOut": "Исечи ја личноста",
+  "stickerMaker.cutting": "Се бара личноста…",
+  "stickerMaker.noPerson": "На оваа фотографија нема никој за исекување, па налепницата останува заоблена.",
+  "stickerMaker.cutFailed": "Исекувањето не е достапно на овој уред, па налепницата останува заоблена.",
+  "stickerMaker.outline": "Бела контура",
+  "stickerMaker.send": "Испрати налепница",
   "wallpaper.title": "Тема на разговорот",
   "wallpaper.applied": "{name} е применета",
   "wallpaper.chatOnly": "Темите на разговорот важат само за овој разговор.",
   "wallpaper.defaultHint": "Се користи за разговори без своја тема.",
   "wallpaper.default": "Стандардна",
+  "wallpaper.doodles": "Цртежи",
+  "wallpaper.sage": "Жалфија",
+  "wallpaper.mint": "Нане",
+  "wallpaper.sky": "Небо",
+  "wallpaper.iris": "Перуника",
+  "wallpaper.lavender": "Лаванда",
+  "wallpaper.blush": "Руменило",
+  "wallpaper.peach": "Праска",
+  "wallpaper.butter": "Путер",
   "wallpaper.paper": "Хартија",
   "wallpaper.dusk": "Самрак",
   "wallpaper.ocean": "Океан",
@@ -268,11 +410,11 @@ export const mk: Translation<typeof en> = {
   "info.sentToChannel_one": "Испратено до {count} друго лице во овој канал.",
   "info.sentToChannel_other": "Испратено до {count} други луѓе во овој канал.",
   "preview.deletedYou": "Ја избришавте оваа порака",
-  deleteOne: "Да се избрише пораката?",
-  scrollDown: "Оди до најновата порака",
+  "deleteOne": "Да се избрише пораката?",
+  "scrollDown": "Оди до најновата порака",
   "messages": "Пораки",
-  newBelow_one: "{count} нова порака",
-  newBelow_other: "{count} нови пораки",
+  "newBelow_one": "{count} нова порака",
+  "newBelow_other": "{count} нови пораки",
   "react.more": "Повеќе реакции",
   "react.title": "Реакции",
   "react.all": "Сите {count}",
@@ -309,399 +451,298 @@ export const mk: Translation<typeof en> = {
   "schedule.period": "AM или PM",
   "info.noTime": "Времето не е забележано",
   "msg.privately": "Пишувај приватно",
-  "recordingVideoNames_one": "{names} снима видео",
-  "recordingVideoNames_other": "{names} снимаат видео",
-  "preview.videoNote": "Видео порака",
-  "videoNote.record": "Снимете видео порака",
-  "videoNote.holdHint": "Држете за да снимате видео, пуштете за да испратите",
-  "videoNote.switchToVideo": "Префрли на видео порака",
-  "videoNote.switchToVoice": "Префрли на гласовна порака",
-  "videoNote.send": "Испрати видео порака",
-  "videoNote.flip": "Смени камера",
-  "videoNote.camera": "Преглед од камерата",
-  "videoNote.time": "Време на снимање",
-  "videoNote.locked": "Се снима видео порака. Испратете ја кога ќе завршите.",
-  "videoNote.hold": "Се снима видео порака. Пуштете за да испратите.",
-  "videoNote.limitSent": "Видео пораките можат да траат до 1 минута, па вашата е испратена.",
-  "videoNote.play": "Пушти видео порака",
-  "videoNote.pause": "Паузирај видео порака",
-  "videoNote.length": "Видео порака · {length}",
-  "videoNote.load": "Вчитај видео порака",
-  "videoNote.muted": "Се пушта без звук",
-  "videoNote.yours": "Вашата видео порака",
-  "videoNote.theirs": "Видео порака",
-  "intro.encrypted": "Пораките и повиците се шифрирани од крај до крај. Само луѓето во овој разговор можат да ги читаат, слушаат или споделуваат.",
-  "intro.learnMore": "Дознајте повеќе",
-  "intro.encryptedGroup": "Пораките и повиците се шифрирани од крај до крај. Само луѓето во оваа група можат да ги читаат, слушаат или споделуваат.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Изберете време што сè уште не поминало.",
-  "wallpaper.doodles": "Цртежи",
-  "wallpaper.sage": "Жалфија",
-  "wallpaper.mint": "Нане",
-  "wallpaper.sky": "Небо",
-  "wallpaper.iris": "Перуника",
-  "wallpaper.lavender": "Лаванда",
-  "wallpaper.blush": "Руменило",
-  "wallpaper.peach": "Праска",
-  "wallpaper.butter": "Путер",
-  "sticker.search": "Пребарај налепници",
-  "sticker.searchNote": "Пребарува по имињата на налепниците",
-  "sticker.noResults": "Нема налепници што одговараат на „{query}“",
-  "sticker.sections": "Пакети налепници",
-  "sticker.recent": "Неодамнешни",
-  "sticker.favourites": "Омилени",
-  "sticker.yours": "Ваши налепници",
-  "sticker.create": "Создај",
-  "sticker.createLabel": "Направи налепница од фотографија",
-  "sticker.sendNamed": "Испрати налепница: {name}",
-  "sticker.addFavourite": "Додај во омилени",
-  "sticker.removeFavourite": "Отстрани од омилени",
-  "sticker.favourited": "Додадена во омилени налепници",
-  "sticker.unfavourited": "Отстранета од омилени налепници",
-  "sticker.favouriteFailed": "Таа налепница не можеше да се зачува на овој уред.",
-  "sticker.delete": "Избриши налепница",
-  "sticker.deleted": "Налепницата е избришана",
-  "sticker.credit": "Анимирани налепници од Noto Emoji на Google, под лиценца CC BY 4.0",
-  "stickerMaker.title": "Нова налепница",
-  "stickerMaker.preview": "Вака ќе изгледа вашата налепница",
-  "stickerMaker.hint": "Повлечете ја фотографијата за да ја поставите. Штипнете или користете го лизгачот за зум.",
-  "stickerMaker.zoom": "Зум",
-  "stickerMaker.zoomIn": "Приближи",
-  "stickerMaker.zoomOut": "Отдалечи",
-  "stickerMaker.shape": "Облик на налепницата",
-  "stickerMaker.rounded": "Заоблена",
-  "stickerMaker.cutOut": "Исечи ја личноста",
-  "stickerMaker.cutting": "Се бара личноста…",
-  "stickerMaker.noPerson": "На оваа фотографија нема никој за исекување, па налепницата останува заоблена.",
-  "stickerMaker.cutFailed": "Исекувањето не е достапно на овој уред, па налепницата останува заоблена.",
-  "stickerMaker.outline": "Бела контура",
-  "stickerMaker.send": "Испрати налепница",
-  "sticker.sendPicture": "Испрати ја оваа налепница",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Проследено многу пати",
+  "forward.search": "Пребарај разговори",
+  "forward.picked": "Избрани разговори",
+  "forward.chats": "Разговори",
+  "forward.unpick": "Отстрани го {name}",
+  "forward.send": "Испрати",
+  "forward.count": "{n} од {max}",
+  "forward.pickOne": "Изберете еден разговор",
+  "forward.pickUpTo": "Изберете до {count} разговори",
+  "forward.forwardedNote": "Ова е веќе проследувано, па може да оди само до една група одеднаш.",
+  "forward.manyNote": "Проследувано многу пати. За да се забават гласините, може да оди само до еден разговор одеднаш.",
+  "forward.limitChats": "Можете да проследувате до {count} разговори одеднаш",
+  "forward.limitGroups": "Проследена порака може да оди само до една група одеднаш",
+  "forward.noMatch": "Нема разговори што одговараат на „{query}“",
+  "forward.noChats": "Сè уште нема разговори до кои да проследите",
+  "forward.doneChats_one": "Проследено до {count} разговор",
+  "forward.doneChats_other": "Проследено до {count} разговори",
+  "searchWeb.action": "Пребарај на интернет",
+  "searchWeb.title": "Да пребарувате ли на интернет?",
+  "searchWeb.body": "Зборовите од оваа порака одат во Google во нов јазичец, надвор од Parley, за да проверите дали се вистинити. Ништо друго од разговорот не оди со нив.",
+  "searchWeb.go": "Пребарај",
+  "preview.payment": "Плаќање",
+  "preview.paymentRequest": "Барање за плаќање",
+  "pay.preview.request": "Барање за {amount}",
+  "pay.preview.send": "Плаќање од {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Плаќање",
+  "pay.copyId": "Копирај UPI ID",
+  "pay.note.unverified": "Parley не преместува пари и не гледа плаќања. „Платено“ и „Примено“ е она што луѓето го допираат тука, затоа проверете ја вашата UPI апликација или банка пред да се потпрете на нив.",
+  "pay.note.appRefuses": "Ако вашата UPI апликација не го отвора ова плаќање, платете на {id} сами од апликацијата или скенирајте го QR кодот.",
+  "pay.chooser": "Плати со",
+  "pay.payShare": "Плати {amount}",
+  "pay.payWithUpi": "Плати со UPI",
+  "pay.iPaid": "Платено",
+  "pay.shareId": "Сподели го мојот UPI ID",
+  "pay.shared": "Вашиот UPI ID е на картичката",
+  "pay.received": "Примено",
+  "pay.notReceived": "Не е примено",
+  "pay.label.send": "Плаќање",
+  "pay.label.split_one": "Поделена сметка · {count} лице",
+  "pay.label.split_other": "Поделена сметка · {count} лица",
+  "pay.label.request": "Барање за плаќање",
+  "pay.stranger.title": "{name} не е во вашите контакти.",
+  "pay.stranger.body": "Плаќајте само на луѓе што ги познавате.",
+  "pay.stranger.bodySend": "За да примите пари, никогаш не ви треба PIN или код.",
+  "pay.details": "Детали",
+  "pay.detailsTitle": "Детали за плаќањето",
+  "pay.qr.title": "Плати со UPI",
+  "pay.qr.noApp": "На овој телефон не се отвори UPI апликација. Скенирајте го овој код од телефон што има таква.",
+  "pay.noAppToast": "На овој телефон нема UPI апликација. Во „Детали“ на картичката има QR код за скенирање од друг телефон.",
+  "pay.qr.to": "до {name}",
+  "pay.qr.toFor": "до {name} · {note}",
+  "pay.qr.label": "UPI QR код за плаќање на {amount} на {name}",
+  "pay.qr.scan": "Скенирајте со која било UPI апликација",
+  "pay.qr.scanShare": "Скенирајте за да платите {amount} од друг телефон",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Да платите ли на некој што не го познавате?",
+  "pay.strangerSheet.body": "{name} не е во вашите контакти. Измамниците испраќаат барања за плаќање што изгледаат вистински: плаќајте само ако знаете кој е и за што е.",
+  "pay.strangerSheet.tip1": "Вашата UPI апликација покажува на чија сметка плаќате. Проверете го името пред да го внесете PIN-от.",
+  "pay.strangerSheet.tip2": "Никогаш не го внесувате UPI PIN-от за да примите пари.",
+  "pay.strangerSheet.payAnyway": "Плати сепак",
+  "pay.cancel.title": "Да се откаже ли ова барање?",
+  "pay.cancel.body": "На картичката ќе пишува дека е откажана и никој повеќе нема да може да ја плати од Parley.",
+  "pay.cancel.action": "Откажи го барањето",
+  "pay.cancel.sendTitle": "Да се откаже ли ова плаќање?",
+  "pay.cancel.sendBody": "На картичката ќе пишува дека е откажана. Ако веќе сте платиле во вашата UPI апликација, ова не го поништува.",
+  "pay.cancel.sendAction": "Откажи го плаќањето",
+  "pay.status.due": "Сè уште не е платено",
+  "pay.status.dueYou": "Сè уште не е платено",
+  "pay.status.waiting": "Се чека {name} да плати",
+  "pay.status.paid": "Платено · се чека {name} да потврди",
+  "pay.status.paidYou": "Платено · се чека вие да потврдите",
+  "pay.status.received": "Примено · потврдено од {name}",
+  "pay.status.receivedYou": "Примено · вие го потврдивте",
+  "pay.status.missing": "{name} вели дека не пристигнало",
+  "pay.status.missingYou": "Рековте дека не пристигнало",
+  "pay.status.declined": "{name} одби",
+  "pay.status.declinedYou": "Одбивте",
+  "pay.status.askedId": "{name} сака да ви плати. Споделете го вашиот UPI ID за да го добие.",
+  "pay.status.waitingId": "Се чека UPI ID на {name}",
+  "pay.status.cancelled": "{name} го откажа ова барање",
+  "pay.status.cancelledYou": "Го откажавте ова барање",
+  "pay.status.cancelledSend": "{name} го откажа ова плаќање",
+  "pay.status.cancelledSendYou": "Го откажавте ова плаќање",
+  "pay.status.cancelledSplit": "Откажано",
+  "pay.tally": "{received} од {total} примени",
+  "pay.confirmShort": "Потврди",
+  "pay.chip.due": "Не е платено",
+  "pay.chip.paid": "Платено",
+  "pay.chip.received": "Примено",
+  "pay.chip.missing": "Не е примено",
+  "pay.chip.declined": "Одбиено",
+  "pay.paid.title": "Означи како платено",
+  "pay.paid.body": "Кажете на {name} дека сте платиле {amount}. Ќе се побара потврда дека парите пристигнале.",
+  "pay.paid.utr": "ID на UPI трансакцијата (по избор)",
+  "pay.paid.utrHint": "12-цифрениот UTR или ID на трансакцијата што го прикажува вашата UPI апликација по плаќањето.",
+  "pay.paid.notYet": "Сè уште не",
+  "pay.confirm.title": "Плаќање од {name}",
+  "pay.confirm.said": "{name} вели дека е платено {amount}. Дали сумата пристигна на вашата сметка?",
+  "pay.confirm.notSaid": "Сè уште нема јавување од {name} за плаќање на {amount}. Означете како примено ако сумата ви стигнала на друг начин.",
+  "pay.confirm.check": "Прво проверете ја вашата UPI апликација или банка: Parley не гледа плаќања.",
+  "pay.utr": "ID на трансакцијата",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "Платено · {time}",
+  "pay.detail.received": "Примено · {time}",
+  "pay.detail.missing": "Не е примено · {time}",
+  "pay.payTo": "Плаќање до",
+  "pay.noIdYet": "Сè уште не е споделен UPI ID",
+  "pay.from": "Од",
+  "pay.who": "Кој плаќа",
+  "pay.markReceived": "Означи како примено",
+  "pay.unpaid": "Плаќањето сè уште не е извршено",
+  "pay.decline": "Одбиј го барањето",
+  "pay.declineSend": "Одбиј го плаќањето",
+  "pay.sheetTitle": "Плаќање",
+  "pay.form.request": "Побарај пари",
+  "pay.form.send": "Испрати пари",
+  "pay.form.payWho": "На кого да платите?",
+  "pay.form.total": "Вкупно",
+  "pay.form.amount": "Износ",
+  "pay.form.limit": "До {max} по плаќање",
+  "pay.form.each_one": "{each} од 1 лице",
+  "pay.form.each_other": "{each} од секое од {count} лица",
+  "pay.form.eachWithYou_one": "по {each}, поделено меѓу вас и {count} лице",
+  "pay.form.eachWithYou_other": "по {each}, поделено меѓу вас и {count} лица",
+  "pay.form.notePlaceholder": "За што е? (по избор)",
+  "pay.form.note": "Белешка",
+  "pay.form.splitWith": "Подели со",
+  "pay.form.all": "Сите",
+  "pay.form.none": "Никој",
+  "pay.form.equally": "Подеднакво",
+  "pay.form.custom": "Прилагодени износи",
+  "pay.form.withMe": "Вклучи го мојот дел",
+  "pay.form.withMeSub": "Вие ја платихте сметката и го задржувате вашиот дел",
+  "pay.form.shareOf": "Делот на {name}",
+  "pay.form.paidTo": "Платено на вашиот UPI ID",
+  "pay.form.change": "Промени",
+  "pay.form.savedForNext": "Зачувано во Поставки → Плаќања за следниот пат. Луѓето го гледаат само на картичките што им ги испраќате.",
+  "pay.form.idFromCard": "Од картичка за плаќање што ја испрати {name}",
+  "pay.form.noIdKnown": "Сè уште немате UPI ID од {name}. Parley ќе го побара преку картичката, а вие ќе можете да платите штом биде споделен.",
+  "pay.form.footnote": "Плаќате и примате пари во вашата UPI апликација. Parley никогаш не ги гледа вашите банкарски податоци или PIN.",
+  "pay.form.pickSomeone": "Изберете најмалку едно лице.",
+  "pay.form.pickPayee": "Изберете на кого му плаќате.",
+  "pay.form.enterAmount": "Внесете износ.",
+  "pay.form.range": "Внесете износ меѓу {min} и {max}.",
+  "pay.form.shareRange": "Делот на секое лице мора да биде меѓу {min} и {max}.",
+  "pay.form.requestAmount": "Побарај {amount}",
+  "pay.form.requestAction": "Побарај пари",
+  "pay.form.payAmount": "Плати {amount}",
+  "pay.form.payAction": "Плати",
+  "pay.form.askId": "Побарај UPI ID од {name}",
+  "wallpaper.tabs": "Делови на темата",
+  "wallpaper.tabBackground": "Позадина",
+  "wallpaper.tabChat": "Разговор",
+  "wallpaper.bubble.classic": "Класичен",
+  "wallpaper.bubble.soft": "Мек",
+  "wallpaper.bubble.outline": "Контура",
+  "wallpaper.bubble.glass": "Стакло",
+  "wallpaper.bubble.sharp": "Остар",
+  "wallpaper.bubble.pill": "Капсула",
+  "wallpaper.bubble.plain": "Обичен",
+  "wallpaper.bubble.original": "Оригинален",
+  "wallpaper.bubble.candy": "Бонбона",
+  "wallpaper.bubble.forest": "Шума",
+  "wallpaper.bubbleApplied": "Облачињата „{name}“ се применети",
+  "wallpaper.bubbleGroup": "Стилови на облачињата",
+  "wallpaper.bubbleColours": "Бои",
+  "wallpaper.customColour": "Прилагодена боја",
+  "wallpaper.hue": "Нијанса",
+  "wallpaper.shade": "Заситеност и осветленост",
+  "wallpaper.bubbleHint": "Вашите пораки и оние што ги примате го добиваат овој стил.",
+  "wallpaper.bubbleDefault": "Стандардно ({name})",
+  "wallpaper.uploadTile": "Качи",
+  "wallpaper.cat.basic": "Основни",
+  "wallpaper.poppy": "Афион",
+  "wallpaper.reeds": "Трска",
+  "wallpaper.wheat": "Пченица",
+  "wallpaper.dots": "Точки",
+  "wallpaper.grid": "Мрежа",
+  "wallpaper.waves": "Бранови",
+  "wallpaper.rings": "Прстени",
+  "wallpaper.circles": "Кругови",
+  "wallpaper.triangles": "Триаголници",
+  "wallpaper.diamonds": "Ромбови",
+  "wallpaper.cream": "Крем",
+  "wallpaper.stone": "Камен",
+  "wallpaper.coral": "Корал",
+  "wallpaper.teal": "Тиркиз",
+  "wallpaper.rose": "Розова",
+  "wallpaper.fog": "Магла",
+  "wallpaper.sand": "Песок",
+  "wallpaper.pearl": "Бисер",
+  "wallpaper.cat.shapes": "Форми",
+  "wallpaper.fern": "Папрат",
+  "wallpaper.olive": "Маслинка",
+  "wallpaper.arches": "Арки",
+  "wallpaper.bands": "Ленти",
+  "wallpaper.blocks": "Блокови",
+  "wallpaper.orbit": "Орбита",
+  "wallpaper.cat.art": "Уметнички дела",
+  "wallpaper.leaves": "Лисја",
+  "wallpaper.sleepyOtter": "Поспана видра",
+  "wallpaper.paperBoats": "Хартиени бродови",
+  "wallpaper.mossHillside": "Ридска падина со мов",
+  "wallpaper.tangerineDunes": "Мандаринести дини",
+  "wallpaper.blueTiles": "Сини плочки",
+  "wallpaper.cherryBlossom": "Цут од цреша",
+  "wallpaper.nightHarbour": "Ноќно пристаниште",
+  "wallpaper.lavenderClouds": "Облаци од лавандула",
+  "wallpaper.mistyPines": "Борови во магла",
+  "wallpaper.openOcean": "Отворен океан",
+  "wallpaper.creamMarble": "Кремав мермер",
+  "wallpaper.linenPaper": "Ленена хартија",
+  "wallpaper.rainyNight": "Дождлива ноќ",
+  "wallpaper.desertDunes": "Пустински дини",
+  "wallpaper.inkMountains": "Планини од мастило",
+  "wallpaper.plumSilk": "Свила во боја на слива",
+  "wallpaper.watercolourWash": "Акварелно прелевање",
+  "wallpaper.milkyWayLake": "Езеро и Млечен Пат",
+  "wallpaper.northernLights": "Северна светлина",
+  "wallpaper.autumnBirches": "Есенски брези",
+  "wallpaper.pastelTerrazzo": "Пастелно теразо",
+  "wallpaper.monsteraShadow": "Сенка од монстера",
+  "wallpaper.monstera": "Монстера",
+  "wallpaper.garden": "Градина",
+  "wallpaper.scribbles": "Скица",
+  "wallpaper.bars": "Линии",
+  "wallpaper.moon": "Месечина",
+  "wallpaper.bubble.sticker": "Налепница",
+  "wallpaper.bubble.pop": "Поп",
+  "wallpaper.bubble.neon": "Неон",
+  "wallpaper.bubble.auto": "Според темата",
+  "wallpaper.cat.basics": "Основни",
+  "wallpaper.cat.colours": "Бои",
+  "wallpaper.cat.custom": "Прилагодена боја",
+  "wallpaper.cat.live": "Анимирани",
+  "wallpaper.cat.photos": "Вашите фотографии",
+  "wallpaper.custom": "Прилагодена боја",
+  "wallpaper.custom.brightness": "Осветленост",
+  "wallpaper.custom.swatch": "Боја {n}",
+  "wallpaper.live": "Анимирани",
+  "wallpaper.aurora": "Аурора",
+  "wallpaper.tide": "Плима",
+  "wallpaper.glow": "Сјај",
+  "wallpaper.select": "Избери",
+  "wallpaper.cancel": "Откажи",
+  "wallpaper.selected": "{n} избрани",
+  "wallpaper.deleteSelected": "Избриши ({n})",
+  "wallpaper.photosDeleted": "Фотографиите се избришани",
+  "wallpaper.photoN": "Фотографија {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Страница {n} од {count}",
+  "pdf.cantOpen": "Овој PDF не може да се отвори тука.",
+  "pdf.share": "Сподели",
+  "pdf.zoomIn": "Приближи",
+  "pdf.zoomOut": "Оддалечи",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley не може да прикаже ваков вид датотека. Отворете ја во друга апликација или зачувајте ја.",
+  "doc.openElsewhere": "Отвори во друга апликација",
+  "doc.cantRead": "Оваа датотека не може да се прикаже тука.",
+  "doc.cutShort": "Се прикажува почетокот на долга датотека. Зачувајте ја за да ја видите целата.",
+  "pinSheet.always": "Додека не ја откачам",
+  "pinned.noEnd": "Додека некој не ја откачи",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Гласањето завршува",
+  "poll.end.never": "Никогаш",
+  "poll.end.hour": "За 1 час",
+  "poll.end.day": "За 24 часа",
+  "poll.end.threeDays": "За 3 дена",
+  "poll.end.week": "За 7 дена",
+  "poll.endsAt": "{choice} · Завршува {when}",
+  "poll.closed": "Гласањето заврши",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Безбедниот број на {name} се промени. Допрете за да го проверите.",
 };

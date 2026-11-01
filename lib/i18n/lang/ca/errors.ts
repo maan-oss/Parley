@@ -14,7 +14,23 @@ export const ca: Translation<typeof en> = {
   "backup.mismatch": "Les dues contrasenyes no coincideixen.",
   "backup.nothing": "Encara no hi ha missatges en aquest navegador per fer-ne una còpia de seguretat.",
   "backup.failed": "Hi ha hagut un problema amb la còpia de seguretat. Torni-ho a provar.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Una clau de recuperació té 64 dígits. Comprovi que els ha escrit tots.",
+  "cloudBackup.keyLong": "Són més de 64 dígits. Comprovi que la clau no tingui dígits de més.",
+  "cloudBackup.keyTypo": "Hi ha un dígit incorrecte. Comprovi la clau grup per grup.",
+  "cloudBackup.keyLetters": "Una clau de recuperació només té dígits. Comprovi el que ha escrit.",
+  "cloudBackup.wrongKey": "Aquesta clau no obre aquesta còpia de seguretat. Pot ser una clau anterior al canvi.",
+  "cloudBackup.wrongPasskey": "Aquesta clau d’accés no obre aquesta còpia de seguretat. Utilitzi la que va fer servir per bloquejar-la.",
+  "cloudBackup.damaged": "Aquesta còpia de seguretat està malmesa i no es pot restaurar. En creï una de nova des d’un dispositiu que tingui els seus xats.",
+  "cloudBackup.newer": "Aquesta còpia de seguretat l’ha feta una versió més recent de Parley. Actualitzi Parley i torni-ho a provar.",
+  "cloudBackup.tooOld": "Aquesta còpia de seguretat és massa antiga perquè aquesta versió de Parley la pugui restaurar.",
+  "cloudBackup.none": "Aquest compte no té cap còpia de seguretat.",
+  "cloudBackup.noKey": "Aquest dispositiu encara no pot obrir la còpia de seguretat. Introdueixi la clau de recuperació o utilitzi la clau d’accés.",
+  "cloudBackup.tooLarge": "La seva còpia de seguretat és més gran del que Parley pot guardar.",
+  "cloudBackup.tooMany": "Ha fet moltes còpies de seguretat en aquesta hora. Torni-ho a provar més tard.",
+  "cloudBackup.network": "No s’ha pogut connectar amb Parley. Comprovi la connexió i torni-ho a provar.",
+  "cloudBackup.passkeyCancelled": "No s’ha utilitzat la clau d’accés. Torni-ho a provar quan estigui a punt.",
+  "cloudBackup.passkeyUnsupported": "Aquesta clau d’accés o aquest navegador no pot bloquejar una còpia de seguretat. Utilitzi una clau de recuperació.",
+  "cloudBackup.failed": "Alguna cosa ha anat malament amb la còpia de seguretat. Torni-ho a provar.",
   "meet.invalid": "No s’ha pogut desar. Comprovi els idiomes, els interessos i la zona, i després torni-ho a provar.",
   "meet.lookupLimit": "Hi ha massa cerques de llocs alhora. Esperi un minut i torni-ho a provar.",
   "meet.placeFailed": "Parley no ha pogut trobar aquest lloc. Provi amb el nom d’un poble o ciutat propers.",
@@ -33,7 +49,7 @@ export const ca: Translation<typeof en> = {
   "meet.translateOff": "La traducció no està configurada en aquest servidor de Parley.",
   "meet.translateLimit": "Hi ha massa traduccions alhora. Esperi un minut i torni-ho a provar.",
   "meet.translateTooLong": "Aquest missatge és massa llarg per traduir-lo.",
-  network: "Alguna cosa no ha funcionat. Comprovi la connexió i torni-ho a provar.",
+  "network": "Alguna cosa no ha funcionat. Comprovi la connexió i torni-ho a provar.",
   "auth.nameMissing": "Afegeixi el seu nom.",
   "auth.handleInvalid": "Els noms d’usuari tenen entre 3 i 24 lletres, números, punts o guions baixos.",
   "auth.passwordShort": "Utilitzi almenys {min} caràcters per a la contrasenya.",
@@ -61,7 +77,6 @@ export const ca: Translation<typeof en> = {
   "media.mic": "Permeti l’accés al micròfon per enviar missatges de veu.",
   "media.photoNotLoaded": "No s’ha pogut carregar aquesta foto.",
   "media.videoNotLoaded": "No s’ha pogut carregar aquest vídeo.",
-
   "calls.cameraDenied": "Parley no pot utilitzar la seva càmera",
   "calls.micDenied": "Parley no pot utilitzar el seu micròfon",
   "calls.micMissing": "No s’ha trobat cap micròfon",
@@ -93,6 +108,16 @@ export const ca: Translation<typeof en> = {
   "calls.mediaFailed": "Parley no ha pogut connectar aquesta trucada. Surti’n i torni-s’hi a unir.",
   "calls.openLink": "Obri l’enllaç de trucada per unir-se a aquesta trucada.",
   "calls.onlyCreator": "Només la persona que ha creat aquest enllaç el pot revocar.",
+  "calls.onlyCreatorApproves": "Només la persona que ha creat aquest enllaç pot deixar entrar altres persones.",
+  "calls.onlyCreatorRemoves": "Només la persona que ha creat aquest enllaç pot treure persones de la trucada.",
+  "calls.removedFromCall": "L’han tret d’aquesta trucada.",
+  "calls.waitApproval": "Esperant que l’amfitrió l’admeti.",
+  "calls.lobbyFull": "Hi ha massa persones esperant per unir-se a aquesta trucada. Torni-ho a provar més tard.",
+  "calls.guestSignedIn": "Ha iniciat sessió a Parley. Uneixi’s amb el seu compte.",
+  "calls.guestName": "Escrigui el seu nom per unir-se.",
+  "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
+  "calls.reminderUnavailable": "No es pot definir aquest recordatori.",
+  "calls.reminderTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
   "calls.signInToJoin": "Iniciï sessió per unir-se a aquesta trucada.",
   "calls.notMember": "No és en aquest grup.",
   "device.tooManyWrong_one": "Massa codis incorrectes. Esperi {count} minut i torni-ho a provar.",
@@ -148,6 +173,11 @@ export const ca: Translation<typeof en> = {
   "chats.notInList": "Aquest xat no és a la seva llista.",
   "chats.lockFromInfo": "Bloquegi o desbloquegi un xat des de la seva pantalla d’informació.",
   "chats.muteUnavailable": "Aquesta durada de silenci no està disponible.",
+  "chats.favoritesUnavailable": "No s’han pogut desar els preferits.",
+  "chats.reminderUnavailable": "No s’ha pogut programar aquest recordatori.",
+  "chats.reminderTime": "Triï una hora que encara no hagi passat.",
+  "chats.remindersFull": "Té {max} recordatoris pendents. Elimini’n un primer.",
+  "chats.reminderLocked": "Aquest dispositiu encara no pot programar recordatoris. Obri primer Parley en un altre dels seus dispositius perquè pugui enviar-li la clau.",
   "message.kindUnsupported": "Aquest tipus de missatge no és compatible.",
   "message.tooLong": "Aquest missatge és massa llarg.",
   "message.notSent": "No enviat. Comprovi la connexió i torni-ho a provar.",
@@ -160,6 +190,9 @@ export const ca: Translation<typeof en> = {
   "e2e.historyGone": "Aquesta sol·licitud ha finalitzat, així que els missatges anteriors no es poden compartir ara amb aquest dispositiu.",
   "e2e.historyTaken": "Un altre dispositiu ja està compartint els missatges anteriors amb aquest dispositiu.",
   "e2e.historyFailed": "No s’han pogut compartir els missatges anteriors. Provi-ho de nou des d’aquest dispositiu.",
+  "e2e.groupDevices": "Algú d’aquest grup té un dispositiu nou, de manera que el missatge no s’ha enviat. Provi d’enviar-lo de nou.",
+  "e2e.groupRotate": "Aquest grup ha canviat mentre el missatge anava de camí, de manera que no s’ha enviat. Provi d’enviar-lo de nou.",
+  "e2e.groupTooMany": "Massa claus de xifratge noves en l’última hora. Torni-ho a provar més tard.",
   "message.empty": "Escrigui alguna cosa per enviar.",
   "message.nothingToChange": "No hi ha res per canviar.",
   "message.gone": "Aquest missatge ja no és en aquest xat.",
@@ -168,11 +201,13 @@ export const ca: Translation<typeof en> = {
   "message.cantEdit": "Aquest missatge no es pot editar.",
   "message.notPoll": "Això no és una enquesta.",
   "message.notEvent": "Això no és un esdeveniment.",
+  "message.notPayment": "Això no és una targeta de pagament.",
   "passkey.limit": "Pot tenir fins a {max} claus d’accés. Elimini’n una per afegir-ne una altra.",
   "passkey.failed": "No s’ha pogut verificar aquesta clau d’accés. Torni-ho a provar.",
   "passkey.notFound": "Aquesta clau d’accés no està vinculada al seu compte.",
   "passkey.signInFailed": "Aquesta clau d’accés no ha funcionat. Torni-ho a provar, o iniciï sessió amb la contrasenya.",
   "message.rsvpChoice": "Aquesta resposta no és una de les opcions.",
+  "message.eventChatsOnly": "Els esdeveniments es poden crear en grups i en xats individuals.",
   "message.eventTitle": "Posi un nom a l’esdeveniment, de fins a 120 caràcters.",
   "message.eventTime": "Triï una hora que no hagi passat, dins dels propers dos anys.",
   "message.eventPlace": "El lloc és massa llarg. Mantingui’l per sota de 120 caràcters.",
@@ -205,6 +240,10 @@ export const ca: Translation<typeof en> = {
   "media.micMissing": "No s’ha trobat cap micròfon. Connecti’n un i torni-ho a provar.",
   "media.micUnsupported": "Aquest navegador no pot gravar àudio aquí. Els missatges de veu necessiten una connexió segura (HTTPS).",
   "media.voiceLimit": "La gravació ha arribat al límit de {mb} MB, així que s’ha aturat aquí.",
+  "media.cameraDenied": "Parley no pot utilitzar la seva càmera ni el seu micròfon. Permeti’ls per a aquest lloc a la configuració del navegador, i després torni-ho a provar.",
+  "media.cameraMissing": "No s’ha trobat cap càmera. Connecti’n una i torni-ho a provar.",
+  "media.cameraBusy": "Un altre aplicatiu està fent servir la seva càmera. Tanqui’l i torni-ho a provar.",
+  "media.cameraUnsupported": "Aquest navegador no pot gravar vídeo aquí. Els missatges de vídeo necessiten una connexió segura (HTTPS).",
   "media.gifInvalid": "Aquest GIF no es pot utilitzar.",
   "media.gifNotLoaded": "No s’ha pogut carregar aquest GIF.",
   "media.gifTooBig": "Aquest GIF és massa gran.",
@@ -246,6 +285,11 @@ export const ca: Translation<typeof en> = {
   "groups.pickToAdd": "Triï una persona per afegir.",
   "groups.addAdminsOnly": "Només els administradors poden afegir persones a aquest grup.",
   "groups.leaveDirect": "No pot sortir d’un xat d’una a una persona.",
+  "groups.tagsUnavailable": "Les etiquetes de membre no estan disponibles en aquest grup.",
+  "groups.tagNotMember": "Aquesta persona ja no és en aquest grup.",
+  "groups.tagAdminsOnly": "Només els administradors poden definir etiquetes de membre en aquest grup.",
+  "groups.shareUnavailable": "No s’han pogut compartir aquests missatges.",
+  "groups.shareTooLate": "Els missatges recents només es poden compartir en afegir persones.",
   "invite.groupsOnly": "Els enllaços d’invitació són per als grups.",
   "invite.adminsOnly": "Només els administradors poden convidar persones a aquest grup.",
   "invite.pickSomeone": "Triï a qui convidar.",
@@ -270,6 +314,12 @@ export const ca: Translation<typeof en> = {
   "contacts.youBlocked": "Ha bloquejat aquest contacte. Desbloquegi’l per començar un xat.",
   "contacts.cantBlock": "Aquesta persona no es pot bloquejar.",
   "bump.gone": "Aquest toc ha caducat. Torni a tocar els telèfons.",
+  "qr.invalid": "Aquest codi QR ja no és vàlid. Demani’n un de nou.",
+  "qr.ownCode": "Aquest és el seu codi QR.",
+  "qr.notParley": "Aquest codi QR no és un codi de Parley.",
+  "qr.noCode": "No s’ha trobat cap codi QR en aquesta foto. Provi’n una en què el codi es vegi nítid i ocupi més part de la imatge.",
+  "qr.photoUnreadable": "No es pot obrir aquesta foto.",
+  "qr.cameraUnavailable": "La càmera no està disponible. Escanegi des d’una foto.",
   "settings.toneUnavailable": "Aquest to no està disponible.",
   "settings.timerUnavailable": "Aquest temporitzador no està disponible.",
   "settings.downloadUnavailable": "Aquesta opció de descàrrega no està disponible.",
@@ -290,10 +340,13 @@ export const ca: Translation<typeof en> = {
   "status.reactOwn": "No pot reaccionar a la seva pròpia actualització.",
   "status.replyOwn": "No pot respondre a la seva pròpia actualització.",
   "status.replyInChat": "Respongui a una actualització al seu xat amb la persona que l’ha compartit.",
+  "status.voteOwn": "No pot votar a la seva pròpia enquesta.",
+  "status.videoTooBig": "Aquest vídeo és massa gran per compartir-lo, fins i tot reduït. Les actualitzacions de vídeo poden ocupar fins a {mb} MB.",
   "status.cantMute": "Això no es pot silenciar.",
   "calls.pickPerson": "Triï a qui trucar.",
   "calls.pickTime": "Triï una hora.",
   "calls.scheduledGone": "Aquesta trucada ja no existeix.",
+  "appLock.storage": "Aquest navegador no pot guardar el PIN del bloqueig de l’aplicació, de manera que aquí no es pot activar.",
   "pin.notSet": "Primer configuri un PIN per bloquejar xats.",
   "pin.digitsPin": "Utilitzi de 4 a 6 dígits per al seu PIN.",
   "pin.digitsNew": "Utilitzi de 4 a 6 dígits per al seu nou PIN.",
@@ -302,78 +355,22 @@ export const ca: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN incorrecte. Massa intents, així que esperi {count} segon abans del següent.",
   "pin.wrongWait_other": "PIN incorrecte. Massa intents, així que esperi {count} segons abans del següent.",
   "export.unreadable": "No s’han pogut llegir les seves dades.",
-  "appLock.storage": "Aquest navegador no pot guardar el PIN del bloqueig de l’aplicació, de manera que aquí no es pot activar.",
-  "calls.onlyCreatorApproves": "Només la persona que ha creat aquest enllaç pot deixar entrar altres persones.",
-  "calls.onlyCreatorRemoves": "Només la persona que ha creat aquest enllaç pot treure persones de la trucada.",
-  "calls.removedFromCall": "L’han tret d’aquesta trucada.",
-  "calls.waitApproval": "Esperant que l’amfitrió l’admeti.",
-  "calls.lobbyFull": "Hi ha massa persones esperant per unir-se a aquesta trucada. Torni-ho a provar més tard.",
-  "calls.guestSignedIn": "Ha iniciat sessió a Parley. Uneixi’s amb el seu compte.",
-  "calls.guestName": "Escrigui el seu nom per unir-se.",
-  "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
-  "calls.reminderUnavailable": "No es pot definir aquest recordatori.",
-  "calls.reminderTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
-  "media.cameraDenied": "Parley no pot utilitzar la seva càmera ni el seu micròfon. Permeti’ls per a aquest lloc a la configuració del navegador, i després torni-ho a provar.",
-  "media.cameraMissing": "No s’ha trobat cap càmera. Connecti’n una i torni-ho a provar.",
-  "media.cameraBusy": "Un altre aplicatiu està fent servir la seva càmera. Tanqui’l i torni-ho a provar.",
-  "media.cameraUnsupported": "Aquest navegador no pot gravar vídeo aquí. Els missatges de vídeo necessiten una connexió segura (HTTPS).",
-  "qr.invalid": "Aquest codi QR ja no és vàlid. Demani’n un de nou.",
-  "qr.ownCode": "Aquest és el seu codi QR.",
-  "qr.notParley": "Aquest codi QR no és un codi de Parley.",
-  "qr.noCode": "No s’ha trobat cap codi QR en aquesta foto. Provi’n una en què el codi es vegi nítid i ocupi més part de la imatge.",
-  "qr.photoUnreadable": "No es pot obrir aquesta foto.",
-  "qr.cameraUnavailable": "La càmera no està disponible. Escanegi des d’una foto.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Aquest canal ja no hi és. Comprovi’n l’enllaç.",
+  "channels.invalid": "No s’ha pogut desar. Comprovi el nom i la descripció i torni-ho a provar.",
+  "channels.nameRequired": "Posi un nom al canal.",
+  "channels.nameTooLong": "El nom d’un canal pot tenir com a màxim {max} caràcters.",
+  "channels.descriptionTooLong": "Una descripció pot tenir com a màxim {max} caràcters.",
+  "channels.tooMany": "Ho ha fet massa vegades. Esperi una mica i torni-ho a provar.",
+  "channels.notOwner": "Només el propietari pot publicar en aquest canal.",
+  "channels.followFirst": "Segueixi aquest canal per llegir-ne les publicacions i reaccionar-hi.",
+  "channels.ownerCannotUnfollow": "El propietari no pot deixar de seguir el seu propi canal.",
+  "channels.bodyRequired": "Escrigui alguna cosa o afegeixi una imatge abans de publicar.",
+  "channels.bodyTooLong": "Una publicació pot tenir com a màxim {max} caràcters.",
+  "channels.mediaMissing": "Aquesta imatge no s’ha acabat de pujar. Torni-la a adjuntar.",
+  "channels.mediaNotImage": "A una publicació només s’hi poden adjuntar imatges.",
+  "channels.mediaUsed": "Aquesta imatge ja s’ha publicat.",
+  "channels.emojiInvalid": "Això no és un únic emoji.",
+  "channels.postNotFound": "Aquesta publicació ja no hi és.",
+  "e2e.directDevices": "Aquesta persona té un dispositiu nou, de manera que el missatge no s’ha enviat. Provi d’enviar-lo de nou.",
+  "channels.editWindowClosed": "Una publicació es pot editar durant 30 dies després de publicar-la.",
 };

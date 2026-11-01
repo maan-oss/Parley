@@ -66,6 +66,39 @@ export const he: Translation<typeof en> = {
   "admin.everyone": "כולם",
   "admin.onlyAdmins": "רק מנהלים",
   "admin.note": "למנהלים תמיד מותר לעשות את כל אלה. השינויים מופיעים בקבוצה לכולם.",
+  "admin.tags": "הגדרת תגיות חבר",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "כולם: כל חבר מגדיר לעצמו תגית, ומנהלים יכולים להגדיר תגית לכל אחד. רק מנהלים: רק מנהלים מגדירים תגיות.",
+  "tags.yours": "תגית החבר שלך",
+  "tags.addHint": "תווית קצרה לצד השם שלך כאן, כמו “גזבר”",
+  "tags.label": "תגית חבר",
+  "tags.hint": "כל מי שבקבוצה רואה אותה ליד השם, בהודעות וברשימת החברים. היא מוצפנת במפתח הקבוצה, כמו שם הקבוצה. השאר ריק כדי להסיר אותה.",
+  "tags.forName": "תגית החבר של {name}",
+  "tags.set": "הגדר תגית חבר",
+  "tags.edit": "ערוך תגית חבר",
+  "tags.clear": "הסר תגית חבר",
+  "tags.saved": "תגית החבר נשמרה",
+  "tags.cleared": "תגית החבר הוסרה",
+  "tags.noKey": "המכשיר הזה עדיין לא יכול לקרוא את מפתח הקבוצה, ולכן אי אפשר להגדיר תגיות מכאן.",
+  "share.title": "להוסיף את {name}?",
+  "share.lead": "מוסיפים את {name} ל-{group}.",
+  "share.history": "שתף הודעות אחרונות",
+  "share.none": "אל תשתף",
+  "share.day": "24 השעות האחרונות",
+  "share.week": "7 הימים האחרונים",
+  "share.hundred": "100 ההודעות האחרונות",
+  "share.messages_one": "{count} הודעה",
+  "share.messages_other": "{count} הודעות",
+  "share.messages_two": "{count} הודעות",
+  "share.countNone": "ללא",
+  "share.note": "הן משותפות מהמכשיר הזה ומוצפנות רק עבור המכשירים של {name}: השרת של Parley לא יכול לקרוא אותן. הקבוצה רואה ששיתפת הודעות אחרונות.",
+  "share.add": "הוסף",
+  "share.addShare": "הוסף ושתף",
+  "share.done_one": "הוספת את {name} ושיתפת {count} הודעה אחרונה",
+  "share.done_other": "הוספת את {name} ושיתפת {count} הודעות אחרונות",
+  "share.done_two": "הוספת את {name} ושיתפת {count} הודעות אחרונות",
+  "share.failed": "{name} נוסף/ה, אבל לא הצלחנו לשתף את ההודעות האחרונות.",
   "summary.none": "כולם יכולים לערוך פרטים, לשלוח הודעות ולהוסיף אנשים",
   "summary.e": "רק מנהלים יכולים לערוך פרטים",
   "summary.s": "רק מנהלים יכולים לשלוח הודעות",
@@ -87,10 +120,10 @@ export const he: Translation<typeof en> = {
   "refused.sent": "קישור ההזמנה נשלח",
   "refused.sentTo_one": "קישור הזמנה נשלח ל-{count} אדם",
   "refused.sentTo_other": "קישור הזמנה נשלח ל-{count} אנשים",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} נמען",
   "broadcast.recipients_other": "{count} נמענים",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ועוד {count}",
   "broadcast.chosen": "נבחרו",
   "broadcast.remove": "הסר את {name}",
@@ -125,9 +158,9 @@ export const he: Translation<typeof en> = {
   "broadcast.readBy": "נקרא על ידי",
   "broadcast.deliveredTo": "נמסר ל",
   "broadcast.notDelivered": "עדיין לא נמסר",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "שולח אל {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "חזרה לרשימה",
   "broadcast.subtitle": "רשימת תפוצה · {recipients}",
   "broadcast.created": "נוצרה {when}",
@@ -138,50 +171,23 @@ export const he: Translation<typeof en> = {
   "invite.scan": "סרוק עם מצלמת הטלפון כדי להצטרף ל-{name}.",
   "invite.sendTitle": "שלח את ההזמנה אל…",
   "invite.sent": "ההזמנה נשלחה ל-{chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "מישהו שאינו באנשי הקשר שלך הוסיף אותך לקבוצה הזו",
+  "safety.about": "על הקבוצה הזו",
+  "safety.addedBy": "{name} הוסיף/ה אותך",
+  "safety.notContact": "לא באנשי הקשר שלך",
+  "safety.members_one": "{count} חבר",
+  "safety.members_other": "{count} חברים",
+  "safety.members_two": "{count} חברים",
+  "safety.contactsIn_one": "{names} מאנשי הקשר שלך נמצא/ת בקבוצה",
+  "safety.contactsIn_other": "{count} מאנשי הקשר שלך נמצאים בקבוצה, כולל {names}",
+  "safety.contactsIn_two": "{count} מאנשי הקשר שלך נמצאים בקבוצה, כולל {names}",
+  "safety.noContacts": "אף אחד מאנשי הקשר שלך לא נמצא בקבוצה",
+  "safety.made": "נוצרה {when}",
+  "safety.madeOn": "נוצרה ב-{date}",
+  "safety.community": "חלק מהקהילה {name}",
+  "safety.warning": "נוכלים מוסיפים אנשים לקבוצות כדי לשתף הצעות עבודה מזויפות, טיפים להשקעות וקישורים. אם אינך יודע מי הוסיף אותך, צא בלי לפתוח אותה.",
+  "safety.exit": "צא מהקבוצה",
+  "safety.stay": "הישאר",
+  "safety.quiet": "ההודעות שלה נשארות מוסתרות והיא לא משמיעה צליל עד שתחליט אחרת.",
+  "safety.left": "יצאת מהקבוצה",
 };

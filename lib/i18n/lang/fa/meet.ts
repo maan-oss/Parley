@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const fa: Translation<typeof en> = {
-  badge_one: "{label}، {count} درخواست در انتظار",
-  badge_other: "{label}، {count} درخواست در انتظار",
+  "badge_one": "{label}، {count} درخواست در انتظار",
+  "badge_other": "{label}، {count} درخواست در انتظار",
   "interest.music": "موسیقی",
   "interest.cricket": "کریکت",
   "interest.football": "فوتبال",
@@ -45,8 +45,8 @@ export const fa: Translation<typeof en> = {
   "interestGroup.home": "غذا، خانه و خانواده",
   "interestGroup.learn": "یادگیری و کار",
   "interestGroup.world": "سفر و جامعه",
-  within: "در شعاع {km} کیلومتری",
-  kmUnder: "کمتر از ۱ کیلومتر",
+  "within": "در شعاع {km} کیلومتری",
+  "kmUnder": "کمتر از ۱ کیلومتر",
   "range.km": "{km} کیلومتر",
   "range.2": "محله شما",
   "range.10": "بخش شما از شهر",
@@ -131,8 +131,8 @@ export const fa: Translation<typeof en> = {
   "reason.mutual_other": "{count} دوست مشترک",
   "sayHi.title": "به {name} سلام کنید",
   "sayHi.text": "اگر بخواهید یک یادداشت کوتاه اضافه کنید. {name} می‌تواند بپذیرد یا رد کند. اگر نه بگوید، به کسی دیگری گفته نمی‌شود و می‌توانید بعد از {days} روز دوباره درخواست دهید.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "آن‌ها می‌توانند بپذیرند یا رد کنند. رد کردن به کسی گفته نمی‌شود و بعد از {days} روز می‌توانید دوباره درخواست دهید.",
+  "sayHi.noteLabel": "اگر خواستید، یک یادداشت کوتاه اضافه کنید",
   "sayHi.note": "یادداشت شما",
   "sayHi.notePlaceholder": "می‌خواهید درباره چه چیزی صحبت کنید؟",
   "sayHi.count": "{count} از {max}",
@@ -159,7 +159,7 @@ export const fa: Translation<typeof en> = {
   "requests.emptyText": "وقتی کسی بخواهد گفتگو کند، اینجا نشان داده می‌شود. درخواست‌هایی که شما می‌فرستید هم اینجا دیده می‌شوند.",
   "requests.openChat": "باز کردن گفتگو",
   "requests.more": "گزینه‌های بیشتر",
-  hidden: "{name} برای {days} روز پیشنهاد نمی‌شود.",
+  "hidden": "{name} برای {days} روز پیشنهاد نمی‌شود.",
   "push.title": "{name} می‌خواهد گفتگو کند",
   "push.body": "برای پاسخ، بخش افراد را باز کنید",
   "translate.action": "ترجمه",

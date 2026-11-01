@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ha: Translation<typeof en> = {
-  gone: "Wannan hira ba ta nan ƙara.",
-  lockedChat: "Hira da aka kulle",
-  groupInfo: "Bayanin rukuni",
-  contactInfo: "Bayanin abokin hulɗa",
-  channelInfo: "Bayanin tasha",
-  backToChat: "Koma hira",
-  them: "su",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "memba {count}",
-  members_other: "membobi {count}",
+  "gone": "Wannan hira ba ta nan ƙara.",
+  "lockedChat": "Hira da aka kulle",
+  "groupInfo": "Bayanin rukuni",
+  "contactInfo": "Bayanin abokin hulɗa",
+  "channelInfo": "Bayanin tasha",
+  "backToChat": "Koma hira",
+  "them": "su",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
+  "members_one": "memba {count}",
+  "members_other": "membobi {count}",
   "subtitle.group_one": "Rukuni · memba {count}",
   "subtitle.group_other": "Rukuni · membobi {count}",
   "subtitle.channel_one": "Tasha · memba {count}",
   "subtitle.channel_other": "Tasha · membobi {count}",
-  partOf: "Wani ɓangare na {name}",
-  editName: "Gyara sunan rukuni",
-  editDescription: "Gyara bayanin rukuni",
+  "partOf": "Wani ɓangare na {name}",
+  "editName": "Gyara sunan rukuni",
+  "editDescription": "Gyara bayanin rukuni",
   "description.add": "Ƙara bayanin rukuni",
   "description.addHint": "Ku faɗa wa mutane manufar rukunin",
-  groupName: "Sunan rukuni",
-  groupDescription: "Bayanin rukuni",
-  descriptionLabel: "Bayani",
-  descriptionHint: "Kowa a cikin rukunin yana ganin bayanin, da duk wanda ya buɗe hanyar gayyatarsa.",
+  "groupName": "Sunan rukuni",
+  "groupDescription": "Bayanin rukuni",
+  "descriptionLabel": "Bayani",
+  "descriptionHint": "Kowa a cikin rukunin yana ganin bayanin, da duk wanda ya buɗe hanyar gayyatarsa.",
   "photo.updated": "An sabunta hoton rukuni",
   "photo.removed": "An cire hoton rukuni",
   "action.audio": "Murya",
   "action.video": "Bidiyo",
   "action.schedule": "Tsara",
   "action.addPeople": "Ƙara mutane",
-  addNoMatch: "Babu wanda ke Parley da ya dace da wannan.",
-  added: "An ƙara {name}",
-  addedSomeone: "An ƙara su",
-  shortcutAdded: "An ƙara gajeriyar hanya zuwa Hirarraki",
-  shortcutHint: "Yana bayyana a saman Hirarraki",
-  disappearingAfter: "Bayan {length}",
-  permissions: "Izinin rukuni",
-  export: "Fitar da hira",
+  "addNoMatch": "Babu wanda ke Parley da ya dace da wannan.",
+  "added": "An ƙara {name}",
+  "addedSomeone": "An ƙara su",
+  "shortcutAdded": "An ƙara gajeriyar hanya zuwa Hirarraki",
+  "shortcutHint": "Yana bayyana a saman Hirarraki",
+  "disappearingAfter": "Bayan {length}",
+  "permissions": "Izinin rukuni",
+  "export": "Fitar da hira",
   "joinApproval.title": "Amince da sababbin membobi",
   "joinApproval.onHint": "Mutanen da suka shiga ta hanyar haɗin suna jiran admin ya amince da su.",
   "joinApproval.offHint": "Duk wanda ke da hanyar gayyata zai iya shiga.",
@@ -52,8 +52,8 @@ export const ha: Translation<typeof en> = {
   "privacy.onHint": "Fitarwa, turawa da adana kafofin watsa labarai a kashe suke a nan.",
   "privacy.offHint": "Dakatar da fitarwa, turawa da adana kafofin watsa labarai daga wannan hira.",
   "privacy.adminsOnly": "Admins ne kawai za su iya canza wannan.",
-  exported: "An fitar da hira",
-  exportFile: "{name} - fitar da hira.txt",
+  "exported": "An fitar da hira",
+  "exportFile": "{name} - fitar da hira.txt",
   "media.title": "Kafofin watsa labarai, hanyoyin haɗi da takardu",
   "media.none": "Babu hotunan da aka raba tukuna",
   "media.photos_one": "Hoto {count}",
@@ -71,6 +71,13 @@ export const ha: Translation<typeof en> = {
   "encryption.explain": "Ku kwatanta waɗannan lambobin da {name} a wayarsu. Idan sun dace, ku biyu ne kawai za ku iya karanta wannan hira.",
   "encryption.working": "Ana lissafin lambar…",
   "encryption.failed": "Ba a iya lissafin lambar ba. Ku sake gwadawa bayan ɗan lokaci.",
+  "encryption.groupTitle": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe",
+  "encryption.groupExplain": "Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su. Ko sabar Parley ma ba za ta iya ba.",
+  "encryption.groupSealed": "An ɓoye daga ƙarshe zuwa ƙarshe",
+  "encryption.groupMessages": "Saƙonni, hotuna, bidiyo, saƙonnin murya da takardu",
+  "encryption.groupPolls": "Zaɓe da wuraren da aka raba",
+  "encryption.groupCalls": "Kiran murya da na bidiyo",
+  "encryption.groupName": "Sunan rukuni da bayaninsa",
   "block.title": "Toshe {name}?",
   "block.body": "Ba za su iya aika muku saƙo ko kiran ku ba, kuma ba za ku ga sabuntawar juna ba.",
   "block.action": "Toshe",
@@ -178,7 +185,7 @@ export const ha: Translation<typeof en> = {
   "media.emptyDocsText": "Takardun da aka raba a wannan hira suna bayyana a nan.",
   "media.emptyLinks": "Babu hanyoyin haɗi tukuna",
   "media.emptyLinksText": "Hanyoyin haɗin da aka aika a wannan hira suna bayyana a nan.",
-  starredNone: "Babu",
+  "starredNone": "Babu",
   "bannerView": "Duba bannar {name}",
   "section.chat": "Saitunan hira",
   "section.privacy": "Sirri da tsaro",
@@ -236,7 +243,7 @@ export const ha: Translation<typeof en> = {
   "report.introContact": "Me ya faru ba daidai ba? Zaɓi dalilin da ya fi kusa. Ba za a sanar da {name} cewa kun kai rahoto a kansu ba.",
   "report.introGroup": "Me ya faru ba daidai ba? Zaɓi dalilin da ya fi kusa. Ba za a sanar da rukunin cewa kun kai rahoto a kansa ba.",
   "report.reasonLabel": "Dalili",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Tallace-tallace, hanyoyin haɗi da ba a so, ko saƙo ɗaya akai-akai",
   "report.reason.scam": "Zamba ko damfara",
   "report.reason.scamText": "Yana neman kuɗi, lambobi ko kalmomin sirri, ko yana kwaikwayon wani",
@@ -303,55 +310,48 @@ export const ha: Translation<typeof en> = {
   "delete.reportText": "Ku gaya wa Parley abin da ba daidai ba, sannan ku goge hirar.",
   "delete.groupReport": "Kai rahoto, bar kuma goge",
   "delete.groupReportText": "Ku gaya wa Parley abin da ba daidai ba kafin ku tafi.",
-  "encryption.groupTitle": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe",
-  "encryption.groupExplain": "Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su. Ko sabar Parley ma ba za ta iya ba.",
-  "encryption.groupSealed": "An ɓoye daga ƙarshe zuwa ƙarshe",
-  "encryption.groupMessages": "Saƙonni, hotuna, bidiyo, saƙonnin murya da takardu",
-  "encryption.groupPolls": "Zaɓe da wuraren da aka raba",
-  "encryption.groupCalls": "Kiran murya da na bidiyo",
-  "encryption.groupName": "Sunan rukuni da bayaninsa",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Sanarwa",
+  "notify.tone": "Sautin saƙo",
+  "notify.default": "Na asali ({name})",
+  "notify.silent": "Shiru",
+  "notify.silentHint": "Babu sauti ko girgiza; sanarwa tana zuwa a hankali",
+  "notify.play": "Kunna {name}",
+  "notify.vibrate": "Girgiza",
+  "notify.vibrateDefault": "Na asali",
+  "notify.vibrateOff": "A kashe",
+  "notify.vibrateShort": "Gajere",
+  "notify.vibrateLong": "Doguwa",
+  "notify.vibrateNone": "Wannan na'urar ba ta girgiza don Parley. Zaɓin yana nan yana aiki a wayarku.",
+  "notify.vibrateHint": "Saƙo a wannan hira yana girgiza haka yayin da Parley ke buɗe, kuma sanarwarsa tana yi haka a duk inda wayar ta ba da dama.",
+  "notify.summary": "{tone} · Girgiza: {vibration}",
+  "notify.note": "Don wannan hira kaɗai, a duk na'urorinku. Sanarwa yayin da Parley ke rufe tana amfani da sautin wayar kanta, kuma tana zuwa a hankali idan an saita hirar a Shiru.",
+  "common.title_one": "Rukuni {count} da kuke tare a ciki",
+  "common.title_other": "Rukunoni {count} da kuke tare a ciki",
+  "common.none": "Babu rukunin da kuke tare a ciki",
+  "common.create": "Ƙirƙiri rukuni tare da {name}",
+  "common.all_one": "Duba duka {count}",
+  "common.all_other": "Duba duka {count}",
+  "common.less": "Nuna kaɗan",
+  "common.justYou": "Ku da {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Martani",
+  "encryption.groupOpen": "Ba a ɓoye shi daga ƙarshe zuwa ƙarshe ba tukuna: hoton rukuni, wanda ke cikin rukunin da kuma masu gudanarwarsa, da kuma saƙonnin da aka manna (ba abin da suka ce ba).",
+  "encryption.tabCode": "Lamba",
+  "encryption.tabScan": "Duba",
+  "encryption.qrLabel": "Lambar tsaronku da {name}, a matsayin lambar QR",
+  "encryption.explainScan": "Ku duba lambar a wayar {name}, ko ku kwatanta lambobin. Idan sun dace, ku biyu ne kawai za ku iya karanta wannan hira.",
+  "encryption.verified": "An tabbatar",
+  "encryption.unverify": "Share",
+  "encryption.markVerified": "Yi alamar an tabbatar",
+  "encryption.pointCamera": "Nuna kyamara ga lambar a wayar {name}",
+  "encryption.scanAgain": "Sake dubawa",
+  "encryption.scan.match": "An tabbatar da lambar tsaro",
+  "encryption.scan.matchBody": "Ta yi daidai da ta {name}. Babu kowa a tsakaninku biyu.",
+  "encryption.scan.mismatch": "Lambobin ba su yi daidai ba",
+  "encryption.scan.mismatchBody": "Ku tabbata lambar ce daga hirar {name} da ku. Idan ɗayanku ya shiga wani sabon wuri a yanzu, ku rufe wannan sannan ku sake buɗe shi a wayoyin biyu.",
+  "encryption.scan.other": "Wannan ba lambar tsaro ba ce",
+  "encryption.scan.otherBody": "Ku roƙi {name} ya buɗe lambar tsaron hirarku ya nuna lambar.",
+  "encryption.scan.noCamera": "Kyamara ba ta samuwa",
+  "encryption.scan.noCameraBody": "Ku ba Parley izinin amfani da kyamara, ko ku kwatanta lambobin da {name}.",
 };

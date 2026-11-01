@@ -2,42 +2,42 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const lv: Translation<typeof en> = {
-  privacyButton: "Statusa konfidencialitāte",
-  newText: "Jauns teksta atjauninājums",
+  "privacyButton": "Statusa konfidencialitāte",
+  "newText": "Jauns teksta atjauninājums",
   "mine.title": "Mans statuss",
   "mine.label_one": "Mans statuss, {count} atjauninājums",
-  "mine.label_zero": "Mans statuss, {count} atjauninājumu",
   "mine.label_other": "Mans statuss, {count} atjauninājumi",
+  "mine.label_zero": "Mans statuss, {count} atjauninājumu",
   "mine.add": "Mans statuss: pievienot statusa atjauninājumu",
   "mine.summary_one": "{count} atjauninājums · {time}",
-  "mine.summary_zero": "{count} atjauninājumu · {time}",
   "mine.summary_other": "{count} atjauninājumi · {time}",
+  "mine.summary_zero": "{count} atjauninājumu · {time}",
   "mine.tapToAdd": "Pieskarieties, lai pievienotu statusa atjauninājumu",
   "mine.addMore": "Pievienot manam statusam",
-  recent: "Jaunākie atjauninājumi",
-  viewed: "Skatītie atjauninājumi",
-  muted: "Izslēgtie atjauninājumi",
+  "recent": "Jaunākie atjauninājumi",
+  "viewed": "Skatītie atjauninājumi",
+  "muted": "Izslēgtie atjauninājumi",
   "empty.title": "Vēl nav atjauninājumu no jūsu kontaktiem",
   "empty.text": "Lai sāktu, kopīgojiet domu, fotoattēlu vai īsu video.",
-  mute: "Izslēgt atjauninājumus",
-  unmute: "Ieslēgt atjauninājumus",
-  mutedToast: "Atjauninājumi izslēgti: {name}",
-  unmutedToast: "Atjauninājumi ieslēgti: {name}",
-  newUpdate: "Jauns atjauninājums",
+  "mute": "Izslēgt atjauninājumus",
+  "unmute": "Ieslēgt atjauninājumus",
+  "mutedToast": "Atjauninājumi izslēgti: {name}",
+  "unmutedToast": "Atjauninājumi ieslēgti: {name}",
+  "newUpdate": "Jauns atjauninājums",
   "tile.photo": "fotoattēla atjauninājums",
   "tile.video": "video atjauninājums",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} atjauninājums",
-  "tile.labelMany_zero": "{name}: {what}, {count} atjauninājumu",
   "tile.labelMany_other": "{name}: {what}, {count} atjauninājumi",
+  "tile.labelMany_zero": "{name}: {what}, {count} atjauninājumu",
   "tile.more": "Vairāk no: {name}",
   "audience.contacts": "Jūsu kontakti",
   "audience.except_one": "Jūsu kontakti, izņemot {count} cilvēku",
-  "audience.except_zero": "Jūsu kontakti, izņemot {count} cilvēku",
   "audience.except_other": "Jūsu kontakti, izņemot {count} cilvēkus",
+  "audience.except_zero": "Jūsu kontakti, izņemot {count} cilvēku",
   "audience.only_one": "Tikai {count} cilvēks",
-  "audience.only_zero": "Tikai {count} cilvēku",
   "audience.only_other": "Tikai {count} cilvēki",
+  "audience.only_zero": "Tikai {count} cilvēku",
   "audience.noOne": "Vēl neviens",
   "audience.change": "Mainīt",
   "compose.videoType": "Kopīgojiet MP4, WebM vai QuickTime video.",
@@ -74,12 +74,12 @@ export const lv: Translation<typeof en> = {
   "story.next": "Nākamais atjauninājums",
   "story.noViews": "Vēl nav skatījumu",
   "story.views_one": "{count} skatījums",
-  "story.views_zero": "{count} skatījumu",
   "story.views_other": "{count} skatījumi",
+  "story.views_zero": "{count} skatījumu",
   "story.reactions_one": "{count} reakcija",
-  "story.reactions_zero": "{count} reakciju",
   "story.reactions_other": "{count} reakcijas",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.reactions_zero": "{count} reakciju",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Ātrās reakcijas",
   "story.reactWith": "Reaģēt ar {emoji}",
   "story.moreReactions": "Vairāk reakciju",
@@ -92,8 +92,8 @@ export const lv: Translation<typeof en> = {
   "story.deleteBody": "Tas uzreiz pazudīs visiem, kas to var redzēt. Jau nosūtītās atbildes paliks tērzēšanās.",
   "story.deleted": "Atjauninājums dzēsts",
   "viewers.title_one": "Skatīja {count} cilvēks",
-  "viewers.title_zero": "Skatīja {count} cilvēku",
   "viewers.title_other": "Skatīja {count} cilvēki",
+  "viewers.title_zero": "Skatīja {count} cilvēku",
   "viewers.views": "Skatījumi",
   "viewers.reactions": "Reakcijas",
   "viewers.none": "Neviens vēl nav skatījis šo atjauninājumu.",
@@ -108,8 +108,8 @@ export const lv: Translation<typeof en> = {
   "privacy.onlySub": "Kopīgots ar: {who}",
   "privacy.onlyEmpty": "Izvēlieties, kas redz jūsu atjauninājumus",
   "privacy.people_one": "{count} cilvēks",
-  "privacy.people_zero": "{count} cilvēku",
   "privacy.people_other": "{count} cilvēki",
+  "privacy.people_zero": "{count} cilvēku",
   "privacy.sharedAll": "Statuss kopīgots ar visiem jūsu kontaktiem",
   "privacy.hiddenFrom": "Statuss paslēpts: {who}",
   "privacy.sharedOnly": "Statuss kopīgots tikai ar: {who}",
@@ -117,12 +117,12 @@ export const lv: Translation<typeof en> = {
   "privacy.note": "Izmaiņas attiecas arī uz jau kopīgotajiem atjauninājumiem. Ikviens, kas nav iekļauts, uzreiz pārtrauks tos redzēt.",
   "privacy.exceptAll": "Visi jūsu kontakti redzēs jūsu atjauninājumus",
   "privacy.exceptCount_one": "{count} cilvēks neredzēs jūsu atjauninājumus",
-  "privacy.exceptCount_zero": "{count} cilvēku neredzēs jūsu atjauninājumus",
   "privacy.exceptCount_other": "{count} cilvēki neredzēs jūsu atjauninājumus",
+  "privacy.exceptCount_zero": "{count} cilvēku neredzēs jūsu atjauninājumus",
   "privacy.onlyNone": "Neviens neredzēs jūsu atjauninājumus",
   "privacy.onlyCount_one": "{count} cilvēks redzēs jūsu atjauninājumus",
-  "privacy.onlyCount_zero": "{count} cilvēku redzēs jūsu atjauninājumus",
   "privacy.onlyCount_other": "{count} cilvēki redzēs jūsu atjauninājumus",
+  "privacy.onlyCount_zero": "{count} cilvēku redzēs jūsu atjauninājumus",
   "privacy.hideFrom": "Paslēpt statusu no…",
   "privacy.shareWith": "Kopīgot statusu ar…",
   "privacy.search": "Meklēt kontaktos",
@@ -134,11 +134,24 @@ export const lv: Translation<typeof en> = {
   "mine.retryLabel": "Mans statuss: atjauninājums netika nosūtīts. Mēģiniet vēlreiz",
   "mine.discard": "Atmest atjauninājumu, kas netika nosūtīts",
   "time.justNow": "Tikko",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Aizvērt, nekopīgojot",
   "compose.emoji": "Emocijzīmes",
   "compose.font": "Fonts: {name}",
   "compose.backgrounds": "Fons",
+  "bg.teal": "Zilganzaļš",
+  "bg.green": "Zaļš",
+  "bg.blue": "Zils",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violets",
+  "bg.magenta": "Fuksija",
+  "bg.rose": "Rozā",
+  "bg.coral": "Korallis",
+  "bg.orange": "Oranžs",
+  "bg.amber": "Dzintars",
+  "bg.slate": "Pelēkzils",
+  "bg.midnight": "Pusnakts",
+  "bg.cream": "Krēmkrāsa",
   "compose.audience": "Kas to var redzēt: {audience}",
   "compose.tooLongTitle": "Šis video ilgst {length}",
   "compose.tooLongText": "Video atjauninājumi var ilgt ne vairāk kā {max} sekundes. Izvēlieties īsāku fragmentu.",
@@ -150,111 +163,101 @@ export const lv: Translation<typeof en> = {
   "font.mono": "Rakstāmmašīna",
   "story.more": "Papildu iespējas",
   "story.message": "Rakstīt: {name}",
-  "bg.teal": "Zilganzaļš",
-  "bg.green": "Zaļš",
-  "bg.blue": "Zils",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violets",
-  "bg.magenta": "Fuksija",
-  "bg.rose": "Rozā",
-  "bg.coral": "Korallis",
-  "bg.orange": "Oranžs",
-  "bg.amber": "Dzintars",
-  "bg.slate": "Pelēkzils",
-  "bg.midnight": "Pusnakts",
-  "bg.cream": "Krēmkrāsa",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "{count} fotoattēla kolāža no {name}",
+  "story.collageFrom_other": "{count} fotoattēlu kolāža no {name}",
+  "story.collageFrom_zero": "{count} fotoattēlu kolāža no {name}",
+  "tile.voice": "balss atjauninājums",
+  "tile.collage": "kolāžas atjauninājums",
+  "compose.removeLink": "Noņemt saites priekšskatījumu",
+  "compose.videoSmaller": "Apmēram {size} pēc samazināšanas",
+  "mention.list": "Cilvēki, ko pieminēt",
+  "mention.add": "Pieminēt kādu",
+  "mention.you": "Pieminēja jūs",
+  "mention.alert": "{name} pieminēja jūs savā statusā",
+  "mention.alertBody": "Statusa atjauninājums",
+  "reshare.from": "Atkārtoti kopīgots no {name}",
+  "reshare.button": "Kopīgot vēlreiz",
+  "reshare.failed": "Šo atjauninājumu nevarēja atvērt, lai to kopīgotu vēlreiz.",
+  "reshare.gone": "Šis atjauninājums vairs nav pieejams.",
+  "sticker.add": "Pievienot jautājumu vai aptauju",
+  "sticker.title": "Pievienot uzlīmi",
+  "sticker.editTitle": "Mainīt uzlīmi",
+  "sticker.remove": "Noņemt uzlīmi",
+  "sticker.kind": "Uzlīme",
+  "sticker.question": "Jautājums",
+  "sticker.poll": "Aptauja",
+  "sticker.questionDefault": "Jautājiet man jebko",
+  "sticker.questionLabel": "Jūsu jautājums",
+  "sticker.questionNote": "Atbildes jums nonāk kā privātas atbildes jūsu tērzēšanās. Neviens cits tās neredz.",
+  "sticker.pollQuestion": "Uzdodiet jautājumu",
+  "sticker.pollNote": "Rezultātus un to, kurš par ko balsoja, redzat tikai jūs. Balsis ir šifrētas no gala līdz galam.",
+  "sticker.answerPlaceholder": "Uzrakstiet kaut ko…",
+  "sticker.answerLabel": "Atbildēt uz {name} jautājumu",
+  "sticker.answerSend": "Sūtīt atbildi",
+  "sticker.answerSent": "Nosūtīts: {name}",
+  "sticker.answersToChats": "Atbildes nonāk jūsu tērzēšanās",
+  "sticker.votes_one": "{count} balss",
+  "sticker.votes_other": "{count} balsis",
+  "sticker.votes_zero": "{count} balsu",
+  "sticker.votesFor_one": "{count} balss",
+  "sticker.votesFor_other": "{count} balsis",
+  "sticker.votesFor_zero": "{count} balsu",
+  "sticker.noVotes": "Vēl nav balsu",
+  "sticker.onlyOwner": "Rezultātus redz tikai {name}",
+  "sticker.onlyYou": "Rezultātus redzēsit tikai jūs",
+  "sticker.results": "Aptaujas rezultāti",
+  "sticker.votersFor": "Kas balsoja par: {option}",
+  "sticker.voted": "Jūs nobalsojāt par: {option}",
+  "voice.title": "Jauns balss atjauninājums",
+  "voice.record": "Ierakstīt balss atjauninājumu",
+  "voice.prompt": "Pasakiet kaut ko",
+  "voice.hint": "Līdz {max} sekundēm",
+  "voice.start": "Sākt ierakstīšanu",
+  "voice.stop": "Pārtraukt ierakstīšanu",
+  "voice.recording": "Ieraksta…",
+  "voice.ready": "Noklausieties un pēc tam kopīgojiet",
+  "voice.again": "Ierakstīt vēlreiz",
+  "voice.play": "Atskaņot",
+  "voice.pause": "Pauze",
+  "voice.share": "Kopīgot balss atjauninājumu",
+  "collage.open": "Izveidot kolāžu",
+  "collage.title": "Jauna kolāža",
+  "collage.layouts": "Izkārtojumi",
+  "collage.layout.2-cols": "Blakus",
+  "collage.layout.2-rows": "Viens virs otra",
+  "collage.layout.3-top": "Viens liels, divi zemāk",
+  "collage.layout.3-rows": "Trīs rindas",
+  "collage.layout.3-side": "Viens augsts, divi blakus",
+  "collage.layout.4-grid": "Četru režģis",
+  "collage.layout.4-top": "Viens liels, trīs zemāk",
+  "collage.layout.4-rows": "Četras rindas",
+  "collage.layout.5-split": "Divi augšā, trīs apakšā",
+  "collage.layout.5-top": "Viens liels, četri zemāk",
+  "collage.layout.6-grid": "Divas kolonnas, trīs rindas",
+  "collage.layout.6-tall": "Trīs kolonnas, divas rindas",
+  "collage.photo": "{n}. fotoattēls no {count}",
+  "collage.swap": "Apmainīt ar nākamo fotoattēlu",
+  "collage.remove": "Izņemt šo fotoattēlu",
+  "collage.add": "Pievienot fotoattēlus",
+  "collage.share": "Kopīgot kolāžu",
+  "collage.tooMany": "Kolāžā var būt ne vairāk kā {max} fotoattēli.",
+  "collage.needTwo": "Izvēlieties kolāžai no {min} līdz {max} fotoattēliem.",
   "strip.yourStory": "Jūsu stāsts",
   "empty.addStory": "Pievienot stāstu",
   "story.replyPill": "Sūtīt ziņu",
   "story.seenBy": "Redzējuši",
   "compose.tools": "Stāsta rīki",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Mūzika",
+  "music.add": "Pievienot mūziku",
+  "music.change": "Mūzika: {title}. Mainīt",
+  "music.remove": "Noņemt mūziku",
+  "music.choose": "Izvēlēties dziesmu",
+  "music.chooseNote": "No mūzikas jūsu tālrunī vai datorā. Jūsu izvēlētās 15 sekundes tiek atskaņotas kopā ar jūsu atjauninājumu.",
+  "music.tooBig": "Šis fails ir pārāk liels. Izvēlieties dziesmu, kas mazāka par 60 MB.",
+  "music.unreadable": "Šo failu nevar atskaņot. Izvēlieties citu dziesmu.",
+  "music.listen": "Klausīties",
+  "music.stop": "Apturēt",
+  "music.part": "Dziesmas daļa, kas tiek atskaņota",
+  "music.dragNote": "Velciet pa dziesmu, lai izvēlētos 15 sekundes, kas tiks atskaņotas.",
+  "music.another": "Izvēlēties citu",
 };

@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ha: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, buƙata {count} tana jira",
   "badge_other": "{label}, buƙatu {count} suna jira",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "Waƙa",
   "interest.cricket": "Kiriket",
   "interest.football": "Ƙwallon ƙafa",
@@ -26,16 +24,14 @@ export const ha: Translation<typeof en> = {
   "interest.gardening": "Aikin lambu",
   "interest.pets": "Dabbobin gida",
   "interest.volunteering": "Aikin sa kai",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Tafiya a tsaunuka",
   "interest.cycling": "Hawan keke",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Rawa",
   "interest.singing": "Rera waƙa",
   "interest.tv": "Shirye-shiryen TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Rubutu",
   "interest.fashion": "Salo",
   "interest.science": "Kimiyya",
@@ -43,25 +39,21 @@ export const ha: Translation<typeof en> = {
   "interest.cars": "Motoci",
   "interest.chess": "Dara",
   "interest.learnLanguages": "Koyon harsuna",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Wasanni da motsa jiki",
   "interestGroup.screen": "Waƙa, fina-finai da wasanni",
   "interestGroup.create": "Zane-zane, littattafai da salo",
   "interestGroup.home": "Abinci, gida da iyali",
   "interestGroup.learn": "Koyo da aiki",
   "interestGroup.world": "Tafiya da al'umma",
-  within: "A cikin {km} km",
-  kmUnder: "Ƙasa da km 1",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
-  "range.km": "{km} km",
+  "within": "A cikin {km} km",
+  "kmUnder": "Ƙasa da km 1",
+  "range.km": "{km} km", // en
   "range.2": "Unguwarku",
   "range.10": "Sashen garinku",
   "range.25": "Garinku",
   "range.50": "Garinku da garuruwan da ke kusa",
   "range.any": "Ko'ina",
   "range.anyText": "Nisa ba ta da muhimmanci",
-
-  // Setup: languages and interests.
   "speak.search": "Bincika harsuna",
   "speak.suggested": "Zaɓuka masu sauri",
   "speak.yours": "Harsunanku",
@@ -72,8 +64,6 @@ export const ha: Translation<typeof en> = {
   "speak.interests.text": "Zaɓi ƴan abubuwan da kuke jin daɗi. Mutanen da suke so iri ɗaya suna da sauƙin fara magana da su.",
   "speak.interests.count": "An zaɓi {count} daga {max}",
   "speak.interests.upTo": "Zaɓi har {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Yi amfani da wurina",
   "nearby.locating": "Ana nemo ku…",
   "nearby.denied": "Burauzarku ba ya raba wurinku. Maimakon haka, nemo yankinku.",
@@ -93,8 +83,6 @@ export const ha: Translation<typeof en> = {
   "visibility.everyoneText": "Duk wanda ya raba harshe, sha'awa ko yanki da ku.",
   "visibility.contactsText": "Mutanen da suke da aboki ɗaya da ku kawai.",
   "visibility.nobodyText": "Babu wanda zai iya nemo ku a Mutane. Hirorinku ba su canja ba.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Abin da wasu ke gani, da abin da Parley ke riƙewa",
   "transparency.shows": "Wasu suna gani",
   "transparency.showsText": "Sunanku, sunan mai amfani, hoto da layin bayani (idan suna iya ganin waɗannan), unguwarku, harsunanku da abubuwan da kuke so.",
@@ -103,16 +91,12 @@ export const ha: Translation<typeof en> = {
   "transparency.why": "Dalilin da ya sa ake ba da shawarar wani",
   "transparency.whyText": "Ana amfani da abin da ke wannan shafin kawai: kusa, harsuna iri ɗaya, abubuwan da kuke so iri ɗaya da abokai na gama-gari. Kowace shawara tana nuna abin da ta dace da shi.",
   "transparency.export": "Zazzage bayanaina na Meet",
-
-  // Settings → Meet people.
   "section.title": "Haɗu da mutane",
   "section.sub": "Nemo mutane ta harshe, yanki da abubuwan da suke so",
   "section.languages": "Harsuna",
   "section.interests": "Abubuwan da kuke so",
   "section.area": "Yankinku",
   "section.none": "Ba a saita ba",
-
-  // The People screen.
   "people.title": "Mutane",
   "people.forYou": "A gare ku",
   "people.requests": "Buƙatu",
@@ -132,8 +116,6 @@ export const ha: Translation<typeof en> = {
   "people.loading": "Ana nemo mutane…",
   "people.loadFailed": "Ba a iya loda mutane ba. Duba haɗin ku, sannan ku sake gwadawa.",
   "people.retry": "Sake gwadawa",
-
-  // A person's card.
   "card.away": "Nisan km {km}",
   "card.nearAway": "Ƙasa da km 1",
   "card.sayHi": "Ce sannu",
@@ -141,20 +123,16 @@ export const ha: Translation<typeof en> = {
   "card.requested": "An aika buƙata",
   "card.takeBack": "Janye",
   "card.why": "Dalilin da ya sa kuke ganin {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "Nisan km {km} daga gare ku",
   "reason.nearbyUnder": "Ƙasa da km 1 daga gare ku",
   "reason.language": "Yana magana da {languages}",
   "reason.interest": "Yana son {interests}",
   "reason.mutual_one": "Aboki 1 na gama-gari",
   "reason.mutual_other": "Abokai {count} na gama-gari",
-
-  // Saying hi.
   "sayHi.title": "Ce sannu ga {name}",
   "sayHi.text": "Ƙara ɗan gajeren bayani idan kuna so. {name} na iya karɓa ko ƙi. Idan sun ƙi, babu wanda aka faɗa wa, kuma za ku iya sake tambaya bayan kwanaki {days}.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Za su iya amincewa ko su ƙi. Idan sun ƙi, hakan ya ƙare, kuma za ku iya sake tambaya bayan kwanaki {days}.",
+  "sayHi.noteLabel": "Ku ƙara gajeren bayani idan kuna so",
   "sayHi.note": "Bayaninku",
   "sayHi.notePlaceholder": "Me kuke so ku tattauna?",
   "sayHi.count": "{count} daga {max}",
@@ -163,8 +141,6 @@ export const ha: Translation<typeof en> = {
   "sayHi.sent": "An aika buƙata ga {name}.",
   "sayHi.cancel": "Soke",
   "sayHi.whyTitle": "Dalilin da ya sa kuke ganin {name}",
-
-  // Requests.
   "requests.incoming": "Sun nemi magana",
   "requests.outgoing": "Kun nema",
   "requests.waiting": "Ana jiran amsa",
@@ -183,15 +159,9 @@ export const ha: Translation<typeof en> = {
   "requests.emptyText": "Idan wani ya nemi magana, zai bayyana a nan. Buƙatun da kuka aika suma za su bayyana a nan.",
   "requests.openChat": "Buɗe hira",
   "requests.more": "Ƙarin zaɓuka",
-
-  // Hiding someone for a while.
   "hidden": "Ba za a ba da shawarar {name} na kwanaki {days} ba.",
-
-  // The push that announces a request.
   "push.title": "{name} yana son magana",
   "push.body": "Buɗe Mutane don amsawa",
-
-  // Translating messages.
   "translate.action": "Fassara",
   "translate.showOriginal": "Nuna asali",
   "translate.showTranslation": "Nuna fassara",

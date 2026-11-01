@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const sr: Translation<typeof en> = {
-  gone: "Ovaj razgovor više nije ovde.",
-  lockedChat: "Zaključan razgovor",
-  groupInfo: "Podaci o grupi",
-  contactInfo: "Podaci o kontaktu",
-  channelInfo: "Podaci o kanalu",
-  backToChat: "Nazad na razgovor",
-  them: "njih",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} član",
-  members_few: "{count} člana",
-  members_other: "{count} članova",
+  "gone": "Ovaj razgovor više nije ovde.",
+  "lockedChat": "Zaključan razgovor",
+  "groupInfo": "Podaci o grupi",
+  "contactInfo": "Podaci o kontaktu",
+  "channelInfo": "Podaci o kanalu",
+  "backToChat": "Nazad na razgovor",
+  "them": "njih",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} član",
+  "members_other": "{count} članova",
+  "members_few": "{count} člana",
   "subtitle.group_one": "Grupa · {count} član",
-  "subtitle.group_few": "Grupa · {count} člana",
   "subtitle.group_other": "Grupa · {count} članova",
+  "subtitle.group_few": "Grupa · {count} člana",
   "subtitle.channel_one": "Kanal · {count} član",
-  "subtitle.channel_few": "Kanal · {count} člana",
   "subtitle.channel_other": "Kanal · {count} članova",
-  partOf: "Deo zajednice {name}",
-  editName: "Izmeni naziv grupe",
-  editDescription: "Izmeni opis grupe",
+  "subtitle.channel_few": "Kanal · {count} člana",
+  "partOf": "Deo zajednice {name}",
+  "editName": "Izmeni naziv grupe",
+  "editDescription": "Izmeni opis grupe",
   "description.add": "Dodaj opis grupe",
   "description.addHint": "Recite ljudima čemu grupa služi",
-  groupName: "Naziv grupe",
-  groupDescription: "Opis grupe",
-  descriptionLabel: "Opis",
-  descriptionHint: "Svi u grupi vide opis, kao i svako ko otvori njenu vezu za pozivnicu.",
+  "groupName": "Naziv grupe",
+  "groupDescription": "Opis grupe",
+  "descriptionLabel": "Opis",
+  "descriptionHint": "Svi u grupi vide opis, kao i svako ko otvori njenu vezu za pozivnicu.",
   "photo.updated": "Fotografija grupe je izmenjena",
   "photo.removed": "Fotografija grupe je uklonjena",
   "action.audio": "Zvuk",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Zakaži",
   "action.addPeople": "Dodaj osobe",
-  addNoMatch: "Niko na Parleyju se ne poklapa sa ovim.",
-  added: "Dodat je {name}",
-  addedSomeone: "Dodali ste ih",
-  shortcutAdded: "Prečica je dodata u Razgovore",
-  shortcutHint: "Prikazuje se na vrhu Razgovora",
-  disappearingAfter: "Posle {length}",
-  permissions: "Dozvole grupe",
-  export: "Izvezi razgovor",
+  "addNoMatch": "Niko na Parleyju se ne poklapa sa ovim.",
+  "added": "Dodat je {name}",
+  "addedSomeone": "Dodali ste ih",
+  "shortcutAdded": "Prečica je dodata u Razgovore",
+  "shortcutHint": "Prikazuje se na vrhu Razgovora",
+  "disappearingAfter": "Posle {length}",
+  "permissions": "Dozvole grupe",
+  "export": "Izvezi razgovor",
   "joinApproval.title": "Odobravaj nove članove",
   "joinApproval.onHint": "Osobe koje se pridruže preko veze čekaju da administrator ih odobri.",
   "joinApproval.offHint": "Svako sa vezom za pozivnicu može da se pridruži.",
@@ -55,16 +55,16 @@ export const sr: Translation<typeof en> = {
   "privacy.onHint": "Izvoz, prosleđivanje i čuvanje medija su isključeni ovde.",
   "privacy.offHint": "Zaustavi izvoz, prosleđivanje i čuvanje medija iz ovog razgovora.",
   "privacy.adminsOnly": "Samo administratori mogu ovo da menjaju.",
-  exported: "Razgovor je izvezen",
-  exportFile: "{name} - izvoz razgovora.txt",
+  "exported": "Razgovor je izvezen",
+  "exportFile": "{name} - izvoz razgovora.txt",
   "media.title": "Mediji, linkovi i dokumenti",
   "media.none": "Još nema podeljenih fotografija",
   "media.photos_one": "{count} fotografija",
-  "media.photos_few": "{count} fotografije",
   "media.photos_other": "{count} fotografija",
+  "media.photos_few": "{count} fotografije",
   "media.documents_one": "{count} dokument",
-  "media.documents_few": "{count} dokumenta",
   "media.documents_other": "{count} dokumenata",
+  "media.documents_few": "{count} dokumenta",
   "clear.title": "Obrisati ovaj razgovor?",
   "clear.body": "Poruke se uklanjaju iz vaše kopije ovog razgovora.",
   "clear.action": "Obriši razgovor",
@@ -76,6 +76,13 @@ export const sr: Translation<typeof en> = {
   "encryption.explain": "Uporedite ove brojeve sa osobom {name} na telefonu te osobe. Ako se poklapaju, samo vas dvoje možete da čitate ovaj razgovor.",
   "encryption.working": "Računa se broj…",
   "encryption.failed": "Broj nije mogao da se izračuna. Pokušajte ponovo za trenutak.",
+  "encryption.groupTitle": "Poruke i pozivi su šifrovani od kraja do kraja",
+  "encryption.groupExplain": "Samo osobe u ovoj grupi mogu da ih čitaju, slušaju ili dele. Čak ni Parley server to ne može.",
+  "encryption.groupSealed": "Šifrovano od kraja do kraja",
+  "encryption.groupMessages": "Poruke, fotografije, video snimci, glasovne poruke i dokumenti",
+  "encryption.groupPolls": "Ankete i deljene lokacije",
+  "encryption.groupCalls": "Glasovni i video pozivi",
+  "encryption.groupName": "Naziv i opis grupe",
   "block.title": "Blokirati {name}?",
   "block.body": "Ne mogu da vam šalju poruke niti da vas zovu, a nećete videti ažuriranja jedni drugih.",
   "block.action": "Blokiraj",
@@ -183,8 +190,8 @@ export const sr: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumenti podeljeni u ovom razgovoru pojavljuju se ovde.",
   "media.emptyLinks": "Još nema linkova",
   "media.emptyLinksText": "Linkovi poslati u ovom razgovoru pojavljuju se ovde.",
-  starredNone: "Nema",
-  bannerView: "Prikaži baner: {name}",
+  "starredNone": "Nema",
+  "bannerView": "Prikaži baner: {name}",
   "section.chat": "Podešavanja razgovora",
   "section.privacy": "Privatnost i bezbednost",
   "mute.offHint": "Zvuci i upozorenja su uključeni",
@@ -221,13 +228,13 @@ export const sr: Translation<typeof en> = {
   "export.hint": "Sačuvajte poruke kao tekstualnu datoteku",
   "export.intro": "Kopija ovog razgovora kao tekstualna datoteka",
   "export.count_one": "{count} poruka",
-  "export.count_few": "{count} poruke",
   "export.count_other": "{count} poruka",
+  "export.count_few": "{count} poruke",
   "export.range": "Od {from} do {to}",
   "export.preview": "Dnevnik razgovora",
   "export.more_one": "Još {count} raniji red nije prikazan",
-  "export.more_few": "Još {count} ranija reda nisu prikazana",
   "export.more_other": "Još {count} ranijih redova nije prikazano",
+  "export.more_few": "Još {count} ranija reda nisu prikazana",
   "export.emptyTitle": "Još nema čega da se izveze",
   "export.emptyText": "Kada se u ovom razgovoru pošalju poruke, pojaviće se ovde kao dnevnik.",
   "export.incText": "Svaka poruka, sa podatkom ko ju je poslao i kada",
@@ -310,55 +317,51 @@ export const sr: Translation<typeof en> = {
   "delete.reportText": "Recite Parleyju šta nije u redu, pa obrišite razgovor.",
   "delete.groupReport": "Prijavi, napusti i obriši",
   "delete.groupReportText": "Recite Parleyju šta nije u redu pre nego što odete.",
-  "encryption.groupTitle": "Poruke i pozivi su šifrovani od kraja do kraja",
-  "encryption.groupExplain": "Samo osobe u ovoj grupi mogu da ih čitaju, slušaju ili dele. Čak ni Parley server to ne može.",
-  "encryption.groupSealed": "Šifrovano od kraja do kraja",
-  "encryption.groupMessages": "Poruke, fotografije, video snimci, glasovne poruke i dokumenti",
-  "encryption.groupPolls": "Ankete i deljene lokacije",
-  "encryption.groupCalls": "Glasovni i video pozivi",
-  "encryption.groupName": "Naziv i opis grupe",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Obaveštenja",
+  "notify.tone": "Ton poruke",
+  "notify.default": "Podrazumevano ({name})",
+  "notify.silent": "Tiho",
+  "notify.silentHint": "Bez zvuka i vibracije; obaveštenja stižu tiho",
+  "notify.play": "Pusti {name}",
+  "notify.vibrate": "Vibracija",
+  "notify.vibrateDefault": "Podrazumevano",
+  "notify.vibrateOff": "Isključeno",
+  "notify.vibrateShort": "Kratka",
+  "notify.vibrateLong": "Duga",
+  "notify.vibrateNone": "Ovaj uređaj ne vibrira za Parley. Izbor i dalje važi na vašem telefonu.",
+  "notify.vibrateHint": "Poruka u ovom razgovoru ovako vibrira dok je Parley otvoren, a isto važi i za obaveštenja ako telefon to dozvoljava.",
+  "notify.summary": "{tone} · vibracija: {vibration}",
+  "notify.note": "Samo za ovaj razgovor, na svim vašim uređajima. Obaveštenja dok je Parley zatvoren koriste zvuk samog telefona, a stižu tiho kada je razgovor podešen na Tiho.",
+  "common.title_one": "{count} zajednička grupa",
+  "common.title_other": "{count} zajedničkih grupa",
+  "common.title_few": "{count} zajedničke grupe",
+  "common.none": "Nema zajedničkih grupa",
+  "common.create": "Napravi grupu sa osobom {name}",
+  "common.all_one": "Prikaži sve ({count})",
+  "common.all_other": "Prikaži sve ({count})",
+  "common.all_few": "Prikaži sve ({count})",
+  "common.less": "Prikaži manje",
+  "common.justYou": "Vi i {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "encryption.groupReactions": "Reakcije",
+  "encryption.groupOpen": "Još nije šifrovano od kraja do kraja: fotografija grupe, ko je u grupi i ko su njeni administratori, kao i koje su poruke prikačene (ne i šta u njima piše).",
+  "encryption.tabCode": "Kod",
+  "encryption.tabScan": "Skeniraj",
+  "encryption.qrLabel": "Vaš bezbednosni broj sa osobom {name} kao QR kod",
+  "encryption.explainScan": "Skenirajte kod na telefonu osobe {name} ili uporedite brojeve. Ako se poklapaju, samo vas dvoje možete da čitate ovaj razgovor.",
+  "encryption.verified": "Provereno",
+  "encryption.unverify": "Poništi",
+  "encryption.markVerified": "Označi kao provereno",
+  "encryption.pointCamera": "Usmerite kameru ka kodu na telefonu osobe {name}",
+  "encryption.scanAgain": "Skeniraj ponovo",
+  "encryption.scan.match": "Bezbednosni broj je proveren",
+  "encryption.scan.matchBody": "Poklapa se sa brojem osobe {name}. Niko nije između vas dvoje.",
+  "encryption.scan.mismatch": "Brojevi se ne poklapaju",
+  "encryption.scan.mismatchBody": "Proverite da li je to kod iz razgovora osobe {name} sa vama. Ako se neko od vas upravo prijavio na novom uređaju, zatvorite ovo i ponovo otvorite na oba telefona.",
+  "encryption.scan.other": "To nije bezbednosni broj",
+  "encryption.scan.otherBody": "Zamolite osobu {name} da otvori bezbednosni broj vašeg razgovora i pokaže kod.",
+  "encryption.scan.noCamera": "Kamera nije dostupna",
+  "encryption.scan.noCameraBody": "Dozvolite Parleyu pristup kameri ili umesto toga uporedite brojeve sa osobom {name}.",
 };

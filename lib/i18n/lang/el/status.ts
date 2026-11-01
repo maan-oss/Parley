@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const el: Translation<typeof en> = {
-  privacyButton: "Απόρρητο ενημερώσεων",
-  newText: "Νέα ενημέρωση κειμένου",
+  "privacyButton": "Απόρρητο ενημερώσεων",
+  "newText": "Νέα ενημέρωση κειμένου",
   "mine.title": "Η ενημέρωσή μου",
   "mine.label_one": "Η ενημέρωσή μου, {count} ενημέρωση",
   "mine.label_other": "Η ενημέρωσή μου, {count} ενημερώσεις",
@@ -12,19 +12,19 @@ export const el: Translation<typeof en> = {
   "mine.summary_other": "{count} ενημερώσεις · {time}",
   "mine.tapToAdd": "Πατήστε για να προσθέσετε μια ενημέρωση",
   "mine.addMore": "Προσθήκη στην ενημέρωσή μου",
-  recent: "Πρόσφατες ενημερώσεις",
-  viewed: "Προβεβλημένες ενημερώσεις",
-  muted: "Ενημερώσεις σε σίγαση",
+  "recent": "Πρόσφατες ενημερώσεις",
+  "viewed": "Προβεβλημένες ενημερώσεις",
+  "muted": "Ενημερώσεις σε σίγαση",
   "empty.title": "Δεν υπάρχουν ακόμη ενημερώσεις από τις επαφές σας",
   "empty.text": "Μοιραστείτε μια σκέψη, μια φωτογραφία ή ένα σύντομο βίντεο για να ξεκινήσετε.",
-  mute: "Σίγαση ενημερώσεων",
-  unmute: "Κατάργηση σίγασης ενημερώσεων",
-  mutedToast: "Σε σίγαση οι ενημερώσεις: {name}",
-  unmutedToast: "Κατάργηση σίγασης ενημερώσεων: {name}",
-  newUpdate: "Νέα ενημέρωση",
+  "mute": "Σίγαση ενημερώσεων",
+  "unmute": "Κατάργηση σίγασης ενημερώσεων",
+  "mutedToast": "Σε σίγαση οι ενημερώσεις: {name}",
+  "unmutedToast": "Κατάργηση σίγασης ενημερώσεων: {name}",
+  "newUpdate": "Νέα ενημέρωση",
   "tile.photo": "ενημέρωση με φωτογραφία",
   "tile.video": "ενημέρωση με βίντεο",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} ενημέρωση",
   "tile.labelMany_other": "{name}: {what}, {count} ενημερώσεις",
   "tile.more": "Περισσότερα για {name}",
@@ -72,7 +72,7 @@ export const el: Translation<typeof en> = {
   "story.views_other": "{count} προβολές",
   "story.reactions_one": "{count} αντίδραση",
   "story.reactions_other": "{count} αντιδράσεις",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Γρήγορες αντιδράσεις",
   "story.reactWith": "Αντίδραση με {emoji}",
   "story.moreReactions": "Περισσότερες αντιδράσεις",
@@ -123,22 +123,11 @@ export const el: Translation<typeof en> = {
   "mine.retryLabel": "Η ενημέρωσή μου: μία ενημέρωση δεν στάλθηκε. Δοκιμάστε ξανά",
   "mine.discard": "Απόρριψη της ενημέρωσης που δεν στάλθηκε",
   "time.justNow": "Μόλις τώρα",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Κλείσιμο χωρίς κοινοποίηση",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Γραμματοσειρά: {name}",
   "compose.backgrounds": "Φόντα",
-  "compose.audience": "Ποιος μπορεί να το δει: {audience}",
-  "compose.tooLongTitle": "Αυτό το βίντεο διαρκεί {length}",
-  "compose.tooLongText": "Οι ενημερώσεις με βίντεο μπορούν να διαρκούν έως {max} δευτερόλεπτα. Επιλέξτε ένα μικρότερο απόσπασμα.",
-  "compose.chooseAnother": "Επιλέξτε άλλο βίντεο",
-  "font.sans": "Καθαρή",
-  "font.serif": "Serif",
-  "font.hand": "Χειρόγραφη",
-  "font.condensed": "Συμπυκνωμένη",
-  "font.mono": "Γραφομηχανής",
-  "story.more": "Περισσότερες επιλογές",
-  "story.message": "Μήνυμα σε {name}",
   "bg.teal": "Γαλαζοπράσινο",
   "bg.green": "Πράσινο",
   "bg.blue": "Μπλε",
@@ -152,98 +141,109 @@ export const el: Translation<typeof en> = {
   "bg.slate": "Γκριζομπλέ",
   "bg.midnight": "Σκούρο μπλε",
   "bg.cream": "Κρεμ",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Ποιος μπορεί να το δει: {audience}",
+  "compose.tooLongTitle": "Αυτό το βίντεο διαρκεί {length}",
+  "compose.tooLongText": "Οι ενημερώσεις με βίντεο μπορούν να διαρκούν έως {max} δευτερόλεπτα. Επιλέξτε ένα μικρότερο απόσπασμα.",
+  "compose.chooseAnother": "Επιλέξτε άλλο βίντεο",
+  "font.sans": "Καθαρή",
+  "font.serif": "Serif", // en
+  "font.hand": "Χειρόγραφη",
+  "font.condensed": "Συμπυκνωμένη",
+  "font.mono": "Γραφομηχανής",
+  "story.more": "Περισσότερες επιλογές",
+  "story.message": "Μήνυμα σε {name}",
+  "story.collageFrom_one": "Κολάζ από {count} φωτογραφία του/της {name}",
+  "story.collageFrom_other": "Κολάζ από {count} φωτογραφίες του/της {name}",
+  "tile.voice": "φωνητική ενημέρωση",
+  "tile.collage": "ενημέρωση με κολάζ",
+  "compose.removeLink": "Αφαίρεση της προεπισκόπησης συνδέσμου",
+  "compose.videoSmaller": "Περίπου {size} μετά τη σμίκρυνση",
+  "mention.list": "Άτομα για αναφορά",
+  "mention.add": "Αναφορά σε κάποιον",
+  "mention.you": "Σας ανέφερε",
+  "mention.alert": "Ο/Η {name} σας ανέφερε στην ενημέρωσή του/της",
+  "mention.alertBody": "Ενημέρωση κατάστασης",
+  "reshare.from": "Αναδημοσίευση από τον/την {name}",
+  "reshare.button": "Αναδημοσίευση",
+  "reshare.failed": "Δεν ήταν δυνατό να ανοιχτεί αυτή η ενημέρωση για αναδημοσίευση.",
+  "reshare.gone": "Αυτή η ενημέρωση δεν είναι πια διαθέσιμη.",
+  "sticker.add": "Προσθήκη ερώτησης ή δημοσκόπησης",
+  "sticker.title": "Προσθήκη αυτοκόλλητου",
+  "sticker.editTitle": "Αλλαγή αυτοκόλλητου",
+  "sticker.remove": "Αφαίρεση αυτοκόλλητου",
+  "sticker.kind": "Αυτοκόλλητο",
+  "sticker.question": "Ερώτηση",
+  "sticker.poll": "Δημοσκόπηση",
+  "sticker.questionDefault": "Ρωτήστε με οτιδήποτε",
+  "sticker.questionLabel": "Η ερώτησή σας",
+  "sticker.questionNote": "Οι απαντήσεις έρχονται σε εσάς ως ιδιωτικές απαντήσεις στις συνομιλίες σας. Κανείς άλλος δεν τις βλέπει.",
+  "sticker.pollQuestion": "Κάντε μια ερώτηση",
+  "sticker.pollNote": "Μόνο εσείς βλέπετε τα αποτελέσματα και ποιος ψήφισε τι. Οι ψήφοι είναι κρυπτογραφημένες από άκρο σε άκρο.",
+  "sticker.answerPlaceholder": "Πληκτρολογήστε κάτι…",
+  "sticker.answerLabel": "Απάντηση στην ερώτηση του/της {name}",
+  "sticker.answerSend": "Αποστολή απάντησης",
+  "sticker.answerSent": "Στάλθηκε στον/στην {name}",
+  "sticker.answersToChats": "Οι απαντήσεις έρχονται στις συνομιλίες σας",
+  "sticker.votes_one": "{count} ψήφος",
+  "sticker.votes_other": "{count} ψήφοι",
+  "sticker.votesFor_one": "{count} ψήφος",
+  "sticker.votesFor_other": "{count} ψήφοι",
+  "sticker.noVotes": "Δεν υπάρχουν ψήφοι ακόμη",
+  "sticker.onlyOwner": "Μόνο ο/η {name} βλέπει τα αποτελέσματα",
+  "sticker.onlyYou": "Μόνο εσείς θα βλέπετε τα αποτελέσματα",
+  "sticker.results": "Αποτελέσματα δημοσκόπησης",
+  "sticker.votersFor": "Ποιοι ψήφισαν {option}",
+  "sticker.voted": "Ψηφίσατε {option}",
+  "voice.title": "Νέα φωνητική ενημέρωση",
+  "voice.record": "Εγγραφή φωνητικής ενημέρωσης",
+  "voice.prompt": "Πείτε κάτι",
+  "voice.hint": "Έως {max} δευτερόλεπτα",
+  "voice.start": "Έναρξη εγγραφής",
+  "voice.stop": "Διακοπή εγγραφής",
+  "voice.recording": "Εγγραφή…",
+  "voice.ready": "Ακούστε το ξανά και μετά κοινοποιήστε το",
+  "voice.again": "Νέα εγγραφή",
+  "voice.play": "Αναπαραγωγή",
+  "voice.pause": "Παύση",
+  "voice.share": "Κοινοποίηση φωνητικής ενημέρωσης",
+  "collage.open": "Δημιουργία κολάζ",
+  "collage.title": "Νέο κολάζ",
+  "collage.layouts": "Διατάξεις",
+  "collage.layout.2-cols": "Δίπλα-δίπλα",
+  "collage.layout.2-rows": "Το ένα πάνω από το άλλο",
+  "collage.layout.3-top": "Μία μεγάλη, δύο από κάτω",
+  "collage.layout.3-rows": "Τρεις σειρές",
+  "collage.layout.3-side": "Μία ψηλή, δύο δίπλα της",
+  "collage.layout.4-grid": "Πλέγμα τεσσάρων",
+  "collage.layout.4-top": "Μία μεγάλη, τρεις από κάτω",
+  "collage.layout.4-rows": "Τέσσερις σειρές",
+  "collage.layout.5-split": "Δύο από πάνω, τρεις από κάτω",
+  "collage.layout.5-top": "Μία μεγάλη, τέσσερις από κάτω",
+  "collage.layout.6-grid": "Δύο στήλες, τρεις σειρές",
+  "collage.layout.6-tall": "Τρεις στήλες, δύο σειρές",
+  "collage.photo": "Φωτογραφία {n} από {count}",
+  "collage.swap": "Αντιμετάθεση με την επόμενη φωτογραφία",
+  "collage.remove": "Αφαίρεση αυτής της φωτογραφίας",
+  "collage.add": "Προσθήκη φωτογραφιών",
+  "collage.share": "Κοινοποίηση κολάζ",
+  "collage.tooMany": "Ένα κολάζ μπορεί να έχει έως {max} φωτογραφίες.",
+  "collage.needTwo": "Επιλέξτε από {min} έως {max} φωτογραφίες για ένα κολάζ.",
   "strip.yourStory": "Η ιστορία σου",
   "empty.addStory": "Προσθήκη ιστορίας",
   "story.replyPill": "Αποστολή μηνύματος",
   "story.seenBy": "Είδαν",
   "compose.tools": "Εργαλεία ιστορίας",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Μουσική",
+  "music.add": "Προσθήκη μουσικής",
+  "music.change": "Μουσική: {title}. Αλλαγή",
+  "music.remove": "Αφαίρεση μουσικής",
+  "music.choose": "Επιλέξτε ένα τραγούδι",
+  "music.chooseNote": "Από τη μουσική στο τηλέφωνο ή τον υπολογιστή σας. Τα 15 δευτερόλεπτα που θα επιλέξετε παίζουν με την ενημέρωσή σας.",
+  "music.tooBig": "Αυτό το αρχείο είναι πολύ μεγάλο. Επιλέξτε τραγούδι κάτω από 60 MB.",
+  "music.unreadable": "Αυτό το αρχείο δεν μπορεί να αναπαραχθεί. Επιλέξτε άλλο τραγούδι.",
+  "music.listen": "Ακρόαση",
+  "music.stop": "Διακοπή",
+  "music.part": "Το τμήμα του τραγουδιού που παίζει",
+  "music.dragNote": "Σύρετε κατά μήκος του τραγουδιού για να επιλέξετε τα 15 δευτερόλεπτα που θα παίξουν.",
+  "music.another": "Επιλογή άλλου",
 };

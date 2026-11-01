@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ps: Translation<typeof en> = {
-  "new.chooseContacts": "اړیکې وټاکئ",
-  "new.checkContacts_one": "{count} اړیکه وګورئ",
-  "new.checkContacts_other": "{count} اړیکې وګورئ",
-  "new.noNumbers": "ستاسو هیڅ اړیکه شمېره نلري۔",
-  "new.contactsDenied": "Parley ته ستاسو د اړیکو لاسرسي اړتیا ده. د تلیفون په تنظیماتو کې یې اجازه ورکړئ۔",
   "imported": "وارد شوي چتونه",
+  "new.scanQr": "QR کوډ سکین کړئ",
+  "new.scanQrHint": "د یو چا کوډ سکین کړئ او هغه ته پیغام ولېږئ",
+  "contactLink.message": "پیغام",
+  "contactLink.opening": "پرانستل کېږي…",
+  "contactLink.notNow": "اوس نه",
+  "contactLink.self": "دا ستاسو خپل QR کوډ دی. خلک یې سکین کوي ترڅو تاسو ته پیغام ولېږي.",
+  "contactLink.signedOut": "{name} ته د پیغام لېږلو لپاره Parley ته ننوځئ.",
+  "contactLink.invalidTitle": "دا QR کوډ نور معتبر نه دی",
+  "contactLink.invalidText": "کېدای شي بیا تنظیم شوی وي. له هغه کس څخه یې اوسنی کوډ یا لینک وغواړئ.",
+  "contactLink.openParley": "Parley پرانیزئ",
   "new.fromContacts": "د تلیفون له اړیکو څخه",
   "new.fromContactsHint": "د خپلو اړیکو شمېرې وګورئ",
   "new.importing": "کتنه کېږي…",
   "new.importNote": "Parley دا شمېرې یو ځل کوري او هیڅ یوه نه ساتي.",
   "new.importNone": "د دې شمېرو هیڅ یوه په Parley کې نشته.",
-  title: "چټونه",
-  backToChats: "چټونو ته بیرته ولاړ شئ",
-  archived: "ارشیف شوي",
-  locked: "قفل شوي چټونه",
-  starred: "ستوري شوي پیغامونه",
-  newChat: "نوې چټ",
-  messageYourself: "ځان ته پیغام",
-  messageYourselfHint: "ستاسو لپاره ځانته یادښتونه او یادونې",
-  hideList: "چټونه پټ کړئ",
-  showList: "چټونه وښایئ",
-  lockAgain: "بیا چټونه قفل کړئ",
-  lockedHidden: "قفل شوي چټونه بیا پټ شول",
-  lockedNote: "تر هغې چې ستاسو PIN سره یې پرانیزئ، د چټونو او لټون څخه پټ دي. د دوی خبرتیاوې نوم یا متن نه ښیي.",
-  lockedNew: "قفل شوي چټونه، نوي پیغامونه",
-  typing: "ټایپ کوي",
-  typingNames_one: "{names} ټایپ کوي",
-  typingNames_other: "{names} ټایپ کوي",
-  recording: "غږ ثبتوي",
-  recordingNames_one: "{names} غږ ثبتوي",
-  recordingNames_other: "{names} غږ ثبتوي",
-  mentionYou: "@تاسو",
-  mentioned: "تاسو یادولی شوي",
-  unread_one: "{count} نه لوستل شوی",
-  unread_other: "{count} نه لوستل شوي",
-  unreadMuted_one: "{count} نه لوستل شوی، بې غږه",
-  unreadMuted_other: "{count} نه لوستل شوي، بې غږه",
-  selected_one: "{count} وټاکل شو",
-  selected_other: "{count} وټاکل شول",
+  "new.chooseContacts": "اړیکې وټاکئ",
+  "new.checkContacts_one": "{count} اړیکه وګورئ",
+  "new.checkContacts_other": "{count} اړیکې وګورئ",
+  "new.noNumbers": "ستاسو هیڅ اړیکه شمېره نلري۔",
+  "new.contactsDenied": "Parley ته ستاسو د اړیکو لاسرسي اړتیا ده. د تلیفون په تنظیماتو کې یې اجازه ورکړئ۔",
+  "title": "چټونه",
+  "backToChats": "چټونو ته بیرته ولاړ شئ",
+  "archived": "ارشیف شوي",
+  "locked": "قفل شوي چټونه",
+  "starred": "ستوري شوي پیغامونه",
+  "newChat": "نوې چټ",
+  "messageYourself": "ځان ته پیغام",
+  "messageYourselfHint": "ستاسو لپاره ځانته یادښتونه او یادونې",
+  "hideList": "چټونه پټ کړئ",
+  "showList": "چټونه وښایئ",
+  "lockAgain": "بیا چټونه قفل کړئ",
+  "lockedHidden": "قفل شوي چټونه بیا پټ شول",
+  "lockedNote": "تر هغې چې ستاسو PIN سره یې پرانیزئ، د چټونو او لټون څخه پټ دي. د دوی خبرتیاوې نوم یا متن نه ښیي.",
+  "lockedNew": "قفل شوي چټونه، نوي پیغامونه",
+  "typing": "ټایپ کوي",
+  "typingNames_one": "{names} ټایپ کوي",
+  "typingNames_other": "{names} ټایپ کوي",
+  "recording": "غږ ثبتوي",
+  "recordingNames_one": "{names} غږ ثبتوي",
+  "recordingNames_other": "{names} غږ ثبتوي",
+  "recordingVideo": "ویډیو ثبتوي",
+  "recordingVideoNames_one": "{names} ویډیو ثبتوي",
+  "recordingVideoNames_other": "{names} ویډیو ثبتوي",
+  "mentionYou": "@تاسو",
+  "mentioned": "تاسو یادولی شوي",
+  "unread_one": "{count} نه لوستل شوی",
+  "unread_other": "{count} نه لوستل شوي",
+  "unreadMuted_one": "{count} نه لوستل شوی، بې غږه",
+  "unreadMuted_other": "{count} نه لوستل شوي، بې غږه",
+  "selected_one": "{count} وټاکل شو",
+  "selected_other": "{count} وټاکل شول",
   "filter.label": "چټونه فلټر کړئ",
   "filter.all": "ټول",
   "filter.unread": "نه لوستل شوي",
   "filter.groups": "ډلې",
   "filter.personal": "شخصي",
+  "filter.favorites": "خوښې",
+  "favorites.title": "خوښې",
+  "favorites.add": "خوښو ته اضافه کړئ",
+  "favorites.remove": "له خوښو لرې کړئ",
+  "favorites.added": "{name} خوښو ته اضافه شو",
+  "favorites.removed": "{name} له خوښو لرې شو",
+  "favorites.full": "خوښې ډکې دي ({max}). لومړی یو لرې کړئ.",
+  "favorites.edit": "خوښې سم کړئ",
+  "favorites.editNote": "هغه خلک او ډلې چې تاسو یې ټاکئ، ستاسو په ترتیب. دوی په چټونو کې د خوښو لاندې او د زنګونو په سر کې ښکاري. د حرکت ورکولو لپاره یو یې د لاستي په واسطه کش کړئ.",
+  "favorites.none": "تر اوسه خوښې نشته",
+  "favorites.noneHint": "هغه خلک او ډلې اضافه کړئ چې تر ټولو ډېر ورسره خبرې کوئ، ترڅو په یو ټک ورته ورسېږئ.",
+  "favorites.emptyText": "هغه چټونه اضافه کړئ چې تر ټولو ډېر یې پرانیزئ، او دلته ستاسو په ترتیب انتظار باسي.",
+  "favorites.emptyAction": "خوښې اضافه کړئ",
+  "favorites.addTitle": "خوښو ته اضافه کړئ",
+  "favorites.addMore": "خلک یا ډلې اضافه کړئ",
+  "favorites.addOne": "{name} اضافه کړئ",
+  "favorites.search": "چټونه ولټوئ",
+  "favorites.noMatch": "د اضافه کولو لپاره نور چټونه نشته",
+  "favorites.count": "{shown} له {max}",
+  "favorites.move": "{name} حرکت ورکړئ",
+  "favorites.removeOne": "{name} له خوښو لرې کړئ",
+  "favorites.group": "ډله",
+  "favorites.person": "اړیکه",
+  "favorites.rowTitle": "خوښه",
+  "favorites.rowHint": "په خوښو کې ښکاري",
   "folders.new": "نوی فولډر",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "فولډر سم کړئ",
   "folders.name": "د فولډر نوم",
   "folders.chats": "پدې فولډر کې چټونه",
@@ -95,12 +140,12 @@ export const ps: Translation<typeof en> = {
   "desktop.title": "د ډیسکټاپ لپاره Parley",
   "desktop.hint": "د پیل لپاره یوه چټ وټاکئ. د ټولو چټونو او پیغامونو لټون لپاره {keys} وکاروئ.",
   "desktop.signedIn": "د {name} په توګه ننوتی",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "نوم، کارن نوم یا تلیفون",
   "new.broadcastHint": "یو پیغام، چې هر کس ته جلا ولېږل کېږي",
   "new.contacts": "ستاسو اړیکې",
@@ -122,7 +167,7 @@ export const ps: Translation<typeof en> = {
   "group.created": "ډله “{name}” جوړه شوه",
   "starredEmpty.title": "هیڅ ستوری شوی پیغام نشته",
   "starredEmpty.text": "یو پیغام ټینګ ونیسئ، بیا ستوری وټاکئ. دا به دلته وښکاري.",
-  starredUnstar: "ستوری لرې کړئ",
+  "starredUnstar": "ستوری لرې کړئ",
   "nav.label": "لومړنی",
   "nav.chats": "چټونه",
   "nav.people": "خلک",
@@ -131,7 +176,7 @@ export const ps: Translation<typeof en> = {
   "nav.calls": "زنګونه",
   "nav.settings": "تنظیمات",
   "nav.updatesNew": "{label}، نوي حالتونه",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "ستاسو پروفایل",
   "nav.search": "لټون (Ctrl K)",
   "nav.themeLight": "بڼه: روښانه",
@@ -140,6 +185,9 @@ export const ps: Translation<typeof en> = {
   "connection.connecting": "نښلېږي…",
   "connection.waiting": "د شبکې انتظار",
   "connection.back": "نښلېدلی",
+  "update.ready": "تازه کول چمتو دي",
+  "update.restart": "بیا پیل کړئ",
+  "update.later": "اوس نه",
   "nav.unread_one": "{label}، {count} نه لوستل شوی پیغام",
   "nav.unread_other": "{label}، {count} نه لوستل شوي پیغامونه",
   "palette.placeholder": "چټونه او پیغامونه ولټوئ",
@@ -147,7 +195,7 @@ export const ps: Translation<typeof en> = {
   "palette.fromYou": "تاسو: {text}",
   "palette.contact": "اړیکه",
   "palette.group": "ډله",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "د “{query}” سره هیڅ نه سمون خوري.",
   "palette.move": "حرکت",
   "palette.open": "پرانیزئ",
@@ -155,18 +203,20 @@ export const ps: Translation<typeof en> = {
   "alert.locked": "په قفل شوې چټ کې نوی پیغام",
   "alert.newMessage": "نوی پیغام",
   "alert.mentioned": "{name} تاسو په {chat} کې یاد کړل",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "نوی شوی",
   "search.archived": "ارشیف شوي چټونه ولټوئ",
   "search.messages": "پیغامونه",
+  "search.groupsInCommon": "ګډې ډلې",
+  "search.withNames": "له {names} سره",
   "swipe.mute": "بې غږه کړئ",
   "swipe.unmute": "غږ پرانیزئ",
   "swipe.read": "لوستل شوی",
   "swipe.unread": "نه لوستل شوی",
-  archivedKeep: "دا چټونه کله چې نوي پیغامونه راشي، ارشیف پاتې کېږي.",
-  archivedReturn: "کله چې نوی پیغام راشي، یوه چټ بیرته چټونو ته ځي.",
+  "archivedKeep": "دا چټونه کله چې نوي پیغامونه راشي، ارشیف پاتې کېږي.",
+  "archivedReturn": "کله چې نوی پیغام راشي، یوه چټ بیرته چټونو ته ځي.",
   "palette.recent": "وروستي چټونه",
-  resizeList: "د چټونو لیست اندازه بدله کړئ",
+  "resizeList": "د چټونو لیست اندازه بدله کړئ",
   "empty.showAll": "ټول چټونه وښایئ",
   "feedback.title": "یوه ستونزه راپور کړئ",
   "feedback.intro": "موږ ته ووایئ چې څه ستونزه وه",
@@ -196,135 +246,92 @@ export const ps: Translation<typeof en> = {
   "nav.theme": "بڼه",
   "nav.themeLightShort": "روښانه",
   "nav.themeDarkShort": "تیاره",
-  "recordingVideo": "ویډیو ثبتوي",
-  "recordingVideoNames_one": "{names} ویډیو ثبتوي",
-  "recordingVideoNames_other": "{names} ویډیو ثبتوي",
-  "new.scanQr": "QR کوډ سکین کړئ",
-  "new.scanQrHint": "د یو چا کوډ سکین کړئ او هغه ته پیغام ولېږئ",
-  "contactLink.message": "پیغام",
-  "contactLink.opening": "پرانستل کېږي…",
-  "contactLink.notNow": "اوس نه",
-  "contactLink.self": "دا ستاسو خپل QR کوډ دی. خلک یې سکین کوي ترڅو تاسو ته پیغام ولېږي.",
-  "contactLink.signedOut": "{name} ته د پیغام لېږلو لپاره Parley ته ننوځئ.",
-  "contactLink.invalidTitle": "دا QR کوډ نور معتبر نه دی",
-  "contactLink.invalidText": "کېدای شي بیا تنظیم شوی وي. له هغه کس څخه یې اوسنی کوډ یا لینک وغواړئ.",
-  "contactLink.openParley": "Parley پرانیزئ",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "requests.title": "د پیغام غوښتنې",
+  "requests.row_one": "د پیغام غوښتنې، {count} په انتظار کې",
+  "requests.row_other": "د پیغام غوښتنې، {count} په انتظار کې",
+  "requests.note": "د هغو خلکو پیغامونه چې ستاسو په اړیکو کې نه دي. دوی غږ نه کوي، او لیږونکی نه پوهېږي چې تاسو یې لوستلي تر هغه چې ومنئ.",
+  "requests.search": "غوښتنې ولټوئ",
+  "requests.empty": "د پیغام هیڅ غوښتنه نشته",
+  "requests.accept": "ومنئ",
+  "requests.delete": "حذف کړئ",
+  "requests.block": "بلاک کړئ",
+  "requests.report": "راپور ورکړئ",
+  "requests.accepted": "{name} چټونو ته ولیږدول شو",
+  "requests.deleted": "غوښتنه حذف شوه",
+  "requests.blocked": "{name} بلاک شو",
+  "requests.blockTitle": "ایا {name} بلاک کړئ؟",
+  "requests.blockBody": "هغوی نشي کولی تاسو ته پیغام ولیږي یا زنګ وهي، او دا غوښتنه حذفېږي.",
+  "requests.panel": "د پیغام غوښتنه",
+  "requests.notContact": "{name} ستاسو په اړیکو کې نه دی",
+  "requests.noGroups": "هیڅ ګډه ډله نشته",
+  "requests.oneGroup": "تاسو دواړه په {name} کې یاست",
+  "requests.groups_one": "{count} ګډه ډله",
+  "requests.groups_other": "{count} ګډې ډلې",
+  "requests.explain": "هغوی نه پوهېږي چې تاسو د هغوی پیغامونه لوستلي تر هغه چې ومنئ. ځواب ورکول هم مني.",
+  "requests.scam": "ممکنه درغلي",
+  "requests.addedBy": "{name} تاسو اضافه کړل · د کتلو لپاره ټک وکړئ",
+  "requests.reviewGroup": "ستاسو د کتلو په انتظار",
+  "reminder.alertTitle": "یادونه",
+  "reminder.alertBody": "تاسو وغوښتل چې د یو پیغام په اړه مو یاد کړي",
+  "reminder.menu": "ما ته یادونه وکړئ",
+  "reminder.menuSet": "یادونه · {when}",
+  "reminder.title": "د دې پیغام په اړه ما ته یادونه وکړئ",
+  "reminder.inHour": "په ۱ ساعت کې",
+  "reminder.tonight": "نن شپه",
+  "reminder.tomorrow": "سبا سهار",
+  "reminder.custom": "ورځ او وخت وټاکئ",
+  "reminder.setAt": "ما ته {when} یادونه وکړئ",
+  "reminder.setFor": "یادونه د {when} لپاره وټاکل شوه",
+  "reminder.tomorrowAt": "سبا، {time}",
+  "reminder.dayAt": "{day}، {time}",
+  "reminder.remove": "یادونه لرې کړئ",
+  "reminder.removed": "یادونه لرې شوه",
+  "reminder.badTime": "له اوس څخه یوې دقیقې وروسته تر یو کال وړاندې پورې یو وخت وټاکئ.",
+  "reminder.note": "یوازې تاسو دا یادونه ویني. د هغې موضوع ستاسو په وسیلو کې کوډ شوې ده: د Parley سرور یوازې دا ساتي چې کله مو یاد کړي.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} په {chat} کې: {text}",
+  "reminder.from": "د {name} یو پیغام",
+  "reminder.fromIn": "په {chat} کې د {name} یو پیغام",
+  "reminder.yours": "ستاسو پیغام",
+  "reminder.yoursIn": "په {chat} کې ستاسو پیغام",
+  "reminder.open": "پیغام ته لاړ شئ",
+  "reminder.dismiss": "یادونه لرې کړئ",
+  "reminder.gone": "دا پیغام نور په چټ کې نشته",
+  "reminder.set": "یادونه وټاکل شوه",
+  "alerts.off": "د ډیسکټاپ خبرتیاوې بندې دي",
+  "alerts.dismiss": "لرې کړئ",
+  "select.start": "چټونه وټاکئ",
+  "select.count": "{count} وټاکل شول",
+  "select.cancel": "ټاکنه لغوه کړئ",
+  "select.bar": "د ټاکل شویو چټونو لپاره کړنې",
+  "select.read": "د لوستل شوي په توګه نښه کړئ",
+  "select.archive": "ارشیف کړئ",
+  "select.favourite": "خوښ کړئ",
+  "select.unfavourite": "له خوښو لرې کړئ",
+  "select.mute": "بې غږه کړئ",
+  "select.unmute": "غږ پرانیزئ",
+  "select.delete": "حذف کړئ",
+  "select.deleteTitle": "ایا ټاکل شوي چټونه حذف کړئ؟",
+  "select.deleteBody": "هغوی د پیغامونو سره یوځای ستاسو د چټونو له لیست څخه ځي. که په منځ کې یې ډله وي، لومړی ترې وځئ.",
+  "select.deleteAction": "چټونه حذف کړئ",
+  "folders.addTo": "فولډر ته اضافه کړئ",
+  "folders.addToRow": "د دې چټ لپاره یو فولډر وټاکئ",
+  "folders.addToHint": "هغه فولډرونه نښه کړئ چې دا چټ باید پکې وښکاري.",
+  "folders.addToNone": "تاسو تر اوسه فولډر نلرئ. یو جوړ کړئ، بیا دا چټ ورته اضافه کړئ.",
+  "folders.saved": "فولډرونه خوندي شول",
+  "select.marked_one": "{count} چټ د لوستل شوي په توګه نښه شو",
+  "select.marked_other": "{count} چټونه د لوستل شوو په توګه نښه شول",
+  "select.archived_one": "{count} چټ ارشیف شو",
+  "select.archived_other": "{count} چټونه ارشیف شول",
+  "select.deleted_one": "{count} چټ حذف شو",
+  "select.deleted_other": "{count} چټونه حذف شول",
+  "select.muted_one": "{count} چټ بې غږه شو",
+  "select.muted_other": "{count} چټونه بې غږه شول",
+  "select.unmuted_one": "د {count} چټ غږ پرانیستل شو",
+  "select.unmuted_other": "د {count} چټونو غږ پرانیستل شو",
+  "select.favourited_one": "{count} چټ خوښو ته اضافه شو",
+  "select.favourited_other": "{count} چټونه خوښو ته اضافه شول",
+  "select.unfavourited_one": "{count} چټ له خوښو لرې شو",
+  "select.unfavourited_other": "{count} چټونه له خوښو لرې شول",
+  "alert.reacted": "ستاسو پیغام ته عکس‌العمل وښود",
 };

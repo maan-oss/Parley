@@ -766,4 +766,12 @@ export const ta: Translation<typeof en> = {
   "strict.turnOn": "இயக்கு",
   "strict.turnedOn": "கடுமையான பயன்முறை இயக்கத்தில் உள்ளது",
   "strict.turnedOff": "கடுமையான பயன்முறை முடக்கப்பட்டது. உங்கள் அமைப்புகள் முன்பு இருந்தபடியே திரும்பிவிட்டன.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

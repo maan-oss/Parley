@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const si: Translation<typeof en> = {
-  badge_one: "{label}, ඉල්ලීම් {count} බලාපොරොත්තුවෙන්",
-  badge_other: "{label}, ඉල්ලීම් {count} බලාපොරොත්තුවෙන්",
+  "badge_one": "{label}, ඉල්ලීම් {count} බලාපොරොත්තුවෙන්",
+  "badge_other": "{label}, ඉල්ලීම් {count} බලාපොරොත්තුවෙන්",
   "interest.music": "සංගීතය",
   "interest.cricket": "ක්‍රිකට්",
   "interest.football": "පාපන්දු",
@@ -45,8 +45,8 @@ export const si: Translation<typeof en> = {
   "interestGroup.home": "ආහාර, නිවස සහ පවුල",
   "interestGroup.learn": "ඉගෙනීම සහ වැඩ",
   "interestGroup.world": "ගමන් සහ ප්‍රජාව",
-  within: "කි.මී. {km} ඇතුළත",
-  kmUnder: "කි.මී. 1 ට අඩු",
+  "within": "කි.මී. {km} ඇතුළත",
+  "kmUnder": "කි.මී. 1 ට අඩු",
   "range.km": "කි.මී. {km}",
   "range.2": "ඔබේ අසල්වැසි ප්‍රදේශය",
   "range.10": "ඔබේ නගරයේ කොටස",
@@ -131,8 +131,8 @@ export const si: Translation<typeof en> = {
   "reason.mutual_other": "පොදු මිතුරන් {count}",
   "sayHi.title": "{name} ට හායි කියන්න",
   "sayHi.text": "ඔබට කැමති නම් කෙටි සටහනක් එක් කරන්න. {name} හට පිළිගත හැක හෝ ප්‍රතික්ෂේප කළ හැක. ඔවුන් නැත කිව්වොත්, වෙන කිසිවෙකුට දැනුම් නොදේ, දින {days} කට පසු නැවත ඉල්ලිය හැක.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "ඔවුන්ට පිළිගත හැක හෝ ප්‍රතික්ෂේප කළ හැක. “නැත” යන්න වෙන කිසිවෙකුට නොදැනේ, දින {days} කට පසු ඔබට නැවත ඉල්ලිය හැක.",
+  "sayHi.noteLabel": "කැමති නම් කෙටි සටහනක් එක් කරන්න",
   "sayHi.note": "ඔබේ සටහන",
   "sayHi.notePlaceholder": "ඔබට කථා කිරීමට අවශ්‍ය දේ මොකක්ද?",
   "sayHi.count": "{max} න් {count}",

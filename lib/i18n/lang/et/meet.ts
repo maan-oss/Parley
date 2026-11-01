@@ -20,7 +20,7 @@ export const et: Translation<typeof en> = {
   "interest.faith": "Usk",
   "interest.parenting": "Lastekasvatus",
   "interest.food": "Toit",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Aiandus",
   "interest.pets": "Lemmikloomad",
   "interest.volunteering": "Vabatahtlik töö",
@@ -31,7 +31,7 @@ export const et: Translation<typeof en> = {
   "interest.dance": "Tantsimine",
   "interest.singing": "Laulmine",
   "interest.tv": "Telesaated",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Kirjutamine",
   "interest.fashion": "Moda",
   "interest.science": "Teadus",
@@ -45,9 +45,9 @@ export const et: Translation<typeof en> = {
   "interestGroup.home": "Toit, kodu ja perekond",
   "interestGroup.learn": "Õppimine ja töö",
   "interestGroup.world": "Reisimine ja kogukond",
-  within: "{km} km piires",
-  kmUnder: "Alla 1 km",
-  "range.km": "{km} km",
+  "within": "{km} km piires",
+  "kmUnder": "Alla 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Teie naabruskond",
   "range.10": "Teie linnaosa",
   "range.25": "Teie linn",
@@ -79,7 +79,7 @@ export const et: Translation<typeof en> = {
   "visibility.label": "Kes saab teid leida",
   "visibility.everyone": "Kõik",
   "visibility.contacts": "Ühised sõbrad",
-  "visibility.nobody": "Keegi",
+  "visibility.nobody": "Mitte keegi",
   "visibility.everyoneText": "Igaüks, kellel on teiega ühine keel, huvi või piirkond.",
   "visibility.contactsText": "Ainult inimesed, kellel on teiega ühine sõber.",
   "visibility.nobodyText": "Keegi ei saa teid jaotises Inimesed leida. Teie vestlused ei muutu.",
@@ -131,8 +131,8 @@ export const et: Translation<typeof en> = {
   "reason.mutual_other": "{count} ühist sõpra",
   "sayHi.title": "Tervita {name}",
   "sayHi.text": "Soovi korral lisage lühike märkus. {name} saab nõustuda või keelduda. Kui ta ütleb ei, siis kellelegi teisele ei teatata ja {days} päeva pärast saate uuesti küsida.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Ta võib nõustuda või keelduda. Eitav vastus ei lähe kaugemale ja {days} päeva pärast saate uuesti küsida.",
+  "sayHi.noteLabel": "Soovi korral lisage lühike märkus",
   "sayHi.note": "Teie märkus",
   "sayHi.notePlaceholder": "Millest soovite rääkida?",
   "sayHi.count": "{count} / {max}",

@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const et: Translation<typeof en> = {
-  "appLock.biometric": "Ava sõrmejäljega või näoga",
-  "appLock.useBiometric": "Kasuta sõrmejälge või nägu",
-  "appLock.biometricReason": "Ava Parley",
-  "import.media.clear": "Kustuta meedia",
-  "import.media.clearTitle": "Kas kustutada meedia kõigist sinu seadmetest?",
-  "import.media.clearText": "Selles vestluses olevad pildid, videod ja failid eemaldatakse kõigist sinu seadmetest. Sõnumid jäävad alles.",
-  "import.media.clearConfirm": "Kustuta meedia",
-  "import.media.cleared": "Meedia kustutatud",
   "import.contacts.title": "Kontaktid failist",
   "import.contacts.text": "Kasuta kontaktifaili (.vcf), mis on pärit telefonist, iCloudist või Google Contacts'ist.",
   "import.contacts.choose": "Vali kontaktifail",
@@ -54,18 +46,8 @@ export const et: Translation<typeof en> = {
   "import.how.title": "Kuidas eksportida",
   "import.how.whatsapp": "Ava WhatsAppis vestlus ja vali Ekspordi vestlus. Foto- ja häälsõnumite lisamiseks vali Lisa meedia ning salvesta fail.",
   "import.how.telegram": "Telegram Desktopis vali Ekspordi vestluse ajalugu ja vali JSON. Seejärel vali see fail siit.",
-  "chats.showUpdates": "Näita uuendusi",
-  "chats.showUpdatesOn": "Uuendused kuvatakse vestluste loendis",
-  "chats.showUpdatesOff": "Uuendused on vestluste loendist peidetud",
-  "notify.testAlert": "Saada katseteavitus",
-  "notify.testAlertSub": "Saadab ühe igasse teie seadmesse",
-  "notify.testAlertOff": "Lülitage kõigepealt sisse ülal olevad teavitused",
-  "notify.testAlertSend": "Saada",
-  "notify.testSent": "Katseteavitus saadetud. See peaks saabuma mõne sekundi jooksul.",
-  "notify.testNone": "Ühtegi seadet pole teavituste jaoks veel seadistatud.",
-  "notify.testBody": "Teavitused töötavad selles seadmes.",
   "privacy.messagesQuestion": "Kes võib teile sõnumeid saata",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Kui keegi ei saa teile sõnumeid saata, antakse talle vestluse alustamisel sellest teada.",
   "privacy.noMessagesSub": "Keegi ei saa teiega vestlust alustada",
   "backup.sub": "Hoidke oma sõnumeid failis, mida avab ainult teie paroolifraas",
   "backup.saveTitle": "Salvesta varukoopia",
@@ -83,14 +65,134 @@ export const et: Translation<typeof en> = {
   "backup.restoring": "Taastan…",
   "backup.restored_one": "Taastati {count} sõnum. Laadin uuesti…",
   "backup.restored_other": "Taastati {count} sõnumit. Laadin uuesti…",
-  back: "Tagasi seadete juurde",
-  title: "Seaded",
+  "section.chatBackup": "Vestluste varukoopia",
+  "chatBackup.row": "Vestluste varukoopia",
+  "chatBackup.rowOff": "Väljas",
+  "chatBackup.rowLast": "Viimane varukoopia: {when}",
+  "chatBackup.rowNone": "Sees, esimene varukoopia ei ole veel valmis",
+  "chatBackup.offTitle": "Varundage oma vestlused",
+  "chatBackup.offBody": "Saate oma sõnumid tagasi, kui kaotate telefoni või vahetate selle välja, ilma et oleks vaja teist seadet. Varukoopiat saavad avada ainult teie taastevõti või pääsuvõti. Parley ei saa.",
+  "chatBackup.turnOn": "Lülita varukoopia sisse",
+  "chatBackup.onTitle": "Teie vestlused on varundatud",
+  "chatBackup.noneYetTitle": "Varukoopia on sees",
+  "chatBackup.noneYet": "Esimene varukoopia ei ole veel valmis.",
+  "chatBackup.lastBackup": "Viimane varukoopia",
+  "chatBackup.size": "Suurus",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Tehtud sellel seadmel",
+  "chatBackup.madeOn": "Tehtud seadmel {device}",
+  "chatBackup.otherDevice": "Teie varukoopiaid teeb {device}. Varundage nüüd, et teha neid hoopis sellel seadmel.",
+  "chatBackup.deviceGone": "Seade, mis teie varukoopiaid tegi, on välja logitud. Varundage nüüd, et jätkata sellelt seadmelt.",
+  "chatBackup.olderOnServer": "Parley server näitab vanemat varukoopiat kui viimane, mille see seade tegi, seega on uus varukoopia nüüd vajalik.",
+  "chatBackup.backUpNow": "Varunda kohe",
+  "chatBackup.preparing": "Sõnumite krüptimine…",
+  "chatBackup.backingUp": "Varundamine… {percent}",
+  "chatBackup.sent": "{size} saadetud, otsast-lõpuni krüptitud",
+  "chatBackup.finishing": "Lõpetamine…",
+  "chatBackup.doneToast": "Teie vestlused on varundatud.",
+  "chatBackup.settings": "Varunda",
+  "chatBackup.frequency": "Varunda automaatselt",
+  "chatBackup.daily": "Iga päev",
+  "chatBackup.dailySub": "Kord päevas, kui Parley on avatud",
+  "chatBackup.weekly": "Iga nädal",
+  "chatBackup.weeklySub": "Kord nädalas, kui Parley on avatud",
+  "chatBackup.monthly": "Iga kuu",
+  "chatBackup.monthlySub": "Kord kuus, kui Parley on avatud",
+  "chatBackup.off": "Väljas",
+  "chatBackup.offSub": "Ainult siis, kui puudutate nuppu Varunda kohe",
+  "chatBackup.videos": "Kaasa videod",
+  "chatBackup.videosOn": "Videod esitatakse uues telefonis",
+  "chatBackup.videosOff": "Videod jäävad uues telefonis lukku",
+  "chatBackup.wifi": "Varunda ainult Wi-Fi kaudu",
+  "chatBackup.wifiOn": "Automaatsed varukoopiad ootavad Wi-Fi-ühendust",
+  "chatBackup.wifiOff": "Automaatsed varukoopiad kasutavad ka mobiilset andmesidet",
+  "chatBackup.settingsNote": "Varukoopia sisaldab teie sõnumite teksti ning teie fotode, videote ja dokumentide võtmeid. Failid ise jäävad krüptituna Parley serverisse, nii et varukoopia püsib väike.",
+  "chatBackup.protection": "Otsast-lõpuni krüptimine",
+  "chatBackup.byKey": "Kaitstud taastevõtmega",
+  "chatBackup.byKeySub": "Selle avab teie 64-kohaline võti",
+  "chatBackup.byPasskey": "Kaitstud pääsuvõtmega",
+  "chatBackup.byPasskeySub": "Selle avab teie sõrmejälg, nägu või ekraanilukk",
+  "chatBackup.protectionNote": "Parley ei saa teie varukoopiat avada ega selle võtit lähtestada. Ilma teie võtme või pääsuvõtmeta ei saa varukoopiat taastada.",
+  "chatBackup.changeTitle": "Muuda kaitset",
+  "chatBackup.changeKey": "Muuda taastevõtit",
+  "chatBackup.changeKeySub": "Hankige uus võti. Vana lakkab töötamast.",
+  "chatBackup.usePasskey": "Kasuta hoopis pääsuvõtit",
+  "chatBackup.usePasskeySub": "Avage see sõrmejälje, näo või ekraaniluku abil",
+  "chatBackup.useKey": "Kasuta hoopis taastevõtit",
+  "chatBackup.useKeySub": "64-kohaline võti, mis töötab igas telefonis",
+  "chatBackup.changeNote": "Teie varukoopia krüptitakse kohe uuesti. Vana kaitse lakkab töötamast, kui see on tehtud.",
+  "chatBackup.restoreRow": "Taasta varukoopiast",
+  "chatBackup.restoreRowSub": "Too sellel seadmel oma varukoopiast sõnumid tagasi",
+  "chatBackup.fileGroup": "Varukoopia fail",
+  "chatBackup.fileRow": "Varukoopia fail",
+  "chatBackup.turnOff": "Lülita varukoopia välja",
+  "chatBackup.turnOffSub": "Kustutab teie varukoopia Parley serverist",
+  "chatBackup.turnOffTitle": "Kas lülitada vestluste varukoopia välja?",
+  "chatBackup.turnOffBody": "Teie varukoopia kustutatakse nüüd Parley serverist. Teie seadmetes olevad sõnumid jäävad alles.",
+  "chatBackup.turnOffAction": "Lülita välja",
+  "chatBackup.turnedOff": "Vestluste varukoopia on väljas. Teie varukoopia kustutati.",
+  "chatBackup.protectTitle": "Kaitske oma varukoopiat",
+  "chatBackup.protectBody": "Valige, mis teie varukoopia avab. Parley ei saa seda avada ega teie eest lähtestada.",
+  "chatBackup.passkeyOption": "Pääsuvõti",
+  "chatBackup.passkeyOptionSub": "Teie sõrmejälg, nägu või ekraanilukk. Parim, kui teie pääsuvõtmed liiguvad teiega uude telefoni.",
+  "chatBackup.passkeyNo": "See brauser ei saa varukoopiat pääsuvõtmega lukustada.",
+  "chatBackup.keyOption": "64-kohaline taastevõti",
+  "chatBackup.keyOptionSub": "Kirjutage see üles või hoidke paroolihalduris. Töötab igas telefonis.",
+  "chatBackup.recommended": "Soovitatud",
+  "chatBackup.continue": "Jätka",
+  "chatBackup.keyTitle": "Teie taastevõti",
+  "chatBackup.keyBody": "Kirjutage see üles või salvestage turvalisse kohta, telefonist eemal. Vajate seda oma vestluste taastamiseks ja Parley ei saa seda uuesti näidata.",
+  "chatBackup.keyAria": "Taastevõti, 16 rühma 4 numbriga",
+  "chatBackup.copy": "Kopeeri",
+  "chatBackup.copied": "Võti kopeeritud. Kleepige see turvalisse kohta.",
+  "chatBackup.download": "Salvesta failina",
+  "chatBackup.saved": "Olen selle salvestanud",
+  "chatBackup.group": "Rühm {n}",
+  "chatBackup.groupDigits": "Rühm {n}: {digits}",
+  "chatBackup.confirmTitle": "Kinnitage oma võti",
+  "chatBackup.confirmBody": "Sisestage oma taastevõtme rühmad {a} ja {b}, et teaksite, et see teil olemas on.",
+  "chatBackup.confirmWrong": "See ei ühti teie võtmega. Kontrollige neid kahte rühma ja proovige uuesti.",
+  "chatBackup.showAgain": "Näita võtit",
+  "chatBackup.confirm": "Lülita varukoopia sisse",
+  "chatBackup.confirmChange": "Kasuta uut võtit",
+  "chatBackup.passkeyWaiting": "Kasutage varukoopia lukustamiseks oma pääsuvõtit…",
+  "chatBackup.passkeyName": "Vestluste varukoopia",
+  "chatBackup.keyFileTitle": "Parley vestluste varukoopia: taastevõti kasutajale @{handle}",
+  "chatBackup.keyFileNote": "Hoidke see turvalises kohas, telefonist eemal. See avab teie vestluste varukoopia ja Parley ei saa seda lähtestada.",
+  "chatBackup.restoreTitle": "Taastage oma vestlused",
+  "chatBackup.restoreFrom": "Varukoopia ajast {when}",
+  "chatBackup.restoreSize": "{size}, tehtud seadmel {device}",
+  "chatBackup.restoreBody": "Sisestage taastevõti, mille salvestasite varukoopia sisselülitamisel.",
+  "chatBackup.restorePasskeyBody": "See varukoopia on lukustatud pääsuvõtmega. Kasutage seda oma vestluste taastamiseks.",
+  "chatBackup.keyLabel": "Taastevõti",
+  "chatBackup.keyPlaceholder": "64 numbrit",
+  "chatBackup.keyCount": "{count} / 64 numbrit",
+  "chatBackup.restore": "Taasta",
+  "chatBackup.restorePasskey": "Taasta pääsuvõtmega",
+  "chatBackup.notNow": "Mitte praegu",
+  "chatBackup.checking": "Võtme kontrollimine…",
+  "chatBackup.downloading": "{got} / {total}",
+  "chatBackup.restoring": "Taastamine… {percent}",
+  "chatBackup.restoredTitle": "Vestlused taastatud",
+  "chatBackup.restored_one": "{count} sõnum tuli teie varukoopiast tagasi.",
+  "chatBackup.restored_other": "{count} sõnumit tuli teie varukoopiast tagasi.",
+  "chatBackup.restoredNone": "Kõik teie varukoopias olev oli sellel seadmel juba olemas.",
+  "chatBackup.restoredNote": "Sõnum, mis saabus pärast {when}, kuvab teksti „Ootan seda sõnumit“, kuni puudutate nuppu Küsi uuesti, et saatja telefon selle uuesti saadaks.",
+  "chatBackup.close": "Valmis",
+  "chatBackup.unlockTitle": "Varundage sellelt seadmelt",
+  "chatBackup.unlockBody": "Sisestage oma taastevõti üks kord, et see seade saaks teie varukoopiaid teha.",
+  "chatBackup.unlockPasskeyBody": "Kasutage oma pääsuvõtit üks kord, et see seade saaks teie varukoopiaid teha.",
+  "chatBackup.unlock": "Jätka",
+  "chatBackup.unlockPasskey": "Kasuta pääsuvõtit",
+  "chatBackup.offerOther": "Võite selle seadme kinnitada ka sisse logitud telefonis või arvutis.",
+  "back": "Tagasi seadete juurde",
+  "title": "Seaded",
   "section.account": "Konto",
   "section.privacy": "Privaatsus",
   "section.devices": "Seotud seadmed",
   "section.chats": "Vestlused",
   "section.notifications": "Teavitused",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Juurdepääsetavus",
   "section.storage": "Teie andmed",
   "section.help": "Abi ja teave",
@@ -127,6 +229,26 @@ export const et: Translation<typeof en> = {
   "profile.hint": "Muutmiseks puudutage oma nime, kirjeldust või bännerit.",
   "profile.bannerUpdated": "Bänner uuendati",
   "profile.bannerRemoved": "Bänner eemaldati",
+  "qr.open": "QR-kood",
+  "qr.title": "QR-kood",
+  "qr.mine": "Minu kood",
+  "qr.scan": "Skanni kood",
+  "qr.contact": "Parley kontakt",
+  "qr.codeLabel": "QR-kood, et saata Parleys sõnum kontaktile {name}",
+  "qr.private": "Teie QR-kood on privaatne. Igaüks, kellega seda jagate, saab selle skannida ja teile sõnumi saata, isegi kui muidu saavad teile kirjutada ainult teie kontaktid.",
+  "qr.copyLink": "Kopeeri link",
+  "qr.copied": "Link kopeeriti",
+  "qr.shareText": "Saada Parleys sõnum kontaktile {name}",
+  "qr.reset": "Lähtesta QR-kood",
+  "qr.resetTitle": "Kas lähtestada teie QR-kood?",
+  "qr.resetBody": "Teie praegune QR-kood ja link lakkavad töötamast. Kõik, kellel need on, vajavad teie uut koodi.",
+  "qr.resetAction": "Lähtesta",
+  "qr.resetDone": "QR-kood lähtestati",
+  "qr.pointCamera": "Suunake kaamera Parley QR-koodile",
+  "qr.scanHint": "Skannige kellegi Parley QR-kood, et näha, kes see on, ja talle sõnum saata.",
+  "qr.fromPhoto": "Skanni fotolt",
+  "qr.scanAgain": "Skanni uuesti",
+  "qr.reading": "Foto lugemine…",
   "bump.open": "Jaga puudutamisega",
   "bump.title": "Jaga puudutamisega",
   "bump.listenTitle": "Puudutage telefone kokku",
@@ -183,7 +305,7 @@ export const et: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parool kaheastmelise kinnituse väljalülitamiseks",
   "twoStep.turnOff": "Lülita välja",
   "twoStep.turnOffButton": "Lülita kaheastmeline kinnitamine välja",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Lisage see võti autentimisrakendusse ja sisestage seejärel selle kuvatav kuuekohaline kood.",
   "twoStep.copyKey": "Kopeeri seadistamise võti",
   "twoStep.keyCopied": "Seadistamise võti kopeeriti",
   "twoStep.codePlaceholder": "6-kohaline kood",
@@ -212,20 +334,30 @@ export const et: Translation<typeof en> = {
   "deleteAccount.deleting": "Kustutan…",
   "visibility.everyone": "Kõik",
   "visibility.contacts": "Minu kontaktid",
-  "visibility.nobody": "Keegi",
+  "visibility.nobody": "Mitte keegi",
   "privacy.lastSeen": "Viimati võrgus",
   "privacy.lastSeenQuestion": "Kes näeb, millal olite viimati võrgus",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Valik „Mitte keegi“ peidab teie eest ka teiste inimeste viimati võrgus olemise ajad.",
   "privacy.photo": "Profiilifoto",
   "privacy.photoQuestion": "Kes näeb teie profiilifotot",
   "privacy.about": "Kirjeldus",
   "privacy.aboutQuestion": "Kes näeb teie kirjeldust",
   "privacy.groups": "Grupid",
   "privacy.groupsQuestion": "Kes võib teid gruppidesse lisada",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Igaüks, kes ei saa teid lisada, võib teile selle asemel saata liitumislingi.",
   "privacy.calls": "Kõned",
+  "privacy.callFiltering": "Kõned tundmatutelt inimestelt",
+  "privacy.callFilteringNote": "Teie kontaktide kõned heliseevad alati.",
+  "privacy.filterNever": "Helise nagu tavaliselt",
+  "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
+  "privacy.filterAsk": "Küsi, miks nad helistavad",
+  "privacy.filterAskSub": "Nad ütlevad, kes nad on ja miks helistavad, enne kui telefon heliseb.",
   "privacy.silenceCalls": "Vaigista tundmatud helistajad",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Need ei helise ja kuvatakse vastamata kõnedena.",
+  "privacy.protectIp": "Kaitse kõnedes IP-aadressi",
+  "privacy.protectIpSub": "Kõned lähevad läbi Parley releeserveri, nii et teie IP-aadress jääb peidetuks.",
+  "privacy.cameraEffects": "Luba kaameraefektid",
+  "privacy.cameraEffectsSub": "Filtrid ja taustad videokõnedes.",
   "privacy.messages": "Sõnumid",
   "privacy.readReceipts": "Lugemiskviitungid",
   "privacy.readReceiptsSub": "Sinised linnukesed, kui olete sõnumi lugenud",
@@ -268,11 +400,14 @@ export const et: Translation<typeof en> = {
   "chats.timerOffSub": "Väljas. Uued vestlused hoiavad oma sõnumeid",
   "chats.timerOn": "Uued vestlused algavad {length}",
   "chats.timerOff": "Uued vestlused hoiavad oma sõnumeid",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Iga vestlus saab oma taimerit muuta oma teabeekraanil.",
   "chats.archive": "Arhiiv",
   "chats.keepArchived": "Hoia vestlused arhiveerituna",
   "chats.keepArchivedOn": "Uued sõnumid neid arhiivist ei too",
   "chats.keepArchivedOff": "Uued sõnumid toovad need tagasi",
+  "chats.showUpdates": "Näita uuendusi",
+  "chats.showUpdatesOn": "Uuendused kuvatakse vestluste loendis",
+  "chats.showUpdatesOff": "Uuendused on vestluste loendist peidetud",
   "chats.links": "Lingid",
   "chats.linkPreviews": "Lingi eelvaated",
   "chats.linkPreviewsOn": "Veebilinkide kaardid vestlustes",
@@ -280,8 +415,8 @@ export const et: Translation<typeof en> = {
   "chats.voiceTranscripts": "Häälsõnumite tekstiversioonid",
   "chats.voiceTranscriptsOn": "Häälsõnumitele lisatakse tekstiversioon, mis saadetakse koos nendega.",
   "chats.voiceTranscriptsOff": "Häälsõnumid saadetakse ilma tekstiversioonita.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome ja Edge saadavad heli oma kõneteenusele. Teised brauserid tekste ei anna.",
+  "chats.linkPreviewsNote": "Parley server laeb iga lingi kaardi tegemiseks ühe korra.",
   "chats.history": "Ajalugu",
   "chats.clearAll": "Tühjenda kõik vestlused",
   "chats.clearAllSub": "Tühjendab kõik vestlused. Vestlused jäävad nimekirja.",
@@ -301,6 +436,7 @@ export const et: Translation<typeof en> = {
   "locked.changePinSub": "PIN-kood, mis avab kõik lukustatud vestlused",
   "locked.turnOff": "Lülita vestluse lukk välja",
   "locked.turnOffSub": "Avab kõik vestlused ja unustab PIN-koodi",
+  "locked.note": "Vestluse lukk hoiab vestlused teie ekraanidel varjul ja nende teavitustes ei kuvata nimesid ega teksti. Lukustatud vestlused on otsast-lõpuni krüptitud nagu iga teine vestlus; PIN-kood peidab need ainult selles seadmes.",
   "locked.currentPin": "Sisestage praegune PIN-kood",
   "locked.currentPinHint": "See, mida kasutate lukustatud vestluste avamiseks.",
   "locked.newPin": "Valige uus PIN-kood",
@@ -315,6 +451,13 @@ export const et: Translation<typeof en> = {
   "notify.pushOff": "Teavitused on selles brauseris välja lülitatud",
   "notify.closedOn": "Selles brauseris sees ka siis, kui Parley on suletud",
   "notify.closedOff": "Saage sõnumeid ja kõnesid selles brauseris ka siis, kui Parley on suletud",
+  "notify.testAlert": "Saada katseteavitus",
+  "notify.testAlertSub": "Saadab ühe igasse teie seadmesse",
+  "notify.testAlertOff": "Lülitage kõigepealt sisse ülal olevad teavitused",
+  "notify.testAlertSend": "Saada",
+  "notify.testSent": "Katseteavitus saadetud. See peaks saabuma mõne sekundi jooksul.",
+  "notify.testNone": "Ühtegi seadet pole teavituste jaoks veel seadistatud.",
+  "notify.testBody": "Teavitused töötavad selles seadmes.",
   "notify.blocked": "Blokeeritud teie brauseri saidiseadetes",
   "notify.closedUnsupported": "See brauser ei saa näidata teavitusi, kui Parley on suletud",
   "notify.messages": "Sõnumid",
@@ -323,99 +466,7 @@ export const et: Translation<typeof en> = {
   "notify.groupsSub": "Uued sõnumid gruppides ja teadetes",
   "notify.calls": "Kõned",
   "notify.callsSub": "Sissetulevad häälkõned ja videokõned",
-  "notify.previews": "Näita eelvaateid",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Helid",
-  "notify.soundsSub": "Heli igal teavitusel",
-  "notify.permGranted": "Sees, kui Parley on avatud teises vahekaardis",
-  "notify.permUnsupported": "Selles brauseris ei toetata",
-  "notify.permDefault": "Lubage teavitused, et need kuvataks, kui olete mujal",
-  "notify.desktop": "Töölaua teavitused",
-  "notify.allow": "Luba",
-  "notify.on": "Sees",
-  "notify.off": "Väljas",
-  "notify.closed": "Teavitused, kui Parley on suletud",
-  "notify.sendFor": "Saada mulle teavitusi",
-  "notify.tone": "Sõnumi heli",
-  "notify.play": "Mängi: {tone}",
-  "notify.toneOn": "Mängib, kui sõnum saabub, kui Parley on avatud, välja arvatud juhul, kui see vestlus on ekraanil või vaigistatud.",
-  "notify.toneOff": "Helid on välja lülitatud, seega sõnumid saabuvad vaikselt. Selle heli kuulmiseks lülitage ülal helid sisse.",
-  "notify.footer": "Töölaua teavitused kuvatakse, kui Parley on avatud taustal olevas vahekaardis. Teavitused, kui Parley on suletud, seadistatakse brauseriti. iPhone'is ja iPadis lisage kõigepealt Parley avakuvale ja lülitage siis seal teavitused sisse.",
-  "tone.glass": "Klaas",
-  "tone.glassHint": "Kaks heledat koputust",
-  "tone.pop": "Pop",
-  "tone.popHint": "Kiire tõusev piiks",
-  "tone.chime": "Kellahelin",
-  "tone.chimeHint": "Kolm tõusvat nooti",
-  "tone.drop": "Tilk",
-  "tone.dropHint": "Langev veepiisk",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Salvestatud teie kontole",
-  "storage.chats": "Vestlused",
-  "storage.texts": "Tekstisõnumid",
-  "storage.media": "Fotod, häälsõnumid ja kleebised",
-  "storage.documents": "Dokumendid",
-  "storage.none": "Puudub",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Olekud",
-  "storage.statusesValue": "{mine} teie · {others} teistelt",
-  "storage.calls": "Kõnelogi kirjed",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Liikumine ja kontrast",
-  "a11y.reduceMotion": "Vähenda liikumist",
-  "a11y.reduceMotionSub": "Lülita välja enamik animatsioone",
-  "a11y.highContrast": "Kõrge kontrast",
-  "a11y.highContrastSub": "Tugevamad piirjooned ja tekst",
-  "a11y.textSize": "Teksti suurus",
-  "a11y.sizeDefault": "Tavaline",
-  "a11y.sizeLarger": "Suurem",
-  "a11y.sizeLargest": "Suurim",
-  "a11y.textNote": "Tekst suureneb kogu rakenduses.",
-  "help.shortcutsSub": "Otsing, uus vestlus, arhiiv, saatmine",
-  "help.questions": "Levinud küsimused",
-  "help.q1": "Kuidas leida kedagi?",
-  "help.a1": "Puudutage vestluste nupul ja otsige nime, kasutajanime või telefoninumbri järgi. Inimene ilmub ainult siis, kui tal on Parley konto.",
-  "help.q2": "Kuidas alustada gruppi?",
-  "help.a2": "Puudutage kirjutamise nuppu, valige Uus grupp, valige inimesed ja seejärel andke grupile nimi.",
-  "help.q3": "Mis on kogukonnad?",
-  "help.a3": "Kogukonnas on teadete kanal, kuhu postitavad ainult adminid, ja kõik grupid, mille liikmed alustavad. Liituge kogukonnaga valikust Kogukonnad.",
-  "help.q4": "Kuidas plaanitud kõned toimivad?",
-  "help.q5": "Kuidas grupikõned toimivad?",
-  "help.q6": "Kuidas vestlust peita?",
-  "help.a6": "Avage selle teabeekraan ja lülitage sisse Vestluse lukk. Vestlus liigub vestluste ülaosas olevasse jaotisse Lukustatud vestlused, mis avaneb teie PIN-koodiga.",
-  "help.version": "Parley {version}",
-  "home.pick": "Valige jaotis, et vaadata ja muuta selle seadeid.",
-  "chats.theme": "Vestluse teema",
-  "wallpaper.plain": "Lihtne",
-  "wallpaper.photo": "Teie foto",
-  "wallpaper.upload": "Laadi foto üles",
-  "wallpaper.change": "Muuda fotot",
-  "wallpaper.uploading": "Laadin fotot üles…",
-  "wallpaper.photoSet": "Foto määrati vestluse teemaks",
-  "wallpaper.photoRemoved": "Foto eemaldati",
-  "wallpaper.remove": "Eemalda foto",
-  "privacy.seen": "Mida teised näevad",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Igaüks Parleys",
-  "privacy.contactsSub": "Inimesed, kellega olete vestelnud või helistanud",
-  "privacy.hiddenSub": "Kõigi eest peidetud",
-  "privacy.noAddSub": "Keegi ei saa teid lisada",
-  "privacy.photoNote": "Inimesed, kes ei saa teie fotot näha, näevad teie initsiaale.",
-  "privacy.blockedTitle": "Blokeeritud",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Inimese blokeerimiseks avage tema vestluse teave.",
-  "privacy.unblock": "Eemalda blokeering",
-  "privacy.unblockName": "Eemalda {name} blokeering",
-  "notify.style": "Teavituse stiil",
-  "notify.reactions": "Reaktsioonid",
-  "notify.reactionsSub": "Kui keegi reageerib teie sõnumile",
-  "chats.callLog": "Kõnede ajalugu",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Kõnede ajalugu säilib, kuni see kustutatakse",
-  "chats.callLogOn": "Kõnelogid kustutatakse pärast {length}",
-  "chats.fullQuality": "Saada fotod täiskvaliteedis",
-  "chats.fullQualitySub": "Fotod säilitavad oma suuruse ja detailid",
+  "clockOff": "Teie seadme kell on {minutes} minutit valesti, seega võivad teie saadetud sõnumite kellaajad olla valed. Lülitage seadme seadetes sisse automaatne kuupäev ja kellaaeg.",
   "appLock.title": "Rakenduse lukk",
   "appLock.note": "Küsib selles seadmes Parley avamiseks PIN-koodi. See ei ole teie telefoni lukk. See salvestatakse ainult sellesse seadmesse ja lukustab ekraani; vestlused jäävad samaks.",
   "appLock.onSub": "Sees. Parley küsib oma PIN-koodi pärast eemalolekut",
@@ -443,13 +494,61 @@ export const et: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley on lukus",
   "appLock.lockedSub": "Avamiseks sisestage rakenduse luku PIN-kood",
   "appLock.unlock": "Ava lukk",
-  "clockOff": "Teie seadme kell on {minutes} minutit valesti, seega võivad teie saadetud sõnumite kellaajad olla valed. Lülitage seadme seadetes sisse automaatne kuupäev ja kellaaeg.",
-  "home.invite": "Kutsu sõber",
-  "home.inviteSub": "Saada kellelegi Parley link",
-  "home.inviteText": "Liitu minuga Parleys",
-  "help.feedbackSub": "Ütle meeskonnale, mis töötab ja mis mitte",
-  "help.privacy": "Privaatsuspoliitika",
-  "help.privacySub": "Kuidas Parley sinu andmeid käsitleb",
+  "appLock.biometric": "Ava sõrmejäljega või näoga",
+  "appLock.useBiometric": "Kasuta sõrmejälge või nägu",
+  "appLock.biometricReason": "Ava Parley",
+  "import.media.clear": "Kustuta meedia",
+  "import.media.clearTitle": "Kas kustutada meedia kõigist sinu seadmetest?",
+  "import.media.clearText": "Selles vestluses olevad pildid, videod ja failid eemaldatakse kõigist sinu seadmetest. Sõnumid jäävad alles.",
+  "import.media.clearConfirm": "Kustuta meedia",
+  "import.media.cleared": "Meedia kustutatud",
+  "chats.callLog": "Kõnede ajalugu",
+  "chats.fullQuality": "Saada fotod täiskvaliteedis",
+  "chats.fullQualitySub": "Fotod säilitavad oma suuruse ja detailid",
+  "chats.callLogOff": "Kõnede ajalugu säilib, kuni see kustutatakse",
+  "chats.callLogOn": "Kõnelogid kustutatakse pärast {length}",
+  "chats.callLogNote": "Vanemad kõned kustutatakse automaatselt.",
+  "notify.reactions": "Reaktsioonid",
+  "notify.reactionsSub": "Kui keegi reageerib teie sõnumile",
+  "notify.previews": "Näita eelvaateid",
+  "notify.previewsSub": "Näita uute sõnumite teksti teavituses",
+  "notify.sounds": "Helid",
+  "notify.soundsSub": "Heli igal teavitusel",
+  "notify.permGranted": "Sees, kui Parley on avatud teises vahekaardis",
+  "notify.permUnsupported": "Selles brauseris ei toetata",
+  "notify.permDefault": "Lubage teavitused, et need kuvataks, kui olete mujal",
+  "notify.desktop": "Töölaua teavitused",
+  "notify.allow": "Luba",
+  "notify.on": "Sees",
+  "notify.off": "Väljas",
+  "notify.closed": "Teavitused, kui Parley on suletud",
+  "notify.sendFor": "Saada mulle teavitusi",
+  "notify.tone": "Sõnumi heli",
+  "notify.play": "Mängi: {tone}",
+  "notify.toneOn": "Mängib, kui sõnum saabub, kui Parley on avatud, välja arvatud juhul, kui see vestlus on ekraanil või vaigistatud.",
+  "notify.toneOff": "Helid on välja lülitatud, seega sõnumid saabuvad vaikselt. Selle heli kuulmiseks lülitage ülal helid sisse.",
+  "notify.footer": "Töölaua teavitused kuvatakse, kui Parley on avatud taustal olevas vahekaardis. Teavitused, kui Parley on suletud, seadistatakse brauseriti. iPhone'is ja iPadis lisage kõigepealt Parley avakuvale ja lülitage siis seal teavitused sisse.",
+  "tone.glass": "Klaas",
+  "tone.glassHint": "Kaks heledat koputust",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Kiire tõusev piiks",
+  "tone.chime": "Kellahelin",
+  "tone.chimeHint": "Kolm tõusvat nooti",
+  "tone.drop": "Tilk",
+  "tone.dropHint": "Langev veepiisk",
+  "tone.silent": "Hääletu",
+  "tone.silentHint": "Heli puudub",
+  "storage.saved": "Salvestatud teie kontole",
+  "storage.chats": "Vestlused",
+  "storage.texts": "Tekstisõnumid",
+  "storage.media": "Fotod, häälsõnumid ja kleebised",
+  "storage.documents": "Dokumendid",
+  "storage.none": "Puudub",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Olekud",
+  "storage.statusesValue": "{mine} teie · {others} teistelt",
+  "storage.calls": "Kõnelogi kirjed",
+  "storage.note": "Vestlused asuvad Parley serveris, nii et iga seade, kuhu sisse logite, kuvab need.",
   "storage.sent": "Saadetud",
   "storage.received": "Vastu võetud",
   "storage.mediaSent": "Saadetud fotod, videod, häälsõnumid ja failid",
@@ -457,313 +556,222 @@ export const et: Translation<typeof en> = {
   "storage.lessData": "Kõnedes kasuta vähem andmeid",
   "storage.lessDataOn": "Madalam kvaliteet, vähem andmeid",
   "storage.lessDataOff": "Täis kvaliteet",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Vähendab kõnede kvaliteeti, et kõned kasutaksid vähem mobiilset andmesidet.",
   "storage.usage": "Võrgukasutus",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Kaitse kõnedes IP-aadressi",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Luba kaameraefektid",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Kõned tundmatutelt inimestelt",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Helise nagu tavaliselt",
-  "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
-  "privacy.filterAsk": "Küsi, miks nad helistavad",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Loetud alates {date}. Kõned ei ole kaasatud.",
+  "storage.resetUsage": "Lähtesta statistika",
+  "storage.power": "Energiasääst",
+  "storage.powerOff": "Väljas",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automaatne",
+  "storage.powerNote": "Peatab enamiku liikumisest ja piltidest, et Parley kasutaks vähem akut.",
+  "storage.powerAutoNote": "Lülitub ise sisse, kui aku tase on alla {percent} ja seade ei lae.",
+  "storage.powerAutoNow": "Praegu sees: aku tase on {percent}.",
+  "storage.powerAutoUnknown": "See brauser ei ütle, kui laetud aku on, seega jääb Automaatne siin välja lülitatuks.",
+  "a11y.motion": "Liikumine ja kontrast",
+  "a11y.reduceMotion": "Vähenda liikumist",
+  "a11y.reduceMotionSub": "Lülita välja enamik animatsioone",
+  "a11y.highContrast": "Kõrge kontrast",
+  "a11y.highContrastSub": "Tugevamad piirjooned ja tekst",
+  "a11y.textSize": "Teksti suurus",
+  "a11y.sizeDefault": "Tavaline",
+  "a11y.sizeLarger": "Suurem",
+  "a11y.sizeLargest": "Suurim",
+  "a11y.textNote": "Tekst suureneb kogu rakenduses.",
   "help.setupSub": "Teie nimi ja foto, imporditavad vestlused ja teavitused",
+  "help.shortcutsSub": "Otsing, uus vestlus, arhiiv, saatmine",
+  "help.questions": "Levinud küsimused",
+  "help.q1": "Kuidas leida kedagi?",
+  "help.a1": "Puudutage vestluste nupul ja otsige nime, kasutajanime või telefoninumbri järgi. Inimene ilmub ainult siis, kui tal on Parley konto.",
+  "help.q2": "Kuidas alustada gruppi?",
+  "help.a2": "Puudutage kirjutamise nuppu, valige Uus grupp, valige inimesed ja seejärel andke grupile nimi.",
+  "help.q3": "Mis on kogukonnad?",
+  "help.a3": "Kogukonnas on teadete kanal, kuhu postitavad ainult adminid, ja kõik grupid, mille liikmed alustavad. Liituge kogukonnaga valikust Kogukonnad.",
+  "help.q4": "Kuidas plaanitud kõned toimivad?",
   "help.a4": "Avage Kõned ja puudutage nuppu Plaani või puudutage kellegi teabes nuppu Plaani. Valige, kellega, päev ja kellaaeg. Parley tuletab teile viis minutit varem meelde ja kõne algab selle kaardilt jaotises Tulevased.",
+  "help.q5": "Kuidas grupikõned toimivad?",
   "help.a5": "Puudutage grupis kõnenuppu. Hääl- või videokõne heliseb kõigil grupiliikmetel, kes on vabad; häälvestlus ei helise kellelgi ja teised liituvad, millal soovivad. Iga grupiliige saab käimasoleva kõnega liituda vestluse ülaosas olevalt ribalt. Kuni 16 inimest.",
-  "locked.note": "Vestluse lukk hoiab vestlused teie ekraanidel varjul ja nende teavitustes ei kuvata nimesid ega teksti. Lukustatud vestlused on otsast-lõpuni krüptitud nagu iga teine vestlus; PIN-kood peidab need ainult selles seadmes.",
-  "qr.open": "QR-kood",
-  "qr.title": "QR-kood",
-  "qr.mine": "Minu kood",
-  "qr.scan": "Skanni kood",
-  "qr.contact": "Parley kontakt",
-  "qr.codeLabel": "QR-kood, et saata Parleys sõnum kontaktile {name}",
-  "qr.private": "Teie QR-kood on privaatne. Igaüks, kellega seda jagate, saab selle skannida ja teile sõnumi saata, isegi kui muidu saavad teile kirjutada ainult teie kontaktid.",
-  "qr.copyLink": "Kopeeri link",
-  "qr.copied": "Link kopeeriti",
-  "qr.shareText": "Saada Parleys sõnum kontaktile {name}",
-  "qr.reset": "Lähtesta QR-kood",
-  "qr.resetTitle": "Kas lähtestada teie QR-kood?",
-  "qr.resetBody": "Teie praegune QR-kood ja link lakkavad töötamast. Kõik, kellel need on, vajavad teie uut koodi.",
-  "qr.resetAction": "Lähtesta",
-  "qr.resetDone": "QR-kood lähtestati",
-  "qr.pointCamera": "Suunake kaamera Parley QR-koodile",
-  "qr.scanHint": "Skannige kellegi Parley QR-kood, et näha, kes see on, ja talle sõnum saata.",
-  "qr.fromPhoto": "Skanni fotolt",
-  "qr.scanAgain": "Skanni uuesti",
-  "qr.reading": "Foto lugemine…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "Kuidas vestlust peita?",
+  "help.a6": "Avage selle teabeekraan ja lülitage sisse Vestluse lukk. Vestlus liigub vestluste ülaosas olevasse jaotisse Lukustatud vestlused, mis avaneb teie PIN-koodiga.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Valige jaotis, et vaadata ja muuta selle seadeid.",
+  "chats.theme": "Vestluse teema",
+  "wallpaper.plain": "Lihtne",
+  "wallpaper.photo": "Teie foto",
+  "wallpaper.upload": "Laadi foto üles",
+  "wallpaper.change": "Muuda fotot",
+  "wallpaper.uploading": "Laadin fotot üles…",
+  "wallpaper.photoSet": "Foto määrati vestluse teemaks",
+  "wallpaper.photoRemoved": "Foto eemaldati",
+  "wallpaper.remove": "Eemalda foto",
+  "privacy.seen": "Mida teised näevad",
+  "privacy.seenNote": "Minu kontaktid on inimesed, kellega olete vestelnud või helistanud.",
+  "privacy.everyoneSub": "Igaüks Parleys",
+  "privacy.contactsSub": "Inimesed, kellega olete vestelnud või helistanud",
+  "privacy.hiddenSub": "Kõigi eest peidetud",
+  "privacy.noAddSub": "Keegi ei saa teid lisada",
+  "privacy.photoNote": "Inimesed, kes ei saa teie fotot näha, näevad teie initsiaale.",
+  "privacy.blockedTitle": "Blokeeritud",
+  "privacy.blockedNote": "Blokeeritud inimesed ei saa teile sõnumeid saata, helistada ega teie profiili näha.",
+  "privacy.howToBlock": "Inimese blokeerimiseks avage tema vestluse teave.",
+  "privacy.unblock": "Eemalda blokeering",
+  "privacy.unblockName": "Eemalda {name} blokeering",
+  "notify.style": "Teavituse stiil",
+  "home.invite": "Kutsu sõber",
+  "home.inviteSub": "Saada kellelegi Parley link",
+  "home.inviteText": "Liitu minuga Parleys",
+  "help.feedbackSub": "Ütle meeskonnale, mis töötab ja mis mitte",
+  "help.privacy": "Privaatsuspoliitika",
+  "help.privacySub": "Kuidas Parley sinu andmeid käsitleb",
+  "section.manageStorage": "Halda salvestusruumi",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kui see on välja lülitatud, tehakse fotod enne saatmist väiksemaks.",
+  "storage.device": "Sellel seadmel",
+  "storage.manage": "Halda salvestusruumi",
+  "storage.manageSub": "{size} meediat sellel seadmel",
+  "storage.manageSubNone": "Sellel seadmel ei ole veel meediat",
+  "storage.network": "Võrk",
+  "autoDownload.title": "Meedia automaatne allalaadimine",
+  "autoDownload.mobile": "Mobiilse andmeside kasutamisel",
+  "autoDownload.wifi": "Wi-Fi-ga ühendatuna",
+  "autoDownload.none": "Meediat pole",
+  "autoDownload.all": "Kogu meedia",
+  "autoDownload.photos": "Fotod",
+  "autoDownload.audio": "Heli",
+  "autoDownload.videos": "Videod",
+  "autoDownload.documents": "Dokumendid",
+  "autoDownload.audioSub": "Häälsõnumid ja helifailid",
+  "autoDownload.documentsSub": "Hoitakse sellel seadmel, et need avaneksid kohe",
+  "autoDownload.note": "Teie enda meedia kuvatakse alati. Arvutid loetakse alati Wi-Fi-ks.",
+  "autoDownload.sheetNote": "Märgitu laaditakse selles võrgus ise alla. Kõik muu ootab puudutust.",
+  "quality.title": "Meedia üleslaadimise kvaliteet",
+  "quality.row": "Fotod ja videod",
+  "quality.standard": "Tavakvaliteet",
+  "quality.standardSub": "Väiksem ja kiiremini saadetav, parim mobiilse andmeside jaoks",
+  "quality.hd": "HD-kvaliteet",
+  "quality.hdSub": "Teravam ja umbes neli korda suurem",
+  "quality.note": "Iga foto ja video võib siiski minna teisiti: puudutage enne saatmist HD.",
+  "manage.onDevice": "Meedia sellel seadmel",
+  "manage.legendMedia": "Meedia",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Salvestusruum, mille see brauser Parleyle annab: {media} meediat, {other} muid andmeid, {free} vaba",
+  "manage.honest": "Siin kustutamine vabastab ruumi ainult sellel seadmel. Failid laaditakse uuesti alla, kui need avate.",
+  "manage.review": "Vaata üle ja kustuta üksused",
+  "manage.large": "Suuremad kui 5 MB",
+  "manage.chats": "Vestlused",
+  "manage.statuses": "Olekuuendused",
+  "manage.other": "Other media",
+  "manage.otherSub": "Vestlustest, mida see brauser pole hiljuti avanud",
+  "manage.count_one": "{count} fail · {size}",
+  "manage.count_other": "{count} faili · {size}",
+  "manage.files_one": "{count} fail",
+  "manage.files_other": "{count} faili",
+  "manage.emptyTitle": "Siin pole veel midagi",
+  "manage.emptyText": "Teie avatud meedia hoitakse sellel seadmel, nii et seda ei laadita kunagi kaks korda alla.",
+  "manage.sort": "Sorteeri",
+  "manage.largest": "Suurimad",
+  "manage.newest": "Uusimad",
+  "manage.selectAll": "Vali kõik",
+  "manage.selectNone": "Tühista valik",
+  "manage.selected_one": "{count} valitud · {size}",
+  "manage.selected_other": "{count} valitud · {size}",
+  "manage.delete": "Kustuta sellelt seadmelt",
+  "manage.deleteTitle_one": "Kas kustutada {count} fail sellelt seadmelt?",
+  "manage.deleteTitle_other": "Kas kustutada {count} faili sellelt seadmelt?",
+  "manage.deleteBody": "Need jäävad vestlusesse. Need laaditakse uuesti alla Parley serverist, kui need avate.",
+  "manage.freeUp": "Vabasta ruumi",
+  "manage.freeUpTitle": "Kas vabastada {size}?",
+  "manage.freeUpBody": "Sõnumid jäävad alles. Selle vestluse fotod, videod, häälsõnumid ja dokumendid eemaldatakse sellelt seadmelt ja laaditakse uuesti alla, kui need avate.",
+  "manage.freed": "Vabastati {size}",
+  "manage.pick": "Vali {name}",
+  "manage.chatEmpty": "Sellest vestlusest ei ole sellel seadmel midagi",
+  "manage.back": "Tagasi jaotisse Halda salvestusruumi",
+  "manage.file": "Fail",
+  "section.payments": "Maksed",
+  "home.paymentsSub": "Teie UPI ID maksetaotluste jaoks",
+  "payments.yourId": "Teie UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Sisestage UPI ID kujul name@bank.",
+  "payments.nameLabel": "Maksjatele kuvatav nimi",
+  "payments.sealedNote": "Krüptitud ainult teie enda seadmetele. Teised näevad seda ainult teie saadetud maksekaartidel.",
+  "payments.saved": "UPI ID salvestatud",
+  "payments.cantSave": "See seade ei saa seda veel salvestada. Avage Parley mõnes oma teises seadmes ja proovige siis uuesti.",
+  "payments.emptyTitle": "Lisage oma UPI ID",
+  "payments.emptyBody": "Et inimesed saaksid teile maksetaotluse kaudu oma UPI rakenduses maksta. See on krüptitud teie seadmetele; teised näevad seda ainult teie saadetud kaartidel.",
+  "payments.add": "Lisa UPI ID",
+  "payments.change": "Muuda UPI ID-d",
+  "payments.shownAs": "Kuvatakse nimega {name}",
+  "payments.idNote": "Teie saadetavad maksetaotlused sisaldavad seda UPI ID-d, krüptituna kaardis.",
+  "payments.showQr": "Näita minu UPI QR-koodi",
+  "payments.showQrSub": "Kood, mille igaüks saab teile maksmiseks skaneerida",
+  "payments.qrLabel": "UPI QR-kood kasutajale {name} maksmiseks",
+  "payments.qrScan": "Makske skaneerides mis tahes UPI rakendusega",
+  "payments.remove": "Eemalda UPI ID",
+  "payments.removeTitle": "Kas eemaldada teie UPI ID?",
+  "payments.removeBody": "See eemaldatakse kõigist teie seadmetest. Juba saadetud kaardid säilitavad neis oleva UPI ID.",
+  "payments.lockedTitle": "Salvestatud teistes teie seadmetes",
+  "payments.lockedSub": "Krüptitud nii, et seda saavad lugeda ainult teie seadmed",
+  "payments.lockedNote": "See kuvatakse siin, kui üks teie teistest Parley avatud seadmetest on sellele võtme saatnud.",
+  "payments.lockedForm": "Teie salvestatud UPI ID on krüptitud teie teistele seadmetele ja seda ei saa siin veel lugeda. Avage Parley ühes neist või sisestage see siia.",
+  "payments.howTitle": "Kuidas maksed töötavad",
+  "payments.how1": "Valik Lisa manus → Makse vestluses palub kellelgi teile maksta, jagab grupis arve või maksab kellelegi. Nupp Maksa UPI-ga avab maksja enda UPI rakenduse summa juba sisestatult; arvutis kuvab see skaneeritava UPI QR-koodi.",
+  "payments.how2": "Parley ei liiguta raha ega näe makseid. „Olen maksnud“ ja „Kätte saadud“ on see, mida inimesed kaardil puudutavad, seega veenduge oma UPI rakenduses või pangas.",
+  "payments.how3": "Kaardid on otsast-lõpuni krüptitud: server ei näe kunagi summat, märkust ega kellegi UPI ID-d.",
+  "import.auto": "Iga failis olev vestlus tuuakse korraga sisse. Parley leiab igaühest teie nime.",
+  "import.source.whatsapp": "Vali eksporditud .zip või .txt",
+  "import.source.telegram": "Vali eksporditud result.json",
+  "chatBackup.downloaded": "Alla laaditud",
+  "chats.callLogKeep": "Hoia kuni kustutamiseni",
+  "chats.callLogKeepSub": "Kõned jäävad alles, kuni need kustutate.",
+  "chats.callLogDay": "1 päev",
+  "chats.callLogDaySub": "Kõned kustutatakse ühe päeva pärast.",
+  "chats.callLogWeek": "1 nädal",
+  "chats.callLogWeekSub": "Kõned kustutatakse ühe nädala pärast.",
+  "chats.callLogQuarter": "3 kuud",
+  "chats.callLogQuarterSub": "Kõned kustutatakse kolme kuu pärast.",
+  "data.downloadAction": "Laadi alla",
+  "data.started": "Allalaadimine algas",
   "data.preparing": "Valmistan teie allalaadimist ette",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Olek",
+  "notify.statusSub": "Teavitused, kui keegi mainib teid olekuuenduses",
+  "notify.outgoingSound": "Väljaminevate sõnumite heli",
+  "notify.outgoingSoundSub": "Esitab vestluse tooni, kui saadate sõnumi",
+  "security.title": "Turvalisus",
+  "security.notify": "Turvateavitused",
+  "appearance.themeAuto": "Automaatne",
+  "appearance.themeNote": "Automaatne järgib teie telefoni heleda või tumeda kuva seadet.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Saate teavituse oma teistes seadmetes, kui teie kontole logitakse sisse uues kohas.",
+  "security.alertTitle": "Uus sisselogimine teie kontole",
+  "security.alertBody": "{device}. Kui see ei olnud teie, logige see välja jaotises Seaded → Seotud seadmed.",
+  "strict.group": "Range režiim",
+  "strict.title": "Range režiim",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Neile, keda võidakse sihikule võtta: ajakirjanikele, aktivistidele, avaliku elu tegelastele või taga kiusatavatele.",
+  "strict.onNote": "Selle muudetud seaded on sees olemise ajal külmutatud. Väljalülitamine toob need tagasi nii, nagu need olid.",
+  "strict.held": "Selle seab range režiim. Muutmiseks lülitage see välja.",
+  "strict.heldShort": "Väljas, kui range režiim on sees",
+  "strict.askTitle": "Kas lülitada range režiim sisse?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Turvateavitused jäävad sisse",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Lülita sisse",
+  "strict.turnedOn": "Range režiim on sees",
+  "strict.turnedOff": "Range režiim on väljas. Teie seaded on tagasi nii, nagu olid.",
 };

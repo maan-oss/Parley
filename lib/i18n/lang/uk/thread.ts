@@ -7,62 +7,77 @@ export const uk: Translation<typeof en> = {
   "scam.block": "Заблокувати",
   "scam.report": "Поскаржитися",
   "scam.trust": "Довіряти цьому чату",
-  gone: "Цього чату більше немає",
-  goneText: "Його могли видалити або посилання неправильне. Інші ваші чати є у списку.",
-  label: "Чат: {name}",
-  blocked: "Заблоковано",
-  tapForInfo: "Торкніться, щоб переглянути інформацію",
-  channelSubtitle_one: "{count} учасник · Оголошення",
-  channelSubtitle_few: "{count} учасники · Оголошення",
-  channelSubtitle_many: "{count} учасників · Оголошення",
-  channelSubtitle_other: "{count} учасників · Оголошення",
-  noLongerIn: "Ви більше не в цій групі",
-  justYou: "Лише ви",
-  typingNames_one: "{names} друкує",
-  typingNames_few: "{names} друкують",
-  typingNames_many: "{names} друкують",
-  typingNames_other: "{names} друкують",
-  typingNamed: "{name} друкує",
-  typingSomeone: "Хтось друкує",
-  recordingNames_one: "{names} записує аудіо",
-  recordingNames_few: "{names} записують аудіо",
-  recordingNames_many: "{names} записують аудіо",
-  recordingNames_other: "{names} записують аудіо",
-  moreOptions: "Більше параметрів",
-  youBlocked: "Ви заблокували: {name}.",
-  unblock: "Розблокувати",
-  adminsOnlyChannel: "Писати в цьому каналі можуть лише адміни.",
-  adminsOnlySend: "Надсилати повідомлення можуть лише адміни",
-  clearBody: "Повідомлення буде видалено з вашої копії чату. Чат залишиться у вашому списку.",
-  edited: "Змінено",
-  forwarded: "Переслано",
-  someone: "Хтось",
-  statusQuote: "{name} · Статус",
-  unreadDivider_one: "{count} непрочитане повідомлення",
-  unreadDivider_few: "{count} непрочитані повідомлення",
-  unreadDivider_many: "{count} непрочитаних повідомлень",
-  unreadDivider_other: "{count} непрочитаних повідомлень",
-  deleteMany_one: "Видалити {count} повідомлення?",
-  deleteMany_few: "Видалити {count} повідомлення?",
-  deleteMany_many: "Видалити {count} повідомлень?",
-  deleteMany_other: "Видалити {count} повідомлень?",
+  "gone": "Цього чату більше немає",
+  "goneText": "Його могли видалити або посилання неправильне. Інші ваші чати є у списку.",
+  "label": "Чат: {name}",
+  "blocked": "Заблоковано",
+  "tapForInfo": "Торкніться, щоб переглянути інформацію",
+  "channelSubtitle_one": "{count} учасник · Оголошення",
+  "channelSubtitle_other": "{count} учасників · Оголошення",
+  "channelSubtitle_few": "{count} учасники · Оголошення",
+  "channelSubtitle_many": "{count} учасників · Оголошення",
+  "noLongerIn": "Ви більше не в цій групі",
+  "justYou": "Лише ви",
+  "typingNames_one": "{names} друкує",
+  "typingNames_other": "{names} друкують",
+  "typingNames_few": "{names} друкують",
+  "typingNames_many": "{names} друкують",
+  "typingNamed": "{name} друкує",
+  "typingSomeone": "Хтось друкує",
+  "recordingNames_one": "{names} записує аудіо",
+  "recordingNames_other": "{names} записують аудіо",
+  "recordingNames_few": "{names} записують аудіо",
+  "recordingNames_many": "{names} записують аудіо",
+  "recordingVideoNames_one": "{names} записує відео",
+  "recordingVideoNames_other": "{names} записують відео",
+  "recordingVideoNames_few": "{names} записують відео",
+  "recordingVideoNames_many": "{names} записують відео",
+  "moreOptions": "Більше параметрів",
+  "youBlocked": "Ви заблокували: {name}.",
+  "unblock": "Розблокувати",
+  "adminsOnlyChannel": "Писати в цьому каналі можуть лише адміни.",
+  "adminsOnlySend": "Надсилати повідомлення можуть лише адміни",
+  "clearBody": "Повідомлення буде видалено з вашої копії чату. Чат залишиться у вашому списку.",
+  "edited": "Змінено",
+  "forwarded": "Переслано",
+  "someone": "Хтось",
+  "statusQuote": "{name} · Статус",
+  "statusAnswer": "{name} · Запитання",
+  "statusMention.label": "Згадка в статусі",
+  "statusMention.theirs": "{name} згадав(ла) вас у своєму статусі",
+  "statusMention.mine": "Ви згадали цю людину у своєму статусі",
+  "statusMention.view": "Переглянути",
+  "statusMention.gone": "Це оновлення статусу завершилося.",
+  "unreadDivider_one": "{count} непрочитане повідомлення",
+  "unreadDivider_other": "{count} непрочитаних повідомлень",
+  "unreadDivider_few": "{count} непрочитані повідомлення",
+  "unreadDivider_many": "{count} непрочитаних повідомлень",
+  "deleteMany_one": "Видалити {count} повідомлення?",
+  "deleteMany_other": "Видалити {count} повідомлень?",
+  "deleteMany_few": "Видалити {count} повідомлення?",
+  "deleteMany_many": "Видалити {count} повідомлень?",
   "call.video": "Відеодзвінок",
   "call.voice": "Голосовий дзвінок",
   "search.inChat": "Пошук у чаті",
   "search.placeholder": "Пошук у цьому чаті",
   "search.found_one": "Знайдено: {count}",
+  "search.found_other": "Знайдено: {count}",
   "search.found_few": "Знайдено: {count}",
   "search.found_many": "Знайдено: {count}",
-  "search.found_other": "Знайдено: {count}",
   "search.close": "Закрити пошук",
   "search.none": "Немає повідомлень, які підходять.",
+  "search.byDate": "Пошук за датою",
+  "search.byDateTitle": "Перейти до дати",
+  "search.byDateEmpty": "Тут ще немає повідомлень.",
+  "search.byDateNote": "Виберіть день із повідомленнями, не раніше {from}, щоб перейти до його першого повідомлення.",
+  "search.filters": "Фільтри пошуку",
   "select.cancel": "Скасувати вибір",
   "pinned.go": "Перейти до закріпленого повідомлення",
   "pinned.one": "Закріплене повідомлення",
   "pinned.many_one": "Закріплено · {count} повідомлення",
+  "pinned.many_other": "Закріплено · {count} повідомлень",
   "pinned.many_few": "Закріплено · {count} повідомлення",
   "pinned.many_many": "Закріплено · {count} повідомлень",
-  "pinned.many_other": "Закріплено · {count} повідомлень",
   "pinSheet.title": "Закріпити повідомлення",
   "pinSheet.day": "На 24 години",
   "pinSheet.week": "На 7 днів",
@@ -75,21 +90,26 @@ export const uk: Translation<typeof en> = {
   "scheduled.on": "Дзвінок: {day} о {time}",
   "scheduled.video": "відео",
   "scheduled.voice": "голосовий",
+  "intro.encrypted": "Повідомлення та дзвінки мають наскрізне шифрування. Читати, слухати чи поширювати їх можуть лише учасники цього чату.",
+  "intro.learnMore": "Докладніше",
   "intro.channel": "Писати в цьому каналі можуть лише адміни.",
+  "intro.encryptedGroup": "Повідомлення та дзвінки мають наскрізне шифрування. Читати, слухати чи поширювати їх можуть лише учасники цієї групи.",
+  "intro.sealed": "Повідомлення та дзвінки мають наскрізне шифрування.",
+  "intro.sealedGroup": "Повідомлення та дзвінки в цій групі мають наскрізне шифрування.",
   "intro.self": "Лише ви можете читати те, що пишете тут.",
   "intro.disappearing": "Зникають через {length}",
   "export.deleted": "(видалено)",
   "forward.title": "Переслати до",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Показати більше",
+  "text.less": "Показати менше",
   "forward.done_one": "Переслано",
+  "forward.done_other": "Переслано {count} повідомлень",
   "forward.done_few": "Переслано {count} повідомлення",
   "forward.done_many": "Переслано {count} повідомлень",
-  "forward.done_other": "Переслано {count} повідомлень",
   "forward.partial_one": "Переслано повідомлень: {count}. Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
+  "forward.partial_other": "Переслано повідомлень: {count}. Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
   "forward.partial_few": "Переслано повідомлень: {count}. Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
   "forward.partial_many": "Переслано повідомлень: {count}. Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
-  "forward.partial_other": "Переслано повідомлень: {count}. Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
   "forward.none": "Повідомлення для одноразового перегляду та геолокацію наживо не можна пересилати.",
   "react.bar": "Реакція на повідомлення",
   "react.with": "Реакція: {emoji}",
@@ -110,13 +130,14 @@ export const uk: Translation<typeof en> = {
   "preview.deleted": "Це повідомлення видалено",
   "preview.photo": "Фото",
   "preview.photos_one": "{count} фото",
+  "preview.photos_other": "{count} фото",
   "preview.photos_few": "{count} фото",
   "preview.photos_many": "{count} фото",
-  "preview.photos_other": "{count} фото",
   "preview.video": "Відео",
   "preview.document": "Документ",
   "preview.voice": "Голосове повідомлення",
   "preview.voiceLength": "Голосове повідомлення · {seconds} с",
+  "preview.videoNote": "Відеоповідомлення",
   "preview.contact": "Контакт",
   "preview.contactNamed": "Контакт · {name}",
   "preview.poll": "Опитування",
@@ -128,31 +149,79 @@ export const uk: Translation<typeof en> = {
   "preview.liveEnded": "Геолокацію наживо завершено",
   "preview.sticker": "Стікер",
   "preview.message": "Повідомлення",
-  waiting: "Очікуємо на це повідомлення. Це може тривати деякий час.",
-  askAgain: "Запитати знову",
-  askedAgain: "Запит надіслано знову. Повідомлення надійде, щойно пристрій цієї людини буде в мережі.",
-  askAgainFailed: "Цей запит не можна надіслати знову звідси.",
+  "preview.statusMention": "Згадка в статусі",
+  "waiting": "Очікуємо на це повідомлення. Це може тривати деякий час.",
+  "askAgain": "Запитати знову",
+  "askedAgain": "Запит надіслано знову. Повідомлення надійде, щойно пристрій цієї людини буде в мережі.",
+  "askAgainFailed": "Цей запит не можна надіслати знову звідси.",
   "event.new": "Нова подія",
   "event.send": "Надіслати подію",
   "event.title": "Назва події",
   "event.place": "Місце (необов’язково)",
+  "event.past": "Виберіть час, який ще не минув.",
   "event.going": "Прийду",
   "event.maybe": "Можливо",
   "event.cantGo": "Не зможу",
   "event.goingNames": "Прийдуть: {names}",
+  "event.remind.title": "Нагадати",
+  "event.remind.atTime": "У момент початку",
+  "event.remind.min15": "За 15 хвилин до початку",
+  "event.remind.hour1": "За 1 годину до початку",
+  "event.remind.day1": "За 1 день до початку",
+  "event.remind.none": "Не нагадувати",
+  "event.remind.on": "Нагадування · {when}",
+  "event.remind.off": "Нагадати",
+  "event.remind.done": "Ми нагадаємо вам {when}",
+  "event.remind.alertTitle": "Нагадування про подію",
+  "event.remind.startsNow": "Починається зараз · {time}",
+  "event.remind.startsAt": "Початок о {time}",
+  "event.remind.startsTomorrow": "Початок завтра о {time}",
+  "event.remind.open": "Відкрити подію",
+  "event.remind.form": "Нагадувати тим, хто прийде",
+  "event.remind.formHint": "Усім, хто відповів «Прийду», нагадають у цей час. Кожен може змінити своє нагадування.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Додати в календар",
+  "event.calendar.title": "Додати в календар",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Відкриває Google Calendar із заповненою подією",
+  "event.calendar.file": "Файл календаря (.ics)",
+  "event.calendar.fileHint": "Для Apple Calendar, Outlook і більшості застосунків-календарів",
+  "event.calendar.note": "Назва, час і місце події передаються з Parley до вибраного вами календаря.",
+  "event.calendar.saved": "Файл календаря збережено",
+  "event.calendar.from": "Із чату в Parley",
+  "event.past.card": "Ця подія вже минула",
   "doc.pages_one": "{count} сторінка",
+  "doc.pages_other": "{count} сторінок",
   "doc.pages_few": "{count} сторінки",
   "doc.pages_many": "{count} сторінок",
-  "doc.pages_other": "{count} сторінок",
   "doc.download": "Завантажити",
   "contact.unavailable": "Контакт недоступний",
   "contact.message": "Написати",
   "poll.single": "Виберіть один варіант",
   "poll.multi": "Виберіть один або кілька варіантів",
   "poll.votes_one": "{count} голос",
+  "poll.votes_other": "{count} голосів",
   "poll.votes_few": "{count} голоси",
   "poll.votes_many": "{count} голосів",
-  "poll.votes_other": "{count} голосів",
   "poll.new": "Нове опитування",
   "poll.send": "Надіслати опитування",
   "schedule.menu": "Запланувати повідомлення",
@@ -198,6 +267,24 @@ export const uk: Translation<typeof en> = {
   "voice.locked": "Запис триває. Надішліть його, коли закінчите.",
   "voice.cancelled": "Запис видалено",
   "voice.level": "Рівень звуку",
+  "videoNote.record": "Записати відеоповідомлення",
+  "videoNote.holdHint": "Утримуйте, щоб записати відео, відпустіть, щоб надіслати",
+  "videoNote.switchToVideo": "Перемкнути на відеоповідомлення",
+  "videoNote.switchToVoice": "Перемкнути на голосове повідомлення",
+  "videoNote.send": "Надіслати відеоповідомлення",
+  "videoNote.flip": "Перемкнути камеру",
+  "videoNote.camera": "Попередній перегляд камери",
+  "videoNote.time": "Тривалість запису",
+  "videoNote.locked": "Запис відеоповідомлення. Надішліть його, коли закінчите.",
+  "videoNote.hold": "Запис відеоповідомлення. Відпустіть, щоб надіслати.",
+  "videoNote.limitSent": "Відеоповідомлення може тривати до 1 хвилини, тому ваше надіслано.",
+  "videoNote.play": "Відтворити відеоповідомлення",
+  "videoNote.pause": "Призупинити відеоповідомлення",
+  "videoNote.length": "Відеоповідомлення · {length}",
+  "videoNote.load": "Завантажити відеоповідомлення",
+  "videoNote.muted": "Відтворення без звуку",
+  "videoNote.yours": "Ваше відеоповідомлення",
+  "videoNote.theirs": "Відеоповідомлення",
   "mention.message": "Написати: {name}",
   "mention.everyone": "Усі в цій групі",
   "mention.list": "Згадати когось",
@@ -228,6 +315,21 @@ export const uk: Translation<typeof en> = {
   "location.shareLive": "Поділитися геолокацією наживо",
   "location.liveHint": "Оновлюється тут приблизно кожні 15 секунд, поки Parley відкрито на цьому пристрої.",
   "location.liveFor": "Ділитися геолокацією наживо протягом",
+  "location.openGoogle": "Відкрити в Google Maps",
+  "location.modes": "Чим поділитися",
+  "location.mode.current": "Поточна",
+  "location.mode.live": "Наживо",
+  "location.mode.search": "Пошук",
+  "location.mode.pin": "Позначити місце",
+  "location.searchPlaceholder": "Пошук місця",
+  "location.searchTitle": "Пошук місця",
+  "location.searchHint": "Введіть місце або адресу. Результати з’являються, поки ви пишете.",
+  "location.searchEmpty": "Нічого не знайдено за запитом «{query}».",
+  "location.searchFailed": "Пошук місць зараз недоступний. Спробуйте за мить.",
+  "location.sendPlace": "Надіслати це місце",
+  "location.pinHint": "Перетягуйте карту, доки маркер не опиниться на місці, яке ви хочете надіслати.",
+  "location.sendSpot": "Надіслати цю точку",
+  "location.pinned": "Позначене місце",
   "emoji.smileys": "Смайли",
   "emoji.gestures": "Жести",
   "emoji.hearts": "Серця",
@@ -261,126 +363,6 @@ export const uk: Translation<typeof en> = {
   "contactSheet.contacts": "Контакти",
   "contactSheet.noMatch": "Поки що нікого не знайдено.",
   "contactSheet.empty": "Ваші контакти з’являться тут, щойно ви почнете чат або зателефонуєте комусь.",
-  "wallpaper.title": "Тема чату",
-  "wallpaper.applied": "Застосовано: {name}",
-  "wallpaper.chatOnly": "Теми чатів застосовуються лише до цього чату.",
-  "wallpaper.defaultHint": "Використовується для чатів без власної теми.",
-  "wallpaper.default": "Стандартна",
-  "wallpaper.paper": "Папір",
-  "wallpaper.dusk": "Сутінки",
-  "wallpaper.ocean": "Океан",
-  "wallpaper.ember": "Жар",
-  "wallpaper.moss": "Мох",
-  "background.label": "Фон: {name}",
-  "disappearing.title": "Повідомлення, що зникають",
-  "disappearing.off": "Вимкнено",
-  "disappearing.offHint": "Повідомлення зберігаються, доки ви їх не видалите",
-  "disappearing.dayHint": "Повідомлення зникають через добу",
-  "disappearing.weekHint": "Повідомлення зникають через тиждень",
-  "disappearing.monthsHint": "Повідомлення зникають через три місяці",
-  "disappearing.note": "Нові повідомлення дотримуються цього налаштування. На існуючі повідомлення це не впливає.",
-  "disappearing.offToast": "Повідомлення, що зникають, вимкнено",
-  "disappearing.onToast": "Повідомлення зникають через {length}",
-  "info.sent": "Надіслано",
-  "info.sending": "Надсилається",
-  "info.delivered": "Доставлено",
-  "info.notDelivered": "Ще не доставлено",
-  "info.read": "Прочитано",
-  "info.notRead": "Ще не прочитано",
-  "info.sentToGroup_one": "Надіслано ще {count} людині в цій групі.",
-  "info.sentToGroup_few": "Надіслано ще {count} людям у цій групі.",
-  "info.sentToGroup_many": "Надіслано ще {count} людям у цій групі.",
-  "info.sentToGroup_other": "Надіслано ще {count} людям у цій групі.",
-  "info.sentToChannel_one": "Надіслано ще {count} людині в цьому каналі.",
-  "info.sentToChannel_few": "Надіслано ще {count} людям у цьому каналі.",
-  "info.sentToChannel_many": "Надіслано ще {count} людям у цьому каналі.",
-  "info.sentToChannel_other": "Надіслано ще {count} людям у цьому каналі.",
-  "preview.deletedYou": "Ви видалили це повідомлення",
-  deleteOne: "Видалити повідомлення?",
-  scrollDown: "Перейти до найновішого повідомлення",
-  messages: "Повідомлення",
-  newBelow_one: "{count} нове повідомлення",
-  newBelow_few: "{count} нові повідомлення",
-  newBelow_many: "{count} нових повідомлень",
-  newBelow_other: "{count} нових повідомлень",
-  "react.more": "Більше реакцій",
-  "react.title": "Реакції",
-  "react.all": "Усі {count}",
-  "react.tapToRemove": "Торкніться, щоб видалити",
-  "react.summary_one": "{count} реакція. Показати, хто відреагував",
-  "react.summary_few": "{count} реакції. Показати, хто відреагував",
-  "react.summary_many": "{count} реакцій. Показати, хто відреагував",
-  "react.summary_other": "{count} реакцій. Показати, хто відреагував",
-  "voice.speed": "Швидкість відтворення {speed}",
-  "voice.position": "Позиція голосового повідомлення",
-  "doc.open": "Відкрити: {name}",
-  "poll.viewVotes": "Переглянути голоси",
-  "poll.noVotes": "Немає голосів",
-  "reply.label": "Відповідь · {name}: {text}",
-  "reply.labelYou": "Відповідь на ваше повідомлення: {text}",
-  "contact.saveName": "Зберегти в контактах: {name}",
-  "pinned.of": "Закріплене повідомлення {index} з {total}",
-  "pinned.all": "Закріплені повідомлення",
-  "pinned.until": "Закріплено до {when}",
-  "tray.remove": "Видалити це фото",
-  "tray.photo": "Фото {index} з {total}",
-  "tray.previous": "Попереднє фото",
-  "tray.next": "Наступне фото",
-  "tray.show": "Показати фото {index} з {total}",
-  "tray.add": "Додати фото",
-  "tray.caption": "Додати підпис",
-  "contactSheet.unpick": "Видалити: {name}",
-  "contactSheet.send_one": "Надіслати контакт",
-  "contactSheet.send_few": "Надіслати {count} контакти",
-  "contactSheet.send_many": "Надіслати {count} контактів",
-  "contactSheet.send_other": "Надіслати {count} контактів",
-  "contactSheet.pick": "Виберіть, кому поділитися",
-  "schedule.actionAt": "Запланувати на {when}",
-  "schedule.prevMonth": "Попередній місяць",
-  "schedule.nextMonth": "Наступний місяць",
-  "schedule.hour": "Година",
-  "schedule.minute": "Хвилина",
-  "schedule.period": "AM або PM",
-  "info.noTime": "Час не записано",
-  "msg.privately": "Написати особисто",
-  "recordingVideoNames_one": "{names} записує відео",
-  "recordingVideoNames_other": "{names} записують відео",
-  "recordingVideoNames_many": "{names} записують відео",
-  "recordingVideoNames_few": "{names} записують відео",
-  "preview.videoNote": "Відеоповідомлення",
-  "videoNote.record": "Записати відеоповідомлення",
-  "videoNote.holdHint": "Утримуйте, щоб записати відео, відпустіть, щоб надіслати",
-  "videoNote.switchToVideo": "Перемкнути на відеоповідомлення",
-  "videoNote.switchToVoice": "Перемкнути на голосове повідомлення",
-  "videoNote.send": "Надіслати відеоповідомлення",
-  "videoNote.flip": "Перемкнути камеру",
-  "videoNote.camera": "Попередній перегляд камери",
-  "videoNote.time": "Тривалість запису",
-  "videoNote.locked": "Запис відеоповідомлення. Надішліть його, коли закінчите.",
-  "videoNote.hold": "Запис відеоповідомлення. Відпустіть, щоб надіслати.",
-  "videoNote.limitSent": "Відеоповідомлення може тривати до 1 хвилини, тому ваше надіслано.",
-  "videoNote.play": "Відтворити відеоповідомлення",
-  "videoNote.pause": "Призупинити відеоповідомлення",
-  "videoNote.length": "Відеоповідомлення · {length}",
-  "videoNote.load": "Завантажити відеоповідомлення",
-  "videoNote.muted": "Відтворення без звуку",
-  "videoNote.yours": "Ваше відеоповідомлення",
-  "videoNote.theirs": "Відеоповідомлення",
-  "intro.encrypted": "Повідомлення та дзвінки мають наскрізне шифрування. Читати, слухати чи поширювати їх можуть лише учасники цього чату.",
-  "intro.learnMore": "Докладніше",
-  "intro.encryptedGroup": "Повідомлення та дзвінки мають наскрізне шифрування. Читати, слухати чи поширювати їх можуть лише учасники цієї групи.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Виберіть час, який ще не минув.",
-  "wallpaper.doodles": "Каракулі",
-  "wallpaper.sage": "Шавлія",
-  "wallpaper.mint": "М’ята",
-  "wallpaper.sky": "Небо",
-  "wallpaper.iris": "Ірис",
-  "wallpaper.lavender": "Лаванда",
-  "wallpaper.blush": "Рум’янець",
-  "wallpaper.peach": "Персик",
-  "wallpaper.butter": "Масло",
   "sticker.search": "Пошук стікерів",
   "sticker.searchNote": "Пошук за назвами стікерів",
   "sticker.noResults": "Жоден стікер не відповідає запиту «{query}»",
@@ -391,6 +373,7 @@ export const uk: Translation<typeof en> = {
   "sticker.create": "Створити",
   "sticker.createLabel": "Створити стікер із фото",
   "sticker.sendNamed": "Надіслати стікер: {name}",
+  "sticker.sendPicture": "Надіслати цей стікер",
   "sticker.addFavourite": "Додати до обраних",
   "sticker.removeFavourite": "Видалити з обраних",
   "sticker.favourited": "Додано до обраних стікерів",
@@ -413,331 +396,397 @@ export const uk: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Вирізання недоступне на цьому пристрої, тому стікер лишається із заокругленими кутами.",
   "stickerMaker.outline": "Білий контур",
   "stickerMaker.send": "Надіслати стікер",
-  "sticker.sendPicture": "Надіслати цей стікер",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Тема чату",
+  "wallpaper.applied": "Застосовано: {name}",
+  "wallpaper.chatOnly": "Теми чатів застосовуються лише до цього чату.",
+  "wallpaper.defaultHint": "Використовується для чатів без власної теми.",
+  "wallpaper.default": "Стандартна",
+  "wallpaper.doodles": "Каракулі",
+  "wallpaper.sage": "Шавлія",
+  "wallpaper.mint": "М’ята",
+  "wallpaper.sky": "Небо",
+  "wallpaper.iris": "Ірис",
+  "wallpaper.lavender": "Лаванда",
+  "wallpaper.blush": "Рум’янець",
+  "wallpaper.peach": "Персик",
+  "wallpaper.butter": "Масло",
+  "wallpaper.paper": "Папір",
+  "wallpaper.dusk": "Сутінки",
+  "wallpaper.ocean": "Океан",
+  "wallpaper.ember": "Жар",
+  "wallpaper.moss": "Мох",
+  "background.label": "Фон: {name}",
+  "disappearing.title": "Повідомлення, що зникають",
+  "disappearing.off": "Вимкнено",
+  "disappearing.offHint": "Повідомлення зберігаються, доки ви їх не видалите",
+  "disappearing.dayHint": "Повідомлення зникають через добу",
+  "disappearing.weekHint": "Повідомлення зникають через тиждень",
+  "disappearing.monthsHint": "Повідомлення зникають через три місяці",
+  "disappearing.note": "Нові повідомлення дотримуються цього налаштування. На існуючі повідомлення це не впливає.",
+  "disappearing.offToast": "Повідомлення, що зникають, вимкнено",
+  "disappearing.onToast": "Повідомлення зникають через {length}",
+  "info.sent": "Надіслано",
+  "info.sending": "Надсилається",
+  "info.delivered": "Доставлено",
+  "info.notDelivered": "Ще не доставлено",
+  "info.read": "Прочитано",
+  "info.notRead": "Ще не прочитано",
+  "info.sentToGroup_one": "Надіслано ще {count} людині в цій групі.",
+  "info.sentToGroup_other": "Надіслано ще {count} людям у цій групі.",
+  "info.sentToGroup_few": "Надіслано ще {count} людям у цій групі.",
+  "info.sentToGroup_many": "Надіслано ще {count} людям у цій групі.",
+  "info.sentToChannel_one": "Надіслано ще {count} людині в цьому каналі.",
+  "info.sentToChannel_other": "Надіслано ще {count} людям у цьому каналі.",
+  "info.sentToChannel_few": "Надіслано ще {count} людям у цьому каналі.",
+  "info.sentToChannel_many": "Надіслано ще {count} людям у цьому каналі.",
+  "preview.deletedYou": "Ви видалили це повідомлення",
+  "deleteOne": "Видалити повідомлення?",
+  "scrollDown": "Перейти до найновішого повідомлення",
+  "messages": "Повідомлення",
+  "newBelow_one": "{count} нове повідомлення",
+  "newBelow_other": "{count} нових повідомлень",
+  "newBelow_few": "{count} нові повідомлення",
+  "newBelow_many": "{count} нових повідомлень",
+  "react.more": "Більше реакцій",
+  "react.title": "Реакції",
+  "react.all": "Усі {count}",
+  "react.tapToRemove": "Торкніться, щоб видалити",
+  "react.summary_one": "{count} реакція. Показати, хто відреагував",
+  "react.summary_other": "{count} реакцій. Показати, хто відреагував",
+  "react.summary_few": "{count} реакції. Показати, хто відреагував",
+  "react.summary_many": "{count} реакцій. Показати, хто відреагував",
+  "voice.speed": "Швидкість відтворення {speed}",
+  "voice.position": "Позиція голосового повідомлення",
+  "doc.open": "Відкрити: {name}",
+  "poll.viewVotes": "Переглянути голоси",
+  "poll.noVotes": "Немає голосів",
+  "reply.label": "Відповідь · {name}: {text}",
+  "reply.labelYou": "Відповідь на ваше повідомлення: {text}",
+  "contact.saveName": "Зберегти в контактах: {name}",
+  "pinned.of": "Закріплене повідомлення {index} з {total}",
+  "pinned.all": "Закріплені повідомлення",
+  "pinned.until": "Закріплено до {when}",
+  "tray.remove": "Видалити це фото",
+  "tray.photo": "Фото {index} з {total}",
+  "tray.previous": "Попереднє фото",
+  "tray.next": "Наступне фото",
+  "tray.show": "Показати фото {index} з {total}",
+  "tray.add": "Додати фото",
+  "tray.caption": "Додати підпис",
+  "contactSheet.unpick": "Видалити: {name}",
+  "contactSheet.send_one": "Надіслати контакт",
+  "contactSheet.send_other": "Надіслати {count} контактів",
+  "contactSheet.send_few": "Надіслати {count} контакти",
+  "contactSheet.send_many": "Надіслати {count} контактів",
+  "contactSheet.pick": "Виберіть, кому поділитися",
+  "schedule.actionAt": "Запланувати на {when}",
+  "schedule.prevMonth": "Попередній місяць",
+  "schedule.nextMonth": "Наступний місяць",
+  "schedule.hour": "Година",
+  "schedule.minute": "Хвилина",
+  "schedule.period": "AM або PM",
+  "info.noTime": "Час не записано",
+  "msg.privately": "Написати особисто",
+  "forwardedMany": "Переслано багато разів",
+  "forward.search": "Пошук у чатах",
+  "forward.picked": "Вибрані чати",
+  "forward.chats": "Чати",
+  "forward.unpick": "Прибрати {name}",
+  "forward.send": "Надіслати",
+  "forward.count": "{n} із {max}",
+  "forward.pickOne": "Виберіть один чат",
+  "forward.pickUpTo": "Виберіть до {count} чатів",
+  "forward.forwardedNote": "Це вже пересилали раніше, тому його можна надіслати лише в одну групу за раз.",
+  "forward.manyNote": "Переслано багато разів. Щоб сповільнити поширення чуток, його можна надсилати лише в один чат за раз.",
+  "forward.limitChats": "Можна переслати щонайбільше в {count} чатів за раз",
+  "forward.limitGroups": "Переслане повідомлення можна надіслати лише в одну групу за раз",
+  "forward.noMatch": "Жоден чат не відповідає запиту «{query}»",
+  "forward.noChats": "Поки немає чатів, куди можна переслати",
+  "forward.doneChats_one": "Переслано в {count} чат",
+  "forward.doneChats_other": "Переслано в {count} чату",
+  "forward.doneChats_few": "Переслано в {count} чати",
+  "forward.doneChats_many": "Переслано в {count} чатів",
+  "searchWeb.action": "Шукати в інтернеті",
+  "searchWeb.title": "Шукати в інтернеті?",
+  "searchWeb.body": "Слова з цього повідомлення відкриються в Google у новій вкладці, поза Parley, щоб ви могли перевірити, чи це правда. Більше нічого з чату не передається.",
+  "searchWeb.go": "Шукати",
+  "preview.payment": "Платіж",
+  "preview.paymentRequest": "Запит на оплату",
+  "pay.preview.request": "Запит на {amount}",
+  "pay.preview.send": "Платіж на {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Платіж",
+  "pay.copyId": "Копіювати UPI ID",
+  "pay.note.unverified": "Parley не переказує гроші й не бачить платежів. «Сплачено» та «Отримано» — це те, що люди натискають тут, тож перевірте свій UPI-застосунок або банк, перш ніж на це покладатися.",
+  "pay.note.appRefuses": "Якщо ваш UPI-застосунок не відкриває цей платіж, самостійно сплатіть на {id} із застосунку або скануйте QR-код.",
+  "pay.chooser": "Сплатити через",
+  "pay.payShare": "Сплатити {amount}",
+  "pay.payWithUpi": "Сплатити через UPI",
+  "pay.iPaid": "Сплачено",
+  "pay.shareId": "Поділитися моїм UPI ID",
+  "pay.shared": "Ваш UPI ID на картці",
+  "pay.received": "Отримано",
+  "pay.notReceived": "Не отримано",
+  "pay.label.send": "Платіж",
+  "pay.label.split_one": "Розділений рахунок · {count} особа",
+  "pay.label.split_other": "Розділений рахунок · {count} особи",
+  "pay.label.split_few": "Розділений рахунок · {count} особи",
+  "pay.label.split_many": "Розділений рахунок · {count} осіб",
+  "pay.label.request": "Запит на оплату",
+  "pay.stranger.title": "{name} немає у ваших контактах.",
+  "pay.stranger.body": "Сплачуйте лише людям, яких знаєте.",
+  "pay.stranger.bodySend": "Щоб отримати гроші, PIN-код чи інший код не потрібен ніколи.",
+  "pay.details": "Деталі",
+  "pay.detailsTitle": "Деталі платежу",
+  "pay.qr.title": "Сплатити через UPI",
+  "pay.qr.noApp": "На цьому телефоні не відкрився жоден UPI-застосунок. Скануйте цей код із телефона, де він є.",
+  "pay.noAppToast": "На цьому телефоні немає UPI-застосунку. У «Деталях» картки є QR-код для сканування з іншого телефона.",
+  "pay.qr.to": "для {name}",
+  "pay.qr.toFor": "для {name} · {note}",
+  "pay.qr.label": "UPI QR-код для оплати {amount} для {name}",
+  "pay.qr.scan": "Скануйте будь-яким UPI-застосунком",
+  "pay.qr.scanShare": "Скануйте, щоб сплатити {amount} з іншого телефона",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Сплатити незнайомій людині?",
+  "pay.strangerSheet.body": "{name} немає у ваших контактах. Шахраї надсилають запити на оплату, які виглядають справжніми: платіть, лише якщо знаєте, хто це і за що.",
+  "pay.strangerSheet.tip1": "UPI-застосунок показує, на чий рахунок ви платите. Перевірте ім’я, перш ніж вводити PIN-код.",
+  "pay.strangerSheet.tip2": "Щоб отримати гроші, UPI PIN-код вводити не потрібно ніколи.",
+  "pay.strangerSheet.payAnyway": "Все одно сплатити",
+  "pay.cancel.title": "Скасувати цей запит?",
+  "pay.cancel.body": "На картці буде написано, що її скасовано, і ніхто більше не зможе сплатити її через Parley.",
+  "pay.cancel.action": "Скасувати запит",
+  "pay.cancel.sendTitle": "Скасувати цей платіж?",
+  "pay.cancel.sendBody": "На картці буде написано, що її скасовано. Якщо ви вже заплатили у своєму UPI-застосунку, це не скасовує оплату.",
+  "pay.cancel.sendAction": "Скасувати платіж",
+  "pay.status.due": "Ще не сплачено",
+  "pay.status.dueYou": "Ще не сплачено",
+  "pay.status.waiting": "Очікуємо оплати від {name}",
+  "pay.status.paid": "Сплачено · очікуємо підтвердження від {name}",
+  "pay.status.paidYou": "Сплачено · очікуємо вашого підтвердження",
+  "pay.status.received": "Отримано · підтверджено: {name}",
+  "pay.status.receivedYou": "Отримано · ви підтвердили",
+  "pay.status.missing": "{name} повідомляє, що гроші не надійшли",
+  "pay.status.missingYou": "Ви повідомили, що гроші не надійшли",
+  "pay.status.declined": "{name} відхилив(ла)",
+  "pay.status.declinedYou": "Ви відхилили",
+  "pay.status.askedId": "{name} хоче вам заплатити. Поділіться своїм UPI ID, щоб отримати платіж.",
+  "pay.status.waitingId": "Очікуємо UPI ID від {name}",
+  "pay.status.cancelled": "{name} скасував(ла) цей запит",
+  "pay.status.cancelledYou": "Ви скасували цей запит",
+  "pay.status.cancelledSend": "{name} скасував(ла) цей платіж",
+  "pay.status.cancelledSendYou": "Ви скасували цей платіж",
+  "pay.status.cancelledSplit": "Скасовано",
+  "pay.tally": "Отримано {received} із {total}",
+  "pay.confirmShort": "Підтвердити",
+  "pay.chip.due": "Не сплачено",
+  "pay.chip.paid": "Сплачено",
+  "pay.chip.received": "Отримано",
+  "pay.chip.missing": "Не отримано",
+  "pay.chip.declined": "Відхилено",
+  "pay.paid.title": "Позначити як сплачене",
+  "pay.paid.body": "Повідомте {name}, що ви сплатили {amount}. Людину попросять підтвердити, що гроші надійшли.",
+  "pay.paid.utr": "ID транзакції UPI (необов’язково)",
+  "pay.paid.utrHint": "12-значний UTR або ID транзакції, який UPI-застосунок показує після оплати.",
+  "pay.paid.notYet": "Ще ні",
+  "pay.confirm.title": "Платіж від {name}",
+  "pay.confirm.said": "{name} повідомляє, що сплатив(ла) вам {amount}. Гроші надійшли на ваш рахунок?",
+  "pay.confirm.notSaid": "{name} ще не повідомив(ла), що сплатив(ла) {amount}. Позначте як отримане, якщо гроші надійшли іншим способом.",
+  "pay.confirm.check": "Спочатку перевірте свій UPI-застосунок або банк: Parley не бачить платежів.",
+  "pay.utr": "ID транзакції",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "Сплачено · {time}",
+  "pay.detail.received": "Отримано · {time}",
+  "pay.detail.missing": "Не отримано · {time}",
+  "pay.payTo": "Кому",
+  "pay.noIdYet": "UPI ID ще не надано",
+  "pay.from": "Від кого",
+  "pay.who": "Хто платить",
+  "pay.markReceived": "Позначити як отримане",
+  "pay.unpaid": "Я ще не сплатив(ла)",
+  "pay.decline": "Відхилити запит",
+  "pay.declineSend": "Відхилити платіж",
+  "pay.sheetTitle": "Платіж",
+  "pay.form.request": "Попросити гроші",
+  "pay.form.send": "Надіслати гроші",
+  "pay.form.payWho": "Кому платити?",
+  "pay.form.total": "Усього",
+  "pay.form.amount": "Сума",
+  "pay.form.limit": "До {max} за один платіж",
+  "pay.form.each_one": "{each} з кожного",
+  "pay.form.each_other": "{each} з кожного, {count} особи",
+  "pay.form.each_few": "{each} з кожного, {count} особи",
+  "pay.form.each_many": "{each} з кожного, {count} осіб",
+  "pay.form.eachWithYou_one": "по {each}, розділено між вами та {count} особою",
+  "pay.form.eachWithYou_other": "по {each}, розділено між вами та {count} особами",
+  "pay.form.eachWithYou_few": "по {each}, розділено між вами та {count} особами",
+  "pay.form.eachWithYou_many": "по {each}, розділено між вами та {count} особами",
+  "pay.form.notePlaceholder": "Для чого це? (необов’язково)",
+  "pay.form.note": "Нотатка",
+  "pay.form.splitWith": "Розділити з",
+  "pay.form.all": "Усі",
+  "pay.form.none": "Нікого",
+  "pay.form.equally": "Порівну",
+  "pay.form.custom": "Свої суми",
+  "pay.form.withMe": "Враховувати мою частку",
+  "pay.form.withMeSub": "Ви оплатили рахунок і залишаєте свою частку собі",
+  "pay.form.shareOf": "Частка: {name}",
+  "pay.form.paidTo": "Сплачено на ваш UPI ID",
+  "pay.form.change": "Змінити",
+  "pay.form.savedForNext": "Збережено в Налаштування → Платежі для наступного разу. Люди бачать його лише на картках, які ви їм надсилаєте.",
+  "pay.form.idFromCard": "З платіжної картки, яку надсилав(ла) {name}",
+  "pay.form.noIdKnown": "{name} ще не поділився(лася) з вами UPI ID. Parley попросить його на картці, і ви зможете сплатити, щойно його буде надано.",
+  "pay.form.footnote": "Ви сплачуєте й отримуєте гроші у власному UPI-застосунку. Parley ніколи не бачить ваших банківських даних чи PIN-коду.",
+  "pay.form.pickSomeone": "Виберіть щонайменше одну людину.",
+  "pay.form.pickPayee": "Виберіть, кому ви платите.",
+  "pay.form.enterAmount": "Введіть суму.",
+  "pay.form.range": "Введіть суму від {min} до {max}.",
+  "pay.form.shareRange": "Частка кожної людини має бути від {min} до {max}.",
+  "pay.form.requestAmount": "Попросити {amount}",
+  "pay.form.requestAction": "Попросити гроші",
+  "pay.form.payAmount": "Сплатити {amount}",
+  "pay.form.payAction": "Сплатити",
+  "pay.form.askId": "Попросити UPI ID у {name}",
+  "wallpaper.tabs": "Розділи теми",
+  "wallpaper.tabBackground": "Фон",
+  "wallpaper.tabChat": "Чат",
+  "wallpaper.bubble.classic": "Класичний",
+  "wallpaper.bubble.soft": "М’який",
+  "wallpaper.bubble.outline": "Контур",
+  "wallpaper.bubble.glass": "Скло",
+  "wallpaper.bubble.sharp": "Гострий",
+  "wallpaper.bubble.pill": "Капсула",
+  "wallpaper.bubble.plain": "Простий",
+  "wallpaper.bubble.original": "Оригінальний",
+  "wallpaper.bubble.candy": "Цукерка",
+  "wallpaper.bubble.forest": "Ліс",
+  "wallpaper.bubbleApplied": "Стиль бульбашок «{name}» застосовано",
+  "wallpaper.bubbleGroup": "Стилі бульбашок",
+  "wallpaper.bubbleColours": "Кольори",
+  "wallpaper.customColour": "Свій колір",
+  "wallpaper.hue": "Відтінок",
+  "wallpaper.shade": "Насиченість і яскравість",
+  "wallpaper.bubbleHint": "Ваші повідомлення й отримані матимуть цей стиль.",
+  "wallpaper.bubbleDefault": "За замовчуванням ({name})",
+  "wallpaper.uploadTile": "Завантажити",
+  "wallpaper.cat.basic": "Базові",
+  "wallpaper.poppy": "Мак",
+  "wallpaper.reeds": "Очерет",
+  "wallpaper.wheat": "Пшениця",
+  "wallpaper.dots": "Крапки",
+  "wallpaper.grid": "Сітка",
+  "wallpaper.waves": "Хвилі",
+  "wallpaper.rings": "Кільця",
+  "wallpaper.circles": "Кола",
+  "wallpaper.triangles": "Трикутники",
+  "wallpaper.diamonds": "Ромби",
+  "wallpaper.cream": "Кремовий",
+  "wallpaper.stone": "Камінь",
+  "wallpaper.coral": "Корал",
+  "wallpaper.teal": "Бірюзовий",
+  "wallpaper.rose": "Рожевий",
+  "wallpaper.fog": "Туман",
+  "wallpaper.sand": "Пісок",
+  "wallpaper.pearl": "Перлина",
+  "wallpaper.cat.shapes": "Форми",
+  "wallpaper.fern": "Папороть",
+  "wallpaper.olive": "Оливка",
+  "wallpaper.arches": "Арки",
+  "wallpaper.bands": "Смуги",
+  "wallpaper.blocks": "Блоки",
+  "wallpaper.orbit": "Орбіта",
+  "wallpaper.cat.art": "Ілюстрації",
+  "wallpaper.leaves": "Листя",
+  "wallpaper.sleepyOtter": "Сонна видра",
+  "wallpaper.paperBoats": "Паперові кораблики",
+  "wallpaper.mossHillside": "Вкритий мохом схил",
+  "wallpaper.tangerineDunes": "Мандаринові дюни",
+  "wallpaper.blueTiles": "Сині плитки",
+  "wallpaper.cherryBlossom": "Цвіт сакури",
+  "wallpaper.nightHarbour": "Нічна гавань",
+  "wallpaper.lavenderClouds": "Лавандові хмари",
+  "wallpaper.mistyPines": "Сосни в тумані",
+  "wallpaper.openOcean": "Відкритий океан",
+  "wallpaper.creamMarble": "Кремовий мармур",
+  "wallpaper.linenPaper": "Льняний папір",
+  "wallpaper.rainyNight": "Дощова ніч",
+  "wallpaper.desertDunes": "Дюни пустелі",
+  "wallpaper.inkMountains": "Гори тушшю",
+  "wallpaper.plumSilk": "Сливовий шовк",
+  "wallpaper.watercolourWash": "Акварельна заливка",
+  "wallpaper.milkyWayLake": "Озеро й Чумацький Шлях",
+  "wallpaper.northernLights": "Північне сяйво",
+  "wallpaper.autumnBirches": "Осінні берези",
+  "wallpaper.pastelTerrazzo": "Пастельне терраццо",
+  "wallpaper.monsteraShadow": "Тінь монстери",
+  "wallpaper.monstera": "Монстера",
+  "wallpaper.garden": "Сад",
+  "wallpaper.scribbles": "Начерк",
+  "wallpaper.bars": "Смужки",
+  "wallpaper.moon": "Місяць",
+  "wallpaper.bubble.sticker": "Стікер",
+  "wallpaper.bubble.pop": "Поп",
+  "wallpaper.bubble.neon": "Неон",
+  "wallpaper.bubble.auto": "Як у темі",
+  "wallpaper.cat.basics": "Базові",
+  "wallpaper.cat.colours": "Кольори",
+  "wallpaper.cat.custom": "Свій колір",
+  "wallpaper.cat.live": "Анімовані",
+  "wallpaper.cat.photos": "Ваші фото",
+  "wallpaper.custom": "Свій колір",
+  "wallpaper.custom.brightness": "Яскравість",
+  "wallpaper.custom.swatch": "Колір {n}",
+  "wallpaper.live": "Анімовані",
+  "wallpaper.aurora": "Аврора",
+  "wallpaper.tide": "Приплив",
+  "wallpaper.glow": "Сяйво",
+  "wallpaper.select": "Вибрати",
+  "wallpaper.cancel": "Скасувати",
+  "wallpaper.selected": "Вибрано: {n}",
+  "wallpaper.deleteSelected": "Видалити ({n})",
+  "wallpaper.photosDeleted": "Фото видалено",
+  "wallpaper.photoN": "Фото {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Сторінка {n} з {count}",
+  "pdf.cantOpen": "Цей PDF не вдається відкрити тут.",
+  "pdf.share": "Поділитися",
+  "pdf.zoomIn": "Збільшити",
+  "pdf.zoomOut": "Зменшити",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley не може показати файл такого типу. Відкрийте його в іншому застосунку або збережіть.",
+  "doc.openElsewhere": "Відкрити в іншому застосунку",
+  "doc.cantRead": "Цей файл не вдається показати тут.",
+  "doc.cutShort": "Показано початок довгого файлу. Збережіть його, щоб побачити все.",
+  "pinSheet.always": "Доки я не відкріплю",
+  "pinned.noEnd": "Доки хтось не відкріпить",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Голосування завершується",
+  "poll.end.never": "Ніколи",
+  "poll.end.hour": "Через 1 годину",
+  "poll.end.day": "Через 24 години",
+  "poll.end.threeDays": "Через 3 дні",
+  "poll.end.week": "Через 7 днів",
+  "poll.endsAt": "{choice} · Закривається {when}",
+  "poll.closed": "Голосування завершено",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Код безпеки {name} змінився. Торкніться, щоб перевірити.",
 };

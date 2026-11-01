@@ -55,4 +55,8 @@ export const ko: Translation<typeof en> = {
   "historyShared": "{who}님이 {names}님에게 최근 메시지를 공유했어요",
   "historySharedYou": "{names}님에게 최근 메시지를 공유했어요",
   "historySharedWithYou": "{who}님이 나에게 최근 메시지를 공유했어요",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

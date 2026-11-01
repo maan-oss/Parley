@@ -7,35 +7,43 @@ export const uz: Translation<typeof en> = {
   "scam.block": "Bloklash",
   "scam.report": "Shikoyat qilish",
   "scam.trust": "Bu suhbatga ishonish",
-  gone: "Bu suhbat endi mavjud emas",
+  "gone": "Bu suhbat endi mavjud emas",
   "goneText": "U o‘chirilgan bo‘lishi yoki havola noto‘g‘ri bo‘lishi mumkin. Boshqa suhbatlaringiz ro‘yxatda.",
-  label: "{name} bilan suhbat",
-  blocked: "Bloklangan",
-  tapForInfo: "Ma’lumot uchun bosing",
-  channelSubtitle_one: "{count} a’zo · E’lonlar",
-  channelSubtitle_other: "{count} a’zo · E’lonlar",
-  noLongerIn: "Siz endi bu guruhda emassiz",
-  justYou: "Faqat siz",
-  typingNames_one: "{names} yozmoqda",
-  typingNames_other: "{names} yozmoqda",
-  typingNamed: "{name} yozmoqda",
-  typingSomeone: "Kimdir yozmoqda",
-  recordingNames_one: "{names} ovozli xabar yozmoqda",
-  recordingNames_other: "{names} ovozli xabar yozmoqda",
-  moreOptions: "Boshqa variantlar",
-  youBlocked: "Siz {name} ni bloklagansiz.",
-  unblock: "Blokdan chiqarish",
-  adminsOnlyChannel: "Bu kanalga faqat administratorlar yoza oladi.",
-  adminsOnlySend: "Faqat administratorlar xabar yubora oladi",
-  clearBody: "Xabarlar suhbatning sizdagi nusxasidan o‘chiriladi. Suhbat ro‘yxatingizda qoladi.",
-  edited: "Tahrirlangan",
-  forwarded: "Yo‘naltirilgan",
-  someone: "Kimdir",
-  statusQuote: "{name} · Holat",
-  unreadDivider_one: "{count} ta o‘qilmagan xabar",
-  unreadDivider_other: "{count} ta o‘qilmagan xabar",
-  deleteMany_one: "{count} ta xabar o‘chirilsinmi?",
-  deleteMany_other: "{count} ta xabar o‘chirilsinmi?",
+  "label": "{name} bilan suhbat",
+  "blocked": "Bloklangan",
+  "tapForInfo": "Ma’lumot uchun bosing",
+  "channelSubtitle_one": "{count} a’zo · E’lonlar",
+  "channelSubtitle_other": "{count} a’zo · E’lonlar",
+  "noLongerIn": "Siz endi bu guruhda emassiz",
+  "justYou": "Faqat siz",
+  "typingNames_one": "{names} yozmoqda",
+  "typingNames_other": "{names} yozmoqda",
+  "typingNamed": "{name} yozmoqda",
+  "typingSomeone": "Kimdir yozmoqda",
+  "recordingNames_one": "{names} ovozli xabar yozmoqda",
+  "recordingNames_other": "{names} ovozli xabar yozmoqda",
+  "recordingVideoNames_one": "{names} video xabar yozmoqda",
+  "recordingVideoNames_other": "{names} video xabar yozmoqda",
+  "moreOptions": "Boshqa variantlar",
+  "youBlocked": "Siz {name} ni bloklagansiz.",
+  "unblock": "Blokdan chiqarish",
+  "adminsOnlyChannel": "Bu kanalga faqat administratorlar yoza oladi.",
+  "adminsOnlySend": "Faqat administratorlar xabar yubora oladi",
+  "clearBody": "Xabarlar suhbatning sizdagi nusxasidan o‘chiriladi. Suhbat ro‘yxatingizda qoladi.",
+  "edited": "Tahrirlangan",
+  "forwarded": "Yo‘naltirilgan",
+  "someone": "Kimdir",
+  "statusQuote": "{name} · Holat",
+  "statusAnswer": "{name} · Savol",
+  "statusMention.label": "Holatda eslatma",
+  "statusMention.theirs": "{name} o‘z holatida sizni eslatib o‘tdi",
+  "statusMention.mine": "Siz o‘z holatingizda ularni eslatib o‘tdingiz",
+  "statusMention.view": "Ko‘rish",
+  "statusMention.gone": "Bu holat yangilanishi tugagan.",
+  "unreadDivider_one": "{count} ta o‘qilmagan xabar",
+  "unreadDivider_other": "{count} ta o‘qilmagan xabar",
+  "deleteMany_one": "{count} ta xabar o‘chirilsinmi?",
+  "deleteMany_other": "{count} ta xabar o‘chirilsinmi?",
   "call.video": "Video qo‘ng‘iroq",
   "call.voice": "Ovozli qo‘ng‘iroq",
   "search.inChat": "Suhbatda qidirish",
@@ -44,6 +52,11 @@ export const uz: Translation<typeof en> = {
   "search.found_other": "{count} ta topildi",
   "search.close": "Qidiruvni yopish",
   "search.none": "Mos keladigan xabar yo‘q.",
+  "search.byDate": "Sana bo‘yicha qidirish",
+  "search.byDateTitle": "Sanaga o‘tish",
+  "search.byDateEmpty": "Bu yerda hali xabarlar yo‘q.",
+  "search.byDateNote": "Xabarlari bor kunni tanlang ({from} gacha), uning birinchi xabariga o‘tish uchun.",
+  "search.filters": "Qidiruv filtrlari",
   "select.cancel": "Tanlashni bekor qilish",
   "pinned.go": "Mahkamlangan xabarga o‘tish",
   "pinned.one": "Mahkamlangan xabar",
@@ -59,15 +72,20 @@ export const uz: Translation<typeof en> = {
   "scheduled.today": "Bugun soat {time} da qo‘ng‘iroq",
   "scheduled.tomorrow": "Ertaga soat {time} da qo‘ng‘iroq",
   "scheduled.on": "{day} kuni soat {time} da qo‘ng‘iroq",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "ovozli",
+  "intro.encrypted": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan. Ularni faqat shu suhbatdagi odamlar o‘qiy, tinglay yoki ulasha oladi.",
+  "intro.learnMore": "Batafsil",
   "intro.channel": "Bu kanalga faqat administratorlar yozadi.",
+  "intro.encryptedGroup": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan. Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi.",
+  "intro.sealed": "Xabarlar va qo‘ng‘iroqlar uchidan uchigacha shifrlangan.",
+  "intro.sealedGroup": "Bu guruhdagi xabarlar va qo‘ng‘iroqlar uchidan uchigacha shifrlangan.",
   "intro.self": "Bu yerda yozganingizni faqat siz o‘qiy olasiz.",
   "intro.disappearing": "{length} dan keyin yo‘qoladi",
   "export.deleted": "(o‘chirilgan)",
   "forward.title": "Yuborish",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Ko‘proq ko‘rsatish",
+  "text.less": "Kamroq ko‘rsatish",
   "forward.done_one": "Yo‘naltirildi",
   "forward.done_other": "{count} ta xabar yo‘naltirildi",
   "forward.partial_one": "{count} ta yo‘naltirildi. Bir marta ko‘riladigan xabarlar va jonli joylashuvni yo‘naltirib bo‘lmaydi.",
@@ -79,7 +97,7 @@ export const uz: Translation<typeof en> = {
   "msg.reply": "Javob berish",
   "msg.forward": "Yo‘naltirish",
   "msg.saveToFiles": "Fayllarimga saqlash",
-  "msg.star":"Yulduzcha qo‘yish",
+  "msg.star": "Yulduzcha qo‘yish",
   "msg.unstar": "Yulduzchani olib tashlash",
   "msg.pin": "Mahkamlash",
   "msg.unpin": "Mahkamlashni bekor qilish",
@@ -93,10 +111,11 @@ export const uz: Translation<typeof en> = {
   "preview.photo": "Rasm",
   "preview.photos_one": "{count} ta rasm",
   "preview.photos_other": "{count} ta rasm",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Hujjat",
   "preview.voice": "Ovozli xabar",
   "preview.voiceLength": "Ovozli xabar · {seconds} s",
+  "preview.videoNote": "Video xabar",
   "preview.contact": "Kontakt",
   "preview.contactNamed": "Kontakt · {name}",
   "preview.poll": "So‘rovnoma",
@@ -108,6 +127,7 @@ export const uz: Translation<typeof en> = {
   "preview.liveEnded": "Jonli joylashuv tugadi",
   "preview.sticker": "Stiker",
   "preview.message": "Xabar",
+  "preview.statusMention": "Holatda eslatma",
   "waiting": "Bu xabar kutilmoqda. Biroz vaqt olishi mumkin.",
   "askAgain": "Qayta so‘rash",
   "askedAgain": "Qayta so‘raldi. Qurilmasi onlayn bo‘lgach, yetib boradi.",
@@ -116,10 +136,57 @@ export const uz: Translation<typeof en> = {
   "event.send": "Tadbirni yuborish",
   "event.title": "Tadbir nomi",
   "event.place": "Joy (ixtiyoriy)",
+  "event.past": "Hali o‘tmagan vaqtni tanlang.",
   "event.going": "Boraman",
   "event.maybe": "Balki",
   "event.cantGo": "Bora olmayman",
   "event.goingNames": "Boradi: {names}",
+  "event.remind.title": "Eslatib qo‘yish",
+  "event.remind.atTime": "Vaqtida",
+  "event.remind.min15": "15 daqiqa oldin",
+  "event.remind.hour1": "1 soat oldin",
+  "event.remind.day1": "1 kun oldin",
+  "event.remind.none": "Eslatma kerak emas",
+  "event.remind.on": "Eslatma · {when}",
+  "event.remind.off": "Eslatib qo‘yish",
+  "event.remind.done": "Sizga {when} eslatiladi",
+  "event.remind.alertTitle": "Tadbir eslatmasi",
+  "event.remind.startsNow": "Hozir boshlanmoqda · {time}",
+  "event.remind.startsAt": "Soat {time} da boshlanadi",
+  "event.remind.startsTomorrow": "Ertaga soat {time} da boshlanadi",
+  "event.remind.open": "Tadbirni ochish",
+  "event.remind.form": "Boradiganlarga eslatish",
+  "event.remind.formHint": "“Boraman” deb javob bergan hamma o‘sha paytda eslatma oladi. Har kim o‘zinikini o‘zgartirishi mumkin.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Kalendarga qo‘shish",
+  "event.calendar.title": "Kalendarga qo‘shish",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Tadbir ma’lumotlari kiritilgan holda Google Calendar ni ochadi",
+  "event.calendar.file": "Kalendar fayli (.ics)",
+  "event.calendar.fileHint": "Apple Calendar, Outlook va ko‘pchilik kalendar ilovalari uchun",
+  "event.calendar.note": "Tadbirning nomi, vaqti va joyi Parley’dan siz tanlagan kalendarga o‘tadi.",
+  "event.calendar.saved": "Kalendar fayli saqlandi",
+  "event.calendar.from": "Parley suhbatidan",
+  "event.past.card": "Bu tadbir o‘tib ketgan",
   "doc.pages_one": "{count} sahifa",
   "doc.pages_other": "{count} sahifa",
   "doc.download": "Yuklab olish",
@@ -174,6 +241,24 @@ export const uz: Translation<typeof en> = {
   "voice.locked": "Yozilmoqda. Tugatgach, yuboring.",
   "voice.cancelled": "Yozuv o‘chirildi",
   "voice.level": "Ovoz darajasi",
+  "videoNote.record": "Video xabar yozish",
+  "videoNote.holdHint": "Video yozish uchun bosib turing, yuborish uchun qo‘yib yuboring",
+  "videoNote.switchToVideo": "Video xabarga o‘tish",
+  "videoNote.switchToVoice": "Ovozli xabarga o‘tish",
+  "videoNote.send": "Video xabarni yuborish",
+  "videoNote.flip": "Kamerani almashtirish",
+  "videoNote.camera": "Kamera ko‘rinishi",
+  "videoNote.time": "Yozilgan vaqt",
+  "videoNote.locked": "Video xabar yozilmoqda. Tugatgach, yuboring.",
+  "videoNote.hold": "Video xabar yozilmoqda. Yuborish uchun qo‘yib yuboring.",
+  "videoNote.limitSent": "Video xabarlar 1 daqiqagacha bo‘lishi mumkin, shuning uchun xabaringiz yuborildi.",
+  "videoNote.play": "Video xabarni ijro etish",
+  "videoNote.pause": "Video xabarni to‘xtatish",
+  "videoNote.length": "Video xabar · {length}",
+  "videoNote.load": "Video xabarni yuklash",
+  "videoNote.muted": "Ovozsiz ijro etilmoqda",
+  "videoNote.yours": "Sizning video xabaringiz",
+  "videoNote.theirs": "Video xabar",
   "mention.message": "{name} ga xabar",
   "mention.everyone": "Bu guruhdagi hamma",
   "mention.list": "Kimnidir eslatish",
@@ -204,6 +289,21 @@ export const uz: Translation<typeof en> = {
   "location.shareLive": "Jonli joylashuvni ulashish",
   "location.liveHint": "Parley bu qurilmada ochiq bo‘lganda, taxminan har 15 soniyada shu yerda yangilanadi.",
   "location.liveFor": "Jonli joylashuvni quyidagi vaqt uchun ulashish",
+  "location.openGoogle": "Google Maps da ochish",
+  "location.modes": "Nimani ulashish",
+  "location.mode.current": "Joriy",
+  "location.mode.live": "Jonli",
+  "location.mode.search": "Qidirish",
+  "location.mode.pin": "Joyni belgilash",
+  "location.searchPlaceholder": "Joy qidirish",
+  "location.searchTitle": "Joy qidirish",
+  "location.searchHint": "Joy yoki manzilni kiriting. Natijalar yozayotganingizda chiqadi.",
+  "location.searchEmpty": "“{query}” ga hech narsa mos kelmadi.",
+  "location.searchFailed": "Joy qidirish hozir mavjud emas. Biroz keyin qayta urinib ko‘ring.",
+  "location.sendPlace": "Bu joyni yuborish",
+  "location.pinHint": "Belgi yubormoqchi bo‘lgan joyingizda bo‘lguncha xaritani torting.",
+  "location.sendSpot": "Bu nuqtani yuborish",
+  "location.pinned": "Belgilangan joy",
   "emoji.smileys": "Smayllar",
   "emoji.gestures": "Imo-ishoralar",
   "emoji.hearts": "Yuraklar",
@@ -213,7 +313,7 @@ export const uz: Translation<typeof en> = {
   "emoji.gifs": "GIF lar",
   "emoji.stickers": "Stikerlar",
   "emoji.insert": "{emoji} qo‘shish",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Emoji qidirish",
   "emoji.recent": "Yaqinda ishlatilganlar",
   "emoji.activities": "Faoliyatlar",
@@ -237,11 +337,53 @@ export const uz: Translation<typeof en> = {
   "contactSheet.contacts": "Kontaktlar",
   "contactSheet.noMatch": "Hali hech kim mos kelmadi.",
   "contactSheet.empty": "Kimgadir yozganingiz yoki qo‘ng‘iroq qilganingizdan keyin kontaktlaringiz shu yerda ko‘rinadi.",
+  "sticker.search": "Stiker qidirish",
+  "sticker.searchNote": "Stikerlar nomlari bo‘yicha qidiradi",
+  "sticker.noResults": "“{query}” ga mos stiker yo‘q",
+  "sticker.sections": "Stiker to‘plamlari",
+  "sticker.recent": "Yaqinda",
+  "sticker.favourites": "Sevimlilar",
+  "sticker.yours": "Sizning stikerlaringiz",
+  "sticker.create": "Yaratish",
+  "sticker.createLabel": "Rasmdan stiker yaratish",
+  "sticker.sendNamed": "Stiker yuborish: {name}",
+  "sticker.sendPicture": "Bu stikerni yuborish",
+  "sticker.addFavourite": "Sevimlilarga qo‘shish",
+  "sticker.removeFavourite": "Sevimlilardan olib tashlash",
+  "sticker.favourited": "Sevimli stikerlarga qo‘shildi",
+  "sticker.unfavourited": "Sevimli stikerlardan olib tashlandi",
+  "sticker.favouriteFailed": "Bu stikerni ushbu qurilmada saqlab bo‘lmadi.",
+  "sticker.delete": "Stikerni o‘chirish",
+  "sticker.deleted": "Stiker o‘chirildi",
+  "sticker.credit": "Google’ning Noto Emoji to‘plamidan animatsiyali stikerlar, CC BY 4.0 litsenziyasi ostida",
+  "stickerMaker.title": "Yangi stiker",
+  "stickerMaker.preview": "Stikeringiz shunday ko‘rinadi",
+  "stickerMaker.hint": "Joylashtirish uchun rasmni suring. Kattalashtirish uchun ikki barmoqni yoying yoki slayderdan foydalaning.",
+  "stickerMaker.zoom": "Masshtab",
+  "stickerMaker.zoomIn": "Kattalashtirish",
+  "stickerMaker.zoomOut": "Kichraytirish",
+  "stickerMaker.shape": "Stiker shakli",
+  "stickerMaker.rounded": "Yumaloq burchakli",
+  "stickerMaker.cutOut": "Odamni kesib olish",
+  "stickerMaker.cutting": "Odam aniqlanmoqda…",
+  "stickerMaker.noPerson": "Bu rasmda kesib olinadigan odam yo‘q, shuning uchun u yumaloq burchakli qoladi.",
+  "stickerMaker.cutFailed": "Bu qurilmada kesib olish mavjud emas, shuning uchun u yumaloq burchakli qoladi.",
+  "stickerMaker.outline": "Oq kontur",
+  "stickerMaker.send": "Stikerni yuborish",
   "wallpaper.title": "Suhbat mavzusi",
   "wallpaper.applied": "{name} qo‘llandi",
   "wallpaper.chatOnly": "Suhbat mavzulari faqat shu suhbatga qo‘llanadi.",
   "wallpaper.defaultHint": "O‘zining mavzusi bo‘lmagan suhbatlar uchun ishlatiladi.",
   "wallpaper.default": "Standart",
+  "wallpaper.doodles": "Chizgilar",
+  "wallpaper.sage": "Shalfey",
+  "wallpaper.mint": "Yalpiz",
+  "wallpaper.sky": "Osmon",
+  "wallpaper.iris": "Savsan",
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Och pushti",
+  "wallpaper.peach": "Shaftoli",
+  "wallpaper.butter": "Sariyog‘",
   "wallpaper.paper": "Qog‘oz",
   "wallpaper.dusk": "Alacakaranlik",
   "wallpaper.ocean": "Okean",
@@ -268,11 +410,11 @@ export const uz: Translation<typeof en> = {
   "info.sentToChannel_one": "Bu kanaldagi yana {count} kishiga yuborilgan.",
   "info.sentToChannel_other": "Bu kanaldagi yana {count} kishiga yuborilgan.",
   "preview.deletedYou": "Siz bu xabarni o‘chirdingiz",
-  deleteOne: "Xabar o‘chirilsinmi?",
-  scrollDown: "Eng yangi xabarga o‘tish",
+  "deleteOne": "Xabar o‘chirilsinmi?",
+  "scrollDown": "Eng yangi xabarga o‘tish",
   "messages": "Xabarlar",
-  newBelow_one: "{count} ta yangi xabar",
-  newBelow_other: "{count} ta yangi xabar",
+  "newBelow_one": "{count} ta yangi xabar",
+  "newBelow_other": "{count} ta yangi xabar",
   "react.more": "Boshqa reaksiyalar",
   "react.title": "Reaksiyalar",
   "react.all": "Hammasi {count}",
@@ -309,399 +451,298 @@ export const uz: Translation<typeof en> = {
   "schedule.period": "AM yoki PM",
   "info.noTime": "Vaqt qayd etilmagan",
   "msg.privately": "Shaxsiy xabar yuborish",
-  "recordingVideoNames_one": "{names} video xabar yozmoqda",
-  "recordingVideoNames_other": "{names} video xabar yozmoqda",
-  "preview.videoNote": "Video xabar",
-  "videoNote.record": "Video xabar yozish",
-  "videoNote.holdHint": "Video yozish uchun bosib turing, yuborish uchun qo‘yib yuboring",
-  "videoNote.switchToVideo": "Video xabarga o‘tish",
-  "videoNote.switchToVoice": "Ovozli xabarga o‘tish",
-  "videoNote.send": "Video xabarni yuborish",
-  "videoNote.flip": "Kamerani almashtirish",
-  "videoNote.camera": "Kamera ko‘rinishi",
-  "videoNote.time": "Yozilgan vaqt",
-  "videoNote.locked": "Video xabar yozilmoqda. Tugatgach, yuboring.",
-  "videoNote.hold": "Video xabar yozilmoqda. Yuborish uchun qo‘yib yuboring.",
-  "videoNote.limitSent": "Video xabarlar 1 daqiqagacha bo‘lishi mumkin, shuning uchun xabaringiz yuborildi.",
-  "videoNote.play": "Video xabarni ijro etish",
-  "videoNote.pause": "Video xabarni to‘xtatish",
-  "videoNote.length": "Video xabar · {length}",
-  "videoNote.load": "Video xabarni yuklash",
-  "videoNote.muted": "Ovozsiz ijro etilmoqda",
-  "videoNote.yours": "Sizning video xabaringiz",
-  "videoNote.theirs": "Video xabar",
-  "intro.encrypted": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan. Ularni faqat shu suhbatdagi odamlar o‘qiy, tinglay yoki ulasha oladi.",
-  "intro.learnMore": "Batafsil",
-  "intro.encryptedGroup": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan. Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Hali o‘tmagan vaqtni tanlang.",
-  "wallpaper.doodles": "Chizgilar",
-  "wallpaper.sage": "Shalfey",
-  "wallpaper.mint": "Yalpiz",
-  "wallpaper.sky": "Osmon",
-  "wallpaper.iris": "Savsan",
-  "wallpaper.lavender": "Lavanda",
-  "wallpaper.blush": "Och pushti",
-  "wallpaper.peach": "Shaftoli",
-  "wallpaper.butter": "Sariyog‘",
-  "sticker.search": "Stiker qidirish",
-  "sticker.searchNote": "Stikerlar nomlari bo‘yicha qidiradi",
-  "sticker.noResults": "“{query}” ga mos stiker yo‘q",
-  "sticker.sections": "Stiker to‘plamlari",
-  "sticker.recent": "Yaqinda",
-  "sticker.favourites": "Sevimlilar",
-  "sticker.yours": "Sizning stikerlaringiz",
-  "sticker.create": "Yaratish",
-  "sticker.createLabel": "Rasmdan stiker yaratish",
-  "sticker.sendNamed": "Stiker yuborish: {name}",
-  "sticker.addFavourite": "Sevimlilarga qo‘shish",
-  "sticker.removeFavourite": "Sevimlilardan olib tashlash",
-  "sticker.favourited": "Sevimli stikerlarga qo‘shildi",
-  "sticker.unfavourited": "Sevimli stikerlardan olib tashlandi",
-  "sticker.favouriteFailed": "Bu stikerni ushbu qurilmada saqlab bo‘lmadi.",
-  "sticker.delete": "Stikerni o‘chirish",
-  "sticker.deleted": "Stiker o‘chirildi",
-  "sticker.credit": "Google’ning Noto Emoji to‘plamidan animatsiyali stikerlar, CC BY 4.0 litsenziyasi ostida",
-  "stickerMaker.title": "Yangi stiker",
-  "stickerMaker.preview": "Stikeringiz shunday ko‘rinadi",
-  "stickerMaker.hint": "Joylashtirish uchun rasmni suring. Kattalashtirish uchun ikki barmoqni yoying yoki slayderdan foydalaning.",
-  "stickerMaker.zoom": "Masshtab",
-  "stickerMaker.zoomIn": "Kattalashtirish",
-  "stickerMaker.zoomOut": "Kichraytirish",
-  "stickerMaker.shape": "Stiker shakli",
-  "stickerMaker.rounded": "Yumaloq burchakli",
-  "stickerMaker.cutOut": "Odamni kesib olish",
-  "stickerMaker.cutting": "Odam aniqlanmoqda…",
-  "stickerMaker.noPerson": "Bu rasmda kesib olinadigan odam yo‘q, shuning uchun u yumaloq burchakli qoladi.",
-  "stickerMaker.cutFailed": "Bu qurilmada kesib olish mavjud emas, shuning uchun u yumaloq burchakli qoladi.",
-  "stickerMaker.outline": "Oq kontur",
-  "stickerMaker.send": "Stikerni yuborish",
-  "sticker.sendPicture": "Bu stikerni yuborish",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Ko‘p marta yo‘naltirilgan",
+  "forward.search": "Suhbatlardan qidirish",
+  "forward.picked": "Tanlangan suhbatlar",
+  "forward.chats": "Suhbatlar",
+  "forward.unpick": "{name} ni olib tashlash",
+  "forward.send": "Yuborish",
+  "forward.count": "{max} tadan {n} tasi",
+  "forward.pickOne": "Bitta suhbatni tanlang",
+  "forward.pickUpTo": "{count} tagacha suhbat tanlang",
+  "forward.forwardedNote": "Bu avval yo‘naltirilgan, shuning uchun bir vaqtda faqat bitta guruhga yuborish mumkin.",
+  "forward.manyNote": "Ko‘p marta yo‘naltirilgan. Mish-mishlar tarqalishini sekinlatish uchun bir vaqtda faqat bitta suhbatga yuborish mumkin.",
+  "forward.limitChats": "Bir vaqtda {count} tagacha suhbatga yo‘naltirish mumkin",
+  "forward.limitGroups": "Yo‘naltirilgan xabar bir vaqtda faqat bitta guruhga yuborilishi mumkin",
+  "forward.noMatch": "“{query}” ga mos suhbat yo‘q",
+  "forward.noChats": "Yo‘naltirish uchun hali suhbatlar yo‘q",
+  "forward.doneChats_one": "{count} ta suhbatga yo‘naltirildi",
+  "forward.doneChats_other": "{count} ta suhbatga yo‘naltirildi",
+  "searchWeb.action": "Internetdan qidirish",
+  "searchWeb.title": "Internetdan qidirilsinmi?",
+  "searchWeb.body": "Bu xabarning so‘zlari Parley’dan tashqarida, yangi oynada Google’ga yuboriladi, shunda ularning rost-yolg‘onligini tekshirishingiz mumkin. Suhbatdan boshqa hech narsa ular bilan birga ketmaydi.",
+  "searchWeb.go": "Qidirish",
+  "preview.payment": "To‘lov",
+  "preview.paymentRequest": "To‘lov so‘rovi",
+  "pay.preview.request": "{amount} so‘rovi",
+  "pay.preview.send": "{amount} to‘lov",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "To‘lov",
+  "pay.copyId": "UPI ID ni nusxalash",
+  "pay.note.unverified": "Parley pul o‘tkazmaydi va to‘lovlarni ko‘ra olmaydi. “To‘langan” va “Qabul qilindi” — odamlar shu yerda bosadigan tugmalar, shuning uchun ularga tayanishdan oldin UPI ilovangiz yoki bankingizni tekshiring.",
+  "pay.note.appRefuses": "UPI ilovangiz bu to‘lovni ochmasa, {id} ga ilovaning o‘zidan to‘lang yoki QR kodni skanerlang.",
+  "pay.chooser": "Quyidagi bilan to‘lash",
+  "pay.payShare": "{amount} to‘lash",
+  "pay.payWithUpi": "UPI bilan to‘lash",
+  "pay.iPaid": "To‘ladim",
+  "pay.shareId": "UPI ID imni ulashish",
+  "pay.shared": "UPI ID ingiz kartada",
+  "pay.received": "Qabul qilindi",
+  "pay.notReceived": "Qabul qilinmadi",
+  "pay.label.send": "To‘lov",
+  "pay.label.split_one": "Hisobni bo‘lish · {count} kishi",
+  "pay.label.split_other": "Hisobni bo‘lish · {count} kishi",
+  "pay.label.request": "To‘lov so‘rovi",
+  "pay.stranger.title": "{name} kontaktlaringizda yo‘q.",
+  "pay.stranger.body": "Faqat tanish odamlarga to‘lang.",
+  "pay.stranger.bodySend": "Pul olish uchun hech qachon PIN yoki kod kerak bo‘lmaydi.",
+  "pay.details": "Tafsilotlar",
+  "pay.detailsTitle": "To‘lov tafsilotlari",
+  "pay.qr.title": "UPI bilan to‘lash",
+  "pay.qr.noApp": "Bu telefonda UPI ilovasi ochilmadi. Bu kodni UPI ilovasi bor telefondan skanerlang.",
+  "pay.noAppToast": "Bu telefonda UPI ilovasi yo‘q. Kartaning Tafsilotlarida boshqa telefondan skanerlash uchun QR kodi bor.",
+  "pay.qr.to": "{name} ga",
+  "pay.qr.toFor": "{name} ga · {note}",
+  "pay.qr.label": "{name} ga {amount} to‘lash uchun UPI QR kodi",
+  "pay.qr.scan": "Istalgan UPI ilovasi bilan skanerlang",
+  "pay.qr.scanShare": "Boshqa telefondan {amount} to‘lash uchun skanerlang",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Tanimaydigan odamga to‘laysizmi?",
+  "pay.strangerSheet.body": "{name} kontaktlaringizda yo‘q. Firibgarlar haqiqiyga o‘xshash to‘lov so‘rovlarini yuboradi: faqat bu kim ekanini va nima uchunligini bilsangiz to‘lang.",
+  "pay.strangerSheet.tip1": "UPI ilovangiz kimning hisobiga to‘layotganingizni ko‘rsatadi. PIN kiritishdan oldin ismni tekshiring.",
+  "pay.strangerSheet.tip2": "Pul olish uchun UPI PIN kodingizni hech qachon kiritmaysiz.",
+  "pay.strangerSheet.payAnyway": "Baribir to‘lash",
+  "pay.cancel.title": "Bu so‘rov bekor qilinsinmi?",
+  "pay.cancel.body": "Kartada bekor qilingani ko‘rsatiladi va Parley orqali hech kim uni to‘lay olmaydi.",
+  "pay.cancel.action": "So‘rovni bekor qilish",
+  "pay.cancel.sendTitle": "Bu to‘lov bekor qilinsinmi?",
+  "pay.cancel.sendBody": "Kartada bekor qilingani ko‘rsatiladi. Agar UPI ilovangizda allaqachon to‘lagan bo‘lsangiz, bu uni qaytarmaydi.",
+  "pay.cancel.sendAction": "To‘lovni bekor qilish",
+  "pay.status.due": "Hali to‘lanmagan",
+  "pay.status.dueYou": "Hali to‘lanmagan",
+  "pay.status.waiting": "{name} to‘lashini kutmoqda",
+  "pay.status.paid": "To‘langan · {name} tasdiqlashini kutmoqda",
+  "pay.status.paidYou": "To‘langan · tasdiqlashingizni kutmoqda",
+  "pay.status.received": "Qabul qilindi · {name} tasdiqladi",
+  "pay.status.receivedYou": "Qabul qilindi · siz tasdiqladingiz",
+  "pay.status.missing": "{name} yetib kelmaganini aytmoqda",
+  "pay.status.missingYou": "Siz yetib kelmagan dedingiz",
+  "pay.status.declined": "{name} rad etdi",
+  "pay.status.declinedYou": "Siz rad etdingiz",
+  "pay.status.askedId": "{name} sizga to‘lamoqchi. Pulni olish uchun UPI ID ingizni ulashing.",
+  "pay.status.waitingId": "{name} ning UPI ID si kutilmoqda",
+  "pay.status.cancelled": "{name} bu so‘rovni bekor qildi",
+  "pay.status.cancelledYou": "Siz bu so‘rovni bekor qildingiz",
+  "pay.status.cancelledSend": "{name} bu to‘lovni bekor qildi",
+  "pay.status.cancelledSendYou": "Siz bu to‘lovni bekor qildingiz",
+  "pay.status.cancelledSplit": "Bekor qilindi",
+  "pay.tally": "{total} tadan {received} tasi qabul qilindi",
+  "pay.confirmShort": "Tasdiqlash",
+  "pay.chip.due": "To‘lanmagan",
+  "pay.chip.paid": "To‘langan",
+  "pay.chip.received": "Qabul qilindi",
+  "pay.chip.missing": "Qabul qilinmadi",
+  "pay.chip.declined": "Rad etilgan",
+  "pay.paid.title": "To‘langan deb belgilash",
+  "pay.paid.body": "{name} ga {amount} to‘laganingizni bildiring. Undan yetib kelganini tasdiqlash so‘raladi.",
+  "pay.paid.utr": "UPI tranzaksiya ID si (ixtiyoriy)",
+  "pay.paid.utrHint": "To‘lovdan keyin UPI ilovangiz ko‘rsatadigan 12 raqamli UTR yoki tranzaksiya ID si.",
+  "pay.paid.notYet": "Hali emas",
+  "pay.confirm.title": "{name} dan to‘lov",
+  "pay.confirm.said": "{name} sizga {amount} to‘laganini aytmoqda. U hisobingizga tushdimi?",
+  "pay.confirm.notSaid": "{name} hali {amount} to‘laganini aytmagan. Agar u sizga boshqa yo‘l bilan yetib kelgan bo‘lsa, qabul qilindi deb belgilang.",
+  "pay.confirm.check": "Avval UPI ilovangiz yoki bankingizni tekshiring: Parley to‘lovlarni ko‘ra olmaydi.",
+  "pay.utr": "Tranzaksiya ID si",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
+  "pay.detail.paid": "To‘langan · {time}",
+  "pay.detail.received": "Qabul qilindi · {time}",
+  "pay.detail.missing": "Qabul qilinmadi · {time}",
+  "pay.payTo": "Kimga to‘lash",
+  "pay.noIdYet": "UPI ID hali ulashilmagan",
+  "pay.from": "Kimdan",
+  "pay.who": "Kim to‘laydi",
+  "pay.markReceived": "Qabul qilindi deb belgilash",
+  "pay.unpaid": "Hali to‘lamadim",
+  "pay.decline": "So‘rovni rad etish",
+  "pay.declineSend": "To‘lovni rad etish",
+  "pay.sheetTitle": "To‘lov",
+  "pay.form.request": "Pul so‘rash",
+  "pay.form.send": "Pul yuborish",
+  "pay.form.payWho": "Kimga to‘laysiz?",
+  "pay.form.total": "Jami",
+  "pay.form.amount": "Summa",
+  "pay.form.limit": "Bir to‘lovga {max} gacha",
+  "pay.form.each_one": "1 kishidan {each}",
+  "pay.form.each_other": "{count} kishining har biridan {each}",
+  "pay.form.eachWithYou_one": "Har biri {each}, siz bilan {count} qismga bo‘lingan",
+  "pay.form.eachWithYou_other": "Har biri {each}, siz bilan {count} qismga bo‘lingan",
+  "pay.form.notePlaceholder": "Nima uchun? (ixtiyoriy)",
+  "pay.form.note": "Izoh",
+  "pay.form.splitWith": "Kim bilan bo‘lish",
+  "pay.form.all": "Hammasi",
+  "pay.form.none": "Hech kim",
+  "pay.form.equally": "Teng",
+  "pay.form.custom": "Boshqa summalar",
+  "pay.form.withMe": "Mening ulushimni hisoblash",
+  "pay.form.withMeSub": "Hisobni siz to‘ladingiz va o‘z ulushingizni o‘zingizda qoldirasiz",
+  "pay.form.shareOf": "{name} ning ulushi",
+  "pay.form.paidTo": "UPI ID ingizga to‘lanadi",
+  "pay.form.change": "O‘zgartirish",
+  "pay.form.savedForNext": "Keyingi safar uchun Sozlamalar → To‘lovlar bo‘limida saqlandi. Odamlar uni faqat siz yuborgan kartalarda ko‘radi.",
+  "pay.form.idFromCard": "{name} yuborgan to‘lov kartasidan",
+  "pay.form.noIdKnown": "{name} siz bilan hali UPI ID ni ulashmagan. Parley uni kartada so‘raydi va u ulashgach, to‘lay olasiz.",
+  "pay.form.footnote": "To‘lovni o‘z UPI ilovangizda to‘laysiz va qabul qilasiz. Parley bank ma’lumotlaringiz yoki PIN kodingizni hech qachon ko‘rmaydi.",
+  "pay.form.pickSomeone": "Kamida bitta odamni tanlang.",
+  "pay.form.pickPayee": "Kimga to‘layotganingizni tanlang.",
+  "pay.form.enterAmount": "Summani kiriting.",
+  "pay.form.range": "{min} va {max} oralig‘ida summa kiriting.",
+  "pay.form.shareRange": "Har bir kishining ulushi {min} va {max} oralig‘ida bo‘lishi kerak.",
+  "pay.form.requestAmount": "{amount} so‘rash",
+  "pay.form.requestAction": "Pul so‘rash",
+  "pay.form.payAmount": "{amount} to‘lash",
+  "pay.form.payAction": "To‘lash",
+  "pay.form.askId": "{name} dan UPI ID sini so‘rash",
+  "wallpaper.tabs": "Mavzu bo‘limlari",
+  "wallpaper.tabBackground": "Fon",
+  "wallpaper.tabChat": "Suhbat",
+  "wallpaper.bubble.classic": "Klassik",
+  "wallpaper.bubble.soft": "Yumshoq",
+  "wallpaper.bubble.outline": "Kontur",
+  "wallpaper.bubble.glass": "Shisha",
+  "wallpaper.bubble.sharp": "O‘tkir",
+  "wallpaper.bubble.pill": "Kapsula",
+  "wallpaper.bubble.plain": "Oddiy",
+  "wallpaper.bubble.original": "Asl",
+  "wallpaper.bubble.candy": "Konfet",
+  "wallpaper.bubble.forest": "O‘rmon",
+  "wallpaper.bubbleApplied": "{name} uslubi qo‘llandi",
+  "wallpaper.bubbleGroup": "Xabar uslublari",
+  "wallpaper.bubbleColours": "Ranglar",
+  "wallpaper.customColour": "O‘zingizning rangingiz",
+  "wallpaper.hue": "Tus",
+  "wallpaper.shade": "To‘yinganlik va yorqinlik",
+  "wallpaper.bubbleHint": "Sizning xabarlaringiz va olgan xabarlaringiz shu uslubda ko‘rinadi.",
+  "wallpaper.bubbleDefault": "Standart ({name})",
+  "wallpaper.uploadTile": "Yuklash",
+  "wallpaper.cat.basic": "Asosiy",
+  "wallpaper.poppy": "Lolaqizg‘aldoq",
+  "wallpaper.reeds": "Qamish",
+  "wallpaper.wheat": "Bug‘doy",
+  "wallpaper.dots": "Nuqtalar",
+  "wallpaper.grid": "To‘r",
+  "wallpaper.waves": "To‘lqinlar",
+  "wallpaper.rings": "Halqalar",
+  "wallpaper.circles": "Doiralar",
+  "wallpaper.triangles": "Uchburchaklar",
+  "wallpaper.diamonds": "Romblar",
+  "wallpaper.cream": "Qaymoq",
+  "wallpaper.stone": "Tosh",
+  "wallpaper.coral": "Marjon",
+  "wallpaper.teal": "Moviy-yashil",
+  "wallpaper.rose": "Atirgul",
+  "wallpaper.fog": "Tuman",
+  "wallpaper.sand": "Qum",
+  "wallpaper.pearl": "Marvarid",
+  "wallpaper.cat.shapes": "Shakllar",
+  "wallpaper.fern": "Paporotnik",
+  "wallpaper.olive": "Zaytun",
+  "wallpaper.arches": "Yoylar",
+  "wallpaper.bands": "Chiziqlar",
+  "wallpaper.blocks": "Bloklar",
+  "wallpaper.orbit": "Orbita",
+  "wallpaper.cat.art": "San’at asarlari",
+  "wallpaper.leaves": "Barglar",
+  "wallpaper.sleepyOtter": "Mudroq suvsar",
+  "wallpaper.paperBoats": "Qog‘oz qayiqlar",
+  "wallpaper.mossHillside": "Moxli tepalik",
+  "wallpaper.tangerineDunes": "Mandarin qumtepalari",
+  "wallpaper.blueTiles": "Ko‘k kafellar",
+  "wallpaper.cherryBlossom": "Gilos guli",
+  "wallpaper.nightHarbour": "Tungi bandargoh",
+  "wallpaper.lavenderClouds": "Lavanda bulutlari",
+  "wallpaper.mistyPines": "Tumanli qarag‘aylar",
+  "wallpaper.openOcean": "Ochiq okean",
+  "wallpaper.creamMarble": "Qaymoq marmar",
+  "wallpaper.linenPaper": "Zig‘ir qog‘oz",
+  "wallpaper.rainyNight": "Yomg‘irli tun",
+  "wallpaper.desertDunes": "Cho‘l qumtepalari",
+  "wallpaper.inkMountains": "Siyoh tog‘lar",
+  "wallpaper.plumSilk": "Olxo‘ri ipak",
+  "wallpaper.watercolourWash": "Akvarel bo‘yoq",
+  "wallpaper.milkyWayLake": "Somon yo‘li ko‘li",
+  "wallpaper.northernLights": "Shimoliy yog‘du",
+  "wallpaper.autumnBirches": "Kuzgi qayinlar",
   "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.monsteraShadow": "Monstera soyasi",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Bog‘",
+  "wallpaper.scribbles": "Eskiz",
+  "wallpaper.bars": "Ustunlar",
+  "wallpaper.moon": "Oy",
+  "wallpaper.bubble.sticker": "Stiker",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.bubble.auto": "Mavzuga moslash",
+  "wallpaper.cat.basics": "Asosiy",
+  "wallpaper.cat.colours": "Ranglar",
+  "wallpaper.cat.custom": "O‘zingizning rangingiz",
+  "wallpaper.cat.live": "Jonli",
+  "wallpaper.cat.photos": "Rasmlaringiz",
+  "wallpaper.custom": "O‘zingizning rangingiz",
+  "wallpaper.custom.brightness": "Yorqinlik",
+  "wallpaper.custom.swatch": "{n}-rang",
+  "wallpaper.live": "Jonli",
+  "wallpaper.aurora": "Qutb yog‘dusi",
+  "wallpaper.tide": "Suv oqimi",
+  "wallpaper.glow": "Nur",
+  "wallpaper.select": "Tanlash",
+  "wallpaper.cancel": "Bekor qilish",
+  "wallpaper.selected": "{n} ta tanlandi",
+  "wallpaper.deleteSelected": "O‘chirish ({n})",
+  "wallpaper.photosDeleted": "Rasmlar o‘chirildi",
+  "wallpaper.photoN": "{n}-rasm",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "{count} sahifadan {n}-sahifa",
+  "pdf.cantOpen": "Bu PDF ni bu yerda ochib bo‘lmaydi.",
+  "pdf.share": "Ulashish",
+  "pdf.zoomIn": "Kattalashtirish",
+  "pdf.zoomOut": "Kichraytirish",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley bu turdagi faylni ko‘rsata olmaydi. Uni boshqa ilovada oching yoki saqlang.",
+  "doc.openElsewhere": "Boshqa ilovada ochish",
+  "doc.cantRead": "Bu faylni bu yerda ko‘rsatib bo‘lmaydi.",
+  "doc.cutShort": "Uzun faylning boshi ko‘rsatilmoqda. Hammasini ko‘rish uchun uni saqlang.",
+  "pinSheet.always": "Men bekor qilgunimcha",
+  "pinned.noEnd": "Kimdir mahkamlashni bekor qilgunicha",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Ovoz berish yopiladi",
+  "poll.end.never": "Hech qachon",
+  "poll.end.hour": "1 soatdan keyin",
+  "poll.end.day": "24 soatdan keyin",
+  "poll.end.threeDays": "3 kundan keyin",
+  "poll.end.week": "7 kundan keyin",
+  "poll.endsAt": "{choice} · {when} yopiladi",
+  "poll.closed": "Ovoz berish yopildi",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} ning xavfsizlik raqami o‘zgardi. Tekshirish uchun bosing.",
 };

@@ -188,13 +188,14 @@ export async function generateViewport(): Promise<Viewport> {
     // screen and the message box sits just above the keys (Chrome's default only shrinks the visible part and slides the
     // whole page up under the status bar). Safari keeps its own way.
     interactiveWidget: "resizes-content",
+    // A schedule is decided on the device's clock, so the server starts it like Automatic and the head script settles it.
     themeColor:
-      theme === "auto"
+      theme === "auto" || theme === "schedule"
         ? [
             { media: "(prefers-color-scheme: light)", color: THEME_BAR.light },
             { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark },
           ]
-        : THEME_BAR[theme],
+        : THEME_BAR[theme === "dark" ? "dark" : "light"],
   };
 }
 

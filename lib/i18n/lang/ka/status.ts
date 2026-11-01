@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ka: Translation<typeof en> = {
-  privacyButton: "სტატუსის კონფიდენციალურობა",
-  newText: "ახალი ტექსტური სტატუსი",
+  "privacyButton": "სტატუსის კონფიდენციალურობა",
+  "newText": "ახალი ტექსტური სტატუსი",
   "mine.title": "ჩემი სტატუსი",
   "mine.label_one": "ჩემი სტატუსი, {count} განახლება",
   "mine.label_other": "ჩემი სტატუსი, {count} განახლება",
@@ -12,19 +12,19 @@ export const ka: Translation<typeof en> = {
   "mine.summary_other": "{count} განახლება · {time}",
   "mine.tapToAdd": "შეეხეთ სტატუსის დასამატებლად",
   "mine.addMore": "ჩემს სტატუსში დამატება",
-  recent: "ბოლო განახლებები",
-  viewed: "ნანახი განახლებები",
-  muted: "დადუმებული განახლებები",
+  "recent": "ბოლო განახლებები",
+  "viewed": "ნანახი განახლებები",
+  "muted": "დადუმებული განახლებები",
   "empty.title": "თქვენი კონტაქტებისგან ჯერ განახლებები არ არის",
   "empty.text": "დასაწყებად გააზიარეთ აზრი, ფოტო ან მოკლე ვიდეო.",
-  mute: "განახლებების დადუმება",
-  unmute: "განახლებების დადუმების მოხსნა",
-  mutedToast: "{name} განახლებები დადუმებულია",
-  unmutedToast: "{name} განახლებები ისევ ჩართულია",
-  newUpdate: "ახალი განახლება",
+  "mute": "განახლებების დადუმება",
+  "unmute": "განახლებების დადუმების მოხსნა",
+  "mutedToast": "{name} განახლებები დადუმებულია",
+  "unmutedToast": "{name} განახლებები ისევ ჩართულია",
+  "newUpdate": "ახალი განახლება",
   "tile.photo": "ფოტოს განახლება",
   "tile.video": "ვიდეოს განახლება",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} განახლება",
   "tile.labelMany_other": "{name}: {what}, {count} განახლება",
   "tile.more": "მეტი: {name}",
@@ -72,7 +72,7 @@ export const ka: Translation<typeof en> = {
   "story.views_other": "{count} ნახვა",
   "story.reactions_one": "{count} რეაქცია",
   "story.reactions_other": "{count} რეაქცია",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "სწრაფი რეაქციები",
   "story.reactWith": "რეაგირება: {emoji}",
   "story.moreReactions": "მეტი რეაქცია",
@@ -123,22 +123,11 @@ export const ka: Translation<typeof en> = {
   "mine.retryLabel": "ჩემი სტატუსი: განახლება არ გაიგზავნა. სცადეთ ხელახლა",
   "mine.discard": "არ გაგზავნილი განახლების წაშლა",
   "time.justNow": "ახლახან",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "დახურვა გაზიარების გარეშე",
   "compose.emoji": "ემოჯი",
   "compose.font": "შრიფტი: {name}",
   "compose.backgrounds": "ფონები",
-  "compose.audience": "ვის შეუძლია ამის ნახვა: {audience}",
-  "compose.tooLongTitle": "ვიდეოს ხანგრძლივობა: {length}",
-  "compose.tooLongText": "ვიდეო სტატუსი შეიძლება იყოს მაქსიმუმ {max} წამი. აირჩიეთ უფრო მოკლე კლიპი.",
-  "compose.chooseAnother": "სხვა ვიდეოს არჩევა",
-  "font.sans": "სუფთა",
-  "font.serif": "სერიფული",
-  "font.hand": "ხელნაწერი",
-  "font.condensed": "ვიწრო",
-  "font.mono": "ბეჭდვითი",
-  "story.more": "დამატებითი პარამეტრები",
-  "story.message": "წერა: {name}",
   "bg.teal": "ზღვისფერი",
   "bg.green": "მწვანე",
   "bg.blue": "ლურჯი",
@@ -152,98 +141,109 @@ export const ka: Translation<typeof en> = {
   "bg.slate": "ფიქლისფერი",
   "bg.midnight": "მუქი ლურჯი",
   "bg.cream": "კრემისფერი",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ვის შეუძლია ამის ნახვა: {audience}",
+  "compose.tooLongTitle": "ვიდეოს ხანგრძლივობა: {length}",
+  "compose.tooLongText": "ვიდეო სტატუსი შეიძლება იყოს მაქსიმუმ {max} წამი. აირჩიეთ უფრო მოკლე კლიპი.",
+  "compose.chooseAnother": "სხვა ვიდეოს არჩევა",
+  "font.sans": "სუფთა",
+  "font.serif": "სერიფული",
+  "font.hand": "ხელნაწერი",
+  "font.condensed": "ვიწრო",
+  "font.mono": "ბეჭდვითი",
+  "story.more": "დამატებითი პარამეტრები",
+  "story.message": "წერა: {name}",
+  "story.collageFrom_one": "{name}-ის კოლაჟი {count} ფოტოსგან",
+  "story.collageFrom_other": "{name}-ის კოლაჟი {count} ფოტოსგან",
+  "tile.voice": "ხმოვანი განახლება",
+  "tile.collage": "კოლაჟის განახლება",
+  "compose.removeLink": "ბმულის გადახედვის წაშლა",
+  "compose.videoSmaller": "დაახლოებით {size} შემცირების შემდეგ",
+  "mention.list": "ადამიანები მოსახსენიებლად",
+  "mention.add": "ვინმეს მოხსენიება",
+  "mention.you": "მოგიხსენიეს",
+  "mention.alert": "{name}-მა თქვენი სახელი ახსენა თავის სტატუსში",
+  "mention.alertBody": "სტატუსის განახლება",
+  "reshare.from": "ხელახლა გაზიარებულია: {name}",
+  "reshare.button": "ხელახლა გაზიარება",
+  "reshare.failed": "ამ განახლების გახსნა ხელახლა გასაზიარებლად ვერ მოხერხდა.",
+  "reshare.gone": "ეს განახლება აღარ არის ხელმისაწვდომი.",
+  "sticker.add": "კითხვის ან გამოკითხვის დამატება",
+  "sticker.title": "სტიკერის დამატება",
+  "sticker.editTitle": "სტიკერის შეცვლა",
+  "sticker.remove": "სტიკერის წაშლა",
+  "sticker.kind": "სტიკერი",
+  "sticker.question": "კითხვა",
+  "sticker.poll": "გამოკითხვა",
+  "sticker.questionDefault": "მკითხეთ ნებისმიერი რამ",
+  "sticker.questionLabel": "თქვენი კითხვა",
+  "sticker.questionNote": "პასუხები თქვენს ჩატებში პირადი პასუხების სახით მოგივათ. სხვა მათ ვერავინ ხედავს.",
+  "sticker.pollQuestion": "დასვით კითხვა",
+  "sticker.pollNote": "შედეგებს და იმას, ვინ რას მისცა ხმა, მხოლოდ თქვენ ხედავთ. ხმები ბოლომდე დაშიფრულია.",
+  "sticker.answerPlaceholder": "დაწერეთ რამე…",
+  "sticker.answerLabel": "უპასუხეთ {name}-ის კითხვას",
+  "sticker.answerSend": "პასუხის გაგზავნა",
+  "sticker.answerSent": "გაიგზავნა: {name}",
+  "sticker.answersToChats": "პასუხები თქვენს ჩატებში მოვა",
+  "sticker.votes_one": "{count} ხმა",
+  "sticker.votes_other": "{count} ხმა",
+  "sticker.votesFor_one": "{count} ხმა",
+  "sticker.votesFor_other": "{count} ხმა",
+  "sticker.noVotes": "ხმები ჯერ არ არის",
+  "sticker.onlyOwner": "შედეგებს მხოლოდ {name} ხედავს",
+  "sticker.onlyYou": "შედეგებს მხოლოდ თქვენ ნახავთ",
+  "sticker.results": "გამოკითხვის შედეგები",
+  "sticker.votersFor": "ვინ მისცა ხმა ვარიანტს: {option}",
+  "sticker.voted": "თქვენ ხმა მიეცით ვარიანტს: {option}",
+  "voice.title": "ახალი ხმოვანი განახლება",
+  "voice.record": "ხმოვანი განახლების ჩაწერა",
+  "voice.prompt": "თქვით რამე",
+  "voice.hint": "მაქსიმუმ {max} წამი",
+  "voice.start": "ჩაწერის დაწყება",
+  "voice.stop": "ჩაწერის შეჩერება",
+  "voice.recording": "იწერება…",
+  "voice.ready": "მოუსმინეთ და გააზიარეთ",
+  "voice.again": "ხელახლა ჩაწერა",
+  "voice.play": "დაკვრა",
+  "voice.pause": "პაუზა",
+  "voice.share": "ხმოვანი განახლების გაზიარება",
+  "collage.open": "კოლაჟის შექმნა",
+  "collage.title": "ახალი კოლაჟი",
+  "collage.layouts": "განლაგებები",
+  "collage.layout.2-cols": "გვერდიგვერდ",
+  "collage.layout.2-rows": "ერთი მეორის ზემოთ",
+  "collage.layout.3-top": "ერთი დიდი, ორი ქვემოთ",
+  "collage.layout.3-rows": "სამი რიგი",
+  "collage.layout.3-side": "ერთი მაღალი, ორი მის გვერდით",
+  "collage.layout.4-grid": "ოთხის ბადე",
+  "collage.layout.4-top": "ერთი დიდი, სამი ქვემოთ",
+  "collage.layout.4-rows": "ოთხი რიგი",
+  "collage.layout.5-split": "ორი ზემოთ, სამი ქვემოთ",
+  "collage.layout.5-top": "ერთი დიდი, ოთხი ქვემოთ",
+  "collage.layout.6-grid": "ორი სვეტი, სამი რიგი",
+  "collage.layout.6-tall": "სამი სვეტი, ორი რიგი",
+  "collage.photo": "ფოტო {n} {count}-დან",
+  "collage.swap": "შემდეგ ფოტოსთან გაცვლა",
+  "collage.remove": "ამ ფოტოს ამოღება",
+  "collage.add": "ფოტოების დამატება",
+  "collage.share": "კოლაჟის გაზიარება",
+  "collage.tooMany": "კოლაჟში მაქსიმუმ {max} ფოტო შეიძლება იყოს.",
+  "collage.needTwo": "აირჩიეთ {min}–{max} ფოტო კოლაჟისთვის.",
   "strip.yourStory": "თქვენი ისტორია",
   "empty.addStory": "ისტორიის დამატება",
   "story.replyPill": "შეტყობინების გაგზავნა",
   "story.seenBy": "ნანახია",
   "compose.tools": "ისტორიის ხელსაწყოები",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "მუსიკა",
+  "music.add": "მუსიკის დამატება",
+  "music.change": "მუსიკა: {title}. შეცვლა",
+  "music.remove": "მუსიკის წაშლა",
+  "music.choose": "აირჩიეთ სიმღერა",
+  "music.chooseNote": "თქვენს ტელეფონზე ან კომპიუტერზე არსებული მუსიკიდან. თქვენ მიერ არჩეული 15 წამი თქვენს განახლებასთან ერთად დაუკრავს.",
+  "music.tooBig": "ეს ფაილი ძალიან დიდია. აირჩიეთ 60 MB-ზე ნაკლები სიმღერა.",
+  "music.unreadable": "ამ ფაილის დაკვრა შეუძლებელია. აირჩიეთ სხვა სიმღერა.",
+  "music.listen": "მოსმენა",
+  "music.stop": "გაჩერება",
+  "music.part": "სიმღერის ნაწილი, რომელიც დაუკრავს",
+  "music.dragNote": "გადაათრიეთ სიმღერაზე, რომ აირჩიოთ 15 წამი, რომელიც დაუკრავს.",
+  "music.another": "სხვის არჩევა",
 };

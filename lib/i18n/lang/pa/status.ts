@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const pa: Translation<typeof en> = {
-  privacyButton: "ਸਟੇਟਸ ਗੋਪਨੀਅਤਾ",
-  newText: "ਨਵਾਂ ਟੈਕਸਟ ਅੱਪਡੇਟ",
+  "privacyButton": "ਸਟੇਟਸ ਗੋਪਨੀਅਤਾ",
+  "newText": "ਨਵਾਂ ਟੈਕਸਟ ਅੱਪਡੇਟ",
   "mine.title": "ਮੇਰਾ ਸਟੇਟਸ",
   "mine.label_one": "ਮੇਰਾ ਸਟੇਟਸ, {count} ਅੱਪਡੇਟ",
   "mine.label_other": "ਮੇਰਾ ਸਟੇਟਸ, {count} ਅੱਪਡੇਟ",
@@ -12,19 +12,19 @@ export const pa: Translation<typeof en> = {
   "mine.summary_other": "{count} ਅੱਪਡੇਟ · {time}",
   "mine.tapToAdd": "ਸਟੇਟਸ ਅੱਪਡੇਟ ਜੋੜਨ ਲਈ ਦਬਾਓ",
   "mine.addMore": "ਮੇਰੇ ਸਟੇਟਸ ਵਿੱਚ ਜੋੜੋ",
-  recent: "ਤਾਜ਼ਾ ਅੱਪਡੇਟ",
-  viewed: "ਦੇਖੇ ਗਏ ਅੱਪਡੇਟ",
-  muted: "ਮਿਊਟ ਕੀਤੇ ਅੱਪਡੇਟ",
+  "recent": "ਤਾਜ਼ਾ ਅੱਪਡੇਟ",
+  "viewed": "ਦੇਖੇ ਗਏ ਅੱਪਡੇਟ",
+  "muted": "ਮਿਊਟ ਕੀਤੇ ਅੱਪਡੇਟ",
   "empty.title": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵੱਲੋਂ ਅਜੇ ਕੋਈ ਅੱਪਡੇਟ ਨਹੀਂ",
   "empty.text": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਵਿਚਾਰ, ਫ਼ੋਟੋ ਜਾਂ ਛੋਟੀ ਵੀਡੀਓ ਸਾਂਝੀ ਕਰੋ।",
-  mute: "ਅੱਪਡੇਟ ਮਿਊਟ ਕਰੋ",
-  unmute: "ਅੱਪਡੇਟ ਅਨਮਿਊਟ ਕਰੋ",
-  mutedToast: "{name} ਦੇ ਅੱਪਡੇਟ ਮਿਊਟ ਕੀਤੇ ਗਏ",
-  unmutedToast: "{name} ਦੇ ਅੱਪਡੇਟ ਅਨਮਿਊਟ ਕੀਤੇ ਗਏ",
-  newUpdate: "ਨਵਾਂ ਅੱਪਡੇਟ",
+  "mute": "ਅੱਪਡੇਟ ਮਿਊਟ ਕਰੋ",
+  "unmute": "ਅੱਪਡੇਟ ਅਨਮਿਊਟ ਕਰੋ",
+  "mutedToast": "{name} ਦੇ ਅੱਪਡੇਟ ਮਿਊਟ ਕੀਤੇ ਗਏ",
+  "unmutedToast": "{name} ਦੇ ਅੱਪਡੇਟ ਅਨਮਿਊਟ ਕੀਤੇ ਗਏ",
+  "newUpdate": "ਨਵਾਂ ਅੱਪਡੇਟ",
   "tile.photo": "ਫ਼ੋਟੋ ਅੱਪਡੇਟ",
   "tile.video": "ਵੀਡੀਓ ਅੱਪਡੇਟ",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} ਅੱਪਡੇਟ",
   "tile.labelMany_other": "{name}: {what}, {count} ਅੱਪਡੇਟ",
   "tile.more": "{name} ਦੇ ਹੋਰ ਅੱਪਡੇਟ",
@@ -72,7 +72,7 @@ export const pa: Translation<typeof en> = {
   "story.views_other": "{count} ਵਿਊ",
   "story.reactions_one": "{count} ਰਿਐਕਸ਼ਨ",
   "story.reactions_other": "{count} ਰਿਐਕਸ਼ਨ",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ਝਟਪਟ ਰਿਐਕਸ਼ਨ",
   "story.reactWith": "{emoji} ਨਾਲ ਰਿਐਕਟ ਕਰੋ",
   "story.moreReactions": "ਹੋਰ ਰਿਐਕਸ਼ਨ",
@@ -123,22 +123,11 @@ export const pa: Translation<typeof en> = {
   "mine.retryLabel": "ਮੇਰਾ ਸਟੇਟਸ: ਇੱਕ ਅੱਪਡੇਟ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "mine.discard": "ਉਹ ਅੱਪਡੇਟ ਹਟਾਓ ਜੋ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ",
   "time.justNow": "ਹੁਣੇ",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "ਸਾਂਝਾ ਕੀਤੇ ਬਿਨਾਂ ਬੰਦ ਕਰੋ",
   "compose.emoji": "ਇਮੋਜੀ",
   "compose.font": "ਫ਼ੌਂਟ: {name}",
   "compose.backgrounds": "ਬੈਕਗ੍ਰਾਊਂਡ",
-  "compose.audience": "ਇਹ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ: {audience}",
-  "compose.tooLongTitle": "ਇਹ ਵੀਡੀਓ {length} ਦੀ ਹੈ",
-  "compose.tooLongText": "ਵੀਡੀਓ ਅੱਪਡੇਟ {max} ਸਕਿੰਟਾਂ ਤੱਕ ਹੋ ਸਕਦੇ ਹਨ। ਇੱਕ ਛੋਟੀ ਕਲਿੱਪ ਚੁਣੋ।",
-  "compose.chooseAnother": "ਕੋਈ ਹੋਰ ਵੀਡੀਓ ਚੁਣੋ",
-  "font.sans": "ਸਾਫ਼",
-  "font.serif": "ਸੇਰੀਫ਼",
-  "font.hand": "ਹੱਥ-ਲਿਖਤ",
-  "font.condensed": "ਸੰਖੇਪ",
-  "font.mono": "ਟਾਈਪਰਾਈਟਰ",
-  "story.more": "ਹੋਰ ਵਿਕਲਪ",
-  "story.message": "{name} ਨੂੰ ਸੁਨੇਹਾ",
   "bg.teal": "ਫਿਰੋਜ਼ੀ",
   "bg.green": "ਹਰਾ",
   "bg.blue": "ਨੀਲਾ",
@@ -152,98 +141,109 @@ export const pa: Translation<typeof en> = {
   "bg.slate": "ਸਲੇਟੀ",
   "bg.midnight": "ਅੱਧੀ ਰਾਤ",
   "bg.cream": "ਕਰੀਮ",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ਇਹ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ: {audience}",
+  "compose.tooLongTitle": "ਇਹ ਵੀਡੀਓ {length} ਦੀ ਹੈ",
+  "compose.tooLongText": "ਵੀਡੀਓ ਅੱਪਡੇਟ {max} ਸਕਿੰਟਾਂ ਤੱਕ ਹੋ ਸਕਦੇ ਹਨ। ਇੱਕ ਛੋਟੀ ਕਲਿੱਪ ਚੁਣੋ।",
+  "compose.chooseAnother": "ਕੋਈ ਹੋਰ ਵੀਡੀਓ ਚੁਣੋ",
+  "font.sans": "ਸਾਫ਼",
+  "font.serif": "ਸੇਰੀਫ਼",
+  "font.hand": "ਹੱਥ-ਲਿਖਤ",
+  "font.condensed": "ਸੰਖੇਪ",
+  "font.mono": "ਟਾਈਪਰਾਈਟਰ",
+  "story.more": "ਹੋਰ ਵਿਕਲਪ",
+  "story.message": "{name} ਨੂੰ ਸੁਨੇਹਾ",
+  "story.collageFrom_one": "{name} ਵੱਲੋਂ {count} ਫ਼ੋਟੋ ਦਾ ਕੋਲਾਜ",
+  "story.collageFrom_other": "{name} ਵੱਲੋਂ {count} ਫ਼ੋਟੋਆਂ ਦਾ ਕੋਲਾਜ",
+  "tile.voice": "ਵੌਇਸ ਅੱਪਡੇਟ",
+  "tile.collage": "ਕੋਲਾਜ ਅੱਪਡੇਟ",
+  "compose.removeLink": "ਲਿੰਕ ਦੀ ਝਲਕ ਹਟਾਓ",
+  "compose.videoSmaller": "ਛੋਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਲਗਭਗ {size}",
+  "mention.list": "ਜ਼ਿਕਰ ਕਰਨ ਲਈ ਲੋਕ",
+  "mention.add": "ਕਿਸੇ ਦਾ ਜ਼ਿਕਰ ਕਰੋ",
+  "mention.you": "ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
+  "mention.alert": "{name} ਨੇ ਆਪਣੇ ਸਟੇਟਸ ਵਿੱਚ ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
+  "mention.alertBody": "ਸਟੇਟਸ ਅੱਪਡੇਟ",
+  "reshare.from": "{name} ਤੋਂ ਦੁਬਾਰਾ ਸਾਂਝਾ ਕੀਤਾ",
+  "reshare.button": "ਦੁਬਾਰਾ ਸਾਂਝਾ ਕਰੋ",
+  "reshare.failed": "ਇਹ ਅੱਪਡੇਟ ਦੁਬਾਰਾ ਸਾਂਝਾ ਕਰਨ ਲਈ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+  "reshare.gone": "ਇਹ ਅੱਪਡੇਟ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+  "sticker.add": "ਸਵਾਲ ਜਾਂ ਪੋਲ ਜੋੜੋ",
+  "sticker.title": "ਸਟਿੱਕਰ ਜੋੜੋ",
+  "sticker.editTitle": "ਸਟਿੱਕਰ ਬਦਲੋ",
+  "sticker.remove": "ਸਟਿੱਕਰ ਹਟਾਓ",
+  "sticker.kind": "ਸਟਿੱਕਰ",
+  "sticker.question": "ਸਵਾਲ",
+  "sticker.poll": "ਪੋਲ",
+  "sticker.questionDefault": "ਮੈਨੂੰ ਕੁਝ ਵੀ ਪੁੱਛੋ",
+  "sticker.questionLabel": "ਤੁਹਾਡਾ ਸਵਾਲ",
+  "sticker.questionNote": "ਜਵਾਬ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਵਿੱਚ ਨਿੱਜੀ ਜਵਾਬਾਂ ਵਜੋਂ ਤੁਹਾਡੇ ਕੋਲ ਆਉਂਦੇ ਹਨ। ਹੋਰ ਕੋਈ ਇਹਨਾਂ ਨੂੰ ਨਹੀਂ ਦੇਖਦਾ।",
+  "sticker.pollQuestion": "ਇੱਕ ਸਵਾਲ ਪੁੱਛੋ",
+  "sticker.pollNote": "ਨਤੀਜੇ ਅਤੇ ਕਿਸਨੇ ਕਿਸ ਨੂੰ ਵੋਟ ਦਿੱਤੀ, ਇਹ ਸਿਰਫ਼ ਤੁਸੀਂ ਦੇਖਦੇ ਹੋ। ਵੋਟਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ।",
+  "sticker.answerPlaceholder": "ਕੁਝ ਲਿਖੋ…",
+  "sticker.answerLabel": "{name} ਦੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ",
+  "sticker.answerSend": "ਜਵਾਬ ਭੇਜੋ",
+  "sticker.answerSent": "{name} ਨੂੰ ਭੇਜਿਆ ਗਿਆ",
+  "sticker.answersToChats": "ਜਵਾਬ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਵਿੱਚ ਆਉਂਦੇ ਹਨ",
+  "sticker.votes_one": "{count} ਵੋਟ",
+  "sticker.votes_other": "{count} ਵੋਟਾਂ",
+  "sticker.votesFor_one": "{count} ਵੋਟ",
+  "sticker.votesFor_other": "{count} ਵੋਟਾਂ",
+  "sticker.noVotes": "ਅਜੇ ਕੋਈ ਵੋਟ ਨਹੀਂ",
+  "sticker.onlyOwner": "ਨਤੀਜੇ ਸਿਰਫ਼ {name} ਨੂੰ ਦਿਖਦੇ ਹਨ",
+  "sticker.onlyYou": "ਨਤੀਜੇ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖਣਗੇ",
+  "sticker.results": "ਪੋਲ ਦੇ ਨਤੀਜੇ",
+  "sticker.votersFor": "{option} ਨੂੰ ਕਿਸਨੇ ਵੋਟ ਦਿੱਤੀ",
+  "sticker.voted": "ਤੁਸੀਂ {option} ਨੂੰ ਵੋਟ ਦਿੱਤੀ",
+  "voice.title": "ਨਵਾਂ ਵੌਇਸ ਅੱਪਡੇਟ",
+  "voice.record": "ਵੌਇਸ ਅੱਪਡੇਟ ਰਿਕਾਰਡ ਕਰੋ",
+  "voice.prompt": "ਕੁਝ ਕਹੋ",
+  "voice.hint": "{max} ਸਕਿੰਟ ਤੱਕ",
+  "voice.start": "ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ",
+  "voice.stop": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੋ",
+  "voice.recording": "ਰਿਕਾਰਡ ਹੋ ਰਿਹਾ ਹੈ…",
+  "voice.ready": "ਵਾਪਸ ਸੁਣੋ, ਫਿਰ ਸਾਂਝਾ ਕਰੋ",
+  "voice.again": "ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ",
+  "voice.play": "ਚਲਾਓ",
+  "voice.pause": "ਰੋਕੋ",
+  "voice.share": "ਵੌਇਸ ਅੱਪਡੇਟ ਸਾਂਝਾ ਕਰੋ",
+  "collage.open": "ਕੋਲਾਜ ਬਣਾਓ",
+  "collage.title": "ਨਵਾਂ ਕੋਲਾਜ",
+  "collage.layouts": "ਲੇਆਊਟ",
+  "collage.layout.2-cols": "ਨਾਲ-ਨਾਲ",
+  "collage.layout.2-rows": "ਇੱਕ ਦੇ ਉੱਪਰ ਇੱਕ",
+  "collage.layout.3-top": "ਇੱਕ ਵੱਡੀ, ਦੋ ਹੇਠਾਂ",
+  "collage.layout.3-rows": "ਤਿੰਨ ਕਤਾਰਾਂ",
+  "collage.layout.3-side": "ਇੱਕ ਲੰਮੀ, ਦੋ ਉਸਦੇ ਨਾਲ",
+  "collage.layout.4-grid": "ਚਾਰ ਦੀ ਗਰਿੱਡ",
+  "collage.layout.4-top": "ਇੱਕ ਵੱਡੀ, ਤਿੰਨ ਹੇਠਾਂ",
+  "collage.layout.4-rows": "ਚਾਰ ਕਤਾਰਾਂ",
+  "collage.layout.5-split": "ਦੋ ਉੱਪਰ, ਤਿੰਨ ਹੇਠਾਂ",
+  "collage.layout.5-top": "ਇੱਕ ਵੱਡੀ, ਚਾਰ ਹੇਠਾਂ",
+  "collage.layout.6-grid": "ਦੋ ਨਾਲ-ਨਾਲ, ਤਿੰਨ ਹੇਠਾਂ",
+  "collage.layout.6-tall": "ਤਿੰਨ ਨਾਲ-ਨਾਲ, ਦੋ ਹੇਠਾਂ",
+  "collage.photo": "{count} ਵਿੱਚੋਂ ਫ਼ੋਟੋ {n}",
+  "collage.swap": "ਅਗਲੀ ਫ਼ੋਟੋ ਨਾਲ ਬਦਲੋ",
+  "collage.remove": "ਇਸ ਫ਼ੋਟੋ ਨੂੰ ਕੱਢੋ",
+  "collage.add": "ਫ਼ੋਟੋਆਂ ਜੋੜੋ",
+  "collage.share": "ਕੋਲਾਜ ਸਾਂਝਾ ਕਰੋ",
+  "collage.tooMany": "ਕੋਲਾਜ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਫ਼ੋਟੋਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।",
+  "collage.needTwo": "ਕੋਲਾਜ ਲਈ {min} ਤੋਂ {max} ਫ਼ੋਟੋਆਂ ਚੁਣੋ।",
   "strip.yourStory": "ਤੁਹਾਡੀ ਸਟੋਰੀ",
   "empty.addStory": "ਸਟੋਰੀ ਸ਼ਾਮਲ ਕਰੋ",
   "story.replyPill": "ਸੁਨੇਹਾ ਭੇਜੋ",
   "story.seenBy": "ਦੇਖਿਆ ਗਿਆ",
   "compose.tools": "ਸਟੋਰੀ ਦੇ ਟੂਲ",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "ਸੰਗੀਤ",
+  "music.add": "ਸੰਗੀਤ ਜੋੜੋ",
+  "music.change": "ਸੰਗੀਤ: {title}। ਇਸਨੂੰ ਬਦਲੋ",
+  "music.remove": "ਸੰਗੀਤ ਹਟਾਓ",
+  "music.choose": "ਗਾਣਾ ਚੁਣੋ",
+  "music.chooseNote": "ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਕੰਪਿਊਟਰ ਦੇ ਸੰਗੀਤ ਵਿੱਚੋਂ। ਤੁਹਾਡੇ ਚੁਣੇ 15 ਸਕਿੰਟ ਤੁਹਾਡੇ ਅੱਪਡੇਟ ਦੇ ਨਾਲ ਚੱਲਦੇ ਹਨ।",
+  "music.tooBig": "ਇਹ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ। 60 MB ਤੋਂ ਛੋਟਾ ਗਾਣਾ ਚੁਣੋ।",
+  "music.unreadable": "ਇਹ ਫ਼ਾਈਲ ਚਲਾਈ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਕੋਈ ਹੋਰ ਗਾਣਾ ਚੁਣੋ।",
+  "music.listen": "ਸੁਣੋ",
+  "music.stop": "ਰੋਕੋ",
+  "music.part": "ਗਾਣੇ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਚੱਲਦਾ ਹੈ",
+  "music.dragNote": "ਚੱਲਣ ਵਾਲੇ 15 ਸਕਿੰਟ ਚੁਣਨ ਲਈ ਗਾਣੇ ਉੱਤੇ ਖਿੱਚੋ।",
+  "music.another": "ਹੋਰ ਚੁਣੋ",
 };

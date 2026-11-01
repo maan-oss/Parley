@@ -41,6 +41,6 @@ export const ro: Translation<typeof en> = {
   "check.twoStep": "Introduceți codul din aplicația de autentificare.",
   "recover.title": "Resetați parola",
   "recover.text": "Folosiți codul de recuperare salvat la crearea contului, apoi alegeți o parolă nouă.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Introduceți mai întâi numele de utilizator. Un cod de recuperare funcționează doar cu numele de utilizator căruia îi aparține.",
+  "recovery.downloaded": "Descărcat",
 };

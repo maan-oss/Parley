@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lo: Translation<typeof en> = {
-  "new.chooseContacts": "ເລືອກລາຍຊື່ຜູ້ຕິດຕໍ່",
-  "new.checkContacts_one": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
-  "new.checkContacts_other": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
-  "new.noNumbers": "ບໍ່ມີລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານທີ່ມີເບີໂທ.",
-  "new.contactsDenied": "Parley ຕ້ອງການສິດເຂົ້າເຖິງລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ. ກະລຸນາອະນຸຍາດໃນການຕັ້ງຄ່າໂທລະສັບ.",
   "imported": "ແຊັດທີ່ນຳເຂົ້າແລ້ວ",
+  "new.scanQr": "ສະແກນລະຫັດ QR",
+  "new.scanQrHint": "ສົ່ງຂໍ້ຄວາມຫາໃຜຜູ້ໜຶ່ງໂດຍການສະແກນລະຫັດຂອງເຂົາເຈົ້າ",
+  "contactLink.message": "ຂໍ້ຄວາມ",
+  "contactLink.opening": "ກຳລັງເປີດ…",
+  "contactLink.notNow": "ບໍ່ແມ່ນດຽວນີ້",
+  "contactLink.self": "ນີ້ແມ່ນລະຫັດ QR ຂອງທ່ານເອງ. ຄົນອື່ນສະແກນມັນເພື່ອສົ່ງຂໍ້ຄວາມຫາທ່ານ.",
+  "contactLink.signedOut": "ເຂົ້າສູ່ລະບົບ Parley ເພື່ອສົ່ງຂໍ້ຄວາມຫາ {name}.",
+  "contactLink.invalidTitle": "ລະຫັດ QR ນີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ",
+  "contactLink.invalidText": "ມັນອາດຖືກຣີເຊັດແລ້ວ. ຂໍລະຫັດ ຫຼື ລິ້ງປັດຈຸບັນຈາກບຸກຄົນນັ້ນ.",
+  "contactLink.openParley": "ເປີດ Parley",
   "new.fromContacts": "ຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ໃນໂທລະສັບຂອງທ່ານ",
   "new.fromContactsHint": "ກວດເບີຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
   "new.importing": "ກຳລັງກວດສອບ…",
   "new.importNote": "Parley ກວດເບີເຫຼົ່ານີ້ພຽງຄັ້ງດຽວ ແລະ ບໍ່ເກັບເບີໃດໄວ້ເລີຍ.",
   "new.importNone": "ບໍ່ມີເບີໃດໃນນີ້ຢູ່ໃນ Parley.",
-  title: "ແຊັດ",
-  backToChats: "ກັບໄປແຊັດ",
-  archived: "ທີ່ເກັບໄວ້",
-  locked: "ແຊັດທີ່ລັອກໄວ້",
-  starred: "ຂໍ້ຄວາມທີ່ໝາຍດາວ",
-  newChat: "ແຊັດໃໝ່",
-  messageYourself: "ສົ່ງຂໍ້ຄວາມຫາຕົວເອງ",
-  messageYourselfHint: "ບັນທຶກ ແລະ ການເຕືອນສຳລັບຕົວທ່ານເອງ",
-  hideList: "ເຊື່ອງແຊັດ",
-  showList: "ສະແດງແຊັດ",
-  lockAgain: "ລັອກແຊັດອີກຄັ້ງ",
-  lockedHidden: "ເຊື່ອງແຊັດທີ່ລັອກໄວ້ອີກແລ້ວ",
-  lockedNote: "ຖືກເຊື່ອງຈາກແຊັດ ແລະ ການຄົ້ນຫາ ຈົນກວ່າທ່ານຈະເປີດດ້ວຍ PIN ຂອງທ່ານ. ການແຈ້ງເຕືອນຈາກແຊັດເຫຼົ່ານີ້ຈະບໍ່ມີຊື່ ຫຼື ຂໍ້ຄວາມ.",
-  lockedNew: "ແຊັດທີ່ລັອກໄວ້, ຂໍ້ຄວາມໃໝ່",
-  typing: "ກຳລັງພິມ",
-  typingNames_one: "{names} ກຳລັງພິມ",
-  typingNames_other: "{names} ກຳລັງພິມ",
-  recording: "ກຳລັງບັນທຶກສຽງ",
-  recordingNames_one: "{names} ກຳລັງບັນທຶກສຽງ",
-  recordingNames_other: "{names} ກຳລັງບັນທຶກສຽງ",
-  mentionYou: "@ທ່ານ",
-  mentioned: "ກ່າວເຖິງທ່ານ",
-  unread_one: "ຍັງບໍ່ໄດ້ອ່ານ {count}",
-  unread_other: "ຍັງບໍ່ໄດ້ອ່ານ {count}",
-  unreadMuted_one: "ຍັງບໍ່ໄດ້ອ່ານ {count}, ປິດສຽງ",
-  unreadMuted_other: "ຍັງບໍ່ໄດ້ອ່ານ {count}, ປິດສຽງ",
-  selected_one: "ເລືອກແລ້ວ {count}",
-  selected_other: "ເລືອກແລ້ວ {count}",
+  "new.chooseContacts": "ເລືອກລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.checkContacts_one": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.checkContacts_other": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.noNumbers": "ບໍ່ມີລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານທີ່ມີເບີໂທ.",
+  "new.contactsDenied": "Parley ຕ້ອງການສິດເຂົ້າເຖິງລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ. ກະລຸນາອະນຸຍາດໃນການຕັ້ງຄ່າໂທລະສັບ.",
+  "title": "ແຊັດ",
+  "backToChats": "ກັບໄປແຊັດ",
+  "archived": "ທີ່ເກັບໄວ້",
+  "locked": "ແຊັດທີ່ລັອກໄວ້",
+  "starred": "ຂໍ້ຄວາມທີ່ໝາຍດາວ",
+  "newChat": "ແຊັດໃໝ່",
+  "messageYourself": "ສົ່ງຂໍ້ຄວາມຫາຕົວເອງ",
+  "messageYourselfHint": "ບັນທຶກ ແລະ ການເຕືອນສຳລັບຕົວທ່ານເອງ",
+  "hideList": "ເຊື່ອງແຊັດ",
+  "showList": "ສະແດງແຊັດ",
+  "lockAgain": "ລັອກແຊັດອີກຄັ້ງ",
+  "lockedHidden": "ເຊື່ອງແຊັດທີ່ລັອກໄວ້ອີກແລ້ວ",
+  "lockedNote": "ຖືກເຊື່ອງຈາກແຊັດ ແລະ ການຄົ້ນຫາ ຈົນກວ່າທ່ານຈະເປີດດ້ວຍ PIN ຂອງທ່ານ. ການແຈ້ງເຕືອນຈາກແຊັດເຫຼົ່ານີ້ຈະບໍ່ມີຊື່ ຫຼື ຂໍ້ຄວາມ.",
+  "lockedNew": "ແຊັດທີ່ລັອກໄວ້, ຂໍ້ຄວາມໃໝ່",
+  "typing": "ກຳລັງພິມ",
+  "typingNames_one": "{names} ກຳລັງພິມ",
+  "typingNames_other": "{names} ກຳລັງພິມ",
+  "recording": "ກຳລັງບັນທຶກສຽງ",
+  "recordingNames_one": "{names} ກຳລັງບັນທຶກສຽງ",
+  "recordingNames_other": "{names} ກຳລັງບັນທຶກສຽງ",
+  "recordingVideo": "ກຳລັງບັນທຶກວິດີໂອ",
+  "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອ",
+  "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອ",
+  "mentionYou": "@ທ່ານ",
+  "mentioned": "ກ່າວເຖິງທ່ານ",
+  "unread_one": "ຍັງບໍ່ໄດ້ອ່ານ {count}",
+  "unread_other": "ຍັງບໍ່ໄດ້ອ່ານ {count}",
+  "unreadMuted_one": "ຍັງບໍ່ໄດ້ອ່ານ {count}, ປິດສຽງ",
+  "unreadMuted_other": "ຍັງບໍ່ໄດ້ອ່ານ {count}, ປິດສຽງ",
+  "selected_one": "ເລືອກແລ້ວ {count}",
+  "selected_other": "ເລືອກແລ້ວ {count}",
   "filter.label": "ກອງແຊັດ",
   "filter.all": "ທັງໝົດ",
   "filter.unread": "ຍັງບໍ່ໄດ້ອ່ານ",
   "filter.groups": "ກຸ່ມ",
   "filter.personal": "ສ່ວນຕົວ",
+  "filter.favorites": "ລາຍການໂປຣດ",
+  "favorites.title": "ລາຍການໂປຣດ",
+  "favorites.add": "ເພີ່ມເຂົ້າລາຍການໂປຣດ",
+  "favorites.remove": "ລຶບອອກຈາກລາຍການໂປຣດ",
+  "favorites.added": "ເພີ່ມ {name} ເຂົ້າລາຍການໂປຣດແລ້ວ",
+  "favorites.removed": "ລຶບ {name} ອອກຈາກລາຍການໂປຣດແລ້ວ",
+  "favorites.full": "ລາຍການໂປຣດເຕັມແລ້ວ ({max}). ລຶບໜຶ່ງລາຍການກ່ອນ.",
+  "favorites.edit": "ແກ້ໄຂລາຍການໂປຣດ",
+  "favorites.editNote": "ຄົນ ແລະ ກຸ່ມທີ່ທ່ານເລືອກ, ຕາມລຳດັບຂອງທ່ານ. ຈະສະແດງໃນລາຍການໂປຣດຂອງແຊັດ ແລະ ເປັນລາຍຊື່ເທິງສຸດຂອງການໂທ. ລາກທີ່ຈັບເພື່ອຍ້າຍ.",
+  "favorites.none": "ຍັງບໍ່ມີລາຍການໂປຣດ",
+  "favorites.noneHint": "ເພີ່ມຄົນ ແລະ ກຸ່ມທີ່ທ່ານລົມນຳຫຼາຍທີ່ສຸດ ເພື່ອເຂົ້າຫາໄດ້ດ້ວຍການແຕະດຽວ.",
+  "favorites.emptyText": "ເພີ່ມແຊັດທີ່ທ່ານເປີດຫຼາຍທີ່ສຸດ, ແລ້ວມັນຈະລໍຢູ່ທີ່ນີ້ຕາມລຳດັບຂອງທ່ານ.",
+  "favorites.emptyAction": "ເພີ່ມລາຍການໂປຣດ",
+  "favorites.addTitle": "ເພີ່ມເຂົ້າລາຍການໂປຣດ",
+  "favorites.addMore": "ເພີ່ມຄົນ ຫຼື ກຸ່ມ",
+  "favorites.addOne": "ເພີ່ມ {name}",
+  "favorites.search": "ຄົ້ນຫາແຊັດ",
+  "favorites.noMatch": "ບໍ່ມີແຊັດໃຫ້ເພີ່ມອີກແລ້ວ",
+  "favorites.count": "{shown} ຈາກ {max}",
+  "favorites.move": "ຍ້າຍ {name}",
+  "favorites.removeOne": "ລຶບ {name} ອອກຈາກລາຍການໂປຣດ",
+  "favorites.group": "ກຸ່ມ",
+  "favorites.person": "ຜູ້ຕິດຕໍ່",
+  "favorites.rowTitle": "ລາຍການໂປຣດ",
+  "favorites.rowHint": "ສະແດງໃນລາຍການໂປຣດ",
   "folders.new": "ໂຟນເດີໃໝ່",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "ແກ້ໄຂໂຟນເດີ",
   "folders.name": "ຊື່ໂຟນເດີ",
   "folders.chats": "ແຊັດໃນໂຟນເດີນີ້",
@@ -95,12 +140,12 @@ export const lo: Translation<typeof en> = {
   "desktop.title": "Parley ສຳລັບຄອມພິວເຕີ",
   "desktop.hint": "ເລືອກແຊັດເພື່ອເລີ່ມ. ໃຊ້ {keys} ເພື່ອຄົ້ນຫາທຸກແຊັດ ແລະ ຂໍ້ຄວາມ.",
   "desktop.signedIn": "ເຂົ້າສູ່ລະບົບເປັນ {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "ຊື່, ຊື່ຜູ້ໃຊ້ ຫຼື ເບີໂທລະສັບ",
   "new.broadcastHint": "ຂໍ້ຄວາມດຽວ, ສົ່ງໃຫ້ແຕ່ລະຄົນແຍກກັນ",
   "new.contacts": "ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
@@ -122,7 +167,7 @@ export const lo: Translation<typeof en> = {
   "group.created": "ສ້າງກຸ່ມ “{name}” ແລ້ວ",
   "starredEmpty.title": "ຍັງບໍ່ມີຂໍ້ຄວາມທີ່ໝາຍດາວ",
   "starredEmpty.text": "ກົດຄ້າງໄວ້ທີ່ຂໍ້ຄວາມ, ແລ້ວເລືອກໝາຍດາວ. ມັນຈະສະແດງທີ່ນີ້.",
-  starredUnstar: "ຍົກເລີກດາວຂໍ້ຄວາມ",
+  "starredUnstar": "ຍົກເລີກດາວຂໍ້ຄວາມ",
   "nav.label": "ຫຼັກ",
   "nav.chats": "ແຊັດ",
   "nav.people": "ຄົນ",
@@ -131,7 +176,7 @@ export const lo: Translation<typeof en> = {
   "nav.calls": "ການໂທ",
   "nav.settings": "ການຕັ້ງຄ່າ",
   "nav.updatesNew": "{label}, ມີອັບເດດໃໝ່",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "ໂປຣໄຟລ໌ຂອງທ່ານ",
   "nav.search": "ຄົ້ນຫາ (Ctrl K)",
   "nav.themeLight": "ຫົວຂໍ້: ສະຫວ່າງ",
@@ -140,6 +185,9 @@ export const lo: Translation<typeof en> = {
   "connection.connecting": "ກຳລັງເຊື່ອມຕໍ່…",
   "connection.waiting": "ກຳລັງລໍຖ້າເຄືອຂ່າຍ",
   "connection.back": "ເຊື່ອມຕໍ່ແລ້ວ",
+  "update.ready": "ອັບເດດພ້ອມແລ້ວ",
+  "update.restart": "ເລີ່ມໃໝ່",
+  "update.later": "ບໍ່ແມ່ນດຽວນີ້",
   "nav.unread_one": "{label}, ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
   "nav.unread_other": "{label}, ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
   "palette.placeholder": "ຄົ້ນຫາແຊັດ ແລະ ຂໍ້ຄວາມ",
@@ -147,7 +195,7 @@ export const lo: Translation<typeof en> = {
   "palette.fromYou": "ທ່ານ: {text}",
   "palette.contact": "ຜູ້ຕິດຕໍ່",
   "palette.group": "ກຸ່ມ",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "ບໍ່ມີຫຍັງກົງກັບ “{query}”.",
   "palette.move": "ເລື່ອນ",
   "palette.open": "ເປີດ",
@@ -155,18 +203,20 @@ export const lo: Translation<typeof en> = {
   "alert.locked": "ຂໍ້ຄວາມໃໝ່ໃນແຊັດທີ່ລັອກໄວ້",
   "alert.newMessage": "ຂໍ້ຄວາມໃໝ່",
   "alert.mentioned": "{name} ໄດ້ກ່າວເຖິງທ່ານໃນ {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "ອັບເດດແລ້ວ",
   "search.archived": "ຄົ້ນຫາແຊັດທີ່ເກັບໄວ້",
   "search.messages": "ຂໍ້ຄວາມ",
+  "search.groupsInCommon": "ກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "search.withNames": "ກັບ {names}",
   "swipe.mute": "ປິດສຽງ",
   "swipe.unmute": "ເປີດສຽງ",
   "swipe.read": "ອ່ານແລ້ວ",
   "swipe.unread": "ຍັງບໍ່ໄດ້ອ່ານ",
-  archivedKeep: "ແຊັດເຫຼົ່ານີ້ຈະຢູ່ໃນທີ່ເກັບໄວ້ ເມື່ອມີຂໍ້ຄວາມໃໝ່.",
-  archivedReturn: "ແຊັດຈະກັບໄປຢູ່ໃນແຊັດ ເມື່ອມີຂໍ້ຄວາມໃໝ່.",
+  "archivedKeep": "ແຊັດເຫຼົ່ານີ້ຈະຢູ່ໃນທີ່ເກັບໄວ້ ເມື່ອມີຂໍ້ຄວາມໃໝ່.",
+  "archivedReturn": "ແຊັດຈະກັບໄປຢູ່ໃນແຊັດ ເມື່ອມີຂໍ້ຄວາມໃໝ່.",
   "palette.recent": "ແຊັດລ່າສຸດ",
-  resizeList: "ປັບຂະໜາດລາຍຊື່ແຊັດ",
+  "resizeList": "ປັບຂະໜາດລາຍຊື່ແຊັດ",
   "empty.showAll": "ສະແດງແຊັດທັງໝົດ",
   "feedback.title": "ລາຍງານບັນຫາ",
   "feedback.intro": "ບອກພວກເຮົາວ່າມີຫຍັງຜິດພາດ",
@@ -196,135 +246,92 @@ export const lo: Translation<typeof en> = {
   "nav.theme": "ຫົວຂໍ້",
   "nav.themeLightShort": "ສະຫວ່າງ",
   "nav.themeDarkShort": "ມືດ",
-  "recordingVideo": "ກຳລັງບັນທຶກວິດີໂອ",
-  "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອ",
-  "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອ",
-  "new.scanQr": "ສະແກນລະຫັດ QR",
-  "new.scanQrHint": "ສົ່ງຂໍ້ຄວາມຫາໃຜຜູ້ໜຶ່ງໂດຍການສະແກນລະຫັດຂອງເຂົາເຈົ້າ",
-  "contactLink.message": "ຂໍ້ຄວາມ",
-  "contactLink.opening": "ກຳລັງເປີດ…",
-  "contactLink.notNow": "ບໍ່ແມ່ນດຽວນີ້",
-  "contactLink.self": "ນີ້ແມ່ນລະຫັດ QR ຂອງທ່ານເອງ. ຄົນອື່ນສະແກນມັນເພື່ອສົ່ງຂໍ້ຄວາມຫາທ່ານ.",
-  "contactLink.signedOut": "ເຂົ້າສູ່ລະບົບ Parley ເພື່ອສົ່ງຂໍ້ຄວາມຫາ {name}.",
-  "contactLink.invalidTitle": "ລະຫັດ QR ນີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ",
-  "contactLink.invalidText": "ມັນອາດຖືກຣີເຊັດແລ້ວ. ຂໍລະຫັດ ຫຼື ລິ້ງປັດຈຸບັນຈາກບຸກຄົນນັ້ນ.",
-  "contactLink.openParley": "ເປີດ Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "ຄຳຂໍສົ່ງຂໍ້ຄວາມ",
+  "requests.row_one": "ຄຳຂໍສົ່ງຂໍ້ຄວາມ, ລໍຖ້າຢູ່ {count} ລາຍການ",
+  "requests.row_other": "ຄຳຂໍສົ່ງຂໍ້ຄວາມ, ລໍຖ້າຢູ່ {count} ລາຍການ",
+  "requests.note": "ຂໍ້ຄວາມຈາກຄົນທີ່ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ. ຂໍ້ຄວາມເຫຼົ່ານີ້ບໍ່ມີສຽງ, ແລະ ຜູ້ສົ່ງຈະບໍ່ຮູ້ວ່າທ່ານອ່ານແລ້ວຈົນກວ່າທ່ານຈະຍອມຮັບ.",
+  "requests.search": "ຄົ້ນຫາຄຳຂໍ",
+  "requests.empty": "ບໍ່ມີຄຳຂໍສົ່ງຂໍ້ຄວາມ",
+  "requests.accept": "ຍອມຮັບ",
+  "requests.delete": "ລຶບ",
+  "requests.block": "ບລັອກ",
+  "requests.report": "ລາຍງານ",
+  "requests.accepted": "ຍ້າຍ {name} ໄປທີ່ແຊັດແລ້ວ",
+  "requests.deleted": "ລຶບຄຳຂໍແລ້ວ",
+  "requests.blocked": "ບລັອກ {name} ແລ້ວ",
+  "requests.blockTitle": "ບລັອກ {name} ບໍ?",
+  "requests.blockBody": "ເຂົາເຈົ້າຈະສົ່ງຂໍ້ຄວາມ ຫຼື ໂທຫາທ່ານບໍ່ໄດ້, ແລະ ຄຳຂໍນີ້ຈະຖືກລຶບ.",
+  "requests.panel": "ຄຳຂໍສົ່ງຂໍ້ຄວາມ",
+  "requests.notContact": "{name} ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
+  "requests.noGroups": "ບໍ່ມີກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "requests.oneGroup": "ທ່ານທັງສອງຢູ່ໃນ {name}",
+  "requests.groups_one": "{count} ກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "requests.groups_other": "{count} ກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "requests.explain": "ເຂົາເຈົ້າຈະບໍ່ຮູ້ວ່າທ່ານອ່ານຂໍ້ຄວາມແລ້ວຈົນກວ່າທ່ານຈະຍອມຮັບ. ການຕອບກັບກໍຖືວ່າຍອມຮັບຄືກັນ.",
+  "requests.scam": "ອາດເປັນການຫຼອກລວງ",
+  "requests.addedBy": "ເພີ່ມໂດຍ {name} · ແຕະເພື່ອກວດເບິ່ງ",
+  "requests.reviewGroup": "ລໍຖ້າໃຫ້ທ່ານກວດເບິ່ງ",
+  "reminder.alertTitle": "ການເຕືອນ",
+  "reminder.alertBody": "ທ່ານຂໍໃຫ້ເຕືອນກ່ຽວກັບຂໍ້ຄວາມໜຶ່ງ",
+  "reminder.menu": "ເຕືອນຂ້ອຍ",
+  "reminder.menuSet": "ການເຕືອນ · {when}",
+  "reminder.title": "ເຕືອນຂ້ອຍກ່ຽວກັບຂໍ້ຄວາມນີ້",
+  "reminder.inHour": "ໃນອີກ 1 ຊົ່ວໂມງ",
+  "reminder.tonight": "ຄືນນີ້",
+  "reminder.tomorrow": "ເຊົ້າມື້ອື່ນ",
+  "reminder.custom": "ເລືອກມື້ ແລະ ເວລາ",
+  "reminder.setAt": "ເຕືອນຂ້ອຍ {when}",
+  "reminder.setFor": "ຕັ້ງການເຕືອນໄວ້ແລ້ວ: {when}",
+  "reminder.tomorrowAt": "ມື້ອື່ນ, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "ລຶບການເຕືອນ",
+  "reminder.removed": "ລຶບການເຕືອນແລ້ວ",
+  "reminder.badTime": "ເລືອກເວລາຕັ້ງແຕ່ອີກໜຶ່ງນາທີຂ້າງໜ້າ ຈົນເຖິງໜຶ່ງປີຂ້າງໜ້າ.",
+  "reminder.note": "ມີແຕ່ທ່ານທີ່ເຫັນການເຕືອນນີ້. ເລື່ອງທີ່ເຕືອນຖືກລັອກໄວ້ໃນອຸປະກອນຂອງທ່ານ: ເຊີບເວີຂອງ Parley ເກັບໄວ້ສະເພາະເວລາທີ່ຈະເຕືອນທ່ານ.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} ໃນ {chat}: {text}",
+  "reminder.from": "ຂໍ້ຄວາມຈາກ {name}",
+  "reminder.fromIn": "ຂໍ້ຄວາມຈາກ {name} ໃນ {chat}",
+  "reminder.yours": "ຂໍ້ຄວາມຂອງທ່ານ",
+  "reminder.yoursIn": "ຂໍ້ຄວາມຂອງທ່ານໃນ {chat}",
+  "reminder.open": "ໄປທີ່ຂໍ້ຄວາມ",
+  "reminder.dismiss": "ປິດການເຕືອນ",
+  "reminder.gone": "ຂໍ້ຄວາມນີ້ບໍ່ຢູ່ໃນແຊັດແລ້ວ",
+  "reminder.set": "ຕັ້ງການເຕືອນແລ້ວ",
+  "alerts.off": "ການແຈ້ງເຕືອນເທິງເດັສທັອບປິດຢູ່",
+  "alerts.dismiss": "ປິດ",
+  "select.start": "ເລືອກແຊັດ",
+  "select.count": "ເລືອກແລ້ວ {count}",
+  "select.cancel": "ຍົກເລີກການເລືອກ",
+  "select.bar": "ການດຳເນີນການສຳລັບແຊັດທີ່ເລືອກ",
+  "select.read": "ໝາຍວ່າອ່ານແລ້ວ",
+  "select.archive": "ເກັບ",
+  "select.favourite": "ລາຍການໂປຣດ",
+  "select.unfavourite": "ເອົາອອກຈາກລາຍການໂປຣດ",
+  "select.mute": "ປິດສຽງ",
+  "select.unmute": "ເປີດສຽງ",
+  "select.delete": "ລຶບ",
+  "select.deleteTitle": "ລຶບແຊັດທີ່ເລືອກບໍ?",
+  "select.deleteBody": "ແຊັດຈະຫາຍໄປຈາກລາຍການແຊັດຂອງທ່ານພ້ອມກັບຂໍ້ຄວາມ. ຖ້າມີກຸ່ມລວມຢູ່ນຳ, ທ່ານຈະອອກຈາກກຸ່ມກ່ອນ.",
+  "select.deleteAction": "ລຶບແຊັດ",
+  "folders.addTo": "ເພີ່ມເຂົ້າໂຟນເດີ",
+  "folders.addToRow": "ເລືອກໂຟນເດີສຳລັບແຊັດນີ້",
+  "folders.addToHint": "ໝາຍໂຟນເດີທີ່ຕ້ອງການໃຫ້ແຊັດນີ້ສະແດງຢູ່.",
+  "folders.addToNone": "ທ່ານຍັງບໍ່ມີໂຟນເດີ. ສ້າງໂຟນເດີກ່ອນ ແລ້ວຈຶ່ງເພີ່ມແຊັດນີ້ເຂົ້າໄປ.",
+  "folders.saved": "ບັນທຶກໂຟນເດີແລ້ວ",
+  "select.marked_one": "ໝາຍວ່າອ່ານແລ້ວ {count} ແຊັດ",
+  "select.marked_other": "ໝາຍວ່າອ່ານແລ້ວ {count} ແຊັດ",
+  "select.archived_one": "ເກັບ {count} ແຊັດແລ້ວ",
+  "select.archived_other": "ເກັບ {count} ແຊັດແລ້ວ",
+  "select.deleted_one": "ລຶບ {count} ແຊັດແລ້ວ",
+  "select.deleted_other": "ລຶບ {count} ແຊັດແລ້ວ",
+  "select.muted_one": "ປິດສຽງ {count} ແຊັດແລ້ວ",
+  "select.muted_other": "ປິດສຽງ {count} ແຊັດແລ້ວ",
+  "select.unmuted_one": "ເປີດສຽງ {count} ແຊັດແລ້ວ",
+  "select.unmuted_other": "ເປີດສຽງ {count} ແຊັດແລ້ວ",
+  "select.favourited_one": "ເພີ່ມ {count} ແຊັດເຂົ້າລາຍການໂປຣດແລ້ວ",
+  "select.favourited_other": "ເພີ່ມ {count} ແຊັດເຂົ້າລາຍການໂປຣດແລ້ວ",
+  "select.unfavourited_one": "ເອົາ {count} ແຊັດອອກຈາກລາຍການໂປຣດແລ້ວ",
+  "select.unfavourited_other": "ເອົາ {count} ແຊັດອອກຈາກລາຍການໂປຣດແລ້ວ",
+  "alert.reacted": "ສະແດງປະຕິກິລິຍາຕໍ່ຂໍ້ຄວາມຂອງທ່ານ",
 };

@@ -14,12 +14,12 @@ export const ca: Translation<typeof en> = {
   "alerts.title": "Voleu rebre avisos?",
   "alerts.text": "Així no es perdrà cap missatge ni trucada.",
   "step.alerts": "Avisos",
-  label: "Configurar Parley",
-  labelAgain: "Tornar a configurar Parley",
-  close: "Tancar la configuració",
-  skipSetup: "Saltar la configuració",
-  finish: "Acabar",
-  progress: "Pas {step} de {total}",
+  "label": "Configurar Parley",
+  "labelAgain": "Tornar a configurar Parley",
+  "close": "Tancar la configuració",
+  "skipSetup": "Saltar la configuració",
+  "finish": "Acabar",
+  "progress": "Pas {step} de {total}",
   "stepper.done": "{step}: fet. Torni a aquest pas",
   "stepper.current": "{step}: pas actual",
   "stepper.next": "{step}: encara no",
@@ -27,7 +27,7 @@ export const ca: Translation<typeof en> = {
   "alerts.list": "Rebrà avisos de",
   "alerts.messages": "Missatges nous, individuals i de grups",
   "alerts.calls": "Trucades entrants i perdudes",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Recordatoris que programa en missatges i trucades",
   "alerts.turningOn": "Activant…",
   "alerts.turnOn": "Activar els avisos",
   "alerts.notNow": "Ara no",
@@ -47,6 +47,6 @@ export const ca: Translation<typeof en> = {
   "alerts.deniedText": "Per rebre’ls, permeti les notificacions per a aquest lloc a la configuració del navegador i després activi-les a Configuració → Notificacions. Parley funciona sense elles.",
   "alerts.unsupportedTitle": "Aquest navegador no pot mostrar avisos",
   "alerts.unsupportedText": "Parley funciona sense ells. A l’iPhone i a l’iPad, afegeixi Parley a la pantalla d’inici, obri’l des d’allà i activi els avisos a Configuració → Notificacions.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Important els seus xats…",
+  "alerts.noneOn": "Les tres opcions estan desactivades, així que Parley no demanarà avisos en aquest dispositiu.",
 };

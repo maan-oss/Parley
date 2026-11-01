@@ -2,7 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const uz: Translation<typeof en> = {
-  "step.chats": "Import",
+  "step.chats": "Import", // en
   "chats.title": "Suhbatlaringizni import qilasizmi?",
   "chats.text": "WhatsApp yoki Telegramdan suhbatlarni import qiling. Ular uchidan uchigacha shifrlangan va barcha qurilmalaringizda koʻrinadi.",
   "step.name": "Ism",
@@ -14,12 +14,12 @@ export const uz: Translation<typeof en> = {
   "alerts.title": "Bildirishnomalar olasizmi?",
   "alerts.text": "Xabar yoki qo‘ng‘iroqni o‘tkazib yubormaslik uchun.",
   "step.alerts": "Bildirishnomalar",
-  label: "Parley’ni sozlash",
-  labelAgain: "Parley’ni qayta sozlash",
-  close: "Sozlashni yopish",
-  skipSetup: "Sozlashni o‘tkazib yuborish",
-  finish: "Yakunlash",
-  progress: "{step}-qadam, jami {total}",
+  "label": "Parley’ni sozlash",
+  "labelAgain": "Parley’ni qayta sozlash",
+  "close": "Sozlashni yopish",
+  "skipSetup": "Sozlashni o‘tkazib yuborish",
+  "finish": "Yakunlash",
+  "progress": "{step}-qadam, jami {total}",
   "stepper.done": "{step}: bajarildi. Unga qaytish",
   "stepper.current": "{step}: joriy qadam",
   "stepper.next": "{step}: hali emas",
@@ -27,7 +27,7 @@ export const uz: Translation<typeof en> = {
   "alerts.list": "Quyidagilar haqida xabar olasiz",
   "alerts.messages": "Yangi xabarlar — shaxsiy va guruhlardagi",
   "alerts.calls": "Kiruvchi va o‘tkazib yuborilgan qo‘ng‘iroqlar",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Xabarlar va qo‘ng‘iroqlarga qo‘ygan eslatmalaringiz",
   "alerts.turningOn": "Yoqilmoqda…",
   "alerts.turnOn": "Bildirishnomalarni olish",
   "alerts.notNow": "Hozir emas",
@@ -47,6 +47,6 @@ export const uz: Translation<typeof en> = {
   "alerts.deniedText": "Ularni olish uchun brauzer sozlamalarida bu sayt uchun bildirishnomalarga ruxsat bering, so‘ng Sozlamalar → Bildirishnomalar bo‘limida yoqing. Parley ularsiz ham ishlaydi.",
   "alerts.unsupportedTitle": "Bu brauzer bildirishnomalarni ko‘rsata olmaydi",
   "alerts.unsupportedText": "Parley ularsiz ham ishlaydi. iPhone va iPad’da Parley’ni Bosh ekranga qo‘shing, u yerdan oching va Sozlamalar → Bildirishnomalar bo‘limida yoqing.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Suhbatlaringiz import qilinmoqda…",
+  "alerts.noneOn": "Uchalasi ham o‘chiq, shuning uchun Parley bu qurilmada bildirishnoma so‘ramaydi.",
 };

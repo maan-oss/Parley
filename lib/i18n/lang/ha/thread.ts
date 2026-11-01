@@ -7,35 +7,43 @@ export const ha: Translation<typeof en> = {
   "scam.block": "Toshe",
   "scam.report": "Kai rahoto",
   "scam.trust": "Amince da wannan hira",
-  gone: "Wannan hira ba ta nan ƙara",
+  "gone": "Wannan hira ba ta nan ƙara",
   "goneText": "Ana iya goge ta, ko kuma hanyar haɗin ba daidai ba ce. Sauran hirarrakinku suna cikin jerin.",
-  label: "Hira da {name}",
-  blocked: "An toshe",
-  tapForInfo: "Taɓa don bayani",
-  channelSubtitle_one: "Memba {count} · Sanarwa",
-  channelSubtitle_other: "Membobi {count} · Sanarwa",
-  noLongerIn: "Ba ku ƙara cikin wannan rukuni ba",
-  justYou: "Ku kaɗai",
-  typingNames_one: "{names} yana rubutu",
-  typingNames_other: "{names} suna rubutu",
-  typingNamed: "{name} yana rubutu",
-  typingSomeone: "Wani yana rubutu",
-  recordingNames_one: "{names} yana yin rikodin murya",
-  recordingNames_other: "{names} suna yin rikodin murya",
-  moreOptions: "Ƙarin zaɓuɓɓuka",
-  youBlocked: "Kun toshe {name}.",
-  unblock: "Cire toshewa",
-  adminsOnlyChannel: "Admins ne kawai za su iya aika saƙo a wannan tasha.",
-  adminsOnlySend: "Admins ne kawai za su iya aika saƙonni",
-  clearBody: "Ana cire saƙonni daga kwafinku na wannan hira. Hirar za ta ci gaba da kasancewa a jerinku.",
-  edited: "An gyara",
-  forwarded: "An tura",
-  someone: "Wani",
-  statusQuote: "{name} · Matsayi",
-  unreadDivider_one: "Saƙo {count} da ba a karanta ba",
-  unreadDivider_other: "Saƙonni {count} da ba a karanta ba",
-  deleteMany_one: "Goge saƙo {count}?",
-  deleteMany_other: "Goge saƙonni {count}?",
+  "label": "Hira da {name}",
+  "blocked": "An toshe",
+  "tapForInfo": "Taɓa don bayani",
+  "channelSubtitle_one": "Memba {count} · Sanarwa",
+  "channelSubtitle_other": "Membobi {count} · Sanarwa",
+  "noLongerIn": "Ba ku ƙara cikin wannan rukuni ba",
+  "justYou": "Ku kaɗai",
+  "typingNames_one": "{names} yana rubutu",
+  "typingNames_other": "{names} suna rubutu",
+  "typingNamed": "{name} yana rubutu",
+  "typingSomeone": "Wani yana rubutu",
+  "recordingNames_one": "{names} yana yin rikodin murya",
+  "recordingNames_other": "{names} suna yin rikodin murya",
+  "recordingVideoNames_one": "{names} yana yin rikodin bidiyo",
+  "recordingVideoNames_other": "{names} suna yin rikodin bidiyo",
+  "moreOptions": "Ƙarin zaɓuɓɓuka",
+  "youBlocked": "Kun toshe {name}.",
+  "unblock": "Cire toshewa",
+  "adminsOnlyChannel": "Admins ne kawai za su iya aika saƙo a wannan tasha.",
+  "adminsOnlySend": "Admins ne kawai za su iya aika saƙonni",
+  "clearBody": "Ana cire saƙonni daga kwafinku na wannan hira. Hirar za ta ci gaba da kasancewa a jerinku.",
+  "edited": "An gyara",
+  "forwarded": "An tura",
+  "someone": "Wani",
+  "statusQuote": "{name} · Matsayi",
+  "statusAnswer": "{name} · Tambaya",
+  "statusMention.label": "Ambaton matsayi",
+  "statusMention.theirs": "{name} ya ambace ku a matsayinsa",
+  "statusMention.mine": "Kun ambace shi a matsayinku",
+  "statusMention.view": "Duba",
+  "statusMention.gone": "Wannan sabuntawar matsayi ta ƙare.",
+  "unreadDivider_one": "Saƙo {count} da ba a karanta ba",
+  "unreadDivider_other": "Saƙonni {count} da ba a karanta ba",
+  "deleteMany_one": "Goge saƙo {count}?",
+  "deleteMany_other": "Goge saƙonni {count}?",
   "call.video": "Kiran bidiyo",
   "call.voice": "Kiran murya",
   "search.inChat": "Bincika a cikin hira",
@@ -44,6 +52,11 @@ export const ha: Translation<typeof en> = {
   "search.found_other": "An samu {count}",
   "search.close": "Rufe bincike",
   "search.none": "Babu saƙon da ya dace.",
+  "search.byDate": "Bincika bisa kwanan wata",
+  "search.byDateTitle": "Je zuwa kwanan wata",
+  "search.byDateEmpty": "Babu saƙonni a nan tukuna.",
+  "search.byDateNote": "Ku zaɓi ranar da ke da saƙonni, har zuwa {from}, don zuwa saƙonta na farko.",
+  "search.filters": "Matatun bincike",
   "select.cancel": "Soke zaɓi",
   "pinned.go": "Je zuwa saƙon da aka manna",
   "pinned.one": "Saƙon da aka manna",
@@ -61,13 +74,18 @@ export const ha: Translation<typeof en> = {
   "scheduled.on": "Kira a {day} da {time}",
   "scheduled.video": "bidiyo",
   "scheduled.voice": "murya",
+  "intro.encrypted": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan hira ne kawai za su iya karanta su, sauraron su ko raba su.",
+  "intro.learnMore": "Ƙara koyo",
   "intro.channel": "Admins ne kawai ke aika saƙo a wannan tasha.",
+  "intro.encryptedGroup": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su.",
+  "intro.sealed": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe.",
+  "intro.sealedGroup": "An ɓoye saƙonni da kira a cikin wannan rukuni daga ƙarshe zuwa ƙarshe.",
   "intro.self": "Ku kaɗai za ku iya karanta abin da kuka rubuta a nan.",
   "intro.disappearing": "Yana ɓacewa bayan {length}",
   "export.deleted": "(an goge)",
   "forward.title": "Tura zuwa",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Nuna ƙari",
+  "text.less": "Nuna ƙasa",
   "forward.done_one": "An tura",
   "forward.done_other": "An tura saƙonni {count}",
   "forward.partial_one": "An tura {count}. Ba za a iya tura saƙonnin sau ɗaya ko wuraren kai tsaye ba.",
@@ -97,6 +115,7 @@ export const ha: Translation<typeof en> = {
   "preview.document": "Takarda",
   "preview.voice": "Saƙon murya",
   "preview.voiceLength": "Saƙon murya · {seconds}s",
+  "preview.videoNote": "Saƙon bidiyo",
   "preview.contact": "Abokin hulɗa",
   "preview.contactNamed": "Abokin hulɗa · {name}",
   "preview.poll": "Zaɓe",
@@ -108,6 +127,7 @@ export const ha: Translation<typeof en> = {
   "preview.liveEnded": "Wurin kai tsaye ya ƙare",
   "preview.sticker": "Sitika",
   "preview.message": "Saƙo",
+  "preview.statusMention": "Ambaton matsayi",
   "waiting": "Ana jiran wannan saƙon. Yana iya ɗaukar lokaci.",
   "askAgain": "Sake nema",
   "askedAgain": "An sake nema. Zai iso da zarar na'urarsu ta kasance a kan layi.",
@@ -116,10 +136,57 @@ export const ha: Translation<typeof en> = {
   "event.send": "Aika taro",
   "event.title": "Sunan taro",
   "event.place": "Wuri (ba dole ba ne)",
+  "event.past": "Ku zaɓi lokacin da bai wuce ba tukuna.",
   "event.going": "Zan je",
   "event.maybe": "Wataƙila",
   "event.cantGo": "Ba zan iya zuwa ba",
   "event.goingNames": "Za su je: {names}",
+  "event.remind.title": "Tunatar da ni",
+  "event.remind.atTime": "A lokacin",
+  "event.remind.min15": "Mintuna 15 kafin",
+  "event.remind.hour1": "Awa 1 kafin",
+  "event.remind.day1": "Kwana 1 kafin",
+  "event.remind.none": "Kada ku tunatar da ni",
+  "event.remind.on": "Tunatarwa · {when}",
+  "event.remind.off": "Tunatar da ni",
+  "event.remind.done": "Za a tunatar da ku {when}",
+  "event.remind.alertTitle": "Tunatarwar taro",
+  "event.remind.startsNow": "Yana farawa yanzu · {time}",
+  "event.remind.startsAt": "Yana farawa da {time}",
+  "event.remind.startsTomorrow": "Yana farawa gobe da {time}",
+  "event.remind.open": "Buɗe taro",
+  "event.remind.form": "Tunatar da masu zuwa",
+  "event.remind.formHint": "Duk wanda ya amsa Zan je za a tunatar da shi a lokacin. Kowa zai iya canja nasa.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Ƙara a kalanda",
+  "event.calendar.title": "Ƙara a kalanda",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Yana buɗe Google Calendar da bayanan taron a cike",
+  "event.calendar.file": "Fayil ɗin kalanda (.ics)",
+  "event.calendar.fileHint": "Don Apple Calendar, Outlook da mafi yawan manhajojin kalanda",
+  "event.calendar.note": "Sunan taron, lokacinsa da wurinsa suna barin Parley zuwa kalandar da kuka zaɓa.",
+  "event.calendar.saved": "An ajiye fayil ɗin kalanda",
+  "event.calendar.from": "Daga hirar Parley",
+  "event.past.card": "Wannan taro ya wuce",
   "doc.pages_one": "Shafi {count}",
   "doc.pages_other": "Shafuka {count}",
   "doc.download": "Sauke",
@@ -174,6 +241,24 @@ export const ha: Translation<typeof en> = {
   "voice.locked": "Ana rikodi. Ku aika shi idan kun gama.",
   "voice.cancelled": "An goge rikodi",
   "voice.level": "Matakin sauti",
+  "videoNote.record": "Yi rikodin saƙon bidiyo",
+  "videoNote.holdHint": "Riƙe don yin rikodin bidiyo, saki don aikawa",
+  "videoNote.switchToVideo": "Canza zuwa saƙon bidiyo",
+  "videoNote.switchToVoice": "Canza zuwa saƙon murya",
+  "videoNote.send": "Aika saƙon bidiyo",
+  "videoNote.flip": "Canza kyamara",
+  "videoNote.camera": "Samfurin kyamara",
+  "videoNote.time": "Lokacin rikodi",
+  "videoNote.locked": "Ana rikodin saƙon bidiyo. Ku aika shi idan kun gama.",
+  "videoNote.hold": "Ana rikodin saƙon bidiyo. Saki don aikawa.",
+  "videoNote.limitSent": "Saƙon bidiyo zai iya kai har minti 1, don haka an aika naku.",
+  "videoNote.play": "Kunna saƙon bidiyo",
+  "videoNote.pause": "Dakatar da saƙon bidiyo",
+  "videoNote.length": "Saƙon bidiyo · {length}",
+  "videoNote.load": "Ɗora saƙon bidiyo",
+  "videoNote.muted": "Ana kunnawa ba tare da sauti ba",
+  "videoNote.yours": "Saƙon bidiyonku",
+  "videoNote.theirs": "Saƙon bidiyo",
   "mention.message": "Aika saƙo ga {name}",
   "mention.everyone": "Kowa a wannan rukuni",
   "mention.list": "Ambaci wani",
@@ -204,6 +289,21 @@ export const ha: Translation<typeof en> = {
   "location.shareLive": "Raba wurin kai tsaye",
   "location.liveHint": "Yana sabuntawa a nan kusan kowane daƙiƙa 15 yayin da Parley ke buɗe a wannan na'urar.",
   "location.liveFor": "Raba wurin kai tsaye na",
+  "location.openGoogle": "Buɗe a Google Maps",
+  "location.modes": "Abin da za a raba",
+  "location.mode.current": "Na yanzu",
+  "location.mode.live": "Kai tsaye",
+  "location.mode.search": "Bincika",
+  "location.mode.pin": "Manna wuri",
+  "location.searchPlaceholder": "Bincika wuri",
+  "location.searchTitle": "Bincika wuri",
+  "location.searchHint": "Ku rubuta wuri ko adireshi. Sakamako yana bayyana yayin da kuke rubutu.",
+  "location.searchEmpty": "Babu abin da ya dace da “{query}”.",
+  "location.searchFailed": "Binciken wuri bai samu a yanzu ba. Ku sake gwadawa nan da ɗan lokaci.",
+  "location.sendPlace": "Aika wannan wuri",
+  "location.pinHint": "Ja taswirar har sai alamar ta kasance a wurin da kuke so ku aika.",
+  "location.sendSpot": "Aika wannan wuri",
+  "location.pinned": "Wurin da aka manna",
   "emoji.smileys": "Fuskoki",
   "emoji.gestures": "Motsin hannu",
   "emoji.hearts": "Zukata",
@@ -213,7 +313,7 @@ export const ha: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Sitika",
   "emoji.insert": "Saka {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Bincika emoji",
   "emoji.recent": "Ana amfani da su kwanan nan",
   "emoji.activities": "Ayyuka",
@@ -237,11 +337,53 @@ export const ha: Translation<typeof en> = {
   "contactSheet.contacts": "Abokan hulɗa",
   "contactSheet.noMatch": "Babu wanda ya dace tukuna.",
   "contactSheet.empty": "Abokan hulɗarku suna bayyana a nan da zarar kun yi hira ko kira wani.",
+  "sticker.search": "Bincika sitika",
+  "sticker.searchNote": "Yana bincika sunayen sitika",
+  "sticker.noResults": "Babu sitika da ya dace da “{query}”",
+  "sticker.sections": "Fakitin sitika",
+  "sticker.recent": "Na kwanan nan",
+  "sticker.favourites": "Waɗanda aka fi so",
+  "sticker.yours": "Sitika naku",
+  "sticker.create": "Ƙirƙira",
+  "sticker.createLabel": "Yi sitika daga hoto",
+  "sticker.sendNamed": "Aika sitika: {name}",
+  "sticker.sendPicture": "Aika wannan sitika",
+  "sticker.addFavourite": "Ƙara cikin waɗanda aka fi so",
+  "sticker.removeFavourite": "Cire daga waɗanda aka fi so",
+  "sticker.favourited": "An ƙara cikin sitika da aka fi so",
+  "sticker.unfavourited": "An cire daga sitika da aka fi so",
+  "sticker.favouriteFailed": "Ba a iya ajiye wannan sitika a wannan na'urar ba.",
+  "sticker.delete": "Goge sitika",
+  "sticker.deleted": "An goge sitika",
+  "sticker.credit": "Sitika masu motsi daga Noto Emoji na Google, a ƙarƙashin lasisin CC BY 4.0",
+  "stickerMaker.title": "Sabon sitika",
+  "stickerMaker.preview": "Yadda sitika naku zai bayyana",
+  "stickerMaker.hint": "Ja hoton don sanya shi a wuri. Matse da yatsu ko yi amfani da sandar zamewa don ƙara girma.",
+  "stickerMaker.zoom": "Girma",
+  "stickerMaker.zoomIn": "Ƙara girma",
+  "stickerMaker.zoomOut": "Rage girma",
+  "stickerMaker.shape": "Siffar sitika",
+  "stickerMaker.rounded": "Zagaye",
+  "stickerMaker.cutOut": "Ware mutum",
+  "stickerMaker.cutting": "Ana neman mutumin…",
+  "stickerMaker.noPerson": "Babu wani mutum da za a ware a wannan hoton, don haka zai kasance zagaye.",
+  "stickerMaker.cutFailed": "Ba a iya ware mutum a wannan na'urar, don haka zai kasance zagaye.",
+  "stickerMaker.outline": "Iyaka fara",
+  "stickerMaker.send": "Aika sitika",
   "wallpaper.title": "Salon hira",
   "wallpaper.applied": "An yi amfani da {name}",
   "wallpaper.chatOnly": "Salon hira yana aiki ga wannan hira kawai.",
   "wallpaper.defaultHint": "Ana amfani da shi ga hirarrakin da ba su da nasu salo.",
   "wallpaper.default": "Na asali",
+  "wallpaper.doodles": "Zane-zane",
+  "wallpaper.sage": "Koren ganye",
+  "wallpaper.mint": "Na'a-na'a",
+  "wallpaper.sky": "Sama",
+  "wallpaper.iris": "Shunayya",
+  "wallpaper.lavender": "Shunayya mai haske",
+  "wallpaper.blush": "Ruwan hoda",
+  "wallpaper.peach": "Ruwan lemu",
+  "wallpaper.butter": "Man shanu",
   "wallpaper.paper": "Takarda",
   "wallpaper.dusk": "Magariba",
   "wallpaper.ocean": "Teku",
@@ -268,11 +410,11 @@ export const ha: Translation<typeof en> = {
   "info.sentToChannel_one": "An aika wa mutum {count} a wannan tasha.",
   "info.sentToChannel_other": "An aika wa mutane {count} a wannan tasha.",
   "preview.deletedYou": "Kun goge wannan saƙo",
-  deleteOne: "Goge saƙo?",
-  scrollDown: "Je zuwa sabon saƙo",
+  "deleteOne": "Goge saƙo?",
+  "scrollDown": "Je zuwa sabon saƙo",
   "messages": "Saƙonni",
-  newBelow_one: "Sabon saƙo {count}",
-  newBelow_other: "Sabbin saƙonni {count}",
+  "newBelow_one": "Sabon saƙo {count}",
+  "newBelow_other": "Sabbin saƙonni {count}",
   "react.more": "Ƙarin martani",
   "react.title": "Martani",
   "react.all": "Duka {count}",
@@ -309,399 +451,298 @@ export const ha: Translation<typeof en> = {
   "schedule.period": "AM ko PM",
   "info.noTime": "Ba a rubuta lokaci ba",
   "msg.privately": "Aika saƙon sirri",
-  "recordingVideoNames_one": "{names} yana yin rikodin bidiyo",
-  "recordingVideoNames_other": "{names} suna yin rikodin bidiyo",
-  "preview.videoNote": "Saƙon bidiyo",
-  "videoNote.record": "Yi rikodin saƙon bidiyo",
-  "videoNote.holdHint": "Riƙe don yin rikodin bidiyo, saki don aikawa",
-  "videoNote.switchToVideo": "Canza zuwa saƙon bidiyo",
-  "videoNote.switchToVoice": "Canza zuwa saƙon murya",
-  "videoNote.send": "Aika saƙon bidiyo",
-  "videoNote.flip": "Canza kyamara",
-  "videoNote.camera": "Samfurin kyamara",
-  "videoNote.time": "Lokacin rikodi",
-  "videoNote.locked": "Ana rikodin saƙon bidiyo. Ku aika shi idan kun gama.",
-  "videoNote.hold": "Ana rikodin saƙon bidiyo. Saki don aikawa.",
-  "videoNote.limitSent": "Saƙon bidiyo zai iya kai har minti 1, don haka an aika naku.",
-  "videoNote.play": "Kunna saƙon bidiyo",
-  "videoNote.pause": "Dakatar da saƙon bidiyo",
-  "videoNote.length": "Saƙon bidiyo · {length}",
-  "videoNote.load": "Ɗora saƙon bidiyo",
-  "videoNote.muted": "Ana kunnawa ba tare da sauti ba",
-  "videoNote.yours": "Saƙon bidiyonku",
-  "videoNote.theirs": "Saƙon bidiyo",
-  "intro.encrypted": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan hira ne kawai za su iya karanta su, sauraron su ko raba su.",
-  "intro.learnMore": "Ƙara koyo",
-  "intro.encryptedGroup": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Ku zaɓi lokacin da bai wuce ba tukuna.",
-  "wallpaper.doodles": "Zane-zane",
-  "wallpaper.sage": "Koren ganye",
-  "wallpaper.mint": "Na'a-na'a",
-  "wallpaper.sky": "Sama",
-  "wallpaper.iris": "Shunayya",
-  "wallpaper.lavender": "Shunayya mai haske",
-  "wallpaper.blush": "Ruwan hoda",
-  "wallpaper.peach": "Ruwan lemu",
-  "wallpaper.butter": "Man shanu",
-  "sticker.search": "Bincika sitika",
-  "sticker.searchNote": "Yana bincika sunayen sitika",
-  "sticker.noResults": "Babu sitika da ya dace da “{query}”",
-  "sticker.sections": "Fakitin sitika",
-  "sticker.recent": "Na kwanan nan",
-  "sticker.favourites": "Waɗanda aka fi so",
-  "sticker.yours": "Sitika naku",
-  "sticker.create": "Ƙirƙira",
-  "sticker.createLabel": "Yi sitika daga hoto",
-  "sticker.sendNamed": "Aika sitika: {name}",
-  "sticker.addFavourite": "Ƙara cikin waɗanda aka fi so",
-  "sticker.removeFavourite": "Cire daga waɗanda aka fi so",
-  "sticker.favourited": "An ƙara cikin sitika da aka fi so",
-  "sticker.unfavourited": "An cire daga sitika da aka fi so",
-  "sticker.favouriteFailed": "Ba a iya ajiye wannan sitika a wannan na'urar ba.",
-  "sticker.delete": "Goge sitika",
-  "sticker.deleted": "An goge sitika",
-  "sticker.credit": "Sitika masu motsi daga Noto Emoji na Google, a ƙarƙashin lasisin CC BY 4.0",
-  "stickerMaker.title": "Sabon sitika",
-  "stickerMaker.preview": "Yadda sitika naku zai bayyana",
-  "stickerMaker.hint": "Ja hoton don sanya shi a wuri. Matse da yatsu ko yi amfani da sandar zamewa don ƙara girma.",
-  "stickerMaker.zoom": "Girma",
-  "stickerMaker.zoomIn": "Ƙara girma",
-  "stickerMaker.zoomOut": "Rage girma",
-  "stickerMaker.shape": "Siffar sitika",
-  "stickerMaker.rounded": "Zagaye",
-  "stickerMaker.cutOut": "Ware mutum",
-  "stickerMaker.cutting": "Ana neman mutumin…",
-  "stickerMaker.noPerson": "Babu wani mutum da za a ware a wannan hoton, don haka zai kasance zagaye.",
-  "stickerMaker.cutFailed": "Ba a iya ware mutum a wannan na'urar, don haka zai kasance zagaye.",
-  "stickerMaker.outline": "Iyaka fara",
-  "stickerMaker.send": "Aika sitika",
-  "sticker.sendPicture": "Aika wannan sitika",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "An tura sau da yawa",
+  "forward.search": "Bincika hirarraki",
+  "forward.picked": "Hirarrakin da aka zaɓa",
+  "forward.chats": "Hirarraki",
+  "forward.unpick": "Cire {name}",
+  "forward.send": "Aika",
+  "forward.count": "{n} daga {max}",
+  "forward.pickOne": "Zaɓi hira ɗaya",
+  "forward.pickUpTo": "Zaɓi har hirarraki {count}",
+  "forward.forwardedNote": "An riga an tura wannan a baya, don haka ana iya tura shi zuwa rukuni ɗaya a lokaci guda.",
+  "forward.manyNote": "An tura sau da yawa. Don rage jita-jita, ana iya tura shi zuwa hira ɗaya a lokaci guda.",
+  "forward.limitChats": "Kuna iya tura har zuwa hirarraki {count} a lokaci guda",
+  "forward.limitGroups": "Ana iya tura saƙon da aka tura zuwa rukuni ɗaya a lokaci guda",
+  "forward.noMatch": "Babu hirar da ta dace da “{query}”",
+  "forward.noChats": "Babu hirarrakin da za a tura zuwa gare su tukuna",
+  "forward.doneChats_one": "An tura zuwa hira {count}",
+  "forward.doneChats_other": "An tura zuwa hirarraki {count}",
+  "searchWeb.action": "Bincika a intanet",
+  "searchWeb.title": "A bincika a intanet?",
+  "searchWeb.body": "Kalmomin wannan saƙo suna tafiya zuwa Google a sabon shafi, a wajen Parley, don ku tabbatar ko gaskiya ne. Babu wani abu daga hirar da zai tafi tare da su.",
+  "searchWeb.go": "Bincika",
+  "preview.payment": "Biyan kuɗi",
+  "preview.paymentRequest": "Buƙatar biyan kuɗi",
+  "pay.preview.request": "Buƙatar {amount}",
+  "pay.preview.send": "Biyan {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Biyan kuɗi",
+  "pay.copyId": "Kwafi UPI ID",
+  "pay.note.unverified": "Parley ba ta tura kuɗi kuma ba za ta iya ganin biyan kuɗi ba. “An biya” da “An karɓa” abubuwa ne da mutane ke taɓawa a nan, don haka ku duba manhajar UPI ko bankinku kafin ku dogara da su.",
+  "pay.note.appRefuses": "Idan manhajar UPI ɗinku ba ta buɗe wannan biyan kuɗi ba, ku biya {id} daga manhajar da kanku, ko ku duba lambar QR.",
+  "pay.chooser": "Biya da",
+  "pay.payShare": "Biya {amount}",
+  "pay.payWithUpi": "Biya da UPI",
+  "pay.iPaid": "Na biya",
+  "pay.shareId": "Raba UPI ID na",
+  "pay.shared": "UPI ID ɗinku yana kan katin",
+  "pay.received": "An karɓa",
+  "pay.notReceived": "Ba a karɓa ba",
+  "pay.label.send": "Biyan kuɗi",
+  "pay.label.split_one": "Raba kuɗin lissafi · mutum {count}",
+  "pay.label.split_other": "Raba kuɗin lissafi · mutane {count}",
+  "pay.label.request": "Buƙatar biyan kuɗi",
+  "pay.stranger.title": "{name} ba ya cikin lambobin sadarwarku.",
+  "pay.stranger.body": "Ku biya mutanen da kuka sani kawai.",
+  "pay.stranger.bodySend": "Ba kwa buƙatar PIN ko lamba don karɓar kuɗi.",
+  "pay.details": "Bayanai",
+  "pay.detailsTitle": "Bayanan biyan kuɗi",
+  "pay.qr.title": "Biya da UPI",
+  "pay.qr.noApp": "Babu manhajar UPI da ta buɗe a wannan wayar. Ku duba wannan lambar daga wayar da ke da ita.",
+  "pay.noAppToast": "Babu manhajar UPI a wannan wayar. Bayanan katin suna da lambar QR, don dubawa daga wata waya.",
+  "pay.qr.to": "zuwa {name}",
+  "pay.qr.toFor": "zuwa {name} · {note}",
+  "pay.qr.label": "Lambar QR ta UPI don biyan {amount} ga {name}",
+  "pay.qr.scan": "Ku duba da kowace manhajar UPI",
+  "pay.qr.scanShare": "Ku duba don biyan {amount} daga wata waya",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "A biya wanda ba ku sani ba?",
+  "pay.strangerSheet.body": "{name} ba ya cikin lambobin sadarwarku. Mazambata suna aika buƙatun biyan kuɗi da suke kama da na gaske: ku biya ne kawai idan kun san wanene wannan da kuma dalilin biyan.",
+  "pay.strangerSheet.tip1": "Manhajar UPI ɗinku tana nuna asusun wanda kuke biya. Ku duba sunan kafin ku shigar da PIN ɗinku.",
+  "pay.strangerSheet.tip2": "Ba kwa shigar da PIN ɗin UPI don karɓar kuɗi.",
+  "pay.strangerSheet.payAnyway": "Biya duk da haka",
+  "pay.cancel.title": "A soke wannan buƙata?",
+  "pay.cancel.body": "Katin zai nuna cewa an soke shi, kuma babu wanda zai iya biyansa daga Parley kuma.",
+  "pay.cancel.action": "Soke buƙata",
+  "pay.cancel.sendTitle": "A soke wannan biyan kuɗi?",
+  "pay.cancel.sendBody": "Katin zai nuna cewa an soke shi. Idan kun riga kun biya a manhajar UPI ɗinku, wannan ba ya warware hakan.",
+  "pay.cancel.sendAction": "Soke biyan kuɗi",
+  "pay.status.due": "Ba a biya ba tukuna",
+  "pay.status.dueYou": "Ba a biya ba tukuna",
+  "pay.status.waiting": "Ana jiran {name} ya biya",
+  "pay.status.paid": "An biya · ana jiran {name} ya tabbatar",
+  "pay.status.paidYou": "An biya · ana jiran ku tabbatar",
+  "pay.status.received": "An karɓa · {name} ya tabbatar",
+  "pay.status.receivedYou": "An karɓa · kun tabbatar",
+  "pay.status.missing": "{name} ya ce bai isa ba",
+  "pay.status.missingYou": "Kun ce bai isa ba",
+  "pay.status.declined": "{name} ya ƙi",
+  "pay.status.declinedYou": "Kun ƙi",
+  "pay.status.askedId": "{name} yana so ya biya ku. Ku raba UPI ID ɗinku don karɓa.",
+  "pay.status.waitingId": "Ana jiran UPI ID na {name}",
+  "pay.status.cancelled": "{name} ya soke wannan buƙata",
+  "pay.status.cancelledYou": "Kun soke wannan buƙata",
+  "pay.status.cancelledSend": "{name} ya soke wannan biyan kuɗi",
+  "pay.status.cancelledSendYou": "Kun soke wannan biyan kuɗi",
+  "pay.status.cancelledSplit": "An soke",
+  "pay.tally": "{received} daga {total} an karɓa",
+  "pay.confirmShort": "Tabbatar",
+  "pay.chip.due": "Ba a biya ba",
+  "pay.chip.paid": "An biya",
+  "pay.chip.received": "An karɓa",
+  "pay.chip.missing": "Ba a karɓa ba",
+  "pay.chip.declined": "An ƙi",
+  "pay.paid.title": "Yi alamar an biya",
+  "pay.paid.body": "Ku sanar da {name} cewa kun biya {amount}. Za a roƙe shi ya tabbatar ya isa.",
+  "pay.paid.utr": "ID na ma'amalar UPI (ba dole ba ne)",
+  "pay.paid.utrHint": "UTR mai lambobi 12 ko ID na ma'amalar da manhajar UPI ɗinku ke nunawa bayan biya.",
+  "pay.paid.notYet": "Ba tukuna ba",
+  "pay.confirm.title": "Biyan kuɗi daga {name}",
+  "pay.confirm.said": "{name} ya ce ya biya ku {amount}. Shin ya isa asusunku?",
+  "pay.confirm.notSaid": "{name} bai ce ya biya {amount} ba tukuna. Ku yi alamar an karɓa idan ya isa gare ku ta wata hanya.",
+  "pay.confirm.check": "Ku duba manhajar UPI ko bankinku tukuna: Parley ba ta iya ganin biyan kuɗi.",
+  "pay.utr": "ID na ma'amala",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
+  "pay.detail.paid": "An biya · {time}",
+  "pay.detail.received": "An karɓa · {time}",
+  "pay.detail.missing": "Ba a karɓa ba · {time}",
+  "pay.payTo": "Biya ga",
+  "pay.noIdYet": "Ba a raba UPI ID ba tukuna",
+  "pay.from": "Daga",
+  "pay.who": "Wanda zai biya",
+  "pay.markReceived": "Yi alamar an karɓa",
+  "pay.unpaid": "Ban biya ba tukuna",
+  "pay.decline": "Ƙi buƙata",
+  "pay.declineSend": "Ƙi biyan kuɗi",
+  "pay.sheetTitle": "Biyan kuɗi",
+  "pay.form.request": "Nemi kuɗi",
+  "pay.form.send": "Aika kuɗi",
+  "pay.form.payWho": "Wa za ku biya?",
+  "pay.form.total": "Jimla",
+  "pay.form.amount": "Adadi",
+  "pay.form.limit": "Har {max} a kowane biyan kuɗi",
+  "pay.form.each_one": "{each} daga mutum 1",
+  "pay.form.each_other": "{each} kowannensu daga mutane {count}",
+  "pay.form.eachWithYou_one": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",
+  "pay.form.eachWithYou_other": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",
+  "pay.form.notePlaceholder": "Don me ne? (ba dole ba ne)",
+  "pay.form.note": "Bayani",
+  "pay.form.splitWith": "Raba da",
+  "pay.form.all": "Duka",
+  "pay.form.none": "Babu",
+  "pay.form.equally": "Daidai wa daida",
+  "pay.form.custom": "Adadin da kuka zaɓa",
+  "pay.form.withMe": "Haɗa da kason nawa",
+  "pay.form.withMeSub": "Kun biya lissafin kuma kuna riƙe kason ku",
+  "pay.form.shareOf": "Kason {name}",
+  "pay.form.paidTo": "An biya zuwa UPI ID ɗinku",
+  "pay.form.change": "Canja",
+  "pay.form.savedForNext": "An ajiye a Saituna → Biyan kuɗi don gaba. Mutane suna ganinsa ne kawai a katunan da kuka aika musu.",
+  "pay.form.idFromCard": "Daga katin biyan kuɗi da {name} ya aika",
+  "pay.form.noIdKnown": "{name} bai raba muku UPI ID ba tukuna. Parley za ta nemi shi a kan katin, za ku iya biya da zarar ya raba.",
+  "pay.form.footnote": "Kuna biya kuma ana biyan ku a manhajar UPI ɗinku. Parley ba ta ganin bayanan bankinku ko PIN ɗinku.",
+  "pay.form.pickSomeone": "Ku zaɓi aƙalla mutum ɗaya.",
+  "pay.form.pickPayee": "Ku zaɓi wanda kuke biya.",
+  "pay.form.enterAmount": "Ku shigar da adadi.",
+  "pay.form.range": "Ku shigar da adadi tsakanin {min} da {max}.",
+  "pay.form.shareRange": "Kason kowane mutum dole ya kasance tsakanin {min} da {max}.",
+  "pay.form.requestAmount": "Nemi {amount}",
+  "pay.form.requestAction": "Nemi kuɗi",
+  "pay.form.payAmount": "Biya {amount}",
+  "pay.form.payAction": "Biya",
+  "pay.form.askId": "Tambayi {name} UPI ID ɗinsa",
+  "wallpaper.tabs": "Sassan jigo",
+  "wallpaper.tabBackground": "Bayan fage",
+  "wallpaper.tabChat": "Hira",
+  "wallpaper.bubble.classic": "Na gargajiya",
+  "wallpaper.bubble.soft": "Mai laushi",
+  "wallpaper.bubble.outline": "Iyaka",
+  "wallpaper.bubble.glass": "Gilashi",
+  "wallpaper.bubble.sharp": "Kusurwa masu kaifi",
+  "wallpaper.bubble.pill": "Siffar kwaya",
+  "wallpaper.bubble.plain": "Na fili",
+  "wallpaper.bubble.original": "Na asali",
+  "wallpaper.bubble.candy": "Alewa",
+  "wallpaper.bubble.forest": "Daji",
+  "wallpaper.bubbleApplied": "An yi amfani da kumfunan {name}",
+  "wallpaper.bubbleGroup": "Salon kumfa",
+  "wallpaper.bubbleColours": "Launuka",
+  "wallpaper.customColour": "Launin da kuka zaɓa",
+  "wallpaper.hue": "Nau'in launi",
+  "wallpaper.shade": "Zurfin launi da haske",
+  "wallpaper.bubbleHint": "Saƙonninku da waɗanda kuke karɓa suna amfani da wannan salo.",
+  "wallpaper.bubbleDefault": "Na asali ({name})",
+  "wallpaper.uploadTile": "Lodawa",
+  "wallpaper.cat.basic": "Na asali",
   "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
+  "wallpaper.reeds": "Ciyawar ruwa",
+  "wallpaper.wheat": "Alkama",
+  "wallpaper.dots": "Dige-dige",
   "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
+  "wallpaper.waves": "Raƙuman ruwa",
+  "wallpaper.rings": "Zobba",
+  "wallpaper.circles": "Da'ira",
+  "wallpaper.triangles": "Alwatika",
+  "wallpaper.diamonds": "Siffar lu'u-lu'u",
+  "wallpaper.cream": "Launin kirim",
+  "wallpaper.stone": "Dutse",
+  "wallpaper.coral": "Murjani",
+  "wallpaper.teal": "Kore-shuɗi",
+  "wallpaper.rose": "Wardi",
+  "wallpaper.fog": "Hazo",
+  "wallpaper.sand": "Yashi",
+  "wallpaper.pearl": "Lu'u-lu'u",
+  "wallpaper.cat.shapes": "Siffofi",
   "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
+  "wallpaper.olive": "Zaitun",
+  "wallpaper.arches": "Baka",
+  "wallpaper.bands": "Ratsi",
+  "wallpaper.blocks": "Tubali",
   "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.cat.art": "Zane-zane",
+  "wallpaper.leaves": "Ganye",
+  "wallpaper.sleepyOtter": "Otter mai bacci",
+  "wallpaper.paperBoats": "Jiragen takarda",
+  "wallpaper.mossHillside": "Gangaren koren moss",
+  "wallpaper.tangerineDunes": "Rairayin lemu",
+  "wallpaper.blueTiles": "Tayal shuɗi",
+  "wallpaper.cherryBlossom": "Furen cherry",
+  "wallpaper.nightHarbour": "Tashar jirgi da dare",
+  "wallpaper.lavenderClouds": "Gizagizai masu launin lavender",
+  "wallpaper.mistyPines": "Itatuwan pine masu hazo",
+  "wallpaper.openOcean": "Teku buɗaɗɗiya",
+  "wallpaper.creamMarble": "Marmara mai launin kirim",
+  "wallpaper.linenPaper": "Takardar lilin",
+  "wallpaper.rainyNight": "Daren ruwan sama",
+  "wallpaper.desertDunes": "Rairayin hamada",
+  "wallpaper.inkMountains": "Tsaunukan tawada",
+  "wallpaper.plumSilk": "Siliki mai launin plum",
+  "wallpaper.watercolourWash": "Launin ruwa",
+  "wallpaper.milkyWayLake": "Tafkin Milky Way",
+  "wallpaper.northernLights": "Hasken arewa",
+  "wallpaper.autumnBirches": "Itatuwan birch na kaka",
+  "wallpaper.pastelTerrazzo": "Terrazzo mai launin pastel",
+  "wallpaper.monsteraShadow": "Inuwar monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Lambu",
+  "wallpaper.scribbles": "Zane na hannu",
+  "wallpaper.bars": "Sanduna",
+  "wallpaper.moon": "Wata",
+  "wallpaper.bubble.sticker": "Sitika",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Daidai da jigo",
+  "wallpaper.cat.basics": "Na asali",
+  "wallpaper.cat.colours": "Launuka",
+  "wallpaper.cat.custom": "Launin da kuka zaɓa",
+  "wallpaper.cat.live": "Masu motsi",
+  "wallpaper.cat.photos": "Hotunanku",
+  "wallpaper.custom": "Launin da kuka zaɓa",
+  "wallpaper.custom.brightness": "Haske",
+  "wallpaper.custom.swatch": "Launi {n}",
+  "wallpaper.live": "Masu motsi",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Kwararar ruwa",
+  "wallpaper.glow": "Sheƙi",
+  "wallpaper.select": "Zaɓa",
+  "wallpaper.cancel": "Soke",
+  "wallpaper.selected": "An zaɓi {n}",
+  "wallpaper.deleteSelected": "Goge ({n})",
+  "wallpaper.photosDeleted": "An goge hotunan",
+  "wallpaper.photoN": "Hoto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Shafi {n} daga {count}",
+  "pdf.cantOpen": "Ba za a iya buɗe wannan PDF a nan ba.",
+  "pdf.share": "Raba",
+  "pdf.zoomIn": "Kusantar da",
+  "pdf.zoomOut": "Nesantar da",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley ba za ta iya nuna irin wannan fayil ɗin ba. Ku buɗe shi a wata manhaja, ko ku ajiye shi.",
+  "doc.openElsewhere": "Buɗe a wata manhaja",
+  "doc.cantRead": "Ba za a iya nuna wannan fayil ɗin a nan ba.",
+  "doc.cutShort": "Ana nuna farkon doguwar fayil. Ku ajiye shi don ganin duka.",
+  "pinSheet.always": "Har sai na cire manne",
+  "pinned.noEnd": "Har sai wani ya cire manne",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Zaɓe zai rufe",
+  "poll.end.never": "Ba zai rufe ba",
+  "poll.end.hour": "Cikin awa 1",
+  "poll.end.day": "Cikin awa 24",
+  "poll.end.threeDays": "Cikin kwanaki 3",
+  "poll.end.week": "Cikin kwanaki 7",
+  "poll.endsAt": "{choice} · Yana rufewa {when}",
+  "poll.closed": "An rufe zaɓe",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Lambar tsaron {name} ta canja. Taɓa don duba ta.",
 };

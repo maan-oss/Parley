@@ -185,6 +185,8 @@ export function reduce(state: State, op: Op): State {
         };
       }
       const list = [...(state.messages[op.message.chatId] ?? []), op.message];
+      // A pin message (lib/pins.ts) only changes what is pinned: the chat keeps its place in the list and its count.
+      if (op.message.kind === "pin") return { ...state, messages: { ...state.messages, [op.message.chatId]: list } };
       const chats = state.chats.map((c) =>
         c.id !== op.message.chatId
           ? c

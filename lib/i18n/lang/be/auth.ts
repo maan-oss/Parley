@@ -41,6 +41,6 @@ export const be: Translation<typeof en> = {
   "check.twoStep": "Увядзіце код з праграмы-аўтэнтыфікатара.",
   "recover.title": "Скіньце пароль",
   "recover.text": "Выкарыстайце код аднаўлення, які вы захавалі пры стварэнні ўліковага запісу, а потым выберыце новы пароль.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Спачатку ўвядзіце імя карыстальніка. Код аднаўлення працуе толькі з тым імем карыстальніка, да якога ён належыць.",
+  "recovery.downloaded": "Спампавана",
 };

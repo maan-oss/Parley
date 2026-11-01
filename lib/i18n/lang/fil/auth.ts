@@ -7,15 +7,15 @@ export const fil: Translation<typeof en> = {
   "mode.signIn": "Mag-sign in",
   "mode.signUp": "Gumawa ng account",
   "field.name": "Ang iyong pangalan",
-  "field.username": "Username",
+  "field.username": "Username", // en
   "field.usernameHint": "3–24 na letra, numero, tuldok o underscore",
   "field.phone": "Numero ng telepono (opsyonal)",
-  "field.recoveryCode": "Recovery code",
-  "field.password": "Password",
+  "field.recoveryCode": "Recovery code", // en
+  "field.password": "Password", // en
   "field.newPassword": "Bagong password",
   "field.passwordHint": "Password ({min} o higit pang character)",
   "field.newPasswordHint": "Bagong password ({min} o higit pang character)",
-  "field.twoStep": "Two-step code",
+  "field.twoStep": "Two-step code", // en
   "passkey.signIn": "Mag-sign in gamit ang passkey",
   "field.twoStepHint": "6-digit na code mula sa iyong app",
   "submit.signIn": "Mag-sign in",
@@ -41,6 +41,6 @@ export const fil: Translation<typeof en> = {
   "check.twoStep": "Ilagay ang code mula sa iyong authenticator app.",
   "recover.title": "I-reset ang iyong password",
   "recover.text": "Gamitin ang recovery code na na-save noong ginawa ang account, saka pumili ng bagong password.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "I-type muna ang username mo. Gumagana lang ang recovery code sa username na pagmamay-ari nito.",
+  "recovery.downloaded": "Na-download",
 };

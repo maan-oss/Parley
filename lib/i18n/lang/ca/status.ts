@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ca: Translation<typeof en> = {
-  privacyButton: "Privacitat de l’estat",
-  newText: "Nova actualització de text",
+  "privacyButton": "Privacitat de l’estat",
+  "newText": "Nova actualització de text",
   "mine.title": "El meu estat",
   "mine.label_one": "El meu estat, {count} actualització",
   "mine.label_other": "El meu estat, {count} actualitzacions",
@@ -12,19 +12,19 @@ export const ca: Translation<typeof en> = {
   "mine.summary_other": "{count} actualitzacions · {time}",
   "mine.tapToAdd": "Toqui per afegir una actualització d’estat",
   "mine.addMore": "Afegir al meu estat",
-  recent: "Actualitzacions recents",
-  viewed: "Actualitzacions vistes",
-  muted: "Actualitzacions silenciades",
+  "recent": "Actualitzacions recents",
+  "viewed": "Actualitzacions vistes",
+  "muted": "Actualitzacions silenciades",
   "empty.title": "Encara no hi ha actualitzacions dels seus contactes",
   "empty.text": "Comparteixi un pensament, una foto o un vídeo curt per començar.",
-  mute: "Silenciar les actualitzacions",
-  unmute: "Deixar de silenciar les actualitzacions",
-  mutedToast: "S’han silenciat les actualitzacions de {name}",
-  unmutedToast: "Les actualitzacions de {name} ja no estan silenciades",
-  newUpdate: "Nova actualització",
+  "mute": "Silenciar les actualitzacions",
+  "unmute": "Deixar de silenciar les actualitzacions",
+  "mutedToast": "S’han silenciat les actualitzacions de {name}",
+  "unmutedToast": "Les actualitzacions de {name} ja no estan silenciades",
+  "newUpdate": "Nova actualització",
   "tile.photo": "actualització amb foto",
   "tile.video": "actualització amb vídeo",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} actualització",
   "tile.labelMany_other": "{name}: {what}, {count} actualitzacions",
   "tile.more": "Més de {name}",
@@ -72,7 +72,7 @@ export const ca: Translation<typeof en> = {
   "story.views_other": "{count} visualitzacions",
   "story.reactions_one": "{count} reacció",
   "story.reactions_other": "{count} reaccions",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Reaccions ràpides",
   "story.reactWith": "Reaccionar amb {emoji}",
   "story.moreReactions": "Més reaccions",
@@ -123,11 +123,24 @@ export const ca: Translation<typeof en> = {
   "mine.retryLabel": "El meu estat: una actualització no s’ha enviat. Torni-ho a provar",
   "mine.discard": "Descartar l’actualització que no s’ha enviat",
   "time.justNow": "Ara mateix",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Tancar sense compartir",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Lletra: {name}",
   "compose.backgrounds": "Fons",
+  "bg.teal": "Verd blavós",
+  "bg.green": "Verd",
+  "bg.blue": "Blau",
+  "bg.indigo": "Indi",
+  "bg.violet": "Violeta",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rosa",
+  "bg.coral": "Corall",
+  "bg.orange": "Taronja",
+  "bg.amber": "Ambre",
+  "bg.slate": "Pissarra",
+  "bg.midnight": "Blau nit",
+  "bg.cream": "Crema",
   "compose.audience": "Qui pot veure-ho: {audience}",
   "compose.tooLongTitle": "Aquest vídeo dura {length}",
   "compose.tooLongText": "Les actualitzacions de vídeo poden durar fins a {max} segons. Triï un fragment més curt.",
@@ -139,111 +152,101 @@ export const ca: Translation<typeof en> = {
   "font.mono": "Màquina d’escriure",
   "story.more": "Més opcions",
   "story.message": "Escriure a {name}",
-  "bg.teal": "Verd blavós",
-  "bg.green": "Verd",
-  "bg.blue": "Blau",
-  "bg.indigo": "Indi",
-  "bg.violet": "Violeta",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Rosa",
-  "bg.coral": "Corall",
-  "bg.orange": "Taronja",
-  "bg.amber": "Ambre",
-  "bg.slate": "Pissarra",
-  "bg.midnight": "Blau nit",
-  "bg.cream": "Crema",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Collage amb {count} foto de {name}",
+  "story.collageFrom_other": "Collage amb {count} fotos de {name}",
+  "story.collageFrom_many": "Collage amb {count} de fotos de {name}",
+  "tile.voice": "actualització de veu",
+  "tile.collage": "actualització amb collage",
+  "compose.removeLink": "Eliminar la previsualització de l’enllaç",
+  "compose.videoSmaller": "Uns {size} un cop reduït",
+  "mention.list": "Persones per esmentar",
+  "mention.add": "Esmentar algú",
+  "mention.you": "L’ha esmentat",
+  "mention.alert": "{name} l’ha esmentat al seu estat",
+  "mention.alertBody": "Actualització d’estat",
+  "reshare.from": "Tornat a compartir de {name}",
+  "reshare.button": "Tornar a compartir",
+  "reshare.failed": "No s’ha pogut obrir aquesta actualització per tornar-la a compartir.",
+  "reshare.gone": "Aquesta actualització ja no està disponible.",
+  "sticker.add": "Afegir una pregunta o una enquesta",
+  "sticker.title": "Afegir un adhesiu",
+  "sticker.editTitle": "Canviar l’adhesiu",
+  "sticker.remove": "Eliminar l’adhesiu",
+  "sticker.kind": "Adhesiu",
+  "sticker.question": "Pregunta",
+  "sticker.poll": "Enquesta",
+  "sticker.questionDefault": "Pregunta’m el que vulguis",
+  "sticker.questionLabel": "La seva pregunta",
+  "sticker.questionNote": "Les respostes li arriben com a respostes privades als seus xats. Ningú més no les veu.",
+  "sticker.pollQuestion": "Faci una pregunta",
+  "sticker.pollNote": "Només vostè veu els resultats i qui ha votat què. Els vots estan xifrats d’extrem a extrem.",
+  "sticker.answerPlaceholder": "Escrigui alguna cosa…",
+  "sticker.answerLabel": "Respondre la pregunta de {name}",
+  "sticker.answerSend": "Enviar la resposta",
+  "sticker.answerSent": "Enviat a {name}",
+  "sticker.answersToChats": "Les respostes arriben als seus xats",
+  "sticker.votes_one": "{count} vot",
+  "sticker.votes_other": "{count} vots",
+  "sticker.votes_many": "{count} de vots",
+  "sticker.votesFor_one": "{count} vot",
+  "sticker.votesFor_other": "{count} vots",
+  "sticker.votesFor_many": "{count} de vots",
+  "sticker.noVotes": "Encara no hi ha vots",
+  "sticker.onlyOwner": "Només {name} veu els resultats",
+  "sticker.onlyYou": "Només vostè veurà els resultats",
+  "sticker.results": "Resultats de l’enquesta",
+  "sticker.votersFor": "Qui ha votat {option}",
+  "sticker.voted": "Ha votat {option}",
+  "voice.title": "Nova actualització de veu",
+  "voice.record": "Gravar una actualització de veu",
+  "voice.prompt": "Digui alguna cosa",
+  "voice.hint": "Fins a {max} segons",
+  "voice.start": "Començar a gravar",
+  "voice.stop": "Aturar la gravació",
+  "voice.recording": "Gravant…",
+  "voice.ready": "Escolti-ho i després comparteixi-ho",
+  "voice.again": "Tornar a gravar",
+  "voice.play": "Reproduir",
+  "voice.pause": "Pausa",
+  "voice.share": "Compartir l’actualització de veu",
+  "collage.open": "Fer un collage",
+  "collage.title": "Collage nou",
+  "collage.layouts": "Disposicions",
+  "collage.layout.2-cols": "Un al costat de l’altre",
+  "collage.layout.2-rows": "Un a sobre de l’altre",
+  "collage.layout.3-top": "Una de gran i dues a sota",
+  "collage.layout.3-rows": "Tres files",
+  "collage.layout.3-side": "Una d’alta i dues al costat",
+  "collage.layout.4-grid": "Quadrícula de quatre",
+  "collage.layout.4-top": "Una de gran i tres a sota",
+  "collage.layout.4-rows": "Quatre files",
+  "collage.layout.5-split": "Dues a dalt i tres a sota",
+  "collage.layout.5-top": "Una de gran i quatre a sota",
+  "collage.layout.6-grid": "Dues d’ample i tres d’alt",
+  "collage.layout.6-tall": "Tres d’ample i dues d’alt",
+  "collage.photo": "Foto {n} de {count}",
+  "collage.swap": "Canviar amb la foto següent",
+  "collage.remove": "Treure aquesta foto",
+  "collage.add": "Afegir fotos",
+  "collage.share": "Compartir el collage",
+  "collage.tooMany": "Un collage pot tenir fins a {max} fotos.",
+  "collage.needTwo": "Triï de {min} a {max} fotos per a un collage.",
   "strip.yourStory": "La teva story",
   "empty.addStory": "Afegeix una story",
   "story.replyPill": "Envia un missatge",
   "story.seenBy": "Vista per",
   "compose.tools": "Eines de la story",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Música",
+  "music.add": "Afegir música",
+  "music.change": "Música: {title}. Canviar-la",
+  "music.remove": "Eliminar la música",
+  "music.choose": "Triar una cançó",
+  "music.chooseNote": "Dels fitxers de música del seu telèfon o ordinador. Els 15 segons que triï es reproduiran amb la seva actualització.",
+  "music.tooBig": "Aquest fitxer és massa gran. Triï una cançó de menys de 60 MB.",
+  "music.unreadable": "Aquest fitxer no es pot reproduir. Triï una altra cançó.",
+  "music.listen": "Escoltar",
+  "music.stop": "Aturar",
+  "music.part": "La part de la cançó que es reprodueix",
+  "music.dragNote": "Arrossegui per la cançó per triar els 15 segons que es reprodueixen.",
+  "music.another": "Triar-ne una altra",
 };

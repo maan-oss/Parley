@@ -41,6 +41,6 @@ export const ps: Translation<typeof en> = {
   "check.twoStep": "د خپل تایید اپلیکیشن کوډ ولیکئ.",
   "recover.title": "خپل پټنوم بیا تنظیم کړئ",
   "recover.text": "هغه بیرته ترلاسه کولو کوډ وکاروئ چې د حساب جوړولو پر مهال مو خوندي کړی و، بیا یو نوی پټنوم وټاکئ.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "لومړی خپل کارن نوم ولیکئ. د بیرته ترلاسه کولو کوډ یوازې د هغه کارن نوم سره کار کوي چې پورې یې اړه لري.",
+  "recovery.downloaded": "ډاونلوډ شو",
 };

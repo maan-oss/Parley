@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const kn: Translation<typeof en> = {
-  gone: "ಈ ಚಾಟ್ ಇನ್ನು ಇಲ್ಲಿಲ್ಲ.",
-  lockedChat: "ಲಾಕ್ ಮಾಡಿದ ಚಾಟ್",
-  groupInfo: "ಗುಂಪಿನ ಮಾಹಿತಿ",
-  contactInfo: "ಸಂಪರ್ಕದ ಮಾಹಿತಿ",
-  channelInfo: "ಚಾನಲ್ ಮಾಹಿತಿ",
-  backToChat: "ಚಾಟ್‌ಗೆ ಹಿಂತಿರುಗಿ",
-  them: "ಅವರನ್ನು",
-  admin: "ನಿರ್ವಾಹಕ",
-  memberAdmin: "{name}, ನಿರ್ವಾಹಕ",
-  members_one: "{count} ಸದಸ್ಯ",
-  members_other: "{count} ಸದಸ್ಯರು",
+  "gone": "ಈ ಚಾಟ್ ಇನ್ನು ಇಲ್ಲಿಲ್ಲ.",
+  "lockedChat": "ಲಾಕ್ ಮಾಡಿದ ಚಾಟ್",
+  "groupInfo": "ಗುಂಪಿನ ಮಾಹಿತಿ",
+  "contactInfo": "ಸಂಪರ್ಕದ ಮಾಹಿತಿ",
+  "channelInfo": "ಚಾನಲ್ ಮಾಹಿತಿ",
+  "backToChat": "ಚಾಟ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+  "them": "ಅವರನ್ನು",
+  "admin": "ನಿರ್ವಾಹಕ",
+  "memberAdmin": "{name}, ನಿರ್ವಾಹಕ",
+  "members_one": "{count} ಸದಸ್ಯ",
+  "members_other": "{count} ಸದಸ್ಯರು",
   "subtitle.group_one": "ಗುಂಪು · {count} ಸದಸ್ಯ",
   "subtitle.group_other": "ಗುಂಪು · {count} ಸದಸ್ಯರು",
   "subtitle.channel_one": "ಚಾನಲ್ · {count} ಸದಸ್ಯ",
   "subtitle.channel_other": "ಚಾನಲ್ · {count} ಸದಸ್ಯರು",
-  partOf: "{name} ರ ಭಾಗ",
-  editName: "ಗುಂಪಿನ ಹೆಸರು ಸಂಪಾದಿಸಿ",
-  editDescription: "ಗುಂಪಿನ ವಿವರಣೆ ಸಂಪಾದಿಸಿ",
+  "partOf": "{name} ರ ಭಾಗ",
+  "editName": "ಗುಂಪಿನ ಹೆಸರು ಸಂಪಾದಿಸಿ",
+  "editDescription": "ಗುಂಪಿನ ವಿವರಣೆ ಸಂಪಾದಿಸಿ",
   "description.add": "ಗುಂಪಿನ ವಿವರಣೆ ಸೇರಿಸಿ",
   "description.addHint": "ಈ ಗುಂಪು ಏಕೆ ಎಂದು ಜನರಿಗೆ ತಿಳಿಸಿ",
-  groupName: "ಗುಂಪಿನ ಹೆಸರು",
-  groupDescription: "ಗುಂಪಿನ ವಿವರಣೆ",
-  descriptionLabel: "ವಿವರಣೆ",
-  descriptionHint: "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ವಿವರಣೆ ನೋಡುತ್ತಾರೆ, ಮತ್ತು ಅದರ ಆಹ್ವಾನ ಲಿಂಕ್ ತೆರೆಯುವ ಯಾರಾದರೂ ನೋಡುತ್ತಾರೆ.",
+  "groupName": "ಗುಂಪಿನ ಹೆಸರು",
+  "groupDescription": "ಗುಂಪಿನ ವಿವರಣೆ",
+  "descriptionLabel": "ವಿವರಣೆ",
+  "descriptionHint": "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ವಿವರಣೆ ನೋಡುತ್ತಾರೆ, ಮತ್ತು ಅದರ ಆಹ್ವಾನ ಲಿಂಕ್ ತೆರೆಯುವ ಯಾರಾದರೂ ನೋಡುತ್ತಾರೆ.",
   "photo.updated": "ಗುಂಪಿನ ಫೋಟೋ ನವೀಕರಿಸಲಾಗಿದೆ",
   "photo.removed": "ಗುಂಪಿನ ಫೋಟೋ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
   "action.audio": "ಆಡಿಯೊ",
   "action.video": "ವೀಡಿಯೊ",
   "action.schedule": "ನಿಗದಿಪಡಿಸಿ",
   "action.addPeople": "ಜನರನ್ನು ಸೇರಿಸಿ",
-  addNoMatch: "Parley ನಲ್ಲಿ ಆ ಹೆಸರಿಗೆ ಹೊಂದುವ ಯಾರೂ ಇಲ್ಲ.",
-  added: "{name} ಅನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
-  addedSomeone: "ಅವರನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
-  shortcutAdded: "ಚಾಟ್‌ಗಳಿಗೆ ಶಾರ್ಟ್‌ಕಟ್ ಸೇರಿಸಲಾಗಿದೆ",
-  shortcutHint: "ಚಾಟ್‌ಗಳ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ",
-  disappearingAfter: "{length} ನಂತರ",
-  permissions: "ಗುಂಪಿನ ಅನುಮತಿಗಳು",
-  export: "ಚಾಟ್ ರಫ್ತು ಮಾಡಿ",
+  "addNoMatch": "Parley ನಲ್ಲಿ ಆ ಹೆಸರಿಗೆ ಹೊಂದುವ ಯಾರೂ ಇಲ್ಲ.",
+  "added": "{name} ಅನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+  "addedSomeone": "ಅವರನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+  "shortcutAdded": "ಚಾಟ್‌ಗಳಿಗೆ ಶಾರ್ಟ್‌ಕಟ್ ಸೇರಿಸಲಾಗಿದೆ",
+  "shortcutHint": "ಚಾಟ್‌ಗಳ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ",
+  "disappearingAfter": "{length} ನಂತರ",
+  "permissions": "ಗುಂಪಿನ ಅನುಮತಿಗಳು",
+  "export": "ಚಾಟ್ ರಫ್ತು ಮಾಡಿ",
   "joinApproval.title": "ಹೊಸ ಸದಸ್ಯರನ್ನು ಅನುಮೋದಿಸಿ",
   "joinApproval.onHint": "ಲಿಂಕ್ ಮೂಲಕ ಸೇರುವವರು ನಿರ್ವಾಹಕರು ಅನುಮೋದಿಸುವವರೆಗೆ ಕಾಯುತ್ತಾರೆ.",
   "joinApproval.offHint": "ಆಹ್ವಾನ ಲಿಂಕ್ ಇರುವ ಯಾರಾದರೂ ಸೇರಬಹುದು.",
@@ -52,8 +52,8 @@ export const kn: Translation<typeof en> = {
   "privacy.onHint": "ಇಲ್ಲಿ ರಫ್ತು, ಫಾರ್ವರ್ಡ್ ಮತ್ತು ಮಾಧ್ಯಮ ಉಳಿಸುವುದು ಆಫ್ ಆಗಿದೆ.",
   "privacy.offHint": "ಈ ಚಾಟ್‌ನಿಂದ ರಫ್ತು, ಫಾರ್ವರ್ಡ್ ಮತ್ತು ಮಾಧ್ಯಮ ಉಳಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ.",
   "privacy.adminsOnly": "ಇದನ್ನು ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಬದಲಿಸಬಹುದು.",
-  exported: "ಚಾಟ್ ರಫ್ತು ಮಾಡಲಾಗಿದೆ",
-  exportFile: "{name} - ಚಾಟ್ ರಫ್ತು.txt",
+  "exported": "ಚಾಟ್ ರಫ್ತು ಮಾಡಲಾಗಿದೆ",
+  "exportFile": "{name} - ಚಾಟ್ ರಫ್ತು.txt",
   "media.title": "ಮಾಧ್ಯಮ, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ದಾಖಲೆಗಳು",
   "media.none": "ಇನ್ನೂ ಯಾವುದೇ ಫೋಟೋಗಳನ್ನು ಹಂಚಿಕೊಂಡಿಲ್ಲ",
   "media.photos_one": "{count} ಫೋಟೋ",
@@ -71,6 +71,13 @@ export const kn: Translation<typeof en> = {
   "encryption.explain": "ಈ ಸಂಖ್ಯೆಗಳನ್ನು ಅವರ ಫೋನ್‌ನಲ್ಲಿರುವ {name} ಅವರ ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ. ಹೊಂದಾಣಿಕೆಯಾದರೆ, ನಿಮ್ಮಿಬ್ಬರನ್ನು ಬಿಟ್ಟು ಬೇರೆ ಯಾರೂ ಈ ಚಾಟ್ ಓದಲಾರರು.",
   "encryption.working": "ಸಂಖ್ಯೆಯನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತಿದೆ…",
   "encryption.failed": "ಸಂಖ್ಯೆ ಲೆಕ್ಕಹಾಕಲಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "encryption.groupTitle": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ",
+  "encryption.groupExplain": "ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು. Parley ಸರ್ವರ್ ಕೂಡ ಅದನ್ನು ಮಾಡಲಾರದು.",
+  "encryption.groupSealed": "ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
+  "encryption.groupMessages": "ಸಂದೇಶಗಳು, ಫೋಟೋಗಳು, ವೀಡಿಯೊಗಳು, ಧ್ವನಿ ಸಂದೇಶಗಳು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು",
+  "encryption.groupPolls": "ಪೋಲ್‌ಗಳು ಮತ್ತು ಹಂಚಿಕೊಂಡ ಸ್ಥಳಗಳು",
+  "encryption.groupCalls": "ಧ್ವನಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳು",
+  "encryption.groupName": "ಗುಂಪಿನ ಹೆಸರು ಮತ್ತು ವಿವರಣೆ",
   "block.title": "{name} ಅನ್ನು ನಿರ್ಬಂಧಿಸಬೇಕೇ?",
   "block.body": "ಅವರು ನಿಮಗೆ ಸಂದೇಶ ಅಥವಾ ಕರೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು ನೀವು ಪರಸ್ಪರರ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ನೋಡುವುದಿಲ್ಲ.",
   "block.action": "ನಿರ್ಬಂಧಿಸಿ",
@@ -178,7 +185,7 @@ export const kn: Translation<typeof en> = {
   "media.emptyDocsText": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಂಡ ದಾಖಲೆಗಳು ಇಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.",
   "media.emptyLinks": "ಇನ್ನೂ ಯಾವುದೇ ಲಿಂಕ್‌ಗಳಿಲ್ಲ",
   "media.emptyLinksText": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿದ ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.",
-  starredNone: "ಯಾವುದೂ ಇಲ್ಲ",
+  "starredNone": "ಯಾವುದೂ ಇಲ್ಲ",
   "bannerView": "{name} ಅವರ ಬ್ಯಾನರ್ ನೋಡಿ",
   "section.chat": "ಚಾಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "section.privacy": "ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ",
@@ -227,11 +234,11 @@ export const kn: Translation<typeof en> = {
   "export.incEvents": "ಗುಂಪಿನ ಘಟನೆಗಳು, ಯಾರು ಸೇರಿದರು ಅಥವಾ ಹೊರಟರು ಎಂಬಂತೆ",
   "export.incMedia": "ಫೋಟೋಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳು ಹೆಸರಿನಿಂದ ಮಾತ್ರ",
   "export.incPrivate": "ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಯಾರಿಗೂ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ.",
-  addedTo: "ನೀವು {name} ಅವರನ್ನು {group} ಗೆ ಸೇರಿಸಿದ್ದೀರಿ",
-  nameHint: "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಹೊಸ ಹೆಸರನ್ನು ನೋಡುತ್ತಾರೆ, ನೀವು ಬದಲಿಸಿದ್ದೀರಿ ಎಂಬ ಸಾಲಿನೊಂದಿಗೆ.",
-  nameSaved: "ಗುಂಪಿನ ಹೆಸರು ನವೀಕರಿಸಲಾಗಿದೆ",
-  descriptionSaved: "ವಿವರಣೆ ನವೀಕರಿಸಲಾಗಿದೆ",
-  descriptionRemoved: "ವಿವರಣೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "addedTo": "ನೀವು {name} ಅವರನ್ನು {group} ಗೆ ಸೇರಿಸಿದ್ದೀರಿ",
+  "nameHint": "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಹೊಸ ಹೆಸರನ್ನು ನೋಡುತ್ತಾರೆ, ನೀವು ಬದಲಿಸಿದ್ದೀರಿ ಎಂಬ ಸಾಲಿನೊಂದಿಗೆ.",
+  "nameSaved": "ಗುಂಪಿನ ಹೆಸರು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "descriptionSaved": "ವಿವರಣೆ ನವೀಕರಿಸಲಾಗಿದೆ",
+  "descriptionRemoved": "ವಿವರಣೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
   "report.titleName": "{name} ಅನ್ನು ವರದಿ ಮಾಡಿ",
   "report.introContact": "ಏನು ತಪ್ಪಾಗಿದೆ? ಹತ್ತಿರದ ಕಾರಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ನೀವು ಅವರನ್ನು ವರದಿ ಮಾಡಿದ್ದು {name} ಅವರಿಗೆ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ.",
   "report.introGroup": "ಏನು ತಪ್ಪಾಗಿದೆ? ಹತ್ತಿರದ ಕಾರಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ನೀವು ಗುಂಪನ್ನು ವರದಿ ಮಾಡಿದ್ದು ಗುಂಪಿಗೆ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ.",
@@ -303,55 +310,48 @@ export const kn: Translation<typeof en> = {
   "delete.reportText": "ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು Parley ಗೆ ತಿಳಿಸಿ, ನಂತರ ಚಾಟ್ ಅಳಿಸಿ.",
   "delete.groupReport": "ವರದಿ ಮಾಡಿ, ಹೊರಬನ್ನಿ ಮತ್ತು ಅಳಿಸಿ",
   "delete.groupReportText": "ನೀವು ಹೊರಡುವ ಮೊದಲು ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು Parley ಗೆ ತಿಳಿಸಿ.",
-  "encryption.groupTitle": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ",
-  "encryption.groupExplain": "ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು. Parley ಸರ್ವರ್ ಕೂಡ ಅದನ್ನು ಮಾಡಲಾರದು.",
-  "encryption.groupSealed": "ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
-  "encryption.groupMessages": "ಸಂದೇಶಗಳು, ಫೋಟೋಗಳು, ವೀಡಿಯೊಗಳು, ಧ್ವನಿ ಸಂದೇಶಗಳು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು",
-  "encryption.groupPolls": "ಪೋಲ್‌ಗಳು ಮತ್ತು ಹಂಚಿಕೊಂಡ ಸ್ಥಳಗಳು",
-  "encryption.groupCalls": "ಧ್ವನಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳು",
-  "encryption.groupName": "ಗುಂಪಿನ ಹೆಸರು ಮತ್ತು ವಿವರಣೆ",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "ಅಧಿಸೂಚನೆಗಳು",
+  "notify.tone": "ಸಂದೇಶ ಧ್ವನಿ",
+  "notify.default": "ಡೀಫಾಲ್ಟ್ ({name})",
+  "notify.silent": "ಮೌನ",
+  "notify.silentHint": "ಶಬ್ದ ಅಥವಾ ಕಂಪನ ಇಲ್ಲ; ಎಚ್ಚರಿಕೆಗಳು ಮೌನವಾಗಿ ಬರುತ್ತವೆ",
+  "notify.play": "{name} ಪ್ಲೇ ಮಾಡಿ",
+  "notify.vibrate": "ಕಂಪನ",
+  "notify.vibrateDefault": "ಡೀಫಾಲ್ಟ್",
+  "notify.vibrateOff": "ಆಫ್",
+  "notify.vibrateShort": "ಚಿಕ್ಕದು",
+  "notify.vibrateLong": "ದೀರ್ಘ",
+  "notify.vibrateNone": "ಈ ಸಾಧನ Parley ಗಾಗಿ ಕಂಪಿಸುವುದಿಲ್ಲ. ಆದರೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಈ ಆಯ್ಕೆ ಅನ್ವಯಿಸುತ್ತದೆ.",
+  "notify.vibrateHint": "Parley ತೆರೆದಿರುವಾಗ ಈ ಚಾಟ್‌ನ ಸಂದೇಶ ಹೀಗೆ ಕಂಪಿಸುತ್ತದೆ, ಮತ್ತು ಫೋನ್ ಅನುಮತಿಸುವಲ್ಲಿ ಅದರ ಎಚ್ಚರಿಕೆಗಳೂ ಹೀಗೆಯೇ ಕಂಪಿಸುತ್ತವೆ.",
+  "notify.summary": "{tone} · ಕಂಪನ: {vibration}",
+  "notify.note": "ಈ ಚಾಟ್‌ಗೆ ಮಾತ್ರ, ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ. Parley ಮುಚ್ಚಿರುವಾಗಿನ ಎಚ್ಚರಿಕೆಗಳು ಫೋನ್‌ನ ಸ್ವಂತ ಧ್ವನಿ ಬಳಸುತ್ತವೆ, ಮತ್ತು ಚಾಟ್ ಮೌನಕ್ಕೆ ಹೊಂದಿಸಿದ್ದರೆ ಮೌನವಾಗಿ ಬರುತ್ತವೆ.",
+  "common.title_one": "{count} ಸಾಮಾನ್ಯ ಗುಂಪು",
+  "common.title_other": "{count} ಸಾಮಾನ್ಯ ಗುಂಪುಗಳು",
+  "common.none": "ಸಾಮಾನ್ಯ ಗುಂಪುಗಳಿಲ್ಲ",
+  "common.create": "{name} ಅವರೊಂದಿಗೆ ಗುಂಪು ರಚಿಸಿ",
+  "common.all_one": "ಎಲ್ಲಾ {count} ನೋಡಿ",
+  "common.all_other": "ಎಲ್ಲಾ {count} ನೋಡಿ",
+  "common.less": "ಕಡಿಮೆ ತೋರಿಸಿ",
+  "common.justYou": "ನೀವು ಮತ್ತು {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
+  "encryption.groupOpen": "ಇನ್ನೂ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ: ಗುಂಪಿನ ಫೋಟೋ, ಗುಂಪಿನಲ್ಲಿ ಯಾರಿದ್ದಾರೆ ಮತ್ತು ಅದರ ನಿರ್ವಾಹಕರು ಯಾರು, ಹಾಗೂ ಯಾವ ಸಂದೇಶಗಳು ಪಿನ್ ಆಗಿವೆ (ಅವು ಏನು ಹೇಳುತ್ತವೆ ಎಂಬುದಲ್ಲ).",
+  "encryption.tabCode": "ಕೋಡ್",
+  "encryption.tabScan": "ಸ್ಕ್ಯಾನ್",
+  "encryption.qrLabel": "{name} ಅವರೊಂದಿಗಿನ ನಿಮ್ಮ ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ, QR ಕೋಡ್ ರೂಪದಲ್ಲಿ",
+  "encryption.explainScan": "{name} ಅವರ ಫೋನ್‌ನಲ್ಲಿರುವ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಅಥವಾ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಸಿ. ಹೊಂದಾಣಿಕೆಯಾದರೆ, ನಿಮ್ಮಿಬ್ಬರನ್ನು ಬಿಟ್ಟು ಬೇರೆ ಯಾರೂ ಈ ಚಾಟ್ ಓದಲಾರರು.",
+  "encryption.verified": "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+  "encryption.unverify": "ತೆರವುಗೊಳಿಸಿ",
+  "encryption.markVerified": "ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "encryption.pointCamera": "{name} ಅವರ ಫೋನ್‌ನಲ್ಲಿರುವ ಕೋಡ್‌ನತ್ತ ತೋರಿಸಿ",
+  "encryption.scanAgain": "ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "encryption.scan.match": "ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+  "encryption.scan.matchBody": "ಇದು {name} ಅವರ ಸಂಖ್ಯೆಗೆ ಹೊಂದುತ್ತದೆ. ನಿಮ್ಮಿಬ್ಬರ ನಡುವೆ ಯಾರೂ ಇಲ್ಲ.",
+  "encryption.scan.mismatch": "ಸಂಖ್ಯೆಗಳು ಹೊಂದುತ್ತಿಲ್ಲ",
+  "encryption.scan.mismatchBody": "ಇದು {name} ಅವರ ನಿಮ್ಮೊಂದಿಗಿನ ಚಾಟ್‌ನ ಕೋಡ್ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ನಿಮ್ಮಲ್ಲಿ ಒಬ್ಬರು ಈಗಷ್ಟೇ ಹೊಸ ಸ್ಥಳದಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿದ್ದರೆ, ಇದನ್ನು ಮುಚ್ಚಿ ಎರಡೂ ಫೋನ್‌ಗಳಲ್ಲಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.",
+  "encryption.scan.other": "ಅದು ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ಅಲ್ಲ",
+  "encryption.scan.otherBody": "ನಿಮ್ಮ ಚಾಟ್‌ನ ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ತೆರೆದು ಕೋಡ್ ತೋರಿಸುವಂತೆ {name} ಅವರನ್ನು ಕೇಳಿ.",
+  "encryption.scan.noCamera": "ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ",
+  "encryption.scan.noCameraBody": "Parley ಗೆ ಕ್ಯಾಮೆರಾ ಅನುಮತಿಸಿ, ಅಥವಾ ಬದಲಿಗೆ {name} ಅವರೊಂದಿಗೆ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಸಿ.",
 };

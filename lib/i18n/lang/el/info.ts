@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const el: Translation<typeof en> = {
-  gone: "Αυτή η συνομιλία δεν υπάρχει πια.",
-  lockedChat: "Κλειδωμένη συνομιλία",
-  groupInfo: "Πληροφορίες ομάδας",
-  contactInfo: "Πληροφορίες επαφής",
-  channelInfo: "Πληροφορίες καναλιού",
-  backToChat: "Επιστροφή στη συνομιλία",
-  them: "αυτούς",
-  admin: "Διαχειριστής",
-  memberAdmin: "{name}, διαχειριστής",
-  members_one: "{count} μέλος",
-  members_other: "{count} μέλη",
+  "gone": "Αυτή η συνομιλία δεν υπάρχει πια.",
+  "lockedChat": "Κλειδωμένη συνομιλία",
+  "groupInfo": "Πληροφορίες ομάδας",
+  "contactInfo": "Πληροφορίες επαφής",
+  "channelInfo": "Πληροφορίες καναλιού",
+  "backToChat": "Επιστροφή στη συνομιλία",
+  "them": "αυτούς",
+  "admin": "Διαχειριστής",
+  "memberAdmin": "{name}, διαχειριστής",
+  "members_one": "{count} μέλος",
+  "members_other": "{count} μέλη",
   "subtitle.group_one": "Ομάδα · {count} μέλος",
   "subtitle.group_other": "Ομάδα · {count} μέλη",
   "subtitle.channel_one": "Κανάλι · {count} μέλος",
   "subtitle.channel_other": "Κανάλι · {count} μέλη",
-  partOf: "Μέρος του {name}",
-  editName: "Επεξεργασία ονόματος ομάδας",
-  editDescription: "Επεξεργασία περιγραφής ομάδας",
+  "partOf": "Μέρος του {name}",
+  "editName": "Επεξεργασία ονόματος ομάδας",
+  "editDescription": "Επεξεργασία περιγραφής ομάδας",
   "description.add": "Προσθήκη περιγραφής ομάδας",
   "description.addHint": "Πείτε στα μέλη ποιος είναι ο σκοπός της ομάδας",
-  groupName: "Όνομα ομάδας",
-  groupDescription: "Περιγραφή ομάδας",
-  descriptionLabel: "Περιγραφή",
-  descriptionHint: "Όλα τα μέλη της ομάδας βλέπουν την περιγραφή, και όποιος ανοίγει τον σύνδεσμο πρόσκλησής της.",
+  "groupName": "Όνομα ομάδας",
+  "groupDescription": "Περιγραφή ομάδας",
+  "descriptionLabel": "Περιγραφή",
+  "descriptionHint": "Όλα τα μέλη της ομάδας βλέπουν την περιγραφή, και όποιος ανοίγει τον σύνδεσμο πρόσκλησής της.",
   "photo.updated": "Η φωτογραφία ομάδας ενημερώθηκε",
   "photo.removed": "Η φωτογραφία ομάδας αφαιρέθηκε",
   "action.audio": "Φωνή",
   "action.video": "Βίντεο",
   "action.schedule": "Προγραμματισμός",
   "action.addPeople": "Προσθήκη ατόμων",
-  addNoMatch: "Κανείς στο Parley δεν ταιριάζει με αυτό.",
-  added: "Προστέθηκε ο/η {name}",
-  addedSomeone: "Προστέθηκαν",
-  shortcutAdded: "Η συντόμευση προστέθηκε στις Συνομιλίες",
-  shortcutHint: "Εμφανίζεται στην κορυφή των Συνομιλιών",
-  disappearingAfter: "Μετά από {length}",
-  permissions: "Δικαιώματα ομάδας",
-  export: "Εξαγωγή συνομιλίας",
+  "addNoMatch": "Κανείς στο Parley δεν ταιριάζει με αυτό.",
+  "added": "Προστέθηκε ο/η {name}",
+  "addedSomeone": "Προστέθηκαν",
+  "shortcutAdded": "Η συντόμευση προστέθηκε στις Συνομιλίες",
+  "shortcutHint": "Εμφανίζεται στην κορυφή των Συνομιλιών",
+  "disappearingAfter": "Μετά από {length}",
+  "permissions": "Δικαιώματα ομάδας",
+  "export": "Εξαγωγή συνομιλίας",
   "joinApproval.title": "Έγκριση νέων μελών",
   "joinApproval.onHint": "Όσοι συμμετέχουν μέσω συνδέσμου περιμένουν έγκριση από διαχειριστή.",
   "joinApproval.offHint": "Όποιος έχει τον σύνδεσμο πρόσκλησης μπορεί να συμμετάσχει.",
@@ -52,8 +52,8 @@ export const el: Translation<typeof en> = {
   "privacy.onHint": "Εδώ οι εξαγωγές, οι προωθήσεις και η αποθήκευση πολυμέσων είναι απενεργοποιημένα.",
   "privacy.offHint": "Διακοπή εξαγωγής, προώθησης και αποθήκευσης πολυμέσων από αυτή τη συνομιλία.",
   "privacy.adminsOnly": "Μόνο διαχειριστές μπορούν να το αλλάξουν.",
-  exported: "Η συνομιλία εξήχθη",
-  exportFile: "{name} - εξαγωγή συνομιλίας.txt",
+  "exported": "Η συνομιλία εξήχθη",
+  "exportFile": "{name} - εξαγωγή συνομιλίας.txt",
   "media.title": "Πολυμέσα, σύνδεσμοι και έγγραφα",
   "media.none": "Δεν έχουν κοινοποιηθεί φωτογραφίες ακόμη",
   "media.photos_one": "{count} φωτογραφία",
@@ -71,6 +71,13 @@ export const el: Translation<typeof en> = {
   "encryption.explain": "Συγκρίνετε αυτούς τους αριθμούς με τον/την {name} στο τηλέφωνό του/της. Αν ταιριάζουν, μόνο εσείς οι δύο μπορείτε να διαβάσετε αυτή τη συνομιλία.",
   "encryption.working": "Υπολογισμός αριθμού…",
   "encryption.failed": "Ο αριθμός δεν μπόρεσε να υπολογιστεί. Δοκιμάστε ξανά σε λίγο.",
+  "encryption.groupTitle": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο",
+  "encryption.groupExplain": "Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν. Ούτε καν ο διακομιστής του Parley.",
+  "encryption.groupSealed": "Κρυπτογραφημένο από άκρο σε άκρο",
+  "encryption.groupMessages": "Μηνύματα, φωτογραφίες, βίντεο, φωνητικά μηνύματα και έγγραφα",
+  "encryption.groupPolls": "Δημοσκοπήσεις και κοινοποιημένες τοποθεσίες",
+  "encryption.groupCalls": "Φωνητικές κλήσεις και βιντεοκλήσεις",
+  "encryption.groupName": "Το όνομα και η περιγραφή της ομάδας",
   "block.title": "Αποκλεισμός του/της {name};",
   "block.body": "Δεν μπορούν να σας στείλουν μήνυμα ούτε να σας καλέσουν, και δεν θα βλέπετε τις ενημερώσεις του/της.",
   "block.action": "Αποκλεισμός",
@@ -178,7 +185,7 @@ export const el: Translation<typeof en> = {
   "media.emptyDocsText": "Τα έγγραφα που κοινοποιούνται σε αυτή τη συνομιλία εμφανίζονται εδώ.",
   "media.emptyLinks": "Δεν υπάρχουν σύνδεσμοι ακόμη",
   "media.emptyLinksText": "Οι σύνδεσμοι που στέλνονται σε αυτή τη συνομιλία εμφανίζονται εδώ.",
-  starredNone: "Καμία",
+  "starredNone": "Καμία",
   "bannerView": "Προβολή του banner του/της {name}",
   "section.chat": "Ρυθμίσεις συνομιλίας",
   "section.privacy": "Απόρρητο και ασφάλεια",
@@ -303,55 +310,48 @@ export const el: Translation<typeof en> = {
   "delete.reportText": "Πείτε στο Parley τι δεν πάει καλά, και μετά διαγράψτε τη συνομιλία.",
   "delete.groupReport": "Αναφορά, αποχώρηση και διαγραφή",
   "delete.groupReportText": "Πείτε στο Parley τι δεν πάει καλά πριν φύγετε.",
-  "encryption.groupTitle": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο",
-  "encryption.groupExplain": "Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν. Ούτε καν ο διακομιστής του Parley.",
-  "encryption.groupSealed": "Κρυπτογραφημένο από άκρο σε άκρο",
-  "encryption.groupMessages": "Μηνύματα, φωτογραφίες, βίντεο, φωνητικά μηνύματα και έγγραφα",
-  "encryption.groupPolls": "Δημοσκοπήσεις και κοινοποιημένες τοποθεσίες",
-  "encryption.groupCalls": "Φωνητικές κλήσεις και βιντεοκλήσεις",
-  "encryption.groupName": "Το όνομα και η περιγραφή της ομάδας",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Ειδοποιήσεις",
+  "notify.tone": "Ήχος μηνύματος",
+  "notify.default": "Προεπιλογή ({name})",
+  "notify.silent": "Αθόρυβο",
+  "notify.silentHint": "Χωρίς ήχο ή δόνηση· οι ειδοποιήσεις φτάνουν αθόρυβα",
+  "notify.play": "Αναπαραγωγή: {name}",
+  "notify.vibrate": "Δόνηση",
+  "notify.vibrateDefault": "Προεπιλογή",
+  "notify.vibrateOff": "Ανενεργή",
+  "notify.vibrateShort": "Σύντομη",
+  "notify.vibrateLong": "Μεγάλη",
+  "notify.vibrateNone": "Αυτή η συσκευή δεν δονείται για το Parley. Η επιλογή εξακολουθεί να ισχύει στο τηλέφωνό σας.",
+  "notify.vibrateHint": "Ένα μήνυμα σε αυτή τη συνομιλία δονείται έτσι όσο το Parley είναι ανοιχτό, και το ίδιο κάνουν οι ειδοποιήσεις του όπου το επιτρέπει το τηλέφωνο.",
+  "notify.summary": "{tone} · δόνηση: {vibration}",
+  "notify.note": "Μόνο για αυτή τη συνομιλία, σε όλες τις συσκευές σας. Όταν το Parley είναι κλειστό, οι ειδοποιήσεις χρησιμοποιούν τον ήχο του ίδιου του τηλεφώνου και φτάνουν αθόρυβα όταν η συνομιλία έχει οριστεί σε Αθόρυβο.",
+  "common.title_one": "{count} κοινή ομάδα",
+  "common.title_other": "{count} κοινές ομάδες",
+  "common.none": "Καμία κοινή ομάδα",
+  "common.create": "Δημιουργία ομάδας με τον/την {name}",
+  "common.all_one": "Εμφάνιση όλων ({count})",
+  "common.all_other": "Εμφάνιση όλων ({count})",
+  "common.less": "Εμφάνιση λιγότερων",
+  "common.justYou": "Εσείς και ο/η {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Αντιδράσεις",
+  "encryption.groupOpen": "Δεν είναι ακόμη κρυπτογραφημένα από άκρο σε άκρο: η φωτογραφία της ομάδας, ποιοι είναι στην ομάδα και ποιοι είναι οι διαχειριστές της, και ποια μηνύματα είναι καρφιτσωμένα (όχι τι λένε).",
+  "encryption.tabCode": "Κωδικός",
+  "encryption.tabScan": "Σάρωση",
+  "encryption.qrLabel": "Ο αριθμός ασφαλείας σας με τον/την {name}, ως κωδικός QR",
+  "encryption.explainScan": "Σαρώστε τον κωδικό στο τηλέφωνο του/της {name} ή συγκρίνετε τους αριθμούς. Αν ταιριάζουν, μόνο εσείς οι δύο μπορείτε να διαβάσετε αυτή τη συνομιλία.",
+  "encryption.verified": "Επαληθεύτηκε",
+  "encryption.unverify": "Εκκαθάριση",
+  "encryption.markVerified": "Σήμανση ως επαληθευμένο",
+  "encryption.pointCamera": "Στρέψτε την κάμερα στον κωδικό στο τηλέφωνο του/της {name}",
+  "encryption.scanAgain": "Νέα σάρωση",
+  "encryption.scan.match": "Ο αριθμός ασφαλείας επαληθεύτηκε",
+  "encryption.scan.matchBody": "Ταιριάζει με του/της {name}. Κανείς δεν παρεμβάλλεται ανάμεσά σας.",
+  "encryption.scan.mismatch": "Οι αριθμοί δεν ταιριάζουν",
+  "encryption.scan.mismatchBody": "Βεβαιωθείτε ότι είναι ο κωδικός από τη συνομιλία του/της {name} μαζί σας. Αν κάποιος από εσάς μόλις συνδέθηκε κάπου αλλού, κλείστε αυτό και ανοίξτε το ξανά και στα δύο τηλέφωνα.",
+  "encryption.scan.other": "Αυτό δεν είναι αριθμός ασφαλείας",
+  "encryption.scan.otherBody": "Ζητήστε από τον/την {name} να ανοίξει τον αριθμό ασφαλείας της συνομιλίας σας και να δείξει τον κωδικό.",
+  "encryption.scan.noCamera": "Η κάμερα δεν είναι διαθέσιμη",
+  "encryption.scan.noCameraBody": "Επιτρέψτε την κάμερα στο Parley ή συγκρίνετε τους αριθμούς με τον/την {name}.",
 };

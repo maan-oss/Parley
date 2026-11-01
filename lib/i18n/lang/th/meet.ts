@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const th: Translation<typeof en> = {
-  badge_one: "{label} มี {count} คำขอที่รออยู่",
-  badge_other: "{label} มี {count} คำขอที่รออยู่",
+  "badge_one": "{label} มี {count} คำขอที่รออยู่",
+  "badge_other": "{label} มี {count} คำขอที่รออยู่",
   "interest.music": "ดนตรี",
   "interest.cricket": "คริกเก็ต",
   "interest.football": "ฟุตบอล",
@@ -45,8 +45,8 @@ export const th: Translation<typeof en> = {
   "interestGroup.home": "อาหาร บ้าน และครอบครัว",
   "interestGroup.learn": "การเรียนรู้และการทำงาน",
   "interestGroup.world": "การท่องเที่ยวและชุมชน",
-  within: "ภายใน {km} กม.",
-  kmUnder: "น้อยกว่า 1 กม.",
+  "within": "ภายใน {km} กม.",
+  "kmUnder": "น้อยกว่า 1 กม.",
   "range.km": "{km} กม.",
   "range.2": "ละแวกบ้านของคุณ",
   "range.10": "ย่านของคุณ",
@@ -54,7 +54,6 @@ export const th: Translation<typeof en> = {
   "range.50": "เมืองของคุณและเมืองใกล้เคียง",
   "range.any": "ที่ไหนก็ได้",
   "range.anyText": "ไม่สนใจระยะทาง",
-
   "speak.search": "ค้นหาภาษา",
   "speak.suggested": "ตัวเลือกด่วน",
   "speak.yours": "ภาษาของคุณ",
@@ -65,7 +64,6 @@ export const th: Translation<typeof en> = {
   "speak.interests.text": "เลือกสิ่งที่คุณชอบมาสองสามอย่าง คนที่มีความสนใจเหมือนกันจะคุยกันได้ง่ายขึ้น",
   "speak.interests.count": "เลือกแล้ว {count} จาก {max}",
   "speak.interests.upTo": "เลือกได้สูงสุด {max} อย่าง",
-
   "nearby.useLocation": "ใช้ตำแหน่งของฉัน",
   "nearby.locating": "กำลังหาตำแหน่งของคุณ…",
   "nearby.denied": "เบราว์เซอร์ของคุณไม่ได้แชร์ตำแหน่ง กรุณาค้นหาพื้นที่ของคุณแทน",
@@ -85,7 +83,6 @@ export const th: Translation<typeof en> = {
   "visibility.everyoneText": "ทุกคนที่มีภาษา ความสนใจ หรือพื้นที่เดียวกับคุณ",
   "visibility.contactsText": "เฉพาะคนที่มีเพื่อนร่วมกับคุณ",
   "visibility.nobodyText": "ไม่มีใครค้นหาคุณในหน้าผู้คนได้ แชทของคุณไม่ได้รับผลกระทบ",
-
   "transparency.title": "คนอื่นเห็นอะไร และ Parley เก็บอะไรไว้",
   "transparency.shows": "คนอื่นเห็น",
   "transparency.showsText": "ชื่อ ชื่อผู้ใช้ รูป และข้อความแนะนำตัวของคุณ (หากเขาเห็นได้) ละแวกบ้าน ภาษา และความสนใจของคุณ",
@@ -94,14 +91,12 @@ export const th: Translation<typeof en> = {
   "transparency.why": "ทำไมจึงแนะนำคนนี้",
   "transparency.whyText": "ใช้เฉพาะข้อมูลในหน้านี้เท่านั้น ได้แก่ ระยะใกล้เคียง ภาษาที่ใช้ร่วมกัน ความสนใจร่วมกัน และเพื่อนร่วมกัน ทุกคำแนะนำจะบอกว่าตรงกับข้อใด",
   "transparency.export": "ดาวน์โหลดข้อมูล Meet ของฉัน",
-
   "section.title": "พบปะผู้คน",
   "section.sub": "ค้นหาคนจากภาษา พื้นที่ และความสนใจ",
   "section.languages": "ภาษา",
   "section.interests": "ความสนใจ",
   "section.area": "พื้นที่ของคุณ",
   "section.none": "ยังไม่ได้ตั้งค่า",
-
   "people.title": "ผู้คน",
   "people.forYou": "สำหรับคุณ",
   "people.requests": "คำขอ",
@@ -121,7 +116,6 @@ export const th: Translation<typeof en> = {
   "people.loading": "กำลังค้นหาผู้คน…",
   "people.loadFailed": "โหลดผู้คนไม่ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "people.retry": "ลองอีกครั้ง",
-
   "card.away": "ห่างออกไป {km} กม.",
   "card.nearAway": "ห่างออกไปน้อยกว่า 1 กม.",
   "card.sayHi": "ทักทาย",
@@ -129,18 +123,16 @@ export const th: Translation<typeof en> = {
   "card.requested": "ส่งคำขอแล้ว",
   "card.takeBack": "ยกเลิกคำขอ",
   "card.why": "ทำไมคุณจึงเห็น {name}",
-
   "reason.nearby": "ห่างจากคุณ {km} กม.",
   "reason.nearbyUnder": "ห่างจากคุณน้อยกว่า 1 กม.",
   "reason.language": "พูด {languages}",
   "reason.interest": "ชอบ {interests}",
   "reason.mutual_one": "มีเพื่อนร่วมกัน 1 คน",
   "reason.mutual_other": "มีเพื่อนร่วมกัน {count} คน",
-
   "sayHi.title": "ทักทาย {name}",
   "sayHi.text": "เพิ่มข้อความสั้นๆ ได้หากต้องการ {name} จะตอบรับหรือปฏิเสธก็ได้ หากเขาปฏิเสธ จะไม่มีใครได้รับแจ้ง และคุณขอใหม่ได้หลังจาก {days} วัน",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "เขารับหรือปฏิเสธได้ หากปฏิเสธ เรื่องจะจบแค่นั้น และคุณขอใหม่ได้หลังจาก {days} วัน",
+  "sayHi.noteLabel": "เพิ่มข้อความสั้นๆ ได้ตามต้องการ",
   "sayHi.note": "ข้อความของคุณ",
   "sayHi.notePlaceholder": "อยากคุยเรื่องอะไร",
   "sayHi.count": "{count} จาก {max}",
@@ -149,7 +141,6 @@ export const th: Translation<typeof en> = {
   "sayHi.sent": "ส่งคำขอถึง {name} แล้ว",
   "sayHi.cancel": "ยกเลิก",
   "sayHi.whyTitle": "ทำไมคุณจึงเห็น {name}",
-
   "requests.incoming": "ขอคุย",
   "requests.outgoing": "คุณขอ",
   "requests.waiting": "รอคำตอบ",
@@ -168,12 +159,9 @@ export const th: Translation<typeof en> = {
   "requests.emptyText": "เมื่อมีคนขอคุย คำขอจะแสดงที่นี่ คำขอที่คุณส่งก็จะแสดงที่นี่เช่นกัน",
   "requests.openChat": "เปิดแชท",
   "requests.more": "ตัวเลือกเพิ่มเติม",
-
   "hidden": "{name} จะไม่ถูกแนะนำเป็นเวลา {days} วัน",
-
   "push.title": "{name} อยากคุยกับคุณ",
   "push.body": "เปิดหน้าผู้คนเพื่อตอบกลับ",
-
   "translate.action": "แปล",
   "translate.showOriginal": "แสดงต้นฉบับ",
   "translate.showTranslation": "แสดงคำแปล",

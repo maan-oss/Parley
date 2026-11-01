@@ -41,6 +41,6 @@ export const sk: Translation<typeof en> = {
   "check.twoStep": "Zadajte kód z vašej overovacej aplikácie.",
   "recover.title": "Obnovenie hesla",
   "recover.text": "Použite obnovovací kód, ktorý ste si uložili pri vytváraní účtu, a potom zvoľte nové heslo.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Najprv zadajte svoje používateľské meno. Obnovovací kód funguje iba s používateľským menom, ku ktorému patrí.",
+  "recovery.downloaded": "Stiahnuté",
 };

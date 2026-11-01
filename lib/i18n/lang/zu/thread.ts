@@ -7,35 +7,43 @@ export const zu: Translation<typeof en> = {
   "scam.block": "Vimbela",
   "scam.report": "Bika",
   "scam.trust": "Thembela kule ngxoxo",
-  gone: "Le ngxoxo alisekho manje",
+  "gone": "Le ngxoxo alisekho manje",
   "goneText": "Mhlawumbe isusiwe, noma isixhumanisi singase sibe sephutha. Ezinye izingxoxo zakho zisohlwini.",
-  label: "Ingxoxo no-{name}",
-  blocked: "Vinjiwe",
-  tapForInfo: "Thepha ukuze uthole ulwazi",
-  channelSubtitle_one: "Ilungu elingu-{count} · Izimemezelo",
-  channelSubtitle_other: "Amalungu angu-{count} · Izimemezelo",
-  noLongerIn: "Awusaseqenjini",
-  justYou: "Wena wedwa",
-  typingNames_one: "{names} uyabhala",
-  typingNames_other: "{names} bayabhala",
-  typingNamed: "{name} uyabhala",
-  typingSomeone: "Ukhona obhalayo",
-  recordingNames_one: "{names} uqopha umsindo",
-  recordingNames_other: "{names} baqopha umsindo",
-  moreOptions: "Okunye okungakhethwa",
-  youBlocked: "Uvinjele {name}.",
-  unblock: "Susa ukuvinjelwa",
-  adminsOnlyChannel: "Abaphathi kuphela abangathumela kule chaneli.",
-  adminsOnlySend: "Abaphathi kuphela abangathumela imilayezo",
-  clearBody: "Imilayezo isuswa encwadini yakho yale ngxoxo. Ingxoxo ihlala ohlwini lwakho.",
-  edited: "Kuhlelwe",
-  forwarded: "Kudluliselwe",
-  someone: "Umuntu othile",
-  statusQuote: "{name} · Isimo",
-  unreadDivider_one: "{count} owungakafundwa",
-  unreadDivider_other: "{count} engakafundwa",
-  deleteMany_one: "Susa umlayezo ongu-{count}?",
-  deleteMany_other: "Susa imilayezo engu-{count}?",
+  "label": "Ingxoxo no-{name}",
+  "blocked": "Vinjiwe",
+  "tapForInfo": "Thepha ukuze uthole ulwazi",
+  "channelSubtitle_one": "Ilungu elingu-{count} · Izimemezelo",
+  "channelSubtitle_other": "Amalungu angu-{count} · Izimemezelo",
+  "noLongerIn": "Awusaseqenjini",
+  "justYou": "Wena wedwa",
+  "typingNames_one": "{names} uyabhala",
+  "typingNames_other": "{names} bayabhala",
+  "typingNamed": "{name} uyabhala",
+  "typingSomeone": "Ukhona obhalayo",
+  "recordingNames_one": "{names} uqopha umsindo",
+  "recordingNames_other": "{names} baqopha umsindo",
+  "recordingVideoNames_one": "{names} uqopha ividiyo",
+  "recordingVideoNames_other": "{names} baqopha ividiyo",
+  "moreOptions": "Okunye okungakhethwa",
+  "youBlocked": "Uvinjele {name}.",
+  "unblock": "Susa ukuvinjelwa",
+  "adminsOnlyChannel": "Abaphathi kuphela abangathumela kule chaneli.",
+  "adminsOnlySend": "Abaphathi kuphela abangathumela imilayezo",
+  "clearBody": "Imilayezo isuswa encwadini yakho yale ngxoxo. Ingxoxo ihlala ohlwini lwakho.",
+  "edited": "Kuhlelwe",
+  "forwarded": "Kudluliselwe",
+  "someone": "Umuntu othile",
+  "statusQuote": "{name} · Isimo",
+  "statusAnswer": "{name} · Umbuzo",
+  "statusMention.label": "Ukubhekiselwa esimweni",
+  "statusMention.theirs": "U-{name} ukubhekisele esimweni sakhe",
+  "statusMention.mine": "Ubabhekisele esimweni sakho",
+  "statusMention.view": "Buka",
+  "statusMention.gone": "Lesi sibuyekezo sesimo siphelile.",
+  "unreadDivider_one": "{count} owungakafundwa",
+  "unreadDivider_other": "{count} engakafundwa",
+  "deleteMany_one": "Susa umlayezo ongu-{count}?",
+  "deleteMany_other": "Susa imilayezo engu-{count}?",
   "call.video": "Ikholi yevidiyo",
   "call.voice": "Ikholi yezwi",
   "search.inChat": "Sesha engxoxweni",
@@ -44,6 +52,11 @@ export const zu: Translation<typeof en> = {
   "search.found_other": "Kutholakele okungu-{count}",
   "search.close": "Vala ukusesha",
   "search.none": "Akekho umlayezo ofanayo.",
+  "search.byDate": "Sesha ngosuku",
+  "search.byDateTitle": "Iya osukwini",
+  "search.byDateEmpty": "Awukho umlayezo lapha okwamanje.",
+  "search.byDateNote": "Khetha usuku olunemilayezo, emuva kuya ku-{from}, ukuze uye emlayezweni wawo wokuqala.",
+  "search.filters": "Izihlungi zosesho",
   "select.cancel": "Khansela ukukhetha",
   "pinned.go": "Iya emlayezweni ophinwe",
   "pinned.one": "Umlayezo ophinwe",
@@ -61,13 +74,18 @@ export const zu: Translation<typeof en> = {
   "scheduled.on": "Ikholi ngo-{day} ngo-{time}",
   "scheduled.video": "yevidiyo",
   "scheduled.voice": "yezwi",
+  "intro.encrypted": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakule ngxoxo kuphela abangakufunda, bakulalele noma babelane ngakho.",
+  "intro.learnMore": "Funda kabanzi",
   "intro.channel": "Abaphathi kuphela abangathumela kule chaneli.",
+  "intro.encryptedGroup": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho.",
+  "intro.sealed": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni.",
+  "intro.sealedGroup": "Imilayezo namakholi kuleli qembu kubethelwe ukusukela esandleni kuya esandleni.",
   "intro.self": "Wena wedwa ongafunda lokho obhala khona lapha.",
   "intro.disappearing": "Inyamalala ngemva kwe-{length}",
   "export.deleted": "(isusiwe)",
   "forward.title": "Dlulisela ku",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Bonisa okuningi",
+  "text.less": "Bonisa okuncane",
   "forward.done_one": "Kudluliselwe",
   "forward.done_other": "Kudluliselwe imilayezo engu-{count}",
   "forward.partial_one": "Kudluliselwe {count}. Imilayezo ebukwa kanye nezindawo ezibonakalayo azikwazi ukudluliselwa.",
@@ -79,7 +97,7 @@ export const zu: Translation<typeof en> = {
   "msg.reply": "Phendula",
   "msg.forward": "Dlulisela",
   "msg.saveToFiles": "Gcina kumafayela ami",
-  "msg.star":"Inkanyezi",
+  "msg.star": "Inkanyezi",
   "msg.unstar": "Susa inkanyezi",
   "msg.pin": "Phina",
   "msg.unpin": "Susa ukuphina",
@@ -97,6 +115,7 @@ export const zu: Translation<typeof en> = {
   "preview.document": "Idokhumenti",
   "preview.voice": "Umlayezo wezwi",
   "preview.voiceLength": "Umlayezo wezwi · {seconds}s",
+  "preview.videoNote": "Umlayezo wevidiyo",
   "preview.contact": "Oxhumana naye",
   "preview.contactNamed": "Oxhumana naye · {name}",
   "preview.poll": "Inhlolovo",
@@ -108,18 +127,66 @@ export const zu: Translation<typeof en> = {
   "preview.liveEnded": "Indawo ephilayo iphelile",
   "preview.sticker": "Isitika",
   "preview.message": "Umlayezo",
-  waiting: "Silinda lo mlayezo. Kungathatha isikhathi.",
-  askAgain: "Cela futhi",
-  askedAgain: "Ucele futhi. Ufika ngemva kokuthi idivayisi yakhe iku-inthanethi.",
-  askAgainFailed: "Lo mlayezo awukwazi ukucelwa futhi kusukela lapha.",
+  "preview.statusMention": "Ukubhekiselwa esimweni",
+  "waiting": "Silinda lo mlayezo. Kungathatha isikhathi.",
+  "askAgain": "Cela futhi",
+  "askedAgain": "Ucele futhi. Ufika ngemva kokuthi idivayisi yakhe iku-inthanethi.",
+  "askAgainFailed": "Lo mlayezo awukwazi ukucelwa futhi kusukela lapha.",
   "event.new": "Isigameko esisha",
   "event.send": "Thumela isigameko",
   "event.title": "Igama lesigameko",
   "event.place": "Indawo (ayidingekile)",
+  "event.past": "Khetha isikhathi esingakadluli.",
   "event.going": "Ngiyeza",
   "event.maybe": "Mhlawumbe",
   "event.cantGo": "Angikwazi ukuya",
   "event.goingNames": "Ziyeza: {names}",
+  "event.remind.title": "Ngikhumbuze",
+  "event.remind.atTime": "Ngesikhathi",
+  "event.remind.min15": "Imizuzu eyi-15 ngaphambili",
+  "event.remind.hour1": "Ihora elingu-1 ngaphambili",
+  "event.remind.day1": "Usuku olungu-1 ngaphambili",
+  "event.remind.none": "Ungangikhumbuzi",
+  "event.remind.on": "Isikhumbuzo · {when}",
+  "event.remind.off": "Ngikhumbuze",
+  "event.remind.done": "Uzokhunjuzwa {when}",
+  "event.remind.alertTitle": "Isikhumbuzo sesigameko",
+  "event.remind.startsNow": "Siqala manje · {time}",
+  "event.remind.startsAt": "Siqala ngo-{time}",
+  "event.remind.startsTomorrow": "Siqala kusasa ngo-{time}",
+  "event.remind.open": "Vula isigameko",
+  "event.remind.form": "Khumbuza abantu abeza",
+  "event.remind.formHint": "Wonke ophendula ngokuthi Ngiyeza ukhunjuzwa ngaleso sikhathi. Umuntu ngamunye angashintsha okwakhe.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Engeza ekhalendeni",
+  "event.calendar.title": "Engeza ekhalendeni",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Ivula i-Google Calendar nesigameko sesivele sifakiwe",
+  "event.calendar.file": "Ifayela lekhalenda (.ics)",
+  "event.calendar.fileHint": "Kwe-Apple Calendar, i-Outlook nama-app amaningi ekhalenda",
+  "event.calendar.note": "Igama, isikhathi nendawo yesigameko kuphuma ku-Parley kuye ekhalendeni olikhethayo.",
+  "event.calendar.saved": "Ifayela lekhalenda ligciniwe",
+  "event.calendar.from": "Kusuka engxoxweni ye-Parley",
+  "event.past.card": "Lesi sigameko sesidlulile",
   "doc.pages_one": "ikhasi elingu-{count}",
   "doc.pages_other": "amakhasi angu-{count}",
   "doc.download": "Landa",
@@ -174,6 +241,24 @@ export const zu: Translation<typeof en> = {
   "voice.locked": "Iyaqopha. Yithumele uma useqedile.",
   "voice.cancelled": "Ukuqopha kususiwe",
   "voice.level": "Izinga lomsindo",
+  "videoNote.record": "Qopha umlayezo wevidiyo",
+  "videoNote.holdHint": "Bamba ukuze uqophe ividiyo, khipha ukuze uthumele",
+  "videoNote.switchToVideo": "Shintshela kumlayezo wevidiyo",
+  "videoNote.switchToVoice": "Shintshela kumlayezo wezwi",
+  "videoNote.send": "Thumela umlayezo wevidiyo",
+  "videoNote.flip": "Shintsha ikhamera",
+  "videoNote.camera": "Ukubuka kuqala kwekhamera",
+  "videoNote.time": "Isikhathi esiqoshiwe",
+  "videoNote.locked": "Iqopha umlayezo wevidiyo. Wuthumele uma usuqedile.",
+  "videoNote.hold": "Iqopha umlayezo wevidiyo. Khipha ukuze uthumele.",
+  "videoNote.limitSent": "Imilayezo yevidiyo ingaba yiminithi elingu-1 ubude, ngakho owakho uthunyelwe.",
+  "videoNote.play": "Dlala umlayezo wevidiyo",
+  "videoNote.pause": "Misa umlayezo wevidiyo",
+  "videoNote.length": "Umlayezo wevidiyo · {length}",
+  "videoNote.load": "Layisha umlayezo wevidiyo",
+  "videoNote.muted": "Idlala ngaphandle komsindo",
+  "videoNote.yours": "Umlayezo wakho wevidiyo",
+  "videoNote.theirs": "Umlayezo wevidiyo",
   "mention.message": "Umlayezo ku-{name}",
   "mention.everyone": "Wonke umuntu eqenjini",
   "mention.list": "Bhekisela umuntu",
@@ -204,6 +289,21 @@ export const zu: Translation<typeof en> = {
   "location.shareLive": "Yabelana ngendawo ephilayo",
   "location.liveHint": "Ibuyekezwa lapha cishe njalo emasekhondini angu-15 ngenkathi i-Parley ivulekile kule divayisi.",
   "location.liveFor": "Yabelana ngendawo ephilayo isikhathi:",
+  "location.openGoogle": "Vula ku-Google Maps",
+  "location.modes": "Okufanele kwabiwe",
+  "location.mode.current": "Yamanje",
+  "location.mode.live": "Iphilayo",
+  "location.mode.search": "Sesha",
+  "location.mode.pin": "Phina indawo",
+  "location.searchPlaceholder": "Sesha indawo",
+  "location.searchTitle": "Sesha indawo",
+  "location.searchHint": "Thayipha indawo noma ikheli. Imiphumela iyavela njengoba uthayipha.",
+  "location.searchEmpty": "Akukho okufana no-“{query}”.",
+  "location.searchFailed": "Ukusesha indawo akutholakali okwamanje. Zama futhi ngemva kwesikhashana.",
+  "location.sendPlace": "Thumela le ndawo",
+  "location.pinHint": "Hudula imephu uze ufike lapho iphini lisendaweni ofuna ukuyithumela khona.",
+  "location.sendSpot": "Thumela le ndawo",
+  "location.pinned": "Indawo ephiniwe",
   "emoji.smileys": "Ubuso",
   "emoji.gestures": "Izenzo zezandla",
   "emoji.hearts": "Izinhliziyo",
@@ -213,7 +313,7 @@ export const zu: Translation<typeof en> = {
   "emoji.gifs": "Ama-GIF",
   "emoji.stickers": "Izitika",
   "emoji.insert": "Faka {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Ama-emoji",
   "emoji.search": "Sesha i-emoji",
   "emoji.recent": "Esetshenziswe kakade",
   "emoji.activities": "Imisebenzi",
@@ -237,11 +337,53 @@ export const zu: Translation<typeof en> = {
   "contactSheet.contacts": "Oxhumana nabo",
   "contactSheet.noMatch": "Akekho ofana nalokho okwamanje.",
   "contactSheet.empty": "Oxhumana nabo bavela lapha uma usoxoxe noma ushaye umuntu othile.",
+  "sticker.search": "Sesha izitika",
+  "sticker.searchNote": "Usesha ngamagama ezitika",
+  "sticker.noResults": "Azikho izitika ezifana no-“{query}”",
+  "sticker.sections": "Amaphakethe ezitika",
+  "sticker.recent": "Ezakamuva",
+  "sticker.favourites": "Izintandokazi",
+  "sticker.yours": "Izitika zakho",
+  "sticker.create": "Dala",
+  "sticker.createLabel": "Yenza isitika ngesithombe",
+  "sticker.sendNamed": "Thumela isitika: {name}",
+  "sticker.sendPicture": "Thumela lesi sitika",
+  "sticker.addFavourite": "Engeza ezintandokazini",
+  "sticker.removeFavourite": "Susa ezintandokazini",
+  "sticker.favourited": "Kungezwe ezitikeni ezintandokazi",
+  "sticker.unfavourited": "Kususiwe ezitikeni ezintandokazi",
+  "sticker.favouriteFailed": "Leso sitika asikwazanga ukulondolozwa kule divayisi.",
+  "sticker.delete": "Susa isitika",
+  "sticker.deleted": "Isitika sisusiwe",
+  "sticker.credit": "Izitika ezinyakazayo ezivela ku-Noto Emoji ka-Google, ngelayisensi ye-CC BY 4.0",
+  "stickerMaker.title": "Isitika esisha",
+  "stickerMaker.preview": "Isitika sakho sizobukeka kanje",
+  "stickerMaker.hint": "Donsa isithombe ukuze usibeke. Cindezela ngeminwe emibili noma usebenzise isilayida ukuze usondeze.",
+  "stickerMaker.zoom": "Ukusondeza",
+  "stickerMaker.zoomIn": "Sondeza",
+  "stickerMaker.zoomOut": "Nciphisa",
+  "stickerMaker.shape": "Isimo sesitika",
+  "stickerMaker.rounded": "Amakhona ayindilinga",
+  "stickerMaker.cutOut": "Sika umuntu",
+  "stickerMaker.cutting": "Kutholwa umuntu…",
+  "stickerMaker.noPerson": "Akekho umuntu ongasikwa kulesi sithombe, ngakho sihlala sinamakhona ayindilinga.",
+  "stickerMaker.cutFailed": "Ukusika akutholakali kule divayisi, ngakho sihlala sinamakhona ayindilinga.",
+  "stickerMaker.outline": "Uhlaka olumhlophe",
+  "stickerMaker.send": "Thumela isitika",
   "wallpaper.title": "Itimu yengxoxo",
   "wallpaper.applied": "{name} isetshenzisiwe",
   "wallpaper.chatOnly": "Amathimu engxoxo asebenza kule ngxoxo kuphela.",
   "wallpaper.defaultHint": "Asetshenziswa ezingxoxweni ezingenayo itimu yazo.",
   "wallpaper.default": "Okuzenzakalelayo",
+  "wallpaper.doodles": "Imidwebo",
+  "wallpaper.sage": "Okuluhlaza okumpunga",
+  "wallpaper.mint": "Iminti",
+  "wallpaper.sky": "Isibhakabhaka",
+  "wallpaper.iris": "I-iris",
+  "wallpaper.lavender": "I-lavender",
+  "wallpaper.blush": "Opinki okhanyayo",
+  "wallpaper.peach": "Ipentshisi",
+  "wallpaper.butter": "Ibhotela",
   "wallpaper.paper": "Iphepha",
   "wallpaper.dusk": "Ukuhlwa",
   "wallpaper.ocean": "Ulwandle",
@@ -268,11 +410,11 @@ export const zu: Translation<typeof en> = {
   "info.sentToChannel_one": "Kuthunyelwe kumuntu ongu-{count} omunye kule chaneli.",
   "info.sentToChannel_other": "Kuthunyelwe kubantu aba-{count} abanye kule chaneli.",
   "preview.deletedYou": "Lo mlayezo usuwususe",
-  deleteOne: "Susa umlayezo?",
-  scrollDown: "Iya emlayezweni omusha kakhulu",
+  "deleteOne": "Susa umlayezo?",
+  "scrollDown": "Iya emlayezweni omusha kakhulu",
   "messages": "Imilayezo",
-  newBelow_one: "{count} umlayezo omusha",
-  newBelow_other: "{count} imilayezo emisha",
+  "newBelow_one": "{count} umlayezo omusha",
+  "newBelow_other": "{count} imilayezo emisha",
   "react.more": "Izimpendulo eziningi",
   "react.title": "Izimpendulo",
   "react.all": "Konke {count}",
@@ -309,399 +451,298 @@ export const zu: Translation<typeof en> = {
   "schedule.period": "AM noma PM",
   "info.noTime": "Isikhathi asirekhodiwe",
   "msg.privately": "Thumela umlayezo ngokuzimela",
-  "recordingVideoNames_one": "{names} uqopha ividiyo",
-  "recordingVideoNames_other": "{names} baqopha ividiyo",
-  "preview.videoNote": "Umlayezo wevidiyo",
-  "videoNote.record": "Qopha umlayezo wevidiyo",
-  "videoNote.holdHint": "Bamba ukuze uqophe ividiyo, khipha ukuze uthumele",
-  "videoNote.switchToVideo": "Shintshela kumlayezo wevidiyo",
-  "videoNote.switchToVoice": "Shintshela kumlayezo wezwi",
-  "videoNote.send": "Thumela umlayezo wevidiyo",
-  "videoNote.flip": "Shintsha ikhamera",
-  "videoNote.camera": "Ukubuka kuqala kwekhamera",
-  "videoNote.time": "Isikhathi esiqoshiwe",
-  "videoNote.locked": "Iqopha umlayezo wevidiyo. Wuthumele uma usuqedile.",
-  "videoNote.hold": "Iqopha umlayezo wevidiyo. Khipha ukuze uthumele.",
-  "videoNote.limitSent": "Imilayezo yevidiyo ingaba yiminithi elingu-1 ubude, ngakho owakho uthunyelwe.",
-  "videoNote.play": "Dlala umlayezo wevidiyo",
-  "videoNote.pause": "Misa umlayezo wevidiyo",
-  "videoNote.length": "Umlayezo wevidiyo · {length}",
-  "videoNote.load": "Layisha umlayezo wevidiyo",
-  "videoNote.muted": "Idlala ngaphandle komsindo",
-  "videoNote.yours": "Umlayezo wakho wevidiyo",
-  "videoNote.theirs": "Umlayezo wevidiyo",
-  "intro.encrypted": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakule ngxoxo kuphela abangakufunda, bakulalele noma babelane ngakho.",
-  "intro.learnMore": "Funda kabanzi",
-  "intro.encryptedGroup": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Khetha isikhathi esingakadluli.",
-  "wallpaper.doodles": "Imidwebo",
-  "wallpaper.sage": "Okuluhlaza okumpunga",
-  "wallpaper.mint": "Iminti",
-  "wallpaper.sky": "Isibhakabhaka",
-  "wallpaper.iris": "I-iris",
-  "wallpaper.lavender": "I-lavender",
-  "wallpaper.blush": "Opinki okhanyayo",
-  "wallpaper.peach": "Ipentshisi",
-  "wallpaper.butter": "Ibhotela",
-  "sticker.search": "Sesha izitika",
-  "sticker.searchNote": "Usesha ngamagama ezitika",
-  "sticker.noResults": "Azikho izitika ezifana no-“{query}”",
-  "sticker.sections": "Amaphakethe ezitika",
-  "sticker.recent": "Ezakamuva",
-  "sticker.favourites": "Izintandokazi",
-  "sticker.yours": "Izitika zakho",
-  "sticker.create": "Dala",
-  "sticker.createLabel": "Yenza isitika ngesithombe",
-  "sticker.sendNamed": "Thumela isitika: {name}",
-  "sticker.addFavourite": "Engeza ezintandokazini",
-  "sticker.removeFavourite": "Susa ezintandokazini",
-  "sticker.favourited": "Kungezwe ezitikeni ezintandokazi",
-  "sticker.unfavourited": "Kususiwe ezitikeni ezintandokazi",
-  "sticker.favouriteFailed": "Leso sitika asikwazanga ukulondolozwa kule divayisi.",
-  "sticker.delete": "Susa isitika",
-  "sticker.deleted": "Isitika sisusiwe",
-  "sticker.credit": "Izitika ezinyakazayo ezivela ku-Noto Emoji ka-Google, ngelayisensi ye-CC BY 4.0",
-  "stickerMaker.title": "Isitika esisha",
-  "stickerMaker.preview": "Isitika sakho sizobukeka kanje",
-  "stickerMaker.hint": "Donsa isithombe ukuze usibeke. Cindezela ngeminwe emibili noma usebenzise isilayida ukuze usondeze.",
-  "stickerMaker.zoom": "Ukusondeza",
-  "stickerMaker.zoomIn": "Sondeza",
-  "stickerMaker.zoomOut": "Nciphisa",
-  "stickerMaker.shape": "Isimo sesitika",
-  "stickerMaker.rounded": "Amakhona ayindilinga",
-  "stickerMaker.cutOut": "Sika umuntu",
-  "stickerMaker.cutting": "Kutholwa umuntu…",
-  "stickerMaker.noPerson": "Akekho umuntu ongasikwa kulesi sithombe, ngakho sihlala sinamakhona ayindilinga.",
-  "stickerMaker.cutFailed": "Ukusika akutholakali kule divayisi, ngakho sihlala sinamakhona ayindilinga.",
-  "stickerMaker.outline": "Uhlaka olumhlophe",
-  "stickerMaker.send": "Thumela isitika",
-  "sticker.sendPicture": "Thumela lesi sitika",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Kudluliselwe izikhathi eziningi",
+  "forward.search": "Sesha izingxoxo",
+  "forward.picked": "Izingxoxo ezikhethiwe",
+  "forward.chats": "Izingxoxo",
+  "forward.unpick": "Susa u-{name}",
+  "forward.send": "Thumela",
+  "forward.count": "{n} kwangu-{max}",
+  "forward.pickOne": "Khetha ingxoxo eyodwa",
+  "forward.pickUpTo": "Khetha izingxoxo ezifika ku-{count}",
+  "forward.forwardedNote": "Lokhu kudluliselwe ngaphambili, ngakho kungaya eqenjini linye ngesikhathi.",
+  "forward.manyNote": "Kudluliselwe izikhathi eziningi. Ukuze kuncishiswe amahemuhemu, kungaya engxoxweni eyodwa ngesikhathi.",
+  "forward.limitChats": "Ungadlulisela ezingxoxweni ezifika ku-{count} ngesikhathi",
+  "forward.limitGroups": "Umlayezo odluliselwe ungaya eqenjini linye ngesikhathi",
+  "forward.noMatch": "Azikho izingxoxo ezifana no-“{query}”",
+  "forward.noChats": "Azikho izingxoxo zokudlulisela kuzo okwamanje",
+  "forward.doneChats_one": "Kudluliselwe engxoxweni engu-{count}",
+  "forward.doneChats_other": "Kudluliselwe ezingxoxweni ezingu-{count}",
+  "searchWeb.action": "Sesha iwebhu",
+  "searchWeb.title": "Sesha iwebhu?",
+  "searchWeb.body": "Amagama alo mlayezo aya ku-Google kuthebhu entsha, ngaphandle kwe-Parley, ukuze uhlole ukuthi ayiqiniso yini. Akukho okunye okuvela engxoxweni okuhamba nawo.",
+  "searchWeb.go": "Sesha",
+  "preview.payment": "Inkokhelo",
+  "preview.paymentRequest": "Isicelo sokukhokha",
+  "pay.preview.request": "Isicelo se-{amount}",
+  "pay.preview.send": "Inkokhelo ye-{amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Inkokhelo",
+  "pay.copyId": "Kopisha i-UPI ID",
+  "pay.note.unverified": "I-Parley ayihambisi mali futhi ayikwazi ukubona izinkokhelo. “Kukhokhiwe” no-“Kutholakele” yilokho abantu abakuthephayo lapha, ngakho hlola i-app yakho ye-UPI noma ibhange ngaphambi kokuthembela kukho.",
+  "pay.note.appRefuses": "Uma i-app yakho ye-UPI ingavuli le nkokhelo, khokha {id} ku-app ngokwakho, noma uskene ikhodi ye-QR.",
+  "pay.chooser": "Khokha ngokusebenzisa",
+  "pay.payShare": "Khokha {amount}",
+  "pay.payWithUpi": "Khokha nge-UPI",
+  "pay.iPaid": "Ngikhokhile",
+  "pay.shareId": "Yabelana nge-UPI ID yami",
+  "pay.shared": "I-UPI ID yakho isekhadini",
+  "pay.received": "Kutholakele",
+  "pay.notReceived": "Akutholakalanga",
+  "pay.label.send": "Inkokhelo",
+  "pay.label.split_one": "Hlukanisa ibhili · umuntu ongu-{count}",
+  "pay.label.split_other": "Hlukanisa ibhili · abantu aba-{count}",
+  "pay.label.request": "Isicelo sokukhokha",
+  "pay.stranger.title": "U-{name} akekho koxhumana nabo bakho.",
+  "pay.stranger.body": "Khokha kuphela abantu obaziyo.",
+  "pay.stranger.bodySend": "Awudingi i-PIN noma ikhodi ukuze uthole imali.",
+  "pay.details": "Imininingwane",
+  "pay.detailsTitle": "Imininingwane yenkokhelo",
+  "pay.qr.title": "Khokha nge-UPI",
+  "pay.qr.noApp": "Ayikho i-app ye-UPI evulekile kule foni. Skena le khodi kufoni enayo.",
+  "pay.noAppToast": "Ayikho i-app ye-UPI kule foni. Imininingwane yekhadi inekhodi yalo ye-QR, ukuze uyiskene kolunye ucingo.",
+  "pay.qr.to": "ku-{name}",
+  "pay.qr.toFor": "ku-{name} · {note}",
+  "pay.qr.label": "Ikhodi ye-UPI QR yokukhokha i-{amount} ku-{name}",
+  "pay.qr.scan": "Skena nganoma iyiphi i-app ye-UPI",
+  "pay.qr.scanShare": "Skena ukuze ukhokhe i-{amount} usuka kolunye ucingo",
+  "pay.upiId": "I-UPI ID",
+  "pay.strangerSheet.title": "Khokhela umuntu ongamaziyo?",
+  "pay.strangerSheet.body": "U-{name} akekho koxhumana nabo bakho. Abakhohlisi bathumela izicelo zokukhokha ezibukeka ziyiqiniso: khokha kuphela uma wazi ukuthi ungubani nokuthi kuyani.",
+  "pay.strangerSheet.tip1": "I-app yakho ye-UPI ibonisa ukuthi ukhokhela i-akhawunti yobani. Hlola igama ngaphambi kokufaka i-PIN yakho.",
+  "pay.strangerSheet.tip2": "Awuyifaki i-UPI PIN yakho ukuze uthole imali.",
+  "pay.strangerSheet.payAnyway": "Khokha noma kunjalo",
+  "pay.cancel.title": "Khansela lesi sicelo?",
+  "pay.cancel.body": "Ikhadi lizothi likhanseliwe, futhi akekho ongalikhokha kusuka ku-Parley.",
+  "pay.cancel.action": "Khansela isicelo",
+  "pay.cancel.sendTitle": "Khansela le nkokhelo?",
+  "pay.cancel.sendBody": "Ikhadi lizothi likhanseliwe. Uma usukhokhile ku-app yakho ye-UPI, lokhu akukhanseli.",
+  "pay.cancel.sendAction": "Khansela inkokhelo",
+  "pay.status.due": "Akukakhokhwa",
+  "pay.status.dueYou": "Akukakhokhwa",
+  "pay.status.waiting": "Silindele ukuthi u-{name} akhokhe",
+  "pay.status.paid": "Kukhokhiwe · silindele ukuthi u-{name} aqinisekise",
+  "pay.status.paidYou": "Kukhokhiwe · silindele ukuthi uqinisekise",
+  "pay.status.received": "Kutholakele · kuqinisekiswe ngu-{name}",
+  "pay.status.receivedYou": "Kutholakele · uqinisekisile",
+  "pay.status.missing": "U-{name} uthi akufikanga",
+  "pay.status.missingYou": "Uthe akufikanga",
+  "pay.status.declined": "U-{name} wenqabile",
+  "pay.status.declinedYou": "Wenqabile",
+  "pay.status.askedId": "U-{name} ufuna ukukukhokhela. Yabelana nge-UPI ID yakho ukuze ukuthole.",
+  "pay.status.waitingId": "Silindele i-UPI ID ka-{name}",
+  "pay.status.cancelled": "U-{name} ukhansele lesi sicelo",
+  "pay.status.cancelledYou": "Ukhansele lesi sicelo",
+  "pay.status.cancelledSend": "U-{name} ukhansele le nkokhelo",
+  "pay.status.cancelledSendYou": "Ukhansele le nkokhelo",
+  "pay.status.cancelledSplit": "Kukhanseliwe",
+  "pay.tally": "{received} kwangu-{total} kutholakele",
+  "pay.confirmShort": "Qinisekisa",
+  "pay.chip.due": "Akukakhokhwa",
+  "pay.chip.paid": "Kukhokhiwe",
+  "pay.chip.received": "Kutholakele",
+  "pay.chip.missing": "Akutholakalanga",
+  "pay.chip.declined": "Kunqatshiwe",
+  "pay.paid.title": "Phawula njengokukhokhiwe",
+  "pay.paid.body": "Tshela u-{name} ukuthi ukhokhe i-{amount}. Uzocelwa ukuqinisekisa ukuthi ifikile.",
+  "pay.paid.utr": "I-ID yokuthengiselana ye-UPI (akuphoqelekile)",
+  "pay.paid.utrHint": "I-UTR enamadijithi angu-12 noma i-ID yokuthengiselana ebonisa i-app yakho ye-UPI ngemva kokukhokha.",
+  "pay.paid.notYet": "Hhayi manje",
+  "pay.confirm.title": "Inkokhelo evela ku-{name}",
+  "pay.confirm.said": "U-{name} uthi ukukhokhile i-{amount}. Ingabe ifikile ku-akhawunti yakho?",
+  "pay.confirm.notSaid": "U-{name} akakatsheli ukuthi ukhokhe i-{amount}. Yiphawule njengetholakele uma ikufikele ngenye indlela.",
+  "pay.confirm.check": "Hlola i-app yakho ye-UPI noma ibhange kuqala: i-Parley ayikwazi ukubona izinkokhelo.",
+  "pay.utr": "I-ID yokuthengiselana",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "pay.detail.paid": "Kukhokhiwe · {time}",
+  "pay.detail.received": "Kutholakele · {time}",
+  "pay.detail.missing": "Akutholakalanga · {time}",
+  "pay.payTo": "Okhokhelwa",
+  "pay.noIdYet": "Alukho ulwazi lwe-UPI ID olwabiwe okwamanje",
+  "pay.from": "Kusuka",
+  "pay.who": "Abakhokhayo",
+  "pay.markReceived": "Phawula njengokutholakele",
+  "pay.unpaid": "Angikakhokhi",
+  "pay.decline": "Nqaba isicelo",
+  "pay.declineSend": "Nqaba inkokhelo",
+  "pay.sheetTitle": "Inkokhelo",
+  "pay.form.request": "Cela imali",
+  "pay.form.send": "Thumela imali",
+  "pay.form.payWho": "Ukhokhela bani?",
+  "pay.form.total": "Isamba",
+  "pay.form.amount": "Inani",
+  "pay.form.limit": "Kufika ku-{max} ngenkokhelo ngayinye",
+  "pay.form.each_one": "{each} kumuntu ongu-1",
+  "pay.form.each_other": "{each} ngamunye kubantu aba-{count}",
+  "pay.form.eachWithYou_one": "{each} ngamunye, kuhlukaniswe ngendlela engu-{count} nawe",
+  "pay.form.eachWithYou_other": "{each} ngamunye, kuhlukaniswe ngezindlela ezingu-{count} nawe",
+  "pay.form.notePlaceholder": "Kuyani? (akuphoqelekile)",
+  "pay.form.note": "Inothi",
+  "pay.form.splitWith": "Hlukanisa no",
+  "pay.form.all": "Bonke",
+  "pay.form.none": "Akekho",
+  "pay.form.equally": "Ngokulinganayo",
+  "pay.form.custom": "Amanani akhethekile",
+  "pay.form.withMe": "Bala isabelo sami",
+  "pay.form.withMeSub": "Ukhokhile ibhili futhi ugcina ingxenye yakho",
+  "pay.form.shareOf": "Isabelo sika-{name}",
+  "pay.form.paidTo": "Kukhokhelwa ku-UPI ID yakho",
+  "pay.form.change": "Shintsha",
+  "pay.form.savedForNext": "Igcinwe ku-Izilungiselelo → Izinkokhelo ngesikhathi esilandelayo. Abantu bayibona kumakhadi owathumela kuphela.",
+  "pay.form.idFromCard": "Kusuka ekhadini lokukhokha elithunyelwe ngu-{name}",
+  "pay.form.noIdKnown": "U-{name} akakabelani nawe nge-UPI ID. I-Parley izoyicela ekhadini, futhi ungakhokha uma esebelane nayo.",
+  "pay.form.footnote": "Ukhokha futhi ukhokhelwa ku-app yakho ye-UPI. I-Parley ayiyiboni imininingwane yakho yasebhange noma i-PIN yakho.",
+  "pay.form.pickSomeone": "Khetha okungenani umuntu oyedwa.",
+  "pay.form.pickPayee": "Khetha ukuthi ukhokhela bani.",
+  "pay.form.enterAmount": "Faka inani.",
+  "pay.form.range": "Faka inani eliphakathi kuka-{min} no-{max}.",
+  "pay.form.shareRange": "Isabelo somuntu ngamunye kufanele sibe phakathi kuka-{min} no-{max}.",
+  "pay.form.requestAmount": "Cela i-{amount}",
+  "pay.form.requestAction": "Cela imali",
+  "pay.form.payAmount": "Khokha i-{amount}",
+  "pay.form.payAction": "Khokha",
+  "pay.form.askId": "Cela u-{name} i-UPI ID yakhe",
+  "wallpaper.tabs": "Izingxenye zetimu",
+  "wallpaper.tabBackground": "Ingemuva",
+  "wallpaper.tabChat": "Ingxoxo",
+  "wallpaper.bubble.classic": "Okwakudala",
+  "wallpaper.bubble.soft": "Okuthambile",
+  "wallpaper.bubble.outline": "Umkhawulo",
+  "wallpaper.bubble.glass": "Ingilazi",
+  "wallpaper.bubble.sharp": "Okubukhali",
+  "wallpaper.bubble.pill": "Ipilisi",
+  "wallpaper.bubble.plain": "Okuvamile",
+  "wallpaper.bubble.original": "Okwangempela",
+  "wallpaper.bubble.candy": "Amaswidi",
+  "wallpaper.bubble.forest": "Ihlathi",
+  "wallpaper.bubbleApplied": "Amabhamuza e-{name} asetshenzisiwe",
+  "wallpaper.bubbleGroup": "Izitayela zamabhamuza",
+  "wallpaper.bubbleColours": "Imibala",
+  "wallpaper.customColour": "Umbala okhethekile",
+  "wallpaper.hue": "Umbala",
+  "wallpaper.shade": "Ukugcwala nokukhanya",
+  "wallpaper.bubbleHint": "Imilayezo yakho neyokuthola ithatha lesi sitayela.",
+  "wallpaper.bubbleDefault": "Okuzenzakalelayo ({name})",
+  "wallpaper.uploadTile": "Layisha",
+  "wallpaper.cat.basic": "Okuyisisekelo",
+  "wallpaper.poppy": "Ipopi",
+  "wallpaper.reeds": "Umhlanga",
+  "wallpaper.wheat": "Ukolweni",
+  "wallpaper.dots": "Amachashaza",
+  "wallpaper.grid": "Igridi",
+  "wallpaper.waves": "Amagagasi",
+  "wallpaper.rings": "Amasongo",
+  "wallpaper.circles": "Izindingilizi",
+  "wallpaper.triangles": "Onxantathu",
+  "wallpaper.diamonds": "Amadayimane",
+  "wallpaper.cream": "Ukhilimu",
+  "wallpaper.stone": "Itshe",
+  "wallpaper.coral": "Ukhorali",
+  "wallpaper.teal": "Okuluhlaza okwesibhakabhaka",
+  "wallpaper.rose": "Irozi",
+  "wallpaper.fog": "Inkungu",
+  "wallpaper.sand": "Isihlabathi",
+  "wallpaper.pearl": "Ipherela",
+  "wallpaper.cat.shapes": "Izimo",
+  "wallpaper.fern": "I-fern",
+  "wallpaper.olive": "I-olive",
+  "wallpaper.arches": "Ama-arch",
+  "wallpaper.bands": "Imichilo",
+  "wallpaper.blocks": "Amabhlokhi",
+  "wallpaper.orbit": "Ukuzungeza",
+  "wallpaper.cat.art": "Ubuciko",
+  "wallpaper.leaves": "Amaqabunga",
+  "wallpaper.sleepyOtter": "I-otter enobuthongo",
+  "wallpaper.paperBoats": "Izikebhe zephepha",
+  "wallpaper.mossHillside": "Uhlangothi lwentaba oluhlaza",
+  "wallpaper.tangerineDunes": "Izindunduma ze-tangerine",
+  "wallpaper.blueTiles": "Amathayela aluhlaza okwesibhakabhaka",
+  "wallpaper.cherryBlossom": "Imbali yezheri",
+  "wallpaper.nightHarbour": "Itheku ebusuku",
+  "wallpaper.lavenderClouds": "Amafu e-lavender",
+  "wallpaper.mistyPines": "Amapayini anenkungu",
+  "wallpaper.openOcean": "Ulwandle olubanzi",
+  "wallpaper.creamMarble": "Imabula ekhilimu",
+  "wallpaper.linenPaper": "Iphepha lelineni",
+  "wallpaper.rainyNight": "Ubusuku obunemvula",
+  "wallpaper.desertDunes": "Izindunduma zasenkangala",
+  "wallpaper.inkMountains": "Izintaba zeyinki",
+  "wallpaper.plumSilk": "Isilika sepulumu",
+  "wallpaper.watercolourWash": "Amanzi ombala",
+  "wallpaper.milkyWayLake": "Ichibi le-Milky Way",
+  "wallpaper.northernLights": "Izibani zasenyakatho",
+  "wallpaper.autumnBirches": "Amabhishi asekwindla",
+  "wallpaper.pastelTerrazzo": "I-terrazzo ethambile",
+  "wallpaper.monsteraShadow": "Isithunzi se-monstera",
+  "wallpaper.monstera": "I-monstera",
+  "wallpaper.garden": "Ingadi",
+  "wallpaper.scribbles": "Umdwebo",
+  "wallpaper.bars": "Imigoqo",
+  "wallpaper.moon": "Inyanga",
+  "wallpaper.bubble.sticker": "Isitika",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Fanisa itimu",
+  "wallpaper.cat.basics": "Okuyisisekelo",
+  "wallpaper.cat.colours": "Imibala",
+  "wallpaper.cat.custom": "Umbala okhethekile",
+  "wallpaper.cat.live": "Iphilayo",
+  "wallpaper.cat.photos": "Izithombe zakho",
+  "wallpaper.custom": "Umbala okhethekile",
+  "wallpaper.custom.brightness": "Ukukhanya",
+  "wallpaper.custom.swatch": "Umbala {n}",
+  "wallpaper.live": "Iphilayo",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Ukukhuphuka kolwandle",
+  "wallpaper.glow": "Ukukhanya",
+  "wallpaper.select": "Khetha",
+  "wallpaper.cancel": "Khansela",
+  "wallpaper.selected": "{n} kukhethiwe",
+  "wallpaper.deleteSelected": "Susa ({n})",
+  "wallpaper.photosDeleted": "Izithombe zisusiwe",
+  "wallpaper.photoN": "Isithombe {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Ikhasi {n} kwangu-{count}",
+  "pdf.cantOpen": "Leli PDF alikwazi ukuvulwa lapha.",
+  "pdf.share": "Yabelana",
+  "pdf.zoomIn": "Sondeza",
+  "pdf.zoomOut": "Hlehlisa",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "I-Parley ayikwazi ukubonisa lolu hlobo lwefayela. Livule kwenye i-app, noma ulligcine.",
+  "doc.openElsewhere": "Vula kwenye i-app",
+  "doc.cantRead": "Leli fayela alikwazi ukuboniswa lapha.",
+  "doc.cutShort": "Kuboniswa isiqalo sefayela elide. Ligcine ukuze ubone lonke.",
+  "pinSheet.always": "Kuze ngisuse ukuphina",
+  "pinned.noEnd": "Kuze othile asuse ukuphina",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Ukuvota kuyavalwa",
+  "poll.end.never": "Ungalokothi",
+  "poll.end.hour": "Ngehora elingu-1",
+  "poll.end.day": "Emahoreni angu-24",
+  "poll.end.threeDays": "Ezinsukwini ezingu-3",
+  "poll.end.week": "Ezinsukwini ezingu-7",
+  "poll.endsAt": "{choice} · Kuyavalwa {when}",
+  "poll.closed": "Ukuvota kuvaliwe",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Inombolo yokuphepha ka-{name} ishintshile. Thepha ukuze uyihlole.",
 };

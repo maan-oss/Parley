@@ -41,6 +41,6 @@ export const nl: Translation<typeof en> = {
   "check.twoStep": "Vul de code uit uw authenticatie-app in.",
   "recover.title": "Stel uw wachtwoord opnieuw in",
   "recover.text": "Gebruik de herstelcode die u heeft bewaard toen u uw account aanmaakte, en kies daarna een nieuw wachtwoord.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Typ eerst uw gebruikersnaam. Een herstelcode werkt alleen met de gebruikersnaam waar hij bij hoort.",
+  "recovery.downloaded": "Gedownload",
 };

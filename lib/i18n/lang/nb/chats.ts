@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const nb: Translation<typeof en> = {
-  "new.chooseContacts": "Velg kontakter",
-  "new.checkContacts_one": "Sjekk {count} kontakt",
-  "new.checkContacts_other": "Sjekk {count} kontakter",
-  "new.noNumbers": "Ingen av kontaktene dine har et nummer.",
-  "new.contactsDenied": "Parley trenger tilgang til kontaktene dine. Gi tilgang i innstillingene på telefonen.",
   "imported": "Importerte chatter",
+  "new.scanQr": "Skann QR-kode",
+  "new.scanQrHint": "Send en melding til noen ved å skanne koden deres",
+  "contactLink.message": "Melding",
+  "contactLink.opening": "Åpner…",
+  "contactLink.notNow": "Ikke nå",
+  "contactLink.self": "Dette er din egen QR-kode. Folk skanner den for å sende deg en melding.",
+  "contactLink.signedOut": "Logg inn på Parley for å sende en melding til {name}.",
+  "contactLink.invalidTitle": "Denne QR-koden er ikke gyldig lenger",
+  "contactLink.invalidText": "Den kan ha blitt tilbakestilt. Be personen om den nåværende koden eller lenken.",
+  "contactLink.openParley": "Åpne Parley",
   "new.fromContacts": "Fra telefonens kontakter",
   "new.fromContactsHint": "Sjekk numre fra kontaktene dine",
   "new.importing": "Sjekker…",
   "new.importNote": "Parley sjekker disse numrene én gang og beholder ingen av dem.",
   "new.importNone": "Ingen av disse numrene finnes på Parley.",
-  title: "Chatter",
-  backToChats: "Tilbake til chatter",
-  archived: "Arkivert",
-  locked: "Låste chatter",
-  starred: "Stjernemerkede meldinger",
-  newChat: "Ny chat",
-  messageYourself: "Send melding til deg selv",
-  messageYourselfHint: "Notater og påminnelser til deg selv",
-  hideList: "Skjul chatter",
-  showList: "Vis chatter",
-  lockAgain: "Lås chatter igjen",
-  lockedHidden: "Låste chatter er skjult igjen",
-  lockedNote: "Skjult fra Chatter og søk til du åpner dem med PIN-koden din. Varsler fra dem viser ingen navn eller tekst.",
-  lockedNew: "Låste chatter, nye meldinger",
-  typing: "skriver",
-  typingNames_one: "{names} skriver",
-  typingNames_other: "{names} skriver",
-  recording: "tar opp lyd",
-  recordingNames_one: "{names} tar opp lyd",
-  recordingNames_other: "{names} tar opp lyd",
-  mentionYou: "@deg",
-  mentioned: "Nevnte deg",
-  unread_one: "{count} ulest",
-  unread_other: "{count} uleste",
-  unreadMuted_one: "{count} ulest, dempet",
-  unreadMuted_other: "{count} uleste, dempet",
-  selected_one: "{count} valgt",
-  selected_other: "{count} valgt",
+  "new.chooseContacts": "Velg kontakter",
+  "new.checkContacts_one": "Sjekk {count} kontakt",
+  "new.checkContacts_other": "Sjekk {count} kontakter",
+  "new.noNumbers": "Ingen av kontaktene dine har et nummer.",
+  "new.contactsDenied": "Parley trenger tilgang til kontaktene dine. Gi tilgang i innstillingene på telefonen.",
+  "title": "Chatter",
+  "backToChats": "Tilbake til chatter",
+  "archived": "Arkivert",
+  "locked": "Låste chatter",
+  "starred": "Stjernemerkede meldinger",
+  "newChat": "Ny chat",
+  "messageYourself": "Send melding til deg selv",
+  "messageYourselfHint": "Notater og påminnelser til deg selv",
+  "hideList": "Skjul chatter",
+  "showList": "Vis chatter",
+  "lockAgain": "Lås chatter igjen",
+  "lockedHidden": "Låste chatter er skjult igjen",
+  "lockedNote": "Skjult fra Chatter og søk til du åpner dem med PIN-koden din. Varsler fra dem viser ingen navn eller tekst.",
+  "lockedNew": "Låste chatter, nye meldinger",
+  "typing": "skriver",
+  "typingNames_one": "{names} skriver",
+  "typingNames_other": "{names} skriver",
+  "recording": "tar opp lyd",
+  "recordingNames_one": "{names} tar opp lyd",
+  "recordingNames_other": "{names} tar opp lyd",
+  "recordingVideo": "tar opp video",
+  "recordingVideoNames_one": "{names} tar opp video",
+  "recordingVideoNames_other": "{names} tar opp video",
+  "mentionYou": "@deg",
+  "mentioned": "Nevnte deg",
+  "unread_one": "{count} ulest",
+  "unread_other": "{count} uleste",
+  "unreadMuted_one": "{count} ulest, dempet",
+  "unreadMuted_other": "{count} uleste, dempet",
+  "selected_one": "{count} valgt",
+  "selected_other": "{count} valgt",
   "filter.label": "Filtrer chatter",
   "filter.all": "Alle",
   "filter.unread": "Uleste",
   "filter.groups": "Grupper",
   "filter.personal": "Personlige",
+  "filter.favorites": "Favoritter",
+  "favorites.title": "Favoritter",
+  "favorites.add": "Legg til i favoritter",
+  "favorites.remove": "Fjern fra favoritter",
+  "favorites.added": "{name} er lagt til i favoritter",
+  "favorites.removed": "{name} er fjernet fra favoritter",
+  "favorites.full": "Favorittene er fulle ({max}). Fjern én først.",
+  "favorites.edit": "Rediger favoritter",
+  "favorites.editNote": "Personene og gruppene du velger, i den rekkefølgen du vil ha. De vises under Favoritter i Chatter, og personene vises øverst i Samtaler. Dra i håndtaket for å flytte en.",
+  "favorites.none": "Ingen favoritter ennå",
+  "favorites.noneHint": "Legg til personene og gruppene du snakker mest med, så når du dem med ett trykk.",
+  "favorites.emptyText": "Legg til chattene du åpner oftest, så venter de her i den rekkefølgen du vil ha.",
+  "favorites.emptyAction": "Legg til favoritter",
+  "favorites.addTitle": "Legg til i favoritter",
+  "favorites.addMore": "Legg til personer eller grupper",
+  "favorites.addOne": "Legg til {name}",
+  "favorites.search": "Søk i chatter",
+  "favorites.noMatch": "Ingen flere chatter å legge til",
+  "favorites.count": "{shown} av {max}",
+  "favorites.move": "Flytt {name}",
+  "favorites.removeOne": "Fjern {name} fra favoritter",
+  "favorites.group": "Gruppe",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "Favoritt",
+  "favorites.rowHint": "Vises i Favoritter",
   "folders.new": "Ny mappe",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Rediger mappe",
   "folders.name": "Mappenavn",
   "folders.chats": "Chatter i denne mappen",
@@ -95,11 +140,11 @@ export const nb: Translation<typeof en> = {
   "desktop.title": "Parley for datamaskin",
   "desktop.hint": "Velg en chat for å starte. Bruk {keys} for å søke i alle chatter og meldinger.",
   "desktop.signedIn": "Logget inn som {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Mellomrom",
   "new.search": "Navn, brukernavn eller telefon",
   "new.broadcastHint": "Én melding, sendt til hver person hver for seg",
@@ -122,7 +167,7 @@ export const nb: Translation<typeof en> = {
   "group.created": "Gruppen «{name}» er opprettet",
   "starredEmpty.title": "Ingen stjernemerkede meldinger",
   "starredEmpty.text": "Trykk og hold på en melding, og velg Stjernemerk. Den vises her.",
-  starredUnstar: "Fjern stjernemerking",
+  "starredUnstar": "Fjern stjernemerking",
   "nav.label": "Hoved",
   "nav.chats": "Chatter",
   "nav.people": "Personer",
@@ -131,7 +176,7 @@ export const nb: Translation<typeof en> = {
   "nav.calls": "Samtaler",
   "nav.settings": "Innstillinger",
   "nav.updatesNew": "{label}, nye oppdateringer",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profilen din",
   "nav.search": "Søk (Ctrl K)",
   "nav.themeLight": "Tema: lyst",
@@ -140,6 +185,9 @@ export const nb: Translation<typeof en> = {
   "connection.connecting": "Kobler til…",
   "connection.waiting": "Venter på nettverk",
   "connection.back": "Tilkoblet",
+  "update.ready": "Oppdatering klar",
+  "update.restart": "Start på nytt",
+  "update.later": "Ikke nå",
   "nav.unread_one": "{label}, {count} ulest melding",
   "nav.unread_other": "{label}, {count} uleste meldinger",
   "palette.placeholder": "Søk i chatter og meldinger",
@@ -147,7 +195,7 @@ export const nb: Translation<typeof en> = {
   "palette.fromYou": "Du: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Gruppe",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Ingenting samsvarer med «{query}».",
   "palette.move": "flytt",
   "palette.open": "åpne",
@@ -155,18 +203,20 @@ export const nb: Translation<typeof en> = {
   "alert.locked": "Ny melding i en låst chat",
   "alert.newMessage": "Ny melding",
   "alert.mentioned": "{name} nevnte deg i {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Oppdatert",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Oppdatert",
   "search.archived": "Søk i arkiverte chatter",
   "search.messages": "Meldinger",
+  "search.groupsInCommon": "Felles grupper",
+  "search.withNames": "Med {names}",
   "swipe.mute": "Demp",
   "swipe.unmute": "Slå på lyd",
   "swipe.read": "Les",
   "swipe.unread": "Ulest",
-  archivedKeep: "Disse chattene blir værende i arkivet når nye meldinger kommer.",
-  archivedReturn: "En chat går tilbake til Chatter når en ny melding kommer.",
+  "archivedKeep": "Disse chattene blir værende i arkivet når nye meldinger kommer.",
+  "archivedReturn": "En chat går tilbake til Chatter når en ny melding kommer.",
   "palette.recent": "Nylige chatter",
-  resizeList: "Endre størrelsen på chatlisten",
+  "resizeList": "Endre størrelsen på chatlisten",
   "empty.showAll": "Vis alle chatter",
   "feedback.title": "Rapporter en feil",
   "feedback.intro": "Fortell oss hva som gikk galt",
@@ -196,135 +246,92 @@ export const nb: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Lyst",
   "nav.themeDarkShort": "Mørkt",
-  "recordingVideo": "tar opp video",
-  "recordingVideoNames_one": "{names} tar opp video",
-  "recordingVideoNames_other": "{names} tar opp video",
-  "new.scanQr": "Skann QR-kode",
-  "new.scanQrHint": "Send en melding til noen ved å skanne koden deres",
-  "contactLink.message": "Melding",
-  "contactLink.opening": "Åpner…",
-  "contactLink.notNow": "Ikke nå",
-  "contactLink.self": "Dette er din egen QR-kode. Folk skanner den for å sende deg en melding.",
-  "contactLink.signedOut": "Logg inn på Parley for å sende en melding til {name}.",
-  "contactLink.invalidTitle": "Denne QR-koden er ikke gyldig lenger",
-  "contactLink.invalidText": "Den kan ha blitt tilbakestilt. Be personen om den nåværende koden eller lenken.",
-  "contactLink.openParley": "Åpne Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "requests.title": "Meldingsforespørsler",
+  "requests.row_one": "Meldingsforespørsler, {count} venter",
+  "requests.row_other": "Meldingsforespørsler, {count} venter",
+  "requests.note": "Meldinger fra folk som ikke er i kontaktene dine. De lager ingen lyd, og avsenderen får ikke vite at du har lest dem før du godtar.",
+  "requests.search": "Søk i forespørsler",
+  "requests.empty": "Ingen meldingsforespørsler",
+  "requests.accept": "Godta",
+  "requests.delete": "Slett",
+  "requests.block": "Blokker",
+  "requests.report": "Rapporter",
+  "requests.accepted": "{name} er flyttet til Chatter",
+  "requests.deleted": "Forespørselen er slettet",
+  "requests.blocked": "{name} er blokkert",
+  "requests.blockTitle": "Blokkere {name}?",
+  "requests.blockBody": "De kan ikke sende deg meldinger eller ringe deg, og denne forespørselen slettes.",
+  "requests.panel": "Meldingsforespørsel",
+  "requests.notContact": "{name} er ikke i kontaktene dine",
+  "requests.noGroups": "Ingen felles grupper",
+  "requests.oneGroup": "Dere er begge med i {name}",
+  "requests.groups_one": "{count} felles gruppe",
+  "requests.groups_other": "{count} felles grupper",
+  "requests.explain": "De får ikke vite at du har lest meldingene deres før du godtar. Hvis du svarer, godtar du også.",
+  "requests.scam": "Mulig svindel",
+  "requests.addedBy": "Lagt til av {name} · Trykk for å se over",
+  "requests.reviewGroup": "Venter på at du ser over",
+  "reminder.alertTitle": "Påminnelse",
+  "reminder.alertBody": "Du ba om å bli minnet på en melding",
+  "reminder.menu": "Minn meg på",
+  "reminder.menuSet": "Påminnelse · {when}",
+  "reminder.title": "Minn meg på denne meldingen",
+  "reminder.inHour": "Om 1 time",
+  "reminder.tonight": "I kveld",
+  "reminder.tomorrow": "I morgen tidlig",
+  "reminder.custom": "Velg dag og tidspunkt",
+  "reminder.setAt": "Minn meg {when}",
+  "reminder.setFor": "Påminnelse satt til {when}",
+  "reminder.tomorrowAt": "I morgen kl. {time}",
+  "reminder.dayAt": "{day} kl. {time}",
+  "reminder.remove": "Fjern påminnelsen",
+  "reminder.removed": "Påminnelsen er fjernet",
+  "reminder.badTime": "Velg et tidspunkt mellom ett minutt og ett år frem i tid.",
+  "reminder.note": "Bare du ser denne påminnelsen. Hva den gjelder, er kryptert på enhetene dine: Parleys server lagrer bare når du skal minnes på det.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} i {chat}: {text}",
+  "reminder.from": "En melding fra {name}",
+  "reminder.fromIn": "En melding fra {name} i {chat}",
+  "reminder.yours": "Din melding",
+  "reminder.yoursIn": "Din melding i {chat}",
+  "reminder.open": "Gå til meldingen",
+  "reminder.dismiss": "Avvis påminnelsen",
+  "reminder.gone": "Denne meldingen er ikke lenger i chatten",
+  "reminder.set": "Påminnelse satt",
+  "alerts.off": "Skrivebordsvarsler er av",
+  "alerts.dismiss": "Lukk",
+  "select.start": "Velg chatter",
+  "select.count": "{count} valgt",
+  "select.cancel": "Avbryt valget",
+  "select.bar": "Handlinger for de valgte chattene",
+  "select.read": "Marker som lest",
+  "select.archive": "Arkiver",
+  "select.favourite": "Favorittmerk",
+  "select.unfavourite": "Fjern favorittmerking",
+  "select.mute": "Demp",
+  "select.unmute": "Opphev demping",
+  "select.delete": "Slett",
+  "select.deleteTitle": "Slette de valgte chattene?",
+  "select.deleteBody": "De forsvinner fra chattlisten din sammen med meldingene sine. Hvis en av dem er en gruppe, forlater du den først.",
+  "select.deleteAction": "Slett chatter",
+  "folders.addTo": "Legg til i mappe",
+  "folders.addToRow": "Velg en mappe for denne chatten",
+  "folders.addToHint": "Huk av mappene denne chatten skal vises under.",
+  "folders.addToNone": "Du har ingen mapper ennå. Lag en, og legg deretter denne chatten i den.",
+  "folders.saved": "Mappene er lagret",
+  "select.marked_one": "{count} chat er markert som lest",
+  "select.marked_other": "{count} chatter er markert som lest",
+  "select.archived_one": "{count} chat er arkivert",
+  "select.archived_other": "{count} chatter er arkivert",
+  "select.deleted_one": "{count} chat er slettet",
+  "select.deleted_other": "{count} chatter er slettet",
+  "select.muted_one": "{count} chat er dempet",
+  "select.muted_other": "{count} chatter er dempet",
+  "select.unmuted_one": "Demping opphevet for {count} chat",
+  "select.unmuted_other": "Demping opphevet for {count} chatter",
+  "select.favourited_one": "{count} chat er lagt til i favoritter",
+  "select.favourited_other": "{count} chatter er lagt til i favoritter",
+  "select.unfavourited_one": "{count} chat er fjernet fra favoritter",
+  "select.unfavourited_other": "{count} chatter er fjernet fra favoritter",
+  "alert.reacted": "Reagerte på meldingen din",
 };

@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const af: Translation<typeof en> = {
-  gone: "Hierdie klets is nie meer hier nie.",
-  lockedChat: "Gesluite klets",
-  groupInfo: "Groepinligting",
-  contactInfo: "Kontakinligting",
-  channelInfo: "Kanaalinligting",
-  backToChat: "Terug na klets",
-  them: "hulle",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "{count} lid",
-  members_other: "{count} lede",
+  "gone": "Hierdie klets is nie meer hier nie.",
+  "lockedChat": "Gesluite klets",
+  "groupInfo": "Groepinligting",
+  "contactInfo": "Kontakinligting",
+  "channelInfo": "Kanaalinligting",
+  "backToChat": "Terug na klets",
+  "them": "hulle",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
+  "members_one": "{count} lid",
+  "members_other": "{count} lede",
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} lede",
   "subtitle.channel_one": "Kanaal · {count} lid",
   "subtitle.channel_other": "Kanaal · {count} lede",
-  partOf: "Deel van {name}",
-  editName: "Wysig groepnaam",
-  editDescription: "Wysig groepbeskrywing",
+  "partOf": "Deel van {name}",
+  "editName": "Wysig groepnaam",
+  "editDescription": "Wysig groepbeskrywing",
   "description.add": "Voeg groepbeskrywing by",
   "description.addHint": "Vertel mense waarvoor die groep is",
-  groupName: "Groepnaam",
-  groupDescription: "Groepbeskrywing",
-  descriptionLabel: "Beskrywing",
-  descriptionHint: "Almal in die groep sien die beskrywing, en enigiemand wat die uitnodigingskakel oopmaak.",
+  "groupName": "Groepnaam",
+  "groupDescription": "Groepbeskrywing",
+  "descriptionLabel": "Beskrywing",
+  "descriptionHint": "Almal in die groep sien die beskrywing, en enigiemand wat die uitnodigingskakel oopmaak.",
   "photo.updated": "Groepfoto is opgedateer",
   "photo.removed": "Groepfoto is verwyder",
   "action.audio": "Klank",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Skeduleer",
   "action.addPeople": "Voeg mense by",
-  addNoMatch: "Niemand op Parley pas daarby nie.",
-  added: "{name} is bygevoeg",
-  addedSomeone: "Hulle is bygevoeg",
-  shortcutAdded: "Kortpad is by Kletse gevoeg",
-  shortcutHint: "Wys bo-aan Kletse",
-  disappearingAfter: "Na {length}",
-  permissions: "Groeptoestemmings",
-  export: "Voer klets uit",
+  "addNoMatch": "Niemand op Parley pas daarby nie.",
+  "added": "{name} is bygevoeg",
+  "addedSomeone": "Hulle is bygevoeg",
+  "shortcutAdded": "Kortpad is by Kletse gevoeg",
+  "shortcutHint": "Wys bo-aan Kletse",
+  "disappearingAfter": "Na {length}",
+  "permissions": "Groeptoestemmings",
+  "export": "Voer klets uit",
   "joinApproval.title": "Keur nuwe lede goed",
   "joinApproval.onHint": "Mense wat met die skakel aansluit, wag dat ’n admin hulle goedkeur.",
   "joinApproval.offHint": "Enigiemand met die uitnodigingskakel kan aansluit.",
@@ -52,8 +52,8 @@ export const af: Translation<typeof en> = {
   "privacy.onHint": "Uitvoer, aanstuur en stoor van media is hier af.",
   "privacy.offHint": "Hou op om media uit hierdie klets uit te voer, aan te stuur en te stoor.",
   "privacy.adminsOnly": "Net admins kan dit verander.",
-  exported: "Klets is uitgevoer",
-  exportFile: "{name} - kletsuitvoer.txt",
+  "exported": "Klets is uitgevoer",
+  "exportFile": "{name} - kletsuitvoer.txt",
   "media.title": "Media, skakels en dokumente",
   "media.none": "Nog geen foto’s gedeel nie",
   "media.photos_one": "{count} foto",
@@ -71,6 +71,13 @@ export const af: Translation<typeof en> = {
   "encryption.explain": "Vergelyk hierdie nommers met {name} op hul foon. As hulle ooreenstem, kan slegs u en hulle hierdie klets lees.",
   "encryption.working": "Bereken die nommer…",
   "encryption.failed": "Die nommer kon nie bereken word nie. Probeer oor ’n oomblik weer.",
+  "encryption.groupTitle": "Boodskappe en oproepe is end-tot-end geënkripteer",
+  "encryption.groupExplain": "Net die mense in hierdie groep kan dit lees, daarna luister of dit deel. Nie eens die Parley-bediener kan nie.",
+  "encryption.groupSealed": "End-tot-end geënkripteer",
+  "encryption.groupMessages": "Boodskappe, foto’s, video’s, stemboodskappe en dokumente",
+  "encryption.groupPolls": "Peilings en gedeelde liggings",
+  "encryption.groupCalls": "Stem- en video-oproepe",
+  "encryption.groupName": "Die groep se naam en beskrywing",
   "block.title": "Blokkeer {name}?",
   "block.body": "Hulle kan nie vir u boodskappe stuur of bel nie, en u sal nie mekaar se opdaterings sien nie.",
   "block.action": "Blokkeer",
@@ -166,7 +173,7 @@ export const af: Translation<typeof en> = {
   "keys.mute": "Demp of ontdemp ’n video",
   "keys.closeUpdates": "Maak die opdaterings toe",
   "keys.note": "Kortpaaie om te skryf werk op ’n rekenaarsleutelbord. Op ’n foon voeg die terugsleutel ’n reël by.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Dokumente",
   "media.tabAudio": "Klank",
   "media.emptyAudio": "Nog geen stemnotas nie",
@@ -178,7 +185,7 @@ export const af: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumente wat in hierdie klets gedeel word, verskyn hier.",
   "media.emptyLinks": "Nog geen skakels nie",
   "media.emptyLinksText": "Skakels wat in hierdie klets gestuur word, verskyn hier.",
-  starredNone: "Geen",
+  "starredNone": "Geen",
   "bannerView": "Kyk na {name} se banier",
   "section.chat": "Klets-instellings",
   "section.privacy": "Privaatheid en sekuriteit",
@@ -303,55 +310,48 @@ export const af: Translation<typeof en> = {
   "delete.reportText": "Vertel Parley wat verkeerd is, en vee dan die klets uit.",
   "delete.groupReport": "Rapporteer, verlaat en vee uit",
   "delete.groupReportText": "Vertel Parley wat verkeerd is voordat u gaan.",
-  "encryption.groupTitle": "Boodskappe en oproepe is end-tot-end geënkripteer",
-  "encryption.groupExplain": "Net die mense in hierdie groep kan dit lees, daarna luister of dit deel. Nie eens die Parley-bediener kan nie.",
-  "encryption.groupSealed": "End-tot-end geënkripteer",
-  "encryption.groupMessages": "Boodskappe, foto’s, video’s, stemboodskappe en dokumente",
-  "encryption.groupPolls": "Peilings en gedeelde liggings",
-  "encryption.groupCalls": "Stem- en video-oproepe",
-  "encryption.groupName": "Die groep se naam en beskrywing",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Kennisgewings",
+  "notify.tone": "Boodskaptoon",
+  "notify.default": "Verstek ({name})",
+  "notify.silent": "Stil",
+  "notify.silentHint": "Geen klank of vibrasie nie; waarskuwings kom stil aan",
+  "notify.play": "Speel {name}",
+  "notify.vibrate": "Vibrasie",
+  "notify.vibrateDefault": "Verstek",
+  "notify.vibrateOff": "Af",
+  "notify.vibrateShort": "Kort",
+  "notify.vibrateLong": "Lank",
+  "notify.vibrateNone": "Hierdie toestel vibreer nie vir Parley nie. Die keuse geld steeds op u foon.",
+  "notify.vibrateHint": "’n Boodskap in hierdie klets vibreer so terwyl Parley oop is, en die waarskuwings daarvan doen dit waar die foon dit toelaat.",
+  "notify.summary": "{tone} · vibrasie: {vibration}",
+  "notify.note": "Net vir hierdie klets, op al u toestelle. Waarskuwings terwyl Parley toe is, gebruik die foon se eie klank, en kom stil aan wanneer die klets op Stil gestel is.",
+  "common.title_one": "{count} groep gemeen",
+  "common.title_other": "{count} groepe gemeen",
+  "common.none": "Geen gemeenskaplike groepe nie",
+  "common.create": "Skep groep met {name}",
+  "common.all_one": "Sien al {count}",
+  "common.all_other": "Sien al {count}",
+  "common.less": "Wys minder",
+  "common.justYou": "U en {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaksies",
+  "encryption.groupOpen": "Nog nie end-tot-end geënkripteer nie: die groepfoto, wie in die groep is en wie die admins is, en watter boodskappe vasgemaak is (nie wat hulle sê nie).",
+  "encryption.tabCode": "Kode",
+  "encryption.tabScan": "Skandeer",
+  "encryption.qrLabel": "U veiligheidsnommer met {name}, as ’n QR-kode",
+  "encryption.explainScan": "Skandeer die kode op {name} se foon, of vergelyk die nommers. As hulle ooreenstem, kan slegs u en hulle hierdie klets lees.",
+  "encryption.verified": "Geverifieer",
+  "encryption.unverify": "Vee uit",
+  "encryption.markVerified": "Merk as geverifieer",
+  "encryption.pointCamera": "Rig die kamera op die kode op {name} se foon",
+  "encryption.scanAgain": "Skandeer weer",
+  "encryption.scan.match": "Veiligheidsnommer geverifieer",
+  "encryption.scan.matchBody": "Dit stem ooreen met dié van {name}. Niemand is tussen u en hulle nie.",
+  "encryption.scan.mismatch": "Die nommers stem nie ooreen nie",
+  "encryption.scan.mismatchBody": "Maak seker dit is die kode uit {name} se klets met u. As een van u pas êrens nuut aangemeld het, maak dit toe en maak dit weer op albei foonne oop.",
+  "encryption.scan.other": "Dit is nie ’n veiligheidsnommer nie",
+  "encryption.scan.otherBody": "Vra {name} om die veiligheidsnommer van u klets oop te maak en die kode te wys.",
+  "encryption.scan.noCamera": "Die kamera is nie beskikbaar nie",
+  "encryption.scan.noCameraBody": "Gee Parley toegang tot die kamera, of vergelyk eerder die nommers met {name}.",
 };

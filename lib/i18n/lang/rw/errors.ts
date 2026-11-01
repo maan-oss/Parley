@@ -14,6 +14,23 @@ export const rw: Translation<typeof en> = {
   "backup.mismatch": "Interuro y’ibanga zombi ntizihuye.",
   "backup.nothing": "Nta butumwa buri kuri iyi browser bwo gukoporera kugeza ubu.",
   "backup.failed": "Habaye ikibazo mu kubika kopi. Ongera ugerageze.",
+  "cloudBackup.keyShort": "Urufunguzo rwo kugarura ruba rugizwe n’imibare 64. Reba ko wayanditse yose.",
+  "cloudBackup.keyLong": "Iyi mibare irenze 64. Reba niba hari imibare irenze mu rufunguzo.",
+  "cloudBackup.keyTypo": "Umubare umwe si wo. Reba urufunguzo itsinda ku itsinda.",
+  "cloudBackup.keyLetters": "Urufunguzo rwo kugarura rugizwe n’imibare gusa. Reba ibyo wanditse.",
+  "cloudBackup.wrongKey": "Urwo rufunguzo ntirufungura iyi kopi. Rushobora kuba ari urwo mbere y’uko ruhindurwa.",
+  "cloudBackup.wrongPasskey": "Iyo passkey ntifungura iyi kopi. Koresha iyo wayifungishije.",
+  "cloudBackup.damaged": "Iyi kopi yangiritse ntishobora kugarurwa. Kora indi nshya uyikuye ku gikoresho gifite ibiganiro byawe.",
+  "cloudBackup.newer": "Iyi kopi yakozwe na verisiyo nshya ya Parley. Vugurura Parley, hanyuma ongere ugerageze.",
+  "cloudBackup.tooOld": "Iyi kopi ni iya kera cyane ku buryo iyi verisiyo ya Parley itayigarura.",
+  "cloudBackup.none": "Nta kopi y’iyi konti ihari.",
+  "cloudBackup.noKey": "Iki gikoresho ntikirashobora gufungura kopi. Andika urufunguzo rwawe rwo kugarura cyangwa ukoreshe passkey yawe.",
+  "cloudBackup.tooLarge": "Kopi yawe irenze ingano Parley ishobora kubika.",
+  "cloudBackup.tooMany": "Wabitse kopi inshuro nyinshi muri iri saha. Ongera ugerageze nyuma.",
+  "cloudBackup.network": "Ntibyakunze kugera kuri Parley. Reba interineti yawe, hanyuma ongere ugerageze.",
+  "cloudBackup.passkeyCancelled": "Passkey ntiyakoreshejwe. Ongera ugerageze igihe uzaba witeguye.",
+  "cloudBackup.passkeyUnsupported": "Iyi passkey cyangwa browser ntishobora gufunga kopi. Koresha urufunguzo rwo kugarura.",
+  "cloudBackup.failed": "Habaye ikibazo kuri kopi. Ongera ugerageze.",
   "meet.invalid": "Ibyo ntibibitse. Reba indimi zawe, inyungu zawe n’aho uri, hanyuma ongere ugerageze.",
   "meet.lookupLimit": "Wasabye gushakisha ahantu inshuro nyinshi icyarimwe. Tegereza umunota umwe hanyuma ongere ugerageze.",
   "meet.placeFailed": "Parley ntiyabonye aho hantu. Gerageza izina ry’umujyi cyangwa umudugudu wegereye.",
@@ -32,7 +49,7 @@ export const rw: Translation<typeof en> = {
   "meet.translateOff": "Guhindura ubutumwa ntibiratangira kuri iyi seriveri ya Parley.",
   "meet.translateLimit": "Wasabye guhindura inshuro nyinshi icyarimwe. Tegereza umunota umwe hanyuma ongere ugerageze.",
   "meet.translateTooLong": "Ubu butumwa ni burebure cyane ku buryo butahindurwa.",
-  network: "Habaye ikibazo. Reba interineti yawe, hanyuma ongere ugerageze.",
+  "network": "Habaye ikibazo. Reba interineti yawe, hanyuma ongere ugerageze.",
   "auth.nameMissing": "Ongeramo izina ryawe.",
   "auth.handleInvalid": "Amazina y’abakoresha agizwe n’inyuguti 3–24, imibare, utudomo cyangwa _.",
   "auth.passwordShort": "Koresha byibura inyuguti {min} mu ijambobanga ryawe.",
@@ -60,7 +77,6 @@ export const rw: Translation<typeof en> = {
   "media.mic": "Emerera Parley gukoresha mikoro kugira ngo wohereze ubutumwa bw’ijwi.",
   "media.photoNotLoaded": "Iyo foto ntiyashoboye gupakirwa.",
   "media.videoNotLoaded": "Iyo video ntiyashoboye gupakirwa.",
-
   "calls.cameraDenied": "Parley ntishobora gukoresha kamera yawe",
   "calls.micDenied": "Parley ntishobora gukoresha mikoro yawe",
   "calls.micMissing": "Nta mikoro yabonetse",
@@ -92,6 +108,16 @@ export const rw: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ntiyashoboye guhuza iri hamagarwa. Rivemo hanyuma wongere uryinjiremo.",
   "calls.openLink": "Fungura umurongo w’ihamagarwa kugira ngo winjire muri iri hamagarwa.",
   "calls.onlyCreator": "Uwakoze uyu murongo ni we wenyine ushobora kuwukuraho.",
+  "calls.onlyCreatorApproves": "Uwakoze uyu murongo ni we wenyine ushobora kwemerera abantu kwinjira.",
+  "calls.onlyCreatorRemoves": "Uwakoze uyu murongo ni we wenyine ushobora gukura abantu mu ihamagarwa ryawo.",
+  "calls.removedFromCall": "Wakuwe muri iri hamagarwa.",
+  "calls.waitApproval": "Dutegereje ko uwateguye ihamagarwa akwemerera kwinjira.",
+  "calls.lobbyFull": "Abantu benshi cyane bategereje kwinjira muri iri hamagarwa. Ongera ugerageze nyuma.",
+  "calls.guestSignedIn": "Winjiye muri Parley. Ahubwo injira ukoresheje konti yawe.",
+  "calls.guestName": "Andika izina ryawe kugira ngo winjire.",
+  "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
+  "calls.reminderUnavailable": "Ibi byibutsa ntibishobora gushyirwaho.",
+  "calls.reminderTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",
   "calls.signInToJoin": "Injira kugira ngo winjire muri iri hamagarwa.",
   "calls.notMember": "Ntuli muri iri tsinda.",
   "device.tooManyWrong_one": "Kode zibeshya nyinshi. Tegereza umunota {count} hanyuma ongere ugerageze.",
@@ -147,6 +173,11 @@ export const rw: Translation<typeof en> = {
   "chats.notInList": "Icyo kiganiro ntikiri ku rutonde rwawe.",
   "chats.lockFromInfo": "Funga cyangwa ufungure ikiganiro uvuye ku rupapuro rw’amakuru yacyo.",
   "chats.muteUnavailable": "Igihe cyo guhagarika amatangazo ntigiboneka.",
+  "chats.favoritesUnavailable": "Abakunzwe ntibashoboye kubikwa.",
+  "chats.reminderUnavailable": "Ibyo byibutsa ntibyashoboye gushyirwaho.",
+  "chats.reminderTime": "Hitamo igihe kitaragera.",
+  "chats.remindersFull": "Ufite ibyibutsa {max} bitegereje. Banza ukureho kimwe.",
+  "chats.reminderLocked": "Iki gikoresho ntikiragira ubushobozi bwo gushyiraho ibyibutsa. Banza ufungure Parley ku kindi gikoresho cyawe, kugira ngo icyo gikoresho cyoherereze iki urufunguzo.",
   "message.kindUnsupported": "Ubwo bwoko bw’ubutumwa ntibushyigikirwa.",
   "message.tooLong": "Ubu butumwa ni burebure cyane.",
   "message.notSent": "Ntibyoherejwe. Reba interineti yawe hanyuma ongere ugerageze.",
@@ -159,6 +190,9 @@ export const rw: Translation<typeof en> = {
   "e2e.historyGone": "Ubwo busabe bwarangiye, ku buryo ubutumwa bwa kera butakigira ngo busangizwe n’iki gikoresho.",
   "e2e.historyTaken": "Irindi gikoresho risanzwe risangiza ubutumwa bwa kera n’iki gikoresho.",
   "e2e.historyFailed": "Ubutumwa bwa kera ntibwashoboye gusangizwa. Ongera ugerageze uvuye kuri iki gikoresho.",
+  "e2e.groupDevices": "Hari umuntu muri iri tsinda ufite igikoresho gishya, bityo ubutumwa ntibwoherejwe. Gerageza kongera kububohereza.",
+  "e2e.groupRotate": "Iri tsinda ryahindutse ubutumwa bukiri mu nzira, bityo ntibwoherejwe. Gerageza kongera kububohereza.",
+  "e2e.groupTooMany": "Hari imfunguzo nshya nyinshi z’ibanga mu isaha ishize. Ongera ugerageze nyuma.",
   "message.empty": "Andika ikintu cyo kohereza.",
   "message.nothingToChange": "Nta cyo guhindura.",
   "message.gone": "Ubu butumwa ntibukiri muri iki kiganiro.",
@@ -167,11 +201,13 @@ export const rw: Translation<typeof en> = {
   "message.cantEdit": "Ubu butumwa ntibushobora guhindurwa.",
   "message.notPoll": "Ibyo si ubushakashatsi.",
   "message.notEvent": "Ibyo si igikorwa.",
+  "message.notPayment": "Iyo si ikarita yo kwishyura.",
   "passkey.limit": "Ushobora kubika passkeys zigera kuri {max}. Kuramo imwe kugira ngo wongere indi.",
   "passkey.failed": "Iyo passkey ntiyashoboye kugenzurwa. Ongera ugerageze.",
   "passkey.notFound": "Iyo passkey ntihujwe na konti yawe.",
   "passkey.signInFailed": "Iyo passkey ntiyakoze. Ongera ugerageze, cyangwa winjire ukoresheje ijambobanga.",
   "message.rsvpChoice": "Icyo gisubizo ntikiri mu byo wahisemo.",
+  "message.eventChatsOnly": "Ibikorwa bishobora gukorwa mu matsinda no mu biganiro by’abantu babiri.",
   "message.eventTitle": "Ha igikorwa izina, ritarenze inyuguti 120.",
   "message.eventTime": "Hitamo igihe kitarashira, mu myaka ibiri iri imbere.",
   "message.eventPlace": "Aho hantu ni harehare. Gabanya munsi y’inyuguti 120.",
@@ -204,6 +240,10 @@ export const rw: Translation<typeof en> = {
   "media.micMissing": "Nta mikoro yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
   "media.micUnsupported": "Iyi browser ntishobora gufata amajwi hano. Ubutumwa bw’ijwi bukeneye umurongo w’umutekano (HTTPS).",
   "media.voiceLimit": "Ifatwa ry’ijwi ryageze ku mupaka wa MB {mb}, ku buryo ryahagaze aho.",
+  "media.cameraDenied": "Parley ntishobora gukoresha kamera yawe cyangwa mikoro yawe. Zemerere kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma ongere ugerageze.",
+  "media.cameraMissing": "Nta kamera yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
+  "media.cameraBusy": "Kamera yawe irimo gukoreshwa n’indi porogaramu. Yifunge hanyuma ongere ugerageze.",
+  "media.cameraUnsupported": "Iyi browser ntishobora gufata video hano. Ubutumwa bwa video bukeneye umurongo w’umutekano (HTTPS).",
   "media.gifInvalid": "Iyo GIF ntishobora gukoreshwa.",
   "media.gifNotLoaded": "Iyo GIF ntiyashoboye gupakirwa.",
   "media.gifTooBig": "Iyo GIF ni nini cyane.",
@@ -245,6 +285,11 @@ export const rw: Translation<typeof en> = {
   "groups.pickToAdd": "Hitamo umuntu wo kongeramo.",
   "groups.addAdminsOnly": "Abayobozi gusa ni bo bashobora kongeramo abantu muri iri tsinda.",
   "groups.leaveDirect": "Ntushobora kuva mu kiganiro cy’umuntu umwe n’undi.",
+  "groups.tagsUnavailable": "Ibirango by’abanyamuryango ntibiboneka muri iri tsinda.",
+  "groups.tagNotMember": "Uwo muntu ntakiri muri iri tsinda.",
+  "groups.tagAdminsOnly": "Abayobozi gusa ni bo bashobora gushyiraho ibirango by’abanyamuryango muri iri tsinda.",
+  "groups.shareUnavailable": "Ubwo butumwa ntibwashoboye gusangizwa.",
+  "groups.shareTooLate": "Ubutumwa bwa vuba bushobora gusangizwa gusa mu gihe abantu bongerwamo.",
   "invite.groupsOnly": "Imirongo y’ubutumire ni iy’amatsinda.",
   "invite.adminsOnly": "Abayobozi gusa ni bo bashobora gutumira abantu muri iri tsinda.",
   "invite.pickSomeone": "Hitamo umuntu wo gutumira.",
@@ -269,6 +314,12 @@ export const rw: Translation<typeof en> = {
   "contacts.youBlocked": "Wahagaritse uyu muntu. Mukure ku rutonde rw’abahagaritswe kugira ngo utangire ikiganiro.",
   "contacts.cantBlock": "Uwo muntu ntashobora guhagarikwa.",
   "bump.gone": "Ako gukubita warangiye. Ongera ukubite telefoni.",
+  "qr.invalid": "Iyi kode ya QR ntikiri ikora. Saba indi nshya.",
+  "qr.ownCode": "Iyi ni kode yawe ya QR.",
+  "qr.notParley": "Iyo kode ya QR si iya Parley.",
+  "qr.noCode": "Nta kode ya QR yabonetse kuri iyo foto. Gerageza ifoto aho kode igaragara neza kandi ifata igice kinini cy’ifoto.",
+  "qr.photoUnreadable": "Iyo foto ntishobora gufungurwa.",
+  "qr.cameraUnavailable": "Kamera ntiboneka. Ahubwo sikana uhereye ku ifoto.",
   "settings.toneUnavailable": "Iyo tone ntiboneka.",
   "settings.timerUnavailable": "Icyo gihe ntigiboneka.",
   "settings.downloadUnavailable": "Ubwo buryo bwo gumanura ntiboneka.",
@@ -289,10 +340,13 @@ export const rw: Translation<typeof en> = {
   "status.reactOwn": "Ntushobora kwitabira amakuru yawe bwite.",
   "status.replyOwn": "Ntushobora gusubiza ku makuru yawe bwite.",
   "status.replyInChat": "Subiza amakuru mu kiganiro cyawe n’uwayasangije.",
+  "status.voteOwn": "Ntushobora gutora mu bushakashatsi bwawe bwite.",
+  "status.videoTooBig": "Iyo video ni nini cyane ku buryo itasangizwa, n’iyo yagabanywa. Amakuru ya video ashobora kugera kuri MB {mb}.",
   "status.cantMute": "Ibi ntibishobora guhagarikwa.",
   "calls.pickPerson": "Hitamo umuntu wo guhamagara.",
   "calls.pickTime": "Hitamo igihe.",
   "calls.scheduledGone": "Iryo hamagarwa ntirikibaho ukundi.",
+  "appLock.storage": "Iyi mushakisha ntibika PIN yo gufunga porogaramu, ni yo mpamvu gufunga porogaramu bitashoboka hano.",
   "pin.notSet": "Banza ushyireho PIN yo gufunga ibiganiro.",
   "pin.digitsPin": "Koresha imibare 4 kugeza kuri 6 ya PIN yawe.",
   "pin.digitsNew": "Koresha imibare 4 kugeza kuri 6 ya PIN yawe nshya.",
@@ -301,78 +355,22 @@ export const rw: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN ntiyo. Wagerageje inshuro nyinshi, tegereza isegonda {count} mbere y’indi.",
   "pin.wrongWait_other": "PIN ntiyo. Wagerageje inshuro nyinshi, tegereza amasegonda {count} mbere y’indi.",
   "export.unreadable": "Amakuru yawe ntiyashoboye gusomwa.",
-  "appLock.storage": "Iyi mushakisha ntibika PIN yo gufunga porogaramu, ni yo mpamvu gufunga porogaramu bitashoboka hano.",
-  "calls.onlyCreatorApproves": "Uwakoze uyu murongo ni we wenyine ushobora kwemerera abantu kwinjira.",
-  "calls.onlyCreatorRemoves": "Uwakoze uyu murongo ni we wenyine ushobora gukura abantu mu ihamagarwa ryawo.",
-  "calls.removedFromCall": "Wakuwe muri iri hamagarwa.",
-  "calls.waitApproval": "Dutegereje ko uwateguye ihamagarwa akwemerera kwinjira.",
-  "calls.lobbyFull": "Abantu benshi cyane bategereje kwinjira muri iri hamagarwa. Ongera ugerageze nyuma.",
-  "calls.guestSignedIn": "Winjiye muri Parley. Ahubwo injira ukoresheje konti yawe.",
-  "calls.guestName": "Andika izina ryawe kugira ngo winjire.",
-  "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
-  "calls.reminderUnavailable": "Ibi byibutsa ntibishobora gushyirwaho.",
-  "calls.reminderTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",
-  "media.cameraDenied": "Parley ntishobora gukoresha kamera yawe cyangwa mikoro yawe. Zemerere kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma ongere ugerageze.",
-  "media.cameraMissing": "Nta kamera yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
-  "media.cameraBusy": "Kamera yawe irimo gukoreshwa n’indi porogaramu. Yifunge hanyuma ongere ugerageze.",
-  "media.cameraUnsupported": "Iyi browser ntishobora gufata video hano. Ubutumwa bwa video bukeneye umurongo w’umutekano (HTTPS).",
-  "qr.invalid": "Iyi kode ya QR ntikiri ikora. Saba indi nshya.",
-  "qr.ownCode": "Iyi ni kode yawe ya QR.",
-  "qr.notParley": "Iyo kode ya QR si iya Parley.",
-  "qr.noCode": "Nta kode ya QR yabonetse kuri iyo foto. Gerageza ifoto aho kode igaragara neza kandi ifata igice kinini cy’ifoto.",
-  "qr.photoUnreadable": "Iyo foto ntishobora gufungurwa.",
-  "qr.cameraUnavailable": "Kamera ntiboneka. Ahubwo sikana uhereye ku ifoto.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Uwo muyoboro ntukiri hano. Reba umurongo wawo.",
+  "channels.invalid": "Ibyo ntibyashoboye kubikwa. Reba izina n’ibisobanuro, hanyuma ongere ugerageze.",
+  "channels.nameRequired": "Duha umuyoboro izina.",
+  "channels.nameTooLong": "Izina ry’umuyoboro rishobora kugira inyuguti {max} nyinshi.",
+  "channels.descriptionTooLong": "Ibisobanuro bishobora kugira inyuguti {max} nyinshi.",
+  "channels.tooMany": "Wabikoze inshuro nyinshi cyane. Tegereza gato, hanyuma ongere ugerageze.",
+  "channels.notOwner": "Nyir’umuyoboro gusa ni we ushobora gushyiraho muri uyu muyoboro.",
+  "channels.followFirst": "Kurikira uyu muyoboro kugira ngo usome ibyashyizweho kandi ubyoherezeho ibyiyumvo.",
+  "channels.ownerCannotUnfollow": "Nyir’umuyoboro ntashobora kureka gukurikira umuyoboro we.",
+  "channels.bodyRequired": "Andika ikintu, cyangwa wongereho ifoto, mbere yo gushyiraho.",
+  "channels.bodyTooLong": "Icyashyizweho gishobora kugira inyuguti {max} nyinshi.",
+  "channels.mediaMissing": "Iyo foto ntiyarangije gupakirwa. Yongere uyomekeho.",
+  "channels.mediaNotImage": "Amafoto gusa ni yo ashobora kwomekwa ku cyashyizweho.",
+  "channels.mediaUsed": "Iyo foto yamaze gushyirwaho.",
+  "channels.emojiInvalid": "Iyo si emoji imwe.",
+  "channels.postNotFound": "Icyo cyashyizweho ntikikiri hano.",
+  "e2e.directDevices": "Uyu muntu afite igikoresho gishya, bityo ubutumwa ntibwoherejwe. Gerageza kongera kububohereza.",
+  "channels.editWindowClosed": "Icyashyizweho gishobora guhindurwa mu minsi 30 nyuma yo gushyirwaho.",
 };

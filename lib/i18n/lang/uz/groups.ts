@@ -66,6 +66,37 @@ export const uz: Translation<typeof en> = {
   "admin.everyone": "Hamma",
   "admin.onlyAdmins": "Faqat administratorlar",
   "admin.note": "Administratorlar bularning hammasini doim bajara oladi. O‘zgarishlar guruhda hamma uchun ko‘rinadi.",
+  "admin.tags": "A’zo yorliqlarini belgilash",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Hamma: har bir a’zo o‘z yorlig‘ini belgilaydi, administratorlar esa istalgan kishiniki belgilay oladi. Faqat administratorlar: yorliqlarni faqat administratorlar belgilaydi.",
+  "tags.yours": "A’zo yorlig‘ingiz",
+  "tags.addHint": "Bu yerda ismingiz yonidagi qisqa yorliq, masalan, “G‘aznachi”",
+  "tags.label": "A’zo yorlig‘i",
+  "tags.hint": "Guruhdagi hamma uni ism yonida, xabarlarda va a’zolar ro‘yxatida ko‘radi. U guruh nomi kabi guruh kaliti bilan shifrlangan. Olib tashlash uchun bo‘sh qoldiring.",
+  "tags.forName": "{name} uchun a’zo yorlig‘i",
+  "tags.set": "A’zo yorlig‘ini belgilash",
+  "tags.edit": "A’zo yorlig‘ini tahrirlash",
+  "tags.clear": "A’zo yorlig‘ini olib tashlash",
+  "tags.saved": "A’zo yorlig‘i saqlandi",
+  "tags.cleared": "A’zo yorlig‘i olib tashlandi",
+  "tags.noKey": "Bu qurilma hali guruh kalitini o‘qiy olmaydi, shuning uchun bu yerdan yorliqlarni belgilab bo‘lmaydi.",
+  "share.title": "{name} qo‘shilsinmi?",
+  "share.lead": "{name} {group} guruhiga qo‘shiladi.",
+  "share.history": "Yaqinda yuborilgan xabarlarni ulashish",
+  "share.none": "Ulashmaslik",
+  "share.day": "So‘nggi 24 soat",
+  "share.week": "So‘nggi 7 kun",
+  "share.hundred": "So‘nggi 100 ta xabar",
+  "share.messages_one": "{count} ta xabar",
+  "share.messages_other": "{count} ta xabar",
+  "share.countNone": "Yo‘q",
+  "share.note": "Ular shu qurilmadan ulashiladi va faqat {name} qurilmalari uchun shifrlanadi: Parley serveri ularni o‘qiy olmaydi. Guruh siz yaqinda yuborilgan xabarlarni ulashganingizni ko‘radi.",
+  "share.add": "Qo‘shish",
+  "share.addShare": "Qo‘shish va ulashish",
+  "share.done_one": "{name} qo‘shildi va {count} ta so‘nggi xabar ulashildi",
+  "share.done_other": "{name} qo‘shildi va {count} ta so‘nggi xabar ulashildi",
+  "share.failed": "{name} qo‘shildi, lekin so‘nggi xabarlarni ulashib bo‘lmadi.",
   "summary.none": "Hamma ma’lumotni tahrirlay oladi, yozadi va odam qo‘sha oladi",
   "summary.e": "Ma’lumotni faqat administratorlar tahrirlaydi",
   "summary.s": "Faqat administratorlar yozadi",
@@ -87,10 +118,10 @@ export const uz: Translation<typeof en> = {
   "refused.sent": "Taklif havolasi yuborildi",
   "refused.sentTo_one": "Taklif havolasi {count} kishiga yuborildi",
   "refused.sentTo_other": "Taklif havolasi {count} kishiga yuborildi",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} ta qabul qiluvchi",
   "broadcast.recipients_other": "{count} ta qabul qiluvchi",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} va yana {count} kishi",
   "broadcast.chosen": "Tanlanganlar",
   "broadcast.remove": "{name} ni olib tashlash",
@@ -125,9 +156,9 @@ export const uz: Translation<typeof en> = {
   "broadcast.readBy": "O‘qigan",
   "broadcast.deliveredTo": "Yetkazilgan",
   "broadcast.notDelivered": "Hali yetkazilmagan",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ga yuborilmoqda…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Ro‘yxatga qaytish",
   "broadcast.subtitle": "Ommaviy ro‘yxat · {recipients}",
   "broadcast.created": "{when} da yaratilgan",
@@ -138,50 +169,21 @@ export const uz: Translation<typeof en> = {
   "invite.scan": "{name} guruhiga qo‘shilish uchun telefon kamerasi bilan skanerlang.",
   "invite.sendTitle": "Taklifni yuborish…",
   "invite.sent": "Taklif {chat} ga yuborildi",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Kontaktlaringizdan tashqaridagi kimdir sizni bu guruhga qo‘shdi",
+  "safety.about": "Bu guruh haqida",
+  "safety.addedBy": "{name} sizni qo‘shdi",
+  "safety.notContact": "Kontaktlaringizda yo‘q",
+  "safety.members_one": "{count} ta a’zo",
+  "safety.members_other": "{count} ta a’zo",
+  "safety.contactsIn_one": "Kontaktlaringizdan {names} unda bor",
+  "safety.contactsIn_other": "Kontaktlaringizdan {count} nafari unda, jumladan {names}",
+  "safety.noContacts": "Kontaktlaringizdan hech kim unda yo‘q",
+  "safety.made": "{when} yaratilgan",
+  "safety.madeOn": "{date} da yaratilgan",
+  "safety.community": "{name} hamjamiyati tarkibida",
+  "safety.warning": "Firibgarlar odamlarni guruhlarga soxta ish takliflari, investitsiya maslahatlari va havolalarni tarqatish uchun qo‘shadi. Sizni kim qo‘shganini bilmasangiz, guruhni ochmasdan chiqib keting.",
+  "safety.exit": "Guruhdan chiqish",
+  "safety.stay": "Qolish",
+  "safety.quiet": "Siz tanlamaguningizcha, uning xabarlari yashirin turadi va ovoz chiqarmaydi.",
+  "safety.left": "Siz guruhdan chiqdingiz",
 };

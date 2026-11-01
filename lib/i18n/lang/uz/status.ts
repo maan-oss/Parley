@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const uz: Translation<typeof en> = {
-  privacyButton: "Holat maxfiyligi",
-  newText: "Yangi matnli holat",
+  "privacyButton": "Holat maxfiyligi",
+  "newText": "Yangi matnli holat",
   "mine.title": "Mening holatim",
   "mine.label_one": "Mening holatim, {count} ta yangilanish",
   "mine.label_other": "Mening holatim, {count} ta yangilanish",
@@ -12,19 +12,19 @@ export const uz: Translation<typeof en> = {
   "mine.summary_other": "{count} ta yangilanish · {time}",
   "mine.tapToAdd": "Holat yangilanishi qo‘shish uchun bosing",
   "mine.addMore": "Mening holatimga qo‘shish",
-  recent: "So‘nggi yangilanishlar",
-  viewed: "Ko‘rilgan yangilanishlar",
-  muted: "Ovozsiz yangilanishlar",
+  "recent": "So‘nggi yangilanishlar",
+  "viewed": "Ko‘rilgan yangilanishlar",
+  "muted": "Ovozsiz yangilanishlar",
   "empty.title": "Kontaktlaringizdan hali yangilanish yo‘q",
   "empty.text": "Boshlash uchun fikr, rasm yoki qisqa video ulashing.",
-  mute: "Yangilanishlarni ovozsiz qilish",
-  unmute: "Yangilanishlarni yoqish",
-  mutedToast: "{name} yangilanishlari ovozsiz qilindi",
-  unmutedToast: "{name} yangilanishlari yoqildi",
-  newUpdate: "Yangi yangilanish",
+  "mute": "Yangilanishlarni ovozsiz qilish",
+  "unmute": "Yangilanishlarni yoqish",
+  "mutedToast": "{name} yangilanishlari ovozsiz qilindi",
+  "unmutedToast": "{name} yangilanishlari yoqildi",
+  "newUpdate": "Yangi yangilanish",
   "tile.photo": "rasmli yangilanish",
   "tile.video": "videoli yangilanish",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} ta yangilanish",
   "tile.labelMany_other": "{name}: {what}, {count} ta yangilanish",
   "tile.more": "{name} uchun yana",
@@ -72,7 +72,7 @@ export const uz: Translation<typeof en> = {
   "story.views_other": "{count} ta ko‘rish",
   "story.reactions_one": "{count} ta reaksiya",
   "story.reactions_other": "{count} ta reaksiya",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Tezkor reaksiyalar",
   "story.reactWith": "{emoji} bilan reaksiya bildirish",
   "story.moreReactions": "Boshqa reaksiyalar",
@@ -123,11 +123,24 @@ export const uz: Translation<typeof en> = {
   "mine.retryLabel": "Mening holatim: yangilanish yuborilmadi. Qayta urining",
   "mine.discard": "Yuborilmagan yangilanishni o‘chirish",
   "time.justNow": "Hozirgina",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Ulashmasdan yopish",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Shrift: {name}",
   "compose.backgrounds": "Fonlar",
+  "bg.teal": "Moviy-yashil",
+  "bg.green": "Yashil",
+  "bg.blue": "Ko‘k",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Binafsha",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Pushti",
+  "bg.coral": "Marjon",
+  "bg.orange": "To‘q sariq",
+  "bg.amber": "Qahrabo",
+  "bg.slate": "Ko‘kimtir kulrang",
+  "bg.midnight": "To‘q ko‘k",
+  "bg.cream": "Krem",
   "compose.audience": "Buni kim ko‘ra oladi: {audience}",
   "compose.tooLongTitle": "Bu video {length}",
   "compose.tooLongText": "Video yangilanishlari {max} soniyagacha bo‘lishi mumkin. Qisqaroq klip tanlang.",
@@ -139,111 +152,98 @@ export const uz: Translation<typeof en> = {
   "font.mono": "Mashinka",
   "story.more": "Boshqa variantlar",
   "story.message": "{name} ga xabar",
-  "bg.teal": "Moviy-yashil",
-  "bg.green": "Yashil",
-  "bg.blue": "Ko‘k",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Binafsha",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Pushti",
-  "bg.coral": "Marjon",
-  "bg.orange": "To‘q sariq",
-  "bg.amber": "Qahrabo",
-  "bg.slate": "Ko‘kimtir kulrang",
-  "bg.midnight": "To‘q ko‘k",
-  "bg.cream": "Krem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "{name} dan {count} ta rasmdan kollaj",
+  "story.collageFrom_other": "{name} dan {count} ta rasmdan kollaj",
+  "tile.voice": "ovozli yangilanish",
+  "tile.collage": "kollajli yangilanish",
+  "compose.removeLink": "Havolaning oldindan ko‘rinishini olib tashlash",
+  "compose.videoSmaller": "Kichraytirilgach taxminan {size}",
+  "mention.list": "Eslatiladigan odamlar",
+  "mention.add": "Kimnidir eslatish",
+  "mention.you": "Sizni eslatib o‘tdi",
+  "mention.alert": "{name} o‘z holatida sizni eslatib o‘tdi",
+  "mention.alertBody": "Holat yangilanishi",
+  "reshare.from": "{name} dan qayta ulashilgan",
+  "reshare.button": "Qayta ulashish",
+  "reshare.failed": "Bu yangilanishni qayta ulashish uchun ochib bo‘lmadi.",
+  "reshare.gone": "Bu yangilanish endi mavjud emas.",
+  "sticker.add": "Savol yoki so‘rovnoma qo‘shish",
+  "sticker.title": "Stiker qo‘shish",
+  "sticker.editTitle": "Stikerni o‘zgartirish",
+  "sticker.remove": "Stikerni olib tashlash",
+  "sticker.kind": "Stiker",
+  "sticker.question": "Savol",
+  "sticker.poll": "So‘rovnoma",
+  "sticker.questionDefault": "Menga xohlagan savolni bering",
+  "sticker.questionLabel": "Savolingiz",
+  "sticker.questionNote": "Javoblar sizga suhbatlaringizda shaxsiy javob sifatida keladi. Boshqa hech kim ularni ko‘rmaydi.",
+  "sticker.pollQuestion": "Savol bering",
+  "sticker.pollNote": "Natijalarni va kim nimaga ovoz berganini faqat siz ko‘rasiz. Ovozlar uchidan uchigacha shifrlangan.",
+  "sticker.answerPlaceholder": "Biror narsa yozing…",
+  "sticker.answerLabel": "{name} ning savoliga javob bering",
+  "sticker.answerSend": "Javobni yuborish",
+  "sticker.answerSent": "{name} ga yuborildi",
+  "sticker.answersToChats": "Javoblar suhbatlaringizga keladi",
+  "sticker.votes_one": "{count} ta ovoz",
+  "sticker.votes_other": "{count} ta ovoz",
+  "sticker.votesFor_one": "{count} ta ovoz",
+  "sticker.votesFor_other": "{count} ta ovoz",
+  "sticker.noVotes": "Hali ovozlar yo‘q",
+  "sticker.onlyOwner": "Natijalarni faqat {name} ko‘radi",
+  "sticker.onlyYou": "Natijalarni faqat siz ko‘rasiz",
+  "sticker.results": "So‘rovnoma natijalari",
+  "sticker.votersFor": "{option} ga kim ovoz berdi",
+  "sticker.voted": "Siz {option} ga ovoz berdingiz",
+  "voice.title": "Yangi ovozli yangilanish",
+  "voice.record": "Ovozli yangilanish yozish",
+  "voice.prompt": "Biror narsa ayting",
+  "voice.hint": "{max} soniyagacha",
+  "voice.start": "Yozishni boshlash",
+  "voice.stop": "Yozishni to‘xtatish",
+  "voice.recording": "Yozilmoqda…",
+  "voice.ready": "Qayta tinglang, so‘ng ulashing",
+  "voice.again": "Qayta yozish",
+  "voice.play": "Ijro etish",
+  "voice.pause": "Pauza",
+  "voice.share": "Ovozli yangilanishni ulashish",
+  "collage.open": "Kollaj yaratish",
+  "collage.title": "Yangi kollaj",
+  "collage.layouts": "Maketlar",
+  "collage.layout.2-cols": "Yonma-yon",
+  "collage.layout.2-rows": "Biri ustida biri",
+  "collage.layout.3-top": "Bitta katta, ikkita pastda",
+  "collage.layout.3-rows": "Uchta qator",
+  "collage.layout.3-side": "Bitta uzun, ikkitasi yonida",
+  "collage.layout.4-grid": "To‘rtlik setka",
+  "collage.layout.4-top": "Bitta katta, uchtasi pastda",
+  "collage.layout.4-rows": "To‘rtta qator",
+  "collage.layout.5-split": "Ikkitasi tepada, uchtasi pastda",
+  "collage.layout.5-top": "Bitta katta, to‘rttasi pastda",
+  "collage.layout.6-grid": "Ikki ustun, uch qator",
+  "collage.layout.6-tall": "Uch ustun, ikki qator",
+  "collage.photo": "{count} tadan {n}-rasm",
+  "collage.swap": "Keyingi rasm bilan almashtirish",
+  "collage.remove": "Bu rasmni olib tashlash",
+  "collage.add": "Rasmlar qo‘shish",
+  "collage.share": "Kollajni ulashish",
+  "collage.tooMany": "Kollajda {max} tagacha rasm bo‘lishi mumkin.",
+  "collage.needTwo": "Kollaj uchun {min} tadan {max} tagacha rasm tanlang.",
   "strip.yourStory": "Sizning hikoyangiz",
   "empty.addStory": "Hikoya qo‘shish",
   "story.replyPill": "Xabar yuborish",
   "story.seenBy": "Ko‘rganlar",
   "compose.tools": "Hikoya vositalari",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musiqa",
+  "music.add": "Musiqa qo‘shish",
+  "music.change": "Musiqa: {title}. O‘zgartirish",
+  "music.remove": "Musiqani olib tashlash",
+  "music.choose": "Qo‘shiq tanlash",
+  "music.chooseNote": "Telefon yoki kompyuteringizdagi musiqadan. Tanlagan 15 soniyangiz yangilanishingiz bilan birga ijro etiladi.",
+  "music.tooBig": "Bu fayl juda katta. 60 MB dan kichik qo‘shiq tanlang.",
+  "music.unreadable": "Bu faylni ijro etib bo‘lmaydi. Boshqa qo‘shiq tanlang.",
+  "music.listen": "Tinglash",
+  "music.stop": "To‘xtatish",
+  "music.part": "Qo‘shiqning ijro etiladigan qismi",
+  "music.dragNote": "Ijro etiladigan 15 soniyani tanlash uchun qo‘shiq bo‘ylab torting.",
+  "music.another": "Boshqasini tanlash",
 };

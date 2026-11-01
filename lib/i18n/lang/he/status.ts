@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const he: Translation<typeof en> = {
-  privacyButton: "פרטיות עדכונים",
-  newText: "עדכון טקסט חדש",
+  "privacyButton": "פרטיות עדכונים",
+  "newText": "עדכון טקסט חדש",
   "mine.title": "הסטטוס שלי",
   "mine.label_one": "הסטטוס שלי, עדכון {count}",
   "mine.label_other": "הסטטוס שלי, {count} עדכונים",
@@ -12,19 +12,19 @@ export const he: Translation<typeof en> = {
   "mine.summary_other": "{count} עדכונים · {time}",
   "mine.tapToAdd": "הקש כדי להוסיף עדכון סטטוס",
   "mine.addMore": "הוסף לסטטוס שלי",
-  recent: "עדכונים אחרונים",
-  viewed: "עדכונים שנצפו",
-  muted: "עדכונים מושתקים",
+  "recent": "עדכונים אחרונים",
+  "viewed": "עדכונים שנצפו",
+  "muted": "עדכונים מושתקים",
   "empty.title": "עדיין אין עדכונים מאנשי הקשר שלך",
   "empty.text": "שתף מחשבה, תמונה או סרטון קצר כדי להתחיל.",
-  mute: "השתק עדכונים",
-  unmute: "בטל השתקת עדכונים",
-  mutedToast: "העדכונים של {name} הושתקו",
-  unmutedToast: "בוטלה השתקת העדכונים של {name}",
-  newUpdate: "עדכון חדש",
+  "mute": "השתק עדכונים",
+  "unmute": "בטל השתקת עדכונים",
+  "mutedToast": "העדכונים של {name} הושתקו",
+  "unmutedToast": "בוטלה השתקת העדכונים של {name}",
+  "newUpdate": "עדכון חדש",
   "tile.photo": "עדכון תמונה",
   "tile.video": "עדכון וידאו",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, עדכון {count}",
   "tile.labelMany_other": "{name}: {what}, {count} עדכונים",
   "tile.more": "עוד עבור {name}",
@@ -72,7 +72,7 @@ export const he: Translation<typeof en> = {
   "story.views_other": "{count} צפיות",
   "story.reactions_one": "{count} תגובה",
   "story.reactions_other": "{count} תגובות",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "תגובות מהירות",
   "story.reactWith": "הגב עם {emoji}",
   "story.moreReactions": "עוד תגובות",
@@ -123,22 +123,11 @@ export const he: Translation<typeof en> = {
   "mine.retryLabel": "הסטטוס שלי: עדכון לא נשלח. נסה שוב",
   "mine.discard": "מחק את העדכון שלא נשלח",
   "time.justNow": "ממש עכשיו",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "סגור בלי לשתף",
   "compose.emoji": "אמוג'י",
   "compose.font": "גופן: {name}",
   "compose.backgrounds": "רקעים",
-  "compose.audience": "מי יכול לראות את זה: {audience}",
-  "compose.tooLongTitle": "הסרטון הזה אורכו {length}",
-  "compose.tooLongText": "עדכוני וידאו יכולים להיות עד {max} שניות. בחר קטע קצר יותר.",
-  "compose.chooseAnother": "בחר סרטון אחר",
-  "font.sans": "נקי",
-  "font.serif": "סריף",
-  "font.hand": "כתב יד",
-  "font.condensed": "צר",
-  "font.mono": "מכונת כתיבה",
-  "story.more": "אפשרויות נוספות",
-  "story.message": "שלח הודעה ל-{name}",
   "bg.teal": "טורקיז",
   "bg.green": "ירוק",
   "bg.blue": "כחול",
@@ -152,98 +141,112 @@ export const he: Translation<typeof en> = {
   "bg.slate": "צפחה",
   "bg.midnight": "כחול לילה",
   "bg.cream": "שמנת",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "מי יכול לראות את זה: {audience}",
+  "compose.tooLongTitle": "הסרטון הזה אורכו {length}",
+  "compose.tooLongText": "עדכוני וידאו יכולים להיות עד {max} שניות. בחר קטע קצר יותר.",
+  "compose.chooseAnother": "בחר סרטון אחר",
+  "font.sans": "נקי",
+  "font.serif": "סריף",
+  "font.hand": "כתב יד",
+  "font.condensed": "צר",
+  "font.mono": "מכונת כתיבה",
+  "story.more": "אפשרויות נוספות",
+  "story.message": "שלח הודעה ל-{name}",
+  "story.collageFrom_one": "קולאז' של {count} תמונה מאת {name}",
+  "story.collageFrom_other": "קולאז' של {count} תמונות מאת {name}",
+  "story.collageFrom_two": "קולאז' של {count} תמונות מאת {name}",
+  "tile.voice": "עדכון קולי",
+  "tile.collage": "עדכון קולאז'",
+  "compose.removeLink": "הסר את תצוגת הקישור המקדימה",
+  "compose.videoSmaller": "בערך {size} לאחר ההקטנה",
+  "mention.list": "אנשים לתיוג",
+  "mention.add": "תייג מישהו",
+  "mention.you": "תייג/ה אותך",
+  "mention.alert": "{name} תייג/ה אותך בסטטוס",
+  "mention.alertBody": "עדכון סטטוס",
+  "reshare.from": "שותף מחדש מ-{name}",
+  "reshare.button": "שתף מחדש",
+  "reshare.failed": "לא הצלחנו לפתוח את העדכון הזה לשיתוף מחדש.",
+  "reshare.gone": "העדכון הזה כבר לא זמין.",
+  "sticker.add": "הוסף שאלה או סקר",
+  "sticker.title": "הוספת סטיקר",
+  "sticker.editTitle": "שינוי הסטיקר",
+  "sticker.remove": "הסר את הסטיקר",
+  "sticker.kind": "סטיקר",
+  "sticker.question": "שאלה",
+  "sticker.poll": "סקר",
+  "sticker.questionDefault": "שאלו אותי כל דבר",
+  "sticker.questionLabel": "השאלה שלך",
+  "sticker.questionNote": "התשובות מגיעות אליך כתשובות פרטיות בצ'אטים שלך. אף אחד אחר לא רואה אותן.",
+  "sticker.pollQuestion": "שאל שאלה",
+  "sticker.pollNote": "רק אתה רואה את התוצאות ומי הצביע למה. ההצבעות מוצפנות מקצה לקצה.",
+  "sticker.answerPlaceholder": "הקלד משהו…",
+  "sticker.answerLabel": "ענה על השאלה של {name}",
+  "sticker.answerSend": "שלח תשובה",
+  "sticker.answerSent": "נשלח אל {name}",
+  "sticker.answersToChats": "התשובות מגיעות לצ'אטים שלך",
+  "sticker.votes_one": "{count} הצבעה",
+  "sticker.votes_other": "{count} הצבעות",
+  "sticker.votes_two": "{count} הצבעות",
+  "sticker.votesFor_one": "{count} הצבעה",
+  "sticker.votesFor_other": "{count} הצבעות",
+  "sticker.votesFor_two": "{count} הצבעות",
+  "sticker.noVotes": "עדיין אין הצבעות",
+  "sticker.onlyOwner": "רק {name} רואה את התוצאות",
+  "sticker.onlyYou": "רק אתה תראה את התוצאות",
+  "sticker.results": "תוצאות הסקר",
+  "sticker.votersFor": "מי הצביע ל-{option}",
+  "sticker.voted": "הצבעת ל-{option}",
+  "voice.title": "עדכון קולי חדש",
+  "voice.record": "הקלט עדכון קולי",
+  "voice.prompt": "תגיד משהו",
+  "voice.hint": "עד {max} שניות",
+  "voice.start": "התחל הקלטה",
+  "voice.stop": "עצור הקלטה",
+  "voice.recording": "מקליט…",
+  "voice.ready": "האזן שוב, ואז שתף",
+  "voice.again": "הקלט שוב",
+  "voice.play": "נגן",
+  "voice.pause": "השהה",
+  "voice.share": "שתף עדכון קולי",
+  "collage.open": "צור קולאז'",
+  "collage.title": "קולאז' חדש",
+  "collage.layouts": "פריסות",
+  "collage.layout.2-cols": "זה לצד זה",
+  "collage.layout.2-rows": "אחד מעל השני",
+  "collage.layout.3-top": "אחת גדולה, שתיים למטה",
+  "collage.layout.3-rows": "שלוש שורות",
+  "collage.layout.3-side": "אחת גבוהה, שתיים לצידה",
+  "collage.layout.4-grid": "רשת של ארבע",
+  "collage.layout.4-top": "אחת גדולה, שלוש למטה",
+  "collage.layout.4-rows": "ארבע שורות",
+  "collage.layout.5-split": "שתיים למעלה, שלוש למטה",
+  "collage.layout.5-top": "אחת גדולה, ארבע למטה",
+  "collage.layout.6-grid": "שתי עמודות, שלוש שורות",
+  "collage.layout.6-tall": "שלוש עמודות, שתי שורות",
+  "collage.photo": "תמונה {n} מתוך {count}",
+  "collage.swap": "החלף עם התמונה הבאה",
+  "collage.remove": "הוצא את התמונה הזו",
+  "collage.add": "הוסף תמונות",
+  "collage.share": "שתף קולאז'",
+  "collage.tooMany": "קולאז' יכול לכלול עד {max} תמונות.",
+  "collage.needTwo": "בחר {min} עד {max} תמונות לקולאז'.",
   "strip.yourStory": "הסטורי שלך",
   "empty.addStory": "הוספת סטורי",
   "story.replyPill": "שליחת הודעה",
   "story.seenBy": "נצפה על ידי",
   "compose.tools": "כלי הסטורי",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "מוזיקה",
+  "music.add": "הוסף מוזיקה",
+  "music.change": "מוזיקה: {title}. שנה",
+  "music.remove": "הסר מוזיקה",
+  "music.choose": "בחר שיר",
+  "music.chooseNote": "מהמוזיקה שבטלפון או במחשב שלך. 15 השניות שתבחר יתנגנו עם העדכון שלך.",
+  "music.tooBig": "הקובץ הזה גדול מדי. בחר שיר קטן מ-60 MB.",
+  "music.unreadable": "אי אפשר לנגן את הקובץ הזה. בחר שיר אחר.",
+  "music.listen": "האזן",
+  "music.stop": "עצור",
+  "music.part": "החלק בשיר שמתנגן",
+  "music.dragNote": "גרור לאורך השיר כדי לבחור את 15 השניות שיתנגנו.",
+  "music.another": "בחר אחר",
 };

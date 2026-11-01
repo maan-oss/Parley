@@ -2,30 +2,30 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const fil: Translation<typeof en> = {
-  privacyButton: "Privacy ng status",
-  newText: "Bagong text update",
+  "privacyButton": "Privacy ng status",
+  "newText": "Bagong text update",
   "mine.title": "Ang aking status",
   "mine.label_one": "Ang aking status, {count} update",
   "mine.label_other": "Ang aking status, {count} update",
   "mine.add": "Ang aking status: magdagdag ng status update",
-  "mine.summary_one": "{count} update · {time}",
+  "mine.summary_one": "{count} na update · {time}",
   "mine.summary_other": "{count} update · {time}",
   "mine.tapToAdd": "Pindutin para magdagdag ng status update",
   "mine.addMore": "Magdagdag sa aking status",
-  recent: "Mga kamakailang update",
-  viewed: "Mga nakita nang update",
-  muted: "Mga naka-mute na update",
+  "recent": "Mga kamakailang update",
+  "viewed": "Mga nakita nang update",
+  "muted": "Mga naka-mute na update",
   "empty.title": "Wala pang update mula sa iyong mga contact",
   "empty.text": "Magbahagi ng iniisip, larawan o maikling video para magsimula.",
-  mute: "I-mute ang mga update",
-  unmute: "I-unmute ang mga update",
-  mutedToast: "Na-mute ang mga update ni {name}",
-  unmutedToast: "Na-unmute ang mga update ni {name}",
-  newUpdate: "Bagong update",
+  "mute": "I-mute ang mga update",
+  "unmute": "I-unmute ang mga update",
+  "mutedToast": "Na-mute ang mga update ni {name}",
+  "unmutedToast": "Na-unmute ang mga update ni {name}",
+  "newUpdate": "Bagong update",
   "tile.photo": "update na larawan",
   "tile.video": "update na video",
-  "tile.label": "{name}: {what}",
-  "tile.labelMany_one": "{name}: {what}, {count} update",
+  "tile.label": "{name}: {what}", // en
+  "tile.labelMany_one": "{name}: {what}, {count} na update",
   "tile.labelMany_other": "{name}: {what}, {count} update",
   "tile.more": "Higit pa para kay {name}",
   "audience.contacts": "Iyong mga contact",
@@ -44,7 +44,7 @@ export const fil: Translation<typeof en> = {
   "compose.photoAlt": "Ang larawang ibabahagi",
   "compose.videoAlt": "Ang video na ibabahagi",
   "compose.captionPlaceholder": "Magdagdag ng caption",
-  "compose.caption": "Caption",
+  "compose.caption": "Caption", // en
   "compose.sharing": "Ibinabahagi…",
   "compose.shareVideo": "Ibahagi ang video",
   "compose.sharePhoto": "Ibahagi ang larawan",
@@ -72,7 +72,7 @@ export const fil: Translation<typeof en> = {
   "story.views_other": "{count} nakakita",
   "story.reactions_one": "{count} reaksyon",
   "story.reactions_other": "{count} reaksyon",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Mabilisang reaksyon",
   "story.reactWith": "Mag-react ng {emoji}",
   "story.moreReactions": "Higit pang reaksyon",
@@ -90,7 +90,7 @@ export const fil: Translation<typeof en> = {
   "viewers.reactions": "Mga reaksyon",
   "viewers.none": "Wala pang nakakakita sa update na ito.",
   "viewers.reacted": "Nag-react ng {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Sino ang makakakita ng aking mga status update",
   "privacy.contactsSub": "Lahat ng nakachat o natawagan mo",
   "privacy.except": "Aking mga contact maliban sa…",
@@ -123,127 +123,127 @@ export const fil: Translation<typeof en> = {
   "mine.retryLabel": "Ang aking status: hindi naipadala ang isang update. Subukan ulit",
   "mine.discard": "Itapon ang update na hindi naipadala",
   "time.justNow": "Ngayon lang",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Isara nang hindi nagbabahagi",
-  "compose.emoji": "Emoji",
-  "compose.font": "Font: {name}",
+  "compose.emoji": "Emoji", // en
+  "compose.font": "Font: {name}", // en
   "compose.backgrounds": "Mga background",
+  "bg.teal": "Teal", // en
+  "bg.green": "Berde",
+  "bg.blue": "Asul",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Biyoleta",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rosas",
+  "bg.coral": "Koral",
+  "bg.orange": "Kahel",
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Hatinggabi",
+  "bg.cream": "Krema",
   "compose.audience": "Sino ang makakakita nito: {audience}",
   "compose.tooLongTitle": "Ang video na ito ay {length}",
   "compose.tooLongText": "Hanggang {max} segundo lang ang mga video update. Pumili ng mas maikling clip.",
   "compose.chooseAnother": "Pumili ng ibang video",
   "font.sans": "Malinis",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Sulat-kamay",
   "font.condensed": "Siksik",
-  "font.mono": "Typewriter",
+  "font.mono": "Makinilya",
   "story.more": "Higit pang opsyon",
   "story.message": "Mag-message kay {name}",
-  "bg.teal": "Teal",
-  "bg.green": "Berde",
-  "bg.blue": "Asul",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Biyoleta",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Rosas",
-  "bg.coral": "Koral",
-  "bg.orange": "Kahel",
-  "bg.amber": "Amber",
-  "bg.slate": "Slate",
-  "bg.midnight": "Hatinggabi",
-  "bg.cream": "Krema",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
+  "story.collageFrom_one": "Collage ng {count} larawan mula kay {name}",
+  "story.collageFrom_other": "Collage ng {count} larawan mula kay {name}",
   "tile.voice": "voice update", // en
   "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
+  "compose.removeLink": "Alisin ang preview ng link",
+  "compose.videoSmaller": "Humigit-kumulang {size} kapag pinaliit",
+  "mention.list": "Mga taong babanggitin",
+  "mention.add": "Magbanggit ng tao",
+  "mention.you": "Binanggit ka",
+  "mention.alert": "Binanggit ka ni {name} sa kanyang status",
   "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
+  "reshare.from": "Muling ibinahagi mula kay {name}",
+  "reshare.button": "Ibahagi ulit",
+  "reshare.failed": "Hindi mabuksan ang update na iyon para ibahagi ulit.",
+  "reshare.gone": "Hindi na available ang update na iyon.",
+  "sticker.add": "Magdagdag ng tanong o poll",
+  "sticker.title": "Magdagdag ng sticker",
+  "sticker.editTitle": "Palitan ang sticker",
+  "sticker.remove": "Alisin ang sticker",
   "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
+  "sticker.question": "Tanong",
   "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "sticker.questionDefault": "Tanungin mo ako ng kahit ano",
+  "sticker.questionLabel": "Ang tanong mo",
+  "sticker.questionNote": "Darating sa iyo ang mga sagot bilang pribadong reply sa iyong mga chat. Walang ibang makakakita ng mga ito.",
+  "sticker.pollQuestion": "Magtanong",
+  "sticker.pollNote": "Ikaw lang ang makakakita ng mga resulta at kung sino ang bumoto sa alin. End-to-end encrypted ang mga boto.",
+  "sticker.answerPlaceholder": "Mag-type ng kahit ano…",
+  "sticker.answerLabel": "Sagutin ang tanong ni {name}",
+  "sticker.answerSend": "Ipadala ang sagot",
+  "sticker.answerSent": "Naipadala kay {name}",
+  "sticker.answersToChats": "Darating sa mga chat mo ang mga sagot",
+  "sticker.votes_one": "{count} boto",
+  "sticker.votes_other": "{count} boto",
+  "sticker.votesFor_one": "{count} boto",
+  "sticker.votesFor_other": "{count} boto",
+  "sticker.noVotes": "Wala pang boto",
+  "sticker.onlyOwner": "Si {name} lang ang makakakita ng mga resulta",
+  "sticker.onlyYou": "Ikaw lang ang makakakita ng mga resulta",
+  "sticker.results": "Mga resulta ng poll",
+  "sticker.votersFor": "Sino ang bumoto sa {option}",
+  "sticker.voted": "Bumoto ka sa {option}",
+  "voice.title": "Bagong voice update",
+  "voice.record": "Mag-record ng voice update",
+  "voice.prompt": "Magsabi ng kahit ano",
+  "voice.hint": "Hanggang {max} segundo",
+  "voice.start": "Simulan ang pag-record",
+  "voice.stop": "Ihinto ang pag-record",
+  "voice.recording": "Nagre-record…",
+  "voice.ready": "Pakinggan muna, saka i-share",
+  "voice.again": "Mag-record ulit",
+  "voice.play": "I-play",
+  "voice.pause": "I-pause",
+  "voice.share": "I-share ang voice update",
+  "collage.open": "Gumawa ng collage",
+  "collage.title": "Bagong collage",
+  "collage.layouts": "Mga layout",
+  "collage.layout.2-cols": "Magkatabi",
+  "collage.layout.2-rows": "Isa sa ibabaw ng isa",
+  "collage.layout.3-top": "Isang malaki, dalawa sa ibaba",
+  "collage.layout.3-rows": "Tatlong hanay",
+  "collage.layout.3-side": "Isang matangkad, dalawa sa tabi nito",
+  "collage.layout.4-grid": "Grid ng apat",
+  "collage.layout.4-top": "Isang malaki, tatlo sa ibaba",
+  "collage.layout.4-rows": "Apat na hanay",
+  "collage.layout.5-split": "Dalawa sa itaas, tatlo sa ibaba",
+  "collage.layout.5-top": "Isang malaki, apat sa ibaba",
+  "collage.layout.6-grid": "Dalawa pahalang, tatlo pababa",
+  "collage.layout.6-tall": "Tatlo pahalang, dalawa pababa",
+  "collage.photo": "Larawan {n} sa {count}",
+  "collage.swap": "Ipagpalit sa susunod na larawan",
+  "collage.remove": "Alisin ang larawang ito",
+  "collage.add": "Magdagdag ng mga larawan",
+  "collage.share": "I-share ang collage",
+  "collage.tooMany": "Hanggang {max} larawan lang ang puwede sa isang collage.",
+  "collage.needTwo": "Pumili ng {min} hanggang {max} larawan para sa collage.",
   "strip.yourStory": "Ang iyong kuwento",
   "empty.addStory": "Magdagdag ng kuwento",
   "story.replyPill": "Magpadala ng mensahe",
   "story.seenBy": "Nakita ng",
   "compose.tools": "Mga tool ng kuwento",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musika",
+  "music.add": "Magdagdag ng musika",
+  "music.change": "Musika: {title}. Palitan",
+  "music.remove": "Alisin ang musika",
+  "music.choose": "Pumili ng kanta",
+  "music.chooseNote": "Mula sa musika sa telepono o computer mo. Ang 15 segundong pipiliin mo ay magpe-play kasama ng update mo.",
+  "music.tooBig": "Masyadong malaki ang file na iyon. Pumili ng kantang wala pang 60 MB.",
+  "music.unreadable": "Hindi ma-play ang file na iyon. Pumili ng ibang kanta.",
+  "music.listen": "Pakinggan",
+  "music.stop": "Ihinto",
+  "music.part": "Ang bahagi ng kanta na ipe-play",
+  "music.dragNote": "I-drag sa kanta para piliin ang 15 segundong ipe-play.",
+  "music.another": "Pumili ng iba",
 };

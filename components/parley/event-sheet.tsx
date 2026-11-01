@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { Clock3, MapPin, Repeat2, UserPlus } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import type { Meta } from "@/lib/types";
-import { Button, Sheet } from "./ui";
+import { Button, Sheet, Spinner, Switch, spring } from "./ui";
+import { VideoGlyph as Video } from "./call-glyphs";
+import { newCallLink } from "@/app/actions";
+import { linkUrl } from "./call-link-store";
 import { useI18n } from "./i18n";
 import { DateTimeCard } from "./schedule";
 import { AlarmClock } from "lucide-react";
-import { EVENT_REMINDERS, beforeLabel } from "@/lib/events";
+import { EVENT_REMINDERS, beforeLabel, deviceZone, type EventRepeat } from "@/lib/events";
 
 // The sheet that sends an event from the composer. Kept apart from the other pickers, so the date and time picker
 // (schedule.tsx) loads with the composer, not with every screen that opens a sheet.
@@ -39,17 +44,58 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
   const { t } = useI18n();
   const [opened] = useState(() => Date.now());
   const [title, setTitle] = useState("");
+  const [details, setDetails] = useState("");
   const [place, setPlace] = useState("");
   const [at, setAt] = useState(() => Math.ceil((opened + HOUR / 2) / HOUR) * HOUR);
+  // An end of its own (off: an hour, as a calendar takes it). It moves with the start, keeping the length.
+  const [hasEnd, setHasEnd] = useState(false);
+  const [length, setLength] = useState(HOUR);
+  const [repeat, setRepeat] = useState<EventRepeat | null>(null);
+  const [guests, setGuests] = useState(false);
+  const [callLink, setCallLink] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   // The reminder for everyone who answers Going, in minutes before it starts, or null for none. An hour before by default.
   const [remind, setRemind] = useState<number | null>(60);
   const past = at < opened;
-  const valid = title.trim().length > 0 && !past;
-  const send = () => {
+  const endsAt = at + length;
+  const valid = title.trim().length > 0 && !past && length > 0 && !sending;
+  const send = async () => {
     if (!valid) return;
-    onSend({ title: title.trim(), startsAt: at, ...(place.trim() ? { place: place.trim() } : {}), ...(remind !== null ? { remind } : {}) });
+    setFailed(false);
+    let callUrl: string | undefined;
+    if (callLink) {
+      // A video call link that lasts until the event is over (for one that repeats, as long as a link can).
+      setSending(true);
+      const res = await newCallLink("video", false, repeat ? Date.now() + 2 * 365 * 24 * HOUR : endsAt);
+      setSending(false);
+      if (!res.ok) {
+        setFailed(true);
+        return;
+      }
+      callUrl = linkUrl(res.token);
+    }
+    const zone = deviceZone();
+    onSend({
+      title: title.trim(),
+      startsAt: at,
+      ...(hasEnd ? { eventEnds: endsAt } : {}),
+      ...(details.trim() ? { details: details.trim() } : {}),
+      ...(place.trim() ? { place: place.trim() } : {}),
+      ...(repeat ? { repeat } : {}),
+      ...(zone ? { tz: zone } : {}),
+      ...(guests ? { guests: true } : {}),
+      ...(callUrl ? { callUrl } : {}),
+      ...(remind !== null ? { remind } : {}),
+    });
   };
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
+  const repeats: { value: EventRepeat | null; label: string }[] = [
+    { value: null, label: t("thread.event.repeat.none") },
+    { value: "weekly", label: t("thread.event.repeat.weekly") },
+    { value: "monthly", label: t("thread.event.repeat.monthly") },
+  ];
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">
@@ -61,7 +107,34 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
           maxLength={120}
           className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
         />
+        <textarea
+          value={details}
+          onChange={(e) => setDetails(e.target.value)}
+          placeholder={t("thread.event.details")}
+          aria-label={t("thread.event.details")}
+          maxLength={500}
+          rows={2}
+          className="glass min-h-12 resize-none rounded-2xl px-4 py-3 text-[15.5px] leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
+        />
         <DateTimeCard value={at} min={opened} max={opened + EVENT_AHEAD} onChange={setAt} />
+        <div className="glass flex flex-col rounded-[22px]">
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="flex items-center gap-2 text-[15px]">
+              <Clock3 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+              {t("thread.event.ends")}
+            </span>
+            <Switch checked={hasEnd} onChange={setHasEnd} label={t("thread.event.ends")} />
+          </div>
+          <AnimatePresence initial={false}>
+            {hasEnd && (
+              <motion.div key="end" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                <div className="px-2 pb-2">
+                  <DateTimeCard value={endsAt} min={at + 5 * 60_000} max={at + 14 * 24 * HOUR} onChange={(end) => setLength(Math.max(5 * 60_000, end - at))} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
         <label className="glass flex h-12 items-center gap-3 rounded-2xl ps-4 pe-4">
           <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
           <input
@@ -73,6 +146,19 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground"
           />
         </label>
+        <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
+          <p id="event-repeat" className="flex items-center gap-2 text-[15px]">
+            <Repeat2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            {t("thread.event.repeat.label")}
+          </p>
+          <div role="radiogroup" aria-labelledby="event-repeat" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+            {repeats.map((c) => (
+              <button key={String(c.value)} type="button" role="radio" aria-checked={repeat === c.value} onClick={() => setRepeat(c.value)} className={chip(repeat === c.value)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
         {/* A reminder for everyone going: a row of choices, the picked one in metal. */}
         <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
           <p id="event-remind" className="flex items-center gap-2 text-[15px]">
@@ -80,29 +166,38 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             {t("thread.event.remind.form")}
           </p>
           <div role="radiogroup" aria-labelledby="event-remind" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
-            {choices.map((c) => {
-              const on = remind === c.value;
-              return (
-                <button
-                  key={String(c.value)}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => setRemind(c.value)}
-                  className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]")}
-                >
-                  {c.label}
-                </button>
-              );
-            })}
+            {choices.map((c) => (
+              <button key={String(c.value)} type="button" role="radio" aria-checked={remind === c.value} onClick={() => setRemind(c.value)} className={chip(remind === c.value)}>
+                {c.label}
+              </button>
+            ))}
           </div>
           <p className="mt-2.5 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.remind.formHint")}</p>
         </div>
+        <div className="glass flex flex-col rounded-[22px]">
+          <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.07] px-4 py-3">
+            <span className="flex items-center gap-2 text-[15px]">
+              <UserPlus size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+              {t("thread.event.allowGuests")}
+            </span>
+            <Switch checked={guests} onChange={setGuests} label={t("thread.event.allowGuests")} />
+          </div>
+          <div className="flex flex-col px-4 py-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex items-center gap-2 text-[15px]">
+                <Video size={17} aria-hidden className="shrink-0 text-muted-foreground" />
+                {t("thread.event.callLink")}
+              </span>
+              <Switch checked={callLink} onChange={setCallLink} label={t("thread.event.callLink")} />
+            </div>
+            {callLink && <p className="mt-1 pe-12 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.callLinkNote")}</p>}
+          </div>
+        </div>
       </div>
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
-        {past && (
+        {(past || failed) && (
           <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
-            {t("thread.event.past")}
+            {failed ? t("thread.event.callLinkFailed") : t("thread.event.past")}
           </p>
         )}
         <Button
@@ -111,10 +206,10 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
           onClick={(e) => {
             // The sheet turns into the event card in the chat (lib/send-flight.ts).
             e.currentTarget.closest("[role=dialog]")?.setAttribute("data-flight-morph", "");
-            send();
+            void send();
           }}
         >
-          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.event.send")}
+          {sending ? <Spinner size={16} /> : <Send size={16} className="rtl:-scale-x-100" />} {t("thread.event.send")}
         </Button>
       </div>
     </div>

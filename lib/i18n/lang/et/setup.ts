@@ -2,7 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const et: Translation<typeof en> = {
-  "step.chats": "Import",
+  "step.chats": "Import", // en
   "chats.title": "Kas tuua sinu vestlused sisse?",
   "chats.text": "Impordi vestlusi WhatsAppist või Telegramist. Need on läbivalt krüptitud ja kuvatakse kõigis sinu seadmetes.",
   "step.name": "Nimi",
@@ -14,12 +14,12 @@ export const et: Translation<typeof en> = {
   "alerts.title": "Kas soovite teavitusi?",
   "alerts.text": "Et te ei jääks ilma ühestki sõnumist ega kõnest.",
   "step.alerts": "Teavitused",
-  label: "Seadista Parley",
-  labelAgain: "Seadista Parley uuesti",
-  close: "Sulge seadistus",
-  skipSetup: "Jäta seadistus vahele",
-  finish: "Lõpeta",
-  progress: "Samm {step} / {total}",
+  "label": "Seadista Parley",
+  "labelAgain": "Seadista Parley uuesti",
+  "close": "Sulge seadistus",
+  "skipSetup": "Jäta seadistus vahele",
+  "finish": "Lõpeta",
+  "progress": "Samm {step} / {total}",
   "stepper.done": "{step}: tehtud. Mine tagasi",
   "stepper.current": "{step}: praegune samm",
   "stepper.next": "{step}: pole veel",
@@ -27,7 +27,7 @@ export const et: Translation<typeof en> = {
   "alerts.list": "Teile teatatakse",
   "alerts.messages": "Uutest sõnumitest, nii isiklikest kui gruppides",
   "alerts.calls": "Sissetulevatest ja vastamata kõnedest",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Meeldetuletused, mille olete sõnumitele ja kõnedele määranud",
   "alerts.turningOn": "Sisselülitamine…",
   "alerts.turnOn": "Lülita teavitused sisse",
   "alerts.notNow": "Mitte praegu",
@@ -47,6 +47,6 @@ export const et: Translation<typeof en> = {
   "alerts.deniedText": "Teavituste saamiseks lubage selle saidi teavitused oma brauseri seadetes ja lülitage need seejärel seadetes jaotises Teavitused sisse. Parley töötab ka ilma nendeta.",
   "alerts.unsupportedTitle": "See brauser ei saa teavitusi kuvada",
   "alerts.unsupportedText": "Parley töötab ka ilma nendeta. iPhone’is ja iPadis lisage Parley avakuvale, avage see sealt ja lülitage teavitused seadetes jaotises Teavitused sisse.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Teie vestlusi tuuakse sisse…",
+  "alerts.noneOn": "Kõik kolm on välja lülitatud, seega Parley ei küsi sellel seadmel teavituste luba.",
 };

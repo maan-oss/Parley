@@ -3,10 +3,10 @@ import type { en } from "../../ns/meet";
 
 export const ro: Translation<typeof en> = {
   "badge_one": "{label}, {count} cerere în așteptare",
-  "badge_few": "{label}, {count} cereri în așteptare",
   "badge_other": "{label}, {count} de cereri în așteptare",
+  "badge_few": "{label}, {count} cereri în așteptare",
   "interest.music": "Muzică",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Fotbal",
   "interest.cooking": "Gătit",
   "interest.running": "Alergare",
@@ -21,18 +21,18 @@ export const ro: Translation<typeof en> = {
   "interest.faith": "Credință",
   "interest.parenting": "Creșterea copiilor",
   "interest.food": "Mâncare",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Grădinărit",
   "interest.pets": "Animale de companie",
   "interest.volunteering": "Voluntariat",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Drumeții",
   "interest.cycling": "Ciclism",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dans",
   "interest.singing": "Cântat",
   "interest.tv": "Seriale TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Scris",
   "interest.fashion": "Modă",
   "interest.science": "Știință",
@@ -46,9 +46,9 @@ export const ro: Translation<typeof en> = {
   "interestGroup.home": "Mâncare, casă și familie",
   "interestGroup.learn": "Învățare și muncă",
   "interestGroup.world": "Călătorii și comunitate",
-  within: "În raza de {km} km",
-  kmUnder: "Sub 1 km",
-  "range.km": "{km} km",
+  "within": "În raza de {km} km",
+  "kmUnder": "Sub 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Cartierul dumneavoastră",
   "range.10": "Zona dumneavoastră din oraș",
   "range.25": "Orașul dumneavoastră",
@@ -129,12 +129,12 @@ export const ro: Translation<typeof en> = {
   "reason.language": "Vorbește {languages}",
   "reason.interest": "Îi plac {interests}",
   "reason.mutual_one": "1 prieten comun",
-  "reason.mutual_few": "{count} prieteni comuni",
   "reason.mutual_other": "{count} de prieteni comuni",
+  "reason.mutual_few": "{count} prieteni comuni",
   "sayHi.title": "Trimiteți un salut către {name}",
   "sayHi.text": "Adăugați un mesaj scurt dacă doriți. {name} poate accepta sau refuza. Dacă refuză, nimeni altcineva nu este anunțat, iar puteți cere din nou după {days} zile.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Poate accepta sau refuza. Dacă refuză, lucrurile nu merg mai departe, iar după {days} zile puteți cere din nou.",
+  "sayHi.noteLabel": "Adăugați un mesaj scurt dacă doriți",
   "sayHi.note": "Mesajul dumneavoastră",
   "sayHi.notePlaceholder": "Despre ce ați dori să discutați?",
   "sayHi.count": "{count} din {max}",

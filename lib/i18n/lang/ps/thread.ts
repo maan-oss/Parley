@@ -7,35 +7,43 @@ export const ps: Translation<typeof en> = {
   "scam.block": "بلاک کړئ",
   "scam.report": "راپور ورکړئ",
   "scam.trust": "دې چټ ته باور وکړئ",
-  gone: "دا چټ نور دلته نشته",
+  "gone": "دا چټ نور دلته نشته",
   "goneText": "شاید حذف شوی وي، یا لینک ښایي غلط وي. ستاسو نور چټونه په لیست کې دي.",
-  label: "د {name} سره چټ",
-  blocked: "بلاک شوی",
-  tapForInfo: "د معلوماتو لپاره ټک وکړئ",
-  channelSubtitle_one: "{count} غړی · اعلانونه",
-  channelSubtitle_other: "{count} غړي · اعلانونه",
-  noLongerIn: "تاسو نور په دې ډله کې نه یاست",
-  justYou: "یوازې تاسو",
-  typingNames_one: "{names} ټایپ کوي",
-  typingNames_other: "{names} ټایپ کوي",
-  typingNamed: "{name} ټایپ کوي",
-  typingSomeone: "یو څوک ټایپ کوي",
-  recordingNames_one: "{names} غږ ثبتوي",
-  recordingNames_other: "{names} غږ ثبتوي",
-  moreOptions: "نور انتخابونه",
-  youBlocked: "تاسو {name} بلاک کړ.",
-  unblock: "بلاک لرې کړئ",
-  adminsOnlyChannel: "یوازې ادمینان کولی شي په دې چینل کې ولیکي.",
-  adminsOnlySend: "یوازې ادمینان کولی شي پیغامونه ولیږي",
-  clearBody: "پیغامونه ستاسو د دې چټ له کاپي څخه لرې کېږي. چټ ستاسو په لیست کې پاتې کېږي.",
-  edited: "سم شوی",
-  forwarded: "بل ته لېږدول شوی",
-  someone: "یو څوک",
-  statusQuote: "{name} · حالت",
-  unreadDivider_one: "{count} نه لوستل شوی پیغام",
-  unreadDivider_other: "{count} نه لوستل شوي پیغامونه",
-  deleteMany_one: "ایا {count} پیغام حذف کړئ؟",
-  deleteMany_other: "ایا {count} پیغامونه حذف کړئ؟",
+  "label": "د {name} سره چټ",
+  "blocked": "بلاک شوی",
+  "tapForInfo": "د معلوماتو لپاره ټک وکړئ",
+  "channelSubtitle_one": "{count} غړی · اعلانونه",
+  "channelSubtitle_other": "{count} غړي · اعلانونه",
+  "noLongerIn": "تاسو نور په دې ډله کې نه یاست",
+  "justYou": "یوازې تاسو",
+  "typingNames_one": "{names} ټایپ کوي",
+  "typingNames_other": "{names} ټایپ کوي",
+  "typingNamed": "{name} ټایپ کوي",
+  "typingSomeone": "یو څوک ټایپ کوي",
+  "recordingNames_one": "{names} غږ ثبتوي",
+  "recordingNames_other": "{names} غږ ثبتوي",
+  "recordingVideoNames_one": "{names} ویډیو ثبتوي",
+  "recordingVideoNames_other": "{names} ویډیو ثبتوي",
+  "moreOptions": "نور انتخابونه",
+  "youBlocked": "تاسو {name} بلاک کړ.",
+  "unblock": "بلاک لرې کړئ",
+  "adminsOnlyChannel": "یوازې ادمینان کولی شي په دې چینل کې ولیکي.",
+  "adminsOnlySend": "یوازې ادمینان کولی شي پیغامونه ولیږي",
+  "clearBody": "پیغامونه ستاسو د دې چټ له کاپي څخه لرې کېږي. چټ ستاسو په لیست کې پاتې کېږي.",
+  "edited": "سم شوی",
+  "forwarded": "بل ته لېږدول شوی",
+  "someone": "یو څوک",
+  "statusQuote": "{name} · حالت",
+  "statusAnswer": "{name} · پوښتنه",
+  "statusMention.label": "په حالت کې یادونه",
+  "statusMention.theirs": "{name} تاسو په خپل حالت کې یاد کړل",
+  "statusMention.mine": "تاسو هغه په خپل حالت کې یاد کړ",
+  "statusMention.view": "وګورئ",
+  "statusMention.gone": "دا حالت پای ته رسېدلی دی.",
+  "unreadDivider_one": "{count} نه لوستل شوی پیغام",
+  "unreadDivider_other": "{count} نه لوستل شوي پیغامونه",
+  "deleteMany_one": "ایا {count} پیغام حذف کړئ؟",
+  "deleteMany_other": "ایا {count} پیغامونه حذف کړئ؟",
   "call.video": "ویډیو زنګ",
   "call.voice": "غږیز زنګ",
   "search.inChat": "په چټ کې لټون",
@@ -44,6 +52,11 @@ export const ps: Translation<typeof en> = {
   "search.found_other": "{count} وموندل شول",
   "search.close": "لټون بند کړئ",
   "search.none": "هیڅ پیغام سمون نه خوري.",
+  "search.byDate": "د نېټې له مخې لټون",
+  "search.byDateTitle": "نېټې ته لاړ شئ",
+  "search.byDateEmpty": "دلته تر اوسه هیڅ پیغام نشته.",
+  "search.byDateNote": "یوه ورځ وټاکئ چې پیغامونه لري، تر {from} پورې شاته، ترڅو د هغې لومړي پیغام ته لاړ شئ.",
+  "search.filters": "د لټون فلټرونه",
   "select.cancel": "ټاکل لغوه کړئ",
   "pinned.go": "پین شوي پیغام ته ولاړ شئ",
   "pinned.one": "پین شوی پیغام",
@@ -61,13 +74,18 @@ export const ps: Translation<typeof en> = {
   "scheduled.on": "د {day} په {time} زنګ",
   "scheduled.video": "ویډیو",
   "scheduled.voice": "غږیز",
+  "intro.encrypted": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې چټ کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
+  "intro.learnMore": "نور زده کړئ",
   "intro.channel": "یوازې ادمینان پدې چینل کې لیکي.",
+  "intro.encryptedGroup": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې ډله کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
+  "intro.sealed": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي.",
+  "intro.sealedGroup": "پدې ډله کې پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي.",
   "intro.self": "یوازې تاسو کولی شئ دلته هغه ولولئ چې لیکئ.",
   "intro.disappearing": "له {length} وروسته له منځه ځي",
   "export.deleted": "(حذف شوی)",
   "forward.title": "بل ته واستوئ",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "نور وښایئ",
+  "text.less": "لږ وښایئ",
   "forward.done_one": "واستول شو",
   "forward.done_other": "{count} پیغامونه واستول شول",
   "forward.partial_one": "{count} واستول شو. یو ځل لیدونکي پیغامونه او ژوندي موقعیتونه نشي لېږدول کېدای.",
@@ -97,6 +115,7 @@ export const ps: Translation<typeof en> = {
   "preview.document": "سند",
   "preview.voice": "غږیز پیغام",
   "preview.voiceLength": "غږیز پیغام · {seconds} ثانیې",
+  "preview.videoNote": "ویډیويي پیغام",
   "preview.contact": "اړیکه",
   "preview.contactNamed": "اړیکه · {name}",
   "preview.poll": "رایه ګیري",
@@ -108,6 +127,7 @@ export const ps: Translation<typeof en> = {
   "preview.liveEnded": "ژوندی موقعیت پای ته ورسېد",
   "preview.sticker": "سټیکر",
   "preview.message": "پیغام",
+  "preview.statusMention": "په حالت کې یادونه",
   "waiting": "د دې پیغام انتظار. ممکن یو څه وخت ونیسي.",
   "askAgain": "بیا وغواړئ",
   "askedAgain": "بیا وغوښتل شو. کله چې د دوی وسیله آنلاین شي، رسېږي.",
@@ -116,10 +136,57 @@ export const ps: Translation<typeof en> = {
   "event.send": "پېښه ولېږئ",
   "event.title": "د پېښې نوم",
   "event.place": "ځای (اختیاري)",
+  "event.past": "داسې وخت وټاکئ چې لا نه وي تېر شوی.",
   "event.going": "ځم",
   "event.maybe": "ښایي",
   "event.cantGo": "نشم تللی",
   "event.goingNames": "ځي: {names}",
+  "event.remind.title": "ما ته یادونه وکړئ",
+  "event.remind.atTime": "په همدې وخت",
+  "event.remind.min15": "۱۵ دقیقې دمخه",
+  "event.remind.hour1": "۱ ساعت دمخه",
+  "event.remind.day1": "۱ ورځ دمخه",
+  "event.remind.none": "ما ته یادونه مه کوئ",
+  "event.remind.on": "یادونه · {when}",
+  "event.remind.off": "ما ته یادونه وکړئ",
+  "event.remind.done": "{when} به مو یاد کړي",
+  "event.remind.alertTitle": "د پېښې یادونه",
+  "event.remind.startsNow": "اوس پیلېږي · {time}",
+  "event.remind.startsAt": "په {time} پیلېږي",
+  "event.remind.startsTomorrow": "سبا په {time} پیلېږي",
+  "event.remind.open": "پېښه پرانیزئ",
+  "event.remind.form": "هغو کسانو ته یادونه وکړئ چې ځي",
+  "event.remind.formHint": "هر چا ته چې “ځم” ځواب ورکوي، هغه مهال یادونه کېږي. هر کس کولی شي خپله بدله کړي.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "کیلنډر ته اضافه کړئ",
+  "event.calendar.title": "کیلنډر ته اضافه کړئ",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Google Calendar د پېښې له ډک شویو معلوماتو سره پرانیزي",
+  "event.calendar.file": "د کیلنډر فایل (.ics)",
+  "event.calendar.fileHint": "د Apple Calendar، Outlook او ډېری کیلنډر اپلیکېشنونو لپاره",
+  "event.calendar.note": "د پېښې نوم، وخت او ځای له Parley څخه هغه کیلنډر ته ځي چې تاسو یې ټاکئ.",
+  "event.calendar.saved": "د کیلنډر فایل خوندي شو",
+  "event.calendar.from": "د Parley له یوه چټ څخه",
+  "event.past.card": "دا پېښه تېره شوې ده",
   "doc.pages_one": "{count} پاڼه",
   "doc.pages_other": "{count} پاڼې",
   "doc.download": "ډاونلوډ کړئ",
@@ -174,6 +241,24 @@ export const ps: Translation<typeof en> = {
   "voice.locked": "ثبتېږي. کله چې بشپړ شئ، یې ولېږئ.",
   "voice.cancelled": "ثبت حذف شو",
   "voice.level": "د غږ کچه",
+  "videoNote.record": "ویډیويي پیغام ثبت کړئ",
+  "videoNote.holdHint": "د ویډیو ثبت لپاره ټینګ ونیسئ، د لیږلو لپاره یې پرېږدئ",
+  "videoNote.switchToVideo": "ویډیويي پیغام ته واوړئ",
+  "videoNote.switchToVoice": "غږیز پیغام ته واوړئ",
+  "videoNote.send": "ویډیويي پیغام ولېږئ",
+  "videoNote.flip": "کامره بدله کړئ",
+  "videoNote.camera": "د کامرې مخکتنه",
+  "videoNote.time": "ثبت شوی وخت",
+  "videoNote.locked": "ویډیويي پیغام ثبتېږي. کله چې بشپړ شئ، یې ولېږئ.",
+  "videoNote.hold": "ویډیويي پیغام ثبتېږي. د لیږلو لپاره یې پرېږدئ.",
+  "videoNote.limitSent": "ویډیويي پیغامونه تر ۱ دقیقې پورې اوږدېدای شي، نو ستاسو پیغام ولېږل شو.",
+  "videoNote.play": "ویډیويي پیغام پیل کړئ",
+  "videoNote.pause": "ویډیويي پیغام ودروئ",
+  "videoNote.length": "ویډیويي پیغام · {length}",
+  "videoNote.load": "ویډیويي پیغام بار کړئ",
+  "videoNote.muted": "بې غږه چلېږي",
+  "videoNote.yours": "ستاسو ویډیويي پیغام",
+  "videoNote.theirs": "یو ویډیويي پیغام",
   "mention.message": "{name} ته پیغام",
   "mention.everyone": "په دې ډله کې ټول",
   "mention.list": "یو څوک یاد کړئ",
@@ -204,13 +289,28 @@ export const ps: Translation<typeof en> = {
   "location.shareLive": "ژوندی موقعیت شریک کړئ",
   "location.liveHint": "دلته هر ۱۵ ثانیې کې تازه کېږي، پداسې حال کې چې Parley پدې وسیله کې خلاص وي.",
   "location.liveFor": "ژوندی موقعیت د لپاره شریک کړئ",
+  "location.openGoogle": "په Google Maps کې پرانیزئ",
+  "location.modes": "څه شریک کړئ",
+  "location.mode.current": "اوسنی",
+  "location.mode.live": "ژوندی",
+  "location.mode.search": "لټون",
+  "location.mode.pin": "یو ځای نښه کړئ",
+  "location.searchPlaceholder": "یو ځای ولټوئ",
+  "location.searchTitle": "یو ځای ولټوئ",
+  "location.searchHint": "یو ځای یا پته ولیکئ. پایلې د لیکلو پر مهال ښکاري.",
+  "location.searchEmpty": "د “{query}” سره هیڅ نه سمون خوري.",
+  "location.searchFailed": "د ځای لټون همدا اوس شتون نلري. یو څه وروسته بیا هڅه وکړئ.",
+  "location.sendPlace": "دا ځای ولېږئ",
+  "location.pinHint": "نقشه کش کړئ تر هغه چې پن په هغه ځای کې وي چې غواړئ یې ولېږئ.",
+  "location.sendSpot": "دا نقطه ولېږئ",
+  "location.pinned": "نښه شوی ځای",
   "emoji.smileys": "خندونکي مخونه",
   "emoji.gestures": "اشارې",
   "emoji.hearts": "زړونه",
   "emoji.food": "خواړه",
   "emoji.nature": "طبیعت",
   "emoji.travel": "سفر",
-  "emoji.gifs": "GIFs",
+  "emoji.gifs": "GIF",
   "emoji.stickers": "سټیکرونه",
   "emoji.insert": "{emoji} دننه کړئ",
   "emoji.tab": "ایموجي",
@@ -237,11 +337,53 @@ export const ps: Translation<typeof en> = {
   "contactSheet.contacts": "اړیکې",
   "contactSheet.noMatch": "تر اوسه هیچا سره سمون نه خوري.",
   "contactSheet.empty": "کله چې یو چا سره چټ یا زنګ وکړئ، ستاسو اړیکې دلته ښکاري.",
+  "sticker.search": "سټیکرونه ولټوئ",
+  "sticker.searchNote": "د سټیکرونو نومونه لټوي",
+  "sticker.noResults": "هیڅ سټیکر د “{query}” سره سمون نه خوري",
+  "sticker.sections": "د سټیکرونو بستې",
+  "sticker.recent": "وروستي",
+  "sticker.favourites": "خوښې",
+  "sticker.yours": "ستاسو سټیکرونه",
+  "sticker.create": "جوړ کړئ",
+  "sticker.createLabel": "له عکس څخه سټیکر جوړ کړئ",
+  "sticker.sendNamed": "سټیکر ولېږئ: {name}",
+  "sticker.sendPicture": "دا سټیکر ولېږئ",
+  "sticker.addFavourite": "خوښو ته اضافه کړئ",
+  "sticker.removeFavourite": "له خوښو لرې کړئ",
+  "sticker.favourited": "د خوښې سټیکرونو ته اضافه شو",
+  "sticker.unfavourited": "د خوښې سټیکرونو څخه لرې شو",
+  "sticker.favouriteFailed": "هغه سټیکر پدې وسیله کې خوندي نشو.",
+  "sticker.delete": "سټیکر حذف کړئ",
+  "sticker.deleted": "سټیکر حذف شو",
+  "sticker.credit": "د Google له Noto Emoji څخه متحرک سټیکرونه، د CC BY 4.0 جواز لاندې",
+  "stickerMaker.title": "نوی سټیکر",
+  "stickerMaker.preview": "ستاسو سټیکر به داسې ښکاري",
+  "stickerMaker.hint": "د ځای پر ځای کولو لپاره عکس کش کړئ. د لوی کولو لپاره دوې ګوتې بیلې کړئ یا سلایډر وکاروئ.",
+  "stickerMaker.zoom": "اندازه",
+  "stickerMaker.zoomIn": "لوی کړئ",
+  "stickerMaker.zoomOut": "کوچنی کړئ",
+  "stickerMaker.shape": "د سټیکر بڼه",
+  "stickerMaker.rounded": "ګردي",
+  "stickerMaker.cutOut": "شخص جلا کړئ",
+  "stickerMaker.cutting": "شخص لټول کېږي…",
+  "stickerMaker.noPerson": "پدې عکس کې د جلا کولو لپاره هیڅوک نشته، نو سټیکر ګرد پاتې کېږي.",
+  "stickerMaker.cutFailed": "پدې وسیله کې د شخص جلا کول شتون نه لري، نو سټیکر ګرد پاتې کېږي.",
+  "stickerMaker.outline": "سپینه څنډه",
+  "stickerMaker.send": "سټیکر ولېږئ",
   "wallpaper.title": "د چټ بڼه",
   "wallpaper.applied": "{name} پلي شو",
   "wallpaper.chatOnly": "د چټ بڼې یوازې همدې چټ ته پلې کېږي.",
   "wallpaper.defaultHint": "د هغو چټونو لپاره کاریږي چې خپله بڼه نه لري.",
   "wallpaper.default": "ډیفالټ",
+  "wallpaper.doodles": "کرښې",
+  "wallpaper.sage": "خړ زرغون",
+  "wallpaper.mint": "پودینه",
+  "wallpaper.sky": "آسمان",
+  "wallpaper.iris": "سوسن",
+  "wallpaper.lavender": "اسطوخودوس",
+  "wallpaper.blush": "روښانه ګلابي",
+  "wallpaper.peach": "شفتالو",
+  "wallpaper.butter": "کوچ",
   "wallpaper.paper": "کاغذ",
   "wallpaper.dusk": "ماښام",
   "wallpaper.ocean": "سمندر",
@@ -268,11 +410,11 @@ export const ps: Translation<typeof en> = {
   "info.sentToChannel_one": "په دې چینل کې {count} بل کس ته ولېږل شو.",
   "info.sentToChannel_other": "په دې چینل کې {count} نورو خلکو ته ولېږل شو.",
   "preview.deletedYou": "تاسو دا پیغام حذف کړ",
-  deleteOne: "پیغام حذف کړئ؟",
-  scrollDown: "نوي ترټولو پیغام ته لاړ شئ",
+  "deleteOne": "پیغام حذف کړئ؟",
+  "scrollDown": "نوي ترټولو پیغام ته لاړ شئ",
   "messages": "پیغامونه",
-  newBelow_one: "{count} نوی پیغام",
-  newBelow_other: "{count} نوي پیغامونه",
+  "newBelow_one": "{count} نوی پیغام",
+  "newBelow_other": "{count} نوي پیغامونه",
   "react.more": "نور عکس‌العملونه",
   "react.title": "عکس‌العملونه",
   "react.all": "ټول {count}",
@@ -309,399 +451,298 @@ export const ps: Translation<typeof en> = {
   "schedule.period": "AM یا PM",
   "info.noTime": "وخت ثبت نه دی",
   "msg.privately": "خپلواکه توګه پیغام ولیږئ",
-  "recordingVideoNames_one": "{names} ویډیو ثبتوي",
-  "recordingVideoNames_other": "{names} ویډیو ثبتوي",
-  "preview.videoNote": "ویډیويي پیغام",
-  "videoNote.record": "ویډیويي پیغام ثبت کړئ",
-  "videoNote.holdHint": "د ویډیو ثبت لپاره ټینګ ونیسئ، د لیږلو لپاره یې پرېږدئ",
-  "videoNote.switchToVideo": "ویډیويي پیغام ته واوړئ",
-  "videoNote.switchToVoice": "غږیز پیغام ته واوړئ",
-  "videoNote.send": "ویډیويي پیغام ولېږئ",
-  "videoNote.flip": "کامره بدله کړئ",
-  "videoNote.camera": "د کامرې مخکتنه",
-  "videoNote.time": "ثبت شوی وخت",
-  "videoNote.locked": "ویډیويي پیغام ثبتېږي. کله چې بشپړ شئ، یې ولېږئ.",
-  "videoNote.hold": "ویډیويي پیغام ثبتېږي. د لیږلو لپاره یې پرېږدئ.",
-  "videoNote.limitSent": "ویډیويي پیغامونه تر ۱ دقیقې پورې اوږدېدای شي، نو ستاسو پیغام ولېږل شو.",
-  "videoNote.play": "ویډیويي پیغام پیل کړئ",
-  "videoNote.pause": "ویډیويي پیغام ودروئ",
-  "videoNote.length": "ویډیويي پیغام · {length}",
-  "videoNote.load": "ویډیويي پیغام بار کړئ",
-  "videoNote.muted": "بې غږه چلېږي",
-  "videoNote.yours": "ستاسو ویډیويي پیغام",
-  "videoNote.theirs": "یو ویډیويي پیغام",
-  "intro.encrypted": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې چټ کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
-  "intro.learnMore": "نور زده کړئ",
-  "intro.encryptedGroup": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې ډله کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "داسې وخت وټاکئ چې لا نه وي تېر شوی.",
-  "wallpaper.doodles": "کرښې",
-  "wallpaper.sage": "خړ زرغون",
-  "wallpaper.mint": "پودینه",
-  "wallpaper.sky": "آسمان",
-  "wallpaper.iris": "سوسن",
-  "wallpaper.lavender": "اسطوخودوس",
-  "wallpaper.blush": "روښانه ګلابي",
-  "wallpaper.peach": "شفتالو",
-  "wallpaper.butter": "کوچ",
-  "sticker.search": "سټیکرونه ولټوئ",
-  "sticker.searchNote": "د سټیکرونو نومونه لټوي",
-  "sticker.noResults": "هیڅ سټیکر د “{query}” سره سمون نه خوري",
-  "sticker.sections": "د سټیکرونو بستې",
-  "sticker.recent": "وروستي",
-  "sticker.favourites": "خوښې",
-  "sticker.yours": "ستاسو سټیکرونه",
-  "sticker.create": "جوړ کړئ",
-  "sticker.createLabel": "له عکس څخه سټیکر جوړ کړئ",
-  "sticker.sendNamed": "سټیکر ولېږئ: {name}",
-  "sticker.addFavourite": "خوښو ته اضافه کړئ",
-  "sticker.removeFavourite": "له خوښو لرې کړئ",
-  "sticker.favourited": "د خوښې سټیکرونو ته اضافه شو",
-  "sticker.unfavourited": "د خوښې سټیکرونو څخه لرې شو",
-  "sticker.favouriteFailed": "هغه سټیکر پدې وسیله کې خوندي نشو.",
-  "sticker.delete": "سټیکر حذف کړئ",
-  "sticker.deleted": "سټیکر حذف شو",
-  "sticker.credit": "د Google له Noto Emoji څخه متحرک سټیکرونه، د CC BY 4.0 جواز لاندې",
-  "stickerMaker.title": "نوی سټیکر",
-  "stickerMaker.preview": "ستاسو سټیکر به داسې ښکاري",
-  "stickerMaker.hint": "د ځای پر ځای کولو لپاره عکس کش کړئ. د لوی کولو لپاره دوې ګوتې بیلې کړئ یا سلایډر وکاروئ.",
-  "stickerMaker.zoom": "اندازه",
-  "stickerMaker.zoomIn": "لوی کړئ",
-  "stickerMaker.zoomOut": "کوچنی کړئ",
-  "stickerMaker.shape": "د سټیکر بڼه",
-  "stickerMaker.rounded": "ګردي",
-  "stickerMaker.cutOut": "شخص جلا کړئ",
-  "stickerMaker.cutting": "شخص لټول کېږي…",
-  "stickerMaker.noPerson": "پدې عکس کې د جلا کولو لپاره هیڅوک نشته، نو سټیکر ګرد پاتې کېږي.",
-  "stickerMaker.cutFailed": "پدې وسیله کې د شخص جلا کول شتون نه لري، نو سټیکر ګرد پاتې کېږي.",
-  "stickerMaker.outline": "سپینه څنډه",
-  "stickerMaker.send": "سټیکر ولېږئ",
-  "sticker.sendPicture": "دا سټیکر ولېږئ",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "ډېر ځله واستول شو",
+  "forward.search": "چټونه ولټوئ",
+  "forward.picked": "ټاکل شوي چټونه",
+  "forward.chats": "چټونه",
+  "forward.unpick": "{name} لرې کړئ",
+  "forward.send": "ولېږئ",
+  "forward.count": "{n} له {max}",
+  "forward.pickOne": "یو چټ وټاکئ",
+  "forward.pickUpTo": "تر {count} چټونو پورې وټاکئ",
+  "forward.forwardedNote": "دا دمخه واستول شوی و، نو په یو وخت کې یوې ډلې ته تلی شي.",
+  "forward.manyNote": "ډېر ځله واستول شو. د ګنګوسو د ورو کولو لپاره، په یو وخت کې یو چټ ته تلی شي.",
+  "forward.limitChats": "تاسو په یو وخت کې تر {count} چټونو پورې واستولی شئ",
+  "forward.limitGroups": "یو واستول شوی پیغام په یو وخت کې یوې ډلې ته تلی شي",
+  "forward.noMatch": "د “{query}” سره هیڅ چټ نه سمون خوري",
+  "forward.noChats": "د استولو لپاره تر اوسه هیڅ چټ نشته",
+  "forward.doneChats_one": "{count} چټ ته واستول شو",
+  "forward.doneChats_other": "{count} چټونو ته واستول شو",
+  "searchWeb.action": "په ویب کې ولټوئ",
+  "searchWeb.title": "ایا په ویب کې ولټوئ؟",
+  "searchWeb.body": "د دې پیغام ټکي په نوي ټب کې، د Parley بهر، Google ته ځي، ترڅو وګورئ چې ریښتیا دي که نه. د چټ بل هیڅ شی ورسره نه ځي.",
+  "searchWeb.go": "ولټوئ",
+  "preview.payment": "تادیه",
+  "preview.paymentRequest": "د تادیې غوښتنه",
+  "pay.preview.request": "د {amount} غوښتنه",
+  "pay.preview.send": "د {amount} تادیه",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "تادیه",
+  "pay.copyId": "UPI ID کاپي کړئ",
+  "pay.note.unverified": "Parley پیسې نه لېږدوي او تادیې نه ویني. “تادیه شوې” او “ترلاسه شوې” هغه څه دي چې خلک دلته ټک کوي، نو مخکې له دې چې پرې تکیه وکړئ، خپل UPI اپلیکېشن یا بانک وګورئ.",
+  "pay.note.appRefuses": "که ستاسو UPI اپلیکېشن دا تادیه نه پرانیزي، {id} ته له اپلیکېشن څخه پخپله تادیه وکړئ، یا QR کوډ سکین کړئ.",
+  "pay.chooser": "په دې تادیه وکړئ",
+  "pay.payShare": "{amount} تادیه کړئ",
+  "pay.payWithUpi": "په UPI تادیه وکړئ",
+  "pay.iPaid": "ما تادیه کړه",
+  "pay.shareId": "زما UPI ID شریک کړئ",
+  "pay.shared": "ستاسو UPI ID په کارت کې دی",
+  "pay.received": "ترلاسه شو",
+  "pay.notReceived": "ترلاسه نشو",
+  "pay.label.send": "تادیه",
+  "pay.label.split_one": "بل ویشل · {count} کس",
+  "pay.label.split_other": "بل ویشل · {count} کسان",
+  "pay.label.request": "د تادیې غوښتنه",
+  "pay.stranger.title": "{name} ستاسو په اړیکو کې نه دی.",
+  "pay.stranger.body": "یوازې هغو کسانو ته تادیه وکړئ چې پیژنئ یې.",
+  "pay.stranger.bodySend": "د پیسو د ترلاسه کولو لپاره تاسو هیڅکله PIN یا کوډ ته اړتیا نلرئ.",
+  "pay.details": "جزئیات",
+  "pay.detailsTitle": "د تادیې جزئیات",
+  "pay.qr.title": "په UPI تادیه وکړئ",
+  "pay.qr.noApp": "پدې تلیفون کې هیڅ UPI اپلیکېشن ونه پرانیستل شو. دا کوډ له داسې تلیفون څخه سکین کړئ چې یو لري.",
+  "pay.noAppToast": "پدې تلیفون کې UPI اپلیکېشن نشته. د کارت جزئیاتو کې یې QR کوډ دی، چې له بل تلیفون څخه سکین شي.",
+  "pay.qr.to": "{name} ته",
+  "pay.qr.toFor": "{name} ته · {note}",
+  "pay.qr.label": "{name} ته د {amount} تادیې لپاره د UPI QR کوډ",
+  "pay.qr.scan": "د هر UPI اپلیکېشن سره سکین کړئ",
+  "pay.qr.scanShare": "د {amount} د تادیې لپاره له بل تلیفون څخه سکین کړئ",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "ایا یو چا ته تادیه وکړئ چې نه یې پیژنئ؟",
+  "pay.strangerSheet.body": "{name} ستاسو په اړیکو کې نه دی. درغلګر ریښتینې ښکاریدونکې د تادیې غوښتنې لېږي: یوازې هغه مهال تادیه وکړئ چې پوهېږئ دا څوک دی او د څه لپاره دی.",
+  "pay.strangerSheet.tip1": "ستاسو UPI اپلیکېشن ښیي چې د چا حساب ته تادیه کوئ. مخکې له دې چې خپل PIN ولیکئ، نوم وګورئ.",
+  "pay.strangerSheet.tip2": "د پیسو د ترلاسه کولو لپاره تاسو هیڅکله خپل UPI PIN نه لیکئ.",
+  "pay.strangerSheet.payAnyway": "بیا هم تادیه وکړئ",
+  "pay.cancel.title": "ایا دا غوښتنه لغوه کړئ؟",
+  "pay.cancel.body": "په کارت کې به ولیکل شي چې لغوه شوې ده، او هیڅوک به نور نشي کولی د Parley له لارې یې تادیه کړي.",
+  "pay.cancel.action": "غوښتنه لغوه کړئ",
+  "pay.cancel.sendTitle": "ایا دا تادیه لغوه کړئ؟",
+  "pay.cancel.sendBody": "په کارت کې به ولیکل شي چې لغوه شوې ده. که تاسو دمخه په خپل UPI اپلیکېشن کې تادیه کړې وي، دا یې بیرته نه ګرځوي.",
+  "pay.cancel.sendAction": "تادیه لغوه کړئ",
+  "pay.status.due": "تر اوسه تادیه شوې نه ده",
+  "pay.status.dueYou": "تر اوسه تادیه شوې نه ده",
+  "pay.status.waiting": "د {name} د تادیې په انتظار",
+  "pay.status.paid": "تادیه شوې · د {name} د تایید په انتظار",
+  "pay.status.paidYou": "تادیه شوې · ستاسو د تایید په انتظار",
+  "pay.status.received": "ترلاسه شوې · د {name} له خوا تایید شوې",
+  "pay.status.receivedYou": "ترلاسه شوې · تاسو تایید کړې",
+  "pay.status.missing": "{name} وايي چې نه ده رسېدلې",
+  "pay.status.missingYou": "تاسو ویل چې نه ده رسېدلې",
+  "pay.status.declined": "{name} رد کړه",
+  "pay.status.declinedYou": "تاسو رد کړه",
+  "pay.status.askedId": "{name} غواړي تاسو ته تادیه وکړي. د ترلاسه کولو لپاره خپل UPI ID شریک کړئ.",
+  "pay.status.waitingId": "د {name} د UPI ID په انتظار",
+  "pay.status.cancelled": "{name} دا غوښتنه لغوه کړه",
+  "pay.status.cancelledYou": "تاسو دا غوښتنه لغوه کړه",
+  "pay.status.cancelledSend": "{name} دا تادیه لغوه کړه",
+  "pay.status.cancelledSendYou": "تاسو دا تادیه لغوه کړه",
+  "pay.status.cancelledSplit": "لغوه شوه",
+  "pay.tally": "له {total} څخه {received} ترلاسه شول",
+  "pay.confirmShort": "تایید کړئ",
+  "pay.chip.due": "نه ده تادیه شوې",
+  "pay.chip.paid": "تادیه شوې",
+  "pay.chip.received": "ترلاسه شوې",
+  "pay.chip.missing": "نه ده ترلاسه شوې",
+  "pay.chip.declined": "رد شوې",
+  "pay.paid.title": "د تادیه شوې په توګه نښه کړئ",
+  "pay.paid.body": "{name} ته خبر ورکړئ چې تاسو {amount} تادیه کړې. له هغه به وغوښتل شي چې تایید کړي چې رسېدلې ده.",
+  "pay.paid.utr": "د UPI معاملې ID (اختیاري)",
+  "pay.paid.utrHint": "۱۲ عددي UTR یا د معاملې ID چې ستاسو UPI اپلیکېشن د تادیې وروسته ښیي.",
+  "pay.paid.notYet": "لا نه",
+  "pay.confirm.title": "له {name} څخه تادیه",
+  "pay.confirm.said": "{name} وايي چې تاسو ته یې {amount} تادیه کړې. ایا ستاسو حساب ته رسېدلې؟",
+  "pay.confirm.notSaid": "{name} لا نه دي ویلي چې {amount} یې تادیه کړې. که په بل ډول تاسو ته رسېدلې، د ترلاسه شوې په توګه یې نښه کړئ.",
+  "pay.confirm.check": "لومړی خپل UPI اپلیکېشن یا بانک وګورئ: Parley تادیې نه ویني.",
+  "pay.utr": "د معاملې ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "تادیه شوې · {time}",
+  "pay.detail.received": "ترلاسه شوې · {time}",
+  "pay.detail.missing": "نه ده ترلاسه شوې · {time}",
+  "pay.payTo": "ته تادیه",
+  "pay.noIdYet": "تر اوسه هیڅ UPI ID نه دی شریک شوی",
+  "pay.from": "له",
+  "pay.who": "څوک تادیه کوي",
+  "pay.markReceived": "د ترلاسه شوې په توګه نښه کړئ",
+  "pay.unpaid": "ما لا تادیه نه ده کړې",
+  "pay.decline": "غوښتنه رد کړئ",
+  "pay.declineSend": "تادیه رد کړئ",
+  "pay.sheetTitle": "تادیه",
+  "pay.form.request": "پیسې وغواړئ",
+  "pay.form.send": "پیسې ولېږئ",
+  "pay.form.payWho": "چا ته تادیه کوئ؟",
+  "pay.form.total": "ټول",
+  "pay.form.amount": "مقدار",
+  "pay.form.limit": "د هرې تادیې لپاره تر {max} پورې",
+  "pay.form.each_one": "{each} له ۱ کس څخه",
+  "pay.form.each_other": "{each} د هر یو لپاره له {count} کسانو څخه",
+  "pay.form.eachWithYou_one": "{each} هر یو، له تاسو سره په {count} ویشل شوی",
+  "pay.form.eachWithYou_other": "{each} هر یو، له تاسو سره په {count} ویشل شوی",
+  "pay.form.notePlaceholder": "د څه لپاره دی؟ (اختیاري)",
+  "pay.form.note": "یادښت",
+  "pay.form.splitWith": "له … سره ویشل",
+  "pay.form.all": "ټول",
+  "pay.form.none": "هیڅ",
+  "pay.form.equally": "مساوي",
+  "pay.form.custom": "دودیز مقدارونه",
+  "pay.form.withMe": "زما برخه هم حساب کړئ",
+  "pay.form.withMeSub": "تاسو بل تادیه کړی او خپله برخه ساتئ",
+  "pay.form.shareOf": "د {name} برخه",
+  "pay.form.paidTo": "ستاسو UPI ID ته تادیه شوې",
+  "pay.form.change": "بدل کړئ",
+  "pay.form.savedForNext": "بل ځل لپاره په تنظیماتو ← تادیو کې خوندي شو. خلک یې یوازې په هغو کارتونو کې ویني چې تاسو یې ورلیږئ.",
+  "pay.form.idFromCard": "د تادیې له هغه کارت څخه چې {name} ولېږلو",
+  "pay.form.noIdKnown": "{name} لا ستاسو سره UPI ID نه دی شریک کړی. Parley به یې په کارت کې وغواړي، او کله چې یې شریک کړي تاسو به تادیه وکړای شئ.",
+  "pay.form.footnote": "تاسو په خپل UPI اپلیکېشن کې تادیه کوئ او پیسې ترلاسه کوئ. Parley هیڅکله ستاسو بانکي معلومات یا PIN نه ویني.",
+  "pay.form.pickSomeone": "لږترلږه یو کس وټاکئ.",
+  "pay.form.pickPayee": "وټاکئ چې چا ته تادیه کوئ.",
+  "pay.form.enterAmount": "یو مقدار ولیکئ.",
+  "pay.form.range": "د {min} او {max} ترمنځ یو مقدار ولیکئ.",
+  "pay.form.shareRange": "د هر کس برخه باید د {min} او {max} ترمنځ وي.",
+  "pay.form.requestAmount": "{amount} وغواړئ",
+  "pay.form.requestAction": "پیسې وغواړئ",
+  "pay.form.payAmount": "{amount} تادیه کړئ",
+  "pay.form.payAction": "تادیه کړئ",
+  "pay.form.askId": "له {name} د UPI ID وغواړئ",
+  "wallpaper.tabs": "د بڼې برخې",
+  "wallpaper.tabBackground": "شاليد",
+  "wallpaper.tabChat": "چټ",
+  "wallpaper.bubble.classic": "کلاسیک",
+  "wallpaper.bubble.soft": "نرم",
+  "wallpaper.bubble.outline": "کنارداره",
+  "wallpaper.bubble.glass": "شیشه‌ای",
+  "wallpaper.bubble.sharp": "تېز",
+  "wallpaper.bubble.pill": "ګولۍ",
+  "wallpaper.bubble.plain": "ساده",
+  "wallpaper.bubble.original": "اصلي",
+  "wallpaper.bubble.candy": "کینډي",
+  "wallpaper.bubble.forest": "ځنګل",
+  "wallpaper.bubbleApplied": "{name} حبابونه پلي شول",
+  "wallpaper.bubbleGroup": "د حبابونو سټایلونه",
+  "wallpaper.bubbleColours": "رنګونه",
+  "wallpaper.customColour": "دودیز رنګ",
+  "wallpaper.hue": "د رنګ تون",
+  "wallpaper.shade": "ګڼوالی او روښنایی",
+  "wallpaper.bubbleHint": "ستاسو پیغامونه او هغه چې ترلاسه کوئ دا سټایل کاروي.",
+  "wallpaper.bubbleDefault": "اصلي ({name})",
+  "wallpaper.uploadTile": "پورته کړئ",
+  "wallpaper.cat.basic": "اساسي",
+  "wallpaper.poppy": "خشخاش",
+  "wallpaper.reeds": "نڼی",
+  "wallpaper.wheat": "غنم",
+  "wallpaper.dots": "ټکي",
+  "wallpaper.grid": "جال",
+  "wallpaper.waves": "څپې",
+  "wallpaper.rings": "کړۍ",
+  "wallpaper.circles": "حلقې",
+  "wallpaper.triangles": "درې‌ګوني",
+  "wallpaper.diamonds": "الماسونه",
+  "wallpaper.cream": "کریمي",
+  "wallpaper.stone": "تیږه",
+  "wallpaper.coral": "مرجان",
+  "wallpaper.teal": "شین‌آبي",
+  "wallpaper.rose": "ګلاب",
+  "wallpaper.fog": "غبار",
+  "wallpaper.sand": "شګه",
+  "wallpaper.pearl": "مرغلره",
+  "wallpaper.cat.shapes": "شکلونه",
+  "wallpaper.fern": "سرخس",
+  "wallpaper.olive": "زیتون",
+  "wallpaper.arches": "محرابونه",
+  "wallpaper.bands": "پټۍ",
+  "wallpaper.blocks": "بلاکونه",
+  "wallpaper.orbit": "مدار",
+  "wallpaper.cat.art": "هنري اثار",
+  "wallpaper.leaves": "پاڼې",
+  "wallpaper.sleepyOtter": "خوب‌جن سمور",
+  "wallpaper.paperBoats": "کاغذي کښتۍ",
+  "wallpaper.mossHillside": "خزه‌ناکه غونډۍ",
+  "wallpaper.tangerineDunes": "نارنجي شګلنې غونډۍ",
+  "wallpaper.blueTiles": "نیلي ټایلونه",
+  "wallpaper.cherryBlossom": "د چیري ګلونه",
+  "wallpaper.nightHarbour": "د شپې بندر",
+  "wallpaper.lavenderClouds": "اسطوخودوسي ورېځې",
+  "wallpaper.mistyPines": "غباري صنوبرونه",
+  "wallpaper.openOcean": "پرانیستی سمندر",
+  "wallpaper.creamMarble": "کریمي مرمر",
+  "wallpaper.linenPaper": "کتاني کاغذ",
+  "wallpaper.rainyNight": "باراني شپه",
+  "wallpaper.desertDunes": "د صحرا شګلنې غونډۍ",
+  "wallpaper.inkMountains": "د مرکب غرونه",
+  "wallpaper.plumSilk": "آلو رنګه ورېښم",
+  "wallpaper.watercolourWash": "د اوبو رنګ لړلې",
+  "wallpaper.milkyWayLake": "د کهکشان جهيل",
+  "wallpaper.northernLights": "قطبي رڼا",
+  "wallpaper.autumnBirches": "مني بېرچ ونې",
+  "wallpaper.pastelTerrazzo": "پاستل ټیرازو",
+  "wallpaper.monsteraShadow": "د مانستیرا سیوری",
+  "wallpaper.monstera": "مانستیرا",
+  "wallpaper.garden": "باغ",
+  "wallpaper.scribbles": "سکیچ",
+  "wallpaper.bars": "میلې",
+  "wallpaper.moon": "سپوږمۍ",
+  "wallpaper.bubble.sticker": "سټیکر",
+  "wallpaper.bubble.pop": "پاپ",
+  "wallpaper.bubble.neon": "نیون",
+  "wallpaper.bubble.auto": "له بڼې سره سمون",
+  "wallpaper.cat.basics": "بنسټیز",
+  "wallpaper.cat.colours": "رنګونه",
+  "wallpaper.cat.custom": "دودیز رنګ",
+  "wallpaper.cat.live": "ژوندی",
+  "wallpaper.cat.photos": "ستاسو عکسونه",
+  "wallpaper.custom": "دودیز رنګ",
+  "wallpaper.custom.brightness": "روښنایی",
+  "wallpaper.custom.swatch": "رنګ {n}",
+  "wallpaper.live": "ژوندی",
+  "wallpaper.aurora": "اورورا",
+  "wallpaper.tide": "جزر او مد",
+  "wallpaper.glow": "ځلا",
+  "wallpaper.select": "وټاکئ",
+  "wallpaper.cancel": "لغوه کړئ",
+  "wallpaper.selected": "{n} وټاکل شول",
+  "wallpaper.deleteSelected": "حذف ({n})",
+  "wallpaper.photosDeleted": "عکسونه حذف شول",
+  "wallpaper.photoN": "عکس {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
-  "pdf.label": "{name}, PDF", // en
+  "pdf.pageOf": "پاڼه {n} له {count} څخه",
+  "pdf.cantOpen": "دا PDF دلته نشي پرانیستل کېدای.",
+  "pdf.share": "شریک کړئ",
+  "pdf.zoomIn": "لوی کړئ",
+  "pdf.zoomOut": "کوچنی کړئ",
+  "pdf.label": "{name}، PDF",
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley نشي کولی دا ډول فایل وښيي. په بل اپلیکېشن کې یې پرانیزئ، یا خوندي یې کړئ.",
+  "doc.openElsewhere": "په بل اپلیکېشن کې پرانیزئ",
+  "doc.cantRead": "دا فایل دلته نشي ښودل کېدای.",
+  "doc.cutShort": "د یو اوږد فایل پیل ښکاري. د ټول لیدو لپاره یې خوندي کړئ.",
+  "pinSheet.always": "تر هغه چې زه یې پین لرې کړم",
+  "pinned.noEnd": "تر هغه چې څوک یې پین لرې کړي",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "رایه ورکول بندېږي",
+  "poll.end.never": "هیڅکله",
+  "poll.end.hour": "په ۱ ساعت کې",
+  "poll.end.day": "په ۲۴ ساعتو کې",
+  "poll.end.threeDays": "په ۳ ورځو کې",
+  "poll.end.week": "په ۷ ورځو کې",
+  "poll.endsAt": "{choice} · {when} بندېږي",
+  "poll.closed": "رایه ورکول بند شو",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "د {name} د خوندیتوب شمېره بدله شوه. د کتلو لپاره ټک وکړئ.",
 };

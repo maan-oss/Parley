@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const sq: Translation<typeof en> = {
-  gone: "Kjo bisedë nuk është më këtu.",
-  lockedChat: "Bisedë e kyçur",
-  groupInfo: "Informacioni i grupit",
-  contactInfo: "Informacioni i kontaktit",
-  channelInfo: "Informacioni i kanalit",
-  backToChat: "Kthehu te biseda",
-  them: "ata",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} anëtar",
-  members_other: "{count} anëtarë",
+  "gone": "Kjo bisedë nuk është më këtu.",
+  "lockedChat": "Bisedë e kyçur",
+  "groupInfo": "Informacioni i grupit",
+  "contactInfo": "Informacioni i kontaktit",
+  "channelInfo": "Informacioni i kanalit",
+  "backToChat": "Kthehu te biseda",
+  "them": "ata",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} anëtar",
+  "members_other": "{count} anëtarë",
   "subtitle.group_one": "Grup · {count} anëtar",
   "subtitle.group_other": "Grup · {count} anëtarë",
   "subtitle.channel_one": "Kanal · {count} anëtar",
   "subtitle.channel_other": "Kanal · {count} anëtarë",
-  partOf: "Pjesë e {name}",
-  editName: "Ndrysho emrin e grupit",
-  editDescription: "Ndrysho përshkrimin e grupit",
+  "partOf": "Pjesë e {name}",
+  "editName": "Ndrysho emrin e grupit",
+  "editDescription": "Ndrysho përshkrimin e grupit",
   "description.add": "Shto përshkrimin e grupit",
   "description.addHint": "Tregoni personave për çfarë është grupi",
-  groupName: "Emri i grupit",
-  groupDescription: "Përshkrimi i grupit",
-  descriptionLabel: "Përshkrimi",
-  descriptionHint: "Të gjithë në grup e shohin përshkrimin, dhe kushdo që e hap linkun e ftesës së tij.",
+  "groupName": "Emri i grupit",
+  "groupDescription": "Përshkrimi i grupit",
+  "descriptionLabel": "Përshkrimi",
+  "descriptionHint": "Të gjithë në grup e shohin përshkrimin, dhe kushdo që e hap linkun e ftesës së tij.",
   "photo.updated": "Foto e grupit u përditësua",
   "photo.removed": "Foto e grupit u hoq",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "Planifiko",
   "action.addPeople": "Shto persona",
-  addNoMatch: "Asnjë në Parley nuk përputhet me këtë.",
-  added: "U shtua {name}",
-  addedSomeone: "U shtuan ata",
-  shortcutAdded: "Shkurtorja u shtua te Bisedat",
-  shortcutHint: "Shfaqet në krye të Bisedave",
-  disappearingAfter: "Pas {length}",
-  permissions: "Lejet e grupit",
-  export: "Eksporto bisedën",
+  "addNoMatch": "Asnjë në Parley nuk përputhet me këtë.",
+  "added": "U shtua {name}",
+  "addedSomeone": "U shtuan ata",
+  "shortcutAdded": "Shkurtorja u shtua te Bisedat",
+  "shortcutHint": "Shfaqet në krye të Bisedave",
+  "disappearingAfter": "Pas {length}",
+  "permissions": "Lejet e grupit",
+  "export": "Eksporto bisedën",
   "joinApproval.title": "Mirato anëtarët e rinj",
   "joinApproval.onHint": "Personat që bashkohen me linkun presin që një administrator t’i miratojë.",
   "joinApproval.offHint": "Kushdo me linkun e ftesës mund të bashkohet.",
@@ -52,8 +52,8 @@ export const sq: Translation<typeof en> = {
   "privacy.onHint": "Eksportimi, përcjellja dhe ruajtja e medias janë të fikura këtu.",
   "privacy.offHint": "Ndalo eksportimin, përcjelljen dhe ruajtjen e medias nga kjo bisedë.",
   "privacy.adminsOnly": "Vetëm administratorët mund ta ndryshojnë këtë.",
-  exported: "Biseda u eksportua",
-  exportFile: "{name} - eksporti i bisedës.txt",
+  "exported": "Biseda u eksportua",
+  "exportFile": "{name} - eksporti i bisedës.txt",
   "media.title": "Media, lidhje dhe dokumente",
   "media.none": "Ende nuk është ndarë asnjë foto",
   "media.photos_one": "{count} foto",
@@ -71,6 +71,13 @@ export const sq: Translation<typeof en> = {
   "encryption.explain": "Krahasoni këta numra me {name} në telefonin e tij. Nëse përputhen, vetëm ju dy mund ta lexoni këtë bisedë.",
   "encryption.working": "Po llogaritet numri…",
   "encryption.failed": "Numri nuk mundi të llogaritej. Provoni përsëri pas pak.",
+  "encryption.groupTitle": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj",
+  "encryption.groupExplain": "Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë. As serveri i Parley nuk mundet.",
+  "encryption.groupSealed": "Të enkriptuara nga skaji në skaj",
+  "encryption.groupMessages": "Mesazhet, fotot, videot, mesazhet zanore dhe dokumentet",
+  "encryption.groupPolls": "Sondazhet dhe vendndodhjet e ndara",
+  "encryption.groupCalls": "Telefonatat zanore dhe me video",
+  "encryption.groupName": "Emri dhe përshkrimi i grupit",
   "block.title": "Të bllokohet {name}?",
   "block.body": "Ata nuk mund t’ju shkruajnë ose telefonojnë, dhe nuk do të shihni përditësimet e njëri-tjetrit.",
   "block.action": "Blloko",
@@ -166,9 +173,9 @@ export const sq: Translation<typeof en> = {
   "keys.mute": "Hesht ose aktivizo një video",
   "keys.closeUpdates": "Mbyll përditësimet",
   "keys.note": "Shkurtoret e shkrimit funksionojnë me tastierë kompjuteri. Në telefon, tasti kthim shton një rresht.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Dokumente",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Ende nuk ka mesazhe zanore",
   "media.emptyAudioText": "Mesazhet zanore të ndara në këtë bisedë shfaqen këtu.",
   "media.tabLinks": "Lidhje",
@@ -178,7 +185,7 @@ export const sq: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumentet e ndara në këtë bisedë shfaqen këtu.",
   "media.emptyLinks": "Ende nuk ka lidhje",
   "media.emptyLinksText": "Lidhjet e dërguara në këtë bisedë shfaqen këtu.",
-  starredNone: "Asnjë",
+  "starredNone": "Asnjë",
   "bannerView": "Shiko banderolën e {name}",
   "section.chat": "Cilësimet e bisedës",
   "section.privacy": "Privatësia dhe siguria",
@@ -236,7 +243,7 @@ export const sq: Translation<typeof en> = {
   "report.introContact": "Çfarë nuk shkon? Zgjidhni arsyen më të afërt. {name} nuk njoftohet që e keni raportuar.",
   "report.introGroup": "Çfarë nuk shkon? Zgjidhni arsyen më të afërt. Grupi nuk njoftohet që e keni raportuar.",
   "report.reasonLabel": "Arsyeja",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Reklama të padëshiruara, lidhje, ose i njëjti mesazh përsëri e përsëri",
   "report.reason.scam": "Mashtrim ose lajm i rremë",
   "report.reason.scamText": "Kërkon para, kode ose fjalëkalime, ose shtiret si dikush tjetër",
@@ -303,55 +310,48 @@ export const sq: Translation<typeof en> = {
   "delete.reportText": "Thuaji Parley çfarë nuk shkon, pastaj fshi bisedën.",
   "delete.groupReport": "Raporto, largohu dhe fshi",
   "delete.groupReportText": "Thuaji Parley çfarë nuk shkon përpara se të largoheni.",
-  "encryption.groupTitle": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj",
-  "encryption.groupExplain": "Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë. As serveri i Parley nuk mundet.",
-  "encryption.groupSealed": "Të enkriptuara nga skaji në skaj",
-  "encryption.groupMessages": "Mesazhet, fotot, videot, mesazhet zanore dhe dokumentet",
-  "encryption.groupPolls": "Sondazhet dhe vendndodhjet e ndara",
-  "encryption.groupCalls": "Telefonatat zanore dhe me video",
-  "encryption.groupName": "Emri dhe përshkrimi i grupit",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Njoftimet",
+  "notify.tone": "Toni i mesazhit",
+  "notify.default": "Parazgjedhja ({name})",
+  "notify.silent": "Pa zë",
+  "notify.silentHint": "Pa zë ose dridhje; njoftimet vijnë në heshtje",
+  "notify.play": "Luaj {name}",
+  "notify.vibrate": "Dridhja",
+  "notify.vibrateDefault": "Parazgjedhja",
+  "notify.vibrateOff": "Joaktive",
+  "notify.vibrateShort": "E shkurtër",
+  "notify.vibrateLong": "E gjatë",
+  "notify.vibrateNone": "Kjo pajisje nuk dridhet për Parley. Zgjedhja vlen prapë në telefonin tuaj.",
+  "notify.vibrateHint": "Një mesazh në këtë bisedë dridhet kështu ndërsa Parley është i hapur, dhe njoftimet e tij bëjnë të njëjtën gjë aty ku e lejon telefoni.",
+  "notify.summary": "{tone} · dridhje: {vibration}",
+  "notify.note": "Vetëm për këtë bisedë, në të gjitha pajisjet tuaja. Kur Parley është i mbyllur, njoftimet përdorin zërin e vetë telefonit dhe vijnë në heshtje kur biseda është vendosur në “Pa zë”.",
+  "common.title_one": "{count} grup i përbashkët",
+  "common.title_other": "{count} grupe të përbashkëta",
+  "common.none": "Asnjë grup i përbashkët",
+  "common.create": "Krijo grup me {name}",
+  "common.all_one": "Shiko të gjitha ({count})",
+  "common.all_other": "Shiko të gjitha ({count})",
+  "common.less": "Shfaq më pak",
+  "common.justYou": "Ju dhe {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reagime",
+  "encryption.groupOpen": "Ende nuk janë të enkriptuara nga skaji në skaj: fotoja e grupit, kush është në grup dhe kush janë administratorët e tij, dhe cilat mesazhe janë të fiksuara (jo çfarë thonë).",
+  "encryption.tabCode": "Kodi",
+  "encryption.tabScan": "Skano",
+  "encryption.qrLabel": "Numri juaj i sigurisë me {name}, si kod QR",
+  "encryption.explainScan": "Skanoni kodin në telefonin e {name}, ose krahasoni numrat. Nëse përputhen, vetëm ju të dy mund ta lexoni këtë bisedë.",
+  "encryption.verified": "E verifikuar",
+  "encryption.unverify": "Pastro",
+  "encryption.markVerified": "Shëno si të verifikuar",
+  "encryption.pointCamera": "Drejtojeni kamerën te kodi në telefonin e {name}",
+  "encryption.scanAgain": "Skano përsëri",
+  "encryption.scan.match": "Numri i sigurisë u verifikua",
+  "encryption.scan.matchBody": "Përputhet me atë të {name}. Askush nuk është mes jush të dyve.",
+  "encryption.scan.mismatch": "Numrat nuk përputhen",
+  "encryption.scan.mismatchBody": "Sigurohuni që është kodi nga biseda e {name} me ju. Nëse njëri nga ju sapo ka hyrë diku të re, mbylleni këtë dhe hapeni përsëri në të dy telefonat.",
+  "encryption.scan.other": "Ky nuk është numër sigurie",
+  "encryption.scan.otherBody": "Kërkojini {name} të hapë numrin e sigurisë së bisedës suaj dhe të tregojë kodin.",
+  "encryption.scan.noCamera": "Kamera nuk është e disponueshme",
+  "encryption.scan.noCameraBody": "Lejoni kamerën për Parley, ose krahasoni numrat me {name}.",
 };

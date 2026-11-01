@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const ha: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Tashoshi",
+  "title": "Tashoshi",
+  "create": "Ƙirƙiri tasha",
+  "filter": "Tace tashoshi",
+  "following": "Kuna bi",
+  "discover": "Gano",
+  "followingEmpty": "Tashoshin da kuke bi za su bayyana a nan.",
+  "discoverEmpty": "Babu tashoshin da za a gano tukuna.",
+  "noMatch": "Babu tashar da ta dace da “{query}”.",
+  "noPosts": "Babu wallafe-wallafe tukuna",
+  "picture": "Hoto",
+  "unread": "Sababbin wallafe-wallafe",
+  "muted": "An kashe sauti",
+  "followers_one": "Mai bi {count}",
+  "followers_other": "Masu bi {count}",
+  "follow": "Bi",
+  "emptyTitle": "Babu tashar da aka buɗe",
+  "emptyText": "Tasha wuri ne da mutane ke bi don karanta abin da kuke wallafawa. Zaɓi ɗaya daga hagu, ko ku ƙirƙiri naku.",
+  "feed.ownerTag": "Tasharku",
+  "feed.unfollow": "Daina bi",
+  "feed.mute": "Kashe sautin tasha",
+  "feed.unmute": "Kunna sautin tasha",
+  "feed.more": "Ƙari",
+  "feed.copyLink": "Kwafi hanyar haɗi",
+  "feed.linkCopied": "An kwafi hanyar haɗin",
+  "feed.linkFailed": "Ba a iya kwafi hanyar haɗin ba. Ku kwafe ta daga mashigin adireshi.",
+  "feed.report": "Kai rahoton tasha",
+  "feed.followHint": "Ku bi wannan tasha don karanta wallafe-wallafenta.",
+  "feed.emptyOwner": "Ba a wallafa komai ba tukuna. Mutanen da ke bin wannan tasha za su ga abin da kuka wallafa a nan.",
+  "feed.emptyFollower": "Ba a wallafa komai ba tukuna.",
+  "feed.missingTitle": "Ba a samu tashar ba",
+  "feed.missingText": "Ku duba hanyar haɗin, ko ku zaɓi wata tasha.",
+  "feed.unfollowTitle": "A daina bin {name}?",
+  "feed.unfollowText": "Ba za ku ga wallafe-wallafenta ba sai kun sake bin ta.",
+  "feed.reportTitle": "A kai rahoton {name}?",
+  "feed.reportText": "Rahotonku yana zuwa ga ƙungiyar Parley don dubawa. Ba a gaya wa mai tashar wanda ya aika shi ba.",
+  "feed.reportSend": "Kai rahoto",
+  "feed.reported": "Na gode. An aika rahotonku.",
+  "feed.followed": "Kuna bin {name}",
+  "feed.unfollowed": "Kun daina bin {name}",
+  "feed.muted": "An kashe sautin {name}",
+  "feed.unmuted": "An kunna sautin {name}",
+  "post.picture": "Hoto daga {name}",
+  "post.addReaction": "Ƙara martani",
+  "post.chooseReaction": "Zaɓi martani",
+  "composer.placeholder": "Rubuta wallafa",
+  "composer.attach": "Haɗa hoto",
+  "composer.remove": "Cire hoto",
+  "composer.post": "Wallafa",
+  "composer.posting": "Ana wallafawa…",
+  "create.title": "Ƙirƙiri tasha",
+  "create.name": "Sunan tasha",
+  "create.description": "Bayani (ba dole ba ne)",
+  "create.visibility": "Wa zai iya samunta",
+  "create.discoverable": "Ana iya ganowa",
+  "create.discoverableText": "Tana bayyana a Gano ga kowa a Parley.",
+  "create.linkOnly": "Hanyar gayyata kawai",
+  "create.linkOnlyText": "Masu hanyar haɗin ne kawai za su iya samunta.",
+  "create.note": "Duk wanda ke bin wannan tasha zai iya karanta wallafe-wallafenta. Ba a ɓoye wallafe-wallafe daga ƙarshe zuwa ƙarshe kamar hirarraki ba.",
+  "create.submit": "Ƙirƙiri",
+  "create.creating": "Ana ƙirƙira…",
+  "create.ready": "{name} ta shirya",
+  "post.menu": "Zaɓuɓɓukan wallafa",
+  "post.edit": "Gyara",
+  "post.editTitle": "Gyara wallafa",
+  "post.editNote": "Masu bi za su ga an gyara ta.",
+  "post.edited": "An sabunta wallafar",
+  "post.editedAt": "An gyara · {time}",
+  "post.deleteTitle": "A goge wannan wallafa?",
+  "post.deleteText": "Ana cire ta ga duk masu bin wannan tasha, tare da martanin da aka yi mata.",
+  "post.deleted": "An goge wallafar",
+  "post.copied": "An kwafa",
+  "post.views_one": "Mai bi {count} ya gani",
+  "post.views_other": "Masu bi {count} sun gani",
 };

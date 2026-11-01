@@ -66,6 +66,37 @@ export const sq: Translation<typeof en> = {
   "admin.everyone": "Të gjithë",
   "admin.onlyAdmins": "Vetëm administratorët",
   "admin.note": "Administratorët mund t’i bëjnë gjithmonë të gjitha këto. Ndryshimet shfaqen në grup për të gjithë.",
+  "admin.tags": "Vendos etiketat e anëtarëve",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Të gjithë: çdo anëtar vendos etiketën e vet, dhe administratorët mund të vendosin etiketën e kujtdo. Vetëm administratorët: vetëm administratorët vendosin etiketa.",
+  "tags.yours": "Etiketa juaj e anëtarit",
+  "tags.addHint": "Një etiketë e shkurtër pranë emrit tuaj këtu, si “Arkëtar”",
+  "tags.label": "Etiketa e anëtarit",
+  "tags.hint": "Të gjithë në grup e shohin pranë emrit, te mesazhet dhe te lista e anëtarëve. Është e mbyllur me çelësin e grupit, ashtu si emri i grupit. Lëreni bosh për ta hequr.",
+  "tags.forName": "Etiketa e anëtarit për {name}",
+  "tags.set": "Vendos etiketën e anëtarit",
+  "tags.edit": "Redakto etiketën e anëtarit",
+  "tags.clear": "Hiq etiketën e anëtarit",
+  "tags.saved": "Etiketa e anëtarit u ruajt",
+  "tags.cleared": "Etiketa e anëtarit u hoq",
+  "tags.noKey": "Kjo pajisje nuk e lexon dot ende çelësin e këtij grupi, ndaj etiketat nuk mund të vendosen që këtu.",
+  "share.title": "Të shtohet {name}?",
+  "share.lead": "{name} do të shtohet te {group}.",
+  "share.history": "Ndaj mesazhet e fundit",
+  "share.none": "Mos ndaj",
+  "share.day": "24 orët e fundit",
+  "share.week": "7 ditët e fundit",
+  "share.hundred": "100 mesazhet e fundit",
+  "share.messages_one": "{count} mesazh",
+  "share.messages_other": "{count} mesazhe",
+  "share.countNone": "Asnjë",
+  "share.note": "Ndahen nga kjo pajisje dhe janë të mbyllura vetëm për pajisjet e {name}: serveri i Parley nuk mund t’i lexojë. Grupi shikon që keni ndarë mesazhe të fundit.",
+  "share.add": "Shto",
+  "share.addShare": "Shto dhe ndaj",
+  "share.done_one": "U shtua {name} dhe u nda {count} mesazh i fundit",
+  "share.done_other": "U shtua {name} dhe u ndanë {count} mesazhe të fundit",
+  "share.failed": "{name} u shtua, por mesazhet e fundit nuk u ndanë dot.",
   "summary.none": "Të gjithë mund të redaktojnë informacionin, të dërgojnë dhe të shtojnë persona",
   "summary.e": "Vetëm administratorët mund të redaktojnë informacionin",
   "summary.s": "Vetëm administratorët mund të dërgojnë",
@@ -87,10 +118,10 @@ export const sq: Translation<typeof en> = {
   "refused.sent": "Lidhja e ftesës u dërgua",
   "refused.sentTo_one": "Lidhja e ftesës u dërgua te {count} person",
   "refused.sentTo_other": "Lidhja e ftesës u dërgua te {count} persona",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} marrës",
   "broadcast.recipients_other": "{count} marrës",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} dhe {count} të tjerë",
   "broadcast.chosen": "Të zgjedhur",
   "broadcast.remove": "Hiq {name}",
@@ -125,9 +156,9 @@ export const sq: Translation<typeof en> = {
   "broadcast.readBy": "Lexuar nga",
   "broadcast.deliveredTo": "Dërguar te",
   "broadcast.notDelivered": "Ende pa u dërguar",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Duke dërguar te {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Kthehu te lista",
   "broadcast.subtitle": "Lista e transmetimit · {recipients}",
   "broadcast.created": "Krijuar {when}",
@@ -138,50 +169,21 @@ export const sq: Translation<typeof en> = {
   "invite.scan": "Skanoni me kamerën e telefonit për t’u bashkuar me {name}.",
   "invite.sendTitle": "Dërgo ftesën te…",
   "invite.sent": "Ftesa u dërgua te {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Dikush jashtë kontakteve tuaja ju shtoi në këtë grup",
+  "safety.about": "Rreth këtij grupi",
+  "safety.addedBy": "{name} ju shtoi",
+  "safety.notContact": "Nuk është në kontaktet tuaja",
+  "safety.members_one": "{count} anëtar",
+  "safety.members_other": "{count} anëtarë",
+  "safety.contactsIn_one": "{names} nga kontaktet tuaja është në të",
+  "safety.contactsIn_other": "{count} nga kontaktet tuaja janë në të, përfshirë {names}",
+  "safety.noContacts": "Asnjë nga kontaktet tuaja nuk është në të",
+  "safety.made": "U krijua {when}",
+  "safety.madeOn": "U krijua më {date}",
+  "safety.community": "Pjesë e komunitetit {name}",
+  "safety.warning": "Mashtruesit i shtojnë njerëzit në grupe për të ndarë oferta të rreme pune, këshilla investimi dhe linke. Nëse nuk e dini kush ju shtoi, largohuni pa e hapur.",
+  "safety.exit": "Dil nga grupi",
+  "safety.stay": "Qëndro",
+  "safety.quiet": "Mesazhet e saj mbeten të fshehura dhe nuk bën zë derisa ta zgjidhni ju.",
+  "safety.left": "U larguat nga grupi",
 };

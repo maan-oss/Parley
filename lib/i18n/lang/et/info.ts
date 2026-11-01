@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const et: Translation<typeof en> = {
-  gone: "See vestlus ei ole enam siin.",
-  lockedChat: "Lukustatud vestlus",
-  groupInfo: "Grupi teave",
-  contactInfo: "Kontakti teave",
-  channelInfo: "Kanali teave",
-  backToChat: "Tagasi vestluse juurde",
-  them: "nad",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "{count} liige",
-  members_other: "{count} liiget",
+  "gone": "See vestlus ei ole enam siin.",
+  "lockedChat": "Lukustatud vestlus",
+  "groupInfo": "Grupi teave",
+  "contactInfo": "Kontakti teave",
+  "channelInfo": "Kanali teave",
+  "backToChat": "Tagasi vestluse juurde",
+  "them": "nad",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
+  "members_one": "{count} liige",
+  "members_other": "{count} liiget",
   "subtitle.group_one": "Grupp · {count} liige",
   "subtitle.group_other": "Grupp · {count} liiget",
   "subtitle.channel_one": "Kanal · {count} liige",
   "subtitle.channel_other": "Kanal · {count} liiget",
-  partOf: "Kogukonna {name} osa",
-  editName: "Muuda grupi nime",
-  editDescription: "Muuda grupi kirjeldust",
+  "partOf": "Kogukonna {name} osa",
+  "editName": "Muuda grupi nime",
+  "editDescription": "Muuda grupi kirjeldust",
   "description.add": "Lisa grupi kirjeldus",
   "description.addHint": "Ütelge inimestele, milleks grupp on",
-  groupName: "Grupi nimi",
-  groupDescription: "Grupi kirjeldus",
-  descriptionLabel: "Kirjeldus",
-  descriptionHint: "Kirjeldust näevad kõik grupis ja igaüks, kes avab grupi kutselingi.",
+  "groupName": "Grupi nimi",
+  "groupDescription": "Grupi kirjeldus",
+  "descriptionLabel": "Kirjeldus",
+  "descriptionHint": "Kirjeldust näevad kõik grupis ja igaüks, kes avab grupi kutselingi.",
   "photo.updated": "Grupi foto uuendati",
   "photo.removed": "Grupi foto eemaldati",
   "action.audio": "Heli",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Plaanida",
   "action.addPeople": "Lisa inimesi",
-  addNoMatch: "Parleys pole sellele vastavat inimest.",
-  added: "Lisati {name}",
-  addedSomeone: "Lisati nad",
-  shortcutAdded: "Otsetee lisati vestlustesse",
-  shortcutHint: "Kuvatakse vestluste ülaosas",
-  disappearingAfter: "Pärast {length}",
-  permissions: "Grupi load",
-  export: "Ekspordi vestlus",
+  "addNoMatch": "Parleys pole sellele vastavat inimest.",
+  "added": "Lisati {name}",
+  "addedSomeone": "Lisati nad",
+  "shortcutAdded": "Otsetee lisati vestlustesse",
+  "shortcutHint": "Kuvatakse vestluste ülaosas",
+  "disappearingAfter": "Pärast {length}",
+  "permissions": "Grupi load",
+  "export": "Ekspordi vestlus",
   "joinApproval.title": "Kinnita uued liikmed",
   "joinApproval.onHint": "Kutselingiga liitujad ootavad, kuni admin nad kinnitab.",
   "joinApproval.offHint": "Kutselingiga saab liituda igaüks.",
@@ -52,8 +52,8 @@ export const et: Translation<typeof en> = {
   "privacy.onHint": "Eksport, edasisaatmine ja meedia salvestamine on siin välja lülitatud.",
   "privacy.offHint": "Lõpeta selle vestluse eksport, edasisaatmine ja meedia salvestamine.",
   "privacy.adminsOnly": "Seda saavad muuta ainult adminid.",
-  exported: "Vestlus eksporditi",
-  exportFile: "{name} - vestluse eksport.txt",
+  "exported": "Vestlus eksporditi",
+  "exportFile": "{name} - vestluse eksport.txt",
   "media.title": "Meedia, lingid ja dokumendid",
   "media.none": "Fotosid pole veel jagatud",
   "media.photos_one": "{count} foto",
@@ -71,6 +71,13 @@ export const et: Translation<typeof en> = {
   "encryption.explain": "Võrrelge neid numbreid kontaktiga {name} tema telefonis. Kui need ühtivad, saate selle vestluse lugeda ainult teie kaks.",
   "encryption.working": "Arvutan numbrit…",
   "encryption.failed": "Numbrit ei õnnestunud arvutada. Proovige hetke pärast uuesti.",
+  "encryption.groupTitle": "Sõnumid ja kõned on otsast-lõpuni krüptitud",
+  "encryption.groupExplain": "Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada. Isegi Parley server ei saa.",
+  "encryption.groupSealed": "Otsast-lõpuni krüptitud",
+  "encryption.groupMessages": "Sõnumid, fotod, videod, häälsõnumid ja dokumendid",
+  "encryption.groupPolls": "Küsitlused ja jagatud asukohad",
+  "encryption.groupCalls": "Hääl- ja videokõned",
+  "encryption.groupName": "Grupi nimi ja kirjeldus",
   "block.title": "Kas blokeerida {name}?",
   "block.body": "Nad ei saa teile sõnumeid kirjutada ega helistada ning te ei näe üksteise uuendusi.",
   "block.action": "Blokeeri",
@@ -178,7 +185,7 @@ export const et: Translation<typeof en> = {
   "media.emptyDocsText": "Selles vestluses jagatud dokumendid ilmuvad siia.",
   "media.emptyLinks": "Linke pole veel",
   "media.emptyLinksText": "Selles vestluses saadetud lingid ilmuvad siia.",
-  starredNone: "Puudub",
+  "starredNone": "Puudub",
   "bannerView": "Vaata {name} bännerit",
   "section.chat": "Vestluse seaded",
   "section.privacy": "Privaatsus ja turvalisus",
@@ -303,55 +310,48 @@ export const et: Translation<typeof en> = {
   "delete.reportText": "Öelge Parley'le, mis on valesti, ja kustutage seejärel vestlus.",
   "delete.groupReport": "Teata, lahku ja kustuta",
   "delete.groupReportText": "Öelge Parley'le, mis on valesti, enne kui lahkute.",
-  "encryption.groupTitle": "Sõnumid ja kõned on otsast-lõpuni krüptitud",
-  "encryption.groupExplain": "Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada. Isegi Parley server ei saa.",
-  "encryption.groupSealed": "Otsast-lõpuni krüptitud",
-  "encryption.groupMessages": "Sõnumid, fotod, videod, häälsõnumid ja dokumendid",
-  "encryption.groupPolls": "Küsitlused ja jagatud asukohad",
-  "encryption.groupCalls": "Hääl- ja videokõned",
-  "encryption.groupName": "Grupi nimi ja kirjeldus",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Teavitused",
+  "notify.tone": "Sõnumi toon",
+  "notify.default": "Vaikimisi ({name})",
+  "notify.silent": "Hääletu",
+  "notify.silentHint": "Ilma heli ja vibreerimiseta; teavitused saabuvad vaikselt",
+  "notify.play": "Esita: {name}",
+  "notify.vibrate": "Vibreerimine",
+  "notify.vibrateDefault": "Vaikimisi",
+  "notify.vibrateOff": "Väljas",
+  "notify.vibrateShort": "Lühike",
+  "notify.vibrateLong": "Pikk",
+  "notify.vibrateNone": "See seade ei vibreeri Parley jaoks. Valik kehtib siiski teie telefonis.",
+  "notify.vibrateHint": "Selle vestluse sõnum vibreerib nii, kui Parley on avatud, ja selle teavitused teevad seda seal, kus telefon seda lubab.",
+  "notify.summary": "{tone} · {vibration} vibreerimine",
+  "notify.note": "Ainult selle vestluse jaoks, kõigis teie seadmetes. Teavitused, kui Parley on suletud, kasutavad telefoni enda heli ja saabuvad vaikselt, kui vestlus on seatud hääletuks.",
+  "common.title_one": "{count} ühine grupp",
+  "common.title_other": "{count} ühist gruppi",
+  "common.none": "Ühiseid gruppe pole",
+  "common.create": "Loo grupp kasutajaga {name}",
+  "common.all_one": "Vaata kõiki ({count})",
+  "common.all_other": "Vaata kõiki ({count})",
+  "common.less": "Näita vähem",
+  "common.justYou": "Teie ja {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaktsioonid",
+  "encryption.groupOpen": "Pole veel otsast-lõpuni krüptitud: grupi foto, kes grupis on ja kes on selle adminid ning millised sõnumid on kinnitatud (mitte see, mida need ütlevad).",
+  "encryption.tabCode": "Kood",
+  "encryption.tabScan": "Skaneeri",
+  "encryption.qrLabel": "Teie turvanumber kasutajaga {name} QR-koodina",
+  "encryption.explainScan": "Skaneerige kood kasutaja {name} telefonis või võrrelge numbreid. Kui need ühtivad, saate seda vestlust lugeda ainult teie kaks.",
+  "encryption.verified": "Kinnitatud",
+  "encryption.unverify": "Tühista",
+  "encryption.markVerified": "Märgi kinnitatuks",
+  "encryption.pointCamera": "Suunake kaamera kasutaja {name} telefoni koodile",
+  "encryption.scanAgain": "Skaneeri uuesti",
+  "encryption.scan.match": "Turvanumber kinnitatud",
+  "encryption.scan.matchBody": "See ühtib kasutaja {name} numbriga. Teie kahe vahel ei ole kedagi.",
+  "encryption.scan.mismatch": "Numbrid ei ühti",
+  "encryption.scan.mismatchBody": "Veenduge, et see on kood kasutaja {name} vestlusest teiega. Kui keegi teist logis just kuskil uues kohas sisse, sulgege see ja avage see mõlemas telefonis uuesti.",
+  "encryption.scan.other": "See ei ole turvanumber",
+  "encryption.scan.otherBody": "Paluge kasutajal {name} avada teie vestluse turvanumber ja näidata koodi.",
+  "encryption.scan.noCamera": "Kaamera ei ole saadaval",
+  "encryption.scan.noCameraBody": "Lubage Parleyle kaamera või võrrelge selle asemel numbreid kasutajaga {name}.",
 };

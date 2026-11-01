@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const lv: Translation<typeof en> = {
-  gone: "Šī tērzēšana vairs nepastāv.",
-  lockedChat: "Slēgta tērzēšana",
-  groupInfo: "Grupas informācija",
-  contactInfo: "Kontakta informācija",
-  channelInfo: "Kanāla informācija",
-  backToChat: "Atpakaļ uz tērzēšanu",
-  them: "šo personu",
-  admin: "Administrators",
-  memberAdmin: "{name}, administrators",
-  members_zero: "{count} dalībnieku",
-  members_one: "{count} dalībnieks",
-  members_other: "{count} dalībnieki",
-  "subtitle.group_zero": "Grupa · {count} dalībnieku",
+  "gone": "Šī tērzēšana vairs nepastāv.",
+  "lockedChat": "Slēgta tērzēšana",
+  "groupInfo": "Grupas informācija",
+  "contactInfo": "Kontakta informācija",
+  "channelInfo": "Kanāla informācija",
+  "backToChat": "Atpakaļ uz tērzēšanu",
+  "them": "šo personu",
+  "admin": "Administrators",
+  "memberAdmin": "{name}, administrators",
+  "members_one": "{count} dalībnieks",
+  "members_other": "{count} dalībnieki",
+  "members_zero": "{count} dalībnieku",
   "subtitle.group_one": "Grupa · {count} dalībnieks",
   "subtitle.group_other": "Grupa · {count} dalībnieki",
-  "subtitle.channel_zero": "Kanāls · {count} dalībnieku",
+  "subtitle.group_zero": "Grupa · {count} dalībnieku",
   "subtitle.channel_one": "Kanāls · {count} dalībnieks",
   "subtitle.channel_other": "Kanāls · {count} dalībnieki",
-  partOf: "Daļa no {name}",
-  editName: "Rediģēt grupas nosaukumu",
-  editDescription: "Rediģēt grupas aprakstu",
+  "subtitle.channel_zero": "Kanāls · {count} dalībnieku",
+  "partOf": "Daļa no {name}",
+  "editName": "Rediģēt grupas nosaukumu",
+  "editDescription": "Rediģēt grupas aprakstu",
   "description.add": "Pievienot grupas aprakstu",
   "description.addHint": "Pastāstiet cilvēkiem, kam paredzēta grupa",
-  groupName: "Grupas nosaukums",
-  groupDescription: "Grupas apraksts",
-  descriptionLabel: "Apraksts",
-  descriptionHint: "Visi grupas dalībnieki redz aprakstu, kā arī ikviens, kas atver tās uzaicinājuma saiti.",
+  "groupName": "Grupas nosaukums",
+  "groupDescription": "Grupas apraksts",
+  "descriptionLabel": "Apraksts",
+  "descriptionHint": "Visi grupas dalībnieki redz aprakstu, kā arī ikviens, kas atver tās uzaicinājuma saiti.",
   "photo.updated": "Grupas fotoattēls atjaunināts",
   "photo.removed": "Grupas fotoattēls noņemts",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "Ieplānot",
   "action.addPeople": "Pievienot cilvēkus",
-  addNoMatch: "Parley neviens neatbilst šim meklējumam.",
-  added: "Pievienots {name}",
-  addedSomeone: "Pievienots",
-  shortcutAdded: "Saīsne pievienota tērzēšanām",
-  shortcutHint: "Tiek rādīta tērzēšanu augšdaļā",
-  disappearingAfter: "Pēc {length}",
-  permissions: "Grupas atļaujas",
-  export: "Eksportēt tērzēšanu",
+  "addNoMatch": "Parley neviens neatbilst šim meklējumam.",
+  "added": "Pievienots {name}",
+  "addedSomeone": "Pievienots",
+  "shortcutAdded": "Saīsne pievienota tērzēšanām",
+  "shortcutHint": "Tiek rādīta tērzēšanu augšdaļā",
+  "disappearingAfter": "Pēc {length}",
+  "permissions": "Grupas atļaujas",
+  "export": "Eksportēt tērzēšanu",
   "joinApproval.title": "Apstiprināt jaunos dalībniekus",
   "joinApproval.onHint": "Cilvēki, kas pievienojas ar saiti, gaida administratora apstiprinājumu.",
   "joinApproval.offHint": "Ikviens ar uzaicinājuma saiti var pievienoties.",
@@ -55,16 +55,16 @@ export const lv: Translation<typeof en> = {
   "privacy.onHint": "Šeit eksportēšana, pārsūtīšana un multivides saglabāšana ir izslēgta.",
   "privacy.offHint": "Pārtraukt šīs tērzēšanas eksportēšanu, pārsūtīšanu un multivides saglabāšanu.",
   "privacy.adminsOnly": "To var mainīt tikai administratori.",
-  exported: "Tērzēšana eksportēta",
-  exportFile: "{name} - tērzēšanas eksports.txt",
+  "exported": "Tērzēšana eksportēta",
+  "exportFile": "{name} - tērzēšanas eksports.txt",
   "media.title": "Multivide, saites un dokumenti",
   "media.none": "Vēl nav kopīgotu fotoattēlu",
-  "media.photos_zero": "{count} fotoattēlu",
   "media.photos_one": "{count} fotoattēls",
   "media.photos_other": "{count} fotoattēli",
-  "media.documents_zero": "{count} dokumentu",
+  "media.photos_zero": "{count} fotoattēlu",
   "media.documents_one": "{count} dokuments",
   "media.documents_other": "{count} dokumenti",
+  "media.documents_zero": "{count} dokumentu",
   "clear.title": "Notīrīt šo tērzēšanu?",
   "clear.body": "Ziņas tiks noņemtas no jūsu šīs tērzēšanas kopijas.",
   "clear.action": "Notīrīt tērzēšanu",
@@ -76,6 +76,13 @@ export const lv: Translation<typeof en> = {
   "encryption.explain": "Salīdziniet šos numurus ar {name} tālrunī. Ja tie sakrīt, šo tērzēšanu var lasīt tikai jūs abi.",
   "encryption.working": "Aprēķina numuru…",
   "encryption.failed": "Numuru nevarēja aprēķināt. Pamēģiniet vēlreiz pēc brīža.",
+  "encryption.groupTitle": "Ziņas un zvani ir pilnībā šifrēti",
+  "encryption.groupExplain": "Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki. To nevar pat Parley serveris.",
+  "encryption.groupSealed": "Pilnībā šifrēts",
+  "encryption.groupMessages": "Ziņas, fotoattēli, video, balss ziņas un dokumenti",
+  "encryption.groupPolls": "Aptaujas un kopīgotās atrašanās vietas",
+  "encryption.groupCalls": "Balss un video zvani",
+  "encryption.groupName": "Grupas nosaukums un apraksts",
   "block.title": "Bloķēt {name}?",
   "block.body": "Viņi nevarēs jums rakstīt vai zvanīt, un jūs neredzēsiet viens otra atjauninājumus.",
   "block.action": "Bloķēt",
@@ -173,7 +180,7 @@ export const lv: Translation<typeof en> = {
   "keys.note": "Rakstīšanas saīsnes darbojas datora tastatūrā. Tālrunī taustiņš Return pievieno rindiņu.",
   "media.tabMedia": "Multivide",
   "media.tabDocs": "Dokumenti",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Vēl nav balss ziņu",
   "media.emptyAudioText": "Šajā tērzēšanā kopīgotās balss ziņas parādīsies šeit.",
   "media.tabLinks": "Saites",
@@ -183,7 +190,7 @@ export const lv: Translation<typeof en> = {
   "media.emptyDocsText": "Šajā tērzēšanā kopīgotie dokumenti parādīsies šeit.",
   "media.emptyLinks": "Vēl nav saišu",
   "media.emptyLinksText": "Šajā tērzēšanā nosūtītās saites parādīsies šeit.",
-  starredNone: "Nav",
+  "starredNone": "Nav",
   "bannerView": "Skatīt {name} baneri",
   "section.chat": "Tērzēšanas iestatījumi",
   "section.privacy": "Privātums un drošība",
@@ -220,25 +227,25 @@ export const lv: Translation<typeof en> = {
   "share.usernameCopied": "Lietotājvārds nokopēts",
   "export.hint": "Saglabāt ziņas teksta failā",
   "export.intro": "Šīs tērzēšanas kopija teksta failā",
-  "export.count_zero": "{count} ziņu",
   "export.count_one": "{count} ziņa",
   "export.count_other": "{count} ziņas",
+  "export.count_zero": "{count} ziņu",
   "export.range": "No {from} līdz {to}",
   "export.preview": "Tērzēšanas žurnāls",
-  "export.more_zero": "{count} iepriekšējo rindiņu nav rādītas",
   "export.more_one": "{count} iepriekšējā rindiņa nav rādīta",
   "export.more_other": "{count} iepriekšējās rindiņas nav rādītas",
+  "export.more_zero": "{count} iepriekšējo rindiņu nav rādītas",
   "export.emptyTitle": "Vēl nav ko eksportēt",
   "export.emptyText": "Kad šajā tērzēšanā tiks nosūtītas ziņas, tās parādīsies šeit kā žurnāls.",
   "export.incText": "Katra ziņa, kā arī tas, kas to nosūtīja un kad",
   "export.incEvents": "Grupas notikumi, piemēram, kas pievienojās vai pameta grupu",
   "export.incMedia": "Fotoattēli, video un faili tikai pēc nosaukuma",
   "export.incPrivate": "Saglabāts šajā ierīcē. Nevienam netiek paziņots.",
-  addedTo: "Jūs pievienojāt {name} grupai {group}",
-  nameHint: "Visi grupas dalībnieki redzēs jauno nosaukumu, kā arī rindiņu, ka to mainījāt jūs.",
-  nameSaved: "Grupas nosaukums atjaunināts",
-  descriptionSaved: "Apraksts atjaunināts",
-  descriptionRemoved: "Apraksts noņemts",
+  "addedTo": "Jūs pievienojāt {name} grupai {group}",
+  "nameHint": "Visi grupas dalībnieki redzēs jauno nosaukumu, kā arī rindiņu, ka to mainījāt jūs.",
+  "nameSaved": "Grupas nosaukums atjaunināts",
+  "descriptionSaved": "Apraksts atjaunināts",
+  "descriptionRemoved": "Apraksts noņemts",
   "report.titleName": "Ziņot par {name}",
   "report.introContact": "Kas nav kārtībā? Izvēlieties tuvāko iemeslu. {name} netiks paziņots, ka par viņu ziņojāt.",
   "report.introGroup": "Kas nav kārtībā? Izvēlieties tuvāko iemeslu. Grupai netiks paziņots, ka par to ziņojāt.",
@@ -310,55 +317,51 @@ export const lv: Translation<typeof en> = {
   "delete.reportText": "Pastāstiet Parley, kas nav kārtībā, un pēc tam dzēsiet tērzēšanu.",
   "delete.groupReport": "Ziņot, pamest un dzēst",
   "delete.groupReportText": "Pirms aiziešanas pastāstiet Parley, kas nav kārtībā.",
-  "encryption.groupTitle": "Ziņas un zvani ir pilnībā šifrēti",
-  "encryption.groupExplain": "Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki. To nevar pat Parley serveris.",
-  "encryption.groupSealed": "Pilnībā šifrēts",
-  "encryption.groupMessages": "Ziņas, fotoattēli, video, balss ziņas un dokumenti",
-  "encryption.groupPolls": "Aptaujas un kopīgotās atrašanās vietas",
-  "encryption.groupCalls": "Balss un video zvani",
-  "encryption.groupName": "Grupas nosaukums un apraksts",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Paziņojumi",
+  "notify.tone": "Ziņas signāls",
+  "notify.default": "Noklusējums ({name})",
+  "notify.silent": "Bez skaņas",
+  "notify.silentHint": "Bez skaņas un vibrācijas; paziņojumi ienāk klusi",
+  "notify.play": "Atskaņot: {name}",
+  "notify.vibrate": "Vibrācija",
+  "notify.vibrateDefault": "Noklusējums",
+  "notify.vibrateOff": "Izslēgta",
+  "notify.vibrateShort": "Īsa",
+  "notify.vibrateLong": "Gara",
+  "notify.vibrateNone": "Šī ierīce nevibrē Parley paziņojumiem. Izvēle joprojām attiecas uz jūsu tālruni.",
+  "notify.vibrateHint": "Ziņa šajā tērzēšanā vibrē šādi, kamēr Parley ir atvērts, un tās paziņojumi arī, ja to ļauj tālrunis.",
+  "notify.summary": "{tone} · vibrācija: {vibration}",
+  "notify.note": "Tikai šai tērzēšanai, visās jūsu ierīcēs. Paziņojumi, kamēr Parley ir aizvērts, izmanto paša tālruņa skaņu un ienāk klusi, ja tērzēšana ir iestatīta uz „Bez skaņas“.",
+  "common.title_one": "{count} kopīga grupa",
+  "common.title_other": "{count} kopīgas grupas",
+  "common.title_zero": "{count} kopīgu grupu",
+  "common.none": "Nav kopīgu grupu",
+  "common.create": "Izveidot grupu ar {name}",
+  "common.all_one": "Skatīt visus ({count})",
+  "common.all_other": "Skatīt visus ({count})",
+  "common.all_zero": "Skatīt visus ({count})",
+  "common.less": "Rādīt mazāk",
+  "common.justYou": "Jūs un {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_zero": "{names} +{count}",
+  "encryption.groupReactions": "Reakcijas",
+  "encryption.groupOpen": "Vēl nav šifrēts no gala līdz galam: grupas fotoattēls, tas, kas ir grupā un kas ir tās administratori, kā arī tas, kuras ziņas ir piespraustas (nevis to saturs).",
+  "encryption.tabCode": "Kods",
+  "encryption.tabScan": "Skenēt",
+  "encryption.qrLabel": "Jūsu drošības numurs ar {name} kā QR kods",
+  "encryption.explainScan": "Noskenējiet kodu {name} tālrunī vai salīdziniet numurus. Ja tie sakrīt, šo tērzēšanu var lasīt tikai jūs abi.",
+  "encryption.verified": "Pārbaudīts",
+  "encryption.unverify": "Notīrīt",
+  "encryption.markVerified": "Atzīmēt kā pārbaudītu",
+  "encryption.pointCamera": "Vērsiet kameru uz kodu {name} tālrunī",
+  "encryption.scanAgain": "Skenēt vēlreiz",
+  "encryption.scan.match": "Drošības numurs pārbaudīts",
+  "encryption.scan.matchBody": "Tas sakrīt ar {name} numuru. Starp jums abiem neviena nav.",
+  "encryption.scan.mismatch": "Numuri nesakrīt",
+  "encryption.scan.mismatchBody": "Pārliecinieties, ka tas ir kods no {name} tērzēšanas ar jums. Ja kāds no jums tikko pierakstījās jaunā vietā, aizveriet šo un atveriet to vēlreiz abos tālruņos.",
+  "encryption.scan.other": "Tas nav drošības numurs",
+  "encryption.scan.otherBody": "Palūdziet {name} atvērt jūsu tērzēšanas drošības numuru un parādīt kodu.",
+  "encryption.scan.noCamera": "Kamera nav pieejama",
+  "encryption.scan.noCameraBody": "Atļaujiet Parley izmantot kameru vai tā vietā salīdziniet numurus ar {name}.",
 };

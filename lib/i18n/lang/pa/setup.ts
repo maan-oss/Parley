@@ -14,12 +14,12 @@ export const pa: Translation<typeof en> = {
   "alerts.title": "ਅਲਰਟ ਚਾਹੀਦੇ ਹਨ?",
   "alerts.text": "ਤਾਂ ਜੋ ਤੁਸੀਂ ਕੋਈ ਸੁਨੇਹਾ ਜਾਂ ਕਾਲ ਨਾ ਗੁਆਓ।",
   "step.alerts": "ਅਲਰਟ",
-  label: "Parley ਸੈੱਟ ਕਰੋ",
-  labelAgain: "Parley ਦੁਬਾਰਾ ਸੈੱਟ ਕਰੋ",
-  close: "ਸੈੱਟਅੱਪ ਬੰਦ ਕਰੋ",
-  skipSetup: "ਸੈੱਟਅੱਪ ਛੱਡੋ",
-  finish: "ਮੁਕੰਮਲ ਕਰੋ",
-  progress: "ਕਦਮ {step} ਵਿੱਚੋਂ {total}",
+  "label": "Parley ਸੈੱਟ ਕਰੋ",
+  "labelAgain": "Parley ਦੁਬਾਰਾ ਸੈੱਟ ਕਰੋ",
+  "close": "ਸੈੱਟਅੱਪ ਬੰਦ ਕਰੋ",
+  "skipSetup": "ਸੈੱਟਅੱਪ ਛੱਡੋ",
+  "finish": "ਮੁਕੰਮਲ ਕਰੋ",
+  "progress": "ਕਦਮ {step} ਵਿੱਚੋਂ {total}",
   "stepper.done": "{step}: ਹੋ ਗਿਆ। ਉਸ 'ਤੇ ਵਾਪਸ ਜਾਓ",
   "stepper.current": "{step}: ਮੌਜੂਦਾ ਕਦਮ",
   "stepper.next": "{step}: ਅਜੇ ਨਹੀਂ",
@@ -27,7 +27,7 @@ export const pa: Translation<typeof en> = {
   "alerts.list": "ਤੁਹਾਨੂੰ ਇਹਨਾਂ ਬਾਰੇ ਪਤਾ ਲੱਗੇਗਾ",
   "alerts.messages": "ਨਵੇਂ ਸੁਨੇਹੇ, ਇੱਕ-ਇੱਕ ਚੈਟ ਅਤੇ ਗਰੁੱਪਾਂ ਵਿੱਚ",
   "alerts.calls": "ਆ ਰਹੀਆਂ ਅਤੇ ਮਿਸ ਹੋਈਆਂ ਕਾਲਾਂ",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "ਸੁਨੇਹਿਆਂ ਅਤੇ ਕਾਲਾਂ 'ਤੇ ਤੁਹਾਡੀਆਂ ਸੈੱਟ ਕੀਤੀਆਂ ਯਾਦ-ਦਹਾਨੀਆਂ",
   "alerts.turningOn": "ਚਾਲੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
   "alerts.turnOn": "ਅਲਰਟ ਲਓ",
   "alerts.notNow": "ਹੁਣ ਨਹੀਂ",
@@ -47,6 +47,6 @@ export const pa: Translation<typeof en> = {
   "alerts.deniedText": "ਇਹ ਲੈਣ ਲਈ, ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਸੂਚਨਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਸੈਟਿੰਗਾਂ → ਸੂਚਨਾਵਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ। Parley ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦਾ ਹੈ।",
   "alerts.unsupportedTitle": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਅਲਰਟ ਨਹੀਂ ਦਿਖਾ ਸਕਦਾ",
   "alerts.unsupportedText": "Parley ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦਾ ਹੈ। iPhone ਅਤੇ iPad 'ਤੇ, Parley ਨੂੰ ਆਪਣੀ ਹੋਮ ਸਕਰੀਨ 'ਤੇ ਜੋੜੋ, ਉੱਥੋਂ ਖੋਲ੍ਹੋ, ਅਤੇ ਸੈਟਿੰਗਾਂ → ਸੂਚਨਾਵਾਂ ਵਿੱਚ ਅਲਰਟ ਚਾਲੂ ਕਰੋ।",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਇੰਪੋਰਟ ਹੋ ਰਹੀਆਂ ਹਨ…",
+  "alerts.noneOn": "ਤਿੰਨੋਂ ਬੰਦ ਹਨ, ਇਸ ਲਈ Parley ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਅਲਰਟ ਨਹੀਂ ਮੰਗੇਗਾ।",
 };

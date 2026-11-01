@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const si: Translation<typeof en> = {
-  gone: "මෙම ග්‍රූප් එක තවදුරටත් ඔබේ චැට් වල නැත.",
-  nothingHere: "මෙම ග්‍රූප් එකේ ඇමතුමක් සිදු නොවේ",
+  "gone": "මෙම ග්‍රූප් එක තවදුරටත් ඔබේ චැට් වල නැත.",
+  "nothingHere": "මෙම ග්‍රූප් එකේ ඇමතුමක් සිදු නොවේ",
   "end.timeout": "පිළිතුරක් නැත",
   "end.permission": "එක්වීමට මයික්‍රොෆෝනය සහ කැමරාව ඉඩ දෙන්න",
   "end.revoked": "ඇමතුම් සබැඳිය අවලංගු කර ඇත",
   "end.expired": "ඇමතුම් සබැඳියේ කල් ඉකුත් වී ඇත",
+  "end.lobbyClosed": "ඔබට ඇතුළු වීමට ඉඩ දීමට පෙර ඇමතුම අවසන් විය",
+  "end.removed": "{name} ඔබව ඇමතුමෙන් ඉවත් කළා",
+  "end.transferred": "ඔබ වෙනත් උපාංගයකින් මෙම ඇමතුමට එක් විය",
   "banner.label": "ග්‍රූප් ඇමතුමට එක්වන්න",
   "banner.title": "ග්‍රූප් ඇමතුමක් සිදු වෙමින් පවතී",
   "banner.count_one": "ඇමතුමේ {count} දෙනෙක් සිටී",
@@ -19,9 +22,6 @@ export const si: Translation<typeof en> = {
   "incoming.voice": "එන ග්‍රූප් හඬ ඇමතුම",
   "incoming.video": "එන ග්‍රූප් වීඩියෝ ඇමතුම",
   "incoming.from": "{name} ඇමතුම ආරම්භ කළා",
-  "end.lobbyClosed": "ඔබට ඇතුළු වීමට ඉඩ දීමට පෙර ඇමතුම අවසන් විය",
-  "end.removed": "{name} ඔබව ඇමතුමෙන් ඉවත් කළා",
-  "end.transferred": "ඔබ වෙනත් උපාංගයකින් මෙම ඇමතුමට එක් විය",
   "voiceChat.start": "හඬ චැට්",
   "voiceChat.title": "හඬ චැට්",
   "voiceChat.label": "මෙම ග්‍රූප් එකේ හඬ චැට්",

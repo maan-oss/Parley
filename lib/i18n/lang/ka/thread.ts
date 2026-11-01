@@ -11,35 +11,43 @@ export const ka: Translation<typeof en> = {
   "scam.block": "დაბლოკვა",
   "scam.report": "საჩივარი",
   "scam.trust": "ამ ჩატის ნდობა",
-  gone: "ეს ჩატი აღარ არის",
+  "gone": "ეს ჩატი აღარ არის",
   "goneText": "ის შეიძლება წაიშალა, ან ბმული არასწორია. თქვენი სხვა ჩატები სიაშია.",
-  label: "ჩატი {name}-თან",
-  blocked: "დაბლოკილია",
-  tapForInfo: "შეეხეთ ინფორმაციისთვის",
-  channelSubtitle_one: "{count} წევრი · განცხადებები",
-  channelSubtitle_other: "{count} წევრი · განცხადებები",
-  noLongerIn: "თქვენ აღარ ხართ ამ ჯგუფში",
-  justYou: "მხოლოდ თქვენ",
-  typingNames_one: "{names} წერს",
-  typingNames_other: "{names} წერენ",
-  typingNamed: "{name} წერს",
-  typingSomeone: "ვიღაც წერს",
-  recordingNames_one: "{names} ხმას იწერს",
-  recordingNames_other: "{names} ხმას იწერენ",
-  moreOptions: "მეტი პარამეტრი",
-  youBlocked: "თქვენ დაბლოკეთ {name}.",
-  unblock: "განბლოკვა",
-  adminsOnlyChannel: "ამ არხში მხოლოდ ადმინისტრატორები წერენ.",
-  adminsOnlySend: "შეტყობინებებს მხოლოდ ადმინისტრატორები გზავნიან",
-  clearBody: "შეტყობინებები წაიშლება თქვენი ჩატის ასლიდან. ჩატი თქვენს სიაში რჩება.",
-  edited: "რედაქტირებულია",
-  forwarded: "გადაგზავნილია",
-  someone: "ვიღაც",
-  statusQuote: "{name} · სტატუსი",
-  unreadDivider_one: "{count} წაუკითხავი შეტყობინება",
-  unreadDivider_other: "{count} წაუკითხავი შეტყობინება",
-  deleteMany_one: "წავშალოთ {count} შეტყობინება?",
-  deleteMany_other: "წავშალოთ {count} შეტყობინება?",
+  "label": "ჩატი {name}-თან",
+  "blocked": "დაბლოკილია",
+  "tapForInfo": "შეეხეთ ინფორმაციისთვის",
+  "channelSubtitle_one": "{count} წევრი · განცხადებები",
+  "channelSubtitle_other": "{count} წევრი · განცხადებები",
+  "noLongerIn": "თქვენ აღარ ხართ ამ ჯგუფში",
+  "justYou": "მხოლოდ თქვენ",
+  "typingNames_one": "{names} წერს",
+  "typingNames_other": "{names} წერენ",
+  "typingNamed": "{name} წერს",
+  "typingSomeone": "ვიღაც წერს",
+  "recordingNames_one": "{names} ხმას იწერს",
+  "recordingNames_other": "{names} ხმას იწერენ",
+  "recordingVideoNames_one": "{names} ვიდეოს იწერს",
+  "recordingVideoNames_other": "{names} ვიდეოს იწერენ",
+  "moreOptions": "მეტი პარამეტრი",
+  "youBlocked": "თქვენ დაბლოკეთ {name}.",
+  "unblock": "განბლოკვა",
+  "adminsOnlyChannel": "ამ არხში მხოლოდ ადმინისტრატორები წერენ.",
+  "adminsOnlySend": "შეტყობინებებს მხოლოდ ადმინისტრატორები გზავნიან",
+  "clearBody": "შეტყობინებები წაიშლება თქვენი ჩატის ასლიდან. ჩატი თქვენს სიაში რჩება.",
+  "edited": "რედაქტირებულია",
+  "forwarded": "გადაგზავნილია",
+  "someone": "ვიღაც",
+  "statusQuote": "{name} · სტატუსი",
+  "statusAnswer": "{name} · კითხვა",
+  "statusMention.label": "სტატუსში მოხსენიება",
+  "statusMention.theirs": "{name}-მა თქვენი სახელი ახსენა თავის სტატუსში",
+  "statusMention.mine": "თქვენ ახსენეთ ის თქვენს სტატუსში",
+  "statusMention.view": "ნახვა",
+  "statusMention.gone": "ეს სტატუსი დასრულდა.",
+  "unreadDivider_one": "{count} წაუკითხავი შეტყობინება",
+  "unreadDivider_other": "{count} წაუკითხავი შეტყობინება",
+  "deleteMany_one": "წავშალოთ {count} შეტყობინება?",
+  "deleteMany_other": "წავშალოთ {count} შეტყობინება?",
   "call.video": "ვიდეოზარი",
   "call.voice": "ხმოვანი ზარი",
   "search.inChat": "ძებნა ჩატში",
@@ -48,6 +56,11 @@ export const ka: Translation<typeof en> = {
   "search.found_other": "ნაპოვნია {count}",
   "search.close": "ძებნის დახურვა",
   "search.none": "შესაბამისი შეტყობინებები არ არის.",
+  "search.byDate": "ძებნა თარიღით",
+  "search.byDateTitle": "თარიღზე გადასვლა",
+  "search.byDateEmpty": "აქ შეტყობინებები ჯერ არ არის.",
+  "search.byDateNote": "აირჩიეთ დღე შეტყობინებებით, {from}-მდე, რომ მის პირველ შეტყობინებაზე გადახვიდეთ.",
+  "search.filters": "ძებნის ფილტრები",
   "select.cancel": "არჩევის გაუქმება",
   "pinned.go": "დამაგრებულ შეტყობინებაზე გადასვლა",
   "pinned.one": "დამაგრებული შეტყობინება",
@@ -65,13 +78,18 @@ export const ka: Translation<typeof en> = {
   "scheduled.on": "ზარი {day}, {time}-ზე",
   "scheduled.video": "ვიდეო",
   "scheduled.voice": "ხმოვანი",
+  "intro.encrypted": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჩატის მონაწილეებს შეუძლიათ.",
+  "intro.learnMore": "გაიგეთ მეტი",
   "intro.channel": "ამ არხში მხოლოდ ადმინისტრატორები წერენ.",
+  "intro.encryptedGroup": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჯგუფის წევრებს შეუძლიათ.",
+  "intro.sealed": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია.",
+  "intro.sealedGroup": "ამ ჯგუფის შეტყობინებები და ზარები ბოლომდე დაშიფრულია.",
   "intro.self": "აქ დაწერილს მხოლოდ თქვენ კითხულობთ.",
   "intro.disappearing": "გაქრება {length}-ის შემდეგ",
   "export.deleted": "(წაშლილი)",
   "forward.title": "გადაგზავნა",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "მეტის ჩვენება",
+  "text.less": "ნაკლების ჩვენება",
   "forward.done_one": "გადაგზავნილია",
   "forward.done_other": "გადაგზავნილია {count} შეტყობინება",
   "forward.partial_one": "გადაგზავნილია {count}. ერთჯერადი ნახვის შეტყობინებებისა და ცოცხალი მდებარეობების გადაგზავნა შეუძლებელია.",
@@ -101,6 +119,7 @@ export const ka: Translation<typeof en> = {
   "preview.document": "დოკუმენტი",
   "preview.voice": "ხმოვანი შეტყობინება",
   "preview.voiceLength": "ხმოვანი შეტყობინება · {seconds} წმ",
+  "preview.videoNote": "ვიდეოშეტყობინება",
   "preview.contact": "კონტაქტი",
   "preview.contactNamed": "კონტაქტი · {name}",
   "preview.poll": "გამოკითხვა",
@@ -112,18 +131,66 @@ export const ka: Translation<typeof en> = {
   "preview.liveEnded": "ცოცხალი მდებარეობა დასრულდა",
   "preview.sticker": "სტიკერი",
   "preview.message": "შეტყობინება",
-  waiting: "ამ შეტყობინების მოლოდინში. შეიძლება ცოტა დაგჭირდეთ.",
-  askAgain: "ხელახლა თხოვნა",
-  askedAgain: "ხელახლა მოთხოვნილია. მოვა, როცა მათი მოწყობილობა ონლაინ იქნება.",
-  askAgainFailed: "ამ შეტყობინების ხელახლა მოთხოვნა აქედან შეუძლებელია.",
+  "preview.statusMention": "სტატუსში მოხსენიება",
+  "waiting": "ამ შეტყობინების მოლოდინში. შეიძლება ცოტა დაგჭირდეთ.",
+  "askAgain": "ხელახლა თხოვნა",
+  "askedAgain": "ხელახლა მოთხოვნილია. მოვა, როცა მათი მოწყობილობა ონლაინ იქნება.",
+  "askAgainFailed": "ამ შეტყობინების ხელახლა მოთხოვნა აქედან შეუძლებელია.",
   "event.new": "ახალი ღონისძიება",
   "event.send": "ღონისძიების გაგზავნა",
   "event.title": "ღონისძიების სახელი",
   "event.place": "ადგილი (არასავალდებულო)",
+  "event.past": "აირჩიეთ დრო, რომელიც ჯერ არ გასულა.",
   "event.going": "მივდივარ",
   "event.maybe": "იქნებ",
   "event.cantGo": "ვერ მოვალ",
   "event.goingNames": "მოდიან: {names}",
+  "event.remind.title": "შემახსენე",
+  "event.remind.atTime": "დროზე",
+  "event.remind.min15": "15 წუთით ადრე",
+  "event.remind.hour1": "1 საათით ადრე",
+  "event.remind.day1": "1 დღით ადრე",
+  "event.remind.none": "ნუ შემახსენებ",
+  "event.remind.on": "შეხსენება · {when}",
+  "event.remind.off": "შემახსენე",
+  "event.remind.done": "შეგახსენებთ {when}",
+  "event.remind.alertTitle": "ღონისძიების შეხსენება",
+  "event.remind.startsNow": "იწყება ახლა · {time}",
+  "event.remind.startsAt": "იწყება {time}-ზე",
+  "event.remind.startsTomorrow": "იწყება ხვალ {time}-ზე",
+  "event.remind.open": "ღონისძიების გახსნა",
+  "event.remind.form": "შეახსენეთ მათ, ვინც მიდის",
+  "event.remind.formHint": "ყველას, ვინც „მივდივარ“-ს უპასუხებს, მაშინ შეახსენებენ. თითოეულს შეუძლია საკუთარი შეცვალოს.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "კალენდარში დამატება",
+  "event.calendar.title": "კალენდარში დამატება",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "ხსნის Google Calendar-ს ღონისძიებით შევსებულს",
+  "event.calendar.file": "კალენდრის ფაილი (.ics)",
+  "event.calendar.fileHint": "Apple Calendar-ის, Outlook-ისა და კალენდრის უმეტესი აპისთვის",
+  "event.calendar.note": "ღონისძიების სახელი, დრო და ადგილი Parley-დან თქვენ მიერ არჩეულ კალენდარში გადადის.",
+  "event.calendar.saved": "კალენდრის ფაილი შენახულია",
+  "event.calendar.from": "Parley-ის ჩატიდან",
+  "event.past.card": "ეს ღონისძიება გასულია",
   "doc.pages_one": "{count} გვერდი",
   "doc.pages_other": "{count} გვერდი",
   "doc.download": "ჩამოტვირთვა",
@@ -178,6 +245,24 @@ export const ka: Translation<typeof en> = {
   "voice.locked": "იწერება. გაგზავნეთ, როცა დაასრულებთ.",
   "voice.cancelled": "ჩანაწერი წაიშალა",
   "voice.level": "ხმის დონე",
+  "videoNote.record": "ვიდეოშეტყობინების ჩაწერა",
+  "videoNote.holdHint": "დააჭირეთ და ხანგრძლივად დაიჭირეთ ვიდეოს ჩასაწერად, გაუშვით გასაგზავნად",
+  "videoNote.switchToVideo": "ვიდეოშეტყობინებაზე გადართვა",
+  "videoNote.switchToVoice": "ხმოვან შეტყობინებაზე გადართვა",
+  "videoNote.send": "ვიდეოშეტყობინების გაგზავნა",
+  "videoNote.flip": "კამერის გადართვა",
+  "videoNote.camera": "კამერის წინასწარი ხედი",
+  "videoNote.time": "ჩაწერის დრო",
+  "videoNote.locked": "იწერება ვიდეოშეტყობინება. გაგზავნეთ, როცა დაასრულებთ.",
+  "videoNote.hold": "იწერება ვიდეოშეტყობინება. გაუშვით გასაგზავნად.",
+  "videoNote.limitSent": "ვიდეოშეტყობინება მაქსიმუმ 1 წუთიანი შეიძლება იყოს, ამიტომ თქვენი გაიგზავნა.",
+  "videoNote.play": "ვიდეოშეტყობინების დაკვრა",
+  "videoNote.pause": "ვიდეოშეტყობინების პაუზა",
+  "videoNote.length": "ვიდეოშეტყობინება · {length}",
+  "videoNote.load": "ვიდეოშეტყობინების ჩატვირთვა",
+  "videoNote.muted": "იკვრება ხმის გარეშე",
+  "videoNote.yours": "თქვენი ვიდეოშეტყობინება",
+  "videoNote.theirs": "ვიდეოშეტყობინება",
   "mention.message": "{name}-თვის მიწერა",
   "mention.everyone": "ამ ჯგუფში ყველა",
   "mention.list": "ვინმეს მოხსენიება",
@@ -208,6 +293,21 @@ export const ka: Translation<typeof en> = {
   "location.shareLive": "ცოცხალი მდებარეობის გაზიარება",
   "location.liveHint": "აქ ახლდება დაახლოებით ყოველ 15 წამში, სანამ Parley ღიაა ამ მოწყობილობაზე.",
   "location.liveFor": "ცოცხალი მდებარეობის გაზიარება",
+  "location.openGoogle": "Google Maps-ში გახსნა",
+  "location.modes": "რის გაზიარება გსურთ",
+  "location.mode.current": "ახლანდელი",
+  "location.mode.live": "ცოცხალი",
+  "location.mode.search": "ძებნა",
+  "location.mode.pin": "წერტილის მონიშვნა",
+  "location.searchPlaceholder": "მოძებნეთ ადგილი",
+  "location.searchTitle": "ადგილის ძებნა",
+  "location.searchHint": "აკრიფეთ ადგილი ან მისამართი. შედეგები აკრეფისას გამოჩნდება.",
+  "location.searchEmpty": "„{query}“-ს არაფერი ემთხვევა.",
+  "location.searchFailed": "ადგილის ძებნა ახლა მიუწვდომელია. სცადეთ ცოტა ხანში.",
+  "location.sendPlace": "ამ ადგილის გაგზავნა",
+  "location.pinHint": "გადაათრიეთ რუკა, სანამ ნიშანი იმ წერტილზე არ აღმოჩნდება, რომლის გაგზავნაც გსურთ.",
+  "location.sendSpot": "ამ წერტილის გაგზავნა",
+  "location.pinned": "მონიშნული წერტილი",
   "emoji.smileys": "სახეები",
   "emoji.gestures": "ჟესტები",
   "emoji.hearts": "გულები",
@@ -241,11 +341,53 @@ export const ka: Translation<typeof en> = {
   "contactSheet.contacts": "კონტაქტები",
   "contactSheet.noMatch": "ამის შესაბამისი ჯერ არავინ არის.",
   "contactSheet.empty": "თქვენი კონტაქტები აქ გამოჩნდება, როგორც კი ვინმესთან ჩატი ან ზარი გექნებათ.",
+  "sticker.search": "სტიკერების ძებნა",
+  "sticker.searchNote": "ძებნა სტიკერების სახელებში ხდება",
+  "sticker.noResults": "სტიკერი ვერ მოიძებნა „{query}“-სთვის",
+  "sticker.sections": "სტიკერების ნაკრებები",
+  "sticker.recent": "ბოლოს გამოყენებული",
+  "sticker.favourites": "რჩეულები",
+  "sticker.yours": "თქვენი სტიკერები",
+  "sticker.create": "შექმნა",
+  "sticker.createLabel": "სტიკერის შექმნა ფოტოდან",
+  "sticker.sendNamed": "სტიკერის გაგზავნა: {name}",
+  "sticker.sendPicture": "ამ სტიკერის გაგზავნა",
+  "sticker.addFavourite": "რჩეულებში დამატება",
+  "sticker.removeFavourite": "რჩეულებიდან ამოშლა",
+  "sticker.favourited": "დაემატა რჩეულ სტიკერებს",
+  "sticker.unfavourited": "ამოიშალა რჩეული სტიკერებიდან",
+  "sticker.favouriteFailed": "ეს სტიკერი ამ მოწყობილობაზე ვერ შეინახა.",
+  "sticker.delete": "სტიკერის წაშლა",
+  "sticker.deleted": "სტიკერი წაიშალა",
+  "sticker.credit": "ანიმაციური სტიკერები Google-ის Noto Emoji-დან, ლიცენზია CC BY 4.0",
+  "stickerMaker.title": "ახალი სტიკერი",
+  "stickerMaker.preview": "ასე გამოჩნდება თქვენი სტიკერი",
+  "stickerMaker.hint": "ფოტოს განსათავსებლად გადაათრიეთ. მასშტაბისთვის ორი თითით გაშალეთ ან გამოიყენეთ სლაიდერი.",
+  "stickerMaker.zoom": "მასშტაბი",
+  "stickerMaker.zoomIn": "მიახლოება",
+  "stickerMaker.zoomOut": "დაშორება",
+  "stickerMaker.shape": "სტიკერის ფორმა",
+  "stickerMaker.rounded": "მომრგვალებული",
+  "stickerMaker.cutOut": "ადამიანის ამოჭრა",
+  "stickerMaker.cutting": "ადამიანი იძებნება…",
+  "stickerMaker.noPerson": "ამ ფოტოზე ამოსაჭრელი ადამიანი არ არის, ამიტომ სტიკერი მომრგვალებული დარჩება.",
+  "stickerMaker.cutFailed": "ამოჭრა ამ მოწყობილობაზე მიუწვდომელია, ამიტომ სტიკერი მომრგვალებული დარჩება.",
+  "stickerMaker.outline": "თეთრი კონტური",
+  "stickerMaker.send": "სტიკერის გაგზავნა",
   "wallpaper.title": "ჩატის თემა",
   "wallpaper.applied": "{name} გამოყენებულია",
   "wallpaper.chatOnly": "ჩატის თემები მხოლოდ ამ ჩატზე მოქმედებს.",
   "wallpaper.defaultHint": "გამოიყენება ჩატებისთვის, რომლებსაც საკუთარი თემა არ აქვთ.",
   "wallpaper.default": "ნაგულისხმევი",
+  "wallpaper.doodles": "ჯღაბნა",
+  "wallpaper.sage": "სალბი",
+  "wallpaper.mint": "პიტნა",
+  "wallpaper.sky": "ცა",
+  "wallpaper.iris": "ზამბახი",
+  "wallpaper.lavender": "ლავანდა",
+  "wallpaper.blush": "ღია ვარდისფერი",
+  "wallpaper.peach": "ატამი",
+  "wallpaper.butter": "კარაქი",
   "wallpaper.paper": "ქაღალდი",
   "wallpaper.dusk": "ბინდი",
   "wallpaper.ocean": "ოკეანე",
@@ -272,11 +414,11 @@ export const ka: Translation<typeof en> = {
   "info.sentToChannel_one": "გაიგზავნა ამ არხში {count} სხვა ადამიანთან.",
   "info.sentToChannel_other": "გაიგზავნა ამ არხში {count} სხვა ადამიანთან.",
   "preview.deletedYou": "თქვენ წაშალეთ ეს შეტყობინება",
-  deleteOne: "წავშალოთ შეტყობინება?",
-  scrollDown: "უახლეს შეტყობინებაზე გადასვლა",
+  "deleteOne": "წავშალოთ შეტყობინება?",
+  "scrollDown": "უახლეს შეტყობინებაზე გადასვლა",
   "messages": "შეტყობინებები",
-  newBelow_one: "{count} ახალი შეტყობინება",
-  newBelow_other: "{count} ახალი შეტყობინება",
+  "newBelow_one": "{count} ახალი შეტყობინება",
+  "newBelow_other": "{count} ახალი შეტყობინება",
   "react.more": "მეტი რეაქცია",
   "react.title": "რეაქციები",
   "react.all": "ყველა {count}",
@@ -313,399 +455,298 @@ export const ka: Translation<typeof en> = {
   "schedule.period": "AM ან PM",
   "info.noTime": "დრო არ არის ჩაწერილი",
   "msg.privately": "პირადად მიწერა",
-  "recordingVideoNames_one": "{names} ვიდეოს იწერს",
-  "recordingVideoNames_other": "{names} ვიდეოს იწერენ",
-  "preview.videoNote": "ვიდეოშეტყობინება",
-  "videoNote.record": "ვიდეოშეტყობინების ჩაწერა",
-  "videoNote.holdHint": "დააჭირეთ და ხანგრძლივად დაიჭირეთ ვიდეოს ჩასაწერად, გაუშვით გასაგზავნად",
-  "videoNote.switchToVideo": "ვიდეოშეტყობინებაზე გადართვა",
-  "videoNote.switchToVoice": "ხმოვან შეტყობინებაზე გადართვა",
-  "videoNote.send": "ვიდეოშეტყობინების გაგზავნა",
-  "videoNote.flip": "კამერის გადართვა",
-  "videoNote.camera": "კამერის წინასწარი ხედი",
-  "videoNote.time": "ჩაწერის დრო",
-  "videoNote.locked": "იწერება ვიდეოშეტყობინება. გაგზავნეთ, როცა დაასრულებთ.",
-  "videoNote.hold": "იწერება ვიდეოშეტყობინება. გაუშვით გასაგზავნად.",
-  "videoNote.limitSent": "ვიდეოშეტყობინება მაქსიმუმ 1 წუთიანი შეიძლება იყოს, ამიტომ თქვენი გაიგზავნა.",
-  "videoNote.play": "ვიდეოშეტყობინების დაკვრა",
-  "videoNote.pause": "ვიდეოშეტყობინების პაუზა",
-  "videoNote.length": "ვიდეოშეტყობინება · {length}",
-  "videoNote.load": "ვიდეოშეტყობინების ჩატვირთვა",
-  "videoNote.muted": "იკვრება ხმის გარეშე",
-  "videoNote.yours": "თქვენი ვიდეოშეტყობინება",
-  "videoNote.theirs": "ვიდეოშეტყობინება",
-  "intro.encrypted": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჩატის მონაწილეებს შეუძლიათ.",
-  "intro.learnMore": "გაიგეთ მეტი",
-  "intro.encryptedGroup": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჯგუფის წევრებს შეუძლიათ.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "აირჩიეთ დრო, რომელიც ჯერ არ გასულა.",
-  "wallpaper.doodles": "ჯღაბნა",
-  "wallpaper.sage": "სალბი",
-  "wallpaper.mint": "პიტნა",
-  "wallpaper.sky": "ცა",
-  "wallpaper.iris": "ზამბახი",
-  "wallpaper.lavender": "ლავანდა",
-  "wallpaper.blush": "ღია ვარდისფერი",
-  "wallpaper.peach": "ატამი",
-  "wallpaper.butter": "კარაქი",
-  "sticker.search": "სტიკერების ძებნა",
-  "sticker.searchNote": "ძებნა სტიკერების სახელებში ხდება",
-  "sticker.noResults": "სტიკერი ვერ მოიძებნა „{query}“-სთვის",
-  "sticker.sections": "სტიკერების ნაკრებები",
-  "sticker.recent": "ბოლოს გამოყენებული",
-  "sticker.favourites": "რჩეულები",
-  "sticker.yours": "თქვენი სტიკერები",
-  "sticker.create": "შექმნა",
-  "sticker.createLabel": "სტიკერის შექმნა ფოტოდან",
-  "sticker.sendNamed": "სტიკერის გაგზავნა: {name}",
-  "sticker.addFavourite": "რჩეულებში დამატება",
-  "sticker.removeFavourite": "რჩეულებიდან ამოშლა",
-  "sticker.favourited": "დაემატა რჩეულ სტიკერებს",
-  "sticker.unfavourited": "ამოიშალა რჩეული სტიკერებიდან",
-  "sticker.favouriteFailed": "ეს სტიკერი ამ მოწყობილობაზე ვერ შეინახა.",
-  "sticker.delete": "სტიკერის წაშლა",
-  "sticker.deleted": "სტიკერი წაიშალა",
-  "sticker.credit": "ანიმაციური სტიკერები Google-ის Noto Emoji-დან, ლიცენზია CC BY 4.0",
-  "stickerMaker.title": "ახალი სტიკერი",
-  "stickerMaker.preview": "ასე გამოჩნდება თქვენი სტიკერი",
-  "stickerMaker.hint": "ფოტოს განსათავსებლად გადაათრიეთ. მასშტაბისთვის ორი თითით გაშალეთ ან გამოიყენეთ სლაიდერი.",
-  "stickerMaker.zoom": "მასშტაბი",
-  "stickerMaker.zoomIn": "მიახლოება",
-  "stickerMaker.zoomOut": "დაშორება",
-  "stickerMaker.shape": "სტიკერის ფორმა",
-  "stickerMaker.rounded": "მომრგვალებული",
-  "stickerMaker.cutOut": "ადამიანის ამოჭრა",
-  "stickerMaker.cutting": "ადამიანი იძებნება…",
-  "stickerMaker.noPerson": "ამ ფოტოზე ამოსაჭრელი ადამიანი არ არის, ამიტომ სტიკერი მომრგვალებული დარჩება.",
-  "stickerMaker.cutFailed": "ამოჭრა ამ მოწყობილობაზე მიუწვდომელია, ამიტომ სტიკერი მომრგვალებული დარჩება.",
-  "stickerMaker.outline": "თეთრი კონტური",
-  "stickerMaker.send": "სტიკერის გაგზავნა",
-  "sticker.sendPicture": "ამ სტიკერის გაგზავნა",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "მრავალჯერ გადაგზავნილი",
+  "forward.search": "ჩატების ძებნა",
+  "forward.picked": "არჩეული ჩატები",
+  "forward.chats": "ჩატები",
+  "forward.unpick": "{name}-ის მოხსნა",
+  "forward.send": "გაგზავნა",
+  "forward.count": "{n} {max}-დან",
+  "forward.pickOne": "აირჩიეთ ერთი ჩატი",
+  "forward.pickUpTo": "აირჩიეთ მაქსიმუმ {count} ჩატი",
+  "forward.forwardedNote": "ეს უკვე გადაგზავნილია, ამიტომ ერთდროულად მხოლოდ ერთ ჯგუფში გაიგზავნება.",
+  "forward.manyNote": "მრავალჯერ გადაგზავნილია. ჭორების გავრცელების შესაზღუდად, მისი გაგზავნა ერთდროულად მხოლოდ ერთ ჩატში შეიძლება.",
+  "forward.limitChats": "ერთდროულად მაქსიმუმ {count} ჩატში შეგიძლიათ გადაგზავნა",
+  "forward.limitGroups": "გადაგზავნილი შეტყობინება ერთდროულად მხოლოდ ერთ ჯგუფში შეიძლება გაიგზავნოს",
+  "forward.noMatch": "„{query}“-ს არცერთი ჩატი არ ემთხვევა",
+  "forward.noChats": "გადასაგზავნი ჩატები ჯერ არ არის",
+  "forward.doneChats_one": "გადაიგზავნა {count} ჩატში",
+  "forward.doneChats_other": "გადაიგზავნა {count} ჩატში",
+  "searchWeb.action": "ძებნა ინტერნეტში",
+  "searchWeb.title": "მოვძებნოთ ინტერნეტში?",
+  "searchWeb.body": "ამ შეტყობინების სიტყვები Parley-ის გარეთ, ახალ ჩანართში Google-ს გადაეცემა, რომ შეამოწმოთ, მართალია თუ არა. ჩატიდან სხვა არაფერი მიჰყვება.",
+  "searchWeb.go": "ძებნა",
+  "preview.payment": "გადახდა",
+  "preview.paymentRequest": "გადახდის მოთხოვნა",
+  "pay.preview.request": "მოთხოვნა: {amount}",
+  "pay.preview.send": "გადახდა: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "გადახდა",
+  "pay.copyId": "UPI ID-ის კოპირება",
+  "pay.note.unverified": "Parley ფულს არ გადაიტანს და გადახდებს ვერ ხედავს. „გადახდილია“ და „მიღებულია“ ის ღილაკებია, რომლებსაც ადამიანები აქ ეხებიან, ამიტომ დაყრდნობამდე შეამოწმეთ თქვენი UPI აპი ან ბანკი.",
+  "pay.note.appRefuses": "თუ თქვენი UPI აპი ამ გადახდას ვერ ხსნის, გადაუხადეთ {id}-ს თავად აპიდან ან დაასკანირეთ QR კოდი.",
+  "pay.chooser": "გადახდის საშუალება",
+  "pay.payShare": "გადახდა: {amount}",
+  "pay.payWithUpi": "გადახდა UPI-ით",
+  "pay.iPaid": "გადავიხადე",
+  "pay.shareId": "ჩემი UPI ID-ის გაზიარება",
+  "pay.shared": "თქვენი UPI ID ბარათზეა",
+  "pay.received": "მიღებულია",
+  "pay.notReceived": "მიღებული არ არის",
+  "pay.label.send": "გადახდა",
+  "pay.label.split_one": "ანგარიშის გაყოფა · {count} ადამიანი",
+  "pay.label.split_other": "ანგარიშის გაყოფა · {count} ადამიანი",
+  "pay.label.request": "გადახდის მოთხოვნა",
+  "pay.stranger.title": "{name} თქვენს კონტაქტებში არ არის.",
+  "pay.stranger.body": "გადაუხადეთ მხოლოდ იმას, ვისაც იცნობთ.",
+  "pay.stranger.bodySend": "ფულის მისაღებად არასოდეს გჭირდებათ PIN-კოდი ან კოდი.",
+  "pay.details": "დეტალები",
+  "pay.detailsTitle": "გადახდის დეტალები",
+  "pay.qr.title": "გადახდა UPI-ით",
+  "pay.qr.noApp": "ამ ტელეფონზე UPI აპი არ გაიხსნა. დაასკანირეთ ეს კოდი ტელეფონიდან, რომელზეც ის არის.",
+  "pay.noAppToast": "ამ ტელეფონზე UPI აპი არ არის. ბარათის „დეტალებში“ არის მისი QR კოდი, რომლის დასკანირებაც სხვა ტელეფონიდან შეგიძლიათ.",
+  "pay.qr.to": "მიმღები: {name}",
+  "pay.qr.toFor": "მიმღები: {name} · {note}",
+  "pay.qr.label": "UPI QR კოდი {amount}-ის გადასახდელად {name}-ისთვის",
+  "pay.qr.scan": "დაასკანირეთ ნებისმიერი UPI აპით",
+  "pay.qr.scanShare": "დაასკანირეთ {amount}-ის გადასახდელად სხვა ტელეფონიდან",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "გადაუხადოთ უცნობს?",
+  "pay.strangerSheet.body": "{name} თქვენს კონტაქტებში არ არის. თაღლითები ნამდვილის მსგავს გადახდის მოთხოვნებს აგზავნიან: გადაიხადეთ მხოლოდ მაშინ, თუ იცით, ვინ არის ეს და რისთვის.",
+  "pay.strangerSheet.tip1": "თქვენი UPI აპი აჩვენებს, ვისი ანგარიშის გადახდას აპირებთ. PIN-ის შეყვანამდე შეამოწმეთ სახელი.",
+  "pay.strangerSheet.tip2": "ფულის მისაღებად UPI PIN-ს არასოდეს შეიყვანთ.",
+  "pay.strangerSheet.payAnyway": "მაინც გადახდა",
+  "pay.cancel.title": "გავაუქმოთ ეს მოთხოვნა?",
+  "pay.cancel.body": "ბარათზე დაიწერება, რომ ის გაუქმდა, და Parley-დან მას ვეღარავინ გადაიხდის.",
+  "pay.cancel.action": "მოთხოვნის გაუქმება",
+  "pay.cancel.sendTitle": "გავაუქმოთ ეს გადახდა?",
+  "pay.cancel.sendBody": "ბარათზე დაიწერება, რომ ის გაუქმდა. თუ უკვე გადაიხადეთ თქვენს UPI აპში, ეს მას არ აუქმებს.",
+  "pay.cancel.sendAction": "გადახდის გაუქმება",
+  "pay.status.due": "ჯერ არ არის გადახდილი",
+  "pay.status.dueYou": "ჯერ არ არის გადახდილი",
+  "pay.status.waiting": "ველოდებით, როდის გადაიხდის {name}",
+  "pay.status.paid": "გადახდილია · ველოდებით {name}-ის დადასტურებას",
+  "pay.status.paidYou": "გადახდილია · თქვენს დადასტურებას ელოდება",
+  "pay.status.received": "მიღებულია · დაადასტურა {name}-მა",
+  "pay.status.receivedYou": "მიღებულია · თქვენ დაადასტურეთ",
+  "pay.status.missing": "{name} ამბობს, რომ არ მისვლია",
+  "pay.status.missingYou": "თქვენ თქვით, რომ არ მოსულა",
+  "pay.status.declined": "{name}-მა უარი თქვა",
+  "pay.status.declinedYou": "თქვენ უარი თქვით",
+  "pay.status.askedId": "{name}-ს სურს თქვენთვის გადახდა. მისაღებად გაუზიარეთ თქვენი UPI ID.",
+  "pay.status.waitingId": "ველოდებით {name}-ის UPI ID-ს",
+  "pay.status.cancelled": "{name}-მა გააუქმა ეს მოთხოვნა",
+  "pay.status.cancelledYou": "თქვენ გააუქმეთ ეს მოთხოვნა",
+  "pay.status.cancelledSend": "{name}-მა გააუქმა ეს გადახდა",
+  "pay.status.cancelledSendYou": "თქვენ გააუქმეთ ეს გადახდა",
+  "pay.status.cancelledSplit": "გაუქმებულია",
+  "pay.tally": "მიღებულია {received} {total}-დან",
+  "pay.confirmShort": "დადასტურება",
+  "pay.chip.due": "გადაუხდელია",
+  "pay.chip.paid": "გადახდილია",
+  "pay.chip.received": "მიღებულია",
+  "pay.chip.missing": "მიღებული არ არის",
+  "pay.chip.declined": "უარყოფილია",
+  "pay.paid.title": "გადახდილად მონიშვნა",
+  "pay.paid.body": "აცნობეთ {name}-ს, რომ {amount} გადაიხადეთ. მას სთხოვენ დაადასტუროს, რომ მიუვიდა.",
+  "pay.paid.utr": "UPI ტრანზაქციის ID (არასავალდებულო)",
+  "pay.paid.utrHint": "12-ნიშნა UTR ან ტრანზაქციის ID, რომელსაც თქვენი UPI აპი გადახდის შემდეგ აჩვენებს.",
+  "pay.paid.notYet": "ჯერ არა",
+  "pay.confirm.title": "გადახდა {name}-გან",
+  "pay.confirm.said": "{name} ამბობს, რომ {amount} გადაგიხადათ. მოვიდა თქვენს ანგარიშზე?",
+  "pay.confirm.notSaid": "{name}-ს ჯერ არ უთქვამს, რომ {amount} გადაგიხადათ. მონიშნეთ მიღებულად, თუ სხვა გზით მოგივიდათ.",
+  "pay.confirm.check": "ჯერ შეამოწმეთ თქვენი UPI აპი ან ბანკი: Parley გადახდებს ვერ ხედავს.",
+  "pay.utr": "ტრანზაქციის ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "გადახდილია · {time}",
+  "pay.detail.received": "მიღებულია · {time}",
+  "pay.detail.missing": "მიღებული არ არის · {time}",
+  "pay.payTo": "მიმღები",
+  "pay.noIdYet": "UPI ID ჯერ არ გაუზიარებიათ",
+  "pay.from": "ვისგან",
+  "pay.who": "ვინ იხდის",
+  "pay.markReceived": "მიღებულად მონიშვნა",
+  "pay.unpaid": "ჯერ არ გადამიხდია",
+  "pay.decline": "მოთხოვნაზე უარი",
+  "pay.declineSend": "გადახდაზე უარი",
+  "pay.sheetTitle": "გადახდა",
+  "pay.form.request": "ფულის მოთხოვნა",
+  "pay.form.send": "ფულის გაგზავნა",
+  "pay.form.payWho": "ვის უხდით?",
+  "pay.form.total": "ჯამი",
+  "pay.form.amount": "თანხა",
+  "pay.form.limit": "მაქსიმუმ {max} თითო გადახდაზე",
+  "pay.form.each_one": "{each} 1 ადამიანისგან",
+  "pay.form.each_other": "{each} თითოეულისგან, {count} ადამიანისგან",
+  "pay.form.eachWithYou_one": "{each} თითოეული, თქვენთან ერთად {count} ნაწილად გაყოფილი",
+  "pay.form.eachWithYou_other": "{each} თითოეული, თქვენთან ერთად {count} ნაწილად გაყოფილი",
+  "pay.form.notePlaceholder": "რისთვისაა? (არასავალდებულო)",
+  "pay.form.note": "შენიშვნა",
+  "pay.form.splitWith": "გაიყავით მათთან",
+  "pay.form.all": "ყველა",
+  "pay.form.none": "არცერთი",
+  "pay.form.equally": "თანაბრად",
+  "pay.form.custom": "სხვადასხვა თანხა",
+  "pay.form.withMe": "ჩემი წილის ჩათვლა",
+  "pay.form.withMeSub": "ანგარიში თქვენ გადაიხადეთ და საკუთარ წილს თქვენ იტოვებთ",
+  "pay.form.shareOf": "{name}-ის წილი",
+  "pay.form.paidTo": "გადახდა თქვენს UPI ID-ზე",
+  "pay.form.change": "შეცვლა",
+  "pay.form.savedForNext": "შენახულია: პარამეტრები → გადახდები, შემდეგი ჯერისთვის. ადამიანები მას მხოლოდ თქვენ გაგზავნილ ბარათებზე ხედავენ.",
+  "pay.form.idFromCard": "გადახდის ბარათიდან, რომელიც გამოგიგზავნათ {name}-მა",
+  "pay.form.noIdKnown": "{name}-მა თქვენთან UPI ID ჯერ არ გაუზიარებია. Parley მას ბარათზე მოითხოვს და როგორც კი გაგიზიარებთ, გადაუხდით.",
+  "pay.form.footnote": "გადახდა და გადახდის მიღება თქვენს საკუთარ UPI აპში ხდება. Parley არასოდეს ხედავს თქვენს საბანკო მონაცემებს ან PIN-ს.",
+  "pay.form.pickSomeone": "აირჩიეთ მინიმუმ ერთი ადამიანი.",
+  "pay.form.pickPayee": "აირჩიეთ, ვის უხდით.",
+  "pay.form.enterAmount": "შეიყვანეთ თანხა.",
+  "pay.form.range": "შეიყვანეთ თანხა {min}-სა და {max}-ს შორის.",
+  "pay.form.shareRange": "თითოეული ადამიანის წილი {min}-სა და {max}-ს შორის უნდა იყოს.",
+  "pay.form.requestAmount": "მოთხოვნა: {amount}",
+  "pay.form.requestAction": "ფულის მოთხოვნა",
+  "pay.form.payAmount": "გადახდა: {amount}",
+  "pay.form.payAction": "გადახდა",
+  "pay.form.askId": "ჰკითხეთ {name}-ს მისი UPI ID",
+  "wallpaper.tabs": "თემის სექციები",
+  "wallpaper.tabBackground": "ფონი",
+  "wallpaper.tabChat": "ჩატი",
+  "wallpaper.bubble.classic": "კლასიკური",
+  "wallpaper.bubble.soft": "რბილი",
+  "wallpaper.bubble.outline": "კონტურიანი",
+  "wallpaper.bubble.glass": "მინა",
+  "wallpaper.bubble.sharp": "მკვეთრი",
+  "wallpaper.bubble.pill": "კაფსულა",
+  "wallpaper.bubble.plain": "მარტივი",
+  "wallpaper.bubble.original": "ორიგინალი",
+  "wallpaper.bubble.candy": "კანფეტი",
+  "wallpaper.bubble.forest": "ტყე",
+  "wallpaper.bubbleApplied": "გამოყენებულია ბუშტები: {name}",
+  "wallpaper.bubbleGroup": "ბუშტების სტილები",
+  "wallpaper.bubbleColours": "ფერები",
+  "wallpaper.customColour": "საკუთარი ფერი",
+  "wallpaper.hue": "ტონი",
+  "wallpaper.shade": "ნაჯერობა და სიკაშკაშე",
+  "wallpaper.bubbleHint": "თქვენი და თქვენთვის გამოგზავნილი შეტყობინებები ამ სტილს მიიღებს.",
+  "wallpaper.bubbleDefault": "ნაგულისხმევი ({name})",
+  "wallpaper.uploadTile": "ატვირთვა",
+  "wallpaper.cat.basic": "ძირითადი",
+  "wallpaper.poppy": "ყაყაჩო",
+  "wallpaper.reeds": "ლერწამი",
+  "wallpaper.wheat": "ხორბალი",
+  "wallpaper.dots": "წერტილები",
+  "wallpaper.grid": "ბადე",
+  "wallpaper.waves": "ტალღები",
+  "wallpaper.rings": "რგოლები",
+  "wallpaper.circles": "წრეები",
+  "wallpaper.triangles": "სამკუთხედები",
+  "wallpaper.diamonds": "რომბები",
+  "wallpaper.cream": "კრემისფერი",
+  "wallpaper.stone": "ქვა",
+  "wallpaper.coral": "მარჯანი",
+  "wallpaper.teal": "ცისფერ-მწვანე",
+  "wallpaper.rose": "ვარდი",
+  "wallpaper.fog": "ნისლი",
+  "wallpaper.sand": "ქვიშა",
+  "wallpaper.pearl": "მარგალიტი",
+  "wallpaper.cat.shapes": "ფორმები",
+  "wallpaper.fern": "გვიმრა",
+  "wallpaper.olive": "ზეთისხილი",
+  "wallpaper.arches": "თაღები",
+  "wallpaper.bands": "ზოლები",
+  "wallpaper.blocks": "ბლოკები",
+  "wallpaper.orbit": "ორბიტა",
+  "wallpaper.cat.art": "ნახატები",
+  "wallpaper.leaves": "ფოთლები",
+  "wallpaper.sleepyOtter": "მძინარე წავი",
+  "wallpaper.paperBoats": "ქაღალდის ნავები",
+  "wallpaper.mossHillside": "ხავსიანი ბორცვი",
+  "wallpaper.tangerineDunes": "მანდარინისფერი დიუნები",
+  "wallpaper.blueTiles": "ლურჯი ფილები",
+  "wallpaper.cherryBlossom": "ალუბლის ყვავილობა",
+  "wallpaper.nightHarbour": "ღამის ნავსადგური",
+  "wallpaper.lavenderClouds": "ლავანდისფერი ღრუბლები",
+  "wallpaper.mistyPines": "ნისლიანი ფიჭვები",
+  "wallpaper.openOcean": "ღია ოკეანე",
+  "wallpaper.creamMarble": "კრემისფერი მარმარილო",
+  "wallpaper.linenPaper": "სელის ქაღალდი",
+  "wallpaper.rainyNight": "წვიმიანი ღამე",
+  "wallpaper.desertDunes": "უდაბნოს დიუნები",
+  "wallpaper.inkMountains": "მელნის მთები",
+  "wallpaper.plumSilk": "ქლიავისფერი აბრეშუმი",
+  "wallpaper.watercolourWash": "აკვარელის ლაქები",
+  "wallpaper.milkyWayLake": "ირმის ნახტომი ტბაზე",
+  "wallpaper.northernLights": "ჩრდილოეთის ციალი",
+  "wallpaper.autumnBirches": "შემოდგომის არყის ხეები",
+  "wallpaper.pastelTerrazzo": "პასტელის ტერაცო",
+  "wallpaper.monsteraShadow": "მონსტერას ჩრდილი",
+  "wallpaper.monstera": "მონსტერა",
+  "wallpaper.garden": "ბაღი",
+  "wallpaper.scribbles": "ესკიზი",
+  "wallpaper.bars": "სვეტები",
+  "wallpaper.moon": "მთვარე",
+  "wallpaper.bubble.sticker": "სტიკერი",
+  "wallpaper.bubble.pop": "პოპი",
+  "wallpaper.bubble.neon": "ნეონი",
+  "wallpaper.bubble.auto": "თემის მიხედვით",
+  "wallpaper.cat.basics": "ძირითადი",
+  "wallpaper.cat.colours": "ფერები",
+  "wallpaper.cat.custom": "საკუთარი ფერი",
+  "wallpaper.cat.live": "ცოცხალი",
+  "wallpaper.cat.photos": "თქვენი ფოტოები",
+  "wallpaper.custom": "საკუთარი ფერი",
+  "wallpaper.custom.brightness": "სიკაშკაშე",
+  "wallpaper.custom.swatch": "ფერი {n}",
+  "wallpaper.live": "ცოცხალი",
+  "wallpaper.aurora": "ავრორა",
+  "wallpaper.tide": "მოქცევა",
+  "wallpaper.glow": "ნათება",
+  "wallpaper.select": "არჩევა",
+  "wallpaper.cancel": "გაუქმება",
+  "wallpaper.selected": "არჩეულია {n}",
+  "wallpaper.deleteSelected": "წაშლა ({n})",
+  "wallpaper.photosDeleted": "ფოტოები წაიშალა",
+  "wallpaper.photoN": "ფოტო {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "გვერდი {n} {count}-დან",
+  "pdf.cantOpen": "ამ PDF-ის აქ გახსნა შეუძლებელია.",
+  "pdf.share": "გაზიარება",
+  "pdf.zoomIn": "გადიდება",
+  "pdf.zoomOut": "დაპატარავება",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley-ს ამ ტიპის ფაილის ჩვენება არ შეუძლია. გახსენით სხვა აპში ან შეინახეთ.",
+  "doc.openElsewhere": "სხვა აპში გახსნა",
+  "doc.cantRead": "ამ ფაილის აქ ჩვენება შეუძლებელია.",
+  "doc.cutShort": "ნაჩვენებია გრძელი ფაილის დასაწყისი. შეინახეთ, რომ მთლიანად ნახოთ.",
+  "pinSheet.always": "სანამ მოვხსნი",
+  "pinned.noEnd": "სანამ ვინმე მოხსნის",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "ხმის მიცემა მთავრდება",
+  "poll.end.never": "არასოდეს",
+  "poll.end.hour": "1 საათში",
+  "poll.end.day": "24 საათში",
+  "poll.end.threeDays": "3 დღეში",
+  "poll.end.week": "7 დღეში",
+  "poll.endsAt": "{choice} · მთავრდება {when}",
+  "poll.closed": "ხმის მიცემა დასრულდა",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name}-ის უსაფრთხოების ნომერი შეიცვალა. შეეხეთ შესამოწმებლად.",
 };

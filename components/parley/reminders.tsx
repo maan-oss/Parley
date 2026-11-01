@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlarmClock, BellOff, CalendarClock, CalendarDays, Clock3, Moon, Sunrise, Trash2 } from "lucide-react";
 import { sameDay } from "@/lib/format";
-import { EVENT_REMINDERS, beforeLabel } from "@/lib/events";
+import { EVENT_REMINDERS, beforeLabel, eventStart } from "@/lib/events";
 import { messagePreview } from "@/lib/preview";
 import { accountKey } from "@/lib/import/vault";
 import { sealWith } from "@/lib/e2e/secret";
@@ -210,7 +210,8 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
 // ----- Events -----
 
 function eventAlert(m: Message, before: number, state: State, t: Translate, format: Formatters): { title: string; body: string } {
-  const startsAt = m.meta.startsAt ?? 0;
+  // An event that repeats is reminded before its next time.
+  const startsAt = eventStart(m.meta, Date.now());
   const time = format.clock(startsAt);
   const previews = state.settings.notifications.previews;
   const title = previews && m.meta.title ? m.meta.title : t("thread.event.remind.alertTitle");
@@ -224,7 +225,7 @@ export function useEventReminder() {
   const { state, act } = useApp();
   const { t, format } = useI18n();
   return async (m: Message, before: number, current: OpenedReminder | undefined, auto = false): Promise<"set" | "past" | "locked"> => {
-    const startsAt = m.meta.startsAt ?? 0;
+    const startsAt = eventStart(m.meta, Date.now());
     const at = startsAt - before * MIN;
     if (at < Date.now() + 30_000) return "past";
     const alert = eventAlert(m, before, state, t, format);
@@ -240,7 +241,7 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
   const current = useReminderFor(message?.id ?? "");
   const remind = useEventReminder();
   const now = useNow(30_000);
-  const startsAt = message?.meta.startsAt ?? 0;
+  const startsAt = message ? eventStart(message.meta, now ?? 0) : 0;
   const pick = async (before: number) => {
     if (!message) return;
     const res = await remind(message, before, current);

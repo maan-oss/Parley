@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const lo: Translation<typeof en> = {
-  gone: "ກຸ່ມນີ້ບໍ່ຢູ່ໃນແຊັດຂອງທ່ານອີກແລ້ວ.",
-  nothingHere: "ບໍ່ມີການໂທໃນກຸ່ມນີ້",
+  "gone": "ກຸ່ມນີ້ບໍ່ຢູ່ໃນແຊັດຂອງທ່ານອີກແລ້ວ.",
+  "nothingHere": "ບໍ່ມີການໂທໃນກຸ່ມນີ້",
   "end.timeout": "ບໍ່ມີຄົນຮັບສາຍ",
   "end.permission": "ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ແລະ ກ້ອງເພື່ອເຂົ້າຮ່ວມ",
   "end.revoked": "ລິ້ງການໂທຖືກຍົກເລີກແລ້ວ",
   "end.expired": "ລິ້ງການໂທໝົດອາຍຸແລ້ວ",
+  "end.lobbyClosed": "ການໂທສິ້ນສຸດກ່ອນທີ່ທ່ານຈະໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າ",
+  "end.removed": "{name} ໄດ້ລຶບທ່ານອອກຈາກການໂທ",
+  "end.transferred": "ທ່ານເຂົ້າຮ່ວມການໂທນີ້ໃນອຸປະກອນອື່ນແລ້ວ",
   "banner.label": "ເຂົ້າຮ່ວມການໂທກຸ່ມ",
   "banner.title": "ກຳລັງໂທກຸ່ມ",
   "banner.count_one": "ມີ {count} ຄົນໃນການໂທ",
@@ -19,9 +22,6 @@ export const lo: Translation<typeof en> = {
   "incoming.voice": "ມີການໂທສຽງກຸ່ມເຂົ້າມາ",
   "incoming.video": "ມີການໂທວິດີໂອກຸ່ມເຂົ້າມາ",
   "incoming.from": "{name} ໄດ້ເລີ່ມການໂທ",
-  "end.lobbyClosed": "ການໂທສິ້ນສຸດກ່ອນທີ່ທ່ານຈະໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າ",
-  "end.removed": "{name} ໄດ້ລຶບທ່ານອອກຈາກການໂທ",
-  "end.transferred": "ທ່ານເຂົ້າຮ່ວມການໂທນີ້ໃນອຸປະກອນອື່ນແລ້ວ",
   "voiceChat.start": "ແຊັດສຽງ",
   "voiceChat.title": "ແຊັດສຽງ",
   "voiceChat.label": "ແຊັດສຽງໃນກຸ່ມນີ້",

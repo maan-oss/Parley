@@ -7,35 +7,43 @@ export const sq: Translation<typeof en> = {
   "scam.block": "Blloko",
   "scam.report": "Raporto",
   "scam.trust": "Besoje këtë bisedë",
-  gone: "Kjo bisedë nuk është më këtu",
+  "gone": "Kjo bisedë nuk është më këtu",
   "goneText": "Mund të jetë fshirë, ose linku mund të jetë i gabuar. Bisedat e tjera janë në listë.",
-  label: "Biseda me {name}",
-  blocked: "I bllokuar",
-  tapForInfo: "Prek për informacion",
-  channelSubtitle_one: "{count} anëtar · Njoftime",
-  channelSubtitle_other: "{count} anëtarë · Njoftime",
-  noLongerIn: "Nuk jeni më në këtë grup",
-  justYou: "Vetëm ju",
-  typingNames_one: "{names} po shkruan",
-  typingNames_other: "{names} po shkruajnë",
-  typingNamed: "{name} po shkruan",
-  typingSomeone: "Dikush po shkruan",
-  recordingNames_one: "{names} po regjistron audio",
-  recordingNames_other: "{names} po regjistrojnë audio",
-  moreOptions: "Më shumë opsione",
-  youBlocked: "E keni bllokuar {name}.",
-  unblock: "Zhblloko",
-  adminsOnlyChannel: "Vetëm administratorët mund të postojnë në këtë kanal.",
-  adminsOnlySend: "Vetëm administratorët mund të dërgojnë mesazhe",
-  clearBody: "Mesazhet hiqen nga kopja juaj e kësaj bisede. Biseda mbetet në listën tuaj.",
-  edited: "Redaktuar",
-  forwarded: "Përcjellë",
-  someone: "Dikush",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "{count} mesazh i palexuar",
-  unreadDivider_other: "{count} mesazhe të palexuara",
-  deleteMany_one: "Të fshihet {count} mesazh?",
-  deleteMany_other: "Të fshihen {count} mesazhe?",
+  "label": "Biseda me {name}",
+  "blocked": "I bllokuar",
+  "tapForInfo": "Prek për informacion",
+  "channelSubtitle_one": "{count} anëtar · Njoftime",
+  "channelSubtitle_other": "{count} anëtarë · Njoftime",
+  "noLongerIn": "Nuk jeni më në këtë grup",
+  "justYou": "Vetëm ju",
+  "typingNames_one": "{names} po shkruan",
+  "typingNames_other": "{names} po shkruajnë",
+  "typingNamed": "{name} po shkruan",
+  "typingSomeone": "Dikush po shkruan",
+  "recordingNames_one": "{names} po regjistron audio",
+  "recordingNames_other": "{names} po regjistrojnë audio",
+  "recordingVideoNames_one": "{names} po regjistron video",
+  "recordingVideoNames_other": "{names} po regjistrojnë video",
+  "moreOptions": "Më shumë opsione",
+  "youBlocked": "E keni bllokuar {name}.",
+  "unblock": "Zhblloko",
+  "adminsOnlyChannel": "Vetëm administratorët mund të postojnë në këtë kanal.",
+  "adminsOnlySend": "Vetëm administratorët mund të dërgojnë mesazhe",
+  "clearBody": "Mesazhet hiqen nga kopja juaj e kësaj bisede. Biseda mbetet në listën tuaj.",
+  "edited": "Redaktuar",
+  "forwarded": "Përcjellë",
+  "someone": "Dikush",
+  "statusQuote": "{name} · Statusi",
+  "statusAnswer": "{name} · Pyetje",
+  "statusMention.label": "Përmendje në status",
+  "statusMention.theirs": "{name} ju përmendi në statusin e tij",
+  "statusMention.mine": "Ju e përmendët në statusin tuaj",
+  "statusMention.view": "Shiko",
+  "statusMention.gone": "Ky përditësim statusi ka përfunduar.",
+  "unreadDivider_one": "{count} mesazh i palexuar",
+  "unreadDivider_other": "{count} mesazhe të palexuara",
+  "deleteMany_one": "Të fshihet {count} mesazh?",
+  "deleteMany_other": "Të fshihen {count} mesazhe?",
   "call.video": "Telefonatë video",
   "call.voice": "Telefonatë zanore",
   "search.inChat": "Kërko në bisedë",
@@ -44,6 +52,11 @@ export const sq: Translation<typeof en> = {
   "search.found_other": "{count} u gjetën",
   "search.close": "Mbyll kërkimin",
   "search.none": "Asnjë mesazh nuk përputhet.",
+  "search.byDate": "Kërko sipas datës",
+  "search.byDateTitle": "Shko te data",
+  "search.byDateEmpty": "Ende nuk ka mesazhe këtu.",
+  "search.byDateNote": "Zgjidhni një ditë me mesazhe, deri prapa te {from}, për të shkuar te mesazhi i saj i parë.",
+  "search.filters": "Filtrat e kërkimit",
   "select.cancel": "Anulo zgjedhjen",
   "pinned.go": "Shko te mesazhi i fiksuar",
   "pinned.one": "Mesazh i fiksuar",
@@ -59,15 +72,20 @@ export const sq: Translation<typeof en> = {
   "scheduled.today": "Telefonatë sot në {time}",
   "scheduled.tomorrow": "Telefonatë nesër në {time}",
   "scheduled.on": "Telefonatë të {day} në {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "zanore",
+  "intro.encrypted": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë bisedë mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
+  "intro.learnMore": "Mëso më shumë",
   "intro.channel": "Vetëm administratorët postojnë në këtë kanal.",
+  "intro.encryptedGroup": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
+  "intro.sealed": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj.",
+  "intro.sealedGroup": "Mesazhet dhe telefonatat në këtë grup janë të enkriptuara nga skaji në skaj.",
   "intro.self": "Vetëm ju mund të lexoni çfarë shkruani këtu.",
   "intro.disappearing": "Zhduket pas {length}",
   "export.deleted": "(fshirë)",
   "forward.title": "Përcille te",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Shfaq më shumë",
+  "text.less": "Shfaq më pak",
   "forward.done_one": "U përcoll",
   "forward.done_other": "U përcollën {count} mesazhe",
   "forward.partial_one": "U përcoll {count}. Mesazhet me shikim të vetëm dhe vendndodhjet e drejtpërdrejta nuk mund të përcillen.",
@@ -93,10 +111,11 @@ export const sq: Translation<typeof en> = {
   "preview.photo": "Foto",
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} foto",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Mesazh zanor",
   "preview.voiceLength": "Mesazh zanor · {seconds}s",
+  "preview.videoNote": "Mesazh video",
   "preview.contact": "Kontakt",
   "preview.contactNamed": "Kontakt · {name}",
   "preview.poll": "Anketë",
@@ -108,6 +127,7 @@ export const sq: Translation<typeof en> = {
   "preview.liveEnded": "Vendndodhja e drejtpërdrejtë përfundoi",
   "preview.sticker": "Ngjitës",
   "preview.message": "Mesazh",
+  "preview.statusMention": "Përmendje në status",
   "waiting": "Po pritet ky mesazh. Mund të zgjasë pak.",
   "askAgain": "Kërkoje sërish",
   "askedAgain": "U kërkua sërish. Arrin pasi pajisja e tyre të jetë online.",
@@ -116,10 +136,57 @@ export const sq: Translation<typeof en> = {
   "event.send": "Dërgo ngjarjen",
   "event.title": "Emri i ngjarjes",
   "event.place": "Vendi (opsional)",
+  "event.past": "Zgjidhni një orë që nuk ka kaluar ende.",
   "event.going": "Do të vij",
   "event.maybe": "Ndoshta",
   "event.cantGo": "Nuk mund të vij",
   "event.goingNames": "Do të vijnë: {names}",
+  "event.remind.title": "Më kujto",
+  "event.remind.atTime": "Në orën e ngjarjes",
+  "event.remind.min15": "15 minuta para",
+  "event.remind.hour1": "1 orë para",
+  "event.remind.day1": "1 ditë para",
+  "event.remind.none": "Mos më kujto",
+  "event.remind.on": "Kujtesë · {when}",
+  "event.remind.off": "Më kujto",
+  "event.remind.done": "Do t’ju kujtojmë {when}",
+  "event.remind.alertTitle": "Kujtesë për ngjarjen",
+  "event.remind.startsNow": "Fillon tani · {time}",
+  "event.remind.startsAt": "Fillon në {time}",
+  "event.remind.startsTomorrow": "Fillon nesër në {time}",
+  "event.remind.open": "Hap ngjarjen",
+  "event.remind.form": "Kujto ata që do të vijnë",
+  "event.remind.formHint": "Të gjithë ata që përgjigjen “Do të vij” kujtohen atëherë. Secili mund ta ndryshojë të vetën.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Shto në kalendar",
+  "event.calendar.title": "Shto në kalendar",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Hap Google Calendar me ngjarjen të plotësuar",
+  "event.calendar.file": "Skedar kalendari (.ics)",
+  "event.calendar.fileHint": "Për Apple Calendar, Outlook dhe shumicën e aplikacioneve të kalendarit",
+  "event.calendar.note": "Emri, ora dhe vendi i ngjarjes largohen nga Parley drejt kalendarit që zgjidhni.",
+  "event.calendar.saved": "Skedari i kalendarit u ruajt",
+  "event.calendar.from": "Nga një bisedë në Parley",
+  "event.past.card": "Kjo ngjarje ka kaluar",
   "doc.pages_one": "{count} faqe",
   "doc.pages_other": "{count} faqe",
   "doc.download": "Shkarko",
@@ -174,6 +241,24 @@ export const sq: Translation<typeof en> = {
   "voice.locked": "Po regjistrohet. Dërgojeni kur të keni mbaruar.",
   "voice.cancelled": "Regjistrimi u fshi",
   "voice.level": "Niveli i zërit",
+  "videoNote.record": "Regjistro një mesazh video",
+  "videoNote.holdHint": "Mbaje për të regjistruar video, lësho për ta dërguar",
+  "videoNote.switchToVideo": "Kalo te mesazhi video",
+  "videoNote.switchToVoice": "Kalo te mesazhi zanor",
+  "videoNote.send": "Dërgo mesazhin video",
+  "videoNote.flip": "Ndërro kamerën",
+  "videoNote.camera": "Pamja paraprake e kamerës",
+  "videoNote.time": "Koha e regjistrimit",
+  "videoNote.locked": "Po regjistrohet një mesazh video. Dërgojeni kur të keni mbaruar.",
+  "videoNote.hold": "Po regjistrohet një mesazh video. Lëshoje për ta dërguar.",
+  "videoNote.limitSent": "Mesazhet video mund të jenë deri në 1 minutë, ndaj mesazhi juaj u dërgua.",
+  "videoNote.play": "Luaj mesazhin video",
+  "videoNote.pause": "Pauzo mesazhin video",
+  "videoNote.length": "Mesazh video · {length}",
+  "videoNote.load": "Ngarko mesazhin video",
+  "videoNote.muted": "Po luhet pa zë",
+  "videoNote.yours": "Mesazhi juaj video",
+  "videoNote.theirs": "Një mesazh video",
   "mention.message": "Shkruaj {name}",
   "mention.everyone": "Të gjithë në këtë grup",
   "mention.list": "Përmend dikë",
@@ -204,6 +289,21 @@ export const sq: Translation<typeof en> = {
   "location.shareLive": "Ndaj vendndodhjen e drejtpërdrejtë",
   "location.liveHint": "Përditësohet këtu rreth çdo 15 sekonda ndërsa Parley është i hapur në këtë pajisje.",
   "location.liveFor": "Ndaj vendndodhjen e drejtpërdrejtë për",
+  "location.openGoogle": "Hap në Google Maps",
+  "location.modes": "Çfarë të ndani",
+  "location.mode.current": "Aktuale",
+  "location.mode.live": "Drejtpërdrejt",
+  "location.mode.search": "Kërko",
+  "location.mode.pin": "Fikso një pikë",
+  "location.searchPlaceholder": "Kërko një vend",
+  "location.searchTitle": "Kërko një vend",
+  "location.searchHint": "Shkruani një vend ose një adresë. Rezultatet shfaqen ndërsa shkruani.",
+  "location.searchEmpty": "Asgjë nuk përputhet me “{query}”.",
+  "location.searchFailed": "Kërkimi i vendeve nuk është i disponueshëm tani. Provoni përsëri pas pak.",
+  "location.sendPlace": "Dërgo këtë vend",
+  "location.pinHint": "Tërhiqni hartën derisa kunji të jetë në pikën që doni të dërgoni.",
+  "location.sendSpot": "Dërgo këtë pikë",
+  "location.pinned": "Pikë e fiksuar",
   "emoji.smileys": "Fytyra",
   "emoji.gestures": "Gjeste",
   "emoji.hearts": "Zemra",
@@ -213,7 +313,7 @@ export const sq: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Ngjitës",
   "emoji.insert": "Fut {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Kërko emoji",
   "emoji.recent": "Përdorur së fundi",
   "emoji.activities": "Aktivitete",
@@ -237,11 +337,53 @@ export const sq: Translation<typeof en> = {
   "contactSheet.contacts": "Kontaktet",
   "contactSheet.noMatch": "Ende asnjë nuk përputhet me këtë.",
   "contactSheet.empty": "Kontaktet tuaja shfaqen këtu pasi të keni biseduar ose telefonuar dikë.",
+  "sticker.search": "Kërko ngjitës",
+  "sticker.searchNote": "Kërkon sipas emrave të ngjitësve",
+  "sticker.noResults": "Asnjë ngjitës nuk përputhet me “{query}”",
+  "sticker.sections": "Paketat e ngjitësve",
+  "sticker.recent": "Së fundi",
+  "sticker.favourites": "Të preferuarat",
+  "sticker.yours": "Ngjitësit tuaj",
+  "sticker.create": "Krijo",
+  "sticker.createLabel": "Bëj një ngjitës nga një foto",
+  "sticker.sendNamed": "Dërgo ngjitësin: {name}",
+  "sticker.sendPicture": "Dërgo këtë ngjitës",
+  "sticker.addFavourite": "Shto te të preferuarat",
+  "sticker.removeFavourite": "Hiq nga të preferuarat",
+  "sticker.favourited": "U shtua te ngjitësit e preferuar",
+  "sticker.unfavourited": "U hoq nga ngjitësit e preferuar",
+  "sticker.favouriteFailed": "Ky ngjitës nuk mund të ruhej në këtë pajisje.",
+  "sticker.delete": "Fshi ngjitësin",
+  "sticker.deleted": "Ngjitësi u fshi",
+  "sticker.credit": "Ngjitës të animuar nga Noto Emoji i Google, me licencë CC BY 4.0",
+  "stickerMaker.title": "Ngjitës i ri",
+  "stickerMaker.preview": "Si do të duket ngjitësi juaj",
+  "stickerMaker.hint": "Tërhiqni foton për ta vendosur. Shtrëngoni me dy gishta ose përdorni rrëshqitësin për zmadhim.",
+  "stickerMaker.zoom": "Zmadhimi",
+  "stickerMaker.zoomIn": "Zmadho",
+  "stickerMaker.zoomOut": "Zvogëlo",
+  "stickerMaker.shape": "Forma e ngjitësit",
+  "stickerMaker.rounded": "I rrumbullakosur",
+  "stickerMaker.cutOut": "Veço personin",
+  "stickerMaker.cutting": "Po gjendet personi…",
+  "stickerMaker.noPerson": "Nuk ka asnjë person për t’u veçuar në këtë foto, ndaj mbetet i rrumbullakosur.",
+  "stickerMaker.cutFailed": "Veçimi i personit nuk ofrohet në këtë pajisje, ndaj mbetet i rrumbullakosur.",
+  "stickerMaker.outline": "Kontur i bardhë",
+  "stickerMaker.send": "Dërgo ngjitësin",
   "wallpaper.title": "Tema e bisedës",
   "wallpaper.applied": "{name} u aplikua",
   "wallpaper.chatOnly": "Temat e bisedës zbatohen vetëm për këtë bisedë.",
   "wallpaper.defaultHint": "Përdoret për bisedat pa temën e tyre.",
   "wallpaper.default": "Standarde",
+  "wallpaper.doodles": "Shkarravina",
+  "wallpaper.sage": "Sherebelë",
+  "wallpaper.mint": "Mente",
+  "wallpaper.sky": "Qiell",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Livando",
+  "wallpaper.blush": "Rozë e zbehtë",
+  "wallpaper.peach": "Pjeshkë",
+  "wallpaper.butter": "Gjalpë",
   "wallpaper.paper": "Letër",
   "wallpaper.dusk": "Muzg",
   "wallpaper.ocean": "Oqean",
@@ -268,11 +410,11 @@ export const sq: Translation<typeof en> = {
   "info.sentToChannel_one": "U dërgua te {count} person tjetër në këtë kanal.",
   "info.sentToChannel_other": "U dërgua te {count} persona të tjerë në këtë kanal.",
   "preview.deletedYou": "E fshiat këtë mesazh",
-  deleteOne: "Të fshihet mesazhi?",
-  scrollDown: "Shko te mesazhi më i ri",
+  "deleteOne": "Të fshihet mesazhi?",
+  "scrollDown": "Shko te mesazhi më i ri",
   "messages": "Mesazhet",
-  newBelow_one: "{count} mesazh i ri",
-  newBelow_other: "{count} mesazhe të reja",
+  "newBelow_one": "{count} mesazh i ri",
+  "newBelow_other": "{count} mesazhe të reja",
   "react.more": "Më shumë reagime",
   "react.title": "Reagimet",
   "react.all": "Të gjitha {count}",
@@ -309,399 +451,298 @@ export const sq: Translation<typeof en> = {
   "schedule.period": "AM ose PM",
   "info.noTime": "Koha nuk u regjistrua",
   "msg.privately": "Shkruaj privatisht",
-  "recordingVideoNames_one": "{names} po regjistron video",
-  "recordingVideoNames_other": "{names} po regjistrojnë video",
-  "preview.videoNote": "Mesazh video",
-  "videoNote.record": "Regjistro një mesazh video",
-  "videoNote.holdHint": "Mbaje për të regjistruar video, lësho për ta dërguar",
-  "videoNote.switchToVideo": "Kalo te mesazhi video",
-  "videoNote.switchToVoice": "Kalo te mesazhi zanor",
-  "videoNote.send": "Dërgo mesazhin video",
-  "videoNote.flip": "Ndërro kamerën",
-  "videoNote.camera": "Pamja paraprake e kamerës",
-  "videoNote.time": "Koha e regjistrimit",
-  "videoNote.locked": "Po regjistrohet një mesazh video. Dërgojeni kur të keni mbaruar.",
-  "videoNote.hold": "Po regjistrohet një mesazh video. Lëshoje për ta dërguar.",
-  "videoNote.limitSent": "Mesazhet video mund të jenë deri në 1 minutë, ndaj mesazhi juaj u dërgua.",
-  "videoNote.play": "Luaj mesazhin video",
-  "videoNote.pause": "Pauzo mesazhin video",
-  "videoNote.length": "Mesazh video · {length}",
-  "videoNote.load": "Ngarko mesazhin video",
-  "videoNote.muted": "Po luhet pa zë",
-  "videoNote.yours": "Mesazhi juaj video",
-  "videoNote.theirs": "Një mesazh video",
-  "intro.encrypted": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë bisedë mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
-  "intro.learnMore": "Mëso më shumë",
-  "intro.encryptedGroup": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Zgjidhni një orë që nuk ka kaluar ende.",
-  "wallpaper.doodles": "Shkarravina",
-  "wallpaper.sage": "Sherebelë",
-  "wallpaper.mint": "Mente",
-  "wallpaper.sky": "Qiell",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Livando",
-  "wallpaper.blush": "Rozë e zbehtë",
-  "wallpaper.peach": "Pjeshkë",
-  "wallpaper.butter": "Gjalpë",
-  "sticker.search": "Kërko ngjitës",
-  "sticker.searchNote": "Kërkon sipas emrave të ngjitësve",
-  "sticker.noResults": "Asnjë ngjitës nuk përputhet me “{query}”",
-  "sticker.sections": "Paketat e ngjitësve",
-  "sticker.recent": "Së fundi",
-  "sticker.favourites": "Të preferuarat",
-  "sticker.yours": "Ngjitësit tuaj",
-  "sticker.create": "Krijo",
-  "sticker.createLabel": "Bëj një ngjitës nga një foto",
-  "sticker.sendNamed": "Dërgo ngjitësin: {name}",
-  "sticker.addFavourite": "Shto te të preferuarat",
-  "sticker.removeFavourite": "Hiq nga të preferuarat",
-  "sticker.favourited": "U shtua te ngjitësit e preferuar",
-  "sticker.unfavourited": "U hoq nga ngjitësit e preferuar",
-  "sticker.favouriteFailed": "Ky ngjitës nuk mund të ruhej në këtë pajisje.",
-  "sticker.delete": "Fshi ngjitësin",
-  "sticker.deleted": "Ngjitësi u fshi",
-  "sticker.credit": "Ngjitës të animuar nga Noto Emoji i Google, me licencë CC BY 4.0",
-  "stickerMaker.title": "Ngjitës i ri",
-  "stickerMaker.preview": "Si do të duket ngjitësi juaj",
-  "stickerMaker.hint": "Tërhiqni foton për ta vendosur. Shtrëngoni me dy gishta ose përdorni rrëshqitësin për zmadhim.",
-  "stickerMaker.zoom": "Zmadhimi",
-  "stickerMaker.zoomIn": "Zmadho",
-  "stickerMaker.zoomOut": "Zvogëlo",
-  "stickerMaker.shape": "Forma e ngjitësit",
-  "stickerMaker.rounded": "I rrumbullakosur",
-  "stickerMaker.cutOut": "Veço personin",
-  "stickerMaker.cutting": "Po gjendet personi…",
-  "stickerMaker.noPerson": "Nuk ka asnjë person për t’u veçuar në këtë foto, ndaj mbetet i rrumbullakosur.",
-  "stickerMaker.cutFailed": "Veçimi i personit nuk ofrohet në këtë pajisje, ndaj mbetet i rrumbullakosur.",
-  "stickerMaker.outline": "Kontur i bardhë",
-  "stickerMaker.send": "Dërgo ngjitësin",
-  "sticker.sendPicture": "Dërgo këtë ngjitës",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Përcjellë shumë herë",
+  "forward.search": "Kërko bisedat",
+  "forward.picked": "Bisedat e zgjedhura",
+  "forward.chats": "Bisedat",
+  "forward.unpick": "Hiq {name}",
+  "forward.send": "Dërgo",
+  "forward.count": "{n} nga {max}",
+  "forward.pickOne": "Zgjidhni një bisedë",
+  "forward.pickUpTo": "Zgjidhni deri në {count} biseda",
+  "forward.forwardedNote": "Ky është përcjellë më parë, ndaj mund të shkojë vetëm te një grup në të njëjtën kohë.",
+  "forward.manyNote": "Përcjellë shumë herë. Për të ngadalësuar përhapjen e thashethemeve, mund të shkojë vetëm te një bisedë në të njëjtën kohë.",
+  "forward.limitChats": "Mund të përcillni deri në {count} biseda në të njëjtën kohë",
+  "forward.limitGroups": "Një mesazh i përcjellë mund të shkojë vetëm te një grup në të njëjtën kohë",
+  "forward.noMatch": "Asnjë bisedë nuk përputhet me “{query}”",
+  "forward.noChats": "Ende nuk ka biseda ku të përcillni",
+  "forward.doneChats_one": "U përcoll te {count} bisedë",
+  "forward.doneChats_other": "U përcoll te {count} biseda",
+  "searchWeb.action": "Kërko në ueb",
+  "searchWeb.title": "Të kërkohet në ueb?",
+  "searchWeb.body": "Fjalët e këtij mesazhi shkojnë te Google në një skedë të re, jashtë Parley, që të mund të kontrolloni nëse janë të vërteta. Asgjë tjetër nga biseda nuk shkon me to.",
+  "searchWeb.go": "Kërko",
+  "preview.payment": "Pagesë",
+  "preview.paymentRequest": "Kërkesë pagese",
+  "pay.preview.request": "Kërkesë {amount}",
+  "pay.preview.send": "Pagesë {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Pagesë",
+  "pay.copyId": "Kopjo UPI ID",
+  "pay.note.unverified": "Parley nuk lëviz para dhe nuk i sheh pagesat. “E paguar” dhe “E marrë” janë ato që njerëzit prekin këtu, ndaj kontrolloni aplikacionin tuaj UPI ose bankën përpara se të mbështeteni te to.",
+  "pay.note.appRefuses": "Nëse aplikacioni juaj UPI nuk e hap këtë pagesë, paguani {id} vetë nga aplikacioni, ose skanoni kodin QR.",
+  "pay.chooser": "Paguaj me",
+  "pay.payShare": "Paguaj {amount}",
+  "pay.payWithUpi": "Paguaj me UPI",
+  "pay.iPaid": "E pagova",
+  "pay.shareId": "Ndaj UPI ID-në time",
+  "pay.shared": "UPI ID-ja juaj është në kartë",
+  "pay.received": "E marrë",
+  "pay.notReceived": "Nuk u mor",
+  "pay.label.send": "Pagesë",
+  "pay.label.split_one": "Ndarja e faturës · {count} person",
+  "pay.label.split_other": "Ndarja e faturës · {count} persona",
+  "pay.label.request": "Kërkesë pagese",
+  "pay.stranger.title": "{name} nuk është në kontaktet tuaja.",
+  "pay.stranger.body": "Paguani vetëm persona që i njihni.",
+  "pay.stranger.bodySend": "Nuk ju duhet kurrë PIN ose kod për të marrë para.",
+  "pay.details": "Detajet",
+  "pay.detailsTitle": "Detajet e pagesës",
+  "pay.qr.title": "Paguaj me UPI",
+  "pay.qr.noApp": "Asnjë aplikacion UPI nuk u hap në këtë telefon. Skanojeni këtë kod nga një telefon që ka një të tillë.",
+  "pay.noAppToast": "Nuk ka aplikacion UPI në këtë telefon. Te Detajet e kartës ndodhet kodi QR, për ta skanuar nga një telefon tjetër.",
+  "pay.qr.to": "për {name}",
+  "pay.qr.toFor": "për {name} · {note}",
+  "pay.qr.label": "Kod QR UPI për të paguar {amount} te {name}",
+  "pay.qr.scan": "Skanojeni me çdo aplikacion UPI",
+  "pay.qr.scanShare": "Skanojeni për të paguar {amount} nga një telefon tjetër",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Të paguani dikë që nuk e njihni?",
+  "pay.strangerSheet.body": "{name} nuk është në kontaktet tuaja. Mashtruesit dërgojnë kërkesa pagese që duken të vërteta: paguani vetëm nëse e dini kush është dhe për çfarë është.",
+  "pay.strangerSheet.tip1": "Aplikacioni juaj UPI tregon llogarinë e kujt po paguani. Kontrolloni emrin para se të shkruani PIN-in tuaj.",
+  "pay.strangerSheet.tip2": "Nuk shkruani kurrë PIN-in tuaj UPI për të marrë para.",
+  "pay.strangerSheet.payAnyway": "Paguaj gjithsesi",
+  "pay.cancel.title": "Të anulohet kjo kërkesë?",
+  "pay.cancel.body": "Karta do të tregojë që u anulua dhe askush nuk mund ta paguajë më nga Parley.",
+  "pay.cancel.action": "Anulo kërkesën",
+  "pay.cancel.sendTitle": "Të anulohet kjo pagesë?",
+  "pay.cancel.sendBody": "Karta do të tregojë që u anulua. Nëse e keni paguar tashmë në aplikacionin tuaj UPI, kjo nuk e zhbën.",
+  "pay.cancel.sendAction": "Anulo pagesën",
+  "pay.status.due": "Ende e papaguar",
+  "pay.status.dueYou": "Ende e papaguar",
+  "pay.status.waiting": "Duke pritur që {name} të paguajë",
+  "pay.status.paid": "E paguar · pret konfirmimin nga {name}",
+  "pay.status.paidYou": "E paguar · pret konfirmimin tuaj",
+  "pay.status.received": "E marrë · konfirmuar nga {name}",
+  "pay.status.receivedYou": "E marrë · e konfirmuat ju",
+  "pay.status.missing": "{name} thotë që nuk ka mbërritur",
+  "pay.status.missingYou": "Thatë që nuk ka mbërritur",
+  "pay.status.declined": "{name} e refuzoi",
+  "pay.status.declinedYou": "E refuzuat",
+  "pay.status.askedId": "{name} dëshiron t’ju paguajë. Ndani UPI ID-në tuaj për ta marrë.",
+  "pay.status.waitingId": "Duke pritur UPI ID-në e {name}",
+  "pay.status.cancelled": "{name} e anuloi këtë kërkesë",
+  "pay.status.cancelledYou": "E anuluat këtë kërkesë",
+  "pay.status.cancelledSend": "{name} e anuloi këtë pagesë",
+  "pay.status.cancelledSendYou": "E anuluat këtë pagesë",
+  "pay.status.cancelledSplit": "E anuluar",
+  "pay.tally": "{received} nga {total} të marra",
+  "pay.confirmShort": "Konfirmo",
+  "pay.chip.due": "E papaguar",
+  "pay.chip.paid": "E paguar",
+  "pay.chip.received": "E marrë",
+  "pay.chip.missing": "Nuk u mor",
+  "pay.chip.declined": "E refuzuar",
+  "pay.paid.title": "Shëno si të paguar",
+  "pay.paid.body": "Njoftojeni {name} që keni paguar {amount}. Do t’i kërkohet të konfirmojë që ka mbërritur.",
+  "pay.paid.utr": "ID e transaksionit UPI (opsional)",
+  "pay.paid.utrHint": "UTR 12-shifror ose ID-ja e transaksionit që aplikacioni juaj UPI shfaq pas pagesës.",
+  "pay.paid.notYet": "Jo ende",
+  "pay.confirm.title": "Pagesë nga {name}",
+  "pay.confirm.said": "{name} thotë se ju ka paguar {amount}. A ka mbërritur në llogarinë tuaj?",
+  "pay.confirm.notSaid": "{name} nuk ka thënë ende se ka paguar {amount}. Shënojeni si të marrë nëse ju ka mbërritur në mënyrë tjetër.",
+  "pay.confirm.check": "Kontrolloni fillimisht aplikacionin tuaj UPI ose bankën: Parley nuk i sheh pagesat.",
+  "pay.utr": "ID e transaksionit",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "E paguar · {time}",
+  "pay.detail.received": "E marrë · {time}",
+  "pay.detail.missing": "Nuk u mor · {time}",
+  "pay.payTo": "Paguaj te",
+  "pay.noIdYet": "Ende nuk është ndarë UPI ID",
+  "pay.from": "Nga",
+  "pay.who": "Kush paguan",
+  "pay.markReceived": "Shëno si të marrë",
+  "pay.unpaid": "Nuk kam paguar ende",
+  "pay.decline": "Refuzo kërkesën",
+  "pay.declineSend": "Refuzo pagesën",
+  "pay.sheetTitle": "Pagesë",
+  "pay.form.request": "Kërko para",
+  "pay.form.send": "Dërgo para",
+  "pay.form.payWho": "Kujt i paguani?",
+  "pay.form.total": "Gjithsej",
+  "pay.form.amount": "Shuma",
+  "pay.form.limit": "Deri në {max} për pagesë",
+  "pay.form.each_one": "{each} nga 1 person",
+  "pay.form.each_other": "{each} secili, nga {count} persona",
+  "pay.form.eachWithYou_one": "{each} secili, i ndarë në {count} pjesë me ju",
+  "pay.form.eachWithYou_other": "{each} secili, i ndarë në {count} pjesë me ju",
+  "pay.form.notePlaceholder": "Për çfarë është? (opsionale)",
+  "pay.form.note": "Shënim",
+  "pay.form.splitWith": "Ndaje me",
+  "pay.form.all": "Të gjithë",
+  "pay.form.none": "Askush",
+  "pay.form.equally": "Në mënyrë të barabartë",
+  "pay.form.custom": "Shuma të personalizuara",
+  "pay.form.withMe": "Numëro edhe pjesën time",
+  "pay.form.withMeSub": "Ju e paguat faturën dhe mbani pjesën tuaj",
+  "pay.form.shareOf": "Pjesa e {name}",
+  "pay.form.paidTo": "Paguar te UPI ID-ja juaj",
+  "pay.form.change": "Ndrysho",
+  "pay.form.savedForNext": "U ruajt te Cilësimet → Pagesat për herën tjetër. Të tjerët e shohin vetëm në kartat që u dërgoni.",
+  "pay.form.idFromCard": "Nga një kartë pagese që dërgoi {name}",
+  "pay.form.noIdKnown": "{name} nuk ka ndarë ende një UPI ID me ju. Parley do ta kërkojë në kartë dhe mund të paguani sapo ta ndajë.",
+  "pay.form.footnote": "Paguani dhe paguheni në aplikacionin tuaj UPI. Parley nuk i sheh kurrë të dhënat tuaja bankare ose PIN-in tuaj.",
+  "pay.form.pickSomeone": "Zgjidhni të paktën një person.",
+  "pay.form.pickPayee": "Zgjidhni kujt po i paguani.",
+  "pay.form.enterAmount": "Shkruani një shumë.",
+  "pay.form.range": "Shkruani një shumë midis {min} dhe {max}.",
+  "pay.form.shareRange": "Pjesa e secilit person duhet të jetë midis {min} dhe {max}.",
+  "pay.form.requestAmount": "Kërko {amount}",
+  "pay.form.requestAction": "Kërko para",
+  "pay.form.payAmount": "Paguaj {amount}",
+  "pay.form.payAction": "Paguaj",
+  "pay.form.askId": "Kërkoji {name} UPI ID-në",
+  "wallpaper.tabs": "Seksionet e temës",
+  "wallpaper.tabBackground": "Sfondi",
+  "wallpaper.tabChat": "Biseda",
+  "wallpaper.bubble.classic": "Klasike",
+  "wallpaper.bubble.soft": "I butë",
+  "wallpaper.bubble.outline": "Me kontur",
+  "wallpaper.bubble.glass": "Qelq",
+  "wallpaper.bubble.sharp": "Me kënde",
+  "wallpaper.bubble.pill": "Kapsulë",
+  "wallpaper.bubble.plain": "E thjeshtë",
+  "wallpaper.bubble.original": "Origjinale",
+  "wallpaper.bubble.candy": "Karamele",
+  "wallpaper.bubble.forest": "Pyll",
+  "wallpaper.bubbleApplied": "U aplikuan flluskat {name}",
+  "wallpaper.bubbleGroup": "Stilet e flluskave",
+  "wallpaper.bubbleColours": "Ngjyrat",
+  "wallpaper.customColour": "Ngjyrë e personalizuar",
+  "wallpaper.hue": "Nuanca",
+  "wallpaper.shade": "Ngopja dhe ndriçimi",
+  "wallpaper.bubbleHint": "Mesazhet tuaja dhe ato që merrni marrin këtë stil.",
+  "wallpaper.bubbleDefault": "Standarde ({name})",
+  "wallpaper.uploadTile": "Ngarko",
+  "wallpaper.cat.basic": "Bazë",
+  "wallpaper.poppy": "Lulëkuqe",
+  "wallpaper.reeds": "Kallamishte",
+  "wallpaper.wheat": "Grurë",
+  "wallpaper.dots": "Pika",
+  "wallpaper.grid": "Rrjetë",
+  "wallpaper.waves": "Valë",
+  "wallpaper.rings": "Unaza",
+  "wallpaper.circles": "Rrathë",
+  "wallpaper.triangles": "Trekëndësha",
+  "wallpaper.diamonds": "Rombe",
+  "wallpaper.cream": "Krem",
+  "wallpaper.stone": "Gur",
+  "wallpaper.coral": "Koral",
+  "wallpaper.teal": "Blu-jeshile",
+  "wallpaper.rose": "Trëndafil",
+  "wallpaper.fog": "Mjegull",
+  "wallpaper.sand": "Rërë",
+  "wallpaper.pearl": "Perlë",
+  "wallpaper.cat.shapes": "Format",
+  "wallpaper.fern": "Fier",
+  "wallpaper.olive": "Ulli",
+  "wallpaper.arches": "Harqe",
+  "wallpaper.bands": "Breza",
+  "wallpaper.blocks": "Blloqe",
+  "wallpaper.orbit": "Orbitë",
+  "wallpaper.cat.art": "Vepra arti",
+  "wallpaper.leaves": "Gjethe",
+  "wallpaper.sleepyOtter": "Vidër e përgjumur",
+  "wallpaper.paperBoats": "Varka letre",
+  "wallpaper.mossHillside": "Shpat me myshk",
+  "wallpaper.tangerineDunes": "Duna mandarine",
+  "wallpaper.blueTiles": "Pllaka blu",
+  "wallpaper.cherryBlossom": "Lule qershie",
+  "wallpaper.nightHarbour": "Porti natën",
+  "wallpaper.lavenderClouds": "Retë e livandës",
+  "wallpaper.mistyPines": "Pisha me mjegull",
+  "wallpaper.openOcean": "Oqean i hapur",
+  "wallpaper.creamMarble": "Mermer krem",
+  "wallpaper.linenPaper": "Letër liri",
+  "wallpaper.rainyNight": "Natë me shi",
+  "wallpaper.desertDunes": "Duna shkretëtire",
+  "wallpaper.inkMountains": "Male me bojë",
+  "wallpaper.plumSilk": "Mëndafsh kumbulle",
+  "wallpaper.watercolourWash": "Shtresë akuareli",
+  "wallpaper.milkyWayLake": "Liqen me Rrugën e Qumështit",
+  "wallpaper.northernLights": "Drita veriore",
+  "wallpaper.autumnBirches": "Mështekna vjeshte",
+  "wallpaper.pastelTerrazzo": "Terrazzo pastel",
+  "wallpaper.monsteraShadow": "Hija e monsterës",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Kopsht",
+  "wallpaper.scribbles": "Skicë",
+  "wallpaper.bars": "Shirita",
+  "wallpaper.moon": "Hëna",
+  "wallpaper.bubble.sticker": "Ngjitëse",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Përputh me temën",
+  "wallpaper.cat.basics": "Bazat",
+  "wallpaper.cat.colours": "Ngjyra",
+  "wallpaper.cat.custom": "Ngjyrë e personalizuar",
+  "wallpaper.cat.live": "Të animuara",
+  "wallpaper.cat.photos": "Fotot tuaja",
+  "wallpaper.custom": "Ngjyrë e personalizuar",
+  "wallpaper.custom.brightness": "Ndriçimi",
+  "wallpaper.custom.swatch": "Ngjyra {n}",
+  "wallpaper.live": "Të animuara",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Batica",
+  "wallpaper.glow": "Shkëlqim",
+  "wallpaper.select": "Zgjidh",
+  "wallpaper.cancel": "Anulo",
+  "wallpaper.selected": "{n} të zgjedhura",
+  "wallpaper.deleteSelected": "Fshi ({n})",
+  "wallpaper.photosDeleted": "Fotot u fshinë",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Faqja {n} nga {count}",
+  "pdf.cantOpen": "Ky PDF nuk mund të hapet këtu.",
+  "pdf.share": "Ndaj",
+  "pdf.zoomIn": "Zmadho",
+  "pdf.zoomOut": "Zvogëlo",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley nuk mund ta shfaqë këtë lloj skedari. Hapeni në një aplikacion tjetër, ose ruajeni.",
+  "doc.openElsewhere": "Hape në një aplikacion tjetër",
+  "doc.cantRead": "Ky skedar nuk mund të shfaqet këtu.",
+  "doc.cutShort": "Po shfaqet fillimi i një skedari të gjatë. Ruajeni për ta parë të plotë.",
+  "pinSheet.always": "Deri sa ta heq fiksimin",
+  "pinned.noEnd": "Deri sa dikush ta heqë fiksimin",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Anketa mbyllet",
+  "poll.end.never": "Kurrë",
+  "poll.end.hour": "Pas 1 ore",
+  "poll.end.day": "Pas 24 orësh",
+  "poll.end.threeDays": "Pas 3 ditësh",
+  "poll.end.week": "Pas 7 ditësh",
+  "poll.endsAt": "{choice} · Mbyllet {when}",
+  "poll.closed": "Anketa u mbyll",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Numri i sigurisë i {name} ndryshoi. Prekni për ta kontrolluar.",
 };

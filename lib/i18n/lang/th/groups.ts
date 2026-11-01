@@ -66,6 +66,37 @@ export const th: Translation<typeof en> = {
   "admin.everyone": "ทุกคน",
   "admin.onlyAdmins": "เฉพาะผู้ดูแล",
   "admin.note": "ผู้ดูแลทำทุกอย่างเหล่านี้ได้เสมอ การเปลี่ยนแปลงจะแสดงในกลุ่มให้ทุกคนเห็น",
+  "admin.tags": "ตั้งแท็กสมาชิก",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ทุกคน: สมาชิกแต่ละคนตั้งแท็กของตัวเอง และผู้ดูแลตั้งแท็กให้ใครก็ได้ เฉพาะผู้ดูแล: มีเพียงผู้ดูแลที่ตั้งแท็กได้",
+  "tags.yours": "แท็กสมาชิกของคุณ",
+  "tags.addHint": "ป้ายสั้นๆ ข้างชื่อคุณในกลุ่มนี้ เช่น “เหรัญญิก”",
+  "tags.label": "แท็กสมาชิก",
+  "tags.hint": "ทุกคนในกลุ่มเห็นแท็กนี้ข้างชื่อ ทั้งในข้อความและรายชื่อสมาชิก แท็กถูกเข้ารหัสด้วยคีย์ของกลุ่ม เช่นเดียวกับชื่อกลุ่ม เว้นว่างไว้เพื่อลบแท็ก",
+  "tags.forName": "แท็กสมาชิกของ {name}",
+  "tags.set": "ตั้งแท็กสมาชิก",
+  "tags.edit": "แก้ไขแท็กสมาชิก",
+  "tags.clear": "ลบแท็กสมาชิก",
+  "tags.saved": "บันทึกแท็กสมาชิกแล้ว",
+  "tags.cleared": "ลบแท็กสมาชิกแล้ว",
+  "tags.noKey": "อุปกรณ์นี้ยังอ่านคีย์ของกลุ่มนี้ไม่ได้ จึงตั้งแท็กจากที่นี่ไม่ได้",
+  "share.title": "เพิ่ม {name} ไหม",
+  "share.lead": "{name} จะถูกเพิ่มเข้า {group}",
+  "share.history": "แชร์ข้อความล่าสุด",
+  "share.none": "ไม่แชร์",
+  "share.day": "24 ชั่วโมงที่ผ่านมา",
+  "share.week": "7 วันที่ผ่านมา",
+  "share.hundred": "100 ข้อความล่าสุด",
+  "share.messages_one": "{count} ข้อความ",
+  "share.messages_other": "{count} ข้อความ",
+  "share.countNone": "ไม่มี",
+  "share.note": "ข้อความจะถูกแชร์จากอุปกรณ์นี้ และเข้ารหัสไว้สำหรับอุปกรณ์ของ {name} เท่านั้น เซิร์ฟเวอร์ของ Parley อ่านไม่ได้ กลุ่มจะเห็นว่าคุณแชร์ข้อความล่าสุด",
+  "share.add": "เพิ่ม",
+  "share.addShare": "เพิ่มและแชร์",
+  "share.done_one": "เพิ่ม {name} และแชร์ข้อความล่าสุด {count} ข้อความแล้ว",
+  "share.done_other": "เพิ่ม {name} และแชร์ข้อความล่าสุด {count} ข้อความแล้ว",
+  "share.failed": "เพิ่ม {name} แล้ว แต่แชร์ข้อความล่าสุดไม่ได้",
   "summary.none": "ทุกคนแก้ไขข้อมูล ส่งข้อความ และเพิ่มคนได้",
   "summary.e": "เฉพาะผู้ดูแลที่แก้ไขข้อมูลได้",
   "summary.s": "เฉพาะผู้ดูแลที่ส่งข้อความได้",
@@ -87,10 +118,10 @@ export const th: Translation<typeof en> = {
   "refused.sent": "ส่งลิงก์เชิญแล้ว",
   "refused.sentTo_one": "ส่งลิงก์เชิญให้ {count} คนแล้ว",
   "refused.sentTo_other": "ส่งลิงก์เชิญให้ {count} คนแล้ว",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "ผู้รับ {count} คน",
   "broadcast.recipients_other": "ผู้รับ {count} คน",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} และอีก {count} คน",
   "broadcast.chosen": "ที่เลือก",
   "broadcast.remove": "นำ {name} ออก",
@@ -125,9 +156,9 @@ export const th: Translation<typeof en> = {
   "broadcast.readBy": "อ่านโดย",
   "broadcast.deliveredTo": "ส่งถึง",
   "broadcast.notDelivered": "ยังไม่ได้ส่งถึง",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "กำลังส่งถึง {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "กลับไปที่รายการ",
   "broadcast.subtitle": "รายการส่งข้อความ · {recipients}",
   "broadcast.created": "สร้างเมื่อ {when}",
@@ -138,50 +169,21 @@ export const th: Translation<typeof en> = {
   "invite.scan": "สแกนด้วยกล้องโทรศัพท์เพื่อเข้าร่วม {name}",
   "invite.sendTitle": "ส่งคำเชิญถึง…",
   "invite.sent": "ส่งคำเชิญไปยัง {chat} แล้ว",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "มีคนที่ไม่ได้อยู่ในรายชื่อติดต่อของคุณเพิ่มคุณเข้ากลุ่มนี้",
+  "safety.about": "เกี่ยวกับกลุ่มนี้",
+  "safety.addedBy": "{name} เพิ่มคุณเข้ากลุ่ม",
+  "safety.notContact": "ไม่ได้อยู่ในรายชื่อติดต่อของคุณ",
+  "safety.members_one": "สมาชิก {count} คน",
+  "safety.members_other": "สมาชิก {count} คน",
+  "safety.contactsIn_one": "{names} จากรายชื่อติดต่อของคุณอยู่ในกลุ่มนี้",
+  "safety.contactsIn_other": "รายชื่อติดต่อของคุณ {count} คนอยู่ในกลุ่มนี้ รวมถึง {names}",
+  "safety.noContacts": "ไม่มีรายชื่อติดต่อของคุณอยู่ในกลุ่มนี้เลย",
+  "safety.made": "สร้างเมื่อ {when}",
+  "safety.madeOn": "สร้างเมื่อวันที่ {date}",
+  "safety.community": "เป็นส่วนหนึ่งของชุมชน {name}",
+  "safety.warning": "มิจฉาชีพมักเพิ่มคนเข้ากลุ่มเพื่อแชร์ข้อเสนองานปลอม คำแนะนำการลงทุน และลิงก์ หากคุณไม่รู้ว่าใครเพิ่มคุณเข้ากลุ่ม ให้ออกโดยไม่ต้องเปิดดู",
+  "safety.exit": "ออกจากกลุ่ม",
+  "safety.stay": "อยู่ต่อ",
+  "safety.quiet": "ข้อความของกลุ่มจะถูกซ่อนไว้และไม่มีเสียงจนกว่าคุณจะเลือก",
+  "safety.left": "คุณออกจากกลุ่มแล้ว",
 };

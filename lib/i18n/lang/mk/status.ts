@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const mk: Translation<typeof en> = {
-  privacyButton: "Приватност на новостите",
-  newText: "Нова текстуална новост",
+  "privacyButton": "Приватност на новостите",
+  "newText": "Нова текстуална новост",
   "mine.title": "Мојата новост",
   "mine.label_one": "Мојата новост, {count} новост",
   "mine.label_other": "Мојата новост, {count} новости",
@@ -12,19 +12,19 @@ export const mk: Translation<typeof en> = {
   "mine.summary_other": "{count} новости · {time}",
   "mine.tapToAdd": "Допрете за да додадете новост",
   "mine.addMore": "Додај во мојата новост",
-  recent: "Неодамнешни новости",
-  viewed: "Видени новости",
-  muted: "Исклучени новости",
+  "recent": "Неодамнешни новости",
+  "viewed": "Видени новости",
+  "muted": "Исклучени новости",
   "empty.title": "Сè уште нема новости од вашите контакти",
   "empty.text": "Споделете мисла, фотографија или кратко видео за да започнете.",
-  mute: "Исклучи новости",
-  unmute: "Вклучи новости",
-  mutedToast: "Новостите на {name} се исклучени",
-  unmutedToast: "Новостите на {name} се вклучени",
-  newUpdate: "Нова новост",
+  "mute": "Исклучи новости",
+  "unmute": "Вклучи новости",
+  "mutedToast": "Новостите на {name} се исклучени",
+  "unmutedToast": "Новостите на {name} се вклучени",
+  "newUpdate": "Нова новост",
   "tile.photo": "новост со фотографија",
   "tile.video": "новост со видео",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} новост",
   "tile.labelMany_other": "{name}: {what}, {count} новости",
   "tile.more": "Повеќе за {name}",
@@ -72,7 +72,7 @@ export const mk: Translation<typeof en> = {
   "story.views_other": "{count} прегледи",
   "story.reactions_one": "{count} реакција",
   "story.reactions_other": "{count} реакции",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Брзи реакции",
   "story.reactWith": "Реагирај со {emoji}",
   "story.moreReactions": "Повеќе реакции",
@@ -123,22 +123,11 @@ export const mk: Translation<typeof en> = {
   "mine.retryLabel": "Мојот статус: новоста не беше испратена. Обидете се повторно",
   "mine.discard": "Отфрли ја новоста што не беше испратена",
   "time.justNow": "Управо сега",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Затвори без споделување",
   "compose.emoji": "Емоџи",
   "compose.font": "Фонт: {name}",
   "compose.backgrounds": "Позадини",
-  "compose.audience": "Кој може да го види ова: {audience}",
-  "compose.tooLongTitle": "Ова видео трае {length}",
-  "compose.tooLongText": "Видеата во новости може да траат до {max} секунди. Изберете пократок клип.",
-  "compose.chooseAnother": "Изберете друго видео",
-  "font.sans": "Чист",
-  "font.serif": "Серифен",
-  "font.hand": "Ракопис",
-  "font.condensed": "Збиен",
-  "font.mono": "Машина за пишување",
-  "story.more": "Повеќе опции",
-  "story.message": "Порака до {name}",
   "bg.teal": "Тиркизна",
   "bg.green": "Зелена",
   "bg.blue": "Сина",
@@ -152,98 +141,109 @@ export const mk: Translation<typeof en> = {
   "bg.slate": "Сиво-сина",
   "bg.midnight": "Полноќ",
   "bg.cream": "Крем",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Кој може да го види ова: {audience}",
+  "compose.tooLongTitle": "Ова видео трае {length}",
+  "compose.tooLongText": "Видеата во новости може да траат до {max} секунди. Изберете пократок клип.",
+  "compose.chooseAnother": "Изберете друго видео",
+  "font.sans": "Чист",
+  "font.serif": "Серифен",
+  "font.hand": "Ракопис",
+  "font.condensed": "Збиен",
+  "font.mono": "Машина за пишување",
+  "story.more": "Повеќе опции",
+  "story.message": "Порака до {name}",
+  "story.collageFrom_one": "Колаж од {count} фотографија од {name}",
+  "story.collageFrom_other": "Колаж од {count} фотографии од {name}",
+  "tile.voice": "гласовна новост",
+  "tile.collage": "новост со колаж",
+  "compose.removeLink": "Отстрани го прегледот на врската",
+  "compose.videoSmaller": "Околу {size} откако ќе се намали",
+  "mention.list": "Луѓе за спомнување",
+  "mention.add": "Спомни некого",
+  "mention.you": "Ве спомна",
+  "mention.alert": "{name} ве спомна во својата новост",
+  "mention.alertBody": "Новост",
+  "reshare.from": "Повторно споделено од {name}",
+  "reshare.button": "Сподели повторно",
+  "reshare.failed": "Таа новост не можеше да се отвори за повторно споделување.",
+  "reshare.gone": "Таа новост повеќе не е достапна.",
+  "sticker.add": "Додај прашање или анкета",
+  "sticker.title": "Додај налепница",
+  "sticker.editTitle": "Промени ја налепницата",
+  "sticker.remove": "Отстрани ја налепницата",
+  "sticker.kind": "Налепница",
+  "sticker.question": "Прашање",
+  "sticker.poll": "Анкета",
+  "sticker.questionDefault": "Прашајте ме што сакате",
+  "sticker.questionLabel": "Вашето прашање",
+  "sticker.questionNote": "Одговорите ви стигаат како приватни одговори во вашите разговори. Никој друг не ги гледа.",
+  "sticker.pollQuestion": "Поставете прашање",
+  "sticker.pollNote": "Само вие ги гледате резултатите и кој за што гласал. Гласовите се шифрирани од крај до крај.",
+  "sticker.answerPlaceholder": "Напишете нешто…",
+  "sticker.answerLabel": "Одговорете на прашањето на {name}",
+  "sticker.answerSend": "Испрати одговор",
+  "sticker.answerSent": "Испратено до {name}",
+  "sticker.answersToChats": "Одговорите доаѓаат во вашите разговори",
+  "sticker.votes_one": "{count} глас",
+  "sticker.votes_other": "{count} гласа",
+  "sticker.votesFor_one": "{count} глас",
+  "sticker.votesFor_other": "{count} гласа",
+  "sticker.noVotes": "Сè уште нема гласови",
+  "sticker.onlyOwner": "Само {name} ги гледа резултатите",
+  "sticker.onlyYou": "Само вие ќе ги гледате резултатите",
+  "sticker.results": "Резултати од анкетата",
+  "sticker.votersFor": "Кој гласал за {option}",
+  "sticker.voted": "Гласавте за {option}",
+  "voice.title": "Нова гласовна новост",
+  "voice.record": "Сними гласовна новост",
+  "voice.prompt": "Кажете нешто",
+  "voice.hint": "До {max} секунди",
+  "voice.start": "Почни со снимање",
+  "voice.stop": "Запри го снимањето",
+  "voice.recording": "Се снима…",
+  "voice.ready": "Преслушајте и споделете",
+  "voice.again": "Сними повторно",
+  "voice.play": "Пушти",
+  "voice.pause": "Паузирај",
+  "voice.share": "Сподели гласовна новост",
+  "collage.open": "Направи колаж",
+  "collage.title": "Нов колаж",
+  "collage.layouts": "Распореди",
+  "collage.layout.2-cols": "Една до друга",
+  "collage.layout.2-rows": "Една над друга",
+  "collage.layout.3-top": "Една голема, две одоздола",
+  "collage.layout.3-rows": "Три реда",
+  "collage.layout.3-side": "Една висока, две покрај неа",
+  "collage.layout.4-grid": "Мрежа од четири",
+  "collage.layout.4-top": "Една голема, три одоздола",
+  "collage.layout.4-rows": "Четири реда",
+  "collage.layout.5-split": "Две одозгора, три одоздола",
+  "collage.layout.5-top": "Една голема, четири одоздола",
+  "collage.layout.6-grid": "Две хоризонтално, три вертикално",
+  "collage.layout.6-tall": "Три хоризонтално, две вертикално",
+  "collage.photo": "Фотографија {n} од {count}",
+  "collage.swap": "Замени со следната фотографија",
+  "collage.remove": "Отстрани ја оваа фотографија",
+  "collage.add": "Додај фотографии",
+  "collage.share": "Сподели колаж",
+  "collage.tooMany": "Колажот може да има до {max} фотографии.",
+  "collage.needTwo": "Изберете од {min} до {max} фотографии за колаж.",
   "strip.yourStory": "Твојата приказна",
   "empty.addStory": "Додај приказна",
   "story.replyPill": "Испрати порака",
   "story.seenBy": "Погледнале",
   "compose.tools": "Алатки за приказната",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Музика",
+  "music.add": "Додај музика",
+  "music.change": "Музика: {title}. Промени ја",
+  "music.remove": "Отстрани ја музиката",
+  "music.choose": "Изберете песна",
+  "music.chooseNote": "Од музиката на вашиот телефон или компјутер. 15-те секунди што ќе ги изберете се пуштаат со вашата новост.",
+  "music.tooBig": "Таа датотека е преголема. Изберете песна под 60 MB.",
+  "music.unreadable": "Таа датотека не може да се пушти. Изберете друга песна.",
+  "music.listen": "Слушај",
+  "music.stop": "Запри",
+  "music.part": "Делот од песната што се пушта",
+  "music.dragNote": "Повлекувајте по песната за да ги изберете 15-те секунди што ќе се пуштаат.",
+  "music.another": "Избери друга",
 };

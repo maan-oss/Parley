@@ -14,7 +14,23 @@ export const pa: Translation<typeof en> = {
   "backup.mismatch": "ਦੋਵੇਂ ਪਾਸਫ਼ਰੇਜ਼ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।",
   "backup.nothing": "ਬੈਕਅੱਪ ਲਈ ਇਸ ਬ੍ਰਾਊਜ਼ਰ 'ਤੇ ਅਜੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ ਹੈ।",
   "backup.failed": "ਬੈਕਅੱਪ ਵਿੱਚ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "ਰਿਕਵਰੀ ਕੁੰਜੀ 64 ਅੰਕਾਂ ਦੀ ਹੁੰਦੀ ਹੈ। ਜਾਂਚੋ ਕਿ ਤੁਸੀਂ ਪੂਰੀ ਲਿਖੀ ਹੈ।",
+  "cloudBackup.keyLong": "ਇਹ 64 ਅੰਕਾਂ ਤੋਂ ਵੱਧ ਹੈ। ਕੁੰਜੀ ਵਿੱਚ ਵਾਧੂ ਅੰਕ ਜਾਂਚੋ।",
+  "cloudBackup.keyTypo": "ਕੋਈ ਇੱਕ ਅੰਕ ਗ਼ਲਤ ਹੈ। ਕੁੰਜੀ ਨੂੰ ਸਮੂਹ-ਦਰ-ਸਮੂਹ ਜਾਂਚੋ।",
+  "cloudBackup.keyLetters": "ਰਿਕਵਰੀ ਕੁੰਜੀ ਸਿਰਫ਼ ਅੰਕਾਂ ਦੀ ਹੁੰਦੀ ਹੈ। ਜੋ ਤੁਸੀਂ ਲਿਖਿਆ ਹੈ ਉਸਨੂੰ ਜਾਂਚੋ।",
+  "cloudBackup.wrongKey": "ਇਹ ਕੁੰਜੀ ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹਦੀ। ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੀ ਕੁੰਜੀ ਹੋਵੇ।",
+  "cloudBackup.wrongPasskey": "ਇਹ ਪਾਸਕੀ ਇਸ ਬੈਕਅੱਪ ਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹਦੀ। ਉਹੀ ਵਰਤੋ ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਇਸਨੂੰ ਲੌਕ ਕੀਤਾ ਸੀ।",
+  "cloudBackup.damaged": "ਇਹ ਬੈਕਅੱਪ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਬਹਾਲ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਜਿਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਹਨ, ਉਸ ਤੋਂ ਨਵਾਂ ਬਣਾਓ।",
+  "cloudBackup.newer": "ਇਹ ਬੈਕਅੱਪ Parley ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਸੀ। Parley ਅੱਪਡੇਟ ਕਰੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "cloudBackup.tooOld": "ਇਹ ਬੈਕਅੱਪ Parley ਦੇ ਇਸ ਵਰਜ਼ਨ ਲਈ ਬਹਾਲ ਕਰਨ ਵਾਸਤੇ ਬਹੁਤ ਪੁਰਾਣਾ ਹੈ।",
+  "cloudBackup.none": "ਇਸ ਖਾਤੇ ਲਈ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਹੈ।",
+  "cloudBackup.noKey": "ਇਹ ਡਿਵਾਈਸ ਅਜੇ ਬੈਕਅੱਪ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ। ਆਪਣੀ ਰਿਕਵਰੀ ਕੁੰਜੀ ਪਾਓ ਜਾਂ ਆਪਣੀ ਪਾਸਕੀ ਵਰਤੋ।",
+  "cloudBackup.tooLarge": "ਤੁਹਾਡਾ ਬੈਕਅੱਪ Parley ਦੇ ਰੱਖਣ ਦੀ ਹੱਦ ਤੋਂ ਵੱਡਾ ਹੈ।",
+  "cloudBackup.tooMany": "ਤੁਸੀਂ ਇਸ ਘੰਟੇ ਵਿੱਚ ਕਈ ਵਾਰ ਬੈਕਅੱਪ ਲਿਆ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "cloudBackup.network": "Parley ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "cloudBackup.passkeyCancelled": "ਪਾਸਕੀ ਵਰਤੀ ਨਹੀਂ ਗਈ। ਜਦੋਂ ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "cloudBackup.passkeyUnsupported": "ਇਹ ਪਾਸਕੀ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਬੈਕਅੱਪ ਨੂੰ ਲੌਕ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਇਸ ਦੀ ਥਾਂ ਰਿਕਵਰੀ ਕੁੰਜੀ ਵਰਤੋ।",
+  "cloudBackup.failed": "ਬੈਕਅੱਪ ਵਿੱਚ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "meet.invalid": "ਇਹ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣੀਆਂ ਭਾਸ਼ਾਵਾਂ, ਦਿਲਚਸਪੀਆਂ ਅਤੇ ਇਲਾਕਾ ਜਾਂਚੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "meet.lookupLimit": "ਇੱਕੋ ਵੇਲੇ ਬਹੁਤ ਸਾਰੀਆਂ ਥਾਵਾਂ ਦੀ ਖੋਜ ਹੋ ਗਈ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "meet.placeFailed": "Parley ਉਹ ਥਾਂ ਨਹੀਂ ਲੱਭ ਸਕਿਆ। ਨੇੜਲੇ ਕਸਬੇ ਜਾਂ ਸ਼ਹਿਰ ਦਾ ਨਾਮ ਅਜ਼ਮਾਓ।",
@@ -33,7 +49,7 @@ export const pa: Translation<typeof en> = {
   "meet.translateOff": "ਇਸ Parley ਸਰਵਰ 'ਤੇ ਅਨੁਵਾਦ ਸੈੱਟ ਨਹੀਂ ਹੈ।",
   "meet.translateLimit": "ਇੱਕੋ ਵੇਲੇ ਬਹੁਤ ਸਾਰੇ ਅਨੁਵਾਦ ਹੋ ਗਏ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "meet.translateTooLong": "ਇਹ ਸੁਨੇਹਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਬਹੁਤ ਲੰਮਾ ਹੈ।",
-  network: "ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "network": "ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "auth.nameMissing": "ਆਪਣਾ ਨਾਮ ਲਿਖੋ।",
   "auth.handleInvalid": "ਯੂਜ਼ਰਨੇਮ ਵਿੱਚ 3–24 ਅੱਖਰ, ਅੰਕ, ਬਿੰਦੀਆਂ ਜਾਂ ਅੰਡਰਸਕੋਰ ਹੋ ਸਕਦੇ ਹਨ।",
   "auth.passwordShort": "ਆਪਣੇ ਪਾਸਵਰਡ ਲਈ ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ ਵਰਤੋ।",
@@ -92,6 +108,16 @@ export const pa: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ਇਹ ਕਾਲ ਨਾਲ ਨਹੀਂ ਜੋੜ ਸਕਿਆ। ਇਸ ਤੋਂ ਬਾਹਰ ਆ ਕੇ ਫਿਰ ਸ਼ਾਮਲ ਹੋਵੋ।",
   "calls.openLink": "ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਕਾਲ ਲਿੰਕ ਖੋਲ੍ਹੋ।",
   "calls.onlyCreator": "ਸਿਰਫ਼ ਉਹ ਵਿਅਕਤੀ ਜਿਸਨੇ ਇਹ ਲਿੰਕ ਬਣਾਇਆ, ਇਸਨੂੰ ਰੱਦ ਕਰ ਸਕਦਾ ਹੈ।",
+  "calls.onlyCreatorApproves": "ਸਿਰਫ਼ ਉਹ ਵਿਅਕਤੀ ਜਿਸਨੇ ਇਹ ਲਿੰਕ ਬਣਾਇਆ, ਲੋਕਾਂ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇ ਸਕਦਾ ਹੈ।",
+  "calls.onlyCreatorRemoves": "ਸਿਰਫ਼ ਉਹ ਵਿਅਕਤੀ ਜਿਸਨੇ ਇਹ ਲਿੰਕ ਬਣਾਇਆ, ਇਸਦੀ ਕਾਲ ਵਿੱਚੋਂ ਲੋਕਾਂ ਨੂੰ ਹਟਾ ਸਕਦਾ ਹੈ।",
+  "calls.removedFromCall": "ਤੁਹਾਨੂੰ ਇਸ ਕਾਲ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।",
+  "calls.waitApproval": "ਹੋਸਟ ਵੱਲੋਂ ਤੁਹਾਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਦੀ ਉਡੀਕ ਹੈ।",
+  "calls.lobbyFull": "ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਬਹੁਤ ਸਾਰੇ ਲੋਕ ਉਡੀਕ ਕਰ ਰਹੇ ਹਨ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "calls.guestSignedIn": "ਤੁਸੀਂ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ। ਇਸਦੀ ਬਜਾਏ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ।",
+  "calls.guestName": "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਆਪਣਾ ਨਾਮ ਟਾਈਪ ਕਰੋ।",
+  "calls.reasonEmpty": "ਪਹਿਲਾਂ ਦੱਸੋ ਜਾਂ ਟਾਈਪ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ।",
+  "calls.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।",
+  "calls.reminderTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
   "calls.signInToJoin": "ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।",
   "calls.notMember": "ਤੁਸੀਂ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਨਹੀਂ ਹੋ।",
   "device.tooManyWrong_one": "ਬਹੁਤ ਸਾਰੇ ਗ਼ਲਤ ਕੋਡ। {count} ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
@@ -147,6 +173,11 @@ export const pa: Translation<typeof en> = {
   "chats.notInList": "ਇਹ ਚੈਟ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
   "chats.lockFromInfo": "ਚੈਟ ਨੂੰ ਉਸਦੀ ਜਾਣਕਾਰੀ ਵਾਲੀ ਸਕਰੀਨ ਤੋਂ ਲੌਕ ਜਾਂ ਅਨਲੌਕ ਕਰੋ।",
   "chats.muteUnavailable": "ਮਿਊਟ ਦੀ ਇਹ ਮਿਆਦ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+  "chats.favoritesUnavailable": "ਮਨਪਸੰਦ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੇ।",
+  "chats.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਹੋ ਸਕੀ।",
+  "chats.reminderTime": "ਅਜਿਹਾ ਸਮਾਂ ਚੁਣੋ ਜੋ ਅਜੇ ਲੰਘਿਆ ਨਾ ਹੋਵੇ।",
+  "chats.remindersFull": "ਤੁਹਾਡੀਆਂ {max} ਯਾਦ-ਦਹਾਨੀਆਂ ਉਡੀਕ ਵਿੱਚ ਹਨ। ਪਹਿਲਾਂ ਕੋਈ ਇੱਕ ਹਟਾਓ।",
+  "chats.reminderLocked": "ਇਹ ਡਿਵਾਈਸ ਅਜੇ ਯਾਦ-ਦਹਾਨੀਆਂ ਸੈੱਟ ਨਹੀਂ ਕਰ ਸਕਦੀ। ਪਹਿਲਾਂ ਆਪਣੇ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ Parley ਖੋਲ੍ਹੋ, ਤਾਂ ਜੋ ਉਹ ਇਸਨੂੰ ਆਪਣੀ ਕੁੰਜੀ ਭੇਜ ਸਕੇ।",
   "message.kindUnsupported": "ਇਸ ਕਿਸਮ ਦਾ ਸੁਨੇਹਾ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।",
   "message.tooLong": "ਇਹ ਸੁਨੇਹਾ ਬਹੁਤ ਲੰਮਾ ਹੈ।",
   "message.notSent": "ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
@@ -159,6 +190,9 @@ export const pa: Translation<typeof en> = {
   "e2e.historyGone": "ਇਹ ਬੇਨਤੀ ਖ਼ਤਮ ਹੋ ਚੁੱਕੀ ਹੈ, ਇਸ ਲਈ ਪਹਿਲਾਂ ਦੇ ਸੁਨੇਹੇ ਹੁਣ ਇਸ ਡਿਵਾਈਸ ਨਾਲ ਸਾਂਝੇ ਨਹੀਂ ਹੋ ਸਕਦੇ।",
   "e2e.historyTaken": "ਕੋਈ ਹੋਰ ਡਿਵਾਈਸ ਪਹਿਲਾਂ ਹੀ ਇਸ ਡਿਵਾਈਸ ਨਾਲ ਪਹਿਲਾਂ ਦੇ ਸੁਨੇਹੇ ਸਾਂਝੇ ਕਰ ਰਹੀ ਹੈ।",
   "e2e.historyFailed": "ਪਹਿਲਾਂ ਦੇ ਸੁਨੇਹੇ ਸਾਂਝੇ ਨਹੀਂ ਹੋ ਸਕੇ। ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "e2e.groupDevices": "ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਕਿਸੇ ਕੋਲ ਨਵਾਂ ਡਿਵਾਈਸ ਹੈ, ਇਸ ਲਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਭੇਜ ਕੇ ਦੇਖੋ।",
+  "e2e.groupRotate": "ਸੁਨੇਹਾ ਰਾਹ ਵਿੱਚ ਸੀ ਤਾਂ ਇਹ ਗਰੁੱਪ ਬਦਲ ਗਿਆ, ਇਸ ਲਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਭੇਜ ਕੇ ਦੇਖੋ।",
+  "e2e.groupTooMany": "ਪਿਛਲੇ ਘੰਟੇ ਵਿੱਚ ਬਹੁਤ ਸਾਰੀਆਂ ਨਵੀਆਂ ਐਨਕ੍ਰਿਪਸ਼ਨ ਕੁੰਜੀਆਂ ਬਣੀਆਂ। ਬਾਅਦ ਵਿੱਚ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "message.empty": "ਭੇਜਣ ਲਈ ਕੁਝ ਲਿਖੋ।",
   "message.nothingToChange": "ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।",
   "message.gone": "ਇਹ ਸੁਨੇਹਾ ਹੁਣ ਇਸ ਚੈਟ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
@@ -167,11 +201,13 @@ export const pa: Translation<typeof en> = {
   "message.cantEdit": "ਇਹ ਸੁਨੇਹਾ ਸੋਧਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
   "message.notPoll": "ਇਹ ਪੋਲ ਨਹੀਂ ਹੈ।",
   "message.notEvent": "ਇਹ ਇਵੈਂਟ ਨਹੀਂ ਹੈ।",
+  "message.notPayment": "ਇਹ ਪੇਮੈਂਟ ਕਾਰਡ ਨਹੀਂ ਹੈ।",
   "passkey.limit": "ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਪਾਸਕੀ ਰੱਖ ਸਕਦੇ ਹੋ। ਇੱਕ ਹੋਰ ਜੋੜਨ ਲਈ ਕੋਈ ਇੱਕ ਹਟਾਓ।",
   "passkey.failed": "ਇਹ ਪਾਸਕੀ ਜਾਂਚੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "passkey.notFound": "ਇਹ ਪਾਸਕੀ ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਜੁੜੀ ਨਹੀਂ ਹੈ।",
   "passkey.signInFailed": "ਇਹ ਪਾਸਕੀ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕੀ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਆਪਣੇ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।",
   "message.rsvpChoice": "ਇਹ ਜਵਾਬ ਚੋਣਾਂ ਵਿੱਚੋਂ ਨਹੀਂ ਹੈ।",
+  "message.eventChatsOnly": "ਇਵੈਂਟ ਗਰੁੱਪਾਂ ਅਤੇ ਇੱਕ-ਨਾਲ-ਇੱਕ ਚੈਟਾਂ ਵਿੱਚ ਬਣਾਏ ਜਾ ਸਕਦੇ ਹਨ।",
   "message.eventTitle": "ਇਵੈਂਟ ਨੂੰ ਨਾਮ ਦਿਓ, 120 ਅੱਖਰਾਂ ਤੱਕ।",
   "message.eventTime": "ਅਜਿਹਾ ਸਮਾਂ ਚੁਣੋ ਜੋ ਲੰਘਿਆ ਨਾ ਹੋਵੇ, ਅਗਲੇ ਦੋ ਸਾਲਾਂ ਦੇ ਅੰਦਰ।",
   "message.eventPlace": "ਥਾਂ ਬਹੁਤ ਲੰਮੀ ਹੈ। 120 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।",
@@ -204,6 +240,10 @@ export const pa: Translation<typeof en> = {
   "media.micMissing": "ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.micUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਆਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੌਇਸ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",
   "media.voiceLimit": "ਰਿਕਾਰਡਿੰਗ {mb} MB ਦੀ ਹੱਦ 'ਤੇ ਪਹੁੰਚ ਗਈ, ਇਸ ਲਈ ਉੱਥੇ ਹੀ ਰੁਕ ਗਈ।",
+  "media.cameraDenied": "Parley ਤੁਹਾਡਾ ਕੈਮਰਾ ਜਾਂ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਇਨ੍ਹਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraMissing": "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraBusy": "ਤੁਹਾਡਾ ਕੈਮਰਾ ਕਿਸੇ ਹੋਰ ਐਪ ਵੱਲੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਵੀਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੀਡੀਓ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",
   "media.gifInvalid": "ਇਹ GIF ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
   "media.gifNotLoaded": "ਇਹ GIF ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
   "media.gifTooBig": "ਇਹ GIF ਬਹੁਤ ਵੱਡਾ ਹੈ।",
@@ -245,6 +285,11 @@ export const pa: Translation<typeof en> = {
   "groups.pickToAdd": "ਜੋੜਨ ਲਈ ਕੋਈ ਵਿਅਕਤੀ ਚੁਣੋ।",
   "groups.addAdminsOnly": "ਸਿਰਫ਼ ਐਡਮਿਨ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਲੋਕ ਜੋੜ ਸਕਦੇ ਹਨ।",
   "groups.leaveDirect": "ਤੁਸੀਂ ਇੱਕ-ਨਾਲ-ਇੱਕ ਚੈਟ ਨਹੀਂ ਛੱਡ ਸਕਦੇ।",
+  "groups.tagsUnavailable": "ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਮੈਂਬਰ ਟੈਗ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।",
+  "groups.tagNotMember": "ਇਹ ਵਿਅਕਤੀ ਹੁਣ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
+  "groups.tagAdminsOnly": "ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਸਿਰਫ਼ ਐਡਮਿਨ ਮੈਂਬਰ ਟੈਗ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹਨ।",
+  "groups.shareUnavailable": "ਇਹ ਸੁਨੇਹੇ ਸਾਂਝੇ ਨਹੀਂ ਹੋ ਸਕੇ।",
+  "groups.shareTooLate": "ਤਾਜ਼ਾ ਸੁਨੇਹੇ ਸਿਰਫ਼ ਲੋਕਾਂ ਨੂੰ ਜੋੜਦੇ ਸਮੇਂ ਹੀ ਸਾਂਝੇ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।",
   "invite.groupsOnly": "ਸੱਦਾ ਲਿੰਕ ਗਰੁੱਪਾਂ ਲਈ ਹਨ।",
   "invite.adminsOnly": "ਸਿਰਫ਼ ਐਡਮਿਨ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਲੋਕਾਂ ਨੂੰ ਸੱਦਾ ਦੇ ਸਕਦੇ ਹਨ।",
   "invite.pickSomeone": "ਸੱਦਾ ਦੇਣ ਲਈ ਕੋਈ ਵਿਅਕਤੀ ਚੁਣੋ।",
@@ -269,6 +314,12 @@ export const pa: Translation<typeof en> = {
   "contacts.youBlocked": "ਤੁਸੀਂ ਇਸ ਸੰਪਰਕ ਨੂੰ ਬਲੌਕ ਕੀਤਾ ਹੈ। ਚੈਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਅਨਬਲੌਕ ਕਰੋ।",
   "contacts.cantBlock": "ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਬਲੌਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
   "bump.gone": "ਇਹ ਬੰਪ ਖ਼ਤਮ ਹੋ ਗਿਆ ਹੈ। ਫ਼ੋਨਾਂ ਨੂੰ ਮੁੜ ਬੰਪ ਕਰੋ।",
+  "qr.invalid": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ। ਨਵਾਂ ਕੋਡ ਮੰਗੋ।",
+  "qr.ownCode": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ।",
+  "qr.notParley": "ਉਹ QR ਕੋਡ Parley ਕੋਡ ਨਹੀਂ ਹੈ।",
+  "qr.noCode": "ਉਸ ਫ਼ੋਟੋ ਵਿੱਚ ਕੋਈ QR ਕੋਡ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਅਜਿਹੀ ਫ਼ੋਟੋ ਅਜ਼ਮਾਓ ਜਿਸ ਵਿੱਚ ਕੋਡ ਸਾਫ਼ ਹੋਵੇ ਅਤੇ ਤਸਵੀਰ ਦਾ ਵੱਧ ਹਿੱਸਾ ਭਰਦਾ ਹੋਵੇ।",
+  "qr.photoUnreadable": "ਉਹ ਫ਼ੋਟੋ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
+  "qr.cameraUnavailable": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਕਿਸੇ ਫ਼ੋਟੋ ਤੋਂ ਸਕੈਨ ਕਰੋ।",
   "settings.toneUnavailable": "ਇਹ ਟੋਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
   "settings.timerUnavailable": "ਇਹ ਟਾਈਮਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
   "settings.downloadUnavailable": "ਡਾਊਨਲੋਡ ਦੀ ਇਹ ਚੋਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
@@ -289,10 +340,13 @@ export const pa: Translation<typeof en> = {
   "status.reactOwn": "ਤੁਸੀਂ ਆਪਣੇ ਅੱਪਡੇਟ 'ਤੇ ਰਿਐਕਟ ਨਹੀਂ ਕਰ ਸਕਦੇ।",
   "status.replyOwn": "ਤੁਸੀਂ ਆਪਣੇ ਅੱਪਡੇਟ ਦਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਸਕਦੇ।",
   "status.replyInChat": "ਅੱਪਡੇਟ ਦਾ ਜਵਾਬ ਉਸ ਵਿਅਕਤੀ ਨਾਲ ਆਪਣੀ ਚੈਟ ਵਿੱਚ ਦਿਓ ਜਿਸਨੇ ਇਹ ਸਾਂਝਾ ਕੀਤਾ।",
+  "status.voteOwn": "ਤੁਸੀਂ ਆਪਣੀ ਹੀ ਪੋਲ 'ਤੇ ਵੋਟ ਨਹੀਂ ਪਾ ਸਕਦੇ।",
+  "status.videoTooBig": "ਇਹ ਵੀਡੀਓ ਛੋਟਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਸਾਂਝਾ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡਾ ਹੈ। ਵੀਡੀਓ ਅੱਪਡੇਟ {mb} MB ਤੱਕ ਹੋ ਸਕਦੇ ਹਨ।",
   "status.cantMute": "ਇਸਨੂੰ ਮਿਊਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
   "calls.pickPerson": "ਕਾਲ ਕਰਨ ਲਈ ਕੋਈ ਵਿਅਕਤੀ ਚੁਣੋ।",
   "calls.pickTime": "ਸਮਾਂ ਚੁਣੋ।",
   "calls.scheduledGone": "ਇਹ ਕਾਲ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।",
+  "appLock.storage": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਐਪ ਲੌਕ ਦਾ PIN ਸੰਭਾਲਦਾ ਨਹੀਂ, ਇਸ ਲਈ ਇੱਥੇ ਐਪ ਲੌਕ ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
   "pin.notSet": "ਪਹਿਲਾਂ ਚੈਟ ਲੌਕ ਦਾ PIN ਸੈੱਟ ਕਰੋ।",
   "pin.digitsPin": "ਆਪਣੇ PIN ਲਈ 4 ਤੋਂ 6 ਅੰਕ ਵਰਤੋ।",
   "pin.digitsNew": "ਆਪਣੇ ਨਵੇਂ PIN ਲਈ 4 ਤੋਂ 6 ਅੰਕ ਵਰਤੋ।",
@@ -301,78 +355,22 @@ export const pa: Translation<typeof en> = {
   "pin.wrongWait_one": "ਗ਼ਲਤ PIN। ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ, ਇਸ ਲਈ ਅਗਲੀ ਤੋਂ ਪਹਿਲਾਂ {count} ਸਕਿੰਟ ਉਡੀਕ ਕਰੋ।",
   "pin.wrongWait_other": "ਗ਼ਲਤ PIN। ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ, ਇਸ ਲਈ ਅਗਲੀ ਤੋਂ ਪਹਿਲਾਂ {count} ਸਕਿੰਟ ਉਡੀਕ ਕਰੋ।",
   "export.unreadable": "ਤੁਹਾਡਾ ਡਾਟਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
-  "appLock.storage": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਐਪ ਲੌਕ ਦਾ PIN ਸੰਭਾਲਦਾ ਨਹੀਂ, ਇਸ ਲਈ ਇੱਥੇ ਐਪ ਲੌਕ ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
-  "calls.onlyCreatorApproves": "ਸਿਰਫ਼ ਉਹ ਵਿਅਕਤੀ ਜਿਸਨੇ ਇਹ ਲਿੰਕ ਬਣਾਇਆ, ਲੋਕਾਂ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇ ਸਕਦਾ ਹੈ।",
-  "calls.onlyCreatorRemoves": "ਸਿਰਫ਼ ਉਹ ਵਿਅਕਤੀ ਜਿਸਨੇ ਇਹ ਲਿੰਕ ਬਣਾਇਆ, ਇਸਦੀ ਕਾਲ ਵਿੱਚੋਂ ਲੋਕਾਂ ਨੂੰ ਹਟਾ ਸਕਦਾ ਹੈ।",
-  "calls.removedFromCall": "ਤੁਹਾਨੂੰ ਇਸ ਕਾਲ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।",
-  "calls.waitApproval": "ਹੋਸਟ ਵੱਲੋਂ ਤੁਹਾਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਦੀ ਉਡੀਕ ਹੈ।",
-  "calls.lobbyFull": "ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਬਹੁਤ ਸਾਰੇ ਲੋਕ ਉਡੀਕ ਕਰ ਰਹੇ ਹਨ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "calls.guestSignedIn": "ਤੁਸੀਂ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ। ਇਸਦੀ ਬਜਾਏ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ।",
-  "calls.guestName": "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਆਪਣਾ ਨਾਮ ਟਾਈਪ ਕਰੋ।",
-  "calls.reasonEmpty": "ਪਹਿਲਾਂ ਦੱਸੋ ਜਾਂ ਟਾਈਪ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ।",
-  "calls.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।",
-  "calls.reminderTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
-  "media.cameraDenied": "Parley ਤੁਹਾਡਾ ਕੈਮਰਾ ਜਾਂ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਇਨ੍ਹਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "media.cameraMissing": "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "media.cameraBusy": "ਤੁਹਾਡਾ ਕੈਮਰਾ ਕਿਸੇ ਹੋਰ ਐਪ ਵੱਲੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "media.cameraUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਵੀਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੀਡੀਓ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",
-  "qr.invalid": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ। ਨਵਾਂ ਕੋਡ ਮੰਗੋ।",
-  "qr.ownCode": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ।",
-  "qr.notParley": "ਉਹ QR ਕੋਡ Parley ਕੋਡ ਨਹੀਂ ਹੈ।",
-  "qr.noCode": "ਉਸ ਫ਼ੋਟੋ ਵਿੱਚ ਕੋਈ QR ਕੋਡ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਅਜਿਹੀ ਫ਼ੋਟੋ ਅਜ਼ਮਾਓ ਜਿਸ ਵਿੱਚ ਕੋਡ ਸਾਫ਼ ਹੋਵੇ ਅਤੇ ਤਸਵੀਰ ਦਾ ਵੱਧ ਹਿੱਸਾ ਭਰਦਾ ਹੋਵੇ।",
-  "qr.photoUnreadable": "ਉਹ ਫ਼ੋਟੋ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
-  "qr.cameraUnavailable": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਕਿਸੇ ਫ਼ੋਟੋ ਤੋਂ ਸਕੈਨ ਕਰੋ।",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "ਇਹ ਚੈਨਲ ਹੁਣ ਇੱਥੇ ਨਹੀਂ ਹੈ। ਇਸਦਾ ਲਿੰਕ ਜਾਂਚੋ।",
+  "channels.invalid": "ਇਹ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਨਾਮ ਅਤੇ ਵੇਰਵਾ ਜਾਂਚੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "channels.nameRequired": "ਚੈਨਲ ਨੂੰ ਇੱਕ ਨਾਮ ਦਿਓ।",
+  "channels.nameTooLong": "ਚੈਨਲ ਦਾ ਨਾਮ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਅੱਖਰਾਂ ਦਾ ਹੋ ਸਕਦਾ ਹੈ।",
+  "channels.descriptionTooLong": "ਵੇਰਵਾ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਅੱਖਰਾਂ ਦਾ ਹੋ ਸਕਦਾ ਹੈ।",
+  "channels.tooMany": "ਤੁਸੀਂ ਇਹ ਬਹੁਤ ਵਾਰ ਕਰ ਲਿਆ ਹੈ। ਥੋੜ੍ਹਾ ਰੁਕੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "channels.notOwner": "ਇਸ ਚੈਨਲ ਵਿੱਚ ਸਿਰਫ਼ ਮਾਲਕ ਪੋਸਟ ਕਰ ਸਕਦਾ ਹੈ।",
+  "channels.followFirst": "ਇਸ ਚੈਨਲ ਦੀਆਂ ਪੋਸਟਾਂ ਪੜ੍ਹਨ ਅਤੇ ਉਹਨਾਂ 'ਤੇ ਰਿਐਕਟ ਕਰਨ ਲਈ ਇਸਨੂੰ ਫ਼ਾਲੋ ਕਰੋ।",
+  "channels.ownerCannotUnfollow": "ਮਾਲਕ ਆਪਣੇ ਹੀ ਚੈਨਲ ਨੂੰ ਅਨਫ਼ਾਲੋ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
+  "channels.bodyRequired": "ਪੋਸਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਲਿਖੋ, ਜਾਂ ਕੋਈ ਤਸਵੀਰ ਜੋੜੋ।",
+  "channels.bodyTooLong": "ਇੱਕ ਪੋਸਟ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਅੱਖਰਾਂ ਦੀ ਹੋ ਸਕਦੀ ਹੈ।",
+  "channels.mediaMissing": "ਇਹ ਤਸਵੀਰ ਅੱਪਲੋਡ ਪੂਰੀ ਨਹੀਂ ਹੋਈ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਜੋੜੋ।",
+  "channels.mediaNotImage": "ਪੋਸਟ ਨਾਲ ਸਿਰਫ਼ ਤਸਵੀਰਾਂ ਹੀ ਜੋੜੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।",
+  "channels.mediaUsed": "ਇਹ ਤਸਵੀਰ ਪਹਿਲਾਂ ਹੀ ਪੋਸਟ ਕੀਤੀ ਜਾ ਚੁੱਕੀ ਹੈ।",
+  "channels.emojiInvalid": "ਇਹ ਇੱਕ ਇਮੋਜੀ ਨਹੀਂ ਹੈ।",
+  "channels.postNotFound": "ਇਹ ਪੋਸਟ ਹੁਣ ਇੱਥੇ ਨਹੀਂ ਹੈ।",
+  "e2e.directDevices": "ਇਸ ਵਿਅਕਤੀ ਕੋਲ ਨਵਾਂ ਡਿਵਾਈਸ ਹੈ, ਇਸ ਲਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਭੇਜ ਕੇ ਦੇਖੋ।",
+  "channels.editWindowClosed": "ਪੋਸਟ ਕਰਨ ਤੋਂ 30 ਦਿਨਾਂ ਤੱਕ ਹੀ ਪੋਸਟ ਸੋਧੀ ਜਾ ਸਕਦੀ ਹੈ।",
 };

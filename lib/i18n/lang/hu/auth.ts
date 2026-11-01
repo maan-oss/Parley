@@ -41,6 +41,6 @@ export const hu: Translation<typeof en> = {
   "check.twoStep": "Adja meg a hitelesítő alkalmazás kódját.",
   "recover.title": "Jelszó visszaállítása",
   "recover.text": "Használja a fiók létrehozásakor mentett helyreállítási kódot, majd válasszon új jelszót.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Először írja be a felhasználónevét. A helyreállítási kód csak azzal a felhasználónévvel működik, amelyhez tartozik.",
+  "recovery.downloaded": "Letöltve",
 };

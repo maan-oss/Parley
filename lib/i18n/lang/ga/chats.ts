@@ -2,60 +2,105 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ga: Translation<typeof en> = {
-  "new.chooseContacts": "Roghnaigh teagmhálacha",
-  "new.checkContacts_one": "Seiceáil {count} teagmháil",
-  "new.checkContacts_two": "Seiceáil {count} theagmháil",
-  "new.checkContacts_few": "Seiceáil {count} theagmháil",
-  "new.checkContacts_many": "Seiceáil {count} dteagmhálacha",
-  "new.checkContacts_other": "Seiceáil {count} teagmháil",
-  "new.noNumbers": "Níl uimhir ag aon cheann de do theagmhálacha.",
-  "new.contactsDenied": "Teastaíonn rochtain ar do theagmhálacha ó Parley. Ceadaigh é i socruithe do ghutháin.",
   "imported": "Comhráite iompórtáilte",
+  "new.scanQr": "Scan cód QR",
+  "new.scanQrHint": "Seol teachtaireacht chuig duine trína chód a scanadh",
+  "contactLink.message": "Teachtaireacht",
+  "contactLink.opening": "Ag oscailt…",
+  "contactLink.notNow": "Ní anois",
+  "contactLink.self": "Is é seo do chód QR féin. Scanann daoine é chun teachtaireacht a sheoladh chugat.",
+  "contactLink.signedOut": "Logáil isteach ar Parley chun teachtaireacht a sheoladh chuig {name}.",
+  "contactLink.invalidTitle": "Níl an cód QR seo bailí a thuilleadh",
+  "contactLink.invalidText": "D’fhéadfadh gur athshocraíodh é. Iarr a gcód nó a nasc reatha ar an duine.",
+  "contactLink.openParley": "Oscail Parley",
   "new.fromContacts": "Ó theagmhálacha do ghutháin",
   "new.fromContactsHint": "Seiceáil uimhreacha ó do theagmhálacha",
   "new.importing": "Ag seiceáil…",
   "new.importNote": "Seiceálann Parley na huimhreacha seo uair amháin agus ní choinníonn sé ceann acu.",
   "new.importNone": "Níl aon cheann de na huimhreacha seo ar Parley.",
-  title: "Comhráite",
-  backToChats: "Ar ais chuig na comhráite",
-  archived: "Cartlannaithe",
-  locked: "Comhráite faoi ghlas",
-  starred: "Teachtaireachtaí réaltaithe",
-  newChat: "Comhrá nua",
-  messageYourself: "Teachtaireacht chugat féin",
-  messageYourselfHint: "Nótaí agus meabhrúcháin duit féin",
-  hideList: "Folaigh na comhráite",
-  showList: "Taispeáin na comhráite",
-  lockAgain: "Glasáil na comhráite arís",
-  lockedHidden: "Tá na comhráite faoi ghlas i bhfolach arís",
-  lockedNote: "Folaithe ó Chomhráite agus ó chuardach go dtí go n-oscailfidh tú iad le do PIN. Ní thaispeánann fógraí uathu ainmneacha ná téacs.",
-  lockedNew: "Comhráite faoi ghlas, teachtaireachtaí nua",
-  typing: "ag scríobh",
-  typingNames_one: "{names} ag scríobh",
-  typingNames_other: "{names} ag scríobh",
-  recording: "ag taifeadadh fuaime",
-  recordingNames_one: "{names} ag taifeadadh fuaime",
-  recordingNames_other: "{names} ag taifeadadh fuaime",
-  mentionYou: "@tusa",
-  mentioned: "Luadh thú",
-  unread_one: "{count} teachtaireacht gan léamh",
-  unread_two: "{count} theachtaireacht gan léamh",
-  unread_few: "{count} theachtaireacht gan léamh",
-  unread_many: "{count} dteachtaireacht gan léamh",
-  unread_other: "{count} teachtaireacht gan léamh",
-  unreadMuted_one: "{count} teachtaireacht gan léamh, ciúnaithe",
-  unreadMuted_two: "{count} theachtaireacht gan léamh, ciúnaithe",
-  unreadMuted_few: "{count} theachtaireacht gan léamh, ciúnaithe",
-  unreadMuted_many: "{count} dteachtaireacht gan léamh, ciúnaithe",
-  unreadMuted_other: "{count} teachtaireacht gan léamh, ciúnaithe",
-  selected_one: "{count} roghnaithe",
-  selected_other: "{count} roghnaithe",
+  "new.chooseContacts": "Roghnaigh teagmhálacha",
+  "new.checkContacts_one": "Seiceáil {count} teagmháil",
+  "new.checkContacts_other": "Seiceáil {count} teagmháil",
+  "new.checkContacts_two": "Seiceáil {count} theagmháil",
+  "new.checkContacts_few": "Seiceáil {count} theagmháil",
+  "new.checkContacts_many": "Seiceáil {count} dteagmhálacha",
+  "new.noNumbers": "Níl uimhir ag aon cheann de do theagmhálacha.",
+  "new.contactsDenied": "Teastaíonn rochtain ar do theagmhálacha ó Parley. Ceadaigh é i socruithe do ghutháin.",
+  "title": "Comhráite",
+  "backToChats": "Ar ais chuig na comhráite",
+  "archived": "Cartlannaithe",
+  "locked": "Comhráite faoi ghlas",
+  "starred": "Teachtaireachtaí réaltaithe",
+  "newChat": "Comhrá nua",
+  "messageYourself": "Teachtaireacht chugat féin",
+  "messageYourselfHint": "Nótaí agus meabhrúcháin duit féin",
+  "hideList": "Folaigh na comhráite",
+  "showList": "Taispeáin na comhráite",
+  "lockAgain": "Glasáil na comhráite arís",
+  "lockedHidden": "Tá na comhráite faoi ghlas i bhfolach arís",
+  "lockedNote": "Folaithe ó Chomhráite agus ó chuardach go dtí go n-oscailfidh tú iad le do PIN. Ní thaispeánann fógraí uathu ainmneacha ná téacs.",
+  "lockedNew": "Comhráite faoi ghlas, teachtaireachtaí nua",
+  "typing": "ag scríobh",
+  "typingNames_one": "{names} ag scríobh",
+  "typingNames_other": "{names} ag scríobh",
+  "recording": "ag taifeadadh fuaime",
+  "recordingNames_one": "{names} ag taifeadadh fuaime",
+  "recordingNames_other": "{names} ag taifeadadh fuaime",
+  "recordingVideo": "ag taifeadadh físe",
+  "recordingVideoNames_one": "{names} ag taifeadadh físe",
+  "recordingVideoNames_other": "{names} ag taifeadadh físe",
+  "mentionYou": "@tusa",
+  "mentioned": "Luadh thú",
+  "unread_one": "{count} teachtaireacht gan léamh",
+  "unread_other": "{count} teachtaireacht gan léamh",
+  "unread_two": "{count} theachtaireacht gan léamh",
+  "unread_few": "{count} theachtaireacht gan léamh",
+  "unread_many": "{count} dteachtaireacht gan léamh",
+  "unreadMuted_one": "{count} teachtaireacht gan léamh, ciúnaithe",
+  "unreadMuted_other": "{count} teachtaireacht gan léamh, ciúnaithe",
+  "unreadMuted_two": "{count} theachtaireacht gan léamh, ciúnaithe",
+  "unreadMuted_few": "{count} theachtaireacht gan léamh, ciúnaithe",
+  "unreadMuted_many": "{count} dteachtaireacht gan léamh, ciúnaithe",
+  "selected_one": "{count} roghnaithe",
+  "selected_other": "{count} roghnaithe",
   "filter.label": "Scagaigh comhráite",
   "filter.all": "Gach ceann",
   "filter.unread": "Gan léamh",
   "filter.groups": "Grúpaí",
   "filter.personal": "Pearsanta",
+  "filter.favorites": "Ceanáin",
+  "favorites.title": "Ceanáin",
+  "favorites.add": "Cuir leis na ceanáin",
+  "favorites.remove": "Bain as na ceanáin",
+  "favorites.added": "Cuireadh {name} leis na ceanáin",
+  "favorites.removed": "Baineadh {name} de na ceanáin",
+  "favorites.full": "Tá na ceanáin lán ({max}). Bain ceann ar dtús.",
+  "favorites.edit": "Cuir na ceanáin in eagar",
+  "favorites.editNote": "Na daoine agus na grúpaí a roghnaíonn tú, san ord a shocraíonn tú. Taispeántar iad faoi Cheanáin sna Comhráite, agus na daoine ar bharr Glaonna. Tarraing ceann ag a láimhdeachán chun é a bhogadh.",
+  "favorites.none": "Níl aon cheanáin ann go fóill",
+  "favorites.noneHint": "Cuir leis na daoine agus na grúpaí a labhraíonn tú leo is minice, chun teacht orthu le tapáil amháin.",
+  "favorites.emptyText": "Cuir leis na comhráite a osclaíonn tú is minice, agus fanfaidh siad anseo san ord a shocraíonn tú.",
+  "favorites.emptyAction": "Cuir ceanáin leis",
+  "favorites.addTitle": "Cuir leis na ceanáin",
+  "favorites.addMore": "Cuir daoine nó grúpaí leis",
+  "favorites.addOne": "Cuir {name} leis",
+  "favorites.search": "Cuardaigh comhráite",
+  "favorites.noMatch": "Níl comhrá eile le cur leis",
+  "favorites.count": "{shown} as {max}",
+  "favorites.move": "Bog {name}",
+  "favorites.removeOne": "Bain {name} de na ceanáin",
+  "favorites.group": "Grúpa",
+  "favorites.person": "Teagmháil",
+  "favorites.rowTitle": "Ceanán",
+  "favorites.rowHint": "Taispeántar i measc na gceanán",
   "folders.new": "Fillteán nua",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Cuir an fillteán in eagar",
   "folders.name": "Ainm an fhillteáin",
   "folders.chats": "Comhráite sa fhillteán seo",
@@ -104,11 +149,11 @@ export const ga: Translation<typeof en> = {
   "desktop.title": "Parley le haghaidh deisce",
   "desktop.hint": "Roghnaigh comhrá chun tosú. Úsáid {keys} chun gach comhrá agus teachtaireacht a chuardach.",
   "desktop.signedIn": "Logáilte isteach mar {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Spás",
   "new.search": "Ainm, ainm úsáideora nó fón",
   "new.broadcastHint": "Teachtaireacht amháin, a sheoltar chuig gach duine ina n-aonar",
@@ -131,7 +176,7 @@ export const ga: Translation<typeof en> = {
   "group.created": "Cruthaíodh an grúpa “{name}”",
   "starredEmpty.title": "Níl aon teachtaireacht réaltaithe ann",
   "starredEmpty.text": "Brúigh agus coinnigh teachtaireacht, ansin roghnaigh Réalta. Taispeánfar ann í.",
-  starredUnstar: "Bain an réalta den teachtaireacht",
+  "starredUnstar": "Bain an réalta den teachtaireacht",
   "nav.label": "Príomh",
   "nav.chats": "Comhráite",
   "nav.people": "Daoine",
@@ -140,7 +185,7 @@ export const ga: Translation<typeof en> = {
   "nav.calls": "Glaonna",
   "nav.settings": "Socruithe",
   "nav.updatesNew": "{label}, nuashonruithe nua",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Do phróifíl",
   "nav.search": "Cuardaigh (Ctrl K)",
   "nav.themeLight": "Téama: soiléir",
@@ -149,17 +194,20 @@ export const ga: Translation<typeof en> = {
   "connection.connecting": "Ag nascadh…",
   "connection.waiting": "Ag fanacht le líonra",
   "connection.back": "Nasctha",
+  "update.ready": "Nuashonrú réidh",
+  "update.restart": "Atosaigh",
+  "update.later": "Ní anois",
   "nav.unread_one": "{label}, {count} teachtaireacht gan léamh",
+  "nav.unread_other": "{label}, {count} teachtaireacht gan léamh",
   "nav.unread_two": "{label}, {count} theachtaireacht gan léamh",
   "nav.unread_few": "{label}, {count} theachtaireacht gan léamh",
   "nav.unread_many": "{label}, {count} dteachtaireacht gan léamh",
-  "nav.unread_other": "{label}, {count} teachtaireacht gan léamh",
   "palette.placeholder": "Cuardaigh comhráite agus teachtaireachtaí",
   "palette.noMessages": "Níl aon teachtaireacht ann go fóill",
   "palette.fromYou": "Tusa: {text}",
   "palette.contact": "Teagmháil",
   "palette.group": "Grúpa",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Níl rud ar bith ag teacht le “{query}”.",
   "palette.move": "bog",
   "palette.open": "oscail",
@@ -167,18 +215,20 @@ export const ga: Translation<typeof en> = {
   "alert.locked": "Teachtaireacht nua i gcomhrá faoi ghlas",
   "alert.newMessage": "Teachtaireacht nua",
   "alert.mentioned": "Luaigh {name} thú i {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Cothrom le dáta",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Cothrom le dáta",
   "search.archived": "Cuardaigh comhráite cartlannaithe",
   "search.messages": "Teachtaireachtaí",
+  "search.groupsInCommon": "Grúpaí i gcoiteann",
+  "search.withNames": "Le {names}",
   "swipe.mute": "Ciúnaigh",
   "swipe.unmute": "Bain an ciúnú",
   "swipe.read": "Léigh",
   "swipe.unread": "Gan léamh",
-  archivedKeep: "Fanann na comhráite seo cartlannaithe nuair a thagann teachtaireachtaí nua.",
-  archivedReturn: "Filleann comhrá ar Chomhráite nuair a thagann teachtaireacht nua.",
+  "archivedKeep": "Fanann na comhráite seo cartlannaithe nuair a thagann teachtaireachtaí nua.",
+  "archivedReturn": "Filleann comhrá ar Chomhráite nuair a thagann teachtaireacht nua.",
   "palette.recent": "Comhráite le déanaí",
-  resizeList: "Athraigh méid liosta na gcomhrá",
+  "resizeList": "Athraigh méid liosta na gcomhrá",
   "empty.showAll": "Taispeáin gach comhrá",
   "feedback.title": "Tuairisc fabhtanna",
   "feedback.intro": "Inis dúinn cad a chuaigh mícheart",
@@ -208,135 +258,119 @@ export const ga: Translation<typeof en> = {
   "nav.theme": "Téama",
   "nav.themeLightShort": "Soiléir",
   "nav.themeDarkShort": "Dorcha",
-  "recordingVideo": "ag taifeadadh físe",
-  "recordingVideoNames_one": "{names} ag taifeadadh físe",
-  "recordingVideoNames_other": "{names} ag taifeadadh físe",
-  "new.scanQr": "Scan cód QR",
-  "new.scanQrHint": "Seol teachtaireacht chuig duine trína chód a scanadh",
-  "contactLink.message": "Teachtaireacht",
-  "contactLink.opening": "Ag oscailt…",
-  "contactLink.notNow": "Ní anois",
-  "contactLink.self": "Is é seo do chód QR féin. Scanann daoine é chun teachtaireacht a sheoladh chugat.",
-  "contactLink.signedOut": "Logáil isteach ar Parley chun teachtaireacht a sheoladh chuig {name}.",
-  "contactLink.invalidTitle": "Níl an cód QR seo bailí a thuilleadh",
-  "contactLink.invalidText": "D’fhéadfadh gur athshocraíodh é. Iarr a gcód nó a nasc reatha ar an duine.",
-  "contactLink.openParley": "Oscail Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Iarratais teachtaireachta",
+  "requests.row_one": "Iarratais teachtaireachta, {count} ar feitheamh",
+  "requests.row_other": "Iarratais teachtaireachta, {count} ar feitheamh",
+  "requests.row_two": "Iarratais teachtaireachta, {count} ar feitheamh",
+  "requests.row_few": "Iarratais teachtaireachta, {count} ar feitheamh",
+  "requests.row_many": "Iarratais teachtaireachta, {count} ar feitheamh",
+  "requests.note": "Teachtaireachtaí ó dhaoine nach bhfuil i do theagmhálacha. Ní dhéanann siad fuaim, agus ní bheidh a fhios ag an seoltóir gur léigh tú iad go dtí go nglacann tú leo.",
+  "requests.search": "Cuardaigh iarratais",
+  "requests.empty": "Gan iarratais teachtaireachta",
+  "requests.accept": "Glac leis",
+  "requests.delete": "Scrios",
+  "requests.block": "Cuir bac ar",
+  "requests.report": "Tuairisc",
+  "requests.accepted": "Bogadh {name} chuig Comhráite",
+  "requests.deleted": "Scriosadh an t-iarratas",
+  "requests.blocked": "Cuireadh bac ar {name}",
+  "requests.blockTitle": "An gcuirfidh tú bac ar {name}?",
+  "requests.blockBody": "Ní bheidh siad in ann teachtaireacht a chur chugat ná glaoch ort, agus scriosfar an t-iarratas seo.",
+  "requests.panel": "Iarratas teachtaireachta",
+  "requests.notContact": "Níl {name} i do theagmhálacha",
+  "requests.noGroups": "Gan aon ghrúpa i gcoiteann",
+  "requests.oneGroup": "Tá an bheirt agaibh i {name}",
+  "requests.groups_one": "{count} grúpa i gcoiteann",
+  "requests.groups_other": "{count} grúpa i gcoiteann",
+  "requests.groups_two": "{count} ghrúpa i gcoiteann",
+  "requests.groups_few": "{count} ghrúpa i gcoiteann",
+  "requests.groups_many": "{count} ngrúpa i gcoiteann",
+  "requests.explain": "Ní bheidh a fhios acu gur léigh tú a dteachtaireachtaí go dtí go nglacann tú leo. Glacann freagra leo freisin.",
+  "requests.scam": "Calaois féideartha",
+  "requests.addedBy": "Chuir {name} leis · Tapáil chun athbhreithniú",
+  "requests.reviewGroup": "Ag fanacht leat chun athbhreithniú a dhéanamh",
+  "reminder.alertTitle": "Meabhrúchán",
+  "reminder.alertBody": "D’iarr tú meabhrúchán faoi theachtaireacht",
+  "reminder.menu": "Meabhraigh dom",
+  "reminder.menuSet": "Meabhrúchán · {when}",
+  "reminder.title": "Meabhraigh dom faoin teachtaireacht seo",
+  "reminder.inHour": "I gceann 1 uair",
+  "reminder.tonight": "Anocht",
+  "reminder.tomorrow": "Maidin amárach",
+  "reminder.custom": "Roghnaigh lá agus am",
+  "reminder.setAt": "Meabhraigh dom {when}",
+  "reminder.setFor": "Meabhrúchán socraithe: {when}",
+  "reminder.tomorrowAt": "Amárach, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Bain an meabhrúchán",
+  "reminder.removed": "Baineadh an meabhrúchán",
+  "reminder.badTime": "Roghnaigh am idir nóiméad ó anois agus bliain romhat.",
+  "reminder.note": "Ní fheiceann ach tusa an meabhrúchán seo. Tá a bhfuil ann criptithe ar do ghléasanna: ní choinníonn freastalaí Parley ach an t-am chun meabhrú duit.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} i {chat}: {text}",
+  "reminder.from": "Teachtaireacht ó {name}",
+  "reminder.fromIn": "Teachtaireacht ó {name} i {chat}",
+  "reminder.yours": "Do theachtaireacht",
+  "reminder.yoursIn": "Do theachtaireacht i {chat}",
+  "reminder.open": "Téigh go dtí an teachtaireacht",
+  "reminder.dismiss": "Dún an meabhrúchán",
+  "reminder.gone": "Níl an teachtaireacht seo sa chomhrá a thuilleadh",
+  "reminder.set": "Meabhrúchán socraithe",
+  "alerts.off": "Tá fógraí deisce as",
+  "alerts.dismiss": "Dún",
+  "select.start": "Roghnaigh comhráite",
+  "select.count": "{count} roghnaithe",
+  "select.cancel": "Cealaigh an roghnú",
+  "select.bar": "Gníomhartha do na comhráite roghnaithe",
+  "select.read": "Marcáil mar léite",
+  "select.archive": "Cartlannaigh",
+  "select.favourite": "Cuir mar cheanán",
+  "select.unfavourite": "Bain as na ceanáin",
+  "select.mute": "Ciúnaigh",
+  "select.unmute": "Bain an ciúnú",
+  "select.delete": "Scrios",
+  "select.deleteTitle": "An scriosfaidh tú na comhráite roghnaithe?",
+  "select.deleteBody": "Imíonn siad ó do liosta Comhráite in éineacht lena dteachtaireachtaí. Fágtar grúpa ina measc ar dtús.",
+  "select.deleteAction": "Scrios comhráite",
+  "folders.addTo": "Cuir le fillteán",
+  "folders.addToRow": "Roghnaigh fillteán don chomhrá seo",
+  "folders.addToHint": "Cuir tic leis na fillteáin ar chóir don chomhrá seo a bheith orthu.",
+  "folders.addToNone": "Níl aon fhillteán agat go fóill. Déan ceann, ansin cuir an comhrá seo leis.",
+  "folders.saved": "Sábháladh na fillteáin",
+  "select.marked_one": "Marcáladh {count} comhrá mar léite",
+  "select.marked_other": "Marcáladh {count} comhrá mar léite",
+  "select.marked_two": "Marcáladh {count} chomhrá mar léite",
+  "select.marked_few": "Marcáladh {count} chomhrá mar léite",
+  "select.marked_many": "Marcáladh {count} gcomhrá mar léite",
+  "select.archived_one": "Cartlannaíodh {count} comhrá",
+  "select.archived_other": "Cartlannaíodh {count} comhrá",
+  "select.archived_two": "Cartlannaíodh {count} chomhrá",
+  "select.archived_few": "Cartlannaíodh {count} chomhrá",
+  "select.archived_many": "Cartlannaíodh {count} gcomhrá",
+  "select.deleted_one": "Scriosadh {count} comhrá",
+  "select.deleted_other": "Scriosadh {count} comhrá",
+  "select.deleted_two": "Scriosadh {count} chomhrá",
+  "select.deleted_few": "Scriosadh {count} chomhrá",
+  "select.deleted_many": "Scriosadh {count} gcomhrá",
+  "select.muted_one": "Ciúnaíodh {count} comhrá",
+  "select.muted_other": "Ciúnaíodh {count} comhrá",
+  "select.muted_two": "Ciúnaíodh {count} chomhrá",
+  "select.muted_few": "Ciúnaíodh {count} chomhrá",
+  "select.muted_many": "Ciúnaíodh {count} gcomhrá",
+  "select.unmuted_one": "Baineadh an ciúnú de {count} comhrá",
+  "select.unmuted_other": "Baineadh an ciúnú de {count} comhrá",
+  "select.unmuted_two": "Baineadh an ciúnú de {count} chomhrá",
+  "select.unmuted_few": "Baineadh an ciúnú de {count} chomhrá",
+  "select.unmuted_many": "Baineadh an ciúnú de {count} gcomhrá",
+  "select.favourited_one": "Cuireadh {count} comhrá leis na ceanáin",
+  "select.favourited_other": "Cuireadh {count} comhrá leis na ceanáin",
+  "select.favourited_two": "Cuireadh {count} chomhrá leis na ceanáin",
+  "select.favourited_few": "Cuireadh {count} chomhrá leis na ceanáin",
+  "select.favourited_many": "Cuireadh {count} gcomhrá leis na ceanáin",
+  "select.unfavourited_one": "Baineadh {count} comhrá de na ceanáin",
+  "select.unfavourited_other": "Baineadh {count} comhrá de na ceanáin",
+  "select.unfavourited_two": "Baineadh {count} chomhrá de na ceanáin",
+  "select.unfavourited_few": "Baineadh {count} chomhrá de na ceanáin",
+  "select.unfavourited_many": "Baineadh {count} gcomhrá de na ceanáin",
+  "alert.reacted": "Rinne frithghníomh ar do theachtaireacht",
 };

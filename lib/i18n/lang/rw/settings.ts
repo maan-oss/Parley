@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const rw: Translation<typeof en> = {
-  "appLock.biometric": "Kuramo gufunga ukoresheje urutoki cyangwa isura",
-  "appLock.useBiometric": "Koresha urutoki cyangwa isura",
-  "appLock.biometricReason": "Kuramo gufunga Parley",
-  "import.media.clear": "Siba media",
-  "import.media.clearTitle": "Gusiba amashusho n'amajwi ku bikoresho byawe byose?",
-  "import.media.clearText": "Amafoto, amashusho n'amadosiye muri iki kiganiro azavanwa ku bikoresho byawe byose. Ubutumwa buzaguma.",
-  "import.media.clearConfirm": "Siba media",
-  "import.media.cleared": "Amashusho yasibwe",
   "import.contacts.title": "Abantu bo muri dosiye",
   "import.contacts.text": "Koresha dosiye y'abantu (.vcf) iva kuri telefoni yawe, kuri iCloud cyangwa kuri Google Contacts.",
   "import.contacts.choose": "Hitamo dosiye y'abantu",
@@ -54,18 +46,8 @@ export const rw: Translation<typeof en> = {
   "import.how.title": "Uko woherezaho",
   "import.how.whatsapp": "Muri WhatsApp, fungura ikiganiro uhitemo Kohereza ikiganiro. Hitamo Shyiramo itangazamakuru kugira ngo winjize amafoto n'amajwi, hanyuma ubike dosiye.",
   "import.how.telegram": "Muri Telegram Desktop, hitamo Kohereza amateka y'ikiganiro hanyuma uhitemo JSON. Hanyuma uhitemo iyo dosiye hano.",
-  "chats.showUpdates": "Erekana amakuru mashya",
-  "chats.showUpdatesOn": "Amakuru mashya agaragara ku rutonde rw'ibiganiro byawe",
-  "chats.showUpdatesOff": "Amakuru mashya ntagaragara ku rutonde rw'ibiganiro byawe",
-  "notify.testAlert": "Ohereza imenyesha ry'ikigerageza",
-  "notify.testAlertSub": "Rigoherezwa kuri buri gikoresho cyawe",
-  "notify.testAlertOff": "Banza ufungure imenyesha riri hejuru",
-  "notify.testAlertSend": "Ohereza",
-  "notify.testSent": "Imenyesha ry'ikigerageza ryoherejwe. Rigomba kugera mu masegonda make.",
-  "notify.testNone": "Nta gikoresho kiragenwa cyakira imenyesha.",
-  "notify.testBody": "Imenyesha rirakora kuri iki gikoresho.",
   "privacy.messagesQuestion": "Ni nde ushobora kukwandikira",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Umuntu utemerewe kukwandikira abwirwa iyo agerageje gutangiza ikiganiro.",
   "privacy.noMessagesSub": "Ntawe ushobora gutangiza ikiganiro nawe",
   "backup.sub": "Bika ubutumwa bwawe mu dosiye ifungurwa n’interuro yawe y’ibanga gusa",
   "backup.saveTitle": "Bika kopi",
@@ -83,14 +65,134 @@ export const rw: Translation<typeof en> = {
   "backup.restoring": "Birimo gusubizwa…",
   "backup.restored_one": "Ubutumwa {count} bwasubijwe. Birimo kongera gupakirwa…",
   "backup.restored_other": "Ubutumwa {count} bwasubijwe. Birimo kongera gupakirwa…",
-  back: "Subira mu igenamiterere",
-  title: "Igenamiterere",
+  "section.chatBackup": "Kopi y’ibiganiro",
+  "chatBackup.row": "Kopi y’ibiganiro",
+  "chatBackup.rowOff": "Zimye",
+  "chatBackup.rowLast": "Kopi ya nyuma: {when}",
+  "chatBackup.rowNone": "Irakora, kopi ya mbere ntirarangira",
+  "chatBackup.offTitle": "Bika kopi y’ibiganiro byawe",
+  "chatBackup.offBody": "Garura ubutumwa bwawe niba watakaje cyangwa wahinduye telefoni, nta kindi gikoresho gikenewe. Urufunguzo rwawe rwo kugarura cyangwa passkey yawe ni byo byonyine bishobora gufungura kopi. Parley ntishobora kuyifungura.",
+  "chatBackup.turnOn": "Fungura kopi",
+  "chatBackup.onTitle": "Ibiganiro byawe byabitswe muri kopi",
+  "chatBackup.noneYetTitle": "Kopi irakora",
+  "chatBackup.noneYet": "Kopi ya mbere ntirarangira.",
+  "chatBackup.lastBackup": "Kopi ya nyuma",
+  "chatBackup.size": "Ingano",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Yakorewe kuri iki gikoresho",
+  "chatBackup.madeOn": "Yakorewe kuri {device}",
+  "chatBackup.otherDevice": "{device} ni cyo gikora kopi zawe. Bika kopi ubu kugira ngo zikorerwe kuri iki gikoresho.",
+  "chatBackup.deviceGone": "Igikoresho cyakoraga kopi zawe cyavuyemo. Bika kopi ubu kugira ngo ukomereze kuri iki gikoresho.",
+  "chatBackup.olderOnServer": "Seriveri ya Parley igaragaza kopi ya kera kurusha iyo iki gikoresho cyaherukaga gukora, bityo hagombwa gukorwa nshya ubu.",
+  "chatBackup.backUpNow": "Bika kopi ubu",
+  "chatBackup.preparing": "Birimo kurinda ubutumwa bwawe…",
+  "chatBackup.backingUp": "Birimo kubika kopi… {percent}",
+  "chatBackup.sent": "{size} yoherejwe, birinzwe kuva ku ruhande rumwe kugeza ku rundi",
+  "chatBackup.finishing": "Birimo kurangira…",
+  "chatBackup.doneToast": "Ibiganiro byawe byabitswe muri kopi.",
+  "chatBackup.settings": "Bika kopi",
+  "chatBackup.frequency": "Bika kopi mu buryo bwikora",
+  "chatBackup.daily": "Buri munsi",
+  "chatBackup.dailySub": "Rimwe ku munsi, mu gihe Parley ifunguye",
+  "chatBackup.weekly": "Buri cyumweru",
+  "chatBackup.weeklySub": "Rimwe mu cyumweru, mu gihe Parley ifunguye",
+  "chatBackup.monthly": "Buri kwezi",
+  "chatBackup.monthlySub": "Rimwe mu kwezi, mu gihe Parley ifunguye",
+  "chatBackup.off": "Zimye",
+  "chatBackup.offSub": "Ari uko ukanze Bika kopi ubu gusa",
+  "chatBackup.videos": "Shyiramo amashusho",
+  "chatBackup.videosOn": "Amashusho acurangwa kuri telefoni nshya",
+  "chatBackup.videosOff": "Amashusho aguma afunze kuri telefoni nshya",
+  "chatBackup.wifi": "Bika kopi gusa ukoresheje Wi-Fi",
+  "chatBackup.wifiOn": "Kopi zikorwa mu buryo bwikora zitegereza Wi-Fi",
+  "chatBackup.wifiOff": "Kopi zikorwa mu buryo bwikora zikoresha na interineti ya telefoni",
+  "chatBackup.settingsNote": "Kopi ibika inyandiko z’ubutumwa bwawe n’imfunguzo z’amafoto, amashusho n’inyandiko zawe. Dosiye ubwazo ziguma kuri seriveri ya Parley, zirinzwe, bityo kopi iguma ari ntoya.",
+  "chatBackup.protection": "Kurinda kuva ku ruhande rumwe kugeza ku rundi",
+  "chatBackup.byKey": "Irinzwe n’urufunguzo rwo kugarura",
+  "chatBackup.byKeySub": "Urufunguzo rwawe rw’imibare 64 ni rwo rurufungura",
+  "chatBackup.byPasskey": "Irinzwe na passkey",
+  "chatBackup.byPasskeySub": "Urutoki rwawe, isura yawe cyangwa gufunga ecran ni byo bibifungura",
+  "chatBackup.protectionNote": "Parley ntishobora gufungura kopi yawe cyangwa gusubiza urufunguzo rwayo. Nta rufunguzo cyangwa passkey yawe, kopi ntishobora kugarurwa.",
+  "chatBackup.changeTitle": "Hindura uburyo bwo kurinda",
+  "chatBackup.changeKey": "Hindura urufunguzo rwo kugarura",
+  "chatBackup.changeKeySub": "Fata urufunguzo rushya. Urwa kera ntiruzongera gukora.",
+  "chatBackup.usePasskey": "Koresha passkey",
+  "chatBackup.usePasskeySub": "Gifungure ukoresheje urutoki, isura cyangwa gufunga ecran",
+  "chatBackup.useKey": "Koresha urufunguzo rwo kugarura",
+  "chatBackup.useKeySub": "Urufunguzo rw’imibare 64 rukora kuri telefoni iyo ari yo yose",
+  "chatBackup.changeNote": "Kopi yawe irongera kurindwa ako kanya. Uburyo bwa kera bwo kurinda buhita buhagarara nibirangira.",
+  "chatBackup.restoreRow": "Garura ukoresheje kopi",
+  "chatBackup.restoreRowSub": "Garura ubutumwa buva muri kopi yawe kuri iki gikoresho",
+  "chatBackup.fileGroup": "Dosiye ya kopi",
+  "chatBackup.fileRow": "Dosiye ya kopi",
+  "chatBackup.turnOff": "Zimya kopi",
+  "chatBackup.turnOffSub": "Isiba kopi yawe kuri seriveri ya Parley",
+  "chatBackup.turnOffTitle": "Uzimye kopi y’ibiganiro?",
+  "chatBackup.turnOffBody": "Kopi yawe isibwa kuri seriveri ya Parley ubu. Ubutumwa buri ku bikoresho byawe buraguma.",
+  "chatBackup.turnOffAction": "Zimya",
+  "chatBackup.turnedOff": "Kopi y’ibiganiro irazimye. Kopi yawe yasibwe.",
+  "chatBackup.protectTitle": "Rinda kopi yawe",
+  "chatBackup.protectBody": "Hitamo icyo gifungura kopi yawe. Parley ntishobora kuyifungura, kandi ntishobora kuyigusubiriza.",
+  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOptionSub": "Urutoki rwawe, isura yawe cyangwa gufunga ecran. Ni byiza igihe passkeys zawe zikugumaho ujya kuri telefoni nshya.",
+  "chatBackup.passkeyNo": "Iyi browser ntishobora gufunga kopi ikoresheje passkey.",
+  "chatBackup.keyOption": "Urufunguzo rwo kugarura rw’imibare 64",
+  "chatBackup.keyOptionSub": "Rwandike cyangwa urubike mu bubiko bw’amajambobanga. Rukora kuri telefoni iyo ari yo yose.",
+  "chatBackup.recommended": "Biratanzwe",
+  "chatBackup.continue": "Komeza",
+  "chatBackup.keyTitle": "Urufunguzo rwawe rwo kugarura",
+  "chatBackup.keyBody": "Rwandike cyangwa urubike ahantu hizewe, kure y’iyi telefoni. Uzarukenera kugira ngo ugarure ibiganiro byawe, kandi Parley ntishobora kurwerekana ukundi.",
+  "chatBackup.keyAria": "Urufunguzo rwo kugarura, amatsinda 16 y’imibare 4",
+  "chatBackup.copy": "Kopi",
+  "chatBackup.copied": "Urufunguzo rwakopiwe. Rwomeke ahantu hizewe.",
+  "chatBackup.download": "Bika nka dosiye",
+  "chatBackup.saved": "Nararubitse",
+  "chatBackup.group": "Itsinda {n}",
+  "chatBackup.groupDigits": "Itsinda {n}: {digits}",
+  "chatBackup.confirmTitle": "Emeza urufunguzo rwawe",
+  "chatBackup.confirmBody": "Andika amatsinda {a} na {b} y’urufunguzo rwawe rwo kugarura, kugira ngo wemeze ko urufite.",
+  "chatBackup.confirmWrong": "Ibyo ntibihuye n’urufunguzo rwawe. Reba ayo matsinda yombi hanyuma ongere ugerageze.",
+  "chatBackup.showAgain": "Erekana urufunguzo",
+  "chatBackup.confirm": "Fungura kopi",
+  "chatBackup.confirmChange": "Koresha urufunguzo rushya",
+  "chatBackup.passkeyWaiting": "Koresha passkey yawe kugira ngo ufunge kopi…",
+  "chatBackup.passkeyName": "Kopi y’ibiganiro",
+  "chatBackup.keyFileTitle": "Kopi y’ibiganiro bya Parley: urufunguzo rwo kugarura rwa @{handle}",
+  "chatBackup.keyFileNote": "Rubike ahantu hizewe, kure ya telefoni yawe. Rufungura kopi y’ibiganiro byawe, kandi Parley ntishobora kurusubiza.",
+  "chatBackup.restoreTitle": "Garura ibiganiro byawe",
+  "chatBackup.restoreFrom": "Kopi yo ku wa {when}",
+  "chatBackup.restoreSize": "{size}, yakorewe kuri {device}",
+  "chatBackup.restoreBody": "Andika urufunguzo rwo kugarura wabitse igihe wafunguraga kopi.",
+  "chatBackup.restorePasskeyBody": "Iyi kopi ifunze na passkey. Yikoreshe kugira ngo ugarure ibiganiro byawe.",
+  "chatBackup.keyLabel": "Urufunguzo rwo kugarura",
+  "chatBackup.keyPlaceholder": "Imibare 64",
+  "chatBackup.keyCount": "{count} muri 64",
+  "chatBackup.restore": "Garura",
+  "chatBackup.restorePasskey": "Garura ukoresheje passkey",
+  "chatBackup.notNow": "Si ubu",
+  "chatBackup.checking": "Birimo gusuzuma urufunguzo rwawe…",
+  "chatBackup.downloading": "{got} muri {total}",
+  "chatBackup.restoring": "Birimo kugarurwa… {percent}",
+  "chatBackup.restoredTitle": "Ibiganiro byagaruwe",
+  "chatBackup.restored_one": "Ubutumwa {count} bwagarutse buvuye muri kopi yawe.",
+  "chatBackup.restored_other": "Ubutumwa {count} bwagarutse buvuye muri kopi yawe.",
+  "chatBackup.restoredNone": "Ibyari muri kopi yawe byose byari bisanzwe kuri iki gikoresho.",
+  "chatBackup.restoredNote": "Ubutumwa bwahageze nyuma ya {when} bugaragaza “Turindiye ubu butumwa” kugeza ukanze Ongera ubaze, kugira ngo telefoni y’uwabwohereje yongere ibwohereze.",
+  "chatBackup.close": "Byarangiye",
+  "chatBackup.unlockTitle": "Bika kopi uri kuri iki gikoresho",
+  "chatBackup.unlockBody": "Andika urufunguzo rwawe rwo kugarura rimwe, kugira ngo iki gikoresho gikore kopi zawe.",
+  "chatBackup.unlockPasskeyBody": "Koresha passkey yawe rimwe, kugira ngo iki gikoresho gikore kopi zawe.",
+  "chatBackup.unlock": "Komeza",
+  "chatBackup.unlockPasskey": "Koresha passkey",
+  "chatBackup.offerOther": "Ushobora kandi kwemeza iki gikoresho ukoresheje telefoni cyangwa mudasobwa yinjiye.",
+  "back": "Subira mu igenamiterere",
+  "title": "Igenamiterere",
   "section.account": "Konti",
   "section.privacy": "Ibanga",
   "section.devices": "Ibikoresho bihujwe",
   "section.chats": "Ibiganiro",
   "section.notifications": "Amatangazo",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Koroshya gukoresha",
   "section.storage": "Amakuru yawe",
   "section.help": "Ubufasha n’ibyerekeye",
@@ -127,6 +229,26 @@ export const rw: Translation<typeof en> = {
   "profile.hint": "Kanda izina ryawe, umurongo wawe cyangwa banner yawe kugira ngo uyihindure.",
   "profile.bannerUpdated": "Banner yavuguruwe",
   "profile.bannerRemoved": "Banner yakuweho",
+  "qr.open": "Kode ya QR",
+  "qr.title": "Kode ya QR",
+  "qr.mine": "Kode yanjye",
+  "qr.scan": "Sikana kode",
+  "qr.contact": "Uwo muvugana kuri Parley",
+  "qr.codeLabel": "Kode ya QR yo kwandikira {name} kuri Parley",
+  "qr.private": "Kode yawe ya QR ni iyawe bwite. Uwo wese uyisangije ashobora kuyisikana akakwandikira, nubwo abo muvugana gusa ari bo bashobora kukwandikira.",
+  "qr.copyLink": "Kopi umurongo",
+  "qr.copied": "Umurongo wakopiwe",
+  "qr.shareText": "Andikira {name} kuri Parley",
+  "qr.reset": "Shyiraho kode ya QR nshya",
+  "qr.resetTitle": "Gushyiraho kode nshya ya QR?",
+  "qr.resetBody": "Kode yawe ya QR y’ubu n’umurongo wawe ntibizongera gukora. Uwo wese ubifite azakenera kode yawe nshya.",
+  "qr.resetAction": "Shyiraho nshya",
+  "qr.resetDone": "Kode nshya ya QR yashyizweho",
+  "qr.pointCamera": "Erekeza kamera kuri kode ya QR ya Parley",
+  "qr.scanHint": "Sikana kode ya QR ya Parley y’umuntu kugira ngo urebe uwo ari we kandi umwandikire.",
+  "qr.fromPhoto": "Sikana uhereye ku ifoto",
+  "qr.scanAgain": "Ongera usikane",
+  "qr.reading": "Irimo gusoma ifoto…",
   "bump.open": "Kubita kugira ngo usangize",
   "bump.title": "Kubita kugira ngo usangize",
   "bump.listenTitle": "Kora telefoni zombi hamwe",
@@ -160,7 +282,7 @@ export const rw: Translation<typeof en> = {
   "password.changing": "Birimo guhindurwa…",
   "password.change": "Hindura ijambobanga",
   "twoStep.title": "Kwemeza mu ntambwe ebyiri",
-  "passkeys.title": "Passkeys",
+  "passkeys.title": "Passkeys", // en
   "passkeys.intro": "Injira ukoresheje urutoki rwawe, mu maso cyangwa igifunga cya ecran aho gukoresha ijambobanga.",
   "passkeys.none": "Nta passkeys zirahari.",
   "passkeys.addedOn": "Yongewe ku itariki {date}",
@@ -174,7 +296,7 @@ export const rw: Translation<typeof en> = {
   "passkeys.removed": "Passkey yakuweho",
   "passkeys.added": "Passkey yongewe",
   "passkeys.unsupported": "Iyi browser ntishobora gukoresha passkeys.",
-  "passkeys.defaultName": "Passkey",
+  "passkeys.defaultName": "Passkey", // en
   "twoStep.turnedOn": "Kwemeza mu ntambwe ebyiri biri gukora",
   "twoStep.turnedOff": "Kwemeza mu ntambwe ebyiri birafunze",
   "twoStep.checking": "Birimo kugenzurwa…",
@@ -183,7 +305,7 @@ export const rw: Translation<typeof en> = {
   "twoStep.passwordLabel": "Ijambobanga ryo guhagarika kwemeza mu ntambwe ebyiri",
   "twoStep.turnOff": "Zimya",
   "twoStep.turnOffButton": "Zimya kwemeza mu ntambwe ebyiri",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Ongeraho uru rufunguzo muri porogaramu yo kwemeza, hanyuma wandike kode y’imibare itandatu igaragaza.",
   "twoStep.copyKey": "Kopi kode ya setup",
   "twoStep.keyCopied": "Kode ya setup yakopiwe",
   "twoStep.codePlaceholder": "Kode y’imibare 6",
@@ -215,17 +337,27 @@ export const rw: Translation<typeof en> = {
   "visibility.nobody": "Ntawe",
   "privacy.lastSeen": "Igihe waherukiye kuri interineti",
   "privacy.lastSeenQuestion": "Ni nde ushobora kubona igihe waherukiyeho kuri interineti",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Guhitamo “Ntawe” binakubuza kubona igihe abandi baherukiye kuri interineti.",
   "privacy.photo": "Ifoto y’umwirondoro",
   "privacy.photoQuestion": "Ni nde ushobora kubona ifoto y’umwirondoro wawe",
   "privacy.about": "Ibyerekeye",
   "privacy.aboutQuestion": "Ni nde ushobora kubona umurongo wawe wo kuri wowe",
   "privacy.groups": "Amatsinda",
   "privacy.groupsQuestion": "Ni nde ushobora kukongeza mu matsinda",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Umuntu wese utemerewe kukongeramo ashobora kukoherereza umurongo wo kwinjira.",
   "privacy.calls": "Amahamagarwa",
+  "privacy.callFiltering": "Amahamagarwa y’abatazi",
+  "privacy.callFilteringNote": "Amahamagarwa y’abo muvugana ahora avuza.",
+  "privacy.filterNever": "Vuza nk’ibisanzwe",
+  "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
+  "privacy.filterAsk": "Babaze impamvu bahamagaye",
+  "privacy.filterAskSub": "Bavuga abo ari bo n’impamvu bahamagaye mbere y’uko ivuza.",
   "privacy.silenceCalls": "Hagarika guhamagarwa n’abatazi",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Ntibivuza kandi bigaragara nk’amahamagarwa yabuze.",
+  "privacy.protectIp": "Rinda aderesi ya IP mu mahamagarwa",
+  "privacy.protectIpSub": "Amahamagarwa anyura kuri relay ya Parley, bityo aderesi yawe ya IP ikaguma ihishe.",
+  "privacy.cameraEffects": "Emerera imitako ya kamera",
+  "privacy.cameraEffectsSub": "Filitiri n’amashusho y’inyuma mu mahamagarwa ya video.",
   "privacy.messages": "Ubutumwa",
   "privacy.readReceipts": "Kwemeza gusoma",
   "privacy.readReceiptsSub": "Ibimenyetso by’ubururu iyo usomye ubutumwa",
@@ -249,7 +381,7 @@ export const rw: Translation<typeof en> = {
   "devices.othersDone": "Ibindi bikoresho byasohotsemo",
   "devices.signOutAll": "Sohoka ku bikoresho byose bindi",
   "devices.label": "{browser} kuri {os}",
-  "devices.browser": "Browser",
+  "devices.browser": "Browser", // en
   "devices.unknownOs": "Igikoresho kitazwi",
   "timer.off": "Zimya",
   "timer.offSub": "Ubutumwa buguma kugeza umuntu abusibye",
@@ -268,11 +400,14 @@ export const rw: Translation<typeof en> = {
   "chats.timerOffSub": "Zimye. Ibiganiro bishya bigumana ubutumwa bwabyo",
   "chats.timerOn": "Ibiganiro bishya bitangira na {length}",
   "chats.timerOff": "Ibiganiro bishya bigumana ubutumwa bwabyo",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Buri kiganiro gishobora guhindura igihe cyacyo kuri paji y’amakuru yacyo.",
   "chats.archive": "Ububiko",
   "chats.keepArchived": "Komeza ibiganiro mu bubiko",
   "chats.keepArchivedOn": "Ubutumwa bushya ntibubukuramo",
   "chats.keepArchivedOff": "Ubutumwa bushya bubizanamo",
+  "chats.showUpdates": "Erekana amakuru mashya",
+  "chats.showUpdatesOn": "Amakuru mashya agaragara ku rutonde rw'ibiganiro byawe",
+  "chats.showUpdatesOff": "Amakuru mashya ntagaragara ku rutonde rw'ibiganiro byawe",
   "chats.links": "Imirongo",
   "chats.linkPreviews": "Kureba mbere y’imirongo",
   "chats.linkPreviewsOn": "Amakarita y’imirongo ya web mu biganiro",
@@ -280,8 +415,8 @@ export const rw: Translation<typeof en> = {
   "chats.voiceTranscripts": "Inyandiko z’ubutumwa bw’ijwi",
   "chats.voiceTranscriptsOn": "Ubutumwa bw’ijwi buhabwa inyandiko ibuherekeza, bukoherezwa hamwe.",
   "chats.voiceTranscriptsOff": "Ubutumwa bw’ijwi buroherezwa nta nyandiko ibuherekeza.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome na Edge byohereza amajwi kuri serivisi yabyo yo kuyahindura inyandiko. Izindi browser nta nyandiko zohereza.",
+  "chats.linkPreviewsNote": "Seriveri ya Parley ikura buri murongo rimwe kugira ngo ikore ikarita yawo.",
   "chats.history": "Amateka",
   "chats.clearAll": "Siba ibiganiro byose",
   "chats.clearAllSub": "Isiba buri kiganiro cyose. Ibiganiro biguma ku rutonde rwawe.",
@@ -301,6 +436,7 @@ export const rw: Translation<typeof en> = {
   "locked.changePinSub": "PIN ifungura buri kiganiro cyafunzwe",
   "locked.turnOff": "Zimya gufunga ibiganiro",
   "locked.turnOffSub": "Ifungura buri kiganiro kandi ikibagirwa PIN",
+  "locked.note": "Gufunga ibiganiro bihisha ibiganiro kuri ecran zawe, kandi amatangazo yabyo ntagaragaza amazina cyangwa inyandiko. Ibiganiro bifunze biri mu ibanga kuva ku wohereje kugeza ku wakiriye nk’ibindi biganiro byose; PIN ibihisha gusa kuri iki gikoresho.",
   "locked.currentPin": "Andika PIN yawe ya none",
   "locked.currentPinHint": "Iyo ukoresha gufungura ibiganiro bifunze.",
   "locked.newPin": "Hitamo PIN nshya",
@@ -315,6 +451,13 @@ export const rw: Translation<typeof en> = {
   "notify.pushOff": "Amatangazo arazimye kuri iyi browser",
   "notify.closedOn": "Biri gukora kuri iyi browser, no igihe Parley ifunze",
   "notify.closedOff": "Akira ubutumwa n’amahamagarwa kuri iyi browser igihe Parley ifunze",
+  "notify.testAlert": "Ohereza imenyesha ry'ikigerageza",
+  "notify.testAlertSub": "Rigoherezwa kuri buri gikoresho cyawe",
+  "notify.testAlertOff": "Banza ufungure imenyesha riri hejuru",
+  "notify.testAlertSend": "Ohereza",
+  "notify.testSent": "Imenyesha ry'ikigerageza ryoherejwe. Rigomba kugera mu masegonda make.",
+  "notify.testNone": "Nta gikoresho kiragenwa cyakira imenyesha.",
+  "notify.testBody": "Imenyesha rirakora kuri iki gikoresho.",
   "notify.blocked": "Byahagaritswe mu igenamiterere ry’urubuga rwa browser yawe",
   "notify.closedUnsupported": "Iyi browser ntishobora kwerekana amatangazo igihe Parley ifunze",
   "notify.messages": "Ubutumwa",
@@ -323,99 +466,7 @@ export const rw: Translation<typeof en> = {
   "notify.groupsSub": "Ubutumwa bushya mu matsinda no mu matangazo",
   "notify.calls": "Amahamagarwa",
   "notify.callsSub": "Amahamagarwa y’amajwi n’aya video yinjira",
-  "notify.previews": "Erekana incamake",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Amajwi",
-  "notify.soundsSub": "Ijwi kuri buri tangazo",
-  "notify.permGranted": "Biri gukora mu gihe Parley iri gufungurwa mu kindi kibaho",
-  "notify.permUnsupported": "Ntibishyigikirwa kuri iyi browser",
-  "notify.permDefault": "Emerera amatangazo kugaragara igihe uri ahandi",
-  "notify.desktop": "Amatangazo ya mudasobwa",
-  "notify.allow": "Emerera",
-  "notify.on": "Biri gukora",
-  "notify.off": "Byazimye",
-  "notify.closed": "Amatangazo igihe Parley ifunze",
-  "notify.sendFor": "Ohereza amatangazo yanjye kuri",
-  "notify.tone": "Ijwi ry’ubutumwa",
-  "notify.play": "Tangiza {tone}",
-  "notify.toneOn": "Rivuga iyo ubutumwa bugeze igihe Parley iri gufungurwa, keretse icyo kiganiro kiri ku ecran cyangwa cyahagaritswe.",
-  "notify.toneOff": "Amajwi arazimye, ku buryo ubutumwa buza ucecetse. Fungura Amajwi hejuru kugira ngo wumve iri jwi.",
-  "notify.footer": "Amatangazo ya mudasobwa agaragara igihe Parley iri gufungurwa mu kibaho cy’inyuma. Amatangazo igihe Parley ifunze ashyirwaho kuri buri browser. Kuri iPhone na iPad, banza ushyire Parley ku Home Screen yawe, hanyuma uyafungure aho.",
-  "tone.glass": "Ikirahure",
-  "tone.glassHint": "Ibitonyanga bibiri bisobanutse",
-  "tone.pop": "Pop",
-  "tone.popHint": "Ijwi rito rizamuka vuba",
-  "tone.chime": "Chime",
-  "tone.chimeHint": "Amanota atatu azamuka",
-  "tone.drop": "Drop",
-  "tone.dropHint": "Igitonyanga cy’amazi kigwa",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Bibitswe ku konti yawe",
-  "storage.chats": "Ibiganiro",
-  "storage.texts": "Ubutumwa bwanditse",
-  "storage.media": "Amafoto, amajwi n’ibisitikeri",
-  "storage.documents": "Inyandiko",
-  "storage.none": "Nta na kimwe",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Status",
-  "storage.statusesValue": "{mine} ni izawe · {others} ziva ku bandi",
-  "storage.calls": "Ibyanditswe mu mahamagarwa",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Imigendere n’itandukaniro ry’amabara",
-  "a11y.reduceMotion": "Gabanya imigendere",
-  "a11y.reduceMotionSub": "Zimya animasiyo nyinshi",
-  "a11y.highContrast": "Itandukaniro rinini",
-  "a11y.highContrastSub": "Imipaka n’inyandiko bikomeye kurushaho",
-  "a11y.textSize": "Ingano y’inyandiko",
-  "a11y.sizeDefault": "Isanzwe",
-  "a11y.sizeLarger": "Nini",
-  "a11y.sizeLargest": "Nini cyane",
-  "a11y.textNote": "Inyandiko ziriyongera muri porogaramu yose.",
-  "help.shortcutsSub": "Gushakisha, ikiganiro gishya, ububiko, kohereza",
-  "help.questions": "Ibibazo bikunze kubazwa",
-  "help.q1": "Nabona nte umuntu?",
-  "help.a1": "Kanda buto yo kwandika mu Biganiro maze ushakishe mu izina, izina ry’ukoresha cyangwa nimero ya telefoni. Umuntu agaragara gusa niba afite konti ya Parley.",
-  "help.q2": "Natangira nte itsinda?",
-  "help.a2": "Kanda buto yo kwandika, hitamo Itsinda rishya, hitamo abantu, hanyuma uhe itsinda izina.",
-  "help.q3": "Imiryango ni iki?",
-  "help.a3": "Umuryango ugira umuyoboro w’amatangazo abayobozi gusa boherezamo, n’amatsinda abanyamuryango batangiza. Winjire mu umwe uvuye kuri Imiryango.",
-  "help.q4": "Amahamagarwa yateganyijwe akora gute?",
-  "help.q5": "Amahamagarwa y’amatsinda akora gute?",
-  "help.q6": "Nahisha nte ikiganiro?",
-  "help.a6": "Fungura urupapuro rw’amakuru yacyo, hanyuma ufungure Gufunga ikiganiro. Kizimukira mu Biganiro bifunze hejuru y’Ibiganiro, kandi gifungurwa na PIN yawe.",
-  "help.version": "Parley {version}",
-  "home.pick": "Hitamo igice kugira ngo ubone kandi uhindure igenamiterere ryacyo.",
-  "chats.theme": "Insanganyamatsiko y’ikiganiro",
-  "wallpaper.plain": "Isanzwe",
-  "wallpaper.photo": "Ifoto yawe",
-  "wallpaper.upload": "Shyiraho ifoto",
-  "wallpaper.change": "Hindura ifoto",
-  "wallpaper.uploading": "Birimo gushyirwaho ifoto…",
-  "wallpaper.photoSet": "Ifoto yashyizwe nk’insanganyamatsiko y’ikiganiro",
-  "wallpaper.photoRemoved": "Ifoto yakuweho",
-  "wallpaper.remove": "Kuraho ifoto",
-  "privacy.seen": "Abandi babona iki",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Umuntu wese kuri Parley",
-  "privacy.contactsSub": "Abantu mwigeze kuvugana cyangwa guhamagarana",
-  "privacy.hiddenSub": "Bihishwe ku bantu bose",
-  "privacy.noAddSub": "Ntawe ushobora kukongeraho",
-  "privacy.photoNote": "Abatabona ifoto yawe babona inyuguti z’izina ryawe.",
-  "privacy.blockedTitle": "Abahagaritswe",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Kugira ngo uhagarike umuntu, fungura urupapuro rw’amakuru y’ikiganiro cye.",
-  "privacy.unblock": "Kuramo",
-  "privacy.unblockName": "Kuramo {name}",
-  "notify.style": "Uburyo bw’amatangazo",
-  "notify.reactions": "Ibisubizo",
-  "notify.reactionsSub": "Iyo umuntu asubije ubutumwa bwawe",
-  "chats.callLog": "Amateka y’amahamagarwa",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Amateka y’amahamagarwa abikwa kugeza asibwe",
-  "chats.callLogOn": "Amateka y’amahamagarwa asibwa nyuma ya {length}",
-  "chats.fullQuality": "Ohereza amafoto ku bwiza bwuzuye",
-  "chats.fullQualitySub": "Amafoto agumana ingano yayo n’ibisobanuro byayo",
+  "clockOff": "Isaha y’igikoresho cyawe ifite iminota {minutes} itari yo, bityo ibihe biri ku butumwa wohereza bishobora kuba si byo. Fungura itariki n’igihe byikora mu igenamiterere ry’igikoresho cyawe.",
   "appLock.title": "Gufunga porogaramu",
   "appLock.note": "Isaba PIN kugira ngo ifungure Parley kuri iki gikoresho. Si ugufunga telefone yawe. Ibikwa kuri iki gikoresho gusa, kandi ifunga ecran; ibiganiro bigumaho uko bimeze.",
   "appLock.onSub": "Birafunguye. Parley isaba PIN yayo nyuma yo kuba utari kuri yo igihe kitari gito",
@@ -443,13 +494,61 @@ export const rw: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley irafunze",
   "appLock.lockedSub": "Andika PIN yo gufunga porogaramu kugira ngo uyifungure",
   "appLock.unlock": "Kuramo gufunga",
-  "clockOff": "Isaha y’igikoresho cyawe ifite iminota {minutes} itari yo, bityo ibihe biri ku butumwa wohereza bishobora kuba si byo. Fungura itariki n’igihe byikora mu igenamiterere ry’igikoresho cyawe.",
-  "home.invite": "Himbira inshuti",
-  "home.inviteSub": "Ohereza umuntu umurongo wa Parley",
-  "home.inviteText": "Ngwino tuganire kuri Parley",
-  "help.feedbackSub": "Bwira itsinda icyakora n’icyidakora",
-  "help.privacy": "Politiki y’ibanga",
-  "help.privacySub": "Uko Parley ikoresha amakuru yawe",
+  "appLock.biometric": "Kuramo gufunga ukoresheje urutoki cyangwa isura",
+  "appLock.useBiometric": "Koresha urutoki cyangwa isura",
+  "appLock.biometricReason": "Kuramo gufunga Parley",
+  "import.media.clear": "Siba media",
+  "import.media.clearTitle": "Gusiba amashusho n'amajwi ku bikoresho byawe byose?",
+  "import.media.clearText": "Amafoto, amashusho n'amadosiye muri iki kiganiro azavanwa ku bikoresho byawe byose. Ubutumwa buzaguma.",
+  "import.media.clearConfirm": "Siba media",
+  "import.media.cleared": "Amashusho yasibwe",
+  "chats.callLog": "Amateka y’amahamagarwa",
+  "chats.fullQuality": "Ohereza amafoto ku bwiza bwuzuye",
+  "chats.fullQualitySub": "Amafoto agumana ingano yayo n’ibisobanuro byayo",
+  "chats.callLogOff": "Amateka y’amahamagarwa abikwa kugeza asibwe",
+  "chats.callLogOn": "Amateka y’amahamagarwa asibwa nyuma ya {length}",
+  "chats.callLogNote": "Amahamagarwa ya kera asibwa mu buryo bwikora.",
+  "notify.reactions": "Ibisubizo",
+  "notify.reactionsSub": "Iyo umuntu asubije ubutumwa bwawe",
+  "notify.previews": "Erekana incamake",
+  "notify.previewsSub": "Erekana inyandiko y’ubutumwa bushya mu imenyesha",
+  "notify.sounds": "Amajwi",
+  "notify.soundsSub": "Ijwi kuri buri tangazo",
+  "notify.permGranted": "Biri gukora mu gihe Parley iri gufungurwa mu kindi kibaho",
+  "notify.permUnsupported": "Ntibishyigikirwa kuri iyi browser",
+  "notify.permDefault": "Emerera amatangazo kugaragara igihe uri ahandi",
+  "notify.desktop": "Amatangazo ya mudasobwa",
+  "notify.allow": "Emerera",
+  "notify.on": "Biri gukora",
+  "notify.off": "Byazimye",
+  "notify.closed": "Amatangazo igihe Parley ifunze",
+  "notify.sendFor": "Ohereza amatangazo yanjye kuri",
+  "notify.tone": "Ijwi ry’ubutumwa",
+  "notify.play": "Tangiza {tone}",
+  "notify.toneOn": "Rivuga iyo ubutumwa bugeze igihe Parley iri gufungurwa, keretse icyo kiganiro kiri ku ecran cyangwa cyahagaritswe.",
+  "notify.toneOff": "Amajwi arazimye, ku buryo ubutumwa buza ucecetse. Fungura Amajwi hejuru kugira ngo wumve iri jwi.",
+  "notify.footer": "Amatangazo ya mudasobwa agaragara igihe Parley iri gufungurwa mu kibaho cy’inyuma. Amatangazo igihe Parley ifunze ashyirwaho kuri buri browser. Kuri iPhone na iPad, banza ushyire Parley ku Home Screen yawe, hanyuma uyafungure aho.",
+  "tone.glass": "Ikirahure",
+  "tone.glassHint": "Ibitonyanga bibiri bisobanutse",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Ijwi rito rizamuka vuba",
+  "tone.chime": "Inzogera",
+  "tone.chimeHint": "Amanota atatu azamuka",
+  "tone.drop": "Agatonyanga",
+  "tone.dropHint": "Igitonyanga cy’amazi kigwa",
+  "tone.silent": "Bucece",
+  "tone.silentHint": "Nta jwi",
+  "storage.saved": "Bibitswe ku konti yawe",
+  "storage.chats": "Ibiganiro",
+  "storage.texts": "Ubutumwa bwanditse",
+  "storage.media": "Amafoto, amajwi n’ibisitikeri",
+  "storage.documents": "Inyandiko",
+  "storage.none": "Nta na kimwe",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Status",
+  "storage.statusesValue": "{mine} ni izawe · {others} ziva ku bandi",
+  "storage.calls": "Ibyanditswe mu mahamagarwa",
+  "storage.note": "Ibiganiro bibitse kuri seriveri ya Parley, bityo buri gikoresho winjiraho kibigaragaza.",
   "storage.sent": "Byoherejwe",
   "storage.received": "Byakiriwe",
   "storage.mediaSent": "Amafoto, amashusho, ubutumwa bw’ijwi n’amadosiye byoherejwe",
@@ -457,313 +556,222 @@ export const rw: Translation<typeof en> = {
   "storage.lessData": "Koresha amakuru make mu guhamagara",
   "storage.lessDataOn": "Ubwiza buke, amakuru make",
   "storage.lessDataOff": "Ubwiza bwuzuye",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Igabanya ubwiza bw’amahamagarwa kugira ngo akoreshe interineti ya telefoni nke.",
   "storage.usage": "Ikoreshwa ry’umuyoboro",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Rinda aderesi ya IP mu mahamagarwa",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Emerera imitako ya kamera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Amahamagarwa y’abatazi",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Vuza nk’ibisanzwe",
-  "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
-  "privacy.filterAsk": "Babaze impamvu bahamagaye",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Bibarwa guhera ku wa {date}. Amahamagarwa ntabwo arimo.",
+  "storage.resetUsage": "Subiza imibare ku ntangiriro",
+  "storage.power": "Kuzigama umuriro",
+  "storage.powerOff": "Zimye",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Mu buryo bwikora",
+  "storage.powerNote": "Ihagarika ibyinshi mu bigenda n’amashusho kugira ngo Parley ikoreshe batiri nke.",
+  "storage.powerAutoNote": "Ikora yonyine igihe batiri iri munsi ya {percent} kandi idacometse.",
+  "storage.powerAutoNow": "Irakora ubu: batiri iri kuri {percent}.",
+  "storage.powerAutoUnknown": "Iyi browser ntivuga uko batiri yuzuye, bityo Mu buryo bwikora iguma izimye hano.",
+  "a11y.motion": "Imigendere n’itandukaniro ry’amabara",
+  "a11y.reduceMotion": "Gabanya imigendere",
+  "a11y.reduceMotionSub": "Zimya animasiyo nyinshi",
+  "a11y.highContrast": "Itandukaniro rinini",
+  "a11y.highContrastSub": "Imipaka n’inyandiko bikomeye kurushaho",
+  "a11y.textSize": "Ingano y’inyandiko",
+  "a11y.sizeDefault": "Isanzwe",
+  "a11y.sizeLarger": "Nini",
+  "a11y.sizeLargest": "Nini cyane",
+  "a11y.textNote": "Inyandiko ziriyongera muri porogaramu yose.",
   "help.setupSub": "Izina ryawe n’ifoto, ibiganiro byo kuzana, n’amatangazo",
+  "help.shortcutsSub": "Gushakisha, ikiganiro gishya, ububiko, kohereza",
+  "help.questions": "Ibibazo bikunze kubazwa",
+  "help.q1": "Nabona nte umuntu?",
+  "help.a1": "Kanda buto yo kwandika mu Biganiro maze ushakishe mu izina, izina ry’ukoresha cyangwa nimero ya telefoni. Umuntu agaragara gusa niba afite konti ya Parley.",
+  "help.q2": "Natangira nte itsinda?",
+  "help.a2": "Kanda buto yo kwandika, hitamo Itsinda rishya, hitamo abantu, hanyuma uhe itsinda izina.",
+  "help.q3": "Imiryango ni iki?",
+  "help.a3": "Umuryango ugira umuyoboro w’amatangazo abayobozi gusa boherezamo, n’amatsinda abanyamuryango batangiza. Winjire mu umwe uvuye kuri Imiryango.",
+  "help.q4": "Amahamagarwa yateganyijwe akora gute?",
   "help.a4": "Fungura Amahamagarwa maze ukande Tegura, cyangwa ukande Tegura mu makuru y’umuntu. Hitamo uwo, umunsi n’igihe. Parley ikwibutsa iminota itanu mbere, kandi ihamagarwa ritangirira ku ikarita yaryo munsi ya Ateganyijwe.",
+  "help.q5": "Amahamagarwa y’amatsinda akora gute?",
   "help.a5": "Kanda buto yo guhamagara mu itsinda. Ihamagarwa ry’amajwi cyangwa rya video rihamagara buri muntu wo muri iryo tsinda udahuze; ikiganiro cy’amajwi nta we gihamagara, kandi abandi binjira igihe bashakiye. Umuntu wese wo mu itsinda ashobora kwinjira mu ihamagarwa rikomeje akoresheje banneri iri hejuru y’ikiganiro. Abantu bagera kuri 16.",
-  "locked.note": "Gufunga ibiganiro bihisha ibiganiro kuri ecran zawe, kandi amatangazo yabyo ntagaragaza amazina cyangwa inyandiko. Ibiganiro bifunze biri mu ibanga kuva ku wohereje kugeza ku wakiriye nk’ibindi biganiro byose; PIN ibihisha gusa kuri iki gikoresho.",
-  "qr.open": "Kode ya QR",
-  "qr.title": "Kode ya QR",
-  "qr.mine": "Kode yanjye",
-  "qr.scan": "Sikana kode",
-  "qr.contact": "Uwo muvugana kuri Parley",
-  "qr.codeLabel": "Kode ya QR yo kwandikira {name} kuri Parley",
-  "qr.private": "Kode yawe ya QR ni iyawe bwite. Uwo wese uyisangije ashobora kuyisikana akakwandikira, nubwo abo muvugana gusa ari bo bashobora kukwandikira.",
-  "qr.copyLink": "Kopi umurongo",
-  "qr.copied": "Umurongo wakopiwe",
-  "qr.shareText": "Andikira {name} kuri Parley",
-  "qr.reset": "Shyiraho kode ya QR nshya",
-  "qr.resetTitle": "Gushyiraho kode nshya ya QR?",
-  "qr.resetBody": "Kode yawe ya QR y’ubu n’umurongo wawe ntibizongera gukora. Uwo wese ubifite azakenera kode yawe nshya.",
-  "qr.resetAction": "Shyiraho nshya",
-  "qr.resetDone": "Kode nshya ya QR yashyizweho",
-  "qr.pointCamera": "Erekeza kamera kuri kode ya QR ya Parley",
-  "qr.scanHint": "Sikana kode ya QR ya Parley y’umuntu kugira ngo urebe uwo ari we kandi umwandikire.",
-  "qr.fromPhoto": "Sikana uhereye ku ifoto",
-  "qr.scanAgain": "Ongera usikane",
-  "qr.reading": "Irimo gusoma ifoto…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
+  "help.q6": "Nahisha nte ikiganiro?",
+  "help.a6": "Fungura urupapuro rw’amakuru yacyo, hanyuma ufungure Gufunga ikiganiro. Kizimukira mu Biganiro bifunze hejuru y’Ibiganiro, kandi gifungurwa na PIN yawe.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Hitamo igice kugira ngo ubone kandi uhindure igenamiterere ryacyo.",
+  "chats.theme": "Insanganyamatsiko y’ikiganiro",
+  "wallpaper.plain": "Isanzwe",
+  "wallpaper.photo": "Ifoto yawe",
+  "wallpaper.upload": "Shyiraho ifoto",
+  "wallpaper.change": "Hindura ifoto",
+  "wallpaper.uploading": "Birimo gushyirwaho ifoto…",
+  "wallpaper.photoSet": "Ifoto yashyizwe nk’insanganyamatsiko y’ikiganiro",
+  "wallpaper.photoRemoved": "Ifoto yakuweho",
+  "wallpaper.remove": "Kuraho ifoto",
+  "privacy.seen": "Abandi babona iki",
+  "privacy.seenNote": "Abo muvugana ni abantu mwigeze kuvugana cyangwa guhamagarana.",
+  "privacy.everyoneSub": "Umuntu wese kuri Parley",
+  "privacy.contactsSub": "Abantu mwigeze kuvugana cyangwa guhamagarana",
+  "privacy.hiddenSub": "Bihishwe ku bantu bose",
+  "privacy.noAddSub": "Ntawe ushobora kukongeraho",
+  "privacy.photoNote": "Abatabona ifoto yawe babona inyuguti z’izina ryawe.",
+  "privacy.blockedTitle": "Abahagaritswe",
+  "privacy.blockedNote": "Abahagaritswe ntibashobora kukwandikira, kukuhamagara cyangwa kubona umwirondoro wawe.",
+  "privacy.howToBlock": "Kugira ngo uhagarike umuntu, fungura urupapuro rw’amakuru y’ikiganiro cye.",
+  "privacy.unblock": "Kuramo",
+  "privacy.unblockName": "Kuramo {name}",
+  "notify.style": "Uburyo bw’amatangazo",
+  "home.invite": "Himbira inshuti",
+  "home.inviteSub": "Ohereza umuntu umurongo wa Parley",
+  "home.inviteText": "Ngwino tuganire kuri Parley",
+  "help.feedbackSub": "Bwira itsinda icyakora n’icyidakora",
+  "help.privacy": "Politiki y’ibanga",
+  "help.privacySub": "Uko Parley ikoresha amakuru yawe",
+  "section.manageStorage": "Gucunga ububiko",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Iyo izimye, amafoto agabanywa mbere y’uko yoherezwa.",
+  "storage.device": "Kuri iki gikoresho",
+  "storage.manage": "Gucunga ububiko",
+  "storage.manageSub": "{size} z’amafoto n’amashusho kuri iki gikoresho",
+  "storage.manageSubNone": "Nta mafoto cyangwa amashusho abitswe kuri iki gikoresho kugeza ubu",
+  "storage.network": "Umuyoboro",
+  "autoDownload.title": "Kumanura media mu buryo bwikora",
+  "autoDownload.mobile": "Iyo ukoresha interineti ya telefoni",
+  "autoDownload.wifi": "Iyo uhujwe na Wi-Fi",
+  "autoDownload.none": "Nta media",
+  "autoDownload.all": "Media zose",
+  "autoDownload.photos": "Amafoto",
+  "autoDownload.audio": "Amajwi",
+  "autoDownload.videos": "Amashusho",
+  "autoDownload.documents": "Inyandiko",
+  "autoDownload.audioSub": "Ubutumwa bw’ijwi n’amadosiye y’amajwi",
+  "autoDownload.documentsSub": "Bibitswe kuri iki gikoresho, bityo bifunguka ako kanya",
+  "autoDownload.note": "Media zawe bwite zihora zigaragara. Mudasobwa zibarwa nka Wi-Fi buri gihe.",
+  "autoDownload.sheetNote": "Ibyatoranyijwe bimanurwa byonyine kuri uyu muyoboro. Ibindi bitegereje ko ukanda.",
+  "quality.title": "Ubwiza bwo kohereza media",
+  "quality.row": "Amafoto n’amashusho",
+  "quality.standard": "Ubuziranenge busanzwe",
+  "quality.standardSub": "Ntoya kandi yoherezwa vuba, ibereye interineti ya telefoni",
+  "quality.hd": "Ubuziranenge bwa HD",
+  "quality.hdSub": "Irasa neza kurushaho, kandi ikubye hafi inshuro enye",
+  "quality.note": "Ifoto cyangwa video byose bishobora kujya mu rundi ruhande: kanda HD mbere yo koherezwa.",
+  "manage.onDevice": "Media ziri kuri iki gikoresho",
   "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Ububiko iyi browser iha Parley: {media} za media, {other} z’andi makuru, {free} zisigaye",
+  "manage.honest": "Gusiba hano bitanga umwanya kuri iki gikoresho gusa. Dosiye zongera kumanurwa iyo uzifunguye.",
+  "manage.review": "Suzuma kandi usibe ibintu",
+  "manage.large": "Zirenze MB 5",
+  "manage.chats": "Ibiganiro",
+  "manage.statuses": "Amakuru ya status",
+  "manage.other": "Other media",
+  "manage.otherSub": "Biva mu biganiro iyi browser itafunguye vuba aha",
+  "manage.count_one": "Dosiye {count} · {size}",
+  "manage.count_other": "Dosiye {count} · {size}",
+  "manage.files_one": "Dosiye {count}",
+  "manage.files_other": "Dosiye {count}",
+  "manage.emptyTitle": "Nta kintu kibitswe hano kugeza ubu",
+  "manage.emptyText": "Media ufunguye ibikwa kuri iki gikoresho, bityo ntizimanurwa kabiri.",
+  "manage.sort": "Tondeka",
+  "manage.largest": "Nini cyane",
+  "manage.newest": "Nshya cyane",
+  "manage.selectAll": "Hitamo byose",
+  "manage.selectNone": "Ntihitemo na kimwe",
+  "manage.selected_one": "{count} byatoranyijwe · {size}",
+  "manage.selected_other": "{count} byatoranyijwe · {size}",
+  "manage.delete": "Siba kuri iki gikoresho",
+  "manage.deleteTitle_one": "Usiba dosiye {count} kuri iki gikoresho?",
+  "manage.deleteTitle_other": "Usiba dosiye {count} kuri iki gikoresho?",
+  "manage.deleteBody": "Ziguma mu kiganiro. Zongera kumanurwa kuri seriveri ya Parley iyo uzifunguye.",
+  "manage.freeUp": "Tanga umwanya",
+  "manage.freeUpTitle": "Utange umwanya wa {size}?",
+  "manage.freeUpBody": "Ubutumwa buraguma. Amafoto, amashusho, ubutumwa bw’ijwi n’inyandiko by’iki kiganiro bivanwa kuri iki gikoresho, kandi bimanurwa ukundi iyo ubifunguye.",
+  "manage.freed": "Hatanzwe umwanya wa {size}",
+  "manage.pick": "Hitamo {name}",
+  "manage.chatEmpty": "Nta kintu cy’iki kiganiro kiri kuri iki gikoresho",
+  "manage.back": "Subira ku Gucunga ububiko",
+  "manage.file": "Dosiye",
+  "section.payments": "Kwishyura",
+  "home.paymentsSub": "UPI ID yawe yo gusaba kwishyurwa",
+  "payments.yourId": "UPI ID yawe",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Andika UPI ID imeze nka name@bank.",
+  "payments.nameLabel": "Izina rigaragara ku bishyura",
+  "payments.sealedNote": "Irinzwe ku bikoresho byawe gusa. Abandi bayibona gusa ku makarita yo kwishyura ubohereje.",
+  "payments.saved": "UPI ID yabitswe",
+  "payments.cantSave": "Iki gikoresho ntikiragira ubushobozi bwo kubika. Banza ufungure Parley ku kindi gikoresho cyawe, hanyuma ongere ugerageze.",
+  "payments.emptyTitle": "Ongeraho UPI ID yawe",
+  "payments.emptyBody": "Kugira ngo abantu bakwishyure bakoresheje ubusabe bwo kwishyura, muri porogaramu yabo ya UPI. Irinzwe ku bikoresho byawe; abandi bayibona gusa ku makarita ubohereje.",
+  "payments.add": "Ongeraho UPI ID",
+  "payments.change": "Hindura UPI ID",
+  "payments.shownAs": "Igaragara nka {name}",
+  "payments.idNote": "Ubusabe bwo kwishyura wohereza bufite iyi UPI ID, irinzwe mu ikarita.",
+  "payments.showQr": "Erekana QR yanjye ya UPI",
+  "payments.showQrSub": "Kode umuntu wese ashobora gusikana kugira ngo akwishyure",
+  "payments.qrLabel": "QR code ya UPI yo kwishyura {name}",
+  "payments.qrScan": "Sikana ukoresheje porogaramu iyo ari yo yose ya UPI kugira ngo wishyure",
+  "payments.remove": "Kuraho UPI ID",
+  "payments.removeTitle": "Ukureho UPI ID yawe?",
+  "payments.removeBody": "Ikurwa ku bikoresho byawe byose. Amakarita wamaze kohereza agumana UPI ID yayo.",
+  "payments.lockedTitle": "Yabitswe ku bindi bikoresho byawe",
+  "payments.lockedSub": "Irinzwe kugira ngo ibikoresho byawe gusa ari byo bishobora kuyisoma",
+  "payments.lockedNote": "Igaragara hano igihe kimwe mu bindi bikoresho byawe bifite Parley ifunguye cyohereje urufunguzo kuri iki.",
+  "payments.lockedForm": "UPI ID yawe wabitse irinzwe ku bindi bikoresho byawe kandi ntishobora gusomwa hano. Fungura Parley kuri kimwe muri byo, cyangwa uyandike hano.",
+  "payments.howTitle": "Uko kwishyura bikora",
+  "payments.how1": "Ongeraho → Kwishyura mu kiganiro bisaba umuntu kukwishyura, bigabanya fagitire mu itsinda, cyangwa bikishyura umuntu. Ishyura ukoresheje UPI ifungura porogaramu ya UPI y’uwishyura ifite amafaranga yamaze kwandikwamo; kuri mudasobwa yerekana QR code ya UPI yo gusikana.",
+  "payments.how2": "Parley ntihererekanya amafaranga kandi ntishobora kubona ibyishyuwe. “Nishyuye” na “Byakiriwe” ni byo abantu bakanda ku ikarita, bityo reba porogaramu ya UPI cyangwa banki yawe kugira ngo wemeze.",
+  "payments.how3": "Amakarita arinzwe kuva ku ruhande rumwe kugeza ku rundi: seriveri ntibona amafaranga, inyandiko cyangwa UPI ID y’umuntu uwo ari we wese.",
+  "import.auto": "Buri kiganiro kiri muri dosiye cyinjira icyarimwe. Parley ibona izina ryawe muri buri kimwe.",
+  "import.source.whatsapp": "Hitamo .zip cyangwa .txt wohereje hanze",
+  "import.source.telegram": "Hitamo result.json wohereje hanze",
+  "chatBackup.downloaded": "Byamanuwe",
+  "chats.callLogKeep": "Bigume kugeza bisibwe",
+  "chats.callLogKeepSub": "Amahamagarwa aguma kugeza uyasibye.",
+  "chats.callLogDay": "Umunsi 1",
+  "chats.callLogDaySub": "Amahamagarwa asibwa nyuma y’umunsi umwe.",
+  "chats.callLogWeek": "Icyumweru 1",
+  "chats.callLogWeekSub": "Amahamagarwa asibwa nyuma y’icyumweru kimwe.",
+  "chats.callLogQuarter": "Amezi 3",
+  "chats.callLogQuarterSub": "Amahamagarwa asibwa nyuma y’amezi atatu.",
+  "data.downloadAction": "Manura",
+  "data.started": "Kumanura byatangiye",
   "data.preparing": "Birimo gutegurwa kumanura kwawe",
   "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.statusSub": "Imenyesha iyo umuntu akuvuze mu makuru ya status",
+  "notify.outgoingSound": "Ijwi ry’ubutumwa bwoherejwe",
+  "notify.outgoingSoundSub": "Ricuranga tone y’ikiganiro iyo wohereje ubutumwa",
+  "security.title": "Umutekano",
+  "security.notify": "Amatangazo y’umutekano",
+  "appearance.themeAuto": "Mu buryo bwikora",
+  "appearance.themeNote": "Mu buryo bwikora bukurikiza igenamiterere rya telefoni yawe ry’umucyo cyangwa umwijima.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Bonera imenyesha ku bindi bikoresho byawe iyo konti yawe yinjiye ahantu hashya.",
+  "security.alertTitle": "Hari winjiye mu konti yawe ahashya",
+  "security.alertBody": "{device}. Niba atari wowe, uyisohoreho muri Igenamiterere → Ibikoresho bihujwe.",
+  "strict.group": "Uburyo bukomeye",
+  "strict.title": "Uburyo bukomeye",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Ku muntu wese ushobora kwibasirwa: abanyamakuru, abaharanira impinduka, abantu bazwi, cyangwa umuntu uhohoterwa.",
+  "strict.onNote": "Igenamiterere ryahinduye rirafatwa mu gihe ikora. Kuyizimya bisubiza ibintu uko byari bimeze.",
+  "strict.held": "Uburyo bukomeye ni bwo buyishyiraho. Buzimye kugira ngo uyihindure.",
+  "strict.heldShort": "Izimye mu gihe uburyo bukomeye bukora",
+  "strict.askTitle": "Ufungure uburyo bukomeye?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Amatangazo y’umutekano aguma akora",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Fungura",
+  "strict.turnedOn": "Uburyo bukomeye burakora",
+  "strict.turnedOff": "Uburyo bukomeye bwazimye. Igenamiterere ryawe ryasubiye uko ryari rimeze.",
 };

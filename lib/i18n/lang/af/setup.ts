@@ -14,12 +14,12 @@ export const af: Translation<typeof en> = {
   "alerts.title": "Kry waarskuwings?",
   "alerts.text": "Sodat u nie ’n boodskap of oproep mis nie.",
   "step.alerts": "Waarskuwings",
-  label: "Stel Parley op",
-  labelAgain: "Stel Parley weer op",
-  close: "Sluit opstelling",
-  skipSetup: "Slaan opstelling oor",
-  finish: "Klaar",
-  progress: "Stap {step} van {total}",
+  "label": "Stel Parley op",
+  "labelAgain": "Stel Parley weer op",
+  "close": "Sluit opstelling",
+  "skipSetup": "Slaan opstelling oor",
+  "finish": "Klaar",
+  "progress": "Stap {step} van {total}",
   "stepper.done": "{step}: klaar. Gaan terug daarheen",
   "stepper.current": "{step}: huidige stap",
   "stepper.next": "{step}: nog nie",
@@ -27,7 +27,7 @@ export const af: Translation<typeof en> = {
   "alerts.list": "U sal hoor van",
   "alerts.messages": "Nuwe boodskappe, een-tot-een en in groepe",
   "alerts.calls": "Inkomende en gemiste oproepe",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Herinnerings wat u op boodskappe en oproepe stel",
   "alerts.turningOn": "Skakel aan…",
   "alerts.turnOn": "Kry waarskuwings",
   "alerts.notNow": "Nie nou nie",
@@ -47,6 +47,6 @@ export const af: Translation<typeof en> = {
   "alerts.deniedText": "Om dit te kry, staan kennisgewings vir hierdie webwerf toe in u blaaier se instellings, en skakel hulle dan aan in Instellings → Kennisgewings. Parley werk ook sonder hulle.",
   "alerts.unsupportedTitle": "Hierdie blaaier kan nie waarskuwings wys nie",
   "alerts.unsupportedText": "Parley werk sonder hulle. Op iPhone en iPad, voeg Parley by u Tuisskerm, maak dit daar oop, en skakel waarskuwings aan in Instellings → Kennisgewings.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "U klets word ingebring…",
+  "alerts.noneOn": "Al drie is af, so Parley sal nie op hierdie toestel om waarskuwings vra nie.",
 };

@@ -2,11 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const sk: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} žiadosť čaká",
-  "badge_few": "{label}, {count} žiadosti čakajú",
   "badge_other": "{label}, {count} žiadostí čaká",
-  // Interests people can pick (lib/meet.ts INTERESTS).
+  "badge_few": "{label}, {count} žiadosti čakajú",
   "interest.music": "Hudba",
   "interest.cricket": "Kriket",
   "interest.football": "Futbal",
@@ -23,12 +21,10 @@ export const sk: Translation<typeof en> = {
   "interest.faith": "Viera",
   "interest.parenting": "Rodičovstvo",
   "interest.food": "Jedlo",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Záhradkárstvo",
   "interest.pets": "Domáce zvieratá",
   "interest.volunteering": "Dobrovoľníctvo",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "Joga",
   "interest.hiking": "Turistika",
   "interest.cycling": "Cyklistika",
@@ -36,7 +32,7 @@ export const sk: Translation<typeof en> = {
   "interest.dance": "Tanec",
   "interest.singing": "Spev",
   "interest.tv": "Televízne relácie",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Písanie",
   "interest.fashion": "Móda",
   "interest.science": "Veda",
@@ -44,25 +40,21 @@ export const sk: Translation<typeof en> = {
   "interest.cars": "Autá",
   "interest.chess": "Šach",
   "interest.learnLanguages": "Učenie jazykov",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Šport a fitness",
   "interestGroup.screen": "Hudba, film a hry",
   "interestGroup.create": "Umenie, knihy a štýl",
   "interestGroup.home": "Jedlo, domov a rodina",
   "interestGroup.learn": "Učenie a práca",
   "interestGroup.world": "Cestovanie a komunita",
-  within: "V okruhu {km} km",
-  kmUnder: "Menej ako 1 km",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
-  "range.km": "{km} km",
+  "within": "V okruhu {km} km",
+  "kmUnder": "Menej ako 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Vaše okolie",
   "range.10": "Vaša časť mesta",
   "range.25": "Vaše mesto",
   "range.50": "Vaše mesto a okolité obce",
   "range.any": "Kdekoľvek",
   "range.anyText": "Vzdialenosť nehrá rolu",
-
-  // Setup: languages and interests.
   "speak.search": "Hľadať jazyky",
   "speak.suggested": "Rýchly výber",
   "speak.yours": "Vaše jazyky",
@@ -73,8 +65,6 @@ export const sk: Translation<typeof en> = {
   "speak.interests.text": "Vyberte niekoľko vecí, ktoré máte radi. S ľuďmi, ktorí majú rovnaké záujmy, sa ľahšie začína rozhovor.",
   "speak.interests.count": "Vybraté: {count} z {max}",
   "speak.interests.upTo": "Vyberte najviac {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Použiť moju polohu",
   "nearby.locating": "Hľadá sa vaša poloha…",
   "nearby.denied": "Váš prehliadač nezdieľa vašu polohu. Vyhľadajte namiesto toho svoju oblasť.",
@@ -94,8 +84,6 @@ export const sk: Translation<typeof en> = {
   "visibility.everyoneText": "Ktokoľvek, kto má s vami spoločný jazyk, záujem alebo oblasť.",
   "visibility.contactsText": "Iba ľudia, ktorí majú s vami spoločného priateľa.",
   "visibility.nobodyText": "Nikto vás nemôže nájsť v sekcii Ľudia. Vaše chaty tým nie sú ovplyvnené.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Čo vidia ostatní a čo si Parley uchováva",
   "transparency.shows": "Ostatní vidia",
   "transparency.showsText": "Vaše meno, používateľské meno, fotografiu a riadok o vás (ak to môžu vidieť), vaše okolie, jazyky a záujmy.",
@@ -104,16 +92,12 @@ export const sk: Translation<typeof en> = {
   "transparency.why": "Prečo je niekto navrhnutý",
   "transparency.whyText": "Používa sa iba to, čo je na tejto stránke: blízkosť, spoločné jazyky, spoločné záujmy a spoloční priatelia. Každý návrh uvádza, podľa čoho sa zhoduje.",
   "transparency.export": "Stiahnuť moje údaje o spoznávaní ľudí",
-
-  // Settings → Meet people.
   "section.title": "Spoznávanie ľudí",
   "section.sub": "Nájdite ľudí podľa jazyka, oblasti a záujmov",
   "section.languages": "Jazyky",
   "section.interests": "Záujmy",
   "section.area": "Vaša oblasť",
   "section.none": "Nenastavené",
-
-  // The People screen.
   "people.title": "Ľudia",
   "people.forYou": "Pre vás",
   "people.requests": "Žiadosti",
@@ -133,8 +117,6 @@ export const sk: Translation<typeof en> = {
   "people.loading": "Hľadajú sa ľudia…",
   "people.loadFailed": "Ľudí sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.",
   "people.retry": "Skúsiť znova",
-
-  // A person's card.
   "card.away": "{km} km od vás",
   "card.nearAway": "Menej ako 1 km od vás",
   "card.sayHi": "Pozdraviť",
@@ -142,21 +124,17 @@ export const sk: Translation<typeof en> = {
   "card.requested": "Žiadosť odoslaná",
   "card.takeBack": "Vziať späť",
   "card.why": "Prečo vidíte {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "{km} km od vás",
   "reason.nearbyUnder": "Menej ako 1 km od vás",
   "reason.language": "Hovorí: {languages}",
   "reason.interest": "Má rád: {interests}",
   "reason.mutual_one": "1 spoločný priateľ",
-  "reason.mutual_few": "{count} spoloční priatelia",
   "reason.mutual_other": "{count} spoločných priateľov",
-
-  // Saying hi.
+  "reason.mutual_few": "{count} spoloční priatelia",
   "sayHi.title": "Pozdraviť {name}",
   "sayHi.text": "Ak chcete, pridajte krátku správu. {name} môže žiadosť prijať alebo odmietnuť. Ak odmietne, nikto iný sa to nedozvie a môžete sa znova opýtať po {days} dňoch.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Môžu žiadosť prijať alebo odmietnuť. Odmietnutie zostane len medzi vami a po {days} dňoch sa môžete opýtať znova.",
+  "sayHi.noteLabel": "Ak chcete, pridajte krátku správu",
   "sayHi.note": "Vaša správa",
   "sayHi.notePlaceholder": "O čom by ste sa chceli rozprávať?",
   "sayHi.count": "{count} z {max}",
@@ -165,8 +143,6 @@ export const sk: Translation<typeof en> = {
   "sayHi.sent": "Žiadosť bola odoslaná: {name}.",
   "sayHi.cancel": "Zrušiť",
   "sayHi.whyTitle": "Prečo vidíte {name}",
-
-  // Requests.
   "requests.incoming": "Chcú sa rozprávať",
   "requests.outgoing": "Vy ste požiadali",
   "requests.waiting": "Čaká sa na odpoveď",
@@ -185,15 +161,9 @@ export const sk: Translation<typeof en> = {
   "requests.emptyText": "Keď sa niekto chce rozprávať, zobrazí sa to tu. Zobrazia sa tu aj žiadosti, ktoré odošlete vy.",
   "requests.openChat": "Otvoriť chat",
   "requests.more": "Ďalšie možnosti",
-
-  // Hiding someone for a while.
   "hidden": "{name} nebude navrhovaný {days} dní.",
-
-  // The push that announces a request.
   "push.title": "{name} sa chce rozprávať",
   "push.body": "Otvorte Ľudia a odpovedzte",
-
-  // Translating messages.
   "translate.action": "Preložiť",
   "translate.showOriginal": "Zobraziť originál",
   "translate.showTranslation": "Zobraziť preklad",

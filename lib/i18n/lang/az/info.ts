@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const az: Translation<typeof en> = {
-  gone: "Bu söhbət artıq burada deyil.",
-  lockedChat: "Kilidli söhbət",
-  groupInfo: "Qrup məlumatı",
-  contactInfo: "Kontakt məlumatı",
-  channelInfo: "Kanal məlumatı",
-  backToChat: "Söhbətə qayıt",
-  them: "onlar",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "{count} üzv",
-  members_other: "{count} üzv",
+  "gone": "Bu söhbət artıq burada deyil.",
+  "lockedChat": "Kilidli söhbət",
+  "groupInfo": "Qrup məlumatı",
+  "contactInfo": "Kontakt məlumatı",
+  "channelInfo": "Kanal məlumatı",
+  "backToChat": "Söhbətə qayıt",
+  "them": "onlar",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
+  "members_one": "{count} üzv",
+  "members_other": "{count} üzv",
   "subtitle.group_one": "Qrup · {count} üzv",
   "subtitle.group_other": "Qrup · {count} üzv",
   "subtitle.channel_one": "Kanal · {count} üzv",
   "subtitle.channel_other": "Kanal · {count} üzv",
-  partOf: "{name} cəmiyyətinin tərkibində",
-  editName: "Qrup adını redaktə et",
-  editDescription: "Qrup təsvirini redaktə et",
+  "partOf": "{name} cəmiyyətinin tərkibində",
+  "editName": "Qrup adını redaktə et",
+  "editDescription": "Qrup təsvirini redaktə et",
   "description.add": "Qrup təsviri əlavə et",
   "description.addHint": "İnsanlara qrupun nə üçün olduğunu deyin",
-  groupName: "Qrup adı",
-  groupDescription: "Qrup təsviri",
-  descriptionLabel: "Təsvir",
-  descriptionHint: "Qrupdakı hər kəs təsviri görür, həmçinin onun dəvət keçidini açan hər kəs də görür.",
+  "groupName": "Qrup adı",
+  "groupDescription": "Qrup təsviri",
+  "descriptionLabel": "Təsvir",
+  "descriptionHint": "Qrupdakı hər kəs təsviri görür, həmçinin onun dəvət keçidini açan hər kəs də görür.",
   "photo.updated": "Qrup fotoşəkili yeniləndi",
   "photo.removed": "Qrup fotoşəkili silindi",
   "action.audio": "Səs",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Planla",
   "action.addPeople": "Adam əlavə et",
-  addNoMatch: "Parley-də buna uyğun heç kim yoxdur.",
-  added: "{name} əlavə edildi",
-  addedSomeone: "Onlar əlavə edildi",
-  shortcutAdded: "Qısayol Söhbətlərə əlavə edildi",
-  shortcutHint: "Söhbətlərin yuxarısında görünür",
-  disappearingAfter: "{length} sonra",
-  permissions: "Qrup icazələri",
-  export: "Söhbəti ixrac et",
+  "addNoMatch": "Parley-də buna uyğun heç kim yoxdur.",
+  "added": "{name} əlavə edildi",
+  "addedSomeone": "Onlar əlavə edildi",
+  "shortcutAdded": "Qısayol Söhbətlərə əlavə edildi",
+  "shortcutHint": "Söhbətlərin yuxarısında görünür",
+  "disappearingAfter": "{length} sonra",
+  "permissions": "Qrup icazələri",
+  "export": "Söhbəti ixrac et",
   "joinApproval.title": "Yeni üzvləri təsdiqlə",
   "joinApproval.onHint": "Keçid ilə qoşulan insanlar admin təsdiqləyənə qədər gözləyir.",
   "joinApproval.offHint": "Dəvət keçidi olan hər kəs qoşula bilər.",
@@ -52,8 +52,8 @@ export const az: Translation<typeof en> = {
   "privacy.onHint": "Burada ixrac, yönləndirmə və media yadda saxlama söndürülüb.",
   "privacy.offHint": "Bu söhbətdən ixracı, yönləndirməni və media yadda saxlamanı dayandırın.",
   "privacy.adminsOnly": "Bunu yalnız adminlər dəyişə bilər.",
-  exported: "Söhbət ixrac edildi",
-  exportFile: "{name} - söhbət ixracı.txt",
+  "exported": "Söhbət ixrac edildi",
+  "exportFile": "{name} - söhbət ixracı.txt",
   "media.title": "Media, keçidlər və sənədlər",
   "media.none": "Hələ fotoşəkil paylaşılmayıb",
   "media.photos_one": "{count} fotoşəkil",
@@ -71,6 +71,13 @@ export const az: Translation<typeof en> = {
   "encryption.explain": "Bu nömrələri telefonunda {name} ilə müqayisə edin. Uyğun gəlsə, bu söhbəti yalnız ikiniz oxuya bilərsiniz.",
   "encryption.working": "Nömrə hesablanır…",
   "encryption.failed": "Nömrəni hesablamaq olmadı. Bir az sonra yenidən cəhd edin.",
+  "encryption.groupTitle": "Mesajlar və zənglər başdan-sona şifrələnib",
+  "encryption.groupExplain": "Onları yalnız bu qrupdakı şəxslər oxuya, dinləyə və ya paylaşa bilər. Hətta Parley serveri belə bunu edə bilməz.",
+  "encryption.groupSealed": "Başdan-sona şifrələnib",
+  "encryption.groupMessages": "Mesajlar, şəkillər, videolar, səsli mesajlar və sənədlər",
+  "encryption.groupPolls": "Sorğular və paylaşılan məkanlar",
+  "encryption.groupCalls": "Səsli və video zənglər",
+  "encryption.groupName": "Qrupun adı və təsviri",
   "block.title": "{name} bloklansın?",
   "block.body": "Onlar sizə mesaj yaza və ya zəng edə bilməyəcək, siz də bir-birinizin yeniləmələrini görməyəcəksiniz.",
   "block.action": "Blokla",
@@ -166,7 +173,7 @@ export const az: Translation<typeof en> = {
   "keys.mute": "Videonun səsini söndür və ya aç",
   "keys.closeUpdates": "Yeniləmələri bağla",
   "keys.note": "Yazı qısayolları kompüter klaviaturasında işləyir. Telefonda Enter düyməsi yeni sətir əlavə edir.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Sənədlər",
   "media.tabAudio": "Səs",
   "media.emptyAudio": "Hələ səsli qeyd yoxdur",
@@ -178,7 +185,7 @@ export const az: Translation<typeof en> = {
   "media.emptyDocsText": "Bu söhbətdə paylaşılan sənədlər burada görünür.",
   "media.emptyLinks": "Hələ keçid yoxdur",
   "media.emptyLinksText": "Bu söhbətdə göndərilən keçidlər burada görünür.",
-  starredNone: "Heç biri",
+  "starredNone": "Heç biri",
   "bannerView": "{name} bannerinə bax",
   "section.chat": "Söhbət parametrləri",
   "section.privacy": "Məxfilik və təhlükəsizlik",
@@ -227,16 +234,16 @@ export const az: Translation<typeof en> = {
   "export.incEvents": "Qrup hadisələri, məsələn kim qoşulub və ya çıxıb",
   "export.incMedia": "Fotoşəkillər, videolar və fayllar yalnız adı ilə",
   "export.incPrivate": "Bu cihazda saxlanılır. Heç kimə məlumat verilmir.",
-  addedTo: "Siz {name} şəxsini {group} qrupuna əlavə etdiniz",
-  nameHint: "Qrupdakı hər kəs yeni adı görəcək və adı sizin dəyişdiyinizi göstərən sətir görəcək.",
-  nameSaved: "Qrup adı yeniləndi",
-  descriptionSaved: "Təsvir yeniləndi",
-  descriptionRemoved: "Təsvir silindi",
+  "addedTo": "Siz {name} şəxsini {group} qrupuna əlavə etdiniz",
+  "nameHint": "Qrupdakı hər kəs yeni adı görəcək və adı sizin dəyişdiyinizi göstərən sətir görəcək.",
+  "nameSaved": "Qrup adı yeniləndi",
+  "descriptionSaved": "Təsvir yeniləndi",
+  "descriptionRemoved": "Təsvir silindi",
   "report.titleName": "{name} haqqında şikayət",
   "report.introContact": "Nə səhvdir? Ən yaxın səbəbi seçin. {name} sizin ona şikayət etdiyinizi bilməyəcək.",
   "report.introGroup": "Nə səhvdir? Ən yaxın səbəbi seçin. Qrup şikayət etdiyinizi bilməyəcək.",
   "report.reasonLabel": "Səbəb",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "İstənilməyən reklamlar, keçidlər və ya eyni mesajın təkrarı",
   "report.reason.scam": "Fırıldaqçılıq",
   "report.reason.scamText": "Pul, kod və ya parol istəyir, ya da başqası kimi görünür",
@@ -303,55 +310,48 @@ export const az: Translation<typeof en> = {
   "delete.reportText": "Parley-ə nə səhv olduğunu deyin, sonra söhbəti silin.",
   "delete.groupReport": "Şikayət et, çıx və sil",
   "delete.groupReportText": "Getməzdən əvvəl Parley-ə nə səhv olduğunu deyin.",
-  "encryption.groupTitle": "Mesajlar və zənglər başdan-sona şifrələnib",
-  "encryption.groupExplain": "Onları yalnız bu qrupdakı şəxslər oxuya, dinləyə və ya paylaşa bilər. Hətta Parley serveri belə bunu edə bilməz.",
-  "encryption.groupSealed": "Başdan-sona şifrələnib",
-  "encryption.groupMessages": "Mesajlar, şəkillər, videolar, səsli mesajlar və sənədlər",
-  "encryption.groupPolls": "Sorğular və paylaşılan məkanlar",
-  "encryption.groupCalls": "Səsli və video zənglər",
-  "encryption.groupName": "Qrupun adı və təsviri",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Bildirişlər",
+  "notify.tone": "Mesaj səsi",
+  "notify.default": "Defolt ({name})",
+  "notify.silent": "Səssiz",
+  "notify.silentHint": "Səs və vibrasiya yoxdur; bildirişlər səssiz gəlir",
+  "notify.play": "{name} səsini oynat",
+  "notify.vibrate": "Vibrasiya",
+  "notify.vibrateDefault": "Defolt",
+  "notify.vibrateOff": "Söndürülü",
+  "notify.vibrateShort": "Qısa",
+  "notify.vibrateLong": "Uzun",
+  "notify.vibrateNone": "Bu cihaz Parley üçün vibrasiya etmir. Seçim telefonunuzda yenə də tətbiq olunur.",
+  "notify.vibrateHint": "Parley açıq olduqda bu söhbətdəki mesaj belə vibrasiya edir, telefonun icazə verdiyi hallarda bildirişlər də belə vibrasiya edir.",
+  "notify.summary": "{tone} · vibrasiya: {vibration}",
+  "notify.note": "Yalnız bu söhbət üçün, bütün cihazlarınızda. Parley bağlı olduqda bildirişlər telefonun öz səsindən istifadə edir, söhbət “Səssiz” olaraq təyin edildikdə isə səssiz gəlir.",
+  "common.title_one": "{count} ortaq qrup",
+  "common.title_other": "{count} ortaq qrup",
+  "common.none": "Ortaq qrup yoxdur",
+  "common.create": "{name} ilə qrup yarat",
+  "common.all_one": "Hamısına bax ({count})",
+  "common.all_other": "Hamısına bax ({count})",
+  "common.less": "Daha az göstər",
+  "common.justYou": "Siz və {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaksiyalar",
+  "encryption.groupOpen": "Hələ başdan-sona şifrələnməyib: qrupun şəkli, qrupda kimlərin olması və adminlərin kimlər olması, hansı mesajların sancaqlandığı (mesajların məzmunu yox).",
+  "encryption.tabCode": "Kod",
+  "encryption.tabScan": "Skan",
+  "encryption.qrLabel": "{name} ilə təhlükəsizlik nömrəniz, QR kod şəklində",
+  "encryption.explainScan": "{name} telefonundakı kodu skan edin və ya nömrələri müqayisə edin. Uyğun gəlsə, bu söhbəti yalnız ikiniz oxuya bilərsiniz.",
+  "encryption.verified": "Təsdiqlənib",
+  "encryption.unverify": "Təmizlə",
+  "encryption.markVerified": "Təsdiqlənmiş kimi işarələ",
+  "encryption.pointCamera": "Kameranı {name} telefonundakı koda tuşla",
+  "encryption.scanAgain": "Yenidən skan et",
+  "encryption.scan.match": "Təhlükəsizlik nömrəsi təsdiqləndi",
+  "encryption.scan.matchBody": "{name} nömrəsi ilə üst-üstə düşür. İkiniz arasında heç kim yoxdur.",
+  "encryption.scan.mismatch": "Nömrələr uyğun gəlmir",
+  "encryption.scan.mismatchBody": "Bunun {name} ilə söhbətinizdəki kod olduğundan əmin olun. Əgər ikinizdən biri yeni yerdə daxil olubsa, bunu bağlayın və hər iki telefonda yenidən açın.",
+  "encryption.scan.other": "Bu təhlükəsizlik nömrəsi deyil",
+  "encryption.scan.otherBody": "{name} adlı şəxsdən söhbətinizin təhlükəsizlik nömrəsini açıb kodu göstərməsini xahiş edin.",
+  "encryption.scan.noCamera": "Kamera əlçatan deyil",
+  "encryption.scan.noCameraBody": "Parley üçün kameraya icazə verin və ya əvəzində nömrələri {name} ilə müqayisə edin.",
 };

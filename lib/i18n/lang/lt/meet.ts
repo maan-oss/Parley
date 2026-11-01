@@ -2,11 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const lt: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, laukia {count} prašymas",
-  "badge_few": "{label}, laukia {count} prašymai",
   "badge_other": "{label}, laukia {count} prašymų",
-  // Interests people can pick (lib/meet.ts INTERESTS).
+  "badge_few": "{label}, laukia {count} prašymai",
   "interest.music": "Muzika",
   "interest.cricket": "Kriketas",
   "interest.football": "Futbolas",
@@ -27,8 +25,6 @@ export const lt: Translation<typeof en> = {
   "interest.gardening": "Sodininkystė",
   "interest.pets": "Augintiniai",
   "interest.volunteering": "Savanorystė",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "Joga",
   "interest.hiking": "Pėsčiųjų žygiai",
   "interest.cycling": "Dviračiai",
@@ -36,7 +32,7 @@ export const lt: Translation<typeof en> = {
   "interest.dance": "Šokiai",
   "interest.singing": "Dainavimas",
   "interest.tv": "TV laidos",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Rašymas",
   "interest.fashion": "Mada",
   "interest.science": "Mokslas",
@@ -44,25 +40,21 @@ export const lt: Translation<typeof en> = {
   "interest.cars": "Automobiliai",
   "interest.chess": "Šachmatai",
   "interest.learnLanguages": "Kalbų mokymasis",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Sportas ir fitnesas",
   "interestGroup.screen": "Muzika, filmai ir žaidimai",
   "interestGroup.create": "Menas, knygos ir stilius",
   "interestGroup.home": "Maistas, namai ir šeima",
   "interestGroup.learn": "Mokymasis ir darbas",
   "interestGroup.world": "Kelionės ir bendruomenė",
-  within: "Per {km} km",
-  kmUnder: "Mažiau nei 1 km",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
-  "range.km": "{km} km",
+  "within": "Per {km} km",
+  "kmUnder": "Mažiau nei 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Jūsų kaimynystė",
   "range.10": "Jūsų miesto dalis",
   "range.25": "Jūsų miestas",
   "range.50": "Jūsų miestas ir artimi miesteliai",
   "range.any": "Bet kur",
   "range.anyText": "Atstumas nesvarbus",
-
-  // Setup: languages and interests.
   "speak.search": "Ieškoti kalbų",
   "speak.suggested": "Greiti pasirinkimai",
   "speak.yours": "Jūsų kalbos",
@@ -73,8 +65,6 @@ export const lt: Translation<typeof en> = {
   "speak.interests.text": "Pasirinkite kelis dalykus, kurie jums patinka. Su žmonėmis, kurie tuo domisi, lengviau pradėti pokalbį.",
   "speak.interests.count": "Pasirinkta: {count} iš {max}",
   "speak.interests.upTo": "Pasirinkite iki {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Naudoti mano vietą",
   "nearby.locating": "Ieškoma jūsų…",
   "nearby.denied": "Jūsų naršyklė nebendrina jūsų vietos. Vietoj to ieškokite savo rajono.",
@@ -94,8 +84,6 @@ export const lt: Translation<typeof en> = {
   "visibility.everyoneText": "Bet kas, turintis su jumis bendrą kalbą, pomėgį ar rajoną.",
   "visibility.contactsText": "Tik žmonės, kurie turi su jumis bendrą draugą.",
   "visibility.nobodyText": "Niekas negali jūsų rasti skiltyje Žmonės. Jūsų pokalbiai nepaveikiami.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Ką mato kiti ir ką saugo Parley",
   "transparency.shows": "Kiti mato",
   "transparency.showsText": "Jūsų vardą, naudotojo vardą, nuotrauką ir trumpą apie save eilutę (jei jie tai gali matyti), jūsų kaimynystę, kalbas ir pomėgius.",
@@ -104,16 +92,12 @@ export const lt: Translation<typeof en> = {
   "transparency.why": "Kodėl kas nors siūlomas",
   "transparency.whyText": "Naudojama tik tai, kas yra šiame puslapyje: artumas, bendros kalbos, bendri pomėgiai ir bendri draugai. Kiekvienas pasiūlymas nurodo, pagal ką jis atitiko.",
   "transparency.export": "Atsisiųsti mano susipažinimo duomenis",
-
-  // Settings → Meet people.
   "section.title": "Susipažinti su žmonėmis",
   "section.sub": "Raskite žmones pagal kalbą, rajoną ir pomėgius",
   "section.languages": "Kalbos",
   "section.interests": "Pomėgiai",
   "section.area": "Jūsų rajonas",
   "section.none": "Nenustatyta",
-
-  // The People screen.
   "people.title": "Žmonės",
   "people.forYou": "Jums",
   "people.requests": "Prašymai",
@@ -133,8 +117,6 @@ export const lt: Translation<typeof en> = {
   "people.loading": "Ieškoma žmonių…",
   "people.loadFailed": "Žmonių nepavyko įkelti. Patikrinkite ryšį ir bandykite dar kartą.",
   "people.retry": "Bandyti dar kartą",
-
-  // A person's card.
   "card.away": "{km} km nuo jūsų",
   "card.nearAway": "Mažiau nei 1 km nuo jūsų",
   "card.sayHi": "Pasisveikinti",
@@ -142,21 +124,17 @@ export const lt: Translation<typeof en> = {
   "card.requested": "Prašymas išsiųstas",
   "card.takeBack": "Atšaukti",
   "card.why": "Kodėl matote {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "{km} km nuo jūsų",
   "reason.nearbyUnder": "Mažiau nei 1 km nuo jūsų",
   "reason.language": "Kalba: {languages}",
   "reason.interest": "Mėgsta: {interests}",
   "reason.mutual_one": "1 bendras draugas",
-  "reason.mutual_few": "{count} bendri draugai",
   "reason.mutual_other": "{count} bendrų draugų",
-
-  // Saying hi.
+  "reason.mutual_few": "{count} bendri draugai",
   "sayHi.title": "Pasisveikinkite su {name}",
   "sayHi.text": "Jei norite, pridėkite trumpą žinutę. {name} gali sutikti arba atsisakyti. Jei atsisakys, niekas kitas apie tai nesužinos, o vėl prašyti galėsite po {days} dienų.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Asmuo gali sutikti arba atsisakyti. Atsisakymas niekur toliau neperduodamas, o po {days} dienų galėsite paprašyti dar kartą.",
+  "sayHi.noteLabel": "Jei norite, pridėkite trumpą žinutę",
   "sayHi.note": "Jūsų žinutė",
   "sayHi.notePlaceholder": "Apie ką norėtumėte pakalbėti?",
   "sayHi.count": "{count} iš {max}",
@@ -165,8 +143,6 @@ export const lt: Translation<typeof en> = {
   "sayHi.sent": "Prašymas išsiųstas: {name}.",
   "sayHi.cancel": "Atšaukti",
   "sayHi.whyTitle": "Kodėl matote {name}",
-
-  // Requests.
   "requests.incoming": "Prašo pakalbėti",
   "requests.outgoing": "Jūs prašėte",
   "requests.waiting": "Laukiama atsakymo",
@@ -185,15 +161,9 @@ export const lt: Translation<typeof en> = {
   "requests.emptyText": "Kai kas nors paprašys pakalbėti, tai bus rodoma čia. Čia rodomi ir jūsų išsiųsti prašymai.",
   "requests.openChat": "Atverti pokalbį",
   "requests.more": "Daugiau parinkčių",
-
-  // Hiding someone for a while.
   "hidden": "{name} nebus siūlomas {days} dienų.",
-
-  // The push that announces a request.
   "push.title": "{name} nori pakalbėti",
   "push.body": "Atverkite skiltį Žmonės, kad atsakytumėte",
-
-  // Translating messages.
   "translate.action": "Versti",
   "translate.showOriginal": "Rodyti originalą",
   "translate.showTranslation": "Rodyti vertimą",

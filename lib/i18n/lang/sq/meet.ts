@@ -31,7 +31,7 @@ export const sq: Translation<typeof en> = {
   "interest.dance": "Vallëzimi",
   "interest.singing": "Këndimi",
   "interest.tv": "Emisionet TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Shkrimi",
   "interest.fashion": "Moda",
   "interest.science": "Shkenca",
@@ -45,16 +45,15 @@ export const sq: Translation<typeof en> = {
   "interestGroup.home": "Ushqimi, shtëpia dhe familja",
   "interestGroup.learn": "Mësimi dhe puna",
   "interestGroup.world": "Udhëtimet dhe komuniteti",
-  within: "Brenda {km} km",
-  kmUnder: "Nën 1 km",
-  "range.km": "{km} km",
+  "within": "Brenda {km} km",
+  "kmUnder": "Nën 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Lagjja juaj",
   "range.10": "Pjesa juaj e qytetit",
   "range.25": "Qyteti juaj",
   "range.50": "Qyteti juaj dhe qytetet e afërta",
   "range.any": "Kudo",
   "range.anyText": "Distanca nuk ka rëndësi",
-
   "speak.search": "Kërko gjuhët",
   "speak.suggested": "Zgjedhje të shpejta",
   "speak.yours": "Gjuhët tuaja",
@@ -65,7 +64,6 @@ export const sq: Translation<typeof en> = {
   "speak.interests.text": "Zgjidhni disa gjëra që ju pëlqejnë. Me personat që ndajnë të njëjtat pëlqime, është më e lehtë të filloni një bisedë.",
   "speak.interests.count": "{count} nga {max} të zgjedhur",
   "speak.interests.upTo": "Zgjidhni deri në {max}.",
-
   "nearby.useLocation": "Përdor vendndodhjen time",
   "nearby.locating": "Duke ju gjetur…",
   "nearby.denied": "Shfletuesi juaj nuk po ndan vendndodhjen tuaj. Kërkoni zonën tuaj në vend të kësaj.",
@@ -85,7 +83,6 @@ export const sq: Translation<typeof en> = {
   "visibility.everyoneText": "Kushdo që ndan me ju një gjuhë, pëlqim ose zonë.",
   "visibility.contactsText": "Vetëm personat që ndajnë një mik me ju.",
   "visibility.nobodyText": "Askush nuk mund t’ju gjejë te Takoni persona. Bisedat tuaja nuk preken.",
-
   "transparency.title": "Çfarë shohin të tjerët, dhe çfarë mban Parley",
   "transparency.shows": "Të tjerët shohin",
   "transparency.showsText": "Emrin tuaj, emrin e përdoruesit, foton dhe rreshtin për ju (nëse mund t’i shohin ato), lagjen tuaj, gjuhët dhe pëlqimet tuaja.",
@@ -94,14 +91,12 @@ export const sq: Translation<typeof en> = {
   "transparency.why": "Pse sugjerohet dikush",
   "transparency.whyText": "Përdoret vetëm ajo që është në këtë faqe: afërsia, gjuhët e përbashkëta, pëlqimet e përbashkëta dhe miqtë e përbashkët. Çdo sugjerim thotë me cilën prej këtyre përputhet.",
   "transparency.export": "Shkarko të dhënat e mia të “Takoni persona”",
-
   "section.title": "Takoni persona",
   "section.sub": "Gjeni persona sipas gjuhës, zonës dhe pëlqimeve",
   "section.languages": "Gjuhët",
   "section.interests": "Pëlqimet",
   "section.area": "Zona juaj",
   "section.none": "Nuk është vendosur",
-
   "people.title": "Persona",
   "people.forYou": "Për ju",
   "people.requests": "Kërkesat",
@@ -121,7 +116,6 @@ export const sq: Translation<typeof en> = {
   "people.loading": "Duke gjetur persona…",
   "people.loadFailed": "Personat nuk mundën të ngarkohen. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
   "people.retry": "Provo përsëri",
-
   "card.away": "{km} km larg",
   "card.nearAway": "Nën 1 km larg",
   "card.sayHi": "Thuaj përshëndetje",
@@ -129,18 +123,16 @@ export const sq: Translation<typeof en> = {
   "card.requested": "Kërkesa u dërgua",
   "card.takeBack": "Tërhiq",
   "card.why": "Pse e shihni {name}",
-
   "reason.nearby": "{km} km nga ju",
   "reason.nearbyUnder": "Nën 1 km nga ju",
   "reason.language": "Flet {languages}",
   "reason.interest": "Pëlqen {interests}",
   "reason.mutual_one": "1 mik i përbashkët",
   "reason.mutual_other": "{count} miq të përbashkët",
-
   "sayHi.title": "Thuaj përshëndetje {name}",
   "sayHi.text": "Shtoni një shënim të shkurtër nëse dëshironi. {name} mund ta pranojë ose refuzojë. Nëse thotë jo, askush tjetër nuk njoftohet, dhe mund të pyesni përsëri pas {days} ditësh.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Mund ta pranojë ose ta refuzojë. Një “jo” nuk shkon më tej, dhe mund ta pyesni përsëri pas {days} ditësh.",
+  "sayHi.noteLabel": "Shtoni një shënim të shkurtër nëse dëshironi",
   "sayHi.note": "Shënimi juaj",
   "sayHi.notePlaceholder": "Për çfarë do të dëshironit të flisnit?",
   "sayHi.count": "{count} nga {max}",
@@ -149,7 +141,6 @@ export const sq: Translation<typeof en> = {
   "sayHi.sent": "Kërkesa u dërgua te {name}.",
   "sayHi.cancel": "Anulo",
   "sayHi.whyTitle": "Pse e shihni {name}",
-
   "requests.incoming": "Kërkojnë të flasin",
   "requests.outgoing": "Ju kërkuat",
   "requests.waiting": "Duke pritur një përgjigje",
@@ -168,12 +159,9 @@ export const sq: Translation<typeof en> = {
   "requests.emptyText": "Kur dikush kërkon të bisedojë, shfaqet këtu. Kërkesat që dërgoni shfaqen edhe ato këtu.",
   "requests.openChat": "Hap bisedën",
   "requests.more": "Opsione të tjera",
-
   "hidden": "{name} nuk do të sugjerohet për {days} ditë.",
-
   "push.title": "{name} dëshiron të bisedojë",
   "push.body": "Hap Persona për t’u përgjigjur",
-
   "translate.action": "Përkthe",
   "translate.showOriginal": "Shfaq origjinalin",
   "translate.showTranslation": "Shfaq përkthimin",

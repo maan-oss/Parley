@@ -2,10 +2,10 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const uk: Translation<typeof en> = {
-  badge_one: "{label}, {count} запит очікує",
-  badge_few: "{label}, {count} запити очікують",
-  badge_many: "{label}, {count} запитів очікують",
-  badge_other: "{label}, {count} запиту очікують",
+  "badge_one": "{label}, {count} запит очікує",
+  "badge_other": "{label}, {count} запиту очікують",
+  "badge_few": "{label}, {count} запити очікують",
+  "badge_many": "{label}, {count} запитів очікують",
   "interest.music": "Музика",
   "interest.cricket": "Крикет",
   "interest.football": "Футбол",
@@ -47,8 +47,8 @@ export const uk: Translation<typeof en> = {
   "interestGroup.home": "Їжа, дім і родина",
   "interestGroup.learn": "Навчання і робота",
   "interestGroup.world": "Подорожі та спільнота",
-  within: "У радіусі {km} км",
-  kmUnder: "Менше 1 км",
+  "within": "У радіусі {km} км",
+  "kmUnder": "Менше 1 км",
   "range.km": "{km} км",
   "range.2": "Ваш район",
   "range.10": "Ваша частина міста",
@@ -56,7 +56,6 @@ export const uk: Translation<typeof en> = {
   "range.50": "Ваше місто та найближчі містечка",
   "range.any": "Будь-де",
   "range.anyText": "Відстань не має значення",
-
   "speak.search": "Пошук мов",
   "speak.suggested": "Швидкий вибір",
   "speak.yours": "Ваші мови",
@@ -67,7 +66,6 @@ export const uk: Translation<typeof en> = {
   "speak.interests.text": "Оберіть кілька речей, які вам подобаються. З людьми, які мають ті самі інтереси, легше почати розмову.",
   "speak.interests.count": "Обрано: {count} з {max}",
   "speak.interests.upTo": "Оберіть до {max}.",
-
   "nearby.useLocation": "Використати моє місцезнаходження",
   "nearby.locating": "Визначаємо ваше місцезнаходження…",
   "nearby.denied": "Ваш браузер не передає ваше місцезнаходження. Натомість знайдіть свій район через пошук.",
@@ -87,7 +85,6 @@ export const uk: Translation<typeof en> = {
   "visibility.everyoneText": "Будь-хто, з ким у вас є спільна мова, інтерес або район.",
   "visibility.contactsText": "Лише люди, які мають із вами спільного друга.",
   "visibility.nobodyText": "Ніхто не може знайти вас у розділі «Люди». Ваші чати від цього не змінюються.",
-
   "transparency.title": "Що бачать інші та що зберігає Parley",
   "transparency.shows": "Інші бачать",
   "transparency.showsText": "Ваше ім’я, ім’я користувача, фото та рядок «про себе» (якщо вони можуть це бачити), ваш район, ваші мови та інтереси.",
@@ -96,14 +93,12 @@ export const uk: Translation<typeof en> = {
   "transparency.why": "Чому людину пропонують вам",
   "transparency.whyText": "Використовується лише те, що є на цій сторінці: близькість, спільні мови, спільні інтереси та спільні друзі. Кожна пропозиція вказує, за чим її підібрано.",
   "transparency.export": "Завантажити мої дані зі знайомств",
-
   "section.title": "Знайомства",
   "section.sub": "Знаходьте людей за мовою, районом та інтересами",
   "section.languages": "Мови",
   "section.interests": "Інтереси",
   "section.area": "Ваш район",
   "section.none": "Не вказано",
-
   "people.title": "Люди",
   "people.forYou": "Для вас",
   "people.requests": "Запити",
@@ -123,7 +118,6 @@ export const uk: Translation<typeof en> = {
   "people.loading": "Шукаємо людей…",
   "people.loadFailed": "Не вдалося завантажити людей. Перевірте з’єднання й спробуйте ще раз.",
   "people.retry": "Спробувати знову",
-
   "card.away": "{km} км від вас",
   "card.nearAway": "Менше 1 км від вас",
   "card.sayHi": "Привітатися",
@@ -131,20 +125,18 @@ export const uk: Translation<typeof en> = {
   "card.requested": "Запит надіслано",
   "card.takeBack": "Скасувати",
   "card.why": "Чому ви бачите {name}",
-
   "reason.nearby": "{km} км від вас",
   "reason.nearbyUnder": "Менше 1 км від вас",
   "reason.language": "Говорить: {languages}",
   "reason.interest": "Любить: {interests}",
   "reason.mutual_one": "1 спільний друг",
+  "reason.mutual_other": "{count} спільного друга",
   "reason.mutual_few": "{count} спільні друзі",
   "reason.mutual_many": "{count} спільних друзів",
-  "reason.mutual_other": "{count} спільного друга",
-
   "sayHi.title": "Привітатися з {name}",
   "sayHi.text": "За бажання додайте коротку нотатку. {name} може прийняти запит або відхилити його. Якщо відмовить, ніхто інший про це не дізнається, а спробувати знову можна буде через {days} днів.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Людина може прийняти запит або відхилити його. Відмова нікуди далі не передається, а повторити запит можна через {days} дн.",
+  "sayHi.noteLabel": "За бажанням додайте коротку нотатку",
   "sayHi.note": "Ваша нотатка",
   "sayHi.notePlaceholder": "Про що б ви хотіли поговорити?",
   "sayHi.count": "{count} з {max}",
@@ -153,7 +145,6 @@ export const uk: Translation<typeof en> = {
   "sayHi.sent": "Запит надіслано: {name}.",
   "sayHi.cancel": "Скасувати",
   "sayHi.whyTitle": "Чому ви бачите {name}",
-
   "requests.incoming": "Хочуть поспілкуватися",
   "requests.outgoing": "Ви запросили",
   "requests.waiting": "Чекаємо на відповідь",
@@ -172,12 +163,9 @@ export const uk: Translation<typeof en> = {
   "requests.emptyText": "Коли хтось захоче поспілкуватися, запит з’явиться тут. Тут також показуються запити, які надіслали ви.",
   "requests.openChat": "Відкрити чат",
   "requests.more": "Більше параметрів",
-
   "hidden": "{name} не пропонуватиметься протягом {days} днів.",
-
   "push.title": "{name} хоче поспілкуватися",
   "push.body": "Відкрийте «Люди», щоб відповісти",
-
   "translate.action": "Перекласти",
   "translate.showOriginal": "Показати оригінал",
   "translate.showTranslation": "Показати переклад",

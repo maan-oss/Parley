@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const fi: Translation<typeof en> = {
-  "new.chooseContacts": "Valitse yhteystiedot",
-  "new.checkContacts_one": "Tarkista {count} yhteystieto",
-  "new.checkContacts_other": "Tarkista {count} yhteystietoa",
-  "new.noNumbers": "Yhdelläkään yhteystiedollanne ei ole numeroa.",
-  "new.contactsDenied": "Parley tarvitsee pääsyn yhteystietoihinne. Salli se puhelimen asetuksista.",
   "imported": "Tuodut keskustelut",
+  "new.scanQr": "Skannaa QR-koodi",
+  "new.scanQrHint": "Lähetä jollekulle viesti skannaamalla hänen koodinsa",
+  "contactLink.message": "Lähetä viesti",
+  "contactLink.opening": "Avataan…",
+  "contactLink.notNow": "Ei nyt",
+  "contactLink.self": "Tämä on oma QR-koodinne. Muut skannaavat sen lähettääkseen teille viestin.",
+  "contactLink.signedOut": "Kirjautukaa Parleyyn lähettääksenne viestin henkilölle {name}.",
+  "contactLink.invalidTitle": "Tämä QR-koodi ei ole enää voimassa",
+  "contactLink.invalidText": "Se on ehkä nollattu. Pyytäkää henkilöltä hänen nykyinen koodinsa tai linkkinsä.",
+  "contactLink.openParley": "Avaa Parley",
   "new.fromContacts": "Puhelimenne yhteystiedoista",
   "new.fromContactsHint": "Tarkista yhteystietojenne numerot",
   "new.importing": "Tarkistetaan…",
   "new.importNote": "Parley tarkistaa nämä numerot kerran eikä tallenna niistä yhtäkään.",
   "new.importNone": "Mikään näistä numeroista ei ole Parleyssa.",
-  title: "Keskustelut",
-  backToChats: "Takaisin keskusteluihin",
-  archived: "Arkistoidut",
-  locked: "Lukitut keskustelut",
-  starred: "Tähdelliset viestit",
-  newChat: "Uusi keskustelu",
-  messageYourself: "Viesti itsellenne",
-  messageYourselfHint: "Muistiinpanot ja muistutukset itsellenne",
-  hideList: "Piilota keskustelut",
-  showList: "Näytä keskustelut",
-  lockAgain: "Lukitse keskustelut uudelleen",
-  lockedHidden: "Lukitut keskustelut on taas piilotettu",
-  lockedNote: "Piilossa keskusteluluettelosta ja hausta, kunnes avaatte ne PIN-koodilla. Näiden keskustelujen ilmoituksissa ei näy nimiä eikä tekstiä.",
-  lockedNew: "Lukitut keskustelut, uudet viestit",
-  typing: "kirjoittaa",
-  typingNames_one: "{names} kirjoittaa",
-  typingNames_other: "{names} kirjoittavat",
-  recording: "nauhoittaa ääntä",
-  recordingNames_one: "{names} nauhoittaa ääntä",
-  recordingNames_other: "{names} nauhoittavat ääntä",
-  mentionYou: "@te",
-  mentioned: "Mainitsi teidät",
-  unread_one: "{count} lukematon",
-  unread_other: "{count} lukematonta",
-  unreadMuted_one: "{count} lukematon, mykistetty",
-  unreadMuted_other: "{count} lukematonta, mykistetty",
-  selected_one: "{count} valittu",
-  selected_other: "{count} valittua",
+  "new.chooseContacts": "Valitse yhteystiedot",
+  "new.checkContacts_one": "Tarkista {count} yhteystieto",
+  "new.checkContacts_other": "Tarkista {count} yhteystietoa",
+  "new.noNumbers": "Yhdelläkään yhteystiedollanne ei ole numeroa.",
+  "new.contactsDenied": "Parley tarvitsee pääsyn yhteystietoihinne. Salli se puhelimen asetuksista.",
+  "title": "Keskustelut",
+  "backToChats": "Takaisin keskusteluihin",
+  "archived": "Arkistoidut",
+  "locked": "Lukitut keskustelut",
+  "starred": "Tähdelliset viestit",
+  "newChat": "Uusi keskustelu",
+  "messageYourself": "Viesti itsellenne",
+  "messageYourselfHint": "Muistiinpanot ja muistutukset itsellenne",
+  "hideList": "Piilota keskustelut",
+  "showList": "Näytä keskustelut",
+  "lockAgain": "Lukitse keskustelut uudelleen",
+  "lockedHidden": "Lukitut keskustelut on taas piilotettu",
+  "lockedNote": "Piilossa keskusteluluettelosta ja hausta, kunnes avaatte ne PIN-koodilla. Näiden keskustelujen ilmoituksissa ei näy nimiä eikä tekstiä.",
+  "lockedNew": "Lukitut keskustelut, uudet viestit",
+  "typing": "kirjoittaa",
+  "typingNames_one": "{names} kirjoittaa",
+  "typingNames_other": "{names} kirjoittavat",
+  "recording": "nauhoittaa ääntä",
+  "recordingNames_one": "{names} nauhoittaa ääntä",
+  "recordingNames_other": "{names} nauhoittavat ääntä",
+  "recordingVideo": "nauhoittaa videota",
+  "recordingVideoNames_one": "{names} nauhoittaa videota",
+  "recordingVideoNames_other": "{names} nauhoittavat videota",
+  "mentionYou": "@te",
+  "mentioned": "Mainitsi teidät",
+  "unread_one": "{count} lukematon",
+  "unread_other": "{count} lukematonta",
+  "unreadMuted_one": "{count} lukematon, mykistetty",
+  "unreadMuted_other": "{count} lukematonta, mykistetty",
+  "selected_one": "{count} valittu",
+  "selected_other": "{count} valittua",
   "filter.label": "Suodata keskusteluja",
   "filter.all": "Kaikki",
   "filter.unread": "Lukemattomat",
   "filter.groups": "Ryhmät",
   "filter.personal": "Henkilökohtaiset",
+  "filter.favorites": "Suosikit",
+  "favorites.title": "Suosikit",
+  "favorites.add": "Lisää suosikkeihin",
+  "favorites.remove": "Poista suosikeista",
+  "favorites.added": "{name} lisätty suosikkeihin",
+  "favorites.removed": "{name} poistettu suosikeista",
+  "favorites.full": "Suosikit ovat täynnä ({max}). Poista ensin yksi.",
+  "favorites.edit": "Muokkaa suosikkeja",
+  "favorites.editNote": "Valitsemanne henkilöt ja ryhmät valitsemassanne järjestyksessä. Ne näkyvät Suosikit-kohdassa Keskustelut-näkymässä ja henkilöt Puhelut-näkymän yläosassa. Siirrä kohdetta vetämällä sen kahvasta.",
+  "favorites.none": "Ei vielä suosikkeja",
+  "favorites.noneHint": "Lisää henkilöt ja ryhmät, joiden kanssa puhutte eniten, niin tavoitatte heidät yhdellä napautuksella.",
+  "favorites.emptyText": "Lisää keskustelut, joita avaatte useimmin, niin ne odottavat täällä järjestyksessänne.",
+  "favorites.emptyAction": "Lisää suosikkeja",
+  "favorites.addTitle": "Lisää suosikkeihin",
+  "favorites.addMore": "Lisää henkilöitä tai ryhmiä",
+  "favorites.addOne": "Lisää {name}",
+  "favorites.search": "Hae keskusteluista",
+  "favorites.noMatch": "Ei enää lisättäviä keskusteluja",
+  "favorites.count": "{shown}/{max}",
+  "favorites.move": "Siirrä: {name}",
+  "favorites.removeOne": "Poista {name} suosikeista",
+  "favorites.group": "Ryhmä",
+  "favorites.person": "Yhteystieto",
+  "favorites.rowTitle": "Suosikki",
+  "favorites.rowHint": "Näkyy Suosikit-kohdassa",
   "folders.new": "Uusi kansio",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Muokkaa kansiota",
   "folders.name": "Kansion nimi",
   "folders.chats": "Tämän kansion keskustelut",
@@ -95,11 +140,11 @@ export const fi: Translation<typeof en> = {
   "desktop.title": "Parley työpöydälle",
   "desktop.hint": "Aloita valitsemalla keskustelu. Hae kaikista keskusteluista ja viesteistä painamalla {keys}.",
   "desktop.signedIn": "Kirjautunut nimellä {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Välilyönti",
   "new.search": "Nimi, käyttäjätunnus tai puhelinnumero",
   "new.broadcastHint": "Yksi viesti, joka lähetetään jokaiselle erikseen",
@@ -122,7 +167,7 @@ export const fi: Translation<typeof en> = {
   "group.created": "Ryhmä ”{name}” luotu",
   "starredEmpty.title": "Ei tähdellisiä viestejä",
   "starredEmpty.text": "Paina viestiä pitkään ja valitse Tähti. Se näkyy täällä.",
-  starredUnstar: "Poista viestin tähti",
+  "starredUnstar": "Poista viestin tähti",
   "nav.label": "Päänavigointi",
   "nav.chats": "Keskustelut",
   "nav.people": "Ihmiset",
@@ -131,7 +176,7 @@ export const fi: Translation<typeof en> = {
   "nav.calls": "Puhelut",
   "nav.settings": "Asetukset",
   "nav.updatesNew": "{label}, uusia päivityksiä",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Oma profiilinne",
   "nav.search": "Haku (Ctrl K)",
   "nav.themeLight": "Teema: vaalea",
@@ -140,6 +185,9 @@ export const fi: Translation<typeof en> = {
   "connection.connecting": "Yhdistetään…",
   "connection.waiting": "Odotetaan verkkoyhteyttä",
   "connection.back": "Yhdistetty",
+  "update.ready": "Päivitys valmis",
+  "update.restart": "Käynnistä uudelleen",
+  "update.later": "Ei nyt",
   "nav.unread_one": "{label}, {count} lukematon viesti",
   "nav.unread_other": "{label}, {count} lukematonta viestiä",
   "palette.placeholder": "Hae keskusteluista ja viesteistä",
@@ -147,7 +195,7 @@ export const fi: Translation<typeof en> = {
   "palette.fromYou": "Te: {text}",
   "palette.contact": "Yhteystieto",
   "palette.group": "Ryhmä",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Mikään ei vastaa hakua ”{query}”.",
   "palette.move": "siirry",
   "palette.open": "avaa",
@@ -155,18 +203,20 @@ export const fi: Translation<typeof en> = {
   "alert.locked": "Uusi viesti lukitussa keskustelussa",
   "alert.newMessage": "Uusi viesti",
   "alert.mentioned": "{name} mainitsi teidät keskustelussa {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Ajan tasalla",
   "search.archived": "Hae arkistoiduista keskusteluista",
   "search.messages": "Viestit",
+  "search.groupsInCommon": "Yhteiset ryhmät",
+  "search.withNames": "Mukana: {names}",
   "swipe.mute": "Mykistä",
   "swipe.unmute": "Poista mykistys",
   "swipe.read": "Luettu",
   "swipe.unread": "Lukematon",
-  archivedKeep: "Nämä keskustelut pysyvät arkistoituina, kun niihin tulee uusia viestejä.",
-  archivedReturn: "Keskustelu palaa keskusteluihin, kun siihen tulee uusi viesti.",
+  "archivedKeep": "Nämä keskustelut pysyvät arkistoituina, kun niihin tulee uusia viestejä.",
+  "archivedReturn": "Keskustelu palaa keskusteluihin, kun siihen tulee uusi viesti.",
   "palette.recent": "Viimeisimmät keskustelut",
-  resizeList: "Muuta keskusteluluettelon kokoa",
+  "resizeList": "Muuta keskusteluluettelon kokoa",
   "empty.showAll": "Näytä kaikki keskustelut",
   "feedback.title": "Ilmoita virheestä",
   "feedback.intro": "Kerro, mikä meni pieleen",
@@ -196,135 +246,92 @@ export const fi: Translation<typeof en> = {
   "nav.theme": "Teema",
   "nav.themeLightShort": "Vaalea",
   "nav.themeDarkShort": "Tumma",
-  "recordingVideo": "nauhoittaa videota",
-  "recordingVideoNames_one": "{names} nauhoittaa videota",
-  "recordingVideoNames_other": "{names} nauhoittavat videota",
-  "new.scanQr": "Skannaa QR-koodi",
-  "new.scanQrHint": "Lähetä jollekulle viesti skannaamalla hänen koodinsa",
-  "contactLink.message": "Lähetä viesti",
-  "contactLink.opening": "Avataan…",
-  "contactLink.notNow": "Ei nyt",
-  "contactLink.self": "Tämä on oma QR-koodinne. Muut skannaavat sen lähettääkseen teille viestin.",
-  "contactLink.signedOut": "Kirjautukaa Parleyyn lähettääksenne viestin henkilölle {name}.",
-  "contactLink.invalidTitle": "Tämä QR-koodi ei ole enää voimassa",
-  "contactLink.invalidText": "Se on ehkä nollattu. Pyytäkää henkilöltä hänen nykyinen koodinsa tai linkkinsä.",
-  "contactLink.openParley": "Avaa Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "requests.title": "Viestipyynnöt",
+  "requests.row_one": "Viestipyynnöt, {count} odottaa",
+  "requests.row_other": "Viestipyynnöt, {count} odottaa",
+  "requests.note": "Viestejä henkilöiltä, jotka eivät ole yhteystiedoissanne. Ne eivät päästä ääntä, eikä lähettäjä tiedä, että olette lukeneet ne, ennen kuin hyväksytte pyynnön.",
+  "requests.search": "Hae pyynnöistä",
+  "requests.empty": "Ei viestipyyntöjä",
+  "requests.accept": "Hyväksy",
+  "requests.delete": "Poista",
+  "requests.block": "Estä",
+  "requests.report": "Ilmianna",
+  "requests.accepted": "{name} siirretty Keskustelut-näkymään",
+  "requests.deleted": "Pyyntö poistettu",
+  "requests.blocked": "{name} estetty",
+  "requests.blockTitle": "Estetäänkö {name}?",
+  "requests.blockBody": "Hän ei voi lähettää teille viestejä eikä soittaa teille, ja tämä pyyntö poistetaan.",
+  "requests.panel": "Viestipyyntö",
+  "requests.notContact": "{name} ei ole yhteystiedoissanne",
+  "requests.noGroups": "Ei yhteisiä ryhmiä",
+  "requests.oneGroup": "Olette molemmat ryhmässä {name}",
+  "requests.groups_one": "{count} yhteinen ryhmä",
+  "requests.groups_other": "{count} yhteistä ryhmää",
+  "requests.explain": "He eivät tiedä, että olette lukeneet heidän viestinsä, ennen kuin hyväksytte pyynnön. Myös vastaaminen hyväksyy sen.",
+  "requests.scam": "Mahdollinen huijaus",
+  "requests.addedBy": "Lisääjä: {name} · Tarkista napauttamalla",
+  "requests.reviewGroup": "Odottaa tarkistustanne",
+  "reminder.alertTitle": "Muistutus",
+  "reminder.alertBody": "Pyysitte muistutusta viestistä",
+  "reminder.menu": "Muistuta minua",
+  "reminder.menuSet": "Muistutus · {when}",
+  "reminder.title": "Muistuta minua tästä viestistä",
+  "reminder.inHour": "1 tunnin kuluttua",
+  "reminder.tonight": "Tänä iltana",
+  "reminder.tomorrow": "Huomenna aamulla",
+  "reminder.custom": "Valitse päivä ja aika",
+  "reminder.setAt": "Muistuta minua {when}",
+  "reminder.setFor": "Muistutus asetettu: {when}",
+  "reminder.tomorrowAt": "Huomenna klo {time}",
+  "reminder.dayAt": "{day} klo {time}",
+  "reminder.remove": "Poista muistutus",
+  "reminder.removed": "Muistutus poistettu",
+  "reminder.badTime": "Valitse ajankohta minuutin päästä vuoden päähän.",
+  "reminder.note": "Vain te näette tämän muistutuksen. Se, mistä siinä on kyse, on salattu laitteillanne: Parleyn palvelin tallentaa vain sen, milloin teitä muistutetaan.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name}, {chat}: {text}",
+  "reminder.from": "Viesti henkilöltä {name}",
+  "reminder.fromIn": "Viesti henkilöltä {name}, {chat}",
+  "reminder.yours": "Viestinne",
+  "reminder.yoursIn": "Viestinne: {chat}",
+  "reminder.open": "Siirry viestiin",
+  "reminder.dismiss": "Ohita muistutus",
+  "reminder.gone": "Tämä viesti ei ole enää keskustelussa",
+  "reminder.set": "Muistutus asetettu",
+  "alerts.off": "Työpöytähälytykset ovat pois päältä",
+  "alerts.dismiss": "Sulje",
+  "select.start": "Valitse keskusteluja",
+  "select.count": "{count} valittu",
+  "select.cancel": "Peru valinta",
+  "select.bar": "Valittujen keskustelujen toiminnot",
+  "select.read": "Merkitse luetuksi",
+  "select.archive": "Arkistoi",
+  "select.favourite": "Lisää suosikkeihin",
+  "select.unfavourite": "Poista suosikeista",
+  "select.mute": "Mykistä",
+  "select.unmute": "Poista mykistys",
+  "select.delete": "Poista",
+  "select.deleteTitle": "Poistetaanko valitut keskustelut?",
+  "select.deleteBody": "Ne poistuvat keskusteluluettelostanne viesteineen. Jos joukossa on ryhmä, poistutte siitä ensin.",
+  "select.deleteAction": "Poista keskustelut",
+  "folders.addTo": "Lisää kansioon",
+  "folders.addToRow": "Valitse kansio tälle keskustelulle",
+  "folders.addToHint": "Rastita kansiot, joissa tämän keskustelun pitäisi näkyä.",
+  "folders.addToNone": "Teillä ei ole vielä kansioita. Luo yksi ja lisää tämä keskustelu siihen.",
+  "folders.saved": "Kansiot tallennettu",
+  "select.marked_one": "{count} keskustelu merkitty luetuksi",
+  "select.marked_other": "{count} keskustelua merkitty luetuiksi",
+  "select.archived_one": "{count} keskustelu arkistoitu",
+  "select.archived_other": "{count} keskustelua arkistoitu",
+  "select.deleted_one": "{count} keskustelu poistettu",
+  "select.deleted_other": "{count} keskustelua poistettu",
+  "select.muted_one": "{count} keskustelu mykistetty",
+  "select.muted_other": "{count} keskustelua mykistetty",
+  "select.unmuted_one": "{count} keskustelun mykistys poistettu",
+  "select.unmuted_other": "{count} keskustelun mykistys poistettu",
+  "select.favourited_one": "{count} keskustelu lisätty suosikkeihin",
+  "select.favourited_other": "{count} keskustelua lisätty suosikkeihin",
+  "select.unfavourited_one": "{count} keskustelu poistettu suosikeista",
+  "select.unfavourited_other": "{count} keskustelua poistettu suosikeista",
+  "alert.reacted": "Reagoi viestiinne",
 };

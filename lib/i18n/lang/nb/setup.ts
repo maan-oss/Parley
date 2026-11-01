@@ -14,12 +14,12 @@ export const nb: Translation<typeof en> = {
   "alerts.title": "Vil du ha varsler?",
   "alerts.text": "Så du ikke går glipp av en melding eller en samtale.",
   "step.alerts": "Varsler",
-  label: "Sett opp Parley",
-  labelAgain: "Sett opp Parley på nytt",
-  close: "Lukk oppsettet",
-  skipSetup: "Hopp over oppsettet",
-  finish: "Fullfør",
-  progress: "Steg {step} av {total}",
+  "label": "Sett opp Parley",
+  "labelAgain": "Sett opp Parley på nytt",
+  "close": "Lukk oppsettet",
+  "skipSetup": "Hopp over oppsettet",
+  "finish": "Fullfør",
+  "progress": "Steg {step} av {total}",
   "stepper.done": "{step}: ferdig. Gå tilbake til det",
   "stepper.current": "{step}: nåværende steg",
   "stepper.next": "{step}: ikke ennå",
@@ -27,7 +27,7 @@ export const nb: Translation<typeof en> = {
   "alerts.list": "Du får beskjed om",
   "alerts.messages": "Nye meldinger, i én-til-én-chatter og i grupper",
   "alerts.calls": "Innkommende og tapte samtaler",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Påminnelser du setter på meldinger og samtaler",
   "alerts.turningOn": "Slår på…",
   "alerts.turnOn": "Få varsler",
   "alerts.notNow": "Ikke nå",
@@ -47,6 +47,6 @@ export const nb: Translation<typeof en> = {
   "alerts.deniedText": "For å få dem, tillat varsler for denne siden i nettleserinnstillingene, og slå dem deretter på under Innstillinger → Varsler. Parley fungerer uten dem.",
   "alerts.unsupportedTitle": "Denne nettleseren kan ikke vise varsler",
   "alerts.unsupportedText": "Parley fungerer uten dem. På iPhone og iPad: legg til Parley på hjemskjermen, åpne den derfra, og slå på varsler under Innstillinger → Varsler.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Henter inn chattene dine…",
+  "alerts.noneOn": "Alle tre er av, så Parley ber ikke om varsler på denne enheten.",
 };

@@ -14,12 +14,12 @@ export const hr: Translation<typeof en> = {
   "alerts.title": "Želite obavijesti?",
   "alerts.text": "Da ne propustite poruku ili poziv.",
   "step.alerts": "Obavijesti",
-  label: "Postavi Parley",
-  labelAgain: "Ponovo postavi Parley",
-  close: "Zatvori postavljanje",
-  skipSetup: "Preskoči postavljanje",
-  finish: "Završi",
-  progress: "Korak {step} od {total}",
+  "label": "Postavi Parley",
+  "labelAgain": "Ponovo postavi Parley",
+  "close": "Zatvori postavljanje",
+  "skipSetup": "Preskoči postavljanje",
+  "finish": "Završi",
+  "progress": "Korak {step} od {total}",
   "stepper.done": "{step}: gotovo. Vrati se na ovaj korak",
   "stepper.current": "{step}: trenutni korak",
   "stepper.next": "{step}: još nije",
@@ -27,7 +27,7 @@ export const hr: Translation<typeof en> = {
   "alerts.list": "Obavijesti o",
   "alerts.messages": "Nove poruke, u razgovorima jedan na jedan i u grupama",
   "alerts.calls": "Dolazni i propušteni pozivi",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Podsjetnici koje postavite na poruke i pozive",
   "alerts.turningOn": "Uključivanje…",
   "alerts.turnOn": "Uključi obavijesti",
   "alerts.notNow": "Ne sada",
@@ -47,6 +47,6 @@ export const hr: Translation<typeof en> = {
   "alerts.deniedText": "Da ih dobivate, dopustite obavijesti za ovu stranicu u postavkama preglednika, zatim ih uključite u Postavke → Obavijesti. Parley radi i bez njih.",
   "alerts.unsupportedTitle": "Ovaj preglednik ne može prikazivati obavijesti",
   "alerts.unsupportedText": "Parley radi i bez njih. Na iPhoneu i iPadu dodajte Parley na početni zaslon, otvorite ga odatle i uključite obavijesti u Postavke → Obavijesti.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Uvoz razgovora…",
+  "alerts.noneOn": "Isključene su sve tri opcije, pa Parley neće tražiti obavijesti na ovom uređaju.",
 };

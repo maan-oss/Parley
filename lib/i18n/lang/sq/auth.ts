@@ -41,6 +41,6 @@ export const sq: Translation<typeof en> = {
   "check.twoStep": "Shkruani kodin nga aplikacioni juaj i autentikimit.",
   "recover.title": "Rivendosni fjalëkalimin",
   "recover.text": "Përdorni kodin e rikuperimit që ruajtët kur e krijuat llogarinë, pastaj zgjidhni një fjalëkalim të ri.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Shkruani fillimisht emrin tuaj të përdoruesit. Kodi i rikuperimit funksionon vetëm me emrin e përdoruesit të cilit i përket.",
+  "recovery.downloaded": "U shkarkua",
 };

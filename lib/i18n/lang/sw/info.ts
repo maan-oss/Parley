@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const sw: Translation<typeof en> = {
-  gone: "Mazungumzo haya hayapo tena.",
-  lockedChat: "Mazungumzo yaliyofungwa",
-  groupInfo: "Taarifa za kikundi",
-  contactInfo: "Taarifa za mtu",
-  channelInfo: "Taarifa za chaneli",
-  backToChat: "Rudi kwenye mazungumzo",
-  them: "wao",
-  admin: "Msimamizi",
-  memberAdmin: "{name}, msimamizi",
-  members_one: "Mwanachama {count}",
-  members_other: "Wanachama {count}",
+  "gone": "Mazungumzo haya hayapo tena.",
+  "lockedChat": "Mazungumzo yaliyofungwa",
+  "groupInfo": "Taarifa za kikundi",
+  "contactInfo": "Taarifa za mtu",
+  "channelInfo": "Taarifa za chaneli",
+  "backToChat": "Rudi kwenye mazungumzo",
+  "them": "wao",
+  "admin": "Msimamizi",
+  "memberAdmin": "{name}, msimamizi",
+  "members_one": "Mwanachama {count}",
+  "members_other": "Wanachama {count}",
   "subtitle.group_one": "Kikundi · mwanachama {count}",
   "subtitle.group_other": "Kikundi · wanachama {count}",
   "subtitle.channel_one": "Chaneli · mwanachama {count}",
   "subtitle.channel_other": "Chaneli · wanachama {count}",
-  partOf: "Sehemu ya {name}",
-  editName: "Hariri jina la kikundi",
-  editDescription: "Hariri maelezo ya kikundi",
+  "partOf": "Sehemu ya {name}",
+  "editName": "Hariri jina la kikundi",
+  "editDescription": "Hariri maelezo ya kikundi",
   "description.add": "Ongeza maelezo ya kikundi",
   "description.addHint": "Waambie watu kikundi kiko kwa ajili ya nini",
-  groupName: "Jina la kikundi",
-  groupDescription: "Maelezo ya kikundi",
-  descriptionLabel: "Maelezo",
-  descriptionHint: "Kila mtu kwenye kikundi anaona maelezo, pamoja na mtu yeyote anayefungua kiungo chake cha mwaliko.",
+  "groupName": "Jina la kikundi",
+  "groupDescription": "Maelezo ya kikundi",
+  "descriptionLabel": "Maelezo",
+  "descriptionHint": "Kila mtu kwenye kikundi anaona maelezo, pamoja na mtu yeyote anayefungua kiungo chake cha mwaliko.",
   "photo.updated": "Picha ya kikundi imesasishwa",
   "photo.removed": "Picha ya kikundi imeondolewa",
   "action.audio": "Sauti",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Panga",
   "action.addPeople": "Ongeza watu",
-  addNoMatch: "Hakuna mtu kwenye Parley anayelingana na hilo.",
-  added: "Umeongeza {name}",
-  addedSomeone: "Umewaongeza",
-  shortcutAdded: "Njia ya mkato imeongezwa kwenye Mazungumzo",
-  shortcutHint: "Inaonekana juu ya Mazungumzo",
-  disappearingAfter: "Baada ya {length}",
-  permissions: "Ruhusa za kikundi",
-  export: "Hamisha mazungumzo",
+  "addNoMatch": "Hakuna mtu kwenye Parley anayelingana na hilo.",
+  "added": "Umeongeza {name}",
+  "addedSomeone": "Umewaongeza",
+  "shortcutAdded": "Njia ya mkato imeongezwa kwenye Mazungumzo",
+  "shortcutHint": "Inaonekana juu ya Mazungumzo",
+  "disappearingAfter": "Baada ya {length}",
+  "permissions": "Ruhusa za kikundi",
+  "export": "Hamisha mazungumzo",
   "joinApproval.title": "Idhinisha wanachama wapya",
   "joinApproval.onHint": "Watu wanaojiunga kwa kiungo wanasubiri msimamizi awaidhinishe.",
   "joinApproval.offHint": "Yeyote mwenye kiungo cha mwaliko anaweza kujiunga.",
@@ -52,8 +52,8 @@ export const sw: Translation<typeof en> = {
   "privacy.onHint": "Kuhamisha, kutuma tena na kuhifadhi midia vimezimwa hapa.",
   "privacy.offHint": "Zuia kuhamisha, kutuma tena na kuhifadhi midia kutoka kwenye mazungumzo haya.",
   "privacy.adminsOnly": "Wasimamizi pekee wanaweza kubadilisha hili.",
-  exported: "Mazungumzo yamehamishwa",
-  exportFile: "{name} - hamisho la mazungumzo.txt",
+  "exported": "Mazungumzo yamehamishwa",
+  "exportFile": "{name} - hamisho la mazungumzo.txt",
   "media.title": "Midia, viungo na hati",
   "media.none": "Bado hakuna picha zilizoshirikiwa",
   "media.photos_one": "Picha {count}",
@@ -71,6 +71,13 @@ export const sw: Translation<typeof en> = {
   "encryption.explain": "Linganisha nambari hizi na {name} kwenye simu yake. Zikilingana, ninyi wawili pekee ndio mnaoweza kusoma mazungumzo haya.",
   "encryption.working": "Inahesabu nambari…",
   "encryption.failed": "Nambari haikuweza kupatikana. Jaribu tena baada ya muda mfupi.",
+  "encryption.groupTitle": "Ujumbe na simu zimesimbwa fiche kutoka mwisho hadi mwisho",
+  "encryption.groupExplain": "Watu walio kwenye kikundi hiki pekee ndio wanaoweza kuzisoma, kuzisikiliza au kuzishiriki. Hata seva ya Parley haiwezi.",
+  "encryption.groupSealed": "Imesimbwa fiche kutoka mwisho hadi mwisho",
+  "encryption.groupMessages": "Ujumbe, picha, video, ujumbe wa sauti na hati",
+  "encryption.groupPolls": "Kura na maeneo yaliyoshirikiwa",
+  "encryption.groupCalls": "Simu za sauti na video",
+  "encryption.groupName": "Jina na maelezo ya kikundi",
   "block.title": "Zuia {name}?",
   "block.body": "Hawataweza kukutumia ujumbe wala kukupigia simu, na hamtaona masasisho ya kila mmoja.",
   "block.action": "Zuia",
@@ -178,8 +185,8 @@ export const sw: Translation<typeof en> = {
   "media.emptyDocsText": "Hati zilizotumwa kwenye mazungumzo haya zinaonekana hapa.",
   "media.emptyLinks": "Bado hakuna viungo",
   "media.emptyLinksText": "Viungo vilivyotumwa kwenye mazungumzo haya vinaonekana hapa.",
-  starredNone: "Hakuna",
-  bannerView: "Tazama bango la {name}",
+  "starredNone": "Hakuna",
+  "bannerView": "Tazama bango la {name}",
   "section.chat": "Mipangilio ya mazungumzo",
   "section.privacy": "Faragha na usalama",
   "mute.offHint": "Sauti na arifa zimewashwa",
@@ -227,11 +234,11 @@ export const sw: Translation<typeof en> = {
   "export.incEvents": "Matukio ya kikundi, kama nani amejiunga au ameondoka",
   "export.incMedia": "Picha, video na faili kwa jina tu",
   "export.incPrivate": "Zimehifadhiwa kwenye kifaa hiki. Hakuna anayeambiwa.",
-  addedTo: "Umemwongeza {name} kwenye {group}",
-  nameHint: "Kila mtu kwenye kikundi ataona jina jipya, pamoja na mstari unaosema umelibadilisha.",
-  nameSaved: "Jina la kikundi limesasishwa",
-  descriptionSaved: "Maelezo yamesasishwa",
-  descriptionRemoved: "Maelezo yameondolewa",
+  "addedTo": "Umemwongeza {name} kwenye {group}",
+  "nameHint": "Kila mtu kwenye kikundi ataona jina jipya, pamoja na mstari unaosema umelibadilisha.",
+  "nameSaved": "Jina la kikundi limesasishwa",
+  "descriptionSaved": "Maelezo yamesasishwa",
+  "descriptionRemoved": "Maelezo yameondolewa",
   "report.titleName": "Ripoti {name}",
   "report.introContact": "Kuna tatizo gani? Chagua sababu iliyo karibu zaidi. {name} hataambiwa kwamba umemripoti.",
   "report.introGroup": "Kuna tatizo gani? Chagua sababu iliyo karibu zaidi. Kikundi hakitaambiwa kwamba umekiripoti.",
@@ -303,55 +310,48 @@ export const sw: Translation<typeof en> = {
   "delete.reportText": "Mwambie Parley kilicho kibaya, kisha ufute mazungumzo.",
   "delete.groupReport": "Ripoti, ondoka na ufute",
   "delete.groupReportText": "Mwambie Parley kilicho kibaya kabla ya kuondoka.",
-  "encryption.groupTitle": "Ujumbe na simu zimesimbwa fiche kutoka mwisho hadi mwisho",
-  "encryption.groupExplain": "Watu walio kwenye kikundi hiki pekee ndio wanaoweza kuzisoma, kuzisikiliza au kuzishiriki. Hata seva ya Parley haiwezi.",
-  "encryption.groupSealed": "Imesimbwa fiche kutoka mwisho hadi mwisho",
-  "encryption.groupMessages": "Ujumbe, picha, video, ujumbe wa sauti na hati",
-  "encryption.groupPolls": "Kura na maeneo yaliyoshirikiwa",
-  "encryption.groupCalls": "Simu za sauti na video",
-  "encryption.groupName": "Jina na maelezo ya kikundi",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Arifa",
+  "notify.tone": "Mlio wa ujumbe",
+  "notify.default": "Chaguomsingi ({name})",
+  "notify.silent": "Kimya",
+  "notify.silentHint": "Hakuna sauti wala mtetemo; arifa zinafika kimya kimya",
+  "notify.play": "Cheza {name}",
+  "notify.vibrate": "Mtetemo",
+  "notify.vibrateDefault": "Chaguomsingi",
+  "notify.vibrateOff": "Umezimwa",
+  "notify.vibrateShort": "Mfupi",
+  "notify.vibrateLong": "Mrefu",
+  "notify.vibrateNone": "Kifaa hiki hakitetemeki kwa ajili ya Parley. Chaguo hilo bado linatumika kwenye simu yako.",
+  "notify.vibrateHint": "Ujumbe kwenye mazungumzo haya unatetemesha hivi wakati Parley imefunguliwa, na arifa zake hufanya hivyo simu inaporuhusu.",
+  "notify.summary": "{tone} · Mtetemo: {vibration}",
+  "notify.note": "Kwa mazungumzo haya tu, kwenye vifaa vyako vyote. Arifa Parley ikiwa imefungwa hutumia sauti ya simu yenyewe, na hufika kimya mazungumzo yakiwekwa kuwa Kimya.",
+  "common.title_one": "Kikundi {count} mnachoshiriki",
+  "common.title_other": "Vikundi {count} mnavyoshiriki",
+  "common.none": "Hakuna vikundi mnavyoshiriki",
+  "common.create": "Unda kikundi na {name}",
+  "common.all_one": "Tazama vyote {count}",
+  "common.all_other": "Tazama vyote {count}",
+  "common.less": "Onyesha vichache",
+  "common.justYou": "Wewe na {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Majibu",
+  "encryption.groupOpen": "Bado haijasimbwa fiche kutoka mwanzo hadi mwisho: picha ya kikundi, nani yumo kwenye kikundi na nani ni wasimamizi wake, na ujumbe gani umebandikwa (si maudhui yake).",
+  "encryption.tabCode": "Msimbo",
+  "encryption.tabScan": "Changanua",
+  "encryption.qrLabel": "Nambari yako ya usalama na {name}, kama msimbo wa QR",
+  "encryption.explainScan": "Changanua msimbo kwenye simu ya {name}, au linganisha nambari. Zikilingana, ni ninyi wawili pekee mnaoweza kusoma mazungumzo haya.",
+  "encryption.verified": "Imethibitishwa",
+  "encryption.unverify": "Futa",
+  "encryption.markVerified": "Weka kuwa imethibitishwa",
+  "encryption.pointCamera": "Elekeza kwenye msimbo ulio kwenye simu ya {name}",
+  "encryption.scanAgain": "Changanua tena",
+  "encryption.scan.match": "Nambari ya usalama imethibitishwa",
+  "encryption.scan.matchBody": "Inalingana na ya {name}. Hakuna mtu aliye katikati yenu wawili.",
+  "encryption.scan.mismatch": "Nambari hazilingani",
+  "encryption.scan.mismatchBody": "Hakikisha ni msimbo kutoka kwenye mazungumzo ya {name} nawe. Kama mmoja wenu ameingia mahali papya hivi punde, funga hii kisha ifungue tena kwenye simu zote mbili.",
+  "encryption.scan.other": "Hiyo si nambari ya usalama",
+  "encryption.scan.otherBody": "Mwombe {name} afungue nambari ya usalama ya mazungumzo yenu na aonyeshe msimbo.",
+  "encryption.scan.noCamera": "Kamera haipatikani",
+  "encryption.scan.noCameraBody": "Ruhusu kamera kwa Parley, au linganisha nambari na {name}.",
 };

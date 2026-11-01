@@ -66,6 +66,37 @@ export const mk: Translation<typeof en> = {
   "admin.everyone": "Сите",
   "admin.onlyAdmins": "Само администраторите",
   "admin.note": "Администраторите секогаш можат да ги прават сите овие. Промените се прикажуваат во групата за сите.",
+  "admin.tags": "Поставување ознаки на членови",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Сите: секој член си поставува своја ознака, а администраторите можат да поставуваат ознака на секого. Само администраторите: ознаки поставуваат само администраторите.",
+  "tags.yours": "Вашата ознака во групата",
+  "tags.addHint": "Кратка ознака до вашето име овде, на пример „Благајник“",
+  "tags.label": "Ознака на член",
+  "tags.hint": "Сите во групата ја гледаат до името, на пораките и во списокот на членови. Шифрирана е со клучот на групата, како и името на групата. Оставете празно за да ја отстраните.",
+  "tags.forName": "Ознака на {name}",
+  "tags.set": "Постави ознака на член",
+  "tags.edit": "Уреди ја ознаката",
+  "tags.clear": "Отстрани ја ознаката",
+  "tags.saved": "Ознаката е зачувана",
+  "tags.cleared": "Ознаката е отстранета",
+  "tags.noKey": "Овој уред сè уште не може да го чита клучот на групата, па оттука не може да се поставуваат ознаки.",
+  "share.title": "Да се додаде ли {name}?",
+  "share.lead": "Додавате {name} во {group}.",
+  "share.history": "Сподели неодамнешни пораки",
+  "share.none": "Не споделувај",
+  "share.day": "Последните 24 часа",
+  "share.week": "Последните 7 дена",
+  "share.hundred": "Последните 100 пораки",
+  "share.messages_one": "{count} порака",
+  "share.messages_other": "{count} пораки",
+  "share.countNone": "Нема",
+  "share.note": "Се споделуваат од овој уред и се шифрирани само за уредите на {name}: серверот на Parley не може да ги чита. Групата гледа дека сте споделиле неодамнешни пораки.",
+  "share.add": "Додај",
+  "share.addShare": "Додај и сподели",
+  "share.done_one": "Додадено: {name}. Споделена е {count} неодамнешна порака",
+  "share.done_other": "Додадено: {name}. Споделени се {count} неодамнешни пораки",
+  "share.failed": "Додавањето на {name} успеа, но неодамнешните пораки не можеа да се споделат.",
   "summary.none": "Секој може да уредува информации, да испраќа и да додава луѓе",
   "summary.e": "Само администраторите можат да уредуваат информации",
   "summary.s": "Само администраторите можат да испраќаат",
@@ -87,10 +118,10 @@ export const mk: Translation<typeof en> = {
   "refused.sent": "Врската за покана е испратена",
   "refused.sentTo_one": "Врската за покана е испратена до {count} лице",
   "refused.sentTo_other": "Врската за покана е испратена до {count} лица",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} примач",
   "broadcast.recipients_other": "{count} примачи",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} и уште {count}",
   "broadcast.chosen": "Избрани",
   "broadcast.remove": "Отстрани {name}",
@@ -125,9 +156,9 @@ export const mk: Translation<typeof en> = {
   "broadcast.readBy": "Прочитано од",
   "broadcast.deliveredTo": "Испратено до",
   "broadcast.notDelivered": "Сè уште не е испратено",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Се испраќа до {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Назад до листата",
   "broadcast.subtitle": "Листа за емитување · {recipients}",
   "broadcast.created": "Создадено {when}",
@@ -138,50 +169,21 @@ export const mk: Translation<typeof en> = {
   "invite.scan": "Скенирајте со камерата на телефон за да се придружите на {name}.",
   "invite.sendTitle": "Испрати покана до…",
   "invite.sent": "Поканата е испратена до {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Некој надвор од вашите контакти ве додаде во оваа група",
+  "safety.about": "За оваа група",
+  "safety.addedBy": "{name} ве додаде",
+  "safety.notContact": "Не е во вашите контакти",
+  "safety.members_one": "{count} член",
+  "safety.members_other": "{count} членови",
+  "safety.contactsIn_one": "{names} од вашите контакти е во неа",
+  "safety.contactsIn_other": "{count} од вашите контакти се во неа, меѓу нив {names}",
+  "safety.noContacts": "Никој од вашите контакти не е во неа",
+  "safety.made": "Создадена {when}",
+  "safety.madeOn": "Создадена на {date}",
+  "safety.community": "Дел од заедницата {name}",
+  "safety.warning": "Измамниците додаваат луѓе во групи за да споделуваат лажни понуди за работа, совети за инвестирање и врски. Ако не знаете кој ве додал, излезете без да ја отворите.",
+  "safety.exit": "Излези од групата",
+  "safety.stay": "Остани",
+  "safety.quiet": "Нејзините пораки остануваат скриени и таа не испушта звук додека не одлучите.",
+  "safety.left": "Излеговте од групата",
 };

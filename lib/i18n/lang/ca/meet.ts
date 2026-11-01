@@ -5,12 +5,12 @@ export const ca: Translation<typeof en> = {
   "badge_one": "{label}, {count} sol·licitud pendent",
   "badge_other": "{label}, {count} sol·licituds pendents",
   "interest.music": "Música",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Futbol",
   "interest.cooking": "Cuina",
   "interest.running": "Córrer",
   "interest.coding": "Programació",
-  "interest.art": "Art",
+  "interest.art": "Art", // en
   "interest.movies": "Cinema",
   "interest.books": "Llibres",
   "interest.travel": "Viatges",
@@ -20,7 +20,7 @@ export const ca: Translation<typeof en> = {
   "interest.faith": "Fe",
   "interest.parenting": "Criar fills",
   "interest.food": "Gastronomia",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Jardineria",
   "interest.pets": "Mascotes",
   "interest.volunteering": "Voluntariat",
@@ -31,7 +31,7 @@ export const ca: Translation<typeof en> = {
   "interest.dance": "Dansa",
   "interest.singing": "Cant",
   "interest.tv": "Sèries i programes",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Escriptura",
   "interest.fashion": "Moda",
   "interest.science": "Ciència",
@@ -45,9 +45,9 @@ export const ca: Translation<typeof en> = {
   "interestGroup.home": "Menjar, llar i família",
   "interestGroup.learn": "Aprenentatge i feina",
   "interestGroup.world": "Viatges i comunitat",
-  within: "Dins de {km} km",
-  kmUnder: "Menys d’1 km",
-  "range.km": "{km} km",
+  "within": "Dins de {km} km",
+  "kmUnder": "Menys d’1 km",
+  "range.km": "{km} km", // en
   "range.2": "El seu barri",
   "range.10": "La seva zona de la ciutat",
   "range.25": "La seva ciutat",
@@ -131,8 +131,8 @@ export const ca: Translation<typeof en> = {
   "reason.mutual_other": "{count} amics en comú",
   "sayHi.title": "Saludar {name}",
   "sayHi.text": "Afegeixi una nota curta si vol. {name} pot acceptar o refusar. Si diu que no, ningú més no ho sabrà, i podrà tornar a demanar-ho d’aquí a {days} dies.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Pot acceptar-ho o refusar-ho. Si diu que no, la cosa no va més enllà, i podrà tornar a demanar-ho d’aquí a {days} dies.",
+  "sayHi.noteLabel": "Afegeixi una nota curta si vol",
   "sayHi.note": "La seva nota",
   "sayHi.notePlaceholder": "De què li agradaria parlar?",
   "sayHi.count": "{count} de {max}",

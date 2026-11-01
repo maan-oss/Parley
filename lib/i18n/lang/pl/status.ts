@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const pl: Translation<typeof en> = {
-  privacyButton: "Prywatność statusu",
-  newText: "Nowa aktualizacja tekstowa",
+  "privacyButton": "Prywatność statusu",
+  "newText": "Nowa aktualizacja tekstowa",
   "mine.title": "Mój status",
   "mine.label_one": "Mój status, {count} aktualizacja",
+  "mine.label_other": "Mój status, {count} aktualizacji",
   "mine.label_few": "Mój status, {count} aktualizacje",
   "mine.label_many": "Mój status, {count} aktualizacji",
-  "mine.label_other": "Mój status, {count} aktualizacji",
   "mine.add": "Mój status: dodaj aktualizację statusu",
   "mine.summary_one": "{count} aktualizacja · {time}",
+  "mine.summary_other": "{count} aktualizacji · {time}",
   "mine.summary_few": "{count} aktualizacje · {time}",
   "mine.summary_many": "{count} aktualizacji · {time}",
-  "mine.summary_other": "{count} aktualizacji · {time}",
   "mine.tapToAdd": "Dotknij, aby dodać aktualizację statusu",
   "mine.addMore": "Dodaj do mojego statusu",
-  recent: "Ostatnie aktualizacje",
-  viewed: "Obejrzane aktualizacje",
-  muted: "Wyciszone aktualizacje",
+  "recent": "Ostatnie aktualizacje",
+  "viewed": "Obejrzane aktualizacje",
+  "muted": "Wyciszone aktualizacje",
   "empty.title": "Brak aktualizacji od Twoich kontaktów",
   "empty.text": "Aby zacząć, podziel się myślą, zdjęciem lub krótkim filmem.",
-  mute: "Wycisz aktualizacje",
-  unmute: "Wyłącz wyciszenie aktualizacji",
-  mutedToast: "Wyciszono aktualizacje: {name}",
-  unmutedToast: "Wyłączono wyciszenie aktualizacji: {name}",
-  newUpdate: "Nowa aktualizacja",
+  "mute": "Wycisz aktualizacje",
+  "unmute": "Wyłącz wyciszenie aktualizacji",
+  "mutedToast": "Wyciszono aktualizacje: {name}",
+  "unmutedToast": "Wyłączono wyciszenie aktualizacji: {name}",
+  "newUpdate": "Nowa aktualizacja",
   "tile.photo": "aktualizacja ze zdjęciem",
   "tile.video": "aktualizacja z filmem",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} aktualizacja",
+  "tile.labelMany_other": "{name}: {what}, {count} aktualizacji",
   "tile.labelMany_few": "{name}: {what}, {count} aktualizacje",
   "tile.labelMany_many": "{name}: {what}, {count} aktualizacji",
-  "tile.labelMany_other": "{name}: {what}, {count} aktualizacji",
   "tile.more": "Więcej od {name}",
   "audience.contacts": "Twoje kontakty",
   "audience.except_one": "Twoje kontakty bez {count} osoby",
+  "audience.except_other": "Twoje kontakty bez {count} osób",
   "audience.except_few": "Twoje kontakty bez {count} osób",
   "audience.except_many": "Twoje kontakty bez {count} osób",
-  "audience.except_other": "Twoje kontakty bez {count} osób",
   "audience.only_one": "Tylko {count} osoba",
+  "audience.only_other": "Tylko {count} osoby",
   "audience.only_few": "Tylko {count} osoby",
   "audience.only_many": "Tylko {count} osób",
-  "audience.only_other": "Tylko {count} osoby",
   "audience.noOne": "Na razie nikt",
   "audience.change": "Zmień",
   "compose.videoType": "Udostępnij film w formacie MP4, WebM lub QuickTime.",
@@ -79,14 +79,14 @@ export const pl: Translation<typeof en> = {
   "story.next": "Następna aktualizacja",
   "story.noViews": "Brak wyświetleń",
   "story.views_one": "{count} wyświetlenie",
+  "story.views_other": "{count} wyświetlenia",
   "story.views_few": "{count} wyświetlenia",
   "story.views_many": "{count} wyświetleń",
-  "story.views_other": "{count} wyświetlenia",
   "story.reactions_one": "{count} reakcja",
+  "story.reactions_other": "{count} reakcji",
   "story.reactions_few": "{count} reakcje",
   "story.reactions_many": "{count} reakcji",
-  "story.reactions_other": "{count} reakcji",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Szybkie reakcje",
   "story.reactWith": "Zareaguj: {emoji}",
   "story.moreReactions": "Więcej reakcji",
@@ -99,14 +99,14 @@ export const pl: Translation<typeof en> = {
   "story.deleteBody": "Zniknie od razu dla wszystkich, którzy mogą ją zobaczyć. Odpowiedzi, które już wysłano, pozostaną w czatach.",
   "story.deleted": "Aktualizacja usunięta",
   "viewers.title_one": "Obejrzane przez {count} osobę",
+  "viewers.title_other": "Obejrzane przez {count} osoby",
   "viewers.title_few": "Obejrzane przez {count} osoby",
   "viewers.title_many": "Obejrzane przez {count} osób",
-  "viewers.title_other": "Obejrzane przez {count} osoby",
   "viewers.views": "Wyświetlenia",
   "viewers.reactions": "Reakcje",
   "viewers.none": "Nikt jeszcze nie obejrzał tej aktualizacji.",
   "viewers.reacted": "Zareagowano: {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Kto może widzieć moje aktualizacje statusu",
   "privacy.contactsSub": "Wszystkie osoby, z którymi czatujesz lub dzwonisz",
   "privacy.except": "Moje kontakty bez…",
@@ -116,9 +116,9 @@ export const pl: Translation<typeof en> = {
   "privacy.onlySub": "Udostępniono: {who}",
   "privacy.onlyEmpty": "Wybierz, kto widzi Twoje aktualizacje",
   "privacy.people_one": "{count} osoba",
+  "privacy.people_other": "{count} osoby",
   "privacy.people_few": "{count} osoby",
   "privacy.people_many": "{count} osób",
-  "privacy.people_other": "{count} osoby",
   "privacy.sharedAll": "Status udostępniony wszystkim Twoim kontaktom",
   "privacy.hiddenFrom": "Status ukryty przed: {who}",
   "privacy.sharedOnly": "Status udostępniony tylko: {who}",
@@ -126,14 +126,14 @@ export const pl: Translation<typeof en> = {
   "privacy.note": "Zmiany dotyczą także aktualizacji, które już udostępniono. Osoba pominięta od razu przestaje je widzieć.",
   "privacy.exceptAll": "Wszystkie Twoje kontakty będą widzieć Twoje aktualizacje",
   "privacy.exceptCount_one": "Twoich aktualizacji nie zobaczy {count} osoba",
+  "privacy.exceptCount_other": "Twoich aktualizacji nie zobaczą {count} osoby",
   "privacy.exceptCount_few": "Twoich aktualizacji nie zobaczą {count} osoby",
   "privacy.exceptCount_many": "Twoich aktualizacji nie zobaczy {count} osób",
-  "privacy.exceptCount_other": "Twoich aktualizacji nie zobaczą {count} osoby",
   "privacy.onlyNone": "Nikt nie będzie widział Twoich aktualizacji",
   "privacy.onlyCount_one": "Twoje aktualizacje zobaczy {count} osoba",
+  "privacy.onlyCount_other": "Twoje aktualizacje zobaczą {count} osoby",
   "privacy.onlyCount_few": "Twoje aktualizacje zobaczą {count} osoby",
   "privacy.onlyCount_many": "Twoje aktualizacje zobaczy {count} osób",
-  "privacy.onlyCount_other": "Twoje aktualizacje zobaczą {count} osoby",
   "privacy.hideFrom": "Ukryj status przed…",
   "privacy.shareWith": "Udostępnij status…",
   "privacy.search": "Szukaj w kontaktach",
@@ -145,11 +145,24 @@ export const pl: Translation<typeof en> = {
   "mine.retryLabel": "Mój status: aktualizacji nie wysłano. Spróbuj ponownie",
   "mine.discard": "Odrzuć aktualizację, której nie wysłano",
   "time.justNow": "Przed chwilą",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Zamknij bez udostępniania",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Czcionka: {name}",
   "compose.backgrounds": "Tła",
+  "bg.teal": "Morski",
+  "bg.green": "Zielony",
+  "bg.blue": "Niebieski",
+  "bg.indigo": "Indygo",
+  "bg.violet": "Fioletowy",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Różowy",
+  "bg.coral": "Koralowy",
+  "bg.orange": "Pomarańczowy",
+  "bg.amber": "Bursztynowy",
+  "bg.slate": "Łupkowy",
+  "bg.midnight": "Granatowy",
+  "bg.cream": "Kremowy",
   "compose.audience": "Kto to widzi: {audience}",
   "compose.tooLongTitle": "Ten film trwa {length}",
   "compose.tooLongText": "Filmy w aktualizacjach mogą trwać maksymalnie {max} s. Wybierz krótszy fragment.",
@@ -161,111 +174,104 @@ export const pl: Translation<typeof en> = {
   "font.mono": "Maszynowa",
   "story.more": "Więcej opcji",
   "story.message": "Napisz do: {name}",
-  "bg.teal": "Morski",
-  "bg.green": "Zielony",
-  "bg.blue": "Niebieski",
-  "bg.indigo": "Indygo",
-  "bg.violet": "Fioletowy",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Różowy",
-  "bg.coral": "Koralowy",
-  "bg.orange": "Pomarańczowy",
-  "bg.amber": "Bursztynowy",
-  "bg.slate": "Łupkowy",
-  "bg.midnight": "Granatowy",
-  "bg.cream": "Kremowy",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Kolaż z {count} zdjęcia od {name}",
+  "story.collageFrom_other": "Kolaż z {count} zdjęcia od {name}",
+  "story.collageFrom_few": "Kolaż z {count} zdjęć od {name}",
+  "story.collageFrom_many": "Kolaż z {count} zdjęć od {name}",
+  "tile.voice": "aktualizacja głosowa",
+  "tile.collage": "aktualizacja z kolażem",
+  "compose.removeLink": "Usuń podgląd linku",
+  "compose.videoSmaller": "Po zmniejszeniu ok. {size}",
+  "mention.list": "Osoby do wspomnienia",
+  "mention.add": "Wspomnij o kimś",
+  "mention.you": "Wspomniano o Tobie",
+  "mention.alert": "{name} wspomniał(a) o Tobie w swoim statusie",
+  "mention.alertBody": "Aktualizacja statusu",
+  "reshare.from": "Udostępniono ponownie od: {name}",
+  "reshare.button": "Udostępnij ponownie",
+  "reshare.failed": "Nie udało się otworzyć tej aktualizacji, aby udostępnić ją ponownie.",
+  "reshare.gone": "Ta aktualizacja nie jest już dostępna.",
+  "sticker.add": "Dodaj pytanie lub ankietę",
+  "sticker.title": "Dodaj naklejkę",
+  "sticker.editTitle": "Zmień naklejkę",
+  "sticker.remove": "Usuń naklejkę",
+  "sticker.kind": "Naklejka",
+  "sticker.question": "Pytanie",
+  "sticker.poll": "Ankieta",
+  "sticker.questionDefault": "Zadaj mi dowolne pytanie",
+  "sticker.questionLabel": "Twoje pytanie",
+  "sticker.questionNote": "Odpowiedzi trafiają do Ciebie jako prywatne wiadomości w Twoich czatach. Nikt inny ich nie widzi.",
+  "sticker.pollQuestion": "Zadaj pytanie",
+  "sticker.pollNote": "Tylko Ty widzisz wyniki i to, kto na co głosował. Głosy są szyfrowane end-to-end.",
+  "sticker.answerPlaceholder": "Napisz coś…",
+  "sticker.answerLabel": "Odpowiedz na pytanie użytkownika {name}",
+  "sticker.answerSend": "Wyślij odpowiedź",
+  "sticker.answerSent": "Wysłano do: {name}",
+  "sticker.answersToChats": "Odpowiedzi trafiają do Twoich czatów",
+  "sticker.votes_one": "{count} głos",
+  "sticker.votes_other": "{count} głosu",
+  "sticker.votes_few": "{count} głosy",
+  "sticker.votes_many": "{count} głosów",
+  "sticker.votesFor_one": "{count} głos",
+  "sticker.votesFor_other": "{count} głosu",
+  "sticker.votesFor_few": "{count} głosy",
+  "sticker.votesFor_many": "{count} głosów",
+  "sticker.noVotes": "Brak głosów",
+  "sticker.onlyOwner": "Wyniki widzi tylko {name}",
+  "sticker.onlyYou": "Wyniki zobaczysz tylko Ty",
+  "sticker.results": "Wyniki ankiety",
+  "sticker.votersFor": "Kto głosował na: {option}",
+  "sticker.voted": "Twój głos: {option}",
+  "voice.title": "Nowa aktualizacja głosowa",
+  "voice.record": "Nagraj aktualizację głosową",
+  "voice.prompt": "Powiedz coś",
+  "voice.hint": "Do {max} sekund",
+  "voice.start": "Rozpocznij nagrywanie",
+  "voice.stop": "Zatrzymaj nagrywanie",
+  "voice.recording": "Nagrywanie…",
+  "voice.ready": "Odsłuchaj, a potem udostępnij",
+  "voice.again": "Nagraj ponownie",
+  "voice.play": "Odtwórz",
+  "voice.pause": "Wstrzymaj",
+  "voice.share": "Udostępnij aktualizację głosową",
+  "collage.open": "Utwórz kolaż",
+  "collage.title": "Nowy kolaż",
+  "collage.layouts": "Układy",
+  "collage.layout.2-cols": "Obok siebie",
+  "collage.layout.2-rows": "Jedno nad drugim",
+  "collage.layout.3-top": "Jedno duże, dwa pod nim",
+  "collage.layout.3-rows": "Trzy rzędy",
+  "collage.layout.3-side": "Jedno wysokie, dwa obok",
+  "collage.layout.4-grid": "Siatka czterech zdjęć",
+  "collage.layout.4-top": "Jedno duże, trzy pod nim",
+  "collage.layout.4-rows": "Cztery rzędy",
+  "collage.layout.5-split": "Dwa u góry, trzy na dole",
+  "collage.layout.5-top": "Jedno duże, cztery pod nim",
+  "collage.layout.6-grid": "Dwa w poziomie, trzy w pionie",
+  "collage.layout.6-tall": "Trzy w poziomie, dwa w pionie",
+  "collage.photo": "Zdjęcie {n} z {count}",
+  "collage.swap": "Zamień z następnym zdjęciem",
+  "collage.remove": "Usuń to zdjęcie",
+  "collage.add": "Dodaj zdjęcia",
+  "collage.share": "Udostępnij kolaż",
+  "collage.tooMany": "Kolaż może mieć najwyżej {max} zdjęć.",
+  "collage.needTwo": "Wybierz od {min} do {max} zdjęć do kolażu.",
   "strip.yourStory": "Twoja relacja",
   "empty.addStory": "Dodaj relację",
   "story.replyPill": "Wyślij wiadomość",
   "story.seenBy": "Wyświetlili",
   "compose.tools": "Narzędzia relacji",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muzyka",
+  "music.add": "Dodaj muzykę",
+  "music.change": "Muzyka: {title}. Zmień",
+  "music.remove": "Usuń muzykę",
+  "music.choose": "Wybierz utwór",
+  "music.chooseNote": "Z muzyki na Twoim telefonie lub komputerze. Wybrane 15 sekund odtwarza się razem z aktualizacją.",
+  "music.tooBig": "Ten plik jest za duży. Wybierz utwór poniżej 60 MB.",
+  "music.unreadable": "Tego pliku nie można odtworzyć. Wybierz inny utwór.",
+  "music.listen": "Posłuchaj",
+  "music.stop": "Zatrzymaj",
+  "music.part": "Fragment utworu, który będzie odtwarzany",
+  "music.dragNote": "Przeciągnij po utworze, aby wybrać 15 sekund do odtwarzania.",
+  "music.another": "Wybierz inny",
 };

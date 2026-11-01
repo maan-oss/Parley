@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const si: Translation<typeof en> = {
-  gone: "මෙම චැට් තවදුරටත් මෙහි නැත.",
-  lockedChat: "අගුල් දැමූ චැට්",
-  groupInfo: "ග්‍රූප් තොරතුරු",
-  contactInfo: "සම්බන්ධතා තොරතුරු",
-  channelInfo: "නාලිකා තොරතුරු",
-  backToChat: "චැට් වෙත ආපසු",
-  them: "ඔවුන්",
-  admin: "පරිපාලක",
-  memberAdmin: "{name}, පරිපාලක",
-  members_one: "සාමාජිකයින් {count}",
-  members_other: "සාමාජිකයින් {count}",
+  "gone": "මෙම චැට් තවදුරටත් මෙහි නැත.",
+  "lockedChat": "අගුල් දැමූ චැට්",
+  "groupInfo": "ග්‍රූප් තොරතුරු",
+  "contactInfo": "සම්බන්ධතා තොරතුරු",
+  "channelInfo": "නාලිකා තොරතුරු",
+  "backToChat": "චැට් වෙත ආපසු",
+  "them": "ඔවුන්",
+  "admin": "පරිපාලක",
+  "memberAdmin": "{name}, පරිපාලක",
+  "members_one": "සාමාජිකයින් {count}",
+  "members_other": "සාමාජිකයින් {count}",
   "subtitle.group_one": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.group_other": "ග්‍රූප් · සාමාජිකයින් {count}",
   "subtitle.channel_one": "නාලිකාව · සාමාජිකයින් {count}",
   "subtitle.channel_other": "නාලිකාව · සාමාජිකයින් {count}",
-  partOf: "{name} හි කොටසකි",
-  editName: "ග්‍රූප් නම සංස්කරණය කරන්න",
-  editDescription: "ග්‍රූප් විස්තරය සංස්කරණය කරන්න",
+  "partOf": "{name} හි කොටසකි",
+  "editName": "ග්‍රූප් නම සංස්කරණය කරන්න",
+  "editDescription": "ග්‍රූප් විස්තරය සංස්කරණය කරන්න",
   "description.add": "ග්‍රූප් විස්තරයක් එකතු කරන්න",
   "description.addHint": "ග්‍රූප් එක කුමක් සඳහාද කියා මිනිසුන්ට කියන්න",
-  groupName: "ග්‍රූප් නම",
-  groupDescription: "ග්‍රූප් විස්තරය",
-  descriptionLabel: "විස්තරය",
-  descriptionHint: "ග්‍රූප් එකේ සියලු දෙනාටත්, එහි ආරාධනා සබැඳිය විවෘත කරන ඕනෑම කෙනෙකුටත් විස්තරය පෙනේ.",
+  "groupName": "ග්‍රූප් නම",
+  "groupDescription": "ග්‍රූප් විස්තරය",
+  "descriptionLabel": "විස්තරය",
+  "descriptionHint": "ග්‍රූප් එකේ සියලු දෙනාටත්, එහි ආරාධනා සබැඳිය විවෘත කරන ඕනෑම කෙනෙකුටත් විස්තරය පෙනේ.",
   "photo.updated": "ග්‍රූප් ඡායාරූපය යාවත්කාලීන කළා",
   "photo.removed": "ග්‍රූප් ඡායාරූපය ඉවත් කළා",
   "action.audio": "හඬ",
   "action.video": "වීඩියෝ",
   "action.schedule": "කාලසටහන",
   "action.addPeople": "පුද්ගලයින් එකතු කරන්න",
-  addNoMatch: "එයට ගැළපෙන කිසිවෙක් Parley හි නැත.",
-  added: "{name} එකතු කළා",
-  addedSomeone: "ඔවුන් එකතු කළා",
-  shortcutAdded: "චැට් වෙත කෙටිමඟ එකතු කළා",
-  shortcutHint: "චැට් වල මුදුනේ පෙන්වයි",
-  disappearingAfter: "{length} කට පසු",
-  permissions: "ග්‍රූප් අවසර",
-  export: "චැට් අපනයනය කරන්න",
+  "addNoMatch": "එයට ගැළපෙන කිසිවෙක් Parley හි නැත.",
+  "added": "{name} එකතු කළා",
+  "addedSomeone": "ඔවුන් එකතු කළා",
+  "shortcutAdded": "චැට් වෙත කෙටිමඟ එකතු කළා",
+  "shortcutHint": "චැට් වල මුදුනේ පෙන්වයි",
+  "disappearingAfter": "{length} කට පසු",
+  "permissions": "ග්‍රූප් අවසර",
+  "export": "චැට් අපනයනය කරන්න",
   "joinApproval.title": "නව සාමාජිකයින් අනුමත කරන්න",
   "joinApproval.onHint": "සබැඳිය හරහා එක්වන අය පරිපාලකයෙකු අනුමත කරන තුරු බලා සිටී.",
   "joinApproval.offHint": "ආරාධනා සබැඳිය ඇති ඕනෑම කෙනෙකුට එක්විය හැක.",
@@ -52,8 +52,8 @@ export const si: Translation<typeof en> = {
   "privacy.onHint": "අපනයනය, ඉදිරියට යැවීම සහ මාධ්‍ය සුරැකීම මෙහි ක්‍රියාවිරහිතයි.",
   "privacy.offHint": "මෙම චැට් එකෙන් අපනයනය, ඉදිරියට යැවීම සහ මාධ්‍ය සුරැකීම නවත්වන්න.",
   "privacy.adminsOnly": "මෙය වෙනස් කළ හැක්කේ පරිපාලකයින්ට පමණි.",
-  exported: "චැට් අපනයනය කළා",
-  exportFile: "{name} - චැට් අපනයනය.txt",
+  "exported": "චැට් අපනයනය කළා",
+  "exportFile": "{name} - චැට් අපනයනය.txt",
   "media.title": "මාධ්‍ය, සබැඳි සහ ලේඛන",
   "media.none": "තවම ඡායාරූප බෙදාගෙන නැත",
   "media.photos_one": "ඡායාරූප {count}",
@@ -71,6 +71,13 @@ export const si: Translation<typeof en> = {
   "encryption.explain": "මෙම අංක {name} ගේ දුරකථනයේ ඇති අංක සමඟ සසඳන්න. ගැලපේ නම්, ඔබ දෙදෙනා පමණක් මෙම චැට් කියවිය හැක.",
   "encryption.working": "අංකය ගණනය කරමින්…",
   "encryption.failed": "අංකය ගණනය කළ නොහැකි විය. මදක් පසු නැවත උත්සාහ කරන්න.",
+  "encryption.groupTitle": "පණිවිඩ සහ ඇමතුම් අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
+  "encryption.groupExplain": "මෙම ග්‍රූප් එකේ සිටින අයට පමණක් ඒවා කියවීමට, ඇසීමට හෝ බෙදා ගැනීමට හැකිය. Parley සේවාදායකයට පවා නොහැක.",
+  "encryption.groupSealed": "අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
+  "encryption.groupMessages": "පණිවිඩ, ඡායාරූප, වීඩියෝ, හඬ පණිවිඩ සහ ලේඛන",
+  "encryption.groupPolls": "ඡන්ද විමසීම් සහ බෙදාගත් ස්ථාන",
+  "encryption.groupCalls": "හඬ සහ වීඩියෝ ඇමතුම්",
+  "encryption.groupName": "ග්‍රූප් එකේ නම සහ විස්තරය",
   "block.title": "{name} අවහිර කරන්නද?",
   "block.body": "ඔවුන්ට ඔබට පණිවිඩ යැවිය හෝ ඇමතිය නොහැක, ඔබේ යාවත්කාලීන එකිනෙකාට නොපෙනේ.",
   "block.action": "අවහිර කරන්න",
@@ -178,8 +185,8 @@ export const si: Translation<typeof en> = {
   "media.emptyDocsText": "මෙම චැට් එකේ බෙදාගත් ලේඛන මෙහි දිස් වේ.",
   "media.emptyLinks": "තවම සබැඳි නැත",
   "media.emptyLinksText": "මෙම චැට් එකේ යවන ලද සබැඳි මෙහි දිස් වේ.",
-  starredNone: "කිසිවක් නැත",
-  bannerView: "{name} ගේ බැනරය බලන්න",
+  "starredNone": "කිසිවක් නැත",
+  "bannerView": "{name} ගේ බැනරය බලන්න",
   "section.chat": "චැට් සැකසීම්",
   "section.privacy": "රහස්‍යතාව සහ ආරක්ෂාව",
   "mute.offHint": "ශබ්ද සහ ඇඟවීම් ක්‍රියාත්මකයි",
@@ -227,11 +234,11 @@ export const si: Translation<typeof en> = {
   "export.incEvents": "ග්‍රූප් සිදුවීම්, උදා: කවුරුන් එක්වූ හෝ ඉවත් වූ",
   "export.incMedia": "ඡායාරූප, වීඩියෝ සහ ගොනු නම පමණක්",
   "export.incPrivate": "මෙම උපාංගයේ සුරැකී ඇත. කිසිවෙකුට දැනුම් නොදේ.",
-  addedTo: "ඔබ {name} ව {group} වෙත එකතු කළා",
-  nameHint: "ග්‍රූප් එකේ සියලු දෙනාටම නව නම පෙනේ, එය ඔබ වෙනස් කළ බව කියන පේළියක් සමඟ.",
-  nameSaved: "ග්‍රූප් නම යාවත්කාලීන කළා",
-  descriptionSaved: "විස්තරය යාවත්කාලීන කළා",
-  descriptionRemoved: "විස්තරය ඉවත් කළා",
+  "addedTo": "ඔබ {name} ව {group} වෙත එකතු කළා",
+  "nameHint": "ග්‍රූප් එකේ සියලු දෙනාටම නව නම පෙනේ, එය ඔබ වෙනස් කළ බව කියන පේළියක් සමඟ.",
+  "nameSaved": "ග්‍රූප් නම යාවත්කාලීන කළා",
+  "descriptionSaved": "විස්තරය යාවත්කාලීන කළා",
+  "descriptionRemoved": "විස්තරය ඉවත් කළා",
   "report.titleName": "{name} වාර්තා කරන්න",
   "report.introContact": "කුමක් වැරදිද? ආසන්නතම හේතුව තෝරන්න. ඔබ ඔවුන් වාර්තා කළ බව {name} ට දැනුම් නොදේ.",
   "report.introGroup": "කුමක් වැරදිද? ආසන්නතම හේතුව තෝරන්න. ඔබ එය වාර්තා කළ බව ග්‍රූප් එකට දැනුම් නොදේ.",
@@ -303,55 +310,48 @@ export const si: Translation<typeof en> = {
   "delete.reportText": "Parley වෙත කුමක් වැරදිද කියන්න, ඉන්පසු චැට් එක මකන්න.",
   "delete.groupReport": "වාර්තා කර, ඉවත් වී මකන්න",
   "delete.groupReportText": "ඔබ යාමට පෙර Parley වෙත කුමක් වැරදිද කියන්න.",
-  "encryption.groupTitle": "පණිවිඩ සහ ඇමතුම් අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
-  "encryption.groupExplain": "මෙම ග්‍රූප් එකේ සිටින අයට පමණක් ඒවා කියවීමට, ඇසීමට හෝ බෙදා ගැනීමට හැකිය. Parley සේවාදායකයට පවා නොහැක.",
-  "encryption.groupSealed": "අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
-  "encryption.groupMessages": "පණිවිඩ, ඡායාරූප, වීඩියෝ, හඬ පණිවිඩ සහ ලේඛන",
-  "encryption.groupPolls": "ඡන්ද විමසීම් සහ බෙදාගත් ස්ථාන",
-  "encryption.groupCalls": "හඬ සහ වීඩියෝ ඇමතුම්",
-  "encryption.groupName": "ග්‍රූප් එකේ නම සහ විස්තරය",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "දැනුම්දීම්",
+  "notify.tone": "පණිවිඩ හඬ",
+  "notify.default": "පෙරනිමි ({name})",
+  "notify.silent": "නිහඬ",
+  "notify.silentHint": "ශබ්දයක් හෝ කම්පනයක් නැත; දැනුම්දීම් නිහඬව පැමිණේ",
+  "notify.play": "{name} වාදනය කරන්න",
+  "notify.vibrate": "කම්පනය",
+  "notify.vibrateDefault": "පෙරනිමි",
+  "notify.vibrateOff": "ක්‍රියාවිරහිත",
+  "notify.vibrateShort": "කෙටි",
+  "notify.vibrateLong": "දිගු",
+  "notify.vibrateNone": "මෙම උපාංගය Parley සඳහා කම්පනය නොවේ. තේරීම ඔබේ දුරකථනයට තවමත් අදාළ වේ.",
+  "notify.vibrateHint": "Parley විවෘතව ඇති විට මෙම චැට් එකේ පණිවිඩයක් මෙලෙස කම්පනය වන අතර, දුරකථනය ඉඩ දෙන තැන එහි දැනුම්දීම්ද එසේම වේ.",
+  "notify.summary": "{tone} · {vibration} කම්පනය",
+  "notify.note": "මෙම චැට් එකට පමණි, ඔබේ සියලු උපාංගවල. Parley වසා ඇති විට දැනුම්දීම් දුරකථනයේම ශබ්දය භාවිත කරන අතර, චැට් එක නිහඬ ලෙස සකසා ඇති විට නිහඬව පැමිණේ.",
+  "common.title_one": "පොදු ග්‍රූප් {count}",
+  "common.title_other": "පොදු ග්‍රූප් {count}",
+  "common.none": "පොදු ග්‍රූප් නැත",
+  "common.create": "{name} සමඟ ග්‍රූප් එකක් සාදන්න",
+  "common.all_one": "සියල්ල බලන්න ({count})",
+  "common.all_other": "සියල්ල බලන්න ({count})",
+  "common.less": "අඩුවෙන් පෙන්වන්න",
+  "common.justYou": "ඔබ සහ {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "ප්‍රතික්‍රියා",
+  "encryption.groupOpen": "තවම අන්ත-සිට-අන්ත සංකේතනය කර නැත: ග්‍රූප් ඡායාරූපය, ග්‍රූප් එකේ සිටින්නන් සහ එහි පරිපාලකයින් කවුද යන්න, සහ කුමන පණිවිඩ ඉහළින් තබා ඇත්ද යන්න (ඒවායේ ඇති දේ නොවේ).",
+  "encryption.tabCode": "කේතය",
+  "encryption.tabScan": "ස්කෑන් කරන්න",
+  "encryption.qrLabel": "{name} සමඟ ඔබේ ආරක්ෂක අංකය, QR කේතයක් ලෙස",
+  "encryption.explainScan": "{name} ගේ දුරකථනයේ ඇති කේතය ස්කෑන් කරන්න, නැතහොත් අංක සසඳන්න. ඒවා ගැලපේ නම්, මෙම චැට් කියවිය හැක්කේ ඔබ දෙදෙනාට පමණි.",
+  "encryption.verified": "සත්‍යාපනය කළා",
+  "encryption.unverify": "ඉවත් කරන්න",
+  "encryption.markVerified": "සත්‍යාපිත ලෙස සලකුණු කරන්න",
+  "encryption.pointCamera": "{name} ගේ දුරකථනයේ ඇති කේතය වෙත කැමරාව යොමු කරන්න",
+  "encryption.scanAgain": "නැවත ස්කෑන් කරන්න",
+  "encryption.scan.match": "ආරක්ෂක අංකය සත්‍යාපනය විය",
+  "encryption.scan.matchBody": "එය {name} ගේ එකට ගැලපේ. ඔබ දෙදෙනා අතර වෙනත් කිසිවෙක් නැත.",
+  "encryption.scan.mismatch": "අංක ගැලපෙන්නේ නැත",
+  "encryption.scan.mismatchBody": "එය ඔබ සමඟ {name} ගේ චැට් එකේ කේතය බව තහවුරු කරගන්න. ඔබ දෙදෙනාගෙන් කෙනෙක් අලුත් තැනක පිවිසුණා නම්, මෙය වසා දෙදෙනාගේම දුරකථනවල නැවත විවෘත කරන්න.",
+  "encryption.scan.other": "එය ආරක්ෂක අංකයක් නොවේ",
+  "encryption.scan.otherBody": "{name} ට ඔබේ චැට් එකේ ආරක්ෂක අංකය විවෘත කර කේතය පෙන්වන්නැයි කියන්න.",
+  "encryption.scan.noCamera": "කැමරාව නොමැත",
+  "encryption.scan.noCameraBody": "Parley සඳහා කැමරාවට ඉඩ දෙන්න, නැතහොත් ඒ වෙනුවට {name} සමඟ අංක සසඳන්න.",
 };

@@ -41,6 +41,6 @@ export const ca: Translation<typeof en> = {
   "check.twoStep": "Escrigui el codi de la seva aplicació d’autenticació.",
   "recover.title": "Restableixi la contrasenya",
   "recover.text": "Utilitzi el codi de recuperació que va desar en crear el compte i, després, triï una contrasenya nova.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Escrigui primer el seu nom d’usuari. Un codi de recuperació només funciona amb el nom d’usuari al qual pertany.",
+  "recovery.downloaded": "Descarregat",
 };

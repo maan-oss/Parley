@@ -45,8 +45,8 @@ export const pa: Translation<typeof en> = {
   "interestGroup.home": "ਖਾਣਾ, ਘਰ ਅਤੇ ਪਰਿਵਾਰ",
   "interestGroup.learn": "ਸਿੱਖਿਆ ਅਤੇ ਕੰਮ",
   "interestGroup.world": "ਯਾਤਰਾ ਅਤੇ ਭਾਈਚਾਰਾ",
-  within: "{km} ਕਿਲੋਮੀਟਰ ਦੇ ਅੰਦਰ",
-  kmUnder: "1 ਕਿਲੋਮੀਟਰ ਤੋਂ ਘੱਟ",
+  "within": "{km} ਕਿਲੋਮੀਟਰ ਦੇ ਅੰਦਰ",
+  "kmUnder": "1 ਕਿਲੋਮੀਟਰ ਤੋਂ ਘੱਟ",
   "range.km": "{km} ਕਿਲੋਮੀਟਰ",
   "range.2": "ਤੁਹਾਡਾ ਮੁਹੱਲਾ",
   "range.10": "ਤੁਹਾਡਾ ਇਲਾਕਾ",
@@ -131,8 +131,8 @@ export const pa: Translation<typeof en> = {
   "reason.mutual_other": "{count} ਸਾਂਝੇ ਦੋਸਤ",
   "sayHi.title": "{name} ਨੂੰ ਹੈਲੋ ਕਹੋ",
   "sayHi.text": "ਜੇ ਚਾਹੋ ਤਾਂ ਇੱਕ ਛੋਟਾ ਨੋਟ ਜੋੜੋ। {name} ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਕਰ ਸਕਦਾ ਹੈ। ਜੇ ਉਹ ਨਾਂਹ ਕਹੇ, ਤਾਂ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦੱਸਿਆ ਜਾਂਦਾ, ਅਤੇ ਤੁਸੀਂ {days} ਦਿਨਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਪੁੱਛ ਸਕਦੇ ਹੋ।",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "ਉਹ ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਕਰ ਸਕਦੇ ਹਨ। ਨਾਂਹ ਕਹਿਣ 'ਤੇ ਗੱਲ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ, ਅਤੇ ਤੁਸੀਂ {days} ਦਿਨਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਪੁੱਛ ਸਕਦੇ ਹੋ।",
+  "sayHi.noteLabel": "ਚਾਹੋ ਤਾਂ ਇੱਕ ਛੋਟਾ ਨੋਟ ਜੋੜੋ",
   "sayHi.note": "ਤੁਹਾਡਾ ਨੋਟ",
   "sayHi.notePlaceholder": "ਤੁਸੀਂ ਕਿਸ ਬਾਰੇ ਗੱਲ ਕਰਨਾ ਚਾਹੋਗੇ?",
   "sayHi.count": "{max} ਵਿੱਚੋਂ {count}",

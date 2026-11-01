@@ -327,4 +327,11 @@ export const id: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chat dihapus dari favorit",
   "select.unfavourited_other": "{count} chat dihapus dari favorit",
   "alert.reacted": "Memberi reaksi ke pesan Anda",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

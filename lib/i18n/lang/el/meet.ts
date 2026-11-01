@@ -31,7 +31,7 @@ export const el: Translation<typeof en> = {
   "interest.dance": "Χορός",
   "interest.singing": "Τραγούδι",
   "interest.tv": "Τηλεοπτικές σειρές",
-  "interest.anime": "Anime",
+  "interest.anime": "Άνιμε",
   "interest.writing": "Γραφή",
   "interest.fashion": "Μόδα",
   "interest.science": "Επιστήμη",
@@ -45,9 +45,9 @@ export const el: Translation<typeof en> = {
   "interestGroup.home": "Φαγητό, σπίτι και οικογένεια",
   "interestGroup.learn": "Μάθηση και εργασία",
   "interestGroup.world": "Ταξίδια και κοινότητα",
-  within: "Σε ακτίνα {km} km",
-  kmUnder: "Λιγότερο από 1 km",
-  "range.km": "{km} km",
+  "within": "Σε ακτίνα {km} km",
+  "kmUnder": "Λιγότερο από 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Η γειτονιά σας",
   "range.10": "Η περιοχή σας",
   "range.25": "Η πόλη σας",
@@ -131,8 +131,8 @@ export const el: Translation<typeof en> = {
   "reason.mutual_other": "{count} κοινοί φίλοι",
   "sayHi.title": "Πείτε γεια στον/στην {name}",
   "sayHi.text": "Προσθέστε μια σύντομη σημείωση, αν θέλετε. {name} μπορεί να δεχτεί ή να απορρίψει. Αν πει όχι, κανείς άλλος δεν ενημερώνεται, και μπορείτε να ξαναρωτήσετε μετά από {days} ημέρες.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Μπορεί να δεχτεί ή να απορρίψει. Αν πει όχι, δεν πάει παραπέρα, και μπορείτε να ξαναρωτήσετε μετά από {days} ημέρες.",
+  "sayHi.noteLabel": "Προσθέστε μια σύντομη σημείωση, αν θέλετε",
   "sayHi.note": "Η σημείωσή σας",
   "sayHi.notePlaceholder": "Τι θα θέλατε να συζητήσετε;",
   "sayHi.count": "{count} από {max}",

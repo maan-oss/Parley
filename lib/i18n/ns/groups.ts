@@ -72,6 +72,8 @@ export const en = {
   "admin.onlyAdmins": "Only admins",
   "admin.note": "Admins can always do all of these. Changes show up in the group for everyone.",
   "admin.tags": "Set member tags",
+  "admin.viral": "Share messages forwarded many times",
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.",
   "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.",
   // Member tags (components/parley/member-tags.tsx).
   "tags.yours": "Your member tag",

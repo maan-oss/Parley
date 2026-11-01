@@ -14,6 +14,23 @@ export const af: Translation<typeof en> = {
   "backup.mismatch": "Die twee wagfrases stem nie ooreen nie.",
   "backup.nothing": "Daar is nog geen boodskappe op hierdie blaaier om te rugsteun nie.",
   "backup.failed": "Iets het met die rugsteun verkeerd gegaan. Probeer weer.",
+  "cloudBackup.keyShort": "’n Herstelsleutel is 64 syfers. Maak seker u het dit almal ingetik.",
+  "cloudBackup.keyLong": "Dit is meer as 64 syfers. Kyk of daar ekstra syfers in die sleutel is.",
+  "cloudBackup.keyTypo": "Een van die syfers is verkeerd. Gaan die sleutel groep vir groep na.",
+  "cloudBackup.keyLetters": "’n Herstelsleutel bestaan net uit syfers. Gaan na wat u ingetik het.",
+  "cloudBackup.wrongKey": "Daardie sleutel maak nie hierdie rugsteun oop nie. Dit kan ’n sleutel wees van voordat dit verander is.",
+  "cloudBackup.wrongPasskey": "Daardie passkey maak nie hierdie rugsteun oop nie. Gebruik die een waarmee u dit gesluit het.",
+  "cloudBackup.damaged": "Hierdie rugsteun is beskadig en kan nie herstel word nie. Maak ’n nuwe een vanaf ’n toestel wat u kletse het.",
+  "cloudBackup.newer": "Hierdie rugsteun is deur ’n nuwer weergawe van Parley gemaak. Werk Parley op en probeer dan weer.",
+  "cloudBackup.tooOld": "Hierdie rugsteun is te oud vir hierdie weergawe van Parley om te herstel.",
+  "cloudBackup.none": "Daar is geen rugsteun vir hierdie rekening nie.",
+  "cloudBackup.noKey": "Hierdie toestel kan die rugsteun nog nie oopmaak nie. Voer u herstelsleutel in of gebruik u passkey.",
+  "cloudBackup.tooLarge": "U rugsteun is groter as wat Parley kan hou.",
+  "cloudBackup.tooMany": "U het hierdie uur baie keer ’n rugsteun gemaak. Probeer later weer.",
+  "cloudBackup.network": "Kon nie Parley bereik nie. Kontroleer u verbinding en probeer weer.",
+  "cloudBackup.passkeyCancelled": "Die passkey is nie gebruik nie. Probeer weer wanneer u gereed is.",
+  "cloudBackup.passkeyUnsupported": "Hierdie passkey of blaaier kan nie ’n rugsteun sluit nie. Gebruik eerder ’n herstelsleutel.",
+  "cloudBackup.failed": "Iets het met die rugsteun skeefgeloop. Probeer weer.",
   "meet.invalid": "Dit kon nie gestoor word nie. Kontroleer u tale, belangstellings en streek, en probeer weer.",
   "meet.lookupLimit": "Te veel pleksoektogte op een slag. Wag ’n minuut en probeer weer.",
   "meet.placeFailed": "Parley kon daardie plek nie vind nie. Probeer die naam van ’n naby dorp of stad.",
@@ -32,7 +49,7 @@ export const af: Translation<typeof en> = {
   "meet.translateOff": "Vertaling is nie op hierdie Parley-bediener opgestel nie.",
   "meet.translateLimit": "Te veel vertalings op een slag. Wag ’n minuut en probeer weer.",
   "meet.translateTooLong": "Hierdie boodskap is te lank om te vertaal.",
-  network: "Iets het verkeerd gegaan. Kontroleer u verbinding en probeer weer.",
+  "network": "Iets het verkeerd gegaan. Kontroleer u verbinding en probeer weer.",
   "auth.nameMissing": "Voeg u naam by.",
   "auth.handleInvalid": "Gebruikersname gebruik 3–24 letters, syfers, punte of onderstrepings.",
   "auth.passwordShort": "Gebruik ten minste {min} karakters vir u wagwoord.",
@@ -91,6 +108,16 @@ export const af: Translation<typeof en> = {
   "calls.mediaFailed": "Parley kon nie hierdie oproep verbind nie. Verlaat dit en sluit weer aan.",
   "calls.openLink": "Maak die oproepskakel oop om by hierdie oproep aan te sluit.",
   "calls.onlyCreator": "Net die persoon wat hierdie skakel gemaak het, kan dit herroep.",
+  "calls.onlyCreatorApproves": "Net die persoon wat hierdie skakel gemaak het, kan mense inlaat.",
+  "calls.onlyCreatorRemoves": "Net die persoon wat hierdie skakel gemaak het, kan mense uit die oproep verwyder.",
+  "calls.removedFromCall": "U is uit hierdie oproep verwyder.",
+  "calls.waitApproval": "Wag vir die gasheer om u in te laat.",
+  "calls.lobbyFull": "Te veel mense wag om by hierdie oproep aan te sluit. Probeer later weer.",
+  "calls.guestSignedIn": "U is by Parley aangemeld. Sluit eerder met u rekening aan.",
+  "calls.guestName": "Tik u naam om aan te sluit.",
+  "calls.reasonEmpty": "Sê of tik eers waarom u bel.",
+  "calls.reminderUnavailable": "Hierdie herinnering kan nie gestel word nie.",
+  "calls.reminderTime": "Kies ’n tyd van een minuut tot 30 dae van nou af.",
   "calls.signInToJoin": "Meld aan om by hierdie oproep aan te sluit.",
   "calls.notMember": "U is nie in hierdie groep nie.",
   "device.tooManyWrong_one": "Te veel verkeerde kodes. Wag {count} minuut en probeer weer.",
@@ -146,6 +173,11 @@ export const af: Translation<typeof en> = {
   "chats.notInList": "Daardie klets is nie in u lys nie.",
   "chats.lockFromInfo": "Sluit of ontsluit ’n klets vanaf sy inligtingskerm.",
   "chats.muteUnavailable": "Daardie demplengte is nie beskikbaar nie.",
+  "chats.favoritesUnavailable": "Gunstelinge kon nie gestoor word nie.",
+  "chats.reminderUnavailable": "Daardie herinnering kon nie gestel word nie.",
+  "chats.reminderTime": "Kies ’n tyd wat nog nie verby is nie.",
+  "chats.remindersFull": "U het {max} herinnerings wat wag. Verwyder eers een.",
+  "chats.reminderLocked": "Hierdie toestel kan nog nie herinnerings stel nie. Maak Parley eers op een van u ander toestelle oop, sodat dit die sleutel na hierdie toestel kan stuur.",
   "message.kindUnsupported": "Daardie soort boodskap word nie ondersteun nie.",
   "message.tooLong": "Daardie boodskap is te lank.",
   "message.notSent": "Nie gestuur nie. Kontroleer u verbinding en probeer weer.",
@@ -158,6 +190,9 @@ export const af: Translation<typeof en> = {
   "e2e.historyGone": "Daardie versoek is verby, so vroeëre boodskappe kan nou nie met hierdie toestel gedeel word nie.",
   "e2e.historyTaken": "’n Ander toestel deel reeds vroeëre boodskappe met hierdie toestel.",
   "e2e.historyFailed": "Vroeëre boodskappe kon nie gedeel word nie. Probeer weer vanaf hierdie toestel.",
+  "e2e.groupDevices": "Iemand in hierdie groep het ’n nuwe toestel, so die boodskap is nie gestuur nie. Probeer dit weer stuur.",
+  "e2e.groupRotate": "Hierdie groep het verander terwyl die boodskap op pad was, so dit is nie gestuur nie. Probeer dit weer stuur.",
+  "e2e.groupTooMany": "Te veel nuwe enkripsiesleutels in die afgelope uur. Probeer later weer.",
   "message.empty": "Skryf iets om te stuur.",
   "message.nothingToChange": "Niks om te verander nie.",
   "message.gone": "Daardie boodskap is nie meer in hierdie klets nie.",
@@ -166,11 +201,13 @@ export const af: Translation<typeof en> = {
   "message.cantEdit": "Daardie boodskap kan nie gewysig word nie.",
   "message.notPoll": "Dit is nie ’n peiling nie.",
   "message.notEvent": "Dit is nie ’n geleentheid nie.",
+  "message.notPayment": "Dit is nie ’n betaalkaart nie.",
   "passkey.limit": "U kan tot {max} passkeys hou. Verwyder een om ’n ander by te voeg.",
   "passkey.failed": "Daardie passkey kon nie nagegaan word nie. Probeer weer.",
   "passkey.notFound": "Daardie passkey is nie aan u rekening gekoppel nie.",
   "passkey.signInFailed": "Daardie passkey het nie gewerk nie. Probeer weer, of meld aan met u wagwoord.",
   "message.rsvpChoice": "Daardie antwoord is nie een van die keuses nie.",
+  "message.eventChatsOnly": "Geleenthede kan in groepe en een-tot-een-klets geskep word.",
   "message.eventTitle": "Gee die geleentheid ’n naam, tot 120 karakters.",
   "message.eventTime": "Kies ’n tyd wat nog nie verby is nie, binne die volgende twee jaar.",
   "message.eventPlace": "Die plek is te lank. Hou dit onder 120 karakters.",
@@ -203,6 +240,10 @@ export const af: Translation<typeof en> = {
   "media.micMissing": "Geen mikrofoon is gevind nie. Koppel een en probeer weer.",
   "media.micUnsupported": "Hierdie blaaier kan nie hier klank opneem nie. Stemboodskappe benodig ’n veilige (HTTPS) verbinding.",
   "media.voiceLimit": "Die opname het die limiet van {mb} MB bereik, so dit het daar gestop.",
+  "media.cameraDenied": "Parley kan nie u kamera of mikrofoon gebruik nie. Laat dit vir hierdie webwerf toe in u blaaier se instellings, en probeer dan weer.",
+  "media.cameraMissing": "Geen kamera is gevind nie. Koppel een en probeer weer.",
+  "media.cameraBusy": "U kamera word deur ’n ander program gebruik. Maak dit toe en probeer weer.",
+  "media.cameraUnsupported": "Hierdie blaaier kan nie hier video opneem nie. Videoboodskappe benodig ’n veilige (HTTPS) verbinding.",
   "media.gifInvalid": "Daardie GIF kan nie gebruik word nie.",
   "media.gifNotLoaded": "Daardie GIF kon nie gelaai word nie.",
   "media.gifTooBig": "Daardie GIF is te groot.",
@@ -244,6 +285,11 @@ export const af: Translation<typeof en> = {
   "groups.pickToAdd": "Kies iemand om by te voeg.",
   "groups.addAdminsOnly": "Net admins kan mense by hierdie groep voeg.",
   "groups.leaveDirect": "U kan nie ’n een-tot-een-klets verlaat nie.",
+  "groups.tagsUnavailable": "Lidetikette is nie in hierdie groep beskikbaar nie.",
+  "groups.tagNotMember": "Daardie persoon is nie meer in hierdie groep nie.",
+  "groups.tagAdminsOnly": "Net admins kan lidetikette in hierdie groep stel.",
+  "groups.shareUnavailable": "Daardie boodskappe kon nie gedeel word nie.",
+  "groups.shareTooLate": "Onlangse boodskappe kan net gedeel word wanneer mense bygevoeg word.",
   "invite.groupsOnly": "Uitnodigingskakels is vir groepe.",
   "invite.adminsOnly": "Net admins kan mense na hierdie groep uitnooi.",
   "invite.pickSomeone": "Kies iemand om uit te nooi.",
@@ -268,6 +314,12 @@ export const af: Translation<typeof en> = {
   "contacts.youBlocked": "U het hierdie kontak geblokkeer. Ontblokkeer hulle om ’n klets te begin.",
   "contacts.cantBlock": "Daardie persoon kan nie geblokkeer word nie.",
   "bump.gone": "Daardie stamp het verval. Stamp die foonne weer teen mekaar.",
+  "qr.invalid": "Hierdie QR-kode is nie meer geldig nie. Vra vir ’n nuwe een.",
+  "qr.ownCode": "Dit is u eie QR-kode.",
+  "qr.notParley": "Daardie QR-kode is nie ’n Parley-kode nie.",
+  "qr.noCode": "Geen QR-kode is in daardie foto gevind nie. Probeer een waarin die kode skerp is en meer van die prent vul.",
+  "qr.photoUnreadable": "Daardie foto kan nie oopgemaak word nie.",
+  "qr.cameraUnavailable": "Die kamera is nie beskikbaar nie. Skandeer eerder vanaf ’n foto.",
   "settings.toneUnavailable": "Daardie toon is nie beskikbaar nie.",
   "settings.timerUnavailable": "Daardie tydhouer is nie beskikbaar nie.",
   "settings.downloadUnavailable": "Daardie aflaaikeuse is nie beskikbaar nie.",
@@ -288,10 +340,13 @@ export const af: Translation<typeof en> = {
   "status.reactOwn": "U kan nie op u eie opdatering reageer nie.",
   "status.replyOwn": "U kan nie op u eie opdatering antwoord nie.",
   "status.replyInChat": "Antwoord op ’n opdatering in u klets met die persoon wat dit gedeel het.",
+  "status.voteOwn": "U kan nie op u eie peiling stem nie.",
+  "status.videoTooBig": "Daardie video is te groot om te deel, selfs nadat dit kleiner gemaak is. Videoopdaterings kan tot {mb} MB wees.",
   "status.cantMute": "Daardie kan nie gedemp word nie.",
   "calls.pickPerson": "Kies iemand om te bel.",
   "calls.pickTime": "Kies ’n tyd.",
   "calls.scheduledGone": "Daardie oproep bestaan nie meer nie.",
+  "appLock.storage": "Hierdie blaaier hou nie die programslot-PIN nie, so die programslot kan nie hier aangeskakel word nie.",
   "pin.notSet": "Stel eers ’n kletsslot-PIN.",
   "pin.digitsPin": "Gebruik 4 tot 6 syfers vir u PIN.",
   "pin.digitsNew": "Gebruik 4 tot 6 syfers vir u nuwe PIN.",
@@ -300,78 +355,22 @@ export const af: Translation<typeof en> = {
   "pin.wrongWait_one": "Verkeerde PIN. Te veel pogings, so wag {count} sekonde voor die volgende een.",
   "pin.wrongWait_other": "Verkeerde PIN. Te veel pogings, so wag {count} sekondes voor die volgende een.",
   "export.unreadable": "U data kon nie gelees word nie.",
-  "appLock.storage": "Hierdie blaaier hou nie die programslot-PIN nie, so die programslot kan nie hier aangeskakel word nie.",
-  "calls.onlyCreatorApproves": "Net die persoon wat hierdie skakel gemaak het, kan mense inlaat.",
-  "calls.onlyCreatorRemoves": "Net die persoon wat hierdie skakel gemaak het, kan mense uit die oproep verwyder.",
-  "calls.removedFromCall": "U is uit hierdie oproep verwyder.",
-  "calls.waitApproval": "Wag vir die gasheer om u in te laat.",
-  "calls.lobbyFull": "Te veel mense wag om by hierdie oproep aan te sluit. Probeer later weer.",
-  "calls.guestSignedIn": "U is by Parley aangemeld. Sluit eerder met u rekening aan.",
-  "calls.guestName": "Tik u naam om aan te sluit.",
-  "calls.reasonEmpty": "Sê of tik eers waarom u bel.",
-  "calls.reminderUnavailable": "Hierdie herinnering kan nie gestel word nie.",
-  "calls.reminderTime": "Kies ’n tyd van een minuut tot 30 dae van nou af.",
-  "media.cameraDenied": "Parley kan nie u kamera of mikrofoon gebruik nie. Laat dit vir hierdie webwerf toe in u blaaier se instellings, en probeer dan weer.",
-  "media.cameraMissing": "Geen kamera is gevind nie. Koppel een en probeer weer.",
-  "media.cameraBusy": "U kamera word deur ’n ander program gebruik. Maak dit toe en probeer weer.",
-  "media.cameraUnsupported": "Hierdie blaaier kan nie hier video opneem nie. Videoboodskappe benodig ’n veilige (HTTPS) verbinding.",
-  "qr.invalid": "Hierdie QR-kode is nie meer geldig nie. Vra vir ’n nuwe een.",
-  "qr.ownCode": "Dit is u eie QR-kode.",
-  "qr.notParley": "Daardie QR-kode is nie ’n Parley-kode nie.",
-  "qr.noCode": "Geen QR-kode is in daardie foto gevind nie. Probeer een waarin die kode skerp is en meer van die prent vul.",
-  "qr.photoUnreadable": "Daardie foto kan nie oopgemaak word nie.",
-  "qr.cameraUnavailable": "Die kamera is nie beskikbaar nie. Skandeer eerder vanaf ’n foto.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Daardie kanaal is nie meer hier nie. Kontroleer die skakel.",
+  "channels.invalid": "Dit kon nie gestoor word nie. Kontroleer die naam en beskrywing en probeer dan weer.",
+  "channels.nameRequired": "Gee die kanaal ’n naam.",
+  "channels.nameTooLong": "’n Kanaalnaam mag hoogstens {max} karakters wees.",
+  "channels.descriptionTooLong": "’n Beskrywing mag hoogstens {max} karakters wees.",
+  "channels.tooMany": "U het dit te veel keer gedoen. Wag ’n bietjie en probeer dan weer.",
+  "channels.notOwner": "Net die eienaar kan in hierdie kanaal plaas.",
+  "channels.followFirst": "Volg hierdie kanaal om die plasings te lees en daarop te reageer.",
+  "channels.ownerCannotUnfollow": "Die eienaar kan nie sy eie kanaal ontvolg nie.",
+  "channels.bodyRequired": "Skryf iets, of voeg ’n prent by, voordat u plaas.",
+  "channels.bodyTooLong": "’n Plasing mag hoogstens {max} karakters wees.",
+  "channels.mediaMissing": "Daardie prent het nie klaar opgelaai nie. Heg dit weer aan.",
+  "channels.mediaNotImage": "Net prente kan aan ’n plasing geheg word.",
+  "channels.mediaUsed": "Daardie prent is reeds geplaas.",
+  "channels.emojiInvalid": "Dit is nie ’n enkele emoji nie.",
+  "channels.postNotFound": "Daardie plasing is nie meer hier nie.",
+  "e2e.directDevices": "Hierdie persoon het ’n nuwe toestel, so die boodskap is nie gestuur nie. Probeer dit weer stuur.",
+  "channels.editWindowClosed": "’n Plasing kan tot 30 dae nadat dit geplaas is, gewysig word.",
 };

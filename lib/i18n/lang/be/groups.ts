@@ -20,9 +20,9 @@ export const be: Translation<typeof en> = {
   "join.invalidTitle": "Гэта запрашальная спасылка больш не дзейнічае",
   "join.invalidText": "Папрасіце ў кагосьці з групы новую.",
   "join.members_one": "{count} удзельнік",
+  "join.members_other": "{count} удзельнікаў",
   "join.members_few": "{count} удзельнікі",
   "join.members_many": "{count} удзельнікаў",
-  "join.members_other": "{count} удзельнікаў",
   "join.already": "Вы ўжо ў гэтай групе.",
   "join.note": "Вы далучыцеся са сваім імем, каб група бачыла, што вы тут.",
   "join.open": "Адкрыць групу",
@@ -44,24 +44,24 @@ export const be: Translation<typeof en> = {
   "community.noDescription": "Без апісання",
   "community.discover": "Знайсці",
   "community.members_one": "{count} удзельнік",
+  "community.members_other": "{count} удзельнікаў",
   "community.members_few": "{count} удзельнікі",
   "community.members_many": "{count} удзельнікаў",
-  "community.members_other": "{count} удзельнікаў",
   "community.joinButton": "Далучыцца",
   "community.joined": "Вы далучыліся да «{name}»",
   "community.empty": "Супольнасцей пакуль няма. Стварыце сваю для групы груп з каналам аб’яў.",
   "community.notFound": "Супольнасць не знойдзена.",
   "community.heading": "Супольнасць",
   "community.groups_one": "{count} група",
+  "community.groups_other": "{count} груп",
   "community.groups_few": "{count} групы",
   "community.groups_many": "{count} груп",
-  "community.groups_other": "{count} груп",
   "community.groupsTitle": "Групы",
   "community.announcements": "Аб’явы · пісаць могуць толькі адміністратары",
   "community.tapToJoin_one": "{count} удзельнік · націсніце, каб далучыцца",
+  "community.tapToJoin_other": "{count} удзельнікаў · націсніце, каб далучыцца",
   "community.tapToJoin_few": "{count} удзельнікі · націсніце, каб далучыцца",
   "community.tapToJoin_many": "{count} удзельнікаў · націсніце, каб далучыцца",
-  "community.tapToJoin_other": "{count} удзельнікаў · націсніце, каб далучыцца",
   "community.noGroups": "Груп пакуль няма.",
   "community.newGroup": "Новая група ў гэтай супольнасці",
   "community.leaveConfirm": "Выйсці з «{name}»? Вы выйдзеце і з яе груп.",
@@ -79,6 +79,41 @@ export const be: Translation<typeof en> = {
   "admin.everyone": "Усе",
   "admin.onlyAdmins": "Толькі адміністратары",
   "admin.note": "Адміністратары заўсёды могуць рабіць усё гэта. Змены бачаць усе ўдзельнікі групы.",
+  "admin.tags": "Задаваць меткі ўдзельнікаў",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Усе: кожны ўдзельнік задае сваю метку, а адміністратары могуць задаваць метку любому. Толькі адміністратары: меткі задаюць толькі адміністратары.",
+  "tags.yours": "Ваша метка ўдзельніка",
+  "tags.addHint": "Кароткая метка побач з вашым імем тут, напрыклад «Скарбнік»",
+  "tags.label": "Метка ўдзельніка",
+  "tags.hint": "Усе ў групе бачаць яе побач з імем — у паведамленнях і ў спісе ўдзельнікаў. Яна зашыфравана ключом групы, як і назва групы. Пакіньце поле пустым, каб выдаліць яе.",
+  "tags.forName": "Метка ўдзельніка {name}",
+  "tags.set": "Задаць метку ўдзельніка",
+  "tags.edit": "Змяніць метку ўдзельніка",
+  "tags.clear": "Выдаліць метку ўдзельніка",
+  "tags.saved": "Метка ўдзельніка захавана",
+  "tags.cleared": "Метка ўдзельніка выдалена",
+  "tags.noKey": "Гэта прылада пакуль не можа прачытаць ключ гэтай групы, таму задаваць меткі адсюль нельга.",
+  "share.title": "Дадаць {name}?",
+  "share.lead": "{name} дадаецца ў {group}.",
+  "share.history": "Падзяліцца апошнімі паведамленнямі",
+  "share.none": "Не дзяліцца",
+  "share.day": "Апошнія 24 гадзіны",
+  "share.week": "Апошнія 7 дзён",
+  "share.hundred": "Апошнія 100 паведамленняў",
+  "share.messages_one": "{count} паведамленне",
+  "share.messages_other": "{count} паведамлення",
+  "share.messages_few": "{count} паведамленні",
+  "share.messages_many": "{count} паведамленняў",
+  "share.countNone": "Няма",
+  "share.note": "Імі дзеліцца з гэтай прылады, і яны зашыфраваны толькі для прылад {name}: сервер Parley не можа іх прачытаць. Група бачыць, што вы падзяліліся апошнімі паведамленнямі.",
+  "share.add": "Дадаць",
+  "share.addShare": "Дадаць і падзяліцца",
+  "share.done_one": "Дададзена: {name}. Перададзена {count} апошняе паведамленне",
+  "share.done_other": "Дададзена: {name}. Перададзена {count} апошняга паведамлення",
+  "share.done_few": "Дададзена: {name}. Перададзена {count} апошнія паведамленні",
+  "share.done_many": "Дададзена: {name}. Перададзена {count} апошніх паведамленняў",
+  "share.failed": "Дададзена: {name}, але падзяліцца апошнімі паведамленнямі не ўдалося.",
   "summary.none": "Усе могуць змяняць інфармацыю, пісаць і дадаваць людзей",
   "summary.e": "Змяняць інфармацыю могуць толькі адміністратары",
   "summary.s": "Пісаць могуць толькі адміністратары",
@@ -102,10 +137,10 @@ export const be: Translation<typeof en> = {
   "refused.sentTo_other": "Запрашальная спасылка адпраўлена {count} людзям",
   "refused.ok": "Добра",
   "broadcast.recipients_one": "{count} атрымальнік",
+  "broadcast.recipients_other": "{count} атрымальнікаў",
   "broadcast.recipients_few": "{count} атрымальнікі",
   "broadcast.recipients_many": "{count} атрымальнікаў",
-  "broadcast.recipients_other": "{count} атрымальнікаў",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} і яшчэ {count}",
   "broadcast.chosen": "Абраныя",
   "broadcast.remove": "Выдаліць са спісу: {name}",
@@ -140,9 +175,9 @@ export const be: Translation<typeof en> = {
   "broadcast.readBy": "Прачыталі",
   "broadcast.deliveredTo": "Дастаўлена",
   "broadcast.notDelivered": "Пакуль не дастаўлена",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Адпраўляем: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Назад да спісу",
   "broadcast.subtitle": "Спіс рассылкі · {recipients}",
   "broadcast.created": "Створаны {when}",
@@ -153,50 +188,25 @@ export const be: Translation<typeof en> = {
   "invite.scan": "Адсканіруйце камерай тэлефона, каб далучыцца да «{name}».",
   "invite.sendTitle": "Адправіць запрашэнне…",
   "invite.sent": "Запрашэнне адпраўлена: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Хтосьці не з вашых кантактаў дадаў вас у гэту групу",
+  "safety.about": "Пра гэту групу",
+  "safety.addedBy": "{name} дадаў(-ла) вас",
+  "safety.notContact": "Няма ў вашых кантактах",
+  "safety.members_one": "{count} удзельнік",
+  "safety.members_other": "{count} удзельніка",
+  "safety.members_few": "{count} удзельнікі",
+  "safety.members_many": "{count} удзельнікаў",
+  "safety.contactsIn_one": "У ёй ёсць {names} з вашых кантактаў",
+  "safety.contactsIn_other": "У ёй {count} з вашых кантактаў, у тым ліку {names}",
+  "safety.contactsIn_few": "У ёй {count} з вашых кантактаў, у тым ліку {names}",
+  "safety.contactsIn_many": "У ёй {count} з вашых кантактаў, у тым ліку {names}",
+  "safety.noContacts": "Нікога з вашых кантактаў у ёй няма",
+  "safety.made": "Створана {when}",
+  "safety.madeOn": "Створана {date}",
+  "safety.community": "Частка супольнасці «{name}»",
+  "safety.warning": "Махляры дадаюць людзей у групы, каб рассылаць фальшывыя прапановы працы, парады па інвестыцыях і спасылкі. Калі вы не ведаеце, хто вас дадаў, выйдзіце, не адкрываючы групу.",
+  "safety.exit": "Выйсці з групы",
+  "safety.stay": "Застацца",
+  "safety.quiet": "Яе паведамленні застаюцца схаванымі, і яна не падае гукаў, пакуль вы не вырашыце.",
+  "safety.left": "Вы выйшлі з групы",
 };

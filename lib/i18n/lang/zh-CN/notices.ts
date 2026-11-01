@@ -55,4 +55,8 @@ export const zhCN: Translation<typeof en> = {
   "historyShared": "{who} 与 {names} 分享了最近的消息",
   "historySharedYou": "你与 {names} 分享了最近的消息",
   "historySharedWithYou": "{who} 与你分享了最近的消息",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

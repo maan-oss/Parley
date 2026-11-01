@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const af: Translation<typeof en> = {
-  "appLock.biometric": "Ontsluit met vingerafdruk of gesig",
-  "appLock.useBiometric": "Gebruik vingerafdruk of gesig",
-  "appLock.biometricReason": "Ontsluit Parley",
-  "import.media.clear": "Vee media uit",
-  "import.media.clearTitle": "Verwyder media van al jou toestelle?",
-  "import.media.clearText": "Die foto's, video's en lêers in hierdie klets word van al jou toestelle verwyder. Die boodskappe bly.",
-  "import.media.clearConfirm": "Vee media uit",
-  "import.media.cleared": "Media verwyder",
   "import.contacts.title": "Kontakte uit 'n lêer",
   "import.contacts.text": "Gebruik 'n kontaklêer (.vcf) van jou foon, iCloud of Google Contacts.",
   "import.contacts.choose": "Kies 'n kontaklêer",
@@ -54,18 +46,8 @@ export const af: Translation<typeof en> = {
   "import.how.title": "Hoe om uit te voer",
   "import.how.whatsapp": "Maak die klets oop in WhatsApp en kies Voer klets uit. Kies Sluit media in om foto's en stemnotas in te sluit, en stoor dan die lêer.",
   "import.how.telegram": "Kies in Telegram Desktop Voer kletsgeskiedenis uit en kies JSON. Kies dan daardie lêer hier.",
-  "chats.showUpdates": "Wys statusse",
-  "chats.showUpdatesOn": "Statusse verskyn in jou gesprekslys",
-  "chats.showUpdatesOff": "Statusse is versteek in jou gesprekslys",
-  "notify.testAlert": "Stuur 'n toetswaarskuwing",
-  "notify.testAlertSub": "Stuur een na elk van jou toestelle",
-  "notify.testAlertOff": "Skakel eers waarskuwings hierbo aan",
-  "notify.testAlertSend": "Stuur",
-  "notify.testSent": "Toetswaarskuwing gestuur. Dit behoort binne 'n paar sekondes aan te kom.",
-  "notify.testNone": "Nog geen toestel is vir waarskuwings opgestel nie.",
-  "notify.testBody": "Waarskuwings werk op hierdie toestel.",
   "privacy.messagesQuestion": "Wie kan u boodskappe stuur",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Iemand wat nie vir u boodskappe kan stuur nie, word ingelig wanneer hulle ’n klets probeer begin.",
   "privacy.noMessagesSub": "Niemand kan ’n klets met u begin nie",
   "backup.sub": "Hou u boodskappe in ’n lêer wat net u wagfrase oopmaak",
   "backup.saveTitle": "Stoor ’n rugsteun",
@@ -83,14 +65,134 @@ export const af: Translation<typeof en> = {
   "backup.restoring": "Herstel tans…",
   "backup.restored_one": "{count} boodskap is herstel. Laai tans weer…",
   "backup.restored_other": "{count} boodskappe is herstel. Laai tans weer…",
-  back: "Terug na instellings",
-  title: "Instellings",
+  "section.chatBackup": "Klets-rugsteun",
+  "chatBackup.row": "Klets-rugsteun",
+  "chatBackup.rowOff": "Af",
+  "chatBackup.rowLast": "Laaste rugsteun: {when}",
+  "chatBackup.rowNone": "Aan, die eerste rugsteun is nog nie klaar nie",
+  "chatBackup.offTitle": "Maak ’n rugsteun van u kletse",
+  "chatBackup.offBody": "Kry u boodskappe terug as u u foon verloor of verander, sonder dat ’n ander toestel nodig is. Net u herstelsleutel of passkey kan die rugsteun oopmaak. Parley kan nie.",
+  "chatBackup.turnOn": "Skakel rugsteun aan",
+  "chatBackup.onTitle": "Daar is ’n rugsteun van u kletse",
+  "chatBackup.noneYetTitle": "Rugsteun is aan",
+  "chatBackup.noneYet": "Die eerste rugsteun is nog nie klaar nie.",
+  "chatBackup.lastBackup": "Laaste rugsteun",
+  "chatBackup.size": "Grootte",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Op hierdie toestel gemaak",
+  "chatBackup.madeOn": "Op {device} gemaak",
+  "chatBackup.otherDevice": "{device} maak u rugsteun. Maak nou ’n rugsteun om dit eerder op hierdie toestel te maak.",
+  "chatBackup.deviceGone": "Die toestel wat u rugsteun gemaak het, het afgeteken. Maak nou ’n rugsteun om vanaf hierdie toestel voort te gaan.",
+  "chatBackup.olderOnServer": "Parley se bediener wys ’n ouer rugsteun as die laaste een wat hierdie toestel gemaak het, so ’n nuwe een is nou nodig.",
+  "chatBackup.backUpNow": "Maak nou rugsteun",
+  "chatBackup.preparing": "U boodskappe word geënkripteer…",
+  "chatBackup.backingUp": "Maak rugsteun… {percent}",
+  "chatBackup.sent": "{size} gestuur, end-tot-end geënkripteer",
+  "chatBackup.finishing": "Rond af…",
+  "chatBackup.doneToast": "Daar is ’n rugsteun van u kletse gemaak.",
+  "chatBackup.settings": "Rugsteun",
+  "chatBackup.frequency": "Maak outomaties rugsteun",
+  "chatBackup.daily": "Daagliks",
+  "chatBackup.dailySub": "Een keer per dag, terwyl Parley oop is",
+  "chatBackup.weekly": "Weekliks",
+  "chatBackup.weeklySub": "Een keer per week, terwyl Parley oop is",
+  "chatBackup.monthly": "Maandeliks",
+  "chatBackup.monthlySub": "Een keer per maand, terwyl Parley oop is",
+  "chatBackup.off": "Af",
+  "chatBackup.offSub": "Net wanneer u op Maak nou rugsteun tik",
+  "chatBackup.videos": "Sluit video’s in",
+  "chatBackup.videosOn": "Video’s speel op ’n nuwe foon",
+  "chatBackup.videosOff": "Video’s bly gesluit op ’n nuwe foon",
+  "chatBackup.wifi": "Maak net rugsteun oor Wi-Fi",
+  "chatBackup.wifiOn": "Outomatiese rugsteun wag vir Wi-Fi",
+  "chatBackup.wifiOff": "Outomatiese rugsteun gebruik ook mobiele data",
+  "chatBackup.settingsNote": "’n Rugsteun bevat die teks van u boodskappe en die sleutels tot u foto’s, video’s en dokumente. Die lêers self bly geënkripteer op Parley se bediener, so ’n rugsteun bly klein.",
+  "chatBackup.protection": "End-tot-end-enkripsie",
+  "chatBackup.byKey": "Beskerm met ’n herstelsleutel",
+  "chatBackup.byKeySub": "U sleutel van 64 syfers maak dit oop",
+  "chatBackup.byPasskey": "Beskerm met ’n passkey",
+  "chatBackup.byPasskeySub": "U vingerafdruk, gesig of skermslot maak dit oop",
+  "chatBackup.protectionNote": "Parley kan nie u rugsteun oopmaak of die sleutel terugstel nie. Sonder u sleutel of passkey kan die rugsteun nie herstel word nie.",
+  "chatBackup.changeTitle": "Verander beskerming",
+  "chatBackup.changeKey": "Verander herstelsleutel",
+  "chatBackup.changeKeySub": "Kry ’n nuwe sleutel. Die ou een hou op werk.",
+  "chatBackup.usePasskey": "Gebruik eerder ’n passkey",
+  "chatBackup.usePasskeySub": "Ontsluit dit met u vingerafdruk, gesig of skermslot",
+  "chatBackup.useKey": "Gebruik eerder ’n herstelsleutel",
+  "chatBackup.useKeySub": "’n Sleutel van 64 syfers wat op enige foon werk",
+  "chatBackup.changeNote": "U rugsteun word dadelik weer geënkripteer. Die ou beskerming hou op werk sodra dit klaar is.",
+  "chatBackup.restoreRow": "Herstel uit rugsteun",
+  "chatBackup.restoreRowSub": "Bring boodskappe uit u rugsteun terug op hierdie toestel",
+  "chatBackup.fileGroup": "Rugsteunlêer",
+  "chatBackup.fileRow": "Rugsteunlêer",
+  "chatBackup.turnOff": "Skakel rugsteun af",
+  "chatBackup.turnOffSub": "Vee u rugsteun van Parley se bediener uit",
+  "chatBackup.turnOffTitle": "Skakel klets-rugsteun af?",
+  "chatBackup.turnOffBody": "U rugsteun word nou van Parley se bediener uitgevee. Die boodskappe op u toestelle bly.",
+  "chatBackup.turnOffAction": "Skakel af",
+  "chatBackup.turnedOff": "Klets-rugsteun is af. U rugsteun is uitgevee.",
+  "chatBackup.protectTitle": "Beskerm u rugsteun",
+  "chatBackup.protectBody": "Kies wat u rugsteun oopmaak. Parley kan dit nie oopmaak nie, en kan dit nie vir u terugstel nie.",
+  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOptionSub": "U vingerafdruk, gesig of skermslot. Die beste keuse wanneer u passkeys saam met u na ’n nuwe foon skuif.",
+  "chatBackup.passkeyNo": "Hierdie blaaier kan nie ’n rugsteun met ’n passkey sluit nie.",
+  "chatBackup.keyOption": "Herstelsleutel van 64 syfers",
+  "chatBackup.keyOptionSub": "Skryf dit neer of hou dit in ’n wagwoordbestuurder. Werk op enige foon.",
+  "chatBackup.recommended": "Aanbeveel",
+  "chatBackup.continue": "Gaan voort",
+  "chatBackup.keyTitle": "U herstelsleutel",
+  "chatBackup.keyBody": "Skryf dit neer of stoor dit iewers veilig, weg van hierdie foon. U sal dit nodig hê om u kletse te herstel, en Parley kan dit nie weer wys nie.",
+  "chatBackup.keyAria": "Herstelsleutel, 16 groepe van 4 syfers",
+  "chatBackup.copy": "Kopieer",
+  "chatBackup.copied": "Sleutel gekopieer. Plak dit iewers veilig.",
+  "chatBackup.download": "Stoor as lêer",
+  "chatBackup.saved": "Ek het dit gestoor",
+  "chatBackup.group": "Groep {n}",
+  "chatBackup.groupDigits": "Groep {n}: {digits}",
+  "chatBackup.confirmTitle": "Bevestig u sleutel",
+  "chatBackup.confirmBody": "Tik groepe {a} en {b} van u herstelsleutel in, sodat u weet u het dit.",
+  "chatBackup.confirmWrong": "Dit stem nie met u sleutel ooreen nie. Gaan daardie twee groepe na en probeer weer.",
+  "chatBackup.showAgain": "Wys sleutel",
+  "chatBackup.confirm": "Skakel rugsteun aan",
+  "chatBackup.confirmChange": "Gebruik die nuwe sleutel",
+  "chatBackup.passkeyWaiting": "Gebruik u passkey om die rugsteun te sluit…",
+  "chatBackup.passkeyName": "Klets-rugsteun",
+  "chatBackup.keyFileTitle": "Parley-klets-rugsteun: herstelsleutel vir @{handle}",
+  "chatBackup.keyFileNote": "Hou dit iewers veilig, weg van u foon. Dit maak u klets-rugsteun oop, en Parley kan dit nie terugstel nie.",
+  "chatBackup.restoreTitle": "Herstel u kletse",
+  "chatBackup.restoreFrom": "Rugsteun van {when}",
+  "chatBackup.restoreSize": "{size}, gemaak op {device}",
+  "chatBackup.restoreBody": "Voer die herstelsleutel in wat u gestoor het toe u rugsteun aangeskakel het.",
+  "chatBackup.restorePasskeyBody": "Hierdie rugsteun is met ’n passkey gesluit. Gebruik dit om u kletse te herstel.",
+  "chatBackup.keyLabel": "Herstelsleutel",
+  "chatBackup.keyPlaceholder": "64 syfers",
+  "chatBackup.keyCount": "{count} van 64 syfers",
+  "chatBackup.restore": "Herstel",
+  "chatBackup.restorePasskey": "Herstel met passkey",
+  "chatBackup.notNow": "Nie nou nie",
+  "chatBackup.checking": "Kontroleer u sleutel…",
+  "chatBackup.downloading": "{got} van {total}",
+  "chatBackup.restoring": "Herstel tans… {percent}",
+  "chatBackup.restoredTitle": "Kletse herstel",
+  "chatBackup.restored_one": "{count} boodskap het uit u rugsteun teruggekom.",
+  "chatBackup.restored_other": "{count} boodskappe het uit u rugsteun teruggekom.",
+  "chatBackup.restoredNone": "Alles in u rugsteun was reeds op hierdie toestel.",
+  "chatBackup.restoredNote": "’n Boodskap wat ná {when} aangekom het, wys “Wag vir hierdie boodskap” totdat u op Vra weer tik, sodat die sender se foon dit weer stuur.",
+  "chatBackup.close": "Klaar",
+  "chatBackup.unlockTitle": "Maak rugsteun vanaf hierdie toestel",
+  "chatBackup.unlockBody": "Voer u herstelsleutel een keer in, sodat hierdie toestel u rugsteun kan maak.",
+  "chatBackup.unlockPasskeyBody": "Gebruik u passkey een keer, sodat hierdie toestel u rugsteun kan maak.",
+  "chatBackup.unlock": "Gaan voort",
+  "chatBackup.unlockPasskey": "Gebruik passkey",
+  "chatBackup.offerOther": "U kan hierdie toestel ook goedkeur op ’n foon of rekenaar wat aangemeld is.",
+  "back": "Terug na instellings",
+  "title": "Instellings",
   "section.account": "Rekening",
   "section.privacy": "Privaatheid",
   "section.devices": "Gekoppelde toestelle",
   "section.chats": "Kletse",
   "section.notifications": "Kennisgewings",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Toeganklikheid",
   "section.storage": "U data",
   "section.help": "Hulp en oor",
@@ -127,6 +229,26 @@ export const af: Translation<typeof en> = {
   "profile.hint": "Tik op u naam, u reël of u banier om dit te verander.",
   "profile.bannerUpdated": "Banier is opgedateer",
   "profile.bannerRemoved": "Banier is verwyder",
+  "qr.open": "QR-kode",
+  "qr.title": "QR-kode",
+  "qr.mine": "My kode",
+  "qr.scan": "Skandeer kode",
+  "qr.contact": "Parley-kontak",
+  "qr.codeLabel": "QR-kode om {name} op Parley ’n boodskap te stuur",
+  "qr.private": "U QR-kode is privaat. Enigiemand met wie u dit deel, kan dit skandeer om u ’n boodskap te stuur, selfs as net u kontakte u boodskappe kan stuur.",
+  "qr.copyLink": "Kopieer skakel",
+  "qr.copied": "Skakel gekopieer",
+  "qr.shareText": "Stuur {name} ’n boodskap op Parley",
+  "qr.reset": "Stel QR-kode terug",
+  "qr.resetTitle": "Stel u QR-kode terug?",
+  "qr.resetBody": "U huidige QR-kode en skakel sal ophou werk. Enigiemand wat dit het, sal u nuwe kode nodig hê.",
+  "qr.resetAction": "Stel terug",
+  "qr.resetDone": "QR-kode is teruggestel",
+  "qr.pointCamera": "Rig die kamera op ’n Parley-QR-kode",
+  "qr.scanHint": "Skandeer iemand se Parley-QR-kode om te sien wie dit is en hulle ’n boodskap te stuur.",
+  "qr.fromPhoto": "Skandeer vanaf ’n foto",
+  "qr.scanAgain": "Skandeer weer",
+  "qr.reading": "Lees die foto…",
   "bump.open": "Stamp om te deel",
   "bump.title": "Stamp om te deel",
   "bump.listenTitle": "Raak die foonne teen mekaar",
@@ -160,7 +282,7 @@ export const af: Translation<typeof en> = {
   "password.changing": "Verander tans…",
   "password.change": "Verander wagwoord",
   "twoStep.title": "Tweestapverifikasie",
-  "passkeys.title": "Passkeys",
+  "passkeys.title": "Passkeys", // en
   "passkeys.intro": "Meld aan met u vingerafdruk, gesig of skermslot in plaas van u wagwoord.",
   "passkeys.none": "Nog geen passkeys nie.",
   "passkeys.addedOn": "Bygevoeg op {date}",
@@ -174,7 +296,7 @@ export const af: Translation<typeof en> = {
   "passkeys.removed": "Passkey is verwyder",
   "passkeys.added": "Passkey is bygevoeg",
   "passkeys.unsupported": "Hierdie blaaier kan nie passkeys gebruik nie.",
-  "passkeys.defaultName": "Passkey",
+  "passkeys.defaultName": "Passkey", // en
   "twoStep.turnedOn": "Tweestapverifikasie is aan",
   "twoStep.turnedOff": "Tweestapverifikasie is af",
   "twoStep.checking": "Kontroleer…",
@@ -183,7 +305,7 @@ export const af: Translation<typeof en> = {
   "twoStep.passwordLabel": "Wagwoord om tweestap af te skakel",
   "twoStep.turnOff": "Skakel af",
   "twoStep.turnOffButton": "Skakel tweestap af",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Voeg hierdie sleutel by ’n verifikasieprogram en voer dan die sesyfer-kode in wat dit wys.",
   "twoStep.copyKey": "Kopieer opstelsleutel",
   "twoStep.keyCopied": "Opstelsleutel is gekopieer",
   "twoStep.codePlaceholder": "Sescyfferkode",
@@ -215,17 +337,27 @@ export const af: Translation<typeof en> = {
   "visibility.nobody": "Niemand",
   "privacy.lastSeen": "Laas aanlyn gesien",
   "privacy.lastSeenQuestion": "Wie kan sien wanneer u laas aanlyn was",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "As u Niemand kies, word ander mense se laas-gesien-tye ook vir u versteek.",
   "privacy.photo": "Profielfoto",
   "privacy.photoQuestion": "Wie kan u profielfoto sien",
   "privacy.about": "Oor",
   "privacy.aboutQuestion": "Wie kan u oor-reël sien",
   "privacy.groups": "Groepe",
   "privacy.groupsQuestion": "Wie kan u by groepe voeg",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Enigiemand wat u nie kan byvoeg nie, kan eerder vir u ’n skakel stuur om aan te sluit.",
   "privacy.calls": "Oproepe",
+  "privacy.callFiltering": "Oproepe van onbekende mense",
+  "privacy.callFilteringNote": "Oproepe van u kontakte lui altyd.",
+  "privacy.filterNever": "Lui soos gewoonlik",
+  "privacy.filterNeverSub": "Enigiemand wat u kan bel, lui deur.",
+  "privacy.filterAsk": "Vra waarom hulle bel",
+  "privacy.filterAskSub": "Hulle sê wie hulle is en hoekom hulle bel voordat dit lui.",
   "privacy.silenceCalls": "Demp onbekende bellers",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Dit lui nie en wys as gemiste oproepe.",
+  "privacy.protectIp": "Beskerm IP-adres in oproepe",
+  "privacy.protectIpSub": "Oproepe gaan deur Parley se relay, so u IP-adres bly versteek.",
+  "privacy.cameraEffects": "Laat kamera-effekte toe",
+  "privacy.cameraEffectsSub": "Filters en agtergronde in video-oproepe.",
   "privacy.messages": "Boodskappe",
   "privacy.readReceipts": "Leesbewyse",
   "privacy.readReceiptsSub": "Blou merkers wanneer u ’n boodskap gelees het",
@@ -268,11 +400,14 @@ export const af: Translation<typeof en> = {
   "chats.timerOffSub": "Af. Nuwe kletse hou hul boodskappe",
   "chats.timerOn": "Nuwe kletse begin met {length}",
   "chats.timerOff": "Nuwe kletse hou hul boodskappe",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Elke klets kan sy eie timer vanaf sy inligtingskerm verander.",
   "chats.archive": "Argief",
   "chats.keepArchived": "Hou kletse in die argief",
   "chats.keepArchivedOn": "Nuwe boodskappe haal hulle nie uit die argief nie",
   "chats.keepArchivedOff": "Nuwe boodskappe bring hulle terug",
+  "chats.showUpdates": "Wys statusse",
+  "chats.showUpdatesOn": "Statusse verskyn in jou gesprekslys",
+  "chats.showUpdatesOff": "Statusse is versteek in jou gesprekslys",
   "chats.links": "Skakels",
   "chats.linkPreviews": "Skakelvoorskoue",
   "chats.linkPreviewsOn": "Kaartjies vir webskakels in kletse",
@@ -280,8 +415,8 @@ export const af: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transkripsies van stemboodskappe",
   "chats.voiceTranscriptsOn": "Stemboodskappe kry ’n geskrewe weergawe, saam met hulle gestuur.",
   "chats.voiceTranscriptsOff": "Stemboodskappe word sonder ’n geskrewe weergawe gestuur.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome en Edge stuur die klank na hul spraakdiens. Ander blaaiers stuur geen teks nie.",
+  "chats.linkPreviewsNote": "Parley se bediener haal elke skakel een keer om sy kaartjie te maak.",
   "chats.history": "Geskiedenis",
   "chats.clearAll": "Maak alle kletse leeg",
   "chats.clearAllSub": "Maak elke klets leeg. Die kletse bly in u lys.",
@@ -301,6 +436,7 @@ export const af: Translation<typeof en> = {
   "locked.changePinSub": "Die PIN wat elke gesluite klets oopmaak",
   "locked.turnOff": "Skakel kletsslot af",
   "locked.turnOffSub": "Ontsluit elke klets en vergeet die PIN",
+  "locked.note": "Kletsslot hou kletse uit sig op u skerms, en hul waarskuwings wys geen name of teks nie. Gesluite kletse is end-tot-end geënkripteer soos elke ander klets; die PIN versteek hulle net op hierdie toestel.",
   "locked.currentPin": "Tik u huidige PIN in",
   "locked.currentPinHint": "Die een wat u gebruik om gesluite kletse oop te maak.",
   "locked.newPin": "Kies ’n nuwe PIN",
@@ -315,6 +451,13 @@ export const af: Translation<typeof en> = {
   "notify.pushOff": "Waarskuwings is af vir hierdie blaaier",
   "notify.closedOn": "Aan vir hierdie blaaier, selfs wanneer Parley gesluit is",
   "notify.closedOff": "Kry boodskappe en oproepe op hierdie blaaier wanneer Parley gesluit is",
+  "notify.testAlert": "Stuur 'n toetswaarskuwing",
+  "notify.testAlertSub": "Stuur een na elk van jou toestelle",
+  "notify.testAlertOff": "Skakel eers waarskuwings hierbo aan",
+  "notify.testAlertSend": "Stuur",
+  "notify.testSent": "Toetswaarskuwing gestuur. Dit behoort binne 'n paar sekondes aan te kom.",
+  "notify.testNone": "Nog geen toestel is vir waarskuwings opgestel nie.",
+  "notify.testBody": "Waarskuwings werk op hierdie toestel.",
   "notify.blocked": "Geblokkeer in u blaaier se webwerfinstellings",
   "notify.closedUnsupported": "Hierdie blaaier kan nie waarskuwings wys terwyl Parley gesluit is nie",
   "notify.messages": "Boodskappe",
@@ -323,99 +466,7 @@ export const af: Translation<typeof en> = {
   "notify.groupsSub": "Nuwe boodskappe in groepe en aankondigings",
   "notify.calls": "Oproepe",
   "notify.callsSub": "Inkomende stem- en video-oproepe",
-  "notify.previews": "Wys voorskoue",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Klanke",
-  "notify.soundsSub": "’n Klank by elke waarskuwing",
-  "notify.permGranted": "Aan terwyl Parley in ’n ander blad oop is",
-  "notify.permUnsupported": "Word nie in hierdie blaaier ondersteun nie",
-  "notify.permDefault": "Laat waarskuwings toe om te wys wanneer u elders is",
-  "notify.desktop": "Waarskuwings op die rekenaar",
-  "notify.allow": "Laat toe",
-  "notify.on": "Aan",
-  "notify.off": "Af",
-  "notify.closed": "Waarskuwings wanneer Parley gesluit is",
-  "notify.sendFor": "Stuur my waarskuwings vir",
-  "notify.tone": "Boodskaptoon",
-  "notify.play": "Speel {tone}",
-  "notify.toneOn": "Speel wanneer ’n boodskap aankom terwyl Parley oop is, tensy daardie klets op die skerm is of gedemp is.",
-  "notify.toneOff": "Klanke is af, so boodskappe kom stil aan. Skakel Klanke hierbo aan om hierdie toon te hoor.",
-  "notify.footer": "Waarskuwings op die rekenaar wys terwyl Parley oop is in ’n agtergrondblad. Waarskuwings wanneer Parley gesluit is, word per blaaier ingestel. Op iPhone en iPad, voeg eers Parley by u tuisskerm, en skakel dit dan daar aan.",
-  "tone.glass": "Glas",
-  "tone.glassHint": "Twee helder tikke",
-  "tone.pop": "Pop",
-  "tone.popHint": "’n Vinnige opstygende piep",
-  "tone.chime": "Klokkespel",
-  "tone.chimeHint": "Drie opstygende note",
-  "tone.drop": "Druppel",
-  "tone.dropHint": "’n Vallende waterdruppel",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Gestoor vir u rekening",
-  "storage.chats": "Kletse",
-  "storage.texts": "Teksboodskappe",
-  "storage.media": "Foto’s, stemnotas en plakkers",
-  "storage.documents": "Dokumente",
-  "storage.none": "Geen",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Statusse",
-  "storage.statusesValue": "{mine} van u · {others} van ander",
-  "storage.calls": "Oproeplogboek-inskrywings",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Beweging en kontras",
-  "a11y.reduceMotion": "Verminder beweging",
-  "a11y.reduceMotionSub": "Skakel die meeste animasies af",
-  "a11y.highContrast": "Hoë kontras",
-  "a11y.highContrastSub": "Sterker rande en teks",
-  "a11y.textSize": "Teksgrootte",
-  "a11y.sizeDefault": "Verstek",
-  "a11y.sizeLarger": "Groter",
-  "a11y.sizeLargest": "Grootste",
-  "a11y.textNote": "Teks word groter oor die program.",
-  "help.shortcutsSub": "Soek, nuwe klets, argief, stuur",
-  "help.questions": "Algemene vrae",
-  "help.q1": "Hoe vind ek iemand?",
-  "help.a1": "Tik op die opstelknoppie in Kletse en soek volgens naam, gebruikersnaam of foonnommer. Iemand verskyn net as hulle ’n Parley-rekening het.",
-  "help.q2": "Hoe begin ek ’n groep?",
-  "help.a2": "Tik op die opstelknoppie, kies Nuwe groep, kies mense, en gee dit dan ’n naam.",
-  "help.q3": "Wat is gemeenskappe?",
-  "help.a3": "’n Gemeenskap bevat ’n aankondigingskanaal waarin net sy admins plaas, en enige groepe wat sy lede begin. Sluit by een aan vanaf Gemeenskappe.",
-  "help.q4": "Hoe werk geskeduleerde oproepe?",
-  "help.q5": "Hoe werk groepoproepe?",
-  "help.q6": "Hoe verberg ek ’n klets?",
-  "help.a6": "Maak sy inligtingskerm oop en skakel Kletsslot aan. Dit skuif na Gesluite kletse bo-aan Kletse, wat met u PIN oopgaan.",
-  "help.version": "Parley {version}",
-  "home.pick": "Kies ’n afdeling om sy instellings te sien en te verander.",
-  "chats.theme": "Kletstema",
-  "wallpaper.plain": "Eenvoudig",
-  "wallpaper.photo": "U foto",
-  "wallpaper.upload": "Laai foto op",
-  "wallpaper.change": "Verander foto",
-  "wallpaper.uploading": "Laai foto op…",
-  "wallpaper.photoSet": "Foto is as kletstema gestel",
-  "wallpaper.photoRemoved": "Foto is verwyder",
-  "wallpaper.remove": "Verwyder foto",
-  "privacy.seen": "Wat ander sien",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Enigiemand op Parley",
-  "privacy.contactsSub": "Mense met wie u geklets of gebel het",
-  "privacy.hiddenSub": "Vir almal verborge",
-  "privacy.noAddSub": "Niemand kan u byvoeg nie",
-  "privacy.photoNote": "Mense wat u foto nie kan sien nie, sien u voorletters.",
-  "privacy.blockedTitle": "Geblokkeer",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Om iemand te blokkeer, maak hul klets-inligting oop.",
-  "privacy.unblock": "Ontblokkeer",
-  "privacy.unblockName": "Ontblokkeer {name}",
-  "notify.style": "Waarskuwingstyl",
-  "notify.reactions": "Reaksies",
-  "notify.reactionsSub": "Wanneer iemand op jou boodskap reageer",
-  "chats.callLog": "Oproepgeskiedenis",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Oproepgeskiedenis word bewaar totdat dit uitgevee word",
-  "chats.callLogOn": "Oproeprekords word na {length} uitgevee",
-  "chats.fullQuality": "Stuur foto’s in volle gehalte",
-  "chats.fullQualitySub": "Foto’s behou hul grootte en detail",
+  "clockOff": "Jou toestel se klok is {minutes} minute verkeerd, so die tye op boodskappe wat jy stuur, kan verkeerd wees. Skakel outomatiese datum en tyd aan in jou toestel se instellings.",
   "appLock.title": "Programslot",
   "appLock.note": "Vra vir ’n PIN om Parley op hierdie toestel oop te maak. Dit is nie jou foon se slot nie. Dit word net op hierdie toestel bewaar, en dit sluit die skerm; die klets bly soos dit is.",
   "appLock.onSub": "Aan. Parley vra vir sy PIN nadat dit weg was",
@@ -443,13 +494,61 @@ export const af: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley is gesluit",
   "appLock.lockedSub": "Tik jou programslot-PIN in om dit oop te maak",
   "appLock.unlock": "Ontsluit",
-  "clockOff": "Jou toestel se klok is {minutes} minute verkeerd, so die tye op boodskappe wat jy stuur, kan verkeerd wees. Skakel outomatiese datum en tyd aan in jou toestel se instellings.",
-  "home.invite": "Nooi ’n vriend uit",
-  "home.inviteSub": "Stuur iemand die skakel na Parley",
-  "home.inviteText": "Sluit aan by my op Parley",
-  "help.feedbackSub": "Vertel die span wat werk en wat nie werk nie",
-  "help.privacy": "Privaatheidsbeleid",
-  "help.privacySub": "Hoe Parley jou data hanteer",
+  "appLock.biometric": "Ontsluit met vingerafdruk of gesig",
+  "appLock.useBiometric": "Gebruik vingerafdruk of gesig",
+  "appLock.biometricReason": "Ontsluit Parley",
+  "import.media.clear": "Vee media uit",
+  "import.media.clearTitle": "Verwyder media van al jou toestelle?",
+  "import.media.clearText": "Die foto's, video's en lêers in hierdie klets word van al jou toestelle verwyder. Die boodskappe bly.",
+  "import.media.clearConfirm": "Vee media uit",
+  "import.media.cleared": "Media verwyder",
+  "chats.callLog": "Oproepgeskiedenis",
+  "chats.fullQuality": "Stuur foto’s in volle gehalte",
+  "chats.fullQualitySub": "Foto’s behou hul grootte en detail",
+  "chats.callLogOff": "Oproepgeskiedenis word bewaar totdat dit uitgevee word",
+  "chats.callLogOn": "Oproeprekords word na {length} uitgevee",
+  "chats.callLogNote": "Ouer oproepe word outomaties uitgevee.",
+  "notify.reactions": "Reaksies",
+  "notify.reactionsSub": "Wanneer iemand op jou boodskap reageer",
+  "notify.previews": "Wys voorskoue",
+  "notify.previewsSub": "Wys die teks van nuwe boodskappe in die waarskuwing",
+  "notify.sounds": "Klanke",
+  "notify.soundsSub": "’n Klank by elke waarskuwing",
+  "notify.permGranted": "Aan terwyl Parley in ’n ander blad oop is",
+  "notify.permUnsupported": "Word nie in hierdie blaaier ondersteun nie",
+  "notify.permDefault": "Laat waarskuwings toe om te wys wanneer u elders is",
+  "notify.desktop": "Waarskuwings op die rekenaar",
+  "notify.allow": "Laat toe",
+  "notify.on": "Aan",
+  "notify.off": "Af",
+  "notify.closed": "Waarskuwings wanneer Parley gesluit is",
+  "notify.sendFor": "Stuur my waarskuwings vir",
+  "notify.tone": "Boodskaptoon",
+  "notify.play": "Speel {tone}",
+  "notify.toneOn": "Speel wanneer ’n boodskap aankom terwyl Parley oop is, tensy daardie klets op die skerm is of gedemp is.",
+  "notify.toneOff": "Klanke is af, so boodskappe kom stil aan. Skakel Klanke hierbo aan om hierdie toon te hoor.",
+  "notify.footer": "Waarskuwings op die rekenaar wys terwyl Parley oop is in ’n agtergrondblad. Waarskuwings wanneer Parley gesluit is, word per blaaier ingestel. Op iPhone en iPad, voeg eers Parley by u tuisskerm, en skakel dit dan daar aan.",
+  "tone.glass": "Glas",
+  "tone.glassHint": "Twee helder tikke",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "’n Vinnige opstygende piep",
+  "tone.chime": "Klokkespel",
+  "tone.chimeHint": "Drie opstygende note",
+  "tone.drop": "Druppel",
+  "tone.dropHint": "’n Vallende waterdruppel",
+  "tone.silent": "Stil",
+  "tone.silentHint": "Geen klank",
+  "storage.saved": "Gestoor vir u rekening",
+  "storage.chats": "Kletse",
+  "storage.texts": "Teksboodskappe",
+  "storage.media": "Foto’s, stemnotas en plakkers",
+  "storage.documents": "Dokumente",
+  "storage.none": "Geen",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Statusse",
+  "storage.statusesValue": "{mine} van u · {others} van ander",
+  "storage.calls": "Oproeplogboek-inskrywings",
+  "storage.note": "Kletse is op Parley se bediener, so elke toestel waarop u aanmeld, wys hulle.",
   "storage.sent": "Gestuur",
   "storage.received": "Ontvang",
   "storage.mediaSent": "Foto's, video's, stemnotas en lêers gestuur",
@@ -457,313 +556,222 @@ export const af: Translation<typeof en> = {
   "storage.lessData": "Gebruik minder data vir oproepe",
   "storage.lessDataOn": "Laer gehalte, minder data",
   "storage.lessDataOff": "Volle gehalte",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Verlaag oproepgehalte sodat oproepe minder mobiele data gebruik.",
   "storage.usage": "Netwerkgebruik",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Beskerm IP-adres in oproepe",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Laat kamera-effekte toe",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Oproepe van onbekende mense",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Lui soos gewoonlik",
-  "privacy.filterNeverSub": "Enigiemand wat u kan bel, lui deur.",
-  "privacy.filterAsk": "Vra waarom hulle bel",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "U naam en foto, kletse om in te voer, en waarskuwings",
-  "help.a4": "Maak Oproepe oop en tik op Skeduleer, of tik op Skeduleer in iemand se inligting. Kies wie, ’n dag en ’n tyd. Parley herinner u vyf minute vooraf, en die oproep begin vanaf sy kaart onder Komend.",
-  "help.a5": "Tik op die oproepknoppie in ’n groep. ’n Stem- of video-oproep bel almal daarin wat beskikbaar is; ’n stemklets bel niemand nie, en ander sluit aan wanneer hulle wil. Enigiemand in die groep kan by ’n oproep wat aan die gang is aansluit vanaf die banier bo-aan die klets. Tot 16 mense.",
-  "locked.note": "Kletsslot hou kletse uit sig op u skerms, en hul waarskuwings wys geen name of teks nie. Gesluite kletse is end-tot-end geënkripteer soos elke ander klets; die PIN versteek hulle net op hierdie toestel.",
-  "qr.open": "QR-kode",
-  "qr.title": "QR-kode",
-  "qr.mine": "My kode",
-  "qr.scan": "Skandeer kode",
-  "qr.contact": "Parley-kontak",
-  "qr.codeLabel": "QR-kode om {name} op Parley ’n boodskap te stuur",
-  "qr.private": "U QR-kode is privaat. Enigiemand met wie u dit deel, kan dit skandeer om u ’n boodskap te stuur, selfs as net u kontakte u boodskappe kan stuur.",
-  "qr.copyLink": "Kopieer skakel",
-  "qr.copied": "Skakel gekopieer",
-  "qr.shareText": "Stuur {name} ’n boodskap op Parley",
-  "qr.reset": "Stel QR-kode terug",
-  "qr.resetTitle": "Stel u QR-kode terug?",
-  "qr.resetBody": "U huidige QR-kode en skakel sal ophou werk. Enigiemand wat dit het, sal u nuwe kode nodig hê.",
-  "qr.resetAction": "Stel terug",
-  "qr.resetDone": "QR-kode is teruggestel",
-  "qr.pointCamera": "Rig die kamera op ’n Parley-QR-kode",
-  "qr.scanHint": "Skandeer iemand se Parley-QR-kode om te sien wie dit is en hulle ’n boodskap te stuur.",
-  "qr.fromPhoto": "Skandeer vanaf ’n foto",
-  "qr.scanAgain": "Skandeer weer",
-  "qr.reading": "Lees die foto…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Getel sedert {date}. Oproepe is nie ingesluit nie.",
+  "storage.resetUsage": "Stel statistiek terug",
+  "storage.power": "Kragbesparing",
+  "storage.powerOff": "Af",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "storage.powerAuto": "Outomaties",
+  "storage.powerNote": "Stop die meeste beweging en prente sodat Parley minder battery gebruik.",
+  "storage.powerAutoNote": "Skakel vanself aan terwyl die battery onder {percent} is en nie laai nie.",
+  "storage.powerAutoNow": "Nou aan: die battery is by {percent}.",
+  "storage.powerAutoUnknown": "Hierdie blaaier sê nie hoe vol die battery is nie, so Outomaties bly hier af.",
+  "a11y.motion": "Beweging en kontras",
+  "a11y.reduceMotion": "Verminder beweging",
+  "a11y.reduceMotionSub": "Skakel die meeste animasies af",
+  "a11y.highContrast": "Hoë kontras",
+  "a11y.highContrastSub": "Sterker rande en teks",
+  "a11y.textSize": "Teksgrootte",
+  "a11y.sizeDefault": "Verstek",
+  "a11y.sizeLarger": "Groter",
+  "a11y.sizeLargest": "Grootste",
+  "a11y.textNote": "Teks word groter oor die program.",
+  "help.setupSub": "U naam en foto, kletse om in te voer, en waarskuwings",
+  "help.shortcutsSub": "Soek, nuwe klets, argief, stuur",
+  "help.questions": "Algemene vrae",
+  "help.q1": "Hoe vind ek iemand?",
+  "help.a1": "Tik op die opstelknoppie in Kletse en soek volgens naam, gebruikersnaam of foonnommer. Iemand verskyn net as hulle ’n Parley-rekening het.",
+  "help.q2": "Hoe begin ek ’n groep?",
+  "help.a2": "Tik op die opstelknoppie, kies Nuwe groep, kies mense, en gee dit dan ’n naam.",
+  "help.q3": "Wat is gemeenskappe?",
+  "help.a3": "’n Gemeenskap bevat ’n aankondigingskanaal waarin net sy admins plaas, en enige groepe wat sy lede begin. Sluit by een aan vanaf Gemeenskappe.",
+  "help.q4": "Hoe werk geskeduleerde oproepe?",
+  "help.a4": "Maak Oproepe oop en tik op Skeduleer, of tik op Skeduleer in iemand se inligting. Kies wie, ’n dag en ’n tyd. Parley herinner u vyf minute vooraf, en die oproep begin vanaf sy kaart onder Komend.",
+  "help.q5": "Hoe werk groepoproepe?",
+  "help.a5": "Tik op die oproepknoppie in ’n groep. ’n Stem- of video-oproep bel almal daarin wat beskikbaar is; ’n stemklets bel niemand nie, en ander sluit aan wanneer hulle wil. Enigiemand in die groep kan by ’n oproep wat aan die gang is aansluit vanaf die banier bo-aan die klets. Tot 16 mense.",
+  "help.q6": "Hoe verberg ek ’n klets?",
+  "help.a6": "Maak sy inligtingskerm oop en skakel Kletsslot aan. Dit skuif na Gesluite kletse bo-aan Kletse, wat met u PIN oopgaan.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Kies ’n afdeling om sy instellings te sien en te verander.",
+  "chats.theme": "Kletstema",
+  "wallpaper.plain": "Eenvoudig",
+  "wallpaper.photo": "U foto",
+  "wallpaper.upload": "Laai foto op",
+  "wallpaper.change": "Verander foto",
+  "wallpaper.uploading": "Laai foto op…",
+  "wallpaper.photoSet": "Foto is as kletstema gestel",
+  "wallpaper.photoRemoved": "Foto is verwyder",
+  "wallpaper.remove": "Verwyder foto",
+  "privacy.seen": "Wat ander sien",
+  "privacy.seenNote": "My kontakte is mense met wie u geklets of gebel het.",
+  "privacy.everyoneSub": "Enigiemand op Parley",
+  "privacy.contactsSub": "Mense met wie u geklets of gebel het",
+  "privacy.hiddenSub": "Vir almal verborge",
+  "privacy.noAddSub": "Niemand kan u byvoeg nie",
+  "privacy.photoNote": "Mense wat u foto nie kan sien nie, sien u voorletters.",
+  "privacy.blockedTitle": "Geblokkeer",
+  "privacy.blockedNote": "Geblokkeerde mense kan nie vir u boodskappe stuur, bel of u profiel sien nie.",
+  "privacy.howToBlock": "Om iemand te blokkeer, maak hul klets-inligting oop.",
+  "privacy.unblock": "Ontblokkeer",
+  "privacy.unblockName": "Ontblokkeer {name}",
+  "notify.style": "Waarskuwingstyl",
+  "home.invite": "Nooi ’n vriend uit",
+  "home.inviteSub": "Stuur iemand die skakel na Parley",
+  "home.inviteText": "Sluit aan by my op Parley",
+  "help.feedbackSub": "Vertel die span wat werk en wat nie werk nie",
+  "help.privacy": "Privaatheidsbeleid",
+  "help.privacySub": "Hoe Parley jou data hanteer",
+  "section.manageStorage": "Bestuur berging",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "As dit af is, word foto’s kleiner gemaak voordat dit gestuur word.",
+  "storage.device": "Op hierdie toestel",
+  "storage.manage": "Bestuur berging",
+  "storage.manageSub": "{size} media op hierdie toestel",
+  "storage.manageSubNone": "Nog geen media op hierdie toestel gehou nie",
+  "storage.network": "Netwerk",
+  "autoDownload.title": "Outomatiese media-aflaai",
+  "autoDownload.mobile": "Wanneer mobiele data gebruik word",
+  "autoDownload.wifi": "Wanneer met Wi-Fi gekoppel",
+  "autoDownload.none": "Geen media",
+  "autoDownload.all": "Alle media",
+  "autoDownload.photos": "Foto’s",
+  "autoDownload.audio": "Klank",
+  "autoDownload.videos": "Video’s",
+  "autoDownload.documents": "Dokumente",
+  "autoDownload.audioSub": "Stemboodskappe en klanklêers",
+  "autoDownload.documentsSub": "Op hierdie toestel gehou, so hulle maak dadelik oop",
+  "autoDownload.note": "U eie media word altyd gewys. Rekenaars tel altyd as Wi-Fi.",
+  "autoDownload.sheetNote": "Wat gemerk is, word vanself op hierdie netwerk afgelaai. Alles anders wag vir ’n tik.",
+  "quality.title": "Media-oplaaigehalte",
+  "quality.row": "Foto’s en video’s",
+  "quality.standard": "Standaardgehalte",
+  "quality.standardSub": "Kleiner en vinniger om te stuur, die beste op mobiele data",
+  "quality.hd": "HD-gehalte",
+  "quality.hdSub": "Skerper, en omtrent vier keer groter",
+  "quality.note": "Elke foto en video kan steeds anders gestuur word: tik HD voordat u dit stuur.",
+  "manage.onDevice": "Media op hierdie toestel",
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Berging wat hierdie blaaier aan Parley gee: {media} media, {other} ander data, {free} vry",
+  "manage.honest": "Om hier uit te vee, maak net spasie op hierdie toestel vry. Lêers word weer afgelaai wanneer u hulle oopmaak.",
+  "manage.review": "Hersien en vee items uit",
+  "manage.large": "Groter as 5 MB",
+  "manage.chats": "Kletse",
+  "manage.statuses": "Statusopdaterings",
+  "manage.other": "Other media",
+  "manage.otherSub": "Uit kletse wat hierdie blaaier onlangs nie oopgemaak het nie",
+  "manage.count_one": "{count} lêer · {size}",
+  "manage.count_other": "{count} lêers · {size}",
+  "manage.files_one": "{count} lêer",
+  "manage.files_other": "{count} lêers",
+  "manage.emptyTitle": "Nog niks hier gehou nie",
+  "manage.emptyText": "Media wat u oopmaak, word op hierdie toestel gehou, so dit word nooit twee keer afgelaai nie.",
+  "manage.sort": "Sorteer",
+  "manage.largest": "Grootste",
+  "manage.newest": "Nuutste",
+  "manage.selectAll": "Kies alles",
+  "manage.selectNone": "Kies niks",
+  "manage.selected_one": "{count} gekies · {size}",
+  "manage.selected_other": "{count} gekies · {size}",
+  "manage.delete": "Vee van hierdie toestel uit",
+  "manage.deleteTitle_one": "Vee {count} lêer van hierdie toestel uit?",
+  "manage.deleteTitle_other": "Vee {count} lêers van hierdie toestel uit?",
+  "manage.deleteBody": "Hulle bly in die klets. Hulle word weer van Parley se bediener afgelaai wanneer u hulle oopmaak.",
+  "manage.freeUp": "Maak spasie vry",
+  "manage.freeUpTitle": "Maak {size} vry?",
+  "manage.freeUpBody": "Die boodskappe bly. Hierdie klets se foto’s, video’s, stemboodskappe en dokumente verlaat hierdie toestel, en word weer afgelaai wanneer u hulle oopmaak.",
+  "manage.freed": "{size} vrygemaak",
+  "manage.pick": "Kies {name}",
+  "manage.chatEmpty": "Niks uit hierdie klets is op hierdie toestel nie",
+  "manage.back": "Terug na Bestuur berging",
+  "manage.file": "Lêer",
+  "section.payments": "Betalings",
+  "home.paymentsSub": "U UPI-ID vir betaalversoeke",
+  "payments.yourId": "U UPI-ID",
+  "payments.idLabel": "UPI-ID",
+  "payments.idPlaceholder": "unaam@bank",
+  "payments.idInvalid": "Voer ’n UPI-ID soos naam@bank in.",
+  "payments.nameLabel": "Naam wat aan betalers gewys word",
+  "payments.sealedNote": "Geënkripteer vir u eie toestelle. Ander sien dit net op betaalkaarte wat u vir hulle stuur.",
+  "payments.saved": "UPI-ID gestoor",
+  "payments.cantSave": "Hierdie toestel kan dit nog nie stoor nie. Maak Parley op een van u ander toestelle oop en probeer dan weer.",
+  "payments.emptyTitle": "Voeg u UPI-ID by",
+  "payments.emptyBody": "Sodat mense u kan betaal vanaf ’n betaalversoek, in hul eie UPI-program. Dit is vir u toestelle geënkripteer; ander sien dit net op die kaarte wat u vir hulle stuur.",
+  "payments.add": "Voeg UPI-ID by",
+  "payments.change": "Verander UPI-ID",
+  "payments.shownAs": "Gewys as {name}",
+  "payments.idNote": "Betaalversoeke wat u stuur, dra hierdie UPI-ID, geënkripteer in die kaart.",
+  "payments.showQr": "Wys my UPI-QR",
+  "payments.showQrSub": "’n Kode wat enigiemand kan skandeer om u te betaal",
+  "payments.qrLabel": "UPI-QR-kode om {name} te betaal",
+  "payments.qrScan": "Skandeer met enige UPI-program om te betaal",
+  "payments.remove": "Verwyder UPI-ID",
+  "payments.removeTitle": "Verwyder u UPI-ID?",
+  "payments.removeBody": "Dit word van al u toestelle verwyder. Kaarte wat u reeds gestuur het, behou die UPI-ID wat hulle dra.",
+  "payments.lockedTitle": "Gestoor op u ander toestelle",
+  "payments.lockedSub": "Geënkripteer sodat net u toestelle dit kan lees",
+  "payments.lockedNote": "Dit verskyn hier sodra een van u ander toestelle met Parley oop die sleutel aan hierdie een gestuur het.",
+  "payments.lockedForm": "U gestoorde UPI-ID is vir u ander toestelle geënkripteer en kan nog nie hier gelees word nie. Maak Parley op een daarvan oop, of tik dit hier in.",
+  "payments.howTitle": "Hoe betalings werk",
+  "payments.how1": "Heg aan → Betaling in ’n klets vra iemand om u te betaal, deel ’n rekening in ’n groep, of betaal iemand. Betaal met UPI maak die betaler se eie UPI-program oop met die bedrag reeds ingevul; op ’n rekenaar wys dit ’n UPI-QR-kode om te skandeer.",
+  "payments.how2": "Parley skuif nie geld nie en kan nie betalings sien nie. “Ek het betaal” en “Ontvang” is wat mense op die kaart tik, so kyk in u UPI-program of bank om seker te maak.",
+  "payments.how3": "Kaarte is end-tot-end geënkripteer: die bediener sien nooit die bedrag, die nota of iemand se UPI-ID nie.",
+  "import.auto": "Elke klets in die lêer word dadelik ingebring. Parley vind u naam in elkeen.",
+  "import.source.whatsapp": "Kies die .zip of .txt wat u uitgevoer het",
+  "import.source.telegram": "Kies die result.json wat u uitgevoer het",
+  "chatBackup.downloaded": "Afgelaai",
+  "chats.callLogKeep": "Hou totdat dit uitgevee word",
+  "chats.callLogKeepSub": "Oproepe bly totdat u hulle uitvee.",
+  "chats.callLogDay": "1 dag",
+  "chats.callLogDaySub": "Oproepe word ná ’n dag uitgevee.",
   "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "chats.callLogWeekSub": "Oproepe word ná ’n week uitgevee.",
+  "chats.callLogQuarter": "3 maande",
+  "chats.callLogQuarterSub": "Oproepe word ná drie maande uitgevee.",
+  "data.downloadAction": "Laai af",
+  "data.started": "Aflaai het begin",
   "data.preparing": "Maak u aflaai gereed",
   "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.statusSub": "Waarskuwings wanneer iemand u in ’n statusopdatering noem",
+  "notify.outgoingSound": "Klank vir uitgaande boodskappe",
+  "notify.outgoingSoundSub": "Speel die klets se toon wanneer u ’n boodskap stuur",
+  "security.title": "Sekuriteit",
+  "security.notify": "Sekuriteitskennisgewings",
+  "appearance.themeAuto": "Outomaties",
+  "appearance.themeNote": "Outomaties volg u foon se lig- of donkerinstelling.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Kry ’n waarskuwing op u ander toestelle wanneer u rekening êrens nuut aanmeld.",
+  "security.alertTitle": "Nuwe aanmelding by u rekening",
+  "security.alertBody": "{device}. As dit nie u was nie, meld dit af in Instellings → Gekoppelde toestelle.",
+  "strict.group": "Streng modus",
+  "strict.title": "Streng modus",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Vir enigiemand wat dalk geteiken word: joernaliste, aktiviste, openbare figure, of iemand wat geteister word.",
+  "strict.onNote": "Die instellings wat dit verander het, word vasgehou terwyl dit aan is. As u dit afskakel, kom hulle terug soos hulle was.",
+  "strict.held": "Streng modus stel dit. Skakel dit af om dit te verander.",
+  "strict.heldShort": "Af terwyl streng modus aan is",
+  "strict.askTitle": "Skakel streng modus aan?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Sekuriteitskennisgewings bly aan",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Skakel aan",
+  "strict.turnedOn": "Streng modus is aan",
+  "strict.turnedOff": "Streng modus is af. U instellings is terug soos hulle was.",
 };

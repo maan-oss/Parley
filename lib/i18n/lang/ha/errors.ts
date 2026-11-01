@@ -14,6 +14,23 @@ export const ha: Translation<typeof en> = {
   "backup.mismatch": "Jimlolin sirri biyu ba su dace ba.",
   "backup.nothing": "Babu saƙonni a wannan burauza da za a yi wa ajiya tukuna.",
   "backup.failed": "An sami matsala wajen yin ajiya. Ku sake gwadawa.",
+  "cloudBackup.keyShort": "Makullin dawowa yana da lambobi 64. Ku tabbata kun rubuta dukkansu.",
+  "cloudBackup.keyLong": "Wannan ya fi lambobi 64. Ku duba makullin ko akwai ƙarin lambobi.",
+  "cloudBackup.keyTypo": "Ɗaya daga cikin lambobin ba daidai ba ne. Ku duba makullin rukuni-rukuni.",
+  "cloudBackup.keyLetters": "Makullin dawowa lambobi ne kawai. Ku duba abin da kuka rubuta.",
+  "cloudBackup.wrongKey": "Wannan makullin ba ya buɗe wannan ajiya. Wataƙila makulli ne na kafin a canja shi.",
+  "cloudBackup.wrongPasskey": "Wannan passkey ba ya buɗe wannan ajiya. Ku yi amfani da wanda kuka kulle ta da shi.",
+  "cloudBackup.damaged": "Wannan ajiya ta lalace, ba za a iya maido ta ba. Ku yi sabuwa daga na'urar da ke da hirarrakinku.",
+  "cloudBackup.newer": "Sabon sigar Parley ne ya yi wannan ajiya. Ku sabunta Parley, sannan ku sake gwadawa.",
+  "cloudBackup.tooOld": "Wannan ajiya ta tsufa da yawa don wannan sigar Parley ta maido ta.",
+  "cloudBackup.none": "Babu ajiya ga wannan asusu.",
+  "cloudBackup.noKey": "Wannan na'urar ba ta iya buɗe ajiyar ba tukuna. Ku shigar da makullin dawowarku ko ku yi amfani da passkey ɗinku.",
+  "cloudBackup.tooLarge": "Ajiyarku ta fi abin da Parley za ta iya riƙewa girma.",
+  "cloudBackup.tooMany": "Kun yi ajiya sau da yawa a cikin wannan awa. Ku sake gwadawa daga baya.",
+  "cloudBackup.network": "Ba a iya isa ga Parley ba. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
+  "cloudBackup.passkeyCancelled": "Ba a yi amfani da passkey ɗin ba. Ku sake gwadawa idan kun shirya.",
+  "cloudBackup.passkeyUnsupported": "Wannan passkey ko burauza ba ta iya kulle ajiya. Ku yi amfani da makullin dawowa maimakon haka.",
+  "cloudBackup.failed": "Wani abu ya faru da ajiyar. Ku sake gwadawa.",
   "meet.invalid": "Ba a iya ajiye wannan ba. Ku duba harsunanku, sha'awarku da yankinku, sannan ku sake gwadawa.",
   "meet.lookupLimit": "Bincike da yawa a lokaci ɗaya. Ku jira minti ɗaya, sannan ku sake gwadawa.",
   "meet.placeFailed": "Parley ba ta iya samun wannan wurin ba. Ku gwada sunan gari ko birni da ke kusa.",
@@ -32,7 +49,7 @@ export const ha: Translation<typeof en> = {
   "meet.translateOff": "Ba a saita fassara a wannan sabar ta Parley ba.",
   "meet.translateLimit": "Fassara da yawa a lokaci ɗaya. Ku jira minti ɗaya, sannan ku sake gwadawa.",
   "meet.translateTooLong": "Wannan saƙon ya yi tsayi da yawa don a fassara shi.",
-  network: "An sami matsala. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
+  "network": "An sami matsala. Ku duba haɗin intanet ɗinku, sannan ku sake gwadawa.",
   "auth.nameMissing": "Ku ƙara sunanku.",
   "auth.handleInvalid": "Sunayen masu amfani suna amfani da haruffa 3–24, lambobi, digo ko alamar ƙasa.",
   "auth.passwordShort": "Yi amfani da aƙalla haruffa {min} don kalmar sirrinku.",
@@ -60,7 +77,6 @@ export const ha: Translation<typeof en> = {
   "media.mic": "Ba da izinin makirifo don aika saƙonnin murya.",
   "media.photoNotLoaded": "Ba a iya ɗora wannan hoton ba.",
   "media.videoNotLoaded": "Ba a iya ɗora wannan bidiyon ba.",
-
   "calls.cameraDenied": "Parley ba ta iya amfani da kyamarar ku ba",
   "calls.micDenied": "Parley ba ta iya amfani da makirifon ku ba",
   "calls.micMissing": "Ba a sami makirifo ba",
@@ -92,6 +108,16 @@ export const ha: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ba ta iya haɗa wannan kira ba. Ku bar shi, sannan ku sake shiga.",
   "calls.openLink": "Ku buɗe hanyar haɗin kira don shiga wannan kira.",
   "calls.onlyCreator": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya soke ta.",
+  "calls.onlyCreatorApproves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya bar mutane su shiga.",
+  "calls.onlyCreatorRemoves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya cire mutane daga kiransa.",
+  "calls.removedFromCall": "An cire ku daga wannan kiran.",
+  "calls.waitApproval": "Ana jiran mai masaukin baki ya bar ku ku shiga.",
+  "calls.lobbyFull": "Mutane da yawa suna jiran shiga wannan kiran. Ku sake gwadawa daga baya.",
+  "calls.guestSignedIn": "Kun riga kun shiga Parley. Ku shiga da asusunku a maimakon haka.",
+  "calls.guestName": "Rubuta sunanku don shiga.",
+  "calls.reasonEmpty": "Ku faɗi ko ku rubuta dalilin da kuke kira tukuna.",
+  "calls.reminderUnavailable": "Ba za a iya saita wannan tunatarwar ba.",
+  "calls.reminderTime": "Zaɓi lokaci tsakanin minti ɗaya zuwa kwana 30 daga yanzu.",
   "calls.signInToJoin": "Ku shiga don shiga wannan kira.",
   "calls.notMember": "Ba ku cikin wannan rukuni.",
   "device.tooManyWrong_one": "An yi lambobin kuskure da yawa. Ku jira minti {count}, sannan ku sake gwadawa.",
@@ -147,6 +173,11 @@ export const ha: Translation<typeof en> = {
   "chats.notInList": "Wannan hira ba ta cikin jerinku.",
   "chats.lockFromInfo": "Ku kulle ko ku buɗe hira daga allon bayaninta.",
   "chats.muteUnavailable": "Wannan tsawon lokacin kashe sauti ba ya samuwa.",
+  "chats.favoritesUnavailable": "Ba a iya ajiye waɗanda aka fi so ba.",
+  "chats.reminderUnavailable": "Ba a iya saita wannan tunatarwa ba.",
+  "chats.reminderTime": "Ku zaɓi lokacin da bai wuce ba tukuna.",
+  "chats.remindersFull": "Kuna da tunatarwa {max} da ke jira. Ku cire ɗaya tukuna.",
+  "chats.reminderLocked": "Wannan na'urar ba ta iya saita tunatarwa ba tukuna. Ku buɗe Parley a wata na'urarku tukuna, don ta aika mata makullinta.",
   "message.kindUnsupported": "Wannan irin saƙon ba a goyon bayansa.",
   "message.tooLong": "Wannan saƙon ya yi tsayi da yawa.",
   "message.notSent": "Ba a aika ba. Ku duba haɗin intanet, sannan ku sake gwadawa.",
@@ -159,6 +190,9 @@ export const ha: Translation<typeof en> = {
   "e2e.historyGone": "Wannan buƙatar ta ƙare, don haka ba za a iya raba saƙonnin da suka gabata da wannan na'urar yanzu ba.",
   "e2e.historyTaken": "Wata na'ura tana raba saƙonnin da suka gabata da wannan na'urar riga.",
   "e2e.historyFailed": "Ba a iya raba saƙonnin da suka gabata ba. Ku sake gwadawa daga wannan na'urar.",
+  "e2e.groupDevices": "Wani a cikin wannan rukuni yana da sabuwar na'ura, don haka ba a aika saƙon ba. Ku sake gwada aikawa.",
+  "e2e.groupRotate": "Wannan rukunin ya canja yayin da saƙon ke kan hanya, don haka ba a aika shi ba. Ku sake gwada aikawa.",
+  "e2e.groupTooMany": "Sababbin makullan ɓoyewa sun yi yawa a cikin awar da ta wuce. Ku sake gwadawa daga baya.",
   "message.empty": "Rubuta wani abu don aikawa.",
   "message.nothingToChange": "Babu abin da za a canza.",
   "message.gone": "Wannan saƙon ba ya cikin wannan hira yanzu.",
@@ -167,11 +201,13 @@ export const ha: Translation<typeof en> = {
   "message.cantEdit": "Ba a iya gyara wannan saƙon ba.",
   "message.notPoll": "Wannan ba zaɓe ba ne.",
   "message.notEvent": "Wannan ba taro ba ne.",
+  "message.notPayment": "Wannan ba katin biyan kuɗi ba ne.",
   "passkey.limit": "Za ku iya riƙe maɓallan shiga har {max}. Ku cire ɗaya don ƙara wani.",
   "passkey.failed": "Ba a iya tantance wannan maɓallin shiga ba. Ku sake gwadawa.",
   "passkey.notFound": "Wannan maɓallin shiga ba a haɗa shi da asusunku ba.",
   "passkey.signInFailed": "Wannan maɓallin shiga bai yi aiki ba. Ku sake gwadawa, ko ku shiga da kalmar sirrinku.",
   "message.rsvpChoice": "Wannan amsar ba ɗaya daga cikin zaɓuka ba ce.",
+  "message.eventChatsOnly": "Ana iya yin taro a rukunoni da hirarrakin mutum biyu.",
   "message.eventTitle": "Ba wa taron suna, har haruffa 120.",
   "message.eventTime": "Zaɓi lokacin da bai wuce ba, cikin shekara biyu masu zuwa.",
   "message.eventPlace": "Wurin ya yi tsayi da yawa. Ku rage shi ƙasa da haruffa 120.",
@@ -204,6 +240,10 @@ export const ha: Translation<typeof en> = {
   "media.micMissing": "Ba a sami makirifo ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
   "media.micUnsupported": "Wannan burauzan ba zai iya yin rikodin sauti a nan ba. Saƙonnin murya suna buƙatar haɗi mai tsaro (HTTPS).",
   "media.voiceLimit": "Rikodin ya kai iyakar {mb} MB, don haka ya tsaya a nan.",
+  "media.cameraDenied": "Parley ba ta iya amfani da kyamarar ku ko makirifon ku ba. Ku ba su izini ga wannan shafin a saitunan burauzanku, sannan ku sake gwadawa.",
+  "media.cameraMissing": "Ba a sami kyamara ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
+  "media.cameraBusy": "Wata manhaja tana amfani da kyamarar ku. Ku rufe ta, sannan ku sake gwadawa.",
+  "media.cameraUnsupported": "Wannan burauzan ba zai iya yin rikodin bidiyo a nan ba. Saƙonnin bidiyo suna buƙatar haɗi mai tsaro (HTTPS).",
   "media.gifInvalid": "Ba za a iya amfani da wannan GIF ɗin ba.",
   "media.gifNotLoaded": "Ba a iya ɗora wannan GIF ɗin ba.",
   "media.gifTooBig": "Wannan GIF ɗin ya yi girma da yawa.",
@@ -245,6 +285,11 @@ export const ha: Translation<typeof en> = {
   "groups.pickToAdd": "Zaɓi wanda za a ƙara.",
   "groups.addAdminsOnly": "Admins ne kawai za su iya ƙara mutane a wannan rukuni.",
   "groups.leaveDirect": "Ba za ku iya barin hira tsakanin mutum biyu ba.",
+  "groups.tagsUnavailable": "Lakabin mambobi ba su samuwa a wannan rukuni.",
+  "groups.tagNotMember": "Wannan mutumin ba ya cikin wannan rukuni.",
+  "groups.tagAdminsOnly": "Masu gudanarwa ne kaɗai za su iya saita lakabin mambobi a wannan rukuni.",
+  "groups.shareUnavailable": "Ba a iya raba waɗannan saƙonnin ba.",
+  "groups.shareTooLate": "Ana iya raba saƙonnin kwanan nan ne kawai yayin da ake ƙara mutane.",
   "invite.groupsOnly": "Hanyoyin gayyata na rukunoni ne.",
   "invite.adminsOnly": "Admins ne kawai za su iya gayyatar mutane zuwa wannan rukuni.",
   "invite.pickSomeone": "Zaɓi wanda za a gayyata.",
@@ -269,6 +314,12 @@ export const ha: Translation<typeof en> = {
   "contacts.youBlocked": "Kun toshe wannan abokin hulɗan. Ku cire toshewar don fara hira.",
   "contacts.cantBlock": "Ba za a iya toshe wannan mutumin ba.",
   "bump.gone": "Wannan bump ɗin ya ƙare. Ku sake taɓa wayoyin tare.",
+  "qr.invalid": "Wannan lambar QR ba ta aiki kuma. Ku nemi sabuwa.",
+  "qr.ownCode": "Wannan lambar QR ɗinku ce.",
+  "qr.notParley": "Wannan lambar QR ba lambar Parley ba ce.",
+  "qr.noCode": "Ba a sami lambar QR a wannan hoton ba. Ku gwada hoton da lambar ke bayyane sosai kuma ta cika babban ɓangare na hoton.",
+  "qr.photoUnreadable": "Ba za a iya buɗe wannan hoton ba.",
+  "qr.cameraUnavailable": "Kyamara ba ta samuwa. Maimakon haka, ku duba daga hoto.",
   "settings.toneUnavailable": "Wannan sautin ba ya samuwa.",
   "settings.timerUnavailable": "Wannan mai ƙidayar lokaci ba ya samuwa.",
   "settings.downloadUnavailable": "Wannan zaɓin sauke ba ya samuwa.",
@@ -289,10 +340,13 @@ export const ha: Translation<typeof en> = {
   "status.reactOwn": "Ba za ku iya amsawa ga sabuntawarku ba.",
   "status.replyOwn": "Ba za ku iya amsa wa sabuntawarku ba.",
   "status.replyInChat": "Ku amsa sabuntawa a hirarku da mutumin da ya raba ta.",
+  "status.voteOwn": "Ba za ku iya yin zaɓe a zaɓenku ba.",
+  "status.videoTooBig": "Wannan bidiyon ya yi girma da yawa don a raba shi, ko da an rage shi. Sabuntawar bidiyo na iya zama har MB {mb}.",
   "status.cantMute": "Ba za a iya kashe sauti na wannan ba.",
   "calls.pickPerson": "Zaɓi wanda za a kira.",
   "calls.pickTime": "Zaɓi lokaci.",
   "calls.scheduledGone": "Wannan kira ba ya wanzu ba.",
+  "appLock.storage": "Wannan mai binciken ba ya ajiye PIN na kullen manhaja, don haka ba za a iya kunna kullen manhaja a nan ba.",
   "pin.notSet": "Ku fara saita PIN na kulle hira.",
   "pin.digitsPin": "Yi amfani da lambobi 4 zuwa 6 don PIN ɗinku.",
   "pin.digitsNew": "Yi amfani da lambobi 4 zuwa 6 don sabon PIN ɗinku.",
@@ -301,78 +355,22 @@ export const ha: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN ɗin kuskure ne. An yi yunƙuri da yawa, don haka ku jira daƙiƙa {count} kafin na gaba.",
   "pin.wrongWait_other": "PIN ɗin kuskure ne. An yi yunƙuri da yawa, don haka ku jira daƙiƙa {count} kafin na gaba.",
   "export.unreadable": "Ba a iya karanta bayanan ku ba.",
-  "appLock.storage": "Wannan mai binciken ba ya ajiye PIN na kullen manhaja, don haka ba za a iya kunna kullen manhaja a nan ba.",
-  "calls.onlyCreatorApproves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya bar mutane su shiga.",
-  "calls.onlyCreatorRemoves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya cire mutane daga kiransa.",
-  "calls.removedFromCall": "An cire ku daga wannan kiran.",
-  "calls.waitApproval": "Ana jiran mai masaukin baki ya bar ku ku shiga.",
-  "calls.lobbyFull": "Mutane da yawa suna jiran shiga wannan kiran. Ku sake gwadawa daga baya.",
-  "calls.guestSignedIn": "Kun riga kun shiga Parley. Ku shiga da asusunku a maimakon haka.",
-  "calls.guestName": "Rubuta sunanku don shiga.",
-  "calls.reasonEmpty": "Ku faɗi ko ku rubuta dalilin da kuke kira tukuna.",
-  "calls.reminderUnavailable": "Ba za a iya saita wannan tunatarwar ba.",
-  "calls.reminderTime": "Zaɓi lokaci tsakanin minti ɗaya zuwa kwana 30 daga yanzu.",
-  "media.cameraDenied": "Parley ba ta iya amfani da kyamarar ku ko makirifon ku ba. Ku ba su izini ga wannan shafin a saitunan burauzanku, sannan ku sake gwadawa.",
-  "media.cameraMissing": "Ba a sami kyamara ba. Ku haɗa ɗaya, sannan ku sake gwadawa.",
-  "media.cameraBusy": "Wata manhaja tana amfani da kyamarar ku. Ku rufe ta, sannan ku sake gwadawa.",
-  "media.cameraUnsupported": "Wannan burauzan ba zai iya yin rikodin bidiyo a nan ba. Saƙonnin bidiyo suna buƙatar haɗi mai tsaro (HTTPS).",
-  "qr.invalid": "Wannan lambar QR ba ta aiki kuma. Ku nemi sabuwa.",
-  "qr.ownCode": "Wannan lambar QR ɗinku ce.",
-  "qr.notParley": "Wannan lambar QR ba lambar Parley ba ce.",
-  "qr.noCode": "Ba a sami lambar QR a wannan hoton ba. Ku gwada hoton da lambar ke bayyane sosai kuma ta cika babban ɓangare na hoton.",
-  "qr.photoUnreadable": "Ba za a iya buɗe wannan hoton ba.",
-  "qr.cameraUnavailable": "Kyamara ba ta samuwa. Maimakon haka, ku duba daga hoto.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Wannan tashar ba ta nan. Ku duba hanyar haɗinta.",
+  "channels.invalid": "Ba a iya ajiye wannan ba. Ku duba suna da bayani, sannan ku sake gwadawa.",
+  "channels.nameRequired": "Ku ba tashar suna.",
+  "channels.nameTooLong": "Sunan tasha ba zai wuce haruffa {max} ba.",
+  "channels.descriptionTooLong": "Bayani ba zai wuce haruffa {max} ba.",
+  "channels.tooMany": "Kun yi haka sau da yawa. Ku jira kaɗan, sannan ku sake gwadawa.",
+  "channels.notOwner": "Mai tashar ne kaɗai zai iya wallafawa a wannan tasha.",
+  "channels.followFirst": "Ku bi wannan tasha don karanta wallafe-wallafenta da yin martani gare su.",
+  "channels.ownerCannotUnfollow": "Mai tasha ba zai iya daina bin tasharsa ba.",
+  "channels.bodyRequired": "Ku rubuta wani abu, ko ku ƙara hoto, kafin ku wallafa.",
+  "channels.bodyTooLong": "Wallafa ba za ta wuce haruffa {max} ba.",
+  "channels.mediaMissing": "Wannan hoton bai gama lodawa ba. Ku sake haɗa shi.",
+  "channels.mediaNotImage": "Hotuna ne kawai za a iya haɗawa da wallafa.",
+  "channels.mediaUsed": "An riga an wallafa wannan hoton.",
+  "channels.emojiInvalid": "Wannan ba emoji guda ɗaya ba ne.",
+  "channels.postNotFound": "Wannan wallafar ba ta nan.",
+  "e2e.directDevices": "Wannan mutumin yana da sabuwar na'ura, don haka ba a aika saƙon ba. Ku sake gwada aikawa.",
+  "channels.editWindowClosed": "Ana iya gyara wallafa cikin kwanaki 30 bayan an wallafa ta.",
 };

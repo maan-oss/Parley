@@ -7,35 +7,43 @@ export const af: Translation<typeof en> = {
   "scam.block": "Blokkeer",
   "scam.report": "Rapporteer",
   "scam.trust": "Vertrou hierdie klets",
-  gone: "Hierdie klets is nie meer hier nie",
-  goneText: "Dit kan verwyder gewees het, of die skakel is dalk verkeerd. U ander kletse is in die lys.",
-  label: "Klets met {name}",
-  blocked: "Geblokkeer",
-  tapForInfo: "Tik vir inligting",
-  channelSubtitle_one: "{count} lid · Aankondigings",
-  channelSubtitle_other: "{count} lede · Aankondigings",
-  noLongerIn: "U is nie meer in hierdie groep nie",
-  justYou: "Net u",
-  typingNames_one: "{names} tik",
-  typingNames_other: "{names} tik",
-  typingNamed: "{name} tik",
-  typingSomeone: "Iemand tik",
-  recordingNames_one: "{names} neem klank op",
-  recordingNames_other: "{names} neem klank op",
-  moreOptions: "Meer opsies",
-  youBlocked: "U het {name} geblokkeer.",
-  unblock: "Ontblokkeer",
-  adminsOnlyChannel: "Net admins kan in hierdie kanaal plaas.",
-  adminsOnlySend: "Net admins kan boodskappe stuur",
-  clearBody: "Boodskappe word uit u kopie van hierdie klets verwyder. Die klets bly in u lys.",
-  edited: "Gewysig",
-  forwarded: "Aangestuur",
-  someone: "Iemand",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "{count} ongelese boodskap",
-  unreadDivider_other: "{count} ongelese boodskappe",
-  deleteMany_one: "Vee {count} boodskap uit?",
-  deleteMany_other: "Vee {count} boodskappe uit?",
+  "gone": "Hierdie klets is nie meer hier nie",
+  "goneText": "Dit kan verwyder gewees het, of die skakel is dalk verkeerd. U ander kletse is in die lys.",
+  "label": "Klets met {name}",
+  "blocked": "Geblokkeer",
+  "tapForInfo": "Tik vir inligting",
+  "channelSubtitle_one": "{count} lid · Aankondigings",
+  "channelSubtitle_other": "{count} lede · Aankondigings",
+  "noLongerIn": "U is nie meer in hierdie groep nie",
+  "justYou": "Net u",
+  "typingNames_one": "{names} tik",
+  "typingNames_other": "{names} tik",
+  "typingNamed": "{name} tik",
+  "typingSomeone": "Iemand tik",
+  "recordingNames_one": "{names} neem klank op",
+  "recordingNames_other": "{names} neem klank op",
+  "recordingVideoNames_one": "{names} neem video op",
+  "recordingVideoNames_other": "{names} neem video op",
+  "moreOptions": "Meer opsies",
+  "youBlocked": "U het {name} geblokkeer.",
+  "unblock": "Ontblokkeer",
+  "adminsOnlyChannel": "Net admins kan in hierdie kanaal plaas.",
+  "adminsOnlySend": "Net admins kan boodskappe stuur",
+  "clearBody": "Boodskappe word uit u kopie van hierdie klets verwyder. Die klets bly in u lys.",
+  "edited": "Gewysig",
+  "forwarded": "Aangestuur",
+  "someone": "Iemand",
+  "statusQuote": "{name} · Status", // en
+  "statusAnswer": "{name} · Vraag",
+  "statusMention.label": "Genoem in status",
+  "statusMention.theirs": "{name} het u in hul status genoem",
+  "statusMention.mine": "U het hulle in u status genoem",
+  "statusMention.view": "Bekyk",
+  "statusMention.gone": "Hierdie statusopdatering het geëindig.",
+  "unreadDivider_one": "{count} ongelese boodskap",
+  "unreadDivider_other": "{count} ongelese boodskappe",
+  "deleteMany_one": "Vee {count} boodskap uit?",
+  "deleteMany_other": "Vee {count} boodskappe uit?",
   "call.video": "Video-oproep",
   "call.voice": "Stemoproep",
   "search.inChat": "Soek in klets",
@@ -44,6 +52,11 @@ export const af: Translation<typeof en> = {
   "search.found_other": "{count} gevind",
   "search.close": "Maak soek toe",
   "search.none": "Geen boodskappe pas nie.",
+  "search.byDate": "Soek volgens datum",
+  "search.byDateTitle": "Gaan na datum",
+  "search.byDateEmpty": "Nog geen boodskappe hier nie.",
+  "search.byDateNote": "Kies ’n dag met boodskappe, terug tot {from}, om na die eerste boodskap daarvan te gaan.",
+  "search.filters": "Soekfilters",
   "select.cancel": "Kanselleer keuse",
   "pinned.go": "Gaan na die vasgemaakte boodskap",
   "pinned.one": "Vasgemaakte boodskap",
@@ -59,15 +72,20 @@ export const af: Translation<typeof en> = {
   "scheduled.today": "Oproep vandag om {time}",
   "scheduled.tomorrow": "Oproep môre om {time}",
   "scheduled.on": "Oproep op {day} om {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "stem",
+  "intro.encrypted": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie klets kan dit lees, daarna luister of dit deel.",
+  "intro.learnMore": "Kom meer te wete",
   "intro.channel": "Net admins plaas in hierdie kanaal.",
+  "intro.encryptedGroup": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie groep kan dit lees, daarna luister of dit deel.",
+  "intro.sealed": "Boodskappe en oproepe is end-tot-end geënkripteer.",
+  "intro.sealedGroup": "Boodskappe en oproepe in hierdie groep is end-tot-end geënkripteer.",
   "intro.self": "Net u kan wat u hier skryf, lees.",
   "intro.disappearing": "Verdwyn na {length}",
   "export.deleted": "(uitgevee)",
   "forward.title": "Stuur aan",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Wys meer",
+  "text.less": "Wys minder",
   "forward.done_one": "Aangestuur",
   "forward.done_other": "{count} boodskappe is aangestuur",
   "forward.partial_one": "{count} is aangestuur. Eenmalige boodskappe en lewendige liggings kan nie aangestuur word nie.",
@@ -93,10 +111,11 @@ export const af: Translation<typeof en> = {
   "preview.photo": "Foto",
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} foto’s",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Stemboodskap",
   "preview.voiceLength": "Stemboodskap · {seconds}s",
+  "preview.videoNote": "Videoboodskap",
   "preview.contact": "Kontak",
   "preview.contactNamed": "Kontak · {name}",
   "preview.poll": "Peiling",
@@ -108,18 +127,66 @@ export const af: Translation<typeof en> = {
   "preview.liveEnded": "Lewendige ligging is beëindig",
   "preview.sticker": "Plakker",
   "preview.message": "Boodskap",
-  waiting: "Wag vir hierdie boodskap. Dit kan ’n rukkie duur.",
-  askAgain: "Vra weer",
-  askedAgain: "Weer gevra. Dit kom aan sodra hul toestel aanlyn is.",
-  askAgainFailed: "Hierdie boodskap kan nie van hier af weer gevra word nie.",
+  "preview.statusMention": "Genoem in status",
+  "waiting": "Wag vir hierdie boodskap. Dit kan ’n rukkie duur.",
+  "askAgain": "Vra weer",
+  "askedAgain": "Weer gevra. Dit kom aan sodra hul toestel aanlyn is.",
+  "askAgainFailed": "Hierdie boodskap kan nie van hier af weer gevra word nie.",
   "event.new": "Nuwe geleentheid",
   "event.send": "Stuur geleentheid",
   "event.title": "Naam van geleentheid",
   "event.place": "Plek (opsioneel)",
+  "event.past": "Kies ’n tyd wat nog nie verby is nie.",
   "event.going": "Gaan",
   "event.maybe": "Miskien",
   "event.cantGo": "Kan nie gaan nie",
   "event.goingNames": "Gaan: {names}",
+  "event.remind.title": "Herinner my",
+  "event.remind.atTime": "Op die tyd",
+  "event.remind.min15": "15 minute vooraf",
+  "event.remind.hour1": "1 uur vooraf",
+  "event.remind.day1": "1 dag vooraf",
+  "event.remind.none": "Moenie my herinner nie",
+  "event.remind.on": "Herinnering · {when}",
+  "event.remind.off": "Herinner my",
+  "event.remind.done": "U sal {when} herinner word",
+  "event.remind.alertTitle": "Geleentheidherinnering",
+  "event.remind.startsNow": "Begin nou · {time}",
+  "event.remind.startsAt": "Begin om {time}",
+  "event.remind.startsTomorrow": "Begin môre om {time}",
+  "event.remind.open": "Maak geleentheid oop",
+  "event.remind.form": "Herinner mense wat gaan",
+  "event.remind.formHint": "Almal wat Gaan antwoord, word dan herinner. Elkeen kan sy eie verander.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Voeg by kalender",
+  "event.calendar.title": "Voeg by kalender",
+  "event.calendar.google": "Google Kalender",
+  "event.calendar.googleHint": "Maak Google Kalender oop met die geleentheid reeds ingevul",
+  "event.calendar.file": "Kalenderlêer (.ics)",
+  "event.calendar.fileHint": "Vir Apple Kalender, Outlook en die meeste kalenderprogramme",
+  "event.calendar.note": "Die geleentheid se naam, tyd en plek verlaat Parley na die kalender wat u kies.",
+  "event.calendar.saved": "Kalenderlêer gestoor",
+  "event.calendar.from": "Uit ’n Parley-klets",
+  "event.past.card": "Hierdie geleentheid is verby",
   "doc.pages_one": "{count} bladsy",
   "doc.pages_other": "{count} bladsye",
   "doc.download": "Laai af",
@@ -174,6 +241,24 @@ export const af: Translation<typeof en> = {
   "voice.locked": "Opname. Stuur dit wanneer u klaar is.",
   "voice.cancelled": "Opname is uitgevee",
   "voice.level": "Klankvlak",
+  "videoNote.record": "Neem ’n videoboodskap op",
+  "videoNote.holdHint": "Hou vas om video op te neem, laat los om te stuur",
+  "videoNote.switchToVideo": "Skakel oor na videoboodskap",
+  "videoNote.switchToVoice": "Skakel oor na stemboodskap",
+  "videoNote.send": "Stuur videoboodskap",
+  "videoNote.flip": "Wissel kamera",
+  "videoNote.camera": "Kameravoorskou",
+  "videoNote.time": "Opnametyd",
+  "videoNote.locked": "Neem ’n videoboodskap op. Stuur dit wanneer u klaar is.",
+  "videoNote.hold": "Neem ’n videoboodskap op. Laat los om te stuur.",
+  "videoNote.limitSent": "Videoboodskappe kan tot 1 minuut lank wees, dus is u boodskap gestuur.",
+  "videoNote.play": "Speel videoboodskap",
+  "videoNote.pause": "Pouseer videoboodskap",
+  "videoNote.length": "Videoboodskap · {length}",
+  "videoNote.load": "Laai videoboodskap",
+  "videoNote.muted": "Speel sonder klank",
+  "videoNote.yours": "U videoboodskap",
+  "videoNote.theirs": "’n Videoboodskap",
   "mention.message": "Stuur boodskap aan {name}",
   "mention.everyone": "Almal in hierdie groep",
   "mention.list": "Noem iemand",
@@ -204,6 +289,21 @@ export const af: Translation<typeof en> = {
   "location.shareLive": "Deel lewendige ligging",
   "location.liveHint": "Word hier ongeveer elke 15 sekondes opgedateer terwyl Parley op hierdie toestel oop is.",
   "location.liveFor": "Deel lewendige ligging vir",
+  "location.openGoogle": "Maak oop in Google Maps",
+  "location.modes": "Wat om te deel",
+  "location.mode.current": "Huidige",
+  "location.mode.live": "Lewendig",
+  "location.mode.search": "Soek",
+  "location.mode.pin": "Merk ’n plek",
+  "location.searchPlaceholder": "Soek ’n plek",
+  "location.searchTitle": "Soek ’n plek",
+  "location.searchHint": "Tik ’n plek of ’n adres. Resultate verskyn terwyl u tik.",
+  "location.searchEmpty": "Niks pas by “{query}” nie.",
+  "location.searchFailed": "Plekke-soektog is nou nie beskikbaar nie. Probeer oor ’n oomblik weer.",
+  "location.sendPlace": "Stuur hierdie plek",
+  "location.pinHint": "Sleep die kaart totdat die speld op die plek is wat u wil stuur.",
+  "location.sendSpot": "Stuur hierdie plek",
+  "location.pinned": "Gemerkte plek",
   "emoji.smileys": "Gesigte",
   "emoji.gestures": "Gebare",
   "emoji.hearts": "Harte",
@@ -213,7 +313,7 @@ export const af: Translation<typeof en> = {
   "emoji.gifs": "GIF’s",
   "emoji.stickers": "Plakkers",
   "emoji.insert": "Voeg {emoji} in",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Soek emoji",
   "emoji.recent": "Onlangs gebruik",
   "emoji.activities": "Aktiwiteite",
@@ -224,7 +324,7 @@ export const af: Translation<typeof en> = {
   "emoji.tone0": "Verstek",
   "emoji.tone1": "Lig",
   "emoji.tone2": "Medium-lig",
-  "emoji.tone3": "Medium",
+  "emoji.tone3": "Medium", // en
   "emoji.tone4": "Medium-donker",
   "emoji.tone5": "Donker",
   "composer.keyboard": "Wys sleutelbord",
@@ -237,11 +337,53 @@ export const af: Translation<typeof en> = {
   "contactSheet.contacts": "Kontakte",
   "contactSheet.noMatch": "Niemand pas daarby nog nie.",
   "contactSheet.empty": "U kontakte verskyn hier sodra u met iemand geklets of gebel het.",
+  "sticker.search": "Soek plakkers",
+  "sticker.searchNote": "Soek die plakkers se name",
+  "sticker.noResults": "Geen plakkers pas by “{query}” nie",
+  "sticker.sections": "Plakkerpakke",
+  "sticker.recent": "Onlangs",
+  "sticker.favourites": "Gunstelinge",
+  "sticker.yours": "U plakkers",
+  "sticker.create": "Skep",
+  "sticker.createLabel": "Maak ’n plakker van ’n foto",
+  "sticker.sendNamed": "Stuur plakker: {name}",
+  "sticker.sendPicture": "Stuur hierdie plakker",
+  "sticker.addFavourite": "Voeg by gunstelinge",
+  "sticker.removeFavourite": "Verwyder uit gunstelinge",
+  "sticker.favourited": "By gunstelingplakkers gevoeg",
+  "sticker.unfavourited": "Uit gunstelingplakkers verwyder",
+  "sticker.favouriteFailed": "Daardie plakker kon nie op hierdie toestel gestoor word nie.",
+  "sticker.delete": "Vee plakker uit",
+  "sticker.deleted": "Plakker is uitgevee",
+  "sticker.credit": "Geanimeerde plakkers van Google se Noto Emoji, gelisensieer onder CC BY 4.0",
+  "stickerMaker.title": "Nuwe plakker",
+  "stickerMaker.preview": "U plakker soos dit sal lyk",
+  "stickerMaker.hint": "Sleep die foto om dit te plaas. Knyp of gebruik die skuifbalk om te zoem.",
+  "stickerMaker.zoom": "Zoem",
+  "stickerMaker.zoomIn": "Zoem in",
+  "stickerMaker.zoomOut": "Zoem uit",
+  "stickerMaker.shape": "Plakkervorm",
+  "stickerMaker.rounded": "Afgerond",
+  "stickerMaker.cutOut": "Sny persoon uit",
+  "stickerMaker.cutting": "Soek die persoon…",
+  "stickerMaker.noPerson": "Daar is niemand om in hierdie foto uit te sny nie, so dit bly afgerond.",
+  "stickerMaker.cutFailed": "Uitsny is nie op hierdie toestel beskikbaar nie, so dit bly afgerond.",
+  "stickerMaker.outline": "Wit buitelyn",
+  "stickerMaker.send": "Stuur plakker",
   "wallpaper.title": "Kletstema",
   "wallpaper.applied": "{name} is toegepas",
   "wallpaper.chatOnly": "Kletstemas word net op hierdie klets toegepas.",
   "wallpaper.defaultHint": "Word gebruik vir kletse sonder hul eie tema.",
   "wallpaper.default": "Verstek",
+  "wallpaper.doodles": "Krabbels",
+  "wallpaper.sage": "Salie",
+  "wallpaper.mint": "Mintgroen",
+  "wallpaper.sky": "Hemelblou",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Laventel",
+  "wallpaper.blush": "Bloos",
+  "wallpaper.peach": "Perske",
+  "wallpaper.butter": "Botter",
   "wallpaper.paper": "Papier",
   "wallpaper.dusk": "Skemer",
   "wallpaper.ocean": "See",
@@ -268,11 +410,11 @@ export const af: Translation<typeof en> = {
   "info.sentToChannel_one": "Gestuur aan {count} ander persoon in hierdie kanaal.",
   "info.sentToChannel_other": "Gestuur aan {count} ander mense in hierdie kanaal.",
   "preview.deletedYou": "U het hierdie boodskap uitgevee",
-  deleteOne: "Vee boodskap uit?",
-  scrollDown: "Gaan na die nuutste boodskap",
-  messages: "Boodskappe",
-  newBelow_one: "{count} nuwe boodskap",
-  newBelow_other: "{count} nuwe boodskappe",
+  "deleteOne": "Vee boodskap uit?",
+  "scrollDown": "Gaan na die nuutste boodskap",
+  "messages": "Boodskappe",
+  "newBelow_one": "{count} nuwe boodskap",
+  "newBelow_other": "{count} nuwe boodskappe",
   "react.more": "Meer reaksies",
   "react.title": "Reaksies",
   "react.all": "Almal {count}",
@@ -309,399 +451,298 @@ export const af: Translation<typeof en> = {
   "schedule.period": "VM of NM",
   "info.noTime": "Tyd nie aangeteken nie",
   "msg.privately": "Stuur privaat ’n boodskap",
-  "recordingVideoNames_one": "{names} neem video op",
-  "recordingVideoNames_other": "{names} neem video op",
-  "preview.videoNote": "Videoboodskap",
-  "videoNote.record": "Neem ’n videoboodskap op",
-  "videoNote.holdHint": "Hou vas om video op te neem, laat los om te stuur",
-  "videoNote.switchToVideo": "Skakel oor na videoboodskap",
-  "videoNote.switchToVoice": "Skakel oor na stemboodskap",
-  "videoNote.send": "Stuur videoboodskap",
-  "videoNote.flip": "Wissel kamera",
-  "videoNote.camera": "Kameravoorskou",
-  "videoNote.time": "Opnametyd",
-  "videoNote.locked": "Neem ’n videoboodskap op. Stuur dit wanneer u klaar is.",
-  "videoNote.hold": "Neem ’n videoboodskap op. Laat los om te stuur.",
-  "videoNote.limitSent": "Videoboodskappe kan tot 1 minuut lank wees, dus is u boodskap gestuur.",
-  "videoNote.play": "Speel videoboodskap",
-  "videoNote.pause": "Pouseer videoboodskap",
-  "videoNote.length": "Videoboodskap · {length}",
-  "videoNote.load": "Laai videoboodskap",
-  "videoNote.muted": "Speel sonder klank",
-  "videoNote.yours": "U videoboodskap",
-  "videoNote.theirs": "’n Videoboodskap",
-  "intro.encrypted": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie klets kan dit lees, daarna luister of dit deel.",
-  "intro.learnMore": "Kom meer te wete",
-  "intro.encryptedGroup": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie groep kan dit lees, daarna luister of dit deel.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Kies ’n tyd wat nog nie verby is nie.",
-  "wallpaper.doodles": "Krabbels",
-  "wallpaper.sage": "Salie",
-  "wallpaper.mint": "Mintgroen",
-  "wallpaper.sky": "Hemelblou",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Laventel",
-  "wallpaper.blush": "Bloos",
-  "wallpaper.peach": "Perske",
-  "wallpaper.butter": "Botter",
-  "sticker.search": "Soek plakkers",
-  "sticker.searchNote": "Soek die plakkers se name",
-  "sticker.noResults": "Geen plakkers pas by “{query}” nie",
-  "sticker.sections": "Plakkerpakke",
-  "sticker.recent": "Onlangs",
-  "sticker.favourites": "Gunstelinge",
-  "sticker.yours": "U plakkers",
-  "sticker.create": "Skep",
-  "sticker.createLabel": "Maak ’n plakker van ’n foto",
-  "sticker.sendNamed": "Stuur plakker: {name}",
-  "sticker.addFavourite": "Voeg by gunstelinge",
-  "sticker.removeFavourite": "Verwyder uit gunstelinge",
-  "sticker.favourited": "By gunstelingplakkers gevoeg",
-  "sticker.unfavourited": "Uit gunstelingplakkers verwyder",
-  "sticker.favouriteFailed": "Daardie plakker kon nie op hierdie toestel gestoor word nie.",
-  "sticker.delete": "Vee plakker uit",
-  "sticker.deleted": "Plakker is uitgevee",
-  "sticker.credit": "Geanimeerde plakkers van Google se Noto Emoji, gelisensieer onder CC BY 4.0",
-  "stickerMaker.title": "Nuwe plakker",
-  "stickerMaker.preview": "U plakker soos dit sal lyk",
-  "stickerMaker.hint": "Sleep die foto om dit te plaas. Knyp of gebruik die skuifbalk om te zoem.",
-  "stickerMaker.zoom": "Zoem",
-  "stickerMaker.zoomIn": "Zoem in",
-  "stickerMaker.zoomOut": "Zoem uit",
-  "stickerMaker.shape": "Plakkervorm",
-  "stickerMaker.rounded": "Afgerond",
-  "stickerMaker.cutOut": "Sny persoon uit",
-  "stickerMaker.cutting": "Soek die persoon…",
-  "stickerMaker.noPerson": "Daar is niemand om in hierdie foto uit te sny nie, so dit bly afgerond.",
-  "stickerMaker.cutFailed": "Uitsny is nie op hierdie toestel beskikbaar nie, so dit bly afgerond.",
-  "stickerMaker.outline": "Wit buitelyn",
-  "stickerMaker.send": "Stuur plakker",
-  "sticker.sendPicture": "Stuur hierdie plakker",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Baie keer aangestuur",
+  "forward.search": "Soek kletse",
+  "forward.picked": "Gekose kletse",
+  "forward.chats": "Kletse",
+  "forward.unpick": "Verwyder {name}",
+  "forward.send": "Stuur",
+  "forward.count": "{n} van {max}",
+  "forward.pickOne": "Kies een klets",
+  "forward.pickUpTo": "Kies tot {count} kletse",
+  "forward.forwardedNote": "Dit is voorheen aangestuur, so dit kan na een groep op ’n slag gaan.",
+  "forward.manyNote": "Baie keer aangestuur. Om gerugte te vertraag, kan dit na een klets op ’n slag gaan.",
+  "forward.limitChats": "U kan na tot {count} kletse op ’n slag aanstuur",
+  "forward.limitGroups": "’n Aangestuurde boodskap kan na een groep op ’n slag gaan",
+  "forward.noMatch": "Geen kletse pas by “{query}” nie",
+  "forward.noChats": "Nog geen kletse om na aan te stuur nie",
+  "forward.doneChats_one": "Aangestuur na {count} klets",
+  "forward.doneChats_other": "Aangestuur na {count} kletse",
+  "searchWeb.action": "Soek op die web",
+  "searchWeb.title": "Soek op die web?",
+  "searchWeb.body": "Die woorde van hierdie boodskap gaan na Google in ’n nuwe oortjie, buite Parley, sodat u kan nagaan of dit waar is. Niks anders uit die klets gaan saam nie.",
+  "searchWeb.go": "Soek",
+  "preview.payment": "Betaling",
+  "preview.paymentRequest": "Betaalversoek",
+  "pay.preview.request": "{amount}-versoek",
+  "pay.preview.send": "{amount}-betaling",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Betaling",
+  "pay.copyId": "Kopieer UPI-ID",
+  "pay.note.unverified": "Parley skuif nie geld nie en kan nie betalings sien nie. “Betaal” en “Ontvang” is wat mense hier tik, so kyk in u UPI-program of bank voordat u op hulle staatmaak.",
+  "pay.note.appRefuses": "As u UPI-program nie hierdie betaling wil oopmaak nie, betaal {id} self vanaf die program, of skandeer die QR-kode.",
+  "pay.chooser": "Betaal met",
+  "pay.payShare": "Betaal {amount}",
+  "pay.payWithUpi": "Betaal met UPI",
+  "pay.iPaid": "Ek het betaal",
+  "pay.shareId": "Deel my UPI-ID",
+  "pay.shared": "U UPI-ID is op die kaart",
+  "pay.received": "Ontvang",
+  "pay.notReceived": "Nie ontvang nie",
+  "pay.label.send": "Betaling",
+  "pay.label.split_one": "Verdeel rekening · {count} persoon",
+  "pay.label.split_other": "Verdeel rekening · {count} mense",
+  "pay.label.request": "Betaalversoek",
+  "pay.stranger.title": "{name} is nie in u kontakte nie.",
+  "pay.stranger.body": "Betaal net mense wat u ken.",
+  "pay.stranger.bodySend": "U het nooit ’n PIN of kode nodig om geld te ontvang nie.",
+  "pay.details": "Besonderhede",
+  "pay.detailsTitle": "Betaalbesonderhede",
+  "pay.qr.title": "Betaal met UPI",
+  "pay.qr.noApp": "Geen UPI-program het op hierdie foon oopgemaak nie. Skandeer hierdie kode vanaf ’n foon wat een het.",
+  "pay.noAppToast": "Geen UPI-program op hierdie foon nie. Die kaart se Besonderhede het sy QR-kode, om vanaf ’n ander foon te skandeer.",
+  "pay.qr.to": "aan {name}",
+  "pay.qr.toFor": "aan {name} · {note}",
+  "pay.qr.label": "UPI-QR-kode om {amount} aan {name} te betaal",
+  "pay.qr.scan": "Skandeer met enige UPI-program",
+  "pay.qr.scanShare": "Skandeer om {amount} vanaf ’n ander foon te betaal",
+  "pay.upiId": "UPI-ID",
+  "pay.strangerSheet.title": "Betaal iemand wat u nie ken nie?",
+  "pay.strangerSheet.body": "{name} is nie in u kontakte nie. Bedrieërs stuur betaalversoeke wat egte lyk: betaal net as u weet wie dit is en waarvoor dit is.",
+  "pay.strangerSheet.tip1": "U UPI-program wys wie se rekening u betaal. Kontroleer die naam voordat u u PIN invoer.",
+  "pay.strangerSheet.tip2": "U voer nooit u UPI-PIN in om geld te ontvang nie.",
+  "pay.strangerSheet.payAnyway": "Betaal tog",
+  "pay.cancel.title": "Kanselleer hierdie versoek?",
+  "pay.cancel.body": "Die kaart sal sê dit is gekanselleer, en niemand kan dit meer vanaf Parley betaal nie.",
+  "pay.cancel.action": "Kanselleer versoek",
+  "pay.cancel.sendTitle": "Kanselleer hierdie betaling?",
+  "pay.cancel.sendBody": "Die kaart sal sê dit is gekanselleer. As u reeds in u UPI-program betaal het, maak dit dit nie ongedaan nie.",
+  "pay.cancel.sendAction": "Kanselleer betaling",
+  "pay.status.due": "Nog nie betaal nie",
+  "pay.status.dueYou": "Nog nie betaal nie",
+  "pay.status.waiting": "Wag vir {name} om te betaal",
+  "pay.status.paid": "Betaal · wag vir {name} om te bevestig",
+  "pay.status.paidYou": "Betaal · wag vir u om te bevestig",
+  "pay.status.received": "Ontvang · bevestig deur {name}",
+  "pay.status.receivedYou": "Ontvang · u het dit bevestig",
+  "pay.status.missing": "{name} sê dit het nie aangekom nie",
+  "pay.status.missingYou": "U het gesê dit het nie aangekom nie",
+  "pay.status.declined": "{name} het geweier",
+  "pay.status.declinedYou": "U het geweier",
+  "pay.status.askedId": "{name} wil u betaal. Deel u UPI-ID om dit te kry.",
+  "pay.status.waitingId": "Wag vir {name} se UPI-ID",
+  "pay.status.cancelled": "{name} het hierdie versoek gekanselleer",
+  "pay.status.cancelledYou": "U het hierdie versoek gekanselleer",
+  "pay.status.cancelledSend": "{name} het hierdie betaling gekanselleer",
+  "pay.status.cancelledSendYou": "U het hierdie betaling gekanselleer",
+  "pay.status.cancelledSplit": "Gekanselleer",
+  "pay.tally": "{received} van {total} ontvang",
+  "pay.confirmShort": "Bevestig",
+  "pay.chip.due": "Nie betaal nie",
+  "pay.chip.paid": "Betaal",
+  "pay.chip.received": "Ontvang",
+  "pay.chip.missing": "Nie ontvang nie",
+  "pay.chip.declined": "Geweier",
+  "pay.paid.title": "Merk as betaal",
+  "pay.paid.body": "Laat {name} weet dat u {amount} betaal het. Hulle sal gevra word om te bevestig dat dit aangekom het.",
+  "pay.paid.utr": "UPI-transaksie-ID (opsioneel)",
+  "pay.paid.utrHint": "Die UTR van 12 syfers of transaksie-ID wat u UPI-program ná betaling wys.",
+  "pay.paid.notYet": "Nog nie",
+  "pay.confirm.title": "Betaling van {name}",
+  "pay.confirm.said": "{name} sê hulle het u {amount} betaal. Het dit u rekening bereik?",
+  "pay.confirm.notSaid": "{name} het nog nie gesê hulle het {amount} betaal nie. Merk dit as ontvang as dit u op ’n ander manier bereik het.",
+  "pay.confirm.check": "Kyk eers in u UPI-program of bank: Parley kan nie betalings sien nie.",
+  "pay.utr": "Transaksie-ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
+  "pay.detail.paid": "Betaal · {time}",
+  "pay.detail.received": "Ontvang · {time}",
+  "pay.detail.missing": "Nie ontvang nie · {time}",
+  "pay.payTo": "Betaal aan",
+  "pay.noIdYet": "Nog geen UPI-ID gedeel nie",
+  "pay.from": "Van",
+  "pay.who": "Wie betaal",
+  "pay.markReceived": "Merk as ontvang",
+  "pay.unpaid": "Ek het nog nie betaal nie",
+  "pay.decline": "Weier versoek",
+  "pay.declineSend": "Weier betaling",
+  "pay.sheetTitle": "Betaling",
+  "pay.form.request": "Vra geld",
+  "pay.form.send": "Stuur geld",
+  "pay.form.payWho": "Betaal wie?",
+  "pay.form.total": "Totaal",
+  "pay.form.amount": "Bedrag",
+  "pay.form.limit": "Tot {max} per betaling",
+  "pay.form.each_one": "{each} van 1 persoon",
+  "pay.form.each_other": "{each} elk van {count} mense",
+  "pay.form.eachWithYou_one": "{each} elk, verdeel met u in {count} deel",
+  "pay.form.eachWithYou_other": "{each} elk, verdeel met u in {count} dele",
+  "pay.form.notePlaceholder": "Waarvoor is dit? (opsioneel)",
+  "pay.form.note": "Nota",
+  "pay.form.splitWith": "Verdeel met",
+  "pay.form.all": "Almal",
+  "pay.form.none": "Geen",
+  "pay.form.equally": "Gelyk",
+  "pay.form.custom": "Eie bedrae",
+  "pay.form.withMe": "Tel my deel",
+  "pay.form.withMeSub": "U het die rekening betaal en hou u eie deel",
+  "pay.form.shareOf": "{name} se deel",
+  "pay.form.paidTo": "Betaal aan u UPI-ID",
+  "pay.form.change": "Verander",
+  "pay.form.savedForNext": "Gestoor in Instellings → Betalings vir volgende keer. Mense sien dit net op kaarte wat u vir hulle stuur.",
+  "pay.form.idFromCard": "Van ’n betaalkaart wat {name} gestuur het",
+  "pay.form.noIdKnown": "{name} het nog nie ’n UPI-ID met u gedeel nie. Parley sal op die kaart daarvoor vra, en u kan betaal sodra hulle dit deel.",
+  "pay.form.footnote": "U betaal en word betaal in u eie UPI-program. Parley sien nooit u bankbesonderhede of u PIN nie.",
+  "pay.form.pickSomeone": "Kies ten minste een persoon.",
+  "pay.form.pickPayee": "Kies wie u betaal.",
+  "pay.form.enterAmount": "Voer ’n bedrag in.",
+  "pay.form.range": "Voer ’n bedrag tussen {min} en {max} in.",
+  "pay.form.shareRange": "Elke persoon se deel moet tussen {min} en {max} wees.",
+  "pay.form.requestAmount": "Vra {amount}",
+  "pay.form.requestAction": "Vra geld",
+  "pay.form.payAmount": "Betaal {amount}",
+  "pay.form.payAction": "Betaal",
+  "pay.form.askId": "Vra {name} vir hul UPI-ID",
+  "wallpaper.tabs": "Temaafdelings",
+  "wallpaper.tabBackground": "Agtergrond",
+  "wallpaper.tabChat": "Klets",
+  "wallpaper.bubble.classic": "Klassiek",
+  "wallpaper.bubble.soft": "Sag",
+  "wallpaper.bubble.outline": "Omlyning",
+  "wallpaper.bubble.glass": "Glas",
+  "wallpaper.bubble.sharp": "Skerp",
+  "wallpaper.bubble.pill": "Kapsule",
+  "wallpaper.bubble.plain": "Eenvoudig",
+  "wallpaper.bubble.original": "Oorspronklik",
+  "wallpaper.bubble.candy": "Lekkers",
+  "wallpaper.bubble.forest": "Woud",
+  "wallpaper.bubbleApplied": "{name}-borrels toegepas",
+  "wallpaper.bubbleGroup": "Borrelstyle",
+  "wallpaper.bubbleColours": "Kleure",
+  "wallpaper.customColour": "Eie kleur",
+  "wallpaper.hue": "Tint",
+  "wallpaper.shade": "Versadiging en helderheid",
+  "wallpaper.bubbleHint": "U boodskappe en dié wat u ontvang, kry hierdie styl.",
+  "wallpaper.bubbleDefault": "Verstek ({name})",
+  "wallpaper.uploadTile": "Laai op",
+  "wallpaper.cat.basic": "Basies",
+  "wallpaper.poppy": "Papawer",
+  "wallpaper.reeds": "Riete",
+  "wallpaper.wheat": "Koring",
+  "wallpaper.dots": "Kolletjies",
+  "wallpaper.grid": "Rooster",
+  "wallpaper.waves": "Golwe",
+  "wallpaper.rings": "Ringe",
+  "wallpaper.circles": "Sirkels",
+  "wallpaper.triangles": "Driehoeke",
+  "wallpaper.diamonds": "Diamante",
+  "wallpaper.cream": "Room",
+  "wallpaper.stone": "Klip",
+  "wallpaper.coral": "Koraal",
+  "wallpaper.teal": "Blougroen",
+  "wallpaper.rose": "Roos",
+  "wallpaper.fog": "Mis",
   "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.pearl": "Pêrel",
+  "wallpaper.cat.shapes": "Vorms",
+  "wallpaper.fern": "Varing",
+  "wallpaper.olive": "Olyf",
+  "wallpaper.arches": "Boë",
+  "wallpaper.bands": "Bande",
+  "wallpaper.blocks": "Blokke",
+  "wallpaper.orbit": "Wentelbaan",
+  "wallpaper.cat.art": "Kunswerke",
+  "wallpaper.leaves": "Blare",
+  "wallpaper.sleepyOtter": "Slaperige otter",
+  "wallpaper.paperBoats": "Papierbootjies",
+  "wallpaper.mossHillside": "Mosbedekte heuwel",
+  "wallpaper.tangerineDunes": "Mandaryn-duine",
+  "wallpaper.blueTiles": "Blou teëls",
+  "wallpaper.cherryBlossom": "Kersiebloeisel",
+  "wallpaper.nightHarbour": "Hawe by nag",
+  "wallpaper.lavenderClouds": "Laventelwolke",
+  "wallpaper.mistyPines": "Misbedekte dennebome",
+  "wallpaper.openOcean": "Oop see",
+  "wallpaper.creamMarble": "Room-marmer",
+  "wallpaper.linenPaper": "Linnepapier",
+  "wallpaper.rainyNight": "Reënagtige nag",
+  "wallpaper.desertDunes": "Woestyn-duine",
+  "wallpaper.inkMountains": "Ink-berge",
+  "wallpaper.plumSilk": "Pruimsy",
+  "wallpaper.watercolourWash": "Waterverf-wasing",
+  "wallpaper.milkyWayLake": "Melkweg-meer",
+  "wallpaper.northernLights": "Noorderlig",
+  "wallpaper.autumnBirches": "Herfsberke",
+  "wallpaper.pastelTerrazzo": "Pastel-terrazzo",
+  "wallpaper.monsteraShadow": "Monstera-skaduwee",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Tuin",
+  "wallpaper.scribbles": "Skets",
+  "wallpaper.bars": "Balke",
+  "wallpaper.moon": "Maan",
+  "wallpaper.bubble.sticker": "Plakker",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Pas by tema",
+  "wallpaper.cat.basics": "Basiese",
+  "wallpaper.cat.colours": "Kleure",
+  "wallpaper.cat.custom": "Eie kleur",
+  "wallpaper.cat.live": "Lewendig",
+  "wallpaper.cat.photos": "U foto’s",
+  "wallpaper.custom": "Eie kleur",
+  "wallpaper.custom.brightness": "Helderheid",
+  "wallpaper.custom.swatch": "Kleur {n}",
+  "wallpaper.live": "Lewendig",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Gety",
+  "wallpaper.glow": "Gloed",
+  "wallpaper.select": "Kies",
+  "wallpaper.cancel": "Kanselleer",
+  "wallpaper.selected": "{n} gekies",
+  "wallpaper.deleteSelected": "Vee uit ({n})",
+  "wallpaper.photosDeleted": "Foto’s uitgevee",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Bladsy {n} van {count}",
+  "pdf.cantOpen": "Hierdie PDF kan nie hier oopgemaak word nie.",
+  "pdf.share": "Deel",
+  "pdf.zoomIn": "Zoem in",
+  "pdf.zoomOut": "Zoem uit",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley kan nie hierdie soort lêer wys nie. Maak dit in ’n ander program oop, of stoor dit.",
+  "doc.openElsewhere": "Maak in ’n ander program oop",
+  "doc.cantRead": "Hierdie lêer kan nie hier gewys word nie.",
+  "doc.cutShort": "Wys die begin van ’n lang lêer. Stoor dit om alles te sien.",
+  "pinSheet.always": "Totdat ek dit losmaak",
+  "pinned.noEnd": "Totdat iemand dit losmaak",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Stemming sluit",
+  "poll.end.never": "Nooit",
+  "poll.end.hour": "Oor 1 uur",
+  "poll.end.day": "Oor 24 uur",
+  "poll.end.threeDays": "Oor 3 dae",
+  "poll.end.week": "Oor 7 dae",
+  "poll.endsAt": "{choice} · Sluit {when}",
+  "poll.closed": "Stemming gesluit",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} se veiligheidsnommer het verander. Tik om dit na te gaan.",
 };

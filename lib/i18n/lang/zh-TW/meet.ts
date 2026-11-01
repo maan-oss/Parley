@@ -45,8 +45,8 @@ export const zhTW: Translation<typeof en> = {
   "interestGroup.home": "美食、居家與家庭",
   "interestGroup.learn": "學習與工作",
   "interestGroup.world": "旅遊與社群",
-  within: "{km} 公里內",
-  kmUnder: "不到 1 公里",
+  "within": "{km} 公里內",
+  "kmUnder": "不到 1 公里",
   "range.km": "{km} 公里",
   "range.2": "你的鄰近地區",
   "range.10": "你所在的區域",
@@ -131,8 +131,8 @@ export const zhTW: Translation<typeof en> = {
   "reason.mutual_other": "{count} 位共同朋友",
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果你想，可以附上簡短的留言。{name} 可以接受或婉拒。如果對方婉拒，不會通知其他人，你也可以在 {days} 天後再次提出要求。",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "對方可以接受或婉拒。婉拒不會再通知其他人，{days} 天後你可以再次發出邀請。",
+  "sayHi.noteLabel": "也可以附上一段簡短的備註",
   "sayHi.note": "你的留言",
   "sayHi.notePlaceholder": "你想聊些什麼？",
   "sayHi.count": "{count}/{max}",

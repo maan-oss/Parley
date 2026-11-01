@@ -327,4 +327,11 @@ export const bn: Translation<typeof en> = {
   "select.unfavourited_one": "{count}টি চ্যাট পছন্দের তালিকা থেকে সরানো হয়েছে",
   "select.unfavourited_other": "{count}টি চ্যাট পছন্দের তালিকা থেকে সরানো হয়েছে",
   "alert.reacted": "আপনার মেসেজে প্রতিক্রিয়া দিয়েছেন",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

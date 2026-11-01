@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const el: Translation<typeof en> = {
-  "new.chooseContacts": "Επιλογή επαφών",
-  "new.checkContacts_one": "Έλεγχος {count} επαφής",
-  "new.checkContacts_other": "Έλεγχος {count} επαφών",
-  "new.noNumbers": "Καμία από τις επαφές σας δεν έχει αριθμό.",
-  "new.contactsDenied": "Το Parley χρειάζεται πρόσβαση στις επαφές σας. Επιτρέψτε την πρόσβαση από τις ρυθμίσεις του τηλεφώνου σας.",
   "imported": "Εισαγόμενες συνομιλίες",
+  "new.scanQr": "Σάρωση κωδικού QR",
+  "new.scanQrHint": "Στείλτε μήνυμα σε κάποιον σαρώνοντας τον κωδικό του",
+  "contactLink.message": "Μήνυμα",
+  "contactLink.opening": "Άνοιγμα…",
+  "contactLink.notNow": "Όχι τώρα",
+  "contactLink.self": "Αυτός είναι ο δικός σας κωδικός QR. Οι άλλοι τον σαρώνουν για να σας στείλουν μήνυμα.",
+  "contactLink.signedOut": "Συνδεθείτε στο Parley για να στείλετε μήνυμα στον/στην {name}.",
+  "contactLink.invalidTitle": "Αυτός ο κωδικός QR δεν ισχύει πια",
+  "contactLink.invalidText": "Μπορεί να έχει γίνει επαναφορά του. Ζητήστε από το άτομο τον τρέχοντα κωδικό ή σύνδεσμό του.",
+  "contactLink.openParley": "Άνοιγμα του Parley",
   "new.fromContacts": "Από τις επαφές του τηλεφώνου σας",
   "new.fromContactsHint": "Ελέγξτε αριθμούς από τις επαφές σας",
   "new.importing": "Έλεγχος…",
   "new.importNote": "Το Parley ελέγχει αυτούς τους αριθμούς μία φορά και δεν κρατά κανέναν από αυτούς.",
   "new.importNone": "Κανένας από αυτούς τους αριθμούς δεν είναι στο Parley.",
-  title: "Συνομιλίες",
-  backToChats: "Πίσω στις συνομιλίες",
-  archived: "Αρχειοθετημένες",
-  locked: "Κλειδωμένες συνομιλίες",
-  starred: "Μηνύματα με αστέρι",
-  newChat: "Νέα συνομιλία",
-  messageYourself: "Μήνυμα στον εαυτό σας",
-  messageYourselfHint: "Σημειώσεις και υπενθυμίσεις για εσάς",
-  hideList: "Απόκρυψη συνομιλιών",
-  showList: "Εμφάνιση συνομιλιών",
-  lockAgain: "Κλείδωμα συνομιλιών ξανά",
-  lockedHidden: "Οι κλειδωμένες συνομιλίες είναι ξανά κρυφές",
-  lockedNote: "Κρύβονται από τις Συνομιλίες και την αναζήτηση μέχρι να τις ανοίξετε με τον κωδικό PIN σας. Οι ειδοποιήσεις από αυτές δεν δείχνουν ονόματα ή κείμενο.",
-  lockedNew: "Κλειδωμένες συνομιλίες, νέα μηνύματα",
-  typing: "γράφει",
-  typingNames_one: "{names} γράφει",
-  typingNames_other: "{names} γράφουν",
-  recording: "ηχογραφεί ήχο",
-  recordingNames_one: "{names} ηχογραφεί ήχο",
-  recordingNames_other: "{names} ηχογραφούν ήχο",
-  mentionYou: "@εσείς",
-  mentioned: "Σας ανέφερε",
-  unread_one: "{count} μη αναγνωσμένο",
-  unread_other: "{count} μη αναγνωσμένα",
-  unreadMuted_one: "{count} μη αναγνωσμένο, σε σίγαση",
-  unreadMuted_other: "{count} μη αναγνωσμένα, σε σίγαση",
-  selected_one: "{count} επιλεγμένο",
-  selected_other: "{count} επιλεγμένα",
+  "new.chooseContacts": "Επιλογή επαφών",
+  "new.checkContacts_one": "Έλεγχος {count} επαφής",
+  "new.checkContacts_other": "Έλεγχος {count} επαφών",
+  "new.noNumbers": "Καμία από τις επαφές σας δεν έχει αριθμό.",
+  "new.contactsDenied": "Το Parley χρειάζεται πρόσβαση στις επαφές σας. Επιτρέψτε την πρόσβαση από τις ρυθμίσεις του τηλεφώνου σας.",
+  "title": "Συνομιλίες",
+  "backToChats": "Πίσω στις συνομιλίες",
+  "archived": "Αρχειοθετημένες",
+  "locked": "Κλειδωμένες συνομιλίες",
+  "starred": "Μηνύματα με αστέρι",
+  "newChat": "Νέα συνομιλία",
+  "messageYourself": "Μήνυμα στον εαυτό σας",
+  "messageYourselfHint": "Σημειώσεις και υπενθυμίσεις για εσάς",
+  "hideList": "Απόκρυψη συνομιλιών",
+  "showList": "Εμφάνιση συνομιλιών",
+  "lockAgain": "Κλείδωμα συνομιλιών ξανά",
+  "lockedHidden": "Οι κλειδωμένες συνομιλίες είναι ξανά κρυφές",
+  "lockedNote": "Κρύβονται από τις Συνομιλίες και την αναζήτηση μέχρι να τις ανοίξετε με τον κωδικό PIN σας. Οι ειδοποιήσεις από αυτές δεν δείχνουν ονόματα ή κείμενο.",
+  "lockedNew": "Κλειδωμένες συνομιλίες, νέα μηνύματα",
+  "typing": "γράφει",
+  "typingNames_one": "{names} γράφει",
+  "typingNames_other": "{names} γράφουν",
+  "recording": "ηχογραφεί ήχο",
+  "recordingNames_one": "{names} ηχογραφεί ήχο",
+  "recordingNames_other": "{names} ηχογραφούν ήχο",
+  "recordingVideo": "εγγράφει βίντεο",
+  "recordingVideoNames_one": "{names} εγγράφει βίντεο",
+  "recordingVideoNames_other": "{names} εγγράφουν βίντεο",
+  "mentionYou": "@εσείς",
+  "mentioned": "Σας ανέφερε",
+  "unread_one": "{count} μη αναγνωσμένο",
+  "unread_other": "{count} μη αναγνωσμένα",
+  "unreadMuted_one": "{count} μη αναγνωσμένο, σε σίγαση",
+  "unreadMuted_other": "{count} μη αναγνωσμένα, σε σίγαση",
+  "selected_one": "{count} επιλεγμένο",
+  "selected_other": "{count} επιλεγμένα",
   "filter.label": "Φιλτράρισμα συνομιλιών",
   "filter.all": "Όλες",
   "filter.unread": "Μη αναγνωσμένες",
   "filter.groups": "Ομάδες",
   "filter.personal": "Προσωπικές",
+  "filter.favorites": "Αγαπημένα",
+  "favorites.title": "Αγαπημένα",
+  "favorites.add": "Προσθήκη στα αγαπημένα",
+  "favorites.remove": "Αφαίρεση από τα αγαπημένα",
+  "favorites.added": "Ο/Η {name} προστέθηκε στα αγαπημένα",
+  "favorites.removed": "Ο/Η {name} αφαιρέθηκε από τα αγαπημένα",
+  "favorites.full": "Τα αγαπημένα είναι γεμάτα ({max}). Αφαιρέστε πρώτα ένα.",
+  "favorites.edit": "Επεξεργασία αγαπημένων",
+  "favorites.editNote": "Τα άτομα και οι ομάδες που επιλέγετε, με τη σειρά που θέλετε. Εμφανίζονται στα Αγαπημένα στις Συνομιλίες, και τα άτομα στο πάνω μέρος των Κλήσεων. Σύρετε ένα από τη λαβή του για να το μετακινήσετε.",
+  "favorites.none": "Δεν υπάρχουν αγαπημένα ακόμη",
+  "favorites.noneHint": "Προσθέστε τα άτομα και τις ομάδες με τα οποία μιλάτε περισσότερο, για να τα βρίσκετε με ένα πάτημα.",
+  "favorites.emptyText": "Προσθέστε τις συνομιλίες που ανοίγετε συχνότερα και θα περιμένουν εδώ με τη σειρά που θέλετε.",
+  "favorites.emptyAction": "Προσθήκη αγαπημένων",
+  "favorites.addTitle": "Προσθήκη στα αγαπημένα",
+  "favorites.addMore": "Προσθήκη ατόμων ή ομάδων",
+  "favorites.addOne": "Προσθήκη: {name}",
+  "favorites.search": "Αναζήτηση συνομιλιών",
+  "favorites.noMatch": "Δεν υπάρχουν άλλες συνομιλίες για προσθήκη",
+  "favorites.count": "{shown} από {max}",
+  "favorites.move": "Μετακίνηση: {name}",
+  "favorites.removeOne": "Αφαίρεση του/της {name} από τα αγαπημένα",
+  "favorites.group": "Ομάδα",
+  "favorites.person": "Επαφή",
+  "favorites.rowTitle": "Αγαπημένο",
+  "favorites.rowHint": "Εμφανίζεται στα Αγαπημένα",
   "folders.new": "Νέος φάκελος",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Επεξεργασία φακέλου",
   "folders.name": "Όνομα φακέλου",
   "folders.chats": "Συνομιλίες σε αυτόν τον φάκελο",
@@ -95,11 +140,11 @@ export const el: Translation<typeof en> = {
   "desktop.title": "Το Parley για υπολογιστή",
   "desktop.hint": "Επιλέξτε μια συνομιλία για να ξεκινήσετε. Χρησιμοποιήστε {keys} για να αναζητήσετε σε όλες τις συνομιλίες και τα μηνύματα.",
   "desktop.signedIn": "Έχετε συνδεθεί ως {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Διάστημα",
   "new.search": "Όνομα, όνομα χρήστη ή τηλέφωνο",
   "new.broadcastHint": "Ένα μήνυμα, που στέλνεται ξεχωριστά στον καθένα",
@@ -122,7 +167,7 @@ export const el: Translation<typeof en> = {
   "group.created": "Η ομάδα «{name}» δημιουργήθηκε",
   "starredEmpty.title": "Δεν υπάρχουν μηνύματα με αστέρι",
   "starredEmpty.text": "Πατήστε παρατεταμένα ένα μήνυμα και μετά επιλέξτε Αστέρι. Θα εμφανιστεί εδώ.",
-  starredUnstar: "Αφαίρεση αστεριού",
+  "starredUnstar": "Αφαίρεση αστεριού",
   "nav.label": "Κύριο",
   "nav.chats": "Συνομιλίες",
   "nav.people": "Άνθρωποι",
@@ -131,7 +176,7 @@ export const el: Translation<typeof en> = {
   "nav.calls": "Κλήσεις",
   "nav.settings": "Ρυθμίσεις",
   "nav.updatesNew": "{label}, νέες ενημερώσεις",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Το προφίλ σας",
   "nav.search": "Αναζήτηση (Ctrl K)",
   "nav.themeLight": "Θέμα: φωτεινό",
@@ -140,6 +185,9 @@ export const el: Translation<typeof en> = {
   "connection.connecting": "Σύνδεση…",
   "connection.waiting": "Αναμονή για δίκτυο",
   "connection.back": "Συνδέθηκε",
+  "update.ready": "Η ενημέρωση είναι έτοιμη",
+  "update.restart": "Επανεκκίνηση",
+  "update.later": "Όχι τώρα",
   "nav.unread_one": "{label}, {count} μη αναγνωσμένο μήνυμα",
   "nav.unread_other": "{label}, {count} μη αναγνωσμένα μηνύματα",
   "palette.placeholder": "Αναζήτηση συνομιλιών και μηνυμάτων",
@@ -147,7 +195,7 @@ export const el: Translation<typeof en> = {
   "palette.fromYou": "Εσείς: {text}",
   "palette.contact": "Επαφή",
   "palette.group": "Ομάδα",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Τίποτα δεν ταιριάζει με το «{query}».",
   "palette.move": "μετακίνηση",
   "palette.open": "άνοιγμα",
@@ -155,18 +203,20 @@ export const el: Translation<typeof en> = {
   "alert.locked": "Νέο μήνυμα σε κλειδωμένη συνομιλία",
   "alert.newMessage": "Νέο μήνυμα",
   "alert.mentioned": "{name} σας ανέφερε στη συνομιλία «{chat}»",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Ενημερωμένο",
   "search.archived": "Αναζήτηση αρχειοθετημένων συνομιλιών",
   "search.messages": "Μηνύματα",
+  "search.groupsInCommon": "Κοινές ομάδες",
+  "search.withNames": "Με: {names}",
   "swipe.mute": "Σίγαση",
   "swipe.unmute": "Κατάργηση σίγασης",
   "swipe.read": "Αναγνωσμένο",
   "swipe.unread": "Μη αναγνωσμένο",
-  archivedKeep: "Αυτές οι συνομιλίες παραμένουν αρχειοθετημένες όταν φτάνουν νέα μηνύματα.",
-  archivedReturn: "Μια συνομιλία επιστρέφει στις Συνομιλίες όταν φτάνει νέο μήνυμα.",
+  "archivedKeep": "Αυτές οι συνομιλίες παραμένουν αρχειοθετημένες όταν φτάνουν νέα μηνύματα.",
+  "archivedReturn": "Μια συνομιλία επιστρέφει στις Συνομιλίες όταν φτάνει νέο μήνυμα.",
   "palette.recent": "Πρόσφατες συνομιλίες",
-  resizeList: "Αλλαγή μεγέθους λίστας συνομιλιών",
+  "resizeList": "Αλλαγή μεγέθους λίστας συνομιλιών",
   "empty.showAll": "Εμφάνιση όλων των συνομιλιών",
   "feedback.title": "Αναφορά σφάλματος",
   "feedback.intro": "Πείτε μας τι πήγε στραβά",
@@ -196,135 +246,92 @@ export const el: Translation<typeof en> = {
   "nav.theme": "Θέμα",
   "nav.themeLightShort": "Φωτεινό",
   "nav.themeDarkShort": "Σκοτεινό",
-  "recordingVideo": "εγγράφει βίντεο",
-  "recordingVideoNames_one": "{names} εγγράφει βίντεο",
-  "recordingVideoNames_other": "{names} εγγράφουν βίντεο",
-  "new.scanQr": "Σάρωση κωδικού QR",
-  "new.scanQrHint": "Στείλτε μήνυμα σε κάποιον σαρώνοντας τον κωδικό του",
-  "contactLink.message": "Μήνυμα",
-  "contactLink.opening": "Άνοιγμα…",
-  "contactLink.notNow": "Όχι τώρα",
-  "contactLink.self": "Αυτός είναι ο δικός σας κωδικός QR. Οι άλλοι τον σαρώνουν για να σας στείλουν μήνυμα.",
-  "contactLink.signedOut": "Συνδεθείτε στο Parley για να στείλετε μήνυμα στον/στην {name}.",
-  "contactLink.invalidTitle": "Αυτός ο κωδικός QR δεν ισχύει πια",
-  "contactLink.invalidText": "Μπορεί να έχει γίνει επαναφορά του. Ζητήστε από το άτομο τον τρέχοντα κωδικό ή σύνδεσμό του.",
-  "contactLink.openParley": "Άνοιγμα του Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Αιτήματα μηνυμάτων",
+  "requests.row_one": "Αιτήματα μηνυμάτων, {count} σε αναμονή",
+  "requests.row_other": "Αιτήματα μηνυμάτων, {count} σε αναμονή",
+  "requests.note": "Μηνύματα από άτομα που δεν είναι στις επαφές σας. Δεν κάνουν ήχο και ο αποστολέας δεν θα ξέρει ότι τα διαβάσατε μέχρι να τα αποδεχτείτε.",
+  "requests.search": "Αναζήτηση αιτημάτων",
+  "requests.empty": "Κανένα αίτημα μηνύματος",
+  "requests.accept": "Αποδοχή",
+  "requests.delete": "Διαγραφή",
+  "requests.block": "Αποκλεισμός",
+  "requests.report": "Αναφορά",
+  "requests.accepted": "Ο/Η {name} μεταφέρθηκε στις Συνομιλίες",
+  "requests.deleted": "Το αίτημα διαγράφηκε",
+  "requests.blocked": "Ο/Η {name} αποκλείστηκε",
+  "requests.blockTitle": "Αποκλεισμός του/της {name};",
+  "requests.blockBody": "Δεν θα μπορεί να σας στείλει μήνυμα ή να σας καλέσει, και αυτό το αίτημα διαγράφεται.",
+  "requests.panel": "Αίτημα μηνύματος",
+  "requests.notContact": "Ο/Η {name} δεν είναι στις επαφές σας",
+  "requests.noGroups": "Καμία κοινή ομάδα",
+  "requests.oneGroup": "Είστε και οι δύο στην ομάδα {name}",
+  "requests.groups_one": "{count} κοινή ομάδα",
+  "requests.groups_other": "{count} κοινές ομάδες",
+  "requests.explain": "Δεν θα ξέρουν ότι διαβάσατε τα μηνύματά τους μέχρι να αποδεχτείτε. Και η απάντηση μετράει ως αποδοχή.",
+  "requests.scam": "Πιθανή απάτη",
+  "requests.addedBy": "Προστέθηκε από τον/την {name} · Πατήστε για έλεγχο",
+  "requests.reviewGroup": "Αναμένει τον έλεγχό σας",
+  "reminder.alertTitle": "Υπενθύμιση",
+  "reminder.alertBody": "Ζητήσατε υπενθύμιση για ένα μήνυμα",
+  "reminder.menu": "Υπενθύμιση",
+  "reminder.menuSet": "Υπενθύμιση · {when}",
+  "reminder.title": "Υπενθύμιση για αυτό το μήνυμα",
+  "reminder.inHour": "Σε 1 ώρα",
+  "reminder.tonight": "Απόψε",
+  "reminder.tomorrow": "Αύριο το πρωί",
+  "reminder.custom": "Επιλογή ημέρας και ώρας",
+  "reminder.setAt": "Υπενθύμιση {when}",
+  "reminder.setFor": "Ορίστηκε υπενθύμιση για {when}",
+  "reminder.tomorrowAt": "Αύριο, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Κατάργηση υπενθύμισης",
+  "reminder.removed": "Η υπενθύμιση καταργήθηκε",
+  "reminder.badTime": "Επιλέξτε ώρα από ένα λεπτό έως ένα έτος από τώρα.",
+  "reminder.note": "Μόνο εσείς βλέπετε αυτή την υπενθύμιση. Το θέμα της είναι κρυπτογραφημένο στις συσκευές σας: ο διακομιστής του Parley κρατά μόνο το πότε να σας υπενθυμίσει.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} στο {chat}: {text}",
+  "reminder.from": "Μήνυμα από τον/την {name}",
+  "reminder.fromIn": "Μήνυμα από τον/την {name} στο {chat}",
+  "reminder.yours": "Το μήνυμά σας",
+  "reminder.yoursIn": "Το μήνυμά σας στο {chat}",
+  "reminder.open": "Μετάβαση στο μήνυμα",
+  "reminder.dismiss": "Παράβλεψη υπενθύμισης",
+  "reminder.gone": "Αυτό το μήνυμα δεν υπάρχει πια στη συνομιλία",
+  "reminder.set": "Η υπενθύμιση ορίστηκε",
+  "alerts.off": "Οι ειδοποιήσεις επιφάνειας εργασίας είναι απενεργοποιημένες",
+  "alerts.dismiss": "Παράβλεψη",
+  "select.start": "Επιλογή συνομιλιών",
+  "select.count": "{count} επιλεγμένα",
+  "select.cancel": "Ακύρωση επιλογής",
+  "select.bar": "Ενέργειες για τις επιλεγμένες συνομιλίες",
+  "select.read": "Σήμανση ως αναγνωσμένων",
+  "select.archive": "Αρχειοθέτηση",
+  "select.favourite": "Αγαπημένο",
+  "select.unfavourite": "Μη αγαπημένο",
+  "select.mute": "Σίγαση",
+  "select.unmute": "Κατάργηση σίγασης",
+  "select.delete": "Διαγραφή",
+  "select.deleteTitle": "Διαγραφή των επιλεγμένων συνομιλιών;",
+  "select.deleteBody": "Αφαιρούνται από τη λίστα Συνομιλιών σας μαζί με τα μηνύματά τους. Αν ανάμεσά τους υπάρχει ομάδα, γίνεται πρώτα αποχώρηση από αυτήν.",
+  "select.deleteAction": "Διαγραφή συνομιλιών",
+  "folders.addTo": "Προσθήκη σε φάκελο",
+  "folders.addToRow": "Επιλέξτε φάκελο για αυτή τη συνομιλία",
+  "folders.addToHint": "Επιλέξτε τους φακέλους στους οποίους θα εμφανίζεται αυτή η συνομιλία.",
+  "folders.addToNone": "Δεν έχετε ακόμη φακέλους. Δημιουργήστε έναν και προσθέστε σε αυτόν αυτή τη συνομιλία.",
+  "folders.saved": "Οι φάκελοι αποθηκεύτηκαν",
+  "select.marked_one": "{count} συνομιλία σημειώθηκε ως αναγνωσμένη",
+  "select.marked_other": "{count} συνομιλίες σημειώθηκαν ως αναγνωσμένες",
+  "select.archived_one": "{count} συνομιλία αρχειοθετήθηκε",
+  "select.archived_other": "{count} συνομιλίες αρχειοθετήθηκαν",
+  "select.deleted_one": "{count} συνομιλία διαγράφηκε",
+  "select.deleted_other": "{count} συνομιλίες διαγράφηκαν",
+  "select.muted_one": "{count} συνομιλία τέθηκε σε σίγαση",
+  "select.muted_other": "{count} συνομιλίες τέθηκαν σε σίγαση",
+  "select.unmuted_one": "Καταργήθηκε η σίγαση για {count} συνομιλία",
+  "select.unmuted_other": "Καταργήθηκε η σίγαση για {count} συνομιλίες",
+  "select.favourited_one": "{count} συνομιλία προστέθηκε στα αγαπημένα",
+  "select.favourited_other": "{count} συνομιλίες προστέθηκαν στα αγαπημένα",
+  "select.unfavourited_one": "{count} συνομιλία αφαιρέθηκε από τα αγαπημένα",
+  "select.unfavourited_other": "{count} συνομιλίες αφαιρέθηκαν από τα αγαπημένα",
+  "alert.reacted": "Αντέδρασε στο μήνυμά σας",
 };

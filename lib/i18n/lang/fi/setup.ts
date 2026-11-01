@@ -14,12 +14,12 @@ export const fi: Translation<typeof en> = {
   "alerts.title": "Otetaanko ilmoitukset käyttöön?",
   "alerts.text": "Jotta ette jää paitsi viesteistä tai puheluista.",
   "step.alerts": "Ilmoitukset",
-  label: "Määritä Parley",
-  labelAgain: "Määritä Parley uudelleen",
-  close: "Sulje määritys",
-  skipSetup: "Ohita määritys",
-  finish: "Valmis",
-  progress: "Vaihe {step}/{total}",
+  "label": "Määritä Parley",
+  "labelAgain": "Määritä Parley uudelleen",
+  "close": "Sulje määritys",
+  "skipSetup": "Ohita määritys",
+  "finish": "Valmis",
+  "progress": "Vaihe {step}/{total}",
   "stepper.done": "{step}: valmis. Palaa tähän",
   "stepper.current": "{step}: nykyinen vaihe",
   "stepper.next": "{step}: ei vielä",
@@ -27,7 +27,7 @@ export const fi: Translation<typeof en> = {
   "alerts.list": "Saatte tiedon",
   "alerts.messages": "Uusista viesteistä, kahdenkeskisistä ja ryhmäviesteistä",
   "alerts.calls": "Saapuvista ja vastaamattomista puheluista",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Viesteihin ja puheluihin asettamistanne muistutuksista",
   "alerts.turningOn": "Otetaan käyttöön…",
   "alerts.turnOn": "Ota ilmoitukset käyttöön",
   "alerts.notNow": "Ei nyt",
@@ -47,6 +47,6 @@ export const fi: Translation<typeof en> = {
   "alerts.deniedText": "Salli ilmoitukset tälle sivustolle selaimenne asetuksista ja ota ne sitten käyttöön kohdassa Asetukset → Ilmoitukset. Parley toimii ilman niitä.",
   "alerts.unsupportedTitle": "Tämä selain ei voi näyttää ilmoituksia",
   "alerts.unsupportedText": "Parley toimii ilman niitä. iPhonessa ja iPadissa lisää Parley aloitusnäyttöön, avaa se sieltä ja ota ilmoitukset käyttöön kohdassa Asetukset → Ilmoitukset.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Tuodaan keskustelujanne…",
+  "alerts.noneOn": "Kaikki kolme ovat pois päältä, joten Parley ei pyydä ilmoituksia tällä laitteella.",
 };

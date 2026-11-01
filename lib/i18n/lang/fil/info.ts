@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const fil: Translation<typeof en> = {
-  gone: "Wala na rito ang chat na ito.",
-  lockedChat: "Naka-lock na chat",
-  groupInfo: "Impormasyon ng grupo",
-  contactInfo: "Impormasyon ng contact",
-  channelInfo: "Impormasyon ng channel",
-  backToChat: "Bumalik sa chat",
-  them: "sila",
-  admin: "Admin",
-  memberAdmin: "{name}, admin",
-  members_one: "{count} miyembro",
-  members_other: "{count} miyembro",
+  "gone": "Wala na rito ang chat na ito.",
+  "lockedChat": "Naka-lock na chat",
+  "groupInfo": "Impormasyon ng grupo",
+  "contactInfo": "Impormasyon ng contact",
+  "channelInfo": "Impormasyon ng channel",
+  "backToChat": "Bumalik sa chat",
+  "them": "sila",
+  "admin": "Admin", // en
+  "memberAdmin": "{name}, admin", // en
+  "members_one": "{count} miyembro",
+  "members_other": "{count} miyembro",
   "subtitle.group_one": "Grupo · {count} miyembro",
   "subtitle.group_other": "Grupo · {count} miyembro",
   "subtitle.channel_one": "Channel · {count} miyembro",
   "subtitle.channel_other": "Channel · {count} miyembro",
-  partOf: "Bahagi ng {name}",
-  editName: "I-edit ang pangalan ng grupo",
-  editDescription: "I-edit ang paglalarawan ng grupo",
+  "partOf": "Bahagi ng {name}",
+  "editName": "I-edit ang pangalan ng grupo",
+  "editDescription": "I-edit ang paglalarawan ng grupo",
   "description.add": "Magdagdag ng paglalarawan ng grupo",
   "description.addHint": "Sabihin sa mga tao kung para saan ang grupo",
-  groupName: "Pangalan ng grupo",
-  groupDescription: "Paglalarawan ng grupo",
-  descriptionLabel: "Paglalarawan",
-  descriptionHint: "Makikita ng lahat sa grupo ang paglalarawan, at ng sinumang magbubukas ng invite link nito.",
+  "groupName": "Pangalan ng grupo",
+  "groupDescription": "Paglalarawan ng grupo",
+  "descriptionLabel": "Paglalarawan",
+  "descriptionHint": "Makikita ng lahat sa grupo ang paglalarawan, at ng sinumang magbubukas ng invite link nito.",
   "photo.updated": "Na-update ang larawan ng grupo",
   "photo.removed": "Inalis ang larawan ng grupo",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "I-schedule",
   "action.addPeople": "Magdagdag ng tao",
-  addNoMatch: "Walang taga-Parley na tumutugma roon.",
-  added: "Naidagdag si {name}",
-  addedSomeone: "Naidagdag na sila",
-  shortcutAdded: "Naidagdag ang shortcut sa Chats",
-  shortcutHint: "Lalabas sa itaas ng Chats",
-  disappearingAfter: "Pagkatapos ng {length}",
-  permissions: "Mga pahintulot ng grupo",
-  export: "I-export ang chat",
+  "addNoMatch": "Walang taga-Parley na tumutugma roon.",
+  "added": "Naidagdag si {name}",
+  "addedSomeone": "Naidagdag na sila",
+  "shortcutAdded": "Naidagdag ang shortcut sa Chats",
+  "shortcutHint": "Lalabas sa itaas ng Chats",
+  "disappearingAfter": "Pagkatapos ng {length}",
+  "permissions": "Mga pahintulot ng grupo",
+  "export": "I-export ang chat",
   "joinApproval.title": "Aprubahan ang mga bagong miyembro",
   "joinApproval.onHint": "Maghihintay ang mga sasali gamit ang link para aprubahan ng admin.",
   "joinApproval.offHint": "Sinumang may invite link ay maaaring sumali.",
@@ -52,8 +52,8 @@ export const fil: Translation<typeof en> = {
   "privacy.onHint": "Naka-off dito ang pag-export, pag-forward at pag-save ng media.",
   "privacy.offHint": "Ihinto ang pag-export, pag-forward at pag-save ng media mula sa chat na ito.",
   "privacy.adminsOnly": "Mga admin lang ang makakapagpalit nito.",
-  exported: "Na-export ang chat",
-  exportFile: "{name} - export ng chat.txt",
+  "exported": "Na-export ang chat",
+  "exportFile": "{name} - export ng chat.txt",
   "media.title": "Media, link at dokumento",
   "media.none": "Wala pang larawang naibahagi",
   "media.photos_one": "{count} larawan",
@@ -65,12 +65,19 @@ export const fil: Translation<typeof en> = {
   "clear.action": "Burahin ang chat",
   "block.blockName": "I-block si {name}",
   "block.unblockName": "I-unblock si {name}",
-  "encryption.title": "Encryption",
+  "encryption.title": "Encryption", // en
   "encryption.subtitle": "End-to-end encrypted ang mga mensahe. I-tap para mag-verify.",
-  "encryption.sheet": "Safety number",
+  "encryption.sheet": "Safety number", // en
   "encryption.explain": "Ihambing ang mga numerong ito kay {name} sa telepono niya. Kapag tugma ang mga ito, kayong dalawa lang ang makakabasa sa chat na ito.",
   "encryption.working": "Kinukuha ang numero…",
   "encryption.failed": "Hindi makuha ang numero. Subukan ulit maya-maya.",
+  "encryption.groupTitle": "Naka-end-to-end encrypt ang mga mensahe at tawag",
+  "encryption.groupExplain": "Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito. Kahit ang server ng Parley ay hindi.",
+  "encryption.groupSealed": "Naka-end-to-end encrypt",
+  "encryption.groupMessages": "Mga mensahe, larawan, video, voice message at dokumento",
+  "encryption.groupPolls": "Mga poll at ibinahaging lokasyon",
+  "encryption.groupCalls": "Mga voice at video call",
+  "encryption.groupName": "Ang pangalan at paglalarawan ng grupo",
   "block.title": "I-block si {name}?",
   "block.body": "Hindi na nila kayo maaaring i-message o tawagan, at hindi ninyo makikita ang mga update ng isa't isa.",
   "block.action": "I-block",
@@ -102,7 +109,7 @@ export const fil: Translation<typeof en> = {
   "member.removeTitle": "Alisin si {name} sa “{group}”?",
   "member.removeBody": "Hindi na makakatanggap ng mensahe mula sa grupong ito si {name}.",
   "member.removeAction": "Alisin",
-  "lock.title": "Chat lock",
+  "lock.title": "Lock ng chat",
   "lock.onHint": "Nakatago sa mga naka-lock na chat, sa likod ng iyong PIN",
   "lock.offHint": "Itago ang chat na ito sa likod ng PIN",
   "lock.done": "Na-lock ang chat. Buksan ito mula sa Mga naka-lock na chat.",
@@ -145,10 +152,10 @@ export const fil: Translation<typeof en> = {
   "mute.summaryUntilDate": "Naka-mute hanggang {date}",
   "keys.anywhere": "Kahit saan",
   "keys.archived": "Mga naka-archive na chat",
-  "keys.bold": "Bold",
-  "keys.italic": "Italic",
-  "keys.strike": "Strikethrough",
-  "keys.mono": "Monospace",
+  "keys.bold": "Bold", // en
+  "keys.italic": "Italic", // en
+  "keys.strike": "Strikethrough", // en
+  "keys.mono": "Monospace", // en
   "keys.close": "Isara ang sheet, menu o paghahanap",
   "keys.writing": "Pagsusulat ng mensahe",
   "keys.marks": "Mga marka sa teksto",
@@ -166,9 +173,9 @@ export const fil: Translation<typeof en> = {
   "keys.mute": "I-mute o i-unmute ang video",
   "keys.closeUpdates": "Isara ang mga update",
   "keys.note": "Gumagana ang mga shortcut sa pagsusulat sa keyboard ng computer. Sa telepono, nagdadagdag ng linya ang return key.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Dokumento",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Wala pang voice note",
   "media.emptyAudioText": "Lalabas dito ang mga voice message na ibinahagi sa chat na ito.",
   "media.tabLinks": "Mga link",
@@ -178,7 +185,7 @@ export const fil: Translation<typeof en> = {
   "media.emptyDocsText": "Lalabas dito ang mga dokumentong ibinahagi sa chat na ito.",
   "media.emptyLinks": "Wala pang link",
   "media.emptyLinksText": "Lalabas dito ang mga link na ipinadala sa chat na ito.",
-  starredNone: "Wala",
+  "starredNone": "Wala",
   "bannerView": "Tingnan ang banner ni {name}",
   "section.chat": "Mga setting ng chat",
   "section.privacy": "Privacy at seguridad",
@@ -236,7 +243,7 @@ export const fil: Translation<typeof en> = {
   "report.introContact": "Ano ang problema? Piliin ang pinakamalapit na dahilan. Hindi malalaman ni {name} na na-report ninyo siya.",
   "report.introGroup": "Ano ang problema? Piliin ang pinakamalapit na dahilan. Hindi malalaman ng grupo na na-report ninyo ito.",
   "report.reasonLabel": "Dahilan",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Hindi gustong ad, link, o parehong mensahe nang paulit-ulit",
   "report.reason.scam": "Scam o panloloko",
   "report.reason.scamText": "Humihingi ng pera, code o password, o nagkukunwaring ibang tao",
@@ -244,7 +251,7 @@ export const fil: Translation<typeof en> = {
   "report.reason.harassmentText": "Panlalait, hindi gustong pakikipag-ugnayan, o taong ayaw kayong tantanan",
   "report.reason.violence": "Karahasan o pagbabanta",
   "report.reason.violenceText": "Nagbabanta na sasaktan ang isang tao, o nagpapakita ng karahasan",
-  "report.reason.hate": "Hate speech",
+  "report.reason.hate": "Hate speech", // en
   "report.reason.hateText": "Umaatake sa mga tao dahil sa kung sino sila",
   "report.reason.sexual": "Sekswal na nilalaman",
   "report.reason.sexualText": "Hubad o sekswal na mensahe na hindi ninyo hiningi",
@@ -303,55 +310,48 @@ export const fil: Translation<typeof en> = {
   "delete.reportText": "Sabihin sa Parley ang problema, saka burahin ang chat.",
   "delete.groupReport": "I-report, umalis, at burahin",
   "delete.groupReportText": "Sabihin sa Parley ang problema bago kayo umalis.",
-  "encryption.groupTitle": "Naka-end-to-end encrypt ang mga mensahe at tawag",
-  "encryption.groupExplain": "Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito. Kahit ang server ng Parley ay hindi.",
-  "encryption.groupSealed": "Naka-end-to-end encrypt",
-  "encryption.groupMessages": "Mga mensahe, larawan, video, voice message at dokumento",
-  "encryption.groupPolls": "Mga poll at ibinahaging lokasyon",
-  "encryption.groupCalls": "Mga voice at video call",
-  "encryption.groupName": "Ang pangalan at paglalarawan ng grupo",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
+  "notify.title": "Mga notification",
+  "notify.tone": "Tunog ng mensahe",
   "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
+  "notify.silent": "Tahimik",
+  "notify.silentHint": "Walang tunog o vibration; tahimik na dumarating ang mga alerto",
+  "notify.play": "I-play ang {name}",
   "notify.vibrate": "Vibration", // en
   "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.vibrateOff": "Naka-off",
+  "notify.vibrateShort": "Maikli",
+  "notify.vibrateLong": "Mahaba",
+  "notify.vibrateNone": "Hindi nagvi-vibrate ang device na ito para sa Parley. Nalalapat pa rin ang pinili mo sa telepono mo.",
+  "notify.vibrateHint": "Ganito mag-vibrate ang mensahe sa chat na ito habang bukas ang Parley, at ganoon din ang mga alerto nito kung pinapayagan ng telepono.",
+  "notify.summary": "{tone} · Vibration: {vibration}",
+  "notify.note": "Para lang sa chat na ito, sa lahat ng device mo. Ang mga alerto habang sarado ang Parley ay gumagamit ng sariling tunog ng telepono, at tahimik na dumarating kapag naka-Tahimik ang chat.",
+  "common.title_one": "{count} grupong magkasama kayo",
+  "common.title_other": "{count} grupong magkasama kayo",
+  "common.none": "Walang grupong magkasama kayo",
+  "common.create": "Gumawa ng grupo kasama si {name}",
+  "common.all_one": "Tingnan lahat ng {count}",
+  "common.all_other": "Tingnan lahat ng {count}",
+  "common.less": "Magpakita ng mas kaunti",
+  "common.justYou": "Ikaw at si {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.groupReactions": "Mga reaksyon",
+  "encryption.groupOpen": "Hindi pa end-to-end encrypted: ang larawan ng grupo, kung sino ang nasa grupo at kung sino ang mga admin nito, at kung aling mga mensahe ang naka-pin (hindi ang sinasabi ng mga ito).",
   "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.tabScan": "I-scan",
+  "encryption.qrLabel": "Ang safety number mo kasama si {name}, bilang QR code",
+  "encryption.explainScan": "I-scan ang code sa telepono ni {name}, o ihambing ang mga numero. Kung magkatugma ang mga ito, kayong dalawa lang ang makakabasa ng chat na ito.",
+  "encryption.verified": "Na-verify",
+  "encryption.unverify": "Alisin",
+  "encryption.markVerified": "Markahan bilang na-verify",
+  "encryption.pointCamera": "Itutok sa code sa telepono ni {name}",
+  "encryption.scanAgain": "I-scan ulit",
+  "encryption.scan.match": "Na-verify ang safety number",
+  "encryption.scan.matchBody": "Tugma ito sa kay {name}. Walang nasa pagitan ninyong dalawa.",
+  "encryption.scan.mismatch": "Hindi magkatugma ang mga numero",
+  "encryption.scan.mismatchBody": "Tiyaking ito ang code mula sa chat ni {name} sa iyo. Kung may isa sa inyong kaka-sign in lang sa bagong lugar, isara ito at buksan ulit sa parehong telepono.",
+  "encryption.scan.other": "Hindi iyan safety number",
+  "encryption.scan.otherBody": "Hilingin kay {name} na buksan ang safety number ng chat ninyo at ipakita ang code.",
+  "encryption.scan.noCamera": "Hindi available ang camera",
+  "encryption.scan.noCameraBody": "Payagan ang camera para sa Parley, o ihambing na lang ang mga numero kasama si {name}.",
 };

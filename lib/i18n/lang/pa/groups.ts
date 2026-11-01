@@ -66,6 +66,37 @@ export const pa: Translation<typeof en> = {
   "admin.everyone": "ਸਾਰੇ",
   "admin.onlyAdmins": "ਸਿਰਫ਼ ਐਡਮਿਨ",
   "admin.note": "ਐਡਮਿਨ ਇਹ ਸਾਰੇ ਕੰਮ ਹਮੇਸ਼ਾ ਕਰ ਸਕਦੇ ਹਨ। ਬਦਲਾਅ ਸਾਰਿਆਂ ਨੂੰ ਗਰੁੱਪ ਵਿੱਚ ਦਿਖਦੇ ਹਨ।",
+  "admin.tags": "ਮੈਂਬਰ ਟੈਗ ਸੈੱਟ ਕਰੋ",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ਸਾਰੇ: ਹਰ ਮੈਂਬਰ ਆਪਣਾ ਟੈਗ ਸੈੱਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਐਡਮਿਨ ਕਿਸੇ ਦਾ ਵੀ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹਨ। ਸਿਰਫ਼ ਐਡਮਿਨ: ਸਿਰਫ਼ ਐਡਮਿਨ ਟੈਗ ਸੈੱਟ ਕਰਦੇ ਹਨ।",
+  "tags.yours": "ਤੁਹਾਡਾ ਮੈਂਬਰ ਟੈਗ",
+  "tags.addHint": "ਇੱਥੇ ਤੁਹਾਡੇ ਨਾਮ ਦੇ ਨਾਲ ਇੱਕ ਛੋਟਾ ਲੇਬਲ, ਜਿਵੇਂ “ਖਜ਼ਾਨਚੀ”",
+  "tags.label": "ਮੈਂਬਰ ਟੈਗ",
+  "tags.hint": "ਗਰੁੱਪ ਵਿੱਚ ਹਰ ਕੋਈ ਇਸਨੂੰ ਨਾਮ ਦੇ ਨਾਲ, ਸੁਨੇਹਿਆਂ ਅਤੇ ਮੈਂਬਰ ਸੂਚੀ ਵਿੱਚ ਦੇਖਦਾ ਹੈ। ਇਹ ਗਰੁੱਪ ਦੀ ਕੁੰਜੀ ਨਾਲ ਐਨਕ੍ਰਿਪਟ ਹੁੰਦਾ ਹੈ, ਜਿਵੇਂ ਗਰੁੱਪ ਦਾ ਨਾਮ ਹੁੰਦਾ ਹੈ। ਹਟਾਉਣ ਲਈ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।",
+  "tags.forName": "{name} ਦਾ ਮੈਂਬਰ ਟੈਗ",
+  "tags.set": "ਮੈਂਬਰ ਟੈਗ ਸੈੱਟ ਕਰੋ",
+  "tags.edit": "ਮੈਂਬਰ ਟੈਗ ਬਦਲੋ",
+  "tags.clear": "ਮੈਂਬਰ ਟੈਗ ਹਟਾਓ",
+  "tags.saved": "ਮੈਂਬਰ ਟੈਗ ਸੇਵ ਹੋ ਗਿਆ",
+  "tags.cleared": "ਮੈਂਬਰ ਟੈਗ ਹਟਾਇਆ ਗਿਆ",
+  "tags.noKey": "ਇਹ ਡਿਵਾਈਸ ਅਜੇ ਇਸ ਗਰੁੱਪ ਦੀ ਕੁੰਜੀ ਨਹੀਂ ਪੜ੍ਹ ਸਕਦੀ, ਇਸ ਲਈ ਇੱਥੋਂ ਟੈਗ ਸੈੱਟ ਨਹੀਂ ਹੋ ਸਕਦੇ।",
+  "share.title": "{name} ਨੂੰ ਜੋੜਨਾ ਹੈ?",
+  "share.lead": "{name} ਨੂੰ {group} ਵਿੱਚ ਜੋੜਿਆ ਜਾਵੇਗਾ।",
+  "share.history": "ਤਾਜ਼ਾ ਸੁਨੇਹੇ ਸਾਂਝੇ ਕਰੋ",
+  "share.none": "ਸਾਂਝੇ ਨਾ ਕਰੋ",
+  "share.day": "ਪਿਛਲੇ 24 ਘੰਟੇ",
+  "share.week": "ਪਿਛਲੇ 7 ਦਿਨ",
+  "share.hundred": "ਆਖ਼ਰੀ 100 ਸੁਨੇਹੇ",
+  "share.messages_one": "{count} ਸੁਨੇਹਾ",
+  "share.messages_other": "{count} ਸੁਨੇਹੇ",
+  "share.countNone": "ਕੋਈ ਨਹੀਂ",
+  "share.note": "ਇਹ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਸਾਂਝੇ ਕੀਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਸਿਰਫ਼ {name} ਦੇ ਡਿਵਾਈਸਾਂ ਲਈ ਐਨਕ੍ਰਿਪਟ ਕੀਤੇ ਜਾਂਦੇ ਹਨ: Parley ਦਾ ਸਰਵਰ ਇਹਨਾਂ ਨੂੰ ਨਹੀਂ ਪੜ੍ਹ ਸਕਦਾ। ਗਰੁੱਪ ਨੂੰ ਦਿਖਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਤਾਜ਼ਾ ਸੁਨੇਹੇ ਸਾਂਝੇ ਕੀਤੇ।",
+  "share.add": "ਜੋੜੋ",
+  "share.addShare": "ਜੋੜੋ ਅਤੇ ਸਾਂਝੇ ਕਰੋ",
+  "share.done_one": "{name} ਨੂੰ ਜੋੜਿਆ ਅਤੇ {count} ਤਾਜ਼ਾ ਸੁਨੇਹਾ ਸਾਂਝਾ ਕੀਤਾ",
+  "share.done_other": "{name} ਨੂੰ ਜੋੜਿਆ ਅਤੇ {count} ਤਾਜ਼ਾ ਸੁਨੇਹੇ ਸਾਂਝੇ ਕੀਤੇ",
+  "share.failed": "{name} ਨੂੰ ਜੋੜ ਦਿੱਤਾ ਗਿਆ, ਪਰ ਤਾਜ਼ਾ ਸੁਨੇਹੇ ਸਾਂਝੇ ਨਹੀਂ ਹੋ ਸਕੇ।",
   "summary.none": "ਸਾਰੇ ਜਾਣਕਾਰੀ ਬਦਲ ਸਕਦੇ ਹਨ, ਸੁਨੇਹੇ ਭੇਜ ਸਕਦੇ ਹਨ ਅਤੇ ਲੋਕ ਜੋੜ ਸਕਦੇ ਹਨ",
   "summary.e": "ਸਿਰਫ਼ ਐਡਮਿਨ ਜਾਣਕਾਰੀ ਬਦਲ ਸਕਦੇ ਹਨ",
   "summary.s": "ਸਿਰਫ਼ ਐਡਮਿਨ ਸੁਨੇਹੇ ਭੇਜ ਸਕਦੇ ਹਨ",
@@ -90,7 +121,7 @@ export const pa: Translation<typeof en> = {
   "refused.ok": "ਠੀਕ ਹੈ",
   "broadcast.recipients_one": "{count} ਪ੍ਰਾਪਤਕਰਤਾ",
   "broadcast.recipients_other": "{count} ਪ੍ਰਾਪਤਕਰਤਾ",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ਅਤੇ {count} ਹੋਰ",
   "broadcast.chosen": "ਚੁਣੇ ਹੋਏ",
   "broadcast.remove": "{name} ਨੂੰ ਹਟਾਓ",
@@ -125,9 +156,9 @@ export const pa: Translation<typeof en> = {
   "broadcast.readBy": "ਇਹਨਾਂ ਨੇ ਪੜ੍ਹਿਆ",
   "broadcast.deliveredTo": "ਇਹਨਾਂ ਤੱਕ ਪਹੁੰਚਿਆ",
   "broadcast.notDelivered": "ਅਜੇ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਿਆ",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ਨੂੰ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "ਸੂਚੀ 'ਤੇ ਵਾਪਸ ਜਾਓ",
   "broadcast.subtitle": "ਬ੍ਰਾਡਕਾਸਟ ਸੂਚੀ · {recipients}",
   "broadcast.created": "{when} ਬਣਾਇਆ ਗਿਆ",
@@ -138,50 +169,21 @@ export const pa: Translation<typeof en> = {
   "invite.scan": "{name} ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰੋ।",
   "invite.sendTitle": "ਸੱਦਾ ਭੇਜੋ…",
   "invite.sent": "{chat} ਨੂੰ ਸੱਦਾ ਭੇਜਿਆ ਗਿਆ",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਤੋਂ ਬਾਹਰ ਕਿਸੇ ਨੇ ਤੁਹਾਨੂੰ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਜੋੜਿਆ ਹੈ",
+  "safety.about": "ਇਸ ਗਰੁੱਪ ਬਾਰੇ",
+  "safety.addedBy": "{name} ਨੇ ਤੁਹਾਨੂੰ ਜੋੜਿਆ",
+  "safety.notContact": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ",
+  "safety.members_one": "{count} ਮੈਂਬਰ",
+  "safety.members_other": "{count} ਮੈਂਬਰ",
+  "safety.contactsIn_one": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚੋਂ {names} ਇਸ ਵਿੱਚ ਹੈ",
+  "safety.contactsIn_other": "ਤੁਹਾਡੇ {count} ਸੰਪਰਕ ਇਸ ਵਿੱਚ ਹਨ, {names} ਸਮੇਤ",
+  "safety.noContacts": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਇਸ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+  "safety.made": "{when} ਬਣਾਇਆ ਗਿਆ",
+  "safety.madeOn": "{date} ਨੂੰ ਬਣਾਇਆ ਗਿਆ",
+  "safety.community": "{name} ਕਮਿਊਨਿਟੀ ਦਾ ਹਿੱਸਾ",
+  "safety.warning": "ਧੋਖੇਬਾਜ਼ ਲੋਕਾਂ ਨੂੰ ਗਰੁੱਪਾਂ ਵਿੱਚ ਜੋੜਦੇ ਹਨ ਤਾਂ ਜੋ ਨਕਲੀ ਨੌਕਰੀ ਦੇ ਆਫ਼ਰ, ਨਿਵੇਸ਼ ਦੇ ਸੁਝਾਅ ਅਤੇ ਲਿੰਕ ਸਾਂਝੇ ਕਰ ਸਕਣ। ਜੇ ਤੁਹਾਨੂੰ ਨਹੀਂ ਪਤਾ ਕਿ ਤੁਹਾਨੂੰ ਕਿਸਨੇ ਜੋੜਿਆ, ਤਾਂ ਇਸਨੂੰ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਛੱਡ ਦਿਓ।",
+  "safety.exit": "ਗਰੁੱਪ ਛੱਡੋ",
+  "safety.stay": "ਰੁਕੋ",
+  "safety.quiet": "ਇਸਦੇ ਸੁਨੇਹੇ ਲੁਕੇ ਰਹਿੰਦੇ ਹਨ ਅਤੇ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਨਹੀਂ ਚੁਣਦੇ, ਇਹ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਕਰਦਾ।",
+  "safety.left": "ਤੁਸੀਂ ਗਰੁੱਪ ਛੱਡ ਦਿੱਤਾ",
 };

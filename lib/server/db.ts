@@ -117,6 +117,8 @@ export const SCHEMA = `
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS description_cipher TEXT;
   -- Who may set member tags: 'all' (each member their own, admins anyone's) or 'admins' (lib/groups.ts).
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_tags TEXT NOT NULL DEFAULT 'all';
+  -- Who may share messages forwarded many times: 'all' or 'admins' (lib/groups.ts, lib/forwarding.ts).
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_viral TEXT NOT NULL DEFAULT 'all';
 
   CREATE TABLE IF NOT EXISTS chat_members (
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,

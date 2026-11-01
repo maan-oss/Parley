@@ -15,8 +15,8 @@ export const lt: Translation<typeof en> = {
   "join.invalidTitle": "Ši kvietimo nuoroda nebegalioja",
   "join.invalidText": "Paprašykite kurio nors grupės nario naujos nuorodos.",
   "join.members_one": "{count} narys",
-  "join.members_few": "{count} nariai",
   "join.members_other": "{count} narių",
+  "join.members_few": "{count} nariai",
   "join.already": "Jūs jau esate šioje grupėje.",
   "join.note": "Prisijungsite su savo vardu, kad grupė matytų, jog esate čia.",
   "join.open": "Atverti grupę",
@@ -38,21 +38,21 @@ export const lt: Translation<typeof en> = {
   "community.noDescription": "Aprašymo nėra",
   "community.discover": "Atrasti",
   "community.members_one": "{count} narys",
-  "community.members_few": "{count} nariai",
   "community.members_other": "{count} narių",
+  "community.members_few": "{count} nariai",
   "community.joinButton": "Prisijungti",
   "community.joined": "Prisijungta prie {name}",
   "community.empty": "Bendruomenių dar nėra. Sukurkite jų grupių grupę su skelbimų kanalu.",
   "community.notFound": "Bendruomenė nerasta.",
   "community.heading": "Bendruomenė",
   "community.groups_one": "{count} grupė",
-  "community.groups_few": "{count} grupės",
   "community.groups_other": "{count} grupių",
+  "community.groups_few": "{count} grupės",
   "community.groupsTitle": "Grupės",
   "community.announcements": "Skelbimai · skelbia tik administratoriai",
   "community.tapToJoin_one": "{count} narys · palieskite, kad prisijungtumėte",
-  "community.tapToJoin_few": "{count} nariai · palieskite, kad prisijungtumėte",
   "community.tapToJoin_other": "{count} narių · palieskite, kad prisijungtumėte",
+  "community.tapToJoin_few": "{count} nariai · palieskite, kad prisijungtumėte",
   "community.noGroups": "Grupių dar nėra.",
   "community.newGroup": "Nauja grupė šioje bendruomenėje",
   "community.leaveConfirm": "Išeiti iš {name}? Išeisite ir iš jos grupių.",
@@ -70,6 +70,41 @@ export const lt: Translation<typeof en> = {
   "admin.everyone": "Visi",
   "admin.onlyAdmins": "Tik administratoriai",
   "admin.note": "Administratoriai visa tai gali daryti visada. Pakeitimai grupėje matomi visiems.",
+  "admin.tags": "Nustatyti narių žymas",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Visi: kiekvienas narys nustato savo žymą, o administratoriai gali nustatyti bet kieno žymą. Tik administratoriai: žymas nustato tik administratoriai.",
+  "tags.yours": "Jūsų nario žyma",
+  "tags.addHint": "Trumpa žyma šalia jūsų vardo čia, pavyzdžiui, „Iždininkas“",
+  "tags.label": "Nario žyma",
+  "tags.hint": "Visi grupėje ją mato šalia vardo žinutėse ir narių sąraše. Ji užšifruota grupės raktu, kaip ir grupės pavadinimas. Palikite tuščią, kad pašalintumėte.",
+  "tags.forName": "Nario žyma: {name}",
+  "tags.set": "Nustatyti nario žymą",
+  "tags.edit": "Redaguoti nario žymą",
+  "tags.clear": "Pašalinti nario žymą",
+  "tags.saved": "Nario žyma išsaugota",
+  "tags.cleared": "Nario žyma pašalinta",
+  "tags.noKey": "Šis įrenginys dar negali perskaityti šios grupės rakto, todėl žymų iš čia nustatyti negalima.",
+  "share.title": "Pridėti {name}?",
+  "share.lead": "Prie grupės {group} bus pridėtas asmuo {name}.",
+  "share.history": "Bendrinti naujausias žinutes",
+  "share.none": "Nebendrinti",
+  "share.day": "Paskutinės 24 valandos",
+  "share.week": "Paskutinės 7 dienos",
+  "share.hundred": "Paskutinės 100 žinučių",
+  "share.messages_one": "{count} žinutė",
+  "share.messages_other": "{count} žinučių",
+  "share.messages_few": "{count} žinutės",
+  "share.messages_many": "{count} žinutės",
+  "share.countNone": "Nė vienos",
+  "share.note": "Jos bendrinamos iš šio įrenginio ir užšifruojamos tik {name} įrenginiams: Parley serveris jų perskaityti negali. Grupė mato, kad pasidalijote naujausiomis žinutėmis.",
+  "share.add": "Pridėti",
+  "share.addShare": "Pridėti ir bendrinti",
+  "share.done_one": "Pridėtas asmuo {name} ir bendrinta {count} naujausia žinutė",
+  "share.done_other": "Pridėtas asmuo {name} ir bendrinta {count} naujausių žinučių",
+  "share.done_few": "Pridėtas asmuo {name} ir bendrintos {count} naujausios žinutės",
+  "share.done_many": "Pridėtas asmuo {name} ir bendrintos {count} naujausios žinutės",
+  "share.failed": "Asmuo {name} pridėtas, bet naujausių žinučių nepavyko bendrinti.",
   "summary.none": "Visi gali keisti informaciją, siųsti žinutes ir pridėti žmonių",
   "summary.e": "Tik administratoriai gali keisti informaciją",
   "summary.s": "Tik administratoriai gali siųsti žinutes",
@@ -80,8 +115,8 @@ export const lt: Translation<typeof en> = {
   "summary.esa": "Tik administratoriai gali keisti informaciją, siųsti žinutes ir pridėti žmonių",
   "refused.titleOne": "Nepavyko pridėti {name}",
   "refused.titleMany_one": "Nepavyko pridėti {count} asmenį",
-  "refused.titleMany_few": "Nepavyko pridėti {count} asmenis",
   "refused.titleMany_other": "Nepavyko pridėti {count} asmenų",
+  "refused.titleMany_few": "Nepavyko pridėti {count} asmenis",
   "refused.list": "Asmenys, kurių nepavyko pridėti",
   "refused.text_one": "{names} negali būti pridėti dėl jų privatumo nustatymų.",
   "refused.text_other": "{names} negali būti pridėti dėl jų privatumo nustatymų.",
@@ -91,13 +126,13 @@ export const lt: Translation<typeof en> = {
   "refused.send": "Siųsti kvietimo nuorodą",
   "refused.sent": "Kvietimo nuoroda išsiųsta",
   "refused.sentTo_one": "Kvietimo nuoroda išsiųsta {count} asmeniui",
-  "refused.sentTo_few": "Kvietimo nuoroda išsiųsta {count} asmenims",
   "refused.sentTo_other": "Kvietimo nuoroda išsiųsta {count} asmenims",
+  "refused.sentTo_few": "Kvietimo nuoroda išsiųsta {count} asmenims",
   "refused.ok": "Gerai",
   "broadcast.recipients_one": "{count} gavėjas",
-  "broadcast.recipients_few": "{count} gavėjai",
   "broadcast.recipients_other": "{count} gavėjų",
-  "broadcast.separator": ", ",
+  "broadcast.recipients_few": "{count} gavėjai",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ir dar {count}",
   "broadcast.chosen": "Pasirinkti",
   "broadcast.remove": "Pašalinti {name}",
@@ -132,9 +167,9 @@ export const lt: Translation<typeof en> = {
   "broadcast.readBy": "Perskaitė",
   "broadcast.deliveredTo": "Pristatyta",
   "broadcast.notDelivered": "Dar nepristatyta",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Siunčiama: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Atgal į sąrašą",
   "broadcast.subtitle": "Transliacijų sąrašas · {recipients}",
   "broadcast.created": "Sukurta {when}",
@@ -145,50 +180,25 @@ export const lt: Translation<typeof en> = {
   "invite.scan": "Nuskaitykite telefono kamera, kad prisijungtumėte prie {name}.",
   "invite.sendTitle": "Siųsti kvietimą…",
   "invite.sent": "Kvietimas išsiųstas: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Kažkas ne iš jūsų kontaktų pridėjo jus prie šios grupės",
+  "safety.about": "Apie šią grupę",
+  "safety.addedBy": "{name} pridėjo jus",
+  "safety.notContact": "Nėra jūsų kontaktuose",
+  "safety.members_one": "{count} narys",
+  "safety.members_other": "{count} narių",
+  "safety.members_few": "{count} nariai",
+  "safety.members_many": "{count} nario",
+  "safety.contactsIn_one": "Joje yra {names} iš jūsų kontaktų",
+  "safety.contactsIn_other": "Joje yra {count} jūsų kontaktų, įskaitant {names}",
+  "safety.contactsIn_few": "Joje yra {count} jūsų kontaktai, įskaitant {names}",
+  "safety.contactsIn_many": "Joje yra {count} jūsų kontakto, įskaitant {names}",
+  "safety.noContacts": "Joje nėra nė vieno jūsų kontakto",
+  "safety.made": "Sukurta {when}",
+  "safety.madeOn": "Sukurta {date}",
+  "safety.community": "{name} bendruomenės dalis",
+  "safety.warning": "Sukčiai prideda žmones į grupes, kad platintų netikrus darbo pasiūlymus, investavimo patarimus ir nuorodas. Jei nežinote, kas jus pridėjo, išeikite jos neatidarę.",
+  "safety.exit": "Išeiti iš grupės",
+  "safety.stay": "Likti",
+  "safety.quiet": "Jos žinutės lieka paslėptos ir ji neskleidžia garso, kol nuspręsite kitaip.",
+  "safety.left": "Išėjote iš grupės",
 };

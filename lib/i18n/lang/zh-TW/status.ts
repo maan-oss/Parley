@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const zhTW: Translation<typeof en> = {
-  privacyButton: "動態隱私設定",
-  newText: "新增文字動態",
+  "privacyButton": "動態隱私設定",
+  "newText": "新增文字動態",
   "mine.title": "我的動態",
   "mine.label_one": "我的動態，{count} 則更新",
   "mine.label_other": "我的動態，{count} 則更新",
@@ -12,16 +12,16 @@ export const zhTW: Translation<typeof en> = {
   "mine.summary_other": "{count} 則更新 · {time}",
   "mine.tapToAdd": "點選即可新增動態",
   "mine.addMore": "新增到我的動態",
-  recent: "最近的動態",
-  viewed: "已瀏覽的動態",
-  muted: "已靜音的動態",
+  "recent": "最近的動態",
+  "viewed": "已瀏覽的動態",
+  "muted": "已靜音的動態",
   "empty.title": "你的聯絡人還沒有發布動態",
   "empty.text": "分享一段想法、一張照片或一段短片，即可開始。",
-  mute: "靜音動態",
-  unmute: "取消靜音動態",
-  mutedToast: "已將 {name} 的動態靜音",
-  unmutedToast: "已取消 {name} 動態的靜音",
-  newUpdate: "新動態",
+  "mute": "靜音動態",
+  "unmute": "取消靜音動態",
+  "mutedToast": "已將 {name} 的動態靜音",
+  "unmutedToast": "已取消 {name} 動態的靜音",
+  "newUpdate": "新動態",
   "tile.photo": "照片動態",
   "tile.video": "影片動態",
   "tile.label": "{name}：{what}",
@@ -128,17 +128,6 @@ export const zhTW: Translation<typeof en> = {
   "compose.emoji": "表情符號",
   "compose.font": "字型：{name}",
   "compose.backgrounds": "背景",
-  "compose.audience": "可看到此動態的對象：{audience}",
-  "compose.tooLongTitle": "這段影片長 {length}",
-  "compose.tooLongText": "影片動態最長為 {max} 秒。請選擇較短的片段。",
-  "compose.chooseAnother": "選擇另一段影片",
-  "font.sans": "簡潔",
-  "font.serif": "襯線",
-  "font.hand": "手寫",
-  "font.condensed": "窄體",
-  "font.mono": "打字機",
-  "story.more": "更多選項",
-  "story.message": "傳訊息給 {name}",
   "bg.teal": "藍綠色",
   "bg.green": "綠色",
   "bg.blue": "藍色",
@@ -152,98 +141,109 @@ export const zhTW: Translation<typeof en> = {
   "bg.slate": "石板灰",
   "bg.midnight": "午夜藍",
   "bg.cream": "奶油色",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "可看到此動態的對象：{audience}",
+  "compose.tooLongTitle": "這段影片長 {length}",
+  "compose.tooLongText": "影片動態最長為 {max} 秒。請選擇較短的片段。",
+  "compose.chooseAnother": "選擇另一段影片",
+  "font.sans": "簡潔",
+  "font.serif": "襯線",
+  "font.hand": "手寫",
+  "font.condensed": "窄體",
+  "font.mono": "打字機",
+  "story.more": "更多選項",
+  "story.message": "傳訊息給 {name}",
+  "story.collageFrom_one": "{name} 的 {count} 張照片拼貼",
+  "story.collageFrom_other": "{name} 的 {count} 張照片拼貼",
+  "tile.voice": "語音動態",
+  "tile.collage": "拼貼動態",
+  "compose.removeLink": "移除連結預覽",
+  "compose.videoSmaller": "縮小後約 {size}",
+  "mention.list": "可提及的人",
+  "mention.add": "提及某人",
+  "mention.you": "提到了你",
+  "mention.alert": "{name} 在動態中提到了你",
+  "mention.alertBody": "動態更新",
+  "reshare.from": "轉貼自 {name}",
+  "reshare.button": "轉貼",
+  "reshare.failed": "無法開啟該動態以進行轉貼。",
+  "reshare.gone": "該動態已無法使用。",
+  "sticker.add": "新增問題或投票",
+  "sticker.title": "新增貼圖",
+  "sticker.editTitle": "變更貼圖",
+  "sticker.remove": "移除貼圖",
+  "sticker.kind": "貼圖",
+  "sticker.question": "問題",
+  "sticker.poll": "投票",
+  "sticker.questionDefault": "問我任何事",
+  "sticker.questionLabel": "你的問題",
+  "sticker.questionNote": "回答會以私人回覆的形式傳到你的聊天中，其他人都看不到。",
+  "sticker.pollQuestion": "提出問題",
+  "sticker.pollNote": "只有你能看到結果，以及誰投給了什麼。投票採用端對端加密。",
+  "sticker.answerPlaceholder": "輸入內容…",
+  "sticker.answerLabel": "回答 {name} 的問題",
+  "sticker.answerSend": "傳送回答",
+  "sticker.answerSent": "已傳送給 {name}",
+  "sticker.answersToChats": "回答會傳到你的聊天中",
+  "sticker.votes_one": "{count} 票",
+  "sticker.votes_other": "{count} 票",
+  "sticker.votesFor_one": "{count} 票",
+  "sticker.votesFor_other": "{count} 票",
+  "sticker.noVotes": "還沒有投票",
+  "sticker.onlyOwner": "只有 {name} 能看到結果",
+  "sticker.onlyYou": "只有你能看到結果",
+  "sticker.results": "投票結果",
+  "sticker.votersFor": "投給「{option}」的人",
+  "sticker.voted": "你投給了「{option}」",
+  "voice.title": "新增語音動態",
+  "voice.record": "錄製語音動態",
+  "voice.prompt": "說點什麼吧",
+  "voice.hint": "最長 {max} 秒",
+  "voice.start": "開始錄音",
+  "voice.stop": "停止錄音",
+  "voice.recording": "錄音中…",
+  "voice.ready": "先聽聽看，再分享",
+  "voice.again": "重新錄製",
+  "voice.play": "播放",
+  "voice.pause": "暫停",
+  "voice.share": "分享語音動態",
+  "collage.open": "製作拼貼",
+  "collage.title": "新增拼貼",
+  "collage.layouts": "版面配置",
+  "collage.layout.2-cols": "左右並排",
+  "collage.layout.2-rows": "上下排列",
+  "collage.layout.3-top": "上方一張大圖，下方兩張",
+  "collage.layout.3-rows": "三列",
+  "collage.layout.3-side": "一張直式大圖，旁邊兩張",
+  "collage.layout.4-grid": "四宮格",
+  "collage.layout.4-top": "上方一張大圖，下方三張",
+  "collage.layout.4-rows": "四列",
+  "collage.layout.5-split": "上方兩張，下方三張",
+  "collage.layout.5-top": "上方一張大圖，下方四張",
+  "collage.layout.6-grid": "兩欄三列",
+  "collage.layout.6-tall": "三欄兩列",
+  "collage.photo": "第 {n} 張，共 {count} 張",
+  "collage.swap": "與下一張照片對調",
+  "collage.remove": "移除這張照片",
+  "collage.add": "新增照片",
+  "collage.share": "分享拼貼",
+  "collage.tooMany": "拼貼最多可放 {max} 張照片。",
+  "collage.needTwo": "請為拼貼選擇 {min} 到 {max} 張照片。",
   "strip.yourStory": "你的動態",
   "empty.addStory": "新增動態",
   "story.replyPill": "傳送訊息",
   "story.seenBy": "已觀看",
   "compose.tools": "動態工具",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "音樂",
+  "music.add": "新增音樂",
+  "music.change": "音樂：{title}。點選即可變更",
+  "music.remove": "移除音樂",
+  "music.choose": "選擇歌曲",
+  "music.chooseNote": "從你手機或電腦上的音樂中選擇。你選取的 15 秒會隨動態一同播放。",
+  "music.tooBig": "檔案太大。請選擇小於 60 MB 的歌曲。",
+  "music.unreadable": "無法播放該檔案。請選擇其他歌曲。",
+  "music.listen": "試聽",
+  "music.stop": "停止",
+  "music.part": "要播放的歌曲片段",
+  "music.dragNote": "沿著歌曲拖曳，選擇要播放的 15 秒。",
+  "music.another": "選擇其他歌曲",
 };

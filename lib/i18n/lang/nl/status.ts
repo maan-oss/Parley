@@ -2,31 +2,31 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const nl: Translation<typeof en> = {
-  privacyButton: "Statusprivacy",
-  newText: "Nieuwe tekstupdate",
+  "privacyButton": "Statusprivacy",
+  "newText": "Nieuwe tekstupdate",
   "mine.title": "Mijn status",
   "mine.label_one": "Mijn status, {count} update",
   "mine.label_other": "Mijn status, {count} updates",
   "mine.add": "Mijn status: een statusupdate toevoegen",
-  "mine.summary_one": "{count} update · {time}",
-  "mine.summary_other": "{count} updates · {time}",
+  "mine.summary_one": "{count} statusupdate · {time}",
+  "mine.summary_other": "{count} statusupdates · {time}",
   "mine.tapToAdd": "Tik om een statusupdate toe te voegen",
   "mine.addMore": "Aan mijn status toevoegen",
-  recent: "Recente updates",
-  viewed: "Bekeken updates",
-  muted: "Gedempte updates",
+  "recent": "Recente updates",
+  "viewed": "Bekeken updates",
+  "muted": "Gedempte updates",
   "empty.title": "Nog geen updates van uw contacten",
   "empty.text": "Deel een gedachte, een foto of een korte video om te beginnen.",
-  mute: "Updates dempen",
-  unmute: "Dempen van updates opheffen",
-  mutedToast: "Updates van {name} gedempt",
-  unmutedToast: "Dempen van updates van {name} opgeheven",
-  newUpdate: "Nieuwe update",
+  "mute": "Updates dempen",
+  "unmute": "Dempen van updates opheffen",
+  "mutedToast": "Updates van {name} gedempt",
+  "unmutedToast": "Dempen van updates van {name} opgeheven",
+  "newUpdate": "Nieuwe update",
   "tile.photo": "fotoupdate",
   "tile.video": "videoupdate",
-  "tile.label": "{name}: {what}",
-  "tile.labelMany_one": "{name}: {what}, {count} update",
-  "tile.labelMany_other": "{name}: {what}, {count} updates",
+  "tile.label": "{name}: {what}", // en
+  "tile.labelMany_one": "{name}: {what}, {count} statusupdate",
+  "tile.labelMany_other": "{name}: {what}, {count} statusupdates",
   "tile.more": "Meer van {name}",
   "audience.contacts": "Uw contacten",
   "audience.except_one": "Uw contacten behalve {count} persoon",
@@ -72,7 +72,7 @@ export const nl: Translation<typeof en> = {
   "story.views_other": "{count} weergaven",
   "story.reactions_one": "{count} reactie",
   "story.reactions_other": "{count} reacties",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Snelle reacties",
   "story.reactWith": "Reageren met {emoji}",
   "story.moreReactions": "Meer reacties",
@@ -90,7 +90,7 @@ export const nl: Translation<typeof en> = {
   "viewers.reactions": "Reacties",
   "viewers.none": "Nog niemand heeft deze update gezien.",
   "viewers.reacted": "Reageerde {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Wie kan mijn statusupdates zien",
   "privacy.contactsSub": "Iedereen met wie u chat of die u heeft gebeld",
   "privacy.except": "Mijn contacten behalve…",
@@ -123,11 +123,24 @@ export const nl: Translation<typeof en> = {
   "mine.retryLabel": "Mijn status: een update is niet verzonden. Probeer het opnieuw",
   "mine.discard": "De update die niet is verzonden, verwijderen",
   "time.justNow": "Net",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Sluiten zonder te delen",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Lettertype: {name}",
   "compose.backgrounds": "Achtergronden",
+  "bg.teal": "Blauwgroen",
+  "bg.green": "Groen",
+  "bg.blue": "Blauw",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Roze",
+  "bg.coral": "Koraal",
+  "bg.orange": "Oranje",
+  "bg.amber": "Amber", // en
+  "bg.slate": "Leisteen",
+  "bg.midnight": "Middernacht",
+  "bg.cream": "Crème",
   "compose.audience": "Wie dit kan zien: {audience}",
   "compose.tooLongTitle": "Deze video duurt {length}",
   "compose.tooLongText": "Videoupdates kunnen maximaal {max} seconden duren. Kies een kortere clip.",
@@ -139,111 +152,98 @@ export const nl: Translation<typeof en> = {
   "font.mono": "Schrijfmachine",
   "story.more": "Meer opties",
   "story.message": "Bericht {name}",
-  "bg.teal": "Blauwgroen",
-  "bg.green": "Groen",
-  "bg.blue": "Blauw",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violet",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Roze",
-  "bg.coral": "Koraal",
-  "bg.orange": "Oranje",
-  "bg.amber": "Amber",
-  "bg.slate": "Leisteen",
-  "bg.midnight": "Middernacht",
-  "bg.cream": "Crème",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
+  "story.collageFrom_one": "Collage van {count} foto van {name}",
+  "story.collageFrom_other": "Collage van {count} foto’s van {name}",
+  "tile.voice": "spraakupdate",
+  "tile.collage": "collage-update",
+  "compose.removeLink": "Voorvertoning van de link verwijderen",
+  "compose.videoSmaller": "Ongeveer {size} na verkleining",
+  "mention.list": "Mensen om te vermelden",
+  "mention.add": "Iemand vermelden",
+  "mention.you": "Heeft u genoemd",
+  "mention.alert": "{name} heeft u genoemd in een status",
+  "mention.alertBody": "Statusupdate",
+  "reshare.from": "Opnieuw gedeeld van {name}",
+  "reshare.button": "Opnieuw delen",
+  "reshare.failed": "Die update kon niet worden geopend om opnieuw te delen.",
+  "reshare.gone": "Die update is niet meer beschikbaar.",
+  "sticker.add": "Een vraag of peiling toevoegen",
+  "sticker.title": "Een sticker toevoegen",
+  "sticker.editTitle": "De sticker wijzigen",
+  "sticker.remove": "De sticker verwijderen",
   "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "sticker.question": "Vraag",
+  "sticker.poll": "Peiling",
+  "sticker.questionDefault": "Vraag het me maar",
+  "sticker.questionLabel": "Uw vraag",
+  "sticker.questionNote": "Antwoorden komen als privéberichten in uw chats binnen. Niemand anders ziet ze.",
+  "sticker.pollQuestion": "Stel een vraag",
+  "sticker.pollNote": "Alleen u ziet de resultaten en wie waarop heeft gestemd. Stemmen zijn eind-tot-eind versleuteld.",
+  "sticker.answerPlaceholder": "Typ iets…",
+  "sticker.answerLabel": "Beantwoord de vraag van {name}",
+  "sticker.answerSend": "Antwoord versturen",
+  "sticker.answerSent": "Verstuurd naar {name}",
+  "sticker.answersToChats": "Antwoorden komen in uw chats",
+  "sticker.votes_one": "{count} stem",
+  "sticker.votes_other": "{count} stemmen",
+  "sticker.votesFor_one": "{count} stem",
+  "sticker.votesFor_other": "{count} stemmen",
+  "sticker.noVotes": "Nog geen stemmen",
+  "sticker.onlyOwner": "Alleen {name} ziet de resultaten",
+  "sticker.onlyYou": "Alleen u ziet de resultaten",
+  "sticker.results": "Peilingresultaten",
+  "sticker.votersFor": "Wie op {option} heeft gestemd",
+  "sticker.voted": "U heeft gestemd op {option}",
+  "voice.title": "Nieuwe spraakupdate",
+  "voice.record": "Een spraakupdate opnemen",
+  "voice.prompt": "Zeg iets",
+  "voice.hint": "Maximaal {max} seconden",
+  "voice.start": "Opname starten",
+  "voice.stop": "Opname stoppen",
+  "voice.recording": "Opnemen…",
+  "voice.ready": "Luister terug en deel daarna",
+  "voice.again": "Opnieuw opnemen",
+  "voice.play": "Afspelen",
+  "voice.pause": "Pauzeren",
+  "voice.share": "Spraakupdate delen",
+  "collage.open": "Een collage maken",
+  "collage.title": "Nieuwe collage",
+  "collage.layouts": "Indelingen",
+  "collage.layout.2-cols": "Naast elkaar",
+  "collage.layout.2-rows": "Boven elkaar",
+  "collage.layout.3-top": "Eén groot, twee eronder",
+  "collage.layout.3-rows": "Drie rijen",
+  "collage.layout.3-side": "Eén hoge, twee ernaast",
+  "collage.layout.4-grid": "Raster van vier",
+  "collage.layout.4-top": "Eén groot, drie eronder",
+  "collage.layout.4-rows": "Vier rijen",
+  "collage.layout.5-split": "Twee boven, drie onder",
+  "collage.layout.5-top": "Eén groot, vier eronder",
+  "collage.layout.6-grid": "Twee breed, drie hoog",
+  "collage.layout.6-tall": "Drie breed, twee hoog",
+  "collage.photo": "Foto {n} van {count}",
+  "collage.swap": "Wisselen met de volgende foto",
+  "collage.remove": "Deze foto verwijderen",
+  "collage.add": "Foto’s toevoegen",
+  "collage.share": "Collage delen",
+  "collage.tooMany": "Een collage kan maximaal {max} foto’s bevatten.",
+  "collage.needTwo": "Kies {min} tot {max} foto’s voor een collage.",
   "strip.yourStory": "Jouw verhaal",
   "empty.addStory": "Verhaal toevoegen",
   "story.replyPill": "Bericht sturen",
   "story.seenBy": "Gezien door",
   "compose.tools": "Verhaaltools",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muziek",
+  "music.add": "Muziek toevoegen",
+  "music.change": "Muziek: {title}. Wijzigen",
+  "music.remove": "Muziek verwijderen",
+  "music.choose": "Kies een nummer",
+  "music.chooseNote": "Uit de muziek op uw telefoon of computer. De 15 seconden die u kiest, worden bij uw update afgespeeld.",
+  "music.tooBig": "Dat bestand is te groot. Kies een nummer kleiner dan 60 MB.",
+  "music.unreadable": "Dat bestand kan niet worden afgespeeld. Kies een ander nummer.",
+  "music.listen": "Luisteren",
+  "music.stop": "Stoppen",
+  "music.part": "Het deel van het nummer dat wordt afgespeeld",
+  "music.dragNote": "Sleep langs het nummer om de 15 seconden te kiezen die worden afgespeeld.",
+  "music.another": "Kies een ander",
 };

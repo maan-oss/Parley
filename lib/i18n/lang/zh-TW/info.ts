@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const zhTW: Translation<typeof en> = {
-  gone: "此聊天已不存在。",
-  lockedChat: "已鎖定的聊天",
-  groupInfo: "群組資訊",
-  contactInfo: "聯絡人資訊",
-  channelInfo: "頻道資訊",
-  backToChat: "返回聊天",
-  them: "對方",
-  admin: "管理員",
-  memberAdmin: "{name}，管理員",
-  members_one: "{count} 位成員",
-  members_other: "{count} 位成員",
+  "gone": "此聊天已不存在。",
+  "lockedChat": "已鎖定的聊天",
+  "groupInfo": "群組資訊",
+  "contactInfo": "聯絡人資訊",
+  "channelInfo": "頻道資訊",
+  "backToChat": "返回聊天",
+  "them": "對方",
+  "admin": "管理員",
+  "memberAdmin": "{name}，管理員",
+  "members_one": "{count} 位成員",
+  "members_other": "{count} 位成員",
   "subtitle.group_one": "群組 · {count} 位成員",
   "subtitle.group_other": "群組 · {count} 位成員",
   "subtitle.channel_one": "頻道 · {count} 位成員",
   "subtitle.channel_other": "頻道 · {count} 位成員",
-  partOf: "屬於 {name}",
-  editName: "編輯群組名稱",
-  editDescription: "編輯群組描述",
+  "partOf": "屬於 {name}",
+  "editName": "編輯群組名稱",
+  "editDescription": "編輯群組描述",
   "description.add": "新增群組描述",
   "description.addHint": "告訴大家這個群組的用途",
-  groupName: "群組名稱",
-  groupDescription: "群組描述",
-  descriptionLabel: "描述",
-  descriptionHint: "群組中的所有人，以及開啟邀請連結的任何人，都會看到這段描述。",
+  "groupName": "群組名稱",
+  "groupDescription": "群組描述",
+  "descriptionLabel": "描述",
+  "descriptionHint": "群組中的所有人，以及開啟邀請連結的任何人，都會看到這段描述。",
   "photo.updated": "已更新群組照片",
   "photo.removed": "已移除群組照片",
   "action.audio": "語音",
   "action.video": "視訊",
   "action.schedule": "排程",
   "action.addPeople": "新增成員",
-  addNoMatch: "Parley 上沒有符合的人。",
-  added: "已新增 {name}",
-  addedSomeone: "已新增對方",
-  shortcutAdded: "已將捷徑新增到聊天",
-  shortcutHint: "顯示在聊天列表頂端",
-  disappearingAfter: "{length}後",
-  permissions: "群組權限",
-  export: "匯出聊天",
+  "addNoMatch": "Parley 上沒有符合的人。",
+  "added": "已新增 {name}",
+  "addedSomeone": "已新增對方",
+  "shortcutAdded": "已將捷徑新增到聊天",
+  "shortcutHint": "顯示在聊天列表頂端",
+  "disappearingAfter": "{length}後",
+  "permissions": "群組權限",
+  "export": "匯出聊天",
   "joinApproval.title": "核准新成員",
   "joinApproval.onHint": "透過連結加入的人需要等待管理員核准。",
   "joinApproval.offHint": "任何持有邀請連結的人都可以加入。",
@@ -52,8 +52,8 @@ export const zhTW: Translation<typeof en> = {
   "privacy.onHint": "此聊天已關閉匯出、轉寄和儲存媒體。",
   "privacy.offHint": "停止從此聊天匯出、轉寄和儲存媒體。",
   "privacy.adminsOnly": "只有管理員可以變更此設定。",
-  exported: "已匯出聊天",
-  exportFile: "{name} - 聊天匯出.txt",
+  "exported": "已匯出聊天",
+  "exportFile": "{name} - 聊天匯出.txt",
   "media.title": "媒體、連結和文件",
   "media.none": "尚未分享任何照片",
   "media.photos_one": "{count} 張照片",
@@ -71,6 +71,13 @@ export const zhTW: Translation<typeof en> = {
   "encryption.explain": "請與 {name} 在其手機上比對這些號碼。若相符，就只有你們兩人能閱讀此聊天。",
   "encryption.working": "正在計算號碼…",
   "encryption.failed": "無法計算號碼。請稍後再試。",
+  "encryption.groupTitle": "訊息和通話採用端對端加密",
+  "encryption.groupExplain": "只有此群組中的成員可以閱讀、收聽或分享這些內容。即使是 Parley 伺服器也做不到。",
+  "encryption.groupSealed": "端對端加密",
+  "encryption.groupMessages": "訊息、照片、影片、語音訊息和文件",
+  "encryption.groupPolls": "投票和分享的位置",
+  "encryption.groupCalls": "語音和視訊通話",
+  "encryption.groupName": "群組名稱和描述",
   "block.title": "要封鎖 {name} 嗎？",
   "block.body": "對方將無法傳訊或撥打給你，你們也不會看到彼此的動態。",
   "block.action": "封鎖",
@@ -178,7 +185,7 @@ export const zhTW: Translation<typeof en> = {
   "media.emptyDocsText": "此聊天中分享的文件會顯示在這裡。",
   "media.emptyLinks": "尚無連結",
   "media.emptyLinksText": "此聊天中傳送的連結會顯示在這裡。",
-  starredNone: "無",
+  "starredNone": "無",
   "bannerView": "查看 {name} 的橫幅",
   "section.chat": "聊天設定",
   "section.privacy": "隱私權與安全性",
@@ -227,11 +234,11 @@ export const zhTW: Translation<typeof en> = {
   "export.incEvents": "群組事件，例如誰加入或離開",
   "export.incMedia": "照片、影片和檔案，僅顯示名稱",
   "export.incPrivate": "儲存在此裝置上。不會通知任何人。",
-  addedTo: "你已將 {name} 新增到 {group}",
-  nameHint: "群組中的所有人都會看到新名稱，並附上你已變更名稱的提示。",
-  nameSaved: "已更新群組名稱",
-  descriptionSaved: "已更新描述",
-  descriptionRemoved: "已移除描述",
+  "addedTo": "你已將 {name} 新增到 {group}",
+  "nameHint": "群組中的所有人都會看到新名稱，並附上你已變更名稱的提示。",
+  "nameSaved": "已更新群組名稱",
+  "descriptionSaved": "已更新描述",
+  "descriptionRemoved": "已移除描述",
   "report.titleName": "檢舉 {name}",
   "report.introContact": "有什麼問題？請選擇最接近的原因。不會通知 {name} 你已檢舉他們。",
   "report.introGroup": "有什麼問題？請選擇最接近的原因。不會通知群組你已檢舉它。",
@@ -303,55 +310,48 @@ export const zhTW: Translation<typeof en> = {
   "delete.reportText": "請告訴 Parley 哪裡有問題，然後刪除聊天。",
   "delete.groupReport": "檢舉、離開並刪除",
   "delete.groupReportText": "離開前，請先告訴 Parley 哪裡有問題。",
-  "encryption.groupTitle": "訊息和通話採用端對端加密",
-  "encryption.groupExplain": "只有此群組中的成員可以閱讀、收聽或分享這些內容。即使是 Parley 伺服器也做不到。",
-  "encryption.groupSealed": "端對端加密",
-  "encryption.groupMessages": "訊息、照片、影片、語音訊息和文件",
-  "encryption.groupPolls": "投票和分享的位置",
-  "encryption.groupCalls": "語音和視訊通話",
-  "encryption.groupName": "群組名稱和描述",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "通知",
+  "notify.tone": "訊息提示音",
+  "notify.default": "預設（{name}）",
+  "notify.silent": "無聲",
+  "notify.silentHint": "沒有聲音或震動；通知會靜靜送達",
+  "notify.play": "播放 {name}",
+  "notify.vibrate": "震動",
+  "notify.vibrateDefault": "預設",
+  "notify.vibrateOff": "關閉",
+  "notify.vibrateShort": "短",
+  "notify.vibrateLong": "長",
+  "notify.vibrateNone": "這台裝置不會為 Parley 震動，但這個選擇仍會套用在你的手機上。",
+  "notify.vibrateHint": "Parley 開啟時，此聊天的訊息會以這種方式震動；手機允許的話，通知也會如此。",
+  "notify.summary": "{tone} · 震動：{vibration}",
+  "notify.note": "僅適用於此聊天，並套用於你的所有裝置。Parley 關閉時的通知會使用手機本身的聲音，聊天設為「無聲」時則靜靜送達。",
+  "common.title_one": "{count} 個共同群組",
+  "common.title_other": "{count} 個共同群組",
+  "common.none": "沒有共同群組",
+  "common.create": "與 {name} 建立群組",
+  "common.all_one": "查看全部 {count} 個",
+  "common.all_other": "查看全部 {count} 個",
+  "common.less": "顯示較少",
+  "common.justYou": "你和 {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "回應",
+  "encryption.groupOpen": "尚未採用端對端加密：群組照片、群組成員與管理員，以及哪些訊息已釘選（不含訊息內容）。",
+  "encryption.tabCode": "代碼",
+  "encryption.tabScan": "掃描",
+  "encryption.qrLabel": "你與 {name} 的安全號碼（QR code）",
+  "encryption.explainScan": "掃描 {name} 手機上的代碼，或比對號碼。若相符，就只有你們兩人能閱讀此聊天。",
+  "encryption.verified": "已驗證",
+  "encryption.unverify": "清除",
+  "encryption.markVerified": "標示為已驗證",
+  "encryption.pointCamera": "將相機對準 {name} 手機上的代碼",
+  "encryption.scanAgain": "重新掃描",
+  "encryption.scan.match": "安全號碼已驗證",
+  "encryption.scan.matchBody": "與 {name} 的號碼相符。你們之間沒有任何第三方。",
+  "encryption.scan.mismatch": "號碼不相符",
+  "encryption.scan.mismatchBody": "請確認這是 {name} 與你的聊天中的代碼。如果你們其中一人剛在新的地方登入，請關閉此畫面，並在兩支手機上重新開啟。",
+  "encryption.scan.other": "這不是安全號碼",
+  "encryption.scan.otherBody": "請 {name} 開啟你們聊天的安全號碼並出示代碼。",
+  "encryption.scan.noCamera": "無法使用相機",
+  "encryption.scan.noCameraBody": "請允許 Parley 使用相機，或改與 {name} 比對號碼。",
 };

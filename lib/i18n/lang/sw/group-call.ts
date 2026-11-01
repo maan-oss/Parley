@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const sw: Translation<typeof en> = {
-  gone: "Kikundi hiki hakiko tena kwenye mazungumzo yako.",
-  nothingHere: "Hakuna simu inayoendelea kwenye kikundi hiki",
+  "gone": "Kikundi hiki hakiko tena kwenye mazungumzo yako.",
+  "nothingHere": "Hakuna simu inayoendelea kwenye kikundi hiki",
   "end.timeout": "Hakuna jibu",
   "end.permission": "Ruhusu maikrofoni na kamera ili ujiunge",
   "end.revoked": "Kiungo cha simu kimebatilishwa",
   "end.expired": "Muda wa kiungo cha simu umeisha",
+  "end.lobbyClosed": "Simu iliisha kabla hujaruhusiwa kuingia",
+  "end.removed": "{name} amekuondoa kwenye simu",
+  "end.transferred": "Umejiunga na simu hii kwenye kifaa kingine",
   "banner.label": "Jiunge na simu ya kikundi",
   "banner.title": "Simu ya kikundi inaendelea",
   "banner.count_one": "Mtu {count} kwenye simu",
@@ -19,9 +22,6 @@ export const sw: Translation<typeof en> = {
   "incoming.voice": "Simu ya sauti ya kikundi inayoingia",
   "incoming.video": "Simu ya video ya kikundi inayoingia",
   "incoming.from": "{name} ameanzisha simu",
-  "end.lobbyClosed": "Simu iliisha kabla hujaruhusiwa kuingia",
-  "end.removed": "{name} amekuondoa kwenye simu",
-  "end.transferred": "Umejiunga na simu hii kwenye kifaa kingine",
   "voiceChat.start": "Gumzo la sauti",
   "voiceChat.title": "Gumzo la sauti",
   "voiceChat.label": "Gumzo la sauti kwenye kikundi hiki",

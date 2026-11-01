@@ -901,7 +901,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       const s = stateRef.current;
       const m = op.message;
       const chat = s.chats.find((c) => c.id === m.chatId);
-      if (!chat || m.senderId === s.me.id) return;
+      // A pin message (lib/pins.ts) only changes what is pinned: no sound and no alert.
+      if (!chat || m.senderId === s.me.id || m.kind === "pin") return;
       const lang = s.settings.language;
       // A message request, or a group still on its safety card, is silent until the person decides, mentions and all.
       if (chat.screen) return;
@@ -1479,9 +1480,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // script drew the first paint in it already and follows the phone (lib/theme.ts); this keeps the page in step when the
   // choice changes, here or on another device.
   const theme = state.settings.theme;
+  const darkBlack = state.settings.darkBlack === true;
+  const hoursFrom = state.settings.darkHours?.from;
+  const hoursTo = state.settings.darkHours?.to;
   useEffect(() => {
-    setPageTheme(theme);
-  }, [theme]);
+    setPageTheme(theme, { black: darkBlack, hours: hoursFrom !== undefined && hoursTo !== undefined ? { from: hoursFrom, to: hoursTo } : undefined });
+  }, [theme, darkBlack, hoursFrom, hoursTo]);
 
   // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
   // Power saving also draws the glass solid (app/globals.css, data-power-save).
@@ -1517,7 +1521,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       };
       act({ type: "insert", message, bumpUnread: false });
       // Sound for outgoing messages (Settings → Notifications): the chat's own tone when you send, if it has one.
-      if (current.settings.notifications.outgoingSound) {
+      if (current.settings.notifications.outgoingSound && input.kind !== "pin") {
         const tone = toneFor(target, current.settings);
         if (tone) playTone(tone);
       }

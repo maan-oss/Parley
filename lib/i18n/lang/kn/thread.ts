@@ -7,35 +7,43 @@ export const kn: Translation<typeof en> = {
   "scam.block": "ನಿರ್ಬಂಧಿಸಿ",
   "scam.report": "ವರದಿ ಮಾಡಿ",
   "scam.trust": "ಈ ಚಾಟ್ ನಂಬಿ",
-  gone: "ಈ ಚಾಟ್ ಇನ್ನು ಇಲ್ಲಿಲ್ಲ",
+  "gone": "ಈ ಚಾಟ್ ಇನ್ನು ಇಲ್ಲಿಲ್ಲ",
   "goneText": "ಇದನ್ನು ಅಳಿಸಿರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ತಪ್ಪಾಗಿರಬಹುದು. ನಿಮ್ಮ ಇತರ ಚಾಟ್‌ಗಳು ಪಟ್ಟಿಯಲ್ಲಿವೆ.",
-  label: "{name} ಅವರೊಂದಿಗೆ ಚಾಟ್",
-  blocked: "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
-  tapForInfo: "ಮಾಹಿತಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
-  channelSubtitle_one: "{count} ಸದಸ್ಯ · ಪ್ರಕಟಣೆಗಳು",
-  channelSubtitle_other: "{count} ಸದಸ್ಯರು · ಪ್ರಕಟಣೆಗಳು",
-  noLongerIn: "ನೀವು ಈ ಗುಂಪಿನಲ್ಲಿ ಇನ್ನು ಇಲ್ಲ",
-  justYou: "ನೀವು ಮಾತ್ರ",
-  typingNames_one: "{names} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  typingNames_other: "{names} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  typingNamed: "{name} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  typingSomeone: "ಯಾರೋ ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  recordingNames_one: "{names} ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  recordingNames_other: "{names} ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  moreOptions: "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
-  youBlocked: "ನೀವು {name} ಅವರನ್ನು ನಿರ್ಬಂಧಿಸಿದ್ದೀರಿ.",
-  unblock: "ಅನ್‌ಬ್ಲಾಕ್",
-  adminsOnlyChannel: "ಈ ಚಾನಲ್‌ನಲ್ಲಿ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಪೋಸ್ಟ್ ಮಾಡಬಹುದು.",
-  adminsOnlySend: "ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು",
-  clearBody: "ನಿಮ್ಮ ಈ ಚಾಟ್‌ನ ಪ್ರತಿಯಿಂದ ಸಂದೇಶಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಚಾಟ್ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ.",
-  edited: "ಸಂಪಾದಿಸಲಾಗಿದೆ",
-  forwarded: "ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
-  someone: "ಒಬ್ಬರು",
-  statusQuote: "{name} · ಸ್ಟೇಟಸ್",
-  unreadDivider_one: "{count} ಓದದ ಸಂದೇಶ",
-  unreadDivider_other: "{count} ಓದದ ಸಂದೇಶಗಳು",
-  deleteMany_one: "{count} ಸಂದೇಶ ಅಳಿಸಬೇಕೇ?",
-  deleteMany_other: "{count} ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಬೇಕೇ?",
+  "label": "{name} ಅವರೊಂದಿಗೆ ಚಾಟ್",
+  "blocked": "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
+  "tapForInfo": "ಮಾಹಿತಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "channelSubtitle_one": "{count} ಸದಸ್ಯ · ಪ್ರಕಟಣೆಗಳು",
+  "channelSubtitle_other": "{count} ಸದಸ್ಯರು · ಪ್ರಕಟಣೆಗಳು",
+  "noLongerIn": "ನೀವು ಈ ಗುಂಪಿನಲ್ಲಿ ಇನ್ನು ಇಲ್ಲ",
+  "justYou": "ನೀವು ಮಾತ್ರ",
+  "typingNames_one": "{names} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "typingNames_other": "{names} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "typingNamed": "{name} ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "typingSomeone": "ಯಾರೋ ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingNames_one": "{names} ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingNames_other": "{names} ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingVideoNames_one": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingVideoNames_other": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "moreOptions": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
+  "youBlocked": "ನೀವು {name} ಅವರನ್ನು ನಿರ್ಬಂಧಿಸಿದ್ದೀರಿ.",
+  "unblock": "ಅನ್‌ಬ್ಲಾಕ್",
+  "adminsOnlyChannel": "ಈ ಚಾನಲ್‌ನಲ್ಲಿ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಪೋಸ್ಟ್ ಮಾಡಬಹುದು.",
+  "adminsOnlySend": "ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು",
+  "clearBody": "ನಿಮ್ಮ ಈ ಚಾಟ್‌ನ ಪ್ರತಿಯಿಂದ ಸಂದೇಶಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಚಾಟ್ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ.",
+  "edited": "ಸಂಪಾದಿಸಲಾಗಿದೆ",
+  "forwarded": "ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
+  "someone": "ಒಬ್ಬರು",
+  "statusQuote": "{name} · ಸ್ಟೇಟಸ್",
+  "statusAnswer": "{name} · ಪ್ರಶ್ನೆ",
+  "statusMention.label": "ಸ್ಟೇಟಸ್ ಉಲ್ಲೇಖ",
+  "statusMention.theirs": "{name} ಅವರು ತಮ್ಮ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
+  "statusMention.mine": "ನೀವು ನಿಮ್ಮ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ಅವರನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದೀರಿ",
+  "statusMention.view": "ವೀಕ್ಷಿಸಿ",
+  "statusMention.gone": "ಈ ಸ್ಟೇಟಸ್ ಅಪ್‌ಡೇಟ್ ಮುಗಿದಿದೆ.",
+  "unreadDivider_one": "{count} ಓದದ ಸಂದೇಶ",
+  "unreadDivider_other": "{count} ಓದದ ಸಂದೇಶಗಳು",
+  "deleteMany_one": "{count} ಸಂದೇಶ ಅಳಿಸಬೇಕೇ?",
+  "deleteMany_other": "{count} ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಬೇಕೇ?",
   "call.video": "ವೀಡಿಯೊ ಕರೆ",
   "call.voice": "ಧ್ವನಿ ಕರೆ",
   "search.inChat": "ಚಾಟ್‌ನಲ್ಲಿ ಹುಡುಕಿ",
@@ -44,6 +52,11 @@ export const kn: Translation<typeof en> = {
   "search.found_other": "{count} ಸಿಕ್ಕಿವೆ",
   "search.close": "ಹುಡುಕಾಟ ಮುಚ್ಚಿ",
   "search.none": "ಯಾವುದೇ ಸಂದೇಶಗಳು ಹೊಂದುತ್ತಿಲ್ಲ.",
+  "search.byDate": "ದಿನಾಂಕದ ಮೂಲಕ ಹುಡುಕಿ",
+  "search.byDateTitle": "ದಿನಾಂಕಕ್ಕೆ ಹೋಗಿ",
+  "search.byDateEmpty": "ಇಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಸಂದೇಶಗಳಿಲ್ಲ.",
+  "search.byDateNote": "{from} ವರೆಗಿನ, ಸಂದೇಶಗಳಿರುವ ಒಂದು ದಿನವನ್ನು ಆರಿಸಿ; ಅದರ ಮೊದಲ ಸಂದೇಶಕ್ಕೆ ಹೋಗುತ್ತದೆ.",
+  "search.filters": "ಹುಡುಕಾಟ ಫಿಲ್ಟರ್‌ಗಳು",
   "select.cancel": "ಆಯ್ಕೆ ರದ್ದುಮಾಡಿ",
   "pinned.go": "ಪಿನ್ ಮಾಡಿದ ಸಂದೇಶಕ್ಕೆ ಹೋಗಿ",
   "pinned.one": "ಪಿನ್ ಮಾಡಿದ ಸಂದೇಶ",
@@ -61,13 +74,18 @@ export const kn: Translation<typeof en> = {
   "scheduled.on": "{day} ರಂದು {time} ಕ್ಕೆ ಕರೆ",
   "scheduled.video": "ವೀಡಿಯೊ",
   "scheduled.voice": "ಧ್ವನಿ",
+  "intro.encrypted": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಚಾಟ್‌ನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
+  "intro.learnMore": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
   "intro.channel": "ಈ ಚಾನಲ್‌ನಲ್ಲಿ ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಪೋಸ್ಟ್ ಮಾಡುತ್ತಾರೆ.",
+  "intro.encryptedGroup": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
+  "intro.sealed": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ.",
+  "intro.sealedGroup": "ಈ ಗುಂಪಿನಲ್ಲಿರುವ ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ.",
   "intro.self": "ನೀವು ಇಲ್ಲಿ ಬರೆಯುವುದನ್ನು ನೀವು ಮಾತ್ರ ಓದಬಹುದು.",
   "intro.disappearing": "{length} ನಂತರ ಮಾಯವಾಗುತ್ತದೆ",
   "export.deleted": "(ಅಳಿಸಲಾಗಿದೆ)",
   "forward.title": "ಇದಕ್ಕೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "ಇನ್ನಷ್ಟು ತೋರಿಸಿ",
+  "text.less": "ಕಡಿಮೆ ತೋರಿಸಿ",
   "forward.done_one": "ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
   "forward.done_other": "{count} ಸಂದೇಶಗಳನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
   "forward.partial_one": "{count} ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ. ಒಮ್ಮೆ ನೋಡುವ ಸಂದೇಶಗಳು ಮತ್ತು ನೇರ ಸ್ಥಳಗಳನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.",
@@ -97,6 +115,7 @@ export const kn: Translation<typeof en> = {
   "preview.document": "ದಾಖಲೆ",
   "preview.voice": "ಧ್ವನಿ ಸಂದೇಶ",
   "preview.voiceLength": "ಧ್ವನಿ ಸಂದೇಶ · {seconds}ಸೆ",
+  "preview.videoNote": "ವೀಡಿಯೊ ಸಂದೇಶ",
   "preview.contact": "ಸಂಪರ್ಕ",
   "preview.contactNamed": "ಸಂಪರ್ಕ · {name}",
   "preview.poll": "ಪೋಲ್",
@@ -108,18 +127,66 @@ export const kn: Translation<typeof en> = {
   "preview.liveEnded": "ನೇರ ಸ್ಥಳ ಮುಗಿದಿದೆ",
   "preview.sticker": "ಸ್ಟಿಕ್ಕರ್",
   "preview.message": "ಸಂದೇಶ",
-  waiting: "ಈ ಸಂದೇಶಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯ ಹಿಡಿಯಬಹುದು.",
-  askAgain: "ಮತ್ತೆ ಕೇಳಿ",
-  askedAgain: "ಮತ್ತೆ ಕೇಳಲಾಗಿದೆ. ಅವರ ಸಾಧನ ಆನ್‌ಲೈನ್ ಆದಾಗ ಅದು ಬರುತ್ತದೆ.",
-  askAgainFailed: "ಈ ಸಂದೇಶವನ್ನು ಇಲ್ಲಿಂದ ಮತ್ತೆ ಕೇಳಲಾಗುವುದಿಲ್ಲ.",
+  "preview.statusMention": "ಸ್ಟೇಟಸ್ ಉಲ್ಲೇಖ",
+  "waiting": "ಈ ಸಂದೇಶಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯ ಹಿಡಿಯಬಹುದು.",
+  "askAgain": "ಮತ್ತೆ ಕೇಳಿ",
+  "askedAgain": "ಮತ್ತೆ ಕೇಳಲಾಗಿದೆ. ಅವರ ಸಾಧನ ಆನ್‌ಲೈನ್ ಆದಾಗ ಅದು ಬರುತ್ತದೆ.",
+  "askAgainFailed": "ಈ ಸಂದೇಶವನ್ನು ಇಲ್ಲಿಂದ ಮತ್ತೆ ಕೇಳಲಾಗುವುದಿಲ್ಲ.",
   "event.new": "ಹೊಸ ಕಾರ್ಯಕ್ರಮ",
   "event.send": "ಕಾರ್ಯಕ್ರಮ ಕಳುಹಿಸಿ",
   "event.title": "ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು",
   "event.place": "ಸ್ಥಳ (ಐಚ್ಛಿಕ)",
+  "event.past": "ಇನ್ನೂ ಕಳೆಯದ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "event.going": "ಹೋಗುತ್ತಿದ್ದೇನೆ",
   "event.maybe": "ಬಹುಶಃ",
   "event.cantGo": "ಹೋಗಲು ಆಗುವುದಿಲ್ಲ",
   "event.goingNames": "ಹೋಗುತ್ತಿರುವವರು: {names}",
+  "event.remind.title": "ನನಗೆ ನೆನಪಿಸಿ",
+  "event.remind.atTime": "ಆ ಸಮಯದಲ್ಲಿ",
+  "event.remind.min15": "15 ನಿಮಿಷ ಮೊದಲು",
+  "event.remind.hour1": "1 ಗಂಟೆ ಮೊದಲು",
+  "event.remind.day1": "1 ದಿನ ಮೊದಲು",
+  "event.remind.none": "ನನಗೆ ನೆನಪಿಸಬೇಡಿ",
+  "event.remind.on": "ನೆನಪಿಸುವಿಕೆ · {when}",
+  "event.remind.off": "ನನಗೆ ನೆನಪಿಸಿ",
+  "event.remind.done": "{when} ನಿಮಗೆ ನೆನಪಿಸಲಾಗುತ್ತದೆ",
+  "event.remind.alertTitle": "ಕಾರ್ಯಕ್ರಮದ ನೆನಪಿಸುವಿಕೆ",
+  "event.remind.startsNow": "ಈಗ ಪ್ರಾರಂಭ · {time}",
+  "event.remind.startsAt": "{time} ಕ್ಕೆ ಪ್ರಾರಂಭ",
+  "event.remind.startsTomorrow": "ನಾಳೆ {time} ಕ್ಕೆ ಪ್ರಾರಂಭ",
+  "event.remind.open": "ಕಾರ್ಯಕ್ರಮ ತೆರೆಯಿರಿ",
+  "event.remind.form": "ಬರುತ್ತಿರುವವರಿಗೆ ನೆನಪಿಸಿ",
+  "event.remind.formHint": "“ಹೋಗುತ್ತಿದ್ದೇನೆ” ಎಂದು ಉತ್ತರಿಸಿದ ಎಲ್ಲರಿಗೂ ಆಗ ನೆನಪಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮದನ್ನು ಬದಲಿಸಬಹುದು.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+  "event.calendar.title": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+  "event.calendar.google": "Google ಕ್ಯಾಲೆಂಡರ್",
+  "event.calendar.googleHint": "ಕಾರ್ಯಕ್ರಮದ ವಿವರ ತುಂಬಿ Google ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯುತ್ತದೆ",
+  "event.calendar.file": "ಕ್ಯಾಲೆಂಡರ್ ಫೈಲ್ (.ics)",
+  "event.calendar.fileHint": "Apple ಕ್ಯಾಲೆಂಡರ್, Outlook ಮತ್ತು ಹೆಚ್ಚಿನ ಕ್ಯಾಲೆಂಡರ್ ಆ್ಯಪ್‌ಗಳಿಗೆ",
+  "event.calendar.note": "ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು, ಸಮಯ ಮತ್ತು ಸ್ಥಳ ನೀವು ಆರಿಸುವ ಕ್ಯಾಲೆಂಡರ್‌ಗಾಗಿ Parley ನಿಂದ ಹೊರಹೋಗುತ್ತವೆ.",
+  "event.calendar.saved": "ಕ್ಯಾಲೆಂಡರ್ ಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ",
+  "event.calendar.from": "Parley ಚಾಟ್‌ನಿಂದ",
+  "event.past.card": "ಈ ಕಾರ್ಯಕ್ರಮ ಮುಗಿದಿದೆ",
   "doc.pages_one": "{count} ಪುಟ",
   "doc.pages_other": "{count} ಪುಟಗಳು",
   "doc.download": "ಡೌನ್‌ಲೋಡ್",
@@ -174,6 +241,24 @@ export const kn: Translation<typeof en> = {
   "voice.locked": "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಮುಗಿದ ನಂತರ ಕಳುಹಿಸಿ.",
   "voice.cancelled": "ರೆಕಾರ್ಡಿಂಗ್ ಅಳಿಸಲಾಗಿದೆ",
   "voice.level": "ಶಬ್ದ ಮಟ್ಟ",
+  "videoNote.record": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+  "videoNote.holdHint": "ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಕಳುಹಿಸಲು ಬಿಡಿ",
+  "videoNote.switchToVideo": "ವೀಡಿಯೊ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
+  "videoNote.switchToVoice": "ಧ್ವನಿ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
+  "videoNote.send": "ವೀಡಿಯೊ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "videoNote.flip": "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
+  "videoNote.camera": "ಕ್ಯಾಮೆರಾ ಪೂರ್ವವೀಕ್ಷಣೆ",
+  "videoNote.time": "ರೆಕಾರ್ಡ್ ಆದ ಸಮಯ",
+  "videoNote.locked": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಮುಗಿದ ನಂತರ ಕಳುಹಿಸಿ.",
+  "videoNote.hold": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಕಳುಹಿಸಲು ಬಿಡಿ.",
+  "videoNote.limitSent": "ವೀಡಿಯೊ ಸಂದೇಶಗಳು ಗರಿಷ್ಠ 1 ನಿಮಿಷದವರೆಗೆ ಇರಬಹುದು, ಆದ್ದರಿಂದ ನಿಮ್ಮದನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ.",
+  "videoNote.play": "ವೀಡಿಯೊ ಸಂದೇಶ ಪ್ಲೇ ಮಾಡಿ",
+  "videoNote.pause": "ವೀಡಿಯೊ ಸಂದೇಶ ವಿರಾಮಗೊಳಿಸಿ",
+  "videoNote.length": "ವೀಡಿಯೊ ಸಂದೇಶ · {length}",
+  "videoNote.load": "ವೀಡಿಯೊ ಸಂದೇಶ ಲೋಡ್ ಮಾಡಿ",
+  "videoNote.muted": "ಧ್ವನಿಯಿಲ್ಲದೆ ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
+  "videoNote.yours": "ನಿಮ್ಮ ವೀಡಿಯೊ ಸಂದೇಶ",
+  "videoNote.theirs": "ಒಂದು ವೀಡಿಯೊ ಸಂದೇಶ",
   "mention.message": "ಸಂದೇಶ {name}",
   "mention.everyone": "ಈ ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರು",
   "mention.list": "ಒಬ್ಬರನ್ನು ಉಲ್ಲೇಖಿಸಿ",
@@ -204,6 +289,21 @@ export const kn: Translation<typeof en> = {
   "location.shareLive": "ನೇರ ಸ್ಥಳ ಹಂಚಿಕೊಳ್ಳಿ",
   "location.liveHint": "Parley ಈ ಸಾಧನದಲ್ಲಿ ತೆರೆದಿರುವಾಗ ಪ್ರತಿ 15 ಸೆಕೆಂಡ್‌ಗೆ ಇಲ್ಲಿ ನವೀಕರಿಸಲಾಗುತ್ತದೆ.",
   "location.liveFor": "ಇದಕ್ಕಾಗಿ ನೇರ ಸ್ಥಳ ಹಂಚಿಕೊಳ್ಳಿ",
+  "location.openGoogle": "Google Maps ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+  "location.modes": "ಏನನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಕು",
+  "location.mode.current": "ಪ್ರಸ್ತುತ",
+  "location.mode.live": "ನೇರ",
+  "location.mode.search": "ಹುಡುಕಿ",
+  "location.mode.pin": "ಸ್ಥಳ ಗುರುತಿಸಿ",
+  "location.searchPlaceholder": "ಸ್ಥಳ ಹುಡುಕಿ",
+  "location.searchTitle": "ಸ್ಥಳ ಹುಡುಕಿ",
+  "location.searchHint": "ಸ್ಥಳದ ಹೆಸರು ಅಥವಾ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಿ. ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಂತೆ ಫಲಿತಾಂಶಗಳು ಬರುತ್ತವೆ.",
+  "location.searchEmpty": "“{query}” ಗೆ ಯಾವುದೂ ಹೊಂದುತ್ತಿಲ್ಲ.",
+  "location.searchFailed": "ಸ್ಥಳ ಹುಡುಕಾಟ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "location.sendPlace": "ಈ ಸ್ಥಳ ಕಳುಹಿಸಿ",
+  "location.pinHint": "ನೀವು ಕಳುಹಿಸಬೇಕಾದ ಜಾಗದಲ್ಲಿ ಪಿನ್ ಬರುವವರೆಗೆ ನಕ್ಷೆಯನ್ನು ಎಳೆಯಿರಿ.",
+  "location.sendSpot": "ಈ ಜಾಗ ಕಳುಹಿಸಿ",
+  "location.pinned": "ಗುರುತಿಸಿದ ಜಾಗ",
   "emoji.smileys": "ನಗು ಮುಖಗಳು",
   "emoji.gestures": "ಸನ್ನೆಗಳು",
   "emoji.hearts": "ಹೃದಯಗಳು",
@@ -237,11 +337,53 @@ export const kn: Translation<typeof en> = {
   "contactSheet.contacts": "ಸಂಪರ್ಕಗಳು",
   "contactSheet.noMatch": "ಇನ್ನೂ ಯಾರೂ ಹೊಂದುತ್ತಿಲ್ಲ.",
   "contactSheet.empty": "ನೀವು ಯಾರೊಂದಿಗಾದರೂ ಚಾಟ್ ಅಥವಾ ಕರೆ ಮಾಡಿದ ನಂತರ ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "sticker.search": "ಸ್ಟಿಕ್ಕರ್ ಹುಡುಕಿ",
+  "sticker.searchNote": "ಸ್ಟಿಕ್ಕರ್‌ಗಳ ಹೆಸರುಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ",
+  "sticker.noResults": "“{query}” ಗೆ ಹೊಂದುವ ಸ್ಟಿಕ್ಕರ್ ಇಲ್ಲ",
+  "sticker.sections": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು",
+  "sticker.recent": "ಇತ್ತೀಚಿನವು",
+  "sticker.favourites": "ಮೆಚ್ಚಿನವುಗಳು",
+  "sticker.yours": "ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್‌ಗಳು",
+  "sticker.create": "ರಚಿಸಿ",
+  "sticker.createLabel": "ಫೋಟೋದಿಂದ ಸ್ಟಿಕ್ಕರ್ ಮಾಡಿ",
+  "sticker.sendNamed": "ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ: {name}",
+  "sticker.sendPicture": "ಈ ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ",
+  "sticker.addFavourite": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ",
+  "sticker.removeFavourite": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ",
+  "sticker.favourited": "ಮೆಚ್ಚಿನ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ",
+  "sticker.unfavourited": "ಮೆಚ್ಚಿನ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "sticker.favouriteFailed": "ಆ ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+  "sticker.delete": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಿ",
+  "sticker.deleted": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಲಾಗಿದೆ",
+  "sticker.credit": "Google ನ Noto Emoji ಯಿಂದ ಅನಿಮೇಟೆಡ್ ಸ್ಟಿಕ್ಕರ್‌ಗಳು, CC BY 4.0 ಪರವಾನಗಿ ಅಡಿಯಲ್ಲಿ",
+  "stickerMaker.title": "ಹೊಸ ಸ್ಟಿಕ್ಕರ್",
+  "stickerMaker.preview": "ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಹೀಗೆ ಕಾಣುತ್ತದೆ",
+  "stickerMaker.hint": "ಫೋಟೋವನ್ನು ಇರಿಸಲು ಎಳೆಯಿರಿ. ಜೂಮ್ ಮಾಡಲು ಪಿಂಚ್ ಮಾಡಿ ಅಥವಾ ಸ್ಲೈಡರ್ ಬಳಸಿ.",
+  "stickerMaker.zoom": "ಜೂಮ್",
+  "stickerMaker.zoomIn": "ಜೂಮ್ ಇನ್",
+  "stickerMaker.zoomOut": "ಜೂಮ್ ಔಟ್",
+  "stickerMaker.shape": "ಸ್ಟಿಕ್ಕರ್ ಆಕಾರ",
+  "stickerMaker.rounded": "ದುಂಡಾದ",
+  "stickerMaker.cutOut": "ವ್ಯಕ್ತಿಯನ್ನು ಕಟ್ ಔಟ್ ಮಾಡಿ",
+  "stickerMaker.cutting": "ವ್ಯಕ್ತಿಯನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+  "stickerMaker.noPerson": "ಈ ಫೋಟೋದಲ್ಲಿ ಕಟ್ ಔಟ್ ಮಾಡಲು ಯಾರೂ ಇಲ್ಲ, ಹಾಗಾಗಿ ಇದು ದುಂಡಾಗಿಯೇ ಇರುತ್ತದೆ.",
+  "stickerMaker.cutFailed": "ಈ ಸಾಧನದಲ್ಲಿ ಕಟ್ ಔಟ್ ಲಭ್ಯವಿಲ್ಲ, ಹಾಗಾಗಿ ಇದು ದುಂಡಾಗಿಯೇ ಇರುತ್ತದೆ.",
+  "stickerMaker.outline": "ಬಿಳಿ ಅಂಚು",
+  "stickerMaker.send": "ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ",
   "wallpaper.title": "ಚಾಟ್ ಥೀಮ್",
   "wallpaper.applied": "{name} ಅನ್ವಯಿಸಲಾಗಿದೆ",
   "wallpaper.chatOnly": "ಚಾಟ್ ಥೀಮ್‌ಗಳು ಈ ಚಾಟ್‌ಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತವೆ.",
   "wallpaper.defaultHint": "ತಮ್ಮದೇ ಥೀಮ್ ಇಲ್ಲದ ಚಾಟ್‌ಗಳಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ.",
   "wallpaper.default": "ಡೀಫಾಲ್ಟ್",
+  "wallpaper.doodles": "ಡೂಡಲ್",
+  "wallpaper.sage": "ತುಳಸಿ",
+  "wallpaper.mint": "ಪುದೀನ",
+  "wallpaper.sky": "ಆಕಾಶ",
+  "wallpaper.iris": "ನೀಲಕಮಲ",
+  "wallpaper.lavender": "ಲ್ಯಾವೆಂಡರ್",
+  "wallpaper.blush": "ತಿಳಿ ಗುಲಾಬಿ",
+  "wallpaper.peach": "ಪೀಚ್",
+  "wallpaper.butter": "ಬೆಣ್ಣೆ",
   "wallpaper.paper": "ಕಾಗದ",
   "wallpaper.dusk": "ಸಂಜೆ ಕತ್ತಲು",
   "wallpaper.ocean": "ಸಾಗರ",
@@ -268,11 +410,11 @@ export const kn: Translation<typeof en> = {
   "info.sentToChannel_one": "ಈ ಚಾನಲ್‌ನಲ್ಲಿರುವ {count} ಇತರ ವ್ಯಕ್ತಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
   "info.sentToChannel_other": "ಈ ಚಾನಲ್‌ನಲ್ಲಿರುವ {count} ಇತರ ಜನರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
   "preview.deletedYou": "ನೀವು ಈ ಸಂದೇಶ ಅಳಿಸಿದ್ದೀರಿ",
-  deleteOne: "ಸಂದೇಶ ಅಳಿಸಬೇಕೇ?",
-  scrollDown: "ಇತ್ತೀಚಿನ ಸಂದೇಶಕ್ಕೆ ಹೋಗಿ",
+  "deleteOne": "ಸಂದೇಶ ಅಳಿಸಬೇಕೇ?",
+  "scrollDown": "ಇತ್ತೀಚಿನ ಸಂದೇಶಕ್ಕೆ ಹೋಗಿ",
   "messages": "ಸಂದೇಶಗಳು",
-  newBelow_one: "{count} ಹೊಸ ಸಂದೇಶ",
-  newBelow_other: "{count} ಹೊಸ ಸಂದೇಶಗಳು",
+  "newBelow_one": "{count} ಹೊಸ ಸಂದೇಶ",
+  "newBelow_other": "{count} ಹೊಸ ಸಂದೇಶಗಳು",
   "react.more": "ಇನ್ನಷ್ಟು ಪ್ರತಿಕ್ರಿಯೆಗಳು",
   "react.title": "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
   "react.all": "ಎಲ್ಲಾ {count}",
@@ -309,399 +451,298 @@ export const kn: Translation<typeof en> = {
   "schedule.period": "AM ಅಥವಾ PM",
   "info.noTime": "ಸಮಯ ದಾಖಲಾಗಿಲ್ಲ",
   "msg.privately": "ಖಾಸಗಿಯಾಗಿ ಸಂದೇಶ ಕಳುಹಿಸಿ",
-  "recordingVideoNames_one": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  "recordingVideoNames_other": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
-  "preview.videoNote": "ವೀಡಿಯೊ ಸಂದೇಶ",
-  "videoNote.record": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
-  "videoNote.holdHint": "ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಕಳುಹಿಸಲು ಬಿಡಿ",
-  "videoNote.switchToVideo": "ವೀಡಿಯೊ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
-  "videoNote.switchToVoice": "ಧ್ವನಿ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
-  "videoNote.send": "ವೀಡಿಯೊ ಸಂದೇಶ ಕಳುಹಿಸಿ",
-  "videoNote.flip": "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
-  "videoNote.camera": "ಕ್ಯಾಮೆರಾ ಪೂರ್ವವೀಕ್ಷಣೆ",
-  "videoNote.time": "ರೆಕಾರ್ಡ್ ಆದ ಸಮಯ",
-  "videoNote.locked": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಮುಗಿದ ನಂತರ ಕಳುಹಿಸಿ.",
-  "videoNote.hold": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಕಳುಹಿಸಲು ಬಿಡಿ.",
-  "videoNote.limitSent": "ವೀಡಿಯೊ ಸಂದೇಶಗಳು ಗರಿಷ್ಠ 1 ನಿಮಿಷದವರೆಗೆ ಇರಬಹುದು, ಆದ್ದರಿಂದ ನಿಮ್ಮದನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ.",
-  "videoNote.play": "ವೀಡಿಯೊ ಸಂದೇಶ ಪ್ಲೇ ಮಾಡಿ",
-  "videoNote.pause": "ವೀಡಿಯೊ ಸಂದೇಶ ವಿರಾಮಗೊಳಿಸಿ",
-  "videoNote.length": "ವೀಡಿಯೊ ಸಂದೇಶ · {length}",
-  "videoNote.load": "ವೀಡಿಯೊ ಸಂದೇಶ ಲೋಡ್ ಮಾಡಿ",
-  "videoNote.muted": "ಧ್ವನಿಯಿಲ್ಲದೆ ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
-  "videoNote.yours": "ನಿಮ್ಮ ವೀಡಿಯೊ ಸಂದೇಶ",
-  "videoNote.theirs": "ಒಂದು ವೀಡಿಯೊ ಸಂದೇಶ",
-  "intro.encrypted": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಚಾಟ್‌ನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
-  "intro.learnMore": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
-  "intro.encryptedGroup": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "ಇನ್ನೂ ಕಳೆಯದ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-  "wallpaper.doodles": "ಡೂಡಲ್",
-  "wallpaper.sage": "ತುಳಸಿ",
-  "wallpaper.mint": "ಪುದೀನ",
-  "wallpaper.sky": "ಆಕಾಶ",
-  "wallpaper.iris": "ನೀಲಕಮಲ",
-  "wallpaper.lavender": "ಲ್ಯಾವೆಂಡರ್",
-  "wallpaper.blush": "ತಿಳಿ ಗುಲಾಬಿ",
-  "wallpaper.peach": "ಪೀಚ್",
-  "wallpaper.butter": "ಬೆಣ್ಣೆ",
-  "sticker.search": "ಸ್ಟಿಕ್ಕರ್ ಹುಡುಕಿ",
-  "sticker.searchNote": "ಸ್ಟಿಕ್ಕರ್‌ಗಳ ಹೆಸರುಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ",
-  "sticker.noResults": "“{query}” ಗೆ ಹೊಂದುವ ಸ್ಟಿಕ್ಕರ್ ಇಲ್ಲ",
-  "sticker.sections": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು",
-  "sticker.recent": "ಇತ್ತೀಚಿನವು",
-  "sticker.favourites": "ಮೆಚ್ಚಿನವುಗಳು",
-  "sticker.yours": "ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್‌ಗಳು",
-  "sticker.create": "ರಚಿಸಿ",
-  "sticker.createLabel": "ಫೋಟೋದಿಂದ ಸ್ಟಿಕ್ಕರ್ ಮಾಡಿ",
-  "sticker.sendNamed": "ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ: {name}",
-  "sticker.addFavourite": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ",
-  "sticker.removeFavourite": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ",
-  "sticker.favourited": "ಮೆಚ್ಚಿನ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ",
-  "sticker.unfavourited": "ಮೆಚ್ಚಿನ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
-  "sticker.favouriteFailed": "ಆ ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
-  "sticker.delete": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಿ",
-  "sticker.deleted": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಲಾಗಿದೆ",
-  "sticker.credit": "Google ನ Noto Emoji ಯಿಂದ ಅನಿಮೇಟೆಡ್ ಸ್ಟಿಕ್ಕರ್‌ಗಳು, CC BY 4.0 ಪರವಾನಗಿ ಅಡಿಯಲ್ಲಿ",
-  "stickerMaker.title": "ಹೊಸ ಸ್ಟಿಕ್ಕರ್",
-  "stickerMaker.preview": "ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಹೀಗೆ ಕಾಣುತ್ತದೆ",
-  "stickerMaker.hint": "ಫೋಟೋವನ್ನು ಇರಿಸಲು ಎಳೆಯಿರಿ. ಜೂಮ್ ಮಾಡಲು ಪಿಂಚ್ ಮಾಡಿ ಅಥವಾ ಸ್ಲೈಡರ್ ಬಳಸಿ.",
-  "stickerMaker.zoom": "ಜೂಮ್",
-  "stickerMaker.zoomIn": "ಜೂಮ್ ಇನ್",
-  "stickerMaker.zoomOut": "ಜೂಮ್ ಔಟ್",
-  "stickerMaker.shape": "ಸ್ಟಿಕ್ಕರ್ ಆಕಾರ",
-  "stickerMaker.rounded": "ದುಂಡಾದ",
-  "stickerMaker.cutOut": "ವ್ಯಕ್ತಿಯನ್ನು ಕಟ್ ಔಟ್ ಮಾಡಿ",
-  "stickerMaker.cutting": "ವ್ಯಕ್ತಿಯನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
-  "stickerMaker.noPerson": "ಈ ಫೋಟೋದಲ್ಲಿ ಕಟ್ ಔಟ್ ಮಾಡಲು ಯಾರೂ ಇಲ್ಲ, ಹಾಗಾಗಿ ಇದು ದುಂಡಾಗಿಯೇ ಇರುತ್ತದೆ.",
-  "stickerMaker.cutFailed": "ಈ ಸಾಧನದಲ್ಲಿ ಕಟ್ ಔಟ್ ಲಭ್ಯವಿಲ್ಲ, ಹಾಗಾಗಿ ಇದು ದುಂಡಾಗಿಯೇ ಇರುತ್ತದೆ.",
-  "stickerMaker.outline": "ಬಿಳಿ ಅಂಚು",
-  "stickerMaker.send": "ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ",
-  "sticker.sendPicture": "ಈ ಸ್ಟಿಕ್ಕರ್ ಕಳುಹಿಸಿ",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
+  "forward.search": "ಚಾಟ್‌ಗಳನ್ನು ಹುಡುಕಿ",
+  "forward.picked": "ಆರಿಸಿದ ಚಾಟ್‌ಗಳು",
+  "forward.chats": "ಚಾಟ್‌ಗಳು",
+  "forward.unpick": "{name} ತೆಗೆದುಹಾಕಿ",
+  "forward.send": "ಕಳುಹಿಸಿ",
+  "forward.count": "{max} ರಲ್ಲಿ {n}",
+  "forward.pickOne": "ಒಂದು ಚಾಟ್ ಆರಿಸಿ",
+  "forward.pickUpTo": "ಗರಿಷ್ಠ {count} ಚಾಟ್‌ಗಳನ್ನು ಆರಿಸಿ",
+  "forward.forwardedNote": "ಇದನ್ನು ಮೊದಲೇ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಒಮ್ಮೆಗೆ ಒಂದು ಗುಂಪಿಗೆ ಮಾತ್ರ ಹೋಗಬಹುದು.",
+  "forward.manyNote": "ಹಲವು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ. ವದಂತಿಗಳನ್ನು ನಿಧಾನಗೊಳಿಸಲು, ಇದನ್ನು ಒಮ್ಮೆಗೆ ಒಂದು ಚಾಟ್‌ಗೆ ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು.",
+  "forward.limitChats": "ಒಮ್ಮೆಗೆ ಗರಿಷ್ಠ {count} ಚಾಟ್‌ಗಳಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಬಹುದು",
+  "forward.limitGroups": "ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ ಸಂದೇಶವನ್ನು ಒಮ್ಮೆಗೆ ಒಂದು ಗುಂಪಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು",
+  "forward.noMatch": "“{query}” ಗೆ ಯಾವುದೇ ಚಾಟ್ ಹೊಂದುತ್ತಿಲ್ಲ",
+  "forward.noChats": "ಫಾರ್ವರ್ಡ್ ಮಾಡಲು ಇನ್ನೂ ಯಾವುದೇ ಚಾಟ್‌ಗಳಿಲ್ಲ",
+  "forward.doneChats_one": "{count} ಚಾಟ್‌ಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
+  "forward.doneChats_other": "{count} ಚಾಟ್‌ಗಳಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
+  "searchWeb.action": "ವೆಬ್‌ನಲ್ಲಿ ಹುಡುಕಿ",
+  "searchWeb.title": "ವೆಬ್‌ನಲ್ಲಿ ಹುಡುಕಬೇಕೇ?",
+  "searchWeb.body": "ಇದು ನಿಜವೇ ಎಂದು ಪರಿಶೀಲಿಸಲು, ಈ ಸಂದೇಶದ ಪದಗಳು Parley ಹೊರಗೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ Google ಗೆ ಹೋಗುತ್ತವೆ. ಚಾಟ್‌ನ ಬೇರೆ ಏನೂ ಅವುಗಳೊಂದಿಗೆ ಹೋಗುವುದಿಲ್ಲ.",
+  "searchWeb.go": "ಹುಡುಕಿ",
+  "preview.payment": "ಪಾವತಿ",
+  "preview.paymentRequest": "ಪಾವತಿ ವಿನಂತಿ",
+  "pay.preview.request": "{amount} ವಿನಂತಿ",
+  "pay.preview.send": "{amount} ಪಾವತಿ",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "ಪಾವತಿ",
+  "pay.copyId": "UPI ಐಡಿ ನಕಲಿಸಿ",
+  "pay.note.unverified": "Parley ಹಣ ಸಾಗಿಸುವುದಿಲ್ಲ ಮತ್ತು ಪಾವತಿಗಳನ್ನು ನೋಡಲಾಗದು. “ಪಾವತಿಸಲಾಗಿದೆ” ಮತ್ತು “ಸ್ವೀಕರಿಸಲಾಗಿದೆ” ಎಂಬುದು ಜನರು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡುವುದು, ಆದ್ದರಿಂದ ಅವುಗಳನ್ನು ನಂಬುವ ಮೊದಲು ನಿಮ್ಮ UPI ಆ್ಯಪ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ನೋಡಿ.",
+  "pay.note.appRefuses": "ನಿಮ್ಮ UPI ಆ್ಯಪ್ ಈ ಪಾವತಿಯನ್ನು ತೆರೆಯದಿದ್ದರೆ, ಆ ಆ್ಯಪ್‌ನಿಂದಲೇ {id} ಗೆ ಪಾವತಿಸಿ, ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+  "pay.chooser": "ಇದರಿಂದ ಪಾವತಿಸಿ",
+  "pay.payShare": "{amount} ಪಾವತಿಸಿ",
+  "pay.payWithUpi": "UPI ಮೂಲಕ ಪಾವತಿಸಿ",
+  "pay.iPaid": "ನಾನು ಪಾವತಿಸಿದ್ದೇನೆ",
+  "pay.shareId": "ನನ್ನ UPI ಐಡಿ ಹಂಚಿಕೊಳ್ಳಿ",
+  "pay.shared": "ನಿಮ್ಮ UPI ಐಡಿ ಕಾರ್ಡ್‌ನಲ್ಲಿದೆ",
+  "pay.received": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+  "pay.notReceived": "ಸ್ವೀಕರಿಸಿಲ್ಲ",
+  "pay.label.send": "ಪಾವತಿ",
+  "pay.label.split_one": "ಬಿಲ್ ಹಂಚಿಕೆ · {count} ವ್ಯಕ್ತಿ",
+  "pay.label.split_other": "ಬಿಲ್ ಹಂಚಿಕೆ · {count} ಜನರು",
+  "pay.label.request": "ಪಾವತಿ ವಿನಂತಿ",
+  "pay.stranger.title": "{name} ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇಲ್ಲ.",
+  "pay.stranger.body": "ನಿಮಗೆ ತಿಳಿದವರಿಗೆ ಮಾತ್ರ ಪಾವತಿಸಿ.",
+  "pay.stranger.bodySend": "ಹಣ ಸ್ವೀಕರಿಸಲು ನಿಮಗೆ ಎಂದಿಗೂ PIN ಅಥವಾ ಕೋಡ್ ಬೇಕಾಗಿಲ್ಲ.",
+  "pay.details": "ವಿವರಗಳು",
+  "pay.detailsTitle": "ಪಾವತಿ ವಿವರಗಳು",
+  "pay.qr.title": "UPI ಮೂಲಕ ಪಾವತಿಸಿ",
+  "pay.qr.noApp": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಯಾವುದೇ UPI ಆ್ಯಪ್ ತೆರೆಯಲಿಲ್ಲ. ಒಂದು ಇರುವ ಫೋನ್‌ನಿಂದ ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+  "pay.noAppToast": "ಈ ಫೋನ್‌ನಲ್ಲಿ UPI ಆ್ಯಪ್ ಇಲ್ಲ. ಬೇರೆ ಫೋನ್‌ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕಾರ್ಡ್‌ನ ವಿವರಗಳಲ್ಲಿ ಅದರ QR ಕೋಡ್ ಇದೆ.",
+  "pay.qr.to": "{name} ಗೆ",
+  "pay.qr.toFor": "{name} ಗೆ · {note}",
+  "pay.qr.label": "{name} ಗೆ {amount} ಪಾವತಿಸಲು UPI QR ಕೋಡ್",
+  "pay.qr.scan": "ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "pay.qr.scanShare": "ಬೇರೆ ಫೋನ್‌ನಿಂದ {amount} ಪಾವತಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "pay.upiId": "UPI ಐಡಿ",
+  "pay.strangerSheet.title": "ನಿಮಗೆ ಪರಿಚಯವಿಲ್ಲದವರಿಗೆ ಪಾವತಿಸಬೇಕೇ?",
+  "pay.strangerSheet.body": "{name} ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇಲ್ಲ. ವಂಚಕರು ನಿಜವೆಂದು ತೋರುವ ಪಾವತಿ ವಿನಂತಿಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ: ಇವರು ಯಾರು ಮತ್ತು ಇದು ಏತಕ್ಕೆ ಎಂದು ತಿಳಿದಿದ್ದರೆ ಮಾತ್ರ ಪಾವತಿಸಿ.",
+  "pay.strangerSheet.tip1": "ನೀವು ಯಾರ ಖಾತೆಗೆ ಪಾವತಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ನಿಮ್ಮ UPI ಆ್ಯಪ್ ತೋರಿಸುತ್ತದೆ. PIN ನಮೂದಿಸುವ ಮೊದಲು ಹೆಸರು ಪರಿಶೀಲಿಸಿ.",
+  "pay.strangerSheet.tip2": "ಹಣ ಸ್ವೀಕರಿಸಲು ನೀವು ಎಂದಿಗೂ ನಿಮ್ಮ UPI PIN ನಮೂದಿಸುವುದಿಲ್ಲ.",
+  "pay.strangerSheet.payAnyway": "ಆದರೂ ಪಾವತಿಸಿ",
+  "pay.cancel.title": "ಈ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?",
+  "pay.cancel.body": "ಕಾರ್ಡ್‌ನಲ್ಲಿ ಇದನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ, ಮತ್ತು ಇನ್ನು ಯಾರೂ Parley ಮೂಲಕ ಇದಕ್ಕೆ ಪಾವತಿಸಲಾಗದು.",
+  "pay.cancel.action": "ವಿನಂತಿ ರದ್ದುಮಾಡಿ",
+  "pay.cancel.sendTitle": "ಈ ಪಾವತಿಯನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?",
+  "pay.cancel.sendBody": "ಕಾರ್ಡ್‌ನಲ್ಲಿ ಇದನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ನೀವು ಈಗಾಗಲೇ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಿದ್ದರೆ, ಇದು ಅದನ್ನು ಹಿಂಪಡೆಯುವುದಿಲ್ಲ.",
+  "pay.cancel.sendAction": "ಪಾವತಿ ರದ್ದುಮಾಡಿ",
+  "pay.status.due": "ಇನ್ನೂ ಪಾವತಿಸಿಲ್ಲ",
+  "pay.status.dueYou": "ಇನ್ನೂ ಪಾವತಿಸಿಲ್ಲ",
+  "pay.status.waiting": "{name} ಪಾವತಿಸುವುದನ್ನು ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "pay.status.paid": "ಪಾವತಿಸಲಾಗಿದೆ · {name} ದೃಢೀಕರಿಸುವುದನ್ನು ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "pay.status.paidYou": "ಪಾವತಿಸಲಾಗಿದೆ · ನೀವು ದೃಢೀಕರಿಸುವುದನ್ನು ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "pay.status.received": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ · {name} ದೃಢೀಕರಿಸಿದ್ದಾರೆ",
+  "pay.status.receivedYou": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ · ನೀವು ದೃಢೀಕರಿಸಿದ್ದೀರಿ",
+  "pay.status.missing": "ಬಂದಿಲ್ಲ ಎಂದು {name} ಹೇಳುತ್ತಾರೆ",
+  "pay.status.missingYou": "ಬಂದಿಲ್ಲ ಎಂದು ನೀವು ಹೇಳಿದ್ದೀರಿ",
+  "pay.status.declined": "{name} ನಿರಾಕರಿಸಿದ್ದಾರೆ",
+  "pay.status.declinedYou": "ನೀವು ನಿರಾಕರಿಸಿದ್ದೀರಿ",
+  "pay.status.askedId": "{name} ನಿಮಗೆ ಪಾವತಿಸಲು ಬಯಸುತ್ತಾರೆ. ಪಡೆಯಲು ನಿಮ್ಮ UPI ಐಡಿ ಹಂಚಿಕೊಳ್ಳಿ.",
+  "pay.status.waitingId": "{name} ಅವರ UPI ಐಡಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+  "pay.status.cancelled": "{name} ಈ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಿದ್ದಾರೆ",
+  "pay.status.cancelledYou": "ನೀವು ಈ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಿದ್ದೀರಿ",
+  "pay.status.cancelledSend": "{name} ಈ ಪಾವತಿಯನ್ನು ರದ್ದುಮಾಡಿದ್ದಾರೆ",
+  "pay.status.cancelledSendYou": "ನೀವು ಈ ಪಾವತಿಯನ್ನು ರದ್ದುಮಾಡಿದ್ದೀರಿ",
+  "pay.status.cancelledSplit": "ರದ್ದುಮಾಡಲಾಗಿದೆ",
+  "pay.tally": "{total} ರಲ್ಲಿ {received} ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+  "pay.confirmShort": "ದೃಢೀಕರಿಸಿ",
+  "pay.chip.due": "ಪಾವತಿಸಿಲ್ಲ",
+  "pay.chip.paid": "ಪಾವತಿಸಲಾಗಿದೆ",
+  "pay.chip.received": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+  "pay.chip.missing": "ಸ್ವೀಕರಿಸಿಲ್ಲ",
+  "pay.chip.declined": "ನಿರಾಕರಿಸಲಾಗಿದೆ",
+  "pay.paid.title": "ಪಾವತಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "pay.paid.body": "ನೀವು {amount} ಪಾವತಿಸಿದ್ದೀರಿ ಎಂದು {name} ಅವರಿಗೆ ತಿಳಿಸಿ. ಅದು ತಲುಪಿದೆಯೇ ಎಂದು ದೃಢೀಕರಿಸಲು ಅವರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
+  "pay.paid.utr": "UPI ವಹಿವಾಟು ಐಡಿ (ಐಚ್ಛಿಕ)",
+  "pay.paid.utrHint": "ಪಾವತಿಸಿದ ನಂತರ ನಿಮ್ಮ UPI ಆ್ಯಪ್ ತೋರಿಸುವ 12 ಅಂಕಿಗಳ UTR ಅಥವಾ ವಹಿವಾಟು ಐಡಿ.",
+  "pay.paid.notYet": "ಇನ್ನೂ ಇಲ್ಲ",
+  "pay.confirm.title": "{name} ಅವರಿಂದ ಪಾವತಿ",
+  "pay.confirm.said": "ನಿಮಗೆ {amount} ಪಾವತಿಸಿದ್ದೇನೆ ಎಂದು {name} ಹೇಳುತ್ತಾರೆ. ಅದು ನಿಮ್ಮ ಖಾತೆಗೆ ತಲುಪಿತೇ?",
+  "pay.confirm.notSaid": "{name} ಇನ್ನೂ {amount} ಪಾವತಿಸಿದ್ದೇನೆ ಎಂದು ಹೇಳಿಲ್ಲ. ಬೇರೆ ರೀತಿಯಲ್ಲಿ ನಿಮಗೆ ತಲುಪಿದ್ದರೆ ಸ್ವೀಕರಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ.",
+  "pay.confirm.check": "ಮೊದಲು ನಿಮ್ಮ UPI ಆ್ಯಪ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ನೋಡಿ: Parley ಪಾವತಿಗಳನ್ನು ನೋಡಲಾಗದು.",
+  "pay.utr": "ವಹಿವಾಟು ಐಡಿ",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "ಪಾವತಿಸಲಾಗಿದೆ · {time}",
+  "pay.detail.received": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ · {time}",
+  "pay.detail.missing": "ಸ್ವೀಕರಿಸಿಲ್ಲ · {time}",
+  "pay.payTo": "ಇವರಿಗೆ ಪಾವತಿ",
+  "pay.noIdYet": "ಇನ್ನೂ ಯಾವುದೇ UPI ಐಡಿ ಹಂಚಿಕೊಂಡಿಲ್ಲ",
+  "pay.from": "ಇವರಿಂದ",
+  "pay.who": "ಯಾರು ಪಾವತಿಸುತ್ತಾರೆ",
+  "pay.markReceived": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  "pay.unpaid": "ನಾನು ಇನ್ನೂ ಪಾವತಿಸಿಲ್ಲ",
+  "pay.decline": "ವಿನಂತಿ ನಿರಾಕರಿಸಿ",
+  "pay.declineSend": "ಪಾವತಿ ನಿರಾಕರಿಸಿ",
+  "pay.sheetTitle": "ಪಾವತಿ",
+  "pay.form.request": "ಹಣ ಕೇಳಿ",
+  "pay.form.send": "ಹಣ ಕಳುಹಿಸಿ",
+  "pay.form.payWho": "ಯಾರಿಗೆ ಪಾವತಿಸಬೇಕು?",
+  "pay.form.total": "ಒಟ್ಟು",
+  "pay.form.amount": "ಮೊತ್ತ",
+  "pay.form.limit": "ಪ್ರತಿ ಪಾವತಿಗೆ ಗರಿಷ್ಠ {max}",
+  "pay.form.each_one": "1 ವ್ಯಕ್ತಿಯಿಂದ {each}",
+  "pay.form.each_other": "{count} ಜನರಿಂದ ತಲಾ {each}",
+  "pay.form.eachWithYou_one": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗವಾಗಿ ಹಂಚಲಾಗಿದೆ",
+  "pay.form.eachWithYou_other": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗಗಳಾಗಿ ಹಂಚಲಾಗಿದೆ",
+  "pay.form.notePlaceholder": "ಇದು ಯಾವುದಕ್ಕೆ? (ಐಚ್ಛಿಕ)",
+  "pay.form.note": "ಟಿಪ್ಪಣಿ",
+  "pay.form.splitWith": "ಇವರೊಂದಿಗೆ ಹಂಚಿ",
+  "pay.form.all": "ಎಲ್ಲರೂ",
+  "pay.form.none": "ಯಾರೂ ಇಲ್ಲ",
+  "pay.form.equally": "ಸಮನಾಗಿ",
+  "pay.form.custom": "ಕಸ್ಟಮ್ ಮೊತ್ತಗಳು",
+  "pay.form.withMe": "ನನ್ನ ಪಾಲನ್ನೂ ಸೇರಿಸಿ",
+  "pay.form.withMeSub": "ನೀವು ಬಿಲ್ ಪಾವತಿಸಿ ನಿಮ್ಮ ಪಾಲು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೀರಿ",
+  "pay.form.shareOf": "{name} ಅವರ ಪಾಲು",
+  "pay.form.paidTo": "ನಿಮ್ಮ UPI ಐಡಿಗೆ ಪಾವತಿ",
+  "pay.form.change": "ಬದಲಿಸಿ",
+  "pay.form.savedForNext": "ಮುಂದಿನ ಬಾರಿಗೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪಾವತಿಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ನೀವು ಕಳುಹಿಸುವ ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಜನರು ಇದನ್ನು ನೋಡುತ್ತಾರೆ.",
+  "pay.form.idFromCard": "{name} ಕಳುಹಿಸಿದ ಪಾವತಿ ಕಾರ್ಡ್‌ನಿಂದ",
+  "pay.form.noIdKnown": "{name} ಇನ್ನೂ ನಿಮ್ಮೊಂದಿಗೆ UPI ಐಡಿ ಹಂಚಿಕೊಂಡಿಲ್ಲ. Parley ಕಾರ್ಡ್‌ನಲ್ಲಿ ಅದನ್ನು ಕೇಳುತ್ತದೆ, ಅವರು ಹಂಚಿಕೊಂಡ ಮೇಲೆ ನೀವು ಪಾವತಿಸಬಹುದು.",
+  "pay.form.footnote": "ನೀವು ನಿಮ್ಮ ಸ್ವಂತ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸುತ್ತೀರಿ ಮತ್ತು ಪಡೆಯುತ್ತೀರಿ. ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ವಿವರಗಳನ್ನು ಅಥವಾ PIN ಅನ್ನು Parley ಎಂದಿಗೂ ನೋಡುವುದಿಲ್ಲ.",
+  "pay.form.pickSomeone": "ಕನಿಷ್ಠ ಒಬ್ಬರನ್ನು ಆರಿಸಿ.",
+  "pay.form.pickPayee": "ನೀವು ಯಾರಿಗೆ ಪಾವತಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಆರಿಸಿ.",
+  "pay.form.enterAmount": "ಮೊತ್ತ ನಮೂದಿಸಿ.",
+  "pay.form.range": "{min} ಮತ್ತು {max} ನಡುವಿನ ಮೊತ್ತ ನಮೂದಿಸಿ.",
+  "pay.form.shareRange": "ಪ್ರತಿ ವ್ಯಕ್ತಿಯ ಪಾಲು {min} ಮತ್ತು {max} ನಡುವೆ ಇರಬೇಕು.",
+  "pay.form.requestAmount": "{amount} ಕೇಳಿ",
+  "pay.form.requestAction": "ಹಣ ಕೇಳಿ",
+  "pay.form.payAmount": "{amount} ಪಾವತಿಸಿ",
+  "pay.form.payAction": "ಪಾವತಿಸಿ",
+  "pay.form.askId": "{name} ಅವರ UPI ಐಡಿ ಕೇಳಿ",
+  "wallpaper.tabs": "ಥೀಮ್ ವಿಭಾಗಗಳು",
+  "wallpaper.tabBackground": "ಹಿನ್ನೆಲೆ",
+  "wallpaper.tabChat": "ಚಾಟ್",
+  "wallpaper.bubble.classic": "ಕ್ಲಾಸಿಕ್",
+  "wallpaper.bubble.soft": "ಮೃದು",
+  "wallpaper.bubble.outline": "ಅಂಚು",
+  "wallpaper.bubble.glass": "ಗಾಜು",
+  "wallpaper.bubble.sharp": "ಚೂಪು",
+  "wallpaper.bubble.pill": "ಗುಳಿಗೆ",
+  "wallpaper.bubble.plain": "ಸರಳ",
+  "wallpaper.bubble.original": "ಮೂಲ",
+  "wallpaper.bubble.candy": "ಮಿಠಾಯಿ",
+  "wallpaper.bubble.forest": "ಅರಣ್ಯ",
+  "wallpaper.bubbleApplied": "{name} ಬಬಲ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗಿದೆ",
+  "wallpaper.bubbleGroup": "ಬಬಲ್ ಶೈಲಿಗಳು",
+  "wallpaper.bubbleColours": "ಬಣ್ಣಗಳು",
+  "wallpaper.customColour": "ಕಸ್ಟಮ್ ಬಣ್ಣ",
+  "wallpaper.hue": "ಛಾಯೆ",
+  "wallpaper.shade": "ಶುದ್ಧತೆ ಮತ್ತು ಪ್ರಕಾಶಮಾನ",
+  "wallpaper.bubbleHint": "ನಿಮ್ಮ ಸಂದೇಶಗಳು ಮತ್ತು ನೀವು ಸ್ವೀಕರಿಸುವ ಸಂದೇಶಗಳು ಈ ಶೈಲಿಯಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+  "wallpaper.bubbleDefault": "ಡೀಫಾಲ್ಟ್ ({name})",
+  "wallpaper.uploadTile": "ಅಪ್‌ಲೋಡ್",
+  "wallpaper.cat.basic": "ಮೂಲ",
+  "wallpaper.poppy": "ಗಸಗಸೆ",
+  "wallpaper.reeds": "ಜೊಂಡು",
+  "wallpaper.wheat": "ಗೋಧಿ",
+  "wallpaper.dots": "ಚುಕ್ಕೆಗಳು",
+  "wallpaper.grid": "ಗ್ರಿಡ್",
+  "wallpaper.waves": "ಅಲೆಗಳು",
+  "wallpaper.rings": "ಉಂಗುರಗಳು",
+  "wallpaper.circles": "ವೃತ್ತಗಳು",
+  "wallpaper.triangles": "ತ್ರಿಕೋನಗಳು",
+  "wallpaper.diamonds": "ವಜ್ರಗಳು",
+  "wallpaper.cream": "ಕೆನೆ",
+  "wallpaper.stone": "ಕಲ್ಲು",
+  "wallpaper.coral": "ಹವಳ",
+  "wallpaper.teal": "ನೀಲಿಹಸಿರು",
+  "wallpaper.rose": "ಗುಲಾಬಿ",
+  "wallpaper.fog": "ಮಂಜು",
+  "wallpaper.sand": "ಮರಳು",
+  "wallpaper.pearl": "ಮುತ್ತು",
+  "wallpaper.cat.shapes": "ಆಕಾರಗಳು",
+  "wallpaper.fern": "ಜರೀಗಿಡ",
+  "wallpaper.olive": "ಆಲಿವ್",
+  "wallpaper.arches": "ಕಮಾನುಗಳು",
+  "wallpaper.bands": "ಪಟ್ಟಿಗಳು",
+  "wallpaper.blocks": "ಬ್ಲಾಕ್‌ಗಳು",
+  "wallpaper.orbit": "ಕಕ್ಷೆ",
+  "wallpaper.cat.art": "ಕಲಾಕೃತಿ",
+  "wallpaper.leaves": "ಎಲೆಗಳು",
+  "wallpaper.sleepyOtter": "ನಿದ್ದೆಗಣ್ಣಿನ ನೀರುನಾಯಿ",
+  "wallpaper.paperBoats": "ಕಾಗದದ ದೋಣಿಗಳು",
+  "wallpaper.mossHillside": "ಪಾಚಿಯ ಗುಡ್ಡ",
+  "wallpaper.tangerineDunes": "ಕಿತ್ತಳೆ ಮರಳು ದಿಬ್ಬಗಳು",
+  "wallpaper.blueTiles": "ನೀಲಿ ಟೈಲ್ಸ್",
+  "wallpaper.cherryBlossom": "ಚೆರಿ ಹೂವು",
+  "wallpaper.nightHarbour": "ರಾತ್ರಿಯ ಬಂದರು",
+  "wallpaper.lavenderClouds": "ಲ್ಯಾವೆಂಡರ್ ಮೋಡಗಳು",
+  "wallpaper.mistyPines": "ಮಂಜಿನ ಪೈನ್ ಮರಗಳು",
+  "wallpaper.openOcean": "ತೆರೆದ ಸಾಗರ",
+  "wallpaper.creamMarble": "ಕೆನೆ ಬಣ್ಣದ ಅಮೃತಶಿಲೆ",
+  "wallpaper.linenPaper": "ಲಿನನ್ ಕಾಗದ",
+  "wallpaper.rainyNight": "ಮಳೆಯ ರಾತ್ರಿ",
+  "wallpaper.desertDunes": "ಮರುಭೂಮಿಯ ದಿಬ್ಬಗಳು",
+  "wallpaper.inkMountains": "ಶಾಯಿ ಬೆಟ್ಟಗಳು",
+  "wallpaper.plumSilk": "ಪ್ಲಮ್ ರೇಷ್ಮೆ",
+  "wallpaper.watercolourWash": "ಜಲವರ್ಣ ಲೇಪ",
+  "wallpaper.milkyWayLake": "ಕ್ಷೀರಪಥದ ಸರೋವರ",
+  "wallpaper.northernLights": "ಉತ್ತರ ಧ್ರುವ ಪ್ರಭೆ",
+  "wallpaper.autumnBirches": "ಶರತ್ಕಾಲದ ಬರ್ಚ್ ಮರಗಳು",
+  "wallpaper.pastelTerrazzo": "ಪೇಸ್ಟೆಲ್ ಟೆರಾಝೋ",
+  "wallpaper.monsteraShadow": "ಮಾನ್‌ಸ್ಟೆರಾ ನೆರಳು",
+  "wallpaper.monstera": "ಮಾನ್‌ಸ್ಟೆರಾ",
+  "wallpaper.garden": "ತೋಟ",
+  "wallpaper.scribbles": "ರೇಖಾಚಿತ್ರ",
+  "wallpaper.bars": "ಪಟ್ಟೆಗಳು",
+  "wallpaper.moon": "ಚಂದ್ರ",
+  "wallpaper.bubble.sticker": "ಸ್ಟಿಕ್ಕರ್",
+  "wallpaper.bubble.pop": "ಪಾಪ್",
+  "wallpaper.bubble.neon": "ನಿಯಾನ್",
+  "wallpaper.bubble.auto": "ಥೀಮ್‌ಗೆ ಹೊಂದಿಸಿ",
+  "wallpaper.cat.basics": "ಮೂಲ",
+  "wallpaper.cat.colours": "ಬಣ್ಣಗಳು",
+  "wallpaper.cat.custom": "ಕಸ್ಟಮ್ ಬಣ್ಣ",
+  "wallpaper.cat.live": "ನೇರ",
+  "wallpaper.cat.photos": "ನಿಮ್ಮ ಫೋಟೋಗಳು",
+  "wallpaper.custom": "ಕಸ್ಟಮ್ ಬಣ್ಣ",
+  "wallpaper.custom.brightness": "ಪ್ರಕಾಶಮಾನ",
+  "wallpaper.custom.swatch": "ಬಣ್ಣ {n}",
+  "wallpaper.live": "ನೇರ",
+  "wallpaper.aurora": "ಅರೋರಾ",
+  "wallpaper.tide": "ಉಬ್ಬರ",
+  "wallpaper.glow": "ಹೊಳಪು",
+  "wallpaper.select": "ಆರಿಸಿ",
+  "wallpaper.cancel": "ರದ್ದುಮಾಡಿ",
+  "wallpaper.selected": "{n} ಆರಿಸಲಾಗಿದೆ",
+  "wallpaper.deleteSelected": "ಅಳಿಸಿ ({n})",
+  "wallpaper.photosDeleted": "ಫೋಟೋಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ",
+  "wallpaper.photoN": "ಫೋಟೋ {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "ಪುಟ {n} / {count}",
+  "pdf.cantOpen": "ಈ PDF ಅನ್ನು ಇಲ್ಲಿ ತೆರೆಯಲಾಗದು.",
+  "pdf.share": "ಹಂಚಿಕೊಳ್ಳಿ",
+  "pdf.zoomIn": "ಹತ್ತಿರ ಮಾಡಿ",
+  "pdf.zoomOut": "ದೂರ ಮಾಡಿ",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "ಈ ರೀತಿಯ ಫೈಲ್ ಅನ್ನು Parley ತೋರಿಸಲಾಗದು. ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ, ಅಥವಾ ಉಳಿಸಿ.",
+  "doc.openElsewhere": "ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+  "doc.cantRead": "ಈ ಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ತೋರಿಸಲಾಗದು.",
+  "doc.cutShort": "ಉದ್ದದ ಫೈಲ್‌ನ ಆರಂಭವನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಎಲ್ಲವನ್ನೂ ನೋಡಲು ಉಳಿಸಿ.",
+  "pinSheet.always": "ನಾನು ಅನ್‌ಪಿನ್ ಮಾಡುವವರೆಗೆ",
+  "pinned.noEnd": "ಯಾರಾದರೂ ಅನ್‌ಪಿನ್ ಮಾಡುವವರೆಗೆ",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "ಮತದಾನ ಮುಚ್ಚುವುದು",
+  "poll.end.never": "ಎಂದಿಗೂ ಇಲ್ಲ",
+  "poll.end.hour": "1 ಗಂಟೆಯಲ್ಲಿ",
+  "poll.end.day": "24 ಗಂಟೆಗಳಲ್ಲಿ",
+  "poll.end.threeDays": "3 ದಿನಗಳಲ್ಲಿ",
+  "poll.end.week": "7 ದಿನಗಳಲ್ಲಿ",
+  "poll.endsAt": "{choice} · {when} ಮುಚ್ಚುತ್ತದೆ",
+  "poll.closed": "ಮತದಾನ ಮುಗಿದಿದೆ",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} ಅವರ ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ಬದಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
 };

@@ -2,55 +2,100 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lt: Translation<typeof en> = {
-  "new.chooseContacts": "Pasirinkite kontaktus",
-  "new.checkContacts_one": "Patikrinti {count} kontaktą",
-  "new.checkContacts_few": "Patikrinti {count} kontaktus",
-  "new.checkContacts_other": "Patikrinti {count} kontaktų",
-  "new.noNumbers": "Nė vienas iš jūsų kontaktų neturi numerio.",
-  "new.contactsDenied": "Parley reikia prieigos prie jūsų kontaktų. Leiskite ją telefono nustatymuose.",
   "imported": "Importuoti pokalbiai",
+  "new.scanQr": "Nuskaityti QR kodą",
+  "new.scanQrHint": "Parašykite kam nors nuskaitę jo kodą",
+  "contactLink.message": "Žinutė",
+  "contactLink.opening": "Atveriama…",
+  "contactLink.notNow": "Ne dabar",
+  "contactLink.self": "Tai jūsų QR kodas. Kiti jį nuskaito, kad galėtų jums parašyti.",
+  "contactLink.signedOut": "Prisijunkite prie Parley, kad galėtumėte parašyti {name}.",
+  "contactLink.invalidTitle": "Šis QR kodas nebegalioja",
+  "contactLink.invalidText": "Galbūt jis buvo nustatytas iš naujo. Paprašykite to asmens dabartinio kodo ar nuorodos.",
+  "contactLink.openParley": "Atidaryti Parley",
   "new.fromContacts": "Iš jūsų telefono kontaktų",
   "new.fromContactsHint": "Patikrinti kontaktų numerius",
   "new.importing": "Tikrinama…",
   "new.importNote": "Parley patikrina šiuos numerius vieną kartą ir nė vieno iš jų neišsaugo.",
   "new.importNone": "Nė vienas iš šių numerių nėra Parley.",
-  title: "Pokalbiai",
-  backToChats: "Atgal į pokalbius",
-  archived: "Archyvas",
-  locked: "Užrakinti pokalbiai",
-  starred: "Pažymėtos žinutės",
-  newChat: "Naujas pokalbis",
-  messageYourself: "Rašyti sau",
-  messageYourselfHint: "Užrašai ir priminimai sau",
-  hideList: "Slėpti pokalbius",
-  showList: "Rodyti pokalbius",
-  lockAgain: "Vėl užrakinti pokalbius",
-  lockedHidden: "Užrakinti pokalbiai vėl paslėpti",
-  lockedNote: "Paslėpti nuo pokalbių sąrašo ir paieškos, kol juos neatversite savo PIN kodu. Pranešimuose apie juos nerodomi nei vardai, nei tekstas.",
-  lockedNew: "Užrakinti pokalbiai, nauji pranešimai",
-  typing: "rašo",
-  typingNames_one: "{names} rašo",
-  typingNames_other: "{names} rašo",
-  recording: "įrašo garso žinutę",
-  recordingNames_one: "{names} įrašo garso žinutę",
-  recordingNames_other: "{names} įrašo garso žinutę",
-  mentionYou: "@jūs",
-  mentioned: "Paminėjo jus",
-  unread_one: "{count} neperskaitytas",
-  unread_few: "{count} neperskaityti",
-  unread_other: "{count} neperskaitytų",
-  unreadMuted_one: "{count} neperskaitytas, pokalbis nutildytas",
-  unreadMuted_few: "{count} neperskaityti, pokalbis nutildytas",
-  unreadMuted_other: "{count} neperskaitytų, pokalbis nutildytas",
-  selected_one: "{count} pasirinktas",
-  selected_few: "{count} pasirinkti",
-  selected_other: "{count} pasirinktų",
+  "new.chooseContacts": "Pasirinkite kontaktus",
+  "new.checkContacts_one": "Patikrinti {count} kontaktą",
+  "new.checkContacts_other": "Patikrinti {count} kontaktų",
+  "new.checkContacts_few": "Patikrinti {count} kontaktus",
+  "new.noNumbers": "Nė vienas iš jūsų kontaktų neturi numerio.",
+  "new.contactsDenied": "Parley reikia prieigos prie jūsų kontaktų. Leiskite ją telefono nustatymuose.",
+  "title": "Pokalbiai",
+  "backToChats": "Atgal į pokalbius",
+  "archived": "Archyvas",
+  "locked": "Užrakinti pokalbiai",
+  "starred": "Pažymėtos žinutės",
+  "newChat": "Naujas pokalbis",
+  "messageYourself": "Rašyti sau",
+  "messageYourselfHint": "Užrašai ir priminimai sau",
+  "hideList": "Slėpti pokalbius",
+  "showList": "Rodyti pokalbius",
+  "lockAgain": "Vėl užrakinti pokalbius",
+  "lockedHidden": "Užrakinti pokalbiai vėl paslėpti",
+  "lockedNote": "Paslėpti nuo pokalbių sąrašo ir paieškos, kol juos neatversite savo PIN kodu. Pranešimuose apie juos nerodomi nei vardai, nei tekstas.",
+  "lockedNew": "Užrakinti pokalbiai, nauji pranešimai",
+  "typing": "rašo",
+  "typingNames_one": "{names} rašo",
+  "typingNames_other": "{names} rašo",
+  "recording": "įrašo garso žinutę",
+  "recordingNames_one": "{names} įrašo garso žinutę",
+  "recordingNames_other": "{names} įrašo garso žinutę",
+  "recordingVideo": "įrašo vaizdo žinutę",
+  "recordingVideoNames_one": "{names} įrašo vaizdo žinutę",
+  "recordingVideoNames_other": "{names} įrašo vaizdo žinutę",
+  "mentionYou": "@jūs",
+  "mentioned": "Paminėjo jus",
+  "unread_one": "{count} neperskaitytas",
+  "unread_other": "{count} neperskaitytų",
+  "unread_few": "{count} neperskaityti",
+  "unreadMuted_one": "{count} neperskaitytas, pokalbis nutildytas",
+  "unreadMuted_other": "{count} neperskaitytų, pokalbis nutildytas",
+  "unreadMuted_few": "{count} neperskaityti, pokalbis nutildytas",
+  "selected_one": "{count} pasirinktas",
+  "selected_other": "{count} pasirinktų",
+  "selected_few": "{count} pasirinkti",
   "filter.label": "Filtruoti pokalbius",
   "filter.all": "Visi",
   "filter.unread": "Neperskaityti",
   "filter.groups": "Grupės",
   "filter.personal": "Asmeniniai",
+  "filter.favorites": "Mėgstamiausi",
+  "favorites.title": "Mėgstamiausi",
+  "favorites.add": "Pridėti į mėgstamiausius",
+  "favorites.remove": "Pašalinti iš mėgstamiausių",
+  "favorites.added": "Į mėgstamiausius pridėta: {name}",
+  "favorites.removed": "Iš mėgstamiausių pašalinta: {name}",
+  "favorites.full": "Mėgstamiausių sąrašas pilnas ({max}). Pirmiausia pašalinkite vieną.",
+  "favorites.edit": "Redaguoti mėgstamiausius",
+  "favorites.editNote": "Jūsų pasirinkti žmonės ir grupės jūsų tvarka. Jie rodomi skiltyje „Mėgstamiausi“ pokalbių sąraše, o žmonės – ir skambučių viršuje. Norėdami perkelti, vilkite už rankenėlės.",
+  "favorites.none": "Mėgstamiausių dar nėra",
+  "favorites.noneHint": "Pridėkite žmones ir grupes, su kuriais bendraujate dažniausiai, kad pasiektumėte juos vienu palietimu.",
+  "favorites.emptyText": "Pridėkite pokalbius, kuriuos atidarote dažniausiai, ir jie lauks čia jūsų tvarka.",
+  "favorites.emptyAction": "Pridėti mėgstamiausių",
+  "favorites.addTitle": "Pridėti į mėgstamiausius",
+  "favorites.addMore": "Pridėti žmonių ar grupių",
+  "favorites.addOne": "Pridėti: {name}",
+  "favorites.search": "Ieškoti pokalbių",
+  "favorites.noMatch": "Daugiau pokalbių pridėti nėra",
+  "favorites.count": "{shown} iš {max}",
+  "favorites.move": "Perkelti: {name}",
+  "favorites.removeOne": "Pašalinti {name} iš mėgstamiausių",
+  "favorites.group": "Grupė",
+  "favorites.person": "Kontaktas",
+  "favorites.rowTitle": "Mėgstamiausias",
+  "favorites.rowHint": "Rodomas skiltyje „Mėgstamiausi“",
   "folders.new": "Naujas aplankas",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Redaguoti aplanką",
   "folders.name": "Aplanko pavadinimas",
   "folders.chats": "Šiame aplanke esantys pokalbiai",
@@ -99,11 +144,11 @@ export const lt: Translation<typeof en> = {
   "desktop.title": "Parley kompiuteriui",
   "desktop.hint": "Pasirinkite pokalbį, kad pradėtumėte. Spauskite {keys}, kad ieškotumėte visuose pokalbiuose ir žinutėse.",
   "desktop.signedIn": "Prisijungta kaip {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Tarpas",
   "new.search": "Vardas, naudotojo vardas ar telefono numeris",
   "new.broadcastHint": "Viena žinutė, kiekvienam išsiunčiama atskirai",
@@ -120,14 +165,14 @@ export const lt: Translation<typeof en> = {
   "group.description": "Aprašymas (neprivaloma)",
   "group.inCommunity": "Ši grupė bus bendruomenėje {name}.",
   "group.members_one": "Nariai · {count}",
-  "group.members_few": "Nariai · {count}",
   "group.members_other": "Nariai · {count}",
+  "group.members_few": "Nariai · {count}",
   "group.creating": "Kuriama…",
   "group.create": "Sukurti grupę",
   "group.created": "Grupė „{name}“ sukurta",
   "starredEmpty.title": "Pažymėtų žinučių nėra",
   "starredEmpty.text": "Palaikykite žinutę, tada pasirinkite Pažymėti. Ji bus rodoma čia.",
-  starredUnstar: "Nebepažymėti žinutės",
+  "starredUnstar": "Nebepažymėti žinutės",
   "nav.label": "Pagrindinis",
   "nav.chats": "Pokalbiai",
   "nav.people": "Žmonės",
@@ -136,7 +181,7 @@ export const lt: Translation<typeof en> = {
   "nav.calls": "Skambučiai",
   "nav.settings": "Nustatymai",
   "nav.updatesNew": "{label}, naujos naujienos",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Jūsų profilis",
   "nav.search": "Ieškoti (Ctrl K)",
   "nav.themeLight": "Tema: šviesi",
@@ -145,15 +190,18 @@ export const lt: Translation<typeof en> = {
   "connection.connecting": "Jungiamasi…",
   "connection.waiting": "Laukiama tinklo ryšio",
   "connection.back": "Prisijungta",
+  "update.ready": "Atnaujinimas paruoštas",
+  "update.restart": "Paleisti iš naujo",
+  "update.later": "Ne dabar",
   "nav.unread_one": "{label}, {count} neperskaityta žinutė",
-  "nav.unread_few": "{label}, {count} neperskaitytos žinutės",
   "nav.unread_other": "{label}, {count} neperskaitytų žinučių",
+  "nav.unread_few": "{label}, {count} neperskaitytos žinutės",
   "palette.placeholder": "Ieškoti pokalbiuose ir žinutėse",
   "palette.noMessages": "Žinučių dar nėra",
   "palette.fromYou": "Jūs: {text}",
   "palette.contact": "Kontaktas",
   "palette.group": "Grupė",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nieko neatitinka „{query}“.",
   "palette.move": "perkelti",
   "palette.open": "atverti",
@@ -161,18 +209,20 @@ export const lt: Translation<typeof en> = {
   "alert.locked": "Nauja žinutė užrakintame pokalbyje",
   "alert.newMessage": "Nauja žinutė",
   "alert.mentioned": "{name} paminėjo jus pokalbyje {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Atnaujinta",
   "search.archived": "Ieškoti archyvuotuose pokalbiuose",
   "search.messages": "Žinutės",
+  "search.groupsInCommon": "Bendros grupės",
+  "search.withNames": "Su: {names}",
   "swipe.mute": "Nutildyti",
   "swipe.unmute": "Įjungti garsą",
   "swipe.read": "Perskaityta",
   "swipe.unread": "Neperskaityta",
-  archivedKeep: "Šie pokalbiai lieka archyvuoti, kai gaunamos naujos žinutės.",
-  archivedReturn: "Pokalbis grįžta į pokalbių sąrašą, kai gaunama nauja žinutė.",
+  "archivedKeep": "Šie pokalbiai lieka archyvuoti, kai gaunamos naujos žinutės.",
+  "archivedReturn": "Pokalbis grįžta į pokalbių sąrašą, kai gaunama nauja žinutė.",
   "palette.recent": "Neseniai atverti pokalbiai",
-  resizeList: "Keisti pokalbių sąrašo dydį",
+  "resizeList": "Keisti pokalbių sąrašo dydį",
   "empty.showAll": "Rodyti visus pokalbius",
   "feedback.title": "Pranešti apie klaidą",
   "feedback.intro": "Papasakokite, kas nepavyko",
@@ -202,135 +252,110 @@ export const lt: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Šviesi",
   "nav.themeDarkShort": "Tamsi",
-  "recordingVideo": "įrašo vaizdo žinutę",
-  "recordingVideoNames_one": "{names} įrašo vaizdo žinutę",
-  "recordingVideoNames_other": "{names} įrašo vaizdo žinutę",
-  "new.scanQr": "Nuskaityti QR kodą",
-  "new.scanQrHint": "Parašykite kam nors nuskaitę jo kodą",
-  "contactLink.message": "Žinutė",
-  "contactLink.opening": "Atveriama…",
-  "contactLink.notNow": "Ne dabar",
-  "contactLink.self": "Tai jūsų QR kodas. Kiti jį nuskaito, kad galėtų jums parašyti.",
-  "contactLink.signedOut": "Prisijunkite prie Parley, kad galėtumėte parašyti {name}.",
-  "contactLink.invalidTitle": "Šis QR kodas nebegalioja",
-  "contactLink.invalidText": "Galbūt jis buvo nustatytas iš naujo. Paprašykite to asmens dabartinio kodo ar nuorodos.",
-  "contactLink.openParley": "Atidaryti Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Žinučių užklausos",
+  "requests.row_one": "Žinučių užklausos, laukia {count}",
+  "requests.row_other": "Žinučių užklausos, laukia {count}",
+  "requests.row_few": "Žinučių užklausos, laukia {count}",
+  "requests.row_many": "Žinučių užklausos, laukia {count}",
+  "requests.note": "Žinutės iš žmonių, kurių nėra jūsų kontaktuose. Jos neskleidžia garso, o siuntėjas nežinos, kad jas perskaitėte, kol nepriimsite.",
+  "requests.search": "Ieškoti užklausų",
+  "requests.empty": "Žinučių užklausų nėra",
+  "requests.accept": "Priimti",
+  "requests.delete": "Ištrinti",
+  "requests.block": "Blokuoti",
+  "requests.report": "Pranešti",
+  "requests.accepted": "Perkelta į pokalbius: {name}",
+  "requests.deleted": "Užklausa ištrinta",
+  "requests.blocked": "Užblokuota: {name}",
+  "requests.blockTitle": "Blokuoti {name}?",
+  "requests.blockBody": "Šis žmogus negalės jums rašyti ar skambinti, o ši užklausa bus ištrinta.",
+  "requests.panel": "Žinučių užklausa",
+  "requests.notContact": "{name} nėra jūsų kontaktuose",
+  "requests.noGroups": "Bendrų grupių nėra",
+  "requests.oneGroup": "Jūs abu esate grupėje {name}",
+  "requests.groups_one": "{count} bendra grupė",
+  "requests.groups_other": "{count} bendrų grupių",
+  "requests.groups_few": "{count} bendros grupės",
+  "requests.groups_many": "{count} bendros grupės",
+  "requests.explain": "Šis žmogus nežinos, kad perskaitėte jo žinutes, kol nepriimsite. Atsakymas taip pat reiškia priėmimą.",
+  "requests.scam": "Galimas sukčiavimas",
+  "requests.addedBy": "Pridėjo {name} · Bakstelėkite, kad peržiūrėtumėte",
+  "requests.reviewGroup": "Laukia jūsų peržiūros",
+  "reminder.alertTitle": "Priminimas",
+  "reminder.alertBody": "Prašėte priminti apie žinutę",
+  "reminder.menu": "Priminti man",
+  "reminder.menuSet": "Priminimas · {when}",
+  "reminder.title": "Priminti man apie šią žinutę",
+  "reminder.inHour": "Po 1 valandos",
+  "reminder.tonight": "Šį vakarą",
+  "reminder.tomorrow": "Rytoj ryte",
+  "reminder.custom": "Pasirinkti dieną ir laiką",
+  "reminder.setAt": "Priminti man {when}",
+  "reminder.setFor": "Priminimas nustatytas: {when}",
+  "reminder.tomorrowAt": "Rytoj, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Pašalinti priminimą",
+  "reminder.removed": "Priminimas pašalintas",
+  "reminder.badTime": "Pasirinkite laiką nuo vienos minutės iki metų į priekį.",
+  "reminder.note": "Šį priminimą matote tik jūs. Tai, apie ką jis, užšifruota jūsų įrenginiuose: Parley serveris saugo tik tai, kada jums priminti.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} pokalbyje {chat}: {text}",
+  "reminder.from": "Žinutė nuo {name}",
+  "reminder.fromIn": "Žinutė nuo {name} pokalbyje {chat}",
+  "reminder.yours": "Jūsų žinutė",
+  "reminder.yoursIn": "Jūsų žinutė pokalbyje {chat}",
+  "reminder.open": "Eiti į žinutę",
+  "reminder.dismiss": "Atmesti priminimą",
+  "reminder.gone": "Šios žinutės pokalbyje nebėra",
+  "reminder.set": "Priminimas nustatytas",
+  "alerts.off": "Darbalaukio pranešimai išjungti",
+  "alerts.dismiss": "Uždaryti",
+  "select.start": "Pasirinkti pokalbius",
+  "select.count": "Pasirinkta: {count}",
+  "select.cancel": "Atšaukti pasirinkimą",
+  "select.bar": "Veiksmai su pasirinktais pokalbiais",
+  "select.read": "Pažymėti kaip perskaitytus",
+  "select.archive": "Archyvuoti",
+  "select.favourite": "Pridėti į mėgstamiausius",
+  "select.unfavourite": "Pašalinti iš mėgstamiausių",
+  "select.mute": "Nutildyti",
+  "select.unmute": "Įjungti garsą",
+  "select.delete": "Ištrinti",
+  "select.deleteTitle": "Ištrinti pasirinktus pokalbius?",
+  "select.deleteBody": "Jie išnyksta iš jūsų pokalbių sąrašo kartu su žinutėmis. Jei tarp jų yra grupė, iš jos pirmiausia išeinama.",
+  "select.deleteAction": "Ištrinti pokalbius",
+  "folders.addTo": "Pridėti į aplanką",
+  "folders.addToRow": "Pasirinkite aplanką šiam pokalbiui",
+  "folders.addToHint": "Pažymėkite aplankus, kuriuose šis pokalbis turėtų būti rodomas.",
+  "folders.addToNone": "Dar neturite aplankų. Sukurkite aplanką ir pridėkite šį pokalbį į jį.",
+  "folders.saved": "Aplankai išsaugoti",
+  "select.marked_one": "Pokalbis pažymėtas kaip perskaitytas: {count}",
+  "select.marked_other": "Pokalbiai pažymėti kaip perskaityti: {count}",
+  "select.marked_few": "Pokalbiai pažymėti kaip perskaityti: {count}",
+  "select.marked_many": "Pokalbiai pažymėti kaip perskaityti: {count}",
+  "select.archived_one": "Pokalbis suarchyvuotas: {count}",
+  "select.archived_other": "Pokalbiai suarchyvuoti: {count}",
+  "select.archived_few": "Pokalbiai suarchyvuoti: {count}",
+  "select.archived_many": "Pokalbiai suarchyvuoti: {count}",
+  "select.deleted_one": "Pokalbis ištrintas: {count}",
+  "select.deleted_other": "Pokalbiai ištrinti: {count}",
+  "select.deleted_few": "Pokalbiai ištrinti: {count}",
+  "select.deleted_many": "Pokalbiai ištrinti: {count}",
+  "select.muted_one": "Pokalbis nutildytas: {count}",
+  "select.muted_other": "Pokalbiai nutildyti: {count}",
+  "select.muted_few": "Pokalbiai nutildyti: {count}",
+  "select.muted_many": "Pokalbiai nutildyti: {count}",
+  "select.unmuted_one": "Pokalbio garsas įjungtas: {count}",
+  "select.unmuted_other": "Pokalbių garsas įjungtas: {count}",
+  "select.unmuted_few": "Pokalbių garsas įjungtas: {count}",
+  "select.unmuted_many": "Pokalbių garsas įjungtas: {count}",
+  "select.favourited_one": "Pokalbis pridėtas į mėgstamiausius: {count}",
+  "select.favourited_other": "Pokalbiai pridėti į mėgstamiausius: {count}",
+  "select.favourited_few": "Pokalbiai pridėti į mėgstamiausius: {count}",
+  "select.favourited_many": "Pokalbiai pridėti į mėgstamiausius: {count}",
+  "select.unfavourited_one": "Pokalbis pašalintas iš mėgstamiausių: {count}",
+  "select.unfavourited_other": "Pokalbiai pašalinti iš mėgstamiausių: {count}",
+  "select.unfavourited_few": "Pokalbiai pašalinti iš mėgstamiausių: {count}",
+  "select.unfavourited_many": "Pokalbiai pašalinti iš mėgstamiausių: {count}",
+  "alert.reacted": "Sureagavo į jūsų žinutę",
 };

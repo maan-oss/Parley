@@ -14,12 +14,12 @@ export const zu: Translation<typeof en> = {
   "alerts.title": "Thola izexwayiso?",
   "alerts.text": "Ukuze ungaphuthelwa yimilayezo noma ikholi.",
   "step.alerts": "Izexwayiso",
-  label: "Setha i-Parley",
-  labelAgain: "Setha i-Parley futhi",
-  close: "Vala ukusetha",
-  skipSetup: "Yeqa ukusetha",
-  finish: "Qeda",
-  progress: "Isinyathelo {step} kwangu-{total}",
+  "label": "Setha i-Parley",
+  "labelAgain": "Setha i-Parley futhi",
+  "close": "Vala ukusetha",
+  "skipSetup": "Yeqa ukusetha",
+  "finish": "Qeda",
+  "progress": "Isinyathelo {step} kwangu-{total}",
   "stepper.done": "{step}: kwenziwe. Buyela kuso",
   "stepper.current": "{step}: isinyathelo samanje",
   "stepper.next": "{step}: asikafiki",
@@ -27,7 +27,7 @@ export const zu: Translation<typeof en> = {
   "alerts.list": "Uzothola izaziso ngalokhu",
   "alerts.messages": "Imilayezo emisha, ngeyodwa nangamaqembu",
   "alerts.calls": "Amakholi angenayo nangaphendulwanga",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Izikhumbuzo ozisetha emilayezweni nasemakholini",
   "alerts.turningOn": "Iyavula…",
   "alerts.turnOn": "Thola izexwayiso",
   "alerts.notNow": "Hhayi manje",
@@ -47,6 +47,6 @@ export const zu: Translation<typeof en> = {
   "alerts.deniedText": "Ukuze uzithole, vumela izaziso kule sayithi kumasethingi esiphequluli sakho, bese uzivula ezilungiselelweni → Izaziso. I-Parley isebenza ngaphandle kwazo.",
   "alerts.unsupportedTitle": "Lesi siphequluli asikwazi ukukhombisa izexwayiso",
   "alerts.unsupportedText": "I-Parley isebenza ngaphandle kwazo. Ku-iPhone ne-iPad, engeza i-Parley kusikrini sakho sokuqala, uyivule kusukela lapho, bese uvula izexwayiso ezilungiselelweni → Izaziso.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Iletha izingxoxo zakho…",
+  "alerts.noneOn": "Zozintathu zivaliwe, ngakho i-Parley ngeke icele izaziso kule divayisi.",
 };

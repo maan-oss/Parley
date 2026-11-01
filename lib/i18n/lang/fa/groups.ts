@@ -66,6 +66,37 @@ export const fa: Translation<typeof en> = {
   "admin.everyone": "همه",
   "admin.onlyAdmins": "فقط مدیران",
   "admin.note": "مدیران همیشه همه این کارها را می‌توانند انجام دهند. تغییرات برای همه در گروه نشان داده می‌شود.",
+  "admin.tags": "تعیین برچسب عضو",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "همه: هر عضو برچسب خودش را تعیین می‌کند و مدیران می‌توانند برای هر کسی تعیین کنند. فقط مدیران: فقط مدیران برچسب تعیین می‌کنند.",
+  "tags.yours": "برچسب عضو شما",
+  "tags.addHint": "برچسب کوتاهی کنار نام شما در اینجا، مثل «خزانه‌دار»",
+  "tags.label": "برچسب عضو",
+  "tags.hint": "همه اعضای گروه آن را کنار نام، روی پیام‌ها و در فهرست اعضا می‌بینند. مثل نام گروه، با کلید گروه رمزنگاری شده است. برای حذف، آن را خالی بگذارید.",
+  "tags.forName": "برچسب عضو {name}",
+  "tags.set": "تعیین برچسب عضو",
+  "tags.edit": "ویرایش برچسب عضو",
+  "tags.clear": "حذف برچسب عضو",
+  "tags.saved": "برچسب عضو ذخیره شد",
+  "tags.cleared": "برچسب عضو حذف شد",
+  "tags.noKey": "این دستگاه هنوز نمی‌تواند کلید این گروه را بخواند، بنابراین از اینجا نمی‌توان برچسب تعیین کرد.",
+  "share.title": "{name} اضافه شود؟",
+  "share.lead": "{name} به {group} اضافه می‌شود.",
+  "share.history": "اشتراک‌گذاری پیام‌های اخیر",
+  "share.none": "به اشتراک نگذارید",
+  "share.day": "۲۴ ساعت گذشته",
+  "share.week": "۷ روز گذشته",
+  "share.hundred": "۱۰۰ پیام آخر",
+  "share.messages_one": "{count} پیام",
+  "share.messages_other": "{count} پیام",
+  "share.countNone": "هیچ",
+  "share.note": "آن‌ها از این دستگاه به اشتراک گذاشته می‌شوند و فقط برای دستگاه‌های {name} رمزنگاری می‌شوند: سرور Parley نمی‌تواند آن‌ها را بخواند. گروه می‌بیند که پیام‌های اخیر را به اشتراک گذاشته‌اید.",
+  "share.add": "افزودن",
+  "share.addShare": "افزودن و اشتراک‌گذاری",
+  "share.done_one": "{name} اضافه شد و {count} پیام اخیر به اشتراک گذاشته شد",
+  "share.done_other": "{name} اضافه شد و {count} پیام اخیر به اشتراک گذاشته شد",
+  "share.failed": "{name} اضافه شد، اما پیام‌های اخیر به اشتراک گذاشته نشدند.",
   "summary.none": "همه می‌توانند اطلاعات را ویرایش کنند، پیام بفرستند و افراد اضافه کنند",
   "summary.e": "فقط مدیران می‌توانند اطلاعات را ویرایش کنند",
   "summary.s": "فقط مدیران می‌توانند پیام بفرستند",
@@ -87,7 +118,7 @@ export const fa: Translation<typeof en> = {
   "refused.sent": "پیوند دعوت ارسال شد",
   "refused.sentTo_one": "پیوند دعوت برای {count} نفر ارسال شد",
   "refused.sentTo_other": "پیوند دعوت برای {count} نفر ارسال شد",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} گیرنده",
   "broadcast.recipients_other": "{count} گیرنده",
   "broadcast.separator": "، ",
@@ -125,9 +156,9 @@ export const fa: Translation<typeof en> = {
   "broadcast.readBy": "خوانده‌شده توسط",
   "broadcast.deliveredTo": "تحویل داده شده به",
   "broadcast.notDelivered": "هنوز تحویل داده نشده",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "در حال ارسال به {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "بازگشت به فهرست",
   "broadcast.subtitle": "فهرست پخش · {recipients}",
   "broadcast.created": "ساخته شد {when}",
@@ -138,50 +169,21 @@ export const fa: Translation<typeof en> = {
   "invite.scan": "با دوربین گوشی اسکن کنید تا به {name} بپیوندید.",
   "invite.sendTitle": "ارسال دعوت به…",
   "invite.sent": "دعوت به {chat} ارسال شد",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "کسی که در مخاطبین شما نیست، شما را به این گروه اضافه کرد",
+  "safety.about": "درباره این گروه",
+  "safety.addedBy": "{name} شما را اضافه کرد",
+  "safety.notContact": "در مخاطبین شما نیست",
+  "safety.members_one": "{count} عضو",
+  "safety.members_other": "{count} عضو",
+  "safety.contactsIn_one": "{names} از مخاطبین شما در آن است",
+  "safety.contactsIn_other": "{count} نفر از مخاطبین شما در آن هستند، از جمله {names}",
+  "safety.noContacts": "هیچ‌یک از مخاطبین شما در آن نیست",
+  "safety.made": "{when} ساخته شد",
+  "safety.madeOn": "در {date} ساخته شد",
+  "safety.community": "بخشی از جامعه {name}",
+  "safety.warning": "کلاهبرداران افراد را به گروه‌ها اضافه می‌کنند تا پیشنهادهای شغلی جعلی، توصیه‌های سرمایه‌گذاری و پیوندها را پخش کنند. اگر نمی‌دانید چه کسی شما را اضافه کرده، بدون باز کردن گروه از آن خارج شوید.",
+  "safety.exit": "خروج از گروه",
+  "safety.stay": "ماندن",
+  "safety.quiet": "پیام‌های آن پنهان می‌مانند و تا وقتی خودتان تصمیم نگیرید صدایی ندارد.",
+  "safety.left": "از گروه خارج شدید",
 };

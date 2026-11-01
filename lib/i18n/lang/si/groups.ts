@@ -66,6 +66,37 @@ export const si: Translation<typeof en> = {
   "admin.everyone": "සියලු දෙනා",
   "admin.onlyAdmins": "පරිපාලකයින් පමණි",
   "admin.note": "පරිපාලකයින්ට මේ සියල්ල සැමවිටම කළ හැක. වෙනස්කම් සියලු දෙනාට ග්‍රූප් එකේ පෙනේ.",
+  "admin.tags": "සාමාජික ටැග් සකසන්න",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "සියලු දෙනා: සෑම සාමාජිකයෙකුම තමන්ගේම ටැගය සකසයි, පරිපාලකයින්ට ඕනෑම කෙනෙකුගේ එකක් සැකසිය හැක. පරිපාලකයින් පමණි: ටැග් සකසන්නේ පරිපාලකයින් පමණි.",
+  "tags.yours": "ඔබේ සාමාජික ටැගය",
+  "tags.addHint": "මෙහි ඔබේ නම අසල කෙටි ලේබලයක්, උදා: “භාණ්ඩාගාරික”",
+  "tags.label": "සාමාජික ටැගය",
+  "tags.hint": "ග්‍රූප් එකේ සිටින සැවොම එය නම අසල, පණිවිඩවල සහ සාමාජික ලැයිස්තුවේ දකිති. ග්‍රූප් එකේ නම මෙන්ම එයද ග්‍රූප් යතුරෙන් සංකේතනය කර ඇත. ඉවත් කිරීමට හිස්ව තබන්න.",
+  "tags.forName": "{name} ගේ සාමාජික ටැගය",
+  "tags.set": "සාමාජික ටැගය සකසන්න",
+  "tags.edit": "සාමාජික ටැගය සංස්කරණය කරන්න",
+  "tags.clear": "සාමාජික ටැගය ඉවත් කරන්න",
+  "tags.saved": "සාමාජික ටැගය සුරැකිණි",
+  "tags.cleared": "සාමාජික ටැගය ඉවත් කළා",
+  "tags.noKey": "මෙම උපාංගයට තවම මෙම ග්‍රූප් එකේ යතුර කියවිය නොහැක, එබැවින් මෙතැනින් ටැග් සැකසිය නොහැක.",
+  "share.title": "{name} එකතු කරන්නද?",
+  "share.lead": "{name} {group} වෙත එකතු කෙරේ.",
+  "share.history": "මෑත පණිවිඩ බෙදාගන්න",
+  "share.none": "බෙදා නොගන්න",
+  "share.day": "පසුගිය පැය 24",
+  "share.week": "පසුගිය දින 7",
+  "share.hundred": "අවසාන පණිවිඩ 100",
+  "share.messages_one": "පණිවිඩ {count}",
+  "share.messages_other": "පණිවිඩ {count}",
+  "share.countNone": "කිසිවක් නැත",
+  "share.note": "ඒවා මෙම උපාංගයෙන් බෙදාගන්නා අතර {name} ගේ උපාංග සඳහා පමණක් සංකේතනය කර ඇත: Parley සේවාදායකයට ඒවා කියවිය නොහැක. ඔබ මෑත පණිවිඩ බෙදාගත් බව ග්‍රූප් එකට පෙනේ.",
+  "share.add": "එකතු කරන්න",
+  "share.addShare": "එකතු කර බෙදාගන්න",
+  "share.done_one": "{name} එකතු කර මෑත පණිවිඩ {count} ක් බෙදාගත්තා",
+  "share.done_other": "{name} එකතු කර මෑත පණිවිඩ {count} ක් බෙදාගත්තා",
+  "share.failed": "{name} එකතු කරන ලදී, නමුත් මෑත පණිවිඩ බෙදාගත නොහැකි විය.",
   "summary.none": "සියලු දෙනාට තොරතුරු සංස්කරණය, යැවීම සහ පුද්ගලයින් එකතු කළ හැක",
   "summary.e": "තොරතුරු සංස්කරණය කළ හැක්කේ පරිපාලකයින්ට පමණි",
   "summary.s": "යැවීම පරිපාලකයින්ට පමණි",
@@ -87,10 +118,10 @@ export const si: Translation<typeof en> = {
   "refused.sent": "ආරාධනා සබැඳිය යැව්වා",
   "refused.sentTo_one": "ආරාධනා සබැඳිය පුද්ගලයින් {count} දෙනෙකුට යැව්වා",
   "refused.sentTo_other": "ආරාධනා සබැඳිය පුද්ගලයින් {count} දෙනෙකුට යැව්වා",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "ලබන්නන් {count}",
   "broadcast.recipients_other": "ලබන්නන් {count}",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} සහ තව {count}",
   "broadcast.chosen": "තෝරා ගත්",
   "broadcast.remove": "{name} ඉවත් කරන්න",
@@ -125,9 +156,9 @@ export const si: Translation<typeof en> = {
   "broadcast.readBy": "කියවා ඇත",
   "broadcast.deliveredTo": "භාරදුන් අය",
   "broadcast.notDelivered": "තවම භාරදී නැත",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} වෙත යවමින්…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "ලැයිස්තුව වෙත ආපසු",
   "broadcast.subtitle": "විකාශන ලැයිස්තුව · {recipients}",
   "broadcast.created": "{when} සාදන ලදී",
@@ -138,50 +169,21 @@ export const si: Translation<typeof en> = {
   "invite.scan": "{name} ට එක්වීමට දුරකථන කැමරාවෙන් ස්කෑන් කරන්න.",
   "invite.sendTitle": "ආරාධනාව යවන්න…",
   "invite.sent": "{chat} වෙත ආරාධනාව යැව්වා",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "ඔබේ සම්බන්ධතාවලින් පිටත කෙනෙක් ඔබව මෙම ග්‍රූප් එකට එකතු කළා",
+  "safety.about": "මෙම ග්‍රූප් එක ගැන",
+  "safety.addedBy": "{name} ඔබව එකතු කළා",
+  "safety.notContact": "ඔබේ සම්බන්ධතාවල නැත",
+  "safety.members_one": "සාමාජිකයින් {count}",
+  "safety.members_other": "සාමාජිකයින් {count}",
+  "safety.contactsIn_one": "ඔබේ සම්බන්ධතාවලින් {names} එහි සිටී",
+  "safety.contactsIn_other": "ඔබේ සම්බන්ධතා {count} දෙනෙක් එහි සිටී, {names} ඇතුළුව",
+  "safety.noContacts": "ඔබේ සම්බන්ධතාවලින් කිසිවෙක් එහි නැත",
+  "safety.made": "{when} සාදන ලදී",
+  "safety.madeOn": "{date} දින සාදන ලදී",
+  "safety.community": "{name} ප්‍රජාවේ කොටසකි",
+  "safety.warning": "වංචාකරුවන් ව්‍යාජ රැකියා දීමනා, ආයෝජන ඉඟි සහ සබැඳි බෙදාගැනීමට මිනිසුන් ග්‍රූප් වලට එකතු කරති. ඔබව එකතු කළේ කවුදැයි නොදන්නේ නම්, එය විවෘත නොකර ඉවත් වන්න.",
+  "safety.exit": "ග්‍රූප් එකෙන් ඉවත් වන්න",
+  "safety.stay": "රැඳී සිටින්න",
+  "safety.quiet": "ඔබ තෝරන තුරු එහි පණිවිඩ සැඟවී පවතින අතර එය ශබ්දයක් නොකරයි.",
+  "safety.left": "ඔබ ග්‍රූප් එකෙන් ඉවත් වුණා",
 };

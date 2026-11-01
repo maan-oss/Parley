@@ -4,6 +4,7 @@
 // worked out here, from each answer that opens. An event from before events were sealed keeps its plain answers (meta.rsvps).
 import type { Id, Meta, RsvpChoice } from "../types";
 import { newKey, openWith, sealWith } from "./secret";
+import { EVENT_GUESTS_MAX } from "../events";
 
 const CHOICES: RsvpChoice[] = ["yes", "maybe", "no"];
 
@@ -12,18 +13,25 @@ export function eventMeta(meta: Meta | undefined): Meta {
   return { ...meta, key: newKey() };
 }
 
-// A person's answer, sealed. null takes their answer back.
-export function sealAnswer(key: string, choice: RsvpChoice | null): Promise<string> {
-  return sealWith(key, { choice });
+// A person's answer, sealed, with how many guests they bring when the event allows guests. null takes their answer back.
+export function sealAnswer(key: string, choice: RsvpChoice | null, guests = 0): Promise<string> {
+  return sealWith(key, guests > 0 && choice === "yes" ? { choice, guests } : { choice });
+}
+
+export interface EventAnswer {
+  choice: RsvpChoice;
+  guests: number;
 }
 
 // Opens every person's answer. One that doesn't open, or isn't one of the choices, is left out; so is an answer taken back.
-export async function openAnswers(key: string, answers: Record<Id, string>): Promise<Record<Id, RsvpChoice>> {
-  const out: Record<Id, RsvpChoice> = {};
+export async function openAnswers(key: string, answers: Record<Id, string>): Promise<Record<Id, EventAnswer>> {
+  const out: Record<Id, EventAnswer> = {};
   for (const [who, cipher] of Object.entries(answers)) {
-    const value = await openWith<{ choice?: unknown }>(key, cipher);
+    const value = await openWith<{ choice?: unknown; guests?: unknown }>(key, cipher);
     const choice = value?.choice;
-    if (typeof choice === "string" && (CHOICES as string[]).includes(choice)) out[who] = choice as RsvpChoice;
+    if (typeof choice !== "string" || !(CHOICES as string[]).includes(choice)) continue;
+    const guests = choice === "yes" && Number.isInteger(value?.guests) ? Math.min(Math.max(value!.guests as number, 0), EVENT_GUESTS_MAX) : 0;
+    out[who] = { choice: choice as RsvpChoice, guests };
   }
   return out;
 }

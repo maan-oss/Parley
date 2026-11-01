@@ -24,7 +24,7 @@ export const zu: Translation<typeof en> = {
   "interest.gardening": "Ukulima",
   "interest.pets": "Izilwane zasekhaya",
   "interest.volunteering": "Ukuzithandela",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Ukuhamba izintaba",
   "interest.cycling": "Ukugibela ibhayisikili",
   "interest.badminton": "I-badminton",
@@ -45,9 +45,9 @@ export const zu: Translation<typeof en> = {
   "interestGroup.home": "Ukudla, ekhaya nomndeni",
   "interestGroup.learn": "Ukufunda nomsebenzi",
   "interestGroup.world": "Ukuvakasha nomphakathi",
-  within: "Phakathi kuka-{km} km",
-  kmUnder: "Ngaphansi kwe-1 km",
-  "range.km": "{km} km",
+  "within": "Phakathi kuka-{km} km",
+  "kmUnder": "Ngaphansi kwe-1 km",
+  "range.km": "{km} km", // en
   "range.2": "Isifunda sakho",
   "range.10": "Ingxenye yedolobha yakho",
   "range.25": "Idolobha lakho",
@@ -131,8 +131,8 @@ export const zu: Translation<typeof en> = {
   "reason.mutual_other": "Abangane aba-{count} abafanayo",
   "sayHi.title": "Sawubona no-{name}",
   "sayHi.text": "Engeza inothi elifushane uma uthanda. U-{name} angavuma noma enqabe. Uma ethi cha, akekho omunye oyoxwayiswa, futhi ungacela futhi ngemva kwezinsuku ezingu-{days}.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Bangavuma noma benqabe. Uma benqaba, kuphelela lapho, futhi ungabuza futhi ngemva kwezinsuku ezingu-{days}.",
+  "sayHi.noteLabel": "Engeza inothi elifushane uma uthanda",
   "sayHi.note": "Inothi lakho",
   "sayHi.notePlaceholder": "Ufuna ukuxoxa ngani?",
   "sayHi.count": "{count} kwabangu-{max}",

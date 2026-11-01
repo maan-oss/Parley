@@ -33,7 +33,7 @@ export function requestChats(state: Pick<State, "chats" | "messages" | "blocked"
       if (!isRequest(c) || c.locked) return false;
       const other = partnerIn(c, state.me.id);
       if (!other || state.blocked.includes(other)) return false;
-      return (state.messages[c.id] ?? []).some((m) => m.senderId === other && m.kind !== "system");
+      return (state.messages[c.id] ?? []).some((m) => m.senderId === other && m.kind !== "system" && m.kind !== "pin");
     })
     .sort((a, b) => b.lastAt - a.lastAt);
 }

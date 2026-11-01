@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fi: Translation<typeof en> = {
-  "appLock.biometric": "Avaa sormenjäljellä tai kasvoilla",
-  "appLock.useBiometric": "Käytä sormenjälkeä tai kasvoja",
-  "appLock.biometricReason": "Avaa Parley",
-  "import.media.clear": "Tyhjennä media",
-  "import.media.clearTitle": "Poistetaanko media kaikilta laitteiltasi?",
-  "import.media.clearText": "Tämän keskustelun kuvat, videot ja tiedostot poistetaan kaikilta laitteiltasi. Viestit säilyvät.",
-  "import.media.clearConfirm": "Tyhjennä media",
-  "import.media.cleared": "Media poistettu",
   "import.contacts.title": "Yhteystiedot tiedostosta",
   "import.contacts.text": "Käytä yhteystiedostoa (.vcf) puhelimestasi, iCloudista tai Google Contactsista.",
   "import.contacts.choose": "Valitse yhteystiedosto",
@@ -54,18 +46,8 @@ export const fi: Translation<typeof en> = {
   "import.how.title": "Näin viet",
   "import.how.whatsapp": "Avaa keskustelu WhatsAppissa ja valitse Vie keskustelu. Valitse Sisällytä media tuodaksesi kuvat ja ääniviestit, ja tallenna tiedosto.",
   "import.how.telegram": "Valitse Telegram Desktopissa Vie keskusteluhistoria ja valitse JSON. Valitse sitten tämä tiedosto täältä.",
-  "chats.showUpdates": "Näytä päivitykset",
-  "chats.showUpdatesOn": "Päivitykset näkyvät keskusteluluettelossa",
-  "chats.showUpdatesOff": "Päivitykset on piilotettu keskusteluluettelosta",
-  "notify.testAlert": "Lähetä testihälytys",
-  "notify.testAlertSub": "Lähettää yhden jokaiseen laitteeseesi",
-  "notify.testAlertOff": "Ota ensin hälytykset käyttöön yllä",
-  "notify.testAlertSend": "Lähetä",
-  "notify.testSent": "Testihälytys lähetetty. Sen pitäisi saapua muutamassa sekunnissa.",
-  "notify.testNone": "Yhtään laitetta ei ole vielä asetettu hälytyksille.",
-  "notify.testBody": "Hälytykset toimivat tällä laitteella.",
   "privacy.messagesQuestion": "Kuka voi lähettää teille viestejä",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Henkilölle, joka ei voi lähettää teille viestejä, kerrotaan siitä, kun hän yrittää aloittaa keskustelun.",
   "privacy.noMessagesSub": "Kukaan ei voi aloittaa keskustelua kanssanne",
   "backup.sub": "Säilytä viestinne tiedostossa, jonka vain salalauseenne avaa",
   "backup.saveTitle": "Tallenna varmuuskopio",
@@ -83,14 +65,134 @@ export const fi: Translation<typeof en> = {
   "backup.restoring": "Palautetaan…",
   "backup.restored_one": "Palautettu {count} viesti. Ladataan uudelleen…",
   "backup.restored_other": "Palautettu {count} viestiä. Ladataan uudelleen…",
-  back: "Takaisin asetuksiin",
-  title: "Asetukset",
+  "section.chatBackup": "Keskustelujen varmuuskopio",
+  "chatBackup.row": "Keskustelujen varmuuskopio",
+  "chatBackup.rowOff": "Pois",
+  "chatBackup.rowLast": "Viimeisin varmuuskopio: {when}",
+  "chatBackup.rowNone": "Päällä, ensimmäinen varmuuskopio ei ole valmis",
+  "chatBackup.offTitle": "Varmuuskopioi keskustelunne",
+  "chatBackup.offBody": "Saatte viestinne takaisin, jos hukkaatte tai vaihdatte puhelimen, eikä toista laitetta tarvita. Vain palautusavaimenne tai pääsyavaimenne voi avata varmuuskopion. Parley ei voi.",
+  "chatBackup.turnOn": "Ota varmuuskopiointi käyttöön",
+  "chatBackup.onTitle": "Keskustelunne on varmuuskopioitu",
+  "chatBackup.noneYetTitle": "Varmuuskopiointi on päällä",
+  "chatBackup.noneYet": "Ensimmäinen varmuuskopio ei ole vielä valmis.",
+  "chatBackup.lastBackup": "Viimeisin varmuuskopio",
+  "chatBackup.size": "Koko",
+  "chatBackup.when": "{day} klo {time}",
+  "chatBackup.madeHere": "Tehty tällä laitteella",
+  "chatBackup.madeOn": "Tehty laitteella {device}",
+  "chatBackup.otherDevice": "Laite {device} tekee varmuuskopionne. Varmuuskopioi nyt, jos haluatte tehdä ne tällä laitteella.",
+  "chatBackup.deviceGone": "Varmuuskopionne tehnyt laite on kirjautunut ulos. Varmuuskopioi nyt jatkaaksenne tältä laitteelta.",
+  "chatBackup.olderOnServer": "Parleyn palvelimella on vanhempi varmuuskopio kuin tämän laitteen viimeisin, joten uusi on nyt tarpeen.",
+  "chatBackup.backUpNow": "Varmuuskopioi nyt",
+  "chatBackup.preparing": "Salataan viestejänne…",
+  "chatBackup.backingUp": "Varmuuskopioidaan… {percent}",
+  "chatBackup.sent": "{size} lähetetty, salattu päästä päähän",
+  "chatBackup.finishing": "Viimeistellään…",
+  "chatBackup.doneToast": "Keskustelunne on varmuuskopioitu.",
+  "chatBackup.settings": "Varmuuskopiointi",
+  "chatBackup.frequency": "Varmuuskopioi automaattisesti",
+  "chatBackup.daily": "Päivittäin",
+  "chatBackup.dailySub": "Kerran päivässä Parleyn ollessa auki",
+  "chatBackup.weekly": "Viikoittain",
+  "chatBackup.weeklySub": "Kerran viikossa Parleyn ollessa auki",
+  "chatBackup.monthly": "Kuukausittain",
+  "chatBackup.monthlySub": "Kerran kuukaudessa Parleyn ollessa auki",
+  "chatBackup.off": "Pois",
+  "chatBackup.offSub": "Vain kun napautatte Varmuuskopioi nyt",
+  "chatBackup.videos": "Sisällytä videot",
+  "chatBackup.videosOn": "Videot toistuvat uudella puhelimella",
+  "chatBackup.videosOff": "Videot pysyvät lukittuina uudella puhelimella",
+  "chatBackup.wifi": "Varmuuskopioi vain Wi-Fillä",
+  "chatBackup.wifiOn": "Automaattiset varmuuskopiot odottavat Wi-Fi-yhteyttä",
+  "chatBackup.wifiOff": "Automaattiset varmuuskopiot käyttävät myös mobiilidataa",
+  "chatBackup.settingsNote": "Varmuuskopio sisältää viestienne tekstit sekä kuvienne, videoidenne ja asiakirjojenne avaimet. Itse tiedostot pysyvät salattuina Parleyn palvelimella, joten varmuuskopio pysyy pienenä.",
+  "chatBackup.protection": "Päästä päähän -salaus",
+  "chatBackup.byKey": "Suojattu palautusavaimella",
+  "chatBackup.byKeySub": "64-numeroinen avaimenne avaa sen",
+  "chatBackup.byPasskey": "Suojattu pääsyavaimella",
+  "chatBackup.byPasskeySub": "Sormenjälkenne, kasvonne tai näytön lukitus avaa sen",
+  "chatBackup.protectionNote": "Parley ei voi avata varmuuskopiotanne eikä nollata sen avainta. Ilman avaintanne tai pääsyavaintanne varmuuskopiota ei voi palauttaa.",
+  "chatBackup.changeTitle": "Muuta suojausta",
+  "chatBackup.changeKey": "Vaihda palautusavain",
+  "chatBackup.changeKeySub": "Hanki uusi avain. Vanha lakkaa toimimasta.",
+  "chatBackup.usePasskey": "Käytä sen sijaan pääsyavainta",
+  "chatBackup.usePasskeySub": "Avaa se sormenjäljellä, kasvoilla tai näytön lukituksella",
+  "chatBackup.useKey": "Käytä sen sijaan palautusavainta",
+  "chatBackup.useKeySub": "64-numeroinen avain, joka toimii millä tahansa puhelimella",
+  "chatBackup.changeNote": "Varmuuskopionne salataan heti uudelleen. Vanha suojaus lakkaa toimimasta, kun se on tehty.",
+  "chatBackup.restoreRow": "Palauta varmuuskopiosta",
+  "chatBackup.restoreRowSub": "Tuo viestit varmuuskopiostanne takaisin tälle laitteelle",
+  "chatBackup.fileGroup": "Varmuuskopiotiedosto",
+  "chatBackup.fileRow": "Varmuuskopiotiedosto",
+  "chatBackup.turnOff": "Poista varmuuskopiointi käytöstä",
+  "chatBackup.turnOffSub": "Poistaa varmuuskopionne Parleyn palvelimelta",
+  "chatBackup.turnOffTitle": "Poistetaanko keskustelujen varmuuskopiointi käytöstä?",
+  "chatBackup.turnOffBody": "Varmuuskopionne poistetaan Parleyn palvelimelta nyt. Laitteillanne olevat viestit säilyvät.",
+  "chatBackup.turnOffAction": "Poista käytöstä",
+  "chatBackup.turnedOff": "Keskustelujen varmuuskopiointi on pois päältä. Varmuuskopionne poistettiin.",
+  "chatBackup.protectTitle": "Suojaa varmuuskopionne",
+  "chatBackup.protectBody": "Valitse, mikä avaa varmuuskopionne. Parley ei voi avata sitä eikä nollata sitä teidän puolestanne.",
+  "chatBackup.passkeyOption": "Pääsyavain",
+  "chatBackup.passkeyOptionSub": "Sormenjälkenne, kasvonne tai näytön lukitus. Paras, kun pääsyavaimenne siirtyvät mukananne uuteen puhelimeen.",
+  "chatBackup.passkeyNo": "Tämä selain ei voi lukita varmuuskopiota pääsyavaimella.",
+  "chatBackup.keyOption": "64-numeroinen palautusavain",
+  "chatBackup.keyOptionSub": "Kirjoita se muistiin tai säilytä salasanahallinnassa. Toimii millä tahansa puhelimella.",
+  "chatBackup.recommended": "Suositeltu",
+  "chatBackup.continue": "Jatka",
+  "chatBackup.keyTitle": "Palautusavaimenne",
+  "chatBackup.keyBody": "Kirjoita se muistiin tai tallenna turvalliseen paikkaan kauas tästä puhelimesta. Tarvitsette sitä keskustelujenne palauttamiseen, eikä Parley voi näyttää sitä uudelleen.",
+  "chatBackup.keyAria": "Palautusavain, 16 ryhmää, joissa kussakin 4 numeroa",
+  "chatBackup.copy": "Kopioi",
+  "chatBackup.copied": "Avain kopioitu. Liitä se turvalliseen paikkaan.",
+  "chatBackup.download": "Tallenna tiedostona",
+  "chatBackup.saved": "Olen tallentanut sen",
+  "chatBackup.group": "Ryhmä {n}",
+  "chatBackup.groupDigits": "Ryhmä {n}: {digits}",
+  "chatBackup.confirmTitle": "Vahvista avaimenne",
+  "chatBackup.confirmBody": "Kirjoita palautusavaimenne ryhmät {a} ja {b}, jotta tiedämme teillä olevan sen.",
+  "chatBackup.confirmWrong": "Se ei vastaa avaintanne. Tarkista nämä kaksi ryhmää ja yritä uudelleen.",
+  "chatBackup.showAgain": "Näytä avain",
+  "chatBackup.confirm": "Ota varmuuskopiointi käyttöön",
+  "chatBackup.confirmChange": "Käytä uutta avainta",
+  "chatBackup.passkeyWaiting": "Lukitse varmuuskopio pääsyavaimellanne…",
+  "chatBackup.passkeyName": "Keskustelujen varmuuskopio",
+  "chatBackup.keyFileTitle": "Parleyn keskustelujen varmuuskopio: palautusavain käyttäjälle @{handle}",
+  "chatBackup.keyFileNote": "Säilytä tätä turvallisessa paikassa kaukana puhelimestanne. Se avaa keskustelujenne varmuuskopion, eikä Parley voi nollata sitä.",
+  "chatBackup.restoreTitle": "Palauta keskustelunne",
+  "chatBackup.restoreFrom": "Varmuuskopio ajalta {when}",
+  "chatBackup.restoreSize": "{size}, tehty laitteella {device}",
+  "chatBackup.restoreBody": "Syötä palautusavain, jonka tallensitte ottaessanne varmuuskopioinnin käyttöön.",
+  "chatBackup.restorePasskeyBody": "Tämä varmuuskopio on lukittu pääsyavaimella. Palauta keskustelunne sillä.",
+  "chatBackup.keyLabel": "Palautusavain",
+  "chatBackup.keyPlaceholder": "64 numeroa",
+  "chatBackup.keyCount": "{count}/64 numeroa",
+  "chatBackup.restore": "Palauta",
+  "chatBackup.restorePasskey": "Palauta pääsyavaimella",
+  "chatBackup.notNow": "Ei nyt",
+  "chatBackup.checking": "Tarkistetaan avaintanne…",
+  "chatBackup.downloading": "{got}/{total}",
+  "chatBackup.restoring": "Palautetaan… {percent}",
+  "chatBackup.restoredTitle": "Keskustelut palautettu",
+  "chatBackup.restored_one": "{count} viesti palautui varmuuskopiostanne.",
+  "chatBackup.restored_other": "{count} viestiä palautui varmuuskopiostanne.",
+  "chatBackup.restoredNone": "Kaikki varmuuskopiossanne oleva oli jo tällä laitteella.",
+  "chatBackup.restoredNote": "Viesti, joka saapui {when} jälkeen, näyttää tekstin ”Odotetaan tätä viestiä”, kunnes napautatte Pyydä uudelleen, jolloin lähettäjän puhelin lähettää sen uudelleen.",
+  "chatBackup.close": "Valmis",
+  "chatBackup.unlockTitle": "Varmuuskopioi tältä laitteelta",
+  "chatBackup.unlockBody": "Syötä palautusavaimenne kerran, jotta tämä laite voi tehdä varmuuskopionne.",
+  "chatBackup.unlockPasskeyBody": "Käytä pääsyavaintanne kerran, jotta tämä laite voi tehdä varmuuskopionne.",
+  "chatBackup.unlock": "Jatka",
+  "chatBackup.unlockPasskey": "Käytä pääsyavainta",
+  "chatBackup.offerOther": "Voitte myös hyväksyä tämän laitteen puhelimella tai tietokoneella, jolla olette kirjautuneena sisään.",
+  "back": "Takaisin asetuksiin",
+  "title": "Asetukset",
   "section.account": "Tili",
   "section.privacy": "Tietosuoja",
   "section.devices": "Linkitetyt laitteet",
   "section.chats": "Keskustelut",
   "section.notifications": "Ilmoitukset",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Saavutettavuus",
   "section.storage": "Tietonne",
   "section.help": "Ohje ja tietoja",
@@ -127,6 +229,26 @@ export const fi: Translation<typeof en> = {
   "profile.hint": "Napauta nimeänne, riviänne tai bannerinne muuttaaksenne sitä.",
   "profile.bannerUpdated": "Banneri päivitetty",
   "profile.bannerRemoved": "Banneri poistettu",
+  "qr.open": "QR-koodi",
+  "qr.title": "QR-koodi",
+  "qr.mine": "Oma koodi",
+  "qr.scan": "Skannaa koodi",
+  "qr.contact": "Parley-yhteystieto",
+  "qr.codeLabel": "QR-koodi, jolla voi lähettää viestin henkilölle {name} Parleyssa",
+  "qr.private": "QR-koodinne on yksityinen. Kuka tahansa, jolle jaatte sen, voi skannata sen ja lähettää teille viestin, vaikka muuten vain yhteystietonne voisivat lähettää teille viestejä.",
+  "qr.copyLink": "Kopioi linkki",
+  "qr.copied": "Linkki kopioitu",
+  "qr.shareText": "Lähetä viesti henkilölle {name} Parleyssa",
+  "qr.reset": "Nollaa QR-koodi",
+  "qr.resetTitle": "Nollataanko QR-koodinne?",
+  "qr.resetBody": "Nykyinen QR-koodinne ja linkkinne lakkaavat toimimasta. Kaikki, joilla ne ovat, tarvitsevat uuden koodinne.",
+  "qr.resetAction": "Nollaa",
+  "qr.resetDone": "QR-koodi nollattu",
+  "qr.pointCamera": "Osoita kamera Parleyn QR-koodiin",
+  "qr.scanHint": "Skannatkaa jonkun Parley-QR-koodi nähdäksenne, kuka hän on, ja lähettääksenne hänelle viestin.",
+  "qr.fromPhoto": "Skannaa kuvasta",
+  "qr.scanAgain": "Skannaa uudelleen",
+  "qr.reading": "Luetaan kuvaa…",
   "bump.open": "Törmäytä jakaaksenne",
   "bump.title": "Törmäytä jakaaksenne",
   "bump.listenTitle": "Kosketa puhelimia toisiinsa",
@@ -183,7 +305,7 @@ export const fi: Translation<typeof en> = {
   "twoStep.passwordLabel": "Salasana kaksivaiheisen vahvistuksen poistamiseen",
   "twoStep.turnOff": "Poista käytöstä",
   "twoStep.turnOffButton": "Poista kaksivaiheinen vahvistus käytöstä",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Lisää tämä avain todennussovellukseen ja kirjoita sitten sen näyttämä kuusinumeroinen koodi.",
   "twoStep.copyKey": "Kopioi asetusavain",
   "twoStep.keyCopied": "Asetusavain kopioitu",
   "twoStep.codePlaceholder": "6-numeroinen koodi",
@@ -215,17 +337,27 @@ export const fi: Translation<typeof en> = {
   "visibility.nobody": "Ei kukaan",
   "privacy.lastSeen": "Viimeksi verkossa",
   "privacy.lastSeenQuestion": "Kuka voi nähdä, milloin olitte viimeksi verkossa",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Jos valitsette Ei kukaan, ette myöskään näe muiden viimeksi nähty -aikoja.",
   "privacy.photo": "Profiilikuva",
   "privacy.photoQuestion": "Kuka voi nähdä profiilikuvanne",
   "privacy.about": "Tietoja",
   "privacy.aboutQuestion": "Kuka voi nähdä tietoriviänne",
   "privacy.groups": "Ryhmät",
   "privacy.groupsQuestion": "Kuka voi lisätä teidät ryhmiin",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Ne, jotka eivät voi lisätä teitä, voivat lähettää teille sen sijaan liittymislinkin.",
   "privacy.calls": "Puhelut",
+  "privacy.callFiltering": "Puhelut tuntemattomilta",
+  "privacy.callFilteringNote": "Yhteystietojenne puhelut soivat aina.",
+  "privacy.filterNever": "Soi tavalliseen tapaan",
+  "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
+  "privacy.filterAsk": "Kysy, miksi he soittavat",
+  "privacy.filterAskSub": "He kertovat, keitä ovat ja miksi soittavat, ennen kuin puhelu soi.",
   "privacy.silenceCalls": "Hiljennä tuntemattomat soittajat",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Ne eivät soi, ja ne näkyvät vastaamattomina puheluina.",
+  "privacy.protectIp": "Suojaa IP-osoite puheluissa",
+  "privacy.protectIpSub": "Puhelut kulkevat Parleyn välityspalvelimen kautta, joten IP-osoitteenne pysyy piilossa.",
+  "privacy.cameraEffects": "Salli kameratehosteet",
+  "privacy.cameraEffectsSub": "Suodattimet ja taustat videopuheluissa.",
   "privacy.messages": "Viestit",
   "privacy.readReceipts": "Lukukuittaukset",
   "privacy.readReceiptsSub": "Siniset raksit, kun olette lukeneet viestin",
@@ -268,11 +400,14 @@ export const fi: Translation<typeof en> = {
   "chats.timerOffSub": "Pois. Uudet keskustelut säilyttävät viestinsä",
   "chats.timerOn": "Uudet keskustelut alkavat: {length}",
   "chats.timerOff": "Uudet keskustelut säilyttävät viestinsä",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Jokainen keskustelu voi muuttaa oman ajastimensa tietonäkymästä.",
   "chats.archive": "Arkisto",
   "chats.keepArchived": "Pidä keskustelut arkistoituina",
   "chats.keepArchivedOn": "Uudet viestit eivät palauta niitä",
   "chats.keepArchivedOff": "Uudet viestit palauttavat ne",
+  "chats.showUpdates": "Näytä päivitykset",
+  "chats.showUpdatesOn": "Päivitykset näkyvät keskusteluluettelossa",
+  "chats.showUpdatesOff": "Päivitykset on piilotettu keskusteluluettelosta",
   "chats.links": "Linkit",
   "chats.linkPreviews": "Linkkien esikatselut",
   "chats.linkPreviewsOn": "Kortit verkkolinkeille keskusteluissa",
@@ -280,8 +415,8 @@ export const fi: Translation<typeof en> = {
   "chats.voiceTranscripts": "Ääniviestien litteroinnit",
   "chats.voiceTranscriptsOn": "Ääniviesteihin lisätään kirjoitettu versio, joka lähetetään niiden mukana.",
   "chats.voiceTranscriptsOff": "Ääniviestit lähetetään ilman kirjoitettua versiota.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome ja Edge lähettävät äänen omaan puhepalveluunsa. Muut selaimet eivät lähetä tekstiä.",
+  "chats.linkPreviewsNote": "Parleyn palvelin hakee kunkin linkin kerran luodakseen sen kortin.",
   "chats.history": "Historia",
   "chats.clearAll": "Tyhjennä kaikki keskustelut",
   "chats.clearAllSub": "Tyhjentää jokaisen keskustelun. Keskustelut pysyvät listallanne.",
@@ -301,6 +436,7 @@ export const fi: Translation<typeof en> = {
   "locked.changePinSub": "PIN-koodi, joka avaa kaikki lukitut keskustelut",
   "locked.turnOff": "Poista keskustelujen lukitus käytöstä",
   "locked.turnOffSub": "Avaa kaikki keskustelut ja unohtaa PIN-koodin",
+  "locked.note": "Keskustelun lukitus pitää keskustelut piilossa näytöiltänne, eikä niiden ilmoituksissa näy nimiä eikä tekstiä. Lukitut keskustelut on salattu päästä päähän kuten kaikki muutkin keskustelut; PIN-koodi vain piilottaa ne tällä laitteella.",
   "locked.currentPin": "Kirjoita nykyinen PIN-koodinne",
   "locked.currentPinHint": "Se, jolla avaatte lukitut keskustelut.",
   "locked.newPin": "Valitse uusi PIN-koodi",
@@ -315,6 +451,13 @@ export const fi: Translation<typeof en> = {
   "notify.pushOff": "Hälytykset ovat pois päältä tälle selaimelle",
   "notify.closedOn": "Päällä tälle selaimelle, vaikka Parley on suljettu",
   "notify.closedOff": "Saa viestit ja puhelut tälle selaimelle, kun Parley on suljettu",
+  "notify.testAlert": "Lähetä testihälytys",
+  "notify.testAlertSub": "Lähettää yhden jokaiseen laitteeseesi",
+  "notify.testAlertOff": "Ota ensin hälytykset käyttöön yllä",
+  "notify.testAlertSend": "Lähetä",
+  "notify.testSent": "Testihälytys lähetetty. Sen pitäisi saapua muutamassa sekunnissa.",
+  "notify.testNone": "Yhtään laitetta ei ole vielä asetettu hälytyksille.",
+  "notify.testBody": "Hälytykset toimivat tällä laitteella.",
   "notify.blocked": "Estetty selaimenne sivustoasetuksissa",
   "notify.closedUnsupported": "Tämä selain ei voi näyttää hälytyksiä, kun Parley on suljettu",
   "notify.messages": "Viestit",
@@ -323,101 +466,7 @@ export const fi: Translation<typeof en> = {
   "notify.groupsSub": "Uudet viestit ryhmissä ja ilmoituskanavilla",
   "notify.calls": "Puhelut",
   "notify.callsSub": "Saapuvat ääni- ja videopuhelut",
-  "notify.previews": "Näytä esikatselut",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Äänet",
-  "notify.soundsSub": "Ääni jokaisen hälytyksen kanssa",
-  "notify.permGranted": "Päällä, kun Parley on auki toisessa välilehdessä",
-  "notify.permUnsupported": "Ei tuettu tässä selaimessa",
-  "notify.permDefault": "Salli hälytykset näkyviksi, kun olette muualla",
-  "notify.desktop": "Työpöydän hälytykset",
-  "notify.allow": "Salli",
-  "notify.on": "Päällä",
-  "notify.off": "Pois",
-  "notify.closed": "Hälytykset, kun Parley on suljettu",
-  "notify.sendFor": "Lähetä minulle hälytykset",
-  "notify.tone": "Viestiääni",
-  "notify.play": "Toista {tone}",
-  "notify.toneOn": "Soi, kun viesti saapuu Parleyn ollessa auki, ellei kyseinen keskustelu ole näkyvissä tai mykistetty.",
-  "notify.toneOff": "Äänet ovat pois päältä, joten viestit saapuvat hiljaa. Kytke Äänet päälle yllä kuullaksenne tämän äänen.",
-  "notify.footer": "Työpöydän hälytykset näkyvät, kun Parley on auki taustavälilehdessä. Hälytykset, kun Parley on suljettu, asetetaan selaimittain. iPhonella ja iPadilla lisää Parley ensin aloitusnäyttöön ja kytke ne sitten päälle siellä.",
-  "tone.glass": "Lasi",
-  "tone.glassHint": "Kaksi kirkasta napautusta",
-  "tone.pop": "Pop",
-  "tone.popHint": "Nopea nouseva ääni",
-  "tone.chime": "Kello",
-  "tone.chimeHint": "Kolme nousevaa säveltä",
-  "tone.drop": "Pisara",
-  "tone.dropHint": "Putoava vesipisara",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Tallennettu tilillenne",
-  "storage.chats": "Keskustelut",
-  "storage.texts": "Tekstiviestit",
-  "storage.media": "Kuvat, ääniviestit ja tarrat",
-  "storage.documents": "Asiakirjat",
-  "storage.none": "Ei mitään",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Tilat",
-  "storage.statusesValue": "{mine} omia · {others} muilta",
-  "storage.calls": "Puhelulokin merkinnät",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Liike ja kontrasti",
-  "a11y.reduceMotion": "Vähennä liikettä",
-  "a11y.reduceMotionSub": "Kytkee pois suurimman osan animaatioista",
-  "a11y.highContrast": "Suuri kontrasti",
-  "a11y.highContrastSub": "Vahvemmat reunat ja teksti",
-  "a11y.textSize": "Tekstin koko",
-  "a11y.sizeDefault": "Oletus",
-  "a11y.sizeLarger": "Suurempi",
-  "a11y.sizeLargest": "Suurin",
-  "a11y.textNote": "Teksti kasvaa koko sovelluksessa.",
-  "help.shortcutsSub": "Haku, uusi keskustelu, arkisto, lähettäminen",
-  "help.questions": "Usein kysyttyjä kysymyksiä",
-  "help.q1": "Miten löydän jonkun?",
-  "help.a1": "Napauta Keskusteluissa kirjoitusnappia ja hae nimellä, käyttäjätunnuksella tai puhelinnumerolla. Henkilö näkyy vain, jos hänellä on Parley-tili.",
-  "help.q2": "Miten aloitan ryhmän?",
-  "help.a2": "Napauta kirjoitusnappia, valitse Uusi ryhmä, valitse henkilöt ja anna ryhmälle nimi.",
-  "help.q3": "Mitä yhteisöt ovat?",
-  "help.a3": "Yhteisöön kuuluu ilmoituskanava, johon vain sen ylläpitäjät kirjoittavat, sekä kaikki ryhmät, jotka jäsenet ovat perustaneet. Liity yhteisöön Yhteisöt-välilehdeltä.",
-  "help.q4": "Miten ajastetut puhelut toimivat?",
-  "help.q5": "Miten ryhmäpuhelut toimivat?",
-  "help.q6": "Miten piilotan keskustelun?",
-  "help.a6": "Avaa sen tietonäkymä ja kytke päälle Keskustelun lukitus. Keskustelu siirtyy Keskustelujen yläosassa oleviin lukittuihin keskusteluihin, jotka avautuvat PIN-koodillanne.",
-  "help.version": "Parley {version}",
-  "home.pick": "Valitse osio, jonka asetuksia haluatte nähdä ja muuttaa.",
-  // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
-  "chats.theme": "Keskustelun teema",
-  "wallpaper.plain": "Yksivärinen",
-  "wallpaper.photo": "Oma kuva",
-  "wallpaper.upload": "Lataa kuva",
-  "wallpaper.change": "Vaihda kuva",
-  "wallpaper.uploading": "Ladataan kuvaa…",
-  "wallpaper.photoSet": "Kuva asetettu keskustelun teemaksi",
-  "wallpaper.photoRemoved": "Kuva poistettu",
-  "wallpaper.remove": "Poista kuva",
-  // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
-  "privacy.seen": "Mitä muut näkevät",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Kuka tahansa Parleyssä",
-  "privacy.contactsSub": "Ihmiset, joiden kanssa olette keskustelleet tai soittaneet",
-  "privacy.hiddenSub": "Piilotettu kaikilta",
-  "privacy.noAddSub": "Kukaan ei voi lisätä teitä",
-  "privacy.photoNote": "Ihmiset, jotka eivät näe kuvaanne, näkevät nimenne alkukirjaimet.",
-  "privacy.blockedTitle": "Estetyt",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Estääksenne jonkun, avaa hänen keskustelunsa tietonäkymä.",
-  "privacy.unblock": "Poista esto",
-  "privacy.unblockName": "Poista henkilön {name} esto",
-  "notify.style": "Hälytystyyli",
-  "notify.reactions": "Reaktiot",
-  "notify.reactionsSub": "Kun joku reagoi viestiisi",
-  "chats.callLog": "Puheluhistoria",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Puheluhistoria säilytetään, kunnes se poistetaan",
-  "chats.callLogOn": "Puhelulokit poistetaan {length} kuluttua",
-  "chats.fullQuality": "Lähetä kuvat täydellä laadulla",
-  "chats.fullQualitySub": "Kuvat säilyttävät kokonsa ja yksityiskohtansa",
+  "clockOff": "Laitteesi kello on {minutes} minuuttia väärässä, joten lähettämiesi viestien ajat voivat olla vääriä. Ota laitteen asetuksista automaattinen päivämäärä ja kellonaika käyttöön.",
   "appLock.title": "Sovelluslukko",
   "appLock.note": "Pyytää PIN-koodin Parleyn avaamiseen tällä laitteella. Se ei ole puhelimesi lukitus. Se tallennetaan vain tälle laitteelle ja lukitsee näytön; keskustelut pysyvät ennallaan.",
   "appLock.onSub": "Päällä. Parley pyytää PIN-koodinsa, kun olet ollut poissa",
@@ -445,13 +494,61 @@ export const fi: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley on lukittu",
   "appLock.lockedSub": "Avaa Parley kirjoittamalla sovelluslukon PIN-koodi",
   "appLock.unlock": "Avaa lukitus",
-  "clockOff": "Laitteesi kello on {minutes} minuuttia väärässä, joten lähettämiesi viestien ajat voivat olla vääriä. Ota laitteen asetuksista automaattinen päivämäärä ja kellonaika käyttöön.",
-  "home.invite": "Kutsu ystävä",
-  "home.inviteSub": "Lähetä jollekulle linkki Parleyyn",
-  "home.inviteText": "Liity minun kanssani Parleyyn",
-  "help.feedbackSub": "Kerro tiimille, mikä toimii ja mikä ei",
-  "help.privacy": "Tietosuojakäytäntö",
-  "help.privacySub": "Miten Parley käsittelee tietojasi",
+  "appLock.biometric": "Avaa sormenjäljellä tai kasvoilla",
+  "appLock.useBiometric": "Käytä sormenjälkeä tai kasvoja",
+  "appLock.biometricReason": "Avaa Parley",
+  "import.media.clear": "Tyhjennä media",
+  "import.media.clearTitle": "Poistetaanko media kaikilta laitteiltasi?",
+  "import.media.clearText": "Tämän keskustelun kuvat, videot ja tiedostot poistetaan kaikilta laitteiltasi. Viestit säilyvät.",
+  "import.media.clearConfirm": "Tyhjennä media",
+  "import.media.cleared": "Media poistettu",
+  "chats.callLog": "Puheluhistoria",
+  "chats.fullQuality": "Lähetä kuvat täydellä laadulla",
+  "chats.fullQualitySub": "Kuvat säilyttävät kokonsa ja yksityiskohtansa",
+  "chats.callLogOff": "Puheluhistoria säilytetään, kunnes se poistetaan",
+  "chats.callLogOn": "Puhelulokit poistetaan {length} kuluttua",
+  "chats.callLogNote": "Vanhemmat puhelut poistetaan automaattisesti.",
+  "notify.reactions": "Reaktiot",
+  "notify.reactionsSub": "Kun joku reagoi viestiisi",
+  "notify.previews": "Näytä esikatselut",
+  "notify.previewsSub": "Näytä uusien viestien teksti hälytyksessä",
+  "notify.sounds": "Äänet",
+  "notify.soundsSub": "Ääni jokaisen hälytyksen kanssa",
+  "notify.permGranted": "Päällä, kun Parley on auki toisessa välilehdessä",
+  "notify.permUnsupported": "Ei tuettu tässä selaimessa",
+  "notify.permDefault": "Salli hälytykset näkyviksi, kun olette muualla",
+  "notify.desktop": "Työpöydän hälytykset",
+  "notify.allow": "Salli",
+  "notify.on": "Päällä",
+  "notify.off": "Pois",
+  "notify.closed": "Hälytykset, kun Parley on suljettu",
+  "notify.sendFor": "Lähetä minulle hälytykset",
+  "notify.tone": "Viestiääni",
+  "notify.play": "Toista {tone}",
+  "notify.toneOn": "Soi, kun viesti saapuu Parleyn ollessa auki, ellei kyseinen keskustelu ole näkyvissä tai mykistetty.",
+  "notify.toneOff": "Äänet ovat pois päältä, joten viestit saapuvat hiljaa. Kytke Äänet päälle yllä kuullaksenne tämän äänen.",
+  "notify.footer": "Työpöydän hälytykset näkyvät, kun Parley on auki taustavälilehdessä. Hälytykset, kun Parley on suljettu, asetetaan selaimittain. iPhonella ja iPadilla lisää Parley ensin aloitusnäyttöön ja kytke ne sitten päälle siellä.",
+  "tone.glass": "Lasi",
+  "tone.glassHint": "Kaksi kirkasta napautusta",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Nopea nouseva ääni",
+  "tone.chime": "Kello",
+  "tone.chimeHint": "Kolme nousevaa säveltä",
+  "tone.drop": "Pisara",
+  "tone.dropHint": "Putoava vesipisara",
+  "tone.silent": "Äänetön",
+  "tone.silentHint": "Ei ääntä",
+  "storage.saved": "Tallennettu tilillenne",
+  "storage.chats": "Keskustelut",
+  "storage.texts": "Tekstiviestit",
+  "storage.media": "Kuvat, ääniviestit ja tarrat",
+  "storage.documents": "Asiakirjat",
+  "storage.none": "Ei mitään",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Tilat",
+  "storage.statusesValue": "{mine} omia · {others} muilta",
+  "storage.calls": "Puhelulokin merkinnät",
+  "storage.note": "Keskustelut sijaitsevat Parleyn palvelimella, joten jokainen laite, johon kirjaudutte, näyttää ne.",
   "storage.sent": "Lähetetty",
   "storage.received": "Vastaanotettu",
   "storage.mediaSent": "Lähetetyt kuvat, videot, ääniviestit ja tiedostot",
@@ -459,313 +556,222 @@ export const fi: Translation<typeof en> = {
   "storage.lessData": "Käytä puheluissa vähemmän dataa",
   "storage.lessDataOn": "Alhaisempi laatu, vähemmän dataa",
   "storage.lessDataOff": "Täysi laatu",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Heikentää puhelun laatua, jotta puhelut kuluttavat vähemmän mobiilidataa.",
   "storage.usage": "Verkon käyttö",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Suojaa IP-osoite puheluissa",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Salli kameratehosteet",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Puhelut tuntemattomilta",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Soi tavalliseen tapaan",
-  "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
-  "privacy.filterAsk": "Kysy, miksi he soittavat",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "Nimenne ja kuvanne, tuotavat keskustelut ja ilmoitukset",
-  "help.a4": "Avaa Puhelut ja napauta Ajasta tai napauta Ajasta jonkun tiedoissa. Valitse kenen kanssa, päivä ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa sen kortista kohdassa Tulevat.",
-  "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 16 henkilöä.",
-  "locked.note": "Keskustelun lukitus pitää keskustelut piilossa näytöiltänne, eikä niiden ilmoituksissa näy nimiä eikä tekstiä. Lukitut keskustelut on salattu päästä päähän kuten kaikki muutkin keskustelut; PIN-koodi vain piilottaa ne tällä laitteella.",
-  "qr.open": "QR-koodi",
-  "qr.title": "QR-koodi",
-  "qr.mine": "Oma koodi",
-  "qr.scan": "Skannaa koodi",
-  "qr.contact": "Parley-yhteystieto",
-  "qr.codeLabel": "QR-koodi, jolla voi lähettää viestin henkilölle {name} Parleyssa",
-  "qr.private": "QR-koodinne on yksityinen. Kuka tahansa, jolle jaatte sen, voi skannata sen ja lähettää teille viestin, vaikka muuten vain yhteystietonne voisivat lähettää teille viestejä.",
-  "qr.copyLink": "Kopioi linkki",
-  "qr.copied": "Linkki kopioitu",
-  "qr.shareText": "Lähetä viesti henkilölle {name} Parleyssa",
-  "qr.reset": "Nollaa QR-koodi",
-  "qr.resetTitle": "Nollataanko QR-koodinne?",
-  "qr.resetBody": "Nykyinen QR-koodinne ja linkkinne lakkaavat toimimasta. Kaikki, joilla ne ovat, tarvitsevat uuden koodinne.",
-  "qr.resetAction": "Nollaa",
-  "qr.resetDone": "QR-koodi nollattu",
-  "qr.pointCamera": "Osoita kamera Parleyn QR-koodiin",
-  "qr.scanHint": "Skannatkaa jonkun Parley-QR-koodi nähdäksenne, kuka hän on, ja lähettääksenne hänelle viestin.",
-  "qr.fromPhoto": "Skannaa kuvasta",
-  "qr.scanAgain": "Skannaa uudelleen",
-  "qr.reading": "Luetaan kuvaa…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Laskettu {date} alkaen. Puheluita ei ole mukana.",
+  "storage.resetUsage": "Nollaa tilastot",
+  "storage.power": "Virransäästö",
+  "storage.powerOff": "Pois",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Automaattinen",
+  "storage.powerNote": "Pysäyttää suurimman osan liikkeestä ja kuvista, jotta Parley kuluttaa vähemmän akkua.",
+  "storage.powerAutoNote": "Käynnistyy itsestään, kun akun varaus on alle {percent} eikä akkua ladata.",
+  "storage.powerAutoNow": "Päällä nyt: akun varaus on {percent}.",
+  "storage.powerAutoUnknown": "Tämä selain ei kerro akun varauksesta, joten Automaattinen pysyy täällä pois päältä.",
+  "a11y.motion": "Liike ja kontrasti",
+  "a11y.reduceMotion": "Vähennä liikettä",
+  "a11y.reduceMotionSub": "Kytkee pois suurimman osan animaatioista",
+  "a11y.highContrast": "Suuri kontrasti",
+  "a11y.highContrastSub": "Vahvemmat reunat ja teksti",
+  "a11y.textSize": "Tekstin koko",
+  "a11y.sizeDefault": "Oletus",
+  "a11y.sizeLarger": "Suurempi",
+  "a11y.sizeLargest": "Suurin",
+  "a11y.textNote": "Teksti kasvaa koko sovelluksessa.",
+  "help.setupSub": "Nimenne ja kuvanne, tuotavat keskustelut ja ilmoitukset",
+  "help.shortcutsSub": "Haku, uusi keskustelu, arkisto, lähettäminen",
+  "help.questions": "Usein kysyttyjä kysymyksiä",
+  "help.q1": "Miten löydän jonkun?",
+  "help.a1": "Napauta Keskusteluissa kirjoitusnappia ja hae nimellä, käyttäjätunnuksella tai puhelinnumerolla. Henkilö näkyy vain, jos hänellä on Parley-tili.",
+  "help.q2": "Miten aloitan ryhmän?",
+  "help.a2": "Napauta kirjoitusnappia, valitse Uusi ryhmä, valitse henkilöt ja anna ryhmälle nimi.",
+  "help.q3": "Mitä yhteisöt ovat?",
+  "help.a3": "Yhteisöön kuuluu ilmoituskanava, johon vain sen ylläpitäjät kirjoittavat, sekä kaikki ryhmät, jotka jäsenet ovat perustaneet. Liity yhteisöön Yhteisöt-välilehdeltä.",
+  "help.q4": "Miten ajastetut puhelut toimivat?",
+  "help.a4": "Avaa Puhelut ja napauta Ajasta tai napauta Ajasta jonkun tiedoissa. Valitse kenen kanssa, päivä ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa sen kortista kohdassa Tulevat.",
+  "help.q5": "Miten ryhmäpuhelut toimivat?",
+  "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 16 henkilöä.",
+  "help.q6": "Miten piilotan keskustelun?",
+  "help.a6": "Avaa sen tietonäkymä ja kytke päälle Keskustelun lukitus. Keskustelu siirtyy Keskustelujen yläosassa oleviin lukittuihin keskusteluihin, jotka avautuvat PIN-koodillanne.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Valitse osio, jonka asetuksia haluatte nähdä ja muuttaa.",
+  "chats.theme": "Keskustelun teema",
+  "wallpaper.plain": "Yksivärinen",
+  "wallpaper.photo": "Oma kuva",
+  "wallpaper.upload": "Lataa kuva",
+  "wallpaper.change": "Vaihda kuva",
+  "wallpaper.uploading": "Ladataan kuvaa…",
+  "wallpaper.photoSet": "Kuva asetettu keskustelun teemaksi",
+  "wallpaper.photoRemoved": "Kuva poistettu",
+  "wallpaper.remove": "Poista kuva",
+  "privacy.seen": "Mitä muut näkevät",
+  "privacy.seenNote": "Omat yhteystiedot ovat henkilöitä, joiden kanssa olette keskustelleet tai soittaneet.",
+  "privacy.everyoneSub": "Kuka tahansa Parleyssä",
+  "privacy.contactsSub": "Ihmiset, joiden kanssa olette keskustelleet tai soittaneet",
+  "privacy.hiddenSub": "Piilotettu kaikilta",
+  "privacy.noAddSub": "Kukaan ei voi lisätä teitä",
+  "privacy.photoNote": "Ihmiset, jotka eivät näe kuvaanne, näkevät nimenne alkukirjaimet.",
+  "privacy.blockedTitle": "Estetyt",
+  "privacy.blockedNote": "Estetyt henkilöt eivät voi lähettää viestejä, soittaa tai nähdä profiiliänne.",
+  "privacy.howToBlock": "Estääksenne jonkun, avaa hänen keskustelunsa tietonäkymä.",
+  "privacy.unblock": "Poista esto",
+  "privacy.unblockName": "Poista henkilön {name} esto",
+  "notify.style": "Hälytystyyli",
+  "home.invite": "Kutsu ystävä",
+  "home.inviteSub": "Lähetä jollekulle linkki Parleyyn",
+  "home.inviteText": "Liity minun kanssani Parleyyn",
+  "help.feedbackSub": "Kerro tiimille, mikä toimii ja mikä ei",
+  "help.privacy": "Tietosuojakäytäntö",
+  "help.privacySub": "Miten Parley käsittelee tietojasi",
+  "section.manageStorage": "Hallitse tallennustilaa",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kun tämä on pois päältä, kuvat pienennetään ennen lähettämistä.",
+  "storage.device": "Tällä laitteella",
+  "storage.manage": "Hallitse tallennustilaa",
+  "storage.manageSub": "{size} mediaa tällä laitteella",
+  "storage.manageSubNone": "Tälle laitteelle ei ole vielä tallennettu mediaa",
+  "storage.network": "Verkko",
+  "autoDownload.title": "Median automaattinen lataus",
+  "autoDownload.mobile": "Käytettäessä mobiilidataa",
+  "autoDownload.wifi": "Wi-Fi-yhteydessä",
+  "autoDownload.none": "Ei mediaa",
+  "autoDownload.all": "Kaikki media",
+  "autoDownload.photos": "Kuvat",
+  "autoDownload.audio": "Ääni",
+  "autoDownload.videos": "Videot",
+  "autoDownload.documents": "Asiakirjat",
+  "autoDownload.audioSub": "Ääniviestit ja äänitiedostot",
+  "autoDownload.documentsSub": "Säilytetään tällä laitteella, joten ne aukeavat heti",
+  "autoDownload.note": "Oma medianne näkyy aina. Tietokoneet lasketaan aina Wi-Fi-yhteydeksi.",
+  "autoDownload.sheetNote": "Valitut ladataan itsestään tässä verkossa. Muut odottavat napautusta.",
+  "quality.title": "Median lähetyslaatu",
+  "quality.row": "Kuvat ja videot",
+  "quality.standard": "Normaalilaatu",
+  "quality.standardSub": "Pienempi ja nopeampi lähettää, paras mobiilidatalla",
+  "quality.hd": "HD-laatu",
+  "quality.hdSub": "Terävämpi ja noin nelinkertaisen kokoinen",
+  "quality.note": "Jokaisen kuvan ja videon voi silti lähettää toisella tavalla: napauta HD ennen lähettämistä.",
+  "manage.onDevice": "Media tällä laitteella",
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Tämän selaimen Parleylle antama tallennustila: {media} mediaa, {other} muuta dataa, {free} vapaana",
+  "manage.honest": "Poistaminen täällä vapauttaa tilaa vain tältä laitteelta. Tiedostot latautuvat uudelleen, kun avaatte ne.",
+  "manage.review": "Tarkista ja poista kohteita",
+  "manage.large": "Yli 5 MB",
+  "manage.chats": "Keskustelut",
+  "manage.statuses": "Tilapäivitykset",
+  "manage.other": "Other media",
+  "manage.otherSub": "Keskusteluista, joita tämä selain ei ole avannut viime aikoina",
+  "manage.count_one": "{count} tiedosto · {size}",
+  "manage.count_other": "{count} tiedostoa · {size}",
+  "manage.files_one": "{count} tiedosto",
+  "manage.files_other": "{count} tiedostoa",
+  "manage.emptyTitle": "Täällä ei ole vielä mitään",
+  "manage.emptyText": "Avaamanne media säilytetään tällä laitteella, joten sitä ei ladata kahdesti.",
+  "manage.sort": "Lajittele",
+  "manage.largest": "Suurin",
+  "manage.newest": "Uusin",
+  "manage.selectAll": "Valitse kaikki",
+  "manage.selectNone": "Poista valinnat",
+  "manage.selected_one": "{count} valittu · {size}",
+  "manage.selected_other": "{count} valittua · {size}",
+  "manage.delete": "Poista tältä laitteelta",
+  "manage.deleteTitle_one": "Poistetaanko {count} tiedosto tältä laitteelta?",
+  "manage.deleteTitle_other": "Poistetaanko {count} tiedostoa tältä laitteelta?",
+  "manage.deleteBody": "Ne säilyvät keskustelussa. Ne latautuvat uudelleen Parleyn palvelimelta, kun avaatte ne.",
+  "manage.freeUp": "Vapauta tilaa",
+  "manage.freeUpTitle": "Vapautetaanko {size}?",
+  "manage.freeUpBody": "Viestit säilyvät. Tämän keskustelun kuvat, videot, ääniviestit ja asiakirjat poistuvat tältä laitteelta ja latautuvat uudelleen, kun avaatte ne.",
+  "manage.freed": "Vapautettiin {size}",
+  "manage.pick": "Valitse {name}",
+  "manage.chatEmpty": "Tältä keskustelulta ei ole mitään tällä laitteella",
+  "manage.back": "Takaisin kohtaan Hallitse tallennustilaa",
+  "manage.file": "Tiedosto",
+  "section.payments": "Maksut",
+  "home.paymentsSub": "UPI-tunnuksenne maksupyyntöjä varten",
+  "payments.yourId": "UPI-tunnuksenne",
+  "payments.idLabel": "UPI-tunnus",
+  "payments.idPlaceholder": "nimenne@pankki",
+  "payments.idInvalid": "Kirjoita UPI-tunnus muodossa nimi@pankki.",
+  "payments.nameLabel": "Maksajille näytettävä nimi",
+  "payments.sealedNote": "Salattu vain omille laitteillenne. Muut näkevät sen vain maksukorteissa, jotka lähetätte heille.",
+  "payments.saved": "UPI-tunnus tallennettu",
+  "payments.cantSave": "Tämä laite ei voi vielä tallentaa sitä. Avaa Parley toisella laitteellanne ja yritä sitten uudelleen.",
+  "payments.emptyTitle": "Lisää UPI-tunnuksenne",
+  "payments.emptyBody": "Jotta ihmiset voivat maksaa teille maksupyynnöstä omalla UPI-sovelluksellaan. Se on salattu laitteillenne; muut näkevät sen vain korteissa, jotka lähetätte heille.",
+  "payments.add": "Lisää UPI-tunnus",
+  "payments.change": "Vaihda UPI-tunnus",
+  "payments.shownAs": "Näytetään nimellä {name}",
+  "payments.idNote": "Lähettämänne maksupyynnöt sisältävät tämän UPI-tunnuksen salattuna kortissa.",
+  "payments.showQr": "Näytä oma UPI-QR-koodini",
+  "payments.showQrSub": "Koodi, jonka kuka tahansa voi skannata maksaakseen teille",
+  "payments.qrLabel": "UPI-QR-koodi maksuun: {name}",
+  "payments.qrScan": "Skannaa millä tahansa UPI-sovelluksella maksaaksesi",
+  "payments.remove": "Poista UPI-tunnus",
+  "payments.removeTitle": "Poistetaanko UPI-tunnuksenne?",
+  "payments.removeBody": "Se poistetaan kaikilta laitteiltanne. Jo lähettämänne kortit säilyttävät niissä olevan UPI-tunnuksen.",
+  "payments.lockedTitle": "Tallennettu muille laitteillenne",
+  "payments.lockedSub": "Salattu niin, että vain laitteenne voivat lukea sen",
+  "payments.lockedNote": "Se näkyy tässä, kun jokin muu Parley-laitteenne on avoinna ja on lähettänyt tälle avaimen.",
+  "payments.lockedForm": "Tallennettu UPI-tunnuksenne on salattu muille laitteillenne, eikä sitä voi vielä lukea täällä. Avaa Parley jollakin niistä tai kirjoita tunnus tähän.",
+  "payments.howTitle": "Näin maksut toimivat",
+  "payments.how1": "Liitä → Maksu keskustelussa pyytää jotakuta maksamaan teille, jakaa laskun ryhmässä tai maksaa jollekulle. Maksa UPI:lla avaa maksajan oman UPI-sovelluksen summa valmiiksi täytettynä; tietokoneella näytetään skannattava UPI-QR-koodi.",
+  "payments.how2": "Parley ei siirrä rahaa eikä näe maksuja. ”Olen maksanut” ja ”Vastaanotettu” ovat painikkeita, joita ihmiset napauttavat kortissa, joten varmista asia UPI-sovelluksestanne tai pankistanne.",
+  "payments.how3": "Kortit on salattu päästä päähän: palvelin ei koskaan näe summaa, viestiä eikä kenenkään UPI-tunnusta.",
+  "import.auto": "Tiedoston jokainen keskustelu tuodaan kerralla. Parley löytää nimenne jokaisesta.",
+  "import.source.whatsapp": "Valitse viemänne .zip- tai .txt-tiedosto",
+  "import.source.telegram": "Valitse viemänne result.json-tiedosto",
+  "chatBackup.downloaded": "Ladattu",
+  "chats.callLogKeep": "Säilytä, kunnes poistan",
+  "chats.callLogKeepSub": "Puhelut säilyvät, kunnes poistatte ne.",
+  "chats.callLogDay": "1 päivä",
+  "chats.callLogDaySub": "Puhelut poistetaan päivän kuluttua.",
+  "chats.callLogWeek": "1 viikko",
+  "chats.callLogWeekSub": "Puhelut poistetaan viikon kuluttua.",
+  "chats.callLogQuarter": "3 kuukautta",
+  "chats.callLogQuarterSub": "Puhelut poistetaan kolmen kuukauden kuluttua.",
+  "data.downloadAction": "Lataa",
+  "data.started": "Lataus alkoi",
   "data.preparing": "Valmistellaan latausta",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Tila",
+  "notify.statusSub": "Hälytykset, kun joku mainitsee teidät tilapäivityksessä",
+  "notify.outgoingSound": "Lähtevien viestien ääni",
+  "notify.outgoingSoundSub": "Toistaa keskustelun äänen, kun lähetätte viestin",
+  "security.title": "Turvallisuus",
+  "security.notify": "Turvallisuusilmoitukset",
+  "appearance.themeAuto": "Automaattinen",
+  "appearance.themeNote": "Automaattinen seuraa puhelimenne vaaleaa tai tummaa asetusta.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Saatte hälytyksen muille laitteillenne, kun tilillenne kirjaudutaan uudessa paikassa.",
+  "security.alertTitle": "Uusi kirjautuminen tilillenne",
+  "security.alertBody": "{device}. Jos tämä ei ollut te, kirjaa se ulos kohdassa Asetukset → Linkitetyt laitteet.",
+  "strict.group": "Tiukka tila",
+  "strict.title": "Tiukka tila",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Kaikille, jotka voivat joutua kohteeksi: toimittajille, aktivisteille, julkisuuden henkilöille tai ahdistelun kohteeksi joutuneille.",
+  "strict.onNote": "Sen muuttamat asetukset pidetään lukittuina, kun tila on päällä. Kun sen sammutatte, ne palautuvat entiselleen.",
+  "strict.held": "Tiukka tila määrittää tämän. Sammuta se muuttaaksenne tätä.",
+  "strict.heldShort": "Pois päältä, kun tiukka tila on päällä",
+  "strict.askTitle": "Otetaanko tiukka tila käyttöön?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Turvallisuusilmoitukset pysyvät päällä",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Ota käyttöön",
+  "strict.turnedOn": "Tiukka tila on päällä",
+  "strict.turnedOff": "Tiukka tila on pois päältä. Asetuksenne ovat palanneet entiselleen.",
 };

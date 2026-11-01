@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const lo: Translation<typeof en> = {
-  // ເລກຂອງແທັບຄົນ ທີ່ອ່ານອອກສຽງ (shell.tsx).
   "badge_one": "{label}, ມີ {count} ຄຳຂໍລໍຖ້າ",
   "badge_other": "{label}, ມີ {count} ຄຳຂໍລໍຖ້າ",
-  // ຄວາມສົນໃຈທີ່ຄົນເລືອກໄດ້ (lib/meet.ts INTERESTS).
   "interest.music": "ດົນຕີ",
   "interest.cricket": "ຄຣິເກັດ",
   "interest.football": "ຟຸດບານ",
@@ -26,7 +24,6 @@ export const lo: Translation<typeof en> = {
   "interest.gardening": "ການປູກຕົ້ນໄມ້",
   "interest.pets": "ສັດລ້ຽງ",
   "interest.volunteering": "ອາສາສະໝັກ",
-  // ຄວາມສົນໃຈເພີ່ມເຕີມ ທີ່ຕົວແກ້ໄຂພ້ອມສະແດງ (meet-editors.tsx INTEREST_THEMES). ແຕ່ລະອັນຈະສະແດງເມື່ອມີຄີນັ້ນໃນ lib/meet.ts INTERESTS.
   "interest.yoga": "ໂຍຄະ",
   "interest.hiking": "ເດີນປ່າ",
   "interest.cycling": "ຂີ່ລົດຖີບ",
@@ -42,16 +39,14 @@ export const lo: Translation<typeof en> = {
   "interest.cars": "ລົດຍົນ",
   "interest.chess": "ໝາກຮຸກ",
   "interest.learnLanguages": "ການຮຽນພາສາ",
-  // ປະເພດທີ່ຈັດກຸ່ມຄວາມສົນໃຈ.
   "interestGroup.sport": "ກິລາ ແລະ ອອກກຳລັງກາຍ",
   "interestGroup.screen": "ດົນຕີ, ໜັງ ແລະ ເກມ",
   "interestGroup.create": "ສິນລະປະ, ປຶ້ມ ແລະ ສະໄຕລ໌",
   "interestGroup.home": "ອາຫານ, ບ້ານ ແລະ ຄອບຄົວ",
   "interestGroup.learn": "ການຮຽນ ແລະ ການເຮັດວຽກ",
   "interestGroup.world": "ການທ່ອງທ່ຽວ ແລະ ຊຸມຊົນ",
-  within: "ພາຍໃນ {km} ກມ",
-  kmUnder: "ໜ້ອຍກວ່າ 1 ກມ",
-  // ໄລຍະທີ່ຄົ້ນຫາ, ແຕ່ລະໄລຍະເປັນຄຳອະທິບາຍງ່າຍໆ (lib/meet.ts AREA_RANGES). "ທຸກບ່ອນ" ບໍ່ໃຊ້ພື້ນທີ່ເລີຍ.
+  "within": "ພາຍໃນ {km} ກມ",
+  "kmUnder": "ໜ້ອຍກວ່າ 1 ກມ",
   "range.km": "{km} ກມ",
   "range.2": "ຊຸມຊົນໃກ້ບ້ານຂອງທ່ານ",
   "range.10": "ເຂດຂອງທ່ານໃນເມືອງ",
@@ -59,8 +54,6 @@ export const lo: Translation<typeof en> = {
   "range.50": "ໃນເມືອງ ແລະ ເມືອງໃກ້ຄຽງ",
   "range.any": "ທຸກບ່ອນ",
   "range.anyText": "ໄລຍະທາງບໍ່ສຳຄັນ",
-
-  // ການຕັ້ງຄ່າ: ພາສາ ແລະ ຄວາມສົນໃຈ.
   "speak.search": "ຄົ້ນຫາພາສາ",
   "speak.suggested": "ແນະນຳ",
   "speak.yours": "ພາສາຂອງທ່ານ",
@@ -71,8 +64,6 @@ export const lo: Translation<typeof en> = {
   "speak.interests.text": "ເລືອກບາງສິ່ງທີ່ທ່ານມັກ. ຄົນທີ່ມີຄວາມສົນໃຈຄ້າຍກັນຈະເລີ່ມສົນທະນາໄດ້ງ່າຍຂຶ້ນ.",
   "speak.interests.count": "ເລືອກແລ້ວ {count} ຈາກ {max}",
   "speak.interests.upTo": "ເລືອກໄດ້ສູງສຸດ {max}.",
-
-  // ການຕັ້ງຄ່າ: ພື້ນທີ່, ໄລຍະ ແລະ ໃຜສາມາດພົບທ່ານໄດ້.
   "nearby.useLocation": "ໃຊ້ຕຳແໜ່ງຂອງຂ້ອຍ",
   "nearby.locating": "ກຳລັງຊອກຫາທ່ານ…",
   "nearby.denied": "ໂປຣແກຣມທ່ອງເວັບຂອງທ່ານບໍ່ໄດ້ແບ່ງປັນຕຳແໜ່ງ. ໃຫ້ຄົ້ນຫາພື້ນທີ່ຂອງທ່ານແທນ.",
@@ -92,8 +83,6 @@ export const lo: Translation<typeof en> = {
   "visibility.everyoneText": "ທຸກຄົນທີ່ມີພາສາ, ຄວາມສົນໃຈ ຫຼື ພື້ນທີ່ຄືກັນກັບທ່ານ.",
   "visibility.contactsText": "ສະເພາະຄົນທີ່ມີເພື່ອນຮ່ວມກັນກັບທ່ານ.",
   "visibility.nobodyText": "ບໍ່ມີໃຜສາມາດພົບທ່ານໃນໜ້າຄົນໄດ້. ແຊັດຂອງທ່ານບໍ່ໄດ້ຮັບຜົນກະທົບ.",
-
-  // ຄົນອື່ນເຫັນຫຍັງ ແລະ Parley ເກັບຫຍັງໄວ້. ສະແດງໃນການຕັ້ງຄ່າ ແລະ ໃນການຕັ້ງຄ່າ.
   "transparency.title": "ຄົນອື່ນເຫັນຫຍັງ ແລະ Parley ເກັບຫຍັງໄວ້",
   "transparency.shows": "ຄົນອື່ນເຫັນ",
   "transparency.showsText": "ຊື່, ຊື່ຜູ້ໃຊ້, ຮູບ ແລະ ຂໍ້ຄວາມກ່ຽວກັບທ່ານ (ຖ້າເຂົາເຈົ້າເຫັນສິ່ງເຫຼົ່ານັ້ນໄດ້), ຊຸມຊົນຂອງທ່ານ, ພາສາ ແລະ ຄວາມສົນໃຈຂອງທ່ານ.",
@@ -102,16 +91,12 @@ export const lo: Translation<typeof en> = {
   "transparency.why": "ເປັນຫຍັງຈຶ່ງແນະນຳຄົນນີ້",
   "transparency.whyText": "ໃຊ້ພຽງແຕ່ສິ່ງທີ່ຢູ່ໃນໜ້ານີ້ເທົ່ານັ້ນ: ໃກ້ຄຽງ, ພາສາຮ່ວມກັນ, ຄວາມສົນໃຈຮ່ວມກັນ ແລະ ເພື່ອນຮ່ວມກັນ. ທຸກຄຳແນະນຳຈະບອກວ່າກົງກັບອັນໃດໃນນີ້.",
   "transparency.export": "ດາວໂຫຼດຂໍ້ມູນ Meet ຂອງຂ້ອຍ",
-
-  // ການຕັ້ງຄ່າ → ພົບຄົນ.
   "section.title": "ພົບຄົນ",
   "section.sub": "ຊອກຫາຄົນຕາມພາສາ, ພື້ນທີ່ ແລະ ຄວາມສົນໃຈ",
   "section.languages": "ພາສາ",
   "section.interests": "ຄວາມສົນໃຈ",
   "section.area": "ພື້ນທີ່ຂອງທ່ານ",
   "section.none": "ບໍ່ໄດ້ຕັ້ງ",
-
-  // ໜ້າຄົນ.
   "people.title": "ຄົນ",
   "people.forYou": "ສຳລັບທ່ານ",
   "people.requests": "ຄຳຂໍ",
@@ -131,8 +116,6 @@ export const lo: Translation<typeof en> = {
   "people.loading": "ກຳລັງຊອກຫາຄົນ…",
   "people.loadFailed": "ບໍ່ສາມາດໂຫຼດຄົນໄດ້. ກວດການເຊື່ອມຕໍ່ ແລະ ລອງໃໝ່.",
   "people.retry": "ລອງໃໝ່",
-
-  // ບັດຂອງຄົນ.
   "card.away": "ຫ່າງ {km} ກມ",
   "card.nearAway": "ຫ່າງໜ້ອຍກວ່າ 1 ກມ",
   "card.sayHi": "ທັກທາຍ",
@@ -140,20 +123,16 @@ export const lo: Translation<typeof en> = {
   "card.requested": "ສົ່ງຄຳຂໍແລ້ວ",
   "card.takeBack": "ຖອນຄືນ",
   "card.why": "ເປັນຫຍັງທ່ານຈຶ່ງເຫັນ {name}",
-
-  // ເຫດຜົນທີ່ແນະນຳ, ໃນພາສາຂອງຜູ້ອ່ານ.
   "reason.nearby": "ຫ່າງຈາກທ່ານ {km} ກມ",
   "reason.nearbyUnder": "ຫ່າງຈາກທ່ານໜ້ອຍກວ່າ 1 ກມ",
   "reason.language": "ເວົ້າ {languages}",
   "reason.interest": "ມັກ {interests}",
   "reason.mutual_one": "ມີເພື່ອນຮ່ວມກັນ 1 ຄົນ",
   "reason.mutual_other": "ມີເພື່ອນຮ່ວມກັນ {count} ຄົນ",
-
-  // ທັກທາຍ.
   "sayHi.title": "ທັກທາຍ {name}",
   "sayHi.text": "ເພີ່ມຂໍ້ຄວາມສັ້ນໆໄດ້ຖ້າຕ້ອງການ. {name} ສາມາດຕອບຮັບ ຫຼື ປະຕິເສດໄດ້. ຖ້າເຂົາເຈົ້າປະຕິເສດ ຈະບໍ່ມີໃຜຮູ້, ແລະ ທ່ານສາມາດຂໍອີກຄັ້ງຫຼັງຈາກ {days} ວັນ.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "ເຂົາເຈົ້າຍອມຮັບ ຫຼື ປະຕິເສດໄດ້. ຖ້າປະຕິເສດ, ເລື່ອງກໍຈົບລົງແຕ່ນັ້ນ, ແລະ ທ່ານຂໍໃໝ່ໄດ້ຫຼັງຈາກ {days} ມື້.",
+  "sayHi.noteLabel": "ເພີ່ມບັນທຶກສັ້ນໆໄດ້ຕາມຕ້ອງການ",
   "sayHi.note": "ຂໍ້ຄວາມຂອງທ່ານ",
   "sayHi.notePlaceholder": "ທ່ານຢາກລົມເລື່ອງຫຍັງ?",
   "sayHi.count": "{count} ຈາກ {max}",
@@ -162,8 +141,6 @@ export const lo: Translation<typeof en> = {
   "sayHi.sent": "ສົ່ງຄຳຂໍໄປຫາ {name} ແລ້ວ.",
   "sayHi.cancel": "ຍົກເລີກ",
   "sayHi.whyTitle": "ເປັນຫຍັງທ່ານຈຶ່ງເຫັນ {name}",
-
-  // ຄຳຂໍ.
   "requests.incoming": "ຂໍລົມນຳ",
   "requests.outgoing": "ທ່ານຂໍ",
   "requests.waiting": "ລໍຖ້າຄຳຕອບ",
@@ -182,15 +159,9 @@ export const lo: Translation<typeof en> = {
   "requests.emptyText": "ເມື່ອມີຄົນຂໍລົມນຳ ຈະປາກົດຢູ່ທີ່ນີ້. ຄຳຂໍທີ່ທ່ານສົ່ງກໍຈະສະແດງທີ່ນີ້ເຊັ່ນກັນ.",
   "requests.openChat": "ເປີດແຊັດ",
   "requests.more": "ຕົວເລືອກເພີ່ມເຕີມ",
-
-  // ເຊື່ອງຄົນໄວ້ຊົ່ວຄາວ.
   "hidden": "{name} ຈະບໍ່ຖືກແນະນຳເປັນເວລາ {days} ວັນ.",
-
-  // ການແຈ້ງເຕືອນທີ່ປະກາດຄຳຂໍ.
   "push.title": "{name} ຢາກລົມນຳ",
   "push.body": "ເປີດຄົນ ເພື່ອຕອບ",
-
-  // ແປຂໍ້ຄວາມ.
   "translate.action": "ແປ",
   "translate.showOriginal": "ສະແດງຕົ້ນສະບັບ",
   "translate.showTranslation": "ສະແດງການແປ",

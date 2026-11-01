@@ -2,10 +2,10 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const sl: Translation<typeof en> = {
-  badge_one: "{label}, {count} zahteva čaka",
-  badge_two: "{label}, {count} zahtevi čakata",
-  badge_few: "{label}, {count} zahteve čakajo",
-  badge_other: "{label}, {count} zahtev čaka",
+  "badge_one": "{label}, {count} zahteva čaka",
+  "badge_other": "{label}, {count} zahtev čaka",
+  "badge_two": "{label}, {count} zahtevi čakata",
+  "badge_few": "{label}, {count} zahteve čakajo",
   "interest.music": "Glasba",
   "interest.cricket": "Kriket",
   "interest.football": "Nogomet",
@@ -29,11 +29,11 @@ export const sl: Translation<typeof en> = {
   "interest.yoga": "Joga",
   "interest.hiking": "Pohodništvo",
   "interest.cycling": "Kolesarjenje",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Ples",
   "interest.singing": "Petje",
   "interest.tv": "TV oddaje",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Pisanje",
   "interest.fashion": "Moda",
   "interest.science": "Znanost",
@@ -47,16 +47,15 @@ export const sl: Translation<typeof en> = {
   "interestGroup.home": "Hrana, dom in družina",
   "interestGroup.learn": "Učenje in delo",
   "interestGroup.world": "Potovanja in skupnost",
-  within: "Znotraj {km} km",
-  kmUnder: "Manj kot 1 km",
-  "range.km": "{km} km",
+  "within": "Znotraj {km} km",
+  "kmUnder": "Manj kot 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Vaša soseska",
   "range.10": "Vaš del mesta",
   "range.25": "Vaše mesto",
   "range.50": "Vaše mesto in bližnji kraji",
   "range.any": "Kjerkoli",
   "range.anyText": "Razdalja ni pomembna",
-
   "speak.search": "Išči jezike",
   "speak.suggested": "Hitra izbira",
   "speak.yours": "Vaši jeziki",
@@ -67,7 +66,6 @@ export const sl: Translation<typeof en> = {
   "speak.interests.text": "Izberite nekaj stvari, ki vam ugajajo. Z osebami, ki imajo enake interese, se je lažje začeti pogovarjati.",
   "speak.interests.count": "Izbrano: {count} od {max}",
   "speak.interests.upTo": "Izberite največ {max}.",
-
   "nearby.useLocation": "Uporabi mojo lokacijo",
   "nearby.locating": "Iščem vas…",
   "nearby.denied": "Vaš brskalnik ne deli vaše lokacije. Raje poiščite svoje območje.",
@@ -87,7 +85,6 @@ export const sl: Translation<typeof en> = {
   "visibility.everyoneText": "Kdorkoli si z vami deli jezik, interes ali območje.",
   "visibility.contactsText": "Samo osebe, ki si z vami delijo prijatelja.",
   "visibility.nobodyText": "Nihče vas ne more najti med Ljudmi. Vaši klepeti ostanejo nespremenjeni.",
-
   "transparency.title": "Kaj drugi vidijo in kaj Parley shrani",
   "transparency.shows": "Drugi vidijo",
   "transparency.showsText": "Vaše ime, uporabniško ime, fotografijo in kratek opis (če to lahko vidijo), vašo sosesko, vaše jezike in interese.",
@@ -96,14 +93,12 @@ export const sl: Translation<typeof en> = {
   "transparency.why": "Zakaj je oseba predlagana",
   "transparency.whyText": "Uporabi se samo to, kar je na tej strani: bližina, skupni jeziki, skupni interesi in skupni prijatelji. Vsak predlog pove, po čem se ujema.",
   "transparency.export": "Prenesi moje podatke o spoznavanju ljudi",
-
   "section.title": "Spoznavanje ljudi",
   "section.sub": "Iščite ljudi po jeziku, območju in interesih",
   "section.languages": "Jeziki",
   "section.interests": "Interesi",
   "section.area": "Vaše območje",
   "section.none": "Ni nastavljeno",
-
   "people.title": "Ljudje",
   "people.forYou": "Za vas",
   "people.requests": "Zahteve",
@@ -123,7 +118,6 @@ export const sl: Translation<typeof en> = {
   "people.loading": "Iščem osebe…",
   "people.loadFailed": "Osebe ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.",
   "people.retry": "Poskusi znova",
-
   "card.away": "{km} km stran",
   "card.nearAway": "Manj kot 1 km stran",
   "card.sayHi": "Pozdravi",
@@ -131,20 +125,18 @@ export const sl: Translation<typeof en> = {
   "card.requested": "Zahteva poslana",
   "card.takeBack": "Prekliči zahtevo",
   "card.why": "Zakaj vidite {name}",
-
   "reason.nearby": "{km} km od vas",
   "reason.nearbyUnder": "Manj kot 1 km od vas",
   "reason.language": "Govori {languages}",
   "reason.interest": "Zanimanja: {interests}",
   "reason.mutual_one": "1 skupni prijatelj",
+  "reason.mutual_other": "{count} skupnih prijateljev",
   "reason.mutual_two": "2 skupna prijatelja",
   "reason.mutual_few": "{count} skupni prijatelji",
-  "reason.mutual_other": "{count} skupnih prijateljev",
-
   "sayHi.title": "Pozdravite {name}",
   "sayHi.text": "Če želite, dodajte kratko sporočilo. {name} lahko sprejme ali zavrne. Če reče ne, nihče drug ne bo obveščen, zahtevo pa lahko ponovno pošljete čez {days} dni.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Oseba lahko sprejme ali zavrne. Zavrnitev ostane med vama, zahtevo pa lahko znova pošljete čez {days} dni.",
+  "sayHi.noteLabel": "Če želite, dodajte kratko sporočilo",
   "sayHi.note": "Vaše sporočilo",
   "sayHi.notePlaceholder": "O čem bi se radi pogovarjali?",
   "sayHi.count": "{count} od {max}",
@@ -153,7 +145,6 @@ export const sl: Translation<typeof en> = {
   "sayHi.sent": "Zahteva je poslana osebi {name}.",
   "sayHi.cancel": "Prekliči",
   "sayHi.whyTitle": "Zakaj vidite {name}",
-
   "requests.incoming": "Želi se pogovarjati",
   "requests.outgoing": "Vi ste zaprosili",
   "requests.waiting": "Čaka na odgovor",
@@ -172,12 +163,9 @@ export const sl: Translation<typeof en> = {
   "requests.emptyText": "Ko nekdo želi klepetati, se prikaže tukaj. Tukaj so prikazane tudi zahteve, ki jih pošljete vi.",
   "requests.openChat": "Odpri klepet",
   "requests.more": "Več možnosti",
-
   "hidden": "{name} ne bo predlagan/a za {days} dni.",
-
   "push.title": "{name} se želi pogovarjati",
   "push.body": "Odprite Ljudi za odgovor",
-
   "translate.action": "Prevedi",
   "translate.showOriginal": "Pokaži izvirnik",
   "translate.showTranslation": "Pokaži prevod",

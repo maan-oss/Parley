@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const th: Translation<typeof en> = {
-  gone: "แชทนี้ไม่อยู่ที่นี่อีกต่อไป",
-  lockedChat: "แชทที่ล็อก",
-  groupInfo: "ข้อมูลกลุ่ม",
-  contactInfo: "ข้อมูลผู้ติดต่อ",
-  channelInfo: "ข้อมูลช่อง",
-  backToChat: "กลับไปยังแชท",
-  them: "เขา",
-  admin: "ผู้ดูแล",
-  memberAdmin: "{name} ผู้ดูแล",
-  members_one: "สมาชิก {count} คน",
-  members_other: "สมาชิก {count} คน",
+  "gone": "แชทนี้ไม่อยู่ที่นี่อีกต่อไป",
+  "lockedChat": "แชทที่ล็อก",
+  "groupInfo": "ข้อมูลกลุ่ม",
+  "contactInfo": "ข้อมูลผู้ติดต่อ",
+  "channelInfo": "ข้อมูลช่อง",
+  "backToChat": "กลับไปยังแชท",
+  "them": "เขา",
+  "admin": "ผู้ดูแล",
+  "memberAdmin": "{name} ผู้ดูแล",
+  "members_one": "สมาชิก {count} คน",
+  "members_other": "สมาชิก {count} คน",
   "subtitle.group_one": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.group_other": "กลุ่ม · สมาชิก {count} คน",
   "subtitle.channel_one": "ช่อง · สมาชิก {count} คน",
   "subtitle.channel_other": "ช่อง · สมาชิก {count} คน",
-  partOf: "อยู่ใน {name}",
-  editName: "แก้ไขชื่อกลุ่ม",
-  editDescription: "แก้ไขคำอธิบายกลุ่ม",
+  "partOf": "อยู่ใน {name}",
+  "editName": "แก้ไขชื่อกลุ่ม",
+  "editDescription": "แก้ไขคำอธิบายกลุ่ม",
   "description.add": "เพิ่มคำอธิบายกลุ่ม",
   "description.addHint": "บอกให้ทุกคนรู้ว่ากลุ่มนี้มีไว้ทำอะไร",
-  groupName: "ชื่อกลุ่ม",
-  groupDescription: "คำอธิบายกลุ่ม",
-  descriptionLabel: "คำอธิบาย",
-  descriptionHint: "สมาชิกทุกคนในกลุ่มจะเห็นคำอธิบาย และทุกคนที่เปิดลิงก์เชิญของกลุ่มก็จะเห็นด้วย",
+  "groupName": "ชื่อกลุ่ม",
+  "groupDescription": "คำอธิบายกลุ่ม",
+  "descriptionLabel": "คำอธิบาย",
+  "descriptionHint": "สมาชิกทุกคนในกลุ่มจะเห็นคำอธิบาย และทุกคนที่เปิดลิงก์เชิญของกลุ่มก็จะเห็นด้วย",
   "photo.updated": "อัปเดตรูปกลุ่มแล้ว",
   "photo.removed": "นำรูปกลุ่มออกแล้ว",
   "action.audio": "เสียง",
   "action.video": "วิดีโอ",
   "action.schedule": "นัดเวลา",
   "action.addPeople": "เพิ่มคน",
-  addNoMatch: "ไม่พบใครบน Parley ที่ตรงกับคำค้นนี้",
-  added: "เพิ่ม {name} แล้ว",
-  addedSomeone: "เพิ่มเขาแล้ว",
-  shortcutAdded: "เพิ่มทางลัดในแชทแล้ว",
-  shortcutHint: "แสดงที่ด้านบนของแชท",
-  disappearingAfter: "หลังจาก {length}",
-  permissions: "สิทธิ์ของกลุ่ม",
-  export: "ส่งออกแชท",
+  "addNoMatch": "ไม่พบใครบน Parley ที่ตรงกับคำค้นนี้",
+  "added": "เพิ่ม {name} แล้ว",
+  "addedSomeone": "เพิ่มเขาแล้ว",
+  "shortcutAdded": "เพิ่มทางลัดในแชทแล้ว",
+  "shortcutHint": "แสดงที่ด้านบนของแชท",
+  "disappearingAfter": "หลังจาก {length}",
+  "permissions": "สิทธิ์ของกลุ่ม",
+  "export": "ส่งออกแชท",
   "joinApproval.title": "อนุมัติสมาชิกใหม่",
   "joinApproval.onHint": "ผู้ที่เข้าร่วมผ่านลิงก์ต้องรอให้ผู้ดูแลอนุมัติก่อน",
   "joinApproval.offHint": "ทุกคนที่มีลิงก์เชิญเข้าร่วมได้",
@@ -52,8 +52,8 @@ export const th: Translation<typeof en> = {
   "privacy.onHint": "ปิดการส่งออก การส่งต่อ และการบันทึกสื่อในแชทนี้",
   "privacy.offHint": "หยุดการส่งออก การส่งต่อ และการบันทึกสื่อจากแชทนี้",
   "privacy.adminsOnly": "เฉพาะผู้ดูแลเท่านั้นที่เปลี่ยนได้",
-  exported: "ส่งออกแชทแล้ว",
-  exportFile: "{name} - ส่งออกแชท.txt",
+  "exported": "ส่งออกแชทแล้ว",
+  "exportFile": "{name} - ส่งออกแชท.txt",
   "media.title": "สื่อ ลิงก์ และเอกสาร",
   "media.none": "ยังไม่มีการแชร์รูปภาพ",
   "media.photos_one": "รูปภาพ {count} รูป",
@@ -71,6 +71,13 @@ export const th: Translation<typeof en> = {
   "encryption.explain": "เปรียบเทียบตัวเลขเหล่านี้กับ {name} บนโทรศัพท์ของเขา หากตรงกัน มีเพียงคุณสองคนเท่านั้นที่อ่านแชทนี้ได้",
   "encryption.working": "กำลังคำนวณหมายเลข…",
   "encryption.failed": "ไม่สามารถคำนวณหมายเลขได้ กรุณาลองอีกครั้งในอีกสักครู่",
+  "encryption.groupTitle": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end",
+  "encryption.groupExplain": "มีเพียงคนในกลุ่มนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้ แม้แต่เซิร์ฟเวอร์ของ Parley ก็ทำไม่ได้",
+  "encryption.groupSealed": "เข้ารหัสแบบ end-to-end",
+  "encryption.groupMessages": "ข้อความ รูปภาพ วิดีโอ ข้อความเสียง และเอกสาร",
+  "encryption.groupPolls": "โพลและตำแหน่งที่แชร์",
+  "encryption.groupCalls": "การโทรด้วยเสียงและวิดีโอ",
+  "encryption.groupName": "ชื่อและคำอธิบายของกลุ่ม",
   "block.title": "บล็อก {name} ไหม?",
   "block.body": "เขาจะไม่สามารถส่งข้อความหรือโทรหาคุณได้ และคุณจะไม่เห็นการอัปเดตของกันและกัน",
   "block.action": "บล็อก",
@@ -178,7 +185,7 @@ export const th: Translation<typeof en> = {
   "media.emptyDocsText": "เอกสารที่แชร์ในแชทนี้จะแสดงที่นี่",
   "media.emptyLinks": "ยังไม่มีลิงก์",
   "media.emptyLinksText": "ลิงก์ที่ส่งในแชทนี้จะแสดงที่นี่",
-  starredNone: "ไม่มี",
+  "starredNone": "ไม่มี",
   "bannerView": "ดูแบนเนอร์ของ {name}",
   "section.chat": "การตั้งค่าแชท",
   "section.privacy": "ความเป็นส่วนตัวและความปลอดภัย",
@@ -303,55 +310,48 @@ export const th: Translation<typeof en> = {
   "delete.reportText": "แจ้ง Parley ว่ามีปัญหาอะไร แล้วจึงลบแชท",
   "delete.groupReport": "รายงาน ออก และลบ",
   "delete.groupReportText": "แจ้ง Parley ว่ามีปัญหาอะไร ก่อนที่คุณจะออก",
-  "encryption.groupTitle": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end",
-  "encryption.groupExplain": "มีเพียงคนในกลุ่มนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้ แม้แต่เซิร์ฟเวอร์ของ Parley ก็ทำไม่ได้",
-  "encryption.groupSealed": "เข้ารหัสแบบ end-to-end",
-  "encryption.groupMessages": "ข้อความ รูปภาพ วิดีโอ ข้อความเสียง และเอกสาร",
-  "encryption.groupPolls": "โพลและตำแหน่งที่แชร์",
-  "encryption.groupCalls": "การโทรด้วยเสียงและวิดีโอ",
-  "encryption.groupName": "ชื่อและคำอธิบายของกลุ่ม",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "การแจ้งเตือน",
+  "notify.tone": "เสียงข้อความ",
+  "notify.default": "ค่าเริ่มต้น ({name})",
+  "notify.silent": "เงียบ",
+  "notify.silentHint": "ไม่มีเสียงหรือการสั่น การแจ้งเตือนจะเข้ามาแบบเงียบๆ",
+  "notify.play": "เล่น {name}",
+  "notify.vibrate": "การสั่น",
+  "notify.vibrateDefault": "ค่าเริ่มต้น",
+  "notify.vibrateOff": "ปิด",
+  "notify.vibrateShort": "สั้น",
+  "notify.vibrateLong": "ยาว",
+  "notify.vibrateNone": "อุปกรณ์นี้ไม่สั่นสำหรับ Parley แต่ตัวเลือกนี้ยังใช้กับโทรศัพท์ของคุณ",
+  "notify.vibrateHint": "ข้อความในแชทนี้จะสั่นแบบนี้ขณะเปิด Parley อยู่ และการแจ้งเตือนก็สั่นเช่นกันหากโทรศัพท์รองรับ",
+  "notify.summary": "{tone} · การสั่น {vibration}",
+  "notify.note": "สำหรับแชทนี้เท่านั้น บนอุปกรณ์ทุกเครื่องของคุณ การแจ้งเตือนขณะปิด Parley จะใช้เสียงของโทรศัพท์เอง และจะเข้ามาแบบเงียบๆ เมื่อตั้งแชทเป็นเงียบ",
+  "common.title_one": "{count} กลุ่มที่มีร่วมกัน",
+  "common.title_other": "{count} กลุ่มที่มีร่วมกัน",
+  "common.none": "ไม่มีกลุ่มที่มีร่วมกัน",
+  "common.create": "สร้างกลุ่มกับ {name}",
+  "common.all_one": "ดูทั้งหมด {count}",
+  "common.all_other": "ดูทั้งหมด {count}",
+  "common.less": "แสดงน้อยลง",
+  "common.justYou": "คุณและ {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "ปฏิกิริยา",
+  "encryption.groupOpen": "ยังไม่ได้เข้ารหัสแบบ end-to-end: รูปกลุ่ม รายชื่อสมาชิกและผู้ดูแล และข้อความที่ปักหมุด (ไม่รวมเนื้อหาข้อความ)",
+  "encryption.tabCode": "รหัส",
+  "encryption.tabScan": "สแกน",
+  "encryption.qrLabel": "หมายเลขความปลอดภัยของคุณกับ {name} ในรูปแบบรหัส QR",
+  "encryption.explainScan": "สแกนรหัสบนโทรศัพท์ของ {name} หรือเปรียบเทียบตัวเลข หากตรงกัน แสดงว่าเฉพาะคุณสองคนเท่านั้นที่อ่านแชทนี้ได้",
+  "encryption.verified": "ยืนยันแล้ว",
+  "encryption.unverify": "ล้าง",
+  "encryption.markVerified": "ทำเครื่องหมายว่ายืนยันแล้ว",
+  "encryption.pointCamera": "ส่องกล้องไปที่รหัสบนโทรศัพท์ของ {name}",
+  "encryption.scanAgain": "สแกนอีกครั้ง",
+  "encryption.scan.match": "ยืนยันหมายเลขความปลอดภัยแล้ว",
+  "encryption.scan.matchBody": "ตรงกับของ {name} ไม่มีใครอยู่ระหว่างคุณสองคน",
+  "encryption.scan.mismatch": "ตัวเลขไม่ตรงกัน",
+  "encryption.scan.mismatchBody": "ตรวจสอบว่าเป็นรหัสจากแชทของ {name} กับคุณ หากคนใดคนหนึ่งเพิ่งลงชื่อเข้าใช้ที่อื่น ให้ปิดหน้านี้แล้วเปิดใหม่บนโทรศัพท์ทั้งสองเครื่อง",
+  "encryption.scan.other": "นั่นไม่ใช่หมายเลขความปลอดภัย",
+  "encryption.scan.otherBody": "ขอให้ {name} เปิดหมายเลขความปลอดภัยของแชทของคุณและแสดงรหัส",
+  "encryption.scan.noCamera": "ใช้กล้องไม่ได้",
+  "encryption.scan.noCameraBody": "อนุญาตให้ Parley ใช้กล้อง หรือเปรียบเทียบตัวเลขกับ {name} แทน",
 };

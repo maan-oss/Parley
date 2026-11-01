@@ -184,4 +184,6 @@ export const ta: Translation<typeof en> = {
   "safety.stay": "இருக்கட்டும்",
   "safety.quiet": "நீங்கள் முடிவு செய்யும் வரை இதன் செய்திகள் மறைந்திருக்கும், ஒலியும் எழுப்பாது.",
   "safety.left": "நீங்கள் குழுவிலிருந்து வெளியேறினீர்கள்",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

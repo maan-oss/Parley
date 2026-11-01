@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const kn: Translation<typeof en> = {
-  privacyButton: "ಸ್ಟೇಟಸ್ ಗೌಪ್ಯತೆ",
-  newText: "ಹೊಸ ಪಠ್ಯ ಅಪ್‌ಡೇಟ್",
+  "privacyButton": "ಸ್ಟೇಟಸ್ ಗೌಪ್ಯತೆ",
+  "newText": "ಹೊಸ ಪಠ್ಯ ಅಪ್‌ಡೇಟ್",
   "mine.title": "ನನ್ನ ಸ್ಟೇಟಸ್",
   "mine.label_one": "ನನ್ನ ಸ್ಟೇಟಸ್, {count} ಅಪ್‌ಡೇಟ್",
   "mine.label_other": "ನನ್ನ ಸ್ಟೇಟಸ್, {count} ಅಪ್‌ಡೇಟ್‌ಗಳು",
@@ -12,19 +12,19 @@ export const kn: Translation<typeof en> = {
   "mine.summary_other": "{count} ಅಪ್‌ಡೇಟ್‌ಗಳು · {time}",
   "mine.tapToAdd": "ಸ್ಟೇಟಸ್ ಅಪ್‌ಡೇಟ್ ಸೇರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
   "mine.addMore": "ನನ್ನ ಸ್ಟೇಟಸ್‌ಗೆ ಸೇರಿಸಿ",
-  recent: "ಇತ್ತೀಚಿನ ಅಪ್‌ಡೇಟ್‌ಗಳು",
-  viewed: "ನೋಡಿದ ಅಪ್‌ಡೇಟ್‌ಗಳು",
-  muted: "ಮ್ಯೂಟ್ ಮಾಡಿದ ಅಪ್‌ಡೇಟ್‌ಗಳು",
+  "recent": "ಇತ್ತೀಚಿನ ಅಪ್‌ಡೇಟ್‌ಗಳು",
+  "viewed": "ನೋಡಿದ ಅಪ್‌ಡೇಟ್‌ಗಳು",
+  "muted": "ಮ್ಯೂಟ್ ಮಾಡಿದ ಅಪ್‌ಡೇಟ್‌ಗಳು",
   "empty.title": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಿಂದ ಇನ್ನೂ ಯಾವುದೇ ಅಪ್‌ಡೇಟ್‌ಗಳಿಲ್ಲ",
   "empty.text": "ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಆಲೋಚನೆ, ಫೋಟೋ ಅಥವಾ ಸಣ್ಣ ವೀಡಿಯೊ ಹಂಚಿಕೊಳ್ಳಿ.",
-  mute: "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ",
-  unmute: "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
-  mutedToast: "{name} ಅವರ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ",
-  unmutedToast: "{name} ಅವರ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ",
-  newUpdate: "ಹೊಸ ಅಪ್‌ಡೇಟ್",
+  "mute": "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ",
+  "unmute": "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
+  "mutedToast": "{name} ಅವರ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ",
+  "unmutedToast": "{name} ಅವರ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ",
+  "newUpdate": "ಹೊಸ ಅಪ್‌ಡೇಟ್",
   "tile.photo": "ಫೋಟೋ ಅಪ್‌ಡೇಟ್",
   "tile.video": "ವೀಡಿಯೊ ಅಪ್‌ಡೇಟ್",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} ಅಪ್‌ಡೇಟ್",
   "tile.labelMany_other": "{name}: {what}, {count} ಅಪ್‌ಡೇಟ್‌ಗಳು",
   "tile.more": "{name} ಅವರ ಇನ್ನಷ್ಟು",
@@ -72,7 +72,7 @@ export const kn: Translation<typeof en> = {
   "story.views_other": "{count} ವೀಕ್ಷಣೆಗಳು",
   "story.reactions_one": "{count} ಪ್ರತಿಕ್ರಿಯೆ",
   "story.reactions_other": "{count} ಪ್ರತಿಕ್ರಿಯೆಗಳು",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ತ್ವರಿತ ಪ್ರತಿಕ್ರಿಯೆಗಳು",
   "story.reactWith": "{emoji} ನೊಂದಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಿ",
   "story.moreReactions": "ಇನ್ನಷ್ಟು ಪ್ರತಿಕ್ರಿಯೆಗಳು",
@@ -123,22 +123,11 @@ export const kn: Translation<typeof en> = {
   "mine.retryLabel": "ನನ್ನ ಸ್ಟೇಟಸ್: ಒಂದು ಅಪ್‌ಡೇಟ್ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "mine.discard": "ಕಳುಹಿಸಲಾಗದ ಅಪ್‌ಡೇಟ್ ತ್ಯಜಿಸಿ",
   "time.justNow": "ಈಗಷ್ಟೇ",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "ಹಂಚಿಕೊಳ್ಳದೆ ಮುಚ್ಚಿ",
   "compose.emoji": "ಎಮೋಜಿ",
   "compose.font": "ಫಾಂಟ್: {name}",
   "compose.backgrounds": "ಹಿನ್ನೆಲೆಗಳು",
-  "compose.audience": "ಇದನ್ನು ಯಾರು ನೋಡಬಹುದು: {audience}",
-  "compose.tooLongTitle": "ಈ ವೀಡಿಯೊ {length} ಉದ್ದವಿದೆ",
-  "compose.tooLongText": "ವೀಡಿಯೊ ಅಪ್‌ಡೇಟ್‌ಗಳು {max} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ ಇರಬಹುದು. ಚಿಕ್ಕ ಕ್ಲಿಪ್ ಆಯ್ಕೆಮಾಡಿ.",
-  "compose.chooseAnother": "ಬೇರೆ ವೀಡಿಯೊ ಆಯ್ಕೆಮಾಡಿ",
-  "font.sans": "ಸರಳ",
-  "font.serif": "ಸೆರಿಫ್",
-  "font.hand": "ಕೈಬರಹ",
-  "font.condensed": "ಕಿರಿದಾದ",
-  "font.mono": "ಟೈಪ್‌ರೈಟರ್",
-  "story.more": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
-  "story.message": "{name} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
   "bg.teal": "ನೀಲಿ-ಹಸಿರು",
   "bg.green": "ಹಸಿರು",
   "bg.blue": "ನೀಲಿ",
@@ -152,98 +141,109 @@ export const kn: Translation<typeof en> = {
   "bg.slate": "ಸ್ಲೇಟ್",
   "bg.midnight": "ಗಾಢ ನೀಲಿ",
   "bg.cream": "ಕ್ರೀಮ್",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ಇದನ್ನು ಯಾರು ನೋಡಬಹುದು: {audience}",
+  "compose.tooLongTitle": "ಈ ವೀಡಿಯೊ {length} ಉದ್ದವಿದೆ",
+  "compose.tooLongText": "ವೀಡಿಯೊ ಅಪ್‌ಡೇಟ್‌ಗಳು {max} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ ಇರಬಹುದು. ಚಿಕ್ಕ ಕ್ಲಿಪ್ ಆಯ್ಕೆಮಾಡಿ.",
+  "compose.chooseAnother": "ಬೇರೆ ವೀಡಿಯೊ ಆಯ್ಕೆಮಾಡಿ",
+  "font.sans": "ಸರಳ",
+  "font.serif": "ಸೆರಿಫ್",
+  "font.hand": "ಕೈಬರಹ",
+  "font.condensed": "ಕಿರಿದಾದ",
+  "font.mono": "ಟೈಪ್‌ರೈಟರ್",
+  "story.more": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
+  "story.message": "{name} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "story.collageFrom_one": "{name} ಅವರ {count} ಫೋಟೋದ ಕೊಲಾಜ್",
+  "story.collageFrom_other": "{name} ಅವರ {count} ಫೋಟೋಗಳ ಕೊಲಾಜ್",
+  "tile.voice": "ಧ್ವನಿ ಅಪ್‌ಡೇಟ್",
+  "tile.collage": "ಕೊಲಾಜ್ ಅಪ್‌ಡೇಟ್",
+  "compose.removeLink": "ಲಿಂಕ್‌ನ ಪೂರ್ವವೀಕ್ಷಣೆ ತೆಗೆದುಹಾಕಿ",
+  "compose.videoSmaller": "ಚಿಕ್ಕದಾಗಿಸಿದ ನಂತರ ಸುಮಾರು {size}",
+  "mention.list": "ಉಲ್ಲೇಖಿಸಬಹುದಾದ ಜನರು",
+  "mention.add": "ಯಾರನ್ನಾದರೂ ಉಲ್ಲೇಖಿಸಿ",
+  "mention.you": "ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
+  "mention.alert": "{name} ಅವರು ತಮ್ಮ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
+  "mention.alertBody": "ಸ್ಟೇಟಸ್ ಅಪ್‌ಡೇಟ್",
+  "reshare.from": "{name} ಅವರಿಂದ ಮರುಹಂಚಿಕೆ",
+  "reshare.button": "ಮರುಹಂಚಿಕೊಳ್ಳಿ",
+  "reshare.failed": "ಮರುಹಂಚಿಕೊಳ್ಳಲು ಆ ಅಪ್‌ಡೇಟ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
+  "reshare.gone": "ಆ ಅಪ್‌ಡೇಟ್ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ.",
+  "sticker.add": "ಪ್ರಶ್ನೆ ಅಥವಾ ಪೋಲ್ ಸೇರಿಸಿ",
+  "sticker.title": "ಸ್ಟಿಕ್ಕರ್ ಸೇರಿಸಿ",
+  "sticker.editTitle": "ಸ್ಟಿಕ್ಕರ್ ಬದಲಿಸಿ",
+  "sticker.remove": "ಸ್ಟಿಕ್ಕರ್ ತೆಗೆದುಹಾಕಿ",
+  "sticker.kind": "ಸ್ಟಿಕ್ಕರ್",
+  "sticker.question": "ಪ್ರಶ್ನೆ",
+  "sticker.poll": "ಪೋಲ್",
+  "sticker.questionDefault": "ನನ್ನನ್ನು ಏನಾದರೂ ಕೇಳಿ",
+  "sticker.questionLabel": "ನಿಮ್ಮ ಪ್ರಶ್ನೆ",
+  "sticker.questionNote": "ಉತ್ತರಗಳು ನಿಮ್ಮ ಚಾಟ್‌ಗಳಲ್ಲಿ ಖಾಸಗಿ ಪ್ರತ್ಯುತ್ತರಗಳಾಗಿ ನಿಮಗೆ ಬರುತ್ತವೆ. ಬೇರೆ ಯಾರಿಗೂ ಅವು ಕಾಣಿಸುವುದಿಲ್ಲ.",
+  "sticker.pollQuestion": "ಒಂದು ಪ್ರಶ್ನೆ ಕೇಳಿ",
+  "sticker.pollNote": "ಫಲಿತಾಂಶ ಮತ್ತು ಯಾರು ಯಾವುದಕ್ಕೆ ಮತ ಹಾಕಿದರು ಎಂಬುದನ್ನು ನೀವು ಮಾತ್ರ ನೋಡುತ್ತೀರಿ. ಮತಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ.",
+  "sticker.answerPlaceholder": "ಏನಾದರೂ ಟೈಪ್ ಮಾಡಿ…",
+  "sticker.answerLabel": "{name} ಅವರ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ",
+  "sticker.answerSend": "ಉತ್ತರ ಕಳುಹಿಸಿ",
+  "sticker.answerSent": "{name} ಅವರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+  "sticker.answersToChats": "ಉತ್ತರಗಳು ನಿಮ್ಮ ಚಾಟ್‌ಗಳಿಗೆ ಬರುತ್ತವೆ",
+  "sticker.votes_one": "{count} ಮತ",
+  "sticker.votes_other": "{count} ಮತಗಳು",
+  "sticker.votesFor_one": "{count} ಮತ",
+  "sticker.votesFor_other": "{count} ಮತಗಳು",
+  "sticker.noVotes": "ಇನ್ನೂ ಮತಗಳಿಲ್ಲ",
+  "sticker.onlyOwner": "ಫಲಿತಾಂಶವನ್ನು {name} ಮಾತ್ರ ನೋಡುತ್ತಾರೆ",
+  "sticker.onlyYou": "ಫಲಿತಾಂಶವನ್ನು ನೀವು ಮಾತ್ರ ನೋಡುತ್ತೀರಿ",
+  "sticker.results": "ಪೋಲ್ ಫಲಿತಾಂಶಗಳು",
+  "sticker.votersFor": "{option} ಗೆ ಮತ ಹಾಕಿದವರು",
+  "sticker.voted": "ನೀವು {option} ಗೆ ಮತ ಹಾಕಿದ್ದೀರಿ",
+  "voice.title": "ಹೊಸ ಧ್ವನಿ ಅಪ್‌ಡೇಟ್",
+  "voice.record": "ಧ್ವನಿ ಅಪ್‌ಡೇಟ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+  "voice.prompt": "ಏನಾದರೂ ಹೇಳಿ",
+  "voice.hint": "{max} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ",
+  "voice.start": "ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ",
+  "voice.stop": "ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ",
+  "voice.recording": "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ…",
+  "voice.ready": "ಮತ್ತೆ ಕೇಳಿ, ನಂತರ ಹಂಚಿಕೊಳ್ಳಿ",
+  "voice.again": "ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+  "voice.play": "ಪ್ಲೇ",
+  "voice.pause": "ವಿರಾಮ",
+  "voice.share": "ಧ್ವನಿ ಅಪ್‌ಡೇಟ್ ಹಂಚಿಕೊಳ್ಳಿ",
+  "collage.open": "ಕೊಲಾಜ್ ಮಾಡಿ",
+  "collage.title": "ಹೊಸ ಕೊಲಾಜ್",
+  "collage.layouts": "ವಿನ್ಯಾಸಗಳು",
+  "collage.layout.2-cols": "ಅಕ್ಕಪಕ್ಕ",
+  "collage.layout.2-rows": "ಒಂದರ ಕೆಳಗೆ ಒಂದು",
+  "collage.layout.3-top": "ಒಂದು ದೊಡ್ಡದು, ಕೆಳಗೆ ಎರಡು",
+  "collage.layout.3-rows": "ಮೂರು ಸಾಲುಗಳು",
+  "collage.layout.3-side": "ಒಂದು ಎತ್ತರದ್ದು, ಪಕ್ಕದಲ್ಲಿ ಎರಡು",
+  "collage.layout.4-grid": "ನಾಲ್ಕರ ಗ್ರಿಡ್",
+  "collage.layout.4-top": "ಒಂದು ದೊಡ್ಡದು, ಕೆಳಗೆ ಮೂರು",
+  "collage.layout.4-rows": "ನಾಲ್ಕು ಸಾಲುಗಳು",
+  "collage.layout.5-split": "ಮೇಲೆ ಎರಡು, ಕೆಳಗೆ ಮೂರು",
+  "collage.layout.5-top": "ಒಂದು ದೊಡ್ಡದು, ಕೆಳಗೆ ನಾಲ್ಕು",
+  "collage.layout.6-grid": "ಅಡ್ಡಕ್ಕೆ ಎರಡು, ಕೆಳಕ್ಕೆ ಮೂರು",
+  "collage.layout.6-tall": "ಅಡ್ಡಕ್ಕೆ ಮೂರು, ಕೆಳಕ್ಕೆ ಎರಡು",
+  "collage.photo": "{count} ರಲ್ಲಿ {n} ನೇ ಫೋಟೋ",
+  "collage.swap": "ಮುಂದಿನ ಫೋಟೋದೊಂದಿಗೆ ಅದಲುಬದಲು ಮಾಡಿ",
+  "collage.remove": "ಈ ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+  "collage.add": "ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ",
+  "collage.share": "ಕೊಲಾಜ್ ಹಂಚಿಕೊಳ್ಳಿ",
+  "collage.tooMany": "ಕೊಲಾಜ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ {max} ಫೋಟೋಗಳಿರಬಹುದು.",
+  "collage.needTwo": "ಕೊಲಾಜ್‌ಗಾಗಿ {min} ರಿಂದ {max} ಫೋಟೋಗಳನ್ನು ಆರಿಸಿ.",
   "strip.yourStory": "ನಿಮ್ಮ ಸ್ಟೋರಿ",
   "empty.addStory": "ಸ್ಟೋರಿ ಸೇರಿಸಿ",
   "story.replyPill": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
   "story.seenBy": "ವೀಕ್ಷಿಸಿದವರು",
   "compose.tools": "ಸ್ಟೋರಿ ಉಪಕರಣಗಳು",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "ಸಂಗೀತ",
+  "music.add": "ಸಂಗೀತ ಸೇರಿಸಿ",
+  "music.change": "ಸಂಗೀತ: {title}. ಬದಲಿಸಿ",
+  "music.remove": "ಸಂಗೀತ ತೆಗೆದುಹಾಕಿ",
+  "music.choose": "ಒಂದು ಹಾಡು ಆರಿಸಿ",
+  "music.chooseNote": "ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಸಂಗೀತದಿಂದ. ನೀವು ಆರಿಸುವ 15 ಸೆಕೆಂಡ್‌ಗಳು ನಿಮ್ಮ ಅಪ್‌ಡೇಟ್‌ನೊಂದಿಗೆ ಪ್ಲೇ ಆಗುತ್ತವೆ.",
+  "music.tooBig": "ಆ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. 60 MB ಗಿಂತ ಚಿಕ್ಕ ಹಾಡು ಆರಿಸಿ.",
+  "music.unreadable": "ಆ ಫೈಲ್ ಪ್ಲೇ ಮಾಡಲಾಗದು. ಬೇರೆ ಹಾಡು ಆರಿಸಿ.",
+  "music.listen": "ಆಲಿಸಿ",
+  "music.stop": "ನಿಲ್ಲಿಸಿ",
+  "music.part": "ಪ್ಲೇ ಆಗುವ ಹಾಡಿನ ಭಾಗ",
+  "music.dragNote": "ಪ್ಲೇ ಆಗುವ 15 ಸೆಕೆಂಡ್‌ಗಳನ್ನು ಆರಿಸಲು ಹಾಡಿನ ಮೇಲೆ ಎಳೆಯಿರಿ.",
+  "music.another": "ಬೇರೆಯದನ್ನು ಆರಿಸಿ",
 };

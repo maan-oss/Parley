@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const rw: Translation<typeof en> = {
-  privacyButton: "Ibanga rya status",
-  newText: "Status nshya y’inyandiko",
+  "privacyButton": "Ibanga rya status",
+  "newText": "Status nshya y’inyandiko",
   "mine.title": "Status yanjye",
   "mine.label_one": "Status yanjye, amakuru {count}",
   "mine.label_other": "Status yanjye, amakuru {count}",
@@ -12,19 +12,19 @@ export const rw: Translation<typeof en> = {
   "mine.summary_other": "Amakuru {count} · {time}",
   "mine.tapToAdd": "Kanda ongeraho status nshya",
   "mine.addMore": "Ongeraho kuri status yanjye",
-  recent: "Amakuru ya vuba",
-  viewed: "Amakuru yarebwe",
-  muted: "Amakuru yahagaritswe",
+  "recent": "Amakuru ya vuba",
+  "viewed": "Amakuru yarebwe",
+  "muted": "Amakuru yahagaritswe",
   "empty.title": "Nta makuru y’abo muvugana aratangwa",
   "empty.text": "Sangiza igitekerezo, ifoto cyangwa video ngufi kugira ngo utangire.",
-  mute: "Hagarika amakuru",
-  unmute: "Fungura amakuru",
-  mutedToast: "Amakuru ya {name} yahagaritswe",
-  unmutedToast: "Amakuru ya {name} yafunguwe",
-  newUpdate: "Amakuru mashya",
+  "mute": "Hagarika amakuru",
+  "unmute": "Fungura amakuru",
+  "mutedToast": "Amakuru ya {name} yahagaritswe",
+  "unmutedToast": "Amakuru ya {name} yafunguwe",
+  "newUpdate": "Amakuru mashya",
   "tile.photo": "amakuru y’ifoto",
   "tile.video": "amakuru ya video",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, amakuru {count}",
   "tile.labelMany_other": "{name}: {what}, amakuru {count}",
   "tile.more": "Ibindi kuri {name}",
@@ -72,7 +72,7 @@ export const rw: Translation<typeof en> = {
   "story.views_other": "Kureba {count}",
   "story.reactions_one": "Emoji {count}",
   "story.reactions_other": "Emoji {count}",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Ibisubizo byihuse",
   "story.reactWith": "Subiza ukoresheje {emoji}",
   "story.moreReactions": "Ibindi bisubizo",
@@ -90,7 +90,7 @@ export const rw: Translation<typeof en> = {
   "viewers.reactions": "Emoji",
   "viewers.none": "Nta wari wabona aya makuru kugeza ubu.",
   "viewers.reacted": "Yasubije ukoresheje {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Ni nde ushobora kubona amakuru ya status yanjye",
   "privacy.contactsSub": "Abantu wigeze uvugana cyangwa uhamagara bose",
   "privacy.except": "Abo muvugana uretse…",
@@ -125,20 +125,9 @@ export const rw: Translation<typeof en> = {
   "time.justNow": "Nonaha",
   "time.dayAt": "{day}, saa {time}",
   "compose.close": "Funga udasangije",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Inyandiko: {name}",
   "compose.backgrounds": "Inyuma",
-  "compose.audience": "Ababona ibi: {audience}",
-  "compose.tooLongTitle": "Iyi video imara {length}",
-  "compose.tooLongText": "Amakuru ya video ashobora kumara amasegonda agera kuri {max}. Hitamo agace gato.",
-  "compose.chooseAnother": "Hitamo indi video",
-  "font.sans": "Isukuye",
-  "font.serif": "Serif",
-  "font.hand": "Akanditse n’ukuboko",
-  "font.condensed": "Ifunganye",
-  "font.mono": "Akanditse ku mashini",
-  "story.more": "Ibindi",
-  "story.message": "Ohereza ubutumwa {name}",
   "bg.teal": "Ubururu bw’icyatsi",
   "bg.green": "Icyatsi",
   "bg.blue": "Ubururu",
@@ -152,98 +141,109 @@ export const rw: Translation<typeof en> = {
   "bg.slate": "Ubururu bw’ivu",
   "bg.midnight": "Igicuku",
   "bg.cream": "Kirimu",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Ababona ibi: {audience}",
+  "compose.tooLongTitle": "Iyi video imara {length}",
+  "compose.tooLongText": "Amakuru ya video ashobora kumara amasegonda agera kuri {max}. Hitamo agace gato.",
+  "compose.chooseAnother": "Hitamo indi video",
+  "font.sans": "Isukuye",
+  "font.serif": "Serif", // en
+  "font.hand": "Akanditse n’ukuboko",
+  "font.condensed": "Ifunganye",
+  "font.mono": "Akanditse ku mashini",
+  "story.more": "Ibindi",
+  "story.message": "Ohereza ubutumwa {name}",
+  "story.collageFrom_one": "Kolaje y’ifoto {count} ya {name}",
+  "story.collageFrom_other": "Kolaje y’amafoto {count} ya {name}",
+  "tile.voice": "amakuru y’ijwi",
+  "tile.collage": "amakuru ya kolaje",
+  "compose.removeLink": "Kuraho uko umurongo ugaragara mbere",
+  "compose.videoSmaller": "Hafi {size} nibimara kugabanywa",
+  "mention.list": "Abantu bo kuvuga",
+  "mention.add": "Vuga umuntu",
+  "mention.you": "Yakuvuze",
+  "mention.alert": "{name} yakuvuze muri status ye",
+  "mention.alertBody": "Amakuru ya status",
+  "reshare.from": "Byongeye gusangizwa biturutse kuri {name}",
+  "reshare.button": "Ongera usangize",
+  "reshare.failed": "Ayo makuru ntiyashoboye gufungurwa ngo yongere gusangizwa.",
+  "reshare.gone": "Ayo makuru ntakiboneka.",
+  "sticker.add": "Ongeraho ikibazo cyangwa ubushakashatsi",
+  "sticker.title": "Ongeraho isitikeri",
+  "sticker.editTitle": "Hindura isitikeri",
+  "sticker.remove": "Kuraho isitikeri",
+  "sticker.kind": "Isitikeri",
+  "sticker.question": "Ikibazo",
+  "sticker.poll": "Ubushakashatsi",
+  "sticker.questionDefault": "Mbaze icyo ushaka cyose",
+  "sticker.questionLabel": "Ikibazo cyawe",
+  "sticker.questionNote": "Ibisubizo bikugeraho nk’ibisubizo bwite mu biganiro byawe. Nta wundi ubibona.",
+  "sticker.pollQuestion": "Baza ikibazo",
+  "sticker.pollNote": "Ni wowe wenyine ubona ibisubizo n’uwatoye icyo ari cyo. Amatora arinzwe kuva ku ruhande rumwe kugeza ku rundi.",
+  "sticker.answerPlaceholder": "Andika ikintu…",
+  "sticker.answerLabel": "Subiza ikibazo cya {name}",
+  "sticker.answerSend": "Ohereza igisubizo",
+  "sticker.answerSent": "Byoherejwe kuri {name}",
+  "sticker.answersToChats": "Ibisubizo bigera mu biganiro byawe",
+  "sticker.votes_one": "Itora {count}",
+  "sticker.votes_other": "Amatora {count}",
+  "sticker.votesFor_one": "Itora {count}",
+  "sticker.votesFor_other": "Amatora {count}",
+  "sticker.noVotes": "Nta matora kugeza ubu",
+  "sticker.onlyOwner": "{name} gusa ni we ubona ibisubizo",
+  "sticker.onlyYou": "Ni wowe wenyine uzabona ibisubizo",
+  "sticker.results": "Ibisubizo by’ubushakashatsi",
+  "sticker.votersFor": "Abatoye {option}",
+  "sticker.voted": "Watoye {option}",
+  "voice.title": "Amakuru mashya y’ijwi",
+  "voice.record": "Fata amakuru y’ijwi",
+  "voice.prompt": "Vuga ikintu",
+  "voice.hint": "Kugeza ku masegonda {max}",
+  "voice.start": "Tangira gufata",
+  "voice.stop": "Hagarika gufata",
+  "voice.recording": "Birimo gufatwa…",
+  "voice.ready": "Banza wumve, hanyuma usangize",
+  "voice.again": "Ongera ufate",
+  "voice.play": "Tangiza",
+  "voice.pause": "Hagarika akanya",
+  "voice.share": "Sangiza amakuru y’ijwi",
+  "collage.open": "Kora kolaje",
+  "collage.title": "Kolaje nshya",
+  "collage.layouts": "Uburyo bwo gutondeka",
+  "collage.layout.2-cols": "Hamwe iruhande rw’indi",
+  "collage.layout.2-rows": "Imwe hejuru y’indi",
+  "collage.layout.3-top": "Imwe nini, 2 hasi",
+  "collage.layout.3-rows": "Imirongo 3",
+  "collage.layout.3-side": "Imwe miremire, 2 iruhande",
+  "collage.layout.4-grid": "Imbonerahamwe y’amafoto 4",
+  "collage.layout.4-top": "Imwe nini, 3 hasi",
+  "collage.layout.4-rows": "Imirongo 4",
+  "collage.layout.5-split": "2 hejuru, 3 hasi",
+  "collage.layout.5-top": "Imwe nini, 4 hasi",
+  "collage.layout.6-grid": "2 mu murongo, 3 hasi",
+  "collage.layout.6-tall": "3 mu murongo, 2 hasi",
+  "collage.photo": "Ifoto {n} muri {count}",
+  "collage.swap": "Gurana n’ifoto ikurikira",
+  "collage.remove": "Kuramo iyi foto",
+  "collage.add": "Ongeraho amafoto",
+  "collage.share": "Sangiza kolaje",
+  "collage.tooMany": "Kolaje ishobora kugira amafoto agera kuri {max}.",
+  "collage.needTwo": "Hitamo amafoto {min} kugeza kuri {max} yo gukoramo kolaje.",
   "strip.yourStory": "Inkuru yawe",
   "empty.addStory": "Ongeraho inkuru",
   "story.replyPill": "Ohereza ubutumwa",
   "story.seenBy": "Yarebwe na",
   "compose.tools": "Ibikoresho by'inkuru",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Umuziki",
+  "music.add": "Ongeraho umuziki",
+  "music.change": "Umuziki: {title}. Wuhindure",
+  "music.remove": "Kuraho umuziki",
+  "music.choose": "Hitamo indirimbo",
+  "music.chooseNote": "Uvanye mu muziki uri kuri telefoni cyangwa mudasobwa yawe. Amasegonda 15 uhisemo acurangwa hamwe n’amakuru yawe.",
+  "music.tooBig": "Iyo dosiye ni nini cyane. Hitamo indirimbo iri munsi ya MB 60.",
+  "music.unreadable": "Iyo dosiye ntishobora gucurangwa. Hitamo indi ndirimbo.",
+  "music.listen": "Umva",
+  "music.stop": "Hagarika",
+  "music.part": "Igice cy’indirimbo gicurangwa",
+  "music.dragNote": "Kurura ku ndirimbo kugira ngo uhitemo amasegonda 15 acurangwa.",
+  "music.another": "Hitamo indi",
 };

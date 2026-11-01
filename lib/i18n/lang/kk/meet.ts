@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const kk: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} сұраныс күтуде",
   "badge_other": "{label}, {count} сұраныс күтуде",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "Музыка",
   "interest.cricket": "Крикет",
   "interest.football": "Футбол",
@@ -26,8 +24,6 @@ export const kk: Translation<typeof en> = {
   "interest.gardening": "Бағбандық",
   "interest.pets": "Үй жануарлары",
   "interest.volunteering": "Ерікті қызмет",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "Йога",
   "interest.hiking": "Туризм",
   "interest.cycling": "Велосипед",
@@ -43,16 +39,14 @@ export const kk: Translation<typeof en> = {
   "interest.cars": "Көліктер",
   "interest.chess": "Шахмат",
   "interest.learnLanguages": "Тілдерді үйрену",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Спорт және фитнес",
   "interestGroup.screen": "Музыка, кино және ойындар",
   "interestGroup.create": "Өнер, кітаптар және стиль",
   "interestGroup.home": "Тамақ, үй және отбасы",
   "interestGroup.learn": "Оқу және жұмыс",
   "interestGroup.world": "Саяхат және қауымдастық",
-  within: "{km} км ішінде",
-  kmUnder: "1 км-ден аз",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
+  "within": "{km} км ішінде",
+  "kmUnder": "1 км-ден аз",
   "range.km": "{km} км",
   "range.2": "Сіздің ауданыңыз",
   "range.10": "Қаланың сіздің бөлігіңіз",
@@ -60,8 +54,6 @@ export const kk: Translation<typeof en> = {
   "range.50": "Сіздің қалаңыз және жақын қалалар",
   "range.any": "Кез келген жерде",
   "range.anyText": "Қашықтық маңызды емес",
-
-  // Setup: languages and interests.
   "speak.search": "Тілдерді іздеу",
   "speak.suggested": "Жылдам таңдаулар",
   "speak.yours": "Сіздің тілдеріңіз",
@@ -72,8 +64,6 @@ export const kk: Translation<typeof en> = {
   "speak.interests.text": "Ұнайтын бірнеше нәрсені таңдаңыз. Соларды ұнататын адамдармен сөйлесу оңайырақ болады.",
   "speak.interests.count": "{max} ішінен {count} таңдалды",
   "speak.interests.upTo": "Ең көп {max} таңдаңыз.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Менің орнымды пайдалану",
   "nearby.locating": "Сізді табуда…",
   "nearby.denied": "Браузеріңіз орныңызды бөліспейді. Оның орнына ауданыңызды іздеңіз.",
@@ -93,8 +83,6 @@ export const kk: Translation<typeof en> = {
   "visibility.everyoneText": "Сізбен тілі, қызығушылығы немесе ауданы ортақ кез келген адам.",
   "visibility.contactsText": "Тек сізбен ортақ досы бар адамдар.",
   "visibility.nobodyText": "Адамдар бөлімінде ешкім сізді таба алмайды. Чаттарыңызға әсер етпейді.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Басқалар нені көреді, ал Parley нені сақтайды",
   "transparency.shows": "Басқалар көреді",
   "transparency.showsText": "Атыңыз, пайдаланушы атыңыз, суретіңіз және өзіңіз туралы жолыңыз (егер оларға көруге рұқсат болса), ауданыңыз, тілдеріңіз және қызығушылықтарыңыз.",
@@ -103,16 +91,12 @@ export const kk: Translation<typeof en> = {
   "transparency.why": "Адам неге ұсынылады",
   "transparency.whyText": "Тек осы бетте көрсетілгендер пайдаланылады: жақындық, ортақ тілдер, ортақ қызығушылықтар және ортақ достар. Әр ұсыныс осылардың қайсысына сәйкес келгенін көрсетеді.",
   "transparency.export": "Meet деректерімді жүктеу",
-
-  // Settings → Meet people.
   "section.title": "Адамдармен танысу",
   "section.sub": "Тілі, ауданы және қызығушылықтары бойынша адамдарды табу",
   "section.languages": "Тілдер",
   "section.interests": "Қызығушылықтар",
   "section.area": "Сіздің ауданыңыз",
   "section.none": "Орнатылмаған",
-
-  // The People screen.
   "people.title": "Адамдар",
   "people.forYou": "Сізге",
   "people.requests": "Сұраныстар",
@@ -132,8 +116,6 @@ export const kk: Translation<typeof en> = {
   "people.loading": "Адамдарды іздеуде…",
   "people.loadFailed": "Адамдарды жүктеу мүмкін болмады. Байланысты тексеріп, қайта көріңіз.",
   "people.retry": "Қайта көру",
-
-  // A person's card.
   "card.away": "{km} км жерде",
   "card.nearAway": "1 км-ден аз жерде",
   "card.sayHi": "Сәлем айту",
@@ -141,20 +123,16 @@ export const kk: Translation<typeof en> = {
   "card.requested": "Сұраныс жіберілді",
   "card.takeBack": "Қайтарып алу",
   "card.why": "{name} адамы неге көрсетілді",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "Сізден {km} км",
   "reason.nearbyUnder": "Сізден 1 км-ден аз",
   "reason.language": "{languages} тілінде сөйлейді",
   "reason.interest": "{interests} ұнатады",
   "reason.mutual_one": "1 ортақ дос",
   "reason.mutual_other": "{count} ортақ дос",
-
-  // Saying hi.
   "sayHi.title": "{name} адамына сәлем айту",
   "sayHi.text": "Қаласаңыз, қысқа жазба қосыңыз. {name} қабылдай да, бас тарта да алады. Бас тартса, басқа ешкімге хабар берілмейді, ал {days} күннен кейін қайта сұрай аласыз.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Олар қабылдай да, бас тарта да алады. Бас тарту басқа ешкімге жіберілмейді, ал {days} күннен кейін қайта сұрай аласыз.",
+  "sayHi.noteLabel": "Қаласаңыз, қысқа жазба қосыңыз",
   "sayHi.note": "Сіздің жазбаңыз",
   "sayHi.notePlaceholder": "Немен сөйлескіңіз келеді?",
   "sayHi.count": "{max} ішінен {count}",
@@ -163,8 +141,6 @@ export const kk: Translation<typeof en> = {
   "sayHi.sent": "{name} адамына сұраныс жіберілді.",
   "sayHi.cancel": "Болдырмау",
   "sayHi.whyTitle": "{name} адамы неге көрсетілді",
-
-  // Requests.
   "requests.incoming": "Сөйлесуді сұрады",
   "requests.outgoing": "Сіз сұрадыңыз",
   "requests.waiting": "Жауапты күтуде",
@@ -183,15 +159,9 @@ export const kk: Translation<typeof en> = {
   "requests.emptyText": "Біреу сөйлескісі келсе, осында көрінеді. Сіз жіберген сұраныстар да осында көрінеді.",
   "requests.openChat": "Чатты ашу",
   "requests.more": "Басқа опциялар",
-
-  // Hiding someone for a while.
   "hidden": "{name} адамы {days} күн бойы ұсынылмайды.",
-
-  // The push that announces a request.
   "push.title": "{name} сөйлескісі келеді",
   "push.body": "Жауап беру үшін Адамдарды ашыңыз",
-
-  // Translating messages.
   "translate.action": "Аудару",
   "translate.showOriginal": "Түпнұсқаны көрсету",
   "translate.showTranslation": "Аудармасын көрсету",

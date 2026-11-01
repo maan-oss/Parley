@@ -41,6 +41,6 @@ export const uz: Translation<typeof en> = {
   "check.twoStep": "Autentifikator ilovangizdagi kodni kiriting.",
   "recover.title": "Parolni tiklash",
   "recover.text": "Hisob yaratganingizda saqlagan tiklash kodini kiriting, so‘ng yangi parol tanlang.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Avval foydalanuvchi nomingizni kiriting. Tiklash kodi faqat o‘ziga tegishli foydalanuvchi nomi bilan ishlaydi.",
+  "recovery.downloaded": "Yuklab olindi",
 };

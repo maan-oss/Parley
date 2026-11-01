@@ -57,6 +57,10 @@ export const en = {
   "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags",
   "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags",
   "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times",
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times",
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times",
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times",
   "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag",
   // Recent messages shared with people as they were added (Add people → Share recent messages).
   historyShared: "{who} shared recent messages with {names}",

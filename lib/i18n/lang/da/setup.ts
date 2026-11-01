@@ -14,12 +14,12 @@ export const da: Translation<typeof en> = {
   "alerts.title": "Vil du have notifikationer?",
   "alerts.text": "Så du ikke går glip af en besked eller et opkald.",
   "step.alerts": "Notifikationer",
-  label: "Opsæt Parley",
-  labelAgain: "Opsæt Parley igen",
-  close: "Luk opsætning",
-  skipSetup: "Spring opsætningen over",
-  finish: "Afslut",
-  progress: "Trin {step} af {total}",
+  "label": "Opsæt Parley",
+  "labelAgain": "Opsæt Parley igen",
+  "close": "Luk opsætning",
+  "skipSetup": "Spring opsætningen over",
+  "finish": "Afslut",
+  "progress": "Trin {step} af {total}",
   "stepper.done": "{step}: udført. Gå tilbage til det",
   "stepper.current": "{step}: aktuelt trin",
   "stepper.next": "{step}: ikke endnu",
@@ -27,7 +27,7 @@ export const da: Translation<typeof en> = {
   "alerts.list": "Du får besked om",
   "alerts.messages": "Nye beskeder, enkeltvis og i grupper",
   "alerts.calls": "Indgående og ubesvarede opkald",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Påmindelser, du sætter på beskeder og opkald",
   "alerts.turningOn": "Slår til…",
   "alerts.turnOn": "Få notifikationer",
   "alerts.notNow": "Ikke nu",
@@ -47,6 +47,6 @@ export const da: Translation<typeof en> = {
   "alerts.deniedText": "For at få dem skal du tillade notifikationer for denne side i din browsers indstillinger og derefter slå dem til under Indstillinger → Notifikationer. Parley virker uden dem.",
   "alerts.unsupportedTitle": "Denne browser kan ikke vise notifikationer",
   "alerts.unsupportedText": "Parley virker uden dem. På iPhone og iPad skal du føje Parley til din startskærm, åbne den derfra og slå notifikationer til under Indstillinger → Notifikationer.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Henter dine chats ind…",
+  "alerts.noneOn": "Alle tre er slået fra, så Parley beder ikke om notifikationer på denne enhed.",
 };

@@ -2,20 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const cs: Translation<typeof en> = {
-  "appLock.biometric": "Odemknout otiskem prstu nebo obličejem",
-  "appLock.useBiometric": "Použít otisk prstu nebo obličej",
-  "appLock.biometricReason": "Odemknout Parley",
-  "import.media.clear": "Smazat média",
-  "import.media.clearTitle": "Odstranit média ze všech vašich zařízení?",
-  "import.media.clearText": "Fotky, videa a soubory v tomto chatu budou odstraněny ze všech vašich zařízení. Zprávy zůstanou.",
-  "import.media.clearConfirm": "Smazat média",
-  "import.media.cleared": "Média odstraněna",
   "import.contacts.title": "Kontakty ze souboru",
   "import.contacts.text": "Použijte soubor kontaktů (.vcf) z telefonu, z iCloud nebo z Google Contacts.",
   "import.contacts.choose": "Vyberte soubor kontaktů",
   "import.contacts.count_one": "{count} kontakt s číslem",
-  "import.contacts.count_few": "{count} kontakty s číslem",
   "import.contacts.count_other": "{count} kontaktů s číslem",
+  "import.contacts.count_few": "{count} kontakty s číslem",
   "import.contacts.find": "Najít v Parley",
   "import.contacts.error": "Tento soubor neobsahuje žádné kontakty s číslem.",
   "import.row.title": "Importovat chaty",
@@ -24,11 +16,11 @@ export const cs: Translation<typeof en> = {
   "import.empty.title": "Žádné importované chaty",
   "import.empty.text": "Importované chaty jsou šifrované end-to-end. Zobrazují se na všech vašich zařízeních a Parley je nemůže číst.",
   "import.count_one": "{count} zpráva",
-  "import.count_few": "{count} zprávy",
   "import.count_other": "{count} zpráv",
+  "import.count_few": "{count} zprávy",
   "import.files_one": "{count} soubor",
-  "import.files_few": "{count} soubory",
   "import.files_other": "{count} souborů",
+  "import.files_few": "{count} soubory",
   "import.choose": "Vyberte soubor",
   "import.another": "Vyberte jiný soubor",
   "import.reading": "Čtení souboru…",
@@ -37,15 +29,15 @@ export const cs: Translation<typeof en> = {
   "import.review.me": "Které jméno jste vy?",
   "import.review.notSure": "Nevím",
   "import.review.import_one": "Importovat {count} chat",
-  "import.review.import_few": "Importovat {count} chaty",
   "import.review.import_other": "Importovat {count} chatů",
+  "import.review.import_few": "Importovat {count} chaty",
   "import.review.none": "Vyberte chat",
   "import.saving": "Importování… {done} z {total}",
   "import.done.title": "Chaty importovány",
   "import.done.text": "Jsou tu a při synchronizaci se dostanou na vaše další zařízení.",
   "import.missing_one": "{count} soubor nebyl v exportu, takže ho nelze zobrazit.",
-  "import.missing_few": "{count} soubory nebyly v exportu, takže je nelze zobrazit.",
   "import.missing_other": "{count} souborů nebylo v exportu, takže je nelze zobrazit.",
+  "import.missing_few": "{count} soubory nebyly v exportu, takže je nelze zobrazit.",
   "import.error.notExport": "Toto není export z WhatsAppu nebo Telegramu.",
   "import.error.read": "Parley nemohl tento soubor přečíst.",
   "import.viewer.note": "Šifrováno end-to-end. Parley tyto chaty nemůže číst a zobrazují se na všech vašich zařízeních.",
@@ -59,18 +51,8 @@ export const cs: Translation<typeof en> = {
   "import.how.title": "Jak exportovat",
   "import.how.whatsapp": "Ve WhatsAppu otevřete chat a vyberte Exportovat chat. Vyberte Zahrnout média, abyste importovali fotky a hlasové zprávy, a soubor uložte.",
   "import.how.telegram": "V Telegram Desktopu vyberte Exportovat historii chatu a zvolte JSON. Potom tento soubor vyberte zde.",
-  "chats.showUpdates": "Zobrazit aktualizace",
-  "chats.showUpdatesOn": "Aktualizace se zobrazují v seznamu chatů",
-  "chats.showUpdatesOff": "Aktualizace jsou v seznamu chatů skryté",
-  "notify.testAlert": "Odeslat testovací upozornění",
-  "notify.testAlertSub": "Odešle jedno do každého vašeho zařízení",
-  "notify.testAlertOff": "Nejdřív zapněte upozornění nahoře",
-  "notify.testAlertSend": "Odeslat",
-  "notify.testSent": "Testovací upozornění odesláno. Mělo by dorazit během několika sekund.",
-  "notify.testNone": "Zatím není nastaveno žádné zařízení pro upozornění.",
-  "notify.testBody": "Upozornění na tomto zařízení fungují.",
   "privacy.messagesQuestion": "Kdo vám může psát",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Kdo vám nemůže psát, dozví se to, když se pokusí začít chat.",
   "privacy.noMessagesSub": "Nikdo nemůže začít chat s vámi",
   "backup.sub": "Uchovávejte své zprávy v souboru, který otevře jen vaše heslová fráze",
   "backup.saveTitle": "Uložit zálohu",
@@ -80,24 +62,146 @@ export const cs: Translation<typeof en> = {
   "backup.save": "Uložit zálohu",
   "backup.saving": "Vytváření zálohy…",
   "backup.saved_one": "Uložena záloha s {count} zprávou.",
-  "backup.saved_few": "Uložena záloha s {count} zprávami.",
   "backup.saved_other": "Uložena záloha s {count} zprávami.",
+  "backup.saved_few": "Uložena záloha s {count} zprávami.",
   "backup.restoreTitle": "Obnovit zálohu",
   "backup.restoreBody": "Vyberte soubor zálohy a zadejte jeho heslovou frázi. Zprávy se vrátí do tohoto prohlížeče a stránka se znovu načte.",
   "backup.file": "Soubor zálohy",
   "backup.restore": "Obnovit",
   "backup.restoring": "Obnovování…",
   "backup.restored_one": "Obnovena {count} zpráva. Stránka se znovu načítá…",
-  "backup.restored_few": "Obnoveny {count} zprávy. Stránka se znovu načítá…",
   "backup.restored_other": "Obnoveno {count} zpráv. Stránka se znovu načítá…",
-  back: "Zpět do nastavení",
-  title: "Nastavení",
+  "backup.restored_few": "Obnoveny {count} zprávy. Stránka se znovu načítá…",
+  "section.chatBackup": "Záloha chatů",
+  "chatBackup.row": "Záloha chatů",
+  "chatBackup.rowOff": "Vypnuto",
+  "chatBackup.rowLast": "Poslední záloha: {when}",
+  "chatBackup.rowNone": "Zapnuto, první záloha ještě neskončila",
+  "chatBackup.offTitle": "Zálohujte své chaty",
+  "chatBackup.offBody": "Získejte své zprávy zpět, když ztratíte nebo vyměníte telefon, a to bez potřeby dalšího zařízení. Zálohu otevře jen váš obnovovací klíč nebo přístupový klíč. Parley ji otevřít nedokáže.",
+  "chatBackup.turnOn": "Zapnout zálohování",
+  "chatBackup.onTitle": "Vaše chaty jsou zálohované",
+  "chatBackup.noneYetTitle": "Zálohování je zapnuté",
+  "chatBackup.noneYet": "První záloha ještě neskončila.",
+  "chatBackup.lastBackup": "Poslední záloha",
+  "chatBackup.size": "Velikost",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Vytvořeno na tomto zařízení",
+  "chatBackup.madeOn": "Vytvořeno na zařízení {device}",
+  "chatBackup.otherDevice": "Vaše zálohy vytváří zařízení {device}. Zálohujte nyní a budou se vytvářet na tomto zařízení.",
+  "chatBackup.deviceGone": "Zařízení, které vytvářelo vaše zálohy, se odhlásilo. Zálohujte nyní a pokračujte z tohoto zařízení.",
+  "chatBackup.olderOnServer": "Server Parley eviduje starší zálohu než poslední, kterou toto zařízení vytvořilo, proto je teď na řadě nová.",
+  "chatBackup.backUpNow": "Zálohovat nyní",
+  "chatBackup.preparing": "Šifrování zpráv…",
+  "chatBackup.backingUp": "Zálohování… {percent}",
+  "chatBackup.sent": "Odesláno {size}, šifrováno end-to-end",
+  "chatBackup.finishing": "Dokončování…",
+  "chatBackup.doneToast": "Vaše chaty jsou zálohované.",
+  "chatBackup.settings": "Zálohování",
+  "chatBackup.frequency": "Zálohovat automaticky",
+  "chatBackup.daily": "Denně",
+  "chatBackup.dailySub": "Jednou denně, když je Parley otevřený",
+  "chatBackup.weekly": "Týdně",
+  "chatBackup.weeklySub": "Jednou týdně, když je Parley otevřený",
+  "chatBackup.monthly": "Měsíčně",
+  "chatBackup.monthlySub": "Jednou měsíčně, když je Parley otevřený",
+  "chatBackup.off": "Vypnuto",
+  "chatBackup.offSub": "Jen když klepnete na Zálohovat nyní",
+  "chatBackup.videos": "Zahrnout videa",
+  "chatBackup.videosOn": "Videa se přehrají na novém telefonu",
+  "chatBackup.videosOff": "Videa zůstanou na novém telefonu zamčená",
+  "chatBackup.wifi": "Zálohovat jen přes Wi-Fi",
+  "chatBackup.wifiOn": "Automatické zálohy počkají na Wi-Fi",
+  "chatBackup.wifiOff": "Automatické zálohy využijí i mobilní data",
+  "chatBackup.settingsNote": "Záloha obsahuje text vašich zpráv a klíče k fotografiím, videím a dokumentům. Samotné soubory zůstávají zašifrované na serveru Parley, takže záloha zůstává malá.",
+  "chatBackup.protection": "Šifrování end-to-end",
+  "chatBackup.byKey": "Chráněno obnovovacím klíčem",
+  "chatBackup.byKeySub": "Otevře ji váš 64místný klíč",
+  "chatBackup.byPasskey": "Chráněno přístupovým klíčem",
+  "chatBackup.byPasskeySub": "Otevře ji otisk prstu, obličej nebo zámek obrazovky",
+  "chatBackup.protectionNote": "Parley vaši zálohu otevřít ani resetovat její klíč nedokáže. Bez vašeho klíče nebo přístupového klíče nelze zálohu obnovit.",
+  "chatBackup.changeTitle": "Změnit ochranu",
+  "chatBackup.changeKey": "Změnit obnovovací klíč",
+  "chatBackup.changeKeySub": "Získejte nový klíč. Starý přestane fungovat.",
+  "chatBackup.usePasskey": "Místo toho použít přístupový klíč",
+  "chatBackup.usePasskeySub": "Odemkněte ji otiskem prstu, obličejem nebo zámkem obrazovky",
+  "chatBackup.useKey": "Místo toho použít obnovovací klíč",
+  "chatBackup.useKeySub": "64místný klíč, který funguje na jakémkoli telefonu",
+  "chatBackup.changeNote": "Vaše záloha se hned znovu zašifruje. Stará ochrana po dokončení přestane fungovat.",
+  "chatBackup.restoreRow": "Obnovit ze zálohy",
+  "chatBackup.restoreRowSub": "Vrátit na tomto zařízení zprávy ze zálohy",
+  "chatBackup.fileGroup": "Soubor zálohy",
+  "chatBackup.fileRow": "Soubor zálohy",
+  "chatBackup.turnOff": "Vypnout zálohování",
+  "chatBackup.turnOffSub": "Smaže vaši zálohu ze serveru Parley",
+  "chatBackup.turnOffTitle": "Vypnout zálohování chatů?",
+  "chatBackup.turnOffBody": "Vaše záloha se hned smaže ze serveru Parley. Zprávy na vašich zařízeních zůstanou.",
+  "chatBackup.turnOffAction": "Vypnout",
+  "chatBackup.turnedOff": "Zálohování chatů je vypnuté. Vaše záloha byla smazána.",
+  "chatBackup.protectTitle": "Chraňte svou zálohu",
+  "chatBackup.protectBody": "Vyberte, co zálohu otevře. Parley ji otevřít nedokáže a nemůže ji za vás resetovat.",
+  "chatBackup.passkeyOption": "Přístupový klíč",
+  "chatBackup.passkeyOptionSub": "Otisk prstu, obličej nebo zámek obrazovky. Nejlepší, když se vaše přístupové klíče přenášejí na nový telefon.",
+  "chatBackup.passkeyNo": "Tento prohlížeč nemůže zálohu zamknout přístupovým klíčem.",
+  "chatBackup.keyOption": "64místný obnovovací klíč",
+  "chatBackup.keyOptionSub": "Zapište si ho nebo ho uložte ve správci hesel. Funguje na jakémkoli telefonu.",
+  "chatBackup.recommended": "Doporučeno",
+  "chatBackup.continue": "Pokračovat",
+  "chatBackup.keyTitle": "Váš obnovovací klíč",
+  "chatBackup.keyBody": "Zapište si ho nebo ho uložte na bezpečné místo mimo tento telefon. Budete ho potřebovat k obnovení chatů a Parley ho nemůže znovu zobrazit.",
+  "chatBackup.keyAria": "Obnovovací klíč, 16 skupin po 4 číslicích",
+  "chatBackup.copy": "Kopírovat",
+  "chatBackup.copied": "Klíč zkopírován. Vložte ho na bezpečné místo.",
+  "chatBackup.download": "Uložit jako soubor",
+  "chatBackup.saved": "Mám uloženo",
+  "chatBackup.group": "Skupina {n}",
+  "chatBackup.groupDigits": "Skupina {n}: {digits}",
+  "chatBackup.confirmTitle": "Potvrďte svůj klíč",
+  "chatBackup.confirmBody": "Zadejte skupiny {a} a {b} svého obnovovacího klíče, abyste měli jistotu, že ho máte.",
+  "chatBackup.confirmWrong": "To neodpovídá vašemu klíči. Zkontrolujte ty dvě skupiny a zkuste to znovu.",
+  "chatBackup.showAgain": "Zobrazit klíč",
+  "chatBackup.confirm": "Zapnout zálohování",
+  "chatBackup.confirmChange": "Použít nový klíč",
+  "chatBackup.passkeyWaiting": "Zamkněte zálohu přístupovým klíčem…",
+  "chatBackup.passkeyName": "Záloha chatů",
+  "chatBackup.keyFileTitle": "Záloha chatů Parley: obnovovací klíč pro @{handle}",
+  "chatBackup.keyFileNote": "Uschovejte to na bezpečném místě mimo telefon. Otevře vaši zálohu chatů a Parley ho nemůže resetovat.",
+  "chatBackup.restoreTitle": "Obnovit své chaty",
+  "chatBackup.restoreFrom": "Záloha z {when}",
+  "chatBackup.restoreSize": "{size}, vytvořeno na zařízení {device}",
+  "chatBackup.restoreBody": "Zadejte obnovovací klíč, který jste si uložili při zapnutí zálohování.",
+  "chatBackup.restorePasskeyBody": "Tato záloha je zamčená přístupovým klíčem. Použijte ho k obnovení chatů.",
+  "chatBackup.keyLabel": "Obnovovací klíč",
+  "chatBackup.keyPlaceholder": "64 číslic",
+  "chatBackup.keyCount": "{count} z 64 číslic",
+  "chatBackup.restore": "Obnovit",
+  "chatBackup.restorePasskey": "Obnovit přístupovým klíčem",
+  "chatBackup.notNow": "Teď ne",
+  "chatBackup.checking": "Kontrola klíče…",
+  "chatBackup.downloading": "{got} z {total}",
+  "chatBackup.restoring": "Obnovování… {percent}",
+  "chatBackup.restoredTitle": "Chaty obnoveny",
+  "chatBackup.restored_one": "Ze zálohy se vrátila {count} zpráva.",
+  "chatBackup.restored_other": "Ze zálohy se vrátilo {count} zpráv.",
+  "chatBackup.restored_few": "Ze zálohy se vrátily {count} zprávy.",
+  "chatBackup.restored_many": "Ze zálohy se vrátilo {count} zprávy.",
+  "chatBackup.restoredNone": "Všechno ze zálohy už na tomto zařízení bylo.",
+  "chatBackup.restoredNote": "Zpráva, která dorazila po {when}, zobrazuje „Čeká se na tuto zprávu“, dokud neklepnete na Požádat znovu, aby ji telefon odesílatele poslal znovu.",
+  "chatBackup.close": "Hotovo",
+  "chatBackup.unlockTitle": "Zálohovat z tohoto zařízení",
+  "chatBackup.unlockBody": "Zadejte jednou svůj obnovovací klíč, aby toto zařízení mohlo vytvářet vaše zálohy.",
+  "chatBackup.unlockPasskeyBody": "Použijte jednou svůj přístupový klíč, aby toto zařízení mohlo vytvářet vaše zálohy.",
+  "chatBackup.unlock": "Pokračovat",
+  "chatBackup.unlockPasskey": "Použít přístupový klíč",
+  "chatBackup.offerOther": "Toto zařízení můžete také schválit na přihlášeném telefonu nebo počítači.",
+  "back": "Zpět do nastavení",
+  "title": "Nastavení",
   "section.account": "Účet",
   "section.privacy": "Soukromí",
   "section.devices": "Propojená zařízení",
   "section.chats": "Chaty",
   "section.notifications": "Oznámení",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Přístupnost",
   "section.storage": "Vaše data",
   "section.help": "Nápověda a o aplikaci",
@@ -134,6 +238,26 @@ export const cs: Translation<typeof en> = {
   "profile.hint": "Klepnutím na jméno, řádek nebo banner ho změníte.",
   "profile.bannerUpdated": "Banner aktualizován",
   "profile.bannerRemoved": "Banner odebrán",
+  "qr.open": "QR kód",
+  "qr.title": "QR kód",
+  "qr.mine": "Můj kód",
+  "qr.scan": "Skenovat kód",
+  "qr.contact": "Kontakt na Parley",
+  "qr.codeLabel": "QR kód pro napsání {name} na Parley",
+  "qr.private": "Váš QR kód je soukromý. Kdokoli, s kým ho sdílíte, ho může naskenovat a napsat vám, i když vám jinak mohou psát jen vaše kontakty.",
+  "qr.copyLink": "Kopírovat odkaz",
+  "qr.copied": "Odkaz zkopírován",
+  "qr.shareText": "Napište {name} na Parley",
+  "qr.reset": "Resetovat QR kód",
+  "qr.resetTitle": "Resetovat váš QR kód?",
+  "qr.resetBody": "Váš současný QR kód a odkaz přestanou fungovat. Kdo je má, bude potřebovat váš nový kód.",
+  "qr.resetAction": "Resetovat",
+  "qr.resetDone": "QR kód byl resetován",
+  "qr.pointCamera": "Namiřte kameru na QR kód Parley",
+  "qr.scanHint": "Naskenujte něčí QR kód Parley, abyste viděli, kdo to je, a mohli mu napsat.",
+  "qr.fromPhoto": "Skenovat z fotky",
+  "qr.scanAgain": "Skenovat znovu",
+  "qr.reading": "Čtení fotky…",
   "bump.open": "Klepnout pro sdílení",
   "bump.title": "Klepnutí pro sdílení",
   "bump.listenTitle": "Přiložte telefony k sobě",
@@ -190,7 +314,7 @@ export const cs: Translation<typeof en> = {
   "twoStep.passwordLabel": "Heslo pro vypnutí dvoufázového ověření",
   "twoStep.turnOff": "Vypnout",
   "twoStep.turnOffButton": "Vypnout dvoufázové ověření",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Přidejte tento klíč do ověřovací aplikace a potom zadejte šestimístný kód, který zobrazí.",
   "twoStep.copyKey": "Kopírovat nastavovací klíč",
   "twoStep.keyCopied": "Nastavovací klíč zkopírován",
   "twoStep.codePlaceholder": "Šestimístný kód",
@@ -222,17 +346,27 @@ export const cs: Translation<typeof en> = {
   "visibility.nobody": "Nikdo",
   "privacy.lastSeen": "Naposledy online",
   "privacy.lastSeenQuestion": "Kdo může vidět, kdy jste byli naposledy online",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Volba Nikdo před vámi skryje také časy, kdy byli naposledy online ostatní.",
   "privacy.photo": "Profilová fotka",
   "privacy.photoQuestion": "Kdo může vidět vaši profilovou fotku",
   "privacy.about": "O mně",
   "privacy.aboutQuestion": "Kdo může vidět váš řádek O mně",
   "privacy.groups": "Skupiny",
   "privacy.groupsQuestion": "Kdo vás může přidat do skupin",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Kdokoli, kdo vás nemůže přidat, vám místo toho může poslat odkaz k připojení.",
   "privacy.calls": "Hovory",
+  "privacy.callFiltering": "Hovory od neznámých lidí",
+  "privacy.callFilteringNote": "Hovory od vašich kontaktů vždy zvoní.",
+  "privacy.filterNever": "Zvonit jako obvykle",
+  "privacy.filterNeverSub": "Hovory od kohokoli, kdo vám může volat, zvoní normálně.",
+  "privacy.filterAsk": "Zeptat se, proč volají",
+  "privacy.filterAskSub": "Než zazvoní, řeknou, kdo jsou a proč volají.",
   "privacy.silenceCalls": "Ztlumit neznámé volající",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Nezvoní a zobrazí se jako zmeškané hovory.",
+  "privacy.protectIp": "Chránit IP adresu při hovorech",
+  "privacy.protectIpSub": "Hovory procházejí přes relay server Parley, takže vaše IP adresa zůstává skrytá.",
+  "privacy.cameraEffects": "Povolit efekty kamery",
+  "privacy.cameraEffectsSub": "Filtry a pozadí ve videohovorech.",
   "privacy.messages": "Zprávy",
   "privacy.readReceipts": "Potvrzení o přečtení",
   "privacy.readReceiptsSub": "Modré fajfky, když jste zprávu přečetli",
@@ -275,11 +409,14 @@ export const cs: Translation<typeof en> = {
   "chats.timerOffSub": "Vypnuto. Nové chaty si zachovají své zprávy",
   "chats.timerOn": "Nové chaty začínají s {length}",
   "chats.timerOff": "Nové chaty si zachovají své zprávy",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Každý chat si může změnit vlastní časovač na obrazovce s informacemi.",
   "chats.archive": "Archiv",
   "chats.keepArchived": "Ponechat chaty v archivu",
   "chats.keepArchivedOn": "Nové zprávy je z archivu nevrátí",
   "chats.keepArchivedOff": "Nové zprávy je vrátí zpět",
+  "chats.showUpdates": "Zobrazit aktualizace",
+  "chats.showUpdatesOn": "Aktualizace se zobrazují v seznamu chatů",
+  "chats.showUpdatesOff": "Aktualizace jsou v seznamu chatů skryté",
   "chats.links": "Odkazy",
   "chats.linkPreviews": "Náhledy odkazů",
   "chats.linkPreviewsOn": "Karty pro webové odkazy v chatech",
@@ -287,8 +424,8 @@ export const cs: Translation<typeof en> = {
   "chats.voiceTranscripts": "Přepisy hlasových zpráv",
   "chats.voiceTranscriptsOn": "Hlasové zprávy se odešlou i s písemnou verzí.",
   "chats.voiceTranscriptsOff": "Hlasové zprávy se odesílají bez písemné verze.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome a Edge posílají zvuk své službě pro rozpoznávání řeči. Ostatní prohlížeče žádný text neposílají.",
+  "chats.linkPreviewsNote": "Server Parley načte každý odkaz jednou, aby z něj vytvořil kartu.",
   "chats.history": "Historie",
   "chats.clearAll": "Vymazat všechny chaty",
   "chats.clearAllSub": "Vyprázdní každý chat. Chaty zůstanou ve vašem seznamu.",
@@ -297,8 +434,8 @@ export const cs: Translation<typeof en> = {
   "chats.clearAllAction": "Vymazat vše",
   "chats.cleared": "Všechny chaty vymazány",
   "locked.count_one": "{count} chat, otevíraný vaším PINem",
-  "locked.count_few": "{count} chaty, otevírané vaším PINem",
   "locked.count_other": "{count} chatů, otevíraných vaším PINem",
+  "locked.count_few": "{count} chaty, otevírané vaším PINem",
   "locked.none": "Teď nejsou zamčené žádné chaty",
   "locked.start": "Začněte zamknutím chatu z jeho informační obrazovky",
   "locked.show": "Zobrazit v seznamu chatů",
@@ -309,6 +446,7 @@ export const cs: Translation<typeof en> = {
   "locked.changePinSub": "PIN, kterým se otevírá každý zamčený chat",
   "locked.turnOff": "Vypnout zámek chatů",
   "locked.turnOffSub": "Odemkne každý chat a zapomene PIN",
+  "locked.note": "Zámek chatu skryje chaty z vašich obrazovek a jejich upozornění neukazují jména ani text. Zamčené chaty jsou šifrované end-to-end jako každý jiný chat; PIN je jen skrývá na tomto zařízení.",
   "locked.currentPin": "Zadejte svůj současný PIN",
   "locked.currentPinHint": "Ten, kterým otevíráte zamčené chaty.",
   "locked.newPin": "Zvolte nový PIN",
@@ -323,6 +461,13 @@ export const cs: Translation<typeof en> = {
   "notify.pushOff": "Upozornění jsou pro tento prohlížeč vypnutá",
   "notify.closedOn": "Zapnuto pro tento prohlížeč, i když je Parley zavřený",
   "notify.closedOff": "Dostávat zprávy a hovory v tomto prohlížeči, i když je Parley zavřený",
+  "notify.testAlert": "Odeslat testovací upozornění",
+  "notify.testAlertSub": "Odešle jedno do každého vašeho zařízení",
+  "notify.testAlertOff": "Nejdřív zapněte upozornění nahoře",
+  "notify.testAlertSend": "Odeslat",
+  "notify.testSent": "Testovací upozornění odesláno. Mělo by dorazit během několika sekund.",
+  "notify.testNone": "Zatím není nastaveno žádné zařízení pro upozornění.",
+  "notify.testBody": "Upozornění na tomto zařízení fungují.",
   "notify.blocked": "Zablokováno v nastavení webu v prohlížeči",
   "notify.closedUnsupported": "Tento prohlížeč nemůže zobrazovat upozornění, když je Parley zavřený",
   "notify.messages": "Zprávy",
@@ -331,101 +476,7 @@ export const cs: Translation<typeof en> = {
   "notify.groupsSub": "Nové zprávy ve skupinách a oznámeních",
   "notify.calls": "Hovory",
   "notify.callsSub": "Příchozí hlasové a video hovory",
-  "notify.previews": "Zobrazovat náhledy",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Zvuky",
-  "notify.soundsSub": "Zvuk u každého upozornění",
-  "notify.permGranted": "Zapnuto, když je Parley otevřen v jiné kartě",
-  "notify.permUnsupported": "V tomto prohlížeči nepodporováno",
-  "notify.permDefault": "Povolte upozornění, aby se zobrazovala, když jste jinde",
-  "notify.desktop": "Upozornění na ploše",
-  "notify.allow": "Povolit",
-  "notify.on": "Zapnuto",
-  "notify.off": "Vypnuto",
-  "notify.closed": "Upozornění, když je Parley zavřený",
-  "notify.sendFor": "Posílat mi upozornění na",
-  "notify.tone": "Tón zpráv",
-  "notify.play": "Přehrát {tone}",
-  "notify.toneOn": "Přehraje se, když přijde zpráva, zatímco je Parley otevřený, pokud zrovna není vidět daný chat nebo pokud není ztlumen.",
-  "notify.toneOff": "Zvuky jsou vypnuté, takže zprávy přicházejí potichu. Pro slyšení tohoto tónu zapněte výše Zvuky.",
-  "notify.footer": "Upozornění na ploše se zobrazují, když je Parley otevřen v jiné kartě na pozadí. Upozornění, když je Parley zavřený, se nastavují pro každý prohlížeč zvlášť. Na iPhonu a iPadu nejdřív přidejte Parley na plochu a pak je tam zapněte.",
-  "tone.glass": "Sklo",
-  "tone.glassHint": "Dvě jasná klepnutí",
-  "tone.pop": "Pop",
-  "tone.popHint": "Rychlý vzestupný tón",
-  "tone.chime": "Zvonek",
-  "tone.chimeHint": "Tři vzestupné tóny",
-  "tone.drop": "Kapka",
-  "tone.dropHint": "Padající vodní kapka",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Uloženo pro váš účet",
-  "storage.chats": "Chaty",
-  "storage.texts": "Textové zprávy",
-  "storage.media": "Fotky, hlasové zprávy a samolepky",
-  "storage.documents": "Dokumenty",
-  "storage.none": "Žádné",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Stavy",
-  "storage.statusesValue": "{mine} vašich · {others} od ostatních",
-  "storage.calls": "Záznamy v seznamu hovorů",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Pohyb a kontrast",
-  "a11y.reduceMotion": "Omezit pohyb",
-  "a11y.reduceMotionSub": "Vypne většinu animací",
-  "a11y.highContrast": "Vysoký kontrast",
-  "a11y.highContrastSub": "Silnější okraje a text",
-  "a11y.textSize": "Velikost textu",
-  "a11y.sizeDefault": "Výchozí",
-  "a11y.sizeLarger": "Větší",
-  "a11y.sizeLargest": "Největší",
-  "a11y.textNote": "Text se zvětšuje v celé aplikaci.",
-  "help.shortcutsSub": "Hledání, nový chat, archiv, odesílání",
-  "help.questions": "Časté otázky",
-  "help.q1": "Jak někoho najdu?",
-  "help.a1": "Klepněte na tlačítko pro psaní v Chatech a hledejte podle jména, uživatelského jména nebo telefonního čísla. Někdo se zobrazí, jen pokud má účet na Parley.",
-  "help.q2": "Jak založím skupinu?",
-  "help.a2": "Klepněte na tlačítko pro psaní, zvolte Nová skupina, vyberte lidi a pak ji pojmenujte.",
-  "help.q3": "Co jsou komunity?",
-  "help.a3": "Komunita obsahuje kanál oznámení, do kterého píší jen její správci, a skupiny, které založí její členové. Připojte se v sekci Komunity.",
-  "help.q4": "Jak fungují naplánované hovory?",
-  "help.q5": "Jak fungují skupinové hovory?",
-  "help.q6": "Jak skryju chat?",
-  "help.a6": "Otevřete jeho informační obrazovku a zapněte Zámek chatu. Přesune se do Zamčených chatů nahoře v Chatech, které se otevírají vaším PINem.",
-  "help.version": "Parley {version}",
-  "home.pick": "Vyberte sekci, abyste viděli a změnili její nastavení.",
-  // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
-  "chats.theme": "Motiv chatu",
-  "wallpaper.plain": "Jednobarevný",
-  "wallpaper.photo": "Vaše fotka",
-  "wallpaper.upload": "Nahrát fotku",
-  "wallpaper.change": "Změnit fotku",
-  "wallpaper.uploading": "Nahrávání fotky…",
-  "wallpaper.photoSet": "Fotka nastavena jako motiv chatu",
-  "wallpaper.photoRemoved": "Fotka odebrána",
-  "wallpaper.remove": "Odebrat fotku",
-  // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
-  "privacy.seen": "Co ostatní vidí",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Kdokoli na Parley",
-  "privacy.contactsSub": "Lidé, se kterými jste si psali nebo volali",
-  "privacy.hiddenSub": "Skryto před všemi",
-  "privacy.noAddSub": "Nikdo vás nemůže přidat",
-  "privacy.photoNote": "Lidé, kteří nemohou vidět vaši fotku, vidí vaše iniciály.",
-  "privacy.blockedTitle": "Zablokované",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Chcete-li někoho zablokovat, otevřete informace o jeho chatu.",
-  "privacy.unblock": "Odblokovat",
-  "privacy.unblockName": "Odblokovat {name}",
-  "notify.style": "Styl upozornění",
-  "notify.reactions": "Reakce",
-  "notify.reactionsSub": "Když někdo zareaguje na vaši zprávu",
-  "chats.callLog": "Historie hovorů",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Historie hovorů se uchovává, dokud ji nesmažete",
-  "chats.callLogOn": "Záznamy hovorů se mažou po {length}",
-  "chats.fullQuality": "Odesílat fotky v plné kvalitě",
-  "chats.fullQualitySub": "Fotky si zachovají velikost i detaily",
+  "clockOff": "Hodiny zařízení se liší o {minutes} minut, takže časy u odesílaných zpráv mohou být nesprávné. Zapněte v nastavení zařízení automatické datum a čas.",
   "appLock.title": "Zámek aplikace",
   "appLock.note": "Vyžaduje PIN pro otevření Parley na tomto zařízení. Nejde o zámek telefonu. PIN se ukládá jen na tomto zařízení a zamyká obrazovku; chaty zůstávají beze změny.",
   "appLock.onSub": "Zapnuto. Parley po nečinnosti žádá svůj PIN",
@@ -453,13 +504,61 @@ export const cs: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley je zamčený",
   "appLock.lockedSub": "Pro otevření zadejte PIN zámku aplikace",
   "appLock.unlock": "Odemknout",
-  "clockOff": "Hodiny zařízení se liší o {minutes} minut, takže časy u odesílaných zpráv mohou být nesprávné. Zapněte v nastavení zařízení automatické datum a čas.",
-  "home.invite": "Pozvat přítele",
-  "home.inviteSub": "Pošlete někomu odkaz na Parley",
-  "home.inviteText": "Připoj se ke mně na Parley",
-  "help.feedbackSub": "Řekněte týmu, co funguje a co ne",
-  "help.privacy": "Zásady ochrany osobních údajů",
-  "help.privacySub": "Jak Parley nakládá s vašimi údaji",
+  "appLock.biometric": "Odemknout otiskem prstu nebo obličejem",
+  "appLock.useBiometric": "Použít otisk prstu nebo obličej",
+  "appLock.biometricReason": "Odemknout Parley",
+  "import.media.clear": "Smazat média",
+  "import.media.clearTitle": "Odstranit média ze všech vašich zařízení?",
+  "import.media.clearText": "Fotky, videa a soubory v tomto chatu budou odstraněny ze všech vašich zařízení. Zprávy zůstanou.",
+  "import.media.clearConfirm": "Smazat média",
+  "import.media.cleared": "Média odstraněna",
+  "chats.callLog": "Historie hovorů",
+  "chats.fullQuality": "Odesílat fotky v plné kvalitě",
+  "chats.fullQualitySub": "Fotky si zachovají velikost i detaily",
+  "chats.callLogOff": "Historie hovorů se uchovává, dokud ji nesmažete",
+  "chats.callLogOn": "Záznamy hovorů se mažou po {length}",
+  "chats.callLogNote": "Starší hovory se automaticky mažou.",
+  "notify.reactions": "Reakce",
+  "notify.reactionsSub": "Když někdo zareaguje na vaši zprávu",
+  "notify.previews": "Zobrazovat náhledy",
+  "notify.previewsSub": "Zobrazit v upozornění text nových zpráv",
+  "notify.sounds": "Zvuky",
+  "notify.soundsSub": "Zvuk u každého upozornění",
+  "notify.permGranted": "Zapnuto, když je Parley otevřen v jiné kartě",
+  "notify.permUnsupported": "V tomto prohlížeči nepodporováno",
+  "notify.permDefault": "Povolte upozornění, aby se zobrazovala, když jste jinde",
+  "notify.desktop": "Upozornění na ploše",
+  "notify.allow": "Povolit",
+  "notify.on": "Zapnuto",
+  "notify.off": "Vypnuto",
+  "notify.closed": "Upozornění, když je Parley zavřený",
+  "notify.sendFor": "Posílat mi upozornění na",
+  "notify.tone": "Tón zpráv",
+  "notify.play": "Přehrát {tone}",
+  "notify.toneOn": "Přehraje se, když přijde zpráva, zatímco je Parley otevřený, pokud zrovna není vidět daný chat nebo pokud není ztlumen.",
+  "notify.toneOff": "Zvuky jsou vypnuté, takže zprávy přicházejí potichu. Pro slyšení tohoto tónu zapněte výše Zvuky.",
+  "notify.footer": "Upozornění na ploše se zobrazují, když je Parley otevřen v jiné kartě na pozadí. Upozornění, když je Parley zavřený, se nastavují pro každý prohlížeč zvlášť. Na iPhonu a iPadu nejdřív přidejte Parley na plochu a pak je tam zapněte.",
+  "tone.glass": "Sklo",
+  "tone.glassHint": "Dvě jasná klepnutí",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Rychlý vzestupný tón",
+  "tone.chime": "Zvonek",
+  "tone.chimeHint": "Tři vzestupné tóny",
+  "tone.drop": "Kapka",
+  "tone.dropHint": "Padající vodní kapka",
+  "tone.silent": "Tichý",
+  "tone.silentHint": "Bez zvuku",
+  "storage.saved": "Uloženo pro váš účet",
+  "storage.chats": "Chaty",
+  "storage.texts": "Textové zprávy",
+  "storage.media": "Fotky, hlasové zprávy a samolepky",
+  "storage.documents": "Dokumenty",
+  "storage.none": "Žádné",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Stavy",
+  "storage.statusesValue": "{mine} vašich · {others} od ostatních",
+  "storage.calls": "Záznamy v seznamu hovorů",
+  "storage.note": "Chaty jsou uložené na serveru Parley, takže je zobrazí každé zařízení, na které se přihlásíte.",
   "storage.sent": "Odesláno",
   "storage.received": "Přijato",
   "storage.mediaSent": "Odeslané fotky, videa, hlasové zprávy a soubory",
@@ -467,313 +566,230 @@ export const cs: Translation<typeof en> = {
   "storage.lessData": "Používat při hovorech méně dat",
   "storage.lessDataOn": "Nižší kvalita, méně dat",
   "storage.lessDataOff": "Plná kvalita",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Sníží kvalitu hovorů, aby spotřebovaly méně mobilních dat.",
   "storage.usage": "Využití sítě",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Chránit IP adresu při hovorech",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Povolit efekty kamery",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Hovory od neznámých lidí",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Zvonit jako obvykle",
-  "privacy.filterNeverSub": "Hovory od kohokoli, kdo vám může volat, zvoní normálně.",
-  "privacy.filterAsk": "Zeptat se, proč volají",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Počítá se od {date}. Hovory nejsou zahrnuty.",
+  "storage.resetUsage": "Vynulovat statistiky",
+  "storage.power": "Úspora energie",
+  "storage.powerOff": "Vypnuto",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automaticky",
+  "storage.powerNote": "Zastaví většinu pohybu a obrázků, aby Parley méně vybíjel baterii.",
+  "storage.powerAutoNote": "Zapne se samo, když je baterie pod {percent} a nenabíjí se.",
+  "storage.powerAutoNow": "Nyní zapnuto: baterie je na {percent}.",
+  "storage.powerAutoUnknown": "Tento prohlížeč neříká, jak je baterie nabitá, takže Automaticky tu zůstává vypnuté.",
+  "a11y.motion": "Pohyb a kontrast",
+  "a11y.reduceMotion": "Omezit pohyb",
+  "a11y.reduceMotionSub": "Vypne většinu animací",
+  "a11y.highContrast": "Vysoký kontrast",
+  "a11y.highContrastSub": "Silnější okraje a text",
+  "a11y.textSize": "Velikost textu",
+  "a11y.sizeDefault": "Výchozí",
+  "a11y.sizeLarger": "Větší",
+  "a11y.sizeLargest": "Největší",
+  "a11y.textNote": "Text se zvětšuje v celé aplikaci.",
   "help.setupSub": "Vaše jméno a fotka, chaty k importu a upozornění",
+  "help.shortcutsSub": "Hledání, nový chat, archiv, odesílání",
+  "help.questions": "Časté otázky",
+  "help.q1": "Jak někoho najdu?",
+  "help.a1": "Klepněte na tlačítko pro psaní v Chatech a hledejte podle jména, uživatelského jména nebo telefonního čísla. Někdo se zobrazí, jen pokud má účet na Parley.",
+  "help.q2": "Jak založím skupinu?",
+  "help.a2": "Klepněte na tlačítko pro psaní, zvolte Nová skupina, vyberte lidi a pak ji pojmenujte.",
+  "help.q3": "Co jsou komunity?",
+  "help.a3": "Komunita obsahuje kanál oznámení, do kterého píší jen její správci, a skupiny, které založí její členové. Připojte se v sekci Komunity.",
+  "help.q4": "Jak fungují naplánované hovory?",
   "help.a4": "Otevřete Hovory a klepněte na Naplánovat, nebo klepněte na Naplánovat v informacích o kontaktu. Vyberte, s kým, den a čas. Parley vám to pět minut předem připomene a hovor se spustí z jeho karty v sekci Nadcházející.",
+  "help.q5": "Jak fungují skupinové hovory?",
   "help.a5": "Klepněte na tlačítko hovoru ve skupině. Hlasový hovor nebo videohovor zazvoní všem ve skupině, kdo jsou volní; hlasový chat nezvoní nikomu a ostatní se připojí, kdy chtějí. Kdokoli ve skupině se může k probíhajícímu hovoru připojit z pruhu nahoře v chatu. Až 16 lidí.",
-  "locked.note": "Zámek chatu skryje chaty z vašich obrazovek a jejich upozornění neukazují jména ani text. Zamčené chaty jsou šifrované end-to-end jako každý jiný chat; PIN je jen skrývá na tomto zařízení.",
-  "qr.open": "QR kód",
-  "qr.title": "QR kód",
-  "qr.mine": "Můj kód",
-  "qr.scan": "Skenovat kód",
-  "qr.contact": "Kontakt na Parley",
-  "qr.codeLabel": "QR kód pro napsání {name} na Parley",
-  "qr.private": "Váš QR kód je soukromý. Kdokoli, s kým ho sdílíte, ho může naskenovat a napsat vám, i když vám jinak mohou psát jen vaše kontakty.",
-  "qr.copyLink": "Kopírovat odkaz",
-  "qr.copied": "Odkaz zkopírován",
-  "qr.shareText": "Napište {name} na Parley",
-  "qr.reset": "Resetovat QR kód",
-  "qr.resetTitle": "Resetovat váš QR kód?",
-  "qr.resetBody": "Váš současný QR kód a odkaz přestanou fungovat. Kdo je má, bude potřebovat váš nový kód.",
-  "qr.resetAction": "Resetovat",
-  "qr.resetDone": "QR kód byl resetován",
-  "qr.pointCamera": "Namiřte kameru na QR kód Parley",
-  "qr.scanHint": "Naskenujte něčí QR kód Parley, abyste viděli, kdo to je, a mohli mu napsat.",
-  "qr.fromPhoto": "Skenovat z fotky",
-  "qr.scanAgain": "Skenovat znovu",
-  "qr.reading": "Čtení fotky…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "Jak skryju chat?",
+  "help.a6": "Otevřete jeho informační obrazovku a zapněte Zámek chatu. Přesune se do Zamčených chatů nahoře v Chatech, které se otevírají vaším PINem.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Vyberte sekci, abyste viděli a změnili její nastavení.",
+  "chats.theme": "Motiv chatu",
+  "wallpaper.plain": "Jednobarevný",
+  "wallpaper.photo": "Vaše fotka",
+  "wallpaper.upload": "Nahrát fotku",
+  "wallpaper.change": "Změnit fotku",
+  "wallpaper.uploading": "Nahrávání fotky…",
+  "wallpaper.photoSet": "Fotka nastavena jako motiv chatu",
+  "wallpaper.photoRemoved": "Fotka odebrána",
+  "wallpaper.remove": "Odebrat fotku",
+  "privacy.seen": "Co ostatní vidí",
+  "privacy.seenNote": "Moje kontakty jsou lidé, se kterými jste si psali nebo volali.",
+  "privacy.everyoneSub": "Kdokoli na Parley",
+  "privacy.contactsSub": "Lidé, se kterými jste si psali nebo volali",
+  "privacy.hiddenSub": "Skryto před všemi",
+  "privacy.noAddSub": "Nikdo vás nemůže přidat",
+  "privacy.photoNote": "Lidé, kteří nemohou vidět vaši fotku, vidí vaše iniciály.",
+  "privacy.blockedTitle": "Zablokované",
+  "privacy.blockedNote": "Zablokovaní lidé vám nemohou psát, volat ani vidět váš profil.",
+  "privacy.howToBlock": "Chcete-li někoho zablokovat, otevřete informace o jeho chatu.",
+  "privacy.unblock": "Odblokovat",
+  "privacy.unblockName": "Odblokovat {name}",
+  "notify.style": "Styl upozornění",
+  "home.invite": "Pozvat přítele",
+  "home.inviteSub": "Pošlete někomu odkaz na Parley",
+  "home.inviteText": "Připoj se ke mně na Parley",
+  "help.feedbackSub": "Řekněte týmu, co funguje a co ne",
+  "help.privacy": "Zásady ochrany osobních údajů",
+  "help.privacySub": "Jak Parley nakládá s vašimi údaji",
+  "section.manageStorage": "Správa úložiště",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Když je vypnuto, fotografie se před odesláním zmenší.",
+  "storage.device": "V tomto zařízení",
+  "storage.manage": "Správa úložiště",
+  "storage.manageSub": "{size} médií v tomto zařízení",
+  "storage.manageSubNone": "V tomto zařízení zatím nejsou uložena žádná média",
+  "storage.network": "Síť",
+  "autoDownload.title": "Automatické stahování médií",
+  "autoDownload.mobile": "Při použití mobilních dat",
+  "autoDownload.wifi": "Při připojení přes Wi-Fi",
+  "autoDownload.none": "Žádná média",
+  "autoDownload.all": "Všechna média",
+  "autoDownload.photos": "Fotografie",
+  "autoDownload.audio": "Zvuk",
+  "autoDownload.videos": "Videa",
+  "autoDownload.documents": "Dokumenty",
+  "autoDownload.audioSub": "Hlasové zprávy a zvukové soubory",
+  "autoDownload.documentsSub": "Uchovávají se v tomto zařízení, takže se otevřou hned",
+  "autoDownload.note": "Vaše vlastní média se zobrazí vždy. Počítače se vždy počítají jako Wi-Fi.",
+  "autoDownload.sheetNote": "Co je zaškrtnuté, se v této síti stáhne samo. Vše ostatní čeká na klepnutí.",
+  "quality.title": "Kvalita nahrávaných médií",
+  "quality.row": "Fotografie a videa",
+  "quality.standard": "Standardní kvalita",
+  "quality.standardSub": "Menší a rychlejší k odeslání, nejlepší při mobilních datech",
+  "quality.hd": "Kvalita HD",
+  "quality.hdSub": "Ostřejší a asi čtyřikrát větší",
+  "quality.note": "Každou fotografii a video můžete přesto poslat opačně: před odesláním klepněte na HD.",
+  "manage.onDevice": "Média v tomto zařízení",
+  "manage.legendMedia": "Média",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Úložiště, které tento prohlížeč poskytuje Parley: média {media}, ostatní data {other}, volné {free}",
+  "manage.honest": "Smazáním tady uvolníte místo jen v tomto zařízení. Soubory se stáhnou znovu, když je otevřete.",
+  "manage.review": "Zkontrolovat a smazat položky",
+  "manage.large": "Větší než 5 MB",
+  "manage.chats": "Chaty",
+  "manage.statuses": "Aktualizace stavu",
+  "manage.other": "Other media",
+  "manage.otherSub": "Z chatů, které tento prohlížeč v poslední době neotevřel",
+  "manage.count_one": "{count} soubor · {size}",
+  "manage.count_other": "{count} souborů · {size}",
+  "manage.count_few": "{count} soubory · {size}",
+  "manage.count_many": "{count} souboru · {size}",
+  "manage.files_one": "{count} soubor",
+  "manage.files_other": "{count} souborů",
+  "manage.files_few": "{count} soubory",
+  "manage.files_many": "{count} souboru",
+  "manage.emptyTitle": "Zatím tu nic není",
+  "manage.emptyText": "Média, která otevřete, se uchovávají v tomto zařízení, takže se nikdy nestahují dvakrát.",
+  "manage.sort": "Řazení",
+  "manage.largest": "Největší",
+  "manage.newest": "Nejnovější",
+  "manage.selectAll": "Vybrat vše",
+  "manage.selectNone": "Zrušit výběr",
+  "manage.selected_one": "Vybráno: {count} · {size}",
+  "manage.selected_other": "Vybráno: {count} · {size}",
+  "manage.selected_few": "Vybráno: {count} · {size}",
+  "manage.selected_many": "Vybráno: {count} · {size}",
+  "manage.delete": "Smazat z tohoto zařízení",
+  "manage.deleteTitle_one": "Smazat {count} soubor z tohoto zařízení?",
+  "manage.deleteTitle_other": "Smazat {count} souborů z tohoto zařízení?",
+  "manage.deleteTitle_few": "Smazat {count} soubory z tohoto zařízení?",
+  "manage.deleteTitle_many": "Smazat {count} souboru z tohoto zařízení?",
+  "manage.deleteBody": "V chatu zůstanou. Když je otevřete, znovu se stáhnou ze serveru Parley.",
+  "manage.freeUp": "Uvolnit místo",
+  "manage.freeUpTitle": "Uvolnit {size}?",
+  "manage.freeUpBody": "Zprávy zůstanou. Fotografie, videa, hlasové zprávy a dokumenty z tohoto chatu opustí toto zařízení a po otevření se stáhnou znovu.",
+  "manage.freed": "Uvolněno {size}",
+  "manage.pick": "Vybrat: {name}",
+  "manage.chatEmpty": "Z tohoto chatu nic v tomto zařízení není",
+  "manage.back": "Zpět na Správu úložiště",
+  "manage.file": "Soubor",
+  "section.payments": "Platby",
+  "home.paymentsSub": "Vaše UPI ID pro žádosti o platbu",
+  "payments.yourId": "Vaše UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Zadejte UPI ID ve tvaru name@bank.",
+  "payments.nameLabel": "Jméno zobrazené plátcům",
+  "payments.sealedNote": "Zašifrováno pro vaše vlastní zařízení. Ostatní ho uvidí jen na platebních kartách, které jim pošlete.",
+  "payments.saved": "UPI ID uloženo",
+  "payments.cantSave": "Toto zařízení ho zatím nemůže uložit. Otevřete Parley na jednom z jiných svých zařízení a zkuste to znovu.",
+  "payments.emptyTitle": "Přidejte své UPI ID",
+  "payments.emptyBody": "Aby vám lidé mohli zaplatit ze žádosti o platbu ve své vlastní aplikaci UPI. Je zašifrované pro vaše zařízení; ostatní ho uvidí jen na kartách, které jim pošlete.",
+  "payments.add": "Přidat UPI ID",
+  "payments.change": "Změnit UPI ID",
+  "payments.shownAs": "Zobrazuje se jako {name}",
+  "payments.idNote": "Žádosti o platbu, které odešlete, nesou toto UPI ID zašifrované v kartě.",
+  "payments.showQr": "Zobrazit můj UPI QR",
+  "payments.showQrSub": "Kód, který může kdokoli naskenovat a zaplatit vám",
+  "payments.qrLabel": "UPI QR kód pro platbu uživateli {name}",
+  "payments.qrScan": "Naskenujte v jakékoli aplikaci UPI a zaplaťte",
+  "payments.remove": "Odebrat UPI ID",
+  "payments.removeTitle": "Odebrat vaše UPI ID?",
+  "payments.removeBody": "Odebere se ze všech vašich zařízení. Karty, které jste už odeslali, si UPI ID, které nesou, ponechají.",
+  "payments.lockedTitle": "Uloženo na vašich dalších zařízeních",
+  "payments.lockedSub": "Zašifrováno tak, aby ho přečetla jen vaše zařízení",
+  "payments.lockedNote": "Zobrazí se tady, jakmile mu některé z vašich dalších zařízení s otevřeným Parley pošle klíč.",
+  "payments.lockedForm": "Vaše uložené UPI ID je zašifrované pro vaše další zařízení a tady ho zatím nelze přečíst. Otevřete na některém z nich Parley, nebo ho zadejte tady.",
+  "payments.howTitle": "Jak platby fungují",
+  "payments.how1": "Příloha → Platba v chatu požádá někoho o zaplacení, rozúčtuje účet ve skupině nebo někomu zaplatí. Zaplatit přes UPI otevře vlastní aplikaci UPI plátce s vyplněnou částkou; na počítači zobrazí UPI QR kód k naskenování.",
+  "payments.how2": "Parley nepřesouvá peníze a platby nevidí. „Zaplatil(a) jsem“ a „Přijato“ jsou tlačítka, na která lidé na kartě klepnou, takže si jistotu ověřte v aplikaci UPI nebo v bance.",
+  "payments.how3": "Karty jsou šifrované end-to-end: server nikdy neuvidí částku, poznámku ani ničí UPI ID.",
+  "import.auto": "Každý chat v souboru se importuje najednou. Parley v každém najde vaše jméno.",
+  "import.source.whatsapp": "Vyberte exportovaný soubor .zip nebo .txt",
+  "import.source.telegram": "Vyberte exportovaný soubor result.json",
+  "chatBackup.downloaded": "Staženo",
+  "chats.callLogKeep": "Ponechat, dokud nesmažu",
+  "chats.callLogKeepSub": "Hovory zůstanou, dokud je nesmažete.",
+  "chats.callLogDay": "1 den",
+  "chats.callLogDaySub": "Hovory se smažou po jednom dni.",
+  "chats.callLogWeek": "1 týden",
+  "chats.callLogWeekSub": "Hovory se smažou po týdnu.",
+  "chats.callLogQuarter": "3 měsíce",
+  "chats.callLogQuarterSub": "Hovory se smažou po třech měsících.",
+  "data.downloadAction": "Stáhnout",
+  "data.started": "Stahování zahájeno",
   "data.preparing": "Příprava stahování",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Stav",
+  "notify.statusSub": "Upozornění, když vás někdo zmíní v aktualizaci stavu",
+  "notify.outgoingSound": "Zvuk odeslaných zpráv",
+  "notify.outgoingSoundSub": "Při odeslání zprávy přehraje tón chatu",
+  "security.title": "Zabezpečení",
+  "security.notify": "Bezpečnostní upozornění",
+  "appearance.themeAuto": "Automaticky",
+  "appearance.themeNote": "Automaticky se řídí světlým nebo tmavým nastavením vašeho telefonu.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Když se váš účet přihlásí na novém místě, dostanete upozornění na svých dalších zařízeních.",
+  "security.alertTitle": "Nové přihlášení k vašemu účtu",
+  "security.alertBody": "{device}. Pokud jste to nebyli vy, odhlaste toto zařízení v Nastavení → Propojená zařízení.",
+  "strict.group": "Přísný režim",
+  "strict.title": "Přísný režim",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Pro každého, kdo může být terčem: novináře, aktivisty, veřejně známé osoby nebo někoho, kdo je obtěžován.",
+  "strict.onNote": "Nastavení, která změnil, jsou po dobu jeho zapnutí zadržena. Po vypnutí se vrátí tak, jak byla.",
+  "strict.held": "Toto nastavuje přísný režim. Chcete-li to změnit, vypněte ho.",
+  "strict.heldShort": "Vypnuto, dokud je přísný režim zapnutý",
+  "strict.askTitle": "Zapnout přísný režim?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Bezpečnostní upozornění zůstanou zapnutá",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Zapnout",
+  "strict.turnedOn": "Přísný režim je zapnutý",
+  "strict.turnedOff": "Přísný režim je vypnutý. Vaše nastavení jsou zpět tak, jak byla.",
 };

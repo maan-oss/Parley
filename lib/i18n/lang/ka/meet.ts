@@ -45,8 +45,8 @@ export const ka: Translation<typeof en> = {
   "interestGroup.home": "საკვები, სახლი და ოჯახი",
   "interestGroup.learn": "სწავლა და სამუშაო",
   "interestGroup.world": "მოგზაურობა და საზოგადოება",
-  within: "{km} კმ-ის რადიუსში",
-  kmUnder: "1 კმ-ზე ნაკლები",
+  "within": "{km} კმ-ის რადიუსში",
+  "kmUnder": "1 კმ-ზე ნაკლები",
   "range.km": "{km} კმ",
   "range.2": "თქვენი უბანი",
   "range.10": "თქვენი რაიონი",
@@ -131,8 +131,8 @@ export const ka: Translation<typeof en> = {
   "reason.mutual_other": "{count} საერთო მეგობარი",
   "sayHi.title": "მისალმება: {name}",
   "sayHi.text": "საჭიროების შემთხვევაში დაამატეთ მოკლე შენიშვნა. {name} შეძლებს მიიღოს ან უარი თქვას. თუ უარს იტყვის, სხვას არავის ეტყვიან, და {days} დღის შემდეგ ისევ შეძლებთ მოთხოვნის გაგზავნას.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "მას შეუძლია მიიღოს ან უარი თქვას. უარი სხვას არავის ეცნობება, და {days} დღის შემდეგ ისევ შეძლებთ მოთხოვნის გაგზავნას.",
+  "sayHi.noteLabel": "სურვილისამებრ დაამატეთ მოკლე შენიშვნა",
   "sayHi.note": "თქვენი შენიშვნა",
   "sayHi.notePlaceholder": "რაზე გნებავთ საუბარი?",
   "sayHi.count": "{count} {max}-დან",

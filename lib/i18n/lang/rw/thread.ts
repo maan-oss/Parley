@@ -7,35 +7,43 @@ export const rw: Translation<typeof en> = {
   "scam.block": "Bloka",
   "scam.report": "Tanga raporo",
   "scam.trust": "Emera iki kiganiro",
-  gone: "Iki kiganiro ntikiri hano",
+  "gone": "Iki kiganiro ntikiri hano",
   "goneText": "Gishobora kuba cyarasibwe, cyangwa umurongo ushobora kuba utari wo. Ibindi biganiro byawe biri ku rutonde.",
-  label: "Ikiganiro na {name}",
-  blocked: "Byahagaritswe",
-  tapForInfo: "Kanda ugire amakuru",
-  channelSubtitle_one: "Umuntu {count} · Amatangazo",
-  channelSubtitle_other: "Abantu {count} · Amatangazo",
-  noLongerIn: "Ntukiri muri iri tsinda",
-  justYou: "Wowe gusa",
-  typingNames_one: "{names} arimo kwandika",
-  typingNames_other: "{names} barimo kwandika",
-  typingNamed: "{name} arimo kwandika",
-  typingSomeone: "Hari umuntu urimo kwandika",
-  recordingNames_one: "{names} arimo gufata ijwi",
-  recordingNames_other: "{names} barimo gufata amajwi",
-  moreOptions: "Ibindi bikubiye",
-  youBlocked: "Wahagaritse {name}.",
-  unblock: "Kuramo",
-  adminsOnlyChannel: "Abayobozi gusa ni bo boherereza muri uyu muyoboro.",
-  adminsOnlySend: "Abayobozi gusa ni bo bashobora kohereza ubutumwa",
-  clearBody: "Ubutumwa bukurwa mu kopi yawe y’iki kiganiro. Ikiganiro kiguma ku rutonde rwawe.",
-  edited: "Byahinduwe",
-  forwarded: "Byoherejwe ukundi",
-  someone: "Umuntu",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "Ubutumwa {count} butarasomwa",
-  unreadDivider_other: "Ubutumwa {count} butarasomwa",
-  deleteMany_one: "Siba ubutumwa {count}?",
-  deleteMany_other: "Siba ubutumwa {count}?",
+  "label": "Ikiganiro na {name}",
+  "blocked": "Byahagaritswe",
+  "tapForInfo": "Kanda ugire amakuru",
+  "channelSubtitle_one": "Umuntu {count} · Amatangazo",
+  "channelSubtitle_other": "Abantu {count} · Amatangazo",
+  "noLongerIn": "Ntukiri muri iri tsinda",
+  "justYou": "Wowe gusa",
+  "typingNames_one": "{names} arimo kwandika",
+  "typingNames_other": "{names} barimo kwandika",
+  "typingNamed": "{name} arimo kwandika",
+  "typingSomeone": "Hari umuntu urimo kwandika",
+  "recordingNames_one": "{names} arimo gufata ijwi",
+  "recordingNames_other": "{names} barimo gufata amajwi",
+  "recordingVideoNames_one": "{names} arimo gufata video",
+  "recordingVideoNames_other": "{names} barimo gufata video",
+  "moreOptions": "Ibindi bikubiye",
+  "youBlocked": "Wahagaritse {name}.",
+  "unblock": "Kuramo",
+  "adminsOnlyChannel": "Abayobozi gusa ni bo boherereza muri uyu muyoboro.",
+  "adminsOnlySend": "Abayobozi gusa ni bo bashobora kohereza ubutumwa",
+  "clearBody": "Ubutumwa bukurwa mu kopi yawe y’iki kiganiro. Ikiganiro kiguma ku rutonde rwawe.",
+  "edited": "Byahinduwe",
+  "forwarded": "Byoherejwe ukundi",
+  "someone": "Umuntu",
+  "statusQuote": "Status · {name}",
+  "statusAnswer": "{name} · Ikibazo",
+  "statusMention.label": "Kuvugwa muri status",
+  "statusMention.theirs": "{name} yakuvuze muri status ye",
+  "statusMention.mine": "Wabavuze muri status yawe",
+  "statusMention.view": "Reba",
+  "statusMention.gone": "Aya makuru ya status yarangiye.",
+  "unreadDivider_one": "Ubutumwa {count} butarasomwa",
+  "unreadDivider_other": "Ubutumwa {count} butarasomwa",
+  "deleteMany_one": "Siba ubutumwa {count}?",
+  "deleteMany_other": "Siba ubutumwa {count}?",
   "call.video": "Ihamagarwa rya video",
   "call.voice": "Ihamagarwa ry’amajwi",
   "search.inChat": "Shakisha mu kiganiro",
@@ -44,6 +52,11 @@ export const rw: Translation<typeof en> = {
   "search.found_other": "Ibyabonetse {count}",
   "search.close": "Funga ishakisha",
   "search.none": "Nta butumwa buhuye.",
+  "search.byDate": "Shakisha ukoresheje itariki",
+  "search.byDateTitle": "Jya ku itariki",
+  "search.byDateEmpty": "Nta butumwa buhari kugeza ubu.",
+  "search.byDateNote": "Hitamo umunsi ufite ubutumwa, usubira inyuma kugeza ku wa {from}, kugira ngo ujye ku butumwa bwawo bwa mbere.",
+  "search.filters": "Ibyo gushungura mu ishakisha",
   "select.cancel": "Hagarika guhitamo",
   "pinned.go": "Jya ku butumwa bwashyizwe hejuru",
   "pinned.one": "Ubutumwa bwashyizwe hejuru",
@@ -59,15 +72,20 @@ export const rw: Translation<typeof en> = {
   "scheduled.today": "Ihamagarwa uyu munsi saa {time}",
   "scheduled.tomorrow": "Ihamagarwa ejo saa {time}",
   "scheduled.on": "Ihamagarwa ku {day} saa {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "ijwi",
+  "intro.encrypted": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iki kiganiro gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
+  "intro.learnMore": "Menya byinshi",
   "intro.channel": "Abayobozi gusa ni bo boherereza muri uyu muyoboro.",
+  "intro.encryptedGroup": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
+  "intro.sealed": "Ubutumwa n’amahamagarwa birinzwe kuva ku ruhande rumwe kugeza ku rundi.",
+  "intro.sealedGroup": "Ubutumwa n’amahamagarwa byo muri iri tsinda birinzwe kuva ku ruhande rumwe kugeza ku rundi.",
   "intro.self": "Ni wowe wenyine ushobora gusoma ibyo wandikamo hano.",
   "intro.disappearing": "Bishira nyuma ya {length}",
   "export.deleted": "(yasibwe)",
   "forward.title": "Ohereza kuri",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Erekana byinshi",
+  "text.less": "Erekana bike",
   "forward.done_one": "Byoherejwe ukundi",
   "forward.done_other": "Ubutumwa {count} bwoherejwe ukundi",
   "forward.partial_one": "Ubutumwa {count} bwoherejwe ukundi. Ubutumwa bwo kureberwa rimwe n’aho uherereye mu buryo bwa nyabwo ntibushobora koherezwa ukundi.",
@@ -93,10 +111,11 @@ export const rw: Translation<typeof en> = {
   "preview.photo": "Ifoto",
   "preview.photos_one": "Ifoto {count}",
   "preview.photos_other": "Amafoto {count}",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Inyandiko",
   "preview.voice": "Ubutumwa bw’ijwi",
   "preview.voiceLength": "Ubutumwa bw’ijwi · amasegonda {seconds}",
+  "preview.videoNote": "Ubutumwa bwa video",
   "preview.contact": "Umuntu",
   "preview.contactNamed": "Umuntu · {name}",
   "preview.poll": "Ubushakashatsi",
@@ -108,6 +127,7 @@ export const rw: Translation<typeof en> = {
   "preview.liveEnded": "Aho uherereye mu buryo bwa nyabwo harangiye",
   "preview.sticker": "Isitikeri",
   "preview.message": "Ubutumwa",
+  "preview.statusMention": "Kuvugwa muri status",
   "waiting": "Turindiye ubu butumwa. Bishobora gufata igihe.",
   "askAgain": "Ongera ubaze",
   "askedAgain": "Byongeye kubazwa. Bizagera igihe igikoresho cyabo kizaba kiri kuri interineti.",
@@ -116,10 +136,57 @@ export const rw: Translation<typeof en> = {
   "event.send": "Ohereza igikorwa",
   "event.title": "Izina ry’igikorwa",
   "event.place": "Aho (si ngombwa)",
+  "event.past": "Hitamo igihe kitarahita.",
   "event.going": "Ndaza",
   "event.maybe": "Birashoboka",
   "event.cantGo": "Sindaza",
   "event.goingNames": "Bazaza: {names}",
+  "event.remind.title": "Nyibutsa",
+  "event.remind.atTime": "Mu gihe nyacyo",
+  "event.remind.min15": "Iminota 15 mbere",
+  "event.remind.hour1": "Isaha 1 mbere",
+  "event.remind.day1": "Umunsi 1 mbere",
+  "event.remind.none": "Ntunyibutse",
+  "event.remind.on": "Ibyibutsa · {when}",
+  "event.remind.off": "Nyibutsa",
+  "event.remind.done": "Uzibutswa {when}",
+  "event.remind.alertTitle": "Ibyibutsa by’igikorwa",
+  "event.remind.startsNow": "Biratangiye ubu · {time}",
+  "event.remind.startsAt": "Bitangira saa {time}",
+  "event.remind.startsTomorrow": "Bitangira ejo saa {time}",
+  "event.remind.open": "Fungura igikorwa",
+  "event.remind.form": "Ibutsa abazaza",
+  "event.remind.formHint": "Abasubije “Ndaza” bose bibutswa icyo gihe. Buri muntu ashobora guhindura ibye.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Ongeraho muri kalendari",
+  "event.calendar.title": "Ongeraho muri kalendari",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Ifungura Google Calendar ifite ibijyanye n’igikorwa byamaze kuzuzwamo",
+  "event.calendar.file": "Dosiye ya kalendari (.ics)",
+  "event.calendar.fileHint": "Kuri Apple Calendar, Outlook na porogaramu nyinshi za kalendari",
+  "event.calendar.note": "Izina ry’igikorwa, igihe n’aho kibera bivanwa muri Parley bijya muri kalendari uhisemo.",
+  "event.calendar.saved": "Dosiye ya kalendari yabitswe",
+  "event.calendar.from": "Biva mu kiganiro cya Parley",
+  "event.past.card": "Iki gikorwa cyarangiye",
   "doc.pages_one": "Paje {count}",
   "doc.pages_other": "Impapuro {count}",
   "doc.download": "Manura",
@@ -174,6 +241,24 @@ export const rw: Translation<typeof en> = {
   "voice.locked": "Ririmo gufatwa. Ryohereze igihe urangije.",
   "voice.cancelled": "Ijwi ryafashwe ryasibwe",
   "voice.level": "Urwego rw’ijwi",
+  "videoNote.record": "Fata ubutumwa bwa video",
+  "videoNote.holdHint": "Komeza ukande kugira ngo ufate video, ureke kugira ngo wohereze",
+  "videoNote.switchToVideo": "Jya ku butumwa bwa video",
+  "videoNote.switchToVoice": "Jya ku butumwa bw’ijwi",
+  "videoNote.send": "Ohereza ubutumwa bwa video",
+  "videoNote.flip": "Hindura kamera",
+  "videoNote.camera": "Ibyo kamera ibona",
+  "videoNote.time": "Igihe kimaze gufatwa",
+  "videoNote.locked": "Ubutumwa bwa video burimo gufatwa. Bwohereze igihe urangije.",
+  "videoNote.hold": "Ubutumwa bwa video burimo gufatwa. Rekura kugira ngo wohereze.",
+  "videoNote.limitSent": "Ubutumwa bwa video ntiburenza umunota 1, ku buryo ubwawe bwoherejwe.",
+  "videoNote.play": "Tangiza ubutumwa bwa video",
+  "videoNote.pause": "Hagarika ubutumwa bwa video by’agateganyo",
+  "videoNote.length": "Ubutumwa bwa video · {length}",
+  "videoNote.load": "Manura ubutumwa bwa video",
+  "videoNote.muted": "Irimo gukina nta jwi",
+  "videoNote.yours": "Ubutumwa bwawe bwa video",
+  "videoNote.theirs": "Ubutumwa bwa video",
   "mention.message": "Ohereza ubutumwa {name}",
   "mention.everyone": "Abari muri iri tsinda bose",
   "mention.list": "Vuga umuntu",
@@ -204,6 +289,21 @@ export const rw: Translation<typeof en> = {
   "location.shareLive": "Sangiza aho uherereye mu buryo bwa nyabwo",
   "location.liveHint": "Bivugururwa hano buri masegonda 15 mu gihe Parley iri gufungurwa kuri iki gikoresho.",
   "location.liveFor": "Sangiza aho uherereye mu buryo bwa nyabwo mu gihe cya",
+  "location.openGoogle": "Fungura muri Google Maps",
+  "location.modes": "Icyo gusangiza",
+  "location.mode.current": "Ubu",
+  "location.mode.live": "Mu buryo bwa nyabwo",
+  "location.mode.search": "Shakisha",
+  "location.mode.pin": "Shyiraho ahantu",
+  "location.searchPlaceholder": "Shakisha ahantu",
+  "location.searchTitle": "Shakisha ahantu",
+  "location.searchHint": "Andika ahantu cyangwa aderesi. Ibisubizo bigaragara uko wandika.",
+  "location.searchEmpty": "Nta kintu gihuye na “{query}”.",
+  "location.searchFailed": "Gushakisha ahantu ntibishoboka ubu. Ongera ugerageze mu kanya.",
+  "location.sendPlace": "Ohereza aha hantu",
+  "location.pinHint": "Kurura ikarita kugeza igipimo kiri ku hantu ushaka kohereza.",
+  "location.sendSpot": "Ohereza aka gace",
+  "location.pinned": "Ahantu hashyizweho ikimenyetso",
   "emoji.smileys": "Imisusire",
   "emoji.gestures": "Ibimenyetso by’intoki",
   "emoji.hearts": "Imitima",
@@ -213,7 +313,7 @@ export const rw: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Ibisitikeri",
   "emoji.insert": "Shyiramo {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Shakisha emoji",
   "emoji.recent": "Zakoreshejwe vuba",
   "emoji.activities": "Ibikorwa",
@@ -237,11 +337,53 @@ export const rw: Translation<typeof en> = {
   "contactSheet.contacts": "Abo muvugana",
   "contactSheet.noMatch": "Nta muntu uhuye n’ibyo kugeza ubu.",
   "contactSheet.empty": "Abo muvugana bazagaragara hano nimumara kuvugana cyangwa guhamagarana.",
+  "sticker.search": "Shakisha ibisitikeri",
+  "sticker.searchNote": "Ishakisha mu mazina y’ibisitikeri",
+  "sticker.noResults": "Nta sitikeri ihuye na “{query}”",
+  "sticker.sections": "Amapaki y’ibisitikeri",
+  "sticker.recent": "Ibya vuba",
+  "sticker.favourites": "Ibyo ukunda",
+  "sticker.yours": "Ibisitikeri byawe",
+  "sticker.create": "Kora",
+  "sticker.createLabel": "Kora isitikeri uhereye ku ifoto",
+  "sticker.sendNamed": "Ohereza isitikeri: {name}",
+  "sticker.sendPicture": "Ohereza iyi sitikeri",
+  "sticker.addFavourite": "Ongeraho mu byo ukunda",
+  "sticker.removeFavourite": "Kuramo mu byo ukunda",
+  "sticker.favourited": "Yongewe mu bisitikeri ukunda",
+  "sticker.unfavourited": "Yakuwe mu bisitikeri ukunda",
+  "sticker.favouriteFailed": "Iyo sitikeri ntiyashoboye kubikwa kuri iki gikoresho.",
+  "sticker.delete": "Siba isitikeri",
+  "sticker.deleted": "Isitikeri yasibwe",
+  "sticker.credit": "Ibisitikeri byimuka biva muri Noto Emoji ya Google, bifite uruhushya rwa CC BY 4.0",
+  "stickerMaker.title": "Isitikeri nshya",
+  "stickerMaker.preview": "Uko isitikeri yawe izagaragara",
+  "stickerMaker.hint": "Kurura ifoto kugira ngo uyishyire aho ushaka. Funga intoki cyangwa ukoreshe akanyerereza kugira ngo wegereze.",
+  "stickerMaker.zoom": "Kwegereza",
+  "stickerMaker.zoomIn": "Egereza",
+  "stickerMaker.zoomOut": "Gabanya kwegereza",
+  "stickerMaker.shape": "Imiterere y’isitikeri",
+  "stickerMaker.rounded": "Impande zizengurutse",
+  "stickerMaker.cutOut": "Kata umuntu",
+  "stickerMaker.cutting": "Turashaka umuntu…",
+  "stickerMaker.noPerson": "Nta muntu uri muri iyi foto wo gukatwa, bityo isitikeri igumana impande zizengurutse.",
+  "stickerMaker.cutFailed": "Gukata ntibiboneka kuri iki gikoresho, bityo isitikeri igumana impande zizengurutse.",
+  "stickerMaker.outline": "Urubibi rwera",
+  "stickerMaker.send": "Ohereza isitikeri",
   "wallpaper.title": "Insanganyamatsiko y’ikiganiro",
   "wallpaper.applied": "{name} yashyizweho",
   "wallpaper.chatOnly": "Insanganyamatsiko z’ibiganiro zireba iki kiganiro gusa.",
   "wallpaper.defaultHint": "Ikoreshwa ku biganiro bitagira insanganyamatsiko yabyo.",
   "wallpaper.default": "Isanzwe",
+  "wallpaper.doodles": "Udushushanyo",
+  "wallpaper.sage": "Icyatsi cy’ivu",
+  "wallpaper.mint": "Icyatsi cyoroshye",
+  "wallpaper.sky": "Ijuru",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Iroza ryoroshye",
+  "wallpaper.peach": "Icunga ryoroshye",
+  "wallpaper.butter": "Amavuta",
   "wallpaper.paper": "Impapuro",
   "wallpaper.dusk": "Nimugoroba",
   "wallpaper.ocean": "Inyanja",
@@ -268,11 +410,11 @@ export const rw: Translation<typeof en> = {
   "info.sentToChannel_one": "Byoherejwe ku muntu {count} undi muri uyu muyoboro.",
   "info.sentToChannel_other": "Byoherejwe ku bantu {count} bandi muri uyu muyoboro.",
   "preview.deletedYou": "Wasibye ubu butumwa",
-  deleteOne: "Siba ubutumwa?",
-  scrollDown: "Jya ku butumwa bushya kurusha ubundi",
+  "deleteOne": "Siba ubutumwa?",
+  "scrollDown": "Jya ku butumwa bushya kurusha ubundi",
   "messages": "Ubutumwa",
-  newBelow_one: "Ubutumwa bushya {count}",
-  newBelow_other: "Ubutumwa bushya {count}",
+  "newBelow_one": "Ubutumwa bushya {count}",
+  "newBelow_other": "Ubutumwa bushya {count}",
   "react.more": "Ibindi bisubizo",
   "react.title": "Ibisubizo",
   "react.all": "Byose {count}",
@@ -309,399 +451,298 @@ export const rw: Translation<typeof en> = {
   "schedule.period": "AM cyangwa PM",
   "info.noTime": "Igihe ntikandikwa",
   "msg.privately": "Ohereza ubutumwa mu ibanga",
-  "recordingVideoNames_one": "{names} arimo gufata video",
-  "recordingVideoNames_other": "{names} barimo gufata video",
-  "preview.videoNote": "Ubutumwa bwa video",
-  "videoNote.record": "Fata ubutumwa bwa video",
-  "videoNote.holdHint": "Komeza ukande kugira ngo ufate video, ureke kugira ngo wohereze",
-  "videoNote.switchToVideo": "Jya ku butumwa bwa video",
-  "videoNote.switchToVoice": "Jya ku butumwa bw’ijwi",
-  "videoNote.send": "Ohereza ubutumwa bwa video",
-  "videoNote.flip": "Hindura kamera",
-  "videoNote.camera": "Ibyo kamera ibona",
-  "videoNote.time": "Igihe kimaze gufatwa",
-  "videoNote.locked": "Ubutumwa bwa video burimo gufatwa. Bwohereze igihe urangije.",
-  "videoNote.hold": "Ubutumwa bwa video burimo gufatwa. Rekura kugira ngo wohereze.",
-  "videoNote.limitSent": "Ubutumwa bwa video ntiburenza umunota 1, ku buryo ubwawe bwoherejwe.",
-  "videoNote.play": "Tangiza ubutumwa bwa video",
-  "videoNote.pause": "Hagarika ubutumwa bwa video by’agateganyo",
-  "videoNote.length": "Ubutumwa bwa video · {length}",
-  "videoNote.load": "Manura ubutumwa bwa video",
-  "videoNote.muted": "Irimo gukina nta jwi",
-  "videoNote.yours": "Ubutumwa bwawe bwa video",
-  "videoNote.theirs": "Ubutumwa bwa video",
-  "intro.encrypted": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iki kiganiro gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
-  "intro.learnMore": "Menya byinshi",
-  "intro.encryptedGroup": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Hitamo igihe kitarahita.",
-  "wallpaper.doodles": "Udushushanyo",
-  "wallpaper.sage": "Icyatsi cy’ivu",
-  "wallpaper.mint": "Icyatsi cyoroshye",
-  "wallpaper.sky": "Ijuru",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavanda",
-  "wallpaper.blush": "Iroza ryoroshye",
-  "wallpaper.peach": "Icunga ryoroshye",
-  "wallpaper.butter": "Amavuta",
-  "sticker.search": "Shakisha ibisitikeri",
-  "sticker.searchNote": "Ishakisha mu mazina y’ibisitikeri",
-  "sticker.noResults": "Nta sitikeri ihuye na “{query}”",
-  "sticker.sections": "Amapaki y’ibisitikeri",
-  "sticker.recent": "Ibya vuba",
-  "sticker.favourites": "Ibyo ukunda",
-  "sticker.yours": "Ibisitikeri byawe",
-  "sticker.create": "Kora",
-  "sticker.createLabel": "Kora isitikeri uhereye ku ifoto",
-  "sticker.sendNamed": "Ohereza isitikeri: {name}",
-  "sticker.addFavourite": "Ongeraho mu byo ukunda",
-  "sticker.removeFavourite": "Kuramo mu byo ukunda",
-  "sticker.favourited": "Yongewe mu bisitikeri ukunda",
-  "sticker.unfavourited": "Yakuwe mu bisitikeri ukunda",
-  "sticker.favouriteFailed": "Iyo sitikeri ntiyashoboye kubikwa kuri iki gikoresho.",
-  "sticker.delete": "Siba isitikeri",
-  "sticker.deleted": "Isitikeri yasibwe",
-  "sticker.credit": "Ibisitikeri byimuka biva muri Noto Emoji ya Google, bifite uruhushya rwa CC BY 4.0",
-  "stickerMaker.title": "Isitikeri nshya",
-  "stickerMaker.preview": "Uko isitikeri yawe izagaragara",
-  "stickerMaker.hint": "Kurura ifoto kugira ngo uyishyire aho ushaka. Funga intoki cyangwa ukoreshe akanyerereza kugira ngo wegereze.",
-  "stickerMaker.zoom": "Kwegereza",
-  "stickerMaker.zoomIn": "Egereza",
-  "stickerMaker.zoomOut": "Gabanya kwegereza",
-  "stickerMaker.shape": "Imiterere y’isitikeri",
-  "stickerMaker.rounded": "Impande zizengurutse",
-  "stickerMaker.cutOut": "Kata umuntu",
-  "stickerMaker.cutting": "Turashaka umuntu…",
-  "stickerMaker.noPerson": "Nta muntu uri muri iyi foto wo gukatwa, bityo isitikeri igumana impande zizengurutse.",
-  "stickerMaker.cutFailed": "Gukata ntibiboneka kuri iki gikoresho, bityo isitikeri igumana impande zizengurutse.",
-  "stickerMaker.outline": "Urubibi rwera",
-  "stickerMaker.send": "Ohereza isitikeri",
-  "sticker.sendPicture": "Ohereza iyi sitikeri",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Byoherejwe ukundi inshuro nyinshi",
+  "forward.search": "Shakisha ibiganiro",
+  "forward.picked": "Ibiganiro wahisemo",
+  "forward.chats": "Ibiganiro",
+  "forward.unpick": "Kuraho {name}",
+  "forward.send": "Ohereza",
+  "forward.count": "{n} muri {max}",
+  "forward.pickOne": "Hitamo ikiganiro kimwe",
+  "forward.pickUpTo": "Hitamo ibiganiro bigera kuri {count}",
+  "forward.forwardedNote": "Ibi byoherejwe ukundi mbere, bityo bishobora kujya mu itsinda rimwe icyarimwe.",
+  "forward.manyNote": "Byoherejwe ukundi inshuro nyinshi. Kugira ngo ibihuha bitihuta, bishobora kujya mu kiganiro kimwe icyarimwe.",
+  "forward.limitChats": "Ushobora kohereza ukundi ku biganiro bigera kuri {count} icyarimwe",
+  "forward.limitGroups": "Ubutumwa bwoherejwe ukundi bushobora kujya mu itsinda rimwe icyarimwe",
+  "forward.noMatch": "Nta kiganiro gihuye na “{query}”",
+  "forward.noChats": "Nta biganiro byo koherezaho ukundi bihari",
+  "forward.doneChats_one": "Byoherejwe ukundi ku kiganiro {count}",
+  "forward.doneChats_other": "Byoherejwe ukundi ku biganiro {count}",
+  "searchWeb.action": "Shakisha kuri interineti",
+  "searchWeb.title": "Ushakishe kuri interineti?",
+  "searchWeb.body": "Amagambo y’ubu butumwa ajya kuri Google mu tab nshya, hanze ya Parley, kugira ngo urebe niba ari ukuri. Nta kindi kivuye mu kiganiro kijyana na yo.",
+  "searchWeb.go": "Shakisha",
+  "preview.payment": "Kwishyura",
+  "preview.paymentRequest": "Ubusabe bwo kwishyura",
+  "pay.preview.request": "Ubusabe bwa {amount}",
+  "pay.preview.send": "Kwishyura {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Kwishyura",
+  "pay.copyId": "Kopi UPI ID",
+  "pay.note.unverified": "Parley ntihererekanya amafaranga kandi ntishobora kubona ibyishyuwe. “Byishyuwe” na “Byakiriwe” ni byo abantu bakanda hano, bityo reba porogaramu ya UPI cyangwa banki yawe mbere yo kubyizera.",
+  "pay.note.appRefuses": "Niba porogaramu yawe ya UPI idafunguye uku kwishyura, ishyura {id} ubwawe uri muri iyo porogaramu, cyangwa usikane QR code.",
+  "pay.chooser": "Ishyura ukoresheje",
+  "pay.payShare": "Ishyura {amount}",
+  "pay.payWithUpi": "Ishyura ukoresheje UPI",
+  "pay.iPaid": "Nishyuye",
+  "pay.shareId": "Sangiza UPI ID yanjye",
+  "pay.shared": "UPI ID yawe iri ku ikarita",
+  "pay.received": "Byakiriwe",
+  "pay.notReceived": "Ntibyakiriwe",
+  "pay.label.send": "Kwishyura",
+  "pay.label.split_one": "Gusaranganya fagitire · umuntu {count}",
+  "pay.label.split_other": "Gusaranganya fagitire · abantu {count}",
+  "pay.label.request": "Ubusabe bwo kwishyura",
+  "pay.stranger.title": "{name} ntari mu bo muvugana.",
+  "pay.stranger.body": "Ishyura gusa abantu uzi.",
+  "pay.stranger.bodySend": "Ntabwo ukeneye PIN cyangwa kode kugira ngo wakire amafaranga.",
+  "pay.details": "Ibisobanuro birambuye",
+  "pay.detailsTitle": "Ibisobanuro by’ukwishyura",
+  "pay.qr.title": "Ishyura ukoresheje UPI",
+  "pay.qr.noApp": "Nta porogaramu ya UPI yafunguye kuri iyi telefoni. Sikana iyi kode ukoresheje telefoni ifite imwe.",
+  "pay.noAppToast": "Nta porogaramu ya UPI iri kuri iyi telefoni. Ibisobanuro birambuye by’ikarita bifite QR code yayo, yo gusikanwa kuri indi telefoni.",
+  "pay.qr.to": "kuri {name}",
+  "pay.qr.toFor": "kuri {name} · {note}",
+  "pay.qr.label": "QR code ya UPI yo kwishyura {amount} kuri {name}",
+  "pay.qr.scan": "Sikana ukoresheje porogaramu iyo ari yo yose ya UPI",
+  "pay.qr.scanShare": "Sikana kugira ngo wishyure {amount} uri kuri indi telefoni",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Wishyure umuntu utazi?",
+  "pay.strangerSheet.body": "{name} ntari mu bo muvugana. Abariganya bohereza ubusabe bwo kwishyura busa n’ubwa nyabwo: ishyura gusa niba uzi uwo ari we n’icyo ari cyo.",
+  "pay.strangerSheet.tip1": "Porogaramu yawe ya UPI yerekana konti y’uwo wishyura. Reba izina mbere yo kwandika PIN yawe.",
+  "pay.strangerSheet.tip2": "Ntuzigera wandika PIN yawe ya UPI kugira ngo wakire amafaranga.",
+  "pay.strangerSheet.payAnyway": "Ishyura nubwo bimeze bityo",
+  "pay.cancel.title": "Uhagarike ubu busabe?",
+  "pay.cancel.body": "Ikarita izavuga ko yahagaritswe, kandi nta muntu uzongera kuyishyura ari muri Parley.",
+  "pay.cancel.action": "Hagarika ubusabe",
+  "pay.cancel.sendTitle": "Uhagarike uku kwishyura?",
+  "pay.cancel.sendBody": "Ikarita izavuga ko yahagaritswe. Niba wamaze kwishyura muri porogaramu yawe ya UPI, ibi ntibihindura ibyakozwe.",
+  "pay.cancel.sendAction": "Hagarika kwishyura",
+  "pay.status.due": "Ntibirishyurwa",
+  "pay.status.dueYou": "Ntibirishyurwa",
+  "pay.status.waiting": "Itegereje ko {name} yishyura",
+  "pay.status.paid": "Byishyuwe · itegereje ko {name} yemeza",
+  "pay.status.paidYou": "Byishyuwe · itegereje ko wemeza",
+  "pay.status.received": "Byakiriwe · byemejwe na {name}",
+  "pay.status.receivedYou": "Byakiriwe · wabyemeje",
+  "pay.status.missing": "{name} avuga ko bitarahagera",
+  "pay.status.missingYou": "Wavuze ko bitarahagera",
+  "pay.status.declined": "{name} yanze",
+  "pay.status.declinedYou": "Wanze",
+  "pay.status.askedId": "{name} arashaka kukwishyura. Sangiza UPI ID yawe kugira ngo ubone ayo mafaranga.",
+  "pay.status.waitingId": "Itegereje UPI ID ya {name}",
+  "pay.status.cancelled": "{name} yahagaritse ubu busabe",
+  "pay.status.cancelledYou": "Wahagaritse ubu busabe",
+  "pay.status.cancelledSend": "{name} yahagaritse uku kwishyura",
+  "pay.status.cancelledSendYou": "Wahagaritse uku kwishyura",
+  "pay.status.cancelledSplit": "Byahagaritswe",
+  "pay.tally": "{received} muri {total} byakiriwe",
+  "pay.confirmShort": "Emeza",
+  "pay.chip.due": "Ntibyishyuwe",
+  "pay.chip.paid": "Byishyuwe",
+  "pay.chip.received": "Byakiriwe",
+  "pay.chip.missing": "Ntibyakiriwe",
+  "pay.chip.declined": "Byanzwe",
+  "pay.paid.title": "Shyiraho ko byishyuwe",
+  "pay.paid.body": "Menyesha {name} ko wishyuye {amount}. Azasabwa kwemeza ko byahageze.",
+  "pay.paid.utr": "ID y’igikorwa cya UPI (si ngombwa)",
+  "pay.paid.utrHint": "UTR cyangwa ID y’igikorwa y’imibare 12 ibonekera muri porogaramu yawe ya UPI nyuma yo kwishyura.",
+  "pay.paid.notYet": "Ntiburaba",
+  "pay.confirm.title": "Kwishyura kuvuye kuri {name}",
+  "pay.confirm.said": "{name} avuga ko yakwishyuye {amount}. Yageze kuri konti yawe?",
+  "pay.confirm.notSaid": "{name} ntaravuga ko yishyuye {amount}. Shyiraho ko byakiriwe niba byakugezeho muundi buryo.",
+  "pay.confirm.check": "Banza urebe porogaramu yawe ya UPI cyangwa banki yawe: Parley ntishobora kubona ibyishyuwe.",
+  "pay.utr": "ID y’igikorwa",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "pay.detail.paid": "Byishyuwe · {time}",
+  "pay.detail.received": "Byakiriwe · {time}",
+  "pay.detail.missing": "Ntibyakiriwe · {time}",
+  "pay.payTo": "Ishyura kuri",
+  "pay.noIdYet": "Nta UPI ID irasangizwa",
+  "pay.from": "Kuva kuri",
+  "pay.who": "Ushyura",
+  "pay.markReceived": "Shyiraho ko byakiriwe",
+  "pay.unpaid": "Sindishyura",
+  "pay.decline": "Anga ubusabe",
+  "pay.declineSend": "Anga kwishyura",
+  "pay.sheetTitle": "Kwishyura",
+  "pay.form.request": "Saba amafaranga",
+  "pay.form.send": "Ohereza amafaranga",
+  "pay.form.payWho": "Wishyura nde?",
+  "pay.form.total": "Yose hamwe",
+  "pay.form.amount": "Amafaranga",
+  "pay.form.limit": "Kugeza kuri {max} ku kwishyura kumwe",
+  "pay.form.each_one": "{each} kuri umuntu 1",
+  "pay.form.each_other": "{each} kuri buri muntu, abantu {count}",
+  "pay.form.eachWithYou_one": "Buri muntu {each}, byagabanyijwe mo ibice {count} hamwe nawe",
+  "pay.form.eachWithYou_other": "Buri muntu {each}, byagabanyijwe mo ibice {count} hamwe nawe",
+  "pay.form.notePlaceholder": "Ni iby’iki? (si ngombwa)",
+  "pay.form.note": "Icyitonderwa",
+  "pay.form.splitWith": "Gabana hamwe na",
+  "pay.form.all": "Bose",
+  "pay.form.none": "Ntawe",
+  "pay.form.equally": "Angana",
+  "pay.form.custom": "Amafaranga yihariye",
+  "pay.form.withMe": "Harimo n’igice cyanjye",
+  "pay.form.withMeSub": "Wishyuye fagitire kandi ugumana igice cyawe",
+  "pay.form.shareOf": "Igice cya {name}",
+  "pay.form.paidTo": "Bishyurwa kuri UPI ID yawe",
+  "pay.form.change": "Hindura",
+  "pay.form.savedForNext": "Cyabitswe muri Igenamiterere → Kwishyura kugira ngo kizakoreshwe ubutaha. Abantu bakibona gusa ku makarita ubohereje.",
+  "pay.form.idFromCard": "Biva ku ikarita yo kwishyura {name} yohereje",
+  "pay.form.noIdKnown": "{name} ntarakugezaho UPI ID. Parley izayisaba ku ikarita, kandi uzashobora kwishyura akimara kuyisangiza.",
+  "pay.form.footnote": "Wishyura kandi wakirira muri porogaramu yawe ya UPI. Parley ntiyigera ibona amakuru ya banki yawe cyangwa PIN yawe.",
+  "pay.form.pickSomeone": "Hitamo nibura umuntu umwe.",
+  "pay.form.pickPayee": "Hitamo uwo wishyura.",
+  "pay.form.enterAmount": "Andika amafaranga.",
+  "pay.form.range": "Andika amafaranga hagati ya {min} na {max}.",
+  "pay.form.shareRange": "Igice cya buri muntu kigomba kuba hagati ya {min} na {max}.",
+  "pay.form.requestAmount": "Saba {amount}",
+  "pay.form.requestAction": "Saba amafaranga",
+  "pay.form.payAmount": "Ishyura {amount}",
+  "pay.form.payAction": "Ishyura",
+  "pay.form.askId": "Saba {name} UPI ID ye",
+  "wallpaper.tabs": "Ibice by’insanganyamatsiko",
+  "wallpaper.tabBackground": "Ishusho y’inyuma",
+  "wallpaper.tabChat": "Ikiganiro",
+  "wallpaper.bubble.classic": "Gakondo",
+  "wallpaper.bubble.soft": "Yoroshye",
+  "wallpaper.bubble.outline": "Imbibi",
+  "wallpaper.bubble.glass": "Ikirahure",
+  "wallpaper.bubble.sharp": "Ityaye",
+  "wallpaper.bubble.pill": "Ikinini",
+  "wallpaper.bubble.plain": "Yoroheje",
+  "wallpaper.bubble.original": "Umwimerere",
+  "wallpaper.bubble.candy": "Bombo",
+  "wallpaper.bubble.forest": "Ishyamba",
+  "wallpaper.bubbleApplied": "Imiterere ya {name} yashyizweho",
+  "wallpaper.bubbleGroup": "Imiterere y’ubutumwa",
+  "wallpaper.bubbleColours": "Amabara",
+  "wallpaper.customColour": "Ibara ryihariye",
+  "wallpaper.hue": "Ibara",
+  "wallpaper.shade": "Ubukana n’umucyo",
+  "wallpaper.bubbleHint": "Ubutumwa bwawe n’ubwo wakira bukoresha iyi miterere.",
+  "wallpaper.bubbleDefault": "Isanzwe ({name})",
+  "wallpaper.uploadTile": "Shyiraho",
+  "wallpaper.cat.basic": "Ibisanzwe",
+  "wallpaper.poppy": "Ururabo rutukura",
+  "wallpaper.reeds": "Urubingo",
+  "wallpaper.wheat": "Ingano",
+  "wallpaper.dots": "Utudomo",
+  "wallpaper.grid": "Urushundura",
+  "wallpaper.waves": "Imiraba",
+  "wallpaper.rings": "Impeta",
+  "wallpaper.circles": "Inziga",
+  "wallpaper.triangles": "Mpandeshatu",
+  "wallpaper.diamonds": "Diyama",
+  "wallpaper.cream": "Kirimu",
+  "wallpaper.stone": "Ibuye",
+  "wallpaper.coral": "Korali",
+  "wallpaper.teal": "Ubururu bw’icyatsi",
+  "wallpaper.rose": "Roza",
+  "wallpaper.fog": "Igihu",
+  "wallpaper.sand": "Umucanga",
+  "wallpaper.pearl": "Isaro",
+  "wallpaper.cat.shapes": "Imiterere",
+  "wallpaper.fern": "Ifeni",
+  "wallpaper.olive": "Olivu",
+  "wallpaper.arches": "Imiheto",
+  "wallpaper.bands": "Imirongo",
+  "wallpaper.blocks": "Ibibuye",
+  "wallpaper.orbit": "Inzira izenguruka",
+  "wallpaper.cat.art": "Ibihangano",
+  "wallpaper.leaves": "Amababi",
+  "wallpaper.sleepyOtter": "Otere isinziriye",
+  "wallpaper.paperBoats": "Amato y’impapuro",
+  "wallpaper.mossHillside": "Umusozi wuzuye ibyatsi",
+  "wallpaper.tangerineDunes": "Imisozi y’umucanga w’icunga",
+  "wallpaper.blueTiles": "Amakaro y’ubururu",
+  "wallpaper.cherryBlossom": "Uburabyo bwa seri",
+  "wallpaper.nightHarbour": "Icyambu nijoro",
+  "wallpaper.lavenderClouds": "Ibicu bya lavandi",
+  "wallpaper.mistyPines": "Amapinusi mu gihu",
+  "wallpaper.openOcean": "Inyanja ngari",
+  "wallpaper.creamMarble": "Marimari ya kirimu",
+  "wallpaper.linenPaper": "Urupapuro rw’ubudodo",
+  "wallpaper.rainyNight": "Ijoro ry’imvura",
+  "wallpaper.desertDunes": "Imisozi y’umucanga y’ubutayu",
+  "wallpaper.inkMountains": "Imisozi y’wino",
+  "wallpaper.plumSilk": "Ubudodo bwa purumu",
+  "wallpaper.watercolourWash": "Amabara y’amazi",
+  "wallpaper.milkyWayLake": "Ikiyaga n’Inzira y’Amata",
+  "wallpaper.northernLights": "Umucyo wo mu majyaruguru",
+  "wallpaper.autumnBirches": "Ibirishi by’umuhindo",
+  "wallpaper.pastelTerrazzo": "Terazo y’amabara yoroshye",
+  "wallpaper.monsteraShadow": "Igicucu cya monsitera",
+  "wallpaper.monstera": "Monsitera",
+  "wallpaper.garden": "Ubusitani",
+  "wallpaper.scribbles": "Igishushanyo",
+  "wallpaper.bars": "Inkingi",
+  "wallpaper.moon": "Ukwezi",
+  "wallpaper.bubble.sticker": "Sitikeri",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.bubble.neon": "Neyoni",
+  "wallpaper.bubble.auto": "Bihuze n’insanganyamatsiko",
+  "wallpaper.cat.basics": "Ibisanzwe",
+  "wallpaper.cat.colours": "Amabara",
+  "wallpaper.cat.custom": "Ibara ryihariye",
+  "wallpaper.cat.live": "Bigenda",
+  "wallpaper.cat.photos": "Amafoto yawe",
+  "wallpaper.custom": "Ibara ryihariye",
+  "wallpaper.custom.brightness": "Umucyo",
+  "wallpaper.custom.swatch": "Ibara {n}",
+  "wallpaper.live": "Bigenda",
+  "wallpaper.aurora": "Umuseke",
+  "wallpaper.tide": "Umuhengeri",
+  "wallpaper.glow": "Urumuri",
+  "wallpaper.select": "Hitamo",
+  "wallpaper.cancel": "Bireke",
+  "wallpaper.selected": "Byahiswemo {n}",
+  "wallpaper.deleteSelected": "Siba ({n})",
+  "wallpaper.photosDeleted": "Amafoto yasibwe",
+  "wallpaper.photoN": "Ifoto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Paje {n} muri {count}",
+  "pdf.cantOpen": "Iyi PDF ntishobora gufungurwa hano.",
+  "pdf.share": "Sangiza",
+  "pdf.zoomIn": "Egereza",
+  "pdf.zoomOut": "Gabanya kwegereza",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley ntishobora kwerekana ubu bwoko bw’idosiye. Yifungurire muri indi porogaramu, cyangwa uyibike.",
+  "doc.openElsewhere": "Fungura muri indi porogaramu",
+  "doc.cantRead": "Iyi dosiye ntishobora kwerekanwa hano.",
+  "doc.cutShort": "Hagaragara intangiriro y’idosiye ndende. Yibike kugira ngo uyibone yose.",
+  "pinSheet.always": "Kugeza nyikuyeho",
+  "pinned.noEnd": "Kugeza umuntu abikuyeho",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Amatora arafunga",
+  "poll.end.never": "Ntibifunga",
+  "poll.end.hour": "Mu isaha 1",
+  "poll.end.day": "Mu masaha 24",
+  "poll.end.threeDays": "Mu minsi 3",
+  "poll.end.week": "Mu minsi 7",
+  "poll.endsAt": "{choice} · Afunga {when}",
+  "poll.closed": "Amatora yafunzwe",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Umubare w’umutekano wa {name} warahindutse. Kanda urebe.",
 };

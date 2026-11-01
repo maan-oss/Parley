@@ -41,6 +41,6 @@ export const sv: Translation<typeof en> = {
   "check.twoStep": "Ange koden från autentiseringsappen.",
   "recover.title": "Återställ ert lösenord",
   "recover.text": "Använd återställningskoden ni sparade när ni skapade kontot, och välj sedan ett nytt lösenord.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Ange ert användarnamn först. En återställningskod fungerar bara med det användarnamn den hör till.",
+  "recovery.downloaded": "Nedladdad",
 };

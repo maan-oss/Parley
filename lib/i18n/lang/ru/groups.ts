@@ -204,4 +204,6 @@ export const ru: Translation<typeof en> = {
   "safety.stay": "Остаться",
   "safety.quiet": "Её сообщения скрыты, а уведомления приходят без звука, пока вы не решите.",
   "safety.left": "Вы вышли из группы",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

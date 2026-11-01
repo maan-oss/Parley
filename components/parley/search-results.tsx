@@ -19,7 +19,7 @@ export function searchMessages(state: State, chats: Chat[], query: string, limit
   const hits: MessageHit[] = [];
   for (const chat of chats) {
     for (const message of state.messages[chat.id] ?? []) {
-      if (message.deleted || message.kind === "system") continue;
+      if (message.deleted || message.kind === "system" || message.kind === "pin") continue;
       const text = messageText(message);
       if (text && text.toLowerCase().includes(q)) hits.push({ chat, message });
     }

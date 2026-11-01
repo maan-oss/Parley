@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const zu: Translation<typeof en> = {
-  gone: "Le ngxoxo alisekho manje.",
-  lockedChat: "Ingxoxo ekhiyiwe",
-  groupInfo: "Ulwazi lweqembu",
-  contactInfo: "Ulwazi loxhumana naye",
-  channelInfo: "Ulwazi lwechaneli",
-  backToChat: "Buyela engxoxweni",
-  them: "bona",
-  admin: "Umphathi",
-  memberAdmin: "{name}, umphathi",
-  members_one: "Ilungu elingu-{count}",
-  members_other: "Amalungu angu-{count}",
+  "gone": "Le ngxoxo alisekho manje.",
+  "lockedChat": "Ingxoxo ekhiyiwe",
+  "groupInfo": "Ulwazi lweqembu",
+  "contactInfo": "Ulwazi loxhumana naye",
+  "channelInfo": "Ulwazi lwechaneli",
+  "backToChat": "Buyela engxoxweni",
+  "them": "bona",
+  "admin": "Umphathi",
+  "memberAdmin": "{name}, umphathi",
+  "members_one": "Ilungu elingu-{count}",
+  "members_other": "Amalungu angu-{count}",
   "subtitle.group_one": "Iqembu · ilungu elingu-{count}",
   "subtitle.group_other": "Iqembu · amalungu angu-{count}",
   "subtitle.channel_one": "Ichaneli · ilungu elingu-{count}",
   "subtitle.channel_other": "Ichaneli · amalungu angu-{count}",
-  partOf: "Ingxenye ye-{name}",
-  editName: "Hlela igama leqembu",
-  editDescription: "Hlela incazelo yeqembu",
+  "partOf": "Ingxenye ye-{name}",
+  "editName": "Hlela igama leqembu",
+  "editDescription": "Hlela incazelo yeqembu",
   "description.add": "Engeza incazelo yeqembu",
   "description.addHint": "Tshela abantu ukuthi iqembu lenzelwe ukuthini",
-  groupName: "Igama leqembu",
-  groupDescription: "Incazelo yeqembu",
-  descriptionLabel: "Incazelo",
-  descriptionHint: "Wonke umuntu eqenjini ubona incazelo, nanoma ngubani ovula ixhumanisi lokumemela lalo.",
+  "groupName": "Igama leqembu",
+  "groupDescription": "Incazelo yeqembu",
+  "descriptionLabel": "Incazelo",
+  "descriptionHint": "Wonke umuntu eqenjini ubona incazelo, nanoma ngubani ovula ixhumanisi lokumemela lalo.",
   "photo.updated": "Isithombe seqembu sibuyekeziwe",
   "photo.removed": "Isithombe seqembu sisusiwe",
   "action.audio": "I-odiyo",
   "action.video": "Ividiyo",
   "action.schedule": "Hlela",
   "action.addPeople": "Engeza abantu",
-  addNoMatch: "Akekho ku-Parley ofana nalokho.",
-  added: "Ungeze {name}",
-  addedSomeone: "Bangeziwe",
-  shortcutAdded: "Isinqamuleli sengeziwe ezingxoxweni",
-  shortcutHint: "Sibonakala phezulu kwezingxoxo",
-  disappearingAfter: "Ngemva kwe-{length}",
-  permissions: "Izimvume zeqembu",
-  export: "Khipha ingxoxo",
+  "addNoMatch": "Akekho ku-Parley ofana nalokho.",
+  "added": "Ungeze {name}",
+  "addedSomeone": "Bangeziwe",
+  "shortcutAdded": "Isinqamuleli sengeziwe ezingxoxweni",
+  "shortcutHint": "Sibonakala phezulu kwezingxoxo",
+  "disappearingAfter": "Ngemva kwe-{length}",
+  "permissions": "Izimvume zeqembu",
+  "export": "Khipha ingxoxo",
   "joinApproval.title": "Vuma amalungu amasha",
   "joinApproval.onHint": "Abantu ababambisana ngexhumanisi balinda umphathi ukuthi ababavumele.",
   "joinApproval.offHint": "Noma ngubani onexhumanisi lokumemela angajoyina.",
@@ -52,8 +52,8 @@ export const zu: Translation<typeof en> = {
   "privacy.onHint": "Ukukhipha, ukudlulisa nokugcina imidiya kuvaliwe lapha.",
   "privacy.offHint": "Yeka ukukhipha, ukudlulisa nokugcina imidiya kule ngxoxo.",
   "privacy.adminsOnly": "Abaphathi kuphela abangakushintsha lokhu.",
-  exported: "Ingxoxo ikhishiwe",
-  exportFile: "{name} - ukukhishwa kwengxoxo.txt",
+  "exported": "Ingxoxo ikhishiwe",
+  "exportFile": "{name} - ukukhishwa kwengxoxo.txt",
   "media.title": "Imidiya, amaxhumanisi namadokhumenti",
   "media.none": "Azikho izithombe ezabelwe okwamanje",
   "media.photos_one": "isithombe esingu-{count}",
@@ -71,6 +71,13 @@ export const zu: Translation<typeof en> = {
   "encryption.explain": "Qhathanisa lezi zinombolo no-{name} efonini yakhe. Uma zifana, nina nodwa nizofunda le ngxoxo.",
   "encryption.working": "Ibala inombolo…",
   "encryption.failed": "Inombolo ayikwazanga ukubalwa. Zama futhi ngemva kwesikhathi esincane.",
+  "encryption.groupTitle": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni",
+  "encryption.groupExplain": "Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho. Ngisho neseva ye-Parley ayikwazi.",
+  "encryption.groupSealed": "Kubethelwe ukusukela esandleni kuya esandleni",
+  "encryption.groupMessages": "Imilayezo, izithombe, amavidiyo, imilayezo yezwi namadokhumenti",
+  "encryption.groupPolls": "Izinhlolovo nezindawo okwabelwane ngazo",
+  "encryption.groupCalls": "Amakholi ezwi nawevidiyo",
+  "encryption.groupName": "Igama nencazelo yeqembu",
   "block.title": "Vimbela {name}?",
   "block.body": "Abasoze bakwazi ukukuthumelela imilayezo noma bakushayele, futhi anisoze nibone izibuyekezo zenu.",
   "block.action": "Vimbela",
@@ -146,9 +153,9 @@ export const zu: Translation<typeof en> = {
   "keys.anywhere": "Noma kuphi",
   "keys.archived": "Izingxoxo ezigcinwe",
   "keys.bold": "Okuqinile",
-  "keys.italic": "Italic",
+  "keys.italic": "Okuthambekile",
   "keys.strike": "Umugqa ophakathi",
-  "keys.mono": "Monospace",
+  "keys.mono": "Monospace", // en
   "keys.close": "Vala ishidi, imenyu noma ukusesha",
   "keys.writing": "Ukubhala umlayezo",
   "keys.marks": "Izimpawu zombhalo",
@@ -178,7 +185,7 @@ export const zu: Translation<typeof en> = {
   "media.emptyDocsText": "Amadokhumenti abelwe kule ngxoxo avela lapha.",
   "media.emptyLinks": "Azikho amaxhumanisi okwamanje",
   "media.emptyLinksText": "Amaxhumanisi athunyelwe kule ngxoxo avela lapha.",
-  starredNone: "Lutho",
+  "starredNone": "Lutho",
   "bannerView": "Bona ibhena lika-{name}",
   "section.chat": "Izilungiselelo zengxoxo",
   "section.privacy": "Ubumfihlo nokuphepha",
@@ -227,11 +234,11 @@ export const zu: Translation<typeof en> = {
   "export.incEvents": "Izenzakalo zeqembu, njengokuthi ubani ojoyine noma ushiye",
   "export.incMedia": "Izithombe, amavidiyo namafayela ngamagama kuphela",
   "export.incPrivate": "Igcinwe kule divayisi. Akukho oyoxwayiswa.",
-  addedTo: "Ungeze {name} ku-{group}",
-  nameHint: "Wonke umuntu eqenjini ubona igama elisha, nomugqa okutshela ukuthi uliguqule.",
-  nameSaved: "Igama leqembu libuyekeziwe",
-  descriptionSaved: "Incazelo ibuyekeziwe",
-  descriptionRemoved: "Incazelo isusiwe",
+  "addedTo": "Ungeze {name} ku-{group}",
+  "nameHint": "Wonke umuntu eqenjini ubona igama elisha, nomugqa okutshela ukuthi uliguqule.",
+  "nameSaved": "Igama leqembu libuyekeziwe",
+  "descriptionSaved": "Incazelo ibuyekeziwe",
+  "descriptionRemoved": "Incazelo isusiwe",
   "report.titleName": "Bika {name}",
   "report.introContact": "Kukhona okungalungile? Khetha isizathu esiseduze kakhulu. {name} akazukutshelwa ukuthi umbikile.",
   "report.introGroup": "Kukhona okungalungile? Khetha isizathu esiseduze kakhulu. Iqembu alitshelwa ukuthi libikiwe.",
@@ -303,55 +310,48 @@ export const zu: Translation<typeof en> = {
   "delete.reportText": "Tshela i-Parley ukuthi kukhona okungalungile, bese usula ingxoxo.",
   "delete.groupReport": "Bika, shiya bese usula",
   "delete.groupReportText": "Tshela i-Parley ukuthi kukhona okungalungile ngaphambi kokuphuma.",
-  "encryption.groupTitle": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni",
-  "encryption.groupExplain": "Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho. Ngisho neseva ye-Parley ayikwazi.",
-  "encryption.groupSealed": "Kubethelwe ukusukela esandleni kuya esandleni",
-  "encryption.groupMessages": "Imilayezo, izithombe, amavidiyo, imilayezo yezwi namadokhumenti",
-  "encryption.groupPolls": "Izinhlolovo nezindawo okwabelwane ngazo",
-  "encryption.groupCalls": "Amakholi ezwi nawevidiyo",
-  "encryption.groupName": "Igama nencazelo yeqembu",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Izaziso",
+  "notify.tone": "Ithoni yomlayezo",
+  "notify.default": "Okuzenzakalelayo ({name})",
+  "notify.silent": "Kuthulile",
+  "notify.silentHint": "Akunamsindo noma ukudlidliza; izexwayiso zifika ngokuthula",
+  "notify.play": "Dlala {name}",
+  "notify.vibrate": "Ukudlidliza",
+  "notify.vibrateDefault": "Okuzenzakalelayo",
+  "notify.vibrateOff": "Kuvaliwe",
+  "notify.vibrateShort": "Okufushane",
+  "notify.vibrateLong": "Okude",
+  "notify.vibrateNone": "Le divayisi ayidlidlizeli i-Parley. Okuthandwayo kusasebenza efonini yakho.",
+  "notify.vibrateHint": "Umlayezo kule ngxoxo udlidliza kanje i-Parley ivuliwe, futhi izexwayiso zawo zenza njalo lapho ifoni ivumela.",
+  "notify.summary": "{tone} · Ukudlidliza: {vibration}",
+  "notify.note": "Kule ngxoxo kuphela, kumadivayisi akho wonke. Izexwayiso lapho i-Parley ivaliwe zisebenzisa umsindo wefoni uqobo, futhi zifika ngokuthula uma ingxoxo isethwe ku-Kuthulile.",
+  "common.title_one": "Iqembu elingu-{count} elifanayo",
+  "common.title_other": "Amaqembu angu-{count} afanayo",
+  "common.none": "Awekho amaqembu afanayo",
+  "common.create": "Dala iqembu no-{name}",
+  "common.all_one": "Bona konke okungu-{count}",
+  "common.all_other": "Bona konke okungu-{count}",
+  "common.less": "Bonisa ambalwa",
+  "common.justYou": "Wena no-{name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Ukuphendula",
+  "encryption.groupOpen": "Akukabethelwa ukusukela esandleni kuya esandleni: isithombe seqembu, ukuthi ubani oseqenjini nokuthi ngobani abaphathi balo, nokuthi imiphi imilayezo ephinwe (hhayi lokho okushiwo yiyo).",
+  "encryption.tabCode": "Ikhodi",
+  "encryption.tabScan": "Skena",
+  "encryption.qrLabel": "Inombolo yakho yokuphepha no-{name}, njengekhodi ye-QR",
+  "encryption.explainScan": "Skena ikhodi efonini ka-{name}, noma uqhathanise izinombolo. Uma zifana, nina nobabili kuphela enikwazi ukufunda le ngxoxo.",
+  "encryption.verified": "Kuqinisekisiwe",
+  "encryption.unverify": "Sula",
+  "encryption.markVerified": "Phawula njengokuqinisekisiwe",
+  "encryption.pointCamera": "Qondisa efonini ka-{name} ekhodini",
+  "encryption.scanAgain": "Skena futhi",
+  "encryption.scan.match": "Inombolo yokuphepha iqinisekisiwe",
+  "encryption.scan.matchBody": "Ifana neka-{name}. Akekho phakathi kwenu nobabili.",
+  "encryption.scan.mismatch": "Izinombolo azifani",
+  "encryption.scan.mismatchBody": "Qinisekisa ukuthi yikhodi evela engxoxweni ka-{name} nawe. Uma omunye wenu esanda kungena endaweni entsha, vala lokhu bese ukuvula futhi kuwo womabili amafoni.",
+  "encryption.scan.other": "Lokho akusiyo inombolo yokuphepha",
+  "encryption.scan.otherBody": "Cela u-{name} avule inombolo yokuphepha yengxoxo yenu abonise ikhodi.",
+  "encryption.scan.noCamera": "Ikhamera ayitholakali",
+  "encryption.scan.noCameraBody": "Vumela ikhamera ye-Parley, noma uqhathanise izinombolo no-{name}.",
 };

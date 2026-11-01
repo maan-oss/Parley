@@ -14,12 +14,12 @@ export const sr: Translation<typeof en> = {
   "alerts.title": "Želite obaveštenja?",
   "alerts.text": "Da ne biste propustili poruku ili poziv.",
   "step.alerts": "Obaveštenja",
-  label: "Podesite Parley",
-  labelAgain: "Ponovo podesite Parley",
-  close: "Zatvorite podešavanje",
-  skipSetup: "Preskočite podešavanje",
-  finish: "Završi",
-  progress: "Korak {step} od {total}",
+  "label": "Podesite Parley",
+  "labelAgain": "Ponovo podesite Parley",
+  "close": "Zatvorite podešavanje",
+  "skipSetup": "Preskočite podešavanje",
+  "finish": "Završi",
+  "progress": "Korak {step} od {total}",
   "stepper.done": "{step}: završeno. Vratite se na ovaj korak",
   "stepper.current": "{step}: trenutni korak",
   "stepper.next": "{step}: još nije",
@@ -27,7 +27,7 @@ export const sr: Translation<typeof en> = {
   "alerts.list": "Obaveštavaćemo vas o",
   "alerts.messages": "Novim porukama, u ćaskanjima sa jednom osobom i u grupama",
   "alerts.calls": "Dolaznim i propuštenim pozivima",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Podsetnicima koje postavite na poruke i pozive",
   "alerts.turningOn": "Uključujemo…",
   "alerts.turnOn": "Uključite obaveštenja",
   "alerts.notNow": "Ne sada",
@@ -47,6 +47,6 @@ export const sr: Translation<typeof en> = {
   "alerts.deniedText": "Da biste ih dobijali, dozvolite obaveštenja za ovaj sajt u podešavanjima pregledača, pa ih uključite u Podešavanja → Obaveštenja. Parley radi i bez njih.",
   "alerts.unsupportedTitle": "Ovaj pregledač ne može da prikazuje obaveštenja",
   "alerts.unsupportedText": "Parley radi i bez njih. Na iPhone-u i iPad-u dodajte Parley na početni ekran, otvorite ga odatle i uključite obaveštenja u Podešavanja → Obaveštenja.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Uvozimo ćaskanja…",
+  "alerts.noneOn": "Sve tri opcije su isključene, pa Parley neće tražiti obaveštenja na ovom uređaju.",
 };

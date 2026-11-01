@@ -15,10 +15,10 @@ export const ga: Translation<typeof en> = {
   "join.invalidTitle": "Níl an nasc cuiridh seo bailí a thuilleadh",
   "join.invalidText": "Iarr ar dhuine sa ghrúpa ceann nua a thabhairt duit.",
   "join.members_one": "{count} ball",
+  "join.members_other": "{count} ball",
   "join.members_two": "{count} bhall",
   "join.members_few": "{count} bhall",
   "join.members_many": "{count} mball",
-  "join.members_other": "{count} ball",
   "join.already": "Tá tú sa ghrúpa seo cheana.",
   "join.note": "Tiocfaidh tú isteach le d’ainm, ionas go bhfeicfidh an grúpa go bhfuil tú anseo.",
   "join.open": "Oscail an grúpa",
@@ -40,27 +40,27 @@ export const ga: Translation<typeof en> = {
   "community.noDescription": "Gan cur síos",
   "community.discover": "Faigh amach",
   "community.members_one": "{count} ball",
+  "community.members_other": "{count} ball",
   "community.members_two": "{count} bhall",
   "community.members_few": "{count} bhall",
   "community.members_many": "{count} mball",
-  "community.members_other": "{count} ball",
   "community.joinButton": "Téigh isteach",
   "community.joined": "Chuaigh tú isteach i {name}",
   "community.empty": "Níl aon phobal ann go fóill. Tosaigh ceann do ghrúpa de ghrúpaí, le cainéal fógairtí.",
   "community.notFound": "Níor aimsíodh an pobal.",
   "community.heading": "Pobal",
   "community.groups_one": "{count} grúpa",
+  "community.groups_other": "{count} grúpa",
   "community.groups_two": "{count} ghrúpa",
   "community.groups_few": "{count} ghrúpa",
   "community.groups_many": "{count} ngrúpa",
-  "community.groups_other": "{count} grúpa",
   "community.groupsTitle": "Grúpaí",
   "community.announcements": "Fógairtí · ní phostálann ach riarthóirí",
   "community.tapToJoin_one": "{count} ball · tapáil chun dul isteach",
+  "community.tapToJoin_other": "{count} ball · tapáil chun dul isteach",
   "community.tapToJoin_two": "{count} bhall · tapáil chun dul isteach",
   "community.tapToJoin_few": "{count} bhall · tapáil chun dul isteach",
   "community.tapToJoin_many": "{count} mball · tapáil chun dul isteach",
-  "community.tapToJoin_other": "{count} ball · tapáil chun dul isteach",
   "community.noGroups": "Níl aon ghrúpa ann go fóill.",
   "community.newGroup": "Grúpa nua sa phobal seo",
   "community.leaveConfirm": "Fág {name}? Fágfaidh tú a ghrúpaí freisin.",
@@ -78,6 +78,43 @@ export const ga: Translation<typeof en> = {
   "admin.everyone": "Gach duine",
   "admin.onlyAdmins": "Riarthóirí amháin",
   "admin.note": "Is féidir le riarthóirí gach ceann de na rudaí seo a dhéanamh i gcónaí. Feicfidh gach duine sa ghrúpa na hathruithe.",
+  "admin.tags": "Socraigh clibeanna baill",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Gach duine: socraíonn gach ball a chlib féin, agus is féidir le riarthóirí clib duine ar bith a shocrú. Riarthóirí amháin: ní shocraíonn clibeanna ach riarthóirí.",
+  "tags.yours": "Do chlib baill",
+  "tags.addHint": "Lipéad gearr in aice le d’ainm anseo, mar “Cisteoir”",
+  "tags.label": "Clib baill",
+  "tags.hint": "Feiceann gach duine sa ghrúpa é in aice leis an ainm, ar theachtaireachtaí agus sa liosta baill. Tá sé criptithe le heochair an ghrúpa, mar atá ainm an ghrúpa. Fág folamh é chun é a bhaint.",
+  "tags.forName": "Clib baill {name}",
+  "tags.set": "Socraigh clib baill",
+  "tags.edit": "Cuir clib baill in eagar",
+  "tags.clear": "Bain clib baill",
+  "tags.saved": "Sábháladh an chlib baill",
+  "tags.cleared": "Baineadh an chlib baill",
+  "tags.noKey": "Ní féidir leis an ngléas seo eochair an ghrúpa seo a léamh go fóill, mar sin ní féidir clibeanna a shocrú as seo.",
+  "share.title": "An gcuirfidh tú {name} leis?",
+  "share.lead": "Cuirfear {name} le {group}.",
+  "share.history": "Roinn teachtaireachtaí le déanaí",
+  "share.none": "Ná roinn",
+  "share.day": "24 uair an chloig seo caite",
+  "share.week": "7 lá seo caite",
+  "share.hundred": "100 teachtaireacht dheireanach",
+  "share.messages_one": "{count} teachtaireacht",
+  "share.messages_other": "{count} teachtaireacht",
+  "share.messages_two": "{count} theachtaireacht",
+  "share.messages_few": "{count} theachtaireacht",
+  "share.messages_many": "{count} dteachtaireacht",
+  "share.countNone": "Ceann ar bith",
+  "share.note": "Roinntear iad ón ngléas seo agus tá siad criptithe do ghléasanna {name} amháin: ní féidir le freastalaí Parley iad a léamh. Feiceann an grúpa gur roinn tú teachtaireachtaí le déanaí.",
+  "share.add": "Cuir leis",
+  "share.addShare": "Cuir leis agus roinn",
+  "share.done_one": "Cuireadh {name} leis agus roinneadh {count} teachtaireacht le déanaí",
+  "share.done_other": "Cuireadh {name} leis agus roinneadh {count} teachtaireacht le déanaí",
+  "share.done_two": "Cuireadh {name} leis agus roinneadh {count} theachtaireacht le déanaí",
+  "share.done_few": "Cuireadh {name} leis agus roinneadh {count} theachtaireacht le déanaí",
+  "share.done_many": "Cuireadh {name} leis agus roinneadh {count} dteachtaireacht le déanaí",
+  "share.failed": "Cuireadh {name} leis, ach níorbh fhéidir na teachtaireachtaí le déanaí a roinnt.",
   "summary.none": "Is féidir le gach duine eolas a chur in eagar, teachtaireachtaí a sheoladh agus daoine a chur leis",
   "summary.e": "Ní féidir ach le riarthóirí eolas a chur in eagar",
   "summary.s": "Ní féidir ach le riarthóirí teachtaireachtaí a sheoladh",
@@ -88,10 +125,10 @@ export const ga: Translation<typeof en> = {
   "summary.esa": "Ní féidir ach le riarthóirí eolas a chur in eagar, teachtaireachtaí a sheoladh agus daoine a chur leis",
   "refused.titleOne": "Níorbh fhéidir {name} a chur leis",
   "refused.titleMany_one": "Níorbh fhéidir {count} duine a chur leis",
+  "refused.titleMany_other": "Níorbh fhéidir {count} duine a chur leis",
   "refused.titleMany_two": "Níorbh fhéidir beirt a chur leis",
   "refused.titleMany_few": "Níorbh fhéidir {count} dhuine a chur leis",
   "refused.titleMany_many": "Níorbh fhéidir {count} nduine a chur leis",
-  "refused.titleMany_other": "Níorbh fhéidir {count} duine a chur leis",
   "refused.list": "Daoine nár féidir a chur leis",
   "refused.text_one": "Ní féidir {names} a chur leis mar gheall ar a socruithe príobháideachta.",
   "refused.text_other": "Ní féidir {names} a chur leis mar gheall ar a socruithe príobháideachta.",
@@ -101,17 +138,17 @@ export const ga: Translation<typeof en> = {
   "refused.send": "Seol nasc cuiridh",
   "refused.sent": "Seoladh an nasc cuiridh",
   "refused.sentTo_one": "Seoladh nasc cuiridh chuig {count} duine",
+  "refused.sentTo_other": "Seoladh nasc cuiridh chuig {count} duine",
   "refused.sentTo_two": "Seoladh nasc cuiridh chuig beirt",
   "refused.sentTo_few": "Seoladh nasc cuiridh chuig {count} dhuine",
   "refused.sentTo_many": "Seoladh nasc cuiridh chuig {count} nduine",
-  "refused.sentTo_other": "Seoladh nasc cuiridh chuig {count} duine",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} faighteoir",
+  "broadcast.recipients_other": "{count} faighteoir",
   "broadcast.recipients_two": "{count} fhaighteoir",
   "broadcast.recipients_few": "{count} fhaighteoir",
   "broadcast.recipients_many": "{count} bhfaighteoir",
-  "broadcast.recipients_other": "{count} faighteoir",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} agus {count} eile",
   "broadcast.chosen": "Roghnaithe",
   "broadcast.remove": "Bain {name}",
@@ -146,9 +183,9 @@ export const ga: Translation<typeof en> = {
   "broadcast.readBy": "Léite ag",
   "broadcast.deliveredTo": "Seachadta chuig",
   "broadcast.notDelivered": "Níl seachadta fós",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Ag seoladh chuig {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Ar ais chuig an liosta",
   "broadcast.subtitle": "Liosta craolta · {recipients}",
   "broadcast.created": "Cruthaíodh {when}",
@@ -159,50 +196,27 @@ export const ga: Translation<typeof en> = {
   "invite.scan": "Scan le ceamara fóin chun dul isteach i {name}.",
   "invite.sendTitle": "Seol an cuireadh chuig…",
   "invite.sent": "Seoladh an cuireadh chuig {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Chuir duine nach bhfuil i do theagmhálacha isteach sa ghrúpa seo thú",
+  "safety.about": "Faoin ngrúpa seo",
+  "safety.addedBy": "Chuir {name} leis thú",
+  "safety.notContact": "Níl i do theagmhálacha",
+  "safety.members_one": "{count} ball",
+  "safety.members_other": "{count} ball",
+  "safety.members_two": "{count} bhall",
+  "safety.members_few": "{count} bhall",
+  "safety.members_many": "{count} mball",
+  "safety.contactsIn_one": "Tá {names} de do theagmhálacha ann",
+  "safety.contactsIn_other": "Tá {count} de do theagmhálacha ann, lena n-áirítear {names}",
+  "safety.contactsIn_two": "Tá {count} de do theagmhálacha ann, lena n-áirítear {names}",
+  "safety.contactsIn_few": "Tá {count} de do theagmhálacha ann, lena n-áirítear {names}",
+  "safety.contactsIn_many": "Tá {count} de do theagmhálacha ann, lena n-áirítear {names}",
+  "safety.noContacts": "Níl aon cheann de do theagmhálacha ann",
+  "safety.made": "Cruthaíodh {when}",
+  "safety.madeOn": "Cruthaíodh ar {date}",
+  "safety.community": "Cuid de phobal {name}",
+  "safety.warning": "Cuireann caimiléirí daoine le grúpaí chun tairiscintí bréige oibre, leideanna infheistíochta agus naisc a roinnt. Mura bhfuil a fhios agat cé a chuir leis thú, fág é gan é a oscailt.",
+  "safety.exit": "Fág an grúpa",
+  "safety.stay": "Fan",
+  "safety.quiet": "Fanann a theachtaireachtaí i bhfolach agus ní dhéanann sé fuaim go dtí go roghnaíonn tú.",
+  "safety.left": "D’fhág tú an grúpa",
 };

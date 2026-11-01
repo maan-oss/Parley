@@ -14,12 +14,12 @@ export const bg: Translation<typeof en> = {
   "alerts.title": "Да получавам ли известия?",
   "alerts.text": "За да не пропускате съобщение или обаждане.",
   "step.alerts": "Известия",
-  label: "Настройване на Parley",
-  labelAgain: "Настройване на Parley отново",
-  close: "Затвори настройването",
-  skipSetup: "Пропусни настройването",
-  finish: "Завърши",
-  progress: "Стъпка {step} от {total}",
+  "label": "Настройване на Parley",
+  "labelAgain": "Настройване на Parley отново",
+  "close": "Затвори настройването",
+  "skipSetup": "Пропусни настройването",
+  "finish": "Завърши",
+  "progress": "Стъпка {step} от {total}",
   "stepper.done": "{step}: готово. Върнете се към нея",
   "stepper.current": "{step}: текуща стъпка",
   "stepper.next": "{step}: още не",
@@ -27,7 +27,7 @@ export const bg: Translation<typeof en> = {
   "alerts.list": "Ще научавате за",
   "alerts.messages": "Нови съобщения, в личен чат и в групи",
   "alerts.calls": "Входящи и пропуснати обаждания",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Напомняния, които задавате за съобщения и обаждания",
   "alerts.turningOn": "Включване…",
   "alerts.turnOn": "Включи известията",
   "alerts.notNow": "Не сега",
@@ -47,6 +47,6 @@ export const bg: Translation<typeof en> = {
   "alerts.deniedText": "За да ги получавате, разрешете известията за този сайт в настройките на браузъра си, после ги включете в Настройки → Известия. Parley работи и без тях.",
   "alerts.unsupportedTitle": "Този браузър не може да показва известия",
   "alerts.unsupportedText": "Parley работи и без тях. На iPhone и iPad добавете Parley към началния екран, отворете го оттам и включете известията в Настройки → Известия.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Импортиране на чатовете ви…",
+  "alerts.noneOn": "И трите са изключени, така че Parley няма да иска разрешение за известия на това устройство.",
 };

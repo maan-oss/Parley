@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ca: Translation<typeof en> = {
-  "new.chooseContacts": "Triï els contactes",
-  "new.checkContacts_one": "Comprovi {count} contacte",
-  "new.checkContacts_other": "Comprovi {count} contactes",
-  "new.noNumbers": "Cap dels seus contactes no té número.",
-  "new.contactsDenied": "Parley necessita accés als seus contactes. Permeti’n l’accés a la configuració del telèfon.",
   "imported": "Xats importats",
+  "new.scanQr": "Escaneja un codi QR",
+  "new.scanQrHint": "Enviï un missatge a algú escanejant el seu codi",
+  "contactLink.message": "Missatge",
+  "contactLink.opening": "Obrint…",
+  "contactLink.notNow": "Ara no",
+  "contactLink.self": "Aquest és el seu codi QR. La gent l’escaneja per enviar-li missatges.",
+  "contactLink.signedOut": "Iniciï sessió a Parley per enviar un missatge a {name}.",
+  "contactLink.invalidTitle": "Aquest codi QR ja no és vàlid",
+  "contactLink.invalidText": "Pot ser que s’hagi restablert. Demani a la persona el seu codi o enllaç actual.",
+  "contactLink.openParley": "Obre Parley",
   "new.fromContacts": "Dels contactes del telèfon",
   "new.fromContactsHint": "Comprovi els números dels seus contactes",
   "new.importing": "Comprovant…",
   "new.importNote": "Parley comprova aquests números una sola vegada i no en guarda cap.",
   "new.importNone": "Cap d’aquests números és a Parley.",
-  title: "Xats",
-  backToChats: "Tornar als xats",
-  archived: "Arxivats",
-  locked: "Xats bloquejats",
-  starred: "Missatges destacats",
-  newChat: "Xat nou",
-  messageYourself: "Xat amb un mateix",
-  messageYourselfHint: "Notes i recordatoris per a un mateix",
-  hideList: "Amagar els xats",
-  showList: "Mostrar els xats",
-  lockAgain: "Tornar a bloquejar els xats",
-  lockedHidden: "Els xats bloquejats tornen a estar amagats",
-  lockedNote: "Amagats de Xats i de la cerca fins que els obri amb el seu PIN. Els avisos d’aquests xats no mostren noms ni text.",
-  lockedNew: "Xats bloquejats, missatges nous",
-  typing: "escrivint",
-  typingNames_one: "{names} està escrivint",
-  typingNames_other: "{names} estan escrivint",
-  recording: "gravant un àudio",
-  recordingNames_one: "{names} està gravant un àudio",
-  recordingNames_other: "{names} estan gravant un àudio",
-  mentionYou: "@vostè",
-  mentioned: "L’han esmentat",
-  unread_one: "{count} sense llegir",
-  unread_other: "{count} sense llegir",
-  unreadMuted_one: "{count} sense llegir, silenciat",
-  unreadMuted_other: "{count} sense llegir, silenciats",
-  selected_one: "{count} seleccionat",
-  selected_other: "{count} seleccionats",
+  "new.chooseContacts": "Triï els contactes",
+  "new.checkContacts_one": "Comprovi {count} contacte",
+  "new.checkContacts_other": "Comprovi {count} contactes",
+  "new.noNumbers": "Cap dels seus contactes no té número.",
+  "new.contactsDenied": "Parley necessita accés als seus contactes. Permeti’n l’accés a la configuració del telèfon.",
+  "title": "Xats",
+  "backToChats": "Tornar als xats",
+  "archived": "Arxivats",
+  "locked": "Xats bloquejats",
+  "starred": "Missatges destacats",
+  "newChat": "Xat nou",
+  "messageYourself": "Xat amb un mateix",
+  "messageYourselfHint": "Notes i recordatoris per a un mateix",
+  "hideList": "Amagar els xats",
+  "showList": "Mostrar els xats",
+  "lockAgain": "Tornar a bloquejar els xats",
+  "lockedHidden": "Els xats bloquejats tornen a estar amagats",
+  "lockedNote": "Amagats de Xats i de la cerca fins que els obri amb el seu PIN. Els avisos d’aquests xats no mostren noms ni text.",
+  "lockedNew": "Xats bloquejats, missatges nous",
+  "typing": "escrivint",
+  "typingNames_one": "{names} està escrivint",
+  "typingNames_other": "{names} estan escrivint",
+  "recording": "gravant un àudio",
+  "recordingNames_one": "{names} està gravant un àudio",
+  "recordingNames_other": "{names} estan gravant un àudio",
+  "recordingVideo": "gravant un vídeo",
+  "recordingVideoNames_one": "{names} està gravant un vídeo",
+  "recordingVideoNames_other": "{names} estan gravant un vídeo",
+  "mentionYou": "@vostè",
+  "mentioned": "L’han esmentat",
+  "unread_one": "{count} sense llegir",
+  "unread_other": "{count} sense llegir",
+  "unreadMuted_one": "{count} sense llegir, silenciat",
+  "unreadMuted_other": "{count} sense llegir, silenciats",
+  "selected_one": "{count} seleccionat",
+  "selected_other": "{count} seleccionats",
   "filter.label": "Filtrar xats",
   "filter.all": "Tots",
   "filter.unread": "Sense llegir",
   "filter.groups": "Grups",
   "filter.personal": "Personals",
+  "filter.favorites": "Preferits",
+  "favorites.title": "Preferits",
+  "favorites.add": "Afegir a Preferits",
+  "favorites.remove": "Treure de Preferits",
+  "favorites.added": "{name} afegit a Preferits",
+  "favorites.removed": "{name} tret de Preferits",
+  "favorites.full": "Els preferits estan plens ({max}). Tregui’n un primer.",
+  "favorites.edit": "Editar els preferits",
+  "favorites.editNote": "Les persones i els grups que triï, en l’ordre que vulgui. Es mostren a Preferits dins de Xats, i les persones a la part superior de Trucades. Arrossegui’n un pel control per moure’l.",
+  "favorites.none": "Encara no hi ha preferits",
+  "favorites.noneHint": "Afegeixi les persones i els grups amb qui parla més per accedir-hi amb un sol toc.",
+  "favorites.emptyText": "Afegeixi els xats que obre més i els tindrà aquí, en l’ordre que vulgui.",
+  "favorites.emptyAction": "Afegir preferits",
+  "favorites.addTitle": "Afegir a Preferits",
+  "favorites.addMore": "Afegir persones o grups",
+  "favorites.addOne": "Afegir {name}",
+  "favorites.search": "Cercar xats",
+  "favorites.noMatch": "No hi ha més xats per afegir",
+  "favorites.count": "{shown} de {max}",
+  "favorites.move": "Moure {name}",
+  "favorites.removeOne": "Treure {name} de Preferits",
+  "favorites.group": "Grup",
+  "favorites.person": "Contacte",
+  "favorites.rowTitle": "Preferit",
+  "favorites.rowHint": "Es mostra a Preferits",
   "folders.new": "Carpeta nova",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Editar la carpeta",
   "folders.name": "Nom de la carpeta",
   "folders.chats": "Xats en aquesta carpeta",
@@ -95,11 +140,11 @@ export const ca: Translation<typeof en> = {
   "desktop.title": "Parley per a escriptori",
   "desktop.hint": "Triï un xat per començar. Utilitzi {keys} per cercar en tots els xats i missatges.",
   "desktop.signedIn": "Sessió iniciada com a {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
   "keys.shift": "Maj",
   "keys.enter": "Intro",
-  "keys.esc": "Esc",
+  "keys.esc": "Esc", // en
   "keys.space": "Espai",
   "new.search": "Nom, nom d’usuari o telèfon",
   "new.broadcastHint": "Un sol missatge, enviat a cadascú per separat",
@@ -122,7 +167,7 @@ export const ca: Translation<typeof en> = {
   "group.created": "S’ha creat el grup «{name}»",
   "starredEmpty.title": "No hi ha missatges destacats",
   "starredEmpty.text": "Mantingui premut un missatge i després triï Destacar. Apareixerà aquí.",
-  starredUnstar: "Desmarcar com a destacat",
+  "starredUnstar": "Desmarcar com a destacat",
   "nav.label": "Principal",
   "nav.chats": "Xats",
   "nav.people": "Persones",
@@ -131,7 +176,7 @@ export const ca: Translation<typeof en> = {
   "nav.calls": "Trucades",
   "nav.settings": "Configuració",
   "nav.updatesNew": "{label}, actualitzacions noves",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "El seu perfil",
   "nav.search": "Cerca (Ctrl K)",
   "nav.themeLight": "Tema: clar",
@@ -140,6 +185,9 @@ export const ca: Translation<typeof en> = {
   "connection.connecting": "Connectant…",
   "connection.waiting": "Esperant la xarxa",
   "connection.back": "Connectat",
+  "update.ready": "Actualització preparada",
+  "update.restart": "Reiniciar",
+  "update.later": "Ara no",
   "nav.unread_one": "{label}, {count} missatge sense llegir",
   "nav.unread_other": "{label}, {count} missatges sense llegir",
   "palette.placeholder": "Cercar xats i missatges",
@@ -147,7 +195,7 @@ export const ca: Translation<typeof en> = {
   "palette.fromYou": "Vostè: {text}",
   "palette.contact": "Contacte",
   "palette.group": "Grup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Res no coincideix amb «{query}».",
   "palette.move": "moure",
   "palette.open": "obrir",
@@ -155,18 +203,20 @@ export const ca: Translation<typeof en> = {
   "alert.locked": "Missatge nou en un xat bloquejat",
   "alert.newMessage": "Missatge nou",
   "alert.mentioned": "{name} l’ha esmentat a {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Al dia",
   "search.archived": "Cercar en els xats arxivats",
   "search.messages": "Missatges",
+  "search.groupsInCommon": "Grups en comú",
+  "search.withNames": "Amb {names}",
   "swipe.mute": "Silenciar",
   "swipe.unmute": "Deixar de silenciar",
   "swipe.read": "Llegit",
   "swipe.unread": "No llegit",
-  archivedKeep: "Aquests xats es mantenen arxivats quan arriben missatges nous.",
-  archivedReturn: "Un xat torna a Xats quan arriba un missatge nou.",
+  "archivedKeep": "Aquests xats es mantenen arxivats quan arriben missatges nous.",
+  "archivedReturn": "Un xat torna a Xats quan arriba un missatge nou.",
   "palette.recent": "Xats recents",
-  resizeList: "Canviar la mida de la llista de xats",
+  "resizeList": "Canviar la mida de la llista de xats",
   "empty.showAll": "Mostrar tots els xats",
   "feedback.title": "Informar d’un error",
   "feedback.intro": "Digui’ns què ha anat malament",
@@ -196,135 +246,101 @@ export const ca: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Clar",
   "nav.themeDarkShort": "Fosc",
-  "recordingVideo": "gravant un vídeo",
-  "recordingVideoNames_one": "{names} està gravant un vídeo",
-  "recordingVideoNames_other": "{names} estan gravant un vídeo",
-  "new.scanQr": "Escaneja un codi QR",
-  "new.scanQrHint": "Enviï un missatge a algú escanejant el seu codi",
-  "contactLink.message": "Missatge",
-  "contactLink.opening": "Obrint…",
-  "contactLink.notNow": "Ara no",
-  "contactLink.self": "Aquest és el seu codi QR. La gent l’escaneja per enviar-li missatges.",
-  "contactLink.signedOut": "Iniciï sessió a Parley per enviar un missatge a {name}.",
-  "contactLink.invalidTitle": "Aquest codi QR ja no és vàlid",
-  "contactLink.invalidText": "Pot ser que s’hagi restablert. Demani a la persona el seu codi o enllaç actual.",
-  "contactLink.openParley": "Obre Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Sol·licituds de missatge",
+  "requests.row_one": "Sol·licituds de missatge, {count} en espera",
+  "requests.row_other": "Sol·licituds de missatge, {count} en espera",
+  "requests.row_many": "Sol·licituds de missatge, {count} en espera",
+  "requests.note": "Missatges de persones que no són als seus contactes. No fan so, i qui els envia no sabrà que els ha llegit fins que els accepti.",
+  "requests.search": "Cercar sol·licituds",
+  "requests.empty": "Cap sol·licitud de missatge",
+  "requests.accept": "Acceptar",
+  "requests.delete": "Eliminar",
+  "requests.block": "Bloquejar",
+  "requests.report": "Informar",
+  "requests.accepted": "{name} s’ha mogut a Xats",
+  "requests.deleted": "Sol·licitud eliminada",
+  "requests.blocked": "{name} bloquejat",
+  "requests.blockTitle": "Vol bloquejar {name}?",
+  "requests.blockBody": "No podrà enviar-li missatges ni trucar-lo, i aquesta sol·licitud s’eliminarà.",
+  "requests.panel": "Sol·licitud de missatge",
+  "requests.notContact": "{name} no és als seus contactes",
+  "requests.noGroups": "Cap grup en comú",
+  "requests.oneGroup": "Tots dos són a {name}",
+  "requests.groups_one": "{count} grup en comú",
+  "requests.groups_other": "{count} grups en comú",
+  "requests.groups_many": "{count} de grups en comú",
+  "requests.explain": "No sabran que ha llegit els seus missatges fins que accepti. Respondre també l’accepta.",
+  "requests.scam": "Possible estafa",
+  "requests.addedBy": "L’ha afegit {name} · Toqui per revisar",
+  "requests.reviewGroup": "Esperant que ho revisi",
+  "reminder.alertTitle": "Recordatori",
+  "reminder.alertBody": "Va demanar que li recordessin un missatge",
+  "reminder.menu": "Recorda-m’ho",
+  "reminder.menuSet": "Recordatori · {when}",
+  "reminder.title": "Recorda’m aquest missatge",
+  "reminder.inHour": "D’aquí a 1 hora",
+  "reminder.tonight": "Aquest vespre",
+  "reminder.tomorrow": "Demà al matí",
+  "reminder.custom": "Triar un dia i una hora",
+  "reminder.setAt": "Recorda’m {when}",
+  "reminder.setFor": "Recordatori programat per a {when}",
+  "reminder.tomorrowAt": "Demà, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Eliminar el recordatori",
+  "reminder.removed": "Recordatori eliminat",
+  "reminder.badTime": "Triï una hora entre d’aquí a un minut i d’aquí a un any.",
+  "reminder.note": "Només vostè veu aquest recordatori. De què tracta està xifrat als seus dispositius: el servidor de Parley només guarda quan recordar-l’hi.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} a {chat}: {text}",
+  "reminder.from": "Un missatge de {name}",
+  "reminder.fromIn": "Un missatge de {name} a {chat}",
+  "reminder.yours": "El seu missatge",
+  "reminder.yoursIn": "El seu missatge a {chat}",
+  "reminder.open": "Anar al missatge",
+  "reminder.dismiss": "Descartar el recordatori",
+  "reminder.gone": "Aquest missatge ja no és al xat",
+  "reminder.set": "Recordatori programat",
+  "alerts.off": "Els avisos d’escriptori estan desactivats",
+  "alerts.dismiss": "Descartar",
+  "select.start": "Seleccionar xats",
+  "select.count": "Seleccionats: {count}",
+  "select.cancel": "Cancel·lar la selecció",
+  "select.bar": "Accions per als xats seleccionats",
+  "select.read": "Marcar com a llegit",
+  "select.archive": "Arxivar",
+  "select.favourite": "Afegir a preferits",
+  "select.unfavourite": "Treure de preferits",
+  "select.mute": "Silenciar",
+  "select.unmute": "Deixar de silenciar",
+  "select.delete": "Eliminar",
+  "select.deleteTitle": "Vol eliminar els xats seleccionats?",
+  "select.deleteBody": "Desapareixen de la llista de xats juntament amb els seus missatges. Si hi ha algun grup, se’n surt primer.",
+  "select.deleteAction": "Eliminar els xats",
+  "folders.addTo": "Afegir a una carpeta",
+  "folders.addToRow": "Triï una carpeta per a aquest xat",
+  "folders.addToHint": "Marqui les carpetes en què ha d’aparèixer aquest xat.",
+  "folders.addToNone": "Encara no té cap carpeta. Creï’n una i afegeixi-hi aquest xat.",
+  "folders.saved": "Carpetes desades",
+  "select.marked_one": "{count} xat marcat com a llegit",
+  "select.marked_other": "{count} xats marcats com a llegits",
+  "select.marked_many": "{count} de xats marcats com a llegits",
+  "select.archived_one": "{count} xat arxivat",
+  "select.archived_other": "{count} xats arxivats",
+  "select.archived_many": "{count} de xats arxivats",
+  "select.deleted_one": "{count} xat eliminat",
+  "select.deleted_other": "{count} xats eliminats",
+  "select.deleted_many": "{count} de xats eliminats",
+  "select.muted_one": "{count} xat silenciat",
+  "select.muted_other": "{count} xats silenciats",
+  "select.muted_many": "{count} de xats silenciats",
+  "select.unmuted_one": "{count} xat deixat de silenciar",
+  "select.unmuted_other": "{count} xats deixats de silenciar",
+  "select.unmuted_many": "{count} de xats deixats de silenciar",
+  "select.favourited_one": "{count} xat afegit a preferits",
+  "select.favourited_other": "{count} xats afegits a preferits",
+  "select.favourited_many": "{count} de xats afegits a preferits",
+  "select.unfavourited_one": "{count} xat tret de preferits",
+  "select.unfavourited_other": "{count} xats trets de preferits",
+  "select.unfavourited_many": "{count} de xats trets de preferits",
+  "alert.reacted": "Ha reaccionat al seu missatge",
 };

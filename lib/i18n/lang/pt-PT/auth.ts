@@ -41,6 +41,6 @@ export const ptPT: Translation<typeof en> = {
   "check.twoStep": "Introduza o código da sua aplicação de autenticação.",
   "recover.title": "Repor a sua palavra-passe",
   "recover.text": "Use o código de recuperação que guardou ao criar a conta e, depois, escolha uma nova palavra-passe.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Escreva primeiro o seu nome de utilizador. Um código de recuperação só funciona com o nome de utilizador a que pertence.",
+  "recovery.downloaded": "Transferido",
 };

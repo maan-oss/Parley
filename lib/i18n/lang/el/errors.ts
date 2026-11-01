@@ -14,7 +14,23 @@ export const el: Translation<typeof en> = {
   "backup.mismatch": "Οι δύο φράσεις πρόσβασης δεν ταιριάζουν.",
   "backup.nothing": "Δεν υπάρχουν ακόμη μηνύματα σε αυτό το πρόγραμμα περιήγησης για αντίγραφο ασφαλείας.",
   "backup.failed": "Παρουσιάστηκε πρόβλημα με το αντίγραφο ασφαλείας. Δοκιμάστε ξανά.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Το κλειδί ανάκτησης αποτελείται από 64 ψηφία. Ελέγξτε ότι τα πληκτρολογήσατε όλα.",
+  "cloudBackup.keyLong": "Αυτά είναι περισσότερα από 64 ψηφία. Ελέγξτε το κλειδί για επιπλέον ψηφία.",
+  "cloudBackup.keyTypo": "Ένα από τα ψηφία είναι λάθος. Ελέγξτε το κλειδί ομάδα προς ομάδα.",
+  "cloudBackup.keyLetters": "Το κλειδί ανάκτησης περιέχει μόνο ψηφία. Ελέγξτε τι πληκτρολογήσατε.",
+  "cloudBackup.wrongKey": "Αυτό το κλειδί δεν ανοίγει αυτό το αντίγραφο ασφαλείας. Ίσως είναι κλειδί από πριν αλλάξει.",
+  "cloudBackup.wrongPasskey": "Αυτό το κλειδί πρόσβασης δεν ανοίγει αυτό το αντίγραφο ασφαλείας. Χρησιμοποιήστε αυτό με το οποίο το κλειδώσατε.",
+  "cloudBackup.damaged": "Αυτό το αντίγραφο ασφαλείας έχει υποστεί ζημιά και δεν μπορεί να επαναφερθεί. Δημιουργήστε νέο από μια συσκευή που έχει τις συνομιλίες σας.",
+  "cloudBackup.newer": "Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε από νεότερη έκδοση του Parley. Ενημερώστε το Parley και δοκιμάστε ξανά.",
+  "cloudBackup.tooOld": "Αυτό το αντίγραφο ασφαλείας είναι πολύ παλιό για να το επαναφέρει αυτή η έκδοση του Parley.",
+  "cloudBackup.none": "Δεν υπάρχει αντίγραφο ασφαλείας για αυτόν τον λογαριασμό.",
+  "cloudBackup.noKey": "Αυτή η συσκευή δεν μπορεί ακόμη να ανοίξει το αντίγραφο ασφαλείας. Εισαγάγετε το κλειδί ανάκτησης ή χρησιμοποιήστε το κλειδί πρόσβασής σας.",
+  "cloudBackup.tooLarge": "Το αντίγραφο ασφαλείας σας είναι μεγαλύτερο από όσο μπορεί να κρατήσει το Parley.",
+  "cloudBackup.tooMany": "Έχετε δημιουργήσει αντίγραφο ασφαλείας πολλές φορές αυτή την ώρα. Δοκιμάστε ξανά αργότερα.",
+  "cloudBackup.network": "Δεν ήταν δυνατή η σύνδεση με το Parley. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+  "cloudBackup.passkeyCancelled": "Το κλειδί πρόσβασης δεν χρησιμοποιήθηκε. Δοκιμάστε ξανά όταν είστε έτοιμοι.",
+  "cloudBackup.passkeyUnsupported": "Αυτό το κλειδί πρόσβασης ή το πρόγραμμα περιήγησης δεν μπορεί να κλειδώσει αντίγραφο ασφαλείας. Χρησιμοποιήστε αντί γι’ αυτό κλειδί ανάκτησης.",
+  "cloudBackup.failed": "Παρουσιάστηκε πρόβλημα με το αντίγραφο ασφαλείας. Δοκιμάστε ξανά.",
   "meet.invalid": "Δεν ήταν δυνατή η αποθήκευση. Ελέγξτε τις γλώσσες, τα ενδιαφέροντα και την περιοχή σας, και δοκιμάστε ξανά.",
   "meet.lookupLimit": "Πάρα πολλές αναζητήσεις τοποθεσιών ταυτόχρονα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.",
   "meet.placeFailed": "Το Parley δεν μπόρεσε να βρει αυτή την τοποθεσία. Δοκιμάστε το όνομα μιας κοντινής πόλης ή κωμόπολης.",
@@ -33,7 +49,7 @@ export const el: Translation<typeof en> = {
   "meet.translateOff": "Η μετάφραση δεν έχει ρυθμιστεί σε αυτόν τον διακομιστή του Parley.",
   "meet.translateLimit": "Πάρα πολλές μεταφράσεις ταυτόχρονα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.",
   "meet.translateTooLong": "Αυτό το μήνυμα είναι πολύ μεγάλο για μετάφραση.",
-  network: "Παρουσιάστηκε πρόβλημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+  "network": "Παρουσιάστηκε πρόβλημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "auth.nameMissing": "Προσθέστε το όνομά σας.",
   "auth.handleInvalid": "Τα ονόματα χρήστη περιέχουν 3–24 γράμματα, αριθμούς, τελείες ή κάτω παύλες.",
   "auth.passwordShort": "Χρησιμοποιήστε τουλάχιστον {min} χαρακτήρες για τον κωδικό πρόσβασής σας.",
@@ -61,7 +77,6 @@ export const el: Translation<typeof en> = {
   "media.mic": "Επιτρέψτε την πρόσβαση στο μικρόφωνο για να στέλνετε φωνητικά μηνύματα.",
   "media.photoNotLoaded": "Αυτή η φωτογραφία δεν μπόρεσε να φορτωθεί.",
   "media.videoNotLoaded": "Αυτό το βίντεο δεν μπόρεσε να φορτωθεί.",
-
   "calls.cameraDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει την κάμερά σας",
   "calls.micDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει το μικρόφωνό σας",
   "calls.micMissing": "Δεν βρέθηκε μικρόφωνο",
@@ -93,6 +108,16 @@ export const el: Translation<typeof en> = {
   "calls.mediaFailed": "Το Parley δεν μπόρεσε να συνδέσει αυτή την κλήση. Αποχωρήστε και συνδεθείτε ξανά.",
   "calls.openLink": "Ανοίξτε τον σύνδεσμο κλήσης για να συμμετάσχετε σε αυτή την κλήση.",
   "calls.onlyCreator": "Μόνο το άτομο που δημιούργησε αυτόν τον σύνδεσμο μπορεί να τον ανακαλέσει.",
+  "calls.onlyCreatorApproves": "Μόνο το άτομο που δημιούργησε αυτόν τον σύνδεσμο μπορεί να επιτρέψει την είσοδο σε άλλους.",
+  "calls.onlyCreatorRemoves": "Μόνο το άτομο που δημιούργησε αυτόν τον σύνδεσμο μπορεί να αφαιρέσει άτομα από την κλήση του.",
+  "calls.removedFromCall": "Αφαιρεθήκατε από αυτή την κλήση.",
+  "calls.waitApproval": "Αναμονή για έγκριση εισόδου από τον οικοδεσπότη.",
+  "calls.lobbyFull": "Πάρα πολλά άτομα περιμένουν να συμμετάσχουν σε αυτή την κλήση. Δοκιμάστε ξανά αργότερα.",
+  "calls.guestSignedIn": "Είστε συνδεδεμένοι στο Parley. Συμμετάσχετε με τον λογαριασμό σας.",
+  "calls.guestName": "Πληκτρολογήστε το όνομά σας για να συμμετάσχετε.",
+  "calls.reasonEmpty": "Πείτε ή γράψτε πρώτα γιατί καλείτε.",
+  "calls.reminderUnavailable": "Δεν είναι δυνατός ο ορισμός αυτής της υπενθύμισης.",
+  "calls.reminderTime": "Επιλέξτε ώρα από ένα λεπτό έως 30 ημέρες από τώρα.",
   "calls.signInToJoin": "Συνδεθείτε για να συμμετάσχετε σε αυτή την κλήση.",
   "calls.notMember": "Δεν είστε μέλος αυτής της ομάδας.",
   "device.tooManyWrong_one": "Πάρα πολλοί λανθασμένοι κωδικοί. Περιμένετε {count} λεπτό και δοκιμάστε ξανά.",
@@ -148,6 +173,11 @@ export const el: Translation<typeof en> = {
   "chats.notInList": "Αυτή η συνομιλία δεν είναι στη λίστα σας.",
   "chats.lockFromInfo": "Κλειδώστε ή ξεκλειδώστε μια συνομιλία από την οθόνη πληροφοριών της.",
   "chats.muteUnavailable": "Αυτή η διάρκεια σίγασης δεν είναι διαθέσιμη.",
+  "chats.favoritesUnavailable": "Δεν ήταν δυνατή η αποθήκευση των αγαπημένων.",
+  "chats.reminderUnavailable": "Δεν ήταν δυνατός ο ορισμός αυτής της υπενθύμισης.",
+  "chats.reminderTime": "Επιλέξτε ώρα που δεν έχει περάσει ακόμη.",
+  "chats.remindersFull": "Έχετε {max} υπενθυμίσεις σε αναμονή. Αφαιρέστε πρώτα μία.",
+  "chats.reminderLocked": "Αυτή η συσκευή δεν μπορεί ακόμη να ορίσει υπενθυμίσεις. Ανοίξτε πρώτα το Parley σε άλλη συσκευή σας, ώστε να στείλει σε αυτή το κλειδί της.",
   "message.kindUnsupported": "Αυτό το είδος μηνύματος δεν υποστηρίζεται.",
   "message.tooLong": "Αυτό το μήνυμα είναι πολύ μεγάλο.",
   "message.notSent": "Δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
@@ -160,6 +190,9 @@ export const el: Translation<typeof en> = {
   "e2e.historyGone": "Αυτό το αίτημα έχει τελειώσει, οπότε τα προηγούμενα μηνύματα δεν μπορούν πια να κοινοποιηθούν σε αυτή τη συσκευή.",
   "e2e.historyTaken": "Μια άλλη συσκευή κοινοποιεί ήδη τα προηγούμενα μηνύματα σε αυτή τη συσκευή.",
   "e2e.historyFailed": "Τα προηγούμενα μηνύματα δεν μπόρεσαν να κοινοποιηθούν. Δοκιμάστε ξανά από αυτή τη συσκευή.",
+  "e2e.groupDevices": "Κάποιος σε αυτή την ομάδα έχει νέα συσκευή, γι’ αυτό το μήνυμα δεν στάλθηκε. Δοκιμάστε να το στείλετε ξανά.",
+  "e2e.groupRotate": "Η ομάδα άλλαξε ενώ το μήνυμα ήταν καθ’ οδόν, γι’ αυτό δεν στάλθηκε. Δοκιμάστε να το στείλετε ξανά.",
+  "e2e.groupTooMany": "Πάρα πολλά νέα κλειδιά κρυπτογράφησης την τελευταία ώρα. Δοκιμάστε ξανά αργότερα.",
   "message.empty": "Γράψτε κάτι για αποστολή.",
   "message.nothingToChange": "Δεν υπάρχει τίποτα να αλλάξει.",
   "message.gone": "Αυτό το μήνυμα δεν υπάρχει πια σε αυτή τη συνομιλία.",
@@ -168,11 +201,13 @@ export const el: Translation<typeof en> = {
   "message.cantEdit": "Αυτό το μήνυμα δεν μπορεί να επεξεργαστεί.",
   "message.notPoll": "Αυτή δεν είναι δημοσκόπηση.",
   "message.notEvent": "Αυτό δεν είναι εκδήλωση.",
+  "message.notPayment": "Αυτή δεν είναι κάρτα πληρωμής.",
   "passkey.limit": "Μπορείτε να έχετε έως {max} κλειδιά πρόσβασης. Αφαιρέστε ένα για να προσθέσετε άλλο.",
   "passkey.failed": "Αυτό το κλειδί πρόσβασης δεν μπόρεσε να επαληθευτεί. Δοκιμάστε ξανά.",
   "passkey.notFound": "Αυτό το κλειδί πρόσβασης δεν είναι συνδεδεμένο με τον λογαριασμό σας.",
   "passkey.signInFailed": "Αυτό το κλειδί πρόσβασης δεν λειτούργησε. Δοκιμάστε ξανά ή συνδεθείτε με τον κωδικό πρόσβασής σας.",
   "message.rsvpChoice": "Αυτή η απάντηση δεν είναι από τις επιλογές.",
+  "message.eventChatsOnly": "Εκδηλώσεις μπορούν να δημιουργηθούν σε ομάδες και σε ατομικές συνομιλίες.",
   "message.eventTitle": "Δώστε στην εκδήλωση ένα όνομα, έως 120 χαρακτήρες.",
   "message.eventTime": "Επιλέξτε ώρα που δεν έχει περάσει, εντός των επόμενων δύο ετών.",
   "message.eventPlace": "Η τοποθεσία είναι πολύ μεγάλη. Κρατήστε την κάτω από 120 χαρακτήρες.",
@@ -205,6 +240,10 @@ export const el: Translation<typeof en> = {
   "media.micMissing": "Δεν βρέθηκε μικρόφωνο. Συνδέστε ένα και δοκιμάστε ξανά.",
   "media.micUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εγγράψει ήχο εδώ. Τα φωνητικά μηνύματα απαιτούν ασφαλή σύνδεση (HTTPS).",
   "media.voiceLimit": "Η εγγραφή έφτασε το όριο των {mb} MB, οπότε σταμάτησε εκεί.",
+  "media.cameraDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει την κάμερα ή το μικρόφωνό σας. Επιτρέψτε τα για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησης, και δοκιμάστε ξανά.",
+  "media.cameraMissing": "Δεν βρέθηκε κάμερα. Συνδέστε μία και δοκιμάστε ξανά.",
+  "media.cameraBusy": "Η κάμερά σας χρησιμοποιείται από άλλη εφαρμογή. Κλείστε την και δοκιμάστε ξανά.",
+  "media.cameraUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εγγράψει βίντεο εδώ. Τα μηνύματα βίντεο απαιτούν ασφαλή σύνδεση (HTTPS).",
   "media.gifInvalid": "Αυτό το GIF δεν μπορεί να χρησιμοποιηθεί.",
   "media.gifNotLoaded": "Αυτό το GIF δεν μπόρεσε να φορτωθεί.",
   "media.gifTooBig": "Αυτό το GIF είναι πολύ μεγάλο.",
@@ -246,6 +285,11 @@ export const el: Translation<typeof en> = {
   "groups.pickToAdd": "Επιλέξτε κάποιον για να προσθέσετε.",
   "groups.addAdminsOnly": "Μόνο διαχειριστές μπορούν να προσθέτουν άτομα σε αυτή την ομάδα.",
   "groups.leaveDirect": "Δεν μπορείτε να αποχωρήσετε από συνομιλία μεταξύ δύο ατόμων.",
+  "groups.tagsUnavailable": "Οι ετικέτες μελών δεν είναι διαθέσιμες σε αυτή την ομάδα.",
+  "groups.tagNotMember": "Αυτό το άτομο δεν είναι πια στην ομάδα.",
+  "groups.tagAdminsOnly": "Μόνο οι διαχειριστές μπορούν να ορίζουν ετικέτες μελών σε αυτή την ομάδα.",
+  "groups.shareUnavailable": "Δεν ήταν δυνατή η κοινοποίηση αυτών των μηνυμάτων.",
+  "groups.shareTooLate": "Τα πρόσφατα μηνύματα μπορούν να κοινοποιηθούν μόνο τη στιγμή που προστίθενται άτομα.",
   "invite.groupsOnly": "Οι σύνδεσμοι πρόσκλησης είναι για ομάδες.",
   "invite.adminsOnly": "Μόνο διαχειριστές μπορούν να προσκαλούν άτομα σε αυτή την ομάδα.",
   "invite.pickSomeone": "Επιλέξτε κάποιον για πρόσκληση.",
@@ -270,6 +314,12 @@ export const el: Translation<typeof en> = {
   "contacts.youBlocked": "Έχετε αποκλείσει αυτή την επαφή. Αφαιρέστε τον αποκλεισμό για να ξεκινήσετε συνομιλία.",
   "contacts.cantBlock": "Αυτό το άτομο δεν μπορεί να αποκλειστεί.",
   "bump.gone": "Αυτό το bump έχει λήξει. Κάντε ξανά bump τα τηλέφωνα.",
+  "qr.invalid": "Αυτός ο κωδικός QR δεν ισχύει πια. Ζητήστε νέο.",
+  "qr.ownCode": "Αυτός είναι ο δικός σας κωδικός QR.",
+  "qr.notParley": "Αυτός ο κωδικός QR δεν είναι κωδικός του Parley.",
+  "qr.noCode": "Δεν βρέθηκε κωδικός QR σε αυτή τη φωτογραφία. Δοκιμάστε μια φωτογραφία όπου ο κωδικός είναι καθαρός και πιάνει μεγαλύτερο μέρος της εικόνας.",
+  "qr.photoUnreadable": "Δεν είναι δυνατό το άνοιγμα αυτής της φωτογραφίας.",
+  "qr.cameraUnavailable": "Η κάμερα δεν είναι διαθέσιμη. Σαρώστε από μια φωτογραφία αντί αυτού.",
   "settings.toneUnavailable": "Αυτός ο ήχος δεν είναι διαθέσιμος.",
   "settings.timerUnavailable": "Αυτός ο χρονοδιακόπτης δεν είναι διαθέσιμος.",
   "settings.downloadUnavailable": "Αυτή η επιλογή λήψης δεν είναι διαθέσιμη.",
@@ -290,10 +340,13 @@ export const el: Translation<typeof en> = {
   "status.reactOwn": "Δεν μπορείτε να αντιδράσετε στη δική σας ενημέρωση.",
   "status.replyOwn": "Δεν μπορείτε να απαντήσετε στη δική σας ενημέρωση.",
   "status.replyInChat": "Απαντήστε σε μια ενημέρωση μέσα στη συνομιλία σας με το άτομο που την κοινοποίησε.",
+  "status.voteOwn": "Δεν μπορείτε να ψηφίσετε στη δική σας δημοσκόπηση.",
+  "status.videoTooBig": "Αυτό το βίντεο είναι πολύ μεγάλο για κοινοποίηση, ακόμη και μετά τη σμίκρυνση. Οι ενημερώσεις με βίντεο μπορούν να έχουν μέγεθος έως {mb} MB.",
   "status.cantMute": "Αυτό δεν μπορεί να τεθεί σε σίγαση.",
   "calls.pickPerson": "Επιλέξτε κάποιον για κλήση.",
   "calls.pickTime": "Επιλέξτε ώρα.",
   "calls.scheduledGone": "Αυτή η κλήση δεν υπάρχει πια.",
+  "appLock.storage": "Αυτό το πρόγραμμα περιήγησης δεν αποθηκεύει το PIN κλειδώματος εφαρμογής, οπότε το κλείδωμα εφαρμογής δεν μπορεί να ενεργοποιηθεί εδώ.",
   "pin.notSet": "Ορίστε πρώτα ένα PIN κλειδώματος συνομιλιών.",
   "pin.digitsPin": "Χρησιμοποιήστε 4 έως 6 ψηφία για το PIN σας.",
   "pin.digitsNew": "Χρησιμοποιήστε 4 έως 6 ψηφία για το νέο σας PIN.",
@@ -302,78 +355,22 @@ export const el: Translation<typeof en> = {
   "pin.wrongWait_one": "Λάθος PIN. Πολλές προσπάθειες, οπότε περιμένετε {count} δευτερόλεπτο πριν από την επόμενη.",
   "pin.wrongWait_other": "Λάθος PIN. Πολλές προσπάθειες, οπότε περιμένετε {count} δευτερόλεπτα πριν από την επόμενη.",
   "export.unreadable": "Τα δεδομένα σας δεν μπόρεσαν να διαβαστούν.",
-  "appLock.storage": "Αυτό το πρόγραμμα περιήγησης δεν αποθηκεύει το PIN κλειδώματος εφαρμογής, οπότε το κλείδωμα εφαρμογής δεν μπορεί να ενεργοποιηθεί εδώ.",
-  "calls.onlyCreatorApproves": "Μόνο το άτομο που δημιούργησε αυτόν τον σύνδεσμο μπορεί να επιτρέψει την είσοδο σε άλλους.",
-  "calls.onlyCreatorRemoves": "Μόνο το άτομο που δημιούργησε αυτόν τον σύνδεσμο μπορεί να αφαιρέσει άτομα από την κλήση του.",
-  "calls.removedFromCall": "Αφαιρεθήκατε από αυτή την κλήση.",
-  "calls.waitApproval": "Αναμονή για έγκριση εισόδου από τον οικοδεσπότη.",
-  "calls.lobbyFull": "Πάρα πολλά άτομα περιμένουν να συμμετάσχουν σε αυτή την κλήση. Δοκιμάστε ξανά αργότερα.",
-  "calls.guestSignedIn": "Είστε συνδεδεμένοι στο Parley. Συμμετάσχετε με τον λογαριασμό σας.",
-  "calls.guestName": "Πληκτρολογήστε το όνομά σας για να συμμετάσχετε.",
-  "calls.reasonEmpty": "Πείτε ή γράψτε πρώτα γιατί καλείτε.",
-  "calls.reminderUnavailable": "Δεν είναι δυνατός ο ορισμός αυτής της υπενθύμισης.",
-  "calls.reminderTime": "Επιλέξτε ώρα από ένα λεπτό έως 30 ημέρες από τώρα.",
-  "media.cameraDenied": "Το Parley δεν μπορεί να χρησιμοποιήσει την κάμερα ή το μικρόφωνό σας. Επιτρέψτε τα για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησης, και δοκιμάστε ξανά.",
-  "media.cameraMissing": "Δεν βρέθηκε κάμερα. Συνδέστε μία και δοκιμάστε ξανά.",
-  "media.cameraBusy": "Η κάμερά σας χρησιμοποιείται από άλλη εφαρμογή. Κλείστε την και δοκιμάστε ξανά.",
-  "media.cameraUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εγγράψει βίντεο εδώ. Τα μηνύματα βίντεο απαιτούν ασφαλή σύνδεση (HTTPS).",
-  "qr.invalid": "Αυτός ο κωδικός QR δεν ισχύει πια. Ζητήστε νέο.",
-  "qr.ownCode": "Αυτός είναι ο δικός σας κωδικός QR.",
-  "qr.notParley": "Αυτός ο κωδικός QR δεν είναι κωδικός του Parley.",
-  "qr.noCode": "Δεν βρέθηκε κωδικός QR σε αυτή τη φωτογραφία. Δοκιμάστε μια φωτογραφία όπου ο κωδικός είναι καθαρός και πιάνει μεγαλύτερο μέρος της εικόνας.",
-  "qr.photoUnreadable": "Δεν είναι δυνατό το άνοιγμα αυτής της φωτογραφίας.",
-  "qr.cameraUnavailable": "Η κάμερα δεν είναι διαθέσιμη. Σαρώστε από μια φωτογραφία αντί αυτού.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Αυτό το κανάλι δεν υπάρχει πια. Ελέγξτε τον σύνδεσμό του.",
+  "channels.invalid": "Δεν ήταν δυνατή η αποθήκευση. Ελέγξτε το όνομα και την περιγραφή και δοκιμάστε ξανά.",
+  "channels.nameRequired": "Δώστε ένα όνομα στο κανάλι.",
+  "channels.nameTooLong": "Το όνομα ενός καναλιού μπορεί να έχει έως {max} χαρακτήρες.",
+  "channels.descriptionTooLong": "Η περιγραφή μπορεί να έχει έως {max} χαρακτήρες.",
+  "channels.tooMany": "Το κάνατε πάρα πολλές φορές. Περιμένετε λίγο και δοκιμάστε ξανά.",
+  "channels.notOwner": "Μόνο ο ιδιοκτήτης μπορεί να δημοσιεύει σε αυτό το κανάλι.",
+  "channels.followFirst": "Ακολουθήστε αυτό το κανάλι για να διαβάζετε τις αναρτήσεις του και να αντιδράτε σε αυτές.",
+  "channels.ownerCannotUnfollow": "Ο ιδιοκτήτης δεν μπορεί να σταματήσει να ακολουθεί το δικό του κανάλι.",
+  "channels.bodyRequired": "Γράψτε κάτι ή προσθέστε μια εικόνα πριν δημοσιεύσετε.",
+  "channels.bodyTooLong": "Μια ανάρτηση μπορεί να έχει έως {max} χαρακτήρες.",
+  "channels.mediaMissing": "Η εικόνα δεν ολοκλήρωσε τη μεταφόρτωση. Επισυνάψτε την ξανά.",
+  "channels.mediaNotImage": "Σε μια ανάρτηση μπορούν να επισυναφθούν μόνο εικόνες.",
+  "channels.mediaUsed": "Αυτή η εικόνα έχει ήδη δημοσιευτεί.",
+  "channels.emojiInvalid": "Αυτό δεν είναι ένα μεμονωμένο emoji.",
+  "channels.postNotFound": "Αυτή η ανάρτηση δεν υπάρχει πια.",
+  "e2e.directDevices": "Αυτό το άτομο έχει νέα συσκευή, γι’ αυτό το μήνυμα δεν στάλθηκε. Δοκιμάστε να το στείλετε ξανά.",
+  "channels.editWindowClosed": "Μια ανάρτηση μπορεί να επεξεργαστεί για 30 ημέρες μετά τη δημοσίευσή της.",
 };

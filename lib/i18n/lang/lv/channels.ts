@@ -2,78 +2,80 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const lv: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Kanāli",
+  "title": "Kanāli",
+  "create": "Izveidot kanālu",
+  "filter": "Filtrēt kanālus",
+  "following": "Sekoju",
+  "discover": "Atklāt",
+  "followingEmpty": "Šeit parādīsies kanāli, kuriem sekojat.",
+  "discoverEmpty": "Vēl nav kanālu, ko atklāt.",
+  "noMatch": "Neviens kanāls neatbilst vaicājumam „{query}“.",
+  "noPosts": "Vēl nav ierakstu",
+  "picture": "Attēls",
+  "unread": "Jauni ieraksti",
+  "muted": "Paziņojumi izslēgti",
+  "followers_one": "{count} sekotājs",
+  "followers_other": "{count} sekotāji",
+  "followers_zero": "{count} sekotāju",
+  "follow": "Sekot",
+  "emptyTitle": "Neviens kanāls nav atvērts",
+  "emptyText": "Kanāls ir plūsma, kurai cilvēki seko, lai lasītu jūsu publicēto. Izvēlieties kādu kreisajā pusē vai izveidojiet savu.",
+  "feed.ownerTag": "Jūsu kanāls",
+  "feed.unfollow": "Pārtraukt sekot",
+  "feed.mute": "Izslēgt kanāla paziņojumus",
+  "feed.unmute": "Ieslēgt kanāla paziņojumus",
+  "feed.more": "Vairāk",
+  "feed.copyLink": "Kopēt saiti",
+  "feed.linkCopied": "Saite nokopēta",
+  "feed.linkFailed": "Saiti nevarēja nokopēt. Nokopējiet to no adreses joslas.",
+  "feed.report": "Ziņot par kanālu",
+  "feed.followHint": "Sekojiet šim kanālam, lai lasītu tā ierakstus.",
+  "feed.emptyOwner": "Vēl nekas nav publicēts. Šī kanāla sekotāji redzēs šeit publicēto.",
+  "feed.emptyFollower": "Vēl nekas nav publicēts.",
+  "feed.missingTitle": "Kanāls nav atrasts",
+  "feed.missingText": "Pārbaudiet saiti vai izvēlieties citu kanālu.",
+  "feed.unfollowTitle": "Pārtraukt sekot kanālam {name}?",
+  "feed.unfollowText": "Jūs neredzēsit tā ierakstus, kamēr atkal neuzsāksit sekot.",
+  "feed.reportTitle": "Ziņot par kanālu {name}?",
+  "feed.reportText": "Jūsu ziņojums nonāk Parley komandai izskatīšanai. Kanāla īpašniekam netiek pateikts, kas to nosūtīja.",
+  "feed.reportSend": "Ziņot",
+  "feed.reported": "Paldies. Jūsu ziņojums ir nosūtīts.",
+  "feed.followed": "Jūs sekojat kanālam {name}",
+  "feed.unfollowed": "Pārtraukta sekošana kanālam {name}",
+  "feed.muted": "Kanāla {name} paziņojumi izslēgti",
+  "feed.unmuted": "Kanāla {name} paziņojumi ieslēgti",
+  "post.picture": "Attēls no {name}",
+  "post.addReaction": "Pievienot reakciju",
+  "post.chooseReaction": "Izvēlēties reakciju",
+  "composer.placeholder": "Uzrakstiet ierakstu",
+  "composer.attach": "Pievienot attēlu",
+  "composer.remove": "Noņemt attēlu",
+  "composer.post": "Publicēt",
+  "composer.posting": "Publicē…",
+  "create.title": "Izveidot kanālu",
+  "create.name": "Kanāla nosaukums",
+  "create.description": "Apraksts (neobligāti)",
+  "create.visibility": "Kas to var atrast",
+  "create.discoverable": "Atklājams",
+  "create.discoverableText": "Tiek rādīts sadaļā Atklāt visiem Parley lietotājiem.",
+  "create.linkOnly": "Tikai ar uzaicinājuma saiti",
+  "create.linkOnlyText": "To var atrast tikai cilvēki, kuriem ir saite.",
+  "create.note": "Ikviens, kas seko šim kanālam, var lasīt tā ierakstus. Ieraksti nav šifrēti no gala līdz galam, kā tērzēšanas.",
+  "create.submit": "Izveidot",
+  "create.creating": "Izveido…",
+  "create.ready": "Kanāls {name} ir gatavs",
+  "post.menu": "Ieraksta opcijas",
+  "post.edit": "Rediģēt",
+  "post.editTitle": "Rediģēt ierakstu",
+  "post.editNote": "Sekotāji redz, ka tas ir rediģēts.",
+  "post.edited": "Ieraksts atjaunināts",
+  "post.editedAt": "Rediģēts · {time}",
+  "post.deleteTitle": "Dzēst šo ierakstu?",
+  "post.deleteText": "Tas tiek noņemts visiem, kas seko šim kanālam, kopā ar reakcijām.",
+  "post.deleted": "Ieraksts izdzēsts",
+  "post.copied": "Nokopēts",
+  "post.views_one": "Redzēts {count} sekotājam",
+  "post.views_other": "Redzēts {count} sekotājiem",
+  "post.views_zero": "Redzēts {count} sekotājiem",
 };

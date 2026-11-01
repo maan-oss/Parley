@@ -14,12 +14,12 @@ export const az: Translation<typeof en> = {
   "alerts.title": "Bildirişlər alınsın?",
   "alerts.text": "Mesajı və ya zəngi qaçırmamaq üçün.",
   "step.alerts": "Bildirişlər",
-  label: "Parley-i quraşdırın",
-  labelAgain: "Parley-i yenidən quraşdırın",
-  close: "Quraşdırmanı bağlayın",
-  skipSetup: "Quraşdırmanı keçin",
-  finish: "Bitirin",
-  progress: "Addım {step} / {total}",
+  "label": "Parley-i quraşdırın",
+  "labelAgain": "Parley-i yenidən quraşdırın",
+  "close": "Quraşdırmanı bağlayın",
+  "skipSetup": "Quraşdırmanı keçin",
+  "finish": "Bitirin",
+  "progress": "Addım {step} / {total}",
   "stepper.done": "{step}: tamamlandı. Ona qayıdın",
   "stepper.current": "{step}: cari addım",
   "stepper.next": "{step}: hələ yox",
@@ -27,7 +27,7 @@ export const az: Translation<typeof en> = {
   "alerts.list": "Bunlardan xəbər tutacaqsınız",
   "alerts.messages": "Yeni mesajlar, fərdi və qrup söhbətlərində",
   "alerts.calls": "Gələn və buraxılmış zənglər",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Mesajlara və zənglərə qoyduğunuz xatırlatmalar",
   "alerts.turningOn": "Açılır…",
   "alerts.turnOn": "Bildirişləri alın",
   "alerts.notNow": "İndi yox",
@@ -47,6 +47,6 @@ export const az: Translation<typeof en> = {
   "alerts.deniedText": "Bildiriş almaq üçün brauzerinizin parametrlərində bu sayt üçün icazə verin, sonra Parametrlər → Bildirişlər bölməsində açın. Parley bildirişsiz də işləyir.",
   "alerts.unsupportedTitle": "Bu brauzer bildiriş göstərə bilmir",
   "alerts.unsupportedText": "Parley bildirişsiz də işləyir. iPhone və iPad-də Parley-ni Ana ekrana əlavə edin, oradan açın və Parametrlər → Bildirişlər bölməsində bildirişləri açın.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Söhbətləriniz idxal edilir…",
+  "alerts.noneOn": "Üçü də söndürülüb, ona görə Parley bu cihazda bildiriş istəməyəcək.",
 };

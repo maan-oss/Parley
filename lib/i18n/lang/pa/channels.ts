@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const pa: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "ਚੈਨਲ",
+  "title": "ਚੈਨਲ",
+  "create": "ਚੈਨਲ ਬਣਾਓ",
+  "filter": "ਚੈਨਲ ਫ਼ਿਲਟਰ ਕਰੋ",
+  "following": "ਫ਼ਾਲੋ ਕੀਤੇ",
+  "discover": "ਖੋਜੋ",
+  "followingEmpty": "ਜਿਨ੍ਹਾਂ ਚੈਨਲਾਂ ਨੂੰ ਤੁਸੀਂ ਫ਼ਾਲੋ ਕਰੋਗੇ, ਉਹ ਇੱਥੇ ਦਿਖਣਗੇ।",
+  "discoverEmpty": "ਅਜੇ ਖੋਜਣ ਲਈ ਕੋਈ ਚੈਨਲ ਨਹੀਂ ਹੈ।",
+  "noMatch": "“{query}” ਨਾਲ ਕੋਈ ਚੈਨਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
+  "noPosts": "ਅਜੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ",
+  "picture": "ਤਸਵੀਰ",
+  "unread": "ਨਵੀਆਂ ਪੋਸਟਾਂ",
+  "muted": "ਮਿਊਟ",
+  "followers_one": "{count} ਫ਼ਾਲੋਅਰ",
+  "followers_other": "{count} ਫ਼ਾਲੋਅਰ",
+  "follow": "ਫ਼ਾਲੋ ਕਰੋ",
+  "emptyTitle": "ਕੋਈ ਚੈਨਲ ਖੁੱਲ੍ਹਾ ਨਹੀਂ",
+  "emptyText": "ਚੈਨਲ ਇੱਕ ਫ਼ੀਡ ਹੈ ਜਿਸਨੂੰ ਲੋਕ ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ ਪੜ੍ਹਨ ਲਈ ਫ਼ਾਲੋ ਕਰਦੇ ਹਨ। ਖੱਬੇ ਪਾਸਿਓਂ ਕੋਈ ਚੁਣੋ, ਜਾਂ ਆਪਣਾ ਬਣਾਓ।",
+  "feed.ownerTag": "ਤੁਹਾਡਾ ਚੈਨਲ",
+  "feed.unfollow": "ਅਨਫ਼ਾਲੋ ਕਰੋ",
+  "feed.mute": "ਚੈਨਲ ਮਿਊਟ ਕਰੋ",
+  "feed.unmute": "ਚੈਨਲ ਅਨਮਿਊਟ ਕਰੋ",
+  "feed.more": "ਹੋਰ",
+  "feed.copyLink": "ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
+  "feed.linkCopied": "ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ",
+  "feed.linkFailed": "ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇਸਨੂੰ ਐਡਰੈੱਸ ਬਾਰ ਵਿੱਚੋਂ ਕਾਪੀ ਕਰੋ।",
+  "feed.report": "ਚੈਨਲ ਰਿਪੋਰਟ ਕਰੋ",
+  "feed.followHint": "ਇਸ ਚੈਨਲ ਦੀਆਂ ਪੋਸਟਾਂ ਪੜ੍ਹਨ ਲਈ ਇਸਨੂੰ ਫ਼ਾਲੋ ਕਰੋ।",
+  "feed.emptyOwner": "ਅਜੇ ਕੁਝ ਪੋਸਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਇਸ ਚੈਨਲ ਨੂੰ ਫ਼ਾਲੋ ਕਰਨ ਵਾਲੇ ਲੋਕ ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ ਇੱਥੇ ਦੇਖਣਗੇ।",
+  "feed.emptyFollower": "ਅਜੇ ਕੁਝ ਪੋਸਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।",
+  "feed.missingTitle": "ਚੈਨਲ ਨਹੀਂ ਮਿਲਿਆ",
+  "feed.missingText": "ਲਿੰਕ ਜਾਂਚੋ, ਜਾਂ ਕੋਈ ਹੋਰ ਚੈਨਲ ਚੁਣੋ।",
+  "feed.unfollowTitle": "{name} ਨੂੰ ਅਨਫ਼ਾਲੋ ਕਰਨਾ ਹੈ?",
+  "feed.unfollowText": "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਫ਼ਾਲੋ ਨਹੀਂ ਕਰਦੇ, ਤੁਹਾਨੂੰ ਇਸਦੀਆਂ ਪੋਸਟਾਂ ਨਹੀਂ ਦਿਖਣਗੀਆਂ।",
+  "feed.reportTitle": "{name} ਨੂੰ ਰਿਪੋਰਟ ਕਰਨਾ ਹੈ?",
+  "feed.reportText": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਸਮੀਖਿਆ ਲਈ Parley ਟੀਮ ਕੋਲ ਜਾਂਦੀ ਹੈ। ਚੈਨਲ ਦੇ ਮਾਲਕ ਨੂੰ ਇਹ ਨਹੀਂ ਦੱਸਿਆ ਜਾਂਦਾ ਕਿ ਕਿਸਨੇ ਭੇਜੀ।",
+  "feed.reportSend": "ਰਿਪੋਰਟ ਕਰੋ",
+  "feed.reported": "ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।",
+  "feed.followed": "{name} ਨੂੰ ਫ਼ਾਲੋ ਕੀਤਾ",
+  "feed.unfollowed": "{name} ਨੂੰ ਅਨਫ਼ਾਲੋ ਕੀਤਾ",
+  "feed.muted": "{name} ਮਿਊਟ ਕੀਤਾ",
+  "feed.unmuted": "{name} ਅਨਮਿਊਟ ਕੀਤਾ",
+  "post.picture": "{name} ਵੱਲੋਂ ਤਸਵੀਰ",
+  "post.addReaction": "ਰਿਐਕਸ਼ਨ ਜੋੜੋ",
+  "post.chooseReaction": "ਰਿਐਕਸ਼ਨ ਚੁਣੋ",
+  "composer.placeholder": "ਪੋਸਟ ਲਿਖੋ",
+  "composer.attach": "ਤਸਵੀਰ ਜੋੜੋ",
+  "composer.remove": "ਤਸਵੀਰ ਹਟਾਓ",
+  "composer.post": "ਪੋਸਟ ਕਰੋ",
+  "composer.posting": "ਪੋਸਟ ਹੋ ਰਹੀ ਹੈ…",
+  "create.title": "ਚੈਨਲ ਬਣਾਓ",
+  "create.name": "ਚੈਨਲ ਦਾ ਨਾਮ",
+  "create.description": "ਵੇਰਵਾ (ਵਿਕਲਪਿਕ)",
+  "create.visibility": "ਇਸਨੂੰ ਕੌਣ ਲੱਭ ਸਕਦਾ ਹੈ",
+  "create.discoverable": "ਖੋਜਣਯੋਗ",
+  "create.discoverableText": "Parley 'ਤੇ ਹਰ ਕਿਸੇ ਲਈ ਖੋਜੋ ਵਿੱਚ ਦਿਖਦਾ ਹੈ।",
+  "create.linkOnly": "ਸਿਰਫ਼ ਸੱਦਾ ਲਿੰਕ",
+  "create.linkOnlyText": "ਇਸਨੂੰ ਸਿਰਫ਼ ਉਹੀ ਲੋਕ ਲੱਭ ਸਕਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਕੋਲ ਲਿੰਕ ਹੈ।",
+  "create.note": "ਇਸ ਚੈਨਲ ਨੂੰ ਫ਼ਾਲੋ ਕਰਨ ਵਾਲਾ ਹਰ ਕੋਈ ਇਸਦੀਆਂ ਪੋਸਟਾਂ ਪੜ੍ਹ ਸਕਦਾ ਹੈ। ਪੋਸਟਾਂ ਚੈਟਾਂ ਵਾਂਗ ਐਂਡ-ਟੂ-ਐਂਡ ਐਨਕ੍ਰਿਪਟਡ ਨਹੀਂ ਹੁੰਦੀਆਂ।",
+  "create.submit": "ਬਣਾਓ",
+  "create.creating": "ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…",
+  "create.ready": "{name} ਤਿਆਰ ਹੈ",
+  "post.menu": "ਪੋਸਟ ਦੇ ਵਿਕਲਪ",
+  "post.edit": "ਸੋਧੋ",
+  "post.editTitle": "ਪੋਸਟ ਸੋਧੋ",
+  "post.editNote": "ਫ਼ਾਲੋਅਰ ਦੇਖਣਗੇ ਕਿ ਇਹ ਸੋਧੀ ਗਈ ਹੈ।",
+  "post.edited": "ਪੋਸਟ ਅੱਪਡੇਟ ਹੋ ਗਈ",
+  "post.editedAt": "ਸੋਧੀ ਗਈ · {time}",
+  "post.deleteTitle": "ਇਹ ਪੋਸਟ ਮਿਟਾਉਣੀ ਹੈ?",
+  "post.deleteText": "ਇਹ ਰਿਐਕਸ਼ਨਾਂ ਸਮੇਤ, ਇਸ ਚੈਨਲ ਨੂੰ ਫ਼ਾਲੋ ਕਰਨ ਵਾਲੇ ਹਰ ਕਿਸੇ ਲਈ ਹਟਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।",
+  "post.deleted": "ਪੋਸਟ ਮਿਟਾਈ ਗਈ",
+  "post.copied": "ਕਾਪੀ ਹੋ ਗਿਆ",
+  "post.views_one": "{count} ਫ਼ਾਲੋਅਰ ਨੇ ਦੇਖਿਆ",
+  "post.views_other": "{count} ਫ਼ਾਲੋਅਰਾਂ ਨੇ ਦੇਖਿਆ",
 };

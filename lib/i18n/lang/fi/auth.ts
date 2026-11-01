@@ -41,6 +41,6 @@ export const fi: Translation<typeof en> = {
   "check.twoStep": "Kirjoita koodi todennussovelluksestanne.",
   "recover.title": "Palauta salasananne",
   "recover.text": "Käytä palautuskoodia, jonka tallensitte tiliä luodessanne, ja valitse sitten uusi salasana.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Kirjoita ensin käyttäjänimenne. Palautuskoodi toimii vain sen käyttäjänimen kanssa, jolle se kuuluu.",
+  "recovery.downloaded": "Ladattu",
 };

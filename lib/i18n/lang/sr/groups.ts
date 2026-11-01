@@ -15,8 +15,8 @@ export const sr: Translation<typeof en> = {
   "join.invalidTitle": "Ovaj link za pozivnicu više nije važeći",
   "join.invalidText": "Zamolite nekoga iz grupe za novi.",
   "join.members_one": "{count} član",
-  "join.members_few": "{count} člana",
   "join.members_other": "{count} članova",
+  "join.members_few": "{count} člana",
   "join.already": "Već ste u ovoj grupi.",
   "join.note": "Pridružićete se svojim imenom, da bi grupa znala da ste tu.",
   "join.open": "Otvorite grupu",
@@ -38,21 +38,21 @@ export const sr: Translation<typeof en> = {
   "community.noDescription": "Nema opisa",
   "community.discover": "Otkrijte",
   "community.members_one": "{count} član",
-  "community.members_few": "{count} člana",
   "community.members_other": "{count} članova",
+  "community.members_few": "{count} člana",
   "community.joinButton": "Pridružite se",
   "community.joined": "Pridružili ste se zajednici „{name}“",
   "community.empty": "Još nema zajednica. Napravite jednu za grupu grupa, sa kanalom za obaveštenja.",
   "community.notFound": "Zajednica nije pronađena.",
   "community.heading": "Zajednica",
   "community.groups_one": "{count} grupa",
-  "community.groups_few": "{count} grupe",
   "community.groups_other": "{count} grupa",
+  "community.groups_few": "{count} grupe",
   "community.groupsTitle": "Grupe",
   "community.announcements": "Obaveštenja · objavljuju samo administratori",
   "community.tapToJoin_one": "{count} član · dodirnite da se pridružite",
-  "community.tapToJoin_few": "{count} člana · dodirnite da se pridružite",
   "community.tapToJoin_other": "{count} članova · dodirnite da se pridružite",
+  "community.tapToJoin_few": "{count} člana · dodirnite da se pridružite",
   "community.noGroups": "Još nema grupa.",
   "community.newGroup": "Nova grupa u ovoj zajednici",
   "community.leaveConfirm": "Napustiti „{name}“? Napustićete i njene grupe.",
@@ -70,6 +70,39 @@ export const sr: Translation<typeof en> = {
   "admin.everyone": "Svi",
   "admin.onlyAdmins": "Samo administratori",
   "admin.note": "Administratori uvek mogu sve ovo da rade. Promene se za sve prikazuju u grupi.",
+  "admin.tags": "Postavljanje oznaka članova",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Svi: svaki član postavlja sopstvenu oznaku, a administratori mogu da postave oznaku bilo kome. Samo administratori: oznake postavljaju samo administratori.",
+  "tags.yours": "Vaša oznaka člana",
+  "tags.addHint": "Kratka oznaka pored vašeg imena u ovoj grupi, na primer „Blagajnik“",
+  "tags.label": "Oznaka člana",
+  "tags.hint": "Svi u grupi vide je uz ime, na porukama i na spisku članova. Šifrovana je ključem grupe, kao i naziv grupe. Ostavite polje prazno da biste uklonili oznaku.",
+  "tags.forName": "Oznaka člana {name}",
+  "tags.set": "Postavi oznaku člana",
+  "tags.edit": "Izmeni oznaku člana",
+  "tags.clear": "Ukloni oznaku člana",
+  "tags.saved": "Oznaka člana je sačuvana",
+  "tags.cleared": "Oznaka člana je uklonjena",
+  "tags.noKey": "Ovaj uređaj još ne može da pročita ključ ove grupe, pa se oznake odavde ne mogu postaviti.",
+  "share.title": "Dodati {name}?",
+  "share.lead": "U grupu {group} dodaje se {name}.",
+  "share.history": "Podeli nedavne poruke",
+  "share.none": "Ne deli",
+  "share.day": "Poslednja 24 sata",
+  "share.week": "Poslednjih 7 dana",
+  "share.hundred": "Poslednjih 100 poruka",
+  "share.messages_one": "{count} poruka",
+  "share.messages_other": "{count} poruka",
+  "share.messages_few": "{count} poruke",
+  "share.countNone": "Nijedna",
+  "share.note": "Dele se sa ovog uređaja i šifruju samo za uređaje osobe {name}: server Parleya ne može da ih pročita. Grupa vidi da ste podelili nedavne poruke.",
+  "share.add": "Dodaj",
+  "share.addShare": "Dodaj i podeli",
+  "share.done_one": "Osoba {name} je dodata i podeljena je {count} nedavna poruka",
+  "share.done_other": "Osoba {name} je dodata i podeljeno je {count} nedavnih poruka",
+  "share.done_few": "Osoba {name} je dodata i podeljene su {count} nedavne poruke",
+  "share.failed": "Osoba {name} je dodata, ali nedavne poruke nisu mogle da se podele.",
   "summary.none": "Svi mogu da menjaju podatke, šalju poruke i dodaju osobe",
   "summary.e": "Samo administratori mogu da menjaju podatke",
   "summary.s": "Samo administratori mogu da šalju poruke",
@@ -80,25 +113,25 @@ export const sr: Translation<typeof en> = {
   "summary.esa": "Samo administratori mogu da menjaju podatke, šalju poruke i dodaju osobe",
   "refused.titleOne": "Nije moguće dodati osobu „{name}“",
   "refused.titleMany_one": "Nije moguće dodati {count} osobu",
-  "refused.titleMany_few": "Nije moguće dodati {count} osobe",
   "refused.titleMany_other": "Nije moguće dodati {count} osoba",
+  "refused.titleMany_few": "Nije moguće dodati {count} osobe",
   "refused.list": "Osobe koje nije bilo moguće dodati",
   "refused.text_one": "{names} ne može da se doda zbog podešavanja privatnosti.",
-  "refused.text_few": "{names} ne mogu da se dodaju zbog podešavanja privatnosti.",
   "refused.text_other": "{names} ne mogu da se dodaju zbog podešavanja privatnosti.",
+  "refused.text_few": "{names} ne mogu da se dodaju zbog podešavanja privatnosti.",
   "refused.invite": "Umesto toga možete poslati privatni link za pridruživanje.",
   "refused.notNow": "Ne sada",
   "refused.sending": "Šaljemo…",
   "refused.send": "Pošaljite link za pozivnicu",
   "refused.sent": "Link za pozivnicu je poslat",
   "refused.sentTo_one": "Link za pozivnicu je poslat jednoj osobi",
-  "refused.sentTo_few": "Link za pozivnicu je poslat {count} osobama",
   "refused.sentTo_other": "Link za pozivnicu je poslat {count} osobama",
-  "refused.ok": "OK",
+  "refused.sentTo_few": "Link za pozivnicu je poslat {count} osobama",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} primalac",
-  "broadcast.recipients_few": "{count} primaoca",
   "broadcast.recipients_other": "{count} primalaca",
-  "broadcast.separator": ", ",
+  "broadcast.recipients_few": "{count} primaoca",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} i još {count}",
   "broadcast.chosen": "Izabrano",
   "broadcast.remove": "Uklonite osobu „{name}“",
@@ -133,9 +166,9 @@ export const sr: Translation<typeof en> = {
   "broadcast.readBy": "Pročitali su",
   "broadcast.deliveredTo": "Isporučeno",
   "broadcast.notDelivered": "Još nije isporučeno",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Šaljemo: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Nazad na listu",
   "broadcast.subtitle": "Lista emitovanja · {recipients}",
   "broadcast.created": "Napravljeno {when}",
@@ -146,50 +179,23 @@ export const sr: Translation<typeof en> = {
   "invite.scan": "Skenirajte kamerom telefona da biste se pridružili grupi „{name}“.",
   "invite.sendTitle": "Pošaljite pozivnicu u…",
   "invite.sent": "Pozivnica je poslata u ćaskanje „{chat}“",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Neko van vaših kontakata dodao vas je u ovu grupu",
+  "safety.about": "O ovoj grupi",
+  "safety.addedBy": "{name} vas je dodao/dodala",
+  "safety.notContact": "Nije u vašim kontaktima",
+  "safety.members_one": "{count} član",
+  "safety.members_other": "{count} članova",
+  "safety.members_few": "{count} člana",
+  "safety.contactsIn_one": "{names} iz vaših kontakata je u njoj",
+  "safety.contactsIn_other": "{count} vaših kontakata je u njoj, uključujući {names}",
+  "safety.contactsIn_few": "{count} vaša kontakta su u njoj, uključujući {names}",
+  "safety.noContacts": "Nijedan od vaših kontakata nije u njoj",
+  "safety.made": "Napravljena {when}",
+  "safety.madeOn": "Napravljena {date}",
+  "safety.community": "Deo zajednice {name}",
+  "safety.warning": "Prevaranti dodaju ljude u grupe da bi delili lažne ponude za posao, savete za ulaganje i linkove. Ako ne znate ko vas je dodao, napustite grupu bez otvaranja.",
+  "safety.exit": "Napusti grupu",
+  "safety.stay": "Ostani",
+  "safety.quiet": "Poruke iz grupe ostaju skrivene i bez zvuka dok vi ne odlučite drugačije.",
+  "safety.left": "Napustili ste grupu",
 };

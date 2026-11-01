@@ -2,11 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/history";
 
 export const sq: Translation<typeof en> = {
-  title: "Të ndahen mesazhet e mëparshme me këtë pajisje?",
-  newDevice: "Një pajisje e re",
-  asked: "Kërkuar në {time}",
-  onlyKnown: "Ndajeni vetëm me një pajisje që e njihni. Mesazhet e mëparshme janë të mbyllura vetëm për atë pajisje, dhe vetëm ajo mund t’i hapë.",
-  share: "Ndaj",
-  notNow: "Jo tani",
-  sharing: "Duke ndarë mesazhet e mëparshme…",
+  "title": "Të ndahen mesazhet e mëparshme me këtë pajisje?",
+  "newDevice": "Një pajisje e re",
+  "asked": "Kërkuar në {time}",
+  "onlyKnown": "Ndajeni vetëm me një pajisje që e njihni. Mesazhet e mëparshme janë të mbyllura vetëm për atë pajisje, dhe vetëm ajo mund t’i hapë.",
+  "share": "Ndaj",
+  "notNow": "Jo tani",
+  "sharing": "Duke ndarë mesazhet e mëparshme…",
 };

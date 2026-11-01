@@ -7,55 +7,68 @@ export const lv: Translation<typeof en> = {
   "scam.block": "Bloķēt",
   "scam.report": "Ziņot",
   "scam.trust": "Uzticēties šai tērzēšanai",
-  gone: "Šī tērzēšana vairs nepastāv",
+  "gone": "Šī tērzēšana vairs nepastāv",
   "goneText": "Iespējams, tā ir dzēsta vai saite nav pareiza. Jūsu citas tērzēšanas ir sarakstā.",
-  label: "Tērzēšana ar {name}",
-  blocked: "Bloķēts",
-  tapForInfo: "Pieskarieties informācijai",
-  channelSubtitle_zero: "{count} dalībnieku · Sludinājumi",
-  channelSubtitle_one: "{count} dalībnieks · Sludinājumi",
-  channelSubtitle_other: "{count} dalībnieki · Sludinājumi",
-  noLongerIn: "Jūs vairs neesat šajā grupā",
-  justYou: "Tikai jūs",
-  typingNames_zero: "{names} raksta",
-  typingNames_one: "{names} raksta",
-  typingNames_other: "{names} raksta",
-  typingNamed: "{name} raksta",
-  typingSomeone: "Kāds raksta",
-  recordingNames_zero: "{names} ieraksta audio",
-  recordingNames_one: "{names} ieraksta audio",
-  recordingNames_other: "{names} ieraksta audio",
-  moreOptions: "Papildu opcijas",
-  youBlocked: "Jūs bloķējāt {name}.",
-  unblock: "Atbloķēt",
-  adminsOnlyChannel: "Šajā kanālā publicēt var tikai administratori.",
-  adminsOnlySend: "Ziņas var sūtīt tikai administratori",
-  clearBody: "Ziņas tiek noņemtas no jūsu šīs tērzēšanas kopijas. Tērzēšana paliek jūsu sarakstā.",
-  edited: "Rediģēts",
-  forwarded: "Pārsūtīts",
-  someone: "Kāds",
-  statusQuote: "{name} · Statuss",
-  unreadDivider_zero: "{count} neizlasītu ziņu",
-  unreadDivider_one: "{count} neizlasīta ziņa",
-  unreadDivider_other: "{count} neizlasītas ziņas",
-  deleteMany_zero: "Dzēst {count} ziņu?",
-  deleteMany_one: "Dzēst {count} ziņu?",
-  deleteMany_other: "Dzēst {count} ziņas?",
+  "label": "Tērzēšana ar {name}",
+  "blocked": "Bloķēts",
+  "tapForInfo": "Pieskarieties informācijai",
+  "channelSubtitle_one": "{count} dalībnieks · Sludinājumi",
+  "channelSubtitle_other": "{count} dalībnieki · Sludinājumi",
+  "channelSubtitle_zero": "{count} dalībnieku · Sludinājumi",
+  "noLongerIn": "Jūs vairs neesat šajā grupā",
+  "justYou": "Tikai jūs",
+  "typingNames_one": "{names} raksta",
+  "typingNames_other": "{names} raksta",
+  "typingNames_zero": "{names} raksta",
+  "typingNamed": "{name} raksta",
+  "typingSomeone": "Kāds raksta",
+  "recordingNames_one": "{names} ieraksta audio",
+  "recordingNames_other": "{names} ieraksta audio",
+  "recordingNames_zero": "{names} ieraksta audio",
+  "recordingVideoNames_one": "{names} ieraksta video",
+  "recordingVideoNames_other": "{names} ieraksta video",
+  "moreOptions": "Papildu opcijas",
+  "youBlocked": "Jūs bloķējāt {name}.",
+  "unblock": "Atbloķēt",
+  "adminsOnlyChannel": "Šajā kanālā publicēt var tikai administratori.",
+  "adminsOnlySend": "Ziņas var sūtīt tikai administratori",
+  "clearBody": "Ziņas tiek noņemtas no jūsu šīs tērzēšanas kopijas. Tērzēšana paliek jūsu sarakstā.",
+  "edited": "Rediģēts",
+  "forwarded": "Pārsūtīts",
+  "someone": "Kāds",
+  "statusQuote": "{name} · Statuss",
+  "statusAnswer": "{name} · Jautājums",
+  "statusMention.label": "Pieminējums statusā",
+  "statusMention.theirs": "{name} pieminēja jūs savā statusā",
+  "statusMention.mine": "Jūs pieminējāt šo personu savā statusā",
+  "statusMention.view": "Skatīt",
+  "statusMention.gone": "Šis statusa atjauninājums ir beidzies.",
+  "unreadDivider_one": "{count} neizlasīta ziņa",
+  "unreadDivider_other": "{count} neizlasītas ziņas",
+  "unreadDivider_zero": "{count} neizlasītu ziņu",
+  "deleteMany_one": "Dzēst {count} ziņu?",
+  "deleteMany_other": "Dzēst {count} ziņas?",
+  "deleteMany_zero": "Dzēst {count} ziņu?",
   "call.video": "Video zvans",
   "call.voice": "Balss zvans",
   "search.inChat": "Meklēt tērzēšanā",
   "search.placeholder": "Meklēt šajā tērzēšanā",
-  "search.found_zero": "Atrasts: {count}",
   "search.found_one": "Atrasts: {count}",
   "search.found_other": "Atrasts: {count}",
+  "search.found_zero": "Atrasts: {count}",
   "search.close": "Aizvērt meklēšanu",
   "search.none": "Neviena ziņa neatbilst.",
+  "search.byDate": "Meklēt pēc datuma",
+  "search.byDateTitle": "Doties uz datumu",
+  "search.byDateEmpty": "Šeit vēl nav ziņu.",
+  "search.byDateNote": "Izvēlieties dienu ar ziņām, sākot no {from}, lai pārietu uz tās pirmo ziņu.",
+  "search.filters": "Meklēšanas filtri",
   "select.cancel": "Atcelt atlasi",
   "pinned.go": "Doties uz piespraudīto ziņu",
   "pinned.one": "Piespraudīta ziņa",
-  "pinned.many_zero": "Piespraustas · {count} ziņu",
   "pinned.many_one": "Piesprausta · {count} ziņa",
   "pinned.many_other": "Piespraustas · {count} ziņas",
+  "pinned.many_zero": "Piespraustas · {count} ziņu",
   "pinSheet.title": "Piespraust ziņu",
   "pinSheet.day": "Uz 24 stundām",
   "pinSheet.week": "Uz 7 dienām",
@@ -66,15 +79,20 @@ export const lv: Translation<typeof en> = {
   "scheduled.today": "Zvans šodien plkst. {time}",
   "scheduled.tomorrow": "Zvans rīt plkst. {time}",
   "scheduled.on": "Zvans: {day}, plkst. {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "balss",
+  "intro.encrypted": "Ziņas un zvani ir pilnībā šifrēti. Tos var lasīt, klausīties vai kopīgot tikai šīs tērzēšanas dalībnieki.",
+  "intro.learnMore": "Uzzināt vairāk",
   "intro.channel": "Šajā kanālā publicē tikai administratori.",
+  "intro.encryptedGroup": "Ziņas un zvani ir pilnībā šifrēti. Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki.",
+  "intro.sealed": "Ziņas un zvani ir šifrēti no gala līdz galam.",
+  "intro.sealedGroup": "Ziņas un zvani šajā grupā ir šifrēti no gala līdz galam.",
   "intro.self": "Tikai jūs varat lasīt to, ko šeit rakstāt.",
   "intro.disappearing": "Pazūd pēc {length}",
   "export.deleted": "(dzēsts)",
   "forward.title": "Pārsūtīt uz",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Rādīt vairāk",
+  "text.less": "Rādīt mazāk",
   "forward.done_one": "Pārsūtīts",
   "forward.done_other": "Pārsūtītas ziņas: {count}",
   "forward.partial_one": "Pārsūtīts: {count}. Vienreiz skatāmas ziņas un tiešraides atrašanās vietas nevar pārsūtīt.",
@@ -98,13 +116,14 @@ export const lv: Translation<typeof en> = {
   "msg.options": "Ziņas opcijas",
   "preview.deleted": "Šī ziņa tika dzēsta",
   "preview.photo": "Fotoattēls",
-  "preview.photos_zero": "{count} fotoattēlu",
   "preview.photos_one": "{count} fotoattēls",
   "preview.photos_other": "{count} fotoattēli",
-  "preview.video": "Video",
+  "preview.photos_zero": "{count} fotoattēlu",
+  "preview.video": "Video", // en
   "preview.document": "Dokuments",
   "preview.voice": "Balss ziņa",
   "preview.voiceLength": "Balss ziņa · {seconds} s",
+  "preview.videoNote": "Video ziņa",
   "preview.contact": "Kontakts",
   "preview.contactNamed": "Kontakts · {name}",
   "preview.poll": "Aptauja",
@@ -116,6 +135,7 @@ export const lv: Translation<typeof en> = {
   "preview.liveEnded": "Tiešraides atrašanās vieta beidzās",
   "preview.sticker": "Uzlīme",
   "preview.message": "Ziņa",
+  "preview.statusMention": "Pieminējums statusā",
   "waiting": "Gaida šo ziņu. Tas var aizņemt kādu laiku.",
   "askAgain": "Pieprasīt vēlreiz",
   "askedAgain": "Pieprasīts vēlreiz. Tā tiks piegādāta, kad sūtītāja ierīce būs tiešsaistē.",
@@ -124,21 +144,68 @@ export const lv: Translation<typeof en> = {
   "event.send": "Nosūtīt pasākumu",
   "event.title": "Pasākuma nosaukums",
   "event.place": "Vieta (neobligāti)",
+  "event.past": "Izvēlieties laiku, kas vēl nav pagājis.",
   "event.going": "Apmeklēšu",
   "event.maybe": "Varbūt",
   "event.cantGo": "Nevaru apmeklēt",
   "event.goingNames": "Apmeklē: {names}",
-  "doc.pages_zero": "{count} lappušu",
+  "event.remind.title": "Atgādināt man",
+  "event.remind.atTime": "Pasākuma laikā",
+  "event.remind.min15": "15 minūtes pirms",
+  "event.remind.hour1": "1 stundu pirms",
+  "event.remind.day1": "1 dienu pirms",
+  "event.remind.none": "Neatgādināt",
+  "event.remind.on": "Atgādinājums · {when}",
+  "event.remind.off": "Atgādināt man",
+  "event.remind.done": "Jums atgādinās {when}",
+  "event.remind.alertTitle": "Pasākuma atgādinājums",
+  "event.remind.startsNow": "Sākas tagad · {time}",
+  "event.remind.startsAt": "Sākas plkst. {time}",
+  "event.remind.startsTomorrow": "Sākas rīt plkst. {time}",
+  "event.remind.open": "Atvērt pasākumu",
+  "event.remind.form": "Atgādināt tiem, kas apmeklēs",
+  "event.remind.formHint": "Visiem, kas atbild „Apmeklēšu“, tad tiek atgādināts. Katrs var mainīt savu atgādinājumu.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Pievienot kalendāram",
+  "event.calendar.title": "Pievienot kalendāram",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Atver Google Calendar ar aizpildītu pasākumu",
+  "event.calendar.file": "Kalendāra fails (.ics)",
+  "event.calendar.fileHint": "Apple Calendar, Outlook un lielākajai daļai kalendāra lietotņu",
+  "event.calendar.note": "Pasākuma nosaukums, laiks un vieta no Parley nonāk jūsu izvēlētajā kalendārā.",
+  "event.calendar.saved": "Kalendāra fails saglabāts",
+  "event.calendar.from": "No Parley tērzēšanas",
+  "event.past.card": "Šis pasākums ir beidzies",
   "doc.pages_one": "{count} lappuse",
   "doc.pages_other": "{count} lappuses",
+  "doc.pages_zero": "{count} lappušu",
   "doc.download": "Lejupielādēt",
   "contact.unavailable": "Kontakts nav pieejams",
   "contact.message": "Rakstīt ziņu",
   "poll.single": "Izvēlieties vienu",
   "poll.multi": "Izvēlieties vienu vai vairākas",
-  "poll.votes_zero": "{count} balsu",
   "poll.votes_one": "{count} balss",
   "poll.votes_other": "{count} balsis",
+  "poll.votes_zero": "{count} balsu",
   "poll.new": "Jauna aptauja",
   "poll.send": "Nosūtīt aptauju",
   "schedule.menu": "Ieplānot ziņu",
@@ -184,6 +251,24 @@ export const lv: Translation<typeof en> = {
   "voice.locked": "Ieraksta. Nosūtiet to, kad esat pabeidzis.",
   "voice.cancelled": "Ieraksts dzēsts",
   "voice.level": "Skaņas līmenis",
+  "videoNote.record": "Ierakstīt video ziņu",
+  "videoNote.holdHint": "Turiet, lai ierakstītu video, atlaidiet, lai nosūtītu",
+  "videoNote.switchToVideo": "Pārslēgt uz video ziņu",
+  "videoNote.switchToVoice": "Pārslēgt uz balss ziņu",
+  "videoNote.send": "Nosūtīt video ziņu",
+  "videoNote.flip": "Pārslēgt kameru",
+  "videoNote.camera": "Kameras priekšskatījums",
+  "videoNote.time": "Ieraksta ilgums",
+  "videoNote.locked": "Ieraksta video ziņu. Nosūtiet to, kad esat pabeidzis.",
+  "videoNote.hold": "Ieraksta video ziņu. Atlaidiet, lai nosūtītu.",
+  "videoNote.limitSent": "Video ziņa var būt līdz 1 minūtei gara, tāpēc jūsu ziņa tika nosūtīta.",
+  "videoNote.play": "Atskaņot video ziņu",
+  "videoNote.pause": "Pauzēt video ziņu",
+  "videoNote.length": "Video ziņa · {length}",
+  "videoNote.load": "Ielādēt video ziņu",
+  "videoNote.muted": "Atskaņo bez skaņas",
+  "videoNote.yours": "Jūsu video ziņa",
+  "videoNote.theirs": "Video ziņa",
   "mention.message": "Rakstīt {name}",
   "mention.everyone": "Visi šajā grupā",
   "mention.list": "Pieminēt kādu",
@@ -214,6 +299,21 @@ export const lv: Translation<typeof en> = {
   "location.shareLive": "Kopīgot tiešraides atrašanās vietu",
   "location.liveHint": "Šeit atjaunojas aptuveni ik pēc 15 sekundēm, kamēr Parley ir atvērts šajā ierīcē.",
   "location.liveFor": "Kopīgot tiešraides atrašanās vietu uz",
+  "location.openGoogle": "Atvērt Google Maps",
+  "location.modes": "Ko kopīgot",
+  "location.mode.current": "Pašreizējā",
+  "location.mode.live": "Tiešraide",
+  "location.mode.search": "Meklēt",
+  "location.mode.pin": "Atzīmēt vietu",
+  "location.searchPlaceholder": "Meklēt vietu",
+  "location.searchTitle": "Meklēt vietu",
+  "location.searchHint": "Ierakstiet vietu vai adresi. Rezultāti parādās rakstot.",
+  "location.searchEmpty": "Nekas neatbilst vaicājumam „{query}“.",
+  "location.searchFailed": "Vietu meklēšana šobrīd nav pieejama. Pēc brīža mēģiniet vēlreiz.",
+  "location.sendPlace": "Nosūtīt šo vietu",
+  "location.pinHint": "Velciet karti, līdz tapa ir vietā, ko vēlaties nosūtīt.",
+  "location.sendSpot": "Nosūtīt šo vietu",
+  "location.pinned": "Atzīmētā vieta",
   "emoji.smileys": "Smaidiņi",
   "emoji.gestures": "Žesti",
   "emoji.hearts": "Sirsniņas",
@@ -247,119 +347,6 @@ export const lv: Translation<typeof en> = {
   "contactSheet.contacts": "Kontakti",
   "contactSheet.noMatch": "Neviens vēl neatbilst.",
   "contactSheet.empty": "Jūsu kontakti parādīsies šeit, kad būsiet tērzējis vai zvanījis kādai personai.",
-  "wallpaper.title": "Tērzēšanas motīvs",
-  "wallpaper.applied": "Lietots: {name}",
-  "wallpaper.chatOnly": "Tērzēšanas motīvi attiecas tikai uz šo tērzēšanu.",
-  "wallpaper.defaultHint": "Izmanto tērzēšanām bez sava motīva.",
-  "wallpaper.default": "Noklusējums",
-  "wallpaper.paper": "Papīrs",
-  "wallpaper.dusk": "Krēsla",
-  "wallpaper.ocean": "Okeāns",
-  "wallpaper.ember": "Dzirkstis",
-  "wallpaper.moss": "Sūna",
-  "background.label": "Fons: {name}",
-  "disappearing.title": "Pazūdošas ziņas",
-  "disappearing.off": "Izslēgts",
-  "disappearing.offHint": "Ziņas paliek, līdz tās dzēšat",
-  "disappearing.dayHint": "Ziņas pazūd pēc dienas",
-  "disappearing.weekHint": "Ziņas pazūd pēc nedēļas",
-  "disappearing.monthsHint": "Ziņas pazūd pēc trim mēnešiem",
-  "disappearing.note": "Jaunās ziņas seko šim iestatījumam. Esošās ziņas netiek ietekmētas.",
-  "disappearing.offToast": "Pazūdošās ziņas izslēgtas",
-  "disappearing.onToast": "Ziņas pazudīs pēc {length}",
-  "info.sent": "Nosūtīts",
-  "info.sending": "Sūta",
-  "info.delivered": "Piegādāts",
-  "info.notDelivered": "Vēl nav piegādāts",
-  "info.read": "Izlasīts",
-  "info.notRead": "Vēl nav izlasīts",
-  "info.sentToGroup_zero": "Nosūtīts {count} citu personu šajā grupā.",
-  "info.sentToGroup_one": "Nosūtīts {count} citai personai šajā grupā.",
-  "info.sentToGroup_other": "Nosūtīts {count} citām personām šajā grupā.",
-  "info.sentToChannel_zero": "Nosūtīts {count} citu personu šajā kanālā.",
-  "info.sentToChannel_one": "Nosūtīts {count} citai personai šajā kanālā.",
-  "info.sentToChannel_other": "Nosūtīts {count} citām personām šajā kanālā.",
-  "preview.deletedYou": "Jūs dzēsāt šo ziņu",
-  deleteOne: "Dzēst ziņu?",
-  scrollDown: "Doties uz jaunāko ziņu",
-  "messages": "Ziņas",
-  newBelow_zero: "{count} jaunu ziņu",
-  newBelow_one: "{count} jauna ziņa",
-  newBelow_other: "{count} jaunas ziņas",
-  "react.more": "Vairāk reakciju",
-  "react.title": "Reakcijas",
-  "react.all": "Visas {count}",
-  "react.tapToRemove": "Pieskarieties, lai noņemtu",
-  "react.summary_zero": "{count} reakciju. Rādīt, kas reaģēja",
-  "react.summary_one": "{count} reakcija. Rādīt, kas reaģēja",
-  "react.summary_other": "{count} reakcijas. Rādīt, kas reaģēja",
-  "voice.speed": "Atskaņošanas ātrums {speed}",
-  "voice.position": "Balss ziņas pozīcija",
-  "doc.open": "Atvērt {name}",
-  "poll.viewVotes": "Skatīt balsis",
-  "poll.noVotes": "Nav balsu",
-  "reply.label": "Atbilde uz {name}: {text}",
-  "reply.labelYou": "Atbilde uz jūsu ziņu: {text}",
-  "contact.saveName": "Saglabāt {name} kontaktos",
-  "pinned.of": "Piespraudītā ziņa {index} no {total}",
-  "pinned.all": "Piespraudītās ziņas",
-  "pinned.until": "Piespraudīts līdz {when}",
-  "tray.remove": "Noņemt šo fotoattēlu",
-  "tray.photo": "Fotoattēls {index} no {total}",
-  "tray.previous": "Iepriekšējais fotoattēls",
-  "tray.next": "Nākamais fotoattēls",
-  "tray.show": "Rādīt fotoattēlu {index} no {total}",
-  "tray.add": "Pievienot fotoattēlus",
-  "tray.caption": "Pievienot parakstu",
-  "contactSheet.unpick": "Noņemt {name}",
-  "contactSheet.send_zero": "Nosūtīt {count} kontaktu",
-  "contactSheet.send_one": "Nosūtīt kontaktu",
-  "contactSheet.send_other": "Nosūtīt {count} kontaktus",
-  "contactSheet.pick": "Izvēlieties, kam kopīgot",
-  "schedule.actionAt": "Ieplānot {when}",
-  "schedule.prevMonth": "Iepriekšējais mēnesis",
-  "schedule.nextMonth": "Nākamais mēnesis",
-  "schedule.hour": "Stunda",
-  "schedule.minute": "Minūte",
-  "schedule.period": "Priekšpusdiena vai pēcpusdiena",
-  "info.noTime": "Laiks nav reģistrēts",
-  "msg.privately": "Rakstīt privāti",
-  "recordingVideoNames_one": "{names} ieraksta video",
-  "recordingVideoNames_other": "{names} ieraksta video",
-  "preview.videoNote": "Video ziņa",
-  "videoNote.record": "Ierakstīt video ziņu",
-  "videoNote.holdHint": "Turiet, lai ierakstītu video, atlaidiet, lai nosūtītu",
-  "videoNote.switchToVideo": "Pārslēgt uz video ziņu",
-  "videoNote.switchToVoice": "Pārslēgt uz balss ziņu",
-  "videoNote.send": "Nosūtīt video ziņu",
-  "videoNote.flip": "Pārslēgt kameru",
-  "videoNote.camera": "Kameras priekšskatījums",
-  "videoNote.time": "Ieraksta ilgums",
-  "videoNote.locked": "Ieraksta video ziņu. Nosūtiet to, kad esat pabeidzis.",
-  "videoNote.hold": "Ieraksta video ziņu. Atlaidiet, lai nosūtītu.",
-  "videoNote.limitSent": "Video ziņa var būt līdz 1 minūtei gara, tāpēc jūsu ziņa tika nosūtīta.",
-  "videoNote.play": "Atskaņot video ziņu",
-  "videoNote.pause": "Pauzēt video ziņu",
-  "videoNote.length": "Video ziņa · {length}",
-  "videoNote.load": "Ielādēt video ziņu",
-  "videoNote.muted": "Atskaņo bez skaņas",
-  "videoNote.yours": "Jūsu video ziņa",
-  "videoNote.theirs": "Video ziņa",
-  "intro.encrypted": "Ziņas un zvani ir pilnībā šifrēti. Tos var lasīt, klausīties vai kopīgot tikai šīs tērzēšanas dalībnieki.",
-  "intro.learnMore": "Uzzināt vairāk",
-  "intro.encryptedGroup": "Ziņas un zvani ir pilnībā šifrēti. Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Izvēlieties laiku, kas vēl nav pagājis.",
-  "wallpaper.doodles": "Zīmējumi",
-  "wallpaper.sage": "Salvija",
-  "wallpaper.mint": "Piparmētra",
-  "wallpaper.sky": "Debesis",
-  "wallpaper.iris": "Īriss",
-  "wallpaper.lavender": "Lavanda",
-  "wallpaper.blush": "Sārtums",
-  "wallpaper.peach": "Persiks",
-  "wallpaper.butter": "Sviests",
   "sticker.search": "Meklēt uzlīmes",
   "sticker.searchNote": "Meklē pēc uzlīmju nosaukumiem",
   "sticker.noResults": "Nav uzlīmju, kas atbilstu „{query}”",
@@ -370,6 +357,7 @@ export const lv: Translation<typeof en> = {
   "sticker.create": "Izveidot",
   "sticker.createLabel": "Izveidot uzlīmi no fotoattēla",
   "sticker.sendNamed": "Sūtīt uzlīmi: {name}",
+  "sticker.sendPicture": "Nosūtīt šo uzlīmi",
   "sticker.addFavourite": "Pievienot izlasei",
   "sticker.removeFavourite": "Noņemt no izlases",
   "sticker.favourited": "Uzlīme pievienota izlasei",
@@ -392,331 +380,388 @@ export const lv: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Izgriešana šajā ierīcē nav pieejama, tāpēc uzlīme paliek noapaļota.",
   "stickerMaker.outline": "Balta kontūra",
   "stickerMaker.send": "Sūtīt uzlīmi",
-  "sticker.sendPicture": "Nosūtīt šo uzlīmi",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Tērzēšanas motīvs",
+  "wallpaper.applied": "Lietots: {name}",
+  "wallpaper.chatOnly": "Tērzēšanas motīvi attiecas tikai uz šo tērzēšanu.",
+  "wallpaper.defaultHint": "Izmanto tērzēšanām bez sava motīva.",
+  "wallpaper.default": "Noklusējums",
+  "wallpaper.doodles": "Zīmējumi",
+  "wallpaper.sage": "Salvija",
+  "wallpaper.mint": "Piparmētra",
+  "wallpaper.sky": "Debesis",
+  "wallpaper.iris": "Īriss",
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Sārtums",
+  "wallpaper.peach": "Persiks",
+  "wallpaper.butter": "Sviests",
+  "wallpaper.paper": "Papīrs",
+  "wallpaper.dusk": "Krēsla",
+  "wallpaper.ocean": "Okeāns",
+  "wallpaper.ember": "Dzirkstis",
+  "wallpaper.moss": "Sūna",
+  "background.label": "Fons: {name}",
+  "disappearing.title": "Pazūdošas ziņas",
+  "disappearing.off": "Izslēgts",
+  "disappearing.offHint": "Ziņas paliek, līdz tās dzēšat",
+  "disappearing.dayHint": "Ziņas pazūd pēc dienas",
+  "disappearing.weekHint": "Ziņas pazūd pēc nedēļas",
+  "disappearing.monthsHint": "Ziņas pazūd pēc trim mēnešiem",
+  "disappearing.note": "Jaunās ziņas seko šim iestatījumam. Esošās ziņas netiek ietekmētas.",
+  "disappearing.offToast": "Pazūdošās ziņas izslēgtas",
+  "disappearing.onToast": "Ziņas pazudīs pēc {length}",
+  "info.sent": "Nosūtīts",
+  "info.sending": "Sūta",
+  "info.delivered": "Piegādāts",
+  "info.notDelivered": "Vēl nav piegādāts",
+  "info.read": "Izlasīts",
+  "info.notRead": "Vēl nav izlasīts",
+  "info.sentToGroup_one": "Nosūtīts {count} citai personai šajā grupā.",
+  "info.sentToGroup_other": "Nosūtīts {count} citām personām šajā grupā.",
+  "info.sentToGroup_zero": "Nosūtīts {count} citu personu šajā grupā.",
+  "info.sentToChannel_one": "Nosūtīts {count} citai personai šajā kanālā.",
+  "info.sentToChannel_other": "Nosūtīts {count} citām personām šajā kanālā.",
+  "info.sentToChannel_zero": "Nosūtīts {count} citu personu šajā kanālā.",
+  "preview.deletedYou": "Jūs dzēsāt šo ziņu",
+  "deleteOne": "Dzēst ziņu?",
+  "scrollDown": "Doties uz jaunāko ziņu",
+  "messages": "Ziņas",
+  "newBelow_one": "{count} jauna ziņa",
+  "newBelow_other": "{count} jaunas ziņas",
+  "newBelow_zero": "{count} jaunu ziņu",
+  "react.more": "Vairāk reakciju",
+  "react.title": "Reakcijas",
+  "react.all": "Visas {count}",
+  "react.tapToRemove": "Pieskarieties, lai noņemtu",
+  "react.summary_one": "{count} reakcija. Rādīt, kas reaģēja",
+  "react.summary_other": "{count} reakcijas. Rādīt, kas reaģēja",
+  "react.summary_zero": "{count} reakciju. Rādīt, kas reaģēja",
+  "voice.speed": "Atskaņošanas ātrums {speed}",
+  "voice.position": "Balss ziņas pozīcija",
+  "doc.open": "Atvērt {name}",
+  "poll.viewVotes": "Skatīt balsis",
+  "poll.noVotes": "Nav balsu",
+  "reply.label": "Atbilde uz {name}: {text}",
+  "reply.labelYou": "Atbilde uz jūsu ziņu: {text}",
+  "contact.saveName": "Saglabāt {name} kontaktos",
+  "pinned.of": "Piespraudītā ziņa {index} no {total}",
+  "pinned.all": "Piespraudītās ziņas",
+  "pinned.until": "Piespraudīts līdz {when}",
+  "tray.remove": "Noņemt šo fotoattēlu",
+  "tray.photo": "Fotoattēls {index} no {total}",
+  "tray.previous": "Iepriekšējais fotoattēls",
+  "tray.next": "Nākamais fotoattēls",
+  "tray.show": "Rādīt fotoattēlu {index} no {total}",
+  "tray.add": "Pievienot fotoattēlus",
+  "tray.caption": "Pievienot parakstu",
+  "contactSheet.unpick": "Noņemt {name}",
+  "contactSheet.send_one": "Nosūtīt kontaktu",
+  "contactSheet.send_other": "Nosūtīt {count} kontaktus",
+  "contactSheet.send_zero": "Nosūtīt {count} kontaktu",
+  "contactSheet.pick": "Izvēlieties, kam kopīgot",
+  "schedule.actionAt": "Ieplānot {when}",
+  "schedule.prevMonth": "Iepriekšējais mēnesis",
+  "schedule.nextMonth": "Nākamais mēnesis",
+  "schedule.hour": "Stunda",
+  "schedule.minute": "Minūte",
+  "schedule.period": "Priekšpusdiena vai pēcpusdiena",
+  "info.noTime": "Laiks nav reģistrēts",
+  "msg.privately": "Rakstīt privāti",
+  "forwardedMany": "Pārsūtīts daudzas reizes",
+  "forward.search": "Meklēt tērzēšanas",
+  "forward.picked": "Izvēlētās tērzēšanas",
+  "forward.chats": "Tērzēšanas",
+  "forward.unpick": "Noņemt: {name}",
+  "forward.send": "Sūtīt",
+  "forward.count": "{n} no {max}",
+  "forward.pickOne": "Izvēlieties vienu tērzēšanu",
+  "forward.pickUpTo": "Izvēlieties līdz {count} tērzēšanām",
+  "forward.forwardedNote": "Šī ziņa jau ir pārsūtīta, tāpēc to var nosūtīt uz vienu grupu vienlaikus.",
+  "forward.manyNote": "Pārsūtīts daudzas reizes. Lai palēninātu baumu izplatīšanos, to var nosūtīt uz vienu tērzēšanu vienlaikus.",
+  "forward.limitChats": "Vienlaikus var pārsūtīt uz ne vairāk kā {count} tērzēšanām",
+  "forward.limitGroups": "Pārsūtītu ziņu var nosūtīt uz vienu grupu vienlaikus",
+  "forward.noMatch": "Neviena tērzēšana neatbilst vaicājumam „{query}“",
+  "forward.noChats": "Vēl nav tērzēšanu, uz kurām pārsūtīt",
+  "forward.doneChats_one": "Pārsūtīts uz {count} tērzēšanu",
+  "forward.doneChats_other": "Pārsūtīts uz {count} tērzēšanām",
+  "forward.doneChats_zero": "Pārsūtīts uz {count} tērzēšanām",
+  "searchWeb.action": "Meklēt tīmeklī",
+  "searchWeb.title": "Meklēt tīmeklī?",
+  "searchWeb.body": "Šīs ziņas vārdi tiek nosūtīti uz Google jaunā cilnē ārpus Parley, lai jūs varētu pārbaudīt, vai tie ir patiesi. Nekas cits no tērzēšanas līdzi netiek sūtīts.",
+  "searchWeb.go": "Meklēt",
+  "preview.payment": "Maksājums",
+  "preview.paymentRequest": "Maksājuma pieprasījums",
+  "pay.preview.request": "Pieprasījums: {amount}",
+  "pay.preview.send": "Maksājums: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Maksājums",
+  "pay.copyId": "Kopēt UPI ID",
+  "pay.note.unverified": "Parley nepārvieto naudu un neredz maksājumus. „Samaksāts“ un „Saņemts“ ir tas, uz ko cilvēki šeit pieskaras, tāpēc pārbaudiet savu UPI lietotni vai banku, pirms uz tiem paļaujaties.",
+  "pay.note.appRefuses": "Ja jūsu UPI lietotne neatver šo maksājumu, samaksājiet {id} lietotnē vai noskenējiet QR kodu.",
+  "pay.chooser": "Maksāt ar",
+  "pay.payShare": "Maksāt {amount}",
+  "pay.payWithUpi": "Maksāt ar UPI",
+  "pay.iPaid": "Samaksāts",
+  "pay.shareId": "Kopīgot manu UPI ID",
+  "pay.shared": "Jūsu UPI ID ir kartē",
+  "pay.received": "Saņemts",
+  "pay.notReceived": "Nav saņemts",
+  "pay.label.send": "Maksājums",
+  "pay.label.split_one": "Rēķina sadalīšana · {count} cilvēks",
+  "pay.label.split_other": "Rēķina sadalīšana · {count} cilvēki",
+  "pay.label.split_zero": "Rēķina sadalīšana · {count} cilvēku",
+  "pay.label.request": "Maksājuma pieprasījums",
+  "pay.stranger.title": "{name} nav jūsu kontaktos.",
+  "pay.stranger.body": "Maksājiet tikai cilvēkiem, ko pazīstat.",
+  "pay.stranger.bodySend": "Lai saņemtu naudu, nekad nevajag PIN vai kodu.",
+  "pay.details": "Informācija",
+  "pay.detailsTitle": "Maksājuma informācija",
+  "pay.qr.title": "Maksāt ar UPI",
+  "pay.qr.noApp": "Šajā tālrunī neatvērās neviena UPI lietotne. Noskenējiet šo kodu tālrunī, kurā tāda ir.",
+  "pay.noAppToast": "Šajā tālrunī nav UPI lietotnes. Kartes sadaļā „Informācija“ ir QR kods, ko noskenēt no cita tālruņa.",
+  "pay.qr.to": "lietotājam {name}",
+  "pay.qr.toFor": "lietotājam {name} · {note}",
+  "pay.qr.label": "UPI QR kods, lai samaksātu {amount} lietotājam {name}",
+  "pay.qr.scan": "Noskenējiet ar jebkuru UPI lietotni",
+  "pay.qr.scanShare": "Noskenējiet, lai samaksātu {amount} no cita tālruņa",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Maksāt kādam, ko nepazīstat?",
+  "pay.strangerSheet.body": "{name} nav jūsu kontaktos. Krāpnieki sūta maksājumu pieprasījumus, kas izskatās īsti: maksājiet tikai tad, ja zināt, kas tas ir un kam tas paredzēts.",
+  "pay.strangerSheet.tip1": "Jūsu UPI lietotne parāda, kuram kontam maksājat. Pārbaudiet vārdu, pirms ievadāt PIN.",
+  "pay.strangerSheet.tip2": "Lai saņemtu naudu, UPI PIN nekad nav jāievada.",
+  "pay.strangerSheet.payAnyway": "Tomēr maksāt",
+  "pay.cancel.title": "Atcelt šo pieprasījumu?",
+  "pay.cancel.body": "Kartē tiks norādīts, ka tas atcelts, un neviens vairs nevarēs to samaksāt no Parley.",
+  "pay.cancel.action": "Atcelt pieprasījumu",
+  "pay.cancel.sendTitle": "Atcelt šo maksājumu?",
+  "pay.cancel.sendBody": "Kartē tiks norādīts, ka tas atcelts. Ja maksājums jau veikts jūsu UPI lietotnē, atcelšana to neatsauc.",
+  "pay.cancel.sendAction": "Atcelt maksājumu",
+  "pay.status.due": "Vēl nav samaksāts",
+  "pay.status.dueYou": "Vēl nav samaksāts",
+  "pay.status.waiting": "Gaida, kad {name} samaksās",
+  "pay.status.paid": "Samaksāts · gaida {name} apstiprinājumu",
+  "pay.status.paidYou": "Samaksāts · gaida jūsu apstiprinājumu",
+  "pay.status.received": "Saņemts · apstiprināja {name}",
+  "pay.status.receivedYou": "Saņemts · jūs to apstiprinājāt",
+  "pay.status.missing": "{name} saka, ka nauda nav ieradusies",
+  "pay.status.missingYou": "Jūs teicāt, ka nauda nav ieradusies",
+  "pay.status.declined": "{name} noraidīja",
+  "pay.status.declinedYou": "Jūs noraidījāt",
+  "pay.status.askedId": "{name} vēlas jums samaksāt. Lai to saņemtu, kopīgojiet savu UPI ID.",
+  "pay.status.waitingId": "Gaida {name} UPI ID",
+  "pay.status.cancelled": "{name} atcēla šo pieprasījumu",
+  "pay.status.cancelledYou": "Jūs atcēlāt šo pieprasījumu",
+  "pay.status.cancelledSend": "{name} atcēla šo maksājumu",
+  "pay.status.cancelledSendYou": "Jūs atcēlāt šo maksājumu",
+  "pay.status.cancelledSplit": "Atcelts",
+  "pay.tally": "Saņemts: {received} no {total}",
+  "pay.confirmShort": "Apstiprināt",
+  "pay.chip.due": "Nav samaksāts",
+  "pay.chip.paid": "Samaksāts",
+  "pay.chip.received": "Saņemts",
+  "pay.chip.missing": "Nav saņemts",
+  "pay.chip.declined": "Noraidīts",
+  "pay.paid.title": "Atzīmēt kā samaksātu",
+  "pay.paid.body": "Paziņojiet {name}, ka samaksājāt {amount}. Šim cilvēkam tiks lūgts apstiprināt, ka tas ir ieradies.",
+  "pay.paid.utr": "UPI darījuma ID (neobligāti)",
+  "pay.paid.utrHint": "12 ciparu UTR vai darījuma ID, ko jūsu UPI lietotne parāda pēc samaksas.",
+  "pay.paid.notYet": "Vēl ne",
+  "pay.confirm.title": "Maksājums no {name}",
+  "pay.confirm.said": "{name} saka, ka samaksāja jums {amount}. Vai tas ir ieradies jūsu kontā?",
+  "pay.confirm.notSaid": "{name} vēl nav paziņojis par maksājumu {amount}. Atzīmējiet kā saņemtu, ja tas jums ir nonācis citādi.",
+  "pay.confirm.check": "Vispirms pārbaudiet savu UPI lietotni vai banku: Parley neredz maksājumus.",
+  "pay.utr": "Darījuma ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Samaksāts · {time}",
+  "pay.detail.received": "Saņemts · {time}",
+  "pay.detail.missing": "Nav saņemts · {time}",
+  "pay.payTo": "Saņēmējs",
+  "pay.noIdYet": "UPI ID vēl nav kopīgots",
+  "pay.from": "No",
+  "pay.who": "Kas maksā",
+  "pay.markReceived": "Atzīmēt kā saņemtu",
+  "pay.unpaid": "Vēl nav samaksāts",
+  "pay.decline": "Noraidīt pieprasījumu",
+  "pay.declineSend": "Noraidīt maksājumu",
+  "pay.sheetTitle": "Maksājums",
+  "pay.form.request": "Pieprasīt naudu",
+  "pay.form.send": "Sūtīt naudu",
+  "pay.form.payWho": "Kam maksāt?",
+  "pay.form.total": "Kopā",
+  "pay.form.amount": "Summa",
+  "pay.form.limit": "Līdz {max} par maksājumu",
+  "pay.form.each_one": "{each} no katra cilvēka",
+  "pay.form.each_other": "{each} no katra no {count} cilvēkiem",
+  "pay.form.each_zero": "{each} no katra no {count} cilvēkiem",
+  "pay.form.eachWithYou_one": "{each} katram, sadalīts kopā ar jums (cilvēku skaits: {count})",
+  "pay.form.eachWithYou_other": "{each} katram, sadalīts kopā ar jums (cilvēku skaits: {count})",
+  "pay.form.eachWithYou_zero": "{each} katram, sadalīts kopā ar jums (cilvēku skaits: {count})",
+  "pay.form.notePlaceholder": "Kam tas paredzēts? (neobligāti)",
+  "pay.form.note": "Piezīme",
+  "pay.form.splitWith": "Sadalīt ar",
+  "pay.form.all": "Visi",
+  "pay.form.none": "Neviens",
+  "pay.form.equally": "Vienādi",
+  "pay.form.custom": "Pielāgotas summas",
+  "pay.form.withMe": "Ieskaitīt manu daļu",
+  "pay.form.withMeSub": "Jūs samaksājāt rēķinu un paturat savu daļu",
+  "pay.form.shareOf": "{name} daļa",
+  "pay.form.paidTo": "Tiek maksāts uz jūsu UPI ID",
+  "pay.form.change": "Mainīt",
+  "pay.form.savedForNext": "Saglabāts sadaļā Iestatījumi → Maksājumi nākamajai reizei. Cilvēki to redz tikai kartēs, ko tiem nosūtāt.",
+  "pay.form.idFromCard": "No maksājuma kartes, ko nosūtīja {name}",
+  "pay.form.noIdKnown": "Ar jums vēl nav kopīgots {name} UPI ID. Parley to pieprasīs kartē, un varēsit maksāt, kad tas tiks kopīgots.",
+  "pay.form.footnote": "Jūs maksājat un saņemat naudu savā UPI lietotnē. Parley nekad neredz jūsu bankas datus vai PIN.",
+  "pay.form.pickSomeone": "Izvēlieties vismaz vienu cilvēku.",
+  "pay.form.pickPayee": "Izvēlieties, kam maksājat.",
+  "pay.form.enterAmount": "Ievadiet summu.",
+  "pay.form.range": "Ievadiet summu no {min} līdz {max}.",
+  "pay.form.shareRange": "Katra cilvēka daļai jābūt no {min} līdz {max}.",
+  "pay.form.requestAmount": "Pieprasīt {amount}",
+  "pay.form.requestAction": "Pieprasīt naudu",
+  "pay.form.payAmount": "Maksāt {amount}",
+  "pay.form.payAction": "Maksāt",
+  "pay.form.askId": "Pieprasīt {name} UPI ID",
+  "wallpaper.tabs": "Motīvu sadaļas",
+  "wallpaper.tabBackground": "Fons",
+  "wallpaper.tabChat": "Tērzēšana",
+  "wallpaper.bubble.classic": "Klasisks",
+  "wallpaper.bubble.soft": "Mīksts",
+  "wallpaper.bubble.outline": "Kontūra",
+  "wallpaper.bubble.glass": "Stikls",
+  "wallpaper.bubble.sharp": "Ass",
+  "wallpaper.bubble.pill": "Kapsula",
+  "wallpaper.bubble.plain": "Vienkāršs",
+  "wallpaper.bubble.original": "Oriģinālais",
+  "wallpaper.bubble.candy": "Konfekte",
+  "wallpaper.bubble.forest": "Mežs",
+  "wallpaper.bubbleApplied": "Burbuļu stils „{name}“ pielietots",
+  "wallpaper.bubbleGroup": "Burbuļu stili",
+  "wallpaper.bubbleColours": "Krāsas",
+  "wallpaper.customColour": "Pielāgota krāsa",
+  "wallpaper.hue": "Tonis",
+  "wallpaper.shade": "Piesātinājums un spilgtums",
+  "wallpaper.bubbleHint": "Jūsu un saņemtās ziņas izmanto šo stilu.",
+  "wallpaper.bubbleDefault": "Noklusējums ({name})",
+  "wallpaper.uploadTile": "Augšupielādēt",
+  "wallpaper.cat.basic": "Pamata",
+  "wallpaper.poppy": "Magone",
+  "wallpaper.reeds": "Niedres",
+  "wallpaper.wheat": "Kvieši",
+  "wallpaper.dots": "Punkti",
+  "wallpaper.grid": "Režģis",
+  "wallpaper.waves": "Viļņi",
+  "wallpaper.rings": "Gredzeni",
+  "wallpaper.circles": "Apļi",
+  "wallpaper.triangles": "Trijstūri",
+  "wallpaper.diamonds": "Rombi",
+  "wallpaper.cream": "Krēms",
+  "wallpaper.stone": "Akmens",
+  "wallpaper.coral": "Koraļļu",
+  "wallpaper.teal": "Zilzaļš",
+  "wallpaper.rose": "Roze",
+  "wallpaper.fog": "Migla",
+  "wallpaper.sand": "Smilts",
+  "wallpaper.pearl": "Pērle",
+  "wallpaper.cat.shapes": "Formas",
+  "wallpaper.fern": "Paparde",
+  "wallpaper.olive": "Olīvu",
+  "wallpaper.arches": "Arkas",
+  "wallpaper.bands": "Joslas",
+  "wallpaper.blocks": "Bloki",
+  "wallpaper.orbit": "Orbīta",
+  "wallpaper.cat.art": "Mākslas darbi",
+  "wallpaper.leaves": "Lapas",
+  "wallpaper.sleepyOtter": "Miegains ūdrs",
+  "wallpaper.paperBoats": "Papīra laiviņas",
+  "wallpaper.mossHillside": "Sūnu nogāze",
+  "wallpaper.tangerineDunes": "Mandarīnu kāpas",
+  "wallpaper.blueTiles": "Zilas flīzes",
+  "wallpaper.cherryBlossom": "Ķiršu ziedi",
+  "wallpaper.nightHarbour": "Nakts osta",
+  "wallpaper.lavenderClouds": "Lavandas mākoņi",
+  "wallpaper.mistyPines": "Miglainas priedes",
+  "wallpaper.openOcean": "Atklāts okeāns",
+  "wallpaper.creamMarble": "Krēmkrāsas marmors",
+  "wallpaper.linenPaper": "Linu papīrs",
+  "wallpaper.rainyNight": "Lietaina nakts",
+  "wallpaper.desertDunes": "Tuksneša kāpas",
+  "wallpaper.inkMountains": "Tušas kalni",
+  "wallpaper.plumSilk": "Plūmju zīds",
+  "wallpaper.watercolourWash": "Akvareļa tonējums",
+  "wallpaper.milkyWayLake": "Piena Ceļa ezers",
+  "wallpaper.northernLights": "Ziemeļblāzma",
+  "wallpaper.autumnBirches": "Rudens bērzi",
+  "wallpaper.pastelTerrazzo": "Pasteļu terrazzo",
+  "wallpaper.monsteraShadow": "Monsteras ēna",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Dārzs",
+  "wallpaper.scribbles": "Skice",
+  "wallpaper.bars": "Stabiņi",
+  "wallpaper.moon": "Mēness",
+  "wallpaper.bubble.sticker": "Uzlīme",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.neon": "Neons",
+  "wallpaper.bubble.auto": "Atbilst motīvam",
+  "wallpaper.cat.basics": "Pamata",
+  "wallpaper.cat.colours": "Krāsas",
+  "wallpaper.cat.custom": "Pielāgota krāsa",
+  "wallpaper.cat.live": "Animēti",
+  "wallpaper.cat.photos": "Jūsu fotoattēli",
+  "wallpaper.custom": "Pielāgota krāsa",
+  "wallpaper.custom.brightness": "Spilgtums",
+  "wallpaper.custom.swatch": "{n}. krāsa",
+  "wallpaper.live": "Animēts",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Plūdmaiņa",
+  "wallpaper.glow": "Mirdzums",
+  "wallpaper.select": "Atlasīt",
+  "wallpaper.cancel": "Atcelt",
+  "wallpaper.selected": "Atlasīts: {n}",
+  "wallpaper.deleteSelected": "Dzēst ({n})",
+  "wallpaper.photosDeleted": "Fotoattēli izdzēsti",
+  "wallpaper.photoN": "{n}. fotoattēls",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "{n}. lappuse no {count}",
+  "pdf.cantOpen": "Šo PDF šeit nevar atvērt.",
+  "pdf.share": "Kopīgot",
+  "pdf.zoomIn": "Tuvināt",
+  "pdf.zoomOut": "Tālināt",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley nevar parādīt šāda veida failu. Atveriet to citā lietotnē vai saglabājiet.",
+  "doc.openElsewhere": "Atvērt citā lietotnē",
+  "doc.cantRead": "Šo failu šeit nevar parādīt.",
+  "doc.cutShort": "Tiek rādīts gara faila sākums. Saglabājiet to, lai redzētu visu.",
+  "pinSheet.always": "Līdz atspraudīšu",
+  "pinned.noEnd": "Līdz kāds atspraudīs",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Balsošana beidzas",
+  "poll.end.never": "Nekad",
+  "poll.end.hour": "Pēc 1 stundas",
+  "poll.end.day": "Pēc 24 stundām",
+  "poll.end.threeDays": "Pēc 3 dienām",
+  "poll.end.week": "Pēc 7 dienām",
+  "poll.endsAt": "{choice} · Beidzas {when}",
+  "poll.closed": "Balsošana beigusies",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "{name} drošības numurs ir mainījies. Pieskarieties, lai to pārbaudītu.",
 };

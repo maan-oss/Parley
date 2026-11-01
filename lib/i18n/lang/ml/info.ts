@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ml: Translation<typeof en> = {
-  gone: "ഈ ചാറ്റ് ഇനി ഇവിടെയില്ല.",
-  lockedChat: "ലോക്ക് ചെയ്ത ചാറ്റ്",
-  groupInfo: "ഗ്രൂപ്പ് വിവരങ്ങൾ",
-  contactInfo: "കോൺടാക്റ്റ് വിവരങ്ങൾ",
-  channelInfo: "ചാനൽ വിവരങ്ങൾ",
-  backToChat: "ചാറ്റിലേക്ക് മടങ്ങുക",
-  them: "ആ വ്യക്തി",
-  admin: "അഡ്മിൻ",
-  memberAdmin: "{name}, അഡ്മിൻ",
-  members_one: "{count} അംഗം",
-  members_other: "{count} അംഗങ്ങൾ",
+  "gone": "ഈ ചാറ്റ് ഇനി ഇവിടെയില്ല.",
+  "lockedChat": "ലോക്ക് ചെയ്ത ചാറ്റ്",
+  "groupInfo": "ഗ്രൂപ്പ് വിവരങ്ങൾ",
+  "contactInfo": "കോൺടാക്റ്റ് വിവരങ്ങൾ",
+  "channelInfo": "ചാനൽ വിവരങ്ങൾ",
+  "backToChat": "ചാറ്റിലേക്ക് മടങ്ങുക",
+  "them": "ആ വ്യക്തി",
+  "admin": "അഡ്മിൻ",
+  "memberAdmin": "{name}, അഡ്മിൻ",
+  "members_one": "{count} അംഗം",
+  "members_other": "{count} അംഗങ്ങൾ",
   "subtitle.group_one": "ഗ്രൂപ്പ് · {count} അംഗം",
   "subtitle.group_other": "ഗ്രൂപ്പ് · {count} അംഗങ്ങൾ",
   "subtitle.channel_one": "ചാനൽ · {count} അംഗം",
   "subtitle.channel_other": "ചാനൽ · {count} അംഗങ്ങൾ",
-  partOf: "{name} ന്റെ ഭാഗം",
-  editName: "ഗ്രൂപ്പിന്റെ പേര് എഡിറ്റ് ചെയ്യുക",
-  editDescription: "ഗ്രൂപ്പ് വിവരണം എഡിറ്റ് ചെയ്യുക",
+  "partOf": "{name} ന്റെ ഭാഗം",
+  "editName": "ഗ്രൂപ്പിന്റെ പേര് എഡിറ്റ് ചെയ്യുക",
+  "editDescription": "ഗ്രൂപ്പ് വിവരണം എഡിറ്റ് ചെയ്യുക",
   "description.add": "ഗ്രൂപ്പ് വിവരണം ചേർക്കുക",
   "description.addHint": "ഗ്രൂപ്പ് എന്തിനാണെന്ന് ആളുകളോട് പറയുക",
-  groupName: "ഗ്രൂപ്പിന്റെ പേര്",
-  groupDescription: "ഗ്രൂപ്പ് വിവരണം",
-  descriptionLabel: "വിവരണം",
-  descriptionHint: "ഗ്രൂപ്പിലുള്ള എല്ലാവരും വിവരണം കാണും, ക്ഷണ ലിങ്ക് തുറക്കുന്ന ആരും കാണും.",
+  "groupName": "ഗ്രൂപ്പിന്റെ പേര്",
+  "groupDescription": "ഗ്രൂപ്പ് വിവരണം",
+  "descriptionLabel": "വിവരണം",
+  "descriptionHint": "ഗ്രൂപ്പിലുള്ള എല്ലാവരും വിവരണം കാണും, ക്ഷണ ലിങ്ക് തുറക്കുന്ന ആരും കാണും.",
   "photo.updated": "ഗ്രൂപ്പ് ഫോട്ടോ അപ്‌ഡേറ്റ് ചെയ്തു",
   "photo.removed": "ഗ്രൂപ്പ് ഫോട്ടോ നീക്കം ചെയ്തു",
   "action.audio": "ഓഡിയോ",
   "action.video": "വീഡിയോ",
   "action.schedule": "ഷെഡ്യൂൾ",
   "action.addPeople": "ആളുകളെ ചേർക്കുക",
-  addNoMatch: "അതുമായി പൊരുത്തപ്പെടുന്ന ആരും Parley-യിൽ ഇല്ല.",
-  added: "{name} നെ ചേർത്തു",
-  addedSomeone: "അവരെ ചേർത്തു",
-  shortcutAdded: "ചാറ്റുകളിലേക്ക് ഷോർട്ട്കട്ട് ചേർത്തു",
-  shortcutHint: "ചാറ്റുകളുടെ മുകളിൽ കാണിക്കും",
-  disappearingAfter: "{length} കഴിഞ്ഞാൽ",
-  permissions: "ഗ്രൂപ്പ് അനുമതികൾ",
-  export: "ചാറ്റ് എക്സ്പോർട്ട് ചെയ്യുക",
+  "addNoMatch": "അതുമായി പൊരുത്തപ്പെടുന്ന ആരും Parley-യിൽ ഇല്ല.",
+  "added": "{name} നെ ചേർത്തു",
+  "addedSomeone": "അവരെ ചേർത്തു",
+  "shortcutAdded": "ചാറ്റുകളിലേക്ക് ഷോർട്ട്കട്ട് ചേർത്തു",
+  "shortcutHint": "ചാറ്റുകളുടെ മുകളിൽ കാണിക്കും",
+  "disappearingAfter": "{length} കഴിഞ്ഞാൽ",
+  "permissions": "ഗ്രൂപ്പ് അനുമതികൾ",
+  "export": "ചാറ്റ് എക്സ്പോർട്ട് ചെയ്യുക",
   "joinApproval.title": "പുതിയ അംഗങ്ങളെ അംഗീകരിക്കുക",
   "joinApproval.onHint": "ലിങ്ക് വഴി ചേരുന്നവർ ഒരു അഡ്മിൻ അംഗീകരിക്കുന്നതുവരെ കാത്തിരിക്കും.",
   "joinApproval.offHint": "ക്ഷണ ലിങ്കുള്ള ആർക്കും ചേരാം.",
@@ -52,8 +52,8 @@ export const ml: Translation<typeof en> = {
   "privacy.onHint": "ഇവിടെ എക്സ്പോർട്ട്, ഫോർവേഡിംഗ്, മീഡിയ സേവ് ചെയ്യൽ എന്നിവ ഓഫാണ്.",
   "privacy.offHint": "ഈ ചാറ്റിൽ നിന്ന് എക്സ്പോർട്ട്, ഫോർവേഡിംഗ്, മീഡിയ സേവ് ചെയ്യൽ എന്നിവ നിർത്തുക.",
   "privacy.adminsOnly": "ഇത് മാറ്റാൻ അഡ്മിൻമാർക്ക് മാത്രമേ കഴിയൂ.",
-  exported: "ചാറ്റ് എക്സ്പോർട്ട് ചെയ്തു",
-  exportFile: "{name} - ചാറ്റ് എക്സ്പോർട്ട്.txt",
+  "exported": "ചാറ്റ് എക്സ്പോർട്ട് ചെയ്തു",
+  "exportFile": "{name} - ചാറ്റ് എക്സ്പോർട്ട്.txt",
   "media.title": "മീഡിയ, ലിങ്കുകൾ, ഡോക്യുമെന്റുകൾ",
   "media.none": "ഇതുവരെ ഫോട്ടോകൾ പങ്കിട്ടിട്ടില്ല",
   "media.photos_one": "{count} ഫോട്ടോ",
@@ -71,6 +71,13 @@ export const ml: Translation<typeof en> = {
   "encryption.explain": "ഈ നമ്പറുകൾ {name} ന്റെ ഫോണിലുള്ള നമ്പറുകളുമായി താരതമ്യം ചെയ്യുക. ഒന്നാണെങ്കിൽ, നിങ്ങൾ രണ്ടുപേർക്ക് മാത്രമേ ഈ ചാറ്റ് വായിക്കാനാകൂ.",
   "encryption.working": "നമ്പർ കണക്കാക്കുന്നു…",
   "encryption.failed": "നമ്പർ കണക്കാക്കാനായില്ല. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+  "encryption.groupTitle": "സന്ദേശങ്ങളും കോളുകളും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്",
+  "encryption.groupExplain": "ഈ ഗ്രൂപ്പിലുള്ളവർക്ക് മാത്രമേ അവ വായിക്കാനോ കേൾക്കാനോ പങ്കിടാനോ കഴിയൂ. Parley സെർവറിന് പോലും കഴിയില്ല.",
+  "encryption.groupSealed": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
+  "encryption.groupMessages": "സന്ദേശങ്ങൾ, ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് സന്ദേശങ്ങൾ, ഡോക്യുമെന്റുകൾ",
+  "encryption.groupPolls": "പോളുകളും പങ്കിട്ട ലൊക്കേഷനുകളും",
+  "encryption.groupCalls": "വോയ്സ്, വീഡിയോ കോളുകൾ",
+  "encryption.groupName": "ഗ്രൂപ്പിന്റെ പേരും വിവരണവും",
   "block.title": "{name} നെ ബ്ലോക്ക് ചെയ്യണോ?",
   "block.body": "അവർക്ക് നിങ്ങളെ സന്ദേശം അയയ്ക്കാനോ വിളിക്കാനോ കഴിയില്ല, നിങ്ങൾ പരസ്പരമുള്ള അപ്‌ഡേറ്റുകളും കാണില്ല.",
   "block.action": "ബ്ലോക്ക് ചെയ്യുക",
@@ -178,7 +185,7 @@ export const ml: Translation<typeof en> = {
   "media.emptyDocsText": "ഈ ചാറ്റിൽ പങ്കിട്ട ഡോക്യുമെന്റുകൾ ഇവിടെ കാണാം.",
   "media.emptyLinks": "ഇതുവരെ ലിങ്കുകളില്ല",
   "media.emptyLinksText": "ഈ ചാറ്റിൽ അയച്ച ലിങ്കുകൾ ഇവിടെ കാണാം.",
-  starredNone: "ഒന്നുമില്ല",
+  "starredNone": "ഒന്നുമില്ല",
   "bannerView": "{name} ന്റെ ബാനർ കാണുക",
   "section.chat": "ചാറ്റ് സെറ്റിംഗ്സ്",
   "section.privacy": "സ്വകാര്യതയും സുരക്ഷയും",
@@ -303,55 +310,48 @@ export const ml: Translation<typeof en> = {
   "delete.reportText": "എന്താണ് തകരാർ എന്ന് Parley-യോട് പറയുക, തുടർന്ന് ചാറ്റ് ഡിലീറ്റ് ചെയ്യുക.",
   "delete.groupReport": "റിപ്പോർട്ട് ചെയ്ത്, വിട്ട് ഡിലീറ്റ് ചെയ്യുക",
   "delete.groupReportText": "നിങ്ങൾ പോകുന്നതിന് മുമ്പ് എന്താണ് തകരാർ എന്ന് Parley-യോട് പറയുക.",
-  "encryption.groupTitle": "സന്ദേശങ്ങളും കോളുകളും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്",
-  "encryption.groupExplain": "ഈ ഗ്രൂപ്പിലുള്ളവർക്ക് മാത്രമേ അവ വായിക്കാനോ കേൾക്കാനോ പങ്കിടാനോ കഴിയൂ. Parley സെർവറിന് പോലും കഴിയില്ല.",
-  "encryption.groupSealed": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
-  "encryption.groupMessages": "സന്ദേശങ്ങൾ, ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് സന്ദേശങ്ങൾ, ഡോക്യുമെന്റുകൾ",
-  "encryption.groupPolls": "പോളുകളും പങ്കിട്ട ലൊക്കേഷനുകളും",
-  "encryption.groupCalls": "വോയ്സ്, വീഡിയോ കോളുകൾ",
-  "encryption.groupName": "ഗ്രൂപ്പിന്റെ പേരും വിവരണവും",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "അറിയിപ്പുകൾ",
+  "notify.tone": "സന്ദേശ ടോൺ",
+  "notify.default": "സ്ഥിരസ്ഥിതി ({name})",
+  "notify.silent": "നിശ്ശബ്ദം",
+  "notify.silentHint": "ശബ്ദമോ വൈബ്രേഷനോ ഇല്ല; അലേർട്ടുകൾ നിശ്ശബ്ദമായി എത്തും",
+  "notify.play": "{name} പ്ലേ ചെയ്യുക",
+  "notify.vibrate": "വൈബ്രേഷൻ",
+  "notify.vibrateDefault": "സ്ഥിരസ്ഥിതി",
+  "notify.vibrateOff": "ഓഫ്",
+  "notify.vibrateShort": "ചെറുത്",
+  "notify.vibrateLong": "നീണ്ടത്",
+  "notify.vibrateNone": "ഈ ഉപകരണം Parley-ക്കായി വൈബ്രേറ്റ് ചെയ്യില്ല. നിങ്ങളുടെ ഫോണിൽ ഈ തിരഞ്ഞെടുപ്പ് ബാധകമാകും.",
+  "notify.vibrateHint": "Parley തുറന്നിരിക്കുമ്പോൾ ഈ ചാറ്റിലെ സന്ദേശം ഇങ്ങനെ വൈബ്രേറ്റ് ചെയ്യും, ഫോൺ അനുവദിക്കുന്നിടത്ത് അതിന്റെ അലേർട്ടുകളും.",
+  "notify.summary": "{tone} · വൈബ്രേഷൻ: {vibration}",
+  "notify.note": "ഈ ചാറ്റിന് മാത്രം, നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലും. Parley അടച്ചിരിക്കുമ്പോഴുള്ള അലേർട്ടുകൾ ഫോണിന്റെ സ്വന്തം ശബ്ദം ഉപയോഗിക്കും, ചാറ്റ് നിശ്ശബ്ദമാക്കിയിട്ടുണ്ടെങ്കിൽ അവ നിശ്ശബ്ദമായി എത്തും.",
+  "common.title_one": "{count} പൊതു ഗ്രൂപ്പ്",
+  "common.title_other": "{count} പൊതു ഗ്രൂപ്പുകൾ",
+  "common.none": "പൊതു ഗ്രൂപ്പുകളില്ല",
+  "common.create": "{name} യുമായി ഗ്രൂപ്പ് ഉണ്ടാക്കുക",
+  "common.all_one": "{count} എണ്ണവും കാണുക",
+  "common.all_other": "{count} എണ്ണവും കാണുക",
+  "common.less": "കുറച്ച് കാണിക്കുക",
+  "common.justYou": "നിങ്ങളും {name} ഉം",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "പ്രതികരണങ്ങൾ",
+  "encryption.groupOpen": "ഇതുവരെ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല: ഗ്രൂപ്പ് ഫോട്ടോ, ഗ്രൂപ്പിൽ ആരൊക്കെയുണ്ട്, അതിന്റെ അഡ്മിൻമാർ ആരൊക്കെ, ഏതൊക്കെ സന്ദേശങ്ങൾ പിൻ ചെയ്തിട്ടുണ്ട് (അവയിൽ എന്താണെന്നല്ല).",
+  "encryption.tabCode": "കോഡ്",
+  "encryption.tabScan": "സ്കാൻ",
+  "encryption.qrLabel": "{name} യുമായുള്ള നിങ്ങളുടെ സുരക്ഷാ നമ്പർ, QR കോഡ് ആയി",
+  "encryption.explainScan": "{name} ന്റെ ഫോണിലെ കോഡ് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ നമ്പറുകൾ താരതമ്യം ചെയ്യുക. ഒന്നാണെങ്കിൽ, നിങ്ങൾ രണ്ടുപേർക്ക് മാത്രമേ ഈ ചാറ്റ് വായിക്കാനാകൂ.",
+  "encryption.verified": "പരിശോധിച്ചു",
+  "encryption.unverify": "മായ്ക്കുക",
+  "encryption.markVerified": "പരിശോധിച്ചതായി അടയാളപ്പെടുത്തുക",
+  "encryption.pointCamera": "{name} ന്റെ ഫോണിലെ കോഡിലേക്ക് ക്യാമറ പിടിക്കുക",
+  "encryption.scanAgain": "വീണ്ടും സ്കാൻ ചെയ്യുക",
+  "encryption.scan.match": "സുരക്ഷാ നമ്പർ പരിശോധിച്ചു",
+  "encryption.scan.matchBody": "ഇത് {name} ന്റേതുമായി ഒത്തുപോകുന്നു. നിങ്ങൾ രണ്ടുപേർക്കും ഇടയിൽ ആരുമില്ല.",
+  "encryption.scan.mismatch": "നമ്പറുകൾ ഒത്തുപോകുന്നില്ല",
+  "encryption.scan.mismatchBody": "ഇത് {name} ന്റെ നിങ്ങളുമായുള്ള ചാറ്റിലെ കോഡ് തന്നെയാണെന്ന് ഉറപ്പാക്കുക. നിങ്ങളിൽ ഒരാൾ ഇപ്പോൾ പുതിയൊരിടത്ത് സൈൻ ഇൻ ചെയ്തെങ്കിൽ, ഇത് അടച്ച് രണ്ട് ഫോണുകളിലും വീണ്ടും തുറക്കുക.",
+  "encryption.scan.other": "അത് ഒരു സുരക്ഷാ നമ്പർ അല്ല",
+  "encryption.scan.otherBody": "നിങ്ങളുടെ ചാറ്റിന്റെ സുരക്ഷാ നമ്പർ തുറന്ന് കോഡ് കാണിക്കാൻ {name} നോട് ആവശ്യപ്പെടുക.",
+  "encryption.scan.noCamera": "ക്യാമറ ലഭ്യമല്ല",
+  "encryption.scan.noCameraBody": "Parley-ക്ക് ക്യാമറ അനുവദിക്കുക, അല്ലെങ്കിൽ പകരം {name} യുമായി നമ്പറുകൾ താരതമ്യം ചെയ്യുക.",
 };

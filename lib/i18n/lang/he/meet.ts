@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const he: Translation<typeof en> = {
-  badge_one: "{label}, בקשה {count} ממתינה",
-  badge_other: "{label}, {count} בקשות ממתינות",
+  "badge_one": "{label}, בקשה {count} ממתינה",
+  "badge_other": "{label}, {count} בקשות ממתינות",
   "interest.music": "מוזיקה",
   "interest.cricket": "קריקט",
   "interest.football": "כדורגל",
@@ -45,8 +45,8 @@ export const he: Translation<typeof en> = {
   "interestGroup.home": "אוכל, בית ומשפחה",
   "interestGroup.learn": "למידה ועבודה",
   "interestGroup.world": "טיולים וקהילה",
-  within: "במרחק עד {km} ק״מ",
-  kmUnder: "פחות מ-1 ק״מ",
+  "within": "במרחק עד {km} ק״מ",
+  "kmUnder": "פחות מ-1 ק״מ",
   "range.km": "{km} ק״מ",
   "range.2": "השכונה שלך",
   "range.10": "החלק שלך בעיר",
@@ -131,8 +131,8 @@ export const he: Translation<typeof en> = {
   "reason.mutual_other": "{count} חברים משותפים",
   "sayHi.title": "שלח ברכה ל-{name}",
   "sayHi.text": "אפשר להוסיף הערה קצרה אם תרצה. ל-{name} יש אפשרות לאשר או לדחות. אם הבקשה תידחה, איש אחר לא יקבל על כך הודעה, ואפשר לשאול שוב אחרי {days} ימים.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "הצד השני יכול לאשר או לדחות. דחייה לא מועברת הלאה, ואפשר לבקש שוב אחרי {days} ימים.",
+  "sayHi.noteLabel": "אפשר להוסיף הערה קצרה",
   "sayHi.note": "ההערה שלך",
   "sayHi.notePlaceholder": "על מה תרצה לדבר?",
   "sayHi.count": "{count} מתוך {max}",

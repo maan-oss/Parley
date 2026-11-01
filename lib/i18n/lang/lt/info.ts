@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const lt: Translation<typeof en> = {
-  gone: "Šio pokalbio čia nebėra.",
-  lockedChat: "Užrakintas pokalbis",
-  groupInfo: "Grupės informacija",
-  contactInfo: "Kontakto informacija",
-  channelInfo: "Kanalo informacija",
-  backToChat: "Atgal į pokalbį",
-  them: "jie",
-  admin: "Administratorius",
-  memberAdmin: "{name}, administratorius",
-  members_one: "{count} narys",
-  members_few: "{count} nariai",
-  members_other: "{count} narių",
+  "gone": "Šio pokalbio čia nebėra.",
+  "lockedChat": "Užrakintas pokalbis",
+  "groupInfo": "Grupės informacija",
+  "contactInfo": "Kontakto informacija",
+  "channelInfo": "Kanalo informacija",
+  "backToChat": "Atgal į pokalbį",
+  "them": "jie",
+  "admin": "Administratorius",
+  "memberAdmin": "{name}, administratorius",
+  "members_one": "{count} narys",
+  "members_other": "{count} narių",
+  "members_few": "{count} nariai",
   "subtitle.group_one": "Grupė · {count} narys",
-  "subtitle.group_few": "Grupė · {count} nariai",
   "subtitle.group_other": "Grupė · {count} narių",
+  "subtitle.group_few": "Grupė · {count} nariai",
   "subtitle.channel_one": "Kanalas · {count} narys",
-  "subtitle.channel_few": "Kanalas · {count} nariai",
   "subtitle.channel_other": "Kanalas · {count} narių",
-  partOf: "Dalis: {name}",
-  editName: "Keisti grupės pavadinimą",
-  editDescription: "Keisti grupės aprašymą",
+  "subtitle.channel_few": "Kanalas · {count} nariai",
+  "partOf": "Dalis: {name}",
+  "editName": "Keisti grupės pavadinimą",
+  "editDescription": "Keisti grupės aprašymą",
   "description.add": "Pridėti grupės aprašymą",
   "description.addHint": "Pasakykite žmonėms, kam skirta grupė",
-  groupName: "Grupės pavadinimas",
-  groupDescription: "Grupės aprašymas",
-  descriptionLabel: "Aprašymas",
-  descriptionHint: "Visi grupės nariai mato aprašymą, taip pat ir tie, kurie atidaro jos kvietimo nuorodą.",
+  "groupName": "Grupės pavadinimas",
+  "groupDescription": "Grupės aprašymas",
+  "descriptionLabel": "Aprašymas",
+  "descriptionHint": "Visi grupės nariai mato aprašymą, taip pat ir tie, kurie atidaro jos kvietimo nuorodą.",
   "photo.updated": "Grupės nuotrauka atnaujinta",
   "photo.removed": "Grupės nuotrauka pašalinta",
   "action.audio": "Balsas",
   "action.video": "Vaizdas",
   "action.schedule": "Suplanuoti",
   "action.addPeople": "Pridėti narių",
-  addNoMatch: "Parley nėra nieko, kas atitiktų tai.",
-  added: "Pridėtas: {name}",
-  addedSomeone: "Pridėtas asmuo",
-  shortcutAdded: "Trumpinys pridėtas į pokalbius",
-  shortcutHint: "Rodomas pokalbių viršuje",
-  disappearingAfter: "Po {length}",
-  permissions: "Grupės leidimai",
-  export: "Eksportuoti pokalbį",
+  "addNoMatch": "Parley nėra nieko, kas atitiktų tai.",
+  "added": "Pridėtas: {name}",
+  "addedSomeone": "Pridėtas asmuo",
+  "shortcutAdded": "Trumpinys pridėtas į pokalbius",
+  "shortcutHint": "Rodomas pokalbių viršuje",
+  "disappearingAfter": "Po {length}",
+  "permissions": "Grupės leidimai",
+  "export": "Eksportuoti pokalbį",
   "joinApproval.title": "Patvirtinti naujus narius",
   "joinApproval.onHint": "Žmonės, prisijungiantys pagal nuorodą, laukia administratoriaus patvirtinimo.",
   "joinApproval.offHint": "Bet kas su kvietimo nuoroda gali prisijungti.",
@@ -55,16 +55,16 @@ export const lt: Translation<typeof en> = {
   "privacy.onHint": "Čia išjungtas eksportavimas, persiuntimas ir medijos išsaugojimas.",
   "privacy.offHint": "Sustabdyti eksportavimą, persiuntimą ir medijos išsaugojimą iš šio pokalbio.",
   "privacy.adminsOnly": "Tik administratoriai gali tai keisti.",
-  exported: "Pokalbis eksportuotas",
-  exportFile: "{name} - pokalbio eksportas.txt",
+  "exported": "Pokalbis eksportuotas",
+  "exportFile": "{name} - pokalbio eksportas.txt",
   "media.title": "Medija, nuorodos ir dokumentai",
   "media.none": "Nuotraukų dar nebendrinta",
   "media.photos_one": "{count} nuotrauka",
-  "media.photos_few": "{count} nuotraukos",
   "media.photos_other": "{count} nuotraukų",
+  "media.photos_few": "{count} nuotraukos",
   "media.documents_one": "{count} dokumentas",
-  "media.documents_few": "{count} dokumentai",
   "media.documents_other": "{count} dokumentų",
+  "media.documents_few": "{count} dokumentai",
   "clear.title": "Išvalyti šį pokalbį?",
   "clear.body": "Žinutės pašalinamos iš jūsų šio pokalbio kopijos.",
   "clear.action": "Išvalyti pokalbį",
@@ -76,6 +76,13 @@ export const lt: Translation<typeof en> = {
   "encryption.explain": "Palyginkite šiuos skaičius su {name} jo telefone. Jei jie sutampa, šį pokalbį gali skaityti tik jūs du.",
   "encryption.working": "Skaičiuojamas numeris…",
   "encryption.failed": "Numerio nepavyko apskaičiuoti. Bandykite po akimirkos.",
+  "encryption.groupTitle": "Žinutės ir skambučiai šifruojami nuo galo iki galo",
+  "encryption.groupExplain": "Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai. Net Parley serveris to negali.",
+  "encryption.groupSealed": "Šifruojama nuo galo iki galo",
+  "encryption.groupMessages": "Žinutės, nuotraukos, vaizdo įrašai, balso žinutės ir dokumentai",
+  "encryption.groupPolls": "Apklausos ir bendrinamos vietos",
+  "encryption.groupCalls": "Balso ir vaizdo skambučiai",
+  "encryption.groupName": "Grupės pavadinimas ir aprašymas",
   "block.title": "Blokuoti {name}?",
   "block.body": "Jie negalės rašyti jums ar skambinti, o jūs nematysite vienas kito atnaujinimų.",
   "block.action": "Blokuoti",
@@ -183,8 +190,8 @@ export const lt: Translation<typeof en> = {
   "media.emptyDocsText": "Čia rodomi šiame pokalbyje bendrinti dokumentai.",
   "media.emptyLinks": "Nuorodų dar nėra",
   "media.emptyLinksText": "Čia rodomos šiame pokalbyje išsiųstos nuorodos.",
-  starredNone: "Nėra",
-  bannerView: "Peržiūrėti {name} banerį",
+  "starredNone": "Nėra",
+  "bannerView": "Peržiūrėti {name} banerį",
   "section.chat": "Pokalbio nustatymai",
   "section.privacy": "Privatumas ir sauga",
   "mute.offHint": "Garsai ir įspėjimai įjungti",
@@ -221,24 +228,24 @@ export const lt: Translation<typeof en> = {
   "export.hint": "Išsaugoti žinutes kaip tekstinį failą",
   "export.intro": "Šio pokalbio kopija tekstiniu failu",
   "export.count_one": "{count} žinutė",
-  "export.count_few": "{count} žinutės",
   "export.count_other": "{count} žinučių",
+  "export.count_few": "{count} žinutės",
   "export.range": "nuo {from} iki {to}",
   "export.preview": "Pokalbio žurnalas",
   "export.more_one": "Nerodoma {count} ankstesnė eilutė",
-  "export.more_few": "Nerodomos {count} ankstesnės eilutės",
   "export.more_other": "Nerodoma {count} ankstesnių eilučių",
+  "export.more_few": "Nerodomos {count} ankstesnės eilutės",
   "export.emptyTitle": "Eksportuoti dar nėra ko",
   "export.emptyText": "Kai šiame pokalbyje bus išsiųstos žinutės, jos čia atsiras kaip žurnalas.",
   "export.incText": "Kiekviena žinutė su siuntėju ir siuntimo laiku",
   "export.incEvents": "Grupės įvykiai, pvz., kas prisijungė ar išėjo",
   "export.incMedia": "Nuotraukos, vaizdo įrašai ir failai tik su pavadinimais",
   "export.incPrivate": "Išsaugoma šiame įrenginyje. Niekas apie tai nepranešama.",
-  addedTo: "Pridėjote {name} į {group}",
-  nameHint: "Visi grupės nariai mato naują pavadinimą ir eilutę, kad pakeitėte jį.",
-  nameSaved: "Grupės pavadinimas atnaujintas",
-  descriptionSaved: "Aprašymas atnaujintas",
-  descriptionRemoved: "Aprašymas pašalintas",
+  "addedTo": "Pridėjote {name} į {group}",
+  "nameHint": "Visi grupės nariai mato naują pavadinimą ir eilutę, kad pakeitėte jį.",
+  "nameSaved": "Grupės pavadinimas atnaujintas",
+  "descriptionSaved": "Aprašymas atnaujintas",
+  "descriptionRemoved": "Aprašymas pašalintas",
   "report.titleName": "Pranešti apie {name}",
   "report.introContact": "Kas negerai? Pasirinkite artimiausią priežastį. {name} nebus pranešta, kad pranešėte apie šį kontaktą.",
   "report.introGroup": "Kas negerai? Pasirinkite artimiausią priežastį. Grupei nebus pranešta, kad pranešėte apie ją.",
@@ -310,55 +317,54 @@ export const lt: Translation<typeof en> = {
   "delete.reportText": "Pasakykite Parley, kas negerai, tada ištrinkite pokalbį.",
   "delete.groupReport": "Pranešti, išeiti ir ištrinti",
   "delete.groupReportText": "Pasakykite Parley, kas negerai, prieš išeidami.",
-  "encryption.groupTitle": "Žinutės ir skambučiai šifruojami nuo galo iki galo",
-  "encryption.groupExplain": "Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai. Net Parley serveris to negali.",
-  "encryption.groupSealed": "Šifruojama nuo galo iki galo",
-  "encryption.groupMessages": "Žinutės, nuotraukos, vaizdo įrašai, balso žinutės ir dokumentai",
-  "encryption.groupPolls": "Apklausos ir bendrinamos vietos",
-  "encryption.groupCalls": "Balso ir vaizdo skambučiai",
-  "encryption.groupName": "Grupės pavadinimas ir aprašymas",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Pranešimai",
+  "notify.tone": "Žinutės tonas",
+  "notify.default": "Numatytasis ({name})",
+  "notify.silent": "Be garso",
+  "notify.silentHint": "Be garso ir vibracijos; pranešimai ateina tyliai",
+  "notify.play": "Paleisti: {name}",
+  "notify.vibrate": "Vibracija",
+  "notify.vibrateDefault": "Numatytoji",
+  "notify.vibrateOff": "Išjungta",
+  "notify.vibrateShort": "Trumpa",
+  "notify.vibrateLong": "Ilga",
+  "notify.vibrateNone": "Šis įrenginys nevibruoja dėl Parley. Pasirinkimas vis tiek taikomas jūsų telefone.",
+  "notify.vibrateHint": "Žinutė šiame pokalbyje taip vibruoja, kol Parley atidarytas, o jos pranešimai – ten, kur telefonas tai leidžia.",
+  "notify.summary": "{tone} · vibracija: {vibration}",
+  "notify.note": "Tik šiam pokalbiui, visuose jūsų įrenginiuose. Pranešimai, kai Parley uždarytas, naudoja paties telefono garsą ir ateina tyliai, kai pokalbis nustatytas „Be garso“.",
+  "common.title_one": "{count} bendra grupė",
+  "common.title_other": "{count} bendrų grupių",
+  "common.title_few": "{count} bendros grupės",
+  "common.title_many": "{count} bendros grupės",
+  "common.none": "Bendrų grupių nėra",
+  "common.create": "Sukurti grupę su {name}",
+  "common.all_one": "Žiūrėti visus ({count})",
+  "common.all_other": "Žiūrėti visus ({count})",
+  "common.all_few": "Žiūrėti visus ({count})",
+  "common.all_many": "Žiūrėti visus ({count})",
+  "common.less": "Rodyti mažiau",
+  "common.justYou": "Jūs ir {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reakcijos",
+  "encryption.groupOpen": "Dar neužšifruota nuo galo iki galo: grupės nuotrauka, kas yra grupėje ir kas yra jos administratoriai, taip pat kurios žinutės prisegtos (ne tai, ką jos sako).",
+  "encryption.tabCode": "Kodas",
+  "encryption.tabScan": "Nuskaityti",
+  "encryption.qrLabel": "Jūsų saugos numeris su {name} kaip QR kodas",
+  "encryption.explainScan": "Nuskaitykite kodą {name} telefone arba palyginkite numerius. Jei jie sutampa, šį pokalbį gali skaityti tik jūs abu.",
+  "encryption.verified": "Patvirtinta",
+  "encryption.unverify": "Išvalyti",
+  "encryption.markVerified": "Pažymėti kaip patvirtintą",
+  "encryption.pointCamera": "Nukreipkite kamerą į kodą {name} telefone",
+  "encryption.scanAgain": "Nuskaityti dar kartą",
+  "encryption.scan.match": "Saugos numeris patvirtintas",
+  "encryption.scan.matchBody": "Jis sutampa su {name} numeriu. Tarp jūsų dviejų niekas nesikiša.",
+  "encryption.scan.mismatch": "Numeriai nesutampa",
+  "encryption.scan.mismatchBody": "Įsitikinkite, kad tai kodas iš {name} pokalbio su jumis. Jei vienas iš jūsų ką tik prisijungė naujoje vietoje, uždarykite tai ir atidarykite dar kartą abiejuose telefonuose.",
+  "encryption.scan.other": "Tai nėra saugos numeris",
+  "encryption.scan.otherBody": "Paprašykite {name} atidaryti jūsų pokalbio saugos numerį ir parodyti kodą.",
+  "encryption.scan.noCamera": "Kamera nepasiekiama",
+  "encryption.scan.noCameraBody": "Leiskite Parley naudoti kamerą arba vietoj to palyginkite numerius su {name}.",
 };

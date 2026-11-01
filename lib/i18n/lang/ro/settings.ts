@@ -2,20 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ro: Translation<typeof en> = {
-  "appLock.biometric": "Deblocați cu amprenta sau fața",
-  "appLock.useBiometric": "Folosiți amprenta sau fața",
-  "appLock.biometricReason": "Deblocați Parley",
-  "import.media.clear": "Goliți fișierele media",
-  "import.media.clearTitle": "Ștergi fișierele media de pe toate dispozitivele tale?",
-  "import.media.clearText": "Fotografiile, videoclipurile și fișierele din această conversație vor fi șterse de pe toate dispozitivele tale. Mesajele rămân.",
-  "import.media.clearConfirm": "Goliți fișierele media",
-  "import.media.cleared": "Fișiere media șterse",
   "import.contacts.title": "Contacte dintr-un fișier",
   "import.contacts.text": "Folosește un fișier de contacte (.vcf) de pe telefon, din iCloud sau din Google Contacts.",
   "import.contacts.choose": "Alege un fișier de contacte",
   "import.contacts.count_one": "{count} contact cu număr",
-  "import.contacts.count_few": "{count} contacte cu număr",
   "import.contacts.count_other": "{count} de contacte cu număr",
+  "import.contacts.count_few": "{count} contacte cu număr",
   "import.contacts.find": "Găsește în Parley",
   "import.contacts.error": "Acest fișier nu are contacte cu număr.",
   "import.row.title": "Importă conversații",
@@ -24,11 +16,11 @@ export const ro: Translation<typeof en> = {
   "import.empty.title": "Nicio conversație importată",
   "import.empty.text": "Conversațiile pe care le imporți sunt criptate integral. Apar pe toate dispozitivele tale, iar Parley nu le poate citi.",
   "import.count_one": "{count} mesaj",
-  "import.count_few": "{count} mesaje",
   "import.count_other": "{count} de mesaje",
+  "import.count_few": "{count} mesaje",
   "import.files_one": "{count} fișier",
-  "import.files_few": "{count} fișiere",
   "import.files_other": "{count} de fișiere",
+  "import.files_few": "{count} fișiere",
   "import.choose": "Alege un fișier",
   "import.another": "Alege alt fișier",
   "import.reading": "Se citește fișierul…",
@@ -37,15 +29,15 @@ export const ro: Translation<typeof en> = {
   "import.review.me": "Care nume ești tu?",
   "import.review.notSure": "Nu sunt sigur",
   "import.review.import_one": "Importă {count} conversație",
-  "import.review.import_few": "Importă {count} conversații",
   "import.review.import_other": "Importă {count} de conversații",
+  "import.review.import_few": "Importă {count} conversații",
   "import.review.none": "Alege o conversație",
   "import.saving": "Se importă… {done} din {total}",
   "import.done.title": "Conversații importate",
   "import.done.text": "Sunt aici acum și ajung pe celelalte dispozitive pe măsură ce se sincronizează.",
   "import.missing_one": "{count} fișier nu era în export, așa că nu poate fi afișat.",
-  "import.missing_few": "{count} fișiere nu erau în export, așa că nu pot fi afișate.",
   "import.missing_other": "{count} de fișiere nu erau în export, așa că nu pot fi afișate.",
+  "import.missing_few": "{count} fișiere nu erau în export, așa că nu pot fi afișate.",
   "import.error.notExport": "Acesta nu este un export din WhatsApp sau Telegram.",
   "import.error.read": "Parley nu a putut citi fișierul.",
   "import.viewer.note": "Criptate integral. Parley nu poate citi aceste conversații, iar ele apar pe toate dispozitivele tale.",
@@ -59,18 +51,8 @@ export const ro: Translation<typeof en> = {
   "import.how.title": "Cum să exporți",
   "import.how.whatsapp": "În WhatsApp, deschide conversația și alege Exportă conversația. Alege Include fișiere media ca să aduci fotografiile și mesajele vocale, apoi salvează fișierul.",
   "import.how.telegram": "În Telegram Desktop, alege Exportă istoricul conversației și selectează JSON. Apoi alege aici fișierul respectiv.",
-  "chats.showUpdates": "Afișează actualizările",
-  "chats.showUpdatesOn": "Actualizările apar în lista ta de conversații",
-  "chats.showUpdatesOff": "Actualizările sunt ascunse din lista ta de conversații",
-  "notify.testAlert": "Trimite o alertă de test",
-  "notify.testAlertSub": "Trimite câte una pe fiecare dintre dispozitivele tale",
-  "notify.testAlertOff": "Activează mai întâi alertele de mai sus",
-  "notify.testAlertSend": "Trimite",
-  "notify.testSent": "Alerta de test a fost trimisă. Ar trebui să ajungă în câteva secunde.",
-  "notify.testNone": "Niciun dispozitiv nu este configurat pentru alerte încă.",
-  "notify.testBody": "Alertele funcționează pe acest dispozitiv.",
   "privacy.messagesQuestion": "Cine vă poate scrie",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Cei care nu vă pot trimite mesaje sunt informați atunci când încearcă să înceapă o conversație.",
   "privacy.noMessagesSub": "Nimeni nu poate începe o conversație cu dumneavoastră",
   "backup.sub": "Păstrați mesajele într-un fișier pe care îl deschide doar fraza de acces",
   "backup.saveTitle": "Salvați o copie de rezervă",
@@ -80,24 +62,145 @@ export const ro: Translation<typeof en> = {
   "backup.save": "Salvați copia de rezervă",
   "backup.saving": "Se creează copia de rezervă…",
   "backup.saved_one": "Am salvat o copie de rezervă pentru {count} mesaj.",
-  "backup.saved_few": "Am salvat o copie de rezervă pentru {count} mesaje.",
   "backup.saved_other": "Am salvat o copie de rezervă pentru {count} de mesaje.",
+  "backup.saved_few": "Am salvat o copie de rezervă pentru {count} mesaje.",
   "backup.restoreTitle": "Restaurați o copie de rezervă",
   "backup.restoreBody": "Alegeți un fișier de copie de rezervă și introduceți fraza de acces. Mesajele revin în acest browser, iar pagina se reîncarcă.",
   "backup.file": "Fișier de copie de rezervă",
   "backup.restore": "Restaurați",
   "backup.restoring": "Se restaurează…",
   "backup.restored_one": "{count} mesaj a fost restaurat. Se reîncarcă…",
-  "backup.restored_few": "{count} mesaje au fost restaurate. Se reîncarcă…",
   "backup.restored_other": "{count} de mesaje au fost restaurate. Se reîncarcă…",
-  back: "Înapoi la setări",
-  title: "Setări",
+  "backup.restored_few": "{count} mesaje au fost restaurate. Se reîncarcă…",
+  "section.chatBackup": "Copia de rezervă a conversațiilor",
+  "chatBackup.row": "Copia de rezervă a conversațiilor",
+  "chatBackup.rowOff": "Dezactivată",
+  "chatBackup.rowLast": "Ultima copie: {when}",
+  "chatBackup.rowNone": "Activată, prima copie nu s-a finalizat",
+  "chatBackup.offTitle": "Faceți o copie de rezervă a conversațiilor",
+  "chatBackup.offBody": "Recuperați-vă mesajele dacă pierdeți sau schimbați telefonul, fără să aveți nevoie de alt dispozitiv. Doar cheia dumneavoastră de recuperare sau cheia de acces poate deschide copia de rezervă. Parley nu poate.",
+  "chatBackup.turnOn": "Activați copia de rezervă",
+  "chatBackup.onTitle": "Conversațiile dumneavoastră au copie de rezervă",
+  "chatBackup.noneYetTitle": "Copia de rezervă este activată",
+  "chatBackup.noneYet": "Prima copie de rezervă nu s-a finalizat încă.",
+  "chatBackup.lastBackup": "Ultima copie de rezervă",
+  "chatBackup.size": "Dimensiune",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Creată pe acest dispozitiv",
+  "chatBackup.madeOn": "Creată pe {device}",
+  "chatBackup.otherDevice": "{device} creează copiile dumneavoastră de rezervă. Faceți o copie acum pentru ca ele să se creeze pe acest dispozitiv.",
+  "chatBackup.deviceGone": "Dispozitivul care crea copiile de rezervă s-a deconectat. Faceți o copie acum pentru a continua de pe acest dispozitiv.",
+  "chatBackup.olderOnServer": "Serverul Parley indică o copie mai veche decât ultima creată de acest dispozitiv, așa că acum este necesară una nouă.",
+  "chatBackup.backUpNow": "Faceți copie acum",
+  "chatBackup.preparing": "Se criptează mesajele dumneavoastră…",
+  "chatBackup.backingUp": "Se creează copia… {percent}",
+  "chatBackup.sent": "{size} trimiși, criptați cap-coadă",
+  "chatBackup.finishing": "Se finalizează…",
+  "chatBackup.doneToast": "Conversațiile dumneavoastră au fost salvate în copia de rezervă.",
+  "chatBackup.settings": "Copie de rezervă",
+  "chatBackup.frequency": "Copie de rezervă automată",
+  "chatBackup.daily": "Zilnic",
+  "chatBackup.dailySub": "O dată pe zi, cât timp Parley este deschis",
+  "chatBackup.weekly": "Săptămânal",
+  "chatBackup.weeklySub": "O dată pe săptămână, cât timp Parley este deschis",
+  "chatBackup.monthly": "Lunar",
+  "chatBackup.monthlySub": "O dată pe lună, cât timp Parley este deschis",
+  "chatBackup.off": "Dezactivată",
+  "chatBackup.offSub": "Doar când atingeți Faceți copie acum",
+  "chatBackup.videos": "Includeți videoclipurile",
+  "chatBackup.videosOn": "Videoclipurile se redau pe un telefon nou",
+  "chatBackup.videosOff": "Videoclipurile rămân blocate pe un telefon nou",
+  "chatBackup.wifi": "Copie de rezervă doar prin Wi-Fi",
+  "chatBackup.wifiOn": "Copiile automate așteaptă conexiunea Wi-Fi",
+  "chatBackup.wifiOff": "Copiile automate folosesc și datele mobile",
+  "chatBackup.settingsNote": "O copie de rezervă conține textul mesajelor și cheile pentru fotografii, videoclipuri și documente. Fișierele în sine rămân criptate pe serverul Parley, așa că o copie rămâne mică.",
+  "chatBackup.protection": "Criptare cap-coadă",
+  "chatBackup.byKey": "Protejată cu o cheie de recuperare",
+  "chatBackup.byKeySub": "Se deschide cu cheia dumneavoastră de 64 de cifre",
+  "chatBackup.byPasskey": "Protejată cu o cheie de acces",
+  "chatBackup.byPasskeySub": "Se deschide cu amprenta, fața sau blocarea ecranului",
+  "chatBackup.protectionNote": "Parley nu poate deschide copia de rezervă și nu îi poate reseta cheia. Fără cheia sau cheia de acces, copia nu poate fi restaurată.",
+  "chatBackup.changeTitle": "Schimbați protecția",
+  "chatBackup.changeKey": "Schimbați cheia de recuperare",
+  "chatBackup.changeKeySub": "Primiți o cheie nouă. Cea veche nu va mai funcționa.",
+  "chatBackup.usePasskey": "Folosiți în schimb o cheie de acces",
+  "chatBackup.usePasskeySub": "Deblocați-o cu amprenta, fața sau blocarea ecranului",
+  "chatBackup.useKey": "Folosiți în schimb o cheie de recuperare",
+  "chatBackup.useKeySub": "O cheie de 64 de cifre care funcționează pe orice telefon",
+  "chatBackup.changeNote": "Copia de rezervă este criptată din nou imediat. Vechea protecție încetează să funcționeze după aceea.",
+  "chatBackup.restoreRow": "Restaurați din copia de rezervă",
+  "chatBackup.restoreRowSub": "Aduceți pe acest dispozitiv mesajele din copia de rezervă",
+  "chatBackup.fileGroup": "Fișier de copie de rezervă",
+  "chatBackup.fileRow": "Fișier de copie de rezervă",
+  "chatBackup.turnOff": "Dezactivați copia de rezervă",
+  "chatBackup.turnOffSub": "Șterge copia de rezervă de pe serverul Parley",
+  "chatBackup.turnOffTitle": "Dezactivați copia de rezervă a conversațiilor?",
+  "chatBackup.turnOffBody": "Copia de rezervă este ștearsă acum de pe serverul Parley. Mesajele de pe dispozitivele dumneavoastră rămân.",
+  "chatBackup.turnOffAction": "Dezactivați",
+  "chatBackup.turnedOff": "Copia de rezervă a conversațiilor este dezactivată. Copia a fost ștearsă.",
+  "chatBackup.protectTitle": "Protejați copia de rezervă",
+  "chatBackup.protectBody": "Alegeți ce deschide copia de rezervă. Parley nu o poate deschide și nu o poate reseta pentru dumneavoastră.",
+  "chatBackup.passkeyOption": "Cheie de acces",
+  "chatBackup.passkeyOptionSub": "Amprenta, fața sau blocarea ecranului. Ideal când cheile de acces vă urmează pe un telefon nou.",
+  "chatBackup.passkeyNo": "Acest browser nu poate bloca o copie de rezervă cu o cheie de acces.",
+  "chatBackup.keyOption": "Cheie de recuperare de 64 de cifre",
+  "chatBackup.keyOptionSub": "Notați-o sau păstrați-o într-un manager de parole. Funcționează pe orice telefon.",
+  "chatBackup.recommended": "Recomandat",
+  "chatBackup.continue": "Continuați",
+  "chatBackup.keyTitle": "Cheia dumneavoastră de recuperare",
+  "chatBackup.keyBody": "Notați-o sau salvați-o într-un loc sigur, departe de acest telefon. Veți avea nevoie de ea pentru a restaura conversațiile, iar Parley nu o poate afișa din nou.",
+  "chatBackup.keyAria": "Cheie de recuperare, 16 grupuri de câte 4 cifre",
+  "chatBackup.copy": "Copiați",
+  "chatBackup.copied": "Cheie copiată. Lipiți-o într-un loc sigur.",
+  "chatBackup.download": "Salvați ca fișier",
+  "chatBackup.saved": "Am salvat-o",
+  "chatBackup.group": "Grupul {n}",
+  "chatBackup.groupDigits": "Grupul {n}: {digits}",
+  "chatBackup.confirmTitle": "Confirmați cheia",
+  "chatBackup.confirmBody": "Introduceți grupurile {a} și {b} din cheia de recuperare, ca să fiți sigur că o aveți.",
+  "chatBackup.confirmWrong": "Nu se potrivește cu cheia dumneavoastră. Verificați cele două grupuri și încercați din nou.",
+  "chatBackup.showAgain": "Afișați cheia",
+  "chatBackup.confirm": "Activați copia de rezervă",
+  "chatBackup.confirmChange": "Folosiți cheia nouă",
+  "chatBackup.passkeyWaiting": "Folosiți cheia de acces pentru a bloca copia de rezervă…",
+  "chatBackup.passkeyName": "Copia de rezervă a conversațiilor",
+  "chatBackup.keyFileTitle": "Copia de rezervă a conversațiilor Parley: cheia de recuperare pentru @{handle}",
+  "chatBackup.keyFileNote": "Păstrați acest lucru într-un loc sigur, departe de telefon. Deschide copia de rezervă a conversațiilor, iar Parley nu o poate reseta.",
+  "chatBackup.restoreTitle": "Restaurați conversațiile",
+  "chatBackup.restoreFrom": "Copie de rezervă din {when}",
+  "chatBackup.restoreSize": "{size}, creată pe {device}",
+  "chatBackup.restoreBody": "Introduceți cheia de recuperare pe care ați salvat-o când ați activat copia de rezervă.",
+  "chatBackup.restorePasskeyBody": "Această copie de rezervă este blocată cu o cheie de acces. Folosiți-o pentru a restaura conversațiile.",
+  "chatBackup.keyLabel": "Cheie de recuperare",
+  "chatBackup.keyPlaceholder": "64 de cifre",
+  "chatBackup.keyCount": "{count} din 64 de cifre",
+  "chatBackup.restore": "Restaurați",
+  "chatBackup.restorePasskey": "Restaurați cu cheie de acces",
+  "chatBackup.notNow": "Nu acum",
+  "chatBackup.checking": "Se verifică cheia…",
+  "chatBackup.downloading": "{got} din {total}",
+  "chatBackup.restoring": "Se restaurează… {percent}",
+  "chatBackup.restoredTitle": "Conversații restaurate",
+  "chatBackup.restored_one": "{count} mesaj a revenit din copia de rezervă.",
+  "chatBackup.restored_other": "{count} de mesaje au revenit din copia de rezervă.",
+  "chatBackup.restored_few": "{count} mesaje au revenit din copia de rezervă.",
+  "chatBackup.restoredNone": "Tot ce se afla în copia de rezervă era deja pe acest dispozitiv.",
+  "chatBackup.restoredNote": "Un mesaj sosit după {when} afișează „Se așteaptă acest mesaj” până când atingeți Cereți din nou, astfel încât telefonul expeditorului să îl trimită din nou.",
+  "chatBackup.close": "Gata",
+  "chatBackup.unlockTitle": "Creați copia de pe acest dispozitiv",
+  "chatBackup.unlockBody": "Introduceți cheia de recuperare o singură dată, pentru ca acest dispozitiv să poată crea copiile de rezervă.",
+  "chatBackup.unlockPasskeyBody": "Folosiți cheia de acces o singură dată, pentru ca acest dispozitiv să poată crea copiile de rezervă.",
+  "chatBackup.unlock": "Continuați",
+  "chatBackup.unlockPasskey": "Folosiți cheia de acces",
+  "chatBackup.offerOther": "Puteți aproba acest dispozitiv și de pe un telefon sau computer conectat.",
+  "back": "Înapoi la setări",
+  "title": "Setări",
   "section.account": "Cont",
   "section.privacy": "Confidențialitate",
   "section.devices": "Dispozitive conectate",
   "section.chats": "Conversații",
   "section.notifications": "Notificări",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Accesibilitate",
   "section.storage": "Datele dumneavoastră",
   "section.help": "Ajutor și despre",
@@ -134,6 +237,26 @@ export const ro: Translation<typeof en> = {
   "profile.hint": "Atingeți numele, linia sau bannerul pentru a le schimba.",
   "profile.bannerUpdated": "Bannerul a fost actualizat",
   "profile.bannerRemoved": "Bannerul a fost eliminat",
+  "qr.open": "Cod QR",
+  "qr.title": "Cod QR",
+  "qr.mine": "Codul meu",
+  "qr.scan": "Scanați codul",
+  "qr.contact": "Contact Parley",
+  "qr.codeLabel": "Cod QR pentru a-i trimite un mesaj lui {name} pe Parley",
+  "qr.private": "Codul dumneavoastră QR este privat. Oricine cu care îl distribuiți îl poate scana ca să vă trimită mesaje, chiar dacă doar contactele dumneavoastră vă pot scrie.",
+  "qr.copyLink": "Copiați linkul",
+  "qr.copied": "Linkul a fost copiat",
+  "qr.shareText": "Trimiteți-i un mesaj lui {name} pe Parley",
+  "qr.reset": "Resetați codul QR",
+  "qr.resetTitle": "Resetați codul QR?",
+  "qr.resetBody": "Codul QR și linkul actuale nu vor mai funcționa. Oricine le are va avea nevoie de noul dumneavoastră cod.",
+  "qr.resetAction": "Resetați",
+  "qr.resetDone": "Codul QR a fost resetat",
+  "qr.pointCamera": "Îndreptați camera spre un cod QR Parley",
+  "qr.scanHint": "Scanați codul QR Parley al cuiva ca să vedeți cine este și să-i trimiteți un mesaj.",
+  "qr.fromPhoto": "Scanați dintr-o fotografie",
+  "qr.scanAgain": "Scanați din nou",
+  "qr.reading": "Se citește fotografia…",
   "bump.open": "Atingere pentru a partaja",
   "bump.title": "Atingere pentru a partaja",
   "bump.listenTitle": "Atingeți telefoanele unul de altul",
@@ -190,7 +313,7 @@ export const ro: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parola pentru dezactivarea verificării în doi pași",
   "twoStep.turnOff": "Dezactivați",
   "twoStep.turnOffButton": "Dezactivați verificarea în doi pași",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Adăugați această cheie într-o aplicație de autentificare, apoi introduceți codul din șase cifre afișat.",
   "twoStep.copyKey": "Copiați cheia de configurare",
   "twoStep.keyCopied": "Cheia de configurare a fost copiată",
   "twoStep.codePlaceholder": "Cod de 6 cifre",
@@ -222,17 +345,27 @@ export const ro: Translation<typeof en> = {
   "visibility.nobody": "Nimeni",
   "privacy.lastSeen": "Ultima dată online",
   "privacy.lastSeenQuestion": "Cine poate vedea când ați fost online ultima dată",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Dacă alegeți Nimeni, nici dumneavoastră nu veți vedea ultima dată online a celorlalți.",
   "privacy.photo": "Fotografia de profil",
   "privacy.photoQuestion": "Cine vă poate vedea fotografia de profil",
   "privacy.about": "Despre",
   "privacy.aboutQuestion": "Cine vă poate vedea rubrica Despre",
   "privacy.groups": "Grupuri",
   "privacy.groupsQuestion": "Cine vă poate adăuga în grupuri",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Cei care nu vă pot adăuga vă pot trimite în schimb un link pentru a se alătura.",
   "privacy.calls": "Apeluri",
+  "privacy.callFiltering": "Apeluri de la persoane necunoscute",
+  "privacy.callFilteringNote": "Apelurile de la contactele dumneavoastră sună întotdeauna.",
+  "privacy.filterNever": "Sună ca de obicei",
+  "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
+  "privacy.filterAsk": "Întrebați de ce sună",
+  "privacy.filterAskSub": "Aceștia spun cine sunt și de ce sună înainte ca apelul să sune.",
   "privacy.silenceCalls": "Dezactivați sunetul apelurilor necunoscute",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Nu sună și apar ca apeluri pierdute.",
+  "privacy.protectIp": "Protejați adresa IP în apeluri",
+  "privacy.protectIpSub": "Apelurile trec prin releul Parley, așa că adresa dumneavoastră IP rămâne ascunsă.",
+  "privacy.cameraEffects": "Permiteți efectele camerei",
+  "privacy.cameraEffectsSub": "Filtre și fundaluri în apelurile video.",
   "privacy.messages": "Mesaje",
   "privacy.readReceipts": "Confirmări de citire",
   "privacy.readReceiptsSub": "Bife albastre când ați citit un mesaj",
@@ -256,7 +389,7 @@ export const ro: Translation<typeof en> = {
   "devices.othersDone": "Celelalte dispozitive au fost deconectate",
   "devices.signOutAll": "Deconectați-vă de pe toate celelalte dispozitive",
   "devices.label": "{browser} pe {os}",
-  "devices.browser": "Browser",
+  "devices.browser": "Browser", // en
   "devices.unknownOs": "Dispozitiv necunoscut",
   "timer.off": "Dezactivat",
   "timer.offSub": "Mesajele rămân până le șterge cineva",
@@ -275,11 +408,14 @@ export const ro: Translation<typeof en> = {
   "chats.timerOffSub": "Dezactivat. Conversațiile noi își păstrează mesajele",
   "chats.timerOn": "Conversațiile noi încep cu {length}",
   "chats.timerOff": "Conversațiile noi își păstrează mesajele",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Fiecare conversație își poate schimba propriul temporizator din ecranul de informații.",
   "chats.archive": "Arhivă",
   "chats.keepArchived": "Păstrați conversațiile arhivate",
   "chats.keepArchivedOn": "Mesajele noi nu le dezarhivează",
   "chats.keepArchivedOff": "Mesajele noi le aduc înapoi",
+  "chats.showUpdates": "Afișează actualizările",
+  "chats.showUpdatesOn": "Actualizările apar în lista ta de conversații",
+  "chats.showUpdatesOff": "Actualizările sunt ascunse din lista ta de conversații",
   "chats.links": "Linkuri",
   "chats.linkPreviews": "Previzualizări de linkuri",
   "chats.linkPreviewsOn": "Carduri pentru linkurile web din conversații",
@@ -287,8 +423,8 @@ export const ro: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcrierile mesajelor vocale",
   "chats.voiceTranscriptsOn": "Mesajele vocale primesc o versiune scrisă, trimisă împreună cu ele.",
   "chats.voiceTranscriptsOff": "Mesajele vocale sunt trimise fără o versiune scrisă.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome și Edge trimit sunetul către serviciul lor de recunoaștere vocală. Alte browsere nu trimit text.",
+  "chats.linkPreviewsNote": "Serverul Parley preia o singură dată fiecare link pentru a crea cardul.",
   "chats.history": "Istoric",
   "chats.clearAll": "Goliți toate conversațiile",
   "chats.clearAllSub": "Goliți fiecare conversație. Conversațiile rămân în lista dumneavoastră.",
@@ -297,8 +433,8 @@ export const ro: Translation<typeof en> = {
   "chats.clearAllAction": "Goliți tot",
   "chats.cleared": "Toate conversațiile au fost golite",
   "locked.count_one": "{count} conversație, deschisă cu PIN-ul dumneavoastră",
-  "locked.count_few": "{count} conversații, deschise cu PIN-ul dumneavoastră",
   "locked.count_other": "{count} de conversații, deschise cu PIN-ul dumneavoastră",
+  "locked.count_few": "{count} conversații, deschise cu PIN-ul dumneavoastră",
   "locked.none": "Nicio conversație blocată momentan",
   "locked.start": "Blocați o conversație din ecranul ei de informații ca să începeți",
   "locked.show": "Afișare în lista de conversații",
@@ -309,6 +445,7 @@ export const ro: Translation<typeof en> = {
   "locked.changePinSub": "PIN-ul care deschide fiecare conversație blocată",
   "locked.turnOff": "Dezactivați blocarea conversațiilor",
   "locked.turnOffSub": "Deblocați fiecare conversație și uitați PIN-ul",
+  "locked.note": "Blocarea conversațiilor ascunde conversațiile de pe ecranele dumneavoastră, iar notificările lor nu afișează nume sau text. Conversațiile blocate sunt criptate cap-coadă ca orice altă conversație; PIN-ul doar le ascunde pe acest dispozitiv.",
   "locked.currentPin": "Introduceți PIN-ul actual",
   "locked.currentPinHint": "Cel pe care îl folosiți pentru a deschide conversațiile blocate.",
   "locked.newPin": "Alegeți un PIN nou",
@@ -323,6 +460,13 @@ export const ro: Translation<typeof en> = {
   "notify.pushOff": "Notificările sunt dezactivate pentru acest browser",
   "notify.closedOn": "Active pentru acest browser, chiar și când Parley este închis",
   "notify.closedOff": "Primiți mesaje și apeluri pe acest browser când Parley este închis",
+  "notify.testAlert": "Trimite o alertă de test",
+  "notify.testAlertSub": "Trimite câte una pe fiecare dintre dispozitivele tale",
+  "notify.testAlertOff": "Activează mai întâi alertele de mai sus",
+  "notify.testAlertSend": "Trimite",
+  "notify.testSent": "Alerta de test a fost trimisă. Ar trebui să ajungă în câteva secunde.",
+  "notify.testNone": "Niciun dispozitiv nu este configurat pentru alerte încă.",
+  "notify.testBody": "Alertele funcționează pe acest dispozitiv.",
   "notify.blocked": "Blocate în setările site-urilor din browser",
   "notify.closedUnsupported": "Acest browser nu poate afișa alerte când Parley este închis",
   "notify.messages": "Mesaje",
@@ -331,99 +475,7 @@ export const ro: Translation<typeof en> = {
   "notify.groupsSub": "Mesaje noi în grupuri și în anunțuri",
   "notify.calls": "Apeluri",
   "notify.callsSub": "Apeluri vocale și video primite",
-  "notify.previews": "Afișați previzualizările",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Sunete",
-  "notify.soundsSub": "Un sunet la fiecare alertă",
-  "notify.permGranted": "Active cât timp Parley este deschis într-o altă filă",
-  "notify.permUnsupported": "Nu este acceptat în acest browser",
-  "notify.permDefault": "Permiteți ca alertele să apară când sunteți în altă parte",
-  "notify.desktop": "Alerte pe desktop",
-  "notify.allow": "Permiteți",
-  "notify.on": "Activat",
-  "notify.off": "Dezactivat",
-  "notify.closed": "Alerte când Parley este închis",
-  "notify.sendFor": "Trimiteți-mi alerte pentru",
-  "notify.tone": "Tonul mesajelor",
-  "notify.play": "Redați {tone}",
-  "notify.toneOn": "Se redă când sosește un mesaj cât timp Parley este deschis, dacă conversația nu este pe ecran sau silențioasă.",
-  "notify.toneOff": "Sunetele sunt dezactivate, așa că mesajele sosesc în liniște. Activați Sunetele mai sus ca să auziți acest ton.",
-  "notify.footer": "Alertele de pe desktop apar cât timp Parley este deschis într-o filă din fundal. Alertele când Parley este închis se setează pentru fiecare browser. Pe iPhone și iPad, adăugați mai întâi Parley pe ecranul de pornire, apoi activați-le acolo.",
-  "tone.glass": "Sticlă",
-  "tone.glassHint": "Două atingeri luminoase",
-  "tone.pop": "Pop",
-  "tone.popHint": "Un bip scurt, ascendent",
-  "tone.chime": "Clopoțel",
-  "tone.chimeHint": "Trei note ascendente",
-  "tone.drop": "Picătură",
-  "tone.dropHint": "O picătură de apă care cade",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Salvat pentru contul dumneavoastră",
-  "storage.chats": "Conversații",
-  "storage.texts": "Mesaje text",
-  "storage.media": "Fotografii, mesaje vocale și autocolante",
-  "storage.documents": "Documente",
-  "storage.none": "Niciunul",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Stări",
-  "storage.statusesValue": "{mine} ale dumneavoastră · {others} de la alții",
-  "storage.calls": "Intrări în jurnalul de apeluri",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Animații și contrast",
-  "a11y.reduceMotion": "Reduceți animațiile",
-  "a11y.reduceMotionSub": "Dezactivează majoritatea animațiilor",
-  "a11y.highContrast": "Contrast ridicat",
-  "a11y.highContrastSub": "Margini și text mai accentuate",
-  "a11y.textSize": "Mărimea textului",
-  "a11y.sizeDefault": "Implicită",
-  "a11y.sizeLarger": "Mai mare",
-  "a11y.sizeLargest": "Cea mai mare",
-  "a11y.textNote": "Textul crește în toată aplicația.",
-  "help.shortcutsSub": "Căutare, conversație nouă, arhivate, trimitere",
-  "help.questions": "Întrebări frecvente",
-  "help.q1": "Cum găsesc pe cineva?",
-  "help.a1": "Atingeți butonul de scriere din Conversații și căutați după nume, nume de utilizator sau număr de telefon. Cineva apare doar dacă are un cont Parley.",
-  "help.q2": "Cum încep un grup?",
-  "help.a2": "Atingeți butonul de scriere, alegeți Grup nou, selectați persoanele, apoi dați-i un nume.",
-  "help.q3": "Ce sunt comunitățile?",
-  "help.a3": "O comunitate are un canal de anunțuri în care postează doar administratorii ei, plus orice grupuri pornite de membrii săi. Alăturați-vă uneia din secțiunea Comunități.",
-  "help.q4": "Cum funcționează apelurile programate?",
-  "help.q5": "Cum funcționează apelurile de grup?",
-  "help.q6": "Cum ascund o conversație?",
-  "help.a6": "Deschideți ecranul ei de informații și activați Blocarea conversației. Conversația trece în Conversații blocate, din partea de sus a Conversațiilor, care se deschide cu PIN-ul dumneavoastră.",
-  "help.version": "Parley {version}",
-  "home.pick": "Alegeți o secțiune ca să vedeți și să modificați setările ei.",
-  "chats.theme": "Tema conversației",
-  "wallpaper.plain": "Simplă",
-  "wallpaper.photo": "Fotografia dumneavoastră",
-  "wallpaper.upload": "Încărcați o fotografie",
-  "wallpaper.change": "Schimbați fotografia",
-  "wallpaper.uploading": "Se încarcă fotografia…",
-  "wallpaper.photoSet": "Fotografia a fost setată ca temă a conversației",
-  "wallpaper.photoRemoved": "Fotografia a fost eliminată",
-  "wallpaper.remove": "Eliminați fotografia",
-  "privacy.seen": "Ce văd ceilalți",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Oricine este pe Parley",
-  "privacy.contactsSub": "Persoane cu care ați vorbit sau ați sunat",
-  "privacy.hiddenSub": "Ascuns pentru toată lumea",
-  "privacy.noAddSub": "Nimeni nu vă poate adăuga",
-  "privacy.photoNote": "Persoanele care nu vă pot vedea fotografia văd inițialele dumneavoastră.",
-  "privacy.blockedTitle": "Blocate",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Pentru a bloca pe cineva, deschideți informațiile conversației cu acea persoană.",
-  "privacy.unblock": "Deblocați",
-  "privacy.unblockName": "Deblocați pe {name}",
-  "notify.style": "Stilul alertelor",
-  "notify.reactions": "Reacții",
-  "notify.reactionsSub": "Când cineva reacționează la mesajul dvs.",
-  "chats.callLog": "Istoric apeluri",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Istoricul apelurilor se păstrează până când este șters",
-  "chats.callLogOn": "Jurnalele de apeluri se șterg după {length}",
-  "chats.fullQuality": "Trimite fotografiile în calitate maximă",
-  "chats.fullQualitySub": "Fotografiile își păstrează dimensiunea și detaliile",
+  "clockOff": "Ceasul dispozitivului dvs. are o diferență de {minutes} minute, așa că orele mesajelor pe care le trimiteți pot fi greșite. Activați data și ora automate din setările dispozitivului.",
   "appLock.title": "Blocarea aplicației",
   "appLock.note": "Cere un PIN pentru a deschide Parley pe acest dispozitiv. Nu este blocarea telefonului dvs. Se păstrează doar pe acest dispozitiv și blochează ecranul; conversațiile rămân neschimbate.",
   "appLock.onSub": "Activat. Parley cere PIN-ul după ce ați fost plecat un timp",
@@ -451,13 +503,61 @@ export const ro: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley este blocat",
   "appLock.lockedSub": "Introduceți PIN-ul blocării aplicației pentru a-l deschide",
   "appLock.unlock": "Deblocați",
-  "clockOff": "Ceasul dispozitivului dvs. are o diferență de {minutes} minute, așa că orele mesajelor pe care le trimiteți pot fi greșite. Activați data și ora automate din setările dispozitivului.",
-  "home.invite": "Invită un prieten",
-  "home.inviteSub": "Trimite cuiva linkul către Parley",
-  "home.inviteText": "Alătură-te mie pe Parley",
-  "help.feedbackSub": "Spune echipei ce funcționează și ce nu",
-  "help.privacy": "Politica de confidențialitate",
-  "help.privacySub": "Cum tratează Parley datele tale",
+  "appLock.biometric": "Deblocați cu amprenta sau fața",
+  "appLock.useBiometric": "Folosiți amprenta sau fața",
+  "appLock.biometricReason": "Deblocați Parley",
+  "import.media.clear": "Goliți fișierele media",
+  "import.media.clearTitle": "Ștergi fișierele media de pe toate dispozitivele tale?",
+  "import.media.clearText": "Fotografiile, videoclipurile și fișierele din această conversație vor fi șterse de pe toate dispozitivele tale. Mesajele rămân.",
+  "import.media.clearConfirm": "Goliți fișierele media",
+  "import.media.cleared": "Fișiere media șterse",
+  "chats.callLog": "Istoric apeluri",
+  "chats.fullQuality": "Trimite fotografiile în calitate maximă",
+  "chats.fullQualitySub": "Fotografiile își păstrează dimensiunea și detaliile",
+  "chats.callLogOff": "Istoricul apelurilor se păstrează până când este șters",
+  "chats.callLogOn": "Jurnalele de apeluri se șterg după {length}",
+  "chats.callLogNote": "Apelurile mai vechi sunt șterse automat.",
+  "notify.reactions": "Reacții",
+  "notify.reactionsSub": "Când cineva reacționează la mesajul dvs.",
+  "notify.previews": "Afișați previzualizările",
+  "notify.previewsSub": "Afișați textul mesajelor noi în alertă",
+  "notify.sounds": "Sunete",
+  "notify.soundsSub": "Un sunet la fiecare alertă",
+  "notify.permGranted": "Active cât timp Parley este deschis într-o altă filă",
+  "notify.permUnsupported": "Nu este acceptat în acest browser",
+  "notify.permDefault": "Permiteți ca alertele să apară când sunteți în altă parte",
+  "notify.desktop": "Alerte pe desktop",
+  "notify.allow": "Permiteți",
+  "notify.on": "Activat",
+  "notify.off": "Dezactivat",
+  "notify.closed": "Alerte când Parley este închis",
+  "notify.sendFor": "Trimiteți-mi alerte pentru",
+  "notify.tone": "Tonul mesajelor",
+  "notify.play": "Redați {tone}",
+  "notify.toneOn": "Se redă când sosește un mesaj cât timp Parley este deschis, dacă conversația nu este pe ecran sau silențioasă.",
+  "notify.toneOff": "Sunetele sunt dezactivate, așa că mesajele sosesc în liniște. Activați Sunetele mai sus ca să auziți acest ton.",
+  "notify.footer": "Alertele de pe desktop apar cât timp Parley este deschis într-o filă din fundal. Alertele când Parley este închis se setează pentru fiecare browser. Pe iPhone și iPad, adăugați mai întâi Parley pe ecranul de pornire, apoi activați-le acolo.",
+  "tone.glass": "Sticlă",
+  "tone.glassHint": "Două atingeri luminoase",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Un bip scurt, ascendent",
+  "tone.chime": "Clopoțel",
+  "tone.chimeHint": "Trei note ascendente",
+  "tone.drop": "Picătură",
+  "tone.dropHint": "O picătură de apă care cade",
+  "tone.silent": "Silențios",
+  "tone.silentHint": "Fără sunet",
+  "storage.saved": "Salvat pentru contul dumneavoastră",
+  "storage.chats": "Conversații",
+  "storage.texts": "Mesaje text",
+  "storage.media": "Fotografii, mesaje vocale și autocolante",
+  "storage.documents": "Documente",
+  "storage.none": "Niciunul",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Stări",
+  "storage.statusesValue": "{mine} ale dumneavoastră · {others} de la alții",
+  "storage.calls": "Intrări în jurnalul de apeluri",
+  "storage.note": "Conversațiile se află pe serverul Parley, așa că fiecare dispozitiv pe care vă conectați le afișează.",
   "storage.sent": "Trimise",
   "storage.received": "Primite",
   "storage.mediaSent": "Fotografii, videoclipuri, mesaje vocale și fișiere trimise",
@@ -465,313 +565,226 @@ export const ro: Translation<typeof en> = {
   "storage.lessData": "Folosește mai puține date pentru apeluri",
   "storage.lessDataOn": "Calitate mai mică, mai puține date",
   "storage.lessDataOff": "Calitate maximă",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Reduce calitatea apelurilor pentru ca acestea să folosească mai puține date mobile.",
   "storage.usage": "Utilizarea rețelei",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Protejați adresa IP în apeluri",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Permiteți efectele camerei",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Apeluri de la persoane necunoscute",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Sună ca de obicei",
-  "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
-  "privacy.filterAsk": "Întrebați de ce sună",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "Numele și fotografia dumneavoastră, conversațiile de adus și notificările",
-  "help.a4": "Deschideți Apeluri și atingeți Programați sau atingeți Programați în informațiile unei persoane. Alegeți cu cine, ziua și ora. Parley vă amintește cu cinci minute înainte, iar apelul începe de pe cardul lui din secțiunea Programate.",
-  "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 16 persoane.",
-  "locked.note": "Blocarea conversațiilor ascunde conversațiile de pe ecranele dumneavoastră, iar notificările lor nu afișează nume sau text. Conversațiile blocate sunt criptate cap-coadă ca orice altă conversație; PIN-ul doar le ascunde pe acest dispozitiv.",
-  "qr.open": "Cod QR",
-  "qr.title": "Cod QR",
-  "qr.mine": "Codul meu",
-  "qr.scan": "Scanați codul",
-  "qr.contact": "Contact Parley",
-  "qr.codeLabel": "Cod QR pentru a-i trimite un mesaj lui {name} pe Parley",
-  "qr.private": "Codul dumneavoastră QR este privat. Oricine cu care îl distribuiți îl poate scana ca să vă trimită mesaje, chiar dacă doar contactele dumneavoastră vă pot scrie.",
-  "qr.copyLink": "Copiați linkul",
-  "qr.copied": "Linkul a fost copiat",
-  "qr.shareText": "Trimiteți-i un mesaj lui {name} pe Parley",
-  "qr.reset": "Resetați codul QR",
-  "qr.resetTitle": "Resetați codul QR?",
-  "qr.resetBody": "Codul QR și linkul actuale nu vor mai funcționa. Oricine le are va avea nevoie de noul dumneavoastră cod.",
-  "qr.resetAction": "Resetați",
-  "qr.resetDone": "Codul QR a fost resetat",
-  "qr.pointCamera": "Îndreptați camera spre un cod QR Parley",
-  "qr.scanHint": "Scanați codul QR Parley al cuiva ca să vedeți cine este și să-i trimiteți un mesaj.",
-  "qr.fromPhoto": "Scanați dintr-o fotografie",
-  "qr.scanAgain": "Scanați din nou",
-  "qr.reading": "Se citește fotografia…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Contorizat din {date}. Apelurile nu sunt incluse.",
+  "storage.resetUsage": "Resetați statisticile",
+  "storage.power": "Economisire energie",
+  "storage.powerOff": "Dezactivat",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Automat",
+  "storage.powerNote": "Oprește majoritatea animațiilor și a imaginilor pentru ca Parley să consume mai puțină baterie.",
+  "storage.powerAutoNote": "Se activează singur cât timp bateria este sub {percent} și nu se încarcă.",
+  "storage.powerAutoNow": "Activat acum: bateria este la {percent}.",
+  "storage.powerAutoUnknown": "Acest browser nu indică nivelul bateriei, așa că opțiunea Automat rămâne dezactivată aici.",
+  "a11y.motion": "Animații și contrast",
+  "a11y.reduceMotion": "Reduceți animațiile",
+  "a11y.reduceMotionSub": "Dezactivează majoritatea animațiilor",
+  "a11y.highContrast": "Contrast ridicat",
+  "a11y.highContrastSub": "Margini și text mai accentuate",
+  "a11y.textSize": "Mărimea textului",
+  "a11y.sizeDefault": "Implicită",
+  "a11y.sizeLarger": "Mai mare",
+  "a11y.sizeLargest": "Cea mai mare",
+  "a11y.textNote": "Textul crește în toată aplicația.",
+  "help.setupSub": "Numele și fotografia dumneavoastră, conversațiile de adus și notificările",
+  "help.shortcutsSub": "Căutare, conversație nouă, arhivate, trimitere",
+  "help.questions": "Întrebări frecvente",
+  "help.q1": "Cum găsesc pe cineva?",
+  "help.a1": "Atingeți butonul de scriere din Conversații și căutați după nume, nume de utilizator sau număr de telefon. Cineva apare doar dacă are un cont Parley.",
+  "help.q2": "Cum încep un grup?",
+  "help.a2": "Atingeți butonul de scriere, alegeți Grup nou, selectați persoanele, apoi dați-i un nume.",
+  "help.q3": "Ce sunt comunitățile?",
+  "help.a3": "O comunitate are un canal de anunțuri în care postează doar administratorii ei, plus orice grupuri pornite de membrii săi. Alăturați-vă uneia din secțiunea Comunități.",
+  "help.q4": "Cum funcționează apelurile programate?",
+  "help.a4": "Deschideți Apeluri și atingeți Programați sau atingeți Programați în informațiile unei persoane. Alegeți cu cine, ziua și ora. Parley vă amintește cu cinci minute înainte, iar apelul începe de pe cardul lui din secțiunea Programate.",
+  "help.q5": "Cum funcționează apelurile de grup?",
+  "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 16 persoane.",
+  "help.q6": "Cum ascund o conversație?",
+  "help.a6": "Deschideți ecranul ei de informații și activați Blocarea conversației. Conversația trece în Conversații blocate, din partea de sus a Conversațiilor, care se deschide cu PIN-ul dumneavoastră.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Alegeți o secțiune ca să vedeți și să modificați setările ei.",
+  "chats.theme": "Tema conversației",
+  "wallpaper.plain": "Simplă",
+  "wallpaper.photo": "Fotografia dumneavoastră",
+  "wallpaper.upload": "Încărcați o fotografie",
+  "wallpaper.change": "Schimbați fotografia",
+  "wallpaper.uploading": "Se încarcă fotografia…",
+  "wallpaper.photoSet": "Fotografia a fost setată ca temă a conversației",
+  "wallpaper.photoRemoved": "Fotografia a fost eliminată",
+  "wallpaper.remove": "Eliminați fotografia",
+  "privacy.seen": "Ce văd ceilalți",
+  "privacy.seenNote": "Contactele mele sunt persoanele cu care ați conversat sau pe care le-ați sunat.",
+  "privacy.everyoneSub": "Oricine este pe Parley",
+  "privacy.contactsSub": "Persoane cu care ați vorbit sau ați sunat",
+  "privacy.hiddenSub": "Ascuns pentru toată lumea",
+  "privacy.noAddSub": "Nimeni nu vă poate adăuga",
+  "privacy.photoNote": "Persoanele care nu vă pot vedea fotografia văd inițialele dumneavoastră.",
+  "privacy.blockedTitle": "Blocate",
+  "privacy.blockedNote": "Persoanele blocate nu vă pot trimite mesaje, nu vă pot suna și nu vă pot vedea profilul.",
+  "privacy.howToBlock": "Pentru a bloca pe cineva, deschideți informațiile conversației cu acea persoană.",
+  "privacy.unblock": "Deblocați",
+  "privacy.unblockName": "Deblocați pe {name}",
+  "notify.style": "Stilul alertelor",
+  "home.invite": "Invită un prieten",
+  "home.inviteSub": "Trimite cuiva linkul către Parley",
+  "home.inviteText": "Alătură-te mie pe Parley",
+  "help.feedbackSub": "Spune echipei ce funcționează și ce nu",
+  "help.privacy": "Politica de confidențialitate",
+  "help.privacySub": "Cum tratează Parley datele tale",
+  "section.manageStorage": "Gestionați spațiul de stocare",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Dacă este dezactivat, fotografiile sunt micșorate înainte de a fi trimise.",
+  "storage.device": "Pe acest dispozitiv",
+  "storage.manage": "Gestionați spațiul de stocare",
+  "storage.manageSub": "{size} de fișiere media pe acest dispozitiv",
+  "storage.manageSubNone": "Încă nu există fișiere media păstrate pe acest dispozitiv",
+  "storage.network": "Rețea",
+  "autoDownload.title": "Descărcare automată a fișierelor media",
+  "autoDownload.mobile": "Când folosiți date mobile",
+  "autoDownload.wifi": "Când sunteți conectat la Wi-Fi",
+  "autoDownload.none": "Niciun fișier media",
+  "autoDownload.all": "Toate fișierele media",
+  "autoDownload.photos": "Fotografii",
+  "autoDownload.audio": "Audio", // en
+  "autoDownload.videos": "Videoclipuri",
+  "autoDownload.documents": "Documente",
+  "autoDownload.audioSub": "Mesaje vocale și fișiere audio",
+  "autoDownload.documentsSub": "Sunt păstrate pe acest dispozitiv, așa că se deschid imediat",
+  "autoDownload.note": "Fișierele dumneavoastră media se afișează întotdeauna. Computerele sunt considerate întotdeauna Wi-Fi.",
+  "autoDownload.sheetNote": "Ce este bifat se descarcă singur pe această rețea. Restul așteaptă o atingere.",
+  "quality.title": "Calitatea încărcării fișierelor media",
+  "quality.row": "Fotografii și videoclipuri",
+  "quality.standard": "Calitate standard",
+  "quality.standardSub": "Mai mic și mai rapid de trimis, ideal pe date mobile",
+  "quality.hd": "Calitate HD",
+  "quality.hdSub": "Mai clar și de aproximativ patru ori mai mare",
+  "quality.note": "Fiecare fotografie și videoclip poate fi totuși trimis altfel: atingeți HD înainte de trimitere.",
+  "manage.onDevice": "Fișiere media de pe acest dispozitiv",
+  "manage.legendMedia": "Fișiere media",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Spațiul de stocare pe care acest browser îl oferă Parley: {media} de fișiere media, {other} de alte date, {free} spațiu liber",
+  "manage.honest": "Ștergerea de aici eliberează spațiu doar pe acest dispozitiv. Fișierele se descarcă din nou când le deschideți.",
+  "manage.review": "Revizuiți și ștergeți elemente",
+  "manage.large": "Mai mari de 5 MB",
+  "manage.chats": "Conversații",
+  "manage.statuses": "Actualizări de stare",
+  "manage.other": "Other media",
+  "manage.otherSub": "Din conversații pe care acest browser nu le-a deschis recent",
+  "manage.count_one": "{count} fișier · {size}",
+  "manage.count_other": "{count} de fișiere · {size}",
+  "manage.count_few": "{count} fișiere · {size}",
+  "manage.files_one": "{count} fișier",
+  "manage.files_other": "{count} de fișiere",
+  "manage.files_few": "{count} fișiere",
+  "manage.emptyTitle": "Încă nu este păstrat nimic aici",
+  "manage.emptyText": "Fișierele media pe care le deschideți sunt păstrate pe acest dispozitiv, așa că nu se descarcă de două ori.",
+  "manage.sort": "Sortare",
+  "manage.largest": "Cele mai mari",
+  "manage.newest": "Cele mai noi",
+  "manage.selectAll": "Selectați tot",
+  "manage.selectNone": "Nu selectați nimic",
+  "manage.selected_one": "{count} selectat · {size}",
+  "manage.selected_other": "{count} selectate · {size}",
+  "manage.selected_few": "{count} selectate · {size}",
+  "manage.delete": "Ștergeți de pe acest dispozitiv",
+  "manage.deleteTitle_one": "Ștergeți {count} fișier de pe acest dispozitiv?",
+  "manage.deleteTitle_other": "Ștergeți {count} de fișiere de pe acest dispozitiv?",
+  "manage.deleteTitle_few": "Ștergeți {count} fișiere de pe acest dispozitiv?",
+  "manage.deleteBody": "Rămân în conversație. Se descarcă din nou de pe serverul Parley când le deschideți.",
+  "manage.freeUp": "Eliberați spațiu",
+  "manage.freeUpTitle": "Eliberați {size}?",
+  "manage.freeUpBody": "Mesajele rămân. Fotografiile, videoclipurile, mesajele vocale și documentele din această conversație părăsesc acest dispozitiv și se descarcă din nou când le deschideți.",
+  "manage.freed": "Au fost eliberați {size}",
+  "manage.pick": "Selectați {name}",
+  "manage.chatEmpty": "Nimic din această conversație nu se află pe acest dispozitiv",
+  "manage.back": "Înapoi la Gestionați spațiul de stocare",
+  "manage.file": "Fișier",
+  "section.payments": "Plăți",
+  "home.paymentsSub": "ID-ul dumneavoastră UPI pentru cereri de plată",
+  "payments.yourId": "ID-ul dumneavoastră UPI",
+  "payments.idLabel": "ID UPI",
+  "payments.idPlaceholder": "numeledvs@banca",
+  "payments.idInvalid": "Introduceți un ID UPI de forma nume@banca.",
+  "payments.nameLabel": "Numele afișat plătitorilor",
+  "payments.sealedNote": "Sigilat pentru propriile dumneavoastră dispozitive. Ceilalți îl văd doar pe cardurile de plată pe care le trimiteți.",
+  "payments.saved": "ID UPI salvat",
+  "payments.cantSave": "Acest dispozitiv nu îl poate salva încă. Deschideți Parley pe unul dintre celelalte dispozitive ale dumneavoastră, apoi încercați din nou.",
+  "payments.emptyTitle": "Adăugați ID-ul dumneavoastră UPI",
+  "payments.emptyBody": "Astfel, oamenii vă pot plăti dintr-o cerere de plată, în propria aplicație UPI. Este sigilat pentru dispozitivele dumneavoastră; ceilalți îl văd doar pe cardurile pe care le trimiteți.",
+  "payments.add": "Adăugați ID UPI",
+  "payments.change": "Schimbați ID-ul UPI",
+  "payments.shownAs": "Afișat ca {name}",
+  "payments.idNote": "Cererile de plată pe care le trimiteți conțin acest ID UPI, sigilat în card.",
+  "payments.showQr": "Afișați codul meu QR UPI",
+  "payments.showQrSub": "Un cod pe care oricine îl poate scana pentru a vă plăti",
+  "payments.qrLabel": "Cod QR UPI pentru a plăti {name}",
+  "payments.qrScan": "Scanați cu orice aplicație UPI pentru a plăti",
+  "payments.remove": "Eliminați ID-ul UPI",
+  "payments.removeTitle": "Eliminați ID-ul dumneavoastră UPI?",
+  "payments.removeBody": "Este eliminat de pe toate dispozitivele dumneavoastră. Cardurile pe care le-ați trimis deja păstrează ID-ul UPI pe care îl conțin.",
+  "payments.lockedTitle": "Salvat pe celelalte dispozitive ale dumneavoastră",
+  "payments.lockedSub": "Sigilat astfel încât doar dispozitivele dumneavoastră să îl poată citi",
+  "payments.lockedNote": "Apare aici după ce unul dintre celelalte dispozitive ale dumneavoastră, cu Parley deschis, trimite cheia către acesta.",
+  "payments.lockedForm": "ID-ul UPI salvat este sigilat pentru celelalte dispozitive ale dumneavoastră și nu poate fi citit încă aici. Deschideți Parley pe unul dintre ele sau scrieți-l aici.",
+  "payments.howTitle": "Cum funcționează plățile",
+  "payments.how1": "Atașați → Plată într-o conversație cere cuiva să vă plătească, împarte o notă de plată într-un grup sau plătește pe cineva. Plătiți cu UPI deschide propria aplicație UPI a plătitorului, cu suma completată; pe computer afișează un cod QR UPI de scanat.",
+  "payments.how2": "Parley nu mută bani și nu poate vedea plățile. „Am plătit” și „Primit” sunt ceea ce apasă oamenii pe card, așa că verificați aplicația UPI sau banca pentru a fi sigur.",
+  "payments.how3": "Cardurile sunt criptate cap-coadă: serverul nu vede niciodată suma, nota sau ID-ul UPI al cuiva.",
+  "import.auto": "Fiecare conversație din fișier este importată imediat. Parley vă găsește numele în fiecare.",
+  "import.source.whatsapp": "Alegeți fișierul .zip sau .txt exportat",
+  "import.source.telegram": "Alegeți fișierul result.json exportat",
+  "chatBackup.downloaded": "Descărcat",
+  "chats.callLogKeep": "Păstrați până la ștergere",
+  "chats.callLogKeepSub": "Apelurile rămân până când le ștergeți.",
+  "chats.callLogDay": "1 zi",
+  "chats.callLogDaySub": "Apelurile sunt șterse după o zi.",
+  "chats.callLogWeek": "1 săptămână",
+  "chats.callLogWeekSub": "Apelurile sunt șterse după o săptămână.",
+  "chats.callLogQuarter": "3 luni",
+  "chats.callLogQuarterSub": "Apelurile sunt șterse după trei luni.",
+  "data.downloadAction": "Descărcați",
+  "data.started": "Descărcarea a început",
   "data.preparing": "Se pregătește descărcarea",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Stare",
+  "notify.statusSub": "Alerte atunci când cineva vă menționează într-o actualizare de stare",
+  "notify.outgoingSound": "Sunet pentru mesajele trimise",
+  "notify.outgoingSoundSub": "Redă tonul conversației atunci când trimiteți un mesaj",
+  "security.title": "Securitate",
+  "security.notify": "Notificări de securitate",
+  "appearance.themeAuto": "Automată",
+  "appearance.themeNote": "Opțiunea Automată urmează setarea de temă luminoasă sau întunecată a telefonului.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Primiți o alertă pe celelalte dispozitive atunci când contul dumneavoastră se conectează dintr-un loc nou.",
+  "security.alertTitle": "Conectare nouă la contul dumneavoastră",
+  "security.alertBody": "{device}. Dacă nu ați fost dumneavoastră, deconectați-l din Setări → Dispozitive conectate.",
+  "strict.group": "Mod strict",
+  "strict.title": "Mod strict",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Pentru oricine poate fi vizat: jurnaliști, activiști, personalități publice sau cineva care este hărțuit.",
+  "strict.onNote": "Setările pe care le-a modificat rămân blocate cât timp este activ. Dezactivarea modului le readuce la cum erau.",
+  "strict.held": "Modul strict stabilește această setare. Dezactivați-l pentru a o schimba.",
+  "strict.heldShort": "Dezactivat cât timp modul strict este activ",
+  "strict.askTitle": "Activați modul strict?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Notificările de securitate rămân active",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Activați",
+  "strict.turnedOn": "Modul strict este activ",
+  "strict.turnedOff": "Modul strict este dezactivat. Setările dumneavoastră au revenit la cum erau.",
 };

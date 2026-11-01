@@ -7,35 +7,43 @@ export const lo: Translation<typeof en> = {
   "scam.block": "ບລັອກ",
   "scam.report": "ລາຍງານ",
   "scam.trust": "ໄວ້ວາງໃຈແຊັດນີ້",
-  gone: "ແຊັດນີ້ບໍ່ຢູ່ບ່ອນນີ້ອີກແລ້ວ",
+  "gone": "ແຊັດນີ້ບໍ່ຢູ່ບ່ອນນີ້ອີກແລ້ວ",
   "goneText": "ອາດຈະຖືກລຶບໄປແລ້ວ, ຫຼື ລິ້ງອາດຈະຜິດ. ແຊັດອື່ນໆຂອງທ່ານຢູ່ໃນລາຍຊື່.",
-  label: "ແຊັດກັບ {name}",
-  blocked: "ບລັອກແລ້ວ",
-  tapForInfo: "ແຕະເພື່ອເບິ່ງຂໍ້ມູນ",
-  channelSubtitle_one: "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
-  channelSubtitle_other: "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
-  noLongerIn: "ທ່ານບໍ່ຢູ່ໃນກຸ່ມນີ້ອີກແລ້ວ",
-  justYou: "ມີແຕ່ທ່ານ",
-  typingNames_one: "{names} ກຳລັງພິມຢູ່",
-  typingNames_other: "{names} ກຳລັງພິມຢູ່",
-  typingNamed: "{name} ກຳລັງພິມຢູ່",
-  typingSomeone: "ມີຄົນກຳລັງພິມຢູ່",
-  recordingNames_one: "{names} ກຳລັງບັນທຶກສຽງຢູ່",
-  recordingNames_other: "{names} ກຳລັງບັນທຶກສຽງຢູ່",
-  moreOptions: "ຕົວເລືອກເພີ່ມເຕີມ",
-  youBlocked: "ທ່ານໄດ້ບລັອກ {name}.",
-  unblock: "ປົດບລັອກ",
-  adminsOnlyChannel: "ມີແຕ່ຜູ້ດູແລທີ່ໂພສໃນຊ່ອງນີ້ໄດ້.",
-  adminsOnlySend: "ມີແຕ່ຜູ້ດູແລທີ່ສົ່ງຂໍ້ຄວາມໄດ້",
-  clearBody: "ຂໍ້ຄວາມຈະຖືກລຶບອອກຈາກສຳເນົາຂອງແຊັດນີ້ຂອງທ່ານ. ແຊັດຍັງຢູ່ໃນລາຍຊື່ຂອງທ່ານ.",
-  edited: "ແກ້ໄຂແລ້ວ",
-  forwarded: "ສົ່ງຕໍ່ແລ້ວ",
-  someone: "ບາງຄົນ",
-  statusQuote: "{name} · ສະຖານະ",
-  unreadDivider_one: "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
-  unreadDivider_other: "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
-  deleteMany_one: "ລຶບ {count} ຂໍ້ຄວາມບໍ?",
-  deleteMany_other: "ລຶບ {count} ຂໍ້ຄວາມບໍ?",
+  "label": "ແຊັດກັບ {name}",
+  "blocked": "ບລັອກແລ້ວ",
+  "tapForInfo": "ແຕະເພື່ອເບິ່ງຂໍ້ມູນ",
+  "channelSubtitle_one": "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
+  "channelSubtitle_other": "ສະມາຊິກ {count} ຄົນ · ປະກາດ",
+  "noLongerIn": "ທ່ານບໍ່ຢູ່ໃນກຸ່ມນີ້ອີກແລ້ວ",
+  "justYou": "ມີແຕ່ທ່ານ",
+  "typingNames_one": "{names} ກຳລັງພິມຢູ່",
+  "typingNames_other": "{names} ກຳລັງພິມຢູ່",
+  "typingNamed": "{name} ກຳລັງພິມຢູ່",
+  "typingSomeone": "ມີຄົນກຳລັງພິມຢູ່",
+  "recordingNames_one": "{names} ກຳລັງບັນທຶກສຽງຢູ່",
+  "recordingNames_other": "{names} ກຳລັງບັນທຶກສຽງຢູ່",
+  "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອຢູ່",
+  "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອຢູ່",
+  "moreOptions": "ຕົວເລືອກເພີ່ມເຕີມ",
+  "youBlocked": "ທ່ານໄດ້ບລັອກ {name}.",
+  "unblock": "ປົດບລັອກ",
+  "adminsOnlyChannel": "ມີແຕ່ຜູ້ດູແລທີ່ໂພສໃນຊ່ອງນີ້ໄດ້.",
+  "adminsOnlySend": "ມີແຕ່ຜູ້ດູແລທີ່ສົ່ງຂໍ້ຄວາມໄດ້",
+  "clearBody": "ຂໍ້ຄວາມຈະຖືກລຶບອອກຈາກສຳເນົາຂອງແຊັດນີ້ຂອງທ່ານ. ແຊັດຍັງຢູ່ໃນລາຍຊື່ຂອງທ່ານ.",
+  "edited": "ແກ້ໄຂແລ້ວ",
+  "forwarded": "ສົ່ງຕໍ່ແລ້ວ",
+  "someone": "ບາງຄົນ",
+  "statusQuote": "{name} · ສະຖານະ",
+  "statusAnswer": "{name} · ຄຳຖາມ",
+  "statusMention.label": "ກ່າວເຖິງໃນສະຖານະ",
+  "statusMention.theirs": "{name} ກ່າວເຖິງທ່ານໃນສະຖານະຂອງເຂົາເຈົ້າ",
+  "statusMention.mine": "ທ່ານກ່າວເຖິງເຂົາເຈົ້າໃນສະຖານະຂອງທ່ານ",
+  "statusMention.view": "ເບິ່ງ",
+  "statusMention.gone": "ອັບເດດສະຖານະນີ້ສິ້ນສຸດແລ້ວ.",
+  "unreadDivider_one": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
+  "unreadDivider_other": "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
+  "deleteMany_one": "ລຶບ {count} ຂໍ້ຄວາມບໍ?",
+  "deleteMany_other": "ລຶບ {count} ຂໍ້ຄວາມບໍ?",
   "call.video": "ໂທວິດີໂອ",
   "call.voice": "ໂທສຽງ",
   "search.inChat": "ຄົ້ນຫາໃນແຊັດ",
@@ -44,6 +52,11 @@ export const lo: Translation<typeof en> = {
   "search.found_other": "ພົບ {count} ລາຍການ",
   "search.close": "ປິດການຄົ້ນຫາ",
   "search.none": "ບໍ່ມີຂໍ້ຄວາມທີ່ກົງກັນ.",
+  "search.byDate": "ຄົ້ນຫາຕາມວັນທີ",
+  "search.byDateTitle": "ໄປຫາວັນທີ",
+  "search.byDateEmpty": "ຍັງບໍ່ມີຂໍ້ຄວາມຢູ່ທີ່ນີ້.",
+  "search.byDateNote": "ເລືອກມື້ທີ່ມີຂໍ້ຄວາມ, ຍ້ອນຫຼັງໄປຮອດ {from}, ເພື່ອໄປຫາຂໍ້ຄວາມທຳອິດຂອງມື້ນັ້ນ.",
+  "search.filters": "ຕົວກອງການຄົ້ນຫາ",
   "select.cancel": "ຍົກເລີກການເລືອກ",
   "pinned.go": "ໄປທີ່ຂໍ້ຄວາມທີ່ປັກໝຸດ",
   "pinned.one": "ຂໍ້ຄວາມທີ່ປັກໝຸດ",
@@ -61,13 +74,18 @@ export const lo: Translation<typeof en> = {
   "scheduled.on": "ໂທວັນ{day}ເວລາ {time}",
   "scheduled.video": "ວິດີໂອ",
   "scheduled.voice": "ສຽງ",
+  "intro.encrypted": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນແຊັດນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
+  "intro.learnMore": "ສຶກສາເພີ່ມເຕີມ",
   "intro.channel": "ມີແຕ່ຜູ້ດູແລທີ່ໂພສໃນຊ່ອງນີ້ໄດ້.",
+  "intro.encryptedGroup": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
+  "intro.sealed": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ.",
+  "intro.sealedGroup": "ຂໍ້ຄວາມ ແລະ ການໂທໃນກຸ່ມນີ້ຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ.",
   "intro.self": "ມີແຕ່ທ່ານເທົ່ານັ້ນທີ່ອ່ານສິ່ງທີ່ທ່ານຂຽນທີ່ນີ້ໄດ້.",
   "intro.disappearing": "ຈະຫາຍໄປຫຼັງຈາກ {length}",
   "export.deleted": "(ຖືກລຶບແລ້ວ)",
   "forward.title": "ສົ່ງຕໍ່ໄປຫາ",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "ສະແດງເພີ່ມເຕີມ",
+  "text.less": "ສະແດງໜ້ອຍລົງ",
   "forward.done_one": "ສົ່ງຕໍ່ແລ້ວ",
   "forward.done_other": "ສົ່ງຕໍ່ {count} ຂໍ້ຄວາມແລ້ວ",
   "forward.partial_one": "ສົ່ງຕໍ່ແລ້ວ {count}. ຂໍ້ຄວາມແບບເບິ່ງຄັ້ງດຽວ ແລະ ຕຳແໜ່ງສົດບໍ່ສາມາດສົ່ງຕໍ່ໄດ້.",
@@ -97,6 +115,7 @@ export const lo: Translation<typeof en> = {
   "preview.document": "ເອກະສານ",
   "preview.voice": "ຂໍ້ຄວາມສຽງ",
   "preview.voiceLength": "ຂໍ້ຄວາມສຽງ · {seconds} ວິນາທີ",
+  "preview.videoNote": "ຂໍ້ຄວາມວິດີໂອ",
   "preview.contact": "ຜູ້ຕິດຕໍ່",
   "preview.contactNamed": "ຜູ້ຕິດຕໍ່ · {name}",
   "preview.poll": "ແບບສຳຫຼວດ",
@@ -108,6 +127,7 @@ export const lo: Translation<typeof en> = {
   "preview.liveEnded": "ຕຳແໜ່ງສົດສິ້ນສຸດແລ້ວ",
   "preview.sticker": "ສະຕິກເກີ",
   "preview.message": "ຂໍ້ຄວາມ",
+  "preview.statusMention": "ກ່າວເຖິງໃນສະຖານະ",
   "waiting": "ກຳລັງລໍຖ້າຂໍ້ຄວາມນີ້. ອາດໃຊ້ເວລາສັກໜ້ອຍ.",
   "askAgain": "ຂໍອີກຄັ້ງ",
   "askedAgain": "ຂໍອີກຄັ້ງແລ້ວ. ມັນຈະມາຮອດເມື່ອອຸປະກອນຂອງເຂົາເຈົ້າອອນລາຍ.",
@@ -116,10 +136,57 @@ export const lo: Translation<typeof en> = {
   "event.send": "ສົ່ງກິດຈະກຳ",
   "event.title": "ຊື່ກິດຈະກຳ",
   "event.place": "ສະຖານທີ່ (ບໍ່ບັງຄັບ)",
+  "event.past": "ເລືອກເວລາທີ່ຍັງບໍ່ທັນຜ່ານໄປ.",
   "event.going": "ຈະໄປ",
   "event.maybe": "ອາດຈະ",
   "event.cantGo": "ບໍ່ສາມາດໄປໄດ້",
   "event.goingNames": "ຈະໄປ: {names}",
+  "event.remind.title": "ເຕືອນຂ້ອຍ",
+  "event.remind.atTime": "ຕອນຮອດເວລາ",
+  "event.remind.min15": "ກ່ອນ 15 ນາທີ",
+  "event.remind.hour1": "ກ່ອນ 1 ຊົ່ວໂມງ",
+  "event.remind.day1": "ກ່ອນ 1 ມື້",
+  "event.remind.none": "ບໍ່ຕ້ອງເຕືອນຂ້ອຍ",
+  "event.remind.on": "ການເຕືອນ · {when}",
+  "event.remind.off": "ເຕືອນຂ້ອຍ",
+  "event.remind.done": "ທ່ານຈະໄດ້ຮັບການເຕືອນ {when}",
+  "event.remind.alertTitle": "ການເຕືອນກິດຈະກຳ",
+  "event.remind.startsNow": "ເລີ່ມແລ້ວ · {time}",
+  "event.remind.startsAt": "ເລີ່ມເວລາ {time}",
+  "event.remind.startsTomorrow": "ເລີ່ມມື້ອື່ນເວລາ {time}",
+  "event.remind.open": "ເປີດກິດຈະກຳ",
+  "event.remind.form": "ເຕືອນຄົນທີ່ຈະໄປ",
+  "event.remind.formHint": "ທຸກຄົນທີ່ຕອບວ່າຈະໄປຈະໄດ້ຮັບການເຕືອນຕາມເວລານັ້ນ. ແຕ່ລະຄົນປ່ຽນຂອງຕົນເອງໄດ້.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "ເພີ່ມໃສ່ປະຕິທິນ",
+  "event.calendar.title": "ເພີ່ມໃສ່ປະຕິທິນ",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "ເປີດ Google Calendar ພ້ອມໃສ່ລາຍລະອຽດກິດຈະກຳໃຫ້",
+  "event.calendar.file": "ໄຟລ໌ປະຕິທິນ (.ics)",
+  "event.calendar.fileHint": "ສຳລັບ Apple Calendar, Outlook ແລະ ແອບປະຕິທິນສ່ວນໃຫຍ່",
+  "event.calendar.note": "ຊື່, ເວລາ ແລະ ສະຖານທີ່ຂອງກິດຈະກຳຈະອອກຈາກ Parley ໄປຫາປະຕິທິນທີ່ທ່ານເລືອກ.",
+  "event.calendar.saved": "ບັນທຶກໄຟລ໌ປະຕິທິນແລ້ວ",
+  "event.calendar.from": "ຈາກແຊັດ Parley",
+  "event.past.card": "ກິດຈະກຳນີ້ຜ່ານໄປແລ້ວ",
   "doc.pages_one": "{count} ໜ້າ",
   "doc.pages_other": "{count} ໜ້າ",
   "doc.download": "ດາວໂຫຼດ",
@@ -174,6 +241,24 @@ export const lo: Translation<typeof en> = {
   "voice.locked": "ກຳລັງບັນທຶກ. ສົ່ງເມື່ອທ່ານສຳເລັດແລ້ວ.",
   "voice.cancelled": "ລຶບການບັນທຶກແລ້ວ",
   "voice.level": "ລະດັບສຽງ",
+  "videoNote.record": "ບັນທຶກຂໍ້ຄວາມວິດີໂອ",
+  "videoNote.holdHint": "ກົດຄ້າງເພື່ອບັນທຶກວິດີໂອ, ປ່ອຍເພື່ອສົ່ງ",
+  "videoNote.switchToVideo": "ປ່ຽນເປັນຂໍ້ຄວາມວິດີໂອ",
+  "videoNote.switchToVoice": "ປ່ຽນເປັນຂໍ້ຄວາມສຽງ",
+  "videoNote.send": "ສົ່ງຂໍ້ຄວາມວິດີໂອ",
+  "videoNote.flip": "ປ່ຽນກ້ອງ",
+  "videoNote.camera": "ຕົວຢ່າງກ້ອງ",
+  "videoNote.time": "ເວລາທີ່ບັນທຶກ",
+  "videoNote.locked": "ກຳລັງບັນທຶກຂໍ້ຄວາມວິດີໂອ. ສົ່ງເມື່ອທ່ານສຳເລັດແລ້ວ.",
+  "videoNote.hold": "ກຳລັງບັນທຶກຂໍ້ຄວາມວິດີໂອ. ປ່ອຍເພື່ອສົ່ງ.",
+  "videoNote.limitSent": "ຂໍ້ຄວາມວິດີໂອຍາວໄດ້ສູງສຸດ 1 ນາທີ, ສະນັ້ນຂໍ້ຄວາມຂອງທ່ານຈຶ່ງຖືກສົ່ງແລ້ວ.",
+  "videoNote.play": "ຫຼິ້ນຂໍ້ຄວາມວິດີໂອ",
+  "videoNote.pause": "ຢຸດຂໍ້ຄວາມວິດີໂອຊົ່ວຄາວ",
+  "videoNote.length": "ຂໍ້ຄວາມວິດີໂອ · {length}",
+  "videoNote.load": "ໂຫຼດຂໍ້ຄວາມວິດີໂອ",
+  "videoNote.muted": "ກຳລັງຫຼິ້ນໂດຍບໍ່ມີສຽງ",
+  "videoNote.yours": "ຂໍ້ຄວາມວິດີໂອຂອງທ່ານ",
+  "videoNote.theirs": "ຂໍ້ຄວາມວິດີໂອ",
   "mention.message": "ຂໍ້ຄວາມຫາ {name}",
   "mention.everyone": "ທຸກຄົນໃນກຸ່ມນີ້",
   "mention.list": "ກ່າວເຖິງຄົນ",
@@ -204,6 +289,21 @@ export const lo: Translation<typeof en> = {
   "location.shareLive": "ແບ່ງປັນຕຳແໜ່ງສົດ",
   "location.liveHint": "ອັບເດດທີ່ນີ້ປະມານທຸກ 15 ວິນາທີ ໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນອຸປະກອນນີ້.",
   "location.liveFor": "ແບ່ງປັນຕຳແໜ່ງສົດເປັນເວລາ",
+  "location.openGoogle": "ເປີດໃນ Google Maps",
+  "location.modes": "ສິ່ງທີ່ຈະແບ່ງປັນ",
+  "location.mode.current": "ປັດຈຸບັນ",
+  "location.mode.live": "ສົດ",
+  "location.mode.search": "ຄົ້ນຫາ",
+  "location.mode.pin": "ປັກໝຸດຈຸດ",
+  "location.searchPlaceholder": "ຄົ້ນຫາສະຖານທີ່",
+  "location.searchTitle": "ຄົ້ນຫາສະຖານທີ່",
+  "location.searchHint": "ພິມຊື່ສະຖານທີ່ ຫຼື ທີ່ຢູ່. ຜົນລັບຈະສະແດງໃນຂະນະທີ່ທ່ານພິມ.",
+  "location.searchEmpty": "ບໍ່ມີຫຍັງກົງກັບ “{query}”.",
+  "location.searchFailed": "ຕອນນີ້ຄົ້ນຫາສະຖານທີ່ບໍ່ໄດ້. ລອງໃໝ່ໃນອີກຈັກໜ້ອຍ.",
+  "location.sendPlace": "ສົ່ງສະຖານທີ່ນີ້",
+  "location.pinHint": "ລາກແຜນທີ່ຈົນໝຸດຢູ່ຈຸດທີ່ຕ້ອງການສົ່ງ.",
+  "location.sendSpot": "ສົ່ງຈຸດນີ້",
+  "location.pinned": "ຈຸດທີ່ປັກໝຸດ",
   "emoji.smileys": "ໜ້າຍິ້ມ",
   "emoji.gestures": "ທ່າທາງ",
   "emoji.hearts": "ຫົວໃຈ",
@@ -237,11 +337,53 @@ export const lo: Translation<typeof en> = {
   "contactSheet.contacts": "ຜູ້ຕິດຕໍ່",
   "contactSheet.noMatch": "ຍັງບໍ່ມີໃຜກົງກັບເທື່ອ.",
   "contactSheet.empty": "ຜູ້ຕິດຕໍ່ຂອງທ່ານຈະປາກົດທີ່ນີ້ເມື່ອທ່ານໄດ້ສົນທະນາ ຫຼື ໂທຫາໃຜຜູ້ໜຶ່ງແລ້ວ.",
+  "sticker.search": "ຄົ້ນຫາສະຕິກເກີ",
+  "sticker.searchNote": "ຄົ້ນຫາຈາກຊື່ສະຕິກເກີ",
+  "sticker.noResults": "ບໍ່ມີສະຕິກເກີທີ່ກົງກັບ “{query}”",
+  "sticker.sections": "ຊຸດສະຕິກເກີ",
+  "sticker.recent": "ລ່າສຸດ",
+  "sticker.favourites": "ລາຍການທີ່ມັກ",
+  "sticker.yours": "ສະຕິກເກີຂອງທ່ານ",
+  "sticker.create": "ສ້າງ",
+  "sticker.createLabel": "ສ້າງສະຕິກເກີຈາກຮູບ",
+  "sticker.sendNamed": "ສົ່ງສະຕິກເກີ: {name}",
+  "sticker.sendPicture": "ສົ່ງສະຕິກເກີນີ້",
+  "sticker.addFavourite": "ເພີ່ມໃສ່ລາຍການທີ່ມັກ",
+  "sticker.removeFavourite": "ລຶບອອກຈາກລາຍການທີ່ມັກ",
+  "sticker.favourited": "ເພີ່ມໃສ່ສະຕິກເກີທີ່ມັກແລ້ວ",
+  "sticker.unfavourited": "ລຶບອອກຈາກສະຕິກເກີທີ່ມັກແລ້ວ",
+  "sticker.favouriteFailed": "ບໍ່ສາມາດບັນທຶກສະຕິກເກີນັ້ນໄວ້ໃນອຸປະກອນນີ້ໄດ້.",
+  "sticker.delete": "ລຶບສະຕິກເກີ",
+  "sticker.deleted": "ລຶບສະຕິກເກີແລ້ວ",
+  "sticker.credit": "ສະຕິກເກີເຄື່ອນໄຫວຈາກ Noto Emoji ຂອງ Google, ອະນຸຍາດພາຍໃຕ້ CC BY 4.0",
+  "stickerMaker.title": "ສະຕິກເກີໃໝ່",
+  "stickerMaker.preview": "ສະຕິກເກີຂອງທ່ານຈະອອກມາແບບນີ້",
+  "stickerMaker.hint": "ລາກຮູບເພື່ອຈັດວາງ. ບີບນິ້ວ ຫຼື ໃຊ້ສະໄລເດີເພື່ອຊູມ.",
+  "stickerMaker.zoom": "ຊູມ",
+  "stickerMaker.zoomIn": "ຊູມເຂົ້າ",
+  "stickerMaker.zoomOut": "ຊູມອອກ",
+  "stickerMaker.shape": "ຮູບຊົງສະຕິກເກີ",
+  "stickerMaker.rounded": "ມຸມມົນ",
+  "stickerMaker.cutOut": "ຕັດເອົາຄົນ",
+  "stickerMaker.cutting": "ກຳລັງຊອກຫາຄົນ…",
+  "stickerMaker.noPerson": "ບໍ່ມີຄົນໃຫ້ຕັດອອກໃນຮູບນີ້, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
+  "stickerMaker.cutFailed": "ອຸປະກອນນີ້ບໍ່ຮອງຮັບການຕັດອອກ, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
+  "stickerMaker.outline": "ຂອບສີຂາວ",
+  "stickerMaker.send": "ສົ່ງສະຕິກເກີ",
   "wallpaper.title": "ຮູບແບບແຊັດ",
   "wallpaper.applied": "ນຳໃຊ້ {name} ແລ້ວ",
   "wallpaper.chatOnly": "ຮູບແບບແຊັດໃຊ້ໄດ້ສະເພາະແຊັດນີ້.",
   "wallpaper.defaultHint": "ໃຊ້ສຳລັບແຊັດທີ່ບໍ່ມີຮູບແບບຂອງຕົນເອງ.",
   "wallpaper.default": "ຄ່າເລີ່ມຕົ້ນ",
+  "wallpaper.doodles": "ລາຍແຕ້ມ",
+  "wallpaper.sage": "ສີຂຽວອ່ອນ",
+  "wallpaper.mint": "ສະລະແໜ່",
+  "wallpaper.sky": "ທ້ອງຟ້າ",
+  "wallpaper.iris": "ໄອຣິສ",
+  "wallpaper.lavender": "ລາເວນເດີ",
+  "wallpaper.blush": "ສີຊົມພູອ່ອນ",
+  "wallpaper.peach": "ສີສົ້ມອ່ອນ",
+  "wallpaper.butter": "ສີເນີຍ",
   "wallpaper.paper": "ເຈ້ຍ",
   "wallpaper.dusk": "ຕອນຄ່ຳ",
   "wallpaper.ocean": "ມະຫາສະໝຸດ",
@@ -268,11 +410,11 @@ export const lo: Translation<typeof en> = {
   "info.sentToChannel_one": "ສົ່ງໃຫ້ຄົນອື່ນໃນຊ່ອງນີ້ {count} ຄົນແລ້ວ.",
   "info.sentToChannel_other": "ສົ່ງໃຫ້ຄົນອື່ນໃນຊ່ອງນີ້ {count} ຄົນແລ້ວ.",
   "preview.deletedYou": "ທ່ານໄດ້ລຶບຂໍ້ຄວາມນີ້ແລ້ວ",
-  deleteOne: "ລຶບຂໍ້ຄວາມບໍ?",
-  scrollDown: "ໄປທີ່ຂໍ້ຄວາມຫຼ້າສຸດ",
+  "deleteOne": "ລຶບຂໍ້ຄວາມບໍ?",
+  "scrollDown": "ໄປທີ່ຂໍ້ຄວາມຫຼ້າສຸດ",
   "messages": "ຂໍ້ຄວາມ",
-  newBelow_one: "ຂໍ້ຄວາມໃໝ່ {count} ຂໍ້ຄວາມ",
-  newBelow_other: "ຂໍ້ຄວາມໃໝ່ {count} ຂໍ້ຄວາມ",
+  "newBelow_one": "ຂໍ້ຄວາມໃໝ່ {count} ຂໍ້ຄວາມ",
+  "newBelow_other": "ຂໍ້ຄວາມໃໝ່ {count} ຂໍ້ຄວາມ",
   "react.more": "ປະຕິກິລິຍາອື່ນໆ",
   "react.title": "ປະຕິກິລິຍາ",
   "react.all": "ທັງໝົດ {count}",
@@ -309,399 +451,298 @@ export const lo: Translation<typeof en> = {
   "schedule.period": "AM ຫຼື PM",
   "info.noTime": "ບໍ່ໄດ້ບັນທຶກເວລາ",
   "msg.privately": "ສົ່ງຂໍ້ຄວາມສ່ວນຕົວ",
-  "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອຢູ່",
-  "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອຢູ່",
-  "preview.videoNote": "ຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.record": "ບັນທຶກຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.holdHint": "ກົດຄ້າງເພື່ອບັນທຶກວິດີໂອ, ປ່ອຍເພື່ອສົ່ງ",
-  "videoNote.switchToVideo": "ປ່ຽນເປັນຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.switchToVoice": "ປ່ຽນເປັນຂໍ້ຄວາມສຽງ",
-  "videoNote.send": "ສົ່ງຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.flip": "ປ່ຽນກ້ອງ",
-  "videoNote.camera": "ຕົວຢ່າງກ້ອງ",
-  "videoNote.time": "ເວລາທີ່ບັນທຶກ",
-  "videoNote.locked": "ກຳລັງບັນທຶກຂໍ້ຄວາມວິດີໂອ. ສົ່ງເມື່ອທ່ານສຳເລັດແລ້ວ.",
-  "videoNote.hold": "ກຳລັງບັນທຶກຂໍ້ຄວາມວິດີໂອ. ປ່ອຍເພື່ອສົ່ງ.",
-  "videoNote.limitSent": "ຂໍ້ຄວາມວິດີໂອຍາວໄດ້ສູງສຸດ 1 ນາທີ, ສະນັ້ນຂໍ້ຄວາມຂອງທ່ານຈຶ່ງຖືກສົ່ງແລ້ວ.",
-  "videoNote.play": "ຫຼິ້ນຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.pause": "ຢຸດຂໍ້ຄວາມວິດີໂອຊົ່ວຄາວ",
-  "videoNote.length": "ຂໍ້ຄວາມວິດີໂອ · {length}",
-  "videoNote.load": "ໂຫຼດຂໍ້ຄວາມວິດີໂອ",
-  "videoNote.muted": "ກຳລັງຫຼິ້ນໂດຍບໍ່ມີສຽງ",
-  "videoNote.yours": "ຂໍ້ຄວາມວິດີໂອຂອງທ່ານ",
-  "videoNote.theirs": "ຂໍ້ຄວາມວິດີໂອ",
-  "intro.encrypted": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນແຊັດນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
-  "intro.learnMore": "ສຶກສາເພີ່ມເຕີມ",
-  "intro.encryptedGroup": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "ເລືອກເວລາທີ່ຍັງບໍ່ທັນຜ່ານໄປ.",
-  "wallpaper.doodles": "ລາຍແຕ້ມ",
-  "wallpaper.sage": "ສີຂຽວອ່ອນ",
-  "wallpaper.mint": "ສະລະແໜ່",
-  "wallpaper.sky": "ທ້ອງຟ້າ",
-  "wallpaper.iris": "ໄອຣິສ",
-  "wallpaper.lavender": "ລາເວນເດີ",
-  "wallpaper.blush": "ສີຊົມພູອ່ອນ",
-  "wallpaper.peach": "ສີສົ້ມອ່ອນ",
-  "wallpaper.butter": "ສີເນີຍ",
-  "sticker.search": "ຄົ້ນຫາສະຕິກເກີ",
-  "sticker.searchNote": "ຄົ້ນຫາຈາກຊື່ສະຕິກເກີ",
-  "sticker.noResults": "ບໍ່ມີສະຕິກເກີທີ່ກົງກັບ “{query}”",
-  "sticker.sections": "ຊຸດສະຕິກເກີ",
-  "sticker.recent": "ລ່າສຸດ",
-  "sticker.favourites": "ລາຍການທີ່ມັກ",
-  "sticker.yours": "ສະຕິກເກີຂອງທ່ານ",
-  "sticker.create": "ສ້າງ",
-  "sticker.createLabel": "ສ້າງສະຕິກເກີຈາກຮູບ",
-  "sticker.sendNamed": "ສົ່ງສະຕິກເກີ: {name}",
-  "sticker.addFavourite": "ເພີ່ມໃສ່ລາຍການທີ່ມັກ",
-  "sticker.removeFavourite": "ລຶບອອກຈາກລາຍການທີ່ມັກ",
-  "sticker.favourited": "ເພີ່ມໃສ່ສະຕິກເກີທີ່ມັກແລ້ວ",
-  "sticker.unfavourited": "ລຶບອອກຈາກສະຕິກເກີທີ່ມັກແລ້ວ",
-  "sticker.favouriteFailed": "ບໍ່ສາມາດບັນທຶກສະຕິກເກີນັ້ນໄວ້ໃນອຸປະກອນນີ້ໄດ້.",
-  "sticker.delete": "ລຶບສະຕິກເກີ",
-  "sticker.deleted": "ລຶບສະຕິກເກີແລ້ວ",
-  "sticker.credit": "ສະຕິກເກີເຄື່ອນໄຫວຈາກ Noto Emoji ຂອງ Google, ອະນຸຍາດພາຍໃຕ້ CC BY 4.0",
-  "stickerMaker.title": "ສະຕິກເກີໃໝ່",
-  "stickerMaker.preview": "ສະຕິກເກີຂອງທ່ານຈະອອກມາແບບນີ້",
-  "stickerMaker.hint": "ລາກຮູບເພື່ອຈັດວາງ. ບີບນິ້ວ ຫຼື ໃຊ້ສະໄລເດີເພື່ອຊູມ.",
-  "stickerMaker.zoom": "ຊູມ",
-  "stickerMaker.zoomIn": "ຊູມເຂົ້າ",
-  "stickerMaker.zoomOut": "ຊູມອອກ",
-  "stickerMaker.shape": "ຮູບຊົງສະຕິກເກີ",
-  "stickerMaker.rounded": "ມຸມມົນ",
-  "stickerMaker.cutOut": "ຕັດເອົາຄົນ",
-  "stickerMaker.cutting": "ກຳລັງຊອກຫາຄົນ…",
-  "stickerMaker.noPerson": "ບໍ່ມີຄົນໃຫ້ຕັດອອກໃນຮູບນີ້, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
-  "stickerMaker.cutFailed": "ອຸປະກອນນີ້ບໍ່ຮອງຮັບການຕັດອອກ, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
-  "stickerMaker.outline": "ຂອບສີຂາວ",
-  "stickerMaker.send": "ສົ່ງສະຕິກເກີ",
-  "sticker.sendPicture": "ສົ່ງສະຕິກເກີນີ້",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "ສົ່ງຕໍ່ຫຼາຍຄັ້ງ",
+  "forward.search": "ຄົ້ນຫາແຊັດ",
+  "forward.picked": "ແຊັດທີ່ເລືອກ",
+  "forward.chats": "ແຊັດ",
+  "forward.unpick": "ເອົາ {name} ອອກ",
+  "forward.send": "ສົ່ງ",
+  "forward.count": "{n} ຈາກ {max}",
+  "forward.pickOne": "ເລືອກໜຶ່ງແຊັດ",
+  "forward.pickUpTo": "ເລືອກໄດ້ສູງສຸດ {count} ແຊັດ",
+  "forward.forwardedNote": "ອັນນີ້ເຄີຍຖືກສົ່ງຕໍ່ມາແລ້ວ, ສະນັ້ນສົ່ງຕໍ່ໄດ້ເທື່ອລະໜຶ່ງກຸ່ມ.",
+  "forward.manyNote": "ສົ່ງຕໍ່ມາຫຼາຍຄັ້ງແລ້ວ. ເພື່ອຊະລໍຂ່າວລື, ສົ່ງຕໍ່ໄດ້ເທື່ອລະໜຶ່ງແຊັດ.",
+  "forward.limitChats": "ທ່ານສົ່ງຕໍ່ໄດ້ສູງສຸດ {count} ແຊັດຕໍ່ຄັ້ງ",
+  "forward.limitGroups": "ຂໍ້ຄວາມທີ່ສົ່ງຕໍ່ມາສົ່ງຕໍ່ໄດ້ເທື່ອລະໜຶ່ງກຸ່ມ",
+  "forward.noMatch": "ບໍ່ມີແຊັດທີ່ກົງກັບ “{query}”",
+  "forward.noChats": "ຍັງບໍ່ມີແຊັດໃຫ້ສົ່ງຕໍ່",
+  "forward.doneChats_one": "ສົ່ງຕໍ່ໄປ {count} ແຊັດແລ້ວ",
+  "forward.doneChats_other": "ສົ່ງຕໍ່ໄປ {count} ແຊັດແລ້ວ",
+  "searchWeb.action": "ຄົ້ນຫາໃນເວັບ",
+  "searchWeb.title": "ຄົ້ນຫາໃນເວັບບໍ?",
+  "searchWeb.body": "ຖ້ອຍຄຳຂອງຂໍ້ຄວາມນີ້ຈະຖືກສົ່ງໄປ Google ໃນແຖບໃໝ່, ນອກ Parley, ເພື່ອໃຫ້ທ່ານກວດສອບວ່າຈິງຫຼືບໍ່. ບໍ່ມີສິ່ງອື່ນຈາກແຊັດຖືກສົ່ງໄປນຳ.",
+  "searchWeb.go": "ຄົ້ນຫາ",
+  "preview.payment": "ການຊຳລະເງິນ",
+  "preview.paymentRequest": "ຄຳຂໍຊຳລະເງິນ",
+  "pay.preview.request": "ຄຳຂໍ {amount}",
+  "pay.preview.send": "ຊຳລະ {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "ການຊຳລະເງິນ",
+  "pay.copyId": "ຄັດລອກ UPI ID",
+  "pay.note.unverified": "Parley ບໍ່ໄດ້ໂອນເງິນ ແລະ ເບິ່ງບໍ່ເຫັນການຊຳລະເງິນ. “ຈ່າຍແລ້ວ” ແລະ “ໄດ້ຮັບແລ້ວ” ແມ່ນສິ່ງທີ່ຄົນແຕະຢູ່ທີ່ນີ້, ສະນັ້ນໃຫ້ກວດແອບ UPI ຫຼື ທະນາຄານຂອງທ່ານກ່ອນເຊື່ອຖື.",
+  "pay.note.appRefuses": "ຖ້າແອບ UPI ຂອງທ່ານບໍ່ເປີດການຊຳລະເງິນນີ້, ໃຫ້ຈ່າຍໄປທີ່ {id} ຈາກແອບດ້ວຍຕົນເອງ, ຫຼື ສະແກນລະຫັດ QR.",
+  "pay.chooser": "ຈ່າຍດ້ວຍ",
+  "pay.payShare": "ຈ່າຍ {amount}",
+  "pay.payWithUpi": "ຈ່າຍດ້ວຍ UPI",
+  "pay.iPaid": "ຂ້ອຍຈ່າຍແລ້ວ",
+  "pay.shareId": "ແບ່ງປັນ UPI ID ຂອງຂ້ອຍ",
+  "pay.shared": "UPI ID ຂອງທ່ານຢູ່ໃນບັດແລ້ວ",
+  "pay.received": "ໄດ້ຮັບແລ້ວ",
+  "pay.notReceived": "ຍັງບໍ່ໄດ້ຮັບ",
+  "pay.label.send": "ການຊຳລະເງິນ",
+  "pay.label.split_one": "ແບ່ງບິນ · {count} ຄົນ",
+  "pay.label.split_other": "ແບ່ງບິນ · {count} ຄົນ",
+  "pay.label.request": "ຄຳຂໍຊຳລະເງິນ",
+  "pay.stranger.title": "{name} ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ.",
+  "pay.stranger.body": "ຈ່າຍເງິນສະເພາະຄົນທີ່ທ່ານຮູ້ຈັກ.",
+  "pay.stranger.bodySend": "ທ່ານບໍ່ຈຳເປັນຕ້ອງໃຊ້ PIN ຫຼື ລະຫັດໃດໆເພື່ອຮັບເງິນ.",
+  "pay.details": "ລາຍລະອຽດ",
+  "pay.detailsTitle": "ລາຍລະອຽດການຊຳລະເງິນ",
+  "pay.qr.title": "ຈ່າຍດ້ວຍ UPI",
+  "pay.qr.noApp": "ບໍ່ມີແອບ UPI ເປີດຂຶ້ນໃນໂທລະສັບເຄື່ອງນີ້. ສະແກນລະຫັດນີ້ຈາກໂທລະສັບທີ່ມີແອບ UPI.",
+  "pay.noAppToast": "ບໍ່ມີແອບ UPI ໃນໂທລະສັບເຄື່ອງນີ້. ລາຍລະອຽດຂອງບັດມີລະຫັດ QR ໃຫ້ສະແກນຈາກໂທລະສັບເຄື່ອງອື່ນ.",
+  "pay.qr.to": "ຫາ {name}",
+  "pay.qr.toFor": "ຫາ {name} · {note}",
+  "pay.qr.label": "ລະຫັດ QR UPI ເພື່ອຈ່າຍ {amount} ໃຫ້ {name}",
+  "pay.qr.scan": "ສະແກນດ້ວຍແອບ UPI ໃດກໍໄດ້",
+  "pay.qr.scanShare": "ສະແກນເພື່ອຈ່າຍ {amount} ຈາກໂທລະສັບເຄື່ອງອື່ນ",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "ຈ່າຍເງິນໃຫ້ຄົນທີ່ທ່ານບໍ່ຮູ້ຈັກບໍ?",
+  "pay.strangerSheet.body": "{name} ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ. ພວກຫຼອກລວງສົ່ງຄຳຂໍຊຳລະເງິນທີ່ເບິ່ງຄືຂອງຈິງ: ຈ່າຍສະເພາະເມື່ອທ່ານຮູ້ວ່າເປັນໃຜ ແລະ ຈ່າຍເພື່ອຫຍັງ.",
+  "pay.strangerSheet.tip1": "ແອບ UPI ຂອງທ່ານສະແດງວ່າທ່ານກຳລັງຈ່າຍໃຫ້ບັນຊີຂອງໃຜ. ກວດຊື່ກ່ອນໃສ່ PIN.",
+  "pay.strangerSheet.tip2": "ທ່ານບໍ່ຕ້ອງໃສ່ PIN UPI ເພື່ອຮັບເງິນ.",
+  "pay.strangerSheet.payAnyway": "ຈ່າຍຕໍ່ໄປ",
+  "pay.cancel.title": "ຍົກເລີກຄຳຂໍນີ້ບໍ?",
+  "pay.cancel.body": "ບັດຈະສະແດງວ່າຖືກຍົກເລີກ, ແລະ ຈະບໍ່ມີໃຜຈ່າຍຈາກ Parley ໄດ້ອີກ.",
+  "pay.cancel.action": "ຍົກເລີກຄຳຂໍ",
+  "pay.cancel.sendTitle": "ຍົກເລີກການຊຳລະເງິນນີ້ບໍ?",
+  "pay.cancel.sendBody": "ບັດຈະສະແດງວ່າຖືກຍົກເລີກ. ຖ້າທ່ານຈ່າຍໄປແລ້ວໃນແອບ UPI, ການຍົກເລີກນີ້ບໍ່ໄດ້ຍ້ອນການຈ່າຍເງິນ.",
+  "pay.cancel.sendAction": "ຍົກເລີກການຊຳລະເງິນ",
+  "pay.status.due": "ຍັງບໍ່ໄດ້ຈ່າຍ",
+  "pay.status.dueYou": "ຍັງບໍ່ໄດ້ຈ່າຍ",
+  "pay.status.waiting": "ລໍຖ້າ {name} ຈ່າຍເງິນ",
+  "pay.status.paid": "ຈ່າຍແລ້ວ · ລໍຖ້າ {name} ຢືນຢັນ",
+  "pay.status.paidYou": "ຈ່າຍແລ້ວ · ລໍຖ້າໃຫ້ທ່ານຢືນຢັນ",
+  "pay.status.received": "ໄດ້ຮັບແລ້ວ · {name} ຢືນຢັນແລ້ວ",
+  "pay.status.receivedYou": "ໄດ້ຮັບແລ້ວ · ທ່ານຢືນຢັນແລ້ວ",
+  "pay.status.missing": "{name} ແຈ້ງວ່າຍັງບໍ່ໄດ້ຮັບ",
+  "pay.status.missingYou": "ທ່ານແຈ້ງວ່າຍັງບໍ່ໄດ້ຮັບ",
+  "pay.status.declined": "{name} ປະຕິເສດ",
+  "pay.status.declinedYou": "ທ່ານປະຕິເສດ",
+  "pay.status.askedId": "{name} ຕ້ອງການຈ່າຍເງິນໃຫ້ທ່ານ. ແບ່ງປັນ UPI ID ຂອງທ່ານເພື່ອຮັບເງິນ.",
+  "pay.status.waitingId": "ລໍຖ້າ UPI ID ຂອງ {name}",
+  "pay.status.cancelled": "{name} ຍົກເລີກຄຳຂໍນີ້",
+  "pay.status.cancelledYou": "ທ່ານຍົກເລີກຄຳຂໍນີ້",
+  "pay.status.cancelledSend": "{name} ຍົກເລີກການຊຳລະເງິນນີ້",
+  "pay.status.cancelledSendYou": "ທ່ານຍົກເລີກການຊຳລະເງິນນີ້",
+  "pay.status.cancelledSplit": "ຍົກເລີກແລ້ວ",
+  "pay.tally": "ໄດ້ຮັບແລ້ວ {received} ຈາກ {total}",
+  "pay.confirmShort": "ຢືນຢັນ",
+  "pay.chip.due": "ຍັງບໍ່ຈ່າຍ",
+  "pay.chip.paid": "ຈ່າຍແລ້ວ",
+  "pay.chip.received": "ໄດ້ຮັບແລ້ວ",
+  "pay.chip.missing": "ຍັງບໍ່ໄດ້ຮັບ",
+  "pay.chip.declined": "ປະຕິເສດແລ້ວ",
+  "pay.paid.title": "ໝາຍວ່າຈ່າຍແລ້ວ",
+  "pay.paid.body": "ແຈ້ງໃຫ້ {name} ຮູ້ວ່າທ່ານຈ່າຍ {amount} ແລ້ວ. ເຂົາເຈົ້າຈະຖືກຂໍໃຫ້ຢືນຢັນວ່າໄດ້ຮັບເງິນແລ້ວ.",
+  "pay.paid.utr": "ລະຫັດທຸລະກຳ UPI (ບໍ່ບັງຄັບ)",
+  "pay.paid.utrHint": "UTR 12 ຫຼັກ ຫຼື ລະຫັດທຸລະກຳທີ່ແອບ UPI ຂອງທ່ານສະແດງຫຼັງຈ່າຍເງິນ.",
+  "pay.paid.notYet": "ຍັງກ່ອນ",
+  "pay.confirm.title": "ການຊຳລະເງິນຈາກ {name}",
+  "pay.confirm.said": "{name} ບອກວ່າໄດ້ຈ່າຍ {amount} ໃຫ້ທ່ານແລ້ວ. ເງິນເຂົ້າບັນຊີຂອງທ່ານແລ້ວຫຼືຍັງ?",
+  "pay.confirm.notSaid": "{name} ຍັງບໍ່ໄດ້ບອກວ່າຈ່າຍ {amount} ແລ້ວ. ໝາຍວ່າໄດ້ຮັບຖ້າເງິນຮອດທ່ານດ້ວຍວິທີອື່ນ.",
+  "pay.confirm.check": "ກວດແອບ UPI ຫຼື ທະນາຄານຂອງທ່ານກ່ອນ: Parley ເບິ່ງບໍ່ເຫັນການຊຳລະເງິນ.",
+  "pay.utr": "ລະຫັດທຸລະກຳ",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
-  "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
-  "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "pay.detail.paid": "ຈ່າຍແລ້ວ · {time}",
+  "pay.detail.received": "ໄດ້ຮັບແລ້ວ · {time}",
+  "pay.detail.missing": "ຍັງບໍ່ໄດ້ຮັບ · {time}",
+  "pay.payTo": "ຈ່າຍໃຫ້",
+  "pay.noIdYet": "ຍັງບໍ່ມີການແບ່ງປັນ UPI ID",
+  "pay.from": "ຈາກ",
+  "pay.who": "ໃຜເປັນຜູ້ຈ່າຍ",
+  "pay.markReceived": "ໝາຍວ່າໄດ້ຮັບແລ້ວ",
+  "pay.unpaid": "ຂ້ອຍຍັງບໍ່ໄດ້ຈ່າຍ",
+  "pay.decline": "ປະຕິເສດຄຳຂໍ",
+  "pay.declineSend": "ປະຕິເສດການຊຳລະເງິນ",
+  "pay.sheetTitle": "ການຊຳລະເງິນ",
+  "pay.form.request": "ຂໍເງິນ",
+  "pay.form.send": "ສົ່ງເງິນ",
+  "pay.form.payWho": "ຈ່າຍໃຫ້ໃຜ?",
+  "pay.form.total": "ຍອດລວມ",
+  "pay.form.amount": "ຈຳນວນເງິນ",
+  "pay.form.limit": "ສູງສຸດ {max} ຕໍ່ການຊຳລະເງິນໜຶ່ງຄັ້ງ",
+  "pay.form.each_one": "{each} ຈາກ 1 ຄົນ",
+  "pay.form.each_other": "{each} ຕໍ່ຄົນ ຈາກ {count} ຄົນ",
+  "pay.form.eachWithYou_one": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",
+  "pay.form.eachWithYou_other": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",
+  "pay.form.notePlaceholder": "ສຳລັບຫຍັງ? (ບໍ່ບັງຄັບ)",
+  "pay.form.note": "ບັນທຶກ",
+  "pay.form.splitWith": "ແບ່ງກັບ",
+  "pay.form.all": "ທັງໝົດ",
+  "pay.form.none": "ບໍ່ເລືອກ",
+  "pay.form.equally": "ເທົ່າໆ ກັນ",
+  "pay.form.custom": "ກຳນົດຈຳນວນເອງ",
+  "pay.form.withMe": "ລວມສ່ວນຂອງຂ້ອຍ",
+  "pay.form.withMeSub": "ທ່ານຈ່າຍບິນແລ້ວ ແລະ ເກັບສ່ວນຂອງຕົນເອງ",
+  "pay.form.shareOf": "ສ່ວນຂອງ {name}",
+  "pay.form.paidTo": "ຈ່າຍເຂົ້າ UPI ID ຂອງທ່ານ",
+  "pay.form.change": "ປ່ຽນ",
+  "pay.form.savedForNext": "ບັນທຶກໄວ້ໃນ ການຕັ້ງຄ່າ → ການຊຳລະເງິນ ສຳລັບຄັ້ງຕໍ່ໄປ. ຄົນອື່ນຈະເຫັນສະເພາະໃນບັດທີ່ທ່ານສົ່ງໃຫ້.",
+  "pay.form.idFromCard": "ຈາກບັດຊຳລະເງິນທີ່ {name} ສົ່ງມາ",
+  "pay.form.noIdKnown": "{name} ຍັງບໍ່ໄດ້ແບ່ງປັນ UPI ID ກັບທ່ານ. Parley ຈະຂໍໃນບັດ, ແລະ ທ່ານຈະຈ່າຍໄດ້ເມື່ອເຂົາເຈົ້າແບ່ງປັນມາ.",
+  "pay.form.footnote": "ທ່ານຈ່າຍ ແລະ ຮັບເງິນໃນແອບ UPI ຂອງທ່ານເອງ. Parley ບໍ່ເຄີຍເຫັນລາຍລະອຽດທະນາຄານ ຫຼື PIN ຂອງທ່ານ.",
+  "pay.form.pickSomeone": "ເລືອກຢ່າງໜ້ອຍໜຶ່ງຄົນ.",
+  "pay.form.pickPayee": "ເລືອກຄົນທີ່ທ່ານຈະຈ່າຍໃຫ້.",
+  "pay.form.enterAmount": "ໃສ່ຈຳນວນເງິນ.",
+  "pay.form.range": "ໃສ່ຈຳນວນເງິນລະຫວ່າງ {min} ຫາ {max}.",
+  "pay.form.shareRange": "ສ່ວນຂອງແຕ່ລະຄົນຕ້ອງຢູ່ລະຫວ່າງ {min} ຫາ {max}.",
+  "pay.form.requestAmount": "ຂໍ {amount}",
+  "pay.form.requestAction": "ຂໍເງິນ",
+  "pay.form.payAmount": "ຈ່າຍ {amount}",
+  "pay.form.payAction": "ຈ່າຍ",
+  "pay.form.askId": "ຂໍ UPI ID ຈາກ {name}",
+  "wallpaper.tabs": "ສ່ວນຂອງຮູບແບບ",
+  "wallpaper.tabBackground": "ພື້ນຫຼັງ",
+  "wallpaper.tabChat": "ແຊັດ",
+  "wallpaper.bubble.classic": "ຄລາສສິກ",
+  "wallpaper.bubble.soft": "ອ່ອນນຸ້ມ",
+  "wallpaper.bubble.outline": "ເສັ້ນຂອບ",
+  "wallpaper.bubble.glass": "ແກ້ວ",
+  "wallpaper.bubble.sharp": "ແຫຼມຄົມ",
+  "wallpaper.bubble.pill": "ແຄບຊູນ",
+  "wallpaper.bubble.plain": "ທຳມະດາ",
+  "wallpaper.bubble.original": "ຕົ້ນສະບັບ",
+  "wallpaper.bubble.candy": "ເຂົ້າໜົມຫວານ",
+  "wallpaper.bubble.forest": "ປ່າໄມ້",
+  "wallpaper.bubbleApplied": "ນຳໃຊ້ຟອງຂໍ້ຄວາມແບບ {name} ແລ້ວ",
+  "wallpaper.bubbleGroup": "ຮູບແບບຟອງຂໍ້ຄວາມ",
+  "wallpaper.bubbleColours": "ສີ",
+  "wallpaper.customColour": "ສີກຳນົດເອງ",
+  "wallpaper.hue": "ໂທນສີ",
+  "wallpaper.shade": "ຄວາມອີ່ມຕົວ ແລະ ຄວາມສະຫວ່າງ",
+  "wallpaper.bubbleHint": "ຂໍ້ຄວາມທີ່ທ່ານສົ່ງ ແລະ ທີ່ທ່ານໄດ້ຮັບຈະໃຊ້ຮູບແບບນີ້.",
+  "wallpaper.bubbleDefault": "ຄ່າເລີ່ມຕົ້ນ ({name})",
+  "wallpaper.uploadTile": "ອັບໂຫຼດ",
+  "wallpaper.cat.basic": "ພື້ນຖານ",
+  "wallpaper.poppy": "ດອກປັອບປີ້",
+  "wallpaper.reeds": "ຕົ້ນກົກ",
+  "wallpaper.wheat": "ເຂົ້າສາລີ",
+  "wallpaper.dots": "ຈຸດ",
+  "wallpaper.grid": "ຕາຕະລາງ",
+  "wallpaper.waves": "ຄື້ນ",
+  "wallpaper.rings": "ວົງແຫວນ",
+  "wallpaper.circles": "ວົງມົນ",
+  "wallpaper.triangles": "ສາມຫຼ່ຽມ",
+  "wallpaper.diamonds": "ຮູບເພັດ",
+  "wallpaper.cream": "ສີຄຣີມ",
+  "wallpaper.stone": "ຫີນ",
+  "wallpaper.coral": "ປະການັງ",
+  "wallpaper.teal": "ຂຽວນ້ຳທະເລ",
+  "wallpaper.rose": "ກຸຫຼາບ",
+  "wallpaper.fog": "ໝອກ",
+  "wallpaper.sand": "ຊາຍ",
+  "wallpaper.pearl": "ໄຂ່ມຸກ",
+  "wallpaper.cat.shapes": "ຮູບຮ່າງ",
+  "wallpaper.fern": "ເຟີນ",
+  "wallpaper.olive": "ໝາກກອກ",
+  "wallpaper.arches": "ຊຸ້ມໂຄ້ງ",
+  "wallpaper.bands": "ແຖບ",
+  "wallpaper.blocks": "ບລັອກ",
+  "wallpaper.orbit": "ວົງໂຄຈອນ",
+  "wallpaper.cat.art": "ຜົນງານສິລະປະ",
+  "wallpaper.leaves": "ໃບໄມ້",
+  "wallpaper.sleepyOtter": "ນາກງ່ວງນອນ",
+  "wallpaper.paperBoats": "ເຮືອເຈ້ຍ",
+  "wallpaper.mossHillside": "ເນີນພູປົກຄຸມດ້ວຍມອສ",
+  "wallpaper.tangerineDunes": "ເນີນຊາຍສີສົ້ມ",
+  "wallpaper.blueTiles": "ກະເບື້ອງສີຟ້າ",
+  "wallpaper.cherryBlossom": "ດອກເຊີຣີ",
+  "wallpaper.nightHarbour": "ທ່າເຮືອຍາມຄ່ຳຄືນ",
+  "wallpaper.lavenderClouds": "ເມກລາເວນເດີ",
+  "wallpaper.mistyPines": "ປ່າສົນໃນໝອກ",
+  "wallpaper.openOcean": "ມະຫາສະໝຸດກວ້າງ",
+  "wallpaper.creamMarble": "ຫີນອ່ອນສີຄຣີມ",
+  "wallpaper.linenPaper": "ເຈ້ຍລິນິນ",
+  "wallpaper.rainyNight": "ຄືນຝົນຕົກ",
+  "wallpaper.desertDunes": "ເນີນຊາຍທະເລຊາຍ",
+  "wallpaper.inkMountains": "ພູສີໝຶກ",
+  "wallpaper.plumSilk": "ແພສີພລຳ",
+  "wallpaper.watercolourWash": "ສີນ້ຳໄລ່ເຂັ້ມ",
+  "wallpaper.milkyWayLake": "ທະເລສາບທາງຊ້າງເຜືອກ",
+  "wallpaper.northernLights": "ແສງເໜືອ",
+  "wallpaper.autumnBirches": "ຕົ້ນເບີຊລະດູໃບໄມ້ຫຼົ່ນ",
+  "wallpaper.pastelTerrazzo": "ເທີຣາໂຊສີພາສະເທວ",
+  "wallpaper.monsteraShadow": "ເງົາມອນສະເຕຣາ",
+  "wallpaper.monstera": "ມອນສະເຕຣາ",
+  "wallpaper.garden": "ສວນ",
+  "wallpaper.scribbles": "ແຕ້ມຮ່າງ",
+  "wallpaper.bars": "ແທ່ງ",
+  "wallpaper.moon": "ດວງຈັນ",
+  "wallpaper.bubble.sticker": "ສະຕິກເກີ",
+  "wallpaper.bubble.pop": "ປັອບ",
+  "wallpaper.bubble.neon": "ນີອອນ",
+  "wallpaper.bubble.auto": "ຕາມຮູບແບບ",
+  "wallpaper.cat.basics": "ພື້ນຖານ",
+  "wallpaper.cat.colours": "ສີ",
+  "wallpaper.cat.custom": "ສີກຳນົດເອງ",
+  "wallpaper.cat.live": "ສົດ",
+  "wallpaper.cat.photos": "ຮູບຂອງທ່ານ",
+  "wallpaper.custom": "ສີກຳນົດເອງ",
+  "wallpaper.custom.brightness": "ຄວາມສະຫວ່າງ",
+  "wallpaper.custom.swatch": "ສີ {n}",
+  "wallpaper.live": "ສົດ",
+  "wallpaper.aurora": "ໂອໂຣຣາ",
+  "wallpaper.tide": "ນ້ຳຂຶ້ນນ້ຳລົງ",
+  "wallpaper.glow": "ເຮືອງແສງ",
+  "wallpaper.select": "ເລືອກ",
+  "wallpaper.cancel": "ຍົກເລີກ",
+  "wallpaper.selected": "ເລືອກແລ້ວ {n}",
+  "wallpaper.deleteSelected": "ລຶບ ({n})",
+  "wallpaper.photosDeleted": "ລຶບຮູບແລ້ວ",
+  "wallpaper.photoN": "ຮູບທີ {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "ໜ້າ {n} ຈາກ {count}",
+  "pdf.cantOpen": "ເປີດ PDF ນີ້ຢູ່ທີ່ນີ້ບໍ່ໄດ້.",
+  "pdf.share": "ແບ່ງປັນ",
+  "pdf.zoomIn": "ຊູມເຂົ້າ",
+  "pdf.zoomOut": "ຊູມອອກ",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley ສະແດງໄຟລ໌ປະເພດນີ້ບໍ່ໄດ້. ເປີດໃນແອບອື່ນ ຫຼື ບັນທຶກໄວ້.",
+  "doc.openElsewhere": "ເປີດໃນແອບອື່ນ",
+  "doc.cantRead": "ສະແດງໄຟລ໌ນີ້ຢູ່ທີ່ນີ້ບໍ່ໄດ້.",
+  "doc.cutShort": "ສະແດງສ່ວນຕົ້ນຂອງໄຟລ໌ຍາວ. ບັນທຶກໄຟລ໌ເພື່ອເບິ່ງທັງໝົດ.",
+  "pinSheet.always": "ຈົນກວ່າຂ້ອຍຈະຍົກເລີກການປັກໝຸດ",
+  "pinned.noEnd": "ຈົນກວ່າຈະມີຄົນຍົກເລີກການປັກໝຸດ",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "ປິດການໂຫວດ",
+  "poll.end.never": "ບໍ່ປິດ",
+  "poll.end.hour": "ໃນ 1 ຊົ່ວໂມງ",
+  "poll.end.day": "ໃນ 24 ຊົ່ວໂມງ",
+  "poll.end.threeDays": "ໃນ 3 ມື້",
+  "poll.end.week": "ໃນ 7 ມື້",
+  "poll.endsAt": "{choice} · ປິດ {when}",
+  "poll.closed": "ປິດການໂຫວດແລ້ວ",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "ເລກຄວາມປອດໄພຂອງ {name} ປ່ຽນແລ້ວ. ແຕະເພື່ອກວດສອບ.",
 };

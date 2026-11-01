@@ -3,8 +3,8 @@ import type { en } from "../../ns/meet";
 
 export const lv: Translation<typeof en> = {
   "badge_one": "{label}, {count} pieprasījums gaida",
-  "badge_zero": "{label}, {count} pieprasījumu gaida",
   "badge_other": "{label}, {count} pieprasījumi gaida",
+  "badge_zero": "{label}, {count} pieprasījumu gaida",
   "interest.music": "Mūzika",
   "interest.cricket": "Krikets",
   "interest.football": "Futbols",
@@ -21,7 +21,7 @@ export const lv: Translation<typeof en> = {
   "interest.faith": "Ticība",
   "interest.parenting": "Bērnu audzināšana",
   "interest.food": "Ēdiens",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Dārzkopība",
   "interest.pets": "Mājdzīvnieki",
   "interest.volunteering": "Brīvprātīgais darbs",
@@ -32,7 +32,7 @@ export const lv: Translation<typeof en> = {
   "interest.dance": "Deja",
   "interest.singing": "Dziedāšana",
   "interest.tv": "TV šovi",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Rakstīšana",
   "interest.fashion": "Moda",
   "interest.science": "Zinātne",
@@ -46,9 +46,9 @@ export const lv: Translation<typeof en> = {
   "interestGroup.home": "Ēdiens, māja un ģimene",
   "interestGroup.learn": "Mācības un darbs",
   "interestGroup.world": "Ceļošana un kopiena",
-  within: "Līdz {km} km attālumā",
-  kmUnder: "Mazāk par 1 km",
-  "range.km": "{km} km",
+  "within": "Līdz {km} km attālumā",
+  "kmUnder": "Mazāk par 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Jūsu apkaime",
   "range.10": "Jūsu pilsētas daļa",
   "range.25": "Jūsu pilsēta",
@@ -129,12 +129,12 @@ export const lv: Translation<typeof en> = {
   "reason.language": "Runā: {languages}",
   "reason.interest": "Patīk: {interests}",
   "reason.mutual_one": "1 kopīgs draugs",
-  "reason.mutual_zero": "{count} kopīgu draugu",
   "reason.mutual_other": "{count} kopīgi draugi",
+  "reason.mutual_zero": "{count} kopīgu draugu",
   "sayHi.title": "Sveicināt: {name}",
   "sayHi.text": "Ja vēlaties, pievienojiet īsu piezīmi. {name} var pieņemt vai noraidīt. Ja atbilde ir nē, neviens cits netiek informēts, un jūs varēsit jautāt vēlreiz pēc {days} dienām.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Cilvēks var pieņemt vai noraidīt. Ja atbilde ir nē, tas tālāk netiek nodots, un pēc {days} dienām varēsit jautāt vēlreiz.",
+  "sayHi.noteLabel": "Ja vēlaties, pievienojiet īsu piezīmi",
   "sayHi.note": "Jūsu piezīme",
   "sayHi.notePlaceholder": "Par ko vēlaties runāt?",
   "sayHi.count": "{count} no {max}",

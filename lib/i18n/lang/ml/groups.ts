@@ -66,6 +66,37 @@ export const ml: Translation<typeof en> = {
   "admin.everyone": "എല്ലാവരും",
   "admin.onlyAdmins": "അഡ്മിൻമാർ മാത്രം",
   "admin.note": "അഡ്മിൻമാർക്ക് ഇതെല്ലാം എപ്പോഴും ചെയ്യാം. മാറ്റങ്ങൾ എല്ലാവർക്കും ഗ്രൂപ്പിൽ കാണാം.",
+  "admin.tags": "അംഗ ടാഗുകൾ സെറ്റ് ചെയ്യുക",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "എല്ലാവരും: ഓരോ അംഗവും സ്വന്തം ടാഗ് സെറ്റ് ചെയ്യും, ആരുടെ ടാഗും അഡ്മിൻമാർക്ക് സെറ്റ് ചെയ്യാം. അഡ്മിൻമാർ മാത്രം: അഡ്മിൻമാർ മാത്രം ടാഗുകൾ സെറ്റ് ചെയ്യും.",
+  "tags.yours": "നിങ്ങളുടെ അംഗ ടാഗ്",
+  "tags.addHint": "ഇവിടെ നിങ്ങളുടെ പേരിനടുത്ത് കാണിക്കുന്ന ഒരു ചെറിയ ലേബൽ, ഉദാഹരണത്തിന് “ഖജാൻജി”",
+  "tags.label": "അംഗ ടാഗ്",
+  "tags.hint": "ഗ്രൂപ്പിലെ എല്ലാവർക്കും ഇത് പേരിനടുത്ത്, സന്ദേശങ്ങളിലും അംഗങ്ങളുടെ പട്ടികയിലും കാണാം. ഗ്രൂപ്പിന്റെ പേര് പോലെ ഇതും ഗ്രൂപ്പിന്റെ കീ ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്തതാണ്. നീക്കം ചെയ്യാൻ ഒഴിച്ചിടുക.",
+  "tags.forName": "{name} ന്റെ അംഗ ടാഗ്",
+  "tags.set": "അംഗ ടാഗ് സെറ്റ് ചെയ്യുക",
+  "tags.edit": "അംഗ ടാഗ് എഡിറ്റ് ചെയ്യുക",
+  "tags.clear": "അംഗ ടാഗ് നീക്കം ചെയ്യുക",
+  "tags.saved": "അംഗ ടാഗ് സേവ് ചെയ്തു",
+  "tags.cleared": "അംഗ ടാഗ് നീക്കം ചെയ്തു",
+  "tags.noKey": "ഈ ഉപകരണത്തിന് ഈ ഗ്രൂപ്പിന്റെ കീ ഇതുവരെ വായിക്കാനാവില്ല, അതിനാൽ ഇവിടെ നിന്ന് ടാഗുകൾ സെറ്റ് ചെയ്യാനാവില്ല.",
+  "share.title": "{name} നെ ചേർക്കണോ?",
+  "share.lead": "{name} നെ {group} ലേക്ക് ചേർക്കും.",
+  "share.history": "സമീപകാല സന്ദേശങ്ങൾ പങ്കിടുക",
+  "share.none": "പങ്കിടരുത്",
+  "share.day": "കഴിഞ്ഞ 24 മണിക്കൂർ",
+  "share.week": "കഴിഞ്ഞ 7 ദിവസം",
+  "share.hundred": "അവസാനത്തെ 100 സന്ദേശങ്ങൾ",
+  "share.messages_one": "{count} സന്ദേശം",
+  "share.messages_other": "{count} സന്ദേശങ്ങൾ",
+  "share.countNone": "ഒന്നുമില്ല",
+  "share.note": "ഇവ ഈ ഉപകരണത്തിൽ നിന്ന് പങ്കിടുകയും {name} ന്റെ ഉപകരണങ്ങൾക്ക് മാത്രമായി എൻക്രിപ്റ്റ് ചെയ്യുകയും ചെയ്യുന്നു: Parley-യുടെ സെർവറിന് ഇവ വായിക്കാനാവില്ല. നിങ്ങൾ സമീപകാല സന്ദേശങ്ങൾ പങ്കിട്ടെന്ന് ഗ്രൂപ്പിന് കാണാം.",
+  "share.add": "ചേർക്കുക",
+  "share.addShare": "ചേർത്ത് പങ്കിടുക",
+  "share.done_one": "{name} നെ ചേർത്തു, {count} സമീപകാല സന്ദേശം പങ്കിട്ടു",
+  "share.done_other": "{name} നെ ചേർത്തു, {count} സമീപകാല സന്ദേശങ്ങൾ പങ്കിട്ടു",
+  "share.failed": "{name} നെ ചേർത്തു, പക്ഷേ സമീപകാല സന്ദേശങ്ങൾ പങ്കിടാനായില്ല.",
   "summary.none": "എല്ലാവർക്കും വിവരങ്ങൾ എഡിറ്റ് ചെയ്യാം, സന്ദേശം അയയ്ക്കാം, ആളുകളെ ചേർക്കാം",
   "summary.e": "വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുന്നത് അഡ്മിൻമാർ മാത്രം",
   "summary.s": "സന്ദേശം അയയ്ക്കുന്നത് അഡ്മിൻമാർ മാത്രം",
@@ -90,7 +121,7 @@ export const ml: Translation<typeof en> = {
   "refused.ok": "ശരി",
   "broadcast.recipients_one": "{count} സ്വീകർത്താവ്",
   "broadcast.recipients_other": "{count} സ്വീകർത്താക്കൾ",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names}, കൂടാതെ {count} പേർ കൂടി",
   "broadcast.chosen": "തിരഞ്ഞെടുത്തവർ",
   "broadcast.remove": "{name} നീക്കം ചെയ്യുക",
@@ -125,9 +156,9 @@ export const ml: Translation<typeof en> = {
   "broadcast.readBy": "വായിച്ചത്",
   "broadcast.deliveredTo": "എത്തിയത്",
   "broadcast.notDelivered": "ഇതുവരെ എത്തിയിട്ടില്ല",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ലേക്ക് അയയ്ക്കുന്നു…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "ലിസ്റ്റിലേക്ക് മടങ്ങുക",
   "broadcast.subtitle": "ബ്രോഡ്കാസ്റ്റ് ലിസ്റ്റ് · {recipients}",
   "broadcast.created": "{when} ൽ ഉണ്ടാക്കി",
@@ -138,50 +169,21 @@ export const ml: Translation<typeof en> = {
   "invite.scan": "{name} ൽ ചേരാൻ ഫോണിന്റെ ക്യാമറ കൊണ്ട് സ്കാൻ ചെയ്യുക.",
   "invite.sendTitle": "ക്ഷണം അയയ്ക്കേണ്ടത്…",
   "invite.sent": "{chat} ലേക്ക് ക്ഷണം അയച്ചു",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ലാത്ത ഒരാൾ നിങ്ങളെ ഈ ഗ്രൂപ്പിൽ ചേർത്തു",
+  "safety.about": "ഈ ഗ്രൂപ്പിനെക്കുറിച്ച്",
+  "safety.addedBy": "{name} നിങ്ങളെ ചേർത്തു",
+  "safety.notContact": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ല",
+  "safety.members_one": "{count} അംഗം",
+  "safety.members_other": "{count} അംഗങ്ങൾ",
+  "safety.contactsIn_one": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ നിന്ന് {names} ഇതിലുണ്ട്",
+  "safety.contactsIn_other": "{names} ഉൾപ്പെടെ നിങ്ങളുടെ {count} കോൺടാക്റ്റുകൾ ഇതിലുണ്ട്",
+  "safety.noContacts": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ആരും ഇതിലില്ല",
+  "safety.made": "{when} ഉണ്ടാക്കിയത്",
+  "safety.madeOn": "{date}-ന് ഉണ്ടാക്കിയത്",
+  "safety.community": "{name} കമ്മ്യൂണിറ്റിയുടെ ഭാഗം",
+  "safety.warning": "വ്യാജ ജോലി ഓഫറുകളും നിക്ഷേപ ടിപ്പുകളും ലിങ്കുകളും പങ്കിടാൻ തട്ടിപ്പുകാർ ആളുകളെ ഗ്രൂപ്പുകളിൽ ചേർക്കും. ആരാണ് നിങ്ങളെ ചേർത്തതെന്ന് അറിയില്ലെങ്കിൽ, തുറക്കാതെ വിട്ടുപോകുക.",
+  "safety.exit": "ഗ്രൂപ്പ് വിടുക",
+  "safety.stay": "തുടരുക",
+  "safety.quiet": "നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുവരെ ഇതിലെ സന്ദേശങ്ങൾ മറഞ്ഞിരിക്കും, ശബ്ദവും ഉണ്ടാകില്ല.",
+  "safety.left": "നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു",
 };

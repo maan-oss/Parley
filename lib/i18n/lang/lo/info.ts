@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const lo: Translation<typeof en> = {
-  gone: "ແຊັດນີ້ບໍ່ຢູ່ບ່ອນນີ້ອີກແລ້ວ.",
-  lockedChat: "ແຊັດທີ່ລັອກໄວ້",
-  groupInfo: "ຂໍ້ມູນກຸ່ມ",
-  contactInfo: "ຂໍ້ມູນຜູ້ຕິດຕໍ່",
-  channelInfo: "ຂໍ້ມູນຊ່ອງ",
-  backToChat: "ກັບໄປແຊັດ",
-  them: "ເຂົາເຈົ້າ",
-  admin: "ຜູ້ດູແລ",
-  memberAdmin: "{name}, ຜູ້ດູແລ",
-  members_one: "ສະມາຊິກ {count} ຄົນ",
-  members_other: "ສະມາຊິກ {count} ຄົນ",
+  "gone": "ແຊັດນີ້ບໍ່ຢູ່ບ່ອນນີ້ອີກແລ້ວ.",
+  "lockedChat": "ແຊັດທີ່ລັອກໄວ້",
+  "groupInfo": "ຂໍ້ມູນກຸ່ມ",
+  "contactInfo": "ຂໍ້ມູນຜູ້ຕິດຕໍ່",
+  "channelInfo": "ຂໍ້ມູນຊ່ອງ",
+  "backToChat": "ກັບໄປແຊັດ",
+  "them": "ເຂົາເຈົ້າ",
+  "admin": "ຜູ້ດູແລ",
+  "memberAdmin": "{name}, ຜູ້ດູແລ",
+  "members_one": "ສະມາຊິກ {count} ຄົນ",
+  "members_other": "ສະມາຊິກ {count} ຄົນ",
   "subtitle.group_one": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.group_other": "ກຸ່ມ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.channel_one": "ຊ່ອງ · ສະມາຊິກ {count} ຄົນ",
   "subtitle.channel_other": "ຊ່ອງ · ສະມາຊິກ {count} ຄົນ",
-  partOf: "ເປັນສ່ວນໜຶ່ງຂອງ {name}",
-  editName: "ແກ້ໄຂຊື່ກຸ່ມ",
-  editDescription: "ແກ້ໄຂຄຳອະທິບາຍກຸ່ມ",
+  "partOf": "ເປັນສ່ວນໜຶ່ງຂອງ {name}",
+  "editName": "ແກ້ໄຂຊື່ກຸ່ມ",
+  "editDescription": "ແກ້ໄຂຄຳອະທິບາຍກຸ່ມ",
   "description.add": "ເພີ່ມຄຳອະທິບາຍກຸ່ມ",
   "description.addHint": "ບອກຄົນວ່າກຸ່ມນີ້ມີໄວ້ເຮັດຫຍັງ",
-  groupName: "ຊື່ກຸ່ມ",
-  groupDescription: "ຄຳອະທິບາຍກຸ່ມ",
-  descriptionLabel: "ຄຳອະທິບາຍ",
-  descriptionHint: "ທຸກຄົນໃນກຸ່ມ ແລະ ຜູ້ທີ່ເປີດລິ້ງເຊີນຂອງກຸ່ມຈະເຫັນຄຳອະທິບາຍນີ້.",
+  "groupName": "ຊື່ກຸ່ມ",
+  "groupDescription": "ຄຳອະທິບາຍກຸ່ມ",
+  "descriptionLabel": "ຄຳອະທິບາຍ",
+  "descriptionHint": "ທຸກຄົນໃນກຸ່ມ ແລະ ຜູ້ທີ່ເປີດລິ້ງເຊີນຂອງກຸ່ມຈະເຫັນຄຳອະທິບາຍນີ້.",
   "photo.updated": "ປ່ຽນຮູບກຸ່ມແລ້ວ",
   "photo.removed": "ລຶບຮູບກຸ່ມແລ້ວ",
   "action.audio": "ສຽງ",
   "action.video": "ວິດີໂອ",
   "action.schedule": "ນັດໝາຍ",
   "action.addPeople": "ເພີ່ມຄົນ",
-  addNoMatch: "ບໍ່ມີໃຜໃນ Parley ທີ່ກົງກັນ.",
-  added: "ເພີ່ມ {name} ແລ້ວ",
-  addedSomeone: "ເພີ່ມເຂົາເຈົ້າແລ້ວ",
-  shortcutAdded: "ເພີ່ມທາງລັດໄປທີ່ແຊັດແລ້ວ",
-  shortcutHint: "ສະແດງຢູ່ເທິງສຸດຂອງແຊັດ",
-  disappearingAfter: "ຫຼັງຈາກ {length}",
-  permissions: "ສິດຂອງກຸ່ມ",
-  export: "ສົ່ງອອກແຊັດ",
+  "addNoMatch": "ບໍ່ມີໃຜໃນ Parley ທີ່ກົງກັນ.",
+  "added": "ເພີ່ມ {name} ແລ້ວ",
+  "addedSomeone": "ເພີ່ມເຂົາເຈົ້າແລ້ວ",
+  "shortcutAdded": "ເພີ່ມທາງລັດໄປທີ່ແຊັດແລ້ວ",
+  "shortcutHint": "ສະແດງຢູ່ເທິງສຸດຂອງແຊັດ",
+  "disappearingAfter": "ຫຼັງຈາກ {length}",
+  "permissions": "ສິດຂອງກຸ່ມ",
+  "export": "ສົ່ງອອກແຊັດ",
   "joinApproval.title": "ອະນຸມັດສະມາຊິກໃໝ່",
   "joinApproval.onHint": "ຄົນທີ່ເຂົ້າຮ່ວມດ້ວຍລິ້ງຈະລໍຖ້າຜູ້ດູແລອະນຸມັດ.",
   "joinApproval.offHint": "ທຸກຄົນທີ່ມີລິ້ງເຊີນສາມາດເຂົ້າຮ່ວມໄດ້.",
@@ -52,8 +52,8 @@ export const lo: Translation<typeof en> = {
   "privacy.onHint": "ການສົ່ງອອກ, ການສົ່ງຕໍ່ ແລະ ການບັນທຶກສື່ຖືກປິດຢູ່ບ່ອນນີ້.",
   "privacy.offHint": "ຢຸດການສົ່ງອອກ, ການສົ່ງຕໍ່ ແລະ ການບັນທຶກສື່ຈາກແຊັດນີ້.",
   "privacy.adminsOnly": "ມີແຕ່ຜູ້ດູແລທີ່ປ່ຽນແປງສິ່ງນີ້ໄດ້.",
-  exported: "ສົ່ງອອກແຊັດແລ້ວ",
-  exportFile: "{name} - ການສົ່ງອອກແຊັດ.txt",
+  "exported": "ສົ່ງອອກແຊັດແລ້ວ",
+  "exportFile": "{name} - ການສົ່ງອອກແຊັດ.txt",
   "media.title": "ສື່, ລິ້ງ ແລະ ເອກະສານ",
   "media.none": "ຍັງບໍ່ມີຮູບທີ່ແບ່ງປັນ",
   "media.photos_one": "ຮູບ {count} ຮູບ",
@@ -71,6 +71,13 @@ export const lo: Translation<typeof en> = {
   "encryption.explain": "ປຽບທຽບເລກເຫຼົ່ານີ້ກັບ {name} ໃນໂທລະສັບຂອງເຂົາເຈົ້າ. ຖ້າກົງກັນ, ມີແຕ່ທ່ານສອງຄົນເທົ່ານັ້ນທີ່ອ່ານແຊັດນີ້ໄດ້.",
   "encryption.working": "ກຳລັງຄຳນວນເລກ…",
   "encryption.failed": "ບໍ່ສາມາດຄຳນວນເລກໄດ້. ລອງໃໝ່ໃນອີກສັກຄູ່.",
+  "encryption.groupTitle": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "encryption.groupExplain": "ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້. ແມ່ນແຕ່ເຊີບເວີຂອງ Parley ກໍເຮັດບໍ່ໄດ້.",
+  "encryption.groupSealed": "ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "encryption.groupMessages": "ຂໍ້ຄວາມ, ຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ເອກະສານ",
+  "encryption.groupPolls": "ແບບສຳຫຼວດ ແລະ ສະຖານທີ່ທີ່ແບ່ງປັນ",
+  "encryption.groupCalls": "ການໂທສຽງ ແລະ ວິດີໂອ",
+  "encryption.groupName": "ຊື່ ແລະ ຄຳອະທິບາຍຂອງກຸ່ມ",
   "block.title": "ບລັອກ {name} ບໍ?",
   "block.body": "ເຂົາເຈົ້າຈະບໍ່ສາມາດສົ່ງຂໍ້ຄວາມ ຫຼື ໂທຫາທ່ານໄດ້, ແລະ ທ່ານຈະບໍ່ເຫັນອັບເດດຂອງກັນແລະກັນ.",
   "block.action": "ບລັອກ",
@@ -178,7 +185,7 @@ export const lo: Translation<typeof en> = {
   "media.emptyDocsText": "ເອກະສານທີ່ແບ່ງປັນໃນແຊັດນີ້ຈະສະແດງທີ່ນີ້.",
   "media.emptyLinks": "ຍັງບໍ່ມີລິ້ງ",
   "media.emptyLinksText": "ລິ້ງທີ່ສົ່ງໃນແຊັດນີ້ຈະສະແດງທີ່ນີ້.",
-  starredNone: "ບໍ່ມີ",
+  "starredNone": "ບໍ່ມີ",
   "bannerView": "ເບິ່ງແບນເນີຂອງ {name}",
   "section.chat": "ການຕັ້ງຄ່າແຊັດ",
   "section.privacy": "ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພ",
@@ -303,55 +310,48 @@ export const lo: Translation<typeof en> = {
   "delete.reportText": "ບອກ Parley ວ່າມີຫຍັງຜິດ, ແລ້ວຈຶ່ງລຶບແຊັດ.",
   "delete.groupReport": "ລາຍງານ, ອອກ ແລະ ລຶບ",
   "delete.groupReportText": "ບອກ Parley ວ່າມີຫຍັງຜິດ ກ່ອນທ່ານຈະອອກ.",
-  "encryption.groupTitle": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
-  "encryption.groupExplain": "ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້. ແມ່ນແຕ່ເຊີບເວີຂອງ Parley ກໍເຮັດບໍ່ໄດ້.",
-  "encryption.groupSealed": "ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
-  "encryption.groupMessages": "ຂໍ້ຄວາມ, ຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ເອກະສານ",
-  "encryption.groupPolls": "ແບບສຳຫຼວດ ແລະ ສະຖານທີ່ທີ່ແບ່ງປັນ",
-  "encryption.groupCalls": "ການໂທສຽງ ແລະ ວິດີໂອ",
-  "encryption.groupName": "ຊື່ ແລະ ຄຳອະທິບາຍຂອງກຸ່ມ",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "ການແຈ້ງເຕືອນ",
+  "notify.tone": "ສຽງຂໍ້ຄວາມ",
+  "notify.default": "ຄ່າເລີ່ມຕົ້ນ ({name})",
+  "notify.silent": "ງຽບ",
+  "notify.silentHint": "ບໍ່ມີສຽງ ຫຼື ການສັ່ນ; ການແຈ້ງເຕືອນຈະມາແບບງຽບໆ",
+  "notify.play": "ຫຼິ້ນ {name}",
+  "notify.vibrate": "ການສັ່ນ",
+  "notify.vibrateDefault": "ຄ່າເລີ່ມຕົ້ນ",
+  "notify.vibrateOff": "ປິດ",
+  "notify.vibrateShort": "ສັ້ນ",
+  "notify.vibrateLong": "ຍາວ",
+  "notify.vibrateNone": "ອຸປະກອນນີ້ບໍ່ສັ່ນສຳລັບ Parley. ຕົວເລືອກນີ້ຍັງໃຊ້ກັບໂທລະສັບຂອງທ່ານ.",
+  "notify.vibrateHint": "ຂໍ້ຄວາມໃນແຊັດນີ້ຈະສັ່ນແບບນີ້ໃນຂະນະທີ່ເປີດ Parley ຢູ່, ແລະ ການແຈ້ງເຕືອນກໍສັ່ນເຊັ່ນກັນຖ້າໂທລະສັບຮອງຮັບ.",
+  "notify.summary": "{tone} · ການສັ່ນ {vibration}",
+  "notify.note": "ສະເພາະແຊັດນີ້, ໃນທຸກອຸປະກອນຂອງທ່ານ. ການແຈ້ງເຕືອນຕອນທີ່ປິດ Parley ຈະໃຊ້ສຽງຂອງໂທລະສັບເອງ, ແລະ ຈະມາແບບງຽບໆເມື່ອຕັ້ງແຊັດເປັນງຽບ.",
+  "common.title_one": "{count} ກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "common.title_other": "{count} ກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "common.none": "ບໍ່ມີກຸ່ມທີ່ມີຮ່ວມກັນ",
+  "common.create": "ສ້າງກຸ່ມກັບ {name}",
+  "common.all_one": "ເບິ່ງທັງໝົດ {count}",
+  "common.all_other": "ເບິ່ງທັງໝົດ {count}",
+  "common.less": "ສະແດງໜ້ອຍລົງ",
+  "common.justYou": "ທ່ານ ແລະ {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "ປະຕິກິລິຍາ",
+  "encryption.groupOpen": "ຍັງບໍ່ໄດ້ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ: ຮູບກຸ່ມ, ໃຜຢູ່ໃນກຸ່ມ ແລະ ໃຜເປັນຜູ້ດູແລ, ແລະ ຂໍ້ຄວາມໃດຖືກປັກໝຸດ (ບໍ່ລວມເນື້ອຫາຂອງຂໍ້ຄວາມ).",
+  "encryption.tabCode": "ລະຫັດ",
+  "encryption.tabScan": "ສະແກນ",
+  "encryption.qrLabel": "ເລກຄວາມປອດໄພຂອງທ່ານກັບ {name} ໃນຮູບແບບລະຫັດ QR",
+  "encryption.explainScan": "ສະແກນລະຫັດໃນໂທລະສັບຂອງ {name} ຫຼື ປຽບທຽບຕົວເລກ. ຖ້າກົງກັນ, ມີແຕ່ທ່ານສອງຄົນເທົ່ານັ້ນທີ່ອ່ານແຊັດນີ້ໄດ້.",
+  "encryption.verified": "ຢືນຢັນແລ້ວ",
+  "encryption.unverify": "ລຶບ",
+  "encryption.markVerified": "ໝາຍວ່າຢືນຢັນແລ້ວ",
+  "encryption.pointCamera": "ຊີ້ກ້ອງໄປທີ່ລະຫັດໃນໂທລະສັບຂອງ {name}",
+  "encryption.scanAgain": "ສະແກນອີກຄັ້ງ",
+  "encryption.scan.match": "ຢືນຢັນເລກຄວາມປອດໄພແລ້ວ",
+  "encryption.scan.matchBody": "ກົງກັບຂອງ {name}. ບໍ່ມີໃຜຢູ່ລະຫວ່າງທ່ານສອງຄົນ.",
+  "encryption.scan.mismatch": "ຕົວເລກບໍ່ກົງກັນ",
+  "encryption.scan.mismatchBody": "ກວດເບິ່ງວ່າເປັນລະຫັດຈາກແຊັດຂອງ {name} ກັບທ່ານ. ຖ້າຄົນໃດຄົນໜຶ່ງຫາກໍເຂົ້າສູ່ລະບົບໃນບ່ອນໃໝ່, ໃຫ້ປິດໜ້ານີ້ ແລ້ວເປີດໃໝ່ໃນໂທລະສັບທັງສອງເຄື່ອງ.",
+  "encryption.scan.other": "ນັ້ນບໍ່ແມ່ນເລກຄວາມປອດໄພ",
+  "encryption.scan.otherBody": "ໃຫ້ {name} ເປີດເລກຄວາມປອດໄພຂອງແຊັດຂອງທ່ານ ແລະ ສະແດງລະຫັດ.",
+  "encryption.scan.noCamera": "ໃຊ້ກ້ອງບໍ່ໄດ້",
+  "encryption.scan.noCameraBody": "ອະນຸຍາດໃຫ້ Parley ໃຊ້ກ້ອງ, ຫຼື ປຽບທຽບຕົວເລກກັບ {name} ແທນ.",
 };

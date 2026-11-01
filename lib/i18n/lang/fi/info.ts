@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const fi: Translation<typeof en> = {
-  gone: "Tämä keskustelu ei ole enää täällä.",
-  lockedChat: "Lukittu keskustelu",
-  groupInfo: "Ryhmän tiedot",
-  contactInfo: "Yhteystiedon tiedot",
-  channelInfo: "Kanavan tiedot",
-  backToChat: "Takaisin keskusteluun",
-  them: "tämä henkilö",
-  admin: "Ylläpitäjä",
-  memberAdmin: "{name}, ylläpitäjä",
-  members_one: "{count} jäsen",
-  members_other: "{count} jäsentä",
+  "gone": "Tämä keskustelu ei ole enää täällä.",
+  "lockedChat": "Lukittu keskustelu",
+  "groupInfo": "Ryhmän tiedot",
+  "contactInfo": "Yhteystiedon tiedot",
+  "channelInfo": "Kanavan tiedot",
+  "backToChat": "Takaisin keskusteluun",
+  "them": "tämä henkilö",
+  "admin": "Ylläpitäjä",
+  "memberAdmin": "{name}, ylläpitäjä",
+  "members_one": "{count} jäsen",
+  "members_other": "{count} jäsentä",
   "subtitle.group_one": "Ryhmä · {count} jäsen",
   "subtitle.group_other": "Ryhmä · {count} jäsentä",
   "subtitle.channel_one": "Kanava · {count} jäsen",
   "subtitle.channel_other": "Kanava · {count} jäsentä",
-  partOf: "Osa yhteisöä {name}",
-  editName: "Muokkaa ryhmän nimeä",
-  editDescription: "Muokkaa ryhmän kuvausta",
+  "partOf": "Osa yhteisöä {name}",
+  "editName": "Muokkaa ryhmän nimeä",
+  "editDescription": "Muokkaa ryhmän kuvausta",
   "description.add": "Lisää ryhmän kuvaus",
   "description.addHint": "Kerro ihmisille, mihin ryhmä on tarkoitettu",
-  groupName: "Ryhmän nimi",
-  groupDescription: "Ryhmän kuvaus",
-  descriptionLabel: "Kuvaus",
-  descriptionHint: "Kaikki ryhmän jäsenet näkevät kuvauksen, samoin kuin kuka tahansa, joka avaa kutsulinkin.",
+  "groupName": "Ryhmän nimi",
+  "groupDescription": "Ryhmän kuvaus",
+  "descriptionLabel": "Kuvaus",
+  "descriptionHint": "Kaikki ryhmän jäsenet näkevät kuvauksen, samoin kuin kuka tahansa, joka avaa kutsulinkin.",
   "photo.updated": "Ryhmäkuva päivitetty",
   "photo.removed": "Ryhmäkuva poistettu",
   "action.audio": "Ääni",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Ajasta",
   "action.addPeople": "Lisää henkilöitä",
-  addNoMatch: "Parleyssä ei ole tähän sopivaa henkilöä.",
-  added: "Lisättiin {name}",
-  addedSomeone: "Lisättiin heidät",
-  shortcutAdded: "Pikakuvake lisätty Keskusteluihin",
-  shortcutHint: "Näkyy Keskustelujen yläosassa",
-  disappearingAfter: "{length} jälkeen",
-  permissions: "Ryhmän oikeudet",
-  export: "Vie keskustelu",
+  "addNoMatch": "Parleyssä ei ole tähän sopivaa henkilöä.",
+  "added": "Lisättiin {name}",
+  "addedSomeone": "Lisättiin heidät",
+  "shortcutAdded": "Pikakuvake lisätty Keskusteluihin",
+  "shortcutHint": "Näkyy Keskustelujen yläosassa",
+  "disappearingAfter": "{length} jälkeen",
+  "permissions": "Ryhmän oikeudet",
+  "export": "Vie keskustelu",
   "joinApproval.title": "Hyväksy uudet jäsenet",
   "joinApproval.onHint": "Linkin kautta liittyvät odottavat, että ylläpitäjä hyväksyy heidät.",
   "joinApproval.offHint": "Kuka tahansa kutsulinkin omaava voi liittyä.",
@@ -52,8 +52,8 @@ export const fi: Translation<typeof en> = {
   "privacy.onHint": "Vienti, edelleenlähetys ja median tallentaminen on pois käytöstä tässä.",
   "privacy.offHint": "Estä viennin, edelleenlähetyksen ja median tallentamisen tästä keskustelusta.",
   "privacy.adminsOnly": "Vain ylläpitäjät voivat muuttaa tätä.",
-  exported: "Keskustelu viety",
-  exportFile: "{name} – keskusteluvienti.txt",
+  "exported": "Keskustelu viety",
+  "exportFile": "{name} – keskusteluvienti.txt",
   "media.title": "Media, linkit ja asiakirjat",
   "media.none": "Kuvia ei ole vielä jaettu",
   "media.photos_one": "{count} kuva",
@@ -71,6 +71,13 @@ export const fi: Translation<typeof en> = {
   "encryption.explain": "Vertaa näitä numeroita henkilön {name} puhelimessa. Jos ne täsmäävät, vain te kaksi voitte lukea tämän keskustelun.",
   "encryption.working": "Lasketaan numeroa…",
   "encryption.failed": "Numeroa ei voitu laskea. Yritä hetken kuluttua uudelleen.",
+  "encryption.groupTitle": "Viestit ja puhelut on salattu päästä päähän",
+  "encryption.groupExplain": "Vain tämän ryhmän jäsenet voivat lukea, kuunnella tai jakaa niitä. Ei edes Parleyn palvelin.",
+  "encryption.groupSealed": "Salattu päästä päähän",
+  "encryption.groupMessages": "Viestit, kuvat, videot, ääniviestit ja asiakirjat",
+  "encryption.groupPolls": "Kyselyt ja jaetut sijainnit",
+  "encryption.groupCalls": "Ääni- ja videopuhelut",
+  "encryption.groupName": "Ryhmän nimi ja kuvaus",
   "block.title": "Estetäänkö {name}?",
   "block.body": "Henkilö ei voi lähettää teille viestejä eikä soittaa teille, ja te ette näe toistenne päivityksiä.",
   "block.action": "Estä",
@@ -166,7 +173,7 @@ export const fi: Translation<typeof en> = {
   "keys.mute": "Mykistä tai poista videon mykistys",
   "keys.closeUpdates": "Sulje päivitykset",
   "keys.note": "Kirjoituspikanäppäimet toimivat tietokoneen näppäimistöllä. Puhelimessa Enter-näppäin lisää rivin.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Asiakirjat",
   "media.tabAudio": "Ääni",
   "media.emptyAudio": "Ei vielä ääniviestejä",
@@ -178,7 +185,7 @@ export const fi: Translation<typeof en> = {
   "media.emptyDocsText": "Tässä keskustelussa jaetut asiakirjat näkyvät täällä.",
   "media.emptyLinks": "Ei vielä linkkejä",
   "media.emptyLinksText": "Tässä keskustelussa lähetetyt linkit näkyvät täällä.",
-  starredNone: "Ei mitään",
+  "starredNone": "Ei mitään",
   "bannerView": "Näytä henkilön {name} bannerikuva",
   "section.chat": "Keskustelun asetukset",
   "section.privacy": "Tietosuoja ja turvallisuus",
@@ -303,55 +310,48 @@ export const fi: Translation<typeof en> = {
   "delete.reportText": "Kerro Parleylle, mikä on vialla, ja poista sitten keskustelu.",
   "delete.groupReport": "Ilmianna, poistu ja poista",
   "delete.groupReportText": "Kerro Parleylle, mikä on vialla, ennen kuin poistutte.",
-  "encryption.groupTitle": "Viestit ja puhelut on salattu päästä päähän",
-  "encryption.groupExplain": "Vain tämän ryhmän jäsenet voivat lukea, kuunnella tai jakaa niitä. Ei edes Parleyn palvelin.",
-  "encryption.groupSealed": "Salattu päästä päähän",
-  "encryption.groupMessages": "Viestit, kuvat, videot, ääniviestit ja asiakirjat",
-  "encryption.groupPolls": "Kyselyt ja jaetut sijainnit",
-  "encryption.groupCalls": "Ääni- ja videopuhelut",
-  "encryption.groupName": "Ryhmän nimi ja kuvaus",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Ilmoitukset",
+  "notify.tone": "Viestiääni",
+  "notify.default": "Oletus ({name})",
+  "notify.silent": "Äänetön",
+  "notify.silentHint": "Ei ääntä eikä värinää; hälytykset saapuvat hiljaa",
+  "notify.play": "Toista {name}",
+  "notify.vibrate": "Värinä",
+  "notify.vibrateDefault": "Oletus",
+  "notify.vibrateOff": "Pois",
+  "notify.vibrateShort": "Lyhyt",
+  "notify.vibrateLong": "Pitkä",
+  "notify.vibrateNone": "Tämä laite ei värise Parleyn hälytyksistä. Valinta pätee silti puhelimessanne.",
+  "notify.vibrateHint": "Tämän keskustelun viesti värisee näin Parleyn ollessa auki, ja sen hälytykset värisevät niin, jos puhelin sallii.",
+  "notify.summary": "{tone} · värinä: {vibration}",
+  "notify.note": "Vain tälle keskustelulle, kaikilla laitteillanne. Hälytykset Parleyn ollessa suljettuna käyttävät puhelimen omaa ääntä ja saapuvat hiljaa, kun keskustelu on asetettu äänettömäksi.",
+  "common.title_one": "{count} yhteinen ryhmä",
+  "common.title_other": "{count} yhteistä ryhmää",
+  "common.none": "Ei yhteisiä ryhmiä",
+  "common.create": "Luo ryhmä henkilön {name} kanssa",
+  "common.all_one": "Näytä kaikki {count}",
+  "common.all_other": "Näytä kaikki {count}",
+  "common.less": "Näytä vähemmän",
+  "common.justYou": "Te ja {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaktiot",
+  "encryption.groupOpen": "Ei vielä salattu päästä päähän: ryhmän kuva, ketkä ovat ryhmässä ja ketkä ovat sen ylläpitäjiä sekä mitkä viestit on kiinnitetty (ei se, mitä ne sanovat).",
+  "encryption.tabCode": "Koodi",
+  "encryption.tabScan": "Skannaa",
+  "encryption.qrLabel": "Turvanumeronne henkilön {name} kanssa QR-koodina",
+  "encryption.explainScan": "Skannaa koodi henkilön {name} puhelimesta tai vertaa numeroita. Jos ne täsmäävät, vain te kaksi voitte lukea tämän keskustelun.",
+  "encryption.verified": "Vahvistettu",
+  "encryption.unverify": "Tyhjennä",
+  "encryption.markVerified": "Merkitse vahvistetuksi",
+  "encryption.pointCamera": "Osoita kameralla henkilön {name} puhelimen koodia",
+  "encryption.scanAgain": "Skannaa uudelleen",
+  "encryption.scan.match": "Turvanumero vahvistettu",
+  "encryption.scan.matchBody": "Se täsmää henkilön {name} numeroon. Kukaan ei ole teidän kahden välissä.",
+  "encryption.scan.mismatch": "Numerot eivät täsmää",
+  "encryption.scan.mismatchBody": "Varmista, että koodi on peräisin henkilön {name} keskustelusta kanssanne. Jos jompikumpi teistä kirjautui juuri sisään uudessa paikassa, sulje tämä ja avaa se uudelleen molemmilla puhelimilla.",
+  "encryption.scan.other": "Tämä ei ole turvanumero",
+  "encryption.scan.otherBody": "Pyydä henkilöä {name} avaamaan keskustelunne turvanumero ja näyttämään koodi.",
+  "encryption.scan.noCamera": "Kamera ei ole käytettävissä",
+  "encryption.scan.noCameraBody": "Salli kamera Parleylle tai vertaa numeroita henkilön {name} kanssa.",
 };

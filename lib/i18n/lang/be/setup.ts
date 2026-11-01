@@ -14,12 +14,12 @@ export const be: Translation<typeof en> = {
   "alerts.title": "Уключыць апавяшчэнні?",
   "alerts.text": "Каб вы не прапусцілі ні паведамлення, ні званка.",
   "step.alerts": "Апавяшчэнні",
-  label: "Наладзіць Parley",
-  labelAgain: "Наладзіць Parley яшчэ раз",
-  close: "Зачыніць налады",
-  skipSetup: "Прапусціць налады",
-  finish: "Завяршыць",
-  progress: "Крок {step} з {total}",
+  "label": "Наладзіць Parley",
+  "labelAgain": "Наладзіць Parley яшчэ раз",
+  "close": "Зачыніць налады",
+  "skipSetup": "Прапусціць налады",
+  "finish": "Завяршыць",
+  "progress": "Крок {step} з {total}",
   "stepper.done": "{step}: зроблена. Перайсці да гэтага кроку",
   "stepper.current": "{step}: бягучы крок",
   "stepper.next": "{step}: яшчэ не пачаты",
@@ -27,7 +27,7 @@ export const be: Translation<typeof en> = {
   "alerts.list": "Вы будзеце атрымліваць",
   "alerts.messages": "Новыя паведамленні — асабістыя і ў групах",
   "alerts.calls": "Уваходныя і прапушчаныя званкі",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Нагадванні, якія вы ўсталёўваеце для паведамленняў і званкоў",
   "alerts.turningOn": "Уключаем…",
   "alerts.turnOn": "Уключыць апавяшчэнні",
   "alerts.notNow": "Не зараз",
@@ -47,6 +47,6 @@ export const be: Translation<typeof en> = {
   "alerts.deniedText": "Каб атрымліваць іх, дазвольце апавяшчэнні для гэтага сайта ў наладах браўзера, а потым уключыце іх у Наладах → Апавяшчэнні. Parley працуе і без іх.",
   "alerts.unsupportedTitle": "Гэты браўзер не можа паказваць апавяшчэнні",
   "alerts.unsupportedText": "Parley працуе і без іх. На iPhone і iPad дадайце Parley на галоўны экран, адкрыйце яго адтуль і ўключыце апавяшчэнні ў Наладах → Апавяшчэнні.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Імпартуем вашы чаты…",
+  "alerts.noneOn": "Усе тры выключаны, таму Parley не будзе прасіць дазволу на апавяшчэнні на гэтай прыладзе.",
 };

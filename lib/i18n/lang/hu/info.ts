@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const hu: Translation<typeof en> = {
-  gone: "Ez a csevegés már nincs itt.",
-  lockedChat: "Zárolt csevegés",
-  groupInfo: "Csoport adatai",
-  contactInfo: "Kapcsolat adatai",
-  channelInfo: "Csatorna adatai",
-  backToChat: "Vissza a csevegéshez",
-  them: "ők",
-  admin: "Adminisztrátor",
-  memberAdmin: "{name}, adminisztrátor",
-  members_one: "{count} tag",
-  members_other: "{count} tag",
+  "gone": "Ez a csevegés már nincs itt.",
+  "lockedChat": "Zárolt csevegés",
+  "groupInfo": "Csoport adatai",
+  "contactInfo": "Kapcsolat adatai",
+  "channelInfo": "Csatorna adatai",
+  "backToChat": "Vissza a csevegéshez",
+  "them": "ők",
+  "admin": "Adminisztrátor",
+  "memberAdmin": "{name}, adminisztrátor",
+  "members_one": "{count} tag",
+  "members_other": "{count} tag",
   "subtitle.group_one": "Csoport · {count} tag",
   "subtitle.group_other": "Csoport · {count} tag",
   "subtitle.channel_one": "Csatorna · {count} tag",
   "subtitle.channel_other": "Csatorna · {count} tag",
-  partOf: "Része: {name}",
-  editName: "Csoportnév szerkesztése",
-  editDescription: "Csoportleírás szerkesztése",
+  "partOf": "Része: {name}",
+  "editName": "Csoportnév szerkesztése",
+  "editDescription": "Csoportleírás szerkesztése",
   "description.add": "Csoportleírás hozzáadása",
   "description.addHint": "Írja le, mire való a csoport",
-  groupName: "Csoport neve",
-  groupDescription: "Csoportleírás",
-  descriptionLabel: "Leírás",
-  descriptionHint: "A csoport minden tagja látja a leírást, és mindenki, aki megnyitja a meghívó hivatkozását.",
+  "groupName": "Csoport neve",
+  "groupDescription": "Csoportleírás",
+  "descriptionLabel": "Leírás",
+  "descriptionHint": "A csoport minden tagja látja a leírást, és mindenki, aki megnyitja a meghívó hivatkozását.",
   "photo.updated": "A csoportfotó frissítve",
   "photo.removed": "A csoportfotó eltávolítva",
   "action.audio": "Hang",
   "action.video": "Videó",
   "action.schedule": "Ütemezés",
   "action.addPeople": "Személyek hozzáadása",
-  addNoMatch: "A Parleyon nincs olyan személy, akire ez illik.",
-  added: "Hozzáadva: {name}",
-  addedSomeone: "Hozzáadva",
-  shortcutAdded: "Parancsikon hozzáadva a Csevegésekhez",
-  shortcutHint: "A Csevegések tetején jelenik meg",
-  disappearingAfter: "{length} után",
-  permissions: "Csoportengedélyek",
-  export: "Csevegés exportálása",
+  "addNoMatch": "A Parleyon nincs olyan személy, akire ez illik.",
+  "added": "Hozzáadva: {name}",
+  "addedSomeone": "Hozzáadva",
+  "shortcutAdded": "Parancsikon hozzáadva a Csevegésekhez",
+  "shortcutHint": "A Csevegések tetején jelenik meg",
+  "disappearingAfter": "{length} után",
+  "permissions": "Csoportengedélyek",
+  "export": "Csevegés exportálása",
   "joinApproval.title": "Új tagok jóváhagyása",
   "joinApproval.onHint": "A hivatkozáson keresztül csatlakozók adminisztrátori jóváhagyásra várnak.",
   "joinApproval.offHint": "Bárki, akinek megvan a meghívó hivatkozás, csatlakozhat.",
@@ -52,8 +52,8 @@ export const hu: Translation<typeof en> = {
   "privacy.onHint": "Itt ki van kapcsolva az exportálás, a továbbítás és a média mentése.",
   "privacy.offHint": "Megakadályozza az exportálást, a továbbítást és a média mentését ebből a csevegésből.",
   "privacy.adminsOnly": "Ezt csak adminisztrátorok módosíthatják.",
-  exported: "A csevegés exportálva",
-  exportFile: "{name} - csevegés exportja.txt",
+  "exported": "A csevegés exportálva",
+  "exportFile": "{name} - csevegés exportja.txt",
   "media.title": "Média, hivatkozások és dokumentumok",
   "media.none": "Még nincs megosztott fotó",
   "media.photos_one": "{count} fotó",
@@ -71,6 +71,13 @@ export const hu: Translation<typeof en> = {
   "encryption.explain": "Hasonlítsa össze ezeket a számokat {name} telefonján. Ha egyeznek, csak Önök ketten olvashatják ezt a csevegést.",
   "encryption.working": "A szám kiszámítása…",
   "encryption.failed": "A számot nem sikerült kiszámítani. Próbálja újra kis idő múlva.",
+  "encryption.groupTitle": "Az üzenetek és hívások végpontok közötti titkosításúak",
+  "encryption.groupExplain": "Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket. Még a Parley szervere sem.",
+  "encryption.groupSealed": "Végpontok között titkosítva",
+  "encryption.groupMessages": "Üzenetek, fényképek, videók, hangüzenetek és dokumentumok",
+  "encryption.groupPolls": "Szavazások és megosztott helyek",
+  "encryption.groupCalls": "Hang- és videóhívások",
+  "encryption.groupName": "A csoport neve és leírása",
   "block.title": "Letiltja a következőt: {name}?",
   "block.body": "Nem üzenhetnek Önnek és nem hívhatják, Ön pedig nem látja egymás frissítéseit.",
   "block.action": "Letiltás",
@@ -178,7 +185,7 @@ export const hu: Translation<typeof en> = {
   "media.emptyDocsText": "Ebben a csevegésben megosztott dokumentumok itt jelennek meg.",
   "media.emptyLinks": "Még nincs hivatkozás",
   "media.emptyLinksText": "Ebben a csevegésben küldött hivatkozások itt jelennek meg.",
-  starredNone: "Nincs",
+  "starredNone": "Nincs",
   "bannerView": "{name} borítóképének megtekintése",
   "section.chat": "Csevegés beállításai",
   "section.privacy": "Adatvédelem és biztonság",
@@ -227,16 +234,16 @@ export const hu: Translation<typeof en> = {
   "export.incEvents": "Csoportesemények, például ki csatlakozott vagy lépett ki",
   "export.incMedia": "Fotók, videók és fájlok csak névvel",
   "export.incPrivate": "Ezen az eszközön mentve. Senkinek sem szól róla.",
-  addedTo: "Ön hozzáadta {name} személyt ide: {group}",
-  nameHint: "A csoport minden tagja látja az új nevet, egy sorral együtt, amely jelzi, hogy Ön módosította.",
-  nameSaved: "A csoport neve frissítve",
-  descriptionSaved: "A leírás frissítve",
-  descriptionRemoved: "A leírás eltávolítva",
+  "addedTo": "Ön hozzáadta {name} személyt ide: {group}",
+  "nameHint": "A csoport minden tagja látja az új nevet, egy sorral együtt, amely jelzi, hogy Ön módosította.",
+  "nameSaved": "A csoport neve frissítve",
+  "descriptionSaved": "A leírás frissítve",
+  "descriptionRemoved": "A leírás eltávolítva",
   "report.titleName": "{name} jelentése",
   "report.introContact": "Mi a probléma? Válassza a legközelebbi okot. {name} nem értesül arról, hogy jelentette.",
   "report.introGroup": "Mi a probléma? Válassza a legközelebbi okot. A csoport nem értesül arról, hogy jelentette.",
   "report.reasonLabel": "Ok",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Nem kért hirdetések, hivatkozások vagy ugyanaz az üzenet újra és újra",
   "report.reason.scam": "Csalás vagy átverés",
   "report.reason.scamText": "Pénzt, kódokat vagy jelszavakat kér, vagy valaki másnak adja ki magát",
@@ -303,55 +310,48 @@ export const hu: Translation<typeof en> = {
   "delete.reportText": "Mondja el a Parleynek, mi a probléma, majd törölje a csevegést.",
   "delete.groupReport": "Jelentés, kilépés és törlés",
   "delete.groupReportText": "Mondja el a Parleynek, mi a probléma, mielőtt távozik.",
-  "encryption.groupTitle": "Az üzenetek és hívások végpontok közötti titkosításúak",
-  "encryption.groupExplain": "Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket. Még a Parley szervere sem.",
-  "encryption.groupSealed": "Végpontok között titkosítva",
-  "encryption.groupMessages": "Üzenetek, fényképek, videók, hangüzenetek és dokumentumok",
-  "encryption.groupPolls": "Szavazások és megosztott helyek",
-  "encryption.groupCalls": "Hang- és videóhívások",
-  "encryption.groupName": "A csoport neve és leírása",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Értesítések",
+  "notify.tone": "Üzenet hangjelzése",
+  "notify.default": "Alapértelmezett ({name})",
+  "notify.silent": "Néma",
+  "notify.silentHint": "Nincs hang és rezgés; az értesítések csendben érkeznek",
+  "notify.play": "{name} lejátszása",
+  "notify.vibrate": "Rezgés",
+  "notify.vibrateDefault": "Alapértelmezett",
+  "notify.vibrateOff": "Ki",
+  "notify.vibrateShort": "Rövid",
+  "notify.vibrateLong": "Hosszú",
+  "notify.vibrateNone": "Ez az eszköz nem rezeg a Parley értesítéseire. A választás a telefonján továbbra is érvényes.",
+  "notify.vibrateHint": "Az ebben a csevegésben érkező üzenet így rezeg, amíg a Parley nyitva van, az értesítései pedig ott, ahol a telefon engedi.",
+  "notify.summary": "{tone} · rezgés: {vibration}",
+  "notify.note": "Csak ehhez a csevegéshez, az összes eszközén. Amikor a Parley be van zárva, az értesítések a telefon saját hangját használják, és csendben érkeznek, ha a csevegés Néma módra van állítva.",
+  "common.title_one": "{count} közös csoport",
+  "common.title_other": "{count} közös csoport",
+  "common.none": "Nincs közös csoport",
+  "common.create": "Csoport létrehozása vele: {name}",
+  "common.all_one": "Az összes megtekintése ({count})",
+  "common.all_other": "Az összes megtekintése ({count})",
+  "common.less": "Kevesebb megjelenítése",
+  "common.justYou": "Ön és {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reakciók",
+  "encryption.groupOpen": "Még nincs végpontok közötti titkosítással védve: a csoport fényképe, hogy kik vannak a csoportban és kik az adminisztrátorai, valamint hogy mely üzenetek vannak rögzítve (a tartalmuk nem).",
+  "encryption.tabCode": "Kód",
+  "encryption.tabScan": "Beolvasás",
+  "encryption.qrLabel": "Az Ön és {name} közötti biztonsági szám QR-kódként",
+  "encryption.explainScan": "Olvassa be a kódot {name} telefonján, vagy hasonlítsa össze a számokat. Ha egyeznek, csak Önök ketten olvashatják ezt a csevegést.",
+  "encryption.verified": "Ellenőrizve",
+  "encryption.unverify": "Törlés",
+  "encryption.markVerified": "Megjelölés ellenőrzöttként",
+  "encryption.pointCamera": "Irányítsa a kamerát a kódra {name} telefonján",
+  "encryption.scanAgain": "Beolvasás újra",
+  "encryption.scan.match": "A biztonsági szám ellenőrizve",
+  "encryption.scan.matchBody": "Egyezik {name} számával. Senki sem áll Önök között.",
+  "encryption.scan.mismatch": "A számok nem egyeznek",
+  "encryption.scan.mismatchBody": "Győződjön meg róla, hogy ez a kód {name} és az Ön közötti csevegésből származik. Ha valamelyikük épp most jelentkezett be egy új helyen, zárja be ezt, és nyissa meg újra mindkét telefonon.",
+  "encryption.scan.other": "Ez nem biztonsági szám",
+  "encryption.scan.otherBody": "Kérje meg {name} személyt, hogy nyissa meg a csevegésük biztonsági számát, és mutassa meg a kódot.",
+  "encryption.scan.noCamera": "A kamera nem érhető el",
+  "encryption.scan.noCameraBody": "Engedélyezze a kamera használatát a Parley számára, vagy inkább hasonlítsa össze a számokat {name} számaival.",
 };

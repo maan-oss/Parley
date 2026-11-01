@@ -2,7 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const ro: Translation<typeof en> = {
-  "step.chats": "Import",
+  "step.chats": "Import", // en
   "chats.title": "Aduci conversațiile tale?",
   "chats.text": "Importă conversații din WhatsApp sau Telegram. Sunt criptate integral și apar pe toate dispozitivele tale.",
   "step.name": "Nume",
@@ -14,12 +14,12 @@ export const ro: Translation<typeof en> = {
   "alerts.title": "Doriți notificări?",
   "alerts.text": "Ca să nu pierdeți un mesaj sau un apel.",
   "step.alerts": "Notificări",
-  label: "Configurați Parley",
-  labelAgain: "Configurați Parley din nou",
-  close: "Închideți configurarea",
-  skipSetup: "Omiteți configurarea",
-  finish: "Terminați",
-  progress: "Pasul {step} din {total}",
+  "label": "Configurați Parley",
+  "labelAgain": "Configurați Parley din nou",
+  "close": "Închideți configurarea",
+  "skipSetup": "Omiteți configurarea",
+  "finish": "Terminați",
+  "progress": "Pasul {step} din {total}",
   "stepper.done": "{step}: gata. Reveniți la acest pas",
   "stepper.current": "{step}: pasul curent",
   "stepper.next": "{step}: nu încă",
@@ -27,7 +27,7 @@ export const ro: Translation<typeof en> = {
   "alerts.list": "Veți primi notificări despre",
   "alerts.messages": "Mesaje noi, individuale și în grupuri",
   "alerts.calls": "Apeluri primite și apeluri pierdute",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Mementouri setate de dumneavoastră pentru mesaje și apeluri",
   "alerts.turningOn": "Se activează…",
   "alerts.turnOn": "Activați notificările",
   "alerts.notNow": "Nu acum",
@@ -47,6 +47,6 @@ export const ro: Translation<typeof en> = {
   "alerts.deniedText": "Ca să le primiți, permiteți notificările pentru acest site în setările browserului, apoi activați-le în Setări → Notificări. Parley funcționează și fără ele.",
   "alerts.unsupportedTitle": "Acest browser nu poate afișa notificări",
   "alerts.unsupportedText": "Parley funcționează și fără ele. Pe iPhone și iPad, adăugați Parley pe ecranul principal, deschideți-l de acolo și activați notificările în Setări → Notificări.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Se importă conversațiile dumneavoastră…",
+  "alerts.noneOn": "Toate cele trei sunt dezactivate, așa că Parley nu va cere notificări pe acest dispozitiv.",
 };

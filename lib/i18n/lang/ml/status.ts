@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ml: Translation<typeof en> = {
-  privacyButton: "സ്റ്റാറ്റസ് സ്വകാര്യത",
-  newText: "പുതിയ ടെക്സ്റ്റ് അപ്‌ഡേറ്റ്",
+  "privacyButton": "സ്റ്റാറ്റസ് സ്വകാര്യത",
+  "newText": "പുതിയ ടെക്സ്റ്റ് അപ്‌ഡേറ്റ്",
   "mine.title": "എന്റെ സ്റ്റാറ്റസ്",
   "mine.label_one": "എന്റെ സ്റ്റാറ്റസ്, {count} അപ്‌ഡേറ്റ്",
   "mine.label_other": "എന്റെ സ്റ്റാറ്റസ്, {count} അപ്‌ഡേറ്റുകൾ",
@@ -12,19 +12,19 @@ export const ml: Translation<typeof en> = {
   "mine.summary_other": "{count} അപ്‌ഡേറ്റുകൾ · {time}",
   "mine.tapToAdd": "സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ് ചേർക്കാൻ ടാപ്പ് ചെയ്യുക",
   "mine.addMore": "എന്റെ സ്റ്റാറ്റസിലേക്ക് ചേർക്കുക",
-  recent: "പുതിയ അപ്‌ഡേറ്റുകൾ",
-  viewed: "കണ്ട അപ്‌ഡേറ്റുകൾ",
-  muted: "മ്യൂട്ട് ചെയ്ത അപ്‌ഡേറ്റുകൾ",
+  "recent": "പുതിയ അപ്‌ഡേറ്റുകൾ",
+  "viewed": "കണ്ട അപ്‌ഡേറ്റുകൾ",
+  "muted": "മ്യൂട്ട് ചെയ്ത അപ്‌ഡേറ്റുകൾ",
   "empty.title": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ നിന്ന് ഇതുവരെ അപ്‌ഡേറ്റുകളൊന്നുമില്ല",
   "empty.text": "തുടങ്ങാൻ ഒരു ചിന്തയോ ഫോട്ടോയോ ചെറിയ വീഡിയോയോ പങ്കിടുക.",
-  mute: "അപ്‌ഡേറ്റുകൾ മ്യൂട്ട് ചെയ്യുക",
-  unmute: "അപ്‌ഡേറ്റുകളുടെ മ്യൂട്ട് മാറ്റുക",
-  mutedToast: "{name} ന്റെ അപ്‌ഡേറ്റുകൾ മ്യൂട്ട് ചെയ്തു",
-  unmutedToast: "{name} ന്റെ അപ്‌ഡേറ്റുകളുടെ മ്യൂട്ട് മാറ്റി",
-  newUpdate: "പുതിയ അപ്‌ഡേറ്റ്",
+  "mute": "അപ്‌ഡേറ്റുകൾ മ്യൂട്ട് ചെയ്യുക",
+  "unmute": "അപ്‌ഡേറ്റുകളുടെ മ്യൂട്ട് മാറ്റുക",
+  "mutedToast": "{name} ന്റെ അപ്‌ഡേറ്റുകൾ മ്യൂട്ട് ചെയ്തു",
+  "unmutedToast": "{name} ന്റെ അപ്‌ഡേറ്റുകളുടെ മ്യൂട്ട് മാറ്റി",
+  "newUpdate": "പുതിയ അപ്‌ഡേറ്റ്",
   "tile.photo": "ഫോട്ടോ അപ്‌ഡേറ്റ്",
   "tile.video": "വീഡിയോ അപ്‌ഡേറ്റ്",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} അപ്‌ഡേറ്റ്",
   "tile.labelMany_other": "{name}: {what}, {count} അപ്‌ഡേറ്റുകൾ",
   "tile.more": "{name} ന് കൂടുതൽ",
@@ -72,7 +72,7 @@ export const ml: Translation<typeof en> = {
   "story.views_other": "{count} കാഴ്ചകൾ",
   "story.reactions_one": "{count} പ്രതികരണം",
   "story.reactions_other": "{count} പ്രതികരണങ്ങൾ",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "വേഗത്തിലുള്ള പ്രതികരണങ്ങൾ",
   "story.reactWith": "{emoji} ഉപയോഗിച്ച് പ്രതികരിക്കുക",
   "story.moreReactions": "കൂടുതൽ പ്രതികരണങ്ങൾ",
@@ -123,22 +123,11 @@ export const ml: Translation<typeof en> = {
   "mine.retryLabel": "എന്റെ സ്റ്റാറ്റസ്: ഒരു അപ്‌ഡേറ്റ് അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക",
   "mine.discard": "അയയ്ക്കാനാകാത്ത അപ്‌ഡേറ്റ് ഒഴിവാക്കുക",
   "time.justNow": "ഇപ്പോൾ",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "പങ്കിടാതെ അടയ്ക്കുക",
   "compose.emoji": "ഇമോജി",
   "compose.font": "ഫോണ്ട്: {name}",
   "compose.backgrounds": "പശ്ചാത്തലങ്ങൾ",
-  "compose.audience": "ഇത് ആർക്ക് കാണാം: {audience}",
-  "compose.tooLongTitle": "ഈ വീഡിയോ {length} ആണ്",
-  "compose.tooLongText": "വീഡിയോ അപ്‌ഡേറ്റുകൾ {max} സെക്കൻഡ് വരെ ആകാം. ചെറിയ ക്ലിപ്പ് തിരഞ്ഞെടുക്കുക.",
-  "compose.chooseAnother": "മറ്റൊരു വീഡിയോ തിരഞ്ഞെടുക്കുക",
-  "font.sans": "ക്ലീൻ",
-  "font.serif": "സെരിഫ്",
-  "font.hand": "കൈയെഴുത്ത്",
-  "font.condensed": "കണ്ടെൻസ്ഡ്",
-  "font.mono": "ടൈപ്പ്റൈറ്റർ",
-  "story.more": "കൂടുതൽ ഓപ്ഷനുകൾ",
-  "story.message": "{name} ന് സന്ദേശം അയയ്ക്കുക",
   "bg.teal": "ടീൽ",
   "bg.green": "പച്ച",
   "bg.blue": "നീല",
@@ -152,98 +141,109 @@ export const ml: Translation<typeof en> = {
   "bg.slate": "സ്ലേറ്റ്",
   "bg.midnight": "അർദ്ധരാത്രി",
   "bg.cream": "ക്രീം",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ഇത് ആർക്ക് കാണാം: {audience}",
+  "compose.tooLongTitle": "ഈ വീഡിയോ {length} ആണ്",
+  "compose.tooLongText": "വീഡിയോ അപ്‌ഡേറ്റുകൾ {max} സെക്കൻഡ് വരെ ആകാം. ചെറിയ ക്ലിപ്പ് തിരഞ്ഞെടുക്കുക.",
+  "compose.chooseAnother": "മറ്റൊരു വീഡിയോ തിരഞ്ഞെടുക്കുക",
+  "font.sans": "ക്ലീൻ",
+  "font.serif": "സെരിഫ്",
+  "font.hand": "കൈയെഴുത്ത്",
+  "font.condensed": "കണ്ടെൻസ്ഡ്",
+  "font.mono": "ടൈപ്പ്റൈറ്റർ",
+  "story.more": "കൂടുതൽ ഓപ്ഷനുകൾ",
+  "story.message": "{name} ന് സന്ദേശം അയയ്ക്കുക",
+  "story.collageFrom_one": "{name} ന്റെ {count} ഫോട്ടോയുടെ കൊളാഷ്",
+  "story.collageFrom_other": "{name} ന്റെ {count} ഫോട്ടോകളുടെ കൊളാഷ്",
+  "tile.voice": "വോയ്സ് അപ്‌ഡേറ്റ്",
+  "tile.collage": "കൊളാഷ് അപ്‌ഡേറ്റ്",
+  "compose.removeLink": "ലിങ്കിന്റെ പ്രിവ്യൂ നീക്കം ചെയ്യുക",
+  "compose.videoSmaller": "ചെറുതാക്കിയ ശേഷം ഏകദേശം {size}",
+  "mention.list": "സൂചിപ്പിക്കാവുന്ന ആളുകൾ",
+  "mention.add": "ആരെയെങ്കിലും സൂചിപ്പിക്കുക",
+  "mention.you": "നിങ്ങളെ സൂചിപ്പിച്ചു",
+  "mention.alert": "{name} അവരുടെ സ്റ്റാറ്റസിൽ നിങ്ങളെ സൂചിപ്പിച്ചു",
+  "mention.alertBody": "സ്റ്റാറ്റസ് അപ്‌ഡേറ്റ്",
+  "reshare.from": "{name} ൽ നിന്ന് റീഷെയർ ചെയ്തത്",
+  "reshare.button": "റീഷെയർ ചെയ്യുക",
+  "reshare.failed": "റീഷെയർ ചെയ്യാൻ ആ അപ്‌ഡേറ്റ് തുറക്കാനായില്ല.",
+  "reshare.gone": "ആ അപ്‌ഡേറ്റ് ഇനി ലഭ്യമല്ല.",
+  "sticker.add": "ഒരു ചോദ്യമോ പോളോ ചേർക്കുക",
+  "sticker.title": "ഒരു സ്റ്റിക്കർ ചേർക്കുക",
+  "sticker.editTitle": "സ്റ്റിക്കർ മാറ്റുക",
+  "sticker.remove": "സ്റ്റിക്കർ നീക്കം ചെയ്യുക",
+  "sticker.kind": "സ്റ്റിക്കർ",
+  "sticker.question": "ചോദ്യം",
+  "sticker.poll": "പോൾ",
+  "sticker.questionDefault": "എന്നോട് എന്തും ചോദിക്കൂ",
+  "sticker.questionLabel": "നിങ്ങളുടെ ചോദ്യം",
+  "sticker.questionNote": "ഉത്തരങ്ങൾ നിങ്ങളുടെ ചാറ്റുകളിൽ സ്വകാര്യ മറുപടികളായി നിങ്ങൾക്ക് വരും. മറ്റാരും അവ കാണില്ല.",
+  "sticker.pollQuestion": "ഒരു ചോദ്യം ചോദിക്കുക",
+  "sticker.pollNote": "ഫലങ്ങളും ആര് ഏതിന് വോട്ട് ചെയ്തെന്നതും നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. വോട്ടുകൾ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്.",
+  "sticker.answerPlaceholder": "എന്തെങ്കിലും ടൈപ്പ് ചെയ്യുക…",
+  "sticker.answerLabel": "{name} ന്റെ ചോദ്യത്തിന് ഉത്തരം നൽകുക",
+  "sticker.answerSend": "ഉത്തരം അയയ്ക്കുക",
+  "sticker.answerSent": "{name} ന് അയച്ചു",
+  "sticker.answersToChats": "ഉത്തരങ്ങൾ നിങ്ങളുടെ ചാറ്റുകളിൽ വരും",
+  "sticker.votes_one": "{count} വോട്ട്",
+  "sticker.votes_other": "{count} വോട്ടുകൾ",
+  "sticker.votesFor_one": "{count} വോട്ട്",
+  "sticker.votesFor_other": "{count} വോട്ടുകൾ",
+  "sticker.noVotes": "ഇതുവരെ വോട്ടുകളില്ല",
+  "sticker.onlyOwner": "ഫലങ്ങൾ {name} ന് മാത്രമേ കാണാനാകൂ",
+  "sticker.onlyYou": "ഫലങ്ങൾ നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ",
+  "sticker.results": "പോൾ ഫലങ്ങൾ",
+  "sticker.votersFor": "{option} ന് വോട്ട് ചെയ്തവർ",
+  "sticker.voted": "നിങ്ങൾ {option} ന് വോട്ട് ചെയ്തു",
+  "voice.title": "പുതിയ വോയ്സ് അപ്‌ഡേറ്റ്",
+  "voice.record": "വോയ്സ് അപ്‌ഡേറ്റ് റെക്കോർഡ് ചെയ്യുക",
+  "voice.prompt": "എന്തെങ്കിലും പറയൂ",
+  "voice.hint": "{max} സെക്കൻഡ് വരെ",
+  "voice.start": "റെക്കോർഡിംഗ് തുടങ്ങുക",
+  "voice.stop": "റെക്കോർഡിംഗ് നിർത്തുക",
+  "voice.recording": "റെക്കോർഡ് ചെയ്യുന്നു…",
+  "voice.ready": "തിരികെ കേട്ട ശേഷം പങ്കിടുക",
+  "voice.again": "വീണ്ടും റെക്കോർഡ് ചെയ്യുക",
+  "voice.play": "പ്ലേ",
+  "voice.pause": "താൽക്കാലികമായി നിർത്തുക",
+  "voice.share": "വോയ്സ് അപ്‌ഡേറ്റ് പങ്കിടുക",
+  "collage.open": "ഒരു കൊളാഷ് ഉണ്ടാക്കുക",
+  "collage.title": "പുതിയ കൊളാഷ്",
+  "collage.layouts": "ലേഔട്ടുകൾ",
+  "collage.layout.2-cols": "അടുത്തടുത്ത്",
+  "collage.layout.2-rows": "ഒന്നിന് താഴെ മറ്റൊന്ന്",
+  "collage.layout.3-top": "ഒരു വലുത്, താഴെ രണ്ട്",
+  "collage.layout.3-rows": "മൂന്ന് വരികൾ",
+  "collage.layout.3-side": "ഒരു നീളമുള്ളത്, അതിനടുത്ത് രണ്ട്",
+  "collage.layout.4-grid": "നാലിന്റെ ഗ്രിഡ്",
+  "collage.layout.4-top": "ഒരു വലുത്, താഴെ മൂന്ന്",
+  "collage.layout.4-rows": "നാല് വരികൾ",
+  "collage.layout.5-split": "മുകളിൽ രണ്ട്, താഴെ മൂന്ന്",
+  "collage.layout.5-top": "ഒരു വലുത്, താഴെ നാല്",
+  "collage.layout.6-grid": "കുറുകെ രണ്ട്, താഴേക്ക് മൂന്ന്",
+  "collage.layout.6-tall": "കുറുകെ മൂന്ന്, താഴേക്ക് രണ്ട്",
+  "collage.photo": "ഫോട്ടോ {n} / {count}",
+  "collage.swap": "അടുത്ത ഫോട്ടോയുമായി മാറ്റുക",
+  "collage.remove": "ഈ ഫോട്ടോ ഒഴിവാക്കുക",
+  "collage.add": "ഫോട്ടോകൾ ചേർക്കുക",
+  "collage.share": "കൊളാഷ് പങ്കിടുക",
+  "collage.tooMany": "ഒരു കൊളാഷിൽ പരമാവധി {max} ഫോട്ടോകൾ വരെ ആകാം.",
+  "collage.needTwo": "കൊളാഷിനായി {min} മുതൽ {max} വരെ ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക.",
   "strip.yourStory": "നിങ്ങളുടെ സ്റ്റോറി",
   "empty.addStory": "സ്റ്റോറി ചേർക്കുക",
   "story.replyPill": "സന്ദേശം അയയ്ക്കുക",
   "story.seenBy": "കണ്ടവർ",
   "compose.tools": "സ്റ്റോറി ടൂളുകൾ",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "സംഗീതം",
+  "music.add": "സംഗീതം ചേർക്കുക",
+  "music.change": "സംഗീതം: {title}. മാറ്റുക",
+  "music.remove": "സംഗീതം നീക്കം ചെയ്യുക",
+  "music.choose": "ഒരു പാട്ട് തിരഞ്ഞെടുക്കുക",
+  "music.chooseNote": "നിങ്ങളുടെ ഫോണിലോ കമ്പ്യൂട്ടറിലോ ഉള്ള സംഗീതത്തിൽ നിന്ന്. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന 15 സെക്കൻഡ് നിങ്ങളുടെ അപ്‌ഡേറ്റിനൊപ്പം പ്ലേ ചെയ്യും.",
+  "music.tooBig": "ആ ഫയൽ വളരെ വലുതാണ്. 60 MB-യിൽ താഴെയുള്ള പാട്ട് തിരഞ്ഞെടുക്കുക.",
+  "music.unreadable": "ആ ഫയൽ പ്ലേ ചെയ്യാനാവില്ല. മറ്റൊരു പാട്ട് തിരഞ്ഞെടുക്കുക.",
+  "music.listen": "കേൾക്കുക",
+  "music.stop": "നിർത്തുക",
+  "music.part": "പ്ലേ ചെയ്യുന്ന പാട്ടിന്റെ ഭാഗം",
+  "music.dragNote": "പ്ലേ ചെയ്യേണ്ട 15 സെക്കൻഡ് തിരഞ്ഞെടുക്കാൻ പാട്ടിലൂടെ വലിച്ചിടുക.",
+  "music.another": "മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക",
 };

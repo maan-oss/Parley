@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const zhTW: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "頻道",
+  "title": "頻道",
+  "create": "建立頻道",
+  "filter": "篩選頻道",
+  "following": "追蹤中",
+  "discover": "探索",
+  "followingEmpty": "你追蹤的頻道會顯示在這裡。",
+  "discoverEmpty": "目前還沒有可探索的頻道。",
+  "noMatch": "沒有符合「{query}」的頻道。",
+  "noPosts": "還沒有貼文",
+  "picture": "圖片",
+  "unread": "新貼文",
+  "muted": "已靜音",
+  "followers_one": "{count} 位追蹤者",
+  "followers_other": "{count} 位追蹤者",
+  "follow": "追蹤",
+  "emptyTitle": "未開啟任何頻道",
+  "emptyText": "頻道讓大家追蹤並閱讀你發佈的內容。請從左側選擇一個頻道，或建立你自己的頻道。",
+  "feed.ownerTag": "你的頻道",
+  "feed.unfollow": "取消追蹤",
+  "feed.mute": "將頻道靜音",
+  "feed.unmute": "取消頻道靜音",
+  "feed.more": "更多",
+  "feed.copyLink": "複製連結",
+  "feed.linkCopied": "已複製連結",
+  "feed.linkFailed": "無法複製連結。請從網址列複製。",
+  "feed.report": "檢舉頻道",
+  "feed.followHint": "追蹤此頻道即可閱讀其貼文。",
+  "feed.emptyOwner": "還沒有發佈任何內容。追蹤此頻道的人會在這裡看到你發佈的內容。",
+  "feed.emptyFollower": "還沒有發佈任何內容。",
+  "feed.missingTitle": "找不到頻道",
+  "feed.missingText": "請檢查連結，或選擇其他頻道。",
+  "feed.unfollowTitle": "要取消追蹤 {name} 嗎？",
+  "feed.unfollowText": "在你再次追蹤之前，將不會看到其貼文。",
+  "feed.reportTitle": "要檢舉 {name} 嗎？",
+  "feed.reportText": "你的檢舉會交由 Parley 團隊審查。頻道擁有者不會知道是誰檢舉的。",
+  "feed.reportSend": "檢舉",
+  "feed.reported": "謝謝。你的檢舉已送出。",
+  "feed.followed": "已追蹤 {name}",
+  "feed.unfollowed": "已取消追蹤 {name}",
+  "feed.muted": "已將 {name} 靜音",
+  "feed.unmuted": "已取消 {name} 的靜音",
+  "post.picture": "{name} 的圖片",
+  "post.addReaction": "新增回應",
+  "post.chooseReaction": "選擇回應",
+  "composer.placeholder": "撰寫貼文",
+  "composer.attach": "附加圖片",
+  "composer.remove": "移除圖片",
+  "composer.post": "發佈",
+  "composer.posting": "發佈中…",
+  "create.title": "建立頻道",
+  "create.name": "頻道名稱",
+  "create.description": "說明（選填）",
+  "create.visibility": "誰能找到",
+  "create.discoverable": "可被探索",
+  "create.discoverableText": "所有 Parley 使用者都能在「探索」中看到。",
+  "create.linkOnly": "僅限邀請連結",
+  "create.linkOnlyText": "只有擁有連結的人才能找到。",
+  "create.note": "任何追蹤此頻道的人都能閱讀其貼文。貼文不像聊天那樣採用端對端加密。",
+  "create.submit": "建立",
+  "create.creating": "建立中…",
+  "create.ready": "{name} 已準備就緒",
+  "post.menu": "貼文選項",
+  "post.edit": "編輯",
+  "post.editTitle": "編輯貼文",
+  "post.editNote": "追蹤者會看到此貼文已編輯。",
+  "post.edited": "貼文已更新",
+  "post.editedAt": "已編輯 · {time}",
+  "post.deleteTitle": "要刪除這則貼文嗎？",
+  "post.deleteText": "所有追蹤此頻道的人都將看不到這則貼文及其回應。",
+  "post.deleted": "貼文已刪除",
+  "post.copied": "已複製",
+  "post.views_one": "{count} 位追蹤者已查看",
+  "post.views_other": "{count} 位追蹤者已查看",
 };

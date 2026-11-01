@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const he: Translation<typeof en> = {
-  gone: "הצ'אט הזה כבר אינו כאן.",
-  lockedChat: "צ'אט נעול",
-  groupInfo: "מידע על הקבוצה",
-  contactInfo: "פרטי איש קשר",
-  channelInfo: "מידע על הערוץ",
-  backToChat: "חזרה לצ'אט",
-  them: "הם",
-  admin: "מנהל",
-  memberAdmin: "{name}, מנהל",
-  members_one: "{count} חבר",
-  members_other: "{count} חברים",
+  "gone": "הצ'אט הזה כבר אינו כאן.",
+  "lockedChat": "צ'אט נעול",
+  "groupInfo": "מידע על הקבוצה",
+  "contactInfo": "פרטי איש קשר",
+  "channelInfo": "מידע על הערוץ",
+  "backToChat": "חזרה לצ'אט",
+  "them": "הם",
+  "admin": "מנהל",
+  "memberAdmin": "{name}, מנהל",
+  "members_one": "{count} חבר",
+  "members_other": "{count} חברים",
   "subtitle.group_one": "קבוצה · {count} חבר",
   "subtitle.group_other": "קבוצה · {count} חברים",
   "subtitle.channel_one": "ערוץ · {count} חבר",
   "subtitle.channel_other": "ערוץ · {count} חברים",
-  partOf: "חלק מ-{name}",
-  editName: "ערוך את שם הקבוצה",
-  editDescription: "ערוך את תיאור הקבוצה",
+  "partOf": "חלק מ-{name}",
+  "editName": "ערוך את שם הקבוצה",
+  "editDescription": "ערוך את תיאור הקבוצה",
   "description.add": "הוסף תיאור לקבוצה",
   "description.addHint": "ספר לאנשים בשביל מה הקבוצה",
-  groupName: "שם הקבוצה",
-  groupDescription: "תיאור הקבוצה",
-  descriptionLabel: "תיאור",
-  descriptionHint: "כל מי שבקבוצה רואה את התיאור, וגם כל מי שפותח את קישור ההזמנה שלה.",
+  "groupName": "שם הקבוצה",
+  "groupDescription": "תיאור הקבוצה",
+  "descriptionLabel": "תיאור",
+  "descriptionHint": "כל מי שבקבוצה רואה את התיאור, וגם כל מי שפותח את קישור ההזמנה שלה.",
   "photo.updated": "תמונת הקבוצה עודכנה",
   "photo.removed": "תמונת הקבוצה הוסרה",
   "action.audio": "שמע",
   "action.video": "וידאו",
   "action.schedule": "תזמן",
   "action.addPeople": "הוסף אנשים",
-  addNoMatch: "אף אחד ב-Parley לא תואם לזה.",
-  added: "נוסף {name}",
-  addedSomeone: "נוספו",
-  shortcutAdded: "קיצור דרך נוסף לצ'אטים",
-  shortcutHint: "מופיע בראש הצ'אטים",
-  disappearingAfter: "אחרי {length}",
-  permissions: "הרשאות הקבוצה",
-  export: "ייצא צ'אט",
+  "addNoMatch": "אף אחד ב-Parley לא תואם לזה.",
+  "added": "נוסף {name}",
+  "addedSomeone": "נוספו",
+  "shortcutAdded": "קיצור דרך נוסף לצ'אטים",
+  "shortcutHint": "מופיע בראש הצ'אטים",
+  "disappearingAfter": "אחרי {length}",
+  "permissions": "הרשאות הקבוצה",
+  "export": "ייצא צ'אט",
   "joinApproval.title": "אשר חברים חדשים",
   "joinApproval.onHint": "אנשים שמצטרפים דרך הקישור ממתינים לאישור של מנהל.",
   "joinApproval.offHint": "כל מי שיש לו את קישור ההזמנה יכול להצטרף.",
@@ -52,8 +52,8 @@ export const he: Translation<typeof en> = {
   "privacy.onHint": "ייצוא, העברה הלאה ושמירת מדיה כבויים כאן.",
   "privacy.offHint": "עצור ייצוא, העברה הלאה ושמירת מדיה מהצ'אט הזה.",
   "privacy.adminsOnly": "רק מנהלים יכולים לשנות את זה.",
-  exported: "הצ'אט יוצא",
-  exportFile: "{name} - ייצוא צ'אט.txt",
+  "exported": "הצ'אט יוצא",
+  "exportFile": "{name} - ייצוא צ'אט.txt",
   "media.title": "מדיה, קישורים ומסמכים",
   "media.none": "עדיין לא שותפו תמונות",
   "media.photos_one": "{count} תמונה",
@@ -71,6 +71,13 @@ export const he: Translation<typeof en> = {
   "encryption.explain": "השווה את המספרים האלה עם {name} בטלפון שלו. אם הם תואמים, רק שניכם יכולים לקרוא את הצ'אט הזה.",
   "encryption.working": "מחשב את המספר…",
   "encryption.failed": "לא הצלחנו לחשב את המספר. נסה שוב בעוד רגע.",
+  "encryption.groupTitle": "ההודעות והשיחות מוצפנות מקצה לקצה",
+  "encryption.groupExplain": "רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן. אפילו השרת של Parley לא יכול.",
+  "encryption.groupSealed": "מוצפן מקצה לקצה",
+  "encryption.groupMessages": "הודעות, תמונות, סרטונים, הודעות קוליות ומסמכים",
+  "encryption.groupPolls": "סקרים ומיקומים ששותפו",
+  "encryption.groupCalls": "שיחות קוליות ושיחות וידאו",
+  "encryption.groupName": "שם הקבוצה והתיאור שלה",
   "block.title": "לחסום את {name}?",
   "block.body": "הם לא יוכלו לשלוח לך הודעות או להתקשר אליך, ולא תראו את העדכונים של זה את זה.",
   "block.action": "חסום",
@@ -178,7 +185,7 @@ export const he: Translation<typeof en> = {
   "media.emptyDocsText": "מסמכים שנשלחו בצ'אט הזה יופיעו כאן.",
   "media.emptyLinks": "אין עדיין קישורים",
   "media.emptyLinksText": "קישורים שנשלחו בצ'אט הזה יופיעו כאן.",
-  starredNone: "ללא",
+  "starredNone": "ללא",
   "bannerView": "הצג את הבאנר של {name}",
   "section.chat": "הגדרות צ'אט",
   "section.privacy": "פרטיות ואבטחה",
@@ -227,11 +234,11 @@ export const he: Translation<typeof en> = {
   "export.incEvents": "אירועים בקבוצה, כמו מי הצטרף או עזב",
   "export.incMedia": "תמונות, סרטונים וקבצים לפי שם בלבד",
   "export.incPrivate": "נשמר במכשיר הזה. אף אחד לא מקבל הודעה.",
-  addedTo: "הוספת את {name} אל {group}",
-  nameHint: "כל חברי הקבוצה רואים את השם החדש, עם שורה שאומרת שאתה שינית אותו.",
-  nameSaved: "שם הקבוצה עודכן",
-  descriptionSaved: "התיאור עודכן",
-  descriptionRemoved: "התיאור הוסר",
+  "addedTo": "הוספת את {name} אל {group}",
+  "nameHint": "כל חברי הקבוצה רואים את השם החדש, עם שורה שאומרת שאתה שינית אותו.",
+  "nameSaved": "שם הקבוצה עודכן",
+  "descriptionSaved": "התיאור עודכן",
+  "descriptionRemoved": "התיאור הוסר",
   "report.titleName": "דווח על {name}",
   "report.introContact": "מה לא תקין? בחר את הסיבה הקרובה ביותר. {name} לא יודע שדיווחת עליו.",
   "report.introGroup": "מה לא תקין? בחר את הסיבה הקרובה ביותר. הקבוצה לא יודעת שדיווחת עליה.",
@@ -303,55 +310,51 @@ export const he: Translation<typeof en> = {
   "delete.reportText": "ספר ל-Parley מה לא תקין, ואז מחק את הצ'אט.",
   "delete.groupReport": "דווח, עזוב ומחק",
   "delete.groupReportText": "ספר ל-Parley מה לא תקין לפני שתעזוב.",
-  "encryption.groupTitle": "ההודעות והשיחות מוצפנות מקצה לקצה",
-  "encryption.groupExplain": "רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן. אפילו השרת של Parley לא יכול.",
-  "encryption.groupSealed": "מוצפן מקצה לקצה",
-  "encryption.groupMessages": "הודעות, תמונות, סרטונים, הודעות קוליות ומסמכים",
-  "encryption.groupPolls": "סקרים ומיקומים ששותפו",
-  "encryption.groupCalls": "שיחות קוליות ושיחות וידאו",
-  "encryption.groupName": "שם הקבוצה והתיאור שלה",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "התראות",
+  "notify.tone": "צליל הודעה",
+  "notify.default": "ברירת מחדל ({name})",
+  "notify.silent": "שקט",
+  "notify.silentHint": "בלי צליל או רטט; ההתראות מגיעות בשקט",
+  "notify.play": "נגן את {name}",
+  "notify.vibrate": "רטט",
+  "notify.vibrateDefault": "ברירת מחדל",
+  "notify.vibrateOff": "כבוי",
+  "notify.vibrateShort": "קצר",
+  "notify.vibrateLong": "ארוך",
+  "notify.vibrateNone": "המכשיר הזה לא רוטט עבור Parley. הבחירה עדיין חלה בטלפון שלך.",
+  "notify.vibrateHint": "הודעה בצ'אט הזה תרטיט כך כש-Parley פתוח, וכך גם ההתראות שלה במקומות שהטלפון מאפשר.",
+  "notify.summary": "{tone} · רטט: {vibration}",
+  "notify.note": "רק לצ'אט הזה, בכל המכשירים שלך. התראות כש-Parley סגור משתמשות בצליל של הטלפון עצמו, ומגיעות בשקט כשהצ'אט מוגדר לשקט.",
+  "common.title_one": "{count} קבוצה משותפת",
+  "common.title_other": "{count} קבוצות משותפות",
+  "common.title_two": "{count} קבוצות משותפות",
+  "common.none": "אין קבוצות משותפות",
+  "common.create": "צור קבוצה עם {name}",
+  "common.all_one": "הצג הכול ({count})",
+  "common.all_other": "הצג הכול ({count})",
+  "common.all_two": "הצג הכול ({count})",
+  "common.less": "הצג פחות",
+  "common.justYou": "אתה ו-{name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_two": "{names} +{count}",
+  "encryption.groupReactions": "תגובות",
+  "encryption.groupOpen": "עדיין לא מוצפן מקצה לקצה: תמונת הקבוצה, מי בקבוצה ומי המנהלים שלה, ואילו הודעות מוצמדות (לא מה שכתוב בהן).",
+  "encryption.tabCode": "קוד",
+  "encryption.tabScan": "סריקה",
+  "encryption.qrLabel": "מספר הבטיחות שלך עם {name}, כקוד QR",
+  "encryption.explainScan": "סרוק את הקוד בטלפון של {name}, או השווה את המספרים. אם הם תואמים, רק שניכם יכולים לקרוא את הצ'אט הזה.",
+  "encryption.verified": "מאומת",
+  "encryption.unverify": "נקה",
+  "encryption.markVerified": "סמן כמאומת",
+  "encryption.pointCamera": "כוון אל הקוד בטלפון של {name}",
+  "encryption.scanAgain": "סרוק שוב",
+  "encryption.scan.match": "מספר הבטיחות אומת",
+  "encryption.scan.matchBody": "הוא תואם למספר של {name}. אף אחד לא נמצא ביניכם.",
+  "encryption.scan.mismatch": "המספרים לא תואמים",
+  "encryption.scan.mismatchBody": "ודא שזה הקוד מהצ'אט של {name} איתך. אם אחד מכם התחבר הרגע ממקום חדש, סגור את המסך הזה ופתח אותו שוב בשני הטלפונים.",
+  "encryption.scan.other": "זה לא מספר בטיחות",
+  "encryption.scan.otherBody": "בקש מ-{name} לפתוח את מספר הבטיחות של הצ'אט שלכם ולהציג את הקוד.",
+  "encryption.scan.noCamera": "המצלמה לא זמינה",
+  "encryption.scan.noCameraBody": "אפשר גישה למצלמה עבור Parley, או השווה את המספרים עם {name} במקום.",
 };

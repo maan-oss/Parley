@@ -766,4 +766,12 @@ export const mr: Translation<typeof en> = {
   "strict.turnOn": "चालू करा",
   "strict.turnedOn": "कडक मोड चालू आहे",
   "strict.turnedOff": "कडक मोड बंद आहे. तुमच्या सेटिंग्ज पूर्वीसारख्या झाल्या आहेत.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

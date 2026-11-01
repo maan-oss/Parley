@@ -41,6 +41,6 @@ export const az: Translation<typeof en> = {
   "check.twoStep": "Autentifikasiya tətbiqinizdəki kodu daxil edin.",
   "recover.title": "Parolunuzu sıfırlayın",
   "recover.text": "Hesabınızı yaradarkən yadda saxladığınız bərpa kodunu istifadə edin, sonra yeni parol seçin.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Əvvəlcə istifadəçi adınızı yazın. Bərpa kodu yalnız aid olduğu istifadəçi adı ilə işləyir.",
+  "recovery.downloaded": "Endirildi",
 };

@@ -66,6 +66,37 @@ export const zhTW: Translation<typeof en> = {
   "admin.everyone": "所有人",
   "admin.onlyAdmins": "只有管理員",
   "admin.note": "管理員一律可以執行以上所有操作。變更會對所有成員顯示在群組中。",
+  "admin.tags": "設定成員標籤",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "所有人：每位成員可設定自己的標籤，管理員可設定任何人的標籤。僅管理員：只有管理員可設定標籤。",
+  "tags.yours": "你的成員標籤",
+  "tags.addHint": "顯示在你名稱旁的簡短標籤，例如「財務長」",
+  "tags.label": "成員標籤",
+  "tags.hint": "群組中的每個人都會在名稱旁看到它，包括訊息和成員列表中。它和群組名稱一樣，以群組金鑰加密。留空即可移除。",
+  "tags.forName": "{name} 的成員標籤",
+  "tags.set": "設定成員標籤",
+  "tags.edit": "編輯成員標籤",
+  "tags.clear": "移除成員標籤",
+  "tags.saved": "成員標籤已儲存",
+  "tags.cleared": "成員標籤已移除",
+  "tags.noKey": "這台裝置尚無法讀取此群組的金鑰，因此無法從這裡設定標籤。",
+  "share.title": "要新增 {name} 嗎？",
+  "share.lead": "{name} 將加入 {group}。",
+  "share.history": "分享近期訊息",
+  "share.none": "不分享",
+  "share.day": "過去 24 小時",
+  "share.week": "過去 7 天",
+  "share.hundred": "最近 100 則訊息",
+  "share.messages_one": "{count} 則訊息",
+  "share.messages_other": "{count} 則訊息",
+  "share.countNone": "無",
+  "share.note": "訊息會從這台裝置分享，並只為 {name} 的裝置加密：Parley 的伺服器無法讀取。群組會看到你分享了近期訊息。",
+  "share.add": "新增",
+  "share.addShare": "新增並分享",
+  "share.done_one": "已新增 {name}，並分享 {count} 則近期訊息",
+  "share.done_other": "已新增 {name}，並分享 {count} 則近期訊息",
+  "share.failed": "已新增 {name}，但無法分享近期訊息。",
   "summary.none": "所有人都可以編輯資訊、傳送訊息和新增成員",
   "summary.e": "只有管理員可以編輯資訊",
   "summary.s": "只有管理員可以傳送訊息",
@@ -87,7 +118,7 @@ export const zhTW: Translation<typeof en> = {
   "refused.sent": "已傳送邀請連結",
   "refused.sentTo_one": "已將邀請連結傳送給 {count} 位成員",
   "refused.sentTo_other": "已將邀請連結傳送給 {count} 位成員",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} 位收件人",
   "broadcast.recipients_other": "{count} 位收件人",
   "broadcast.separator": "、",
@@ -125,9 +156,9 @@ export const zhTW: Translation<typeof en> = {
   "broadcast.readBy": "已讀者",
   "broadcast.deliveredTo": "已送達對象",
   "broadcast.notDelivered": "尚未送達",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "正在傳送給 {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "返回清單",
   "broadcast.subtitle": "廣播清單 · {recipients}",
   "broadcast.created": "建立於 {when}",
@@ -138,50 +169,21 @@ export const zhTW: Translation<typeof en> = {
   "invite.scan": "用手機相機掃描，即可加入 {name}。",
   "invite.sendTitle": "將邀請傳送給…",
   "invite.sent": "已將邀請傳送至 {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "不在你聯絡人中的人將你加入了此群組",
+  "safety.about": "關於此群組",
+  "safety.addedBy": "{name} 將你加入",
+  "safety.notContact": "不在你的聯絡人中",
+  "safety.members_one": "{count} 位成員",
+  "safety.members_other": "{count} 位成員",
+  "safety.contactsIn_one": "你的聯絡人 {names} 在其中",
+  "safety.contactsIn_other": "你的 {count} 位聯絡人在其中，包括 {names}",
+  "safety.noContacts": "你的聯絡人都不在其中",
+  "safety.made": "建立於 {when}",
+  "safety.madeOn": "建立於 {date}",
+  "safety.community": "屬於「{name}」社群",
+  "safety.warning": "詐騙者會把人加入群組，藉此散布假工作機會、投資建議和連結。如果你不知道是誰把你加進來，請不要開啟，直接離開。",
+  "safety.exit": "離開群組",
+  "safety.stay": "留下",
+  "safety.quiet": "在你決定之前，群組訊息會保持隱藏，也不會發出任何聲音。",
+  "safety.left": "你已離開群組",
 };

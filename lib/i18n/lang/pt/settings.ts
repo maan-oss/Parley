@@ -766,4 +766,12 @@ export const pt: Translation<typeof en> = {
   "strict.turnOn": "Ativar",
   "strict.turnedOn": "O modo estrito está ativado",
   "strict.turnedOff": "O modo estrito está desativado. Suas configurações voltaram a ser como eram.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

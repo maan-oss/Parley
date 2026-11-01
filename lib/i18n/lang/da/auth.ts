@@ -41,6 +41,6 @@ export const da: Translation<typeof en> = {
   "check.twoStep": "Indtast koden fra din godkendelsesapp.",
   "recover.title": "Nulstil din adgangskode",
   "recover.text": "Brug den gendannelseskode, du gemte, da du oprettede din konto, og vælg derefter en ny adgangskode.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Skriv først dit brugernavn. En gendannelseskode virker kun sammen med det brugernavn, den hører til.",
+  "recovery.downloaded": "Hentet",
 };

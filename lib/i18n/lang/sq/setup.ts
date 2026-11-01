@@ -14,12 +14,12 @@ export const sq: Translation<typeof en> = {
   "alerts.title": "Të merren njoftime?",
   "alerts.text": "Që të mos humbisni asnjë mesazh apo telefonatë.",
   "step.alerts": "Njoftimet",
-  label: "Konfiguro Parley",
-  labelAgain: "Konfiguro Parley-n përsëri",
-  close: "Mbyll konfigurimin",
-  skipSetup: "Kalo konfigurimin",
-  finish: "Përfundo",
-  progress: "Hapi {step} nga {total}",
+  "label": "Konfiguro Parley",
+  "labelAgain": "Konfiguro Parley-n përsëri",
+  "close": "Mbyll konfigurimin",
+  "skipSetup": "Kalo konfigurimin",
+  "finish": "Përfundo",
+  "progress": "Hapi {step} nga {total}",
   "stepper.done": "{step}: e kryer. Kthehu te ky hap",
   "stepper.current": "{step}: hapi aktual",
   "stepper.next": "{step}: ende jo",
@@ -27,7 +27,7 @@ export const sq: Translation<typeof en> = {
   "alerts.list": "Do të njoftoheni për",
   "alerts.messages": "Mesazhe të reja, një për një dhe në grupe",
   "alerts.calls": "Telefonata në hyrje dhe të humbura",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Kujtesat që vendosni te mesazhet dhe telefonatat",
   "alerts.turningOn": "Duke i aktivizuar…",
   "alerts.turnOn": "Merr njoftime",
   "alerts.notNow": "Jo tani",
@@ -47,6 +47,6 @@ export const sq: Translation<typeof en> = {
   "alerts.deniedText": "Për t’i marrë, lejoni njoftimet për këtë sit te cilësimet e shfletuesit tuaj, pastaj aktivizojini te Cilësimet → Njoftimet. Parley funksionon edhe pa to.",
   "alerts.unsupportedTitle": "Ky shfletues nuk mund të shfaqë njoftime",
   "alerts.unsupportedText": "Parley funksionon edhe pa to. Në iPhone dhe iPad, shtoni Parley në ekranin bazë, hapeni prej aty, dhe aktivizoni njoftimet te Cilësimet → Njoftimet.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Po importohen bisedat tuaja…",
+  "alerts.noneOn": "Të tria janë çaktivizuar, ndaj Parley nuk do të kërkojë njoftime në këtë pajisje.",
 };

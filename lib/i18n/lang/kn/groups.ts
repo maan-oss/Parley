@@ -66,6 +66,37 @@ export const kn: Translation<typeof en> = {
   "admin.everyone": "ಎಲ್ಲರೂ",
   "admin.onlyAdmins": "ನಿರ್ವಾಹಕರು ಮಾತ್ರ",
   "admin.note": "ನಿರ್ವಾಹಕರು ಇವೆಲ್ಲವನ್ನೂ ಯಾವಾಗಲೂ ಮಾಡಬಹುದು. ಬದಲಾವಣೆಗಳು ಎಲ್ಲರಿಗೂ ಗುಂಪಿನಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.",
+  "admin.tags": "ಸದಸ್ಯ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ಎಲ್ಲರೂ: ಪ್ರತಿ ಸದಸ್ಯರೂ ತಮ್ಮದೇ ಟ್ಯಾಗ್ ಹೊಂದಿಸುತ್ತಾರೆ, ನಿರ್ವಾಹಕರು ಯಾರದ್ದನ್ನಾದರೂ ಹೊಂದಿಸಬಹುದು. ನಿರ್ವಾಹಕರು ಮಾತ್ರ: ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹೊಂದಿಸುತ್ತಾರೆ.",
+  "tags.yours": "ನಿಮ್ಮ ಸದಸ್ಯ ಟ್ಯಾಗ್",
+  "tags.addHint": "ಇಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರಿನ ಪಕ್ಕದಲ್ಲಿ ಕಾಣುವ ಒಂದು ಸಣ್ಣ ಲೇಬಲ್, ಉದಾಹರಣೆಗೆ “ಖಜಾಂಚಿ”",
+  "tags.label": "ಸದಸ್ಯ ಟ್ಯಾಗ್",
+  "tags.hint": "ಗುಂಪಿನಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ ಇದು ಹೆಸರಿನ ಪಕ್ಕದಲ್ಲಿ, ಸಂದೇಶಗಳಲ್ಲಿ ಮತ್ತು ಸದಸ್ಯರ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ. ಗುಂಪಿನ ಹೆಸರಿನಂತೆಯೇ ಇದನ್ನೂ ಗುಂಪಿನ ಕೀಯಿಂದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ. ತೆಗೆದುಹಾಕಲು ಖಾಲಿ ಬಿಡಿ.",
+  "tags.forName": "{name} ಅವರ ಸದಸ್ಯ ಟ್ಯಾಗ್",
+  "tags.set": "ಸದಸ್ಯ ಟ್ಯಾಗ್ ಹೊಂದಿಸಿ",
+  "tags.edit": "ಸದಸ್ಯ ಟ್ಯಾಗ್ ಸಂಪಾದಿಸಿ",
+  "tags.clear": "ಸದಸ್ಯ ಟ್ಯಾಗ್ ತೆಗೆದುಹಾಕಿ",
+  "tags.saved": "ಸದಸ್ಯ ಟ್ಯಾಗ್ ಉಳಿಸಲಾಗಿದೆ",
+  "tags.cleared": "ಸದಸ್ಯ ಟ್ಯಾಗ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "tags.noKey": "ಈ ಸಾಧನ ಇನ್ನೂ ಈ ಗುಂಪಿನ ಕೀ ಓದಲಾಗದು, ಆದ್ದರಿಂದ ಇಲ್ಲಿಂದ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಲಾಗದು.",
+  "share.title": "{name} ಅವರನ್ನು ಸೇರಿಸಬೇಕೇ?",
+  "share.lead": "{name} ಅವರನ್ನು {group} ಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.",
+  "share.history": "ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
+  "share.none": "ಹಂಚಿಕೊಳ್ಳಬೇಡಿ",
+  "share.day": "ಕಳೆದ 24 ಗಂಟೆಗಳು",
+  "share.week": "ಕಳೆದ 7 ದಿನಗಳು",
+  "share.hundred": "ಕೊನೆಯ 100 ಸಂದೇಶಗಳು",
+  "share.messages_one": "{count} ಸಂದೇಶ",
+  "share.messages_other": "{count} ಸಂದೇಶಗಳು",
+  "share.countNone": "ಯಾವುದೂ ಇಲ್ಲ",
+  "share.note": "ಇವುಗಳನ್ನು ಈ ಸಾಧನದಿಂದ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ ಮತ್ತು {name} ಅವರ ಸಾಧನಗಳಿಗೆ ಮಾತ್ರ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ: Parley ಸರ್ವರ್ ಇವುಗಳನ್ನು ಓದಲಾಗದು. ನೀವು ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಹಂಚಿಕೊಂಡಿರುವುದು ಗುಂಪಿಗೆ ಕಾಣಿಸುತ್ತದೆ.",
+  "share.add": "ಸೇರಿಸಿ",
+  "share.addShare": "ಸೇರಿಸಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ",
+  "share.done_one": "{name} ಅವರನ್ನು ಸೇರಿಸಿ, {count} ಇತ್ತೀಚಿನ ಸಂದೇಶ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ",
+  "share.done_other": "{name} ಅವರನ್ನು ಸೇರಿಸಿ, {count} ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ",
+  "share.failed": "{name} ಅವರನ್ನು ಸೇರಿಸಲಾಗಿದೆ, ಆದರೆ ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ.",
   "summary.none": "ಎಲ್ಲರೂ ಮಾಹಿತಿ ಸಂಪಾದಿಸಬಹುದು, ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು ಮತ್ತು ಜನರನ್ನು ಸೇರಿಸಬಹುದು",
   "summary.e": "ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಮಾಹಿತಿ ಸಂಪಾದಿಸಬಹುದು",
   "summary.s": "ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು",
@@ -90,7 +121,7 @@ export const kn: Translation<typeof en> = {
   "refused.ok": "ಸರಿ",
   "broadcast.recipients_one": "{count} ಸ್ವೀಕರಿಸುವವ",
   "broadcast.recipients_other": "{count} ಸ್ವೀಕರಿಸುವವರು",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ಮತ್ತು ಇನ್ನೂ {count}",
   "broadcast.chosen": "ಆಯ್ಕೆಮಾಡಿದವರು",
   "broadcast.remove": "{name} ಅನ್ನು ತೆಗೆದುಹಾಕಿ",
@@ -125,9 +156,9 @@ export const kn: Translation<typeof en> = {
   "broadcast.readBy": "ಓದಿದವರು",
   "broadcast.deliveredTo": "ತಲುಪಿಸಲಾಗಿದೆ",
   "broadcast.notDelivered": "ಇನ್ನೂ ತಲುಪಿಸಲಾಗಿಲ್ಲ",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ",
   "broadcast.subtitle": "ಪ್ರಸಾರ ಪಟ್ಟಿ · {recipients}",
   "broadcast.created": "{when} ರಂದು ರಚಿಸಲಾಗಿದೆ",
@@ -138,50 +169,21 @@ export const kn: Translation<typeof en> = {
   "invite.scan": "{name} ಗುಂಪಿಗೆ ಸೇರಲು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
   "invite.sendTitle": "ಆಹ್ವಾನವನ್ನು ಇವರಿಗೆ ಕಳುಹಿಸಿ…",
   "invite.sent": "{chat} ಗೆ ಆಹ್ವಾನ ಕಳುಹಿಸಲಾಗಿದೆ",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿಲ್ಲದ ಒಬ್ಬರು ನಿಮ್ಮನ್ನು ಈ ಗುಂಪಿಗೆ ಸೇರಿಸಿದ್ದಾರೆ",
+  "safety.about": "ಈ ಗುಂಪಿನ ಬಗ್ಗೆ",
+  "safety.addedBy": "{name} ನಿಮ್ಮನ್ನು ಸೇರಿಸಿದರು",
+  "safety.notContact": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿಲ್ಲ",
+  "safety.members_one": "{count} ಸದಸ್ಯ",
+  "safety.members_other": "{count} ಸದಸ್ಯರು",
+  "safety.contactsIn_one": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ {names} ಇದರಲ್ಲಿದ್ದಾರೆ",
+  "safety.contactsIn_other": "{names} ಸೇರಿದಂತೆ ನಿಮ್ಮ {count} ಸಂಪರ್ಕಗಳು ಇದರಲ್ಲಿದ್ದಾರೆ",
+  "safety.noContacts": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಯಾರೂ ಇದರಲ್ಲಿಲ್ಲ",
+  "safety.made": "{when} ರಚಿಸಲಾಗಿದೆ",
+  "safety.madeOn": "{date} ರಂದು ರಚಿಸಲಾಗಿದೆ",
+  "safety.community": "{name} ಸಮುದಾಯದ ಭಾಗ",
+  "safety.warning": "ನಕಲಿ ಉದ್ಯೋಗ ಆಫರ್‌ಗಳು, ಹೂಡಿಕೆ ಸಲಹೆಗಳು ಮತ್ತು ಲಿಂಕ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ವಂಚಕರು ಜನರನ್ನು ಗುಂಪುಗಳಿಗೆ ಸೇರಿಸುತ್ತಾರೆ. ನಿಮ್ಮನ್ನು ಯಾರು ಸೇರಿಸಿದರು ಎಂದು ತಿಳಿಯದಿದ್ದರೆ, ತೆರೆಯದೆ ಹೊರಬನ್ನಿ.",
+  "safety.exit": "ಗುಂಪಿನಿಂದ ಹೊರಬನ್ನಿ",
+  "safety.stay": "ಇಲ್ಲೇ ಇರಿ",
+  "safety.quiet": "ನೀವು ಆರಿಸುವವರೆಗೆ ಇದರ ಸಂದೇಶಗಳು ಮರೆಯಾಗಿರುತ್ತವೆ ಮತ್ತು ಯಾವುದೇ ಶಬ್ದ ಬರುವುದಿಲ್ಲ.",
+  "safety.left": "ನೀವು ಗುಂಪಿನಿಂದ ಹೊರಬಂದಿರಿ",
 };

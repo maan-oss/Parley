@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const nl: Translation<typeof en> = {
-  gone: "Deze groep staat niet meer in uw chats.",
-  nothingHere: "Er is geen oproep bezig in deze groep",
+  "gone": "Deze groep staat niet meer in uw chats.",
+  "nothingHere": "Er is geen oproep bezig in deze groep",
   "end.timeout": "Geen antwoord",
   "end.permission": "Toestemming voor microfoon en camera is nodig om mee te doen",
   "end.revoked": "De oproeplink is ingetrokken",
   "end.expired": "De oproeplink is verlopen",
+  "end.lobbyClosed": "De oproep is beëindigd voordat u werd binnengelaten",
+  "end.removed": "U bent door {name} uit de oproep verwijderd",
+  "end.transferred": "U neemt nu op een ander apparaat deel aan deze oproep",
   "banner.label": "Doe mee aan de groepsoproep",
   "banner.title": "Groepsoproep bezig",
   "banner.count_one": "{count} persoon in de oproep",
@@ -19,9 +22,6 @@ export const nl: Translation<typeof en> = {
   "incoming.voice": "Inkomende groepsspraakoproep",
   "incoming.video": "Inkomende groepsvideo-oproep",
   "incoming.from": "{name} is de oproep gestart",
-  "end.lobbyClosed": "De oproep is beëindigd voordat u werd binnengelaten",
-  "end.removed": "U bent door {name} uit de oproep verwijderd",
-  "end.transferred": "U neemt nu op een ander apparaat deel aan deze oproep",
   "voiceChat.start": "Spraakchat",
   "voiceChat.title": "Spraakchat",
   "voiceChat.label": "Spraakchat in deze groep",

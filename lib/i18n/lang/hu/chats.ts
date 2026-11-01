@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const hu: Translation<typeof en> = {
-  "new.chooseContacts": "Névjegyek kiválasztása",
-  "new.checkContacts_one": "{count} névjegy ellenőrzése",
-  "new.checkContacts_other": "{count} névjegy ellenőrzése",
-  "new.noNumbers": "Egyik névjegyének sincs telefonszáma.",
-  "new.contactsDenied": "A Parley-nak hozzáférésre van szüksége a névjegyeihez. Engedélyezze a telefon beállításaiban.",
   "imported": "Importált csevegések",
+  "new.scanQr": "QR-kód beolvasása",
+  "new.scanQrHint": "Üzenetküldés valakinek a kódja beolvasásával",
+  "contactLink.message": "Üzenet",
+  "contactLink.opening": "Megnyitás…",
+  "contactLink.notNow": "Most nem",
+  "contactLink.self": "Ez az Ön saját QR-kódja. Mások ennek beolvasásával küldhetnek Önnek üzenetet.",
+  "contactLink.signedOut": "Jelentkezzen be a Parleyba, ha üzenetet szeretne küldeni {name} számára.",
+  "contactLink.invalidTitle": "Ez a QR-kód már nem érvényes",
+  "contactLink.invalidText": "Lehet, hogy visszaállították. Kérje el az illetőtől az aktuális kódját vagy hivatkozását.",
+  "contactLink.openParley": "Parley megnyitása",
   "new.fromContacts": "A telefonja névjegyeiből",
   "new.fromContactsHint": "Névjegyei számainak ellenőrzése",
   "new.importing": "Ellenőrzés…",
   "new.importNote": "A Parley egyszer ellenőrzi ezeket a számokat, és egyet sem tárol el közülük.",
   "new.importNone": "Ezek közül egyik szám sincs a Parleyon.",
-  title: "Csevegések",
-  backToChats: "Vissza a csevegésekhez",
-  archived: "Archivált",
-  locked: "Zárolt csevegések",
-  starred: "Csillagozott üzenetek",
-  newChat: "Új csevegés",
-  messageYourself: "Üzenet saját magának",
-  messageYourselfHint: "Jegyzetek és emlékeztetők saját magának",
-  hideList: "Csevegések elrejtése",
-  showList: "Csevegések megjelenítése",
-  lockAgain: "Csevegések újbóli zárolása",
-  lockedHidden: "A zárolt csevegések ismét el vannak rejtve",
-  lockedNote: "A csevegések nem jelennek meg a Csevegések között és a keresésben, amíg PIN-kóddal meg nem nyitja őket. Az ezekből érkező értesítések nem mutatnak nevet vagy szöveget.",
-  lockedNew: "Zárolt csevegések, új üzenetek",
-  typing: "gépel",
-  typingNames_one: "{names} gépel",
-  typingNames_other: "{names} gépel",
-  recording: "hangüzenetet rögzít",
-  recordingNames_one: "{names} hangüzenetet rögzít",
-  recordingNames_other: "{names} hangüzenetet rögzít",
-  mentionYou: "@Ön",
-  mentioned: "Megemlítette Önt",
-  unread_one: "{count} olvasatlan",
-  unread_other: "{count} olvasatlan",
-  unreadMuted_one: "{count} olvasatlan, némítva",
-  unreadMuted_other: "{count} olvasatlan, némítva",
-  selected_one: "{count} kijelölve",
-  selected_other: "{count} kijelölve",
+  "new.chooseContacts": "Névjegyek kiválasztása",
+  "new.checkContacts_one": "{count} névjegy ellenőrzése",
+  "new.checkContacts_other": "{count} névjegy ellenőrzése",
+  "new.noNumbers": "Egyik névjegyének sincs telefonszáma.",
+  "new.contactsDenied": "A Parley-nak hozzáférésre van szüksége a névjegyeihez. Engedélyezze a telefon beállításaiban.",
+  "title": "Csevegések",
+  "backToChats": "Vissza a csevegésekhez",
+  "archived": "Archivált",
+  "locked": "Zárolt csevegések",
+  "starred": "Csillagozott üzenetek",
+  "newChat": "Új csevegés",
+  "messageYourself": "Üzenet saját magának",
+  "messageYourselfHint": "Jegyzetek és emlékeztetők saját magának",
+  "hideList": "Csevegések elrejtése",
+  "showList": "Csevegések megjelenítése",
+  "lockAgain": "Csevegések újbóli zárolása",
+  "lockedHidden": "A zárolt csevegések ismét el vannak rejtve",
+  "lockedNote": "A csevegések nem jelennek meg a Csevegések között és a keresésben, amíg PIN-kóddal meg nem nyitja őket. Az ezekből érkező értesítések nem mutatnak nevet vagy szöveget.",
+  "lockedNew": "Zárolt csevegések, új üzenetek",
+  "typing": "gépel",
+  "typingNames_one": "{names} gépel",
+  "typingNames_other": "{names} gépel",
+  "recording": "hangüzenetet rögzít",
+  "recordingNames_one": "{names} hangüzenetet rögzít",
+  "recordingNames_other": "{names} hangüzenetet rögzít",
+  "recordingVideo": "videóüzenetet rögzít",
+  "recordingVideoNames_one": "{names} videóüzenetet rögzít",
+  "recordingVideoNames_other": "{names} videóüzenetet rögzít",
+  "mentionYou": "@Ön",
+  "mentioned": "Megemlítette Önt",
+  "unread_one": "{count} olvasatlan",
+  "unread_other": "{count} olvasatlan",
+  "unreadMuted_one": "{count} olvasatlan, némítva",
+  "unreadMuted_other": "{count} olvasatlan, némítva",
+  "selected_one": "{count} kijelölve",
+  "selected_other": "{count} kijelölve",
   "filter.label": "Csevegések szűrése",
   "filter.all": "Összes",
   "filter.unread": "Olvasatlan",
   "filter.groups": "Csoportok",
   "filter.personal": "Személyes",
+  "filter.favorites": "Kedvencek",
+  "favorites.title": "Kedvencek",
+  "favorites.add": "Hozzáadás a kedvencekhez",
+  "favorites.remove": "Eltávolítás a kedvencekből",
+  "favorites.added": "{name} hozzáadva a kedvencekhez",
+  "favorites.removed": "{name} eltávolítva a kedvencek közül",
+  "favorites.full": "A kedvencek megteltek ({max}). Előbb távolítson el egyet.",
+  "favorites.edit": "Kedvencek szerkesztése",
+  "favorites.editNote": "Az Ön által kiválasztott személyek és csoportok, az Ön sorrendjében. A Csevegések között a Kedvencek alatt jelennek meg, a Hívások tetején pedig a személyek. Az áthelyezéshez húzza el egyet a fogantyújánál fogva.",
+  "favorites.none": "Még nincsenek kedvencek",
+  "favorites.noneHint": "Adja hozzá azokat a személyeket és csoportokat, akikkel a legtöbbet beszél, hogy egyetlen koppintással elérhesse őket.",
+  "favorites.emptyText": "Adja hozzá a leggyakrabban megnyitott csevegéseit, és itt várnak az Ön sorrendjében.",
+  "favorites.emptyAction": "Kedvencek hozzáadása",
+  "favorites.addTitle": "Hozzáadás a kedvencekhez",
+  "favorites.addMore": "Személyek vagy csoportok hozzáadása",
+  "favorites.addOne": "{name} hozzáadása",
+  "favorites.search": "Csevegések keresése",
+  "favorites.noMatch": "Nincs több hozzáadható csevegés",
+  "favorites.count": "{shown} / {max}",
+  "favorites.move": "{name} áthelyezése",
+  "favorites.removeOne": "{name} eltávolítása a kedvencekből",
+  "favorites.group": "Csoport",
+  "favorites.person": "Névjegy",
+  "favorites.rowTitle": "Kedvenc",
+  "favorites.rowHint": "Megjelenik a Kedvencek között",
   "folders.new": "Új mappa",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Mappa szerkesztése",
   "folders.name": "Mappa neve",
   "folders.chats": "Csevegések ebben a mappában",
@@ -95,11 +140,11 @@ export const hu: Translation<typeof en> = {
   "desktop.title": "A Parley asztali gépre",
   "desktop.hint": "Az induláshoz válasszon egy csevegést. Az összes csevegés és üzenet közötti kereséshez nyomja meg: {keys}.",
   "desktop.signedIn": "Bejelentkezve mint: {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Szóköz",
   "new.search": "Név, felhasználónév vagy telefonszám",
   "new.broadcastHint": "Egy üzenet, amelyet mindenkinek külön küldünk el",
@@ -122,7 +167,7 @@ export const hu: Translation<typeof en> = {
   "group.created": "A(z) „{name}” csoport létrejött",
   "starredEmpty.title": "Nincsenek csillagozott üzenetek",
   "starredEmpty.text": "Tartsa nyomva egy üzenetet, majd válassza a Csillagozás lehetőséget. Itt fog megjelenni.",
-  starredUnstar: "Csillagozás megszüntetése",
+  "starredUnstar": "Csillagozás megszüntetése",
   "nav.label": "Fő navigáció",
   "nav.chats": "Csevegések",
   "nav.people": "Emberek",
@@ -131,7 +176,7 @@ export const hu: Translation<typeof en> = {
   "nav.calls": "Hívások",
   "nav.settings": "Beállítások",
   "nav.updatesNew": "{label}, új állapotok",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Az Ön profilja",
   "nav.search": "Keresés (Ctrl K)",
   "nav.themeLight": "Téma: világos",
@@ -140,6 +185,9 @@ export const hu: Translation<typeof en> = {
   "connection.connecting": "Csatlakozás…",
   "connection.waiting": "Várakozás a hálózatra",
   "connection.back": "Csatlakozva",
+  "update.ready": "A frissítés kész",
+  "update.restart": "Újraindítás",
+  "update.later": "Most nem",
   "nav.unread_one": "{label}, {count} olvasatlan üzenet",
   "nav.unread_other": "{label}, {count} olvasatlan üzenet",
   "palette.placeholder": "Keresés csevegésekben és üzenetekben",
@@ -147,7 +195,7 @@ export const hu: Translation<typeof en> = {
   "palette.fromYou": "Ön: {text}",
   "palette.contact": "Névjegy",
   "palette.group": "Csoport",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nincs találat erre: „{query}”.",
   "palette.move": "mozgatás",
   "palette.open": "megnyitás",
@@ -155,18 +203,20 @@ export const hu: Translation<typeof en> = {
   "alert.locked": "Új üzenet zárolt csevegésben",
   "alert.newMessage": "Új üzenet",
   "alert.mentioned": "{name} megemlítette Önt ebben: {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Naprakész",
   "search.archived": "Archivált csevegések keresése",
   "search.messages": "Üzenetek",
+  "search.groupsInCommon": "Közös csoportok",
+  "search.withNames": "Velük: {names}",
   "swipe.mute": "Némítás",
   "swipe.unmute": "Némítás feloldása",
   "swipe.read": "Olvasott",
   "swipe.unread": "Olvasatlan",
-  archivedKeep: "Ezek a csevegések archiválva maradnak, amikor új üzenet érkezik.",
-  archivedReturn: "Új üzenet érkezésekor a csevegés visszakerül a Csevegések közé.",
+  "archivedKeep": "Ezek a csevegések archiválva maradnak, amikor új üzenet érkezik.",
+  "archivedReturn": "Új üzenet érkezésekor a csevegés visszakerül a Csevegések közé.",
   "palette.recent": "Legutóbbi csevegések",
-  resizeList: "Csevegéslista átméretezése",
+  "resizeList": "Csevegéslista átméretezése",
   "empty.showAll": "Összes csevegés megjelenítése",
   "feedback.title": "Hiba jelentése",
   "feedback.intro": "Írja le, mi nem működött",
@@ -196,135 +246,92 @@ export const hu: Translation<typeof en> = {
   "nav.theme": "Téma",
   "nav.themeLightShort": "Világos",
   "nav.themeDarkShort": "Sötét",
-  "recordingVideo": "videóüzenetet rögzít",
-  "recordingVideoNames_one": "{names} videóüzenetet rögzít",
-  "recordingVideoNames_other": "{names} videóüzenetet rögzít",
-  "new.scanQr": "QR-kód beolvasása",
-  "new.scanQrHint": "Üzenetküldés valakinek a kódja beolvasásával",
-  "contactLink.message": "Üzenet",
-  "contactLink.opening": "Megnyitás…",
-  "contactLink.notNow": "Most nem",
-  "contactLink.self": "Ez az Ön saját QR-kódja. Mások ennek beolvasásával küldhetnek Önnek üzenetet.",
-  "contactLink.signedOut": "Jelentkezzen be a Parleyba, ha üzenetet szeretne küldeni {name} számára.",
-  "contactLink.invalidTitle": "Ez a QR-kód már nem érvényes",
-  "contactLink.invalidText": "Lehet, hogy visszaállították. Kérje el az illetőtől az aktuális kódját vagy hivatkozását.",
-  "contactLink.openParley": "Parley megnyitása",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Üzenetkérések",
+  "requests.row_one": "Üzenetkérések, {count} vár",
+  "requests.row_other": "Üzenetkérések, {count} vár",
+  "requests.note": "Olyan személyek üzenetei, akik nincsenek a névjegyei között. Nem adnak hangot, és a feladó nem tudja meg, hogy elolvasta őket, amíg el nem fogadja.",
+  "requests.search": "Kérések keresése",
+  "requests.empty": "Nincsenek üzenetkérések",
+  "requests.accept": "Elfogadás",
+  "requests.delete": "Törlés",
+  "requests.block": "Letiltás",
+  "requests.report": "Jelentés",
+  "requests.accepted": "{name} áthelyezve a Csevegések közé",
+  "requests.deleted": "A kérés törölve",
+  "requests.blocked": "{name} letiltva",
+  "requests.blockTitle": "Letiltja: {name}?",
+  "requests.blockBody": "Nem tud majd üzenetet küldeni vagy hívni Önt, és ez a kérés törlődik.",
+  "requests.panel": "Üzenetkérés",
+  "requests.notContact": "{name} nincs a névjegyei között",
+  "requests.noGroups": "Nincs közös csoport",
+  "requests.oneGroup": "Mindketten tagjai a(z) {name} csoportnak",
+  "requests.groups_one": "{count} közös csoport",
+  "requests.groups_other": "{count} közös csoport",
+  "requests.explain": "Addig nem tudják meg, hogy elolvasta az üzeneteiket, amíg el nem fogadja a kérést. A válasz is elfogadásnak számít.",
+  "requests.scam": "Lehetséges csalás",
+  "requests.addedBy": "Hozzáadta: {name} · Koppintson a megtekintéshez",
+  "requests.reviewGroup": "Átnézésre vár",
+  "reminder.alertTitle": "Emlékeztető",
+  "reminder.alertBody": "Emlékeztetőt kért egy üzenetről",
+  "reminder.menu": "Emlékeztessen",
+  "reminder.menuSet": "Emlékeztető · {when}",
+  "reminder.title": "Emlékeztessen erre az üzenetre",
+  "reminder.inHour": "1 óra múlva",
+  "reminder.tonight": "Ma este",
+  "reminder.tomorrow": "Holnap reggel",
+  "reminder.custom": "Nap és időpont kiválasztása",
+  "reminder.setAt": "Emlékeztessen: {when}",
+  "reminder.setFor": "Emlékeztető beállítva: {when}",
+  "reminder.tomorrowAt": "Holnap, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Emlékeztető eltávolítása",
+  "reminder.removed": "Az emlékeztető eltávolítva",
+  "reminder.badTime": "Válasszon időpontot a mostantól számított egy perc és egy év között.",
+  "reminder.note": "Ezt az emlékeztetőt csak Ön látja. Hogy miről szól, az az eszközein van lezárva: a Parley szervere csak azt tárolja, mikor kell emlékeztetnie.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} ({chat}): {text}",
+  "reminder.from": "Üzenet tőle: {name}",
+  "reminder.fromIn": "Üzenet tőle: {name} ({chat})",
+  "reminder.yours": "Az Ön üzenete",
+  "reminder.yoursIn": "Az Ön üzenete itt: {chat}",
+  "reminder.open": "Ugrás az üzenethez",
+  "reminder.dismiss": "Emlékeztető elvetése",
+  "reminder.gone": "Ez az üzenet már nincs a csevegésben",
+  "reminder.set": "Emlékeztető beállítva",
+  "alerts.off": "Az asztali értesítések ki vannak kapcsolva",
+  "alerts.dismiss": "Elvetés",
+  "select.start": "Csevegések kijelölése",
+  "select.count": "{count} kijelölve",
+  "select.cancel": "Kijelölés megszakítása",
+  "select.bar": "A kijelölt csevegések műveletei",
+  "select.read": "Megjelölés olvasottként",
+  "select.archive": "Archiválás",
+  "select.favourite": "Kedvenc",
+  "select.unfavourite": "Nem kedvenc",
+  "select.mute": "Némítás",
+  "select.unmute": "Némítás feloldása",
+  "select.delete": "Törlés",
+  "select.deleteTitle": "Törli a kijelölt csevegéseket?",
+  "select.deleteBody": "Eltűnnek a Csevegések listájáról az üzeneteikkel együtt. Ha van köztük csoport, abból előbb kilép.",
+  "select.deleteAction": "Csevegések törlése",
+  "folders.addTo": "Hozzáadás mappához",
+  "folders.addToRow": "Mappa kiválasztása ehhez a csevegéshez",
+  "folders.addToHint": "Jelölje be azokat a mappákat, amelyekben ennek a csevegésnek meg kell jelennie.",
+  "folders.addToNone": "Még nincs mappája. Hozzon létre egyet, majd adja hozzá ezt a csevegést.",
+  "folders.saved": "Mappák mentve",
+  "select.marked_one": "{count} csevegés olvasottként megjelölve",
+  "select.marked_other": "{count} csevegés olvasottként megjelölve",
+  "select.archived_one": "{count} csevegés archiválva",
+  "select.archived_other": "{count} csevegés archiválva",
+  "select.deleted_one": "{count} csevegés törölve",
+  "select.deleted_other": "{count} csevegés törölve",
+  "select.muted_one": "{count} csevegés némítva",
+  "select.muted_other": "{count} csevegés némítva",
+  "select.unmuted_one": "{count} csevegés némítása feloldva",
+  "select.unmuted_other": "{count} csevegés némítása feloldva",
+  "select.favourited_one": "{count} csevegés hozzáadva a kedvencekhez",
+  "select.favourited_other": "{count} csevegés hozzáadva a kedvencekhez",
+  "select.unfavourited_one": "{count} csevegés eltávolítva a kedvencek közül",
+  "select.unfavourited_other": "{count} csevegés eltávolítva a kedvencek közül",
+  "alert.reacted": "Reagált az üzenetére",
 };

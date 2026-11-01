@@ -14,12 +14,12 @@ export const kk: Translation<typeof en> = {
   "alerts.title": "Хабарландыру алу керек пе?",
   "alerts.text": "Хабар немесе қоңырауды өткізіп алмау үшін.",
   "step.alerts": "Хабарландырулар",
-  label: "Parley-ді орнату",
-  labelAgain: "Parley-ді қайта орнату",
-  close: "Орнатуды жабу",
-  skipSetup: "Орнатуды өткізу",
-  finish: "Аяқтау",
-  progress: "{step}-қадам, барлығы {total}",
+  "label": "Parley-ді орнату",
+  "labelAgain": "Parley-ді қайта орнату",
+  "close": "Орнатуды жабу",
+  "skipSetup": "Орнатуды өткізу",
+  "finish": "Аяқтау",
+  "progress": "{step}-қадам, барлығы {total}",
   "stepper.done": "{step}: аяқталды. Оған оралу",
   "stepper.current": "{step}: ағымдағы қадам",
   "stepper.next": "{step}: әлі емес",
@@ -27,7 +27,7 @@ export const kk: Translation<typeof en> = {
   "alerts.list": "Сіз мыналар туралы хабар аласыз",
   "alerts.messages": "Жеке және топтық жаңа хабарлар",
   "alerts.calls": "Кіріс және өткізіп алынған қоңыраулар",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Хабарлар мен қоңырауларға қоятын еске салғыштар",
   "alerts.turningOn": "Қосылуда…",
   "alerts.turnOn": "Хабарландыру алу",
   "alerts.notNow": "Қазір емес",
@@ -47,6 +47,6 @@ export const kk: Translation<typeof en> = {
   "alerts.deniedText": "Оларды алу үшін браузердің баптауында осы сайтқа хабарландыруға рұқсат беріңіз, содан кейін Баптаулар → Хабарландырулар бөлімінде қосыңыз. Parley олардыңсыз да жұмыс істейді.",
   "alerts.unsupportedTitle": "Бұл браузер хабарландыру көрсете алмайды",
   "alerts.unsupportedText": "Parley олардыңсыз да жұмыс істейді. iPhone және iPad құрылғыларында Parley-ді Басты экранға қосып, одан ашыңыз да, Баптаулар → Хабарландырулар бөлімінде қосыңыз.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Чаттарыңыз әкелінуде…",
+  "alerts.noneOn": "Үшеуі де өшірулі, сондықтан Parley бұл құрылғыда хабарландыру туралы сұрамайды.",
 };

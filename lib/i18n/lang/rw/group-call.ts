@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const rw: Translation<typeof en> = {
-  gone: "Iri tsinda ntirikiri mu biganiro byawe.",
-  nothingHere: "Nta hamagarwa ririmo gukorwa muri iri tsinda",
+  "gone": "Iri tsinda ntirikiri mu biganiro byawe.",
+  "nothingHere": "Nta hamagarwa ririmo gukorwa muri iri tsinda",
   "end.timeout": "Nta gisubizo",
   "end.permission": "Emerera mikoro na kamera kugira ngo winjire",
   "end.revoked": "Umurongo w’ihamagarwa wakuweho",
   "end.expired": "Umurongo w’ihamagarwa warangiye igihe",
+  "end.lobbyClosed": "Ihamagarwa ryarangiye mbere y’uko wemererwa kwinjira",
+  "end.removed": "{name} yagukuye mu ihamagarwa",
+  "end.transferred": "Winjiye muri iri hamagarwa ku kindi gikoresho",
   "banner.label": "Injira mu ihamagarwa ry’itsinda",
   "banner.title": "Ihamagarwa ry’itsinda rirakomeje",
   "banner.count_one": "Umuntu {count} mu ihamagarwa",
@@ -19,9 +22,6 @@ export const rw: Translation<typeof en> = {
   "incoming.voice": "Ihamagarwa ry’amajwi ry’itsinda rinjira",
   "incoming.video": "Ihamagarwa rya video ry’itsinda rinjira",
   "incoming.from": "{name} yatangije ihamagarwa",
-  "end.lobbyClosed": "Ihamagarwa ryarangiye mbere y’uko wemererwa kwinjira",
-  "end.removed": "{name} yagukuye mu ihamagarwa",
-  "end.transferred": "Winjiye muri iri hamagarwa ku kindi gikoresho",
   "voiceChat.start": "Ikiganiro cy’amajwi",
   "voiceChat.title": "Ikiganiro cy’amajwi",
   "voiceChat.label": "Ikiganiro cy’amajwi muri iri tsinda",

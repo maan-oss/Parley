@@ -12,7 +12,7 @@ import { sendInviteLink } from "@/lib/e2e/group";
 import { translator, type Key, type Translate } from "@/lib/i18n";
 import { answered, failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
-import { Avatar, Button, Sheet, spring } from "./ui";
+import { Avatar, Button, ForwardedManyIcon, Sheet, spring } from "./ui";
 import { useI18n, useT } from "./i18n";
 
 const ENGLISH = translator("en");
@@ -108,11 +108,12 @@ function TextForm({ label, initial, max, multiline, required, hint, preview, onC
 
 // ----- Group permissions -----
 
-const RULES: { action: GroupAction; title: Key; text: Key; icon: typeof Pencil }[] = [
+const RULES: { action: GroupAction; title: Key; text: Key; icon: typeof Pencil | typeof ForwardedManyIcon }[] = [
   { action: "editInfo", title: "groups.admin.editInfo", text: "groups.admin.editInfoText", icon: Pencil },
   { action: "send", title: "groups.admin.send", text: "groups.admin.sendText", icon: MessageSquare },
   { action: "addMembers", title: "groups.admin.addMembers", text: "groups.admin.addMembersText", icon: UserPlus },
   { action: "tags", title: "groups.admin.tags", text: "groups.admin.tagsText", icon: Tag },
+  { action: "viral", title: "groups.admin.viral", text: "groups.admin.viralText", icon: ForwardedManyIcon },
 ];
 
 const WHO: { value: GroupWho; label: Key }[] = [

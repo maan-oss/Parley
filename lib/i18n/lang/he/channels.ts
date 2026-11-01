@@ -2,78 +2,80 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const he: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "ערוצים",
+  "title": "ערוצים",
+  "create": "צור ערוץ",
+  "filter": "סנן ערוצים",
+  "following": "במעקב",
+  "discover": "גלה",
+  "followingEmpty": "ערוצים שאתה עוקב אחריהם יופיעו כאן.",
+  "discoverEmpty": "עדיין אין ערוצים לגילוי.",
+  "noMatch": "אין ערוצים שתואמים ל-“{query}”.",
+  "noPosts": "עדיין אין פוסטים",
+  "picture": "תמונה",
+  "unread": "פוסטים חדשים",
+  "muted": "מושתק",
+  "followers_one": "{count} עוקב",
+  "followers_other": "{count} עוקבים",
+  "followers_two": "{count} עוקבים",
+  "follow": "עקוב",
+  "emptyTitle": "אין ערוץ פתוח",
+  "emptyText": "ערוץ הוא פיד שאנשים עוקבים אחריו כדי לקרוא את מה שאתה מפרסם. בחר ערוץ מהרשימה, או צור ערוץ משלך.",
+  "feed.ownerTag": "הערוץ שלך",
+  "feed.unfollow": "הפסק לעקוב",
+  "feed.mute": "השתק ערוץ",
+  "feed.unmute": "בטל השתקת ערוץ",
+  "feed.more": "עוד",
+  "feed.copyLink": "העתק קישור",
+  "feed.linkCopied": "הקישור הועתק",
+  "feed.linkFailed": "לא הצלחנו להעתיק את הקישור. אפשר להעתיק אותו משורת הכתובת.",
+  "feed.report": "דווח על הערוץ",
+  "feed.followHint": "עקוב אחרי הערוץ הזה כדי לקרוא את הפוסטים שלו.",
+  "feed.emptyOwner": "עדיין לא פורסם דבר. העוקבים אחרי הערוץ הזה יראו כאן את מה שתפרסם.",
+  "feed.emptyFollower": "עדיין לא פורסם דבר.",
+  "feed.missingTitle": "הערוץ לא נמצא",
+  "feed.missingText": "בדוק את הקישור, או בחר ערוץ אחר.",
+  "feed.unfollowTitle": "להפסיק לעקוב אחרי {name}?",
+  "feed.unfollowText": "לא תראה את הפוסטים שלו עד שתעקוב אחריו שוב.",
+  "feed.reportTitle": "לדווח על {name}?",
+  "feed.reportText": "הדיווח שלך עובר לצוות Parley לבדיקה. הבעלים של הערוץ לא יידע מי שלח אותו.",
+  "feed.reportSend": "דווח",
+  "feed.reported": "תודה. הדיווח שלך נשלח.",
+  "feed.followed": "אתה עוקב אחרי {name}",
+  "feed.unfollowed": "הפסקת לעקוב אחרי {name}",
+  "feed.muted": "{name} הושתק",
+  "feed.unmuted": "ההשתקה של {name} בוטלה",
+  "post.picture": "תמונה מאת {name}",
+  "post.addReaction": "הוסף תגובה",
+  "post.chooseReaction": "בחר תגובה",
+  "composer.placeholder": "כתוב פוסט",
+  "composer.attach": "צרף תמונה",
+  "composer.remove": "הסר תמונה",
+  "composer.post": "פרסם",
+  "composer.posting": "מפרסם…",
+  "create.title": "יצירת ערוץ",
+  "create.name": "שם הערוץ",
+  "create.description": "תיאור (לא חובה)",
+  "create.visibility": "מי יכול למצוא אותו",
+  "create.discoverable": "ניתן לגילוי",
+  "create.discoverableText": "מופיע ב'גלה' לכל מי שמשתמש ב-Parley.",
+  "create.linkOnly": "קישור הזמנה בלבד",
+  "create.linkOnlyText": "רק מי שיש לו את הקישור יכול למצוא אותו.",
+  "create.note": "כל מי שעוקב אחרי הערוץ הזה יכול לקרוא את הפוסטים שלו. הפוסטים אינם מוצפנים מקצה לקצה כמו צ'אטים.",
+  "create.submit": "צור",
+  "create.creating": "יוצר…",
+  "create.ready": "{name} מוכן",
+  "post.menu": "אפשרויות פוסט",
+  "post.edit": "ערוך",
+  "post.editTitle": "עריכת פוסט",
+  "post.editNote": "העוקבים רואים שהוא נערך.",
+  "post.edited": "הפוסט עודכן",
+  "post.editedAt": "נערך · {time}",
+  "post.deleteTitle": "למחוק את הפוסט הזה?",
+  "post.deleteText": "הוא יוסר אצל כל מי שעוקב אחרי הערוץ הזה, יחד עם התגובות אליו.",
+  "post.deleted": "הפוסט נמחק",
+  "post.copied": "הועתק",
+  "post.views_one": "נצפה על ידי {count} עוקב",
+  "post.views_other": "נצפה על ידי {count} עוקבים",
+  "post.views_two": "נצפה על ידי {count} עוקבים",
 };

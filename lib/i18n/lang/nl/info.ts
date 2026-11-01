@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const nl: Translation<typeof en> = {
-  gone: "Deze chat staat hier niet meer.",
-  lockedChat: "Vergrendelde chat",
-  groupInfo: "Groepsinfo",
-  contactInfo: "Contactinfo",
-  channelInfo: "Kanaalinfo",
-  backToChat: "Terug naar chat",
-  them: "hen",
-  admin: "Beheerder",
-  memberAdmin: "{name}, beheerder",
-  members_one: "{count} lid",
-  members_other: "{count} leden",
+  "gone": "Deze chat staat hier niet meer.",
+  "lockedChat": "Vergrendelde chat",
+  "groupInfo": "Groepsinfo",
+  "contactInfo": "Contactinfo",
+  "channelInfo": "Kanaalinfo",
+  "backToChat": "Terug naar chat",
+  "them": "hen",
+  "admin": "Beheerder",
+  "memberAdmin": "{name}, beheerder",
+  "members_one": "{count} lid",
+  "members_other": "{count} leden",
   "subtitle.group_one": "Groep · {count} lid",
   "subtitle.group_other": "Groep · {count} leden",
   "subtitle.channel_one": "Kanaal · {count} lid",
   "subtitle.channel_other": "Kanaal · {count} leden",
-  partOf: "Onderdeel van {name}",
-  editName: "Groepsnaam bewerken",
-  editDescription: "Groepsbeschrijving bewerken",
+  "partOf": "Onderdeel van {name}",
+  "editName": "Groepsnaam bewerken",
+  "editDescription": "Groepsbeschrijving bewerken",
   "description.add": "Groepsbeschrijving toevoegen",
   "description.addHint": "Vertel mensen waar de groep voor is",
-  groupName: "Groepsnaam",
-  groupDescription: "Groepsbeschrijving",
-  descriptionLabel: "Beschrijving",
-  descriptionHint: "Iedereen in de groep ziet de beschrijving, en ook wie de uitnodigingslink opent.",
+  "groupName": "Groepsnaam",
+  "groupDescription": "Groepsbeschrijving",
+  "descriptionLabel": "Beschrijving",
+  "descriptionHint": "Iedereen in de groep ziet de beschrijving, en ook wie de uitnodigingslink opent.",
   "photo.updated": "Groepsfoto bijgewerkt",
   "photo.removed": "Groepsfoto verwijderd",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "Inplannen",
   "action.addPeople": "Mensen toevoegen",
-  addNoMatch: "Niemand op Parley komt daarmee overeen.",
-  added: "{name} toegevoegd",
-  addedSomeone: "Toegevoegd",
-  shortcutAdded: "Snelkoppeling toegevoegd aan Chats",
-  shortcutHint: "Staat bovenaan in Chats",
-  disappearingAfter: "Na {length}",
-  permissions: "Groepsrechten",
-  export: "Chat exporteren",
+  "addNoMatch": "Niemand op Parley komt daarmee overeen.",
+  "added": "{name} toegevoegd",
+  "addedSomeone": "Toegevoegd",
+  "shortcutAdded": "Snelkoppeling toegevoegd aan Chats",
+  "shortcutHint": "Staat bovenaan in Chats",
+  "disappearingAfter": "Na {length}",
+  "permissions": "Groepsrechten",
+  "export": "Chat exporteren",
   "joinApproval.title": "Nieuwe leden goedkeuren",
   "joinApproval.onHint": "Mensen die via de link meedoen, wachten tot een beheerder hen goedkeurt.",
   "joinApproval.offHint": "Iedereen met de uitnodigingslink kan meedoen.",
@@ -52,13 +52,13 @@ export const nl: Translation<typeof en> = {
   "privacy.onHint": "Exporteren, doorsturen en media opslaan staan hier uit.",
   "privacy.offHint": "Stop het exporteren, doorsturen en opslaan van media uit deze chat.",
   "privacy.adminsOnly": "Alleen beheerders kunnen dit wijzigen.",
-  exported: "Chat geëxporteerd",
-  exportFile: "{name} - chatexport.txt",
+  "exported": "Chat geëxporteerd",
+  "exportFile": "{name} - chatexport.txt",
   "media.title": "Media, links en documenten",
   "media.none": "Nog geen foto’s gedeeld",
   "media.photos_one": "{count} foto",
   "media.photos_other": "{count} foto’s",
-  "media.documents_one": "{count} document",
+  "media.documents_one": "{count} document", // en
   "media.documents_other": "{count} documenten",
   "clear.title": "Deze chat wissen?",
   "clear.body": "Berichten worden uit uw kopie van deze chat verwijderd.",
@@ -71,6 +71,13 @@ export const nl: Translation<typeof en> = {
   "encryption.explain": "Vergelijk deze nummers met {name} op hun telefoon. Als ze overeenkomen, kunnen alleen jullie twee deze chat lezen.",
   "encryption.working": "Nummer wordt berekend…",
   "encryption.failed": "Het nummer kon niet worden berekend. Probeer het zo meteen opnieuw.",
+  "encryption.groupTitle": "Berichten en oproepen zijn eind-tot-eind versleuteld",
+  "encryption.groupExplain": "Alleen de mensen in deze groep kunnen ze lezen, beluisteren of delen. Zelfs de Parley-server niet.",
+  "encryption.groupSealed": "Eind-tot-eind versleuteld",
+  "encryption.groupMessages": "Berichten, foto’s, video’s, spraakberichten en documenten",
+  "encryption.groupPolls": "Peilingen en gedeelde locaties",
+  "encryption.groupCalls": "Spraak- en video-oproepen",
+  "encryption.groupName": "De naam en beschrijving van de groep",
   "block.title": "{name} blokkeren?",
   "block.body": "Zij kunnen u geen berichten of oproepen sturen, en u ziet elkaars updates niet.",
   "block.action": "Blokkeren",
@@ -166,19 +173,19 @@ export const nl: Translation<typeof en> = {
   "keys.mute": "Een video dempen of het dempen opheffen",
   "keys.closeUpdates": "De updates sluiten",
   "keys.note": "Sneltoetsen voor schrijven werken op een computertoetsenbord. Op een telefoon voegt de returntoets een regel toe.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Documenten",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Nog geen spraakberichten",
   "media.emptyAudioText": "Spraakberichten die in deze chat worden gedeeld, verschijnen hier.",
-  "media.tabLinks": "Links",
+  "media.tabLinks": "Links", // en
   "media.emptyMedia": "Nog geen foto’s",
   "media.emptyMediaText": "Foto’s die in deze chat worden gedeeld, verschijnen hier.",
   "media.emptyDocs": "Nog geen documenten",
   "media.emptyDocsText": "Documenten die in deze chat worden gedeeld, verschijnen hier.",
   "media.emptyLinks": "Nog geen links",
   "media.emptyLinksText": "Links die in deze chat zijn verstuurd, verschijnen hier.",
-  starredNone: "Geen",
+  "starredNone": "Geen",
   "bannerView": "Banner van {name} bekijken",
   "section.chat": "Chatinstellingen",
   "section.privacy": "Privacy en beveiliging",
@@ -236,7 +243,7 @@ export const nl: Translation<typeof en> = {
   "report.introContact": "Wat is er aan de hand? Kies de beste reden. {name} wordt niet op de hoogte gesteld dat u een melding heeft gedaan.",
   "report.introGroup": "Wat is er aan de hand? Kies de beste reden. De groep wordt niet op de hoogte gesteld dat u deze hebt gemeld.",
   "report.reasonLabel": "Reden",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Ongewenste advertenties, links of steeds hetzelfde bericht",
   "report.reason.scam": "Oplichting of fraude",
   "report.reason.scamText": "Vraagt om geld, codes of wachtwoorden, of doet zich voor als iemand anders",
@@ -303,55 +310,48 @@ export const nl: Translation<typeof en> = {
   "delete.reportText": "Vertel Parley wat er aan de hand is, en verwijder daarna de chat.",
   "delete.groupReport": "Melden, verlaten en verwijderen",
   "delete.groupReportText": "Vertel Parley wat er aan de hand is voordat u weggaat.",
-  "encryption.groupTitle": "Berichten en oproepen zijn eind-tot-eind versleuteld",
-  "encryption.groupExplain": "Alleen de mensen in deze groep kunnen ze lezen, beluisteren of delen. Zelfs de Parley-server niet.",
-  "encryption.groupSealed": "Eind-tot-eind versleuteld",
-  "encryption.groupMessages": "Berichten, foto’s, video’s, spraakberichten en documenten",
-  "encryption.groupPolls": "Peilingen en gedeelde locaties",
-  "encryption.groupCalls": "Spraak- en video-oproepen",
-  "encryption.groupName": "De naam en beschrijving van de groep",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Meldingen",
+  "notify.tone": "Berichttoon",
+  "notify.default": "Standaard ({name})",
+  "notify.silent": "Stil",
+  "notify.silentHint": "Geen geluid of trillen; meldingen komen stil binnen",
+  "notify.play": "{name} afspelen",
+  "notify.vibrate": "Trillen",
+  "notify.vibrateDefault": "Standaard",
+  "notify.vibrateOff": "Uit",
+  "notify.vibrateShort": "Kort",
+  "notify.vibrateLong": "Lang",
+  "notify.vibrateNone": "Dit apparaat trilt niet voor Parley. De keuze geldt nog wel op uw telefoon.",
+  "notify.vibrateHint": "Een bericht in deze chat trilt zo terwijl Parley open is, en de meldingen ervan doen dat waar de telefoon dit toestaat.",
+  "notify.summary": "{tone} · trillen: {vibration}",
+  "notify.note": "Alleen voor deze chat, op al uw apparaten. Meldingen terwijl Parley gesloten is, gebruiken het eigen geluid van de telefoon en komen stil binnen als de chat op Stil staat.",
+  "common.title_one": "{count} gemeenschappelijke groep",
+  "common.title_other": "{count} gemeenschappelijke groepen",
+  "common.none": "Geen gemeenschappelijke groepen",
+  "common.create": "Groep maken met {name}",
+  "common.all_one": "Alle {count} bekijken",
+  "common.all_other": "Alle {count} bekijken",
+  "common.less": "Minder tonen",
+  "common.justYou": "U en {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
+  "encryption.groupReactions": "Reacties",
+  "encryption.groupOpen": "Nog niet eind-tot-eind versleuteld: de groepsfoto, wie er in de groep zit en wie de beheerders zijn, en welke berichten zijn vastgezet (niet wat erin staat).",
   "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.tabScan": "Scannen",
+  "encryption.qrLabel": "Uw veiligheidsnummer met {name}, als QR-code",
+  "encryption.explainScan": "Scan de code op de telefoon van {name} of vergelijk de nummers. Als ze overeenkomen, kunnen alleen jullie twee deze chat lezen.",
+  "encryption.verified": "Geverifieerd",
+  "encryption.unverify": "Wissen",
+  "encryption.markVerified": "Markeren als geverifieerd",
+  "encryption.pointCamera": "Richt de camera op de code op de telefoon van {name}",
+  "encryption.scanAgain": "Opnieuw scannen",
+  "encryption.scan.match": "Veiligheidsnummer geverifieerd",
+  "encryption.scan.matchBody": "Het komt overeen met dat van {name}. Er zit niemand tussen jullie twee.",
+  "encryption.scan.mismatch": "De nummers komen niet overeen",
+  "encryption.scan.mismatchBody": "Controleer of het de code is uit de chat van {name} met u. Als een van jullie net ergens nieuw is ingelogd, sluit dit dan en open het opnieuw op beide telefoons.",
+  "encryption.scan.other": "Dat is geen veiligheidsnummer",
+  "encryption.scan.otherBody": "Vraag {name} om het veiligheidsnummer van jullie chat te openen en de code te tonen.",
+  "encryption.scan.noCamera": "De camera is niet beschikbaar",
+  "encryption.scan.noCameraBody": "Geef Parley toegang tot de camera of vergelijk de nummers in plaats daarvan met {name}.",
 };

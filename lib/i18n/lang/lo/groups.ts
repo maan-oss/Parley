@@ -66,6 +66,37 @@ export const lo: Translation<typeof en> = {
   "admin.everyone": "ທຸກຄົນ",
   "admin.onlyAdmins": "ສະເພາະຜູ້ດູແລ",
   "admin.note": "ຜູ້ດູແລສາມາດເຮັດທັງໝົດນີ້ໄດ້ສະເໝີ. ການປ່ຽນແປງຈະສະແດງໃນກຸ່ມສຳລັບທຸກຄົນ.",
+  "admin.tags": "ຕັ້ງແທັກສະມາຊິກ",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ທຸກຄົນ: ສະມາຊິກແຕ່ລະຄົນຕັ້ງແທັກຂອງຕົນເອງ, ແລະ ຜູ້ດູແລຕັ້ງແທັກໃຫ້ໃຜກໍໄດ້. ສະເພາະຜູ້ດູແລ: ມີແຕ່ຜູ້ດູແລທີ່ຕັ້ງແທັກໄດ້.",
+  "tags.yours": "ແທັກສະມາຊິກຂອງທ່ານ",
+  "tags.addHint": "ປ້າຍສັ້ນໆຂ້າງຊື່ຂອງທ່ານໃນກຸ່ມນີ້, ເຊັ່ນ “ຜູ້ເກັບເງິນ”",
+  "tags.label": "ແທັກສະມາຊິກ",
+  "tags.hint": "ທຸກຄົນໃນກຸ່ມເຫັນແທັກນີ້ຂ້າງຊື່, ທັງໃນຂໍ້ຄວາມ ແລະ ລາຍຊື່ສະມາຊິກ. ແທັກຖືກລັອກດ້ວຍກະແຈຂອງກຸ່ມ, ຄືກັບຊື່ກຸ່ມ. ປ່ອຍຫວ່າງໄວ້ເພື່ອລຶບແທັກ.",
+  "tags.forName": "ແທັກສະມາຊິກຂອງ {name}",
+  "tags.set": "ຕັ້ງແທັກສະມາຊິກ",
+  "tags.edit": "ແກ້ໄຂແທັກສະມາຊິກ",
+  "tags.clear": "ລຶບແທັກສະມາຊິກ",
+  "tags.saved": "ບັນທຶກແທັກສະມາຊິກແລ້ວ",
+  "tags.cleared": "ລຶບແທັກສະມາຊິກແລ້ວ",
+  "tags.noKey": "ອຸປະກອນນີ້ຍັງອ່ານກະແຈຂອງກຸ່ມນີ້ບໍ່ໄດ້, ສະນັ້ນຈຶ່ງຕັ້ງແທັກຈາກບ່ອນນີ້ບໍ່ໄດ້.",
+  "share.title": "ເພີ່ມ {name} ບໍ?",
+  "share.lead": "{name} ຈະຖືກເພີ່ມເຂົ້າ {group}.",
+  "share.history": "ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດ",
+  "share.none": "ບໍ່ແບ່ງປັນ",
+  "share.day": "24 ຊົ່ວໂມງທີ່ຜ່ານມາ",
+  "share.week": "7 ມື້ທີ່ຜ່ານມາ",
+  "share.hundred": "100 ຂໍ້ຄວາມຫຼ້າສຸດ",
+  "share.messages_one": "{count} ຂໍ້ຄວາມ",
+  "share.messages_other": "{count} ຂໍ້ຄວາມ",
+  "share.countNone": "ບໍ່ມີ",
+  "share.note": "ຂໍ້ຄວາມຖືກແບ່ງປັນຈາກອຸປະກອນນີ້ ແລະ ລັອກໄວ້ສຳລັບອຸປະກອນຂອງ {name} ເທົ່ານັ້ນ: ເຊີບເວີຂອງ Parley ອ່ານບໍ່ໄດ້. ກຸ່ມຈະເຫັນວ່າທ່ານແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດ.",
+  "share.add": "ເພີ່ມ",
+  "share.addShare": "ເພີ່ມ ແລະ ແບ່ງປັນ",
+  "share.done_one": "ເພີ່ມ {name} ແລະ ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດ {count} ຂໍ້ຄວາມແລ້ວ",
+  "share.done_other": "ເພີ່ມ {name} ແລະ ແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດ {count} ຂໍ້ຄວາມແລ້ວ",
+  "share.failed": "ເພີ່ມ {name} ແລ້ວ, ແຕ່ບໍ່ສາມາດແບ່ງປັນຂໍ້ຄວາມຫຼ້າສຸດໄດ້.",
   "summary.none": "ທຸກຄົນສາມາດແກ້ໄຂຂໍ້ມູນ, ສົ່ງ ແລະ ເພີ່ມຄົນໄດ້",
   "summary.e": "ສະເພາະຜູ້ດູແລທີ່ແກ້ໄຂຂໍ້ມູນໄດ້",
   "summary.s": "ສະເພາະຜູ້ດູແລທີ່ສົ່ງໄດ້",
@@ -90,7 +121,7 @@ export const lo: Translation<typeof en> = {
   "refused.ok": "ຕົກລົງ",
   "broadcast.recipients_one": "ຜູ້ຮັບ {count} ຄົນ",
   "broadcast.recipients_other": "ຜູ້ຮັບ {count} ຄົນ",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} ແລະ ອີກ {count} ຄົນ",
   "broadcast.chosen": "ທີ່ເລືອກແລ້ວ",
   "broadcast.remove": "ລຶບ {name} ອອກ",
@@ -125,9 +156,9 @@ export const lo: Translation<typeof en> = {
   "broadcast.readBy": "ອ່ານໂດຍ",
   "broadcast.deliveredTo": "ສົ່ງເຖິງ",
   "broadcast.notDelivered": "ຍັງບໍ່ໄດ້ສົ່ງເຖິງ",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "ກຳລັງສົ່ງໄປຫາ {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "ກັບໄປລາຍຊື່",
   "broadcast.subtitle": "ລາຍຊື່ການສົ່ງ · {recipients}",
   "broadcast.created": "ສ້າງເມື່ອ {when}",
@@ -138,50 +169,21 @@ export const lo: Translation<typeof en> = {
   "invite.scan": "ສະແກນດ້ວຍກ້ອງໂທລະສັບເພື່ອເຂົ້າຮ່ວມ {name}.",
   "invite.sendTitle": "ສົ່ງຄຳເຊີນໃຫ້…",
   "invite.sent": "ສົ່ງຄຳເຊີນໃຫ້ {chat} ແລ້ວ",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "ມີຄົນທີ່ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານເພີ່ມທ່ານເຂົ້າກຸ່ມນີ້",
+  "safety.about": "ກ່ຽວກັບກຸ່ມນີ້",
+  "safety.addedBy": "{name} ເພີ່ມທ່ານເຂົ້າກຸ່ມ",
+  "safety.notContact": "ບໍ່ຢູ່ໃນລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
+  "safety.members_one": "ສະມາຊິກ {count} ຄົນ",
+  "safety.members_other": "ສະມາຊິກ {count} ຄົນ",
+  "safety.contactsIn_one": "{names} ຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານຢູ່ໃນກຸ່ມນີ້",
+  "safety.contactsIn_other": "ຜູ້ຕິດຕໍ່ຂອງທ່ານ {count} ຄົນຢູ່ໃນກຸ່ມນີ້, ລວມທັງ {names}",
+  "safety.noContacts": "ບໍ່ມີຜູ້ຕິດຕໍ່ຂອງທ່ານຢູ່ໃນກຸ່ມນີ້ເລີຍ",
+  "safety.made": "ສ້າງເມື່ອ {when}",
+  "safety.madeOn": "ສ້າງເມື່ອວັນທີ {date}",
+  "safety.community": "ເປັນສ່ວນໜຶ່ງຂອງຊຸມຊົນ {name}",
+  "safety.warning": "ພວກຫຼອກລວງເພີ່ມຄົນເຂົ້າກຸ່ມເພື່ອແບ່ງປັນຂໍ້ສະເໜີວຽກປອມ, ຄຳແນະນຳການລົງທຶນ ແລະ ລິ້ງ. ຖ້າທ່ານບໍ່ຮູ້ວ່າໃຜເພີ່ມທ່ານ, ໃຫ້ອອກໂດຍບໍ່ຕ້ອງເປີດເບິ່ງ.",
+  "safety.exit": "ອອກຈາກກຸ່ມ",
+  "safety.stay": "ຢູ່ຕໍ່",
+  "safety.quiet": "ຂໍ້ຄວາມຂອງກຸ່ມຈະຖືກເຊື່ອງໄວ້ ແລະ ບໍ່ມີສຽງຈົນກວ່າທ່ານຈະເລືອກ.",
+  "safety.left": "ທ່ານອອກຈາກກຸ່ມແລ້ວ",
 };

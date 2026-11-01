@@ -1,5 +1,6 @@
 "use client";
 
+import { lastShown } from "@/lib/pins";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { buzz } from "@/lib/buzz";
@@ -19,7 +20,7 @@ import { useRequestActions } from "./requests";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
-import { folderFilter, folderOf } from "@/lib/folders";
+import { folderFilter, folderOf, inFolder } from "@/lib/folders";
 import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
 import { groupsInCommon } from "@/lib/groups";
 import { useToggleFavorite } from "./favorite-toggle";
@@ -115,6 +116,9 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
     case "system":
       // A group's own lines ("Ada added Ben") in the reader's language. Old ones keep their saved words.
       return { text: systemText(m, lang) };
+    case "pin":
+      // Never the chat's latest in the list (lastShown skips them); said as the line the chat shows, if one gets here.
+      return { icon: Pin, text: m.senderId === state.me.id ? t("thread.pinNoticeYou") : t("thread.pinNotice", { name: state.users[m.senderId]?.name.split(" ")[0] ?? "" }) };
   }
 }
 
@@ -253,11 +257,23 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching && activeFilter === "all";
   const showRequestsRow = requests.length > 0 && view === "chats" && !searching && activeFilter === "all";
   const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
-  // The filter tabs: the built-in filters, then the person's folders.
-  const tabs: { value: string; label: string }[] = [
-    ...FILTERS.map((f) => ({ value: f.value, label: t(f.label) })),
-    ...state.folders.map((f) => ({ value: folderFilter(f.id), label: f.name })),
-  ];
+  // The filter tabs: the built-in filters, then the person's folders, each with how many of its chats are unread.
+  const tabs = useMemo(() => {
+    const listed = state.chats.filter((c) => !c.archived && !c.locked && !c.screen && !isRequest(c));
+    const at = now ?? 0;
+    const unreadIn = (match: (c: Chat) => boolean) => listed.filter((c) => c.unread > 0 && match(c)).length;
+    return [
+      ...FILTERS.map((f) => ({
+        value: f.value as string,
+        label: t(f.label),
+        unread:
+          f.value === "all"
+            ? 0
+            : unreadIn((c) => (f.value === "unread" ? true : f.value === "favorites" ? isFavorite({ me: state.me, favorites: state.favorites }, c) : f.value === "groups" ? c.kind !== "direct" : c.kind === "direct")),
+      })),
+      ...state.folders.map((f) => ({ value: folderFilter(f.id), label: f.name, unread: unreadIn((c) => inFolder(f, c, at)) })),
+    ];
+  }, [state.chats, state.folders, state.favorites, state.me, t, now]);
 
   // The chats this view searches and lists. Searching Chats also finds archived chats, as in WhatsApp;
   // locked chats stay out of Chats, Archived and search, and are only listed inside Locked chats.
@@ -273,9 +289,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
           if (activeFilter === "favorites") return isFavorite({ me: state.me, favorites: state.favorites }, c);
           if (activeFilter === "groups") return c.kind !== "direct";
           if (activeFilter === "personal") return c.kind === "direct";
-          return folderOf(activeFilter, state.folders)?.chatIds.includes(c.id) ?? false;
+          const f = folderOf(activeFilter, state.folders);
+          return f ? inFolder(f, c, now ?? 0) : false;
         }),
-    [state.chats, state.folders, state.favorites, state.me, view, searching, activeFilter, requests],
+    [state.chats, state.folders, state.favorites, state.me, view, searching, activeFilter, requests, now],
   );
   // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent. Favourites keep
   // the person's own order (Edit favourites), as WhatsApp's Favourites list does.
@@ -777,8 +794,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
                   {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
                   <span className="relative">
                     {f.label}
-                    {f.value === "unread" && state.chats.some((c) => c.unread && !c.archived && !c.locked && !c.screen) && !active && (
-                      <span className="ms-1.5 inline-block size-1.5 rounded-full bg-(--fresh) align-middle" />
+                    {f.unread > 0 && (
+                      <span data-filter-unread className={cn("ms-1.5 inline-block min-w-[1.1rem] rounded-full px-1 text-center text-[11px] leading-[1.05rem] font-semibold tabular-nums", active ? "bg-(--metal-text)/15" : "bg-(--fresh) text-white")}>
+                        {format.number(f.unread)}
+                      </span>
                     )}
                   </span>
                 </button>
@@ -1023,7 +1042,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const { t, lang, dir, format } = useI18n();
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
-  const last = messages?.at(-1);
+  const last = lastShown(messages);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   const scam = useMemo(() => strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }), [state.me.id, other, messages]);
   const press = useRef<number | null>(null);
@@ -1295,7 +1314,7 @@ function ChatRowView({
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
   const outgoing = pending;
-  const sentLast = messages.at(-1);
+  const sentLast = lastShown(messages);
   const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
   const last = pendingLast?.message ?? sentLast;
   const lastAt = pendingLast ? Math.max(chat.lastAt, pendingLast.message.createdAt) : chat.lastAt;

@@ -5,7 +5,6 @@ export const lo: Translation<typeof en> = {
   "step.chats": "ນຳເຂົ້າ",
   "chats.title": "ນຳເຂົ້າແຊັດຂອງທ່ານບໍ?",
   "chats.text": "ນຳເຂົ້າແຊັດຈາກ WhatsApp ຫຼື Telegram. ມັນຖືກເຂົ້າລະຫັດແບບ end-to-end ແລະ ສະແດງຢູ່ທຸກອຸປະກອນຂອງທ່ານ.",
-  // ການຕັ້ງຄ່າທຳອິດ
   "step.name": "ຊື່",
   "done.open": "ເປີດແຊັດ",
   "name.title": "ຄົນອື່ນຄວນເອີ້ນທ່ານວ່າແນວໃດ?",
@@ -15,12 +14,12 @@ export const lo: Translation<typeof en> = {
   "alerts.title": "ເປີດການແຈ້ງເຕືອນບໍ?",
   "alerts.text": "ເພື່ອບໍ່ໃຫ້ພາດຂໍ້ຄວາມ ຫຼື ການໂທ.",
   "step.alerts": "ການແຈ້ງເຕືອນ",
-  label: "ຕັ້ງຄ່າ Parley",
-  labelAgain: "ຕັ້ງຄ່າ Parley ອີກຄັ້ງ",
-  close: "ປິດການຕັ້ງຄ່າ",
-  skipSetup: "ຂ້າມການຕັ້ງຄ່າ",
-  finish: "ສຳເລັດ",
-  progress: "ຂັ້ນຕອນທີ {step} ຈາກ {total}",
+  "label": "ຕັ້ງຄ່າ Parley",
+  "labelAgain": "ຕັ້ງຄ່າ Parley ອີກຄັ້ງ",
+  "close": "ປິດການຕັ້ງຄ່າ",
+  "skipSetup": "ຂ້າມການຕັ້ງຄ່າ",
+  "finish": "ສຳເລັດ",
+  "progress": "ຂັ້ນຕອນທີ {step} ຈາກ {total}",
   "stepper.done": "{step}: ແລ້ວ. ກັບໄປທີ່ຂັ້ນຕອນນີ້",
   "stepper.current": "{step}: ຂັ້ນຕອນປັດຈຸບັນ",
   "stepper.next": "{step}: ຍັງບໍ່ຮອດ",
@@ -28,7 +27,7 @@ export const lo: Translation<typeof en> = {
   "alerts.list": "ທ່ານຈະໄດ້ຮັບແຈ້ງເຕືອນກ່ຽວກັບ",
   "alerts.messages": "ຂໍ້ຄວາມໃໝ່, ທັງແບບສ່ວນຕົວ ແລະ ໃນກຸ່ມ",
   "alerts.calls": "ການໂທເຂົ້າ ແລະ ສາຍທີ່ບໍ່ໄດ້ຮັບ",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "ການເຕືອນທີ່ທ່ານຕັ້ງໄວ້ໃນຂໍ້ຄວາມ ແລະ ການໂທ",
   "alerts.turningOn": "ກຳລັງເປີດ…",
   "alerts.turnOn": "ເປີດການແຈ້ງເຕືອນ",
   "alerts.notNow": "ບໍ່ແມ່ນດຽວນີ້",
@@ -48,6 +47,6 @@ export const lo: Translation<typeof en> = {
   "alerts.deniedText": "ເພື່ອຮັບການແຈ້ງເຕືອນ, ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ ແລ້ວເປີດໃນ ການຕັ້ງຄ່າ → ການແຈ້ງເຕືອນ. Parley ໃຊ້ໄດ້ໂດຍບໍ່ມີການແຈ້ງເຕືອນ.",
   "alerts.unsupportedTitle": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດສະແດງການແຈ້ງເຕືອນໄດ້",
   "alerts.unsupportedText": "Parley ໃຊ້ໄດ້ໂດຍບໍ່ມີການແຈ້ງເຕືອນ. ຢູ່ iPhone ແລະ iPad, ໃຫ້ເພີ່ມ Parley ໄປໜ້າຈໍຫຼັກ, ເປີດຈາກບ່ອນນັ້ນ, ແລ້ວເປີດການແຈ້ງເຕືອນໃນ ການຕັ້ງຄ່າ → ການແຈ້ງເຕືອນ.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "ກຳລັງນຳແຊັດຂອງທ່ານເຂົ້າມາ…",
+  "alerts.noneOn": "ປິດທັງສາມຢ່າງ, ດັ່ງນັ້ນ Parley ຈະບໍ່ຂໍການແຈ້ງເຕືອນໃນອຸປະກອນນີ້.",
 };

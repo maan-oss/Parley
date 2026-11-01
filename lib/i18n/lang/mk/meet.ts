@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const mk: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} барање што чека",
   "badge_other": "{label}, {count} барања што чекаат",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "Музика",
   "interest.cricket": "Крикет",
   "interest.football": "Фудбал",
@@ -26,8 +24,6 @@ export const mk: Translation<typeof en> = {
   "interest.gardening": "Градинарство",
   "interest.pets": "Домашни миленици",
   "interest.volunteering": "Волонтирање",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "Јога",
   "interest.hiking": "Пешачење",
   "interest.cycling": "Велосипедизам",
@@ -43,16 +39,14 @@ export const mk: Translation<typeof en> = {
   "interest.cars": "Автомобили",
   "interest.chess": "Шах",
   "interest.learnLanguages": "Учење јазици",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Спорт и фитнес",
   "interestGroup.screen": "Музика, филм и игри",
   "interestGroup.create": "Уметност, книги и стил",
   "interestGroup.home": "Храна, дом и семејство",
   "interestGroup.learn": "Учење и работа",
   "interestGroup.world": "Патувања и заедница",
-  within: "Во радиус од {km} км",
-  kmUnder: "Под 1 км",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
+  "within": "Во радиус од {km} км",
+  "kmUnder": "Под 1 км",
   "range.km": "{km} км",
   "range.2": "Вашето соседство",
   "range.10": "Вашиот дел од градот",
@@ -60,8 +54,6 @@ export const mk: Translation<typeof en> = {
   "range.50": "Вашиот град и блиските села",
   "range.any": "Секаде",
   "range.anyText": "Растојанието не е важно",
-
-  // Setup: languages and interests.
   "speak.search": "Пребарајте јазици",
   "speak.suggested": "Брз избор",
   "speak.yours": "Вашите јазици",
@@ -72,8 +64,6 @@ export const mk: Translation<typeof en> = {
   "speak.interests.text": "Изберете неколку работи што ви се допаѓаат. Луѓето кои ги делат се полесни за започнување разговор.",
   "speak.interests.count": "Избрани {count} од {max}",
   "speak.interests.upTo": "Изберете до {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Користи ја мојата локација",
   "nearby.locating": "Се бара вашата локација…",
   "nearby.denied": "Вашиот прелистувач не ја споделува вашата локација. Пребарајте ја вашата област.",
@@ -93,8 +83,6 @@ export const mk: Translation<typeof en> = {
   "visibility.everyoneText": "Секој што дели јазик, интерес или област со вас.",
   "visibility.contactsText": "Само луѓе што делат пријател со вас.",
   "visibility.nobodyText": "Никој не може да ве најде во Луѓе. Вашите разговори не се засегнати.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Што гледаат другите и што чува Parley",
   "transparency.shows": "Другите гледаат",
   "transparency.showsText": "Вашето име, корисничко име, фотографија и ред за „За мене“ (ако можат да ги видат), вашето соседство, вашите јазици и вашите интереси.",
@@ -103,16 +91,12 @@ export const mk: Translation<typeof en> = {
   "transparency.why": "Зошто некој е предложен",
   "transparency.whyText": "Се користи само она што е на оваа страница: блискост, заеднички јазици, заеднички интереси и заеднички познаници. Секој предлог кажува по што се совпаѓа.",
   "transparency.export": "Преземи ги моите податоци од Запознај луѓе",
-
-  // Settings → Meet people.
   "section.title": "Запознај луѓе",
   "section.sub": "Најдете луѓе по јазик, област и интереси",
   "section.languages": "Јазици",
   "section.interests": "Интереси",
   "section.area": "Вашата област",
   "section.none": "Не е поставено",
-
-  // The People screen.
   "people.title": "Луѓе",
   "people.forYou": "За вас",
   "people.requests": "Барања",
@@ -132,8 +116,6 @@ export const mk: Translation<typeof en> = {
   "people.loading": "Се бараат луѓе…",
   "people.loadFailed": "Луѓето не можеа да се вчитаат. Проверете ја врската и обидете се повторно.",
   "people.retry": "Обиди се повторно",
-
-  // A person's card.
   "card.away": "На {km} км",
   "card.nearAway": "На под 1 км",
   "card.sayHi": "Поздрави",
@@ -141,20 +123,16 @@ export const mk: Translation<typeof en> = {
   "card.requested": "Барањето е испратено",
   "card.takeBack": "Повлечи",
   "card.why": "Зошто го гледате {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "{km} км од вас",
   "reason.nearbyUnder": "Под 1 км од вас",
   "reason.language": "Зборува {languages}",
   "reason.interest": "Сака {interests}",
   "reason.mutual_one": "1 заеднички пријател",
   "reason.mutual_other": "{count} заеднички пријатели",
-
-  // Saying hi.
   "sayHi.title": "Поздравете го {name}",
   "sayHi.text": "Додајте кратка белешка ако сакате. {name} може да прифати или да одбие. Ако каже не, никој друг не се известува, а можете повторно да побарате по {days} дена.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Може да прифати или да одбие. Одбивањето не оди понатаму, а можете повторно да побарате по {days} дена.",
+  "sayHi.noteLabel": "Додајте кратка белешка, ако сакате",
   "sayHi.note": "Вашата белешка",
   "sayHi.notePlaceholder": "За што би сакале да разговарате?",
   "sayHi.count": "{count} од {max}",
@@ -163,8 +141,6 @@ export const mk: Translation<typeof en> = {
   "sayHi.sent": "Барањето е испратено до {name}.",
   "sayHi.cancel": "Откажи",
   "sayHi.whyTitle": "Зошто го гледате {name}",
-
-  // Requests.
   "requests.incoming": "Побарано за разговор",
   "requests.outgoing": "Вие побаравте",
   "requests.waiting": "Се чека одговор",
@@ -183,15 +159,9 @@ export const mk: Translation<typeof en> = {
   "requests.emptyText": "Кога некој ќе побара да разговара, ќе се појави овде. Барањата што ги испраќате се прикажуваат и тука.",
   "requests.openChat": "Отвори разговор",
   "requests.more": "Повеќе опции",
-
-  // Hiding someone for a while.
   "hidden": "{name} нема да се предлага {days} дена.",
-
-  // The push that announces a request.
   "push.title": "{name} сака да разговара",
   "push.body": "Отворете Луѓе за да одговорите",
-
-  // Translating messages.
   "translate.action": "Преведи",
   "translate.showOriginal": "Прикажи оригинал",
   "translate.showTranslation": "Прикажи превод",

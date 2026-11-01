@@ -353,4 +353,11 @@ export const ru: Translation<typeof en> = {
   "select.unfavourited_few": "{count} чата убраны из избранного",
   "select.unfavourited_many": "{count} чатов убрано из избранного",
   "alert.reacted": "Новая реакция на ваше сообщение",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

@@ -24,14 +24,14 @@ export const sw: Translation<typeof en> = {
   "interest.gardening": "Bustani",
   "interest.pets": "Wanyama kipenzi",
   "interest.volunteering": "Kujitolea",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Kupanda milima",
   "interest.cycling": "Kuendesha baiskeli",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Ngoma",
   "interest.singing": "Kuimba",
   "interest.tv": "Vipindi vya TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Uandishi",
   "interest.fashion": "Mitindo",
   "interest.science": "Sayansi",
@@ -45,8 +45,8 @@ export const sw: Translation<typeof en> = {
   "interestGroup.home": "Chakula, nyumbani na familia",
   "interestGroup.learn": "Kujifunza na kazi",
   "interestGroup.world": "Kusafiri na jamii",
-  within: "Ndani ya kilomita {km}",
-  kmUnder: "Chini ya kilomita 1",
+  "within": "Ndani ya kilomita {km}",
+  "kmUnder": "Chini ya kilomita 1",
   "range.km": "Kilomita {km}",
   "range.2": "Mtaa wako",
   "range.10": "Sehemu yako ya jiji",
@@ -131,8 +131,8 @@ export const sw: Translation<typeof en> = {
   "reason.mutual_other": "Marafiki {count} wa pamoja",
   "sayHi.title": "Msalimie {name}",
   "sayHi.text": "Ongeza ujumbe mfupi kama unapenda. {name} anaweza kukubali au kukataa. Akikataa, hakuna mwingine atakayeambiwa, na unaweza kuomba tena baada ya siku {days}.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Wanaweza kukubali au kukataa. Kukataliwa kunaishia hapo, na unaweza kuomba tena baada ya siku {days}.",
+  "sayHi.noteLabel": "Ongeza ujumbe mfupi ukipenda",
   "sayHi.note": "Ujumbe wako",
   "sayHi.notePlaceholder": "Ungependa kuzungumzia nini?",
   "sayHi.count": "{count} kati ya {max}",

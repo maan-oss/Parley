@@ -2,12 +2,10 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const nb: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} forespørsel venter",
   "badge_other": "{label}, {count} forespørsler venter",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "Musikk",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Fotball",
   "interest.cooking": "Matlaging",
   "interest.running": "Løping",
@@ -26,16 +24,14 @@ export const nb: Translation<typeof en> = {
   "interest.gardening": "Hagearbeid",
   "interest.pets": "Kjæledyr",
   "interest.volunteering": "Frivillig arbeid",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Fotturer",
   "interest.cycling": "Sykling",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dans",
   "interest.singing": "Sang",
   "interest.tv": "TV-serier",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Skriving",
   "interest.fashion": "Mote",
   "interest.science": "Vitenskap",
@@ -43,25 +39,21 @@ export const nb: Translation<typeof en> = {
   "interest.cars": "Biler",
   "interest.chess": "Sjakk",
   "interest.learnLanguages": "Å lære språk",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Sport og trening",
   "interestGroup.screen": "Musikk, film og spill",
   "interestGroup.create": "Kunst, bøker og stil",
   "interestGroup.home": "Mat, hjem og familie",
   "interestGroup.learn": "Læring og arbeid",
   "interestGroup.world": "Reise og fellesskap",
-  within: "Innen {km} km",
-  kmUnder: "Under 1 km",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
-  "range.km": "{km} km",
+  "within": "Innen {km} km",
+  "kmUnder": "Under 1 km", // en
+  "range.km": "{km} km", // en
   "range.2": "Nabolaget ditt",
   "range.10": "Din bydel",
   "range.25": "Byen din",
   "range.50": "Byen din og nærliggende steder",
   "range.any": "Hvor som helst",
   "range.anyText": "Avstand spiller ingen rolle",
-
-  // Setup: languages and interests.
   "speak.search": "Søk etter språk",
   "speak.suggested": "Hurtigvalg",
   "speak.yours": "Dine språk",
@@ -72,8 +64,6 @@ export const nb: Translation<typeof en> = {
   "speak.interests.text": "Velg noen ting du liker. Folk som deler dem, er lettere å begynne å snakke med.",
   "speak.interests.count": "{count} av {max} valgt",
   "speak.interests.upTo": "Velg opptil {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Bruk posisjonen min",
   "nearby.locating": "Finner deg…",
   "nearby.denied": "Nettleseren din deler ikke posisjonen din. Søk etter området ditt i stedet.",
@@ -93,8 +83,6 @@ export const nb: Translation<typeof en> = {
   "visibility.everyoneText": "Alle som deler et språk, en interesse eller et område med deg.",
   "visibility.contactsText": "Bare personer som har en felles venn med deg.",
   "visibility.nobodyText": "Ingen kan finne deg under Personer. Chattene dine påvirkes ikke.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "Hva andre ser, og hva Parley beholder",
   "transparency.shows": "Andre ser",
   "transparency.showsText": "Navnet ditt, brukernavnet, bildet og om-linjen din (hvis de kan se dem), nabolaget ditt, språkene dine og interessene dine.",
@@ -103,16 +91,12 @@ export const nb: Translation<typeof en> = {
   "transparency.why": "Hvorfor noen foreslås",
   "transparency.whyText": "Bare det som står på denne siden brukes: nærhet, felles språk, felles interesser og felles venner. Hvert forslag sier hvilke av disse det matcher på.",
   "transparency.export": "Last ned Meet-dataene mine",
-
-  // Settings → Meet people.
   "section.title": "Møt folk",
   "section.sub": "Finn folk etter språk, område og interesser",
   "section.languages": "Språk",
   "section.interests": "Interesser",
   "section.area": "Ditt område",
   "section.none": "Ikke angitt",
-
-  // The People screen.
   "people.title": "Personer",
   "people.forYou": "For deg",
   "people.requests": "Forespørsler",
@@ -132,8 +116,6 @@ export const nb: Translation<typeof en> = {
   "people.loading": "Finner personer…",
   "people.loadFailed": "Personene kunne ikke lastes. Sjekk tilkoblingen din og prøv igjen.",
   "people.retry": "Prøv igjen",
-
-  // A person's card.
   "card.away": "{km} km unna",
   "card.nearAway": "Under 1 km unna",
   "card.sayHi": "Si hei",
@@ -141,20 +123,16 @@ export const nb: Translation<typeof en> = {
   "card.requested": "Forespørsel sendt",
   "card.takeBack": "Trekk tilbake",
   "card.why": "Hvorfor du ser {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "{km} km fra deg",
   "reason.nearbyUnder": "Under 1 km fra deg",
   "reason.language": "Snakker {languages}",
   "reason.interest": "Liker {interests}",
   "reason.mutual_one": "1 felles venn",
   "reason.mutual_other": "{count} felles venner",
-
-  // Saying hi.
   "sayHi.title": "Si hei til {name}",
   "sayHi.text": "Legg til et kort notat hvis du vil. {name} kan godta eller avslå. Hvis de sier nei, får ingen andre vite det, og du kan spørre igjen etter {days} dager.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "De kan godta eller avslå. Et nei går ikke lenger, og du kan spørre igjen etter {days} dager.",
+  "sayHi.noteLabel": "Legg til et kort notat hvis du vil",
   "sayHi.note": "Notatet ditt",
   "sayHi.notePlaceholder": "Hva vil du snakke om?",
   "sayHi.count": "{count} av {max}",
@@ -163,8 +141,6 @@ export const nb: Translation<typeof en> = {
   "sayHi.sent": "Forespørsel sendt til {name}.",
   "sayHi.cancel": "Avbryt",
   "sayHi.whyTitle": "Hvorfor du ser {name}",
-
-  // Requests.
   "requests.incoming": "Ba om å snakke",
   "requests.outgoing": "Du ba om",
   "requests.waiting": "Venter på svar",
@@ -183,15 +159,9 @@ export const nb: Translation<typeof en> = {
   "requests.emptyText": "Når noen ber om å snakke, vises det her. Forespørsler du sender, vises også her.",
   "requests.openChat": "Åpne chat",
   "requests.more": "Flere valg",
-
-  // Hiding someone for a while.
   "hidden": "{name} blir ikke foreslått i {days} dager.",
-
-  // The push that announces a request.
   "push.title": "{name} vil snakke",
   "push.body": "Åpne Personer for å svare",
-
-  // Translating messages.
   "translate.action": "Oversett",
   "translate.showOriginal": "Vis original",
   "translate.showTranslation": "Vis oversettelse",

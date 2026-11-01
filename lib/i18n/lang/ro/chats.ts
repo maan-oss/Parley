@@ -2,55 +2,100 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ro: Translation<typeof en> = {
-  "new.chooseContacts": "Alegeți contactele",
-  "new.checkContacts_one": "Verificați {count} contact",
-  "new.checkContacts_few": "Verificați {count} contacte",
-  "new.checkContacts_other": "Verificați {count} de contacte",
-  "new.noNumbers": "Niciunul dintre contactele dumneavoastră nu are un număr.",
-  "new.contactsDenied": "Parley are nevoie de acces la contactele dumneavoastră. Permiteți accesul în setările telefonului.",
   "imported": "Conversații importate",
+  "new.scanQr": "Scanați codul QR",
+  "new.scanQrHint": "Trimiteți un mesaj cuiva scanându-i codul",
+  "contactLink.message": "Mesaj",
+  "contactLink.opening": "Se deschide…",
+  "contactLink.notNow": "Nu acum",
+  "contactLink.self": "Acesta este propriul dumneavoastră cod QR. Ceilalți îl scanează ca să vă trimită mesaje.",
+  "contactLink.signedOut": "Conectați-vă la Parley ca să-i trimiteți un mesaj lui {name}.",
+  "contactLink.invalidTitle": "Acest cod QR nu mai este valid",
+  "contactLink.invalidText": "Este posibil să fi fost resetat. Cereți persoanei codul sau linkul actual.",
+  "contactLink.openParley": "Deschideți Parley",
   "new.fromContacts": "Din agenda telefonului",
   "new.fromContactsHint": "Verificați numerele din agendă",
   "new.importing": "Se verifică…",
   "new.importNote": "Parley verifică aceste numere o singură dată și nu păstrează niciunul.",
   "new.importNone": "Niciunul dintre aceste numere nu este pe Parley.",
-  title: "Conversații",
-  backToChats: "Înapoi la conversații",
-  archived: "Arhivate",
-  locked: "Conversații blocate",
-  starred: "Mesaje cu stea",
-  newChat: "Conversație nouă",
-  messageYourself: "Mesaje pentru dumneavoastră",
-  messageYourselfHint: "Notițe și memento-uri pentru dumneavoastră",
-  hideList: "Ascundeți conversațiile",
-  showList: "Afișați conversațiile",
-  lockAgain: "Blocați din nou conversațiile",
-  lockedHidden: "Conversațiile blocate sunt ascunse din nou",
-  lockedNote: "Sunt ascunse din Conversații și din căutare până le deschideți cu PIN-ul. Notificările de la ele nu afișează nume sau text.",
-  lockedNew: "Conversații blocate, mesaje noi",
-  typing: "scrie",
-  typingNames_one: "{names} scrie",
-  typingNames_other: "{names} scriu",
-  recording: "înregistrează audio",
-  recordingNames_one: "{names} înregistrează audio",
-  recordingNames_other: "{names} înregistrează audio",
-  mentionYou: "@dumneavoastră",
-  mentioned: "V-a menționat",
-  unread_one: "{count} mesaj necitit",
-  unread_few: "{count} mesaje necitite",
-  unread_other: "{count} de mesaje necitite",
-  unreadMuted_one: "{count} mesaj necitit, pe silențios",
-  unreadMuted_few: "{count} mesaje necitite, pe silențios",
-  unreadMuted_other: "{count} de mesaje necitite, pe silențios",
-  selected_one: "{count} selectat",
-  selected_few: "{count} selectate",
-  selected_other: "{count} de selectate",
+  "new.chooseContacts": "Alegeți contactele",
+  "new.checkContacts_one": "Verificați {count} contact",
+  "new.checkContacts_other": "Verificați {count} de contacte",
+  "new.checkContacts_few": "Verificați {count} contacte",
+  "new.noNumbers": "Niciunul dintre contactele dumneavoastră nu are un număr.",
+  "new.contactsDenied": "Parley are nevoie de acces la contactele dumneavoastră. Permiteți accesul în setările telefonului.",
+  "title": "Conversații",
+  "backToChats": "Înapoi la conversații",
+  "archived": "Arhivate",
+  "locked": "Conversații blocate",
+  "starred": "Mesaje cu stea",
+  "newChat": "Conversație nouă",
+  "messageYourself": "Mesaje pentru dumneavoastră",
+  "messageYourselfHint": "Notițe și memento-uri pentru dumneavoastră",
+  "hideList": "Ascundeți conversațiile",
+  "showList": "Afișați conversațiile",
+  "lockAgain": "Blocați din nou conversațiile",
+  "lockedHidden": "Conversațiile blocate sunt ascunse din nou",
+  "lockedNote": "Sunt ascunse din Conversații și din căutare până le deschideți cu PIN-ul. Notificările de la ele nu afișează nume sau text.",
+  "lockedNew": "Conversații blocate, mesaje noi",
+  "typing": "scrie",
+  "typingNames_one": "{names} scrie",
+  "typingNames_other": "{names} scriu",
+  "recording": "înregistrează audio",
+  "recordingNames_one": "{names} înregistrează audio",
+  "recordingNames_other": "{names} înregistrează audio",
+  "recordingVideo": "înregistrează video",
+  "recordingVideoNames_one": "{names} înregistrează video",
+  "recordingVideoNames_other": "{names} înregistrează video",
+  "mentionYou": "@dumneavoastră",
+  "mentioned": "V-a menționat",
+  "unread_one": "{count} mesaj necitit",
+  "unread_other": "{count} de mesaje necitite",
+  "unread_few": "{count} mesaje necitite",
+  "unreadMuted_one": "{count} mesaj necitit, pe silențios",
+  "unreadMuted_other": "{count} de mesaje necitite, pe silențios",
+  "unreadMuted_few": "{count} mesaje necitite, pe silențios",
+  "selected_one": "{count} selectat",
+  "selected_other": "{count} de selectate",
+  "selected_few": "{count} selectate",
   "filter.label": "Filtrare conversații",
   "filter.all": "Toate",
   "filter.unread": "Necitite",
   "filter.groups": "Grupuri",
   "filter.personal": "Personale",
+  "filter.favorites": "Favorite",
+  "favorites.title": "Favorite",
+  "favorites.add": "Adăugați la Favorite",
+  "favorites.remove": "Eliminați din Favorite",
+  "favorites.added": "{name} a fost adăugat la Favorite",
+  "favorites.removed": "{name} a fost eliminat din Favorite",
+  "favorites.full": "Favoritele sunt pline ({max}). Eliminați mai întâi unul.",
+  "favorites.edit": "Editați Favoritele",
+  "favorites.editNote": "Persoanele și grupurile pe care le alegeți, în ordinea dorită. Apar la Favorite în Conversații, iar persoanele apar în partea de sus a Apelurilor. Trageți de mâner pentru a muta un element.",
+  "favorites.none": "Încă nu există favorite",
+  "favorites.noneHint": "Adăugați persoanele și grupurile cu care vorbiți cel mai des, ca să ajungeți la ele cu o singură atingere.",
+  "favorites.emptyText": "Adăugați conversațiile pe care le deschideți cel mai des și vor aștepta aici, în ordinea dorită.",
+  "favorites.emptyAction": "Adăugați favorite",
+  "favorites.addTitle": "Adăugați la Favorite",
+  "favorites.addMore": "Adăugați persoane sau grupuri",
+  "favorites.addOne": "Adăugați pe {name}",
+  "favorites.search": "Căutare conversații",
+  "favorites.noMatch": "Nu mai există conversații de adăugat",
+  "favorites.count": "{shown} din {max}",
+  "favorites.move": "Mutați pe {name}",
+  "favorites.removeOne": "Eliminați pe {name} din Favorite",
+  "favorites.group": "Grup",
+  "favorites.person": "Contact", // en
+  "favorites.rowTitle": "Favorit",
+  "favorites.rowHint": "Apare în Favorite",
   "folders.new": "Dosar nou",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Editați dosarul",
   "folders.name": "Numele dosarului",
   "folders.chats": "Conversații din acest dosar",
@@ -99,11 +144,11 @@ export const ro: Translation<typeof en> = {
   "desktop.title": "Parley pentru desktop",
   "desktop.hint": "Alegeți o conversație ca să începeți. Folosiți {keys} ca să căutați în toate conversațiile și mesajele.",
   "desktop.signedIn": "Conectat ca {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Spațiu",
   "new.search": "Nume, nume de utilizator sau telefon",
   "new.broadcastHint": "Un singur mesaj, trimis fiecăruia separat",
@@ -126,7 +171,7 @@ export const ro: Translation<typeof en> = {
   "group.created": "Grupul „{name}” a fost creat",
   "starredEmpty.title": "Nu există mesaje cu stea",
   "starredEmpty.text": "Țineți apăsat un mesaj, apoi alegeți „Marcați cu stea”. Va apărea aici.",
-  starredUnstar: "Eliminați steaua",
+  "starredUnstar": "Eliminați steaua",
   "nav.label": "Principal",
   "nav.chats": "Conversații",
   "nav.people": "Persoane",
@@ -135,7 +180,7 @@ export const ro: Translation<typeof en> = {
   "nav.calls": "Apeluri",
   "nav.settings": "Setări",
   "nav.updatesNew": "{label}, actualizări noi",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profilul dumneavoastră",
   "nav.search": "Căutare (Ctrl K)",
   "nav.themeLight": "Temă: luminoasă",
@@ -144,15 +189,18 @@ export const ro: Translation<typeof en> = {
   "connection.connecting": "Se conectează…",
   "connection.waiting": "Se așteaptă rețeaua",
   "connection.back": "Conectat",
+  "update.ready": "Actualizare pregătită",
+  "update.restart": "Reporniți",
+  "update.later": "Nu acum",
   "nav.unread_one": "{label}, {count} mesaj necitit",
-  "nav.unread_few": "{label}, {count} mesaje necitite",
   "nav.unread_other": "{label}, {count} de mesaje necitite",
+  "nav.unread_few": "{label}, {count} mesaje necitite",
   "palette.placeholder": "Căutați conversații și mesaje",
   "palette.noMessages": "Nu există încă mesaje",
   "palette.fromYou": "Dumneavoastră: {text}",
-  "palette.contact": "Contact",
+  "palette.contact": "Contact", // en
   "palette.group": "Grup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nimic nu corespunde „{query}”.",
   "palette.move": "deplasare",
   "palette.open": "deschidere",
@@ -160,18 +208,20 @@ export const ro: Translation<typeof en> = {
   "alert.locked": "Mesaj nou într-o conversație blocată",
   "alert.newMessage": "Mesaj nou",
   "alert.mentioned": "{name} v-a menționat în {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Actualizat",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Actualizat",
   "search.archived": "Căutare în conversațiile arhivate",
   "search.messages": "Mesaje",
+  "search.groupsInCommon": "Grupuri în comun",
+  "search.withNames": "Cu {names}",
   "swipe.mute": "Silențios",
   "swipe.unmute": "Scoateți de pe silențios",
   "swipe.read": "Citit",
   "swipe.unread": "Necitit",
-  archivedKeep: "Aceste conversații rămân arhivate când sosesc mesaje noi.",
-  archivedReturn: "O conversație revine în Conversații când sosește un mesaj nou.",
+  "archivedKeep": "Aceste conversații rămân arhivate când sosesc mesaje noi.",
+  "archivedReturn": "O conversație revine în Conversații când sosește un mesaj nou.",
   "palette.recent": "Conversații recente",
-  resizeList: "Redimensionați lista de conversații",
+  "resizeList": "Redimensionați lista de conversații",
   "empty.showAll": "Afișați toate conversațiile",
   "feedback.title": "Raportați o eroare",
   "feedback.intro": "Spuneți-ne ce nu a funcționat",
@@ -193,7 +243,7 @@ export const ro: Translation<typeof en> = {
   "feedback.cat.looks": "Arată greșit",
   "feedback.cat.slow": "Lent sau blocat",
   "feedback.cat.other": "Altceva",
-  "nav.feedback": "Feedback",
+  "nav.feedback": "Feedback", // en
   "nav.themeCurrent": "Actuală",
   "menu.archive": "Conversații arhivate",
   "menu.allReadDone": "Toate conversațiile au fost marcate ca citite",
@@ -201,135 +251,101 @@ export const ro: Translation<typeof en> = {
   "nav.theme": "Temă",
   "nav.themeLightShort": "Luminoasă",
   "nav.themeDarkShort": "Întunecată",
-  "recordingVideo": "înregistrează video",
-  "recordingVideoNames_one": "{names} înregistrează video",
-  "recordingVideoNames_other": "{names} înregistrează video",
-  "new.scanQr": "Scanați codul QR",
-  "new.scanQrHint": "Trimiteți un mesaj cuiva scanându-i codul",
-  "contactLink.message": "Mesaj",
-  "contactLink.opening": "Se deschide…",
-  "contactLink.notNow": "Nu acum",
-  "contactLink.self": "Acesta este propriul dumneavoastră cod QR. Ceilalți îl scanează ca să vă trimită mesaje.",
-  "contactLink.signedOut": "Conectați-vă la Parley ca să-i trimiteți un mesaj lui {name}.",
-  "contactLink.invalidTitle": "Acest cod QR nu mai este valid",
-  "contactLink.invalidText": "Este posibil să fi fost resetat. Cereți persoanei codul sau linkul actual.",
-  "contactLink.openParley": "Deschideți Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Cereri de mesaje",
+  "requests.row_one": "Cereri de mesaje, {count} în așteptare",
+  "requests.row_other": "Cereri de mesaje, {count} în așteptare",
+  "requests.row_few": "Cereri de mesaje, {count} în așteptare",
+  "requests.note": "Mesaje de la persoane care nu sunt în contactele dumneavoastră. Nu fac niciun sunet, iar expeditorul nu va ști că le-ați citit până nu acceptați.",
+  "requests.search": "Căutare cereri",
+  "requests.empty": "Nicio cerere de mesaj",
+  "requests.accept": "Acceptați",
+  "requests.delete": "Ștergeți",
+  "requests.block": "Blocați",
+  "requests.report": "Raportați",
+  "requests.accepted": "{name} a fost mutat în Conversații",
+  "requests.deleted": "Cerere ștearsă",
+  "requests.blocked": "{name} a fost blocat",
+  "requests.blockTitle": "Blocați pe {name}?",
+  "requests.blockBody": "Nu vă va putea trimite mesaje sau suna, iar această cerere va fi ștearsă.",
+  "requests.panel": "Cerere de mesaj",
+  "requests.notContact": "{name} nu se află în contactele dumneavoastră",
+  "requests.noGroups": "Niciun grup în comun",
+  "requests.oneGroup": "Amândoi sunteți în {name}",
+  "requests.groups_one": "{count} grup în comun",
+  "requests.groups_other": "{count} de grupuri în comun",
+  "requests.groups_few": "{count} grupuri în comun",
+  "requests.explain": "Nu vor ști că le-ați citit mesajele până nu acceptați. Răspunsul acceptă și el cererea.",
+  "requests.scam": "Posibilă înșelătorie",
+  "requests.addedBy": "Adăugat de {name} · Atingeți pentru a verifica",
+  "requests.reviewGroup": "Așteaptă verificarea dumneavoastră",
+  "reminder.alertTitle": "Memento",
+  "reminder.alertBody": "Ați cerut să vi se amintească despre un mesaj",
+  "reminder.menu": "Amintiți-mi",
+  "reminder.menuSet": "Memento · {when}",
+  "reminder.title": "Amintiți-mi despre acest mesaj",
+  "reminder.inHour": "Peste 1 oră",
+  "reminder.tonight": "Diseară",
+  "reminder.tomorrow": "Mâine dimineață",
+  "reminder.custom": "Alegeți ziua și ora",
+  "reminder.setAt": "Amintiți-mi {when}",
+  "reminder.setFor": "Memento setat pentru {when}",
+  "reminder.tomorrowAt": "Mâine, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Eliminați mementoul",
+  "reminder.removed": "Memento eliminat",
+  "reminder.badTime": "Alegeți un moment între peste un minut și peste un an.",
+  "reminder.note": "Doar dumneavoastră vedeți acest memento. Subiectul lui este criptat pe dispozitivele dumneavoastră: serverul Parley păstrează doar momentul în care să vi-l amintească.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} în {chat}: {text}",
+  "reminder.from": "Un mesaj de la {name}",
+  "reminder.fromIn": "Un mesaj de la {name} în {chat}",
+  "reminder.yours": "Mesajul dumneavoastră",
+  "reminder.yoursIn": "Mesajul dumneavoastră în {chat}",
+  "reminder.open": "Mergeți la mesaj",
+  "reminder.dismiss": "Închideți mementoul",
+  "reminder.gone": "Acest mesaj nu mai este în conversație",
+  "reminder.set": "Memento setat",
+  "alerts.off": "Alertele de pe desktop sunt dezactivate",
+  "alerts.dismiss": "Închideți",
+  "select.start": "Selectați conversații",
+  "select.count": "Selectate: {count}",
+  "select.cancel": "Anulați selecția",
+  "select.bar": "Acțiuni pentru conversațiile selectate",
+  "select.read": "Marcați ca citit",
+  "select.archive": "Arhivați",
+  "select.favourite": "Adăugați la favorite",
+  "select.unfavourite": "Eliminați din favorite",
+  "select.mute": "Puneți pe silențios",
+  "select.unmute": "Scoateți de pe silențios",
+  "select.delete": "Ștergeți",
+  "select.deleteTitle": "Ștergeți conversațiile selectate?",
+  "select.deleteBody": "Dispar din lista de conversații împreună cu mesajele lor. Dacă printre ele se află un grup, îl părăsiți mai întâi.",
+  "select.deleteAction": "Ștergeți conversațiile",
+  "folders.addTo": "Adăugați într-un dosar",
+  "folders.addToRow": "Alegeți un dosar pentru această conversație",
+  "folders.addToHint": "Bifați dosarele în care trebuie să apară această conversație.",
+  "folders.addToNone": "Nu aveți încă niciun dosar. Creați unul, apoi adăugați conversația în el.",
+  "folders.saved": "Dosare salvate",
+  "select.marked_one": "{count} conversație marcată ca citită",
+  "select.marked_other": "{count} de conversații marcate ca citite",
+  "select.marked_few": "{count} conversații marcate ca citite",
+  "select.archived_one": "{count} conversație arhivată",
+  "select.archived_other": "{count} de conversații arhivate",
+  "select.archived_few": "{count} conversații arhivate",
+  "select.deleted_one": "{count} conversație ștearsă",
+  "select.deleted_other": "{count} de conversații șterse",
+  "select.deleted_few": "{count} conversații șterse",
+  "select.muted_one": "{count} conversație pusă pe silențios",
+  "select.muted_other": "{count} de conversații puse pe silențios",
+  "select.muted_few": "{count} conversații puse pe silențios",
+  "select.unmuted_one": "{count} conversație scoasă de pe silențios",
+  "select.unmuted_other": "{count} de conversații scoase de pe silențios",
+  "select.unmuted_few": "{count} conversații scoase de pe silențios",
+  "select.favourited_one": "{count} conversație adăugată la favorite",
+  "select.favourited_other": "{count} de conversații adăugate la favorite",
+  "select.favourited_few": "{count} conversații adăugate la favorite",
+  "select.unfavourited_one": "{count} conversație eliminată din favorite",
+  "select.unfavourited_other": "{count} de conversații eliminate din favorite",
+  "select.unfavourited_few": "{count} conversații eliminate din favorite",
+  "alert.reacted": "A reacționat la mesajul dumneavoastră",
 };

@@ -14,12 +14,12 @@ export const sl: Translation<typeof en> = {
   "alerts.title": "Želite obvestila?",
   "alerts.text": "Da ne zamudite sporočila ali klica.",
   "step.alerts": "Obvestila",
-  label: "Nastavi Parley",
-  labelAgain: "Znova nastavi Parley",
-  close: "Zapri nastavitev",
-  skipSetup: "Preskoči nastavitev",
-  finish: "Končaj",
-  progress: "Korak {step} od {total}",
+  "label": "Nastavi Parley",
+  "labelAgain": "Znova nastavi Parley",
+  "close": "Zapri nastavitev",
+  "skipSetup": "Preskoči nastavitev",
+  "finish": "Končaj",
+  "progress": "Korak {step} od {total}",
   "stepper.done": "{step}: končano. Pojdite nazaj nanj",
   "stepper.current": "{step}: trenutni korak",
   "stepper.next": "{step}: še ni na vrsti",
@@ -27,7 +27,7 @@ export const sl: Translation<typeof en> = {
   "alerts.list": "Obveščali vas bomo o",
   "alerts.messages": "Novih sporočilih, v pogovorih in skupinah",
   "alerts.calls": "Dohodnih in zgrešenih klicih",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Opomnikih, ki jih nastavite za sporočila in klice",
   "alerts.turningOn": "Vklapljam…",
   "alerts.turnOn": "Vklopi obvestila",
   "alerts.notNow": "Ne zdaj",
@@ -47,6 +47,6 @@ export const sl: Translation<typeof en> = {
   "alerts.deniedText": "Da jih dobite, v nastavitvah brskalnika dovolite obvestila za to spletno mesto, nato pa jih vklopite v Nastavitve → Obvestila. Parley deluje tudi brez njih.",
   "alerts.unsupportedTitle": "Ta brskalnik ne more prikazovati obvestil",
   "alerts.unsupportedText": "Parley deluje tudi brez njih. Na iPhonu in iPadu dodajte Parley na začetni zaslon, ga odprite od tam in vklopite obvestila v Nastavitve → Obvestila.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Uvažam klepete…",
+  "alerts.noneOn": "Vse tri možnosti so izklopljene, zato Parley na tej napravi ne bo prosil za obvestila.",
 };

@@ -45,8 +45,8 @@ export const bg: Translation<typeof en> = {
   "interestGroup.home": "Храна, дом и семейство",
   "interestGroup.learn": "Учене и работа",
   "interestGroup.world": "Пътуване и общност",
-  within: "В рамките на {km} км",
-  kmUnder: "Под 1 км",
+  "within": "В рамките на {km} км",
+  "kmUnder": "Под 1 км",
   "range.km": "{km} км",
   "range.2": "Вашият квартал",
   "range.10": "Вашата част от града",
@@ -131,8 +131,8 @@ export const bg: Translation<typeof en> = {
   "reason.mutual_other": "{count} общи приятели",
   "sayHi.title": "Поздравете {name}",
   "sayHi.text": "Добавете кратка бележка, ако искате. {name} може да приеме или да откаже. Ако откаже, никой друг не се уведомява и можете да питате отново след {days} дни.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Човекът може да приеме или да откаже. Отказът не се разпространява и можете да опитате отново след {days} дни.",
+  "sayHi.noteLabel": "Добавете кратка бележка, ако искате",
   "sayHi.note": "Вашата бележка",
   "sayHi.notePlaceholder": "За какво бихте искали да поговорите?",
   "sayHi.count": "{count} от {max}",

@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zu: Translation<typeof en> = {
-  "new.chooseContacts": "Khetha oxhumana nabo",
-  "new.checkContacts_one": "Hlola uxhumana naye ongu-{count}",
-  "new.checkContacts_other": "Hlola oxhumana nabo abayi-{count}",
-  "new.noNumbers": "Akekho kubo oxhumana nabo ababa nenombolo.",
-  "new.contactsDenied": "I-Parley idinga ukufinyelela oxhumana nabo. Vumela lokho kumasethingi wefoni yakho.",
   "imported": "Izingxoxo ezingeniswe",
+  "new.scanQr": "Skena ikhodi ye-QR",
+  "new.scanQrHint": "Thumelela umuntu umlayezo ngokuskena ikhodi yakhe",
+  "contactLink.message": "Umlayezo",
+  "contactLink.opening": "Iyavula…",
+  "contactLink.notNow": "Hhayi manje",
+  "contactLink.self": "Le yikhodi yakho ye-QR. Abantu bayayiskena ukuze bakuthumelele umlayezo.",
+  "contactLink.signedOut": "Ngena ku-Parley ukuze uthumelele u-{name} umlayezo.",
+  "contactLink.invalidTitle": "Le khodi ye-QR ayisasebenzi",
+  "contactLink.invalidText": "Kungenzeka ukuthi isethwe kabusha. Cela lo muntu ikhodi noma ixhumanisi lakhe lamanje.",
+  "contactLink.openParley": "Vula i-Parley",
   "new.fromContacts": "Kusuka kuoxhumana nabo befoni yakho",
   "new.fromContactsHint": "Hlola izinombolo zoxhumana nabo",
   "new.importing": "Iyahlola…",
   "new.importNote": "I-Parley ihlola lezi zinombolo kanye kuphela futhi ayigcini nenye kuzo.",
   "new.importNone": "Azikho lezi zinombolo ku-Parley.",
-  title: "Izingxoxo",
-  backToChats: "Buyela ezingxoxweni",
-  archived: "Okugcinwe",
-  locked: "Izingxoxo ezikhiyiwe",
-  starred: "Imilayezo enenkanyezi",
-  newChat: "Ingxoxo entsha",
-  messageYourself: "Thumela umlayezo kuwe",
-  messageYourselfHint: "Amanothi nezikhumbuzo ngawe",
-  hideList: "Fihla izingxoxo",
-  showList: "Bonisa izingxoxo",
-  lockAgain: "Khiya izingxoxo futhi",
-  lockedHidden: "Izingxoxo ezikhiyiwe sezifihliwe futhi",
-  lockedNote: "Zifihliwe ohlwini lwezingxoxo nasekusesheni kuze kube yilapho uzivula ngePIN yakho. Izaziso zazo azikhombisi amagama noma umbhalo.",
-  lockedNew: "Izingxoxo ezikhiyiwe, imilayezo emisha",
-  typing: "uyabhala",
-  typingNames_one: "{names} uyabhala",
-  typingNames_other: "{names} bayabhala",
-  recording: "uqopha umsindo",
-  recordingNames_one: "{names} uqopha umsindo",
-  recordingNames_other: "{names} baqopha umsindo",
-  mentionYou: "@wena",
-  mentioned: "Ikubhekisele",
-  unread_one: "{count} owungakafundwa",
-  unread_other: "{count} engakafundwa",
-  unreadMuted_one: "{count} owungakafundwa, uthulisiwe",
-  unreadMuted_other: "{count} engakafundwa, ethulisiwe",
-  selected_one: "{count} ekhethiwe",
-  selected_other: "{count} ezikhethiwe",
+  "new.chooseContacts": "Khetha oxhumana nabo",
+  "new.checkContacts_one": "Hlola uxhumana naye ongu-{count}",
+  "new.checkContacts_other": "Hlola oxhumana nabo abayi-{count}",
+  "new.noNumbers": "Akekho kubo oxhumana nabo ababa nenombolo.",
+  "new.contactsDenied": "I-Parley idinga ukufinyelela oxhumana nabo. Vumela lokho kumasethingi wefoni yakho.",
+  "title": "Izingxoxo",
+  "backToChats": "Buyela ezingxoxweni",
+  "archived": "Okugcinwe",
+  "locked": "Izingxoxo ezikhiyiwe",
+  "starred": "Imilayezo enenkanyezi",
+  "newChat": "Ingxoxo entsha",
+  "messageYourself": "Thumela umlayezo kuwe",
+  "messageYourselfHint": "Amanothi nezikhumbuzo ngawe",
+  "hideList": "Fihla izingxoxo",
+  "showList": "Bonisa izingxoxo",
+  "lockAgain": "Khiya izingxoxo futhi",
+  "lockedHidden": "Izingxoxo ezikhiyiwe sezifihliwe futhi",
+  "lockedNote": "Zifihliwe ohlwini lwezingxoxo nasekusesheni kuze kube yilapho uzivula ngePIN yakho. Izaziso zazo azikhombisi amagama noma umbhalo.",
+  "lockedNew": "Izingxoxo ezikhiyiwe, imilayezo emisha",
+  "typing": "uyabhala",
+  "typingNames_one": "{names} uyabhala",
+  "typingNames_other": "{names} bayabhala",
+  "recording": "uqopha umsindo",
+  "recordingNames_one": "{names} uqopha umsindo",
+  "recordingNames_other": "{names} baqopha umsindo",
+  "recordingVideo": "uqopha ividiyo",
+  "recordingVideoNames_one": "{names} uqopha ividiyo",
+  "recordingVideoNames_other": "{names} baqopha ividiyo",
+  "mentionYou": "@wena",
+  "mentioned": "Ikubhekisele",
+  "unread_one": "{count} owungakafundwa",
+  "unread_other": "{count} engakafundwa",
+  "unreadMuted_one": "{count} owungakafundwa, uthulisiwe",
+  "unreadMuted_other": "{count} engakafundwa, ethulisiwe",
+  "selected_one": "{count} ekhethiwe",
+  "selected_other": "{count} ezikhethiwe",
   "filter.label": "Hlunga izingxoxo",
   "filter.all": "Zonke",
   "filter.unread": "Engakafundwa",
   "filter.groups": "Amaqembu",
   "filter.personal": "Ezomuntu siqu",
+  "filter.favorites": "Izintandokazi",
+  "favorites.title": "Izintandokazi",
+  "favorites.add": "Engeza ezintandokazini",
+  "favorites.remove": "Susa ezintandokazini",
+  "favorites.added": "Kungeziwe {name} ezintandokazini",
+  "favorites.removed": "Kususiwe {name} ezintandokazini",
+  "favorites.full": "Izintandokazi zigcwele ({max}). Susa eyodwa kuqala.",
+  "favorites.edit": "Hlela izintandokazi",
+  "favorites.editNote": "Abantu namaqembu owakhethayo, ngokulandelana kwakho. Avela ngaphansi kwezintandokazi kuzingxoxo, nabantu abaphezulu kumakholi. Hudula okukodwa ngesibambo sako ukuze ukuhambise.",
+  "favorites.none": "Azikho izintandokazi okwamanje",
+  "favorites.noneHint": "Engeza abantu namaqembu okhuluma nawo kakhulu, ukuze ubafinyelele ngokuthepha kanye.",
+  "favorites.emptyText": "Engeza izingxoxo ozivula kakhulu, zizokulinda lapha ngokulandelana kwakho.",
+  "favorites.emptyAction": "Engeza izintandokazi",
+  "favorites.addTitle": "Engeza ezintandokazini",
+  "favorites.addMore": "Engeza abantu noma amaqembu",
+  "favorites.addOne": "Engeza {name}",
+  "favorites.search": "Sesha izingxoxo",
+  "favorites.noMatch": "Azisekho izingxoxo zokwengeza",
+  "favorites.count": "{shown} kwangu-{max}",
+  "favorites.move": "Hambisa {name}",
+  "favorites.removeOne": "Susa {name} ezintandokazini",
+  "favorites.group": "Iqembu",
+  "favorites.person": "Oxhumana naye",
+  "favorites.rowTitle": "Intandokazi",
+  "favorites.rowHint": "Ibonakala ezintandokazini",
   "folders.new": "Ifolda entsha",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Hlela ifolda",
   "folders.name": "Igama lefolda",
   "folders.chats": "Izingxoxo kule folda",
@@ -95,11 +140,11 @@ export const zu: Translation<typeof en> = {
   "desktop.title": "I-Parley yekhompuyutha",
   "desktop.hint": "Khetha ingxoxo ukuze uqale. Sebenzisa {keys} ukusesha zonke izingxoxo nemilayezo.",
   "desktop.signedIn": "Ungene njenge-{name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Isikhala",
   "new.search": "Igama, igama lomsebenzisi noma inombolo yefoni",
   "new.broadcastHint": "Umlayezo owodwa, othunyelwa kulowo nalowo muntu ngokwakhe",
@@ -122,7 +167,7 @@ export const zu: Translation<typeof en> = {
   "group.created": "Iqembu “{name}” ladalwa",
   "starredEmpty.title": "Azikho imilayezo enenkanyezi",
   "starredEmpty.text": "Cindezela ubambe umlayezo, bese ukhetha Inkanyezi. Uzovela lapha.",
-  starredUnstar: "Susa inkanyezi kulo mlayezo",
+  "starredUnstar": "Susa inkanyezi kulo mlayezo",
   "nav.label": "Okuyinhloko",
   "nav.chats": "Izingxoxo",
   "nav.people": "Abantu",
@@ -131,7 +176,7 @@ export const zu: Translation<typeof en> = {
   "nav.calls": "Amakholi",
   "nav.settings": "Izilungiselelo",
   "nav.updatesNew": "{label}, izibuyekezo ezintsha",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Iphrofayili yakho",
   "nav.search": "Sesha (Ctrl K)",
   "nav.themeLight": "Itimu: ekukhanyeni",
@@ -140,6 +185,9 @@ export const zu: Translation<typeof en> = {
   "connection.connecting": "Iyaxhuma…",
   "connection.waiting": "Ilinde inethiwekhi",
   "connection.back": "Ixhunyiwe",
+  "update.ready": "Isibuyekezo sesilungile",
+  "update.restart": "Qala kabusha",
+  "update.later": "Hhayi manje",
   "nav.unread_one": "{label}, {count} owungakafundwa",
   "nav.unread_other": "{label}, {count} engakafundwa",
   "palette.placeholder": "Sesha izingxoxo nemilayezo",
@@ -147,7 +195,7 @@ export const zu: Translation<typeof en> = {
   "palette.fromYou": "Wena: {text}",
   "palette.contact": "Oxhumana naye",
   "palette.group": "Iqembu",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Akukho okufana no-“{query}”.",
   "palette.move": "hambisa",
   "palette.open": "vula",
@@ -155,18 +203,20 @@ export const zu: Translation<typeof en> = {
   "alert.locked": "Umlayezo omusha engxoxweni ekhiyiwe",
   "alert.newMessage": "Umlayezo omusha",
   "alert.mentioned": "{name} ukubhekisele engxoxweni {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Usubekile",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Usubekile",
   "search.archived": "Sesha izingxoxo ezigcinwe",
   "search.messages": "Imilayezo",
+  "search.groupsInCommon": "Amaqembu afanayo",
+  "search.withNames": "No-{names}",
   "swipe.mute": "Thulisa",
   "swipe.unmute": "Vula umsindo",
   "swipe.read": "Fundiwe",
   "swipe.unread": "Engakafundwa",
-  archivedKeep: "Lezi zingxoxo zihlala zigcinwe lapho imilayezo emisha ifika.",
-  archivedReturn: "Ingxoxo ibuyela ezingxoxweni lapho kufika umlayezo omusha.",
+  "archivedKeep": "Lezi zingxoxo zihlala zigcinwe lapho imilayezo emisha ifika.",
+  "archivedReturn": "Ingxoxo ibuyela ezingxoxweni lapho kufika umlayezo omusha.",
   "palette.recent": "Izingxoxo zakamuva",
-  resizeList: "Shintsha usayizi wohlu lwezingxoxo",
+  "resizeList": "Shintsha usayizi wohlu lwezingxoxo",
   "empty.showAll": "Bonisa zonke izingxoxo",
   "feedback.title": "Bika iphutha",
   "feedback.intro": "Sitshele ukuthi kuhambe kanjani kabi",
@@ -196,135 +246,92 @@ export const zu: Translation<typeof en> = {
   "nav.theme": "Itimu",
   "nav.themeLightShort": "Ukukhanya",
   "nav.themeDarkShort": "Ubumnyama",
-  "recordingVideo": "uqopha ividiyo",
-  "recordingVideoNames_one": "{names} uqopha ividiyo",
-  "recordingVideoNames_other": "{names} baqopha ividiyo",
-  "new.scanQr": "Skena ikhodi ye-QR",
-  "new.scanQrHint": "Thumelela umuntu umlayezo ngokuskena ikhodi yakhe",
-  "contactLink.message": "Umlayezo",
-  "contactLink.opening": "Iyavula…",
-  "contactLink.notNow": "Hhayi manje",
-  "contactLink.self": "Le yikhodi yakho ye-QR. Abantu bayayiskena ukuze bakuthumelele umlayezo.",
-  "contactLink.signedOut": "Ngena ku-Parley ukuze uthumelele u-{name} umlayezo.",
-  "contactLink.invalidTitle": "Le khodi ye-QR ayisasebenzi",
-  "contactLink.invalidText": "Kungenzeka ukuthi isethwe kabusha. Cela lo muntu ikhodi noma ixhumanisi lakhe lamanje.",
-  "contactLink.openParley": "Vula i-Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Izicelo zemilayezo",
+  "requests.row_one": "Izicelo zemilayezo, esingu-{count} silindile",
+  "requests.row_other": "Izicelo zemilayezo, ezingu-{count} zilindile",
+  "requests.note": "Imilayezo evela kubantu abangekho kuoxhumana nabo bakho. Ayinamsindo, futhi othumelayo ngeke azi ukuthi uyifundile uze uyamukele.",
+  "requests.search": "Sesha izicelo",
+  "requests.empty": "Azikho izicelo zemilayezo",
+  "requests.accept": "Yamukela",
+  "requests.delete": "Susa",
+  "requests.block": "Vimbela",
+  "requests.report": "Bika",
+  "requests.accepted": "U-{name} uthuthelwe Ezingxoxweni",
+  "requests.deleted": "Isicelo sisusiwe",
+  "requests.blocked": "U-{name} uvinjelwe",
+  "requests.blockTitle": "Vimbela u-{name}?",
+  "requests.blockBody": "Ngeke akwazi ukukuthumelela umlayezo noma ukushayela, futhi lesi sicelo siyasuswa.",
+  "requests.panel": "Isicelo somlayezo",
+  "requests.notContact": "U-{name} akekho kuoxhumana nabo bakho",
+  "requests.noGroups": "Awekho amaqembu afanayo",
+  "requests.oneGroup": "Nobabili nise-{name}",
+  "requests.groups_one": "Iqembu elingu-{count} elifanayo",
+  "requests.groups_other": "Amaqembu angu-{count} afanayo",
+  "requests.explain": "Ngeke azi ukuthi ufundile imilayezo yakhe uze uyamukele. Ukuphendula nakho kuyamukela.",
+  "requests.scam": "Kungenzeka ukukhohlisa",
+  "requests.addedBy": "Ungeziwe ngu-{name} · Thepha ukuze ubuyekeze",
+  "requests.reviewGroup": "Kulindele ukuthi ubuyekeze",
+  "reminder.alertTitle": "Isikhumbuzo",
+  "reminder.alertBody": "Ucele ukukhunjuzwa ngomlayezo",
+  "reminder.menu": "Ngikhumbuze",
+  "reminder.menuSet": "Isikhumbuzo · {when}",
+  "reminder.title": "Ngikhumbuze ngalo mlayezo",
+  "reminder.inHour": "Ngehora elingu-1",
+  "reminder.tonight": "Namuhla ebusuku",
+  "reminder.tomorrow": "Kusasa ekuseni",
+  "reminder.custom": "Khetha usuku nesikhathi",
+  "reminder.setAt": "Ngikhumbuze {when}",
+  "reminder.setFor": "Isikhumbuzo sisethelwe {when}",
+  "reminder.tomorrowAt": "Kusasa, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Susa isikhumbuzo",
+  "reminder.removed": "Isikhumbuzo sisusiwe",
+  "reminder.badTime": "Khetha isikhathi kusukela emzuzwini ongu-1 kusuka manje kuze kube unyaka olandelayo.",
+  "reminder.note": "Wena wedwa obona lesi sikhumbuzo. Lokho esikhuluma ngako kubethelwe kumadivayisi akho: iseva ye-Parley igcina kuphela isikhathi sokukukhumbuza.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} ku-{chat}: {text}",
+  "reminder.from": "Umlayezo ovela ku-{name}",
+  "reminder.fromIn": "Umlayezo ovela ku-{name} ku-{chat}",
+  "reminder.yours": "Umlayezo wakho",
+  "reminder.yoursIn": "Umlayezo wakho ku-{chat}",
+  "reminder.open": "Iya emlayezweni",
+  "reminder.dismiss": "Vala isikhumbuzo",
+  "reminder.gone": "Lo mlayezo awusekho engxoxweni",
+  "reminder.set": "Isikhumbuzo sisethiwe",
+  "alerts.off": "Izexwayiso zekhompyutha zivaliwe",
+  "alerts.dismiss": "Vala",
+  "select.start": "Khetha izingxoxo",
+  "select.count": "Okukhethiwe: {count}",
+  "select.cancel": "Khansela ukukhetha",
+  "select.bar": "Izenzo zezingxoxo ezikhethiwe",
+  "select.read": "Phawula njengokufundiwe",
+  "select.archive": "Gcina",
+  "select.favourite": "Intandokazi",
+  "select.unfavourite": "Susa entandokazini",
+  "select.mute": "Thulisa",
+  "select.unmute": "Vula umsindo",
+  "select.delete": "Susa",
+  "select.deleteTitle": "Susa izingxoxo ezikhethiwe?",
+  "select.deleteBody": "Zisuka ohlwini lwakho Lwezingxoxo kanye nemilayezo yazo. Iqembu phakathi kwazo lishiywa kuqala.",
+  "select.deleteAction": "Susa izingxoxo",
+  "folders.addTo": "Engeza kufolda",
+  "folders.addToRow": "Khetha ifolda yale ngxoxo",
+  "folders.addToHint": "Phawula amafolda le ngxoxo okufanele ivele ngaphansi kwawo.",
+  "folders.addToNone": "Awunamafolda okwamanje. Yenza elilodwa, bese wengeza le ngxoxo kulo.",
+  "folders.saved": "Amafolda agciniwe",
+  "select.marked_one": "Ingxoxo engu-{count} iphawulwe njengefundiwe",
+  "select.marked_other": "Izingxoxo ezingu-{count} ziphawulwe njengezifundiwe",
+  "select.archived_one": "Ingxoxo engu-{count} igciniwe",
+  "select.archived_other": "Izingxoxo ezingu-{count} zigciniwe",
+  "select.deleted_one": "Ingxoxo engu-{count} isusiwe",
+  "select.deleted_other": "Izingxoxo ezingu-{count} zisusiwe",
+  "select.muted_one": "Ingxoxo engu-{count} ithulisiwe",
+  "select.muted_other": "Izingxoxo ezingu-{count} zithulisiwe",
+  "select.unmuted_one": "Umsindo wengxoxo engu-{count} uvuliwe",
+  "select.unmuted_other": "Umsindo wezingxoxo ezingu-{count} uvuliwe",
+  "select.favourited_one": "Ingxoxo engu-{count} ingeziwe ezintandokazini",
+  "select.favourited_other": "Izingxoxo ezingu-{count} zingeziwe ezintandokazini",
+  "select.unfavourited_one": "Ingxoxo engu-{count} isusiwe ezintandokazini",
+  "select.unfavourited_other": "Izingxoxo ezingu-{count} zisusiwe ezintandokazini",
+  "alert.reacted": "Uphendule umlayezo wakho",
 };

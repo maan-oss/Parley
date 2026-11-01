@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const hu: Translation<typeof en> = {
-  privacyButton: "Állapot adatvédelme",
-  newText: "Új szöveges állapot",
+  "privacyButton": "Állapot adatvédelme",
+  "newText": "Új szöveges állapot",
   "mine.title": "Saját állapot",
   "mine.label_one": "Saját állapot, {count} állapotfrissítés",
   "mine.label_other": "Saját állapot, {count} állapotfrissítés",
@@ -12,19 +12,19 @@ export const hu: Translation<typeof en> = {
   "mine.summary_other": "{count} állapotfrissítés · {time}",
   "mine.tapToAdd": "Koppintson állapotfrissítés hozzáadásához",
   "mine.addMore": "Hozzáadás a saját állapothoz",
-  recent: "Friss állapotok",
-  viewed: "Megtekintett állapotok",
-  muted: "Némított állapotok",
+  "recent": "Friss állapotok",
+  "viewed": "Megtekintett állapotok",
+  "muted": "Némított állapotok",
   "empty.title": "Még nincsenek állapotfrissítések a névjegyeitől",
   "empty.text": "Kezdésként ossza meg a gondolatát, egy fényképét vagy egy rövid videóját.",
-  mute: "Állapotok némítása",
-  unmute: "Állapotok némításának feloldása",
-  mutedToast: "{name} állapotai némítva",
-  unmutedToast: "{name} állapotainak némítása feloldva",
-  newUpdate: "Új állapot",
+  "mute": "Állapotok némítása",
+  "unmute": "Állapotok némításának feloldása",
+  "mutedToast": "{name} állapotai némítva",
+  "unmutedToast": "{name} állapotainak némítása feloldva",
+  "newUpdate": "Új állapot",
   "tile.photo": "fényképes állapot",
   "tile.video": "videós állapot",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} állapot",
   "tile.labelMany_other": "{name}: {what}, {count} állapot",
   "tile.more": "További állapotok: {name}",
@@ -72,7 +72,7 @@ export const hu: Translation<typeof en> = {
   "story.views_other": "{count} megtekintés",
   "story.reactions_one": "{count} reakció",
   "story.reactions_other": "{count} reakció",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Gyors reakciók",
   "story.reactWith": "Reagálás: {emoji}",
   "story.moreReactions": "További reakciók",
@@ -123,22 +123,11 @@ export const hu: Translation<typeof en> = {
   "mine.retryLabel": "Saját állapot: egy állapotfrissítés nem lett elküldve. Próbálja újra",
   "mine.discard": "Az el nem küldött állapotfrissítés elvetése",
   "time.justNow": "Az imént",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Bezárás megosztás nélkül",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Betűtípus: {name}",
   "compose.backgrounds": "Háttérképek",
-  "compose.audience": "Ki láthatja: {audience}",
-  "compose.tooLongTitle": "Ez a videó {length} hosszú",
-  "compose.tooLongText": "A videós állapotok legfeljebb {max} másodpercesek lehetnek. Válasszon rövidebb klipet.",
-  "compose.chooseAnother": "Másik videó kiválasztása",
-  "font.sans": "Tiszta",
-  "font.serif": "Talpas",
-  "font.hand": "Kézírás",
-  "font.condensed": "Keskeny",
-  "font.mono": "Írógép",
-  "story.more": "További lehetőségek",
-  "story.message": "Üzenet ide: {name}",
   "bg.teal": "Kékeszöld",
   "bg.green": "Zöld",
   "bg.blue": "Kék",
@@ -152,98 +141,109 @@ export const hu: Translation<typeof en> = {
   "bg.slate": "Palaszürke",
   "bg.midnight": "Éjkék",
   "bg.cream": "Krém",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Ki láthatja: {audience}",
+  "compose.tooLongTitle": "Ez a videó {length} hosszú",
+  "compose.tooLongText": "A videós állapotok legfeljebb {max} másodpercesek lehetnek. Válasszon rövidebb klipet.",
+  "compose.chooseAnother": "Másik videó kiválasztása",
+  "font.sans": "Tiszta",
+  "font.serif": "Talpas",
+  "font.hand": "Kézírás",
+  "font.condensed": "Keskeny",
+  "font.mono": "Írógép",
+  "story.more": "További lehetőségek",
+  "story.message": "Üzenet ide: {name}",
+  "story.collageFrom_one": "{count} fényképből álló kollázs tőle: {name}",
+  "story.collageFrom_other": "{count} fényképből álló kollázs tőle: {name}",
+  "tile.voice": "hangos állapotfrissítés",
+  "tile.collage": "kollázsos állapotfrissítés",
+  "compose.removeLink": "A hivatkozás előnézetének eltávolítása",
+  "compose.videoSmaller": "Kisebbre tömörítve kb. {size}",
+  "mention.list": "Megemlíthető személyek",
+  "mention.add": "Valaki megemlítése",
+  "mention.you": "Megemlítette Önt",
+  "mention.alert": "{name} megemlítette Önt az állapotában",
+  "mention.alertBody": "Állapotfrissítés",
+  "reshare.from": "Újra megosztva tőle: {name}",
+  "reshare.button": "Újramegosztás",
+  "reshare.failed": "Ezt az állapotfrissítést nem sikerült megnyitni az újramegosztáshoz.",
+  "reshare.gone": "Ez az állapotfrissítés már nem érhető el.",
+  "sticker.add": "Kérdés vagy szavazás hozzáadása",
+  "sticker.title": "Matrica hozzáadása",
+  "sticker.editTitle": "Matrica módosítása",
+  "sticker.remove": "Matrica eltávolítása",
+  "sticker.kind": "Matrica",
+  "sticker.question": "Kérdés",
+  "sticker.poll": "Szavazás",
+  "sticker.questionDefault": "Kérdezzen bármit",
+  "sticker.questionLabel": "Az Ön kérdése",
+  "sticker.questionNote": "A válaszok privát válaszként érkeznek a csevegései közé. Senki más nem látja őket.",
+  "sticker.pollQuestion": "Tegyen fel egy kérdést",
+  "sticker.pollNote": "Csak Ön látja az eredményeket és azt, hogy ki mire szavazott. A szavazatok végpontok közötti titkosítással vannak védve.",
+  "sticker.answerPlaceholder": "Írjon valamit…",
+  "sticker.answerLabel": "Válasz {name} kérdésére",
+  "sticker.answerSend": "Válasz küldése",
+  "sticker.answerSent": "Elküldve neki: {name}",
+  "sticker.answersToChats": "A válaszok a csevegései közé érkeznek",
+  "sticker.votes_one": "{count} szavazat",
+  "sticker.votes_other": "{count} szavazat",
+  "sticker.votesFor_one": "{count} szavazat",
+  "sticker.votesFor_other": "{count} szavazat",
+  "sticker.noVotes": "Még nincs szavazat",
+  "sticker.onlyOwner": "Az eredményeket csak {name} látja",
+  "sticker.onlyYou": "Az eredményeket csak Ön fogja látni",
+  "sticker.results": "A szavazás eredménye",
+  "sticker.votersFor": "Kik szavaztak erre: {option}",
+  "sticker.voted": "Ön erre szavazott: {option}",
+  "voice.title": "Új hangos állapotfrissítés",
+  "voice.record": "Hangos állapotfrissítés rögzítése",
+  "voice.prompt": "Mondjon valamit",
+  "voice.hint": "Legfeljebb {max} másodperc",
+  "voice.start": "Felvétel indítása",
+  "voice.stop": "Felvétel leállítása",
+  "voice.recording": "Felvétel…",
+  "voice.ready": "Hallgassa meg, majd ossza meg",
+  "voice.again": "Új felvétel",
+  "voice.play": "Lejátszás",
+  "voice.pause": "Szünet",
+  "voice.share": "Hangos állapotfrissítés megosztása",
+  "collage.open": "Kollázs készítése",
+  "collage.title": "Új kollázs",
+  "collage.layouts": "Elrendezések",
+  "collage.layout.2-cols": "Egymás mellett",
+  "collage.layout.2-rows": "Egymás alatt",
+  "collage.layout.3-top": "Egy nagy, alatta kettő",
+  "collage.layout.3-rows": "Három sor",
+  "collage.layout.3-side": "Egy magas, mellette kettő",
+  "collage.layout.4-grid": "Négyes rács",
+  "collage.layout.4-top": "Egy nagy, alatta három",
+  "collage.layout.4-rows": "Négy sor",
+  "collage.layout.5-split": "Fent kettő, lent három",
+  "collage.layout.5-top": "Egy nagy, alatta négy",
+  "collage.layout.6-grid": "Két oszlop, három sor",
+  "collage.layout.6-tall": "Három oszlop, két sor",
+  "collage.photo": "Fénykép: {n} / {count}",
+  "collage.swap": "Csere a következő fényképpel",
+  "collage.remove": "A fénykép eltávolítása",
+  "collage.add": "Fényképek hozzáadása",
+  "collage.share": "Kollázs megosztása",
+  "collage.tooMany": "Egy kollázs legfeljebb {max} fényképet tartalmazhat.",
+  "collage.needTwo": "Válasszon {min}–{max} fényképet a kollázshoz.",
   "strip.yourStory": "Történeted",
   "empty.addStory": "Történet hozzáadása",
   "story.replyPill": "Üzenet küldése",
   "story.seenBy": "Megnézte",
   "compose.tools": "Történet eszközei",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Zene",
+  "music.add": "Zene hozzáadása",
+  "music.change": "Zene: {title}. Módosítás",
+  "music.remove": "Zene eltávolítása",
+  "music.choose": "Válasszon egy dalt",
+  "music.chooseNote": "A telefonján vagy számítógépén lévő zenékből. Az Ön által kiválasztott 15 másodperc szól az állapotfrissítéssel.",
+  "music.tooBig": "Ez a fájl túl nagy. Válasszon 60 MB-nál kisebb dalt.",
+  "music.unreadable": "Ez a fájl nem játszható le. Válasszon másik dalt.",
+  "music.listen": "Meghallgatás",
+  "music.stop": "Leállítás",
+  "music.part": "A dal lejátszott része",
+  "music.dragNote": "Húzza végig a dalon a lejátszott 15 másodperc kiválasztásához.",
+  "music.another": "Másik választása",
 };

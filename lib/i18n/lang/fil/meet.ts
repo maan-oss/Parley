@@ -5,39 +5,39 @@ export const fil: Translation<typeof en> = {
   "badge_one": "{label}, {count} hiling ang naghihintay",
   "badge_other": "{label}, {count} hiling ang naghihintay",
   "interest.music": "Musika",
-  "interest.cricket": "Cricket",
-  "interest.football": "Football",
+  "interest.cricket": "Cricket", // en
+  "interest.football": "Football", // en
   "interest.cooking": "Pagluluto",
   "interest.running": "Pagtakbo",
-  "interest.coding": "Coding",
+  "interest.coding": "Coding", // en
   "interest.art": "Sining",
   "interest.movies": "Mga pelikula",
   "interest.books": "Mga libro",
   "interest.travel": "Paglalakbay",
-  "interest.gaming": "Gaming",
-  "interest.photography": "Photography",
+  "interest.gaming": "Gaming", // en
+  "interest.photography": "Photography", // en
   "interest.business": "Negosyo",
   "interest.faith": "Pananampalataya",
   "interest.parenting": "Pagpapalaki ng anak",
   "interest.food": "Pagkain",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Paghahalaman",
   "interest.pets": "Mga alagang hayop",
   "interest.volunteering": "Pagboboluntaryo",
-  "interest.yoga": "Yoga",
-  "interest.hiking": "Hiking",
+  "interest.yoga": "Yoga", // en
+  "interest.hiking": "Hiking", // en
   "interest.cycling": "Pagbibisikleta",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Sayaw",
   "interest.singing": "Pagkanta",
   "interest.tv": "Mga palabas sa TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Pagsusulat",
-  "interest.fashion": "Fashion",
+  "interest.fashion": "Fashion", // en
   "interest.science": "Agham",
   "interest.history": "Kasaysayan",
   "interest.cars": "Mga sasakyan",
-  "interest.chess": "Chess",
+  "interest.chess": "Chess", // en
   "interest.learnLanguages": "Pag-aaral ng wika",
   "interestGroup.sport": "Isports at fitness",
   "interestGroup.screen": "Musika, pelikula at laro",
@@ -45,9 +45,9 @@ export const fil: Translation<typeof en> = {
   "interestGroup.home": "Pagkain, tahanan at pamilya",
   "interestGroup.learn": "Pag-aaral at trabaho",
   "interestGroup.world": "Paglalakbay at komunidad",
-  within: "Sa loob ng {km} km",
-  kmUnder: "Wala pang 1 km",
-  "range.km": "{km} km",
+  "within": "Sa loob ng {km} km",
+  "kmUnder": "Wala pang 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Ang iyong barangay",
   "range.10": "Ang iyong bahagi ng bayan",
   "range.25": "Ang iyong lungsod",
@@ -131,8 +131,8 @@ export const fil: Translation<typeof en> = {
   "reason.mutual_other": "{count} kaibigang pareho",
   "sayHi.title": "Bumati kay {name}",
   "sayHi.text": "Magdagdag ng maikling note kung gusto mo. Maaaring tanggapin o tanggihan ni {name}. Kapag tumanggi sila, walang ibang makakaalam, at maaari kang magtanong muli pagkalipas ng {days} na araw.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Maaari nilang tanggapin o tanggihan. Hanggang doon na lang kapag tumanggi, at puwede kang magtanong ulit pagkalipas ng {days} araw.",
+  "sayHi.noteLabel": "Magdagdag ng maikling note kung gusto mo",
   "sayHi.note": "Iyong note",
   "sayHi.notePlaceholder": "Ano ang gusto mong pag-usapan?",
   "sayHi.count": "{count} sa {max}",

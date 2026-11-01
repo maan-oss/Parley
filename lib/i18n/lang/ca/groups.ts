@@ -66,6 +66,39 @@ export const ca: Translation<typeof en> = {
   "admin.everyone": "Tothom",
   "admin.onlyAdmins": "Només els administradors",
   "admin.note": "Els administradors sempre poden fer tot això. Els canvis es mostren al grup per a tothom.",
+  "admin.tags": "Definir etiquetes de membre",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Tothom: cada membre defineix la seva etiqueta, i els administradors poden definir la de qualsevol. Només els administradors: només ells defineixen les etiquetes.",
+  "tags.yours": "La seva etiqueta de membre",
+  "tags.addHint": "Una etiqueta curta al costat del seu nom aquí, com ara «Tresorer»",
+  "tags.label": "Etiqueta de membre",
+  "tags.hint": "Tothom al grup la veu al costat del nom, als missatges i a la llista de membres. Està xifrada amb la clau del grup, igual que el nom del grup. Deixi-la buida per eliminar-la.",
+  "tags.forName": "Etiqueta de membre de {name}",
+  "tags.set": "Definir l’etiqueta de membre",
+  "tags.edit": "Editar l’etiqueta de membre",
+  "tags.clear": "Eliminar l’etiqueta de membre",
+  "tags.saved": "Etiqueta de membre desada",
+  "tags.cleared": "Etiqueta de membre eliminada",
+  "tags.noKey": "Aquest dispositiu encara no pot llegir la clau d’aquest grup, de manera que no s’hi poden definir etiquetes.",
+  "share.title": "Vol afegir {name}?",
+  "share.lead": "{name} s’afegirà a {group}.",
+  "share.history": "Compartir missatges recents",
+  "share.none": "No compartir",
+  "share.day": "Últimes 24 hores",
+  "share.week": "Últims 7 dies",
+  "share.hundred": "Últims 100 missatges",
+  "share.messages_one": "{count} missatge",
+  "share.messages_other": "{count} missatges",
+  "share.messages_many": "{count} de missatges",
+  "share.countNone": "Cap",
+  "share.note": "Es comparteixen des d’aquest dispositiu i es xifren només per als dispositius de {name}: el servidor de Parley no els pot llegir. El grup veu que ha compartit missatges recents.",
+  "share.add": "Afegir",
+  "share.addShare": "Afegir i compartir",
+  "share.done_one": "S’ha afegit {name} i s’ha compartit {count} missatge recent",
+  "share.done_other": "S’ha afegit {name} i s’han compartit {count} missatges recents",
+  "share.done_many": "S’ha afegit {name} i s’han compartit {count} de missatges recents",
+  "share.failed": "S’ha afegit {name}, però no s’han pogut compartir els missatges recents.",
   "summary.none": "Tothom pot editar la informació, enviar missatges i afegir persones",
   "summary.e": "Només els administradors poden editar la informació",
   "summary.s": "Només els administradors poden enviar missatges",
@@ -87,10 +120,10 @@ export const ca: Translation<typeof en> = {
   "refused.sent": "Enllaç d’invitació enviat",
   "refused.sentTo_one": "Enllaç d’invitació enviat a {count} persona",
   "refused.sentTo_other": "Enllaç d’invitació enviat a {count} persones",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinatari",
   "broadcast.recipients_other": "{count} destinataris",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} i {count} més",
   "broadcast.chosen": "Triats",
   "broadcast.remove": "Eliminar {name}",
@@ -125,9 +158,9 @@ export const ca: Translation<typeof en> = {
   "broadcast.readBy": "Llegit per",
   "broadcast.deliveredTo": "Entregat a",
   "broadcast.notDelivered": "Encara no s’ha entregat",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Enviant a {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Tornar a la llista",
   "broadcast.subtitle": "Llista de difusió · {recipients}",
   "broadcast.created": "Creada {when}",
@@ -138,50 +171,23 @@ export const ca: Translation<typeof en> = {
   "invite.scan": "Escanegi amb la càmera d’un telèfon per unir-se a {name}.",
   "invite.sendTitle": "Enviar la invitació a…",
   "invite.sent": "Invitació enviada a {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Algú que no és als seus contactes l’ha afegit a aquest grup",
+  "safety.about": "Sobre aquest grup",
+  "safety.addedBy": "{name} l’ha afegit",
+  "safety.notContact": "No és als seus contactes",
+  "safety.members_one": "{count} membre",
+  "safety.members_other": "{count} membres",
+  "safety.members_many": "{count} de membres",
+  "safety.contactsIn_one": "{names}, dels seus contactes, hi és",
+  "safety.contactsIn_other": "{count} dels seus contactes hi són, entre ells {names}",
+  "safety.contactsIn_many": "{count} dels seus contactes hi són, entre ells {names}",
+  "safety.noContacts": "Cap dels seus contactes hi és",
+  "safety.made": "Creat {when}",
+  "safety.madeOn": "Creat el {date}",
+  "safety.community": "Forma part de la comunitat {name}",
+  "safety.warning": "Els estafadors afegeixen persones a grups per compartir falses ofertes de feina, consells d’inversió i enllaços. Si no sap qui l’ha afegit, surti’n sense obrir-lo.",
+  "safety.exit": "Sortir del grup",
+  "safety.stay": "Quedar-se",
+  "safety.quiet": "Els seus missatges queden amagats i no fa cap so fins que vostè ho decideixi.",
+  "safety.left": "Ha sortit del grup",
 };

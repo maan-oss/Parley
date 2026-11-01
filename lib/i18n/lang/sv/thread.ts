@@ -7,35 +7,43 @@ export const sv: Translation<typeof en> = {
   "scam.block": "Blockera",
   "scam.report": "Rapportera",
   "scam.trust": "Lita på den här chatten",
-  gone: "Den här chatten finns inte längre",
+  "gone": "Den här chatten finns inte längre",
   "goneText": "Den kan ha tagits bort, eller så kan länken vara fel. Era andra chattar finns i listan.",
-  label: "Chatt med {name}",
-  blocked: "Blockerad",
-  tapForInfo: "Tryck för info",
-  channelSubtitle_one: "{count} medlem · Annonser",
-  channelSubtitle_other: "{count} medlemmar · Annonser",
-  noLongerIn: "Ni är inte längre med i den här gruppen",
-  justYou: "Bara ni",
-  typingNames_one: "{names} skriver",
-  typingNames_other: "{names} skriver",
-  typingNamed: "{name} skriver",
-  typingSomeone: "Någon skriver",
-  recordingNames_one: "{names} spelar in ljud",
-  recordingNames_other: "{names} spelar in ljud",
-  moreOptions: "Fler alternativ",
-  youBlocked: "Ni blockerade {name}.",
-  unblock: "Avblockera",
-  adminsOnlyChannel: "Bara admins kan skriva i den här kanalen.",
-  adminsOnlySend: "Bara admins kan skicka meddelanden",
-  clearBody: "Meddelandena tas bort från er kopia av chatten. Chatten finns kvar i er lista.",
-  edited: "Redigerat",
-  forwarded: "Vidarebefordrat",
-  someone: "Någon",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "{count} oläst meddelande",
-  unreadDivider_other: "{count} olästa meddelanden",
-  deleteMany_one: "Ta bort {count} meddelande?",
-  deleteMany_other: "Ta bort {count} meddelanden?",
+  "label": "Chatt med {name}",
+  "blocked": "Blockerad",
+  "tapForInfo": "Tryck för info",
+  "channelSubtitle_one": "{count} medlem · Annonser",
+  "channelSubtitle_other": "{count} medlemmar · Annonser",
+  "noLongerIn": "Ni är inte längre med i den här gruppen",
+  "justYou": "Bara ni",
+  "typingNames_one": "{names} skriver",
+  "typingNames_other": "{names} skriver",
+  "typingNamed": "{name} skriver",
+  "typingSomeone": "Någon skriver",
+  "recordingNames_one": "{names} spelar in ljud",
+  "recordingNames_other": "{names} spelar in ljud",
+  "recordingVideoNames_one": "{names} spelar in video",
+  "recordingVideoNames_other": "{names} spelar in video",
+  "moreOptions": "Fler alternativ",
+  "youBlocked": "Ni blockerade {name}.",
+  "unblock": "Avblockera",
+  "adminsOnlyChannel": "Bara admins kan skriva i den här kanalen.",
+  "adminsOnlySend": "Bara admins kan skicka meddelanden",
+  "clearBody": "Meddelandena tas bort från er kopia av chatten. Chatten finns kvar i er lista.",
+  "edited": "Redigerat",
+  "forwarded": "Vidarebefordrat",
+  "someone": "Någon",
+  "statusQuote": "{name} · Status", // en
+  "statusAnswer": "{name} · Fråga",
+  "statusMention.label": "Nämnd i status",
+  "statusMention.theirs": "{name} nämnde er i sin status",
+  "statusMention.mine": "Ni nämnde dem i er status",
+  "statusMention.view": "Visa",
+  "statusMention.gone": "Den här statusuppdateringen har tagit slut.",
+  "unreadDivider_one": "{count} oläst meddelande",
+  "unreadDivider_other": "{count} olästa meddelanden",
+  "deleteMany_one": "Ta bort {count} meddelande?",
+  "deleteMany_other": "Ta bort {count} meddelanden?",
   "call.video": "Videosamtal",
   "call.voice": "Röstsamtal",
   "search.inChat": "Sök i chatten",
@@ -44,6 +52,11 @@ export const sv: Translation<typeof en> = {
   "search.found_other": "{count} hittade",
   "search.close": "Stäng sökningen",
   "search.none": "Inga meddelanden matchar.",
+  "search.byDate": "Sök efter datum",
+  "search.byDateTitle": "Gå till datum",
+  "search.byDateEmpty": "Inga meddelanden här än.",
+  "search.byDateNote": "Välj en dag med meddelanden, tillbaka till {from}, för att gå till dess första meddelande.",
+  "search.filters": "Sökfilter",
   "select.cancel": "Avbryt markeringen",
   "pinned.go": "Gå till det fästa meddelandet",
   "pinned.one": "Fäst meddelande",
@@ -59,15 +72,20 @@ export const sv: Translation<typeof en> = {
   "scheduled.today": "Samtal idag kl. {time}",
   "scheduled.tomorrow": "Samtal i morgon kl. {time}",
   "scheduled.on": "Samtal {day} kl. {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "röst",
+  "intro.encrypted": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här chatten kan läsa, lyssna på eller dela dem.",
+  "intro.learnMore": "Läs mer",
   "intro.channel": "Bara admins skriver i den här kanalen.",
+  "intro.encryptedGroup": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här gruppen kan läsa, lyssna på eller dela dem.",
+  "intro.sealed": "Meddelanden och samtal är krypterade från början till slut.",
+  "intro.sealedGroup": "Meddelanden och samtal i den här gruppen är krypterade från början till slut.",
   "intro.self": "Bara ni kan läsa det ni skriver här.",
   "intro.disappearing": "Försvinner efter {length}",
   "export.deleted": "(borttagen)",
   "forward.title": "Vidarebefordra till",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Visa mer",
+  "text.less": "Visa mindre",
   "forward.done_one": "Vidarebefordrat",
   "forward.done_other": "Vidarebefordrade {count} meddelanden",
   "forward.partial_one": "Vidarebefordrade {count}. Foton och videor som visas en gång samt live-platser kan inte vidarebefordras.",
@@ -93,10 +111,11 @@ export const sv: Translation<typeof en> = {
   "preview.photo": "Foto",
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} foton",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Röstmeddelande",
   "preview.voiceLength": "Röstmeddelande · {seconds} s",
+  "preview.videoNote": "Videomeddelande",
   "preview.contact": "Kontakt",
   "preview.contactNamed": "Kontakt · {name}",
   "preview.poll": "Omröstning",
@@ -108,18 +127,66 @@ export const sv: Translation<typeof en> = {
   "preview.liveEnded": "Live-platsen avslutades",
   "preview.sticker": "Klistermärke",
   "preview.message": "Meddelande",
-  waiting: "Väntar på det här meddelandet. Det kan ta en stund.",
-  askAgain: "Fråga igen",
-  askedAgain: "Frågade igen. Det kommer fram när deras enhet är online.",
-  askAgainFailed: "Det här meddelandet kan inte begäras igen härifrån.",
+  "preview.statusMention": "Nämnd i status",
+  "waiting": "Väntar på det här meddelandet. Det kan ta en stund.",
+  "askAgain": "Fråga igen",
+  "askedAgain": "Frågade igen. Det kommer fram när deras enhet är online.",
+  "askAgainFailed": "Det här meddelandet kan inte begäras igen härifrån.",
   "event.new": "Nytt evenemang",
   "event.send": "Skicka evenemang",
   "event.title": "Evenemangets namn",
   "event.place": "Plats (valfritt)",
+  "event.past": "Välj en tid som inte har passerat än.",
   "event.going": "Kommer",
   "event.maybe": "Kanske",
   "event.cantGo": "Kan inte komma",
   "event.goingNames": "Kommer: {names}",
+  "event.remind.title": "Påminn mig",
+  "event.remind.atTime": "När det börjar",
+  "event.remind.min15": "15 minuter innan",
+  "event.remind.hour1": "1 timme innan",
+  "event.remind.day1": "1 dag innan",
+  "event.remind.none": "Påminn mig inte",
+  "event.remind.on": "Påminnelse · {when}",
+  "event.remind.off": "Påminn mig",
+  "event.remind.done": "Ni får en påminnelse {when}",
+  "event.remind.alertTitle": "Påminnelse om evenemang",
+  "event.remind.startsNow": "Börjar nu · {time}",
+  "event.remind.startsAt": "Börjar kl. {time}",
+  "event.remind.startsTomorrow": "Börjar i morgon kl. {time}",
+  "event.remind.open": "Öppna evenemanget",
+  "event.remind.form": "Påminn dem som kommer",
+  "event.remind.formHint": "Alla som svarar Kommer får en påminnelse då. Var och en kan ändra sin egen.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Lägg till i kalender",
+  "event.calendar.title": "Lägg till i kalender",
+  "event.calendar.google": "Google Kalender",
+  "event.calendar.googleHint": "Öppnar Google Kalender med evenemanget ifyllt",
+  "event.calendar.file": "Kalenderfil (.ics)",
+  "event.calendar.fileHint": "För Apple Kalender, Outlook och de flesta kalenderappar",
+  "event.calendar.note": "Evenemangets namn, tid och plats lämnar Parley och går till den kalender ni väljer.",
+  "event.calendar.saved": "Kalenderfilen sparades",
+  "event.calendar.from": "Från en Parley-chatt",
+  "event.past.card": "Evenemanget har passerat",
   "doc.pages_one": "{count} sida",
   "doc.pages_other": "{count} sidor",
   "doc.download": "Ladda ner",
@@ -174,6 +241,24 @@ export const sv: Translation<typeof en> = {
   "voice.locked": "Spelar in. Skicka den när ni är klara.",
   "voice.cancelled": "Inspelningen togs bort",
   "voice.level": "Ljudnivå",
+  "videoNote.record": "Spela in ett videomeddelande",
+  "videoNote.holdHint": "Håll in för att spela in video, släpp för att skicka",
+  "videoNote.switchToVideo": "Byt till videomeddelande",
+  "videoNote.switchToVoice": "Byt till röstmeddelande",
+  "videoNote.send": "Skicka videomeddelande",
+  "videoNote.flip": "Byt kamera",
+  "videoNote.camera": "Kameraförhandsvisning",
+  "videoNote.time": "Inspelad tid",
+  "videoNote.locked": "Spelar in ett videomeddelande. Skicka det när ni är klara.",
+  "videoNote.hold": "Spelar in ett videomeddelande. Släpp för att skicka.",
+  "videoNote.limitSent": "Videomeddelanden kan vara högst 1 minut långa, så ert skickades.",
+  "videoNote.play": "Spela upp videomeddelandet",
+  "videoNote.pause": "Pausa videomeddelandet",
+  "videoNote.length": "Videomeddelande · {length}",
+  "videoNote.load": "Läs in videomeddelandet",
+  "videoNote.muted": "Spelas upp utan ljud",
+  "videoNote.yours": "Ert videomeddelande",
+  "videoNote.theirs": "Ett videomeddelande",
   "mention.message": "Meddelande {name}",
   "mention.everyone": "Alla i gruppen",
   "mention.list": "Nämn någon",
@@ -204,7 +289,22 @@ export const sv: Translation<typeof en> = {
   "location.shareLive": "Dela live-plats",
   "location.liveHint": "Uppdateras här ungefär var 15:e sekund medan Parley är öppet på den här enheten.",
   "location.liveFor": "Dela live-plats i",
-  "emoji.smileys": "Smileys",
+  "location.openGoogle": "Öppna i Google Maps",
+  "location.modes": "Vad som ska delas",
+  "location.mode.current": "Nuvarande",
+  "location.mode.live": "Live", // en
+  "location.mode.search": "Sök",
+  "location.mode.pin": "Sätt en nål",
+  "location.searchPlaceholder": "Sök efter en plats",
+  "location.searchTitle": "Sök efter en plats",
+  "location.searchHint": "Skriv en plats eller en adress. Resultaten visas medan ni skriver.",
+  "location.searchEmpty": "Inget matchar ”{query}”.",
+  "location.searchFailed": "Platssökning är inte tillgänglig just nu. Försök igen om en stund.",
+  "location.sendPlace": "Skicka den här platsen",
+  "location.pinHint": "Dra kartan tills nålen sitter på den plats ni vill skicka.",
+  "location.sendSpot": "Skicka den här punkten",
+  "location.pinned": "Markerad plats",
+  "emoji.smileys": "Smileys", // en
   "emoji.gestures": "Gester",
   "emoji.hearts": "Hjärtan",
   "emoji.food": "Mat",
@@ -213,7 +313,7 @@ export const sv: Translation<typeof en> = {
   "emoji.gifs": "GIF:ar",
   "emoji.stickers": "Klistermärken",
   "emoji.insert": "Infoga {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Sök emoji",
   "emoji.recent": "Senast använda",
   "emoji.activities": "Aktiviteter",
@@ -237,11 +337,53 @@ export const sv: Translation<typeof en> = {
   "contactSheet.contacts": "Kontakter",
   "contactSheet.noMatch": "Ingen matchar det än.",
   "contactSheet.empty": "Era kontakter visas här när ni har chattat eller ringt någon.",
+  "sticker.search": "Sök klistermärken",
+  "sticker.searchNote": "Söker på klistermärkenas namn",
+  "sticker.noResults": "Inga klistermärken matchar ”{query}”",
+  "sticker.sections": "Klistermärkespaket",
+  "sticker.recent": "Senaste",
+  "sticker.favourites": "Favoriter",
+  "sticker.yours": "Era klistermärken",
+  "sticker.create": "Skapa",
+  "sticker.createLabel": "Gör ett klistermärke av ett foto",
+  "sticker.sendNamed": "Skicka klistermärke: {name}",
+  "sticker.sendPicture": "Skicka det här klistermärket",
+  "sticker.addFavourite": "Lägg till i favoriter",
+  "sticker.removeFavourite": "Ta bort från favoriter",
+  "sticker.favourited": "Lades till bland favoritklistermärkena",
+  "sticker.unfavourited": "Togs bort från favoritklistermärkena",
+  "sticker.favouriteFailed": "Det klistermärket kunde inte sparas på den här enheten.",
+  "sticker.delete": "Ta bort klistermärket",
+  "sticker.deleted": "Klistermärket togs bort",
+  "sticker.credit": "Animerade klistermärken från Googles Noto Emoji, licensierade under CC BY 4.0",
+  "stickerMaker.title": "Nytt klistermärke",
+  "stickerMaker.preview": "Så här kommer ert klistermärke att se ut",
+  "stickerMaker.hint": "Dra fotot för att placera det. Nyp eller använd skjutreglaget för att zooma.",
+  "stickerMaker.zoom": "Zooma",
+  "stickerMaker.zoomIn": "Zooma in",
+  "stickerMaker.zoomOut": "Zooma ut",
+  "stickerMaker.shape": "Klistermärkets form",
+  "stickerMaker.rounded": "Rundat",
+  "stickerMaker.cutOut": "Klipp ut personen",
+  "stickerMaker.cutting": "Letar efter personen…",
+  "stickerMaker.noPerson": "Det finns ingen att klippa ut i det här fotot, så det förblir rundat.",
+  "stickerMaker.cutFailed": "Utklippning är inte tillgänglig på den här enheten, så det förblir rundat.",
+  "stickerMaker.outline": "Vit kontur",
+  "stickerMaker.send": "Skicka klistermärke",
   "wallpaper.title": "Chatttema",
   "wallpaper.applied": "{name} användes",
   "wallpaper.chatOnly": "Chatttemat gäller bara för den här chatten.",
   "wallpaper.defaultHint": "Används för chattar utan eget tema.",
   "wallpaper.default": "Standard",
+  "wallpaper.doodles": "Klotter",
+  "wallpaper.sage": "Salvia",
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Himmel",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavendel",
+  "wallpaper.blush": "Rodnad",
+  "wallpaper.peach": "Persika",
+  "wallpaper.butter": "Smör",
   "wallpaper.paper": "Papper",
   "wallpaper.dusk": "Skymning",
   "wallpaper.ocean": "Hav",
@@ -268,11 +410,11 @@ export const sv: Translation<typeof en> = {
   "info.sentToChannel_one": "Skickat till {count} annan person i den här kanalen.",
   "info.sentToChannel_other": "Skickat till {count} andra personer i den här kanalen.",
   "preview.deletedYou": "Ni tog bort det här meddelandet",
-  deleteOne: "Ta bort meddelandet?",
-  scrollDown: "Gå till det senaste meddelandet",
+  "deleteOne": "Ta bort meddelandet?",
+  "scrollDown": "Gå till det senaste meddelandet",
   "messages": "Meddelanden",
-  newBelow_one: "{count} nytt meddelande",
-  newBelow_other: "{count} nya meddelanden",
+  "newBelow_one": "{count} nytt meddelande",
+  "newBelow_other": "{count} nya meddelanden",
   "react.more": "Fler reaktioner",
   "react.title": "Reaktioner",
   "react.all": "Alla {count}",
@@ -309,399 +451,298 @@ export const sv: Translation<typeof en> = {
   "schedule.period": "FM eller EM",
   "info.noTime": "Tiden har inte registrerats",
   "msg.privately": "Skriv privat",
-  "recordingVideoNames_one": "{names} spelar in video",
-  "recordingVideoNames_other": "{names} spelar in video",
-  "preview.videoNote": "Videomeddelande",
-  "videoNote.record": "Spela in ett videomeddelande",
-  "videoNote.holdHint": "Håll in för att spela in video, släpp för att skicka",
-  "videoNote.switchToVideo": "Byt till videomeddelande",
-  "videoNote.switchToVoice": "Byt till röstmeddelande",
-  "videoNote.send": "Skicka videomeddelande",
-  "videoNote.flip": "Byt kamera",
-  "videoNote.camera": "Kameraförhandsvisning",
-  "videoNote.time": "Inspelad tid",
-  "videoNote.locked": "Spelar in ett videomeddelande. Skicka det när ni är klara.",
-  "videoNote.hold": "Spelar in ett videomeddelande. Släpp för att skicka.",
-  "videoNote.limitSent": "Videomeddelanden kan vara högst 1 minut långa, så ert skickades.",
-  "videoNote.play": "Spela upp videomeddelandet",
-  "videoNote.pause": "Pausa videomeddelandet",
-  "videoNote.length": "Videomeddelande · {length}",
-  "videoNote.load": "Läs in videomeddelandet",
-  "videoNote.muted": "Spelas upp utan ljud",
-  "videoNote.yours": "Ert videomeddelande",
-  "videoNote.theirs": "Ett videomeddelande",
-  "intro.encrypted": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här chatten kan läsa, lyssna på eller dela dem.",
-  "intro.learnMore": "Läs mer",
-  "intro.encryptedGroup": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här gruppen kan läsa, lyssna på eller dela dem.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Välj en tid som inte har passerat än.",
-  "wallpaper.doodles": "Klotter",
-  "wallpaper.sage": "Salvia",
-  "wallpaper.mint": "Mint",
-  "wallpaper.sky": "Himmel",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavendel",
-  "wallpaper.blush": "Rodnad",
-  "wallpaper.peach": "Persika",
-  "wallpaper.butter": "Smör",
-  "sticker.search": "Sök klistermärken",
-  "sticker.searchNote": "Söker på klistermärkenas namn",
-  "sticker.noResults": "Inga klistermärken matchar ”{query}”",
-  "sticker.sections": "Klistermärkespaket",
-  "sticker.recent": "Senaste",
-  "sticker.favourites": "Favoriter",
-  "sticker.yours": "Era klistermärken",
-  "sticker.create": "Skapa",
-  "sticker.createLabel": "Gör ett klistermärke av ett foto",
-  "sticker.sendNamed": "Skicka klistermärke: {name}",
-  "sticker.addFavourite": "Lägg till i favoriter",
-  "sticker.removeFavourite": "Ta bort från favoriter",
-  "sticker.favourited": "Lades till bland favoritklistermärkena",
-  "sticker.unfavourited": "Togs bort från favoritklistermärkena",
-  "sticker.favouriteFailed": "Det klistermärket kunde inte sparas på den här enheten.",
-  "sticker.delete": "Ta bort klistermärket",
-  "sticker.deleted": "Klistermärket togs bort",
-  "sticker.credit": "Animerade klistermärken från Googles Noto Emoji, licensierade under CC BY 4.0",
-  "stickerMaker.title": "Nytt klistermärke",
-  "stickerMaker.preview": "Så här kommer ert klistermärke att se ut",
-  "stickerMaker.hint": "Dra fotot för att placera det. Nyp eller använd skjutreglaget för att zooma.",
-  "stickerMaker.zoom": "Zoom",
-  "stickerMaker.zoomIn": "Zooma in",
-  "stickerMaker.zoomOut": "Zooma ut",
-  "stickerMaker.shape": "Klistermärkets form",
-  "stickerMaker.rounded": "Rundat",
-  "stickerMaker.cutOut": "Klipp ut personen",
-  "stickerMaker.cutting": "Letar efter personen…",
-  "stickerMaker.noPerson": "Det finns ingen att klippa ut i det här fotot, så det förblir rundat.",
-  "stickerMaker.cutFailed": "Utklippning är inte tillgänglig på den här enheten, så det förblir rundat.",
-  "stickerMaker.outline": "Vit kontur",
-  "stickerMaker.send": "Skicka klistermärke",
-  "sticker.sendPicture": "Skicka det här klistermärket",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Vidarebefordrat många gånger",
+  "forward.search": "Sök i chattar",
+  "forward.picked": "Valda chattar",
+  "forward.chats": "Chattar",
+  "forward.unpick": "Ta bort {name}",
+  "forward.send": "Skicka",
+  "forward.count": "{n} av {max}",
+  "forward.pickOne": "Välj en chatt",
+  "forward.pickUpTo": "Välj upp till {count} chattar",
+  "forward.forwardedNote": "Det här har vidarebefordrats förut, så det kan skickas till en grupp i taget.",
+  "forward.manyNote": "Vidarebefordrat många gånger. För att bromsa rykten kan det skickas till en chatt i taget.",
+  "forward.limitChats": "Ni kan vidarebefordra till upp till {count} chattar åt gången",
+  "forward.limitGroups": "Ett vidarebefordrat meddelande kan skickas till en grupp i taget",
+  "forward.noMatch": "Inga chattar matchar ”{query}”",
+  "forward.noChats": "Inga chattar att vidarebefordra till än",
+  "forward.doneChats_one": "Vidarebefordrat till {count} chatt",
+  "forward.doneChats_other": "Vidarebefordrat till {count} chattar",
+  "searchWeb.action": "Sök på webben",
+  "searchWeb.title": "Söka på webben?",
+  "searchWeb.body": "Orden i det här meddelandet skickas till Google i en ny flik, utanför Parley, så att ni kan kontrollera om de stämmer. Inget annat från chatten följer med.",
+  "searchWeb.go": "Sök",
+  "preview.payment": "Betalning",
+  "preview.paymentRequest": "Betalningsförfrågan",
+  "pay.preview.request": "Förfrågan på {amount}",
+  "pay.preview.send": "Betalning på {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Betalning",
+  "pay.copyId": "Kopiera UPI-ID",
+  "pay.note.unverified": "Parley flyttar inte pengar och kan inte se betalningar. ”Betalt” och ”Mottaget” är vad människor trycker på här, så kontrollera er UPI-app eller bank innan ni förlitar er på dem.",
+  "pay.note.appRefuses": "Om er UPI-app inte öppnar den här betalningen, betala {id} från appen själva, eller skanna QR-koden.",
+  "pay.chooser": "Betala med",
+  "pay.payShare": "Betala {amount}",
+  "pay.payWithUpi": "Betala med UPI",
+  "pay.iPaid": "Jag har betalat",
+  "pay.shareId": "Dela mitt UPI-ID",
+  "pay.shared": "Ert UPI-ID finns på kortet",
+  "pay.received": "Mottaget",
+  "pay.notReceived": "Inte mottaget",
+  "pay.label.send": "Betalning",
+  "pay.label.split_one": "Dela räkning · {count} person",
+  "pay.label.split_other": "Dela räkning · {count} personer",
+  "pay.label.request": "Betalningsförfrågan",
+  "pay.stranger.title": "{name} finns inte bland era kontakter.",
+  "pay.stranger.body": "Betala bara personer ni känner.",
+  "pay.stranger.bodySend": "Ni behöver aldrig en PIN-kod eller kod för att ta emot pengar.",
+  "pay.details": "Detaljer",
+  "pay.detailsTitle": "Betalningsuppgifter",
+  "pay.qr.title": "Betala med UPI",
+  "pay.qr.noApp": "Ingen UPI-app öppnades på den här telefonen. Skanna koden från en telefon som har en.",
+  "pay.noAppToast": "Ingen UPI-app på den här telefonen. Under Detaljer på kortet finns QR-koden, som kan skannas från en annan telefon.",
+  "pay.qr.to": "till {name}",
+  "pay.qr.toFor": "till {name} · {note}",
+  "pay.qr.label": "UPI-QR-kod för att betala {amount} till {name}",
+  "pay.qr.scan": "Skanna med valfri UPI-app",
+  "pay.qr.scanShare": "Skanna för att betala {amount} från en annan telefon",
+  "pay.upiId": "UPI-ID",
+  "pay.strangerSheet.title": "Betala någon ni inte känner?",
+  "pay.strangerSheet.body": "{name} finns inte bland era kontakter. Bedragare skickar betalningsförfrågningar som ser äkta ut: betala bara om ni vet vem det är och vad det gäller.",
+  "pay.strangerSheet.tip1": "Er UPI-app visar vems konto ni betalar till. Kontrollera namnet innan ni anger er PIN-kod.",
+  "pay.strangerSheet.tip2": "Ni anger aldrig er UPI-PIN-kod för att ta emot pengar.",
+  "pay.strangerSheet.payAnyway": "Betala ändå",
+  "pay.cancel.title": "Avbryta den här förfrågan?",
+  "pay.cancel.body": "Kortet kommer att visa att den avbröts, och ingen kan betala den från Parley längre.",
+  "pay.cancel.action": "Avbryt förfrågan",
+  "pay.cancel.sendTitle": "Avbryta den här betalningen?",
+  "pay.cancel.sendBody": "Kortet kommer att visa att den avbröts. Om ni redan har betalat i er UPI-app ångras inte det av detta.",
+  "pay.cancel.sendAction": "Avbryt betalningen",
+  "pay.status.due": "Inte betalt än",
+  "pay.status.dueYou": "Inte betalt än",
+  "pay.status.waiting": "Väntar på att {name} ska betala",
+  "pay.status.paid": "Betalt · väntar på att {name} ska bekräfta",
+  "pay.status.paidYou": "Betalt · väntar på att ni ska bekräfta",
+  "pay.status.received": "Mottaget · bekräftat av {name}",
+  "pay.status.receivedYou": "Mottaget · ni bekräftade det",
+  "pay.status.missing": "{name} säger att det inte har kommit fram",
+  "pay.status.missingYou": "Ni sa att det inte har kommit fram",
+  "pay.status.declined": "{name} tackade nej",
+  "pay.status.declinedYou": "Ni tackade nej",
+  "pay.status.askedId": "{name} vill betala er. Dela ert UPI-ID för att få det.",
+  "pay.status.waitingId": "Väntar på UPI-ID från {name}",
+  "pay.status.cancelled": "{name} avbröt den här förfrågan",
+  "pay.status.cancelledYou": "Ni avbröt den här förfrågan",
+  "pay.status.cancelledSend": "{name} avbröt den här betalningen",
+  "pay.status.cancelledSendYou": "Ni avbröt den här betalningen",
+  "pay.status.cancelledSplit": "Avbruten",
+  "pay.tally": "{received} av {total} mottagna",
+  "pay.confirmShort": "Bekräfta",
+  "pay.chip.due": "Inte betalt",
+  "pay.chip.paid": "Betalt",
+  "pay.chip.received": "Mottaget",
+  "pay.chip.missing": "Inte mottaget",
+  "pay.chip.declined": "Avböjt",
+  "pay.paid.title": "Markera som betalt",
+  "pay.paid.body": "Låt {name} veta att ni har betalat {amount}. De blir ombedda att bekräfta att det kom fram.",
+  "pay.paid.utr": "UPI-transaktions-ID (valfritt)",
+  "pay.paid.utrHint": "Den tolvsiffriga UTR:n eller transaktions-ID som er UPI-app visar efter betalningen.",
+  "pay.paid.notYet": "Inte än",
+  "pay.confirm.title": "Betalning från {name}",
+  "pay.confirm.said": "{name} säger att de har betalat er {amount}. Kom det fram till ert konto?",
+  "pay.confirm.notSaid": "{name} har inte sagt att de har betalat {amount} än. Markera det som mottaget om det nådde er på annat sätt.",
+  "pay.confirm.check": "Kontrollera er UPI-app eller bank först: Parley kan inte se betalningar.",
+  "pay.utr": "Transaktions-ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
+  "pay.detail.paid": "Betalt · {time}",
+  "pay.detail.received": "Mottaget · {time}",
+  "pay.detail.missing": "Inte mottaget · {time}",
+  "pay.payTo": "Betala till",
+  "pay.noIdYet": "Inget UPI-ID delat än",
+  "pay.from": "Från",
+  "pay.who": "Vem som betalar",
+  "pay.markReceived": "Markera som mottaget",
+  "pay.unpaid": "Jag har inte betalat än",
+  "pay.decline": "Avböj förfrågan",
+  "pay.declineSend": "Avböj betalningen",
+  "pay.sheetTitle": "Betalning",
+  "pay.form.request": "Begär pengar",
+  "pay.form.send": "Skicka pengar",
+  "pay.form.payWho": "Betala vem?",
+  "pay.form.total": "Totalt",
+  "pay.form.amount": "Belopp",
+  "pay.form.limit": "Upp till {max} per betalning",
+  "pay.form.each_one": "{each} från 1 person",
+  "pay.form.each_other": "{each} vardera från {count} personer",
+  "pay.form.eachWithYou_one": "{each} vardera, delat mellan er och {count} annan",
+  "pay.form.eachWithYou_other": "{each} vardera, delat mellan er och {count} andra",
+  "pay.form.notePlaceholder": "Vad gäller det? (valfritt)",
+  "pay.form.note": "Anteckning",
+  "pay.form.splitWith": "Dela med",
+  "pay.form.all": "Alla",
+  "pay.form.none": "Ingen",
+  "pay.form.equally": "Lika",
+  "pay.form.custom": "Egna belopp",
+  "pay.form.withMe": "Räkna med min andel",
+  "pay.form.withMeSub": "Ni betalade räkningen och behåller er egen del",
+  "pay.form.shareOf": "Andel för {name}",
+  "pay.form.paidTo": "Betalas till ert UPI-ID",
+  "pay.form.change": "Ändra",
+  "pay.form.savedForNext": "Sparat i Inställningar → Betalningar till nästa gång. Människor ser det bara på kort som ni skickar till dem.",
+  "pay.form.idFromCard": "Från ett betalkort som {name} skickade",
+  "pay.form.noIdKnown": "{name} har inte delat något UPI-ID med er än. Parley frågar efter det på kortet, och ni kan betala när de har delat det.",
+  "pay.form.footnote": "Ni betalar och får betalt i er egen UPI-app. Parley ser aldrig era bankuppgifter eller er PIN-kod.",
+  "pay.form.pickSomeone": "Välj minst en person.",
+  "pay.form.pickPayee": "Välj vem ni betalar.",
+  "pay.form.enterAmount": "Ange ett belopp.",
+  "pay.form.range": "Ange ett belopp mellan {min} och {max}.",
+  "pay.form.shareRange": "Varje persons andel måste vara mellan {min} och {max}.",
+  "pay.form.requestAmount": "Begär {amount}",
+  "pay.form.requestAction": "Begär pengar",
+  "pay.form.payAmount": "Betala {amount}",
+  "pay.form.payAction": "Betala",
+  "pay.form.askId": "Be {name} om deras UPI-ID",
+  "wallpaper.tabs": "Temadelar",
+  "wallpaper.tabBackground": "Bakgrund",
+  "wallpaper.tabChat": "Chatt",
+  "wallpaper.bubble.classic": "Klassisk",
+  "wallpaper.bubble.soft": "Mjuk",
+  "wallpaper.bubble.outline": "Kontur",
+  "wallpaper.bubble.glass": "Glas",
+  "wallpaper.bubble.sharp": "Skarp",
+  "wallpaper.bubble.pill": "Kapsel",
+  "wallpaper.bubble.plain": "Enkel",
   "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
+  "wallpaper.bubble.candy": "Godis",
+  "wallpaper.bubble.forest": "Skog",
+  "wallpaper.bubbleApplied": "{name}-bubblor användes",
+  "wallpaper.bubbleGroup": "Bubbelstilar",
+  "wallpaper.bubbleColours": "Färger",
+  "wallpaper.customColour": "Egen färg",
+  "wallpaper.hue": "Nyans",
+  "wallpaper.shade": "Mättnad och ljusstyrka",
+  "wallpaper.bubbleHint": "Era meddelanden och de ni får får den här stilen.",
+  "wallpaper.bubbleDefault": "Standard ({name})",
+  "wallpaper.uploadTile": "Ladda upp",
+  "wallpaper.cat.basic": "Grundläggande",
+  "wallpaper.poppy": "Vallmo",
+  "wallpaper.reeds": "Vass",
+  "wallpaper.wheat": "Vete",
+  "wallpaper.dots": "Prickar",
+  "wallpaper.grid": "Rutnät",
+  "wallpaper.waves": "Vågor",
+  "wallpaper.rings": "Ringar",
+  "wallpaper.circles": "Cirklar",
+  "wallpaper.triangles": "Trianglar",
+  "wallpaper.diamonds": "Romber",
+  "wallpaper.cream": "Kräm",
+  "wallpaper.stone": "Sten",
+  "wallpaper.coral": "Korall",
+  "wallpaper.teal": "Blågrön",
+  "wallpaper.rose": "Ros",
+  "wallpaper.fog": "Dimma",
   "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.pearl": "Pärla",
+  "wallpaper.cat.shapes": "Former",
+  "wallpaper.fern": "Ormbunke",
+  "wallpaper.olive": "Oliv",
+  "wallpaper.arches": "Bågar",
+  "wallpaper.bands": "Band",
+  "wallpaper.blocks": "Block",
+  "wallpaper.orbit": "Omloppsbana",
+  "wallpaper.cat.art": "Konstverk",
+  "wallpaper.leaves": "Löv",
+  "wallpaper.sleepyOtter": "Sömnig utter",
+  "wallpaper.paperBoats": "Pappersbåtar",
+  "wallpaper.mossHillside": "Mossbeklädd sluttning",
+  "wallpaper.tangerineDunes": "Mandarindyner",
+  "wallpaper.blueTiles": "Blå kakelplattor",
+  "wallpaper.cherryBlossom": "Körsbärsblom",
+  "wallpaper.nightHarbour": "Hamn om natten",
+  "wallpaper.lavenderClouds": "Lavendelmoln",
+  "wallpaper.mistyPines": "Dimmiga tallar",
+  "wallpaper.openOcean": "Öppet hav",
+  "wallpaper.creamMarble": "Gräddvit marmor",
+  "wallpaper.linenPaper": "Linnepapper",
+  "wallpaper.rainyNight": "Regnig natt",
+  "wallpaper.desertDunes": "Ökendyner",
+  "wallpaper.inkMountains": "Bläckberg",
+  "wallpaper.plumSilk": "Plommonsilke",
+  "wallpaper.watercolourWash": "Akvarellton",
+  "wallpaper.milkyWayLake": "Sjö under Vintergatan",
+  "wallpaper.northernLights": "Norrsken",
+  "wallpaper.autumnBirches": "Höstbjörkar",
+  "wallpaper.pastelTerrazzo": "Pastellterrazzo",
+  "wallpaper.monsteraShadow": "Monsteraskugga",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Trädgård",
+  "wallpaper.scribbles": "Skiss",
+  "wallpaper.bars": "Staplar",
+  "wallpaper.moon": "Måne",
+  "wallpaper.bubble.sticker": "Klistermärke",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
+  "wallpaper.bubble.auto": "Följ temat",
+  "wallpaper.cat.basics": "Grunder",
+  "wallpaper.cat.colours": "Färger",
+  "wallpaper.cat.custom": "Egen färg",
   "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
+  "wallpaper.cat.photos": "Era foton",
+  "wallpaper.custom": "Egen färg",
+  "wallpaper.custom.brightness": "Ljusstyrka",
+  "wallpaper.custom.swatch": "Färg {n}",
   "wallpaper.live": "Live", // en
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Tidvatten",
+  "wallpaper.glow": "Sken",
+  "wallpaper.select": "Markera",
+  "wallpaper.cancel": "Avbryt",
+  "wallpaper.selected": "{n} markerade",
+  "wallpaper.deleteSelected": "Ta bort ({n})",
+  "wallpaper.photosDeleted": "Fotona togs bort",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Sida {n} av {count}",
+  "pdf.cantOpen": "Den här PDF-filen kan inte öppnas här.",
+  "pdf.share": "Dela",
+  "pdf.zoomIn": "Zooma in",
+  "pdf.zoomOut": "Zooma ut",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley kan inte visa den här typen av fil. Öppna den i en annan app eller spara den.",
+  "doc.openElsewhere": "Öppna i en annan app",
+  "doc.cantRead": "Den här filen kan inte visas här.",
+  "doc.cutShort": "Visar början av en lång fil. Spara den för att se hela.",
+  "pinSheet.always": "Tills jag lossar det",
+  "pinned.noEnd": "Tills någon lossar det",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Omröstningen stänger",
+  "poll.end.never": "Aldrig",
+  "poll.end.hour": "Om 1 timme",
+  "poll.end.day": "Om 24 timmar",
+  "poll.end.threeDays": "Om 3 dagar",
+  "poll.end.week": "Om 7 dagar",
+  "poll.endsAt": "{choice} · Stänger {when}",
+  "poll.closed": "Omröstningen är stängd",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Säkerhetsnumret för {name} har ändrats. Tryck för att kontrollera det.",
 };

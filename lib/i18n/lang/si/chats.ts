@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const si: Translation<typeof en> = {
-  "new.chooseContacts": "සම්බන්ධතා තෝරන්න",
-  "new.checkContacts_one": "{count} සම්බන්ධතාව පරීක්ෂා කරන්න",
-  "new.checkContacts_other": "{count} සම්බන්ධතා පරීක්ෂා කරන්න",
-  "new.noNumbers": "ඔබේ සම්බන්ධතා කිසිවකට අංකයක් නැත.",
-  "new.contactsDenied": "Parley ට ඔබේ සම්බන්ධතා වෙත ප්‍රවේශය අවශ්‍යයි. ඔබේ දුරකථනයේ සැකසුම් තුළ එය ඉඩ දෙන්න.",
   "imported": "ආයාත කළ චැට්",
+  "new.scanQr": "QR කේතය ස්කෑන් කරන්න",
+  "new.scanQrHint": "යමෙකුගේ කේතය ස්කෑන් කර ඔවුන්ට පණිවිඩයක් යවන්න",
+  "contactLink.message": "පණිවිඩය",
+  "contactLink.opening": "විවෘත කරමින්…",
+  "contactLink.notNow": "දැන් නොවේ",
+  "contactLink.self": "මෙය ඔබේම QR කේතයයි. ඔබට පණිවිඩ යැවීමට අය එය ස්කෑන් කරයි.",
+  "contactLink.signedOut": "{name} ට පණිවිඩයක් යැවීමට Parley වෙත පිවිසෙන්න.",
+  "contactLink.invalidTitle": "මෙම QR කේතය තවදුරටත් වලංගු නොවේ",
+  "contactLink.invalidText": "එය යළි සකසා තිබිය හැක. එම පුද්ගලයාගෙන් ඔවුන්ගේ වත්මන් කේතය හෝ සබැඳිය ඉල්ලන්න.",
+  "contactLink.openParley": "Parley විවෘත කරන්න",
   "new.fromContacts": "දුරකථනයේ සම්බන්ධතාවලින්",
   "new.fromContactsHint": "ඔබේ සම්බන්ධතාවල අංක පරීක්ෂා කරන්න",
   "new.importing": "පරීක්ෂා කරමින්…",
   "new.importNote": "Parley මෙම අංක එක් වරක් පරීක්ෂා කර, ඒවායින් කිසිවක් තබා නොගනී.",
   "new.importNone": "මෙම අංකවලින් එකක්වත් Parley හි නැත.",
-  title: "චැට්",
-  backToChats: "චැට් වෙත ආපසු",
-  archived: "සංරක්ෂිත",
-  locked: "අගුල් දැමූ චැට්",
-  starred: "තරු ලකුණු කළ පණිවිඩ",
-  newChat: "නව චැට්",
-  messageYourself: "ඔබටම පණිවිඩයක්",
-  messageYourselfHint: "ඔබටම සටහන් සහ මතක් කිරීම්",
-  hideList: "චැට් සඟවන්න",
-  showList: "චැට් පෙන්වන්න",
-  lockAgain: "චැට් නැවත අගුළු දමන්න",
-  lockedHidden: "අගුල් දැමූ චැට් නැවත සඟවා ඇත",
-  lockedNote: "ඔබේ PIN සමඟ ඒවා විවෘත කරන තුරු චැට් සහ සෙවීමෙන් සඟවා ඇත. ඒවායින් ලැබෙන දැනුම්දීම්වල නම් හෝ පෙළ නොපෙන්වයි.",
-  lockedNew: "අගුල් දැමූ චැට්, නව පණිවිඩ",
-  typing: "ටයිප් කරමින්",
-  typingNames_one: "{names} ටයිප් කරමින්",
-  typingNames_other: "{names} ටයිප් කරමින්",
-  recording: "හඬ පටිගත කරමින්",
-  recordingNames_one: "{names} හඬ පටිගත කරමින්",
-  recordingNames_other: "{names} හඬ පටිගත කරමින්",
-  mentionYou: "@ඔබ",
-  mentioned: "ඔබව සඳහන් කළා",
-  unread_one: "නොකියවූ {count}",
-  unread_other: "නොකියවූ {count}",
-  unreadMuted_one: "නොකියවූ {count}, නිහඬ කළ",
-  unreadMuted_other: "නොකියවූ {count}, නිහඬ කළ",
-  selected_one: "{count} තෝරා ඇත",
-  selected_other: "{count} තෝරා ඇත",
+  "new.chooseContacts": "සම්බන්ධතා තෝරන්න",
+  "new.checkContacts_one": "{count} සම්බන්ධතාව පරීක්ෂා කරන්න",
+  "new.checkContacts_other": "{count} සම්බන්ධතා පරීක්ෂා කරන්න",
+  "new.noNumbers": "ඔබේ සම්බන්ධතා කිසිවකට අංකයක් නැත.",
+  "new.contactsDenied": "Parley ට ඔබේ සම්බන්ධතා වෙත ප්‍රවේශය අවශ්‍යයි. ඔබේ දුරකථනයේ සැකසුම් තුළ එය ඉඩ දෙන්න.",
+  "title": "චැට්",
+  "backToChats": "චැට් වෙත ආපසු",
+  "archived": "සංරක්ෂිත",
+  "locked": "අගුල් දැමූ චැට්",
+  "starred": "තරු ලකුණු කළ පණිවිඩ",
+  "newChat": "නව චැට්",
+  "messageYourself": "ඔබටම පණිවිඩයක්",
+  "messageYourselfHint": "ඔබටම සටහන් සහ මතක් කිරීම්",
+  "hideList": "චැට් සඟවන්න",
+  "showList": "චැට් පෙන්වන්න",
+  "lockAgain": "චැට් නැවත අගුළු දමන්න",
+  "lockedHidden": "අගුල් දැමූ චැට් නැවත සඟවා ඇත",
+  "lockedNote": "ඔබේ PIN සමඟ ඒවා විවෘත කරන තුරු චැට් සහ සෙවීමෙන් සඟවා ඇත. ඒවායින් ලැබෙන දැනුම්දීම්වල නම් හෝ පෙළ නොපෙන්වයි.",
+  "lockedNew": "අගුල් දැමූ චැට්, නව පණිවිඩ",
+  "typing": "ටයිප් කරමින්",
+  "typingNames_one": "{names} ටයිප් කරමින්",
+  "typingNames_other": "{names} ටයිප් කරමින්",
+  "recording": "හඬ පටිගත කරමින්",
+  "recordingNames_one": "{names} හඬ පටිගත කරමින්",
+  "recordingNames_other": "{names} හඬ පටිගත කරමින්",
+  "recordingVideo": "වීඩියෝ පටිගත කරමින්",
+  "recordingVideoNames_one": "{names} වීඩියෝ පටිගත කරමින්",
+  "recordingVideoNames_other": "{names} වීඩියෝ පටිගත කරමින්",
+  "mentionYou": "@ඔබ",
+  "mentioned": "ඔබව සඳහන් කළා",
+  "unread_one": "නොකියවූ {count}",
+  "unread_other": "නොකියවූ {count}",
+  "unreadMuted_one": "නොකියවූ {count}, නිහඬ කළ",
+  "unreadMuted_other": "නොකියවූ {count}, නිහඬ කළ",
+  "selected_one": "{count} තෝරා ඇත",
+  "selected_other": "{count} තෝරා ඇත",
   "filter.label": "චැට් පෙරන්න",
   "filter.all": "සියල්ල",
   "filter.unread": "නොකියවූ",
   "filter.groups": "ග්‍රූප්",
   "filter.personal": "පුද්ගලික",
+  "filter.favorites": "ප්‍රියතම",
+  "favorites.title": "ප්‍රියතම",
+  "favorites.add": "ප්‍රියතම වලට එකතු කරන්න",
+  "favorites.remove": "ප්‍රියතම වලින් ඉවත් කරන්න",
+  "favorites.added": "{name} ප්‍රියතම වලට එකතු කළා",
+  "favorites.removed": "{name} ප්‍රියතම වලින් ඉවත් කළා",
+  "favorites.full": "ප්‍රියතම පිරී ඇත ({max}). පළමුව එකක් ඉවත් කරන්න.",
+  "favorites.edit": "ප්‍රියතම සංස්කරණය කරන්න",
+  "favorites.editNote": "ඔබ තෝරන පුද්ගලයින් සහ ග්‍රූප්, ඔබේ අනුපිළිවෙලින්. ඒවා චැට් තුළ ප්‍රියතම යටතේත්, ඇමතුම් වල ඉහළින්ම පෙන්වයි. ගෙන යාමට එකක් එහි හැඬලයෙන් අදින්න.",
+  "favorites.none": "තවම ප්‍රියතම නැත",
+  "favorites.noneHint": "ඔබ වැඩිපුරම කතා කරන පුද්ගලයින් සහ ග්‍රූප් එකතු කරන්න, එවිට එක් තට්ටුවකින් ඔවුන් වෙත යා හැක.",
+  "favorites.emptyText": "ඔබ වැඩිපුරම විවෘත කරන චැට් එකතු කරන්න, ඒවා ඔබේ අනුපිළිවෙලින් මෙහි රැඳී සිටී.",
+  "favorites.emptyAction": "ප්‍රියතම එකතු කරන්න",
+  "favorites.addTitle": "ප්‍රියතම වලට එකතු කරන්න",
+  "favorites.addMore": "පුද්ගලයින් හෝ ග්‍රූප් එකතු කරන්න",
+  "favorites.addOne": "{name} එකතු කරන්න",
+  "favorites.search": "චැට් සොයන්න",
+  "favorites.noMatch": "එකතු කිරීමට තවත් චැට් නැත",
+  "favorites.count": "{max} න් {shown}",
+  "favorites.move": "{name} ගෙන යන්න",
+  "favorites.removeOne": "{name} ප්‍රියතම වලින් ඉවත් කරන්න",
+  "favorites.group": "ග්‍රූප්",
+  "favorites.person": "සම්බන්ධතාව",
+  "favorites.rowTitle": "ප්‍රියතම",
+  "favorites.rowHint": "ප්‍රියතම තුළ පෙන්වයි",
   "folders.new": "නව ෆෝල්ඩරය",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "ෆෝල්ඩරය සංස්කරණය කරන්න",
   "folders.name": "ෆෝල්ඩර නම",
   "folders.chats": "මෙම ෆෝල්ඩරයේ චැට්",
@@ -95,12 +140,12 @@ export const si: Translation<typeof en> = {
   "desktop.title": "ඩෙස්ක්ටොප් සඳහා Parley",
   "desktop.hint": "ආරම්භ කිරීමට චැට් එකක් තෝරන්න. සියලු චැට් සහ පණිවිඩ සෙවීමට {keys} භාවිත කරන්න.",
   "desktop.signedIn": "{name} ලෙස පිවිසී ඇත",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "නම, පරිශීලක නාමය හෝ දුරකථන අංකය",
   "new.broadcastHint": "එක් පණිවිඩයක්, එක් එක් පුද්ගලයා වෙත ඔවුන්ගේම චැට් එකේ යවයි",
   "new.contacts": "ඔබේ සම්බන්ධතා",
@@ -122,7 +167,7 @@ export const si: Translation<typeof en> = {
   "group.created": "“{name}” ග්‍රූප් සාදන ලදී",
   "starredEmpty.title": "තරු ලකුණු කළ පණිවිඩ නැත",
   "starredEmpty.text": "පණිවිඩයක් අල්ලාගෙන සිටින්න, ඉන්පසු තරු ලකුණු කරන්න තෝරන්න. එය මෙහි දිස් වේ.",
-  starredUnstar: "තරු ලකුණ ඉවත් කරන්න",
+  "starredUnstar": "තරු ලකුණ ඉවත් කරන්න",
   "nav.label": "ප්‍රධාන",
   "nav.chats": "චැට්",
   "nav.people": "පුද්ගලයින්",
@@ -131,7 +176,7 @@ export const si: Translation<typeof en> = {
   "nav.calls": "ඇමතුම්",
   "nav.settings": "සැකසීම්",
   "nav.updatesNew": "{label}, නව යාවත්කාලීන",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "ඔබේ පැතිකඩ",
   "nav.search": "සොයන්න (Ctrl K)",
   "nav.themeLight": "තේමාව: දීප්තිමත්",
@@ -140,6 +185,9 @@ export const si: Translation<typeof en> = {
   "connection.connecting": "සම්බන්ධ වෙමින්…",
   "connection.waiting": "ජාලය සඳහා බලා සිටිමින්",
   "connection.back": "සම්බන්ධ විය",
+  "update.ready": "යාවත්කාලීනය සූදානම්",
+  "update.restart": "නැවත ආරම්භ කරන්න",
+  "update.later": "දැන් නොවේ",
   "nav.unread_one": "{label}, නොකියවූ පණිවිඩ {count}",
   "nav.unread_other": "{label}, නොකියවූ පණිවිඩ {count}",
   "palette.placeholder": "චැට් සහ පණිවිඩ සොයන්න",
@@ -147,7 +195,7 @@ export const si: Translation<typeof en> = {
   "palette.fromYou": "ඔබ: {text}",
   "palette.contact": "සම්බන්ධතාව",
   "palette.group": "ග්‍රූප්",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” ට ගැළපෙන කිසිවක් නැත.",
   "palette.move": "ගමන් කරන්න",
   "palette.open": "විවෘත කරන්න",
@@ -155,18 +203,20 @@ export const si: Translation<typeof en> = {
   "alert.locked": "අගුල් දැමූ චැට් එකක නව පණිවිඩයක්",
   "alert.newMessage": "නව පණිවිඩයක්",
   "alert.mentioned": "{name} ඔබව {chat} හි සඳහන් කළා",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "යාවත්කාලීනයි",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "යාවත්කාලීනයි",
   "search.archived": "සංරක්ෂිත චැට් සොයන්න",
   "search.messages": "පණිවිඩ",
+  "search.groupsInCommon": "පොදු ග්‍රූප්",
+  "search.withNames": "{names} සමඟ",
   "swipe.mute": "නිහඬ කරන්න",
   "swipe.unmute": "නිහඬතාව ඉවත් කරන්න",
   "swipe.read": "කියවූ",
   "swipe.unread": "නොකියවූ",
-  archivedKeep: "නව පණිවිඩ පැමිණෙන විට මෙම චැට් සංරක්ෂිතව පවතී.",
-  archivedReturn: "නව පණිවිඩයක් පැමිණෙන විට චැට් නැවත චැට් ලැයිස්තුවට යයි.",
+  "archivedKeep": "නව පණිවිඩ පැමිණෙන විට මෙම චැට් සංරක්ෂිතව පවතී.",
+  "archivedReturn": "නව පණිවිඩයක් පැමිණෙන විට චැට් නැවත චැට් ලැයිස්තුවට යයි.",
   "palette.recent": "මෑත චැට්",
-  resizeList: "චැට් ලැයිස්තුවේ ප්‍රමාණය වෙනස් කරන්න",
+  "resizeList": "චැට් ලැයිස්තුවේ ප්‍රමාණය වෙනස් කරන්න",
   "empty.showAll": "සියලු චැට් පෙන්වන්න",
   "feedback.title": "දෝෂයක් වාර්තා කරන්න",
   "feedback.intro": "වැරදී ගිය දේ අපට කියන්න",
@@ -196,135 +246,92 @@ export const si: Translation<typeof en> = {
   "nav.theme": "තේමාව",
   "nav.themeLightShort": "දීප්තිමත්",
   "nav.themeDarkShort": "අඳුරු",
-  "recordingVideo": "වීඩියෝ පටිගත කරමින්",
-  "recordingVideoNames_one": "{names} වීඩියෝ පටිගත කරමින්",
-  "recordingVideoNames_other": "{names} වීඩියෝ පටිගත කරමින්",
-  "new.scanQr": "QR කේතය ස්කෑන් කරන්න",
-  "new.scanQrHint": "යමෙකුගේ කේතය ස්කෑන් කර ඔවුන්ට පණිවිඩයක් යවන්න",
-  "contactLink.message": "පණිවිඩය",
-  "contactLink.opening": "විවෘත කරමින්…",
-  "contactLink.notNow": "දැන් නොවේ",
-  "contactLink.self": "මෙය ඔබේම QR කේතයයි. ඔබට පණිවිඩ යැවීමට අය එය ස්කෑන් කරයි.",
-  "contactLink.signedOut": "{name} ට පණිවිඩයක් යැවීමට Parley වෙත පිවිසෙන්න.",
-  "contactLink.invalidTitle": "මෙම QR කේතය තවදුරටත් වලංගු නොවේ",
-  "contactLink.invalidText": "එය යළි සකසා තිබිය හැක. එම පුද්ගලයාගෙන් ඔවුන්ගේ වත්මන් කේතය හෝ සබැඳිය ඉල්ලන්න.",
-  "contactLink.openParley": "Parley විවෘත කරන්න",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "පණිවිඩ ඉල්ලීම්",
+  "requests.row_one": "පණිවිඩ ඉල්ලීම්, {count} ක් බලා සිටී",
+  "requests.row_other": "පණිවිඩ ඉල්ලීම්, {count} ක් බලා සිටී",
+  "requests.note": "ඔබේ සම්බන්ධතාවල නැති අයගෙන් ලැබෙන පණිවිඩ. ඒවා ශබ්දයක් නොකරයි, ඔබ පිළිගන්නා තුරු ඔබ ඒවා කියවූ බව යවන්නාට නොදැනේ.",
+  "requests.search": "ඉල්ලීම් සොයන්න",
+  "requests.empty": "පණිවිඩ ඉල්ලීම් නැත",
+  "requests.accept": "පිළිගන්න",
+  "requests.delete": "මකන්න",
+  "requests.block": "අවහිර කරන්න",
+  "requests.report": "වාර්තා කරන්න",
+  "requests.accepted": "{name} චැට් වෙත ගෙන යන ලදී",
+  "requests.deleted": "ඉල්ලීම මකන ලදී",
+  "requests.blocked": "{name} අවහිර කළා",
+  "requests.blockTitle": "{name} අවහිර කරන්නද?",
+  "requests.blockBody": "ඔවුන්ට ඔබට පණිවිඩ යැවීමට හෝ ඇමතීමට නොහැකි වන අතර, මෙම ඉල්ලීම මකා දැමේ.",
+  "requests.panel": "පණිවිඩ ඉල්ලීම",
+  "requests.notContact": "{name} ඔබේ සම්බන්ධතාවල නැත",
+  "requests.noGroups": "පොදු ග්‍රූප් නැත",
+  "requests.oneGroup": "ඔබ දෙදෙනාම {name} හි සිටී",
+  "requests.groups_one": "පොදු ග්‍රූප් {count}",
+  "requests.groups_other": "පොදු ග්‍රූප් {count}",
+  "requests.explain": "ඔබ පිළිගන්නා තුරු ඔබ ඔවුන්ගේ පණිවිඩ කියවූ බව ඔවුන් නොදනී. පිළිතුරු දීමද පිළිගැනීමකි.",
+  "requests.scam": "සමහරවිට වංචාවක්",
+  "requests.addedBy": "{name} විසින් එකතු කරන ලදී · සමාලෝචනයට තට්ටු කරන්න",
+  "requests.reviewGroup": "ඔබේ සමාලෝචනය සඳහා බලා සිටී",
+  "reminder.alertTitle": "මතක් කිරීම",
+  "reminder.alertBody": "ඔබ පණිවිඩයක් ගැන මතක් කරන ලෙස ඉල්ලා සිටියා",
+  "reminder.menu": "මට මතක් කරන්න",
+  "reminder.menuSet": "මතක් කිරීම · {when}",
+  "reminder.title": "මෙම පණිවිඩය ගැන මට මතක් කරන්න",
+  "reminder.inHour": "පැය 1 කින්",
+  "reminder.tonight": "අද රාත්‍රියේ",
+  "reminder.tomorrow": "හෙට උදේ",
+  "reminder.custom": "දිනයක් සහ වේලාවක් තෝරන්න",
+  "reminder.setAt": "{when} මට මතක් කරන්න",
+  "reminder.setFor": "{when} සඳහා මතක් කිරීම සැකසුවා",
+  "reminder.tomorrowAt": "හෙට, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "මතක් කිරීම ඉවත් කරන්න",
+  "reminder.removed": "මතක් කිරීම ඉවත් කළා",
+  "reminder.badTime": "දැන් සිට මිනිත්තුවකට පසු සිට වසරක් ඉදිරිය දක්වා වේලාවක් තෝරන්න.",
+  "reminder.note": "මෙම මතක් කිරීම ඔබට පමණක් පෙනේ. එය කුමක් ගැනද යන්න ඔබේ උපාංග මත සංකේතනය කර ඇත: Parley සේවාදායකය තබා ගන්නේ ඔබට මතක් කළ යුතු වේලාව පමණි.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{chat} හි {name}: {text}",
+  "reminder.from": "{name} ගෙන් පණිවිඩයක්",
+  "reminder.fromIn": "{chat} හි {name} ගෙන් පණිවිඩයක්",
+  "reminder.yours": "ඔබේ පණිවිඩය",
+  "reminder.yoursIn": "{chat} හි ඔබේ පණිවිඩය",
+  "reminder.open": "පණිවිඩයට යන්න",
+  "reminder.dismiss": "මතක් කිරීම ඉවත ලන්න",
+  "reminder.gone": "මෙම පණිවිඩය තවදුරටත් චැට් එකේ නැත",
+  "reminder.set": "මතක් කිරීම සැකසුවා",
+  "alerts.off": "ඩෙස්ක්ටොප් දැනුම්දීම් ක්‍රියාවිරහිතයි",
+  "alerts.dismiss": "ඉවත ලන්න",
+  "select.start": "චැට් තෝරන්න",
+  "select.count": "{count} ක් තෝරා ඇත",
+  "select.cancel": "තේරීම අවලංගු කරන්න",
+  "select.bar": "තෝරාගත් චැට් සඳහා ක්‍රියා",
+  "select.read": "කියවූ ලෙස සලකුණු කරන්න",
+  "select.archive": "සංරක්ෂණය කරන්න",
+  "select.favourite": "ප්‍රියතම",
+  "select.unfavourite": "ප්‍රියතමයෙන් ඉවත් කරන්න",
+  "select.mute": "නිහඬ කරන්න",
+  "select.unmute": "නිහඬතාව ඉවත් කරන්න",
+  "select.delete": "මකන්න",
+  "select.deleteTitle": "තෝරාගත් චැට් මකන්නද?",
+  "select.deleteBody": "ඒවා පණිවිඩ සමඟ ඔබේ චැට් ලැයිස්තුවෙන් ඉවත් වේ. ඒවා අතර ග්‍රූප් එකක් තිබේ නම් පළමුව එයින් ඉවත් වේ.",
+  "select.deleteAction": "චැට් මකන්න",
+  "folders.addTo": "ෆෝල්ඩරයකට එකතු කරන්න",
+  "folders.addToRow": "මෙම චැට් සඳහා ෆෝල්ඩරයක් තෝරන්න",
+  "folders.addToHint": "මෙම චැට් පෙනිය යුතු ෆෝල්ඩර සලකුණු කරන්න.",
+  "folders.addToNone": "ඔබට තවම ෆෝල්ඩර නැත. එකක් සාදා, ඉන්පසු මෙම චැට් එහි එකතු කරන්න.",
+  "folders.saved": "ෆෝල්ඩර සුරැකිණි",
+  "select.marked_one": "චැට් {count} ක් කියවූ ලෙස සලකුණු කළා",
+  "select.marked_other": "චැට් {count} ක් කියවූ ලෙස සලකුණු කළා",
+  "select.archived_one": "චැට් {count} ක් සංරක්ෂණය කළා",
+  "select.archived_other": "චැට් {count} ක් සංරක්ෂණය කළා",
+  "select.deleted_one": "චැට් {count} ක් මකා දැමුවා",
+  "select.deleted_other": "චැට් {count} ක් මකා දැමුවා",
+  "select.muted_one": "චැට් {count} ක් නිහඬ කළා",
+  "select.muted_other": "චැට් {count} ක් නිහඬ කළා",
+  "select.unmuted_one": "චැට් {count} ක නිහඬතාව ඉවත් කළා",
+  "select.unmuted_other": "චැට් {count} ක නිහඬතාව ඉවත් කළා",
+  "select.favourited_one": "චැට් {count} ක් ප්‍රියතම වලට එකතු කළා",
+  "select.favourited_other": "චැට් {count} ක් ප්‍රියතම වලට එකතු කළා",
+  "select.unfavourited_one": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
+  "select.unfavourited_other": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
+  "alert.reacted": "ඔබේ පණිවිඩයට ප්‍රතික්‍රියා කළා",
 };

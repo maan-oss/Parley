@@ -189,4 +189,6 @@ export const it: Translation<typeof en> = {
   "safety.stay": "Resta",
   "safety.quiet": "I messaggi restano nascosti e il gruppo non emette suoni finché non decide.",
   "safety.left": "Ha lasciato il gruppo",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
 };

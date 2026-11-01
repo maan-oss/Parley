@@ -66,6 +66,37 @@ export const hu: Translation<typeof en> = {
   "admin.everyone": "Mindenki",
   "admin.onlyAdmins": "Csak az adminisztrátorok",
   "admin.note": "Az adminisztrátorok mindezt mindig megtehetik. A módosítások mindenki számára megjelennek a csoportban.",
+  "admin.tags": "Tagcímkék beállítása",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Mindenki: minden tag beállíthatja a saját címkéjét, az adminisztrátorok pedig bárkiét. Csak az adminisztrátorok: csak az adminisztrátorok állíthatnak be címkéket.",
+  "tags.yours": "Az Ön tagcímkéje",
+  "tags.addHint": "Rövid címke a neve mellett itt, például „Pénztáros”",
+  "tags.label": "Tagcímke",
+  "tags.hint": "A csoport minden tagja látja a neve mellett, az üzeneteknél és a taglistában. A csoport kulcsával van lezárva, ahogy a csoport neve is. Hagyja üresen az eltávolításhoz.",
+  "tags.forName": "{name} tagcímkéje",
+  "tags.set": "Tagcímke beállítása",
+  "tags.edit": "Tagcímke szerkesztése",
+  "tags.clear": "Tagcímke eltávolítása",
+  "tags.saved": "Tagcímke mentve",
+  "tags.cleared": "Tagcímke eltávolítva",
+  "tags.noKey": "Ez az eszköz még nem tudja olvasni a csoport kulcsát, ezért innen nem lehet címkéket beállítani.",
+  "share.title": "Hozzáadja: {name}?",
+  "share.lead": "{name} bekerül ide: {group}.",
+  "share.history": "Legutóbbi üzenetek megosztása",
+  "share.none": "Ne ossza meg",
+  "share.day": "Elmúlt 24 óra",
+  "share.week": "Elmúlt 7 nap",
+  "share.hundred": "Utolsó 100 üzenet",
+  "share.messages_one": "{count} üzenet",
+  "share.messages_other": "{count} üzenet",
+  "share.countNone": "Egy sem",
+  "share.note": "Ezekről az eszközről kerülnek megosztásra, és csak {name} eszközeihez vannak lezárva: a Parley szervere nem tudja elolvasni őket. A csoport látja, hogy megosztott legutóbbi üzeneteket.",
+  "share.add": "Hozzáadás",
+  "share.addShare": "Hozzáadás és megosztás",
+  "share.done_one": "{name} hozzáadva, {count} legutóbbi üzenet megosztva",
+  "share.done_other": "{name} hozzáadva, {count} legutóbbi üzenet megosztva",
+  "share.failed": "{name} hozzá lett adva, de a legutóbbi üzeneteket nem sikerült megosztani.",
   "summary.none": "Mindenki szerkesztheti az adatokat, üzenhet és adhat hozzá embereket",
   "summary.e": "Csak az adminisztrátorok szerkeszthetik az adatokat",
   "summary.s": "Csak az adminisztrátorok küldhetnek üzenetet",
@@ -87,10 +118,10 @@ export const hu: Translation<typeof en> = {
   "refused.sent": "Meghívó-hivatkozás elküldve",
   "refused.sentTo_one": "Meghívó-hivatkozás elküldve {count} személynek",
   "refused.sentTo_other": "Meghívó-hivatkozás elküldve {count} személynek",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} címzett",
   "broadcast.recipients_other": "{count} címzett",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} és még {count} személy",
   "broadcast.chosen": "Kiválasztva",
   "broadcast.remove": "{name} eltávolítása",
@@ -125,9 +156,9 @@ export const hu: Translation<typeof en> = {
   "broadcast.readBy": "Elolvasta",
   "broadcast.deliveredTo": "Kézbesítve",
   "broadcast.notDelivered": "Még nincs kézbesítve",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Küldés ide: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Vissza a listához",
   "broadcast.subtitle": "Szórólista · {recipients}",
   "broadcast.created": "Létrehozva: {when}",
@@ -138,50 +169,21 @@ export const hu: Translation<typeof en> = {
   "invite.scan": "A csatlakozáshoz olvassa be a(z) {name} csoport kódját a telefon kamerájával.",
   "invite.sendTitle": "Meghívó küldése ide…",
   "invite.sent": "Meghívó elküldve ide: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Valaki a névjegyein kívülről hozzáadta Önt ehhez a csoporthoz",
+  "safety.about": "A csoportról",
+  "safety.addedBy": "{name} hozzáadta Önt",
+  "safety.notContact": "Nincs a névjegyei között",
+  "safety.members_one": "{count} tag",
+  "safety.members_other": "{count} tag",
+  "safety.contactsIn_one": "A névjegyei közül {names} is tagja",
+  "safety.contactsIn_other": "A névjegyei közül {count} is tagja, köztük {names}",
+  "safety.noContacts": "A névjegyei közül senki sem tagja",
+  "safety.made": "Létrehozva: {when}",
+  "safety.madeOn": "Létrehozva: {date}",
+  "safety.community": "A(z) {name} közösség része",
+  "safety.warning": "A csalók azért adnak hozzá embereket csoportokhoz, hogy hamis állásajánlatokat, befektetési tippeket és hivatkozásokat osszanak meg. Ha nem tudja, ki adta hozzá, lépjen ki megnyitás nélkül.",
+  "safety.exit": "Kilépés a csoportból",
+  "safety.stay": "Maradok",
+  "safety.quiet": "Az üzenetei rejtve maradnak, és nem ad hangot, amíg Ön másképp nem dönt.",
+  "safety.left": "Kilépett a csoportból",
 };

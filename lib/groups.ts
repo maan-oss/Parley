@@ -13,7 +13,7 @@ export function groupsInCommon(state: Pick<State, "chats" | "me">, userId: Id, i
 // to show only the controls a person may use; the server applies the same rules before anything changes.
 
 // A new group: only admins change its name, description and photo; everyone sends, adds people and sets their own member tag.
-export const DEFAULT_PERMISSIONS: GroupPermissions = { editInfo: "admins", send: "all", addMembers: "all", tags: "all" };
+export const DEFAULT_PERMISSIONS: GroupPermissions = { editInfo: "admins", send: "all", addMembers: "all", tags: "all", viral: "all" };
 
 export const GROUP_WHO: GroupWho[] = ["all", "admins"];
 

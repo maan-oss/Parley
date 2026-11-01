@@ -3,8 +3,8 @@ import type { en } from "../../ns/meet";
 
 export const hr: Translation<typeof en> = {
   "badge_one": "{label}, {count} zahtjev na čekanju",
-  "badge_few": "{label}, {count} zahtjeva na čekanju",
   "badge_other": "{label}, {count} zahtjeva na čekanju",
+  "badge_few": "{label}, {count} zahtjeva na čekanju",
   "interest.music": "Glazba",
   "interest.cricket": "Kriket",
   "interest.football": "Nogomet",
@@ -21,18 +21,18 @@ export const hr: Translation<typeof en> = {
   "interest.faith": "Vjera",
   "interest.parenting": "Roditeljstvo",
   "interest.food": "Hrana",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Vrtlarstvo",
   "interest.pets": "Kućni ljubimci",
   "interest.volunteering": "Volontiranje",
   "interest.yoga": "Joga",
   "interest.hiking": "Planinarenje",
   "interest.cycling": "Vožnja biciklom",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Ples",
   "interest.singing": "Pjevanje",
   "interest.tv": "TV serije",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Pisanje",
   "interest.fashion": "Moda",
   "interest.science": "Znanost",
@@ -46,9 +46,9 @@ export const hr: Translation<typeof en> = {
   "interestGroup.home": "Hrana, dom i obitelj",
   "interestGroup.learn": "Učenje i posao",
   "interestGroup.world": "Putovanja i zajednica",
-  within: "Unutar {km} km",
-  kmUnder: "Manje od 1 km",
-  "range.km": "{km} km",
+  "within": "Unutar {km} km",
+  "kmUnder": "Manje od 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Vaše susjedstvo",
   "range.10": "Vaš dio grada",
   "range.25": "Vaš grad",
@@ -129,12 +129,12 @@ export const hr: Translation<typeof en> = {
   "reason.language": "Govori {languages}",
   "reason.interest": "Voli {interests}",
   "reason.mutual_one": "1 zajednički prijatelj",
-  "reason.mutual_few": "{count} zajednička prijatelja",
   "reason.mutual_other": "{count} zajedničkih prijatelja",
+  "reason.mutual_few": "{count} zajednička prijatelja",
   "sayHi.title": "Pozdravite {name}",
   "sayHi.text": "Dodajte kratku poruku ako želite. {name} može prihvatiti ili odbiti. Ako odbije, nitko drugi nije obaviješten, a možete ponovo pitati nakon {days} dana.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Osoba može prihvatiti ili odbiti. Odbijanje ostaje među vama, a možete ponovo pitati nakon {days} dana.",
+  "sayHi.noteLabel": "Dodajte kratku poruku ako želite",
   "sayHi.note": "Vaša poruka",
   "sayHi.notePlaceholder": "O čemu biste voljeli razgovarati?",
   "sayHi.count": "{count} od {max}",

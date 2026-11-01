@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const az: Translation<typeof en> = {
-  "new.chooseContacts": "Kontaktları seçin",
-  "new.checkContacts_one": "{count} kontakt yoxlayın",
-  "new.checkContacts_other": "{count} kontakt yoxlayın",
-  "new.noNumbers": "Kontaktlarınızın heç birinin nömrəsi yoxdur.",
-  "new.contactsDenied": "Parley kontaktlarınıza giriş icazəsi tələb edir. Telefonunuzun ayarlarından icazə verin.",
   "imported": "İdxal edilmiş söhbətlər",
+  "new.scanQr": "QR kodu skan et",
+  "new.scanQrHint": "Kiminsə kodunu skan edərək ona mesaj yazın",
+  "contactLink.message": "Mesaj yaz",
+  "contactLink.opening": "Açılır…",
+  "contactLink.notNow": "Hal-hazırda yox",
+  "contactLink.self": "Bu, sizin öz QR kodunuzdur. İnsanlar sizə mesaj yazmaq üçün onu skan edir.",
+  "contactLink.signedOut": "{name} ilə yazışmaq üçün Parley-ə daxil olun.",
+  "contactLink.invalidTitle": "Bu QR kod artıq etibarlı deyil",
+  "contactLink.invalidText": "O, sıfırlanmış ola bilər. Həmin şəxsdən cari kodunu və ya keçidini istəyin.",
+  "contactLink.openParley": "Parley-i aç",
   "new.fromContacts": "Telefonunuzun kontaktlarından",
   "new.fromContactsHint": "Kontaktlarınızdakı nömrələri yoxlayın",
   "new.importing": "Yoxlanılır…",
   "new.importNote": "Parley bu nömrələri bir dəfə yoxlayır və heç birini saxlamır.",
   "new.importNone": "Bu nömrələrin heç biri Parley-də deyil.",
-  title: "Söhbətlər",
-  backToChats: "Söhbətlərə qayıdın",
-  archived: "Arxivlənmiş",
-  locked: "Kilidlənmiş söhbətlər",
-  starred: "Ulduzlu mesajlar",
-  newChat: "Yeni söhbət",
-  messageYourself: "Özünüzə mesaj yazın",
-  messageYourselfHint: "Özünüz üçün qeydlər və xatırlatmalar",
-  hideList: "Söhbətləri gizlədin",
-  showList: "Söhbətləri göstərin",
-  lockAgain: "Söhbətləri yenidən kilidləyin",
-  lockedHidden: "Kilidlənmiş söhbətlər yenidən gizlədildi",
-  lockedNote: "PIN kodunuzla açana qədər Söhbətlərdə və axtarışda gizlidir. Onlardan gələn bildirişlərdə ad və ya mətn göstərilmir.",
-  lockedNew: "Kilidlənmiş söhbətlər, yeni mesajlar",
-  typing: "yazır",
-  typingNames_one: "{names} yazır",
-  typingNames_other: "{names} yazır",
-  recording: "səs yazır",
-  recordingNames_one: "{names} səs yazır",
-  recordingNames_other: "{names} səs yazır",
-  mentionYou: "@siz",
-  mentioned: "Sizi qeyd etdi",
-  unread_one: "{count} oxunmamış",
-  unread_other: "{count} oxunmamış",
-  unreadMuted_one: "{count} oxunmamış, səssiz",
-  unreadMuted_other: "{count} oxunmamış, səssiz",
-  selected_one: "{count} seçilib",
-  selected_other: "{count} seçilib",
+  "new.chooseContacts": "Kontaktları seçin",
+  "new.checkContacts_one": "{count} kontakt yoxlayın",
+  "new.checkContacts_other": "{count} kontakt yoxlayın",
+  "new.noNumbers": "Kontaktlarınızın heç birinin nömrəsi yoxdur.",
+  "new.contactsDenied": "Parley kontaktlarınıza giriş icazəsi tələb edir. Telefonunuzun ayarlarından icazə verin.",
+  "title": "Söhbətlər",
+  "backToChats": "Söhbətlərə qayıdın",
+  "archived": "Arxivlənmiş",
+  "locked": "Kilidlənmiş söhbətlər",
+  "starred": "Ulduzlu mesajlar",
+  "newChat": "Yeni söhbət",
+  "messageYourself": "Özünüzə mesaj yazın",
+  "messageYourselfHint": "Özünüz üçün qeydlər və xatırlatmalar",
+  "hideList": "Söhbətləri gizlədin",
+  "showList": "Söhbətləri göstərin",
+  "lockAgain": "Söhbətləri yenidən kilidləyin",
+  "lockedHidden": "Kilidlənmiş söhbətlər yenidən gizlədildi",
+  "lockedNote": "PIN kodunuzla açana qədər Söhbətlərdə və axtarışda gizlidir. Onlardan gələn bildirişlərdə ad və ya mətn göstərilmir.",
+  "lockedNew": "Kilidlənmiş söhbətlər, yeni mesajlar",
+  "typing": "yazır",
+  "typingNames_one": "{names} yazır",
+  "typingNames_other": "{names} yazır",
+  "recording": "səs yazır",
+  "recordingNames_one": "{names} səs yazır",
+  "recordingNames_other": "{names} səs yazır",
+  "recordingVideo": "video yazır",
+  "recordingVideoNames_one": "{names} video yazır",
+  "recordingVideoNames_other": "{names} video yazır",
+  "mentionYou": "@siz",
+  "mentioned": "Sizi qeyd etdi",
+  "unread_one": "{count} oxunmamış",
+  "unread_other": "{count} oxunmamış",
+  "unreadMuted_one": "{count} oxunmamış, səssiz",
+  "unreadMuted_other": "{count} oxunmamış, səssiz",
+  "selected_one": "{count} seçilib",
+  "selected_other": "{count} seçilib",
   "filter.label": "Söhbətləri süzün",
   "filter.all": "Hamısı",
   "filter.unread": "Oxunmamış",
   "filter.groups": "Qruplar",
   "filter.personal": "Şəxsi",
+  "filter.favorites": "Sevimlilər",
+  "favorites.title": "Sevimlilər",
+  "favorites.add": "Sevimlilərə əlavə edin",
+  "favorites.remove": "Sevimlilərdən çıxarın",
+  "favorites.added": "{name} sevimlilərə əlavə edildi",
+  "favorites.removed": "{name} sevimlilərdən çıxarıldı",
+  "favorites.full": "Sevimlilər doludur ({max}). Əvvəlcə birini çıxarın.",
+  "favorites.edit": "Sevimliləri redaktə edin",
+  "favorites.editNote": "Seçdiyiniz insanlar və qruplar, sizin sıranızla. Onlar Söhbətlərdə Sevimlilər altında, insanlar isə Zənglərin yuxarısında görünür. Yerini dəyişmək üçün birini tutacağından sürükləyin.",
+  "favorites.none": "Hələ sevimli yoxdur",
+  "favorites.noneHint": "Ən çox danışdığınız insanları və qrupları əlavə edin ki, onlara bir toxunuşla çatasınız.",
+  "favorites.emptyText": "Ən çox açdığınız söhbətləri əlavə edin, onlar sizin sıranızla burada gözləyəcək.",
+  "favorites.emptyAction": "Sevimliləri əlavə edin",
+  "favorites.addTitle": "Sevimlilərə əlavə edin",
+  "favorites.addMore": "İnsanlar və ya qruplar əlavə edin",
+  "favorites.addOne": "Əlavə edin: {name}",
+  "favorites.search": "Söhbətlərdə axtarın",
+  "favorites.noMatch": "Əlavə ediləcək başqa söhbət yoxdur",
+  "favorites.count": "{shown} / {max}",
+  "favorites.move": "Yerini dəyişin: {name}",
+  "favorites.removeOne": "Sevimlilərdən çıxarın: {name}",
+  "favorites.group": "Qrup",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "Sevimli",
+  "favorites.rowHint": "Sevimlilərdə göstərilir",
   "folders.new": "Yeni qovluq",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Qovluğu redaktə edin",
   "folders.name": "Qovluğun adı",
   "folders.chats": "Bu qovluqdakı söhbətlər",
@@ -95,11 +140,11 @@ export const az: Translation<typeof en> = {
   "desktop.title": "Masaüstü üçün Parley",
   "desktop.hint": "Başlamaq üçün söhbət seçin. Bütün söhbət və mesajlarda axtarış üçün {keys} istifadə edin.",
   "desktop.signedIn": "{name} kimi daxil olunub",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Boşluq",
   "new.search": "Ad, istifadəçi adı və ya telefon",
   "new.broadcastHint": "Bir mesaj, hər kəsə ayrıca göndərilir",
@@ -122,7 +167,7 @@ export const az: Translation<typeof en> = {
   "group.created": "“{name}” qrupu yaradıldı",
   "starredEmpty.title": "Ulduzlu mesaj yoxdur",
   "starredEmpty.text": "Mesajı basıb saxlayın, sonra Ulduzla seçin. Burada görünəcək.",
-  starredUnstar: "Mesajdan ulduzu götürün",
+  "starredUnstar": "Mesajdan ulduzu götürün",
   "nav.label": "Əsas",
   "nav.chats": "Söhbətlər",
   "nav.people": "İnsanlar",
@@ -131,7 +176,7 @@ export const az: Translation<typeof en> = {
   "nav.calls": "Zənglər",
   "nav.settings": "Parametrlər",
   "nav.updatesNew": "{label}, yeni yeniliklər",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Profiliniz",
   "nav.search": "Axtarış (Ctrl K)",
   "nav.themeLight": "Mövzu: açıq",
@@ -140,6 +185,9 @@ export const az: Translation<typeof en> = {
   "connection.connecting": "Qoşulur…",
   "connection.waiting": "Şəbəkə gözlənilir",
   "connection.back": "Qoşuldu",
+  "update.ready": "Yeniləmə hazırdır",
+  "update.restart": "Yenidən başladın",
+  "update.later": "İndi yox",
   "nav.unread_one": "{label}, {count} oxunmamış mesaj",
   "nav.unread_other": "{label}, {count} oxunmamış mesaj",
   "palette.placeholder": "Söhbət və mesajlarda axtarın",
@@ -147,7 +195,7 @@ export const az: Translation<typeof en> = {
   "palette.fromYou": "Siz: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Qrup",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” ilə uyğun heç nə yoxdur.",
   "palette.move": "hərəkət",
   "palette.open": "aç",
@@ -155,18 +203,20 @@ export const az: Translation<typeof en> = {
   "alert.locked": "Kilidlənmiş söhbətdə yeni mesaj",
   "alert.newMessage": "Yeni mesaj",
   "alert.mentioned": "{name} sizi {chat} söhbətində qeyd etdi",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Hər şey yenidir",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Hər şey yenidir",
   "search.archived": "Arxivlənmiş söhbətlərdə axtarın",
   "search.messages": "Mesajlar",
+  "search.groupsInCommon": "Ortaq qruplar",
+  "search.withNames": "{names} ilə",
   "swipe.mute": "Səssiz",
   "swipe.unmute": "Səsi açın",
   "swipe.read": "Oxunmuş",
   "swipe.unread": "Oxunmamış",
-  archivedKeep: "Yeni mesajlar gələndə bu söhbətlər arxivdə qalır.",
-  archivedReturn: "Yeni mesaj gələndə söhbət yenidən Söhbətlərə qayıdır.",
+  "archivedKeep": "Yeni mesajlar gələndə bu söhbətlər arxivdə qalır.",
+  "archivedReturn": "Yeni mesaj gələndə söhbət yenidən Söhbətlərə qayıdır.",
   "palette.recent": "Son söhbətlər",
-  resizeList: "Söhbət siyahısının ölçüsünü dəyişin",
+  "resizeList": "Söhbət siyahısının ölçüsünü dəyişin",
   "empty.showAll": "Bütün söhbətləri göstərin",
   "feedback.title": "Xətanı bildirin",
   "feedback.intro": "Nə səhv getdiyini bizə deyin",
@@ -196,135 +246,92 @@ export const az: Translation<typeof en> = {
   "nav.theme": "Mövzu",
   "nav.themeLightShort": "Açıq",
   "nav.themeDarkShort": "Tünd",
-  "recordingVideo": "video yazır",
-  "recordingVideoNames_one": "{names} video yazır",
-  "recordingVideoNames_other": "{names} video yazır",
-  "new.scanQr": "QR kodu skan et",
-  "new.scanQrHint": "Kiminsə kodunu skan edərək ona mesaj yazın",
-  "contactLink.message": "Mesaj yaz",
-  "contactLink.opening": "Açılır…",
-  "contactLink.notNow": "Hal-hazırda yox",
-  "contactLink.self": "Bu, sizin öz QR kodunuzdur. İnsanlar sizə mesaj yazmaq üçün onu skan edir.",
-  "contactLink.signedOut": "{name} ilə yazışmaq üçün Parley-ə daxil olun.",
-  "contactLink.invalidTitle": "Bu QR kod artıq etibarlı deyil",
-  "contactLink.invalidText": "O, sıfırlanmış ola bilər. Həmin şəxsdən cari kodunu və ya keçidini istəyin.",
-  "contactLink.openParley": "Parley-i aç",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Mesaj sorğuları",
+  "requests.row_one": "Mesaj sorğuları, {count} gözləyir",
+  "requests.row_other": "Mesaj sorğuları, {count} gözləyir",
+  "requests.note": "Kontaktlarınızda olmayan şəxslərdən gələn mesajlar. Səs çıxarmır və siz qəbul etməyincə göndərən onları oxuduğunuzu bilməyəcək.",
+  "requests.search": "Sorğularda axtarın",
+  "requests.empty": "Mesaj sorğusu yoxdur",
+  "requests.accept": "Qəbul edin",
+  "requests.delete": "Silin",
+  "requests.block": "Bloklayın",
+  "requests.report": "Şikayət edin",
+  "requests.accepted": "{name} Söhbətlərə köçürüldü",
+  "requests.deleted": "Sorğu silindi",
+  "requests.blocked": "{name} bloklandı",
+  "requests.blockTitle": "{name} bloklansın?",
+  "requests.blockBody": "O, sizə mesaj yaza və ya zəng edə bilməyəcək, bu sorğu isə silinəcək.",
+  "requests.panel": "Mesaj sorğusu",
+  "requests.notContact": "{name} kontaktlarınızda deyil",
+  "requests.noGroups": "Ortaq qrup yoxdur",
+  "requests.oneGroup": "İkiniz də {name} qrupundasınız",
+  "requests.groups_one": "{count} ortaq qrup",
+  "requests.groups_other": "{count} ortaq qrup",
+  "requests.explain": "Siz qəbul etməyincə onlar mesajlarını oxuduğunuzu bilməyəcək. Cavab vermək də qəbul etmək sayılır.",
+  "requests.scam": "Ehtimal olunan fırıldaq",
+  "requests.addedBy": "{name} əlavə edib · Nəzərdən keçirmək üçün toxunun",
+  "requests.reviewGroup": "Nəzərdən keçirməyinizi gözləyir",
+  "reminder.alertTitle": "Xatırlatma",
+  "reminder.alertBody": "Bir mesaj haqqında xatırlatma istəmişdiniz",
+  "reminder.menu": "Xatırlat",
+  "reminder.menuSet": "Xatırlatma · {when}",
+  "reminder.title": "Bu mesaj haqqında xatırlat",
+  "reminder.inHour": "1 saat sonra",
+  "reminder.tonight": "Bu axşam",
+  "reminder.tomorrow": "Sabah səhər",
+  "reminder.custom": "Gün və vaxt seçin",
+  "reminder.setAt": "{when} xatırlat",
+  "reminder.setFor": "Xatırlatma {when} üçün təyin edildi",
+  "reminder.tomorrowAt": "Sabah, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Xatırlatmanı silin",
+  "reminder.removed": "Xatırlatma silindi",
+  "reminder.badTime": "İndidən bir dəqiqə ilə bir il arasında vaxt seçin.",
+  "reminder.note": "Bu xatırlatmanı yalnız siz görürsünüz. Nə haqqında olduğu cihazlarınızda şifrələnib: Parley-nin serveri yalnız nə vaxt xatırlatmaq lazım olduğunu saxlayır.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} ({chat}): {text}",
+  "reminder.from": "{name} tərəfindən mesaj",
+  "reminder.fromIn": "{chat} söhbətində {name} tərəfindən mesaj",
+  "reminder.yours": "Sizin mesajınız",
+  "reminder.yoursIn": "{chat} söhbətindəki mesajınız",
+  "reminder.open": "Mesaja keçin",
+  "reminder.dismiss": "Xatırlatmanı bağlayın",
+  "reminder.gone": "Bu mesaj artıq söhbətdə yoxdur",
+  "reminder.set": "Xatırlatma təyin edildi",
+  "alerts.off": "Masaüstü bildirişləri söndürülüb",
+  "alerts.dismiss": "Bağlayın",
+  "select.start": "Söhbətləri seçin",
+  "select.count": "{count} seçilib",
+  "select.cancel": "Seçimi ləğv edin",
+  "select.bar": "Seçilmiş söhbətlər üçün əməliyyatlar",
+  "select.read": "Oxunmuş kimi işarələyin",
+  "select.archive": "Arxivləyin",
+  "select.favourite": "Sevimlilərə əlavə edin",
+  "select.unfavourite": "Sevimlilərdən çıxarın",
+  "select.mute": "Səssiz",
+  "select.unmute": "Səsi açın",
+  "select.delete": "Silin",
+  "select.deleteTitle": "Seçilmiş söhbətlər silinsin?",
+  "select.deleteBody": "Onlar mesajları ilə birlikdə Söhbətlər siyahınızdan silinir. Aralarındakı qrupdan əvvəlcə çıxılır.",
+  "select.deleteAction": "Söhbətləri silin",
+  "folders.addTo": "Qovluğa əlavə edin",
+  "folders.addToRow": "Bu söhbət üçün qovluq seçin",
+  "folders.addToHint": "Bu söhbətin hansı qovluqlar altında görünməli olduğunu işarələyin.",
+  "folders.addToNone": "Hələ qovluğunuz yoxdur. Qovluq yaradın, sonra bu söhbəti ona əlavə edin.",
+  "folders.saved": "Qovluqlar yadda saxlanıldı",
+  "select.marked_one": "{count} söhbət oxunmuş kimi işarələndi",
+  "select.marked_other": "{count} söhbət oxunmuş kimi işarələndi",
+  "select.archived_one": "{count} söhbət arxivləndi",
+  "select.archived_other": "{count} söhbət arxivləndi",
+  "select.deleted_one": "{count} söhbət silindi",
+  "select.deleted_other": "{count} söhbət silindi",
+  "select.muted_one": "{count} söhbətin səsi bağlandı",
+  "select.muted_other": "{count} söhbətin səsi bağlandı",
+  "select.unmuted_one": "{count} söhbətin səsi açıldı",
+  "select.unmuted_other": "{count} söhbətin səsi açıldı",
+  "select.favourited_one": "{count} söhbət sevimlilərə əlavə edildi",
+  "select.favourited_other": "{count} söhbət sevimlilərə əlavə edildi",
+  "select.unfavourited_one": "{count} söhbət sevimlilərdən çıxarıldı",
+  "select.unfavourited_other": "{count} söhbət sevimlilərdən çıxarıldı",
+  "alert.reacted": "Mesajınıza reaksiya verdi",
 };

@@ -7,35 +7,43 @@ export const et: Translation<typeof en> = {
   "scam.block": "Blokeeri",
   "scam.report": "Teata",
   "scam.trust": "Usalda seda vestlust",
-  gone: "See vestlus ei ole enam siin",
+  "gone": "See vestlus ei ole enam siin",
   "goneText": "See võidi kustutada või võib link olla vale. Teised teie vestlused on loendis.",
-  label: "Vestlus: {name}",
-  blocked: "Blokeeritud",
-  tapForInfo: "Puudutage teabe nägemiseks",
-  channelSubtitle_one: "{count} liige · Teadaanded",
-  channelSubtitle_other: "{count} liiget · Teadaanded",
-  noLongerIn: "Te ei ole enam selles grupis",
-  justYou: "Ainult teie",
-  typingNames_one: "{names} kirjutab",
-  typingNames_other: "{names} kirjutavad",
-  typingNamed: "{name} kirjutab",
-  typingSomeone: "Keegi kirjutab",
-  recordingNames_one: "{names} salvestab heli",
-  recordingNames_other: "{names} salvestavad heli",
-  moreOptions: "Rohkem valikuid",
-  youBlocked: "Blokeerisite kontakti {name}.",
-  unblock: "Eemalda blokeering",
-  adminsOnlyChannel: "Sellesse kanalisse saavad postitada ainult adminid.",
-  adminsOnlySend: "Sõnumeid saavad saata ainult adminid",
-  clearBody: "Sõnumid eemaldatakse teie koopiast sellest vestlusest. Vestlus jääb teie nimekirja.",
-  edited: "Muudetud",
-  forwarded: "Edastatud",
-  someone: "Keegi",
-  statusQuote: "{name} · Olek",
-  unreadDivider_one: "{count} lugemata sõnum",
-  unreadDivider_other: "{count} lugemata sõnumit",
-  deleteMany_one: "Kas kustutada {count} sõnum?",
-  deleteMany_other: "Kas kustutada {count} sõnumit?",
+  "label": "Vestlus: {name}",
+  "blocked": "Blokeeritud",
+  "tapForInfo": "Puudutage teabe nägemiseks",
+  "channelSubtitle_one": "{count} liige · Teadaanded",
+  "channelSubtitle_other": "{count} liiget · Teadaanded",
+  "noLongerIn": "Te ei ole enam selles grupis",
+  "justYou": "Ainult teie",
+  "typingNames_one": "{names} kirjutab",
+  "typingNames_other": "{names} kirjutavad",
+  "typingNamed": "{name} kirjutab",
+  "typingSomeone": "Keegi kirjutab",
+  "recordingNames_one": "{names} salvestab heli",
+  "recordingNames_other": "{names} salvestavad heli",
+  "recordingVideoNames_one": "{names} salvestab videot",
+  "recordingVideoNames_other": "{names} salvestavad videot",
+  "moreOptions": "Rohkem valikuid",
+  "youBlocked": "Blokeerisite kontakti {name}.",
+  "unblock": "Eemalda blokeering",
+  "adminsOnlyChannel": "Sellesse kanalisse saavad postitada ainult adminid.",
+  "adminsOnlySend": "Sõnumeid saavad saata ainult adminid",
+  "clearBody": "Sõnumid eemaldatakse teie koopiast sellest vestlusest. Vestlus jääb teie nimekirja.",
+  "edited": "Muudetud",
+  "forwarded": "Edastatud",
+  "someone": "Keegi",
+  "statusQuote": "{name} · Olek",
+  "statusAnswer": "{name} · Küsimus",
+  "statusMention.label": "Olekus mainimine",
+  "statusMention.theirs": "{name} mainis teid oma olekus",
+  "statusMention.mine": "Mainisite teda oma olekus",
+  "statusMention.view": "Vaata",
+  "statusMention.gone": "See olekuuendus on lõppenud.",
+  "unreadDivider_one": "{count} lugemata sõnum",
+  "unreadDivider_other": "{count} lugemata sõnumit",
+  "deleteMany_one": "Kas kustutada {count} sõnum?",
+  "deleteMany_other": "Kas kustutada {count} sõnumit?",
   "call.video": "Videokõne",
   "call.voice": "Häälkõne",
   "search.inChat": "Otsi vestlusest",
@@ -44,6 +52,11 @@ export const et: Translation<typeof en> = {
   "search.found_other": "Leitud {count}",
   "search.close": "Sulge otsing",
   "search.none": "Ükski sõnum ei vasta.",
+  "search.byDate": "Otsi kuupäeva järgi",
+  "search.byDateTitle": "Mine kuupäevale",
+  "search.byDateEmpty": "Siin pole veel sõnumeid.",
+  "search.byDateNote": "Valige päev, millel on sõnumeid, alates kuupäevast {from}, et minna selle esimese sõnumi juurde.",
+  "search.filters": "Otsingufiltrid",
   "select.cancel": "Tühista valik",
   "pinned.go": "Mine kinnitatud sõnumi juurde",
   "pinned.one": "Kinnitatud sõnum",
@@ -59,15 +72,20 @@ export const et: Translation<typeof en> = {
   "scheduled.today": "Kõne täna kell {time}",
   "scheduled.tomorrow": "Kõne homme kell {time}",
   "scheduled.on": "Kõne {day} kell {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "hääl",
+  "intro.encrypted": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle vestluse inimesed saavad neid lugeda, kuulata või jagada.",
+  "intro.learnMore": "Lisateave",
   "intro.channel": "Sellesse kanalisse postitavad ainult adminid.",
+  "intro.encryptedGroup": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada.",
+  "intro.sealed": "Sõnumid ja kõned on otsast-lõpuni krüptitud.",
+  "intro.sealedGroup": "Sõnumid ja kõned selles grupis on otsast-lõpuni krüptitud.",
   "intro.self": "Ainult teie saate siin kirjutatut lugeda.",
   "intro.disappearing": "Kaob pärast {length}",
   "export.deleted": "(kustutatud)",
   "forward.title": "Edasta",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Näita rohkem",
+  "text.less": "Näita vähem",
   "forward.done_one": "Edastatud",
   "forward.done_other": "Edastatud {count} sõnumit",
   "forward.partial_one": "Edastatud {count}. Ühekordselt vaadatavaid sõnumeid ja reaalajas asukohti ei saa edastada.",
@@ -93,10 +111,11 @@ export const et: Translation<typeof en> = {
   "preview.photo": "Foto",
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} fotot",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Häälsõnum",
   "preview.voiceLength": "Häälsõnum · {seconds} s",
+  "preview.videoNote": "Videosõnum",
   "preview.contact": "Kontakt",
   "preview.contactNamed": "Kontakt · {name}",
   "preview.poll": "Küsitlus",
@@ -108,18 +127,66 @@ export const et: Translation<typeof en> = {
   "preview.liveEnded": "Reaalajas asukoht lõppes",
   "preview.sticker": "Kleeps",
   "preview.message": "Sõnum",
-  waiting: "Ootan seda sõnumit. See võib veidi aega võtta.",
-  askAgain: "Küsi uuesti",
-  askedAgain: "Küsiti uuesti. See saabub, kui nende seade on võrgus.",
-  askAgainFailed: "Seda sõnumit ei saa siit uuesti küsida.",
+  "preview.statusMention": "Olekus mainimine",
+  "waiting": "Ootan seda sõnumit. See võib veidi aega võtta.",
+  "askAgain": "Küsi uuesti",
+  "askedAgain": "Küsiti uuesti. See saabub, kui nende seade on võrgus.",
+  "askAgainFailed": "Seda sõnumit ei saa siit uuesti küsida.",
   "event.new": "Uus sündmus",
   "event.send": "Saada sündmus",
   "event.title": "Sündmuse nimi",
   "event.place": "Koht (valikuline)",
+  "event.past": "Valige aeg, mis pole veel möödunud.",
   "event.going": "Tulen",
   "event.maybe": "Võib-olla",
   "event.cantGo": "Ei saa tulla",
   "event.goingNames": "Tulevad: {names}",
+  "event.remind.title": "Tuleta mulle meelde",
+  "event.remind.atTime": "Sündmuse ajal",
+  "event.remind.min15": "15 minutit enne",
+  "event.remind.hour1": "1 tund enne",
+  "event.remind.day1": "1 päev enne",
+  "event.remind.none": "Ära tuleta meelde",
+  "event.remind.on": "Meeldetuletus · {when}",
+  "event.remind.off": "Tuleta mulle meelde",
+  "event.remind.done": "Teile tuletatakse meelde {when}",
+  "event.remind.alertTitle": "Sündmuse meeldetuletus",
+  "event.remind.startsNow": "Algab nüüd · {time}",
+  "event.remind.startsAt": "Algab kell {time}",
+  "event.remind.startsTomorrow": "Algab homme kell {time}",
+  "event.remind.open": "Ava sündmus",
+  "event.remind.form": "Tuleta meelde neile, kes tulevad",
+  "event.remind.formHint": "Kõigile, kes vastavad „Tulen“, tuletatakse siis meelde. Igaüks saab enda oma muuta.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Lisa kalendrisse",
+  "event.calendar.title": "Lisa kalendrisse",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Avab Google Calendari, sündmus juba täidetud",
+  "event.calendar.file": "Kalendrifail (.ics)",
+  "event.calendar.fileHint": "Apple Calendari, Outlooki ja enamiku kalendrirakenduste jaoks",
+  "event.calendar.note": "Sündmuse nimi, aeg ja koht lahkuvad Parleyst teie valitud kalendrisse.",
+  "event.calendar.saved": "Kalendrifail salvestatud",
+  "event.calendar.from": "Parley vestlusest",
+  "event.past.card": "See sündmus on möödas",
   "doc.pages_one": "{count} lehekülg",
   "doc.pages_other": "{count} lehekülge",
   "doc.download": "Laadi alla",
@@ -174,6 +241,24 @@ export const et: Translation<typeof en> = {
   "voice.locked": "Salvestan. Saatke see, kui olete lõpetanud.",
   "voice.cancelled": "Salvestis kustutati",
   "voice.level": "Helitase",
+  "videoNote.record": "Salvesta videosõnum",
+  "videoNote.holdHint": "Hoidke video salvestamiseks all, vabastage saatmiseks",
+  "videoNote.switchToVideo": "Lülitu videosõnumile",
+  "videoNote.switchToVoice": "Lülitu häälsõnumile",
+  "videoNote.send": "Saada videosõnum",
+  "videoNote.flip": "Vaheta kaamerat",
+  "videoNote.camera": "Kaamera eelvaade",
+  "videoNote.time": "Salvestuse kestus",
+  "videoNote.locked": "Salvestan videosõnumit. Saatke see, kui olete lõpetanud.",
+  "videoNote.hold": "Salvestan videosõnumit. Saatmiseks laske lahti.",
+  "videoNote.limitSent": "Videosõnumid võivad olla kuni 1 minuti pikkused, seega teie oma saadeti.",
+  "videoNote.play": "Esita videosõnum",
+  "videoNote.pause": "Peata videosõnum",
+  "videoNote.length": "Videosõnum · {length}",
+  "videoNote.load": "Laadi videosõnum",
+  "videoNote.muted": "Esitatakse ilma helita",
+  "videoNote.yours": "Teie videosõnum",
+  "videoNote.theirs": "Videosõnum",
   "mention.message": "Saada sõnum: {name}",
   "mention.everyone": "Kõik selles grupis",
   "mention.list": "Maini kedagi",
@@ -204,6 +289,21 @@ export const et: Translation<typeof en> = {
   "location.shareLive": "Jaga reaalajas asukohta",
   "location.liveHint": "Uuendub siin umbes iga 15 sekundi järel, kui Parley on selles seadmes avatud.",
   "location.liveFor": "Jaga reaalajas asukohta kestusega",
+  "location.openGoogle": "Ava Google Mapsis",
+  "location.modes": "Mida jagada",
+  "location.mode.current": "Praegune",
+  "location.mode.live": "Reaalajas",
+  "location.mode.search": "Otsing",
+  "location.mode.pin": "Märgi koht",
+  "location.searchPlaceholder": "Otsi kohta",
+  "location.searchTitle": "Otsi kohta",
+  "location.searchHint": "Sisestage koht või aadress. Tulemused kuvatakse kirjutamise ajal.",
+  "location.searchEmpty": "Päringule „{query}“ ei vasta miski.",
+  "location.searchFailed": "Kohaotsing ei ole praegu saadaval. Proovige hetke pärast uuesti.",
+  "location.sendPlace": "Saada see koht",
+  "location.pinHint": "Lohistage kaarti, kuni nööpnõel on kohal, mida soovite saata.",
+  "location.sendSpot": "Saada see koht",
+  "location.pinned": "Märgitud koht",
   "emoji.smileys": "Naeratused",
   "emoji.gestures": "Žestid",
   "emoji.hearts": "Südamed",
@@ -213,7 +313,7 @@ export const et: Translation<typeof en> = {
   "emoji.gifs": "GIF-id",
   "emoji.stickers": "Kleepsud",
   "emoji.insert": "Lisa {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Otsi emojit",
   "emoji.recent": "Hiljuti kasutatud",
   "emoji.activities": "Tegevused",
@@ -237,11 +337,53 @@ export const et: Translation<typeof en> = {
   "contactSheet.contacts": "Kontaktid",
   "contactSheet.noMatch": "Keegi ei vasta veel sellele.",
   "contactSheet.empty": "Teie kontaktid ilmuvad siia, kui olete kellegagi vestelnud või helistanud.",
+  "sticker.search": "Otsi kleepse",
+  "sticker.searchNote": "Otsib kleepsude nimede järgi",
+  "sticker.noResults": "Ükski kleeps ei vasta päringule „{query}“",
+  "sticker.sections": "Kleepsupakid",
+  "sticker.recent": "Hiljutised",
+  "sticker.favourites": "Lemmikud",
+  "sticker.yours": "Teie kleepsud",
+  "sticker.create": "Loo",
+  "sticker.createLabel": "Loo fotost kleeps",
+  "sticker.sendNamed": "Saada kleeps: {name}",
+  "sticker.sendPicture": "Saada see kleeps",
+  "sticker.addFavourite": "Lisa lemmikutesse",
+  "sticker.removeFavourite": "Eemalda lemmikutest",
+  "sticker.favourited": "Lisatud lemmikkleepsude hulka",
+  "sticker.unfavourited": "Eemaldatud lemmikkleepsude hulgast",
+  "sticker.favouriteFailed": "Seda kleepsu ei saanud selles seadmes salvestada.",
+  "sticker.delete": "Kustuta kleeps",
+  "sticker.deleted": "Kleeps kustutati",
+  "sticker.credit": "Animeeritud kleepsud: Google’i Noto Emoji, litsents CC BY 4.0",
+  "stickerMaker.title": "Uus kleeps",
+  "stickerMaker.preview": "Nii näeb teie kleeps välja",
+  "stickerMaker.hint": "Lohistage fotot, et see paika panna. Suumimiseks sõrmitsege või kasutage liugurit.",
+  "stickerMaker.zoom": "Suum",
+  "stickerMaker.zoomIn": "Suumi sisse",
+  "stickerMaker.zoomOut": "Suumi välja",
+  "stickerMaker.shape": "Kleepsu kuju",
+  "stickerMaker.rounded": "Ümardatud",
+  "stickerMaker.cutOut": "Lõika inimene välja",
+  "stickerMaker.cutting": "Inimese otsimine…",
+  "stickerMaker.noPerson": "Sellel fotol pole kedagi välja lõigata, seega jääb kleeps ümardatuks.",
+  "stickerMaker.cutFailed": "Väljalõikamine pole selles seadmes saadaval, seega jääb kleeps ümardatuks.",
+  "stickerMaker.outline": "Valge kontuur",
+  "stickerMaker.send": "Saada kleeps",
   "wallpaper.title": "Vestluse teema",
   "wallpaper.applied": "{name} rakendatud",
   "wallpaper.chatOnly": "Vestluste teemad kehtivad ainult sellele vestlusele.",
   "wallpaper.defaultHint": "Kasutatakse vestlustele, millel pole oma teemat.",
   "wallpaper.default": "Vaikimisi",
+  "wallpaper.doodles": "Kritseldused",
+  "wallpaper.sage": "Salvei",
+  "wallpaper.mint": "Piparmünt",
+  "wallpaper.sky": "Taevas",
+  "wallpaper.iris": "Iiris",
+  "wallpaper.lavender": "Lavendel",
+  "wallpaper.blush": "Õrnroosa",
+  "wallpaper.peach": "Virsik",
+  "wallpaper.butter": "Võikollane",
   "wallpaper.paper": "Paber",
   "wallpaper.dusk": "Hämarik",
   "wallpaper.ocean": "Ookean",
@@ -268,11 +410,11 @@ export const et: Translation<typeof en> = {
   "info.sentToChannel_one": "Saadetud veel {count} inimesele selles kanalis.",
   "info.sentToChannel_other": "Saadetud veel {count} inimesele selles kanalis.",
   "preview.deletedYou": "Te kustutasite selle sõnumi",
-  deleteOne: "Kas kustutada sõnum?",
-  scrollDown: "Mine uusimale sõnumile",
+  "deleteOne": "Kas kustutada sõnum?",
+  "scrollDown": "Mine uusimale sõnumile",
   "messages": "Sõnumid",
-  newBelow_one: "{count} uus sõnum",
-  newBelow_other: "{count} uut sõnumit",
+  "newBelow_one": "{count} uus sõnum",
+  "newBelow_other": "{count} uut sõnumit",
   "react.more": "Rohkem reaktsioone",
   "react.title": "Reaktsioonid",
   "react.all": "Kõik {count}",
@@ -309,399 +451,298 @@ export const et: Translation<typeof en> = {
   "schedule.period": "AM või PM",
   "info.noTime": "Aega pole salvestatud",
   "msg.privately": "Saada eraviisiliselt sõnum",
-  "recordingVideoNames_one": "{names} salvestab videot",
-  "recordingVideoNames_other": "{names} salvestavad videot",
-  "preview.videoNote": "Videosõnum",
-  "videoNote.record": "Salvesta videosõnum",
-  "videoNote.holdHint": "Hoidke video salvestamiseks all, vabastage saatmiseks",
-  "videoNote.switchToVideo": "Lülitu videosõnumile",
-  "videoNote.switchToVoice": "Lülitu häälsõnumile",
-  "videoNote.send": "Saada videosõnum",
-  "videoNote.flip": "Vaheta kaamerat",
-  "videoNote.camera": "Kaamera eelvaade",
-  "videoNote.time": "Salvestuse kestus",
-  "videoNote.locked": "Salvestan videosõnumit. Saatke see, kui olete lõpetanud.",
-  "videoNote.hold": "Salvestan videosõnumit. Saatmiseks laske lahti.",
-  "videoNote.limitSent": "Videosõnumid võivad olla kuni 1 minuti pikkused, seega teie oma saadeti.",
-  "videoNote.play": "Esita videosõnum",
-  "videoNote.pause": "Peata videosõnum",
-  "videoNote.length": "Videosõnum · {length}",
-  "videoNote.load": "Laadi videosõnum",
-  "videoNote.muted": "Esitatakse ilma helita",
-  "videoNote.yours": "Teie videosõnum",
-  "videoNote.theirs": "Videosõnum",
-  "intro.encrypted": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle vestluse inimesed saavad neid lugeda, kuulata või jagada.",
-  "intro.learnMore": "Lisateave",
-  "intro.encryptedGroup": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Valige aeg, mis pole veel möödunud.",
-  "wallpaper.doodles": "Kritseldused",
-  "wallpaper.sage": "Salvei",
-  "wallpaper.mint": "Piparmünt",
-  "wallpaper.sky": "Taevas",
-  "wallpaper.iris": "Iiris",
-  "wallpaper.lavender": "Lavendel",
-  "wallpaper.blush": "Õrnroosa",
-  "wallpaper.peach": "Virsik",
-  "wallpaper.butter": "Võikollane",
-  "sticker.search": "Otsi kleepse",
-  "sticker.searchNote": "Otsib kleepsude nimede järgi",
-  "sticker.noResults": "Ükski kleeps ei vasta päringule „{query}“",
-  "sticker.sections": "Kleepsupakid",
-  "sticker.recent": "Hiljutised",
-  "sticker.favourites": "Lemmikud",
-  "sticker.yours": "Teie kleepsud",
-  "sticker.create": "Loo",
-  "sticker.createLabel": "Loo fotost kleeps",
-  "sticker.sendNamed": "Saada kleeps: {name}",
-  "sticker.addFavourite": "Lisa lemmikutesse",
-  "sticker.removeFavourite": "Eemalda lemmikutest",
-  "sticker.favourited": "Lisatud lemmikkleepsude hulka",
-  "sticker.unfavourited": "Eemaldatud lemmikkleepsude hulgast",
-  "sticker.favouriteFailed": "Seda kleepsu ei saanud selles seadmes salvestada.",
-  "sticker.delete": "Kustuta kleeps",
-  "sticker.deleted": "Kleeps kustutati",
-  "sticker.credit": "Animeeritud kleepsud: Google’i Noto Emoji, litsents CC BY 4.0",
-  "stickerMaker.title": "Uus kleeps",
-  "stickerMaker.preview": "Nii näeb teie kleeps välja",
-  "stickerMaker.hint": "Lohistage fotot, et see paika panna. Suumimiseks sõrmitsege või kasutage liugurit.",
-  "stickerMaker.zoom": "Suum",
-  "stickerMaker.zoomIn": "Suumi sisse",
-  "stickerMaker.zoomOut": "Suumi välja",
-  "stickerMaker.shape": "Kleepsu kuju",
-  "stickerMaker.rounded": "Ümardatud",
-  "stickerMaker.cutOut": "Lõika inimene välja",
-  "stickerMaker.cutting": "Inimese otsimine…",
-  "stickerMaker.noPerson": "Sellel fotol pole kedagi välja lõigata, seega jääb kleeps ümardatuks.",
-  "stickerMaker.cutFailed": "Väljalõikamine pole selles seadmes saadaval, seega jääb kleeps ümardatuks.",
-  "stickerMaker.outline": "Valge kontuur",
-  "stickerMaker.send": "Saada kleeps",
-  "sticker.sendPicture": "Saada see kleeps",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Edastatud mitu korda",
+  "forward.search": "Otsi vestlusi",
+  "forward.picked": "Valitud vestlused",
+  "forward.chats": "Vestlused",
+  "forward.unpick": "Eemalda {name}",
+  "forward.send": "Saada",
+  "forward.count": "{n} / {max}",
+  "forward.pickOne": "Valige üks vestlus",
+  "forward.pickUpTo": "Valige kuni {count} vestlust",
+  "forward.forwardedNote": "See on varem edastatud, seega saab selle saata ühte gruppi korraga.",
+  "forward.manyNote": "Edastatud mitu korda. Kuulujuttude aeglustamiseks saab selle saata ühte vestlusse korraga.",
+  "forward.limitChats": "Korraga saab edastada kuni {count} vestlusse",
+  "forward.limitGroups": "Edastatud sõnumi saab saata ühte gruppi korraga",
+  "forward.noMatch": "Ükski vestlus ei vasta päringule „{query}“",
+  "forward.noChats": "Edastamiseks pole veel vestlusi",
+  "forward.doneChats_one": "Edastatud {count} vestlusse",
+  "forward.doneChats_other": "Edastatud {count} vestlusse",
+  "searchWeb.action": "Otsi veebist",
+  "searchWeb.title": "Kas otsida veebist?",
+  "searchWeb.body": "Selle sõnumi sõnad lähevad uuel vahekaardil Google’ile, väljaspool Parleyt, et saaksite kontrollida, kas need on tõesed. Vestlusest ei lähe nendega kaasa midagi muud.",
+  "searchWeb.go": "Otsi",
+  "preview.payment": "Makse",
+  "preview.paymentRequest": "Maksetaotlus",
+  "pay.preview.request": "Taotlus: {amount}",
+  "pay.preview.send": "Makse: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Makse",
+  "pay.copyId": "Kopeeri UPI ID",
+  "pay.note.unverified": "Parley ei liiguta raha ega näe makseid. „Makstud“ ja „Kätte saadud“ on see, mida inimesed siin puudutavad, seega kontrollige oma UPI rakendust või panka, enne kui neile loodate.",
+  "pay.note.appRefuses": "Kui teie UPI rakendus ei ava seda makset, makske {id} rakendusest ise või skaneerige QR-kood.",
+  "pay.chooser": "Maksa kaudu",
+  "pay.payShare": "Maksa {amount}",
+  "pay.payWithUpi": "Maksa UPI-ga",
+  "pay.iPaid": "Olen maksnud",
+  "pay.shareId": "Jaga minu UPI ID-d",
+  "pay.shared": "Teie UPI ID on kaardil",
+  "pay.received": "Kätte saadud",
+  "pay.notReceived": "Pole kätte saadud",
+  "pay.label.send": "Makse",
+  "pay.label.split_one": "Arve jagamine · {count} inimene",
+  "pay.label.split_other": "Arve jagamine · {count} inimest",
+  "pay.label.request": "Maksetaotlus",
+  "pay.stranger.title": "{name} ei ole teie kontaktide hulgas.",
+  "pay.stranger.body": "Makske ainult inimestele, keda tunnete.",
+  "pay.stranger.bodySend": "Raha saamiseks ei ole kunagi vaja PIN-koodi ega muud koodi.",
+  "pay.details": "Üksikasjad",
+  "pay.detailsTitle": "Makse üksikasjad",
+  "pay.qr.title": "Maksa UPI-ga",
+  "pay.qr.noApp": "Selles telefonis ei avanenud ühtegi UPI rakendust. Skaneerige see kood telefonis, kus see on.",
+  "pay.noAppToast": "Selles telefonis pole UPI rakendust. Kaardi üksikasjades on QR-kood, mida saab skaneerida teisest telefonist.",
+  "pay.qr.to": "saajale {name}",
+  "pay.qr.toFor": "saajale {name} · {note}",
+  "pay.qr.label": "UPI QR-kood summa {amount} maksmiseks saajale {name}",
+  "pay.qr.scan": "Skaneerige mis tahes UPI rakendusega",
+  "pay.qr.scanShare": "Skaneerige, et maksta {amount} teisest telefonist",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Kas maksta kellelegi, keda te ei tunne?",
+  "pay.strangerSheet.body": "{name} ei ole teie kontaktide hulgas. Petturid saadavad päris välja nägevaid maksetaotlusi: makske ainult siis, kui teate, kes see on ja milleks see on.",
+  "pay.strangerSheet.tip1": "Teie UPI rakendus näitab, kelle kontole te maksate. Kontrollige nime enne PIN-koodi sisestamist.",
+  "pay.strangerSheet.tip2": "Raha saamiseks ei sisesta te kunagi oma UPI PIN-koodi.",
+  "pay.strangerSheet.payAnyway": "Maksa ikkagi",
+  "pay.cancel.title": "Kas tühistada see taotlus?",
+  "pay.cancel.body": "Kaardil kuvatakse, et see tühistati, ja keegi ei saa seda enam Parleyst maksta.",
+  "pay.cancel.action": "Tühista taotlus",
+  "pay.cancel.sendTitle": "Kas tühistada see makse?",
+  "pay.cancel.sendBody": "Kaardil kuvatakse, et see tühistati. Kui olete juba oma UPI rakenduses maksnud, ei võta see seda tagasi.",
+  "pay.cancel.sendAction": "Tühista makse",
+  "pay.status.due": "Pole veel makstud",
+  "pay.status.dueYou": "Pole veel makstud",
+  "pay.status.waiting": "Ootame, et {name} maksaks",
+  "pay.status.paid": "Makstud · ootab kasutaja {name} kinnitust",
+  "pay.status.paidYou": "Makstud · ootab teie kinnitust",
+  "pay.status.received": "Kätte saadud · kinnitas {name}",
+  "pay.status.receivedYou": "Kätte saadud · kinnitasite selle",
+  "pay.status.missing": "{name} ütleb, et raha pole kohale jõudnud",
+  "pay.status.missingYou": "Ütlesite, et raha pole kohale jõudnud",
+  "pay.status.declined": "{name} keeldus",
+  "pay.status.declinedYou": "Keeldusite",
+  "pay.status.askedId": "{name} soovib teile maksta. Jagage oma UPI ID-d, et seda saada.",
+  "pay.status.waitingId": "Ootame kasutaja {name} UPI ID-d",
+  "pay.status.cancelled": "{name} tühistas selle taotluse",
+  "pay.status.cancelledYou": "Tühistasite selle taotluse",
+  "pay.status.cancelledSend": "{name} tühistas selle makse",
+  "pay.status.cancelledSendYou": "Tühistasite selle makse",
+  "pay.status.cancelledSplit": "Tühistatud",
+  "pay.tally": "{received} / {total} kätte saadud",
+  "pay.confirmShort": "Kinnita",
+  "pay.chip.due": "Maksmata",
+  "pay.chip.paid": "Makstud",
+  "pay.chip.received": "Kätte saadud",
+  "pay.chip.missing": "Pole kätte saadud",
+  "pay.chip.declined": "Keeldutud",
+  "pay.paid.title": "Märgi makstuks",
+  "pay.paid.body": "Andke kasutajale {name} teada, et maksite {amount}. Teda palutakse kinnitada, et see kohale jõudis.",
+  "pay.paid.utr": "UPI tehingu ID (valikuline)",
+  "pay.paid.utrHint": "12-kohaline UTR või tehingu ID, mida teie UPI rakendus pärast maksmist näitab.",
+  "pay.paid.notYet": "Veel mitte",
+  "pay.confirm.title": "Makse kasutajalt {name}",
+  "pay.confirm.said": "{name} ütleb, et maksis teile {amount}. Kas see jõudis teie kontole?",
+  "pay.confirm.notSaid": "{name} pole veel öelnud, et maksis {amount}. Märkige see kätte saaduks, kui see jõudis teieni mõnel muul viisil.",
+  "pay.confirm.check": "Kontrollige kõigepealt oma UPI rakendust või panka: Parley ei näe makseid.",
+  "pay.utr": "Tehingu ID",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Makstud · {time}",
+  "pay.detail.received": "Kätte saadud · {time}",
+  "pay.detail.missing": "Pole kätte saadud · {time}",
+  "pay.payTo": "Saaja",
+  "pay.noIdYet": "UPI ID-d pole veel jagatud",
+  "pay.from": "Maksja",
+  "pay.who": "Kes maksab",
+  "pay.markReceived": "Märgi kätte saaduks",
+  "pay.unpaid": "Ma pole veel maksnud",
+  "pay.decline": "Keeldu taotlusest",
+  "pay.declineSend": "Keeldu maksest",
+  "pay.sheetTitle": "Makse",
+  "pay.form.request": "Küsi raha",
+  "pay.form.send": "Saada raha",
+  "pay.form.payWho": "Kellele maksta?",
+  "pay.form.total": "Kokku",
+  "pay.form.amount": "Summa",
+  "pay.form.limit": "Kuni {max} makse kohta",
+  "pay.form.each_one": "{each} 1 inimeselt",
+  "pay.form.each_other": "{each} igalt {count} inimeselt",
+  "pay.form.eachWithYou_one": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",
+  "pay.form.eachWithYou_other": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",
+  "pay.form.notePlaceholder": "Milleks see on? (valikuline)",
+  "pay.form.note": "Märkus",
+  "pay.form.splitWith": "Jaga koos",
+  "pay.form.all": "Kõik",
+  "pay.form.none": "Mitte ühtegi",
+  "pay.form.equally": "Võrdselt",
+  "pay.form.custom": "Kohandatud summad",
+  "pay.form.withMe": "Arvesta minu osa",
+  "pay.form.withMeSub": "Maksite arve ja jätate oma osa endale",
+  "pay.form.shareOf": "{name} osa",
+  "pay.form.paidTo": "Makstakse teie UPI ID-le",
+  "pay.form.change": "Muuda",
+  "pay.form.savedForNext": "Salvestatud jaotisse Seaded → Maksed järgmiseks korraks. Inimesed näevad seda ainult teie saadetud kaartidel.",
+  "pay.form.idFromCard": "Kasutaja {name} saadetud maksekaardilt",
+  "pay.form.noIdKnown": "{name} pole teiega veel UPI ID-d jaganud. Parley küsib seda kaardil ja saate maksta, kui ta selle jagab.",
+  "pay.form.footnote": "Maksate ja saate makseid oma UPI rakenduses. Parley ei näe kunagi teie panga andmeid ega PIN-koodi.",
+  "pay.form.pickSomeone": "Valige vähemalt üks inimene.",
+  "pay.form.pickPayee": "Valige, kellele maksate.",
+  "pay.form.enterAmount": "Sisestage summa.",
+  "pay.form.range": "Sisestage summa vahemikus {min} kuni {max}.",
+  "pay.form.shareRange": "Iga inimese osa peab olema vahemikus {min} kuni {max}.",
+  "pay.form.requestAmount": "Küsi {amount}",
+  "pay.form.requestAction": "Küsi raha",
+  "pay.form.payAmount": "Maksa {amount}",
+  "pay.form.payAction": "Maksa",
+  "pay.form.askId": "Küsi kasutajalt {name} tema UPI ID-d",
+  "wallpaper.tabs": "Teemade jaotised",
+  "wallpaper.tabBackground": "Taust",
+  "wallpaper.tabChat": "Vestlus",
+  "wallpaper.bubble.classic": "Klassikaline",
+  "wallpaper.bubble.soft": "Pehme",
+  "wallpaper.bubble.outline": "Kontuur",
+  "wallpaper.bubble.glass": "Klaas",
+  "wallpaper.bubble.sharp": "Terav",
+  "wallpaper.bubble.pill": "Kapsel",
+  "wallpaper.bubble.plain": "Lihtne",
+  "wallpaper.bubble.original": "Algne",
+  "wallpaper.bubble.candy": "Komm",
+  "wallpaper.bubble.forest": "Mets",
+  "wallpaper.bubbleApplied": "Mullistiil {name} rakendatud",
+  "wallpaper.bubbleGroup": "Mullistiilid",
+  "wallpaper.bubbleColours": "Värvid",
+  "wallpaper.customColour": "Oma värv",
+  "wallpaper.hue": "Värvitoon",
+  "wallpaper.shade": "Küllastus ja heledus",
+  "wallpaper.bubbleHint": "Teie sõnumid ja saadud sõnumid saavad selle stiili.",
+  "wallpaper.bubbleDefault": "Vaikimisi ({name})",
+  "wallpaper.uploadTile": "Laadi üles",
+  "wallpaper.cat.basic": "Põhilised",
+  "wallpaper.poppy": "Moon",
+  "wallpaper.reeds": "Pilliroog",
+  "wallpaper.wheat": "Nisu",
+  "wallpaper.dots": "Täpid",
+  "wallpaper.grid": "Ruudustik",
+  "wallpaper.waves": "Lained",
+  "wallpaper.rings": "Rõngad",
+  "wallpaper.circles": "Ringid",
+  "wallpaper.triangles": "Kolmnurgad",
+  "wallpaper.diamonds": "Rombid",
+  "wallpaper.cream": "Kreem",
+  "wallpaper.stone": "Kivi",
+  "wallpaper.coral": "Korall",
+  "wallpaper.teal": "Sinakasroheline",
+  "wallpaper.rose": "Roos",
+  "wallpaper.fog": "Udu",
+  "wallpaper.sand": "Liiv",
+  "wallpaper.pearl": "Pärl",
+  "wallpaper.cat.shapes": "Kujundid",
+  "wallpaper.fern": "Sõnajalg",
+  "wallpaper.olive": "Oliiv",
+  "wallpaper.arches": "Kaared",
+  "wallpaper.bands": "Triibud",
+  "wallpaper.blocks": "Plokid",
+  "wallpaper.orbit": "Orbiit",
+  "wallpaper.cat.art": "Kunst",
+  "wallpaper.leaves": "Lehed",
+  "wallpaper.sleepyOtter": "Unine saarmas",
+  "wallpaper.paperBoats": "Paberlaevukesed",
+  "wallpaper.mossHillside": "Sammalnõlv",
+  "wallpaper.tangerineDunes": "Mandariinidüünid",
+  "wallpaper.blueTiles": "Sinised plaadid",
+  "wallpaper.cherryBlossom": "Kirsiõis",
+  "wallpaper.nightHarbour": "Öine sadam",
+  "wallpaper.lavenderClouds": "Lavendlipilved",
+  "wallpaper.mistyPines": "Udused männid",
+  "wallpaper.openOcean": "Avaookean",
+  "wallpaper.creamMarble": "Kreemjas marmor",
+  "wallpaper.linenPaper": "Linapaber",
+  "wallpaper.rainyNight": "Vihmane öö",
+  "wallpaper.desertDunes": "Kõrbedüünid",
+  "wallpaper.inkMountains": "Tušimäed",
+  "wallpaper.plumSilk": "Ploomisiid",
+  "wallpaper.watercolourWash": "Akvarellilaik",
+  "wallpaper.milkyWayLake": "Linnutee järv",
+  "wallpaper.northernLights": "Virmalised",
+  "wallpaper.autumnBirches": "Sügisesed kased",
+  "wallpaper.pastelTerrazzo": "Pastelne terrazzo",
+  "wallpaper.monsteraShadow": "Monstera vari",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Aed",
+  "wallpaper.scribbles": "Visand",
+  "wallpaper.bars": "Ribad",
+  "wallpaper.moon": "Kuu",
+  "wallpaper.bubble.sticker": "Kleeps",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.neon": "Neoon",
+  "wallpaper.bubble.auto": "Teemaga sobiv",
+  "wallpaper.cat.basics": "Põhilised",
+  "wallpaper.cat.colours": "Värvid",
+  "wallpaper.cat.custom": "Oma värv",
+  "wallpaper.cat.live": "Elav",
+  "wallpaper.cat.photos": "Teie fotod",
+  "wallpaper.custom": "Oma värv",
+  "wallpaper.custom.brightness": "Heledus",
+  "wallpaper.custom.swatch": "Värv {n}",
+  "wallpaper.live": "Elav",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Looded",
+  "wallpaper.glow": "Hõõgus",
+  "wallpaper.select": "Vali",
+  "wallpaper.cancel": "Tühista",
+  "wallpaper.selected": "{n} valitud",
+  "wallpaper.deleteSelected": "Kustuta ({n})",
+  "wallpaper.photosDeleted": "Fotod kustutatud",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Leht {n} / {count}",
+  "pdf.cantOpen": "Seda PDF-i ei saa siin avada.",
+  "pdf.share": "Jaga",
+  "pdf.zoomIn": "Suumi sisse",
+  "pdf.zoomOut": "Suumi välja",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley ei saa seda tüüpi faili näidata. Avage see mõnes teises rakenduses või salvestage.",
+  "doc.openElsewhere": "Ava teises rakenduses",
+  "doc.cantRead": "Seda faili ei saa siin näidata.",
+  "doc.cutShort": "Kuvatakse pika faili algust. Salvestage see, et näha kõike.",
+  "pinSheet.always": "Kuni ma kinnituse eemaldan",
+  "pinned.noEnd": "Kuni keegi kinnituse eemaldab",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Hääletus sulgub",
+  "poll.end.never": "Mitte kunagi",
+  "poll.end.hour": "1 tunni pärast",
+  "poll.end.day": "24 tunni pärast",
+  "poll.end.threeDays": "3 päeva pärast",
+  "poll.end.week": "7 päeva pärast",
+  "poll.endsAt": "{choice} · Sulgub {when}",
+  "poll.closed": "Hääletus suletud",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Kasutaja {name} turvanumber muutus. Puudutage selle kontrollimiseks.",
 };

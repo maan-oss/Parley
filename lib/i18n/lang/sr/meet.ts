@@ -3,8 +3,8 @@ import type { en } from "../../ns/meet";
 
 export const sr: Translation<typeof en> = {
   "badge_one": "{label}, {count} zahtev čeka",
-  "badge_few": "{label}, {count} zahteva čekaju",
   "badge_other": "{label}, {count} zahteva čeka",
+  "badge_few": "{label}, {count} zahteva čekaju",
   "interest.music": "Muzika",
   "interest.cricket": "Kriket",
   "interest.football": "Fudbal",
@@ -28,11 +28,11 @@ export const sr: Translation<typeof en> = {
   "interest.yoga": "Joga",
   "interest.hiking": "Planinarenje",
   "interest.cycling": "Biciklizam",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Ples",
   "interest.singing": "Pevanje",
   "interest.tv": "TV serije",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Pisanje",
   "interest.fashion": "Moda",
   "interest.science": "Nauka",
@@ -46,9 +46,9 @@ export const sr: Translation<typeof en> = {
   "interestGroup.home": "Hrana, dom i porodica",
   "interestGroup.learn": "Učenje i posao",
   "interestGroup.world": "Putovanja i zajednica",
-  within: "U krugu od {km} km",
-  kmUnder: "Manje od 1 km",
-  "range.km": "{km} km",
+  "within": "U krugu od {km} km",
+  "kmUnder": "Manje od 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Vaše naselje",
   "range.10": "Vaš deo grada",
   "range.25": "Vaš grad",
@@ -129,12 +129,12 @@ export const sr: Translation<typeof en> = {
   "reason.language": "Govori {languages}",
   "reason.interest": "Interesovanja: {interests}",
   "reason.mutual_one": "1 zajednički prijatelj",
-  "reason.mutual_few": "{count} zajednička prijatelja",
   "reason.mutual_other": "{count} zajedničkih prijatelja",
+  "reason.mutual_few": "{count} zajednička prijatelja",
   "sayHi.title": "Pošaljite pozdrav osobi „{name}“",
   "sayHi.text": "Dodajte kratku poruku ako želite. {name} može da prihvati ili odbije. Ako odbije, niko drugi nije obavešten, a možete ponovo da pitate posle {days} dana.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Osoba može da prihvati ili odbije. Odbijanje ostaje među vama, a možete ponovo da pitate posle {days} dana.",
+  "sayHi.noteLabel": "Dodajte kratku poruku ako želite",
   "sayHi.note": "Vaša poruka",
   "sayHi.notePlaceholder": "O čemu biste voleli da razgovarate?",
   "sayHi.count": "{count} od {max}",

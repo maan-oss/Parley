@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const fil: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Mga channel",
+  "title": "Mga channel",
+  "create": "Gumawa ng channel",
+  "filter": "I-filter ang mga channel",
+  "following": "Sinusundan",
+  "discover": "Tumuklas",
+  "followingEmpty": "Dito lalabas ang mga channel na sinusundan mo.",
+  "discoverEmpty": "Wala pang channel na matutuklasan.",
+  "noMatch": "Walang channel na tumutugma sa “{query}”.",
+  "noPosts": "Wala pang post",
+  "picture": "Larawan",
+  "unread": "Mga bagong post",
+  "muted": "Naka-mute",
+  "followers_one": "{count} tagasunod",
+  "followers_other": "{count} tagasunod",
+  "follow": "Sundan",
+  "emptyTitle": "Walang bukas na channel",
+  "emptyText": "Ang channel ay isang feed na sinusundan ng mga tao para mabasa ang ipino-post mo. Pumili ng isa sa kaliwa, o gumawa ng sarili mo.",
+  "feed.ownerTag": "Ang channel mo",
+  "feed.unfollow": "Huwag nang sundan",
+  "feed.mute": "I-mute ang channel",
+  "feed.unmute": "I-unmute ang channel",
+  "feed.more": "Higit pa",
+  "feed.copyLink": "Kopyahin ang link",
+  "feed.linkCopied": "Nakopya ang link",
+  "feed.linkFailed": "Hindi makopya ang link. Kopyahin ito mula sa address bar.",
+  "feed.report": "I-report ang channel",
+  "feed.followHint": "Sundan ang channel na ito para mabasa ang mga post nito.",
+  "feed.emptyOwner": "Wala pang nai-post. Makikita rito ng mga sumusunod sa channel na ito ang ipo-post mo.",
+  "feed.emptyFollower": "Wala pang nai-post.",
+  "feed.missingTitle": "Hindi nakita ang channel",
+  "feed.missingText": "Tingnan ang link, o pumili ng ibang channel.",
+  "feed.unfollowTitle": "Huwag nang sundan ang {name}?",
+  "feed.unfollowText": "Hindi mo makikita ang mga post nito hanggang sa sundan mo ulit ito.",
+  "feed.reportTitle": "I-report ang {name}?",
+  "feed.reportText": "Mapupunta ang report mo sa team ng Parley para suriin. Hindi sasabihin sa may-ari ng channel kung sino ang nagpadala nito.",
+  "feed.reportSend": "I-report",
+  "feed.reported": "Salamat. Naipadala na ang report mo.",
+  "feed.followed": "Sinusundan na ang {name}",
+  "feed.unfollowed": "Hindi mo na sinusundan ang {name}",
+  "feed.muted": "Na-mute ang {name}",
+  "feed.unmuted": "Na-unmute ang {name}",
+  "post.picture": "Larawan mula sa {name}",
+  "post.addReaction": "Magdagdag ng reaksyon",
+  "post.chooseReaction": "Pumili ng reaksyon",
+  "composer.placeholder": "Magsulat ng post",
+  "composer.attach": "Mag-attach ng larawan",
+  "composer.remove": "Alisin ang larawan",
+  "composer.post": "I-post",
+  "composer.posting": "Nagpo-post…",
+  "create.title": "Gumawa ng channel",
+  "create.name": "Pangalan ng channel",
+  "create.description": "Paglalarawan (opsyonal)",
+  "create.visibility": "Sino ang makakahanap nito",
+  "create.discoverable": "Matutuklasan",
+  "create.discoverableText": "Lalabas sa Tumuklas para sa lahat sa Parley.",
+  "create.linkOnly": "Invite link lang",
+  "create.linkOnlyText": "Ang mga may link lang ang makakahanap nito.",
+  "create.note": "Mababasa ng sinumang sumusunod sa channel na ito ang mga post nito. Hindi end-to-end encrypted ang mga post, gaya ng mga chat.",
+  "create.submit": "Gumawa",
+  "create.creating": "Ginagawa…",
+  "create.ready": "Handa na ang {name}",
+  "post.menu": "Mga opsyon sa post",
+  "post.edit": "I-edit",
+  "post.editTitle": "I-edit ang post",
+  "post.editNote": "Makikita ng mga tagasunod na na-edit ito.",
+  "post.edited": "Na-update ang post",
+  "post.editedAt": "Na-edit · {time}",
+  "post.deleteTitle": "Burahin ang post na ito?",
+  "post.deleteText": "Aalisin ito para sa lahat ng sumusunod sa channel na ito, kasama ang mga reaksyon nito.",
+  "post.deleted": "Binura ang post",
+  "post.copied": "Nakopya",
+  "post.views_one": "Nakita ng {count} tagasunod",
+  "post.views_other": "Nakita ng {count} tagasunod",
 };

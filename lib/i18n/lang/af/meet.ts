@@ -27,11 +27,11 @@ export const af: Translation<typeof en> = {
   "interest.yoga": "Joga",
   "interest.hiking": "Stap",
   "interest.cycling": "Fietsry",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Pluimbal",
   "interest.dance": "Dans",
   "interest.singing": "Sang",
   "interest.tv": "TV-programme",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Skryf",
   "interest.fashion": "Mode",
   "interest.science": "Wetenskap",
@@ -45,9 +45,9 @@ export const af: Translation<typeof en> = {
   "interestGroup.home": "Kos, huis en familie",
   "interestGroup.learn": "Leer en werk",
   "interestGroup.world": "Reis en gemeenskap",
-  within: "Binne {km} km",
-  kmUnder: "Minder as 1 km",
-  "range.km": "{km} km",
+  "within": "Binne {km} km",
+  "kmUnder": "Minder as 1 km",
+  "range.km": "{km} km", // en
   "range.2": "U buurt",
   "range.10": "U deel van die dorp",
   "range.25": "U stad",
@@ -131,8 +131,8 @@ export const af: Translation<typeof en> = {
   "reason.mutual_other": "{count} vriende in gemeen",
   "sayHi.title": "Sê haai vir {name}",
   "sayHi.text": "Voeg ’n kort boodskap by as u wil. {name} kan aanvaar of weier. As hulle nee sê, word niemand anders ingelig nie, en u kan weer vra na {days} dae.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Hulle kan aanvaar of weier. ’n Nee gaan nie verder nie, en u kan ná {days} dae weer vra.",
+  "sayHi.noteLabel": "Voeg ’n kort nota by as u wil",
   "sayHi.note": "U boodskap",
   "sayHi.notePlaceholder": "Waaroor wil u praat?",
   "sayHi.count": "{count} van {max}",

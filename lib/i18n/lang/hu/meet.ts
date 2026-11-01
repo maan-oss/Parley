@@ -31,7 +31,7 @@ export const hu: Translation<typeof en> = {
   "interest.dance": "Tánc",
   "interest.singing": "Éneklés",
   "interest.tv": "Tévéműsorok",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Írás",
   "interest.fashion": "Divat",
   "interest.science": "Tudomány",
@@ -45,16 +45,15 @@ export const hu: Translation<typeof en> = {
   "interestGroup.home": "Étel, otthon és család",
   "interestGroup.learn": "Tanulás és munka",
   "interestGroup.world": "Utazás és közösség",
-  within: "{km} km-en belül",
-  kmUnder: "1 km-nél közelebb",
-  "range.km": "{km} km",
+  "within": "{km} km-en belül",
+  "kmUnder": "1 km-nél közelebb",
+  "range.km": "{km} km", // en
   "range.2": "Az Ön környéke",
   "range.10": "Az Ön városrésze",
   "range.25": "Az Ön városa",
   "range.50": "Az Ön városa és a környező települések",
   "range.any": "Bárhol",
   "range.anyText": "A távolság nem számít",
-
   "speak.search": "Nyelvek keresése",
   "speak.suggested": "Gyors választás",
   "speak.yours": "Az Ön nyelvei",
@@ -65,7 +64,6 @@ export const hu: Translation<typeof en> = {
   "speak.interests.text": "Válasszon néhány olyan dolgot, amit szeret. Azokkal könnyebb beszélgetést kezdeni, akik ugyanazokat szeretik.",
   "speak.interests.count": "{count} / {max} kiválasztva",
   "speak.interests.upTo": "Legfeljebb {max} választható.",
-
   "nearby.useLocation": "Tartózkodási helyem használata",
   "nearby.locating": "Tartózkodási helye meghatározása…",
   "nearby.denied": "A böngészője nem osztja meg a tartózkodási helyét. Keressen rá a környékére.",
@@ -85,7 +83,6 @@ export const hu: Translation<typeof en> = {
   "visibility.everyoneText": "Bárki, akinek van Önnel közös nyelve, érdeklődési köre vagy környéke.",
   "visibility.contactsText": "Csak azok, akiknek van Önnel közös ismerőse.",
   "visibility.nobodyText": "Senki sem találhatja meg Önt az Emberek között. A csevegései nem változnak.",
-
   "transparency.title": "Mit látnak mások, és mit tárol a Parley",
   "transparency.shows": "Mások látják",
   "transparency.showsText": "Az Ön nevét, felhasználónevét, fényképét és bemutatkozó sorát (ha ezeket láthatják), a környékét, a nyelveit és az érdeklődési köreit.",
@@ -94,14 +91,12 @@ export const hu: Translation<typeof en> = {
   "transparency.why": "Miért javasolnak valakit",
   "transparency.whyText": "Csak az van felhasználva, ami ezen az oldalon látható: a közelség, a közös nyelvek, a közös érdeklődési körök és a közös ismerősök. Minden javaslat megmondja, melyik alapján illeszkedik.",
   "transparency.export": "Meet-adataim letöltése",
-
   "section.title": "Emberek keresése",
   "section.sub": "Keresés nyelv, környék és érdeklődési kör alapján",
   "section.languages": "Nyelvek",
   "section.interests": "Érdeklődési körök",
   "section.area": "Az Ön környéke",
   "section.none": "Nincs beállítva",
-
   "people.title": "Emberek",
   "people.forYou": "Önnek",
   "people.requests": "Kérések",
@@ -121,7 +116,6 @@ export const hu: Translation<typeof en> = {
   "people.loading": "Emberek keresése…",
   "people.loadFailed": "Az embereket nem sikerült betölteni. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "people.retry": "Próbálja újra",
-
   "card.away": "{km} km-re van",
   "card.nearAway": "1 km-nél közelebb van",
   "card.sayHi": "Köszönés",
@@ -129,18 +123,16 @@ export const hu: Translation<typeof en> = {
   "card.requested": "Kérés elküldve",
   "card.takeBack": "Visszavonás",
   "card.why": "Miért látja ezt: {name}",
-
   "reason.nearby": "{km} km-re van Öntől",
   "reason.nearbyUnder": "1 km-nél közelebb van Öntől",
   "reason.language": "Beszéli: {languages}",
   "reason.interest": "Szereti: {interests}",
   "reason.mutual_one": "1 közös ismerős",
   "reason.mutual_other": "{count} közös ismerős",
-
   "sayHi.title": "Köszönjön {name} személynek",
   "sayHi.text": "Ha szeretné, írjon egy rövid üzenetet. {name} elfogadhatja vagy elutasíthatja a kérést. Ha nemet mond, senki más nem értesül róla, és {days} nap múlva ismét kérhet.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Elfogadhatja vagy elutasíthatja a kérést. Ha nemet mond, az nem jut tovább, és {days} nap múlva újra megkérdezheti.",
+  "sayHi.noteLabel": "Ha szeretné, írjon egy rövid üzenetet",
   "sayHi.note": "Üzenete",
   "sayHi.notePlaceholder": "Miről szeretne beszélgetni?",
   "sayHi.count": "{count} / {max}",
@@ -149,7 +141,6 @@ export const hu: Translation<typeof en> = {
   "sayHi.sent": "A kérés elküldve neki: {name}.",
   "sayHi.cancel": "Mégse",
   "sayHi.whyTitle": "Miért látja ezt: {name}",
-
   "requests.incoming": "Beszélgetést kértek",
   "requests.outgoing": "Ön kért",
   "requests.waiting": "Válaszra vár",
@@ -168,12 +159,9 @@ export const hu: Translation<typeof en> = {
   "requests.emptyText": "Ha valaki beszélgetést kér, itt jelenik meg. Az Ön által küldött kérések is itt láthatók.",
   "requests.openChat": "Csevegés megnyitása",
   "requests.more": "További lehetőségek",
-
   "hidden": "{name} {days} napig nem lesz javasolva.",
-
   "push.title": "{name} beszélgetni szeretne",
   "push.body": "Nyissa meg az Embereket a válaszadáshoz",
-
   "translate.action": "Fordítás",
   "translate.showOriginal": "Eredeti megjelenítése",
   "translate.showTranslation": "Fordítás megjelenítése",

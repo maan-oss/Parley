@@ -16,8 +16,8 @@ export const PIN_DURATIONS = {
 // "always": until someone unpins it, as WhatsApp's pins in a chat also can be.
 export type PinFor = keyof typeof PIN_DURATIONS | "always";
 
-// A chat keeps at most this many pinned messages at once.
-export const MAX_PINS = 3;
+// A chat keeps at most this many pinned messages at once (WhatsApp keeps three). A pin past it pushes out the oldest.
+export const MAX_PINS = 10;
 
 // A pin's length must be one of PIN_DURATIONS, allowing a little for the clocks of the browser and the server.
 export function pinSpanOk(span: number): boolean {

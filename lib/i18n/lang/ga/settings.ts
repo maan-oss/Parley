@@ -2,22 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ga: Translation<typeof en> = {
-  "appLock.biometric": "Díghlasáil le méarloirg nó aghaidh",
-  "appLock.useBiometric": "Úsáid méarloirg nó aghaidh",
-  "appLock.biometricReason": "Díghlasáil Parley",
-  "import.media.clear": "Glan na meáin",
-  "import.media.clearTitle": "An scriosfaidh tú meáin ó do gach gléas?",
-  "import.media.clearText": "Bainfear na pictiúir, na físeáin agus na comhaid sa comhrá seo ó do gach gléas. Fanfaidh na teachtaireachtaí.",
-  "import.media.clearConfirm": "Glan na meáin",
-  "import.media.cleared": "Meáin scriosta",
   "import.contacts.title": "Teagmhálacha ó chomhad",
   "import.contacts.text": "Úsáid comhad teagmhálacha (.vcf) ó do ghuthán, iCloud nó Google Contacts.",
   "import.contacts.choose": "Roghnaigh comhad teagmhálacha",
   "import.contacts.count_one": "{count} teagmháil le huimhir",
+  "import.contacts.count_other": "{count} teagmháil le huimhir",
   "import.contacts.count_two": "{count} theagmháil le huimhir",
   "import.contacts.count_few": "{count} teagmhálacha le huimhir",
   "import.contacts.count_many": "{count} dteagmhálacha le huimhir",
-  "import.contacts.count_other": "{count} teagmháil le huimhir",
   "import.contacts.find": "Aimsigh ar Parley",
   "import.contacts.error": "Níl aon teagmháil le huimhir sa chomhad seo.",
   "import.row.title": "Iompórtáil comhráite",
@@ -57,18 +49,8 @@ export const ga: Translation<typeof en> = {
   "import.how.title": "Conas easpórtáil",
   "import.how.whatsapp": "In WhatsApp, oscail an comhrá agus roghnaigh Easpórtáil an comhrá. Roghnaigh Cuir meáin san áireamh chun grianghraif agus nótaí gutha a thabhairt isteach, agus sábháil an comhad ansin.",
   "import.how.telegram": "I Telegram Desktop, roghnaigh Easpórtáil stair an chomhrá agus roghnaigh JSON. Roghnaigh an comhad sin anseo ansin.",
-  "chats.showUpdates": "Taispeáin nuashonruithe",
-  "chats.showUpdatesOn": "Léirítear nuashonruithe i do liosta comhrá",
-  "chats.showUpdatesOff": "Tá nuashonruithe i bhfolach ó do liosta comhrá",
-  "notify.testAlert": "Seol foláireamh tástála",
-  "notify.testAlertSub": "Seolann sé ceann chuig gach ceann de do ghléasanna",
-  "notify.testAlertOff": "Cas ar na foláirimh thuas ar dtús",
-  "notify.testAlertSend": "Seol",
-  "notify.testSent": "Seoladh an foláireamh tástála. Ba cheart go mbainfeadh sé amach i gceann cúpla soicind.",
-  "notify.testNone": "Níl aon gléas socraithe le haghaidh foláireamh go fóill.",
-  "notify.testBody": "Tá na foláirimh ag obair ar an ngléas seo.",
   "privacy.messagesQuestion": "Cé is féidir teachtaireachtaí a sheoladh chugat",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Insítear do dhuine nach féidir leis teachtaireacht a chur chugat nuair a dhéanann sé iarracht comhrá a thosú.",
   "privacy.noMessagesSub": "Ní féidir le duine ar bith comhrá a thosú leat",
   "backup.sub": "Coinnigh do theachtaireachtaí i gcomhad nach oscailtear ach lena bhfrása pasfhocail",
   "backup.saveTitle": "Sábháil cúltaca",
@@ -78,28 +60,151 @@ export const ga: Translation<typeof en> = {
   "backup.save": "Sábháil an cúltaca",
   "backup.saving": "Ag déanamh an chúltaca…",
   "backup.saved_one": "Sábháladh cúltaca de {count} teachtaireacht.",
+  "backup.saved_other": "Sábháladh cúltaca de {count} teachtaireacht.",
   "backup.saved_two": "Sábháladh cúltaca de {count} theachtaireacht.",
   "backup.saved_few": "Sábháladh cúltaca de {count} theachtaireacht.",
   "backup.saved_many": "Sábháladh cúltaca de {count} dteachtaireacht.",
-  "backup.saved_other": "Sábháladh cúltaca de {count} teachtaireacht.",
   "backup.restoreTitle": "Athchóirigh cúltaca",
   "backup.restoreBody": "Roghnaigh comhad cúltaca agus cuir isteach a fhrása pasfhocail. Filleann na teachtaireachtaí ar an mbrabhsálaí seo, agus athlódálfar an leathanach.",
   "backup.file": "Comhad cúltaca",
   "backup.restore": "Athchóirigh",
   "backup.restoring": "Ag athchóiriú…",
   "backup.restored_one": "Athchóiríodh {count} teachtaireacht. Ag athlódáil…",
+  "backup.restored_other": "Athchóiríodh {count} teachtaireacht. Ag athlódáil…",
   "backup.restored_two": "Athchóiríodh {count} theachtaireacht. Ag athlódáil…",
   "backup.restored_few": "Athchóiríodh {count} theachtaireacht. Ag athlódáil…",
   "backup.restored_many": "Athchóiríodh {count} dteachtaireacht. Ag athlódáil…",
-  "backup.restored_other": "Athchóiríodh {count} teachtaireacht. Ag athlódáil…",
-  back: "Ar ais chuig na socruithe",
-  title: "Socruithe",
+  "section.chatBackup": "Cúltaca comhráite",
+  "chatBackup.row": "Cúltaca comhráite",
+  "chatBackup.rowOff": "As",
+  "chatBackup.rowLast": "An cúltaca deireanach: {when}",
+  "chatBackup.rowNone": "Air, níor chríochnaigh an chéad chúltaca",
+  "chatBackup.offTitle": "Déan cúltaca de do chomhráite",
+  "chatBackup.offBody": "Faigh do theachtaireachtaí ar ais má chailleann tú nó má athraíonn tú do ghuthán, gan gléas eile a bheith de dhíth. Ní féidir ach d’eochair athshlánaithe nó d’eochair phasfhocail an cúltaca a oscailt. Ní féidir le Parley.",
+  "chatBackup.turnOn": "Cuir an cúltaca ar siúl",
+  "chatBackup.onTitle": "Tá cúltaca de do chomhráite déanta",
+  "chatBackup.noneYetTitle": "Tá an cúltaca ar siúl",
+  "chatBackup.noneYet": "Níor chríochnaigh an chéad chúltaca go fóill.",
+  "chatBackup.lastBackup": "An cúltaca deireanach",
+  "chatBackup.size": "Méid",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Déanta ar an ngléas seo",
+  "chatBackup.madeOn": "Déanta ar {device}",
+  "chatBackup.otherDevice": "Is ar {device} a dhéantar do chúltacaí. Déan cúltaca anois chun iad a dhéanamh ar an ngléas seo ina ionad.",
+  "chatBackup.deviceGone": "Tá an gléas a rinne do chúltacaí logáilte amach. Déan cúltaca anois chun leanúint ar aghaidh ón ngléas seo.",
+  "chatBackup.olderOnServer": "Liostaíonn freastalaí Parley cúltaca níos sine ná an ceann deireanach a rinne an gléas seo, mar sin tá ceann nua dlite anois.",
+  "chatBackup.backUpNow": "Déan cúltaca anois",
+  "chatBackup.preparing": "Do theachtaireachtaí á gcriptiú…",
+  "chatBackup.backingUp": "Cúltaca á dhéanamh… {percent}",
+  "chatBackup.sent": "{size} seolta, criptithe ó cheann go ceann",
+  "chatBackup.finishing": "Ag críochnú…",
+  "chatBackup.doneToast": "Tá cúltaca de do chomhráite déanta.",
+  "chatBackup.settings": "Cúltaca",
+  "chatBackup.frequency": "Déan cúltaca go huathoibríoch",
+  "chatBackup.daily": "Laethúil",
+  "chatBackup.dailySub": "Uair sa lá, nuair atá Parley ar oscailt",
+  "chatBackup.weekly": "Seachtainiúil",
+  "chatBackup.weeklySub": "Uair sa seachtain, nuair atá Parley ar oscailt",
+  "chatBackup.monthly": "Míosúil",
+  "chatBackup.monthlySub": "Uair sa mhí, nuair atá Parley ar oscailt",
+  "chatBackup.off": "As",
+  "chatBackup.offSub": "Nuair a thapálann tú Déan cúltaca anois amháin",
+  "chatBackup.videos": "Cuir físeáin san áireamh",
+  "chatBackup.videosOn": "Seinntear físeáin ar ghuthán nua",
+  "chatBackup.videosOff": "Fanann físeáin faoi ghlas ar ghuthán nua",
+  "chatBackup.wifi": "Déan cúltaca ar Wi-Fi amháin",
+  "chatBackup.wifiOn": "Fanann cúltacaí uathoibríocha le Wi-Fi",
+  "chatBackup.wifiOff": "Úsáideann cúltacaí uathoibríocha sonraí soghluaiste freisin",
+  "chatBackup.settingsNote": "Coinníonn cúltaca téacs do chuid teachtaireachtaí agus na heochracha do do ghrianghraif, físeáin agus cáipéisí. Fanann na comhaid féin ar fhreastalaí Parley, criptithe, mar sin fanann an cúltaca beag.",
+  "chatBackup.protection": "Criptiú ó cheann go ceann",
+  "chatBackup.byKey": "Cosanta le heochair athshlánaithe",
+  "chatBackup.byKeySub": "Osclaíonn d’eochair 64 digit é",
+  "chatBackup.byPasskey": "Cosanta le heochair phasfhocail",
+  "chatBackup.byPasskeySub": "Osclaíonn do mhéarloirg, d’aghaidh nó glas an scáileáin é",
+  "chatBackup.protectionNote": "Ní féidir le Parley do chúltaca a oscailt ná a eochair a athshocrú. Gan d’eochair nó d’eochair phasfhocail, ní féidir an cúltaca a athchóiriú.",
+  "chatBackup.changeTitle": "Athraigh an chosaint",
+  "chatBackup.changeKey": "Athraigh an eochair athshlánaithe",
+  "chatBackup.changeKeySub": "Faigh eochair nua. Stopann an seanchinn ag obair.",
+  "chatBackup.usePasskey": "Úsáid eochair phasfhocail ina ionad",
+  "chatBackup.usePasskeySub": "Díghlasáil é le do mhéarloirg, d’aghaidh nó le glas an scáileáin",
+  "chatBackup.useKey": "Úsáid eochair athshlánaithe ina ionad",
+  "chatBackup.useKeySub": "Eochair 64 digit a oibríonn ar aon ghuthán",
+  "chatBackup.changeNote": "Criptítear do chúltaca arís láithreach. Stopann an seanchosaint ag obair nuair a bheidh sin déanta.",
+  "chatBackup.restoreRow": "Athchóirigh ó chúltaca",
+  "chatBackup.restoreRowSub": "Tabhair teachtaireachtaí ar ais ó do chúltaca ar an ngléas seo",
+  "chatBackup.fileGroup": "Comhad cúltaca",
+  "chatBackup.fileRow": "Comhad cúltaca",
+  "chatBackup.turnOff": "Cuir an cúltaca as",
+  "chatBackup.turnOffSub": "Scriostar do chúltaca ó fhreastalaí Parley",
+  "chatBackup.turnOffTitle": "An gcuirfidh tú an cúltaca comhráite as?",
+  "chatBackup.turnOffBody": "Scriostar do chúltaca ó fhreastalaí Parley anois. Fanann na teachtaireachtaí ar do ghléasanna.",
+  "chatBackup.turnOffAction": "Cuir as",
+  "chatBackup.turnedOff": "Tá an cúltaca comhráite as. Scriosadh do chúltaca.",
+  "chatBackup.protectTitle": "Cosain do chúltaca",
+  "chatBackup.protectBody": "Roghnaigh cad a osclaíonn do chúltaca. Ní féidir le Parley é a oscailt, ná é a athshocrú duit.",
+  "chatBackup.passkeyOption": "Eochair phasfhocail",
+  "chatBackup.passkeyOptionSub": "Do mhéarloirg, d’aghaidh nó glas an scáileáin. Is fearr nuair a bhogann d’eochracha pasfhocail leat go dtí guthán nua.",
+  "chatBackup.passkeyNo": "Ní féidir leis an mbrabhsálaí seo cúltaca a ghlasáil le heochair phasfhocail.",
+  "chatBackup.keyOption": "Eochair athshlánaithe 64 digit",
+  "chatBackup.keyOptionSub": "Scríobh síos é nó coinnigh i mbainisteoir pasfhocal é. Oibríonn sé ar aon ghuthán.",
+  "chatBackup.recommended": "Molta",
+  "chatBackup.continue": "Lean ar aghaidh",
+  "chatBackup.keyTitle": "D’eochair athshlánaithe",
+  "chatBackup.keyBody": "Scríobh síos é nó sábháil in áit shábháilte é, ar shiúl ón nguthán seo. Beidh sé uait chun do chomhráite a athchóiriú, agus ní féidir le Parley é a thaispeáint arís.",
+  "chatBackup.keyAria": "Eochair athshlánaithe, 16 ghrúpa de 4 dhigit",
+  "chatBackup.copy": "Cóipeáil",
+  "chatBackup.copied": "Cóipeáladh an eochair. Greamaigh in áit shábháilte í.",
+  "chatBackup.download": "Sábháil mar chomhad",
+  "chatBackup.saved": "Tá sé sábháilte agam",
+  "chatBackup.group": "Grúpa {n}",
+  "chatBackup.groupDigits": "Grúpa {n}: {digits}",
+  "chatBackup.confirmTitle": "Dearbhaigh d’eochair",
+  "chatBackup.confirmBody": "Scríobh grúpaí {a} agus {b} d’eochair athshlánaithe, ionas go mbeidh a fhios agat go bhfuil sé agat.",
+  "chatBackup.confirmWrong": "Ní mheaitseálann sé sin d’eochair. Seiceáil an dá ghrúpa sin agus bain triail eile as.",
+  "chatBackup.showAgain": "Taispeáin an eochair",
+  "chatBackup.confirm": "Cuir an cúltaca ar siúl",
+  "chatBackup.confirmChange": "Úsáid an eochair nua",
+  "chatBackup.passkeyWaiting": "Úsáid d’eochair phasfhocail chun an cúltaca a ghlasáil…",
+  "chatBackup.passkeyName": "Cúltaca comhráite",
+  "chatBackup.keyFileTitle": "Cúltaca comhráite Parley: eochair athshlánaithe do @{handle}",
+  "chatBackup.keyFileNote": "Coinnigh in áit shábháilte é seo, ar shiúl ó do ghuthán. Osclaíonn sé do chúltaca comhráite, agus ní féidir le Parley é a athshocrú.",
+  "chatBackup.restoreTitle": "Athchóirigh do chomhráite",
+  "chatBackup.restoreFrom": "Cúltaca ó {when}",
+  "chatBackup.restoreSize": "{size}, déanta ar {device}",
+  "chatBackup.restoreBody": "Cuir isteach an eochair athshlánaithe a shábháil tú nuair a chuir tú an cúltaca ar siúl.",
+  "chatBackup.restorePasskeyBody": "Tá an cúltaca seo faoi ghlas le heochair phasfhocail. Úsáid í chun do chomhráite a athchóiriú.",
+  "chatBackup.keyLabel": "Eochair athshlánaithe",
+  "chatBackup.keyPlaceholder": "64 digit",
+  "chatBackup.keyCount": "{count} as 64 digit",
+  "chatBackup.restore": "Athchóirigh",
+  "chatBackup.restorePasskey": "Athchóirigh le heochair phasfhocail",
+  "chatBackup.notNow": "Ní anois",
+  "chatBackup.checking": "Ag seiceáil d’eochrach…",
+  "chatBackup.downloading": "{got} as {total}",
+  "chatBackup.restoring": "Á athchóiriú… {percent}",
+  "chatBackup.restoredTitle": "Athchóiríodh na comhráite",
+  "chatBackup.restored_one": "Tháinig {count} teachtaireacht ar ais ó do chúltaca.",
+  "chatBackup.restored_other": "Tháinig {count} teachtaireacht ar ais ó do chúltaca.",
+  "chatBackup.restored_two": "Tháinig {count} theachtaireacht ar ais ó do chúltaca.",
+  "chatBackup.restored_few": "Tháinig {count} theachtaireacht ar ais ó do chúltaca.",
+  "chatBackup.restored_many": "Tháinig {count} dteachtaireacht ar ais ó do chúltaca.",
+  "chatBackup.restoredNone": "Bhí gach rud i do chúltaca ar an ngléas seo cheana.",
+  "chatBackup.restoredNote": "Taispeánann teachtaireacht a tháinig tar éis {when} “Ag fanacht leis an teachtaireacht seo” go dtí go dtapálann tú Iarr arís, ionas go seolfaidh guthán an tseoltóra arís é.",
+  "chatBackup.close": "Déanta",
+  "chatBackup.unlockTitle": "Déan cúltaca ón ngléas seo",
+  "chatBackup.unlockBody": "Cuir isteach d’eochair athshlánaithe uair amháin, ionas gur féidir leis an ngléas seo do chúltacaí a dhéanamh.",
+  "chatBackup.unlockPasskeyBody": "Úsáid d’eochair phasfhocail uair amháin, ionas gur féidir leis an ngléas seo do chúltacaí a dhéanamh.",
+  "chatBackup.unlock": "Lean ar aghaidh",
+  "chatBackup.unlockPasskey": "Úsáid eochair phasfhocail",
+  "chatBackup.offerOther": "Is féidir leat an gléas seo a cheadú freisin ar ghuthán nó ar ríomhaire atá logáilte isteach.",
+  "back": "Ar ais chuig na socruithe",
+  "title": "Socruithe",
   "section.account": "Cuntas",
   "section.privacy": "Príobháideacht",
   "section.devices": "Gléasanna nasctha",
   "section.chats": "Comhráite",
   "section.notifications": "Fógraí",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Inrochtaineacht",
   "section.storage": "Do chuid sonraí",
   "section.help": "Cabhair agus faoi",
@@ -136,6 +241,26 @@ export const ga: Translation<typeof en> = {
   "profile.hint": "Tapáil d’ainm, do líne nó do mheirge chun é a athrú.",
   "profile.bannerUpdated": "Nuashonraíodh an meirge",
   "profile.bannerRemoved": "Baineadh an meirge",
+  "qr.open": "Cód QR",
+  "qr.title": "Cód QR",
+  "qr.mine": "Mo chód",
+  "qr.scan": "Scan cód",
+  "qr.contact": "Teagmháil Parley",
+  "qr.codeLabel": "Cód QR chun teachtaireacht a sheoladh chuig {name} ar Parley",
+  "qr.private": "Tá do chód QR príobháideach. Is féidir le duine ar bith a roinneann tú é leis é a scanadh chun teachtaireacht a sheoladh chugat, fiú mura féidir ach le do theagmhálacha é sin a dhéanamh.",
+  "qr.copyLink": "Cóipeáil an nasc",
+  "qr.copied": "Cóipeáladh an nasc",
+  "qr.shareText": "Seol teachtaireacht chuig {name} ar Parley",
+  "qr.reset": "Athshocraigh an cód QR",
+  "qr.resetTitle": "Athshocraigh do chód QR?",
+  "qr.resetBody": "Stopfaidh do chód QR agus do nasc reatha ag obair. Beidh do chód nua ag teastáil ó dhuine ar bith a bhfuil siad aige.",
+  "qr.resetAction": "Athshocraigh",
+  "qr.resetDone": "Athshocraíodh an cód QR",
+  "qr.pointCamera": "Dírigh an ceamara ar chód QR Parley",
+  "qr.scanHint": "Scan cód QR Parley duine chun a fheiceáil cé atá ann agus teachtaireacht a sheoladh chuige.",
+  "qr.fromPhoto": "Scan ó ghrianghraf",
+  "qr.scanAgain": "Scan arís",
+  "qr.reading": "Ag léamh an ghrianghraif…",
   "bump.open": "Buail chun roinnt",
   "bump.title": "Buail chun roinnt",
   "bump.listenTitle": "Cuir na fóin le chéile",
@@ -192,7 +317,7 @@ export const ga: Translation<typeof en> = {
   "twoStep.passwordLabel": "Pasfhocal chun dhá chéim a mhúchadh",
   "twoStep.turnOff": "Múch as",
   "twoStep.turnOffButton": "Múch as dhá chéim",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Cuir an eochair seo le haip fíordheimhnithe, ansin cuir isteach an cód sé dhigit a thaispeánann sé.",
   "twoStep.copyKey": "Cóipeáil eochair an tsocraithe",
   "twoStep.keyCopied": "Cóipeadh eochair an tsocraithe",
   "twoStep.codePlaceholder": "Cód 6 uimhir",
@@ -224,17 +349,27 @@ export const ga: Translation<typeof en> = {
   "visibility.nobody": "Gan duine",
   "privacy.lastSeen": "Feicthe ar deireadh ar líne",
   "privacy.lastSeenQuestion": "Cé is féidir a fheiceann cathain a bhí tú ar líne go deireanach",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Má roghnaíonn tú Gan duine, cuirtear amanna “feicthe ar deireadh ar líne” daoine eile i bhfolach ort freisin.",
   "privacy.photo": "Grianghraf na próifíle",
   "privacy.photoQuestion": "Cé is féidir a fheiceann do ghrianghraf próifíle",
   "privacy.about": "Faoi",
   "privacy.aboutQuestion": "Cé is féidir a fheiceann do líne faoi",
   "privacy.groups": "Grúpaí",
   "privacy.groupsQuestion": "Cé is féidir leis tú a chur le grúpaí",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Is féidir le duine ar bith nach féidir leis thú a chur le grúpa nasc a sheoladh chugat chun dul isteach ina ionad.",
   "privacy.calls": "Glaonna",
+  "privacy.callFiltering": "Glaonna ó dhaoine anaithnide",
+  "privacy.callFilteringNote": "Bíonn glaonna ó do theagmhálacha ag bualadh i gcónaí.",
+  "privacy.filterNever": "Buail mar is gnách",
+  "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
+  "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
+  "privacy.filterAskSub": "Deir siad cé hiad féin agus cén fáth a bhfuil siad ag glaoch sula mbuaileann sé.",
   "privacy.silenceCalls": "Ciúnaigh glaonna ó dhaoine anaithnide",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Ní bhuaileann siad agus taispeántar mar ghlaonna caillte iad.",
+  "privacy.protectIp": "Cosain an seoladh IP i nglaonna",
+  "privacy.protectIpSub": "Téann glaonna trí athsheachadán Parley, mar sin fanann do sheoladh IP i bhfolach.",
+  "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
+  "privacy.cameraEffectsSub": "Scagairí agus cúlraí i nglaonna físe.",
   "privacy.messages": "Teachtaireachtaí",
   "privacy.readReceipts": "Admhálacha léite",
   "privacy.readReceiptsSub": "Ticí gorma nuair a léann tú teachtaireacht",
@@ -277,11 +412,14 @@ export const ga: Translation<typeof en> = {
   "chats.timerOffSub": "As. Coinníonn comhráite nua a dteachtaireachtaí",
   "chats.timerOn": "Tosaíonn comhráite nua le {length}",
   "chats.timerOff": "Coinníonn comhráite nua a dteachtaireachtaí",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Is féidir le gach comhrá a amadóir féin a athrú ó scáileán a eolais.",
   "chats.archive": "Cartlann",
   "chats.keepArchived": "Coinnigh comhráite cartlannaithe",
   "chats.keepArchivedOn": "Ní dhíchartlannaíonn teachtaireachtaí nua iad",
   "chats.keepArchivedOff": "Filleann teachtaireachtaí nua ar ais iad",
+  "chats.showUpdates": "Taispeáin nuashonruithe",
+  "chats.showUpdatesOn": "Léirítear nuashonruithe i do liosta comhrá",
+  "chats.showUpdatesOff": "Tá nuashonruithe i bhfolach ó do liosta comhrá",
   "chats.links": "Naisc",
   "chats.linkPreviews": "Réamhamharc naisc",
   "chats.linkPreviewsOn": "Cártaí le haghaidh naisc ghréasáin sa chomhrá",
@@ -289,8 +427,8 @@ export const ga: Translation<typeof en> = {
   "chats.voiceTranscripts": "Tras-scríbhinní teachtaireachtaí gutha",
   "chats.voiceTranscriptsOn": "Faigheann teachtaireachtaí gutha leagan scríofa, seolta leo.",
   "chats.voiceTranscriptsOff": "Seoltar teachtaireachtaí gutha gan leagan scríofa.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Seolann Chrome agus Edge an fhuaim chuig a seirbhís cainte. Ní sheolann brabhsálaithe eile aon téacs.",
+  "chats.linkPreviewsNote": "Faigheann freastalaí Parley gach nasc uair amháin chun a chárta a dhéanamh.",
   "chats.history": "Stair",
   "chats.clearAll": "Glan na comhráite go léir",
   "chats.clearAllSub": "Folmhaíonn gach comhrá. Fanann na comhráite i do liosta.",
@@ -299,10 +437,10 @@ export const ga: Translation<typeof en> = {
   "chats.clearAllAction": "Glan gach ceann",
   "chats.cleared": "Glanadh na comhráite go léir",
   "locked.count_one": "{count} comhrá, oscailte lena PIN",
+  "locked.count_other": "{count} comhrá, oscailte lena PIN",
   "locked.count_two": "{count} chomhrá, oscailte lena PIN",
   "locked.count_few": "{count} chomhrá, oscailte lena PIN",
   "locked.count_many": "{count} gcomhrá, oscailte lena PIN",
-  "locked.count_other": "{count} comhrá, oscailte lena PIN",
   "locked.none": "Níl aon cheann faoi ghlas faoi láthair",
   "locked.start": "Glasáil comhrá ón scáileán eolais chun tosú",
   "locked.show": "Taispeáin sa liosta comhrá",
@@ -313,6 +451,7 @@ export const ga: Translation<typeof en> = {
   "locked.changePinSub": "An PIN a oscalann gach comhrá faoi ghlas",
   "locked.turnOff": "Múch glas an chomhrá",
   "locked.turnOffSub": "Díghlasálann gach comhrá agus déanann dearmad ar an PIN",
+  "locked.note": "Coinníonn glas an chomhrá comhráite as radharc ar do scáileáin, agus ní thaispeánann a gcuid fógraí ainmneacha ná téacs. Tá comhráite faoi ghlas criptithe ó cheann go ceann díreach cosúil le gach comhrá eile; ní fholaíonn an PIN iad ach ar an ngléas seo.",
   "locked.currentPin": "Cuir isteach do PIN reatha",
   "locked.currentPinHint": "An ceann a úsáideann tú chun comhráite faoi ghlas a oscailt.",
   "locked.newPin": "Roghnaigh PIN nua",
@@ -327,6 +466,13 @@ export const ga: Translation<typeof en> = {
   "notify.pushOff": "Tá fógraí as don bhrabhsálaí seo",
   "notify.closedOn": "Ar siúl don bhrabhsálaí seo, fiú nuair a bhíonn Parley dúnta",
   "notify.closedOff": "Faigh teachtaireachtaí agus glaonna ar an mbrabhsálaí seo nuair a bhíonn Parley dúnta",
+  "notify.testAlert": "Seol foláireamh tástála",
+  "notify.testAlertSub": "Seolann sé ceann chuig gach ceann de do ghléasanna",
+  "notify.testAlertOff": "Cas ar na foláirimh thuas ar dtús",
+  "notify.testAlertSend": "Seol",
+  "notify.testSent": "Seoladh an foláireamh tástála. Ba cheart go mbainfeadh sé amach i gceann cúpla soicind.",
+  "notify.testNone": "Níl aon gléas socraithe le haghaidh foláireamh go fóill.",
+  "notify.testBody": "Tá na foláirimh ag obair ar an ngléas seo.",
   "notify.blocked": "Blocáilte i socruithe suímh do bhrabhsálaí",
   "notify.closedUnsupported": "Ní féidir leis an mbrabhsálaí seo fógraí a thaispeáint nuair a bhíonn Parley dúnta",
   "notify.messages": "Teachtaireachtaí",
@@ -335,99 +481,7 @@ export const ga: Translation<typeof en> = {
   "notify.groupsSub": "Teachtaireachtaí nua i ngrúpaí agus i bhfógairtí",
   "notify.calls": "Glaonna",
   "notify.callsSub": "Glaonna gutha agus físe isteach",
-  "notify.previews": "Taispeáin réamhamhairc",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Fuaimeanna",
-  "notify.soundsSub": "Fuaim le gach fógra",
-  "notify.permGranted": "Ar siúl nuair a bhíonn Parley oscailte i gcluaisín eile",
-  "notify.permUnsupported": "Ní thacaítear leis sa bhrabhsálaí seo",
-  "notify.permDefault": "Ceadaigh fógraí a thaispeáint nuair a bhíonn tú in áit eile",
-  "notify.desktop": "Fógraí deisce",
-  "notify.allow": "Ceadaigh",
-  "notify.on": "Ar siúl",
-  "notify.off": "As",
-  "notify.closed": "Fógraí nuair a bhíonn Parley dúnta",
-  "notify.sendFor": "Seol fógraí chugam le haghaidh",
-  "notify.tone": "Fuaim teachtaireachta",
-  "notify.play": "Seinn {tone}",
-  "notify.toneOn": "Seinntear nuair a thagann teachtaireacht agus Parley oscailte, mura bhfuil an comhrá sin ar an scáileán nó ciúnaithe.",
-  "notify.toneOff": "Tá fuaimeanna as, mar sin tagann teachtaireachtaí go ciúin. Cas Fuaimeanna air thuas chun an fhuaim seo a chloisteáil.",
-  "notify.footer": "Taispeánann fógraí deisce agus Parley oscailte i gcluaisín cúlra. Socraítear fógraí nuair a bhíonn Parley dúnta de réir brabhsálaí. Ar iPhone agus iPad, cuir Parley le do Scáileán Baile ar dtús, ansin cas orthu ansin.",
-  "tone.glass": "Gloine",
-  "tone.glassHint": "Dhá thap gheal",
-  "tone.pop": "Pop",
-  "tone.popHint": "Cling tapa ag ardú",
-  "tone.chime": "Cloigín",
-  "tone.chimeHint": "Trí nóta ag ardú",
-  "tone.drop": "Braon",
-  "tone.dropHint": "Braon uisce ag titim",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Sábháilte ar do chuntas",
-  "storage.chats": "Comhráite",
-  "storage.texts": "Teachtaireachtaí téacs",
-  "storage.media": "Grianghraif, nótaí gutha agus greamáin",
-  "storage.documents": "Doiciméid",
-  "storage.none": "Níl aon cheann",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Stádais",
-  "storage.statusesValue": "{mine} duit · {others} ó dhaoine eile",
-  "storage.calls": "Iontrálacha logála glaonna",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Gluaiseacht agus codarsnacht",
-  "a11y.reduceMotion": "Laghdaigh gluaiseacht",
-  "a11y.reduceMotionSub": "Cas as an gcuid is mó de na beochanna",
-  "a11y.highContrast": "Codarsnacht ard",
-  "a11y.highContrastSub": "Teorainneacha agus téacs níos láidre",
-  "a11y.textSize": "Méid téacs",
-  "a11y.sizeDefault": "Réamhshocraithe",
-  "a11y.sizeLarger": "Níos mó",
-  "a11y.sizeLargest": "Is mó",
-  "a11y.textNote": "Fásann an téacs ar fud na haipe.",
-  "help.shortcutsSub": "Cuardach, comhrá nua, cartlann, seoladh",
-  "help.questions": "Ceisteanna coitianta",
-  "help.q1": "Conas a aimsím duine?",
-  "help.a1": "Tapáil an cnaipe cumadóireachta i Comhráite agus cuardaigh de réir ainm, ainm úsáideora nó uimhir fóin. Ní thaispeántar duine ach má tá cuntas Parley acu.",
-  "help.q2": "Conas a thosaím grúpa?",
-  "help.a2": "Tapáil an cnaipe cumadóireachta, roghnaigh Grúpa nua, roghnaigh daoine, agus ansin tabhair ainm dó.",
-  "help.q3": "Cad iad pobail?",
-  "help.a3": "Bíonn cainéal fógairtí ag pobal nach bhfuil ach a riarthóirí ag postáil ann, agus aon ghrúpaí a thosaíonn a bhaill. Téigh isteach i gceann ó Phobail.",
-  "help.q4": "Conas a oibríonn glaonna sceidealaithe?",
-  "help.q5": "Conas a oibríonn glaonna grúpa?",
-  "help.q6": "Conas a fholaím comhrá?",
-  "help.a6": "Oscail a scáileán eolais agus cas glas an chomhrá air. Bogann sé go Comhráite faoi ghlas ag barr Chomhráite, a oscalann le do PIN.",
-  "help.version": "Parley {version}",
-  "home.pick": "Roghnaigh cuid chun a socruithe a fheiceáil agus a athrú.",
-  "chats.theme": "Téama an chomhrá",
-  "wallpaper.plain": "Simplí",
-  "wallpaper.photo": "Do ghrianghraf",
-  "wallpaper.upload": "Uaslódáil grianghraf",
-  "wallpaper.change": "Athraigh an grianghraf",
-  "wallpaper.uploading": "Ag uaslódáil grianghraif…",
-  "wallpaper.photoSet": "Socraíodh an grianghraf mar théama comhrá",
-  "wallpaper.photoRemoved": "Baineadh an grianghraf",
-  "wallpaper.remove": "Bain an grianghraf",
-  "privacy.seen": "Cad a fheiceann daoine eile",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Duine ar bith ar Parley",
-  "privacy.contactsSub": "Daoine a ndearna tú comhrá nó glao leo",
-  "privacy.hiddenSub": "Folaithe ó gach duine",
-  "privacy.noAddSub": "Ní féidir le duine ar bith tú a chur leis",
-  "privacy.photoNote": "Feiceann daoine nach féidir leo do ghrianghraf do thionscnaimh.",
-  "privacy.blockedTitle": "Blocáilte",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Chun duine a bhlocáil, oscail a scáileán eolais comhrá.",
-  "privacy.unblock": "Bain an bac de",
-  "privacy.unblockName": "Bain an bac de {name}",
-  "notify.style": "Stíl fógra",
-  "notify.reactions": "Freagairtí",
-  "notify.reactionsSub": "Nuair a fhreagraíonn duine do theachtaireacht",
-  "chats.callLog": "Stair glaonna",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Coinnítear stair na nglaonna go dtí go scriostar í",
-  "chats.callLogOn": "Scriostar loganna glaonna tar éis {length}",
-  "chats.fullQuality": "Seol grianghraif ar cháilíocht iomlán",
-  "chats.fullQualitySub": "Coinníonn grianghraif a méid agus a mionsonraí",
+  "clockOff": "Tá clog do ghléis {minutes} nóiméad mícheart, mar sin d’fhéadfadh go mbeadh na hamanna ar do theachtaireachtaí mícheart. Cas ar an dáta agus an t-am uathoibríoch i socruithe do ghléis.",
   "appLock.title": "Glas na haipe",
   "appLock.note": "Iarrann PIN chun Parley a oscailt ar an bhfeiste seo. Ní glas do ghutháin é. Coinnítear ar an bhfeiste seo amháin é, agus glasann sé an scáileán; fanann na comhráite mar atá siad.",
   "appLock.onSub": "Air. Iarrann Parley a PIN tar éis tú a bheith as láthair",
@@ -455,13 +509,61 @@ export const ga: Translation<typeof en> = {
   "appLock.lockedTitle": "Tá Parley faoi ghlas",
   "appLock.lockedSub": "Cuir isteach PIN ghlas na haipe chun é a oscailt",
   "appLock.unlock": "Díghlasáil",
-  "clockOff": "Tá clog do ghléis {minutes} nóiméad mícheart, mar sin d’fhéadfadh go mbeadh na hamanna ar do theachtaireachtaí mícheart. Cas ar an dáta agus an t-am uathoibríoch i socruithe do ghléis.",
-  "home.invite": "Tabhair cuireadh do chara",
-  "home.inviteSub": "Seol nasc Parley chuig duine éigin",
-  "home.inviteText": "Bí linn ar Parley",
-  "help.feedbackSub": "Inis don fhoireann cad a oibríonn agus cad nach n-oibríonn",
-  "help.privacy": "Beartas príobháideachta",
-  "help.privacySub": "Conas a láimhseálann Parley do chuid sonraí",
+  "appLock.biometric": "Díghlasáil le méarloirg nó aghaidh",
+  "appLock.useBiometric": "Úsáid méarloirg nó aghaidh",
+  "appLock.biometricReason": "Díghlasáil Parley",
+  "import.media.clear": "Glan na meáin",
+  "import.media.clearTitle": "An scriosfaidh tú meáin ó do gach gléas?",
+  "import.media.clearText": "Bainfear na pictiúir, na físeáin agus na comhaid sa comhrá seo ó do gach gléas. Fanfaidh na teachtaireachtaí.",
+  "import.media.clearConfirm": "Glan na meáin",
+  "import.media.cleared": "Meáin scriosta",
+  "chats.callLog": "Stair glaonna",
+  "chats.fullQuality": "Seol grianghraif ar cháilíocht iomlán",
+  "chats.fullQualitySub": "Coinníonn grianghraif a méid agus a mionsonraí",
+  "chats.callLogOff": "Coinnítear stair na nglaonna go dtí go scriostar í",
+  "chats.callLogOn": "Scriostar loganna glaonna tar éis {length}",
+  "chats.callLogNote": "Scriostar glaonna níos sine go huathoibríoch.",
+  "notify.reactions": "Freagairtí",
+  "notify.reactionsSub": "Nuair a fhreagraíonn duine do theachtaireacht",
+  "notify.previews": "Taispeáin réamhamhairc",
+  "notify.previewsSub": "Taispeáin téacs na dteachtaireachtaí nua san fhógra",
+  "notify.sounds": "Fuaimeanna",
+  "notify.soundsSub": "Fuaim le gach fógra",
+  "notify.permGranted": "Ar siúl nuair a bhíonn Parley oscailte i gcluaisín eile",
+  "notify.permUnsupported": "Ní thacaítear leis sa bhrabhsálaí seo",
+  "notify.permDefault": "Ceadaigh fógraí a thaispeáint nuair a bhíonn tú in áit eile",
+  "notify.desktop": "Fógraí deisce",
+  "notify.allow": "Ceadaigh",
+  "notify.on": "Ar siúl",
+  "notify.off": "As",
+  "notify.closed": "Fógraí nuair a bhíonn Parley dúnta",
+  "notify.sendFor": "Seol fógraí chugam le haghaidh",
+  "notify.tone": "Fuaim teachtaireachta",
+  "notify.play": "Seinn {tone}",
+  "notify.toneOn": "Seinntear nuair a thagann teachtaireacht agus Parley oscailte, mura bhfuil an comhrá sin ar an scáileán nó ciúnaithe.",
+  "notify.toneOff": "Tá fuaimeanna as, mar sin tagann teachtaireachtaí go ciúin. Cas Fuaimeanna air thuas chun an fhuaim seo a chloisteáil.",
+  "notify.footer": "Taispeánann fógraí deisce agus Parley oscailte i gcluaisín cúlra. Socraítear fógraí nuair a bhíonn Parley dúnta de réir brabhsálaí. Ar iPhone agus iPad, cuir Parley le do Scáileán Baile ar dtús, ansin cas orthu ansin.",
+  "tone.glass": "Gloine",
+  "tone.glassHint": "Dhá thap gheal",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Cling tapa ag ardú",
+  "tone.chime": "Cloigín",
+  "tone.chimeHint": "Trí nóta ag ardú",
+  "tone.drop": "Braon",
+  "tone.dropHint": "Braon uisce ag titim",
+  "tone.silent": "Ciúin",
+  "tone.silentHint": "Gan fuaim",
+  "storage.saved": "Sábháilte ar do chuntas",
+  "storage.chats": "Comhráite",
+  "storage.texts": "Teachtaireachtaí téacs",
+  "storage.media": "Grianghraif, nótaí gutha agus greamáin",
+  "storage.documents": "Doiciméid",
+  "storage.none": "Níl aon cheann",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Stádais",
+  "storage.statusesValue": "{mine} duit · {others} ó dhaoine eile",
+  "storage.calls": "Iontrálacha logála glaonna",
+  "storage.note": "Tá comhráite ar fhreastalaí Parley, mar sin taispeánann gach gléas a logálann tú isteach air iad.",
   "storage.sent": "Seolta",
   "storage.received": "Faighte",
   "storage.mediaSent": "Grianghrafanna, físeáin, nótaí gutha agus comhaid a seoladh",
@@ -469,313 +571,234 @@ export const ga: Translation<typeof en> = {
   "storage.lessData": "Úsáid níos lú sonraí le haghaidh glaonna",
   "storage.lessDataOn": "Cáilíocht níos ísle, níos lú sonraí",
   "storage.lessDataOff": "Cáilíocht iomlán",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Laghdaíonn sé cáilíocht glaonna ionas go n-úsáideann glaonna níos lú sonraí soghluaiste.",
   "storage.usage": "Úsáid líonra",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Cosain an seoladh IP i nglaonna",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Glaonna ó dhaoine anaithnide",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Buail mar is gnách",
-  "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
-  "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "D’ainm agus do ghrianghraf, comhráite le tabhairt isteach, agus fógraí",
-  "help.a4": "Oscail Glaonna agus tapáil Sceidealaigh, nó tapáil Sceidealaigh in eolas duine. Roghnaigh cé, lá agus am. Cuireann Parley i gcuimhne duit cúig nóiméad roimh ré, agus tosaíonn an glao óna chárta faoi Le teacht.",
-  "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 16 duine.",
-  "locked.note": "Coinníonn glas an chomhrá comhráite as radharc ar do scáileáin, agus ní thaispeánann a gcuid fógraí ainmneacha ná téacs. Tá comhráite faoi ghlas criptithe ó cheann go ceann díreach cosúil le gach comhrá eile; ní fholaíonn an PIN iad ach ar an ngléas seo.",
-  "qr.open": "Cód QR",
-  "qr.title": "Cód QR",
-  "qr.mine": "Mo chód",
-  "qr.scan": "Scan cód",
-  "qr.contact": "Teagmháil Parley",
-  "qr.codeLabel": "Cód QR chun teachtaireacht a sheoladh chuig {name} ar Parley",
-  "qr.private": "Tá do chód QR príobháideach. Is féidir le duine ar bith a roinneann tú é leis é a scanadh chun teachtaireacht a sheoladh chugat, fiú mura féidir ach le do theagmhálacha é sin a dhéanamh.",
-  "qr.copyLink": "Cóipeáil an nasc",
-  "qr.copied": "Cóipeáladh an nasc",
-  "qr.shareText": "Seol teachtaireacht chuig {name} ar Parley",
-  "qr.reset": "Athshocraigh an cód QR",
-  "qr.resetTitle": "Athshocraigh do chód QR?",
-  "qr.resetBody": "Stopfaidh do chód QR agus do nasc reatha ag obair. Beidh do chód nua ag teastáil ó dhuine ar bith a bhfuil siad aige.",
-  "qr.resetAction": "Athshocraigh",
-  "qr.resetDone": "Athshocraíodh an cód QR",
-  "qr.pointCamera": "Dírigh an ceamara ar chód QR Parley",
-  "qr.scanHint": "Scan cód QR Parley duine chun a fheiceáil cé atá ann agus teachtaireacht a sheoladh chuige.",
-  "qr.fromPhoto": "Scan ó ghrianghraf",
-  "qr.scanAgain": "Scan arís",
-  "qr.reading": "Ag léamh an ghrianghraif…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Áirithe ó {date}. Níl glaonna san áireamh.",
+  "storage.resetUsage": "Athshocraigh na staitisticí",
+  "storage.power": "Sábháil cumhachta",
+  "storage.powerOff": "As",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Uathoibríoch",
+  "storage.powerNote": "Stopann sé an chuid is mó den ghluaiseacht agus de na híomhánna ionas go n-úsáideann Parley níos lú ceallraí.",
+  "storage.powerAutoNote": "Cuireann sé é féin ar siúl nuair a bhíonn an ceallra faoi bhun {percent} agus gan á luchtú.",
+  "storage.powerAutoNow": "Ar siúl anois: tá an ceallra ag {percent}.",
+  "storage.powerAutoUnknown": "Ní insíonn an brabhsálaí seo cé chomh luchtaithe is atá an ceallra, mar sin fanann Uathoibríoch as anseo.",
+  "a11y.motion": "Gluaiseacht agus codarsnacht",
+  "a11y.reduceMotion": "Laghdaigh gluaiseacht",
+  "a11y.reduceMotionSub": "Cas as an gcuid is mó de na beochanna",
+  "a11y.highContrast": "Codarsnacht ard",
+  "a11y.highContrastSub": "Teorainneacha agus téacs níos láidre",
+  "a11y.textSize": "Méid téacs",
+  "a11y.sizeDefault": "Réamhshocraithe",
+  "a11y.sizeLarger": "Níos mó",
+  "a11y.sizeLargest": "Is mó",
+  "a11y.textNote": "Fásann an téacs ar fud na haipe.",
+  "help.setupSub": "D’ainm agus do ghrianghraf, comhráite le tabhairt isteach, agus fógraí",
+  "help.shortcutsSub": "Cuardach, comhrá nua, cartlann, seoladh",
+  "help.questions": "Ceisteanna coitianta",
+  "help.q1": "Conas a aimsím duine?",
+  "help.a1": "Tapáil an cnaipe cumadóireachta i Comhráite agus cuardaigh de réir ainm, ainm úsáideora nó uimhir fóin. Ní thaispeántar duine ach má tá cuntas Parley acu.",
+  "help.q2": "Conas a thosaím grúpa?",
+  "help.a2": "Tapáil an cnaipe cumadóireachta, roghnaigh Grúpa nua, roghnaigh daoine, agus ansin tabhair ainm dó.",
+  "help.q3": "Cad iad pobail?",
+  "help.a3": "Bíonn cainéal fógairtí ag pobal nach bhfuil ach a riarthóirí ag postáil ann, agus aon ghrúpaí a thosaíonn a bhaill. Téigh isteach i gceann ó Phobail.",
+  "help.q4": "Conas a oibríonn glaonna sceidealaithe?",
+  "help.a4": "Oscail Glaonna agus tapáil Sceidealaigh, nó tapáil Sceidealaigh in eolas duine. Roghnaigh cé, lá agus am. Cuireann Parley i gcuimhne duit cúig nóiméad roimh ré, agus tosaíonn an glao óna chárta faoi Le teacht.",
+  "help.q5": "Conas a oibríonn glaonna grúpa?",
+  "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 16 duine.",
+  "help.q6": "Conas a fholaím comhrá?",
+  "help.a6": "Oscail a scáileán eolais agus cas glas an chomhrá air. Bogann sé go Comhráite faoi ghlas ag barr Chomhráite, a oscalann le do PIN.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Roghnaigh cuid chun a socruithe a fheiceáil agus a athrú.",
+  "chats.theme": "Téama an chomhrá",
+  "wallpaper.plain": "Simplí",
+  "wallpaper.photo": "Do ghrianghraf",
+  "wallpaper.upload": "Uaslódáil grianghraf",
+  "wallpaper.change": "Athraigh an grianghraf",
+  "wallpaper.uploading": "Ag uaslódáil grianghraif…",
+  "wallpaper.photoSet": "Socraíodh an grianghraf mar théama comhrá",
+  "wallpaper.photoRemoved": "Baineadh an grianghraf",
+  "wallpaper.remove": "Bain an grianghraf",
+  "privacy.seen": "Cad a fheiceann daoine eile",
+  "privacy.seenNote": "Is iad mo theagmhálacha na daoine a bhfuil comhrá nó glao déanta agat leo.",
+  "privacy.everyoneSub": "Duine ar bith ar Parley",
+  "privacy.contactsSub": "Daoine a ndearna tú comhrá nó glao leo",
+  "privacy.hiddenSub": "Folaithe ó gach duine",
+  "privacy.noAddSub": "Ní féidir le duine ar bith tú a chur leis",
+  "privacy.photoNote": "Feiceann daoine nach féidir leo do ghrianghraf do thionscnaimh.",
+  "privacy.blockedTitle": "Blocáilte",
+  "privacy.blockedNote": "Ní féidir le daoine bactha teachtaireacht a chur chugat, glaoch ort ná do phróifíl a fheiceáil.",
+  "privacy.howToBlock": "Chun duine a bhlocáil, oscail a scáileán eolais comhrá.",
+  "privacy.unblock": "Bain an bac de",
+  "privacy.unblockName": "Bain an bac de {name}",
+  "notify.style": "Stíl fógra",
+  "home.invite": "Tabhair cuireadh do chara",
+  "home.inviteSub": "Seol nasc Parley chuig duine éigin",
+  "home.inviteText": "Bí linn ar Parley",
+  "help.feedbackSub": "Inis don fhoireann cad a oibríonn agus cad nach n-oibríonn",
+  "help.privacy": "Beartas príobháideachta",
+  "help.privacySub": "Conas a láimhseálann Parley do chuid sonraí",
+  "section.manageStorage": "Bainistigh an stóras",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Nuair atá sé as, déantar grianghraif níos lú sula seoltar iad.",
+  "storage.device": "Ar an ngléas seo",
+  "storage.manage": "Bainistigh an stóras",
+  "storage.manageSub": "{size} de mheáin ar an ngléas seo",
+  "storage.manageSubNone": "Níl aon mheáin stóráilte ar an ngléas seo go fóill",
+  "storage.network": "Líonra",
+  "autoDownload.title": "Uathíoslódáil meáin",
+  "autoDownload.mobile": "Agus sonraí soghluaiste in úsáid",
+  "autoDownload.wifi": "Nuair atá ceangailte le Wi-Fi",
+  "autoDownload.none": "Gan meáin",
+  "autoDownload.all": "Gach meán",
+  "autoDownload.photos": "Grianghraif",
+  "autoDownload.audio": "Fuaim",
+  "autoDownload.videos": "Físeáin",
+  "autoDownload.documents": "Cáipéisí",
+  "autoDownload.audioSub": "Teachtaireachtaí gutha agus comhaid fuaime",
+  "autoDownload.documentsSub": "Stóráilte ar an ngléas seo, mar sin osclaítear láithreach iad",
+  "autoDownload.note": "Taispeántar do mheáin féin i gcónaí. Áirítear ríomhairí mar Wi-Fi i gcónaí.",
+  "autoDownload.sheetNote": "Íoslódálann an méid a bhfuil tic leis go huathoibríoch ar an líonra seo. Fanann gach rud eile le tapáil.",
+  "quality.title": "Cáilíocht uaslódála meáin",
+  "quality.row": "Grianghraif agus físeáin",
+  "quality.standard": "Cáilíocht chaighdeánach",
+  "quality.standardSub": "Níos lú agus níos tapúla le seoladh, is fearr ar shonraí soghluaiste",
+  "quality.hd": "Cáilíocht HD",
+  "quality.hdSub": "Níos géire, agus thart ar cheithre huaire níos mó",
+  "quality.note": "Is féidir le gach grianghraf agus físeán dul an bealach eile fós: tapáil HD sula seolann tú é.",
+  "manage.onDevice": "Meáin ar an ngléas seo",
+  "manage.legendMedia": "Meáin",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Stóras a thugann an brabhsálaí seo do Parley: {media} de mheáin, {other} de shonraí eile, {free} saor",
+  "manage.honest": "Má scriosann tú anseo, saorann sé spás ar an ngléas seo amháin. Íoslódálann comhaid arís nuair a osclaíonn tú iad.",
+  "manage.review": "Athbhreithnigh agus scrios míreanna",
+  "manage.large": "Níos mó ná 5 MB",
+  "manage.chats": "Comhráite",
+  "manage.statuses": "Nuashonruithe stádais",
+  "manage.other": "Other media",
+  "manage.otherSub": "Ó chomhráite nár oscail an brabhsálaí seo le déanaí",
+  "manage.count_one": "{count} comhad · {size}",
+  "manage.count_other": "{count} comhad · {size}",
+  "manage.count_two": "{count} chomhad · {size}",
+  "manage.count_few": "{count} chomhad · {size}",
+  "manage.count_many": "{count} gcomhad · {size}",
+  "manage.files_one": "{count} comhad",
+  "manage.files_other": "{count} comhad",
+  "manage.files_two": "{count} chomhad",
+  "manage.files_few": "{count} chomhad",
+  "manage.files_many": "{count} gcomhad",
+  "manage.emptyTitle": "Níl aon rud stóráilte anseo go fóill",
+  "manage.emptyText": "Stóráiltear meáin a osclaíonn tú ar an ngléas seo, mar sin ní íoslódálann siad faoi dhó.",
+  "manage.sort": "Sórtáil",
+  "manage.largest": "Is mó",
+  "manage.newest": "Is nuaí",
+  "manage.selectAll": "Roghnaigh gach ceann",
+  "manage.selectNone": "Ná roghnaigh aon cheann",
+  "manage.selected_one": "{count} roghnaithe · {size}",
+  "manage.selected_other": "{count} roghnaithe · {size}",
+  "manage.selected_two": "{count} roghnaithe · {size}",
+  "manage.selected_few": "{count} roghnaithe · {size}",
+  "manage.selected_many": "{count} roghnaithe · {size}",
+  "manage.delete": "Scrios ón ngléas seo",
+  "manage.deleteTitle_one": "An scriosfaidh tú {count} comhad ón ngléas seo?",
+  "manage.deleteTitle_other": "An scriosfaidh tú {count} comhad ón ngléas seo?",
+  "manage.deleteTitle_two": "An scriosfaidh tú {count} chomhad ón ngléas seo?",
+  "manage.deleteTitle_few": "An scriosfaidh tú {count} chomhad ón ngléas seo?",
+  "manage.deleteTitle_many": "An scriosfaidh tú {count} gcomhad ón ngléas seo?",
+  "manage.deleteBody": "Fanann siad sa chomhrá. Íoslódálann siad arís ó fhreastalaí Parley nuair a osclaíonn tú iad.",
+  "manage.freeUp": "Saor spás",
+  "manage.freeUpTitle": "An saorfaidh tú {size}?",
+  "manage.freeUpBody": "Fanann na teachtaireachtaí. Imíonn grianghraif, físeáin, teachtaireachtaí gutha agus cáipéisí an chomhrá seo den ghléas seo, agus íoslódálann siad arís nuair a osclaíonn tú iad.",
+  "manage.freed": "Saoradh {size}",
+  "manage.pick": "Roghnaigh {name}",
+  "manage.chatEmpty": "Níl aon rud ón gcomhrá seo ar an ngléas seo",
+  "manage.back": "Ar ais chuig Bainistigh an stóras",
+  "manage.file": "Comhad",
+  "section.payments": "Íocaíochtaí",
+  "home.paymentsSub": "Do ID UPI le haghaidh iarratais íocaíochta",
+  "payments.yourId": "Do ID UPI",
+  "payments.idLabel": "ID UPI",
+  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idInvalid": "Cuir isteach ID UPI cosúil le name@bank.",
+  "payments.nameLabel": "An t-ainm a thaispeántar d’íocóirí",
+  "payments.sealedNote": "Criptithe do do ghléasanna féin. Ní fheiceann daoine eile é ach ar chártaí íocaíochta a sheolann tú chucu.",
+  "payments.saved": "Sábháladh an ID UPI",
+  "payments.cantSave": "Ní féidir leis an ngléas seo é a shábháil go fóill. Oscail Parley ar cheann de do ghléasanna eile, ansin bain triail eile as.",
+  "payments.emptyTitle": "Cuir do ID UPI leis",
+  "payments.emptyBody": "Ionas gur féidir le daoine íoc leat ó iarratas íocaíochta, ina n-aip UPI féin. Tá sé criptithe do do ghléasanna; ní fheiceann daoine eile é ach ar na cártaí a sheolann tú chucu.",
+  "payments.add": "Cuir ID UPI leis",
+  "payments.change": "Athraigh an ID UPI",
+  "payments.shownAs": "Taispeántar mar {name}",
+  "payments.idNote": "Iompraíonn iarratais íocaíochta a sheolann tú an ID UPI seo, criptithe sa chárta.",
+  "payments.showQr": "Taispeáin mo chód QR UPI",
+  "payments.showQrSub": "Cód ar féidir le duine ar bith a scanadh chun íoc leat",
+  "payments.qrLabel": "Cód QR UPI chun íoc le {name}",
+  "payments.qrScan": "Scan le haip UPI ar bith chun íoc",
+  "payments.remove": "Bain an ID UPI",
+  "payments.removeTitle": "An mbainfidh tú do ID UPI?",
+  "payments.removeBody": "Bainfear de do ghléasanna go léir é. Coinníonn cártaí a sheol tú cheana an ID UPI a iompraíonn siad.",
+  "payments.lockedTitle": "Sábháilte ar do ghléasanna eile",
+  "payments.lockedSub": "Criptithe ionas nach féidir ach le do ghléasanna é a léamh",
+  "payments.lockedNote": "Taispeánfar anseo é nuair a bheidh eochair seolta chuig an gceann seo ag ceann de do ghléasanna eile a bhfuil Parley ar oscailt orthu.",
+  "payments.lockedForm": "Tá do ID UPI sábháilte criptithe do do ghléasanna eile agus ní féidir é a léamh anseo go fóill. Oscail Parley ar cheann acu, nó scríobh anseo é.",
+  "payments.howTitle": "Conas a oibríonn íocaíochtaí",
+  "payments.how1": "Má roghnaíonn tú Ceangail → Íocaíocht i gcomhrá, iarrann tú ar dhuine éigin íoc leat, roinneann tú bille i ngrúpa, nó íocann tú duine éigin. Osclaíonn Íoc le UPI aip UPI an íocóra féin leis an méid líonta isteach; ar ríomhaire taispeánann sé cód QR UPI le scanadh.",
+  "payments.how2": "Ní ghluaiseann Parley airgead agus ní féidir leis íocaíochtaí a fheiceáil. Is iad “D’íoc mé” agus “Faighte” an méid a thapálann daoine ar an gcárta, mar sin seiceáil d’aip UPI nó do bhanc le bheith cinnte.",
+  "payments.how3": "Tá cártaí criptithe ó cheann go ceann: ní fheiceann an freastalaí an méid, an nóta ná ID UPI aon duine.",
+  "import.auto": "Tagann gach comhrá sa chomhad isteach ag an am céanna. Aimsíonn Parley d’ainm i ngach ceann.",
+  "import.source.whatsapp": "Roghnaigh an .zip nó .txt a d’easpórtáil tú",
+  "import.source.telegram": "Roghnaigh an result.json a d’easpórtáil tú",
+  "chatBackup.downloaded": "Íoslódáilte",
+  "chats.callLogKeep": "Coinnigh go scriostar",
+  "chats.callLogKeepSub": "Fanann glaonna go scriosann tú iad.",
+  "chats.callLogDay": "1 lá",
+  "chats.callLogDaySub": "Scriostar glaonna tar éis lae.",
+  "chats.callLogWeek": "1 seachtain",
+  "chats.callLogWeekSub": "Scriostar glaonna tar éis seachtaine.",
+  "chats.callLogQuarter": "3 mhí",
+  "chats.callLogQuarterSub": "Scriostar glaonna tar éis trí mhí.",
+  "data.downloadAction": "Íoslódáil",
+  "data.started": "Cuireadh tús leis an íoslódáil",
   "data.preparing": "Do íoslódáil á hullmhú",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Stádas",
+  "notify.statusSub": "Fógraí nuair a luann duine thú i nuashonrú stádais",
+  "notify.outgoingSound": "Fuaim do theachtaireachtaí amach",
+  "notify.outgoingSoundSub": "Seinneann sé ton an chomhrá nuair a sheolann tú teachtaireacht",
+  "security.title": "Slándáil",
+  "security.notify": "Fógraí slándála",
+  "appearance.themeAuto": "Uathoibríoch",
+  "appearance.themeNote": "Leanann Uathoibríoch socrú éadrom nó dorcha do ghutháin.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Faigh fógra ar do ghléasanna eile nuair a logálann do chuntas isteach in áit nua.",
+  "security.alertTitle": "Logáil isteach nua i do chuntas",
+  "security.alertBody": "{device}. Mura tusa a bhí ann, logáil amach é i Socruithe → Gléasanna nasctha.",
+  "strict.group": "Mód dian",
+  "strict.title": "Mód dian",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Do dhuine ar bith a bhféadfaí díriú air: iriseoirí, gníomhaithe, daoine poiblí, nó duine atá á ghéarleanúint.",
+  "strict.onNote": "Coinnítear na socruithe a d’athraigh sé gan athrú fad is atá sé ar siúl. Nuair a chuirtear as é, cuirtear ar ais mar a bhí siad.",
+  "strict.held": "Socraíonn an mód dian é seo. Cuir as é chun é a athrú.",
+  "strict.heldShort": "As agus an mód dian ar siúl",
+  "strict.askTitle": "An gcuirfidh tú an mód dian ar siúl?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Fanann fógraí slándála ar siúl",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Cuir ar siúl",
+  "strict.turnedOn": "Tá an mód dian ar siúl",
+  "strict.turnedOff": "Tá an mód dian as. Tá do shocruithe ar ais mar a bhí siad.",
 };

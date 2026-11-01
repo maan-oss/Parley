@@ -14,12 +14,12 @@ export const sw: Translation<typeof en> = {
   "alerts.title": "Upate arifa?",
   "alerts.text": "Ili usikose ujumbe au simu.",
   "step.alerts": "Arifa",
-  label: "Sanidi Parley",
-  labelAgain: "Sanidi Parley tena",
-  close: "Funga usanidi",
-  skipSetup: "Ruka usanidi",
-  finish: "Maliza",
-  progress: "Hatua {step} kati ya {total}",
+  "label": "Sanidi Parley",
+  "labelAgain": "Sanidi Parley tena",
+  "close": "Funga usanidi",
+  "skipSetup": "Ruka usanidi",
+  "finish": "Maliza",
+  "progress": "Hatua {step} kati ya {total}",
   "stepper.done": "{step}: imekamilika. Rudi kwake",
   "stepper.current": "{step}: hatua ya sasa",
   "stepper.next": "{step}: bado",
@@ -27,7 +27,7 @@ export const sw: Translation<typeof en> = {
   "alerts.list": "Utapata taarifa kuhusu",
   "alerts.messages": "Ujumbe mpya, wa mtu mmoja mmoja na kwenye vikundi",
   "alerts.calls": "Simu zinazoingia na zilizokosekana",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Vikumbusho unavyoweka kwenye ujumbe na simu",
   "alerts.turningOn": "Inawasha…",
   "alerts.turnOn": "Pata arifa",
   "alerts.notNow": "Sio sasa",
@@ -47,6 +47,6 @@ export const sw: Translation<typeof en> = {
   "alerts.deniedText": "Ili uzipate, ruhusu arifa kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha uziwashe kwenye Mipangilio → Arifa. Parley inafanya kazi bila hizo.",
   "alerts.unsupportedTitle": "Kivinjari hiki hakiwezi kuonyesha arifa",
   "alerts.unsupportedText": "Parley inafanya kazi bila hizo. Kwenye iPhone na iPad, ongeza Parley kwenye Skrini yako ya Nyumbani, ifungue kutoka hapo, kisha uwashe arifa kwenye Mipangilio → Arifa.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Inaleta mazungumzo yako…",
+  "alerts.noneOn": "Zote tatu zimezimwa, kwa hiyo Parley haitaomba arifa kwenye kifaa hiki.",
 };

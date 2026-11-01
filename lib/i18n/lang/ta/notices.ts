@@ -55,4 +55,8 @@ export const ta: Translation<typeof en> = {
   "historyShared": "{who} சமீபத்திய செய்திகளை {names} உடன் பகிர்ந்தார்",
   "historySharedYou": "நீங்கள் சமீபத்திய செய்திகளை {names} உடன் பகிர்ந்தீர்கள்",
   "historySharedWithYou": "{who} சமீபத்திய செய்திகளை உங்களுடன் பகிர்ந்தார்",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

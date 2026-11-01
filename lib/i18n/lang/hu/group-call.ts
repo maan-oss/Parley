@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const hu: Translation<typeof en> = {
-  gone: "Ez a csoport már nincs a csevegései között.",
-  nothingHere: "Ebben a csoportban nem zajlik hívás",
+  "gone": "Ez a csoport már nincs a csevegései között.",
+  "nothingHere": "Ebben a csoportban nem zajlik hívás",
   "end.timeout": "Nincs válasz",
   "end.permission": "Engedélyezze a mikrofon és a kamera használatát a csatlakozáshoz",
   "end.revoked": "A hívási hivatkozást visszavonták",
   "end.expired": "A hívási hivatkozás lejárt",
+  "end.lobbyClosed": "A hívás véget ért, mielőtt beengedték volna",
+  "end.removed": "{name} eltávolította Önt a hívásból",
+  "end.transferred": "Egy másik eszközön csatlakozott ehhez a híváshoz",
   "banner.label": "Csatlakozás a csoportos híváshoz",
   "banner.title": "Csoportos hívás folyamatban",
   "banner.count_one": "{count} személy van a hívásban",
@@ -19,9 +22,6 @@ export const hu: Translation<typeof en> = {
   "incoming.voice": "Bejövő csoportos hanghívás",
   "incoming.video": "Bejövő csoportos videóhívás",
   "incoming.from": "{name} kezdeményezte a hívást",
-  "end.lobbyClosed": "A hívás véget ért, mielőtt beengedték volna",
-  "end.removed": "{name} eltávolította Önt a hívásból",
-  "end.transferred": "Egy másik eszközön csatlakozott ehhez a híváshoz",
   "voiceChat.start": "Hangcsevegés",
   "voiceChat.title": "Hangcsevegés",
   "voiceChat.label": "Hangcsevegés ebben a csoportban",

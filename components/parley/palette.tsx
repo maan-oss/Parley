@@ -80,7 +80,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
 
   // The last thing said in a chat, as one line.
   const lastLine = (chatId: string) => {
-    const last = [...(state.messages[chatId] ?? [])].reverse().find((m) => !m.deleted && m.kind !== "system");
+    const last = [...(state.messages[chatId] ?? [])].reverse().find((m) => !m.deleted && m.kind !== "system" && m.kind !== "pin");
     if (!last) return t("chats.palette.noMessages");
     const label: Record<string, string> = {
       text: last.body,

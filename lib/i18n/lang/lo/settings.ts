@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lo: Translation<typeof en> = {
-  "appLock.biometric": "ປົດລັອກດ້ວຍລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
-  "appLock.useBiometric": "ໃຊ້ລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
-  "appLock.biometricReason": "ປົດລັອກ Parley",
-  "import.media.clear": "ລຶບສື່",
-  "import.media.clearTitle": "ລຶບສື່ອອກຈາກອຸປະກອນທັງໝົດຂອງທ່ານບໍ?",
-  "import.media.clearText": "ຮູບພາບ, ວິດີໂອ ແລະ ໄຟລ໌ໃນແຊັດນີ້ຈະຖືກລຶບອອກຈາກອຸປະກອນທັງໝົດຂອງທ່ານ. ຂໍ້ຄວາມຈະຢູ່ຄືເກົ່າ.",
-  "import.media.clearConfirm": "ລຶບສື່",
-  "import.media.cleared": "ລຶບສື່ແລ້ວ",
   "import.contacts.title": "ລາຍຊື່ຈາກໄຟລ໌",
   "import.contacts.text": "ໃຊ້ໄຟລ໌ລາຍຊື່ (.vcf) ຈາກໂທລະສັບ, iCloud ຫຼື Google Contacts ຂອງທ່ານ.",
   "import.contacts.choose": "ເລືອກໄຟລ໌ລາຍຊື່",
@@ -54,18 +46,8 @@ export const lo: Translation<typeof en> = {
   "import.how.title": "ວິທີສົ່ງອອກ",
   "import.how.whatsapp": "ໃນ WhatsApp ເປີດແຊັດ ແລ້ວເລືອກສົ່ງອອກແຊັດ. ເລືອກລວມສື່ເພື່ອນຳເຂົ້າຮູບ ແລະ ຂໍ້ຄວາມສຽງ ຈາກນັ້ນບັນທຶກໄຟລ໌.",
   "import.how.telegram": "ໃນ Telegram Desktop ເລືອກສົ່ງອອກປະຫວັດແຊັດ ແລ້ວເລືອກ JSON. ຈາກນັ້ນເລືອກໄຟລ໌ນັ້ນທີ່ນີ້.",
-  "chats.showUpdates": "ສະແດງອັບເດດ",
-  "chats.showUpdatesOn": "ອັບເດດຈະປາກົດໃນລາຍຊື່ແຊັດຂອງທ່ານ",
-  "chats.showUpdatesOff": "ອັບເດດຖືກເຊື່ອງຈາກລາຍຊື່ແຊັດຂອງທ່ານ",
-  "notify.testAlert": "ສົ່ງການແຈ້ງເຕືອນທົດສອບ",
-  "notify.testAlertSub": "ຈະສົ່ງໃຫ້ອຸປະກອນທຸກເຄື່ອງຂອງທ່ານເຄື່ອງລະໜຶ່ງ",
-  "notify.testAlertOff": "ເປີດການແຈ້ງເຕືອນຂ້າງເທິງກ່ອນ",
-  "notify.testAlertSend": "ສົ່ງ",
-  "notify.testSent": "ສົ່ງການແຈ້ງເຕືອນທົດສອບແລ້ວ. ຄວນຈະມາເຖິງພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.",
-  "notify.testNone": "ຍັງບໍ່ມີອຸປະກອນໃດຖືກຕັ້ງຄ່າສຳລັບການແຈ້ງເຕືອນ.",
-  "notify.testBody": "ການແຈ້ງເຕືອນເຮັດວຽກຢູ່ອຸປະກອນນີ້.",
   "privacy.messagesQuestion": "ໃຜສາມາດສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "ຄົນທີ່ສົ່ງຂໍ້ຄວາມຫາທ່ານບໍ່ໄດ້ຈະຖືກແຈ້ງເມື່ອພະຍາຍາມເລີ່ມແຊັດ.",
   "privacy.noMessagesSub": "ບໍ່ມີໃຜສາມາດເລີ່ມແຊັດກັບທ່ານໄດ້",
   "backup.sub": "ເກັບຂໍ້ຄວາມຂອງທ່ານໄວ້ໃນໄຟລ໌ທີ່ມີແຕ່ລະຫັດຜ່ານຂອງທ່ານເທົ່ານັ້ນທີ່ເປີດໄດ້",
   "backup.saveTitle": "ບັນທຶກການສຳຮອງຂໍ້ມູນ",
@@ -83,14 +65,134 @@ export const lo: Translation<typeof en> = {
   "backup.restoring": "ກຳລັງກູ້ຄືນ…",
   "backup.restored_one": "ກູ້ຄືນ {count} ຂໍ້ຄວາມແລ້ວ. ກຳລັງໂຫຼດໃໝ່…",
   "backup.restored_other": "ກູ້ຄືນ {count} ຂໍ້ຄວາມແລ້ວ. ກຳລັງໂຫຼດໃໝ່…",
-  back: "ກັບໄປການຕັ້ງຄ່າ",
-  title: "ການຕັ້ງຄ່າ",
+  "section.chatBackup": "ການສຳຮອງຂໍ້ມູນແຊັດ",
+  "chatBackup.row": "ການສຳຮອງຂໍ້ມູນແຊັດ",
+  "chatBackup.rowOff": "ປິດ",
+  "chatBackup.rowLast": "ສຳຮອງຂໍ້ມູນຄັ້ງລ່າສຸດ: {when}",
+  "chatBackup.rowNone": "ເປີດຢູ່, ການສຳຮອງຂໍ້ມູນຄັ້ງທຳອິດຍັງບໍ່ສຳເລັດ",
+  "chatBackup.offTitle": "ສຳຮອງຂໍ້ມູນແຊັດຂອງທ່ານ",
+  "chatBackup.offBody": "ເອົາຂໍ້ຄວາມຂອງທ່ານຄືນມາໄດ້ຖ້າໂທລະສັບເສຍ ຫຼື ປ່ຽນເຄື່ອງ, ໂດຍບໍ່ຕ້ອງໃຊ້ອຸປະກອນອື່ນ. ມີແຕ່ກະແຈກູ້ຄືນ ຫຼື passkey ຂອງທ່ານເທົ່ານັ້ນທີ່ເປີດການສຳຮອງຂໍ້ມູນໄດ້. Parley ເປີດບໍ່ໄດ້.",
+  "chatBackup.turnOn": "ເປີດການສຳຮອງຂໍ້ມູນ",
+  "chatBackup.onTitle": "ແຊັດຂອງທ່ານຖືກສຳຮອງຂໍ້ມູນແລ້ວ",
+  "chatBackup.noneYetTitle": "ເປີດການສຳຮອງຂໍ້ມູນຢູ່",
+  "chatBackup.noneYet": "ການສຳຮອງຂໍ້ມູນຄັ້ງທຳອິດຍັງບໍ່ສຳເລັດ.",
+  "chatBackup.lastBackup": "ສຳຮອງຂໍ້ມູນຄັ້ງລ່າສຸດ",
+  "chatBackup.size": "ຂະໜາດ",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "ສຳຮອງຈາກອຸປະກອນນີ້",
+  "chatBackup.madeOn": "ສຳຮອງຈາກ {device}",
+  "chatBackup.otherDevice": "{device} ເປັນຜູ້ສຳຮອງຂໍ້ມູນຂອງທ່ານ. ສຳຮອງຂໍ້ມູນດຽວນີ້ເພື່ອໃຫ້ອຸປະກອນນີ້ສຳຮອງແທນ.",
+  "chatBackup.deviceGone": "ອຸປະກອນທີ່ສຳຮອງຂໍ້ມູນຂອງທ່ານອອກຈາກລະບົບແລ້ວ. ສຳຮອງຂໍ້ມູນດຽວນີ້ເພື່ອເຮັດຕໍ່ຈາກອຸປະກອນນີ້.",
+  "chatBackup.olderOnServer": "ເຊີບເວີຂອງ Parley ສະແດງການສຳຮອງຂໍ້ມູນທີ່ເກົ່າກວ່າຄັ້ງລ່າສຸດທີ່ອຸປະກອນນີ້ສ້າງ, ດັ່ງນັ້ນຈຶ່ງຮອດເວລາສຳຮອງຂໍ້ມູນໃໝ່ແລ້ວ.",
+  "chatBackup.backUpNow": "ສຳຮອງຂໍ້ມູນດຽວນີ້",
+  "chatBackup.preparing": "ກຳລັງເຂົ້າລະຫັດຂໍ້ຄວາມຂອງທ່ານ…",
+  "chatBackup.backingUp": "ກຳລັງສຳຮອງຂໍ້ມູນ… {percent}",
+  "chatBackup.sent": "ສົ່ງແລ້ວ {size}, ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "chatBackup.finishing": "ກຳລັງຈະສຳເລັດ…",
+  "chatBackup.doneToast": "ສຳຮອງຂໍ້ມູນແຊັດຂອງທ່ານແລ້ວ.",
+  "chatBackup.settings": "ສຳຮອງຂໍ້ມູນ",
+  "chatBackup.frequency": "ສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ",
+  "chatBackup.daily": "ທຸກມື້",
+  "chatBackup.dailySub": "ມື້ລະຄັ້ງ, ໃນຂະນະທີ່ Parley ເປີດຢູ່",
+  "chatBackup.weekly": "ທຸກອາທິດ",
+  "chatBackup.weeklySub": "ອາທິດລະຄັ້ງ, ໃນຂະນະທີ່ Parley ເປີດຢູ່",
+  "chatBackup.monthly": "ທຸກເດືອນ",
+  "chatBackup.monthlySub": "ເດືອນລະຄັ້ງ, ໃນຂະນະທີ່ Parley ເປີດຢູ່",
+  "chatBackup.off": "ປິດ",
+  "chatBackup.offSub": "ສະເພາະເມື່ອທ່ານແຕະ ສຳຮອງຂໍ້ມູນດຽວນີ້",
+  "chatBackup.videos": "ລວມວິດີໂອ",
+  "chatBackup.videosOn": "ວິດີໂອຫຼິ້ນໄດ້ໃນໂທລະສັບເຄື່ອງໃໝ່",
+  "chatBackup.videosOff": "ວິດີໂອຍັງຖືກລັອກຢູ່ໃນໂທລະສັບເຄື່ອງໃໝ່",
+  "chatBackup.wifi": "ສຳຮອງຂໍ້ມູນຜ່ານ Wi-Fi ເທົ່ານັ້ນ",
+  "chatBackup.wifiOn": "ການສຳຮອງຂໍ້ມູນອັດຕະໂນມັດຈະລໍຖ້າ Wi-Fi",
+  "chatBackup.wifiOff": "ການສຳຮອງຂໍ້ມູນອັດຕະໂນມັດໃຊ້ຂໍ້ມູນມືຖືນຳ",
+  "chatBackup.settingsNote": "ການສຳຮອງຂໍ້ມູນມີຂໍ້ຄວາມຕົວໜັງສືຂອງທ່ານ ແລະ ກະແຈຂອງຮູບ, ວິດີໂອ ແລະ ເອກະສານ. ໄຟລ໌ຈິງຢູ່ໃນເຊີບເວີຂອງ Parley ໃນຮູບແບບເຂົ້າລະຫັດ, ການສຳຮອງຂໍ້ມູນຈຶ່ງມີຂະໜາດນ້ອຍ.",
+  "chatBackup.protection": "ການເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "chatBackup.byKey": "ປ້ອງກັນດ້ວຍກະແຈກູ້ຄືນ",
+  "chatBackup.byKeySub": "ກະແຈ 64 ຫຼັກຂອງທ່ານໃຊ້ເປີດມັນ",
+  "chatBackup.byPasskey": "ປ້ອງກັນດ້ວຍ passkey",
+  "chatBackup.byPasskeySub": "ລາຍນິ້ວມື, ໃບໜ້າ ຫຼື ການລັອກໜ້າຈໍຂອງທ່ານໃຊ້ເປີດມັນ",
+  "chatBackup.protectionNote": "Parley ເປີດການສຳຮອງຂໍ້ມູນຂອງທ່ານ ຫຼື ຣີເຊັດກະແຈບໍ່ໄດ້. ຖ້າບໍ່ມີກະແຈ ຫຼື passkey, ຈະກູ້ຄືນການສຳຮອງຂໍ້ມູນບໍ່ໄດ້.",
+  "chatBackup.changeTitle": "ປ່ຽນການປ້ອງກັນ",
+  "chatBackup.changeKey": "ປ່ຽນກະແຈກູ້ຄືນ",
+  "chatBackup.changeKeySub": "ຮັບກະແຈໃໝ່. ກະແຈເກົ່າຈະໃຊ້ບໍ່ໄດ້ອີກ.",
+  "chatBackup.usePasskey": "ໃຊ້ passkey ແທນ",
+  "chatBackup.usePasskeySub": "ປົດລັອກດ້ວຍລາຍນິ້ວມື, ໃບໜ້າ ຫຼື ການລັອກໜ້າຈໍ",
+  "chatBackup.useKey": "ໃຊ້ກະແຈກູ້ຄືນແທນ",
+  "chatBackup.useKeySub": "ກະແຈ 64 ຫຼັກທີ່ໃຊ້ໄດ້ກັບໂທລະສັບທຸກເຄື່ອງ",
+  "chatBackup.changeNote": "ການສຳຮອງຂໍ້ມູນຂອງທ່ານຈະຖືກເຂົ້າລະຫັດໃໝ່ທັນທີ. ການປ້ອງກັນແບບເກົ່າຈະໃຊ້ບໍ່ໄດ້ເມື່ອສຳເລັດ.",
+  "chatBackup.restoreRow": "ກູ້ຄືນຈາກການສຳຮອງຂໍ້ມູນ",
+  "chatBackup.restoreRowSub": "ເອົາຂໍ້ຄວາມຈາກການສຳຮອງຂໍ້ມູນຂອງທ່ານຄືນມາໃນອຸປະກອນນີ້",
+  "chatBackup.fileGroup": "ໄຟລ໌ສຳຮອງ",
+  "chatBackup.fileRow": "ໄຟລ໌ສຳຮອງ",
+  "chatBackup.turnOff": "ປິດການສຳຮອງຂໍ້ມູນ",
+  "chatBackup.turnOffSub": "ລຶບການສຳຮອງຂໍ້ມູນຂອງທ່ານອອກຈາກເຊີບເວີຂອງ Parley",
+  "chatBackup.turnOffTitle": "ປິດການສຳຮອງຂໍ້ມູນແຊັດບໍ?",
+  "chatBackup.turnOffBody": "ການສຳຮອງຂໍ້ມູນຂອງທ່ານຈະຖືກລຶບອອກຈາກເຊີບເວີຂອງ Parley ທັນທີ. ຂໍ້ຄວາມໃນອຸປະກອນຂອງທ່ານຍັງຢູ່.",
+  "chatBackup.turnOffAction": "ປິດ",
+  "chatBackup.turnedOff": "ປິດການສຳຮອງຂໍ້ມູນແຊັດແລ້ວ. ການສຳຮອງຂໍ້ມູນຂອງທ່ານຖືກລຶບແລ້ວ.",
+  "chatBackup.protectTitle": "ປ້ອງກັນການສຳຮອງຂໍ້ມູນຂອງທ່ານ",
+  "chatBackup.protectBody": "ເລືອກສິ່ງທີ່ໃຊ້ເປີດການສຳຮອງຂໍ້ມູນຂອງທ່ານ. Parley ເປີດບໍ່ໄດ້ ແລະ ຣີເຊັດໃຫ້ທ່ານບໍ່ໄດ້.",
+  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOptionSub": "ລາຍນິ້ວມື, ໃບໜ້າ ຫຼື ການລັອກໜ້າຈໍຂອງທ່ານ. ດີທີ່ສຸດເມື່ອ passkey ຂອງທ່ານຍ້າຍຕາມໄປກັບໂທລະສັບເຄື່ອງໃໝ່.",
+  "chatBackup.passkeyNo": "ໂປຣແກຣມທ່ອງເວັບນີ້ລັອກການສຳຮອງຂໍ້ມູນດ້ວຍ passkey ບໍ່ໄດ້.",
+  "chatBackup.keyOption": "ກະແຈກູ້ຄືນ 64 ຫຼັກ",
+  "chatBackup.keyOptionSub": "ຂຽນໄວ້ ຫຼື ເກັບໄວ້ໃນຕົວຈັດການລະຫັດຜ່ານ. ໃຊ້ໄດ້ກັບໂທລະສັບທຸກເຄື່ອງ.",
+  "chatBackup.recommended": "ແນະນຳ",
+  "chatBackup.continue": "ສືບຕໍ່",
+  "chatBackup.keyTitle": "ກະແຈກູ້ຄືນຂອງທ່ານ",
+  "chatBackup.keyBody": "ຂຽນໄວ້ ຫຼື ບັນທຶກໄວ້ໃນບ່ອນປອດໄພ, ແຍກຈາກໂທລະສັບເຄື່ອງນີ້. ທ່ານຈະຕ້ອງໃຊ້ມັນເພື່ອກູ້ຄືນແຊັດ, ແລະ Parley ສະແດງໃຫ້ເບິ່ງອີກບໍ່ໄດ້.",
+  "chatBackup.keyAria": "ກະແຈກູ້ຄືນ, 16 ກຸ່ມ ກຸ່ມລະ 4 ຫຼັກ",
+  "chatBackup.copy": "ຄັດລອກ",
+  "chatBackup.copied": "ຄັດລອກກະແຈແລ້ວ. ວາງໄວ້ໃນບ່ອນປອດໄພ.",
+  "chatBackup.download": "ບັນທຶກເປັນໄຟລ໌",
+  "chatBackup.saved": "ຂ້ອຍບັນທຶກໄວ້ແລ້ວ",
+  "chatBackup.group": "ກຸ່ມທີ {n}",
+  "chatBackup.groupDigits": "ກຸ່ມທີ {n}: {digits}",
+  "chatBackup.confirmTitle": "ຢືນຢັນກະແຈຂອງທ່ານ",
+  "chatBackup.confirmBody": "ພິມກຸ່ມທີ {a} ແລະ {b} ຂອງກະແຈກູ້ຄືນຂອງທ່ານ ເພື່ອໃຫ້ແນ່ໃຈວ່າທ່ານມີມັນ.",
+  "chatBackup.confirmWrong": "ບໍ່ກົງກັບກະແຈຂອງທ່ານ. ກວດສອງກຸ່ມນັ້ນ ແລ້ວລອງໃໝ່.",
+  "chatBackup.showAgain": "ສະແດງກະແຈ",
+  "chatBackup.confirm": "ເປີດການສຳຮອງຂໍ້ມູນ",
+  "chatBackup.confirmChange": "ໃຊ້ກະແຈໃໝ່",
+  "chatBackup.passkeyWaiting": "ໃຊ້ passkey ຂອງທ່ານເພື່ອລັອກການສຳຮອງຂໍ້ມູນ…",
+  "chatBackup.passkeyName": "ການສຳຮອງຂໍ້ມູນແຊັດ",
+  "chatBackup.keyFileTitle": "ການສຳຮອງຂໍ້ມູນແຊັດ Parley: ກະແຈກູ້ຄືນສຳລັບ @{handle}",
+  "chatBackup.keyFileNote": "ເກັບໄວ້ໃນບ່ອນປອດໄພ, ແຍກຈາກໂທລະສັບຂອງທ່ານ. ມັນເປີດການສຳຮອງຂໍ້ມູນແຊັດຂອງທ່ານ, ແລະ Parley ຣີເຊັດບໍ່ໄດ້.",
+  "chatBackup.restoreTitle": "ກູ້ຄືນແຊັດຂອງທ່ານ",
+  "chatBackup.restoreFrom": "ການສຳຮອງຂໍ້ມູນເມື່ອ {when}",
+  "chatBackup.restoreSize": "{size}, ສຳຮອງຈາກ {device}",
+  "chatBackup.restoreBody": "ໃສ່ກະແຈກູ້ຄືນທີ່ທ່ານບັນທຶກໄວ້ຕອນເປີດການສຳຮອງຂໍ້ມູນ.",
+  "chatBackup.restorePasskeyBody": "ການສຳຮອງຂໍ້ມູນນີ້ຖືກລັອກດ້ວຍ passkey. ໃຊ້ມັນເພື່ອກູ້ຄືນແຊັດຂອງທ່ານ.",
+  "chatBackup.keyLabel": "ກະແຈກູ້ຄືນ",
+  "chatBackup.keyPlaceholder": "64 ຫຼັກ",
+  "chatBackup.keyCount": "{count} ຈາກ 64 ຫຼັກ",
+  "chatBackup.restore": "ກູ້ຄືນ",
+  "chatBackup.restorePasskey": "ກູ້ຄືນດ້ວຍ passkey",
+  "chatBackup.notNow": "ບໍ່ແມ່ນດຽວນີ້",
+  "chatBackup.checking": "ກຳລັງກວດກະແຈຂອງທ່ານ…",
+  "chatBackup.downloading": "{got} ຈາກ {total}",
+  "chatBackup.restoring": "ກຳລັງກູ້ຄືນ… {percent}",
+  "chatBackup.restoredTitle": "ກູ້ຄືນແຊັດແລ້ວ",
+  "chatBackup.restored_one": "ກູ້ຄືນ {count} ຂໍ້ຄວາມຈາກການສຳຮອງຂໍ້ມູນຂອງທ່ານແລ້ວ.",
+  "chatBackup.restored_other": "ກູ້ຄືນ {count} ຂໍ້ຄວາມຈາກການສຳຮອງຂໍ້ມູນຂອງທ່ານແລ້ວ.",
+  "chatBackup.restoredNone": "ທຸກຢ່າງໃນການສຳຮອງຂໍ້ມູນຂອງທ່ານຢູ່ໃນອຸປະກອນນີ້ແລ້ວ.",
+  "chatBackup.restoredNote": "ຂໍ້ຄວາມທີ່ມາຮອດຫຼັງຈາກ {when} ຈະສະແດງ “ກຳລັງລໍຖ້າຂໍ້ຄວາມນີ້” ຈົນກວ່າທ່ານຈະແຕະ ຂໍອີກຄັ້ງ, ເພື່ອໃຫ້ໂທລະສັບຂອງຜູ້ສົ່ງສົ່ງມັນມາອີກຄັ້ງ.",
+  "chatBackup.close": "ແລ້ວ",
+  "chatBackup.unlockTitle": "ສຳຮອງຂໍ້ມູນຈາກອຸປະກອນນີ້",
+  "chatBackup.unlockBody": "ໃສ່ກະແຈກູ້ຄືນຂອງທ່ານຄັ້ງດຽວ ເພື່ອໃຫ້ອຸປະກອນນີ້ສຳຮອງຂໍ້ມູນຂອງທ່ານໄດ້.",
+  "chatBackup.unlockPasskeyBody": "ໃຊ້ passkey ຂອງທ່ານຄັ້ງດຽວ ເພື່ອໃຫ້ອຸປະກອນນີ້ສຳຮອງຂໍ້ມູນຂອງທ່ານໄດ້.",
+  "chatBackup.unlock": "ສືບຕໍ່",
+  "chatBackup.unlockPasskey": "ໃຊ້ passkey",
+  "chatBackup.offerOther": "ທ່ານຍັງອະນຸມັດອຸປະກອນນີ້ໄດ້ໃນໂທລະສັບ ຫຼື ຄອມພິວເຕີທີ່ເຂົ້າສູ່ລະບົບຢູ່ນຳ.",
+  "back": "ກັບໄປການຕັ້ງຄ່າ",
+  "title": "ການຕັ້ງຄ່າ",
   "section.account": "ບັນຊີ",
   "section.privacy": "ຄວາມເປັນສ່ວນຕົວ",
   "section.devices": "ອຸປະກອນທີ່ເຊື່ອມຕໍ່",
   "section.chats": "ແຊັດ",
   "section.notifications": "ການແຈ້ງເຕືອນ",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "ການເຂົ້າເຖິງ",
   "section.storage": "ຂໍ້ມູນຂອງທ່ານ",
   "section.help": "ຊ່ວຍເຫຼືອ ແລະ ກ່ຽວກັບ",
@@ -127,6 +229,26 @@ export const lo: Translation<typeof en> = {
   "profile.hint": "ແຕະທີ່ຊື່, ຂໍ້ຄວາມ ຫຼື ແບນເນີຂອງທ່ານເພື່ອປ່ຽນ.",
   "profile.bannerUpdated": "ອັບເດດແບນເນີແລ້ວ",
   "profile.bannerRemoved": "ລຶບແບນເນີແລ້ວ",
+  "qr.open": "ລະຫັດ QR",
+  "qr.title": "ລະຫັດ QR",
+  "qr.mine": "ລະຫັດຂອງຂ້ອຍ",
+  "qr.scan": "ສະແກນລະຫັດ",
+  "qr.contact": "ຜູ້ຕິດຕໍ່ Parley",
+  "qr.codeLabel": "ລະຫັດ QR ເພື່ອສົ່ງຂໍ້ຄວາມຫາ {name} ໃນ Parley",
+  "qr.private": "ລະຫັດ QR ຂອງທ່ານເປັນສ່ວນຕົວ. ທຸກຄົນທີ່ທ່ານແບ່ງປັນໃຫ້ສາມາດສະແກນມັນເພື່ອສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້, ເຖິງແມ່ນວ່າມີແຕ່ຜູ້ຕິດຕໍ່ຂອງທ່ານທີ່ສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້ກໍຕາມ.",
+  "qr.copyLink": "ຄັດລອກລິ້ງ",
+  "qr.copied": "ຄັດລອກລິ້ງແລ້ວ",
+  "qr.shareText": "ສົ່ງຂໍ້ຄວາມຫາ {name} ໃນ Parley",
+  "qr.reset": "ຣີເຊັດລະຫັດ QR",
+  "qr.resetTitle": "ຣີເຊັດລະຫັດ QR ຂອງທ່ານບໍ?",
+  "qr.resetBody": "ລະຫັດ QR ແລະ ລິ້ງປັດຈຸບັນຂອງທ່ານຈະໃຊ້ບໍ່ໄດ້ອີກ. ທຸກຄົນທີ່ມີມັນຈະຕ້ອງໃຊ້ລະຫັດໃໝ່ຂອງທ່ານ.",
+  "qr.resetAction": "ຣີເຊັດ",
+  "qr.resetDone": "ຣີເຊັດລະຫັດ QR ແລ້ວ",
+  "qr.pointCamera": "ສ່ອງກ້ອງໄປທີ່ລະຫັດ QR ຂອງ Parley",
+  "qr.scanHint": "ສະແກນລະຫັດ QR ຂອງ Parley ຂອງໃຜຜູ້ໜຶ່ງເພື່ອເບິ່ງວ່າແມ່ນໃຜ ແລະ ສົ່ງຂໍ້ຄວາມຫາເຂົາເຈົ້າ.",
+  "qr.fromPhoto": "ສະແກນຈາກຮູບ",
+  "qr.scanAgain": "ສະແກນອີກຄັ້ງ",
+  "qr.reading": "ກຳລັງອ່ານຮູບ…",
   "bump.open": "ແຕະເພື່ອແບ່ງປັນ",
   "bump.title": "ແຕະເພື່ອແບ່ງປັນ",
   "bump.listenTitle": "ແຕະໂທລະສັບເຂົ້າກັນ",
@@ -174,7 +296,7 @@ export const lo: Translation<typeof en> = {
   "passkeys.removed": "ລຶບ passkey ແລ້ວ",
   "passkeys.added": "ເພີ່ມ passkey ແລ້ວ",
   "passkeys.unsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດໃຊ້ passkey ໄດ້.",
-  "passkeys.defaultName": "Passkey",
+  "passkeys.defaultName": "Passkey", // en
   "twoStep.turnedOn": "ການຢືນຢັນສອງຂັ້ນຕອນເປີດຢູ່",
   "twoStep.turnedOff": "ການຢືນຢັນສອງຂັ້ນຕອນປິດຢູ່",
   "twoStep.checking": "ກຳລັງກວດສອບ…",
@@ -183,7 +305,7 @@ export const lo: Translation<typeof en> = {
   "twoStep.passwordLabel": "ລະຫັດຜ່ານເພື່ອປິດການຢືນຢັນສອງຂັ້ນຕອນ",
   "twoStep.turnOff": "ປິດ",
   "twoStep.turnOffButton": "ປິດການຢືນຢັນສອງຂັ້ນຕອນ",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "ເພີ່ມກະແຈນີ້ໃນແອບຢືນຢັນ, ແລ້ວໃສ່ລະຫັດ 6 ຕົວເລກທີ່ມັນສະແດງ.",
   "twoStep.copyKey": "ຄັດລອກກະແຈຕັ້ງຄ່າ",
   "twoStep.keyCopied": "ຄັດລອກກະແຈຕັ້ງຄ່າແລ້ວ",
   "twoStep.codePlaceholder": "ລະຫັດ 6 ຕົວເລກ",
@@ -215,17 +337,27 @@ export const lo: Translation<typeof en> = {
   "visibility.nobody": "ບໍ່ມີໃຜ",
   "privacy.lastSeen": "ເຫັນອອນລາຍຄັ້ງສຸດທ້າຍ",
   "privacy.lastSeenQuestion": "ໃຜສາມາດເຫັນເວລາທີ່ທ່ານອອນລາຍຄັ້ງສຸດທ້າຍ",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "ການເລືອກ ບໍ່ມີໃຜ ຈະເຊື່ອງເວລາອອນລາຍຄັ້ງສຸດທ້າຍຂອງຄົນອື່ນຈາກທ່ານນຳ.",
   "privacy.photo": "ຮູບໂປຣໄຟລ໌",
   "privacy.photoQuestion": "ໃຜສາມາດເຫັນຮູບໂປຣໄຟລ໌ຂອງທ່ານ",
   "privacy.about": "ກ່ຽວກັບ",
   "privacy.aboutQuestion": "ໃຜສາມາດເຫັນຂໍ້ຄວາມກ່ຽວກັບທ່ານ",
   "privacy.groups": "ກຸ່ມ",
   "privacy.groupsQuestion": "ໃຜສາມາດເພີ່ມທ່ານເຂົ້າກຸ່ມ",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "ຄົນທີ່ເພີ່ມທ່ານເຂົ້າກຸ່ມບໍ່ໄດ້ ສາມາດສົ່ງລິ້ງໃຫ້ທ່ານເຂົ້າຮ່ວມແທນໄດ້.",
   "privacy.calls": "ການໂທ",
+  "privacy.callFiltering": "ການໂທຈາກຄົນທີ່ບໍ່ຮູ້ຈັກ",
+  "privacy.callFilteringNote": "ການໂທຈາກຜູ້ຕິດຕໍ່ຂອງທ່ານຈະດັງສະເໝີ.",
+  "privacy.filterNever": "ດັງຕາມປົກກະຕິ",
+  "privacy.filterNeverSub": "ທຸກຄົນທີ່ສາມາດໂທຫາທ່ານໄດ້ຈະດັງຕາມປົກກະຕິ.",
+  "privacy.filterAsk": "ຖາມວ່າເຂົາເຈົ້າໂທມາເພື່ອຫຍັງ",
+  "privacy.filterAskSub": "ເຂົາເຈົ້າບອກວ່າຕົນເອງແມ່ນໃຜ ແລະ ໂທມາເຮັດຫຍັງ ກ່ອນທີ່ສາຍຈະດັງ.",
   "privacy.silenceCalls": "ປິດສຽງຜູ້ໂທທີ່ບໍ່ຮູ້ຈັກ",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "ສາຍຈະບໍ່ດັງ ແລະ ສະແດງເປັນສາຍທີ່ບໍ່ໄດ້ຮັບ.",
+  "privacy.protectIp": "ປົກປ້ອງທີ່ຢູ່ IP ໃນການໂທ",
+  "privacy.protectIpSub": "ການໂທຜ່ານຣີເລຂອງ Parley, ທີ່ຢູ່ IP ຂອງທ່ານຈຶ່ງຖືກເຊື່ອງໄວ້.",
+  "privacy.cameraEffects": "ອະນຸຍາດເອັບເຟັກກ້ອງ",
+  "privacy.cameraEffectsSub": "ຟິວເຕີ ແລະ ພື້ນຫຼັງໃນການໂທວິດີໂອ.",
   "privacy.messages": "ຂໍ້ຄວາມ",
   "privacy.readReceipts": "ການຢືນຢັນການອ່ານ",
   "privacy.readReceiptsSub": "ເຄື່ອງໝາຍສີຟ້າເມື່ອທ່ານອ່ານຂໍ້ຄວາມແລ້ວ",
@@ -268,11 +400,14 @@ export const lo: Translation<typeof en> = {
   "chats.timerOffSub": "ປິດຢູ່. ແຊັດໃໝ່ຈະເກັບຂໍ້ຄວາມຂອງມັນໄວ້",
   "chats.timerOn": "ແຊັດໃໝ່ຈະເລີ່ມດ້ວຍ {length}",
   "chats.timerOff": "ແຊັດໃໝ່ຈະເກັບຂໍ້ຄວາມຂອງມັນໄວ້",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "ແຕ່ລະແຊັດປ່ຽນຕົວຕັ້ງເວລາຂອງຕົນເອງໄດ້ຈາກໜ້າຂໍ້ມູນຂອງແຊັດ.",
   "chats.archive": "ເກັບໄວ້",
   "chats.keepArchived": "ເກັບແຊັດໄວ້ຕໍ່ໄປ",
   "chats.keepArchivedOn": "ຂໍ້ຄວາມໃໝ່ຈະບໍ່ເອົາອອກຈາກທີ່ເກັບໄວ້",
   "chats.keepArchivedOff": "ຂໍ້ຄວາມໃໝ່ຈະເອົາກັບຄືນມາ",
+  "chats.showUpdates": "ສະແດງອັບເດດ",
+  "chats.showUpdatesOn": "ອັບເດດຈະປາກົດໃນລາຍຊື່ແຊັດຂອງທ່ານ",
+  "chats.showUpdatesOff": "ອັບເດດຖືກເຊື່ອງຈາກລາຍຊື່ແຊັດຂອງທ່ານ",
   "chats.links": "ລິ້ງ",
   "chats.linkPreviews": "ຕົວຢ່າງລິ້ງ",
   "chats.linkPreviewsOn": "ບັດສຳລັບລິ້ງເວັບໃນແຊັດ",
@@ -280,8 +415,8 @@ export const lo: Translation<typeof en> = {
   "chats.voiceTranscripts": "ຂໍ້ຄວາມຖອດຈາກຂໍ້ຄວາມສຽງ",
   "chats.voiceTranscriptsOn": "ຂໍ້ຄວາມສຽງຈະມີສະບັບທີ່ເປັນຕົວໜັງສືສົ່ງໄປພ້ອມກັນ.",
   "chats.voiceTranscriptsOff": "ຂໍ້ຄວາມສຽງຈະຖືກສົ່ງໂດຍບໍ່ມີສະບັບທີ່ເປັນຕົວໜັງສື.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome ແລະ Edge ສົ່ງສຽງໄປຫາບໍລິການສຽງຂອງເຂົາເຈົ້າ. ໂປຣແກຣມທ່ອງເວັບອື່ນບໍ່ສົ່ງຂໍ້ຄວາມໃດໆ.",
+  "chats.linkPreviewsNote": "ເຊີບເວີຂອງ Parley ດຶງຂໍ້ມູນຈາກແຕ່ລະລິ້ງຄັ້ງດຽວເພື່ອສ້າງບັດ.",
   "chats.history": "ປະຫວັດ",
   "chats.clearAll": "ລຶບແຊັດທັງໝົດ",
   "chats.clearAllSub": "ລ້າງທຸກແຊັດ. ແຊັດຈະຍັງຢູ່ໃນລາຍຊື່ຂອງທ່ານ.",
@@ -301,6 +436,7 @@ export const lo: Translation<typeof en> = {
   "locked.changePinSub": "PIN ທີ່ເປີດແຊັດທີ່ລັອກທັງໝົດ",
   "locked.turnOff": "ປິດການລັອກແຊັດ",
   "locked.turnOffSub": "ປົດລັອກທຸກແຊັດ ແລະ ລືມ PIN",
+  "locked.note": "ການລັອກແຊັດຈະເຊື່ອງແຊັດຈາກໜ້າຈໍຂອງທ່ານ, ແລະ ການແຈ້ງເຕືອນຂອງມັນຈະບໍ່ສະແດງຊື່ ຫຼື ຂໍ້ຄວາມ. ແຊັດທີ່ລັອກໄວ້ຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງຄືກັບແຊັດອື່ນໆ; PIN ພຽງແຕ່ເຊື່ອງມັນໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ.",
   "locked.currentPin": "ໃສ່ PIN ປັດຈຸບັນຂອງທ່ານ",
   "locked.currentPinHint": "PIN ທີ່ທ່ານໃຊ້ເປີດແຊັດທີ່ລັອກໄວ້.",
   "locked.newPin": "ເລືອກ PIN ໃໝ່",
@@ -315,6 +451,13 @@ export const lo: Translation<typeof en> = {
   "notify.pushOff": "ການແຈ້ງເຕືອນປິດສຳລັບໂປຣແກຣມທ່ອງເວັບນີ້",
   "notify.closedOn": "ເປີດສຳລັບໂປຣແກຣມທ່ອງເວັບນີ້, ເຖິງແມ່ນ Parley ປິດຢູ່",
   "notify.closedOff": "ຮັບຂໍ້ຄວາມ ແລະ ການໂທໃນໂປຣແກຣມທ່ອງເວັບນີ້ເມື່ອ Parley ປິດຢູ່",
+  "notify.testAlert": "ສົ່ງການແຈ້ງເຕືອນທົດສອບ",
+  "notify.testAlertSub": "ຈະສົ່ງໃຫ້ອຸປະກອນທຸກເຄື່ອງຂອງທ່ານເຄື່ອງລະໜຶ່ງ",
+  "notify.testAlertOff": "ເປີດການແຈ້ງເຕືອນຂ້າງເທິງກ່ອນ",
+  "notify.testAlertSend": "ສົ່ງ",
+  "notify.testSent": "ສົ່ງການແຈ້ງເຕືອນທົດສອບແລ້ວ. ຄວນຈະມາເຖິງພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.",
+  "notify.testNone": "ຍັງບໍ່ມີອຸປະກອນໃດຖືກຕັ້ງຄ່າສຳລັບການແຈ້ງເຕືອນ.",
+  "notify.testBody": "ການແຈ້ງເຕືອນເຮັດວຽກຢູ່ອຸປະກອນນີ້.",
   "notify.blocked": "ຖືກບລັອກໃນການຕັ້ງຄ່າເວັບໄຊຂອງໂປຣແກຣມທ່ອງເວັບ",
   "notify.closedUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດສະແດງການແຈ້ງເຕືອນເມື່ອ Parley ປິດຢູ່",
   "notify.messages": "ຂໍ້ຄວາມ",
@@ -323,101 +466,7 @@ export const lo: Translation<typeof en> = {
   "notify.groupsSub": "ຂໍ້ຄວາມໃໝ່ໃນກຸ່ມ ແລະ ປະກາດ",
   "notify.calls": "ການໂທ",
   "notify.callsSub": "ການໂທສຽງ ແລະ ວິດີໂອທີ່ເຂົ້າມາ",
-  "notify.previews": "ສະແດງຕົວຢ່າງ",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "ສຽງ",
-  "notify.soundsSub": "ມີສຽງກັບທຸກການແຈ້ງເຕືອນ",
-  "notify.permGranted": "ເປີດຢູ່ໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນແທັບອື່ນ",
-  "notify.permUnsupported": "ບໍ່ຮອງຮັບໃນໂປຣແກຣມທ່ອງເວັບນີ້",
-  "notify.permDefault": "ອະນຸຍາດໃຫ້ການແຈ້ງເຕືອນສະແດງເມື່ອທ່ານຢູ່ບ່ອນອື່ນ",
-  "notify.desktop": "ການແຈ້ງເຕືອນເທິງຄອມພິວເຕີ",
-  "notify.allow": "ອະນຸຍາດ",
-  "notify.on": "ເປີດ",
-  "notify.off": "ປິດ",
-  "notify.closed": "ການແຈ້ງເຕືອນເມື່ອ Parley ປິດຢູ່",
-  "notify.sendFor": "ສົ່ງການແຈ້ງເຕືອນໃຫ້ຂ້ອຍສຳລັບ",
-  "notify.tone": "ສຽງຂໍ້ຄວາມ",
-  "notify.play": "ຫຼິ້ນ {tone}",
-  "notify.toneOn": "ຈະດັງເມື່ອມີຂໍ້ຄວາມມາຮອດໃນຂະນະທີ່ Parley ເປີດຢູ່, ນອກຈາກແຊັດນັ້ນຈະຢູ່ໜ້າຈໍ ຫຼື ປິດສຽງ.",
-  "notify.toneOff": "ສຽງປິດຢູ່, ດັ່ງນັ້ນຂໍ້ຄວາມຈະມາຮອດແບບງຽບ. ເປີດ ສຽງ ຂ້າງເທິງເພື່ອໄດ້ຍິນສຽງນີ້.",
-  "notify.footer": "ການແຈ້ງເຕືອນເທິງຄອມພິວເຕີສະແດງໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນແທັບເບື້ອງຫຼັງ. ການແຈ້ງເຕືອນເມື່ອ Parley ປິດຢູ່ຖືກຕັ້ງຄ່າຕໍ່ໂປຣແກຣມທ່ອງເວັບ. ໃນ iPhone ແລະ iPad, ໃຫ້ເພີ່ມ Parley ໄປໜ້າຈໍຫຼັກກ່ອນ, ແລ້ວຈຶ່ງເປີດມັນຢູ່ບ່ອນນັ້ນ.",
-  "tone.glass": "ແກ້ວ",
-  "tone.glassHint": "ສອງສຽງແຕະທີ່ສົດໃສ",
-  "tone.pop": "ປ໊ອບ",
-  "tone.popHint": "ສຽງດັງຂຶ້ນແບບໄວໆ",
-  "tone.chime": "ລະຄັງ",
-  "tone.chimeHint": "ສາມໂນດທີ່ສູງຂຶ້ນ",
-  "tone.drop": "ຢອດ",
-  "tone.dropHint": "ສຽງຢອດນ້ຳທີ່ຕົກລົງ",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "ເກັບໄວ້ສຳລັບບັນຊີຂອງທ່ານ",
-  "storage.chats": "ແຊັດ",
-  "storage.texts": "ຂໍ້ຄວາມຕົວໜັງສື",
-  "storage.media": "ຮູບ, ຂໍ້ຄວາມສຽງ ແລະ ສະຕິກເກີ",
-  "storage.documents": "ເອກະສານ",
-  "storage.none": "ບໍ່ມີ",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "ສະຖານະ",
-  "storage.statusesValue": "{mine} ຂອງທ່ານ · {others} ຈາກຄົນອື່ນ",
-  "storage.calls": "ລາຍການບັນທຶກການໂທ",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "ການເຄື່ອນໄຫວ ແລະ ຄວາມຄົມຊັດ",
-  "a11y.reduceMotion": "ຫຼຸດການເຄື່ອນໄຫວ",
-  "a11y.reduceMotionSub": "ປິດອະນິເມຊັນສ່ວນໃຫຍ່",
-  "a11y.highContrast": "ຄວາມຄົມຊັດສູງ",
-  "a11y.highContrastSub": "ເສັ້ນຂອບ ແລະ ຕົວໜັງສືທີ່ຊັດເຈນຂຶ້ນ",
-  "a11y.textSize": "ຂະໜາດຕົວໜັງສື",
-  "a11y.sizeDefault": "ປົກກະຕິ",
-  "a11y.sizeLarger": "ໃຫຍ່ຂຶ້ນ",
-  "a11y.sizeLargest": "ໃຫຍ່ທີ່ສຸດ",
-  "a11y.textNote": "ຕົວໜັງສືຈະໃຫຍ່ຂຶ້ນທົ່ວແອັບ.",
-  "help.shortcutsSub": "ຄົ້ນຫາ, ແຊັດໃໝ່, ທີ່ເກັບໄວ້, ການສົ່ງ",
-  "help.questions": "ຄຳຖາມທົ່ວໄປ",
-  "help.q1": "ຈະຊອກຫາຄົນໄດ້ແນວໃດ?",
-  "help.a1": "ແຕະປຸ່ມຂຽນໃນແຊັດ ແລ້ວຄົ້ນຫາດ້ວຍຊື່, ຊື່ຜູ້ໃຊ້ ຫຼື ເບີໂທລະສັບ. ຈະມີພຽງຄົນທີ່ມີບັນຊີ Parley ເທົ່ານັ້ນທີ່ປາກົດ.",
-  "help.q2": "ຈະເລີ່ມກຸ່ມໄດ້ແນວໃດ?",
-  "help.a2": "ແຕະປຸ່ມຂຽນ, ເລືອກ ກຸ່ມໃໝ່, ເລືອກຄົນ, ແລ້ວຕັ້ງຊື່ໃຫ້ກຸ່ມ.",
-  "help.q3": "ຊຸມຊົນແມ່ນຫຍັງ?",
-  "help.a3": "ຊຸມຊົນມີຊ່ອງປະກາດທີ່ມີແຕ່ຜູ້ດູແລທີ່ໂພສໄດ້, ແລະ ກຸ່ມໃດໆທີ່ສະມາຊິກເລີ່ມ. ເຂົ້າຮ່ວມໜຶ່ງໄດ້ຈາກ ຊຸມຊົນ.",
-  "help.q4": "ການໂທທີ່ນັດໄວ້ເຮັດວຽກແນວໃດ?",
-  "help.q5": "ການໂທກຸ່ມເຮັດວຽກແນວໃດ?",
-  "help.q6": "ຈະເຊື່ອງແຊັດໄດ້ແນວໃດ?",
-  "help.a6": "ເປີດໜ້າຂໍ້ມູນຂອງມັນ ແລ້ວເປີດ ການລັອກແຊັດ. ມັນຈະຍ້າຍໄປ ແຊັດທີ່ລັອກໄວ້ ເທິງສຸດຂອງແຊັດ, ເຊິ່ງເປີດດ້ວຍ PIN ຂອງທ່ານ.",
-  "help.version": "Parley {version}",
-  "home.pick": "ເລືອກໝວດເພື່ອເບິ່ງ ແລະ ປ່ຽນການຕັ້ງຄ່າຂອງມັນ.",
-  // ການຕັ້ງຄ່າ → ແຊັດ ແລະ ແຜງຮູບແບບແຊັດ (pickers.tsx): ແຖວຫົວຂໍ້, ແລະ ຮູບຂອງທ່ານເອງເປັນຫົວຂໍ້.
-  "chats.theme": "ຫົວຂໍ້ແຊັດ",
-  "wallpaper.plain": "ທຳມະດາ",
-  "wallpaper.photo": "ຮູບຂອງທ່ານ",
-  "wallpaper.upload": "ອັບໂຫຼດຮູບ",
-  "wallpaper.change": "ປ່ຽນຮູບ",
-  "wallpaper.uploading": "ກຳລັງອັບໂຫຼດຮູບ…",
-  "wallpaper.photoSet": "ຕັ້ງຮູບເປັນຫົວຂໍ້ແຊັດແລ້ວ",
-  "wallpaper.photoRemoved": "ລຶບຮູບແລ້ວ",
-  "wallpaper.remove": "ລຶບຮູບ",
-  // ການຕັ້ງຄ່າ → ຄວາມເປັນສ່ວນຕົວ: ໃຜເຫັນຫຍັງ (ແຕ່ລະແຖວເປີດທາງເລືອກຂອງມັນ), ແລະ ຄົນທີ່ທ່ານບລັອກ.
-  "privacy.seen": "ຄົນອື່ນເຫັນຫຍັງ",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "ທຸກຄົນໃນ Parley",
-  "privacy.contactsSub": "ຄົນທີ່ທ່ານໄດ້ສົນທະນາ ຫຼື ໂທຫາ",
-  "privacy.hiddenSub": "ເຊື່ອງຈາກທຸກຄົນ",
-  "privacy.noAddSub": "ບໍ່ມີໃຜສາມາດເພີ່ມທ່ານໄດ້",
-  "privacy.photoNote": "ຄົນທີ່ບໍ່ສາມາດເຫັນຮູບຂອງທ່ານຈະເຫັນຕົວອັກສອນຊື່ຂອງທ່ານແທນ.",
-  "privacy.blockedTitle": "ບລັອກແລ້ວ",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "ເພື່ອບລັອກໃຜຜູ້ໜຶ່ງ, ເປີດໜ້າຂໍ້ມູນແຊັດຂອງເຂົາເຈົ້າ.",
-  "privacy.unblock": "ປົດບລັອກ",
-  "privacy.unblockName": "ປົດບລັອກ {name}",
-  "notify.style": "ຮູບແບບການແຈ້ງເຕືອນ",
-  "notify.reactions": "ການຕອບສະໜອງ",
-  "notify.reactionsSub": "ເມື່ອມີຄົນຕອບສະໜອງຂໍ້ຄວາມຂອງທ່ານ",
-  "chats.callLog": "ປະຫວັດການໂທ",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "ປະຫວັດການໂທຈະຖືກເກັບໄວ້ຈົນກວ່າຈະລຶບ",
-  "chats.callLogOn": "ບັນທຶກການໂທຈະຖືກລຶບຫຼັງຈາກ {length}",
-  "chats.fullQuality": "ສົ່ງຮູບໃນຄຸນນະພາບເຕັມ",
-  "chats.fullQualitySub": "ຮູບຮັກສາຂະໜາດ ແລະ ລາຍລະອຽດຂອງມັນໄວ້",
+  "clockOff": "ໂມງຂອງອຸປະກອນທ່ານຜິດໄປ {minutes} ນາທີ, ສະນັ້ນເວລາໃນຂໍ້ຄວາມທີ່ທ່ານສົ່ງອາດຜິດໄດ້. ເປີດວັນທີ ແລະ ເວລາອັດຕະໂນມັດໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.",
   "appLock.title": "ລັອກແອັບ",
   "appLock.note": "ຂໍ PIN ເພື່ອເປີດ Parley ໃນອຸປະກອນນີ້. ນີ້ບໍ່ແມ່ນການລັອກໂທລະສັບຂອງທ່ານ. ມັນຖືກເກັບໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ ແລະ ລັອກໜ້າຈໍ; ແຊັດຈະຢູ່ຄືເກົ່າ.",
   "appLock.onSub": "ເປີດ. Parley ຂໍ PIN ຂອງມັນຫຼັງຈາກທີ່ທ່ານບໍ່ຢູ່ໄລຍະໜຶ່ງ",
@@ -445,13 +494,61 @@ export const lo: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley ຖືກລັອກຢູ່",
   "appLock.lockedSub": "ໃສ່ PIN ລັອກແອັບເພື່ອເປີດ",
   "appLock.unlock": "ປົດລັອກ",
-  "clockOff": "ໂມງຂອງອຸປະກອນທ່ານຜິດໄປ {minutes} ນາທີ, ສະນັ້ນເວລາໃນຂໍ້ຄວາມທີ່ທ່ານສົ່ງອາດຜິດໄດ້. ເປີດວັນທີ ແລະ ເວລາອັດຕະໂນມັດໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.",
-  "home.invite": "ເຊີນໝູ່",
-  "home.inviteSub": "ສົ່ງລິ້ງ Parley ໃຫ້ຜູ້ໃດຜູ້ໜຶ່ງ",
-  "home.inviteText": "ມາຮ່ວມໃຊ້ Parley ນຳກັນ",
-  "help.feedbackSub": "ບອກທີມວ່າຫຍັງໃຊ້ໄດ້ດີ ແລະ ຫຍັງບໍ່ໄດ້",
-  "help.privacy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
-  "help.privacySub": "Parley ຈັດການຂໍ້ມູນຂອງທ່ານແນວໃດ",
+  "appLock.biometric": "ປົດລັອກດ້ວຍລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
+  "appLock.useBiometric": "ໃຊ້ລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
+  "appLock.biometricReason": "ປົດລັອກ Parley",
+  "import.media.clear": "ລຶບສື່",
+  "import.media.clearTitle": "ລຶບສື່ອອກຈາກອຸປະກອນທັງໝົດຂອງທ່ານບໍ?",
+  "import.media.clearText": "ຮູບພາບ, ວິດີໂອ ແລະ ໄຟລ໌ໃນແຊັດນີ້ຈະຖືກລຶບອອກຈາກອຸປະກອນທັງໝົດຂອງທ່ານ. ຂໍ້ຄວາມຈະຢູ່ຄືເກົ່າ.",
+  "import.media.clearConfirm": "ລຶບສື່",
+  "import.media.cleared": "ລຶບສື່ແລ້ວ",
+  "chats.callLog": "ປະຫວັດການໂທ",
+  "chats.fullQuality": "ສົ່ງຮູບໃນຄຸນນະພາບເຕັມ",
+  "chats.fullQualitySub": "ຮູບຮັກສາຂະໜາດ ແລະ ລາຍລະອຽດຂອງມັນໄວ້",
+  "chats.callLogOff": "ປະຫວັດການໂທຈະຖືກເກັບໄວ້ຈົນກວ່າຈະລຶບ",
+  "chats.callLogOn": "ບັນທຶກການໂທຈະຖືກລຶບຫຼັງຈາກ {length}",
+  "chats.callLogNote": "ການໂທທີ່ເກົ່າກວ່ານັ້ນຈະຖືກລຶບອັດຕະໂນມັດ.",
+  "notify.reactions": "ການຕອບສະໜອງ",
+  "notify.reactionsSub": "ເມື່ອມີຄົນຕອບສະໜອງຂໍ້ຄວາມຂອງທ່ານ",
+  "notify.previews": "ສະແດງຕົວຢ່າງ",
+  "notify.previewsSub": "ສະແດງເນື້ອຫາຂອງຂໍ້ຄວາມໃໝ່ໃນການແຈ້ງເຕືອນ",
+  "notify.sounds": "ສຽງ",
+  "notify.soundsSub": "ມີສຽງກັບທຸກການແຈ້ງເຕືອນ",
+  "notify.permGranted": "ເປີດຢູ່ໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນແທັບອື່ນ",
+  "notify.permUnsupported": "ບໍ່ຮອງຮັບໃນໂປຣແກຣມທ່ອງເວັບນີ້",
+  "notify.permDefault": "ອະນຸຍາດໃຫ້ການແຈ້ງເຕືອນສະແດງເມື່ອທ່ານຢູ່ບ່ອນອື່ນ",
+  "notify.desktop": "ການແຈ້ງເຕືອນເທິງຄອມພິວເຕີ",
+  "notify.allow": "ອະນຸຍາດ",
+  "notify.on": "ເປີດ",
+  "notify.off": "ປິດ",
+  "notify.closed": "ການແຈ້ງເຕືອນເມື່ອ Parley ປິດຢູ່",
+  "notify.sendFor": "ສົ່ງການແຈ້ງເຕືອນໃຫ້ຂ້ອຍສຳລັບ",
+  "notify.tone": "ສຽງຂໍ້ຄວາມ",
+  "notify.play": "ຫຼິ້ນ {tone}",
+  "notify.toneOn": "ຈະດັງເມື່ອມີຂໍ້ຄວາມມາຮອດໃນຂະນະທີ່ Parley ເປີດຢູ່, ນອກຈາກແຊັດນັ້ນຈະຢູ່ໜ້າຈໍ ຫຼື ປິດສຽງ.",
+  "notify.toneOff": "ສຽງປິດຢູ່, ດັ່ງນັ້ນຂໍ້ຄວາມຈະມາຮອດແບບງຽບ. ເປີດ ສຽງ ຂ້າງເທິງເພື່ອໄດ້ຍິນສຽງນີ້.",
+  "notify.footer": "ການແຈ້ງເຕືອນເທິງຄອມພິວເຕີສະແດງໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນແທັບເບື້ອງຫຼັງ. ການແຈ້ງເຕືອນເມື່ອ Parley ປິດຢູ່ຖືກຕັ້ງຄ່າຕໍ່ໂປຣແກຣມທ່ອງເວັບ. ໃນ iPhone ແລະ iPad, ໃຫ້ເພີ່ມ Parley ໄປໜ້າຈໍຫຼັກກ່ອນ, ແລ້ວຈຶ່ງເປີດມັນຢູ່ບ່ອນນັ້ນ.",
+  "tone.glass": "ແກ້ວ",
+  "tone.glassHint": "ສອງສຽງແຕະທີ່ສົດໃສ",
+  "tone.pop": "ປ໊ອບ",
+  "tone.popHint": "ສຽງດັງຂຶ້ນແບບໄວໆ",
+  "tone.chime": "ລະຄັງ",
+  "tone.chimeHint": "ສາມໂນດທີ່ສູງຂຶ້ນ",
+  "tone.drop": "ຢອດ",
+  "tone.dropHint": "ສຽງຢອດນ້ຳທີ່ຕົກລົງ",
+  "tone.silent": "ງຽບ",
+  "tone.silentHint": "ບໍ່ມີສຽງ",
+  "storage.saved": "ເກັບໄວ້ສຳລັບບັນຊີຂອງທ່ານ",
+  "storage.chats": "ແຊັດ",
+  "storage.texts": "ຂໍ້ຄວາມຕົວໜັງສື",
+  "storage.media": "ຮູບ, ຂໍ້ຄວາມສຽງ ແລະ ສະຕິກເກີ",
+  "storage.documents": "ເອກະສານ",
+  "storage.none": "ບໍ່ມີ",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "ສະຖານະ",
+  "storage.statusesValue": "{mine} ຂອງທ່ານ · {others} ຈາກຄົນອື່ນ",
+  "storage.calls": "ລາຍການບັນທຶກການໂທ",
+  "storage.note": "ແຊັດຢູ່ໃນເຊີບເວີຂອງ Parley, ດັ່ງນັ້ນທຸກອຸປະກອນທີ່ທ່ານເຂົ້າສູ່ລະບົບຈະສະແດງແຊັດເຫຼົ່ານັ້ນ.",
   "storage.sent": "ສົ່ງແລ້ວ",
   "storage.received": "ໄດ້ຮັບແລ້ວ",
   "storage.mediaSent": "ຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ໄຟລ໌ທີ່ສົ່ງແລ້ວ",
@@ -459,313 +556,222 @@ export const lo: Translation<typeof en> = {
   "storage.lessData": "ໃຊ້ຂໍ້ມູນໜ້ອຍລົງສຳລັບການໂທ",
   "storage.lessDataOn": "ຄຸນນະພາບຕ່ຳລົງ, ຂໍ້ມູນໜ້ອຍລົງ",
   "storage.lessDataOff": "ຄຸນນະພາບເຕັມ",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "ຫຼຸດຄຸນນະພາບການໂທເພື່ອໃຫ້ການໂທໃຊ້ຂໍ້ມູນມືຖືໜ້ອຍລົງ.",
   "storage.usage": "ການໃຊ້ເຄືອຂ່າຍ",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "ປົກປ້ອງທີ່ຢູ່ IP ໃນການໂທ",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "ອະນຸຍາດເອັບເຟັກກ້ອງ",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "ການໂທຈາກຄົນທີ່ບໍ່ຮູ້ຈັກ",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "ດັງຕາມປົກກະຕິ",
-  "privacy.filterNeverSub": "ທຸກຄົນທີ່ສາມາດໂທຫາທ່ານໄດ້ຈະດັງຕາມປົກກະຕິ.",
-  "privacy.filterAsk": "ຖາມວ່າເຂົາເຈົ້າໂທມາເພື່ອຫຍັງ",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "ນັບຕັ້ງແຕ່ {date}. ບໍ່ລວມການໂທ.",
+  "storage.resetUsage": "ຣີເຊັດສະຖິຕິ",
+  "storage.power": "ໂໝດປະຢັດພະລັງງານ",
+  "storage.powerOff": "ປິດ",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "ອັດຕະໂນມັດ",
+  "storage.powerNote": "ຢຸດການເຄື່ອນໄຫວ ແລະ ຮູບສ່ວນໃຫຍ່ເພື່ອໃຫ້ Parley ໃຊ້ແບັດເຕີຣີໜ້ອຍລົງ.",
+  "storage.powerAutoNote": "ເປີດເອງເມື່ອແບັດເຕີຣີຕ່ຳກວ່າ {percent} ແລະ ບໍ່ໄດ້ສາກ.",
+  "storage.powerAutoNow": "ເປີດຢູ່ດຽວນີ້: ແບັດເຕີຣີເຫຼືອ {percent}.",
+  "storage.powerAutoUnknown": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ບອກລະດັບແບັດເຕີຣີ, ດັ່ງນັ້ນອັດຕະໂນມັດຈຶ່ງປິດຢູ່ທີ່ນີ້.",
+  "a11y.motion": "ການເຄື່ອນໄຫວ ແລະ ຄວາມຄົມຊັດ",
+  "a11y.reduceMotion": "ຫຼຸດການເຄື່ອນໄຫວ",
+  "a11y.reduceMotionSub": "ປິດອະນິເມຊັນສ່ວນໃຫຍ່",
+  "a11y.highContrast": "ຄວາມຄົມຊັດສູງ",
+  "a11y.highContrastSub": "ເສັ້ນຂອບ ແລະ ຕົວໜັງສືທີ່ຊັດເຈນຂຶ້ນ",
+  "a11y.textSize": "ຂະໜາດຕົວໜັງສື",
+  "a11y.sizeDefault": "ປົກກະຕິ",
+  "a11y.sizeLarger": "ໃຫຍ່ຂຶ້ນ",
+  "a11y.sizeLargest": "ໃຫຍ່ທີ່ສຸດ",
+  "a11y.textNote": "ຕົວໜັງສືຈະໃຫຍ່ຂຶ້ນທົ່ວແອັບ.",
   "help.setupSub": "ຊື່ ແລະ ຮູບຂອງທ່ານ, ແຊັດທີ່ຈະນຳເຂົ້າ ແລະ ການແຈ້ງເຕືອນ",
+  "help.shortcutsSub": "ຄົ້ນຫາ, ແຊັດໃໝ່, ທີ່ເກັບໄວ້, ການສົ່ງ",
+  "help.questions": "ຄຳຖາມທົ່ວໄປ",
+  "help.q1": "ຈະຊອກຫາຄົນໄດ້ແນວໃດ?",
+  "help.a1": "ແຕະປຸ່ມຂຽນໃນແຊັດ ແລ້ວຄົ້ນຫາດ້ວຍຊື່, ຊື່ຜູ້ໃຊ້ ຫຼື ເບີໂທລະສັບ. ຈະມີພຽງຄົນທີ່ມີບັນຊີ Parley ເທົ່ານັ້ນທີ່ປາກົດ.",
+  "help.q2": "ຈະເລີ່ມກຸ່ມໄດ້ແນວໃດ?",
+  "help.a2": "ແຕະປຸ່ມຂຽນ, ເລືອກ ກຸ່ມໃໝ່, ເລືອກຄົນ, ແລ້ວຕັ້ງຊື່ໃຫ້ກຸ່ມ.",
+  "help.q3": "ຊຸມຊົນແມ່ນຫຍັງ?",
+  "help.a3": "ຊຸມຊົນມີຊ່ອງປະກາດທີ່ມີແຕ່ຜູ້ດູແລທີ່ໂພສໄດ້, ແລະ ກຸ່ມໃດໆທີ່ສະມາຊິກເລີ່ມ. ເຂົ້າຮ່ວມໜຶ່ງໄດ້ຈາກ ຊຸມຊົນ.",
+  "help.q4": "ການໂທທີ່ນັດໄວ້ເຮັດວຽກແນວໃດ?",
   "help.a4": "ເປີດ ການໂທ ແລ້ວແຕະ “ນັດ”, ຫຼື ແຕະ “ນັດ” ໃນຂໍ້ມູນຂອງໃຜຜູ້ໜຶ່ງ. ເລືອກວ່າກັບໃຜ, ມື້ ແລະ ເວລາ. Parley ຈະເຕືອນທ່ານກ່ອນຫ້ານາທີ, ແລະ ການໂທຈະເລີ່ມຈາກບັດຂອງມັນຢູ່ໃຕ້ “ທີ່ຈະມາເຖິງ”.",
+  "help.q5": "ການໂທກຸ່ມເຮັດວຽກແນວໃດ?",
   "help.a5": "ແຕະປຸ່ມໂທໃນກຸ່ມ. ການໂທສຽງ ຫຼື ວິດີໂອຈະດັງຫາທຸກຄົນໃນກຸ່ມທີ່ຫວ່າງ; ແຊັດສຽງບໍ່ດັງຫາໃຜ ແລະ ຄົນອື່ນເຂົ້າຮ່ວມໄດ້ເມື່ອຕ້ອງການ. ທຸກຄົນໃນກຸ່ມສາມາດເຂົ້າຮ່ວມການໂທທີ່ກຳລັງດຳເນີນຢູ່ຈາກແບນເນີທາງເທິງຂອງແຊັດ. ສູງສຸດ 16 ຄົນ.",
-  "locked.note": "ການລັອກແຊັດຈະເຊື່ອງແຊັດຈາກໜ້າຈໍຂອງທ່ານ, ແລະ ການແຈ້ງເຕືອນຂອງມັນຈະບໍ່ສະແດງຊື່ ຫຼື ຂໍ້ຄວາມ. ແຊັດທີ່ລັອກໄວ້ຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງຄືກັບແຊັດອື່ນໆ; PIN ພຽງແຕ່ເຊື່ອງມັນໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ.",
-  "qr.open": "ລະຫັດ QR",
-  "qr.title": "ລະຫັດ QR",
-  "qr.mine": "ລະຫັດຂອງຂ້ອຍ",
-  "qr.scan": "ສະແກນລະຫັດ",
-  "qr.contact": "ຜູ້ຕິດຕໍ່ Parley",
-  "qr.codeLabel": "ລະຫັດ QR ເພື່ອສົ່ງຂໍ້ຄວາມຫາ {name} ໃນ Parley",
-  "qr.private": "ລະຫັດ QR ຂອງທ່ານເປັນສ່ວນຕົວ. ທຸກຄົນທີ່ທ່ານແບ່ງປັນໃຫ້ສາມາດສະແກນມັນເພື່ອສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້, ເຖິງແມ່ນວ່າມີແຕ່ຜູ້ຕິດຕໍ່ຂອງທ່ານທີ່ສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້ກໍຕາມ.",
-  "qr.copyLink": "ຄັດລອກລິ້ງ",
-  "qr.copied": "ຄັດລອກລິ້ງແລ້ວ",
-  "qr.shareText": "ສົ່ງຂໍ້ຄວາມຫາ {name} ໃນ Parley",
-  "qr.reset": "ຣີເຊັດລະຫັດ QR",
-  "qr.resetTitle": "ຣີເຊັດລະຫັດ QR ຂອງທ່ານບໍ?",
-  "qr.resetBody": "ລະຫັດ QR ແລະ ລິ້ງປັດຈຸບັນຂອງທ່ານຈະໃຊ້ບໍ່ໄດ້ອີກ. ທຸກຄົນທີ່ມີມັນຈະຕ້ອງໃຊ້ລະຫັດໃໝ່ຂອງທ່ານ.",
-  "qr.resetAction": "ຣີເຊັດ",
-  "qr.resetDone": "ຣີເຊັດລະຫັດ QR ແລ້ວ",
-  "qr.pointCamera": "ສ່ອງກ້ອງໄປທີ່ລະຫັດ QR ຂອງ Parley",
-  "qr.scanHint": "ສະແກນລະຫັດ QR ຂອງ Parley ຂອງໃຜຜູ້ໜຶ່ງເພື່ອເບິ່ງວ່າແມ່ນໃຜ ແລະ ສົ່ງຂໍ້ຄວາມຫາເຂົາເຈົ້າ.",
-  "qr.fromPhoto": "ສະແກນຈາກຮູບ",
-  "qr.scanAgain": "ສະແກນອີກຄັ້ງ",
-  "qr.reading": "ກຳລັງອ່ານຮູບ…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "ຈະເຊື່ອງແຊັດໄດ້ແນວໃດ?",
+  "help.a6": "ເປີດໜ້າຂໍ້ມູນຂອງມັນ ແລ້ວເປີດ ການລັອກແຊັດ. ມັນຈະຍ້າຍໄປ ແຊັດທີ່ລັອກໄວ້ ເທິງສຸດຂອງແຊັດ, ເຊິ່ງເປີດດ້ວຍ PIN ຂອງທ່ານ.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "ເລືອກໝວດເພື່ອເບິ່ງ ແລະ ປ່ຽນການຕັ້ງຄ່າຂອງມັນ.",
+  "chats.theme": "ຫົວຂໍ້ແຊັດ",
+  "wallpaper.plain": "ທຳມະດາ",
+  "wallpaper.photo": "ຮູບຂອງທ່ານ",
+  "wallpaper.upload": "ອັບໂຫຼດຮູບ",
+  "wallpaper.change": "ປ່ຽນຮູບ",
+  "wallpaper.uploading": "ກຳລັງອັບໂຫຼດຮູບ…",
+  "wallpaper.photoSet": "ຕັ້ງຮູບເປັນຫົວຂໍ້ແຊັດແລ້ວ",
+  "wallpaper.photoRemoved": "ລຶບຮູບແລ້ວ",
+  "wallpaper.remove": "ລຶບຮູບ",
+  "privacy.seen": "ຄົນອື່ນເຫັນຫຍັງ",
+  "privacy.seenNote": "ຜູ້ຕິດຕໍ່ຂອງຂ້ອຍແມ່ນຄົນທີ່ທ່ານເຄີຍແຊັດ ຫຼື ໂທນຳ.",
+  "privacy.everyoneSub": "ທຸກຄົນໃນ Parley",
+  "privacy.contactsSub": "ຄົນທີ່ທ່ານໄດ້ສົນທະນາ ຫຼື ໂທຫາ",
+  "privacy.hiddenSub": "ເຊື່ອງຈາກທຸກຄົນ",
+  "privacy.noAddSub": "ບໍ່ມີໃຜສາມາດເພີ່ມທ່ານໄດ້",
+  "privacy.photoNote": "ຄົນທີ່ບໍ່ສາມາດເຫັນຮູບຂອງທ່ານຈະເຫັນຕົວອັກສອນຊື່ຂອງທ່ານແທນ.",
+  "privacy.blockedTitle": "ບລັອກແລ້ວ",
+  "privacy.blockedNote": "ຄົນທີ່ຖືກບລັອກຈະສົ່ງຂໍ້ຄວາມ, ໂທ ຫຼື ເບິ່ງໂປຣໄຟລ໌ຂອງທ່ານບໍ່ໄດ້.",
+  "privacy.howToBlock": "ເພື່ອບລັອກໃຜຜູ້ໜຶ່ງ, ເປີດໜ້າຂໍ້ມູນແຊັດຂອງເຂົາເຈົ້າ.",
+  "privacy.unblock": "ປົດບລັອກ",
+  "privacy.unblockName": "ປົດບລັອກ {name}",
+  "notify.style": "ຮູບແບບການແຈ້ງເຕືອນ",
+  "home.invite": "ເຊີນໝູ່",
+  "home.inviteSub": "ສົ່ງລິ້ງ Parley ໃຫ້ຜູ້ໃດຜູ້ໜຶ່ງ",
+  "home.inviteText": "ມາຮ່ວມໃຊ້ Parley ນຳກັນ",
+  "help.feedbackSub": "ບອກທີມວ່າຫຍັງໃຊ້ໄດ້ດີ ແລະ ຫຍັງບໍ່ໄດ້",
+  "help.privacy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
+  "help.privacySub": "Parley ຈັດການຂໍ້ມູນຂອງທ່ານແນວໃດ",
+  "section.manageStorage": "ຈັດການບ່ອນເກັບຂໍ້ມູນ",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "ເມື່ອປິດ, ຮູບຈະຖືກເຮັດໃຫ້ນ້ອຍລົງກ່ອນສົ່ງ.",
+  "storage.device": "ໃນອຸປະກອນນີ້",
+  "storage.manage": "ຈັດການບ່ອນເກັບຂໍ້ມູນ",
+  "storage.manageSub": "ສື່ {size} ໃນອຸປະກອນນີ້",
+  "storage.manageSubNone": "ຍັງບໍ່ມີສື່ທີ່ເກັບໄວ້ໃນອຸປະກອນນີ້",
+  "storage.network": "ເຄືອຂ່າຍ",
+  "autoDownload.title": "ດາວໂຫຼດສື່ອັດຕະໂນມັດ",
+  "autoDownload.mobile": "ເມື່ອໃຊ້ຂໍ້ມູນມືຖື",
+  "autoDownload.wifi": "ເມື່ອເຊື່ອມຕໍ່ Wi-Fi",
+  "autoDownload.none": "ບໍ່ມີສື່",
+  "autoDownload.all": "ສື່ທັງໝົດ",
+  "autoDownload.photos": "ຮູບ",
+  "autoDownload.audio": "ສຽງ",
+  "autoDownload.videos": "ວິດີໂອ",
+  "autoDownload.documents": "ເອກະສານ",
+  "autoDownload.audioSub": "ຂໍ້ຄວາມສຽງ ແລະ ໄຟລ໌ສຽງ",
+  "autoDownload.documentsSub": "ເກັບໄວ້ໃນອຸປະກອນນີ້, ຈຶ່ງເປີດໄດ້ທັນທີ",
+  "autoDownload.note": "ສື່ຂອງທ່ານເອງສະແດງສະເໝີ. ຄອມພິວເຕີຖືວ່າໃຊ້ Wi-Fi ສະເໝີ.",
+  "autoDownload.sheetNote": "ສິ່ງທີ່ຕິກໄວ້ຈະດາວໂຫຼດເອງໃນເຄືອຂ່າຍນີ້. ສ່ວນອື່ນຈະລໍຖ້າໃຫ້ແຕະ.",
+  "quality.title": "ຄຸນນະພາບການອັບໂຫຼດສື່",
+  "quality.row": "ຮູບ ແລະ ວິດີໂອ",
+  "quality.standard": "ຄຸນນະພາບມາດຕະຖານ",
+  "quality.standardSub": "ນ້ອຍກວ່າ ແລະ ສົ່ງໄວກວ່າ, ເໝາະທີ່ສຸດເມື່ອໃຊ້ຂໍ້ມູນມືຖື",
+  "quality.hd": "ຄຸນນະພາບ HD",
+  "quality.hdSub": "ຄົມຊັດກວ່າ ແລະ ໃຫຍ່ກວ່າປະມານສີ່ເທົ່າ",
+  "quality.note": "ແຕ່ລະຮູບ ແລະ ວິດີໂອຍັງເລືອກອີກແບບໄດ້: ແຕະ HD ກ່ອນສົ່ງ.",
+  "manage.onDevice": "ສື່ໃນອຸປະກອນນີ້",
+  "manage.legendMedia": "ສື່",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "ບ່ອນເກັບຂໍ້ມູນທີ່ໂປຣແກຣມທ່ອງເວັບນີ້ໃຫ້ Parley: ສື່ {media}, ຂໍ້ມູນອື່ນ {other}, ວ່າງ {free}",
+  "manage.honest": "ການລຶບທີ່ນີ້ເຮັດໃຫ້ມີບ່ອນວ່າງສະເພາະໃນອຸປະກອນນີ້ເທົ່ານັ້ນ. ໄຟລ໌ຈະດາວໂຫຼດອີກຄັ້ງເມື່ອທ່ານເປີດ.",
+  "manage.review": "ກວດເບິ່ງ ແລະ ລຶບລາຍການ",
+  "manage.large": "ໃຫຍ່ກວ່າ 5 MB",
+  "manage.chats": "ແຊັດ",
+  "manage.statuses": "ອັບເດດສະຖານະ",
+  "manage.other": "Other media",
+  "manage.otherSub": "ຈາກແຊັດທີ່ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ໄດ້ເປີດບໍ່ດົນມານີ້",
+  "manage.count_one": "{count} ໄຟລ໌ · {size}",
+  "manage.count_other": "{count} ໄຟລ໌ · {size}",
+  "manage.files_one": "{count} ໄຟລ໌",
+  "manage.files_other": "{count} ໄຟລ໌",
+  "manage.emptyTitle": "ຍັງບໍ່ມີຫຍັງເກັບໄວ້ທີ່ນີ້",
+  "manage.emptyText": "ສື່ທີ່ທ່ານເປີດຈະຖືກເກັບໄວ້ໃນອຸປະກອນນີ້, ຈຶ່ງບໍ່ຕ້ອງດາວໂຫຼດຊ້ຳ.",
+  "manage.sort": "ຈັດລຽງ",
+  "manage.largest": "ໃຫຍ່ທີ່ສຸດ",
+  "manage.newest": "ໃໝ່ທີ່ສຸດ",
+  "manage.selectAll": "ເລືອກທັງໝົດ",
+  "manage.selectNone": "ບໍ່ເລືອກເລີຍ",
+  "manage.selected_one": "ເລືອກແລ້ວ {count} · {size}",
+  "manage.selected_other": "ເລືອກແລ້ວ {count} · {size}",
+  "manage.delete": "ລຶບຈາກອຸປະກອນນີ້",
+  "manage.deleteTitle_one": "ລຶບ {count} ໄຟລ໌ຈາກອຸປະກອນນີ້ບໍ?",
+  "manage.deleteTitle_other": "ລຶບ {count} ໄຟລ໌ຈາກອຸປະກອນນີ້ບໍ?",
+  "manage.deleteBody": "ໄຟລ໌ຍັງຢູ່ໃນແຊັດ. ມັນຈະດາວໂຫຼດອີກຄັ້ງຈາກເຊີບເວີຂອງ Parley ເມື່ອທ່ານເປີດ.",
+  "manage.freeUp": "ເພີ່ມບ່ອນວ່າງ",
+  "manage.freeUpTitle": "ເພີ່ມບ່ອນວ່າງ {size} ບໍ?",
+  "manage.freeUpBody": "ຂໍ້ຄວາມຍັງຢູ່. ຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ເອກະສານຂອງແຊັດນີ້ຈະອອກຈາກອຸປະກອນນີ້, ແລະ ດາວໂຫຼດອີກຄັ້ງເມື່ອທ່ານເປີດ.",
+  "manage.freed": "ເພີ່ມບ່ອນວ່າງແລ້ວ {size}",
+  "manage.pick": "ເລືອກ {name}",
+  "manage.chatEmpty": "ບໍ່ມີສື່ຈາກແຊັດນີ້ໃນອຸປະກອນນີ້",
+  "manage.back": "ກັບໄປທີ່ຈັດການບ່ອນເກັບຂໍ້ມູນ",
+  "manage.file": "ໄຟລ໌",
+  "section.payments": "ການຊຳລະເງິນ",
+  "home.paymentsSub": "UPI ID ຂອງທ່ານສຳລັບຄຳຂໍຊຳລະເງິນ",
+  "payments.yourId": "UPI ID ຂອງທ່ານ",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "ໃສ່ UPI ID ເຊັ່ນ name@bank.",
+  "payments.nameLabel": "ຊື່ທີ່ຜູ້ຈ່າຍເຫັນ",
+  "payments.sealedNote": "ເຂົ້າລະຫັດໄວ້ສຳລັບອຸປະກອນຂອງທ່ານເອງ. ຄົນອື່ນຈະເຫັນສະເພາະໃນບັດຊຳລະເງິນທີ່ທ່ານສົ່ງໃຫ້.",
+  "payments.saved": "ບັນທຶກ UPI ID ແລ້ວ",
+  "payments.cantSave": "ອຸປະກອນນີ້ຍັງບັນທຶກບໍ່ໄດ້. ເປີດ Parley ໃນອຸປະກອນອື່ນຂອງທ່ານເຄື່ອງໃດເຄື່ອງໜຶ່ງ ແລ້ວລອງໃໝ່.",
+  "payments.emptyTitle": "ເພີ່ມ UPI ID ຂອງທ່ານ",
+  "payments.emptyBody": "ເພື່ອໃຫ້ຄົນອື່ນຈ່າຍເງິນໃຫ້ທ່ານຈາກຄຳຂໍຊຳລະເງິນໄດ້ໃນແອບ UPI ຂອງເຂົາເຈົ້າເອງ. ມັນຖືກເຂົ້າລະຫັດໄວ້ສຳລັບອຸປະກອນຂອງທ່ານ; ຄົນອື່ນຈະເຫັນສະເພາະໃນບັດທີ່ທ່ານສົ່ງໃຫ້.",
+  "payments.add": "ເພີ່ມ UPI ID",
+  "payments.change": "ປ່ຽນ UPI ID",
+  "payments.shownAs": "ສະແດງເປັນ {name}",
+  "payments.idNote": "ຄຳຂໍຊຳລະເງິນທີ່ທ່ານສົ່ງຈະມີ UPI ID ນີ້ຝັງຢູ່ໃນບັດແບບເຂົ້າລະຫັດ.",
+  "payments.showQr": "ສະແດງ QR UPI ຂອງຂ້ອຍ",
+  "payments.showQrSub": "ລະຫັດທີ່ໃຜກໍສະແກນເພື່ອຈ່າຍເງິນໃຫ້ທ່ານໄດ້",
+  "payments.qrLabel": "ລະຫັດ QR UPI ເພື່ອຈ່າຍເງິນໃຫ້ {name}",
+  "payments.qrScan": "ສະແກນດ້ວຍແອບ UPI ໃດກໍໄດ້ເພື່ອຈ່າຍເງິນ",
+  "payments.remove": "ລຶບ UPI ID",
+  "payments.removeTitle": "ລຶບ UPI ID ຂອງທ່ານບໍ?",
+  "payments.removeBody": "ມັນຈະຖືກລຶບອອກຈາກອຸປະກອນທັງໝົດຂອງທ່ານ. ບັດທີ່ສົ່ງໄປແລ້ວຍັງມີ UPI ID ທີ່ຝັງຢູ່.",
+  "payments.lockedTitle": "ບັນທຶກໄວ້ໃນອຸປະກອນອື່ນຂອງທ່ານ",
+  "payments.lockedSub": "ເຂົ້າລະຫັດໄວ້ເພື່ອໃຫ້ສະເພາະອຸປະກອນຂອງທ່ານອ່ານໄດ້",
+  "payments.lockedNote": "ມັນຈະສະແດງຢູ່ທີ່ນີ້ເມື່ອອຸປະກອນອື່ນຂອງທ່ານທີ່ເປີດ Parley ຢູ່ສົ່ງກະແຈມາໃຫ້ເຄື່ອງນີ້.",
+  "payments.lockedForm": "UPI ID ທີ່ທ່ານບັນທຶກໄວ້ຖືກເຂົ້າລະຫັດສຳລັບອຸປະກອນອື່ນຂອງທ່ານ ແລະ ຍັງອ່ານຢູ່ທີ່ນີ້ບໍ່ໄດ້. ເປີດ Parley ໃນອຸປະກອນເຫຼົ່ານັ້ນເຄື່ອງໃດເຄື່ອງໜຶ່ງ, ຫຼື ພິມທີ່ນີ້.",
+  "payments.howTitle": "ການຊຳລະເງິນເຮັດວຽກແນວໃດ",
+  "payments.how1": "ແນບ → ການຊຳລະເງິນ ໃນແຊັດໃຊ້ຂໍໃຫ້ຜູ້ໃດຜູ້ໜຶ່ງຈ່າຍເງິນໃຫ້ທ່ານ, ແບ່ງບິນໃນກຸ່ມ, ຫຼື ຈ່າຍເງິນໃຫ້ຜູ້ອື່ນ. ຈ່າຍດ້ວຍ UPI ຈະເປີດແອບ UPI ຂອງຜູ້ຈ່າຍພ້ອມໃສ່ຈຳນວນເງິນໃຫ້; ໃນຄອມພິວເຕີຈະສະແດງລະຫັດ QR UPI ໃຫ້ສະແກນ.",
+  "payments.how2": "Parley ບໍ່ໄດ້ໂອນເງິນ ແລະ ເບິ່ງບໍ່ເຫັນການຊຳລະເງິນ. “ຂ້ອຍຈ່າຍແລ້ວ” ແລະ “ໄດ້ຮັບແລ້ວ” ແມ່ນສິ່ງທີ່ຄົນແຕະເທິງບັດ, ສະນັ້ນໃຫ້ກວດໃນແອບ UPI ຫຼື ທະນາຄານຂອງທ່ານເພື່ອຄວາມແນ່ໃຈ.",
+  "payments.how3": "ບັດຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ: ເຊີບເວີບໍ່ເຄີຍເຫັນຈຳນວນເງິນ, ບັນທຶກ ຫຼື UPI ID ຂອງໃຜເລີຍ.",
+  "import.auto": "ແຕ່ລະແຊັດໃນໄຟລ໌ຈະເຂົ້າມາພ້ອມກັນ. Parley ຈະຫາຊື່ຂອງທ່ານໃນແຕ່ລະແຊັດ.",
+  "import.source.whatsapp": "ເລືອກໄຟລ໌ .zip ຫຼື .txt ທີ່ທ່ານສົ່ງອອກ",
+  "import.source.telegram": "ເລືອກໄຟລ໌ result.json ທີ່ທ່ານສົ່ງອອກ",
+  "chatBackup.downloaded": "ດາວໂຫຼດແລ້ວ",
+  "chats.callLogKeep": "ເກັບໄວ້ຈົນກວ່າຈະລຶບ",
+  "chats.callLogKeepSub": "ການໂທຈະຢູ່ຈົນກວ່າທ່ານຈະລຶບ.",
+  "chats.callLogDay": "1 ມື້",
+  "chats.callLogDaySub": "ການໂທຈະຖືກລຶບຫຼັງຈາກໜຶ່ງມື້.",
+  "chats.callLogWeek": "1 ອາທິດ",
+  "chats.callLogWeekSub": "ການໂທຈະຖືກລຶບຫຼັງຈາກໜຶ່ງອາທິດ.",
+  "chats.callLogQuarter": "3 ເດືອນ",
+  "chats.callLogQuarterSub": "ການໂທຈະຖືກລຶບຫຼັງຈາກສາມເດືອນ.",
+  "data.downloadAction": "ດາວໂຫຼດ",
+  "data.started": "ເລີ່ມດາວໂຫຼດແລ້ວ",
   "data.preparing": "ກຳລັງກຽມການດາວໂຫຼດຂອງທ່ານ",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "ສະຖານະ",
+  "notify.statusSub": "ແຈ້ງເຕືອນເມື່ອມີຄົນກ່າວເຖິງທ່ານໃນອັບເດດສະຖານະ",
+  "notify.outgoingSound": "ສຽງສຳລັບຂໍ້ຄວາມທີ່ສົ່ງອອກ",
+  "notify.outgoingSoundSub": "ຫຼິ້ນສຽງຂອງແຊັດເມື່ອທ່ານສົ່ງຂໍ້ຄວາມ",
+  "security.title": "ຄວາມປອດໄພ",
+  "security.notify": "ການແຈ້ງເຕືອນຄວາມປອດໄພ",
+  "appearance.themeAuto": "ອັດຕະໂນມັດ",
+  "appearance.themeNote": "ອັດຕະໂນມັດຈະຕາມການຕັ້ງຄ່າໂໝດສະຫວ່າງ ຫຼື ມືດຂອງໂທລະສັບທ່ານ.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "ຮັບການແຈ້ງເຕືອນໃນອຸປະກອນອື່ນຂອງທ່ານເມື່ອບັນຊີຂອງທ່ານມີການເຂົ້າສູ່ລະບົບຈາກບ່ອນໃໝ່.",
+  "security.alertTitle": "ມີການເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານຄັ້ງໃໝ່",
+  "security.alertBody": "{device}. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ອອກຈາກລະບົບໃນ ການຕັ້ງຄ່າ → ອຸປະກອນທີ່ເຊື່ອມຕໍ່.",
+  "strict.group": "ໂໝດເຂັ້ມງວດ",
+  "strict.title": "ໂໝດເຂັ້ມງວດ",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "ສຳລັບຜູ້ທີ່ອາດຕົກເປັນເປົ້າໝາຍ: ນັກຂ່າວ, ນັກເຄື່ອນໄຫວ, ບຸກຄົນສາທາລະນະ, ຫຼື ຜູ້ທີ່ຖືກຄຸກຄາມ.",
+  "strict.onNote": "ການຕັ້ງຄ່າທີ່ໂໝດນີ້ປ່ຽນຈະຖືກລັອກໄວ້ໃນຂະນະທີ່ເປີດຢູ່. ເມື່ອປິດໂໝດນີ້, ການຕັ້ງຄ່າຈະກັບເປັນຄືເກົ່າ.",
+  "strict.held": "ໂໝດເຂັ້ມງວດຕັ້ງຄ່ານີ້ໄວ້. ປິດໂໝດນີ້ເພື່ອປ່ຽນ.",
+  "strict.heldShort": "ປິດຢູ່ເມື່ອເປີດໂໝດເຂັ້ມງວດ",
+  "strict.askTitle": "ເປີດໂໝດເຂັ້ມງວດບໍ?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "ການແຈ້ງເຕືອນຄວາມປອດໄພຍັງເປີດຢູ່",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "ເປີດ",
+  "strict.turnedOn": "ເປີດໂໝດເຂັ້ມງວດແລ້ວ",
+  "strict.turnedOff": "ປິດໂໝດເຂັ້ມງວດແລ້ວ. ການຕັ້ງຄ່າຂອງທ່ານກັບເປັນຄືເກົ່າ.",
 };

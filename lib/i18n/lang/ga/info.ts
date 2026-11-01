@@ -2,53 +2,53 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ga: Translation<typeof en> = {
-  gone: "Níl an comhrá seo ann a thuilleadh.",
-  lockedChat: "Comhrá faoi ghlas",
-  groupInfo: "Eolas faoin ngrúpa",
-  contactInfo: "Eolas faoin teagmháil",
-  channelInfo: "Eolas faoin gcainéal",
-  backToChat: "Ar ais chuig an gcomhrá",
-  them: "iad",
-  admin: "Riarthóir",
-  memberAdmin: "{name}, riarthóir",
-  members_one: "{count} ball",
-  members_two: "{count} bhall",
-  members_few: "{count} bhall",
-  members_many: "{count} mball",
-  members_other: "{count} ball",
+  "gone": "Níl an comhrá seo ann a thuilleadh.",
+  "lockedChat": "Comhrá faoi ghlas",
+  "groupInfo": "Eolas faoin ngrúpa",
+  "contactInfo": "Eolas faoin teagmháil",
+  "channelInfo": "Eolas faoin gcainéal",
+  "backToChat": "Ar ais chuig an gcomhrá",
+  "them": "iad",
+  "admin": "Riarthóir",
+  "memberAdmin": "{name}, riarthóir",
+  "members_one": "{count} ball",
+  "members_other": "{count} ball",
+  "members_two": "{count} bhall",
+  "members_few": "{count} bhall",
+  "members_many": "{count} mball",
   "subtitle.group_one": "Grúpa · {count} ball",
+  "subtitle.group_other": "Grúpa · {count} ball",
   "subtitle.group_two": "Grúpa · {count} bhall",
   "subtitle.group_few": "Grúpa · {count} bhall",
   "subtitle.group_many": "Grúpa · {count} mball",
-  "subtitle.group_other": "Grúpa · {count} ball",
   "subtitle.channel_one": "Cainéal · {count} ball",
+  "subtitle.channel_other": "Cainéal · {count} ball",
   "subtitle.channel_two": "Cainéal · {count} bhall",
   "subtitle.channel_few": "Cainéal · {count} bhall",
   "subtitle.channel_many": "Cainéal · {count} mball",
-  "subtitle.channel_other": "Cainéal · {count} ball",
-  partOf: "Cuid de {name}",
-  editName: "Cuir ainm an ghrúpa in eagar",
-  editDescription: "Cuir cur síos an ghrúpa in eagar",
+  "partOf": "Cuid de {name}",
+  "editName": "Cuir ainm an ghrúpa in eagar",
+  "editDescription": "Cuir cur síos an ghrúpa in eagar",
   "description.add": "Cuir cur síos an ghrúpa leis",
   "description.addHint": "Inis do dhaoine cad chuige a bhfuil an grúpa",
-  groupName: "Ainm an ghrúpa",
-  groupDescription: "Cur síos an ghrúpa",
-  descriptionLabel: "Cur síos",
-  descriptionHint: "Feiceann gach duine sa ghrúpa an cur síos, agus aon duine a osclaíonn a nasc cuiridh.",
+  "groupName": "Ainm an ghrúpa",
+  "groupDescription": "Cur síos an ghrúpa",
+  "descriptionLabel": "Cur síos",
+  "descriptionHint": "Feiceann gach duine sa ghrúpa an cur síos, agus aon duine a osclaíonn a nasc cuiridh.",
   "photo.updated": "Nuashonraíodh grianghraf an ghrúpa",
   "photo.removed": "Baineadh grianghraf an ghrúpa",
   "action.audio": "Fuaim",
   "action.video": "Físeán",
   "action.schedule": "Sceidealaigh",
   "action.addPeople": "Cuir daoine leis",
-  addNoMatch: "Níl duine ar bith ar Parley ag teacht leis sin.",
-  added: "Cuireadh {name} leis",
-  addedSomeone: "Cuireadh iad leis",
-  shortcutAdded: "Cuireadh an aicearra le Comhráite",
-  shortcutHint: "Taispeánfar ag barr Chomhráite",
-  disappearingAfter: "Tar éis {length}",
-  permissions: "Ceadanna an ghrúpa",
-  export: "Easpórtáil an comhrá",
+  "addNoMatch": "Níl duine ar bith ar Parley ag teacht leis sin.",
+  "added": "Cuireadh {name} leis",
+  "addedSomeone": "Cuireadh iad leis",
+  "shortcutAdded": "Cuireadh an aicearra le Comhráite",
+  "shortcutHint": "Taispeánfar ag barr Chomhráite",
+  "disappearingAfter": "Tar éis {length}",
+  "permissions": "Ceadanna an ghrúpa",
+  "export": "Easpórtáil an comhrá",
   "joinApproval.title": "Formheas baill nua",
   "joinApproval.onHint": "Fanann daoine a théann isteach leis an nasc le riarthóir iad a fhormheas.",
   "joinApproval.offHint": "Is féidir le duine ar bith a bhfuil an nasc cuiridh acu dul isteach.",
@@ -61,20 +61,20 @@ export const ga: Translation<typeof en> = {
   "privacy.onHint": "Tá easpórtáil, seoladh ar aghaidh agus sábháil meán as anseo.",
   "privacy.offHint": "Stop easpórtáil, seoladh ar aghaidh agus sábháil meán ón gcomhrá seo.",
   "privacy.adminsOnly": "Ní féidir ach le riarthóirí é seo a athrú.",
-  exported: "Easpórtáladh an comhrá",
-  exportFile: "{name} - easpórtáil comhrá.txt",
+  "exported": "Easpórtáladh an comhrá",
+  "exportFile": "{name} - easpórtáil comhrá.txt",
   "media.title": "Meáin, naisc agus doiciméid",
   "media.none": "Níl aon grianghraf roinnte go fóill",
   "media.photos_one": "{count} grianghraf",
+  "media.photos_other": "{count} grianghraf",
   "media.photos_two": "{count} ghrianghraf",
   "media.photos_few": "{count} ghrianghraf",
   "media.photos_many": "{count} ngrianghraf",
-  "media.photos_other": "{count} grianghraf",
   "media.documents_one": "{count} doiciméad",
+  "media.documents_other": "{count} doiciméad",
   "media.documents_two": "{count} dhoiciméad",
   "media.documents_few": "{count} dhoiciméad",
   "media.documents_many": "{count} ndoiciméad",
-  "media.documents_other": "{count} doiciméad",
   "clear.title": "An nglanfaidh tú an comhrá seo?",
   "clear.body": "Baintear teachtaireachtaí ó do chóip den chomhrá seo.",
   "clear.action": "Glan an comhrá",
@@ -86,6 +86,13 @@ export const ga: Translation<typeof en> = {
   "encryption.explain": "Déan comparáid idir na huimhreacha seo agus {name} ar a bhfón. Má mheaitseann siad, is sibhse amháin is féidir an comhrá seo a léamh.",
   "encryption.working": "Uimhir á hoibriú amach…",
   "encryption.failed": "Níorbh fhéidir an uimhir a oibriú amach. Bain triail eile as ar ball.",
+  "encryption.groupTitle": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann",
+  "encryption.groupExplain": "Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt. Ní féidir fiú le freastalaí Parley é.",
+  "encryption.groupSealed": "Criptithe ó cheann go ceann",
+  "encryption.groupMessages": "Teachtaireachtaí, grianghraif, físeáin, nótaí gutha agus doiciméid",
+  "encryption.groupPolls": "Suirbhéanna agus suíomhanna roinnte",
+  "encryption.groupCalls": "Glaonna gutha agus físe",
+  "encryption.groupName": "Ainm agus cur síos an ghrúpa",
   "block.title": "An gcuirfidh tú bac ar {name}?",
   "block.body": "Ní féidir leo teachtaireachtaí a sheoladh chugat ná glaoch ort, agus ní fheicfidh sibh nuashonruithe a chéile.",
   "block.action": "Cuir bac ar",
@@ -193,7 +200,7 @@ export const ga: Translation<typeof en> = {
   "media.emptyDocsText": "Taispeánfar doiciméid a roinntear sa chomhrá seo anseo.",
   "media.emptyLinks": "Níl aon naisc ann go fóill",
   "media.emptyLinksText": "Taispeánfar naisc a seoltar sa chomhrá seo anseo.",
-  starredNone: "Níl aon cheann",
+  "starredNone": "Níl aon cheann",
   "bannerView": "Féach ar mheirge {name}",
   "section.chat": "Socruithe comhrá",
   "section.privacy": "Príobháideacht agus slándáil",
@@ -231,10 +238,10 @@ export const ga: Translation<typeof en> = {
   "export.hint": "Sábháil na teachtaireachtaí mar chomhad téacs",
   "export.intro": "Cóip den chomhrá seo mar chomhad téacs",
   "export.count_one": "{count} teachtaireacht",
+  "export.count_other": "{count} teachtaireacht",
   "export.count_two": "{count} theachtaireacht",
   "export.count_few": "{count} theachtaireacht",
   "export.count_many": "{count} dteachtaireacht",
-  "export.count_other": "{count} teachtaireacht",
   "export.range": "{from} go {to}",
   "export.preview": "Logáil an chomhrá",
   "export.more_one": "{count} líne níos luaithe nach dtaispeántar",
@@ -321,55 +328,57 @@ export const ga: Translation<typeof en> = {
   "delete.reportText": "Inis do Parley cad atá mícheart, ansin scrios an comhrá.",
   "delete.groupReport": "Tuairisc, fág agus scrios",
   "delete.groupReportText": "Inis do Parley cad atá mícheart sula n-imíonn tú.",
-  "encryption.groupTitle": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann",
-  "encryption.groupExplain": "Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt. Ní féidir fiú le freastalaí Parley é.",
-  "encryption.groupSealed": "Criptithe ó cheann go ceann",
-  "encryption.groupMessages": "Teachtaireachtaí, grianghraif, físeáin, nótaí gutha agus doiciméid",
-  "encryption.groupPolls": "Suirbhéanna agus suíomhanna roinnte",
-  "encryption.groupCalls": "Glaonna gutha agus físe",
-  "encryption.groupName": "Ainm agus cur síos an ghrúpa",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Fógraí",
+  "notify.tone": "Ton teachtaireachta",
+  "notify.default": "Réamhshocrú ({name})",
+  "notify.silent": "Ciúin",
+  "notify.silentHint": "Gan fuaim ná creathadh; tagann fógraí go ciúin",
+  "notify.play": "Seinn {name}",
+  "notify.vibrate": "Creathadh",
+  "notify.vibrateDefault": "Réamhshocrú",
+  "notify.vibrateOff": "As",
+  "notify.vibrateShort": "Gearr",
+  "notify.vibrateLong": "Fada",
+  "notify.vibrateNone": "Ní chreathann an gléas seo do Parley. Baineann an rogha fós le do ghuthán.",
+  "notify.vibrateHint": "Creathann teachtaireacht sa chomhrá seo mar seo agus Parley ar oscailt, agus déanann a fógraí amhlaidh nuair a cheadaíonn an guthán é.",
+  "notify.summary": "{tone} · Creathadh: {vibration}",
+  "notify.note": "Don chomhrá seo amháin, ar do ghléasanna go léir. Úsáideann fógraí agus Parley dúnta fuaim féin an ghutháin, agus tagann siad go ciúin nuair atá an comhrá socraithe ar Ciúin.",
+  "common.title_one": "{count} grúpa i gcoiteann",
+  "common.title_other": "{count} grúpa i gcoiteann",
+  "common.title_two": "{count} ghrúpa i gcoiteann",
+  "common.title_few": "{count} ghrúpa i gcoiteann",
+  "common.title_many": "{count} ngrúpa i gcoiteann",
+  "common.none": "Gan aon ghrúpa i gcoiteann",
+  "common.create": "Cruthaigh grúpa le {name}",
+  "common.all_one": "Féach ar na {count} go léir",
+  "common.all_other": "Féach ar na {count} go léir",
+  "common.all_two": "Féach ar na {count} go léir",
+  "common.all_few": "Féach ar na {count} go léir",
+  "common.all_many": "Féach ar na {count} go léir",
+  "common.less": "Taispeáin níos lú",
+  "common.justYou": "Tusa agus {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
+  "common.withMore_two": "{names} +{count}",
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Frithghníomhartha",
+  "encryption.groupOpen": "Níl sé criptithe ó cheann go ceann go fóill: grianghraf an ghrúpa, cé atá sa ghrúpa agus cé hiad na riarthóirí, agus cé na teachtaireachtaí atá greamaithe (ní an méid atá iontu).",
+  "encryption.tabCode": "Cód",
   "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.qrLabel": "Do uimhir shábháilteachta le {name}, mar chód QR",
+  "encryption.explainScan": "Scan an cód ar ghuthán {name}, nó déan comparáid idir na huimhreacha. Má mheaitseálann siad, ní féidir ach libh beirt an comhrá seo a léamh.",
+  "encryption.verified": "Fíoraithe",
+  "encryption.unverify": "Glan",
+  "encryption.markVerified": "Marcáil mar fhíoraithe",
+  "encryption.pointCamera": "Dírigh ar an gcód ar ghuthán {name}",
+  "encryption.scanAgain": "Scan arís",
+  "encryption.scan.match": "Uimhir shábháilteachta fíoraithe",
+  "encryption.scan.matchBody": "Meaitseálann sé le cód {name}. Níl aon duine eadraibh beirt.",
+  "encryption.scan.mismatch": "Ní mheaitseálann na huimhreacha",
+  "encryption.scan.mismatchBody": "Bí cinnte gurb é seo an cód ó chomhrá {name} leat. Má tá duine agaibh díreach logáilte isteach in áit nua, dún seo agus oscail arís ar an dá ghuthán é.",
+  "encryption.scan.other": "Ní uimhir shábháilteachta é sin",
+  "encryption.scan.otherBody": "Iarr ar {name} uimhir shábháilteachta do chomhrá a oscailt agus an cód a thaispeáint.",
+  "encryption.scan.noCamera": "Níl an ceamara ar fáil",
+  "encryption.scan.noCameraBody": "Ceadaigh an ceamara do Parley, nó déan comparáid idir na huimhreacha le {name} ina áit.",
 };

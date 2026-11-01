@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const pa: Translation<typeof en> = {
-  "new.chooseContacts": "ਸੰਪਰਕ ਚੁਣੋ",
-  "new.checkContacts_one": "{count} ਸੰਪਰਕ ਜਾਂਚੋ",
-  "new.checkContacts_other": "{count} ਸੰਪਰਕ ਜਾਂਚੋ",
-  "new.noNumbers": "ਤੁਹਾਡੇ ਕਿਸੇ ਵੀ ਸੰਪਰਕ ਕੋਲ ਨੰਬਰ ਨਹੀਂ ਹੈ।",
-  "new.contactsDenied": "Parley ਨੂੰ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਤੱਕ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ। ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ।",
   "imported": "ਇੰਪੋਰਟ ਕੀਤੀਆਂ ਚੈਟਾਂ",
+  "new.scanQr": "QR ਕੋਡ ਸਕੈਨ ਕਰੋ",
+  "new.scanQrHint": "ਕਿਸੇ ਦਾ ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਉਸਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
+  "contactLink.message": "ਸੁਨੇਹਾ",
+  "contactLink.opening": "ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
+  "contactLink.notNow": "ਹੁਣ ਨਹੀਂ",
+  "contactLink.self": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ। ਲੋਕ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ ਇਸਨੂੰ ਸਕੈਨ ਕਰਦੇ ਹਨ।",
+  "contactLink.signedOut": "{name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ।",
+  "contactLink.invalidTitle": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ",
+  "contactLink.invalidText": "ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਰੀਸੈੱਟ ਕੀਤਾ ਗਿਆ ਹੋਵੇ। ਉਸ ਵਿਅਕਤੀ ਤੋਂ ਉਸਦਾ ਮੌਜੂਦਾ ਕੋਡ ਜਾਂ ਲਿੰਕ ਮੰਗੋ।",
+  "contactLink.openParley": "Parley ਖੋਲ੍ਹੋ",
   "new.fromContacts": "ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਸੰਪਰਕਾਂ ਵਿੱਚੋਂ",
   "new.fromContactsHint": "ਆਪਣੇ ਸੰਪਰਕਾਂ ਦੇ ਨੰਬਰ ਜਾਂਚੋ",
   "new.importing": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",
   "new.importNote": "Parley ਇਹ ਨੰਬਰ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਜਾਂਚਦਾ ਹੈ ਅਤੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨੰਬਰ ਨਹੀਂ ਰੱਖਦਾ।",
   "new.importNone": "ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨੰਬਰ Parley 'ਤੇ ਨਹੀਂ ਹੈ।",
-  title: "ਚੈਟਾਂ",
-  backToChats: "ਚੈਟਾਂ 'ਤੇ ਵਾਪਸ ਜਾਓ",
-  archived: "ਆਰਕਾਈਵ",
-  locked: "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ",
-  starred: "ਸਟਾਰ ਕੀਤੇ ਸੁਨੇਹੇ",
-  newChat: "ਨਵੀਂ ਚੈਟ",
-  messageYourself: "ਆਪਣੇ ਆਪ ਨੂੰ ਸੁਨੇਹਾ",
-  messageYourselfHint: "ਆਪਣੇ ਲਈ ਨੋਟਸ ਅਤੇ ਯਾਦ-ਦਹਾਨੀਆਂ",
-  hideList: "ਚੈਟਾਂ ਲੁਕਾਓ",
-  showList: "ਚੈਟਾਂ ਦਿਖਾਓ",
-  lockAgain: "ਚੈਟਾਂ ਮੁੜ ਲੌਕ ਕਰੋ",
-  lockedHidden: "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਮੁੜ ਲੁਕ ਗਈਆਂ ਹਨ",
-  lockedNote: "ਜਦ ਤੱਕ ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਆਪਣੇ PIN ਨਾਲ ਨਹੀਂ ਖੋਲ੍ਹਦੇ, ਇਹ ਚੈਟਾਂ ਅਤੇ ਖੋਜ ਵਿੱਚ ਨਹੀਂ ਦਿਖਦੀਆਂ। ਇਹਨਾਂ ਦੇ ਅਲਰਟ ਨਾਮ ਜਾਂ ਟੈਕਸਟ ਨਹੀਂ ਦਿਖਾਉਂਦੇ।",
-  lockedNew: "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ, ਨਵੇਂ ਸੁਨੇਹੇ",
-  typing: "ਟਾਈਪ ਕਰ ਰਿਹਾ ਹੈ",
-  typingNames_one: "{names} ਟਾਈਪ ਕਰ ਰਿਹਾ ਹੈ",
-  typingNames_other: "{names} ਟਾਈਪ ਕਰ ਰਹੇ ਹਨ",
-  recording: "ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
-  recordingNames_one: "{names} ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
-  recordingNames_other: "{names} ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
-  mentionYou: "@ਤੁਸੀਂ",
-  mentioned: "ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
-  unread_one: "{count} ਨਾ-ਪੜ੍ਹਿਆ",
-  unread_other: "{count} ਨਾ-ਪੜ੍ਹੇ",
-  unreadMuted_one: "{count} ਨਾ-ਪੜ੍ਹਿਆ, ਮਿਊਟ",
-  unreadMuted_other: "{count} ਨਾ-ਪੜ੍ਹੇ, ਮਿਊਟ",
-  selected_one: "{count} ਚੁਣਿਆ",
-  selected_other: "{count} ਚੁਣੇ",
+  "new.chooseContacts": "ਸੰਪਰਕ ਚੁਣੋ",
+  "new.checkContacts_one": "{count} ਸੰਪਰਕ ਜਾਂਚੋ",
+  "new.checkContacts_other": "{count} ਸੰਪਰਕ ਜਾਂਚੋ",
+  "new.noNumbers": "ਤੁਹਾਡੇ ਕਿਸੇ ਵੀ ਸੰਪਰਕ ਕੋਲ ਨੰਬਰ ਨਹੀਂ ਹੈ।",
+  "new.contactsDenied": "Parley ਨੂੰ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਤੱਕ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ। ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ।",
+  "title": "ਚੈਟਾਂ",
+  "backToChats": "ਚੈਟਾਂ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+  "archived": "ਆਰਕਾਈਵ",
+  "locked": "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ",
+  "starred": "ਸਟਾਰ ਕੀਤੇ ਸੁਨੇਹੇ",
+  "newChat": "ਨਵੀਂ ਚੈਟ",
+  "messageYourself": "ਆਪਣੇ ਆਪ ਨੂੰ ਸੁਨੇਹਾ",
+  "messageYourselfHint": "ਆਪਣੇ ਲਈ ਨੋਟਸ ਅਤੇ ਯਾਦ-ਦਹਾਨੀਆਂ",
+  "hideList": "ਚੈਟਾਂ ਲੁਕਾਓ",
+  "showList": "ਚੈਟਾਂ ਦਿਖਾਓ",
+  "lockAgain": "ਚੈਟਾਂ ਮੁੜ ਲੌਕ ਕਰੋ",
+  "lockedHidden": "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਮੁੜ ਲੁਕ ਗਈਆਂ ਹਨ",
+  "lockedNote": "ਜਦ ਤੱਕ ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਆਪਣੇ PIN ਨਾਲ ਨਹੀਂ ਖੋਲ੍ਹਦੇ, ਇਹ ਚੈਟਾਂ ਅਤੇ ਖੋਜ ਵਿੱਚ ਨਹੀਂ ਦਿਖਦੀਆਂ। ਇਹਨਾਂ ਦੇ ਅਲਰਟ ਨਾਮ ਜਾਂ ਟੈਕਸਟ ਨਹੀਂ ਦਿਖਾਉਂਦੇ।",
+  "lockedNew": "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ, ਨਵੇਂ ਸੁਨੇਹੇ",
+  "typing": "ਟਾਈਪ ਕਰ ਰਿਹਾ ਹੈ",
+  "typingNames_one": "{names} ਟਾਈਪ ਕਰ ਰਿਹਾ ਹੈ",
+  "typingNames_other": "{names} ਟਾਈਪ ਕਰ ਰਹੇ ਹਨ",
+  "recording": "ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingNames_one": "{names} ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingNames_other": "{names} ਆਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
+  "recordingVideo": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingVideoNames_one": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingVideoNames_other": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
+  "mentionYou": "@ਤੁਸੀਂ",
+  "mentioned": "ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
+  "unread_one": "{count} ਨਾ-ਪੜ੍ਹਿਆ",
+  "unread_other": "{count} ਨਾ-ਪੜ੍ਹੇ",
+  "unreadMuted_one": "{count} ਨਾ-ਪੜ੍ਹਿਆ, ਮਿਊਟ",
+  "unreadMuted_other": "{count} ਨਾ-ਪੜ੍ਹੇ, ਮਿਊਟ",
+  "selected_one": "{count} ਚੁਣਿਆ",
+  "selected_other": "{count} ਚੁਣੇ",
   "filter.label": "ਚੈਟਾਂ ਫ਼ਿਲਟਰ ਕਰੋ",
   "filter.all": "ਸਾਰੀਆਂ",
   "filter.unread": "ਨਾ-ਪੜ੍ਹੀਆਂ",
   "filter.groups": "ਗਰੁੱਪ",
   "filter.personal": "ਨਿੱਜੀ",
+  "filter.favorites": "ਮਨਪਸੰਦ",
+  "favorites.title": "ਮਨਪਸੰਦ",
+  "favorites.add": "ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ",
+  "favorites.remove": "ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਓ",
+  "favorites.added": "{name} ਨੂੰ ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ",
+  "favorites.removed": "{name} ਨੂੰ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ",
+  "favorites.full": "ਮਨਪਸੰਦ ਭਰ ਗਏ ਹਨ ({max})। ਪਹਿਲਾਂ ਕੋਈ ਇੱਕ ਹਟਾਓ।",
+  "favorites.edit": "ਮਨਪਸੰਦ ਬਦਲੋ",
+  "favorites.editNote": "ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਲੋਕ ਅਤੇ ਗਰੁੱਪ, ਤੁਹਾਡੀ ਤਰਤੀਬ ਵਿੱਚ। ਇਹ ਚੈਟਾਂ ਵਿੱਚ ਮਨਪਸੰਦ ਹੇਠ ਅਤੇ ਕਾਲਾਂ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰ ਦਿਖਦੇ ਹਨ। ਹਿਲਾਉਣ ਲਈ ਕਿਸੇ ਨੂੰ ਉਸਦੇ ਹੈਂਡਲ ਤੋਂ ਖਿੱਚੋ।",
+  "favorites.none": "ਅਜੇ ਕੋਈ ਮਨਪਸੰਦ ਨਹੀਂ",
+  "favorites.noneHint": "ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਸਭ ਤੋਂ ਵੱਧ ਗੱਲ ਕਰਦੇ ਹੋ, ਉਹ ਲੋਕ ਅਤੇ ਗਰੁੱਪ ਜੋੜੋ, ਤਾਂ ਜੋ ਇੱਕ ਟੈਪ ਵਿੱਚ ਉਹਨਾਂ ਤੱਕ ਪਹੁੰਚ ਸਕੋ।",
+  "favorites.emptyText": "ਆਪਣੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਖੋਲ੍ਹੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਚੈਟਾਂ ਜੋੜੋ, ਉਹ ਤੁਹਾਡੀ ਤਰਤੀਬ ਵਿੱਚ ਇੱਥੇ ਮਿਲਣਗੀਆਂ।",
+  "favorites.emptyAction": "ਮਨਪਸੰਦ ਜੋੜੋ",
+  "favorites.addTitle": "ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ",
+  "favorites.addMore": "ਲੋਕ ਜਾਂ ਗਰੁੱਪ ਜੋੜੋ",
+  "favorites.addOne": "{name} ਨੂੰ ਜੋੜੋ",
+  "favorites.search": "ਚੈਟਾਂ ਖੋਜੋ",
+  "favorites.noMatch": "ਜੋੜਨ ਲਈ ਹੋਰ ਚੈਟਾਂ ਨਹੀਂ ਹਨ",
+  "favorites.count": "{max} ਵਿੱਚੋਂ {shown}",
+  "favorites.move": "{name} ਨੂੰ ਹਿਲਾਓ",
+  "favorites.removeOne": "{name} ਨੂੰ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਓ",
+  "favorites.group": "ਗਰੁੱਪ",
+  "favorites.person": "ਸੰਪਰਕ",
+  "favorites.rowTitle": "ਮਨਪਸੰਦ",
+  "favorites.rowHint": "ਮਨਪਸੰਦ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ",
   "folders.new": "ਨਵਾਂ ਫ਼ੋਲਡਰ",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "ਫ਼ੋਲਡਰ ਬਦਲੋ",
   "folders.name": "ਫ਼ੋਲਡਰ ਦਾ ਨਾਮ",
   "folders.chats": "ਇਸ ਫ਼ੋਲਡਰ ਵਿੱਚ ਚੈਟਾਂ",
@@ -95,12 +140,12 @@ export const pa: Translation<typeof en> = {
   "desktop.title": "ਡੈਸਕਟਾਪ ਲਈ Parley",
   "desktop.hint": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਚੈਟ ਚੁਣੋ। ਹਰ ਚੈਟ ਅਤੇ ਸੁਨੇਹੇ ਵਿੱਚ ਖੋਜਣ ਲਈ {keys} ਵਰਤੋ।",
   "desktop.signedIn": "{name} ਵਜੋਂ ਸਾਈਨ ਇਨ",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
+  "keys.space": "Space", // en
   "new.search": "ਨਾਮ, ਯੂਜ਼ਰਨੇਮ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ",
   "new.broadcastHint": "ਇੱਕ ਸੁਨੇਹਾ, ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ",
   "new.contacts": "ਤੁਹਾਡੇ ਸੰਪਰਕ",
@@ -122,7 +167,7 @@ export const pa: Translation<typeof en> = {
   "group.created": "ਗਰੁੱਪ “{name}” ਬਣਾਇਆ ਗਿਆ",
   "starredEmpty.title": "ਕੋਈ ਸਟਾਰ ਕੀਤਾ ਸੁਨੇਹਾ ਨਹੀਂ",
   "starredEmpty.text": "ਕਿਸੇ ਸੁਨੇਹੇ ਨੂੰ ਦਬਾਈ ਰੱਖੋ, ਫਿਰ ਸਟਾਰ ਚੁਣੋ। ਇਹ ਇੱਥੇ ਦਿਖੇਗਾ।",
-  starredUnstar: "ਸਟਾਰ ਹਟਾਓ",
+  "starredUnstar": "ਸਟਾਰ ਹਟਾਓ",
   "nav.label": "ਮੁੱਖ",
   "nav.chats": "ਚੈਟਾਂ",
   "nav.people": "ਲੋਕ",
@@ -131,7 +176,7 @@ export const pa: Translation<typeof en> = {
   "nav.calls": "ਕਾਲਾਂ",
   "nav.settings": "ਸੈਟਿੰਗਾਂ",
   "nav.updatesNew": "{label}, ਨਵੇਂ ਅੱਪਡੇਟ",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ",
   "nav.search": "ਖੋਜੋ (Ctrl K)",
   "nav.themeLight": "ਥੀਮ: ਹਲਕਾ",
@@ -140,6 +185,9 @@ export const pa: Translation<typeof en> = {
   "connection.connecting": "ਜੁੜ ਰਹੇ ਹਾਂ…",
   "connection.waiting": "ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਹੈ",
   "connection.back": "ਜੁੜ ਗਏ",
+  "update.ready": "ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ",
+  "update.restart": "ਰੀਸਟਾਰਟ ਕਰੋ",
+  "update.later": "ਹੁਣ ਨਹੀਂ",
   "nav.unread_one": "{label}, {count} ਨਾ-ਪੜ੍ਹਿਆ ਸੁਨੇਹਾ",
   "nav.unread_other": "{label}, {count} ਨਾ-ਪੜ੍ਹੇ ਸੁਨੇਹੇ",
   "palette.placeholder": "ਚੈਟਾਂ ਅਤੇ ਸੁਨੇਹੇ ਖੋਜੋ",
@@ -147,7 +195,7 @@ export const pa: Translation<typeof en> = {
   "palette.fromYou": "ਤੁਸੀਂ: {text}",
   "palette.contact": "ਸੰਪਰਕ",
   "palette.group": "ਗਰੁੱਪ",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "“{query}” ਨਾਲ ਕੁਝ ਵੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
   "palette.move": "ਹਿਲਾਓ",
   "palette.open": "ਖੋਲ੍ਹੋ",
@@ -155,18 +203,20 @@ export const pa: Translation<typeof en> = {
   "alert.locked": "ਲੌਕ ਕੀਤੀ ਚੈਟ ਵਿੱਚ ਨਵਾਂ ਸੁਨੇਹਾ",
   "alert.newMessage": "ਨਵਾਂ ਸੁਨੇਹਾ",
   "alert.mentioned": "{name} ਨੇ {chat} ਵਿੱਚ ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕੀਤਾ",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "ਅੱਪ-ਟੂ-ਡੇਟ",
   "search.archived": "ਆਰਕਾਈਵ ਕੀਤੀਆਂ ਚੈਟਾਂ ਖੋਜੋ",
   "search.messages": "ਸੁਨੇਹੇ",
+  "search.groupsInCommon": "ਸਾਂਝੇ ਗਰੁੱਪ",
+  "search.withNames": "{names} ਨਾਲ",
   "swipe.mute": "ਮਿਊਟ",
   "swipe.unmute": "ਅਨਮਿਊਟ",
   "swipe.read": "ਪੜ੍ਹੀ",
   "swipe.unread": "ਨਾ-ਪੜ੍ਹੀ",
-  archivedKeep: "ਨਵੇਂ ਸੁਨੇਹੇ ਆਉਣ 'ਤੇ ਵੀ ਇਹ ਚੈਟਾਂ ਆਰਕਾਈਵ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।",
-  archivedReturn: "ਨਵਾਂ ਸੁਨੇਹਾ ਆਉਣ 'ਤੇ ਚੈਟ ਵਾਪਸ ਚੈਟਾਂ ਵਿੱਚ ਆ ਜਾਂਦੀ ਹੈ।",
+  "archivedKeep": "ਨਵੇਂ ਸੁਨੇਹੇ ਆਉਣ 'ਤੇ ਵੀ ਇਹ ਚੈਟਾਂ ਆਰਕਾਈਵ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।",
+  "archivedReturn": "ਨਵਾਂ ਸੁਨੇਹਾ ਆਉਣ 'ਤੇ ਚੈਟ ਵਾਪਸ ਚੈਟਾਂ ਵਿੱਚ ਆ ਜਾਂਦੀ ਹੈ।",
   "palette.recent": "ਤਾਜ਼ਾ ਚੈਟਾਂ",
-  resizeList: "ਚੈਟ ਸੂਚੀ ਦਾ ਆਕਾਰ ਬਦਲੋ",
+  "resizeList": "ਚੈਟ ਸੂਚੀ ਦਾ ਆਕਾਰ ਬਦਲੋ",
   "empty.showAll": "ਸਾਰੀਆਂ ਚੈਟਾਂ ਦਿਖਾਓ",
   "feedback.title": "ਗ਼ਲਤੀ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
   "feedback.intro": "ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੋਇਆ",
@@ -196,135 +246,92 @@ export const pa: Translation<typeof en> = {
   "nav.theme": "ਥੀਮ",
   "nav.themeLightShort": "ਹਲਕਾ",
   "nav.themeDarkShort": "ਗੂੜ੍ਹਾ",
-  "recordingVideo": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
-  "recordingVideoNames_one": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
-  "recordingVideoNames_other": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
-  "new.scanQr": "QR ਕੋਡ ਸਕੈਨ ਕਰੋ",
-  "new.scanQrHint": "ਕਿਸੇ ਦਾ ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਉਸਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
-  "contactLink.message": "ਸੁਨੇਹਾ",
-  "contactLink.opening": "ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
-  "contactLink.notNow": "ਹੁਣ ਨਹੀਂ",
-  "contactLink.self": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ। ਲੋਕ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ ਇਸਨੂੰ ਸਕੈਨ ਕਰਦੇ ਹਨ।",
-  "contactLink.signedOut": "{name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ।",
-  "contactLink.invalidTitle": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ",
-  "contactLink.invalidText": "ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਰੀਸੈੱਟ ਕੀਤਾ ਗਿਆ ਹੋਵੇ। ਉਸ ਵਿਅਕਤੀ ਤੋਂ ਉਸਦਾ ਮੌਜੂਦਾ ਕੋਡ ਜਾਂ ਲਿੰਕ ਮੰਗੋ।",
-  "contactLink.openParley": "Parley ਖੋਲ੍ਹੋ",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "ਸੁਨੇਹਾ ਬੇਨਤੀਆਂ",
+  "requests.row_one": "ਸੁਨੇਹਾ ਬੇਨਤੀਆਂ, {count} ਉਡੀਕ ਵਿੱਚ",
+  "requests.row_other": "ਸੁਨੇਹਾ ਬੇਨਤੀਆਂ, {count} ਉਡੀਕ ਵਿੱਚ",
+  "requests.note": "ਉਹਨਾਂ ਲੋਕਾਂ ਦੇ ਸੁਨੇਹੇ ਜੋ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ ਹਨ। ਇਹ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਕਰਦੇ, ਅਤੇ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕਰਦੇ, ਭੇਜਣ ਵਾਲੇ ਨੂੰ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ ਕਿ ਤੁਸੀਂ ਇਹ ਪੜ੍ਹ ਲਏ ਹਨ।",
+  "requests.search": "ਬੇਨਤੀਆਂ ਖੋਜੋ",
+  "requests.empty": "ਕੋਈ ਸੁਨੇਹਾ ਬੇਨਤੀ ਨਹੀਂ",
+  "requests.accept": "ਮਨਜ਼ੂਰ ਕਰੋ",
+  "requests.delete": "ਮਿਟਾਓ",
+  "requests.block": "ਬਲੌਕ ਕਰੋ",
+  "requests.report": "ਰਿਪੋਰਟ ਕਰੋ",
+  "requests.accepted": "{name} ਨੂੰ ਚੈਟਾਂ ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ",
+  "requests.deleted": "ਬੇਨਤੀ ਮਿਟਾਈ ਗਈ",
+  "requests.blocked": "{name} ਨੂੰ ਬਲੌਕ ਕੀਤਾ ਗਿਆ",
+  "requests.blockTitle": "{name} ਨੂੰ ਬਲੌਕ ਕਰਨਾ ਹੈ?",
+  "requests.blockBody": "ਉਹ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਜਾਂ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਣਗੇ, ਅਤੇ ਇਹ ਬੇਨਤੀ ਮਿਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ।",
+  "requests.panel": "ਸੁਨੇਹਾ ਬੇਨਤੀ",
+  "requests.notContact": "{name} ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+  "requests.noGroups": "ਕੋਈ ਸਾਂਝਾ ਗਰੁੱਪ ਨਹੀਂ",
+  "requests.oneGroup": "ਤੁਸੀਂ ਦੋਵੇਂ {name} ਵਿੱਚ ਹੋ",
+  "requests.groups_one": "{count} ਸਾਂਝਾ ਗਰੁੱਪ",
+  "requests.groups_other": "{count} ਸਾਂਝੇ ਗਰੁੱਪ",
+  "requests.explain": "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕਰਦੇ, ਉਹਨਾਂ ਨੂੰ ਪਤਾ ਨਹੀਂ ਲੱਗੇਗਾ ਕਿ ਤੁਸੀਂ ਉਹਨਾਂ ਦੇ ਸੁਨੇਹੇ ਪੜ੍ਹ ਲਏ ਹਨ। ਜਵਾਬ ਦੇਣ ਨਾਲ ਵੀ ਮਨਜ਼ੂਰ ਹੋ ਜਾਂਦਾ ਹੈ।",
+  "requests.scam": "ਸੰਭਾਵੀ ਧੋਖਾ",
+  "requests.addedBy": "{name} ਨੇ ਜੋੜਿਆ · ਸਮੀਖਿਆ ਲਈ ਦਬਾਓ",
+  "requests.reviewGroup": "ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਦੀ ਉਡੀਕ ਹੈ",
+  "reminder.alertTitle": "ਯਾਦ-ਦਹਾਨੀ",
+  "reminder.alertBody": "ਤੁਸੀਂ ਇੱਕ ਸੁਨੇਹੇ ਬਾਰੇ ਯਾਦ ਕਰਵਾਉਣ ਲਈ ਕਿਹਾ ਸੀ",
+  "reminder.menu": "ਮੈਨੂੰ ਯਾਦ ਕਰਵਾਓ",
+  "reminder.menuSet": "ਯਾਦ-ਦਹਾਨੀ · {when}",
+  "reminder.title": "ਇਸ ਸੁਨੇਹੇ ਬਾਰੇ ਮੈਨੂੰ ਯਾਦ ਕਰਵਾਓ",
+  "reminder.inHour": "1 ਘੰਟੇ ਵਿੱਚ",
+  "reminder.tonight": "ਅੱਜ ਰਾਤ",
+  "reminder.tomorrow": "ਕੱਲ੍ਹ ਸਵੇਰੇ",
+  "reminder.custom": "ਦਿਨ ਅਤੇ ਸਮਾਂ ਚੁਣੋ",
+  "reminder.setAt": "ਮੈਨੂੰ {when} ਯਾਦ ਕਰਵਾਓ",
+  "reminder.setFor": "ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਹੋਈ: {when}",
+  "reminder.tomorrowAt": "ਕੱਲ੍ਹ, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "ਯਾਦ-ਦਹਾਨੀ ਹਟਾਓ",
+  "reminder.removed": "ਯਾਦ-ਦਹਾਨੀ ਹਟਾਈ ਗਈ",
+  "reminder.badTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਤੋਂ ਲੈ ਕੇ ਇੱਕ ਸਾਲ ਅੱਗੇ ਤੱਕ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
+  "reminder.note": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖਦੀ ਹੈ। ਇਹ ਕਿਸ ਬਾਰੇ ਹੈ, ਇਹ ਤੁਹਾਡੇ ਡਿਵਾਈਸਾਂ 'ਤੇ ਐਨਕ੍ਰਿਪਟ ਰਹਿੰਦਾ ਹੈ: Parley ਦਾ ਸਰਵਰ ਸਿਰਫ਼ ਇਹ ਰੱਖਦਾ ਹੈ ਕਿ ਤੁਹਾਨੂੰ ਕਦੋਂ ਯਾਦ ਕਰਵਾਉਣਾ ਹੈ।",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{chat} ਵਿੱਚ {name}: {text}",
+  "reminder.from": "{name} ਦਾ ਸੁਨੇਹਾ",
+  "reminder.fromIn": "{chat} ਵਿੱਚ {name} ਦਾ ਸੁਨੇਹਾ",
+  "reminder.yours": "ਤੁਹਾਡਾ ਸੁਨੇਹਾ",
+  "reminder.yoursIn": "{chat} ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਨੇਹਾ",
+  "reminder.open": "ਸੁਨੇਹੇ 'ਤੇ ਜਾਓ",
+  "reminder.dismiss": "ਯਾਦ-ਦਹਾਨੀ ਬੰਦ ਕਰੋ",
+  "reminder.gone": "ਇਹ ਸੁਨੇਹਾ ਹੁਣ ਚੈਟ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+  "reminder.set": "ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਹੋ ਗਈ",
+  "alerts.off": "ਡੈਸਕਟਾਪ ਅਲਰਟ ਬੰਦ ਹਨ",
+  "alerts.dismiss": "ਬੰਦ ਕਰੋ",
+  "select.start": "ਚੈਟਾਂ ਚੁਣੋ",
+  "select.count": "{count} ਚੁਣੇ",
+  "select.cancel": "ਚੋਣ ਰੱਦ ਕਰੋ",
+  "select.bar": "ਚੁਣੀਆਂ ਚੈਟਾਂ ਲਈ ਕਾਰਵਾਈਆਂ",
+  "select.read": "ਪੜ੍ਹੀ ਹੋਈ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਾਓ",
+  "select.archive": "ਆਰਕਾਈਵ ਕਰੋ",
+  "select.favourite": "ਮਨਪਸੰਦ",
+  "select.unfavourite": "ਮਨਪਸੰਦ ਤੋਂ ਹਟਾਓ",
+  "select.mute": "ਮਿਊਟ ਕਰੋ",
+  "select.unmute": "ਅਨਮਿਊਟ ਕਰੋ",
+  "select.delete": "ਮਿਟਾਓ",
+  "select.deleteTitle": "ਚੁਣੀਆਂ ਚੈਟਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?",
+  "select.deleteBody": "ਇਹ ਆਪਣੇ ਸੁਨੇਹਿਆਂ ਸਮੇਤ ਤੁਹਾਡੀ ਚੈਟ ਸੂਚੀ ਵਿੱਚੋਂ ਚਲੀਆਂ ਜਾਣਗੀਆਂ। ਇਹਨਾਂ ਵਿੱਚ ਜੇ ਕੋਈ ਗਰੁੱਪ ਹੈ ਤਾਂ ਪਹਿਲਾਂ ਉਹ ਛੱਡਿਆ ਜਾਵੇਗਾ।",
+  "select.deleteAction": "ਚੈਟਾਂ ਮਿਟਾਓ",
+  "folders.addTo": "ਫ਼ੋਲਡਰ ਵਿੱਚ ਜੋੜੋ",
+  "folders.addToRow": "ਇਸ ਚੈਟ ਲਈ ਫ਼ੋਲਡਰ ਚੁਣੋ",
+  "folders.addToHint": "ਉਹ ਫ਼ੋਲਡਰ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਹੇਠ ਇਹ ਚੈਟ ਦਿਖਣੀ ਚਾਹੀਦੀ ਹੈ।",
+  "folders.addToNone": "ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਕੋਈ ਫ਼ੋਲਡਰ ਨਹੀਂ ਹੈ। ਇੱਕ ਬਣਾਓ, ਫਿਰ ਇਹ ਚੈਟ ਉਸ ਵਿੱਚ ਜੋੜੋ।",
+  "folders.saved": "ਫ਼ੋਲਡਰ ਸੇਵ ਹੋ ਗਏ",
+  "select.marked_one": "{count} ਚੈਟ ਪੜ੍ਹੀ ਹੋਈ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਕੀਤੀ",
+  "select.marked_other": "{count} ਚੈਟਾਂ ਪੜ੍ਹੀਆਂ ਹੋਈਆਂ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਕੀਤੀਆਂ",
+  "select.archived_one": "{count} ਚੈਟ ਆਰਕਾਈਵ ਕੀਤੀ",
+  "select.archived_other": "{count} ਚੈਟਾਂ ਆਰਕਾਈਵ ਕੀਤੀਆਂ",
+  "select.deleted_one": "{count} ਚੈਟ ਮਿਟਾਈ ਗਈ",
+  "select.deleted_other": "{count} ਚੈਟਾਂ ਮਿਟਾਈਆਂ ਗਈਆਂ",
+  "select.muted_one": "{count} ਚੈਟ ਮਿਊਟ ਕੀਤੀ",
+  "select.muted_other": "{count} ਚੈਟਾਂ ਮਿਊਟ ਕੀਤੀਆਂ",
+  "select.unmuted_one": "{count} ਚੈਟ ਅਨਮਿਊਟ ਕੀਤੀ",
+  "select.unmuted_other": "{count} ਚੈਟਾਂ ਅਨਮਿਊਟ ਕੀਤੀਆਂ",
+  "select.favourited_one": "{count} ਚੈਟ ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੀ",
+  "select.favourited_other": "{count} ਚੈਟਾਂ ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੀਆਂ",
+  "select.unfavourited_one": "{count} ਚੈਟ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈ",
+  "select.unfavourited_other": "{count} ਚੈਟਾਂ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈਆਂ",
+  "alert.reacted": "ਤੁਹਾਡੇ ਸੁਨੇਹੇ 'ਤੇ ਰਿਐਕਟ ਕੀਤਾ",
 };

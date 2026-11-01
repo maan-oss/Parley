@@ -14,7 +14,23 @@ export const sv: Translation<typeof en> = {
   "backup.mismatch": "De två lösenfraserna stämmer inte överens.",
   "backup.nothing": "Det finns inga meddelanden i den här webbläsaren att göra en säkerhetskopia av ännu.",
   "backup.failed": "Något gick fel med säkerhetskopian. Försök igen.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "En återställningsnyckel har 64 siffror. Kontrollera att ni har skrivit in alla.",
+  "cloudBackup.keyLong": "Det är fler än 64 siffror. Kontrollera om nyckeln har för många siffror.",
+  "cloudBackup.keyTypo": "Någon av siffrorna är fel. Kontrollera nyckeln grupp för grupp.",
+  "cloudBackup.keyLetters": "En återställningsnyckel består bara av siffror. Kontrollera det ni skrev in.",
+  "cloudBackup.wrongKey": "Den nyckeln öppnar inte den här säkerhetskopian. Det kan vara en nyckel från innan den byttes.",
+  "cloudBackup.wrongPasskey": "Den åtkomstnyckeln öppnar inte den här säkerhetskopian. Använd den ni låste den med.",
+  "cloudBackup.damaged": "Säkerhetskopian är skadad och kan inte återställas. Gör en ny från en enhet som har era chattar.",
+  "cloudBackup.newer": "Säkerhetskopian gjordes av en nyare version av Parley. Uppdatera Parley och försök igen.",
+  "cloudBackup.tooOld": "Säkerhetskopian är för gammal för att den här versionen av Parley ska kunna återställa den.",
+  "cloudBackup.none": "Det finns ingen säkerhetskopia för det här kontot.",
+  "cloudBackup.noKey": "Den här enheten kan inte öppna säkerhetskopian än. Ange er återställningsnyckel eller använd er åtkomstnyckel.",
+  "cloudBackup.tooLarge": "Er säkerhetskopia är större än vad Parley kan lagra.",
+  "cloudBackup.tooMany": "Ni har gjort säkerhetskopior många gånger den senaste timmen. Försök igen senare.",
+  "cloudBackup.network": "Det gick inte att nå Parley. Kontrollera anslutningen och försök igen.",
+  "cloudBackup.passkeyCancelled": "Åtkomstnyckeln användes inte. Försök igen när ni är redo.",
+  "cloudBackup.passkeyUnsupported": "Den här åtkomstnyckeln eller webbläsaren kan inte låsa en säkerhetskopia. Använd en återställningsnyckel i stället.",
+  "cloudBackup.failed": "Något gick fel med säkerhetskopian. Försök igen.",
   "meet.invalid": "Det gick inte att spara. Kontrollera era språk, intressen och område, och försök sedan igen.",
   "meet.lookupLimit": "För många platssökningar på en gång. Vänta en minut och försök igen.",
   "meet.placeFailed": "Parley kunde inte hitta den platsen. Prova med namnet på en närliggande stad eller ort.",
@@ -33,7 +49,7 @@ export const sv: Translation<typeof en> = {
   "meet.translateOff": "Översättning är inte inställd på den här Parley-servern.",
   "meet.translateLimit": "För många översättningar på en gång. Vänta en minut och försök igen.",
   "meet.translateTooLong": "Meddelandet är för långt för att översättas.",
-  network: "Något gick fel. Kontrollera anslutningen och försök igen.",
+  "network": "Något gick fel. Kontrollera anslutningen och försök igen.",
   "auth.nameMissing": "Lägg till ert namn.",
   "auth.handleInvalid": "Användarnamn använder 3–24 bokstäver, siffror, punkter eller understreck.",
   "auth.passwordShort": "Använd minst {min} tecken i ert lösenord.",
@@ -61,7 +77,6 @@ export const sv: Translation<typeof en> = {
   "media.mic": "Tillåt åtkomst till mikrofonen för att skicka röstmeddelanden.",
   "media.photoNotLoaded": "Det fotot kunde inte laddas.",
   "media.videoNotLoaded": "Den videon kunde inte laddas.",
-
   "calls.cameraDenied": "Parley kan inte använda er kamera",
   "calls.micDenied": "Parley kan inte använda er mikrofon",
   "calls.micMissing": "Ingen mikrofon hittades",
@@ -93,6 +108,16 @@ export const sv: Translation<typeof en> = {
   "calls.mediaFailed": "Parley kunde inte ansluta samtalet. Lämna det och anslut igen.",
   "calls.openLink": "Öppna samtalslänken för att ansluta till samtalet.",
   "calls.onlyCreator": "Bara personen som skapade länken kan återkalla den.",
+  "calls.onlyCreatorApproves": "Bara personen som skapade länken kan släppa in andra.",
+  "calls.onlyCreatorRemoves": "Bara personen som skapade länken kan ta bort personer från samtalet.",
+  "calls.removedFromCall": "Ni togs bort från det här samtalet.",
+  "calls.waitApproval": "Väntar på att värden ska släppa in er.",
+  "calls.lobbyFull": "För många personer väntar på att ansluta till det här samtalet. Försök igen senare.",
+  "calls.guestSignedIn": "Ni är inloggade på Parley. Anslut med ert konto i stället.",
+  "calls.guestName": "Skriv ert namn för att ansluta.",
+  "calls.reasonEmpty": "Säg eller skriv först varför ni ringer.",
+  "calls.reminderUnavailable": "Den här påminnelsen kan inte ställas in.",
+  "calls.reminderTime": "Välj en tid från om en minut till om 30 dagar.",
   "calls.signInToJoin": "Logga in för att ansluta till samtalet.",
   "calls.notMember": "Ni är inte med i den här gruppen.",
   "device.tooManyWrong_one": "För många felaktiga koder. Vänta {count} minut och försök igen.",
@@ -148,6 +173,11 @@ export const sv: Translation<typeof en> = {
   "chats.notInList": "Den chatten finns inte i er lista.",
   "chats.lockFromInfo": "Lås eller lås upp en chatt från dess informationsskärm.",
   "chats.muteUnavailable": "Den tystnadstiden är inte tillgänglig.",
+  "chats.favoritesUnavailable": "Favoriterna kunde inte sparas.",
+  "chats.reminderUnavailable": "Påminnelsen kunde inte ställas in.",
+  "chats.reminderTime": "Välj en tid som inte har passerat än.",
+  "chats.remindersFull": "Ni har {max} påminnelser som väntar. Ta bort en först.",
+  "chats.reminderLocked": "Den här enheten kan inte ställa in påminnelser än. Öppna Parley på en annan av era enheter först, så att den kan skicka sin nyckel hit.",
   "message.kindUnsupported": "Den typen av meddelande stöds inte.",
   "message.tooLong": "Meddelandet är för långt.",
   "message.notSent": "Inte skickat. Kontrollera anslutningen och försök igen.",
@@ -160,6 +190,9 @@ export const sv: Translation<typeof en> = {
   "e2e.historyGone": "Begäran har avslutats, så tidigare meddelanden kan inte delas med den här enheten nu.",
   "e2e.historyTaken": "En annan enhet delar redan tidigare meddelanden med den här enheten.",
   "e2e.historyFailed": "Tidigare meddelanden kunde inte delas. Försök igen från den här enheten.",
+  "e2e.groupDevices": "Någon i den här gruppen har en ny enhet, så meddelandet skickades inte. Försök skicka det igen.",
+  "e2e.groupRotate": "Gruppen ändrades medan meddelandet var på väg, så det skickades inte. Försök skicka det igen.",
+  "e2e.groupTooMany": "För många nya krypteringsnycklar den senaste timmen. Försök igen senare.",
   "message.empty": "Skriv något att skicka.",
   "message.nothingToChange": "Inget att ändra.",
   "message.gone": "Det meddelandet finns inte längre i den här chatten.",
@@ -168,11 +201,13 @@ export const sv: Translation<typeof en> = {
   "message.cantEdit": "Det meddelandet kan inte redigeras.",
   "message.notPoll": "Det är ingen omröstning.",
   "message.notEvent": "Det är inget evenemang.",
+  "message.notPayment": "Det är inget betalkort.",
   "passkey.limit": "Ni kan ha upp till {max} åtkomstnycklar. Ta bort en för att lägga till en annan.",
   "passkey.failed": "Den åtkomstnyckeln kunde inte kontrolleras. Försök igen.",
   "passkey.notFound": "Den åtkomstnyckeln är inte kopplad till ert konto.",
   "passkey.signInFailed": "Den åtkomstnyckeln fungerade inte. Försök igen, eller logga in med ert lösenord.",
   "message.rsvpChoice": "Svaret är inte ett av alternativen.",
+  "message.eventChatsOnly": "Evenemang kan skapas i grupper och i chattar mellan två personer.",
   "message.eventTitle": "Ge evenemanget ett namn, upp till 120 tecken.",
   "message.eventTime": "Välj en tid som inte har passerat, inom de närmaste två åren.",
   "message.eventPlace": "Platsen är för lång. Håll den under 120 tecken.",
@@ -205,6 +240,10 @@ export const sv: Translation<typeof en> = {
   "media.micMissing": "Ingen mikrofon hittades. Anslut en och försök igen.",
   "media.micUnsupported": "Den här webbläsaren kan inte spela in ljud här. Röstmeddelanden kräver en säker (HTTPS) anslutning.",
   "media.voiceLimit": "Inspelningen nådde gränsen på {mb} MB, så den stoppades där.",
+  "media.cameraDenied": "Parley kan inte använda er kamera eller mikrofon. Tillåt dem för den här webbplatsen i webbläsarens inställningar och försök sedan igen.",
+  "media.cameraMissing": "Ingen kamera hittades. Anslut en och försök igen.",
+  "media.cameraBusy": "Er kamera används av en annan app. Stäng den och försök igen.",
+  "media.cameraUnsupported": "Den här webbläsaren kan inte spela in video här. Videomeddelanden kräver en säker (HTTPS) anslutning.",
   "media.gifInvalid": "Den GIF:en kan inte användas.",
   "media.gifNotLoaded": "Den GIF:en kunde inte laddas.",
   "media.gifTooBig": "Den GIF:en är för stor.",
@@ -246,6 +285,11 @@ export const sv: Translation<typeof en> = {
   "groups.pickToAdd": "Välj någon att lägga till.",
   "groups.addAdminsOnly": "Bara admins kan lägga till personer i den här gruppen.",
   "groups.leaveDirect": "Ni kan inte lämna en chatt mellan två personer.",
+  "groups.tagsUnavailable": "Medlemsetiketter är inte tillgängliga i den här gruppen.",
+  "groups.tagNotMember": "Personen är inte med i gruppen längre.",
+  "groups.tagAdminsOnly": "Bara admins kan ange medlemsetiketter i den här gruppen.",
+  "groups.shareUnavailable": "Meddelandena kunde inte delas.",
+  "groups.shareTooLate": "Senaste meddelanden kan bara delas när personer läggs till.",
   "invite.groupsOnly": "Inbjudningslänkar gäller för grupper.",
   "invite.adminsOnly": "Bara admins kan bjuda in personer till den här gruppen.",
   "invite.pickSomeone": "Välj någon att bjuda in.",
@@ -270,6 +314,12 @@ export const sv: Translation<typeof en> = {
   "contacts.youBlocked": "Ni har blockerat den här kontakten. Avblockera för att starta en chatt.",
   "contacts.cantBlock": "Den personen kan inte blockeras.",
   "bump.gone": "Stöten har gått ut. Stöt ihop telefonerna igen.",
+  "qr.invalid": "Den här QR-koden är inte giltig längre. Be om en ny.",
+  "qr.ownCode": "Det här är er egen QR-kod.",
+  "qr.notParley": "Den QR-koden är ingen Parley-kod.",
+  "qr.noCode": "Ingen QR-kod hittades i fotot. Prova ett där koden är skarp och fyller mer av bilden.",
+  "qr.photoUnreadable": "Fotot kan inte öppnas.",
+  "qr.cameraUnavailable": "Kameran är inte tillgänglig. Skanna från ett foto i stället.",
   "settings.toneUnavailable": "Den tonen är inte tillgänglig.",
   "settings.timerUnavailable": "Den timern är inte tillgänglig.",
   "settings.downloadUnavailable": "Det valet för nedladdning är inte tillgängligt.",
@@ -290,10 +340,13 @@ export const sv: Translation<typeof en> = {
   "status.reactOwn": "Ni kan inte reagera på er egen uppdatering.",
   "status.replyOwn": "Ni kan inte svara på er egen uppdatering.",
   "status.replyInChat": "Svara på en uppdatering i er chatt med personen som delade den.",
+  "status.voteOwn": "Ni kan inte rösta i er egen omröstning.",
+  "status.videoTooBig": "Videon är för stor för att delas, även efter komprimering. Videouppdateringar kan vara upp till {mb} MB.",
   "status.cantMute": "Den kan inte tystas.",
   "calls.pickPerson": "Välj någon att ringa.",
   "calls.pickTime": "Välj en tid.",
   "calls.scheduledGone": "Det samtalet finns inte längre.",
+  "appLock.storage": "Den här webbläsaren sparar inte PIN-koden för applåset, så applåset kan inte slås på här.",
   "pin.notSet": "Ställ in en PIN-kod för chattlåset först.",
   "pin.digitsPin": "Använd 4 till 6 siffror för er PIN-kod.",
   "pin.digitsNew": "Använd 4 till 6 siffror för er nya PIN-kod.",
@@ -302,78 +355,22 @@ export const sv: Translation<typeof en> = {
   "pin.wrongWait_one": "Fel PIN-kod. För många försök, så vänta {count} sekund före nästa.",
   "pin.wrongWait_other": "Fel PIN-kod. För många försök, så vänta {count} sekunder före nästa.",
   "export.unreadable": "Era uppgifter kunde inte läsas.",
-  "appLock.storage": "Den här webbläsaren sparar inte PIN-koden för applåset, så applåset kan inte slås på här.",
-  "calls.onlyCreatorApproves": "Bara personen som skapade länken kan släppa in andra.",
-  "calls.onlyCreatorRemoves": "Bara personen som skapade länken kan ta bort personer från samtalet.",
-  "calls.removedFromCall": "Ni togs bort från det här samtalet.",
-  "calls.waitApproval": "Väntar på att värden ska släppa in er.",
-  "calls.lobbyFull": "För många personer väntar på att ansluta till det här samtalet. Försök igen senare.",
-  "calls.guestSignedIn": "Ni är inloggade på Parley. Anslut med ert konto i stället.",
-  "calls.guestName": "Skriv ert namn för att ansluta.",
-  "calls.reasonEmpty": "Säg eller skriv först varför ni ringer.",
-  "calls.reminderUnavailable": "Den här påminnelsen kan inte ställas in.",
-  "calls.reminderTime": "Välj en tid från om en minut till om 30 dagar.",
-  "media.cameraDenied": "Parley kan inte använda er kamera eller mikrofon. Tillåt dem för den här webbplatsen i webbläsarens inställningar och försök sedan igen.",
-  "media.cameraMissing": "Ingen kamera hittades. Anslut en och försök igen.",
-  "media.cameraBusy": "Er kamera används av en annan app. Stäng den och försök igen.",
-  "media.cameraUnsupported": "Den här webbläsaren kan inte spela in video här. Videomeddelanden kräver en säker (HTTPS) anslutning.",
-  "qr.invalid": "Den här QR-koden är inte giltig längre. Be om en ny.",
-  "qr.ownCode": "Det här är er egen QR-kod.",
-  "qr.notParley": "Den QR-koden är ingen Parley-kod.",
-  "qr.noCode": "Ingen QR-kod hittades i fotot. Prova ett där koden är skarp och fyller mer av bilden.",
-  "qr.photoUnreadable": "Fotot kan inte öppnas.",
-  "qr.cameraUnavailable": "Kameran är inte tillgänglig. Skanna från ett foto i stället.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Kanalen finns inte längre. Kontrollera länken.",
+  "channels.invalid": "Det gick inte att spara. Kontrollera namnet och beskrivningen och försök igen.",
+  "channels.nameRequired": "Ge kanalen ett namn.",
+  "channels.nameTooLong": "Ett kanalnamn får vara högst {max} tecken.",
+  "channels.descriptionTooLong": "En beskrivning får vara högst {max} tecken.",
+  "channels.tooMany": "Ni har gjort det för många gånger. Vänta en stund och försök igen.",
+  "channels.notOwner": "Bara ägaren kan publicera inlägg i den här kanalen.",
+  "channels.followFirst": "Följ kanalen för att läsa inläggen och reagera på dem.",
+  "channels.ownerCannotUnfollow": "Ägaren kan inte sluta följa sin egen kanal.",
+  "channels.bodyRequired": "Skriv något, eller lägg till en bild, innan ni publicerar.",
+  "channels.bodyTooLong": "Ett inlägg får vara högst {max} tecken.",
+  "channels.mediaMissing": "Uppladdningen av bilden blev aldrig klar. Bifoga den igen.",
+  "channels.mediaNotImage": "Bara bilder kan bifogas till ett inlägg.",
+  "channels.mediaUsed": "Bilden har redan publicerats.",
+  "channels.emojiInvalid": "Det är inte en enda emoji.",
+  "channels.postNotFound": "Inlägget finns inte längre.",
+  "e2e.directDevices": "Den här personen har en ny enhet, så meddelandet skickades inte. Försök skicka det igen.",
+  "channels.editWindowClosed": "Ett inlägg kan redigeras i 30 dagar efter att det publicerats.",
 };

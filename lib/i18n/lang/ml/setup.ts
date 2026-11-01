@@ -14,12 +14,12 @@ export const ml: Translation<typeof en> = {
   "alerts.title": "അറിയിപ്പുകൾ വേണോ?",
   "alerts.text": "ഒരു സന്ദേശമോ കോളോ നഷ്ടപ്പെടാതിരിക്കാൻ.",
   "step.alerts": "അറിയിപ്പുകൾ",
-  label: "Parley സെറ്റ് ചെയ്യുക",
-  labelAgain: "Parley വീണ്ടും സെറ്റ് ചെയ്യുക",
-  close: "സെറ്റപ്പ് അടയ്ക്കുക",
-  skipSetup: "സെറ്റപ്പ് ഒഴിവാക്കുക",
-  finish: "പൂർത്തിയാക്കുക",
-  progress: "ഘട്ടം {step} / {total}",
+  "label": "Parley സെറ്റ് ചെയ്യുക",
+  "labelAgain": "Parley വീണ്ടും സെറ്റ് ചെയ്യുക",
+  "close": "സെറ്റപ്പ് അടയ്ക്കുക",
+  "skipSetup": "സെറ്റപ്പ് ഒഴിവാക്കുക",
+  "finish": "പൂർത്തിയാക്കുക",
+  "progress": "ഘട്ടം {step} / {total}",
   "stepper.done": "{step}: പൂർത്തിയായി. ഇതിലേക്ക് തിരികെ പോകുക",
   "stepper.current": "{step}: ഇപ്പോഴത്തെ ഘട്ടം",
   "stepper.next": "{step}: ഇതുവരെ ആയിട്ടില്ല",
@@ -27,7 +27,7 @@ export const ml: Translation<typeof en> = {
   "alerts.list": "ഇവയെക്കുറിച്ച് നിങ്ങൾ അറിയും",
   "alerts.messages": "പുതിയ സന്ദേശങ്ങൾ, വ്യക്തിഗതവും ഗ്രൂപ്പിലും",
   "alerts.calls": "വരുന്നതും മിസ്ഡ് ആയതുമായ കോളുകൾ",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "സന്ദേശങ്ങളിലും കോളുകളിലും നിങ്ങൾ സെറ്റ് ചെയ്യുന്ന റിമൈൻഡറുകൾ",
   "alerts.turningOn": "ഓൺ ചെയ്യുന്നു…",
   "alerts.turnOn": "അറിയിപ്പുകൾ ലഭിക്കുക",
   "alerts.notNow": "ഇപ്പോൾ വേണ്ട",
@@ -47,6 +47,6 @@ export const ml: Translation<typeof en> = {
   "alerts.deniedText": "ഇവ ലഭിക്കാൻ, ബ്രൗസറിന്റെ സെറ്റിംഗ്സിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിക്കുക, തുടർന്ന് സെറ്റിംഗ്സ് → അറിയിപ്പുകളിൽ ഓൺ ചെയ്യുക. ഇവ ഇല്ലാതെയും Parley പ്രവർത്തിക്കും.",
   "alerts.unsupportedTitle": "ഈ ബ്രൗസറിന് അറിയിപ്പുകൾ കാണിക്കാനാകില്ല",
   "alerts.unsupportedText": "ഇവ ഇല്ലാതെയും Parley പ്രവർത്തിക്കും. iPhone, iPad എന്നിവയിൽ, Parley നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ചേർത്ത് അവിടെനിന്ന് തുറക്കുക, തുടർന്ന് സെറ്റിംഗ്സ് → അറിയിപ്പുകളിൽ അറിയിപ്പുകൾ ഓൺ ചെയ്യുക.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "നിങ്ങളുടെ ചാറ്റുകൾ കൊണ്ടുവരുന്നു…",
+  "alerts.noneOn": "മൂന്നും ഓഫാണ്, അതിനാൽ ഈ ഉപകരണത്തിൽ Parley അറിയിപ്പുകൾ ചോദിക്കില്ല.",
 };

@@ -14,6 +14,23 @@ export const bg: Translation<typeof en> = {
   "backup.mismatch": "Двете фрази за достъп не съвпадат.",
   "backup.nothing": "В този браузър още няма съобщения за архивиране.",
   "backup.failed": "Нещо се обърка при архивирането. Опитайте отново.",
+  "cloudBackup.keyShort": "Ключът за възстановяване е от 64 цифри. Проверете дали сте въвели всички.",
+  "cloudBackup.keyLong": "Това са повече от 64 цифри. Проверете ключа за излишни цифри.",
+  "cloudBackup.keyTypo": "Една от цифрите е грешна. Проверете ключа група по група.",
+  "cloudBackup.keyLetters": "Ключът за възстановяване съдържа само цифри. Проверете какво сте въвели.",
+  "cloudBackup.wrongKey": "Този ключ не отваря това резервно копие. Може да е ключ от преди да бъде сменен.",
+  "cloudBackup.wrongPasskey": "Този ключ за достъп не отваря това резервно копие. Използвайте този, с който сте го заключили.",
+  "cloudBackup.damaged": "Това резервно копие е повредено и не може да се възстанови. Направете ново от устройство, което има чатовете ви.",
+  "cloudBackup.newer": "Това резервно копие е направено с по-нова версия на Parley. Обновете Parley и опитайте отново.",
+  "cloudBackup.tooOld": "Това резервно копие е твърде старо, за да бъде възстановено от тази версия на Parley.",
+  "cloudBackup.none": "За този акаунт няма резервно копие.",
+  "cloudBackup.noKey": "Това устройство още не може да отвори резервното копие. Въведете ключа си за възстановяване или използвайте ключа за достъп.",
+  "cloudBackup.tooLarge": "Резервното ви копие е по-голямо, отколкото Parley може да съхрани.",
+  "cloudBackup.tooMany": "Направили сте резервно копие твърде много пъти през този час. Опитайте по-късно.",
+  "cloudBackup.network": "Не можа да се осъществи връзка с Parley. Проверете връзката си и опитайте отново.",
+  "cloudBackup.passkeyCancelled": "Ключът за достъп не беше използван. Опитайте отново, когато сте готови.",
+  "cloudBackup.passkeyUnsupported": "Този ключ за достъп или браузър не може да заключи резервно копие. Използвайте вместо това ключ за възстановяване.",
+  "cloudBackup.failed": "Нещо се обърка с резервното копие. Опитайте отново.",
   "meet.invalid": "Не можа да се запази. Проверете езиците, интересите и района си и опитайте отново.",
   "meet.lookupLimit": "Твърде много търсения на места наведнъж. Изчакайте минута и опитайте отново.",
   "meet.placeFailed": "Parley не можа да намери това място. Опитайте с името на близък град или населено място.",
@@ -32,7 +49,7 @@ export const bg: Translation<typeof en> = {
   "meet.translateOff": "Преводът не е настроен на този сървър на Parley.",
   "meet.translateLimit": "Твърде много преводи наведнъж. Изчакайте минута и опитайте отново.",
   "meet.translateTooLong": "Това съобщение е твърде дълго за превод.",
-  network: "Нещо се обърка. Проверете връзката си и опитайте отново.",
+  "network": "Нещо се обърка. Проверете връзката си и опитайте отново.",
   "auth.nameMissing": "Въведете името си.",
   "auth.handleInvalid": "Потребителските имена използват 3–24 букви, цифри, точки или долни черти.",
   "auth.passwordShort": "Използвайте поне {min} символа за паролата си.",
@@ -91,6 +108,16 @@ export const bg: Translation<typeof en> = {
   "calls.mediaFailed": "Parley не можа да свърже това обаждане. Напуснете го и се включете отново.",
   "calls.openLink": "Отворете връзката за обаждане, за да се включите в това обаждане.",
   "calls.onlyCreator": "Само човекът, който е създал тази връзка, може да я отмени.",
+  "calls.onlyCreatorApproves": "Само човекът, който е създал тази връзка, може да пуска хора.",
+  "calls.onlyCreatorRemoves": "Само човекът, който е създал тази връзка, може да премахва хора от обаждането.",
+  "calls.removedFromCall": "Бяхте премахнати от това обаждане.",
+  "calls.waitApproval": "Изчаква се домакинът да ви пусне.",
+  "calls.lobbyFull": "Твърде много хора чакат да се включат в това обаждане. Опитайте отново по-късно.",
+  "calls.guestSignedIn": "Влезли сте в Parley. Включете се с акаунта си.",
+  "calls.guestName": "Въведете името си, за да се включите.",
+  "calls.reasonEmpty": "Първо кажете или напишете защо се обаждате.",
+  "calls.reminderUnavailable": "Това напомняне не може да бъде зададено.",
+  "calls.reminderTime": "Изберете час между една минута и 30 дни от сега.",
   "calls.signInToJoin": "Влезте, за да се включите в това обаждане.",
   "calls.notMember": "Не сте в тази група.",
   "device.tooManyWrong_one": "Твърде много грешни кодове. Изчакайте {count} минута и опитайте отново.",
@@ -146,6 +173,11 @@ export const bg: Translation<typeof en> = {
   "chats.notInList": "Този чат не е във вашия списък.",
   "chats.lockFromInfo": "Заключете или отключете чат от екрана му с информация.",
   "chats.muteUnavailable": "Този период на заглушаване не е наличен.",
+  "chats.favoritesUnavailable": "Любимите не можаха да се запазят.",
+  "chats.reminderUnavailable": "Напомнянето не можа да се зададе.",
+  "chats.reminderTime": "Изберете час, който още не е минал.",
+  "chats.remindersFull": "Имате {max} чакащи напомняния. Първо премахнете едно.",
+  "chats.reminderLocked": "Това устройство още не може да задава напомняния. Първо отворете Parley на друго от устройствата си, за да му изпрати ключа.",
   "message.kindUnsupported": "Този вид съобщение не се поддържа.",
   "message.tooLong": "Това съобщение е твърде дълго.",
   "message.notSent": "Не е изпратено. Проверете връзката си и опитайте отново.",
@@ -158,6 +190,9 @@ export const bg: Translation<typeof en> = {
   "e2e.historyGone": "Тази заявка е приключила, затова предишните съобщения не могат да се споделят с това устройство сега.",
   "e2e.historyTaken": "Друго устройство вече споделя предишни съобщения с това устройство.",
   "e2e.historyFailed": "Предишните съобщения не можаха да се споделят. Опитайте отново от това устройство.",
+  "e2e.groupDevices": "Някой в тази група има ново устройство, затова съобщението не беше изпратено. Опитайте да го изпратите отново.",
+  "e2e.groupRotate": "Групата се промени, докато съобщението беше на път, затова не беше изпратено. Опитайте да го изпратите отново.",
+  "e2e.groupTooMany": "Твърде много нови ключове за шифроване през последния час. Опитайте по-късно.",
   "message.empty": "Напишете нещо, за да изпратите.",
   "message.nothingToChange": "Няма какво да се промени.",
   "message.gone": "Това съобщение вече не е в този чат.",
@@ -166,11 +201,13 @@ export const bg: Translation<typeof en> = {
   "message.cantEdit": "Това съобщение не може да се редактира.",
   "message.notPoll": "Това не е анкета.",
   "message.notEvent": "Това не е събитие.",
+  "message.notPayment": "Това не е платежна карта.",
   "passkey.limit": "Можете да имате до {max} ключа за достъп. Премахнете един, за да добавите друг.",
   "passkey.failed": "Този ключ за достъп не можа да се провери. Опитайте отново.",
   "passkey.notFound": "Този ключ за достъп не е свързан с акаунта ви.",
   "passkey.signInFailed": "Този ключ за достъп не сработи. Опитайте отново или влезте с парола.",
   "message.rsvpChoice": "Този отговор не е една от възможностите.",
+  "message.eventChatsOnly": "Събития могат да се създават в групи и в лични чатове.",
   "message.eventTitle": "Дайте име на събитието, до 120 символа.",
   "message.eventTime": "Изберете час, който още не е минал, в рамките на следващите две години.",
   "message.eventPlace": "Мястото е твърде дълго. Използвайте под 120 символа.",
@@ -203,6 +240,10 @@ export const bg: Translation<typeof en> = {
   "media.micMissing": "Не е намерен микрофон. Свържете един и опитайте отново.",
   "media.micUnsupported": "Този браузър не може да записва звук тук. Гласовите съобщения изискват защитена (HTTPS) връзка.",
   "media.voiceLimit": "Записът достигна лимита от {mb} MB и затова спря там.",
+  "media.cameraDenied": "Parley не може да използва камерата или микрофона ви. Разрешете ги за този сайт в настройките на браузъра, после опитайте отново.",
+  "media.cameraMissing": "Не е намерена камера. Свържете камера и опитайте отново.",
+  "media.cameraBusy": "Камерата ви се използва от друго приложение. Затворете го и опитайте отново.",
+  "media.cameraUnsupported": "Този браузър не може да записва видео тук. Видеосъобщенията изискват защитена (HTTPS) връзка.",
   "media.gifInvalid": "Този GIF не може да се използва.",
   "media.gifNotLoaded": "Този GIF не можа да се зареди.",
   "media.gifTooBig": "Този GIF е твърде голям.",
@@ -244,6 +285,11 @@ export const bg: Translation<typeof en> = {
   "groups.pickToAdd": "Изберете човек за добавяне.",
   "groups.addAdminsOnly": "Само администраторите могат да добавят хора в тази група.",
   "groups.leaveDirect": "Не можете да напуснете чат между двама.",
+  "groups.tagsUnavailable": "Етикетите на членове не са налични в тази група.",
+  "groups.tagNotMember": "Този човек вече не е в групата.",
+  "groups.tagAdminsOnly": "Само администраторите могат да задават етикети на членове в тази група.",
+  "groups.shareUnavailable": "Тези съобщения не можаха да бъдат споделени.",
+  "groups.shareTooLate": "Скорошни съобщения могат да се споделят само при добавянето на хора.",
   "invite.groupsOnly": "Връзките за покана са за групи.",
   "invite.adminsOnly": "Само администраторите могат да канят хора в тази група.",
   "invite.pickSomeone": "Изберете човек за покана.",
@@ -268,6 +314,12 @@ export const bg: Translation<typeof en> = {
   "contacts.youBlocked": "Блокирали сте този контакт. Отблокирайте го, за да започнете чат.",
   "contacts.cantBlock": "Този човек не може да бъде блокиран.",
   "bump.gone": "Това допиране е изтекло. Допрете телефоните отново.",
+  "qr.invalid": "Този QR код вече не е валиден. Поискайте нов.",
+  "qr.ownCode": "Това е вашият QR код.",
+  "qr.notParley": "Този QR код не е код на Parley.",
+  "qr.noCode": "В тази снимка не е открит QR код. Опитайте с такава, в която кодът е ясен и заема по-голяма част от кадъра.",
+  "qr.photoUnreadable": "Тази снимка не може да се отвори.",
+  "qr.cameraUnavailable": "Камерата не е достъпна. Сканирайте от снимка вместо това.",
   "settings.toneUnavailable": "Този звук не е наличен.",
   "settings.timerUnavailable": "Този таймер не е наличен.",
   "settings.downloadUnavailable": "Този избор за изтегляне не е наличен.",
@@ -288,10 +340,13 @@ export const bg: Translation<typeof en> = {
   "status.reactOwn": "Не можете да реагирате на собствената си актуализация.",
   "status.replyOwn": "Не можете да отговаряте на собствената си актуализация.",
   "status.replyInChat": "Отговорете на актуализация в чата си с човека, който я е споделил.",
+  "status.voteOwn": "Не можете да гласувате в собствената си анкета.",
+  "status.videoTooBig": "Това видео е твърде голямо за споделяне, дори след свиване. Видео актуализациите могат да са до {mb} MB.",
   "status.cantMute": "Това не може да се заглуши.",
   "calls.pickPerson": "Изберете човек, на когото да се обадите.",
   "calls.pickTime": "Изберете час.",
   "calls.scheduledGone": "Това обаждане вече не съществува.",
+  "appLock.storage": "Този браузър не съхранява ПИН за заключване на приложението, затова заключването не може да се включи тук.",
   "pin.notSet": "Първо задайте ПИН за заключване на чатове.",
   "pin.digitsPin": "Използвайте от 4 до 6 цифри за вашия ПИН.",
   "pin.digitsNew": "Използвайте от 4 до 6 цифри за новия си ПИН.",
@@ -300,78 +355,22 @@ export const bg: Translation<typeof en> = {
   "pin.wrongWait_one": "Грешен ПИН. Твърде много опити, затова изчакайте {count} секунда преди следващия.",
   "pin.wrongWait_other": "Грешен ПИН. Твърде много опити, затова изчакайте {count} секунди преди следващия.",
   "export.unreadable": "Данните ви не можаха да се прочетат.",
-  "appLock.storage": "Този браузър не съхранява ПИН за заключване на приложението, затова заключването не може да се включи тук.",
-  "calls.onlyCreatorApproves": "Само човекът, който е създал тази връзка, може да пуска хора.",
-  "calls.onlyCreatorRemoves": "Само човекът, който е създал тази връзка, може да премахва хора от обаждането.",
-  "calls.removedFromCall": "Бяхте премахнати от това обаждане.",
-  "calls.waitApproval": "Изчаква се домакинът да ви пусне.",
-  "calls.lobbyFull": "Твърде много хора чакат да се включат в това обаждане. Опитайте отново по-късно.",
-  "calls.guestSignedIn": "Влезли сте в Parley. Включете се с акаунта си.",
-  "calls.guestName": "Въведете името си, за да се включите.",
-  "calls.reasonEmpty": "Първо кажете или напишете защо се обаждате.",
-  "calls.reminderUnavailable": "Това напомняне не може да бъде зададено.",
-  "calls.reminderTime": "Изберете час между една минута и 30 дни от сега.",
-  "media.cameraDenied": "Parley не може да използва камерата или микрофона ви. Разрешете ги за този сайт в настройките на браузъра, после опитайте отново.",
-  "media.cameraMissing": "Не е намерена камера. Свържете камера и опитайте отново.",
-  "media.cameraBusy": "Камерата ви се използва от друго приложение. Затворете го и опитайте отново.",
-  "media.cameraUnsupported": "Този браузър не може да записва видео тук. Видеосъобщенията изискват защитена (HTTPS) връзка.",
-  "qr.invalid": "Този QR код вече не е валиден. Поискайте нов.",
-  "qr.ownCode": "Това е вашият QR код.",
-  "qr.notParley": "Този QR код не е код на Parley.",
-  "qr.noCode": "В тази снимка не е открит QR код. Опитайте с такава, в която кодът е ясен и заема по-голяма част от кадъра.",
-  "qr.photoUnreadable": "Тази снимка не може да се отвори.",
-  "qr.cameraUnavailable": "Камерата не е достъпна. Сканирайте от снимка вместо това.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Този канал вече го няма. Проверете връзката му.",
+  "channels.invalid": "Това не можа да се запази. Проверете името и описанието и опитайте отново.",
+  "channels.nameRequired": "Дайте име на канала.",
+  "channels.nameTooLong": "Името на канала може да е най-много {max} знака.",
+  "channels.descriptionTooLong": "Описанието може да е най-много {max} знака.",
+  "channels.tooMany": "Направихте го твърде много пъти. Изчакайте малко и опитайте отново.",
+  "channels.notOwner": "Само собственикът може да публикува в този канал.",
+  "channels.followFirst": "Последвайте този канал, за да четете публикациите му и да реагирате на тях.",
+  "channels.ownerCannotUnfollow": "Собственикът не може да спре да следва собствения си канал.",
+  "channels.bodyRequired": "Напишете нещо или добавете снимка, преди да публикувате.",
+  "channels.bodyTooLong": "Публикацията може да е най-много {max} знака.",
+  "channels.mediaMissing": "Снимката не се качи докрай. Прикачете я отново.",
+  "channels.mediaNotImage": "Към публикация могат да се прикачват само снимки.",
+  "channels.mediaUsed": "Тази снимка вече е публикувана.",
+  "channels.emojiInvalid": "Това не е едно-единствено емоджи.",
+  "channels.postNotFound": "Тази публикация вече я няма.",
+  "e2e.directDevices": "Този човек има ново устройство, затова съобщението не беше изпратено. Опитайте да го изпратите отново.",
+  "channels.editWindowClosed": "Публикацията може да се редактира до 30 дни след публикуването.",
 };

@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const az: Translation<typeof en> = {
-  badge_one: "{label}, gözləyən {count} sorğu",
-  badge_other: "{label}, gözləyən {count} sorğu",
+  "badge_one": "{label}, gözləyən {count} sorğu",
+  "badge_other": "{label}, gözləyən {count} sorğu",
   "interest.music": "Musiqi",
   "interest.cricket": "Kriket",
   "interest.football": "Futbol",
@@ -27,11 +27,11 @@ export const az: Translation<typeof en> = {
   "interest.yoga": "Yoqa",
   "interest.hiking": "Dağ gəzintisi",
   "interest.cycling": "Velosiped",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Rəqs",
   "interest.singing": "Mahnı oxumaq",
   "interest.tv": "TV şouları",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Yazmaq",
   "interest.fashion": "Moda",
   "interest.science": "Elm",
@@ -45,9 +45,9 @@ export const az: Translation<typeof en> = {
   "interestGroup.home": "Yemək, ev və ailə",
   "interestGroup.learn": "Təhsil və iş",
   "interestGroup.world": "Səyahət və icma",
-  within: "{km} km məsafədə",
-  kmUnder: "1 km-dən az",
-  "range.km": "{km} km",
+  "within": "{km} km məsafədə",
+  "kmUnder": "1 km-dən az",
+  "range.km": "{km} km", // en
   "range.2": "Sizin məhəlləniz",
   "range.10": "Şəhərinizin bu hissəsi",
   "range.25": "Şəhəriniz",
@@ -131,8 +131,8 @@ export const az: Translation<typeof en> = {
   "reason.mutual_other": "{count} ortaq dost",
   "sayHi.title": "{name} adlı insana salam deyin",
   "sayHi.text": "İstəsəniz qısa qeyd əlavə edin. {name} qəbul edə və ya rədd edə bilər. Rədd etsələr, heç kimə deyilmir və {days} gündən sonra yenidən soruşa bilərsiniz.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Onlar qəbul edə və ya rədd edə bilər. Rədd cavabı başqasına çatmır və {days} gündən sonra yenidən soruşa bilərsiniz.",
+  "sayHi.noteLabel": "İstəsəniz, qısa qeyd əlavə edin",
   "sayHi.note": "Qeydiniz",
   "sayHi.notePlaceholder": "Nə haqqında danışmaq istərdiniz?",
   "sayHi.count": "{count} / {max}",
@@ -159,7 +159,7 @@ export const az: Translation<typeof en> = {
   "requests.emptyText": "Kimsə danışmaq istədikdə, bu burada görünəcək. Göndərdiyiniz sorğular da burada görünür.",
   "requests.openChat": "Söhbəti açın",
   "requests.more": "Daha çox seçim",
-  hidden: "{name} {days} gün ərzində təklif edilməyəcək.",
+  "hidden": "{name} {days} gün ərzində təklif edilməyəcək.",
   "push.title": "{name} danışmaq istəyir",
   "push.body": "Cavab vermək üçün İnsanlar bölməsini açın",
   "translate.action": "Tərcümə edin",

@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const nb: Translation<typeof en> = {
-  gone: "Denne chatten finnes ikke lenger.",
-  lockedChat: "Låst chat",
-  groupInfo: "Gruppeinfo",
-  contactInfo: "Kontaktinfo",
-  channelInfo: "Kanalinfo",
-  backToChat: "Tilbake til chatten",
-  them: "dem",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} medlem",
-  members_other: "{count} medlemmer",
+  "gone": "Denne chatten finnes ikke lenger.",
+  "lockedChat": "Låst chat",
+  "groupInfo": "Gruppeinfo",
+  "contactInfo": "Kontaktinfo",
+  "channelInfo": "Kanalinfo",
+  "backToChat": "Tilbake til chatten",
+  "them": "dem",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} medlem",
+  "members_other": "{count} medlemmer",
   "subtitle.group_one": "Gruppe · {count} medlem",
   "subtitle.group_other": "Gruppe · {count} medlemmer",
   "subtitle.channel_one": "Kanal · {count} medlem",
   "subtitle.channel_other": "Kanal · {count} medlemmer",
-  partOf: "Del av {name}",
-  editName: "Rediger gruppenavn",
-  editDescription: "Rediger gruppebeskrivelse",
+  "partOf": "Del av {name}",
+  "editName": "Rediger gruppenavn",
+  "editDescription": "Rediger gruppebeskrivelse",
   "description.add": "Legg til gruppebeskrivelse",
   "description.addHint": "Fortell folk hva gruppen er til for",
-  groupName: "Gruppenavn",
-  groupDescription: "Gruppebeskrivelse",
-  descriptionLabel: "Beskrivelse",
-  descriptionHint: "Alle i gruppen ser beskrivelsen, og alle som åpner invitasjonslenken.",
+  "groupName": "Gruppenavn",
+  "groupDescription": "Gruppebeskrivelse",
+  "descriptionLabel": "Beskrivelse",
+  "descriptionHint": "Alle i gruppen ser beskrivelsen, og alle som åpner invitasjonslenken.",
   "photo.updated": "Gruppebildet er oppdatert",
   "photo.removed": "Gruppebildet er fjernet",
   "action.audio": "Lyd",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Planlegg",
   "action.addPeople": "Legg til personer",
-  addNoMatch: "Ingen på Parley samsvarer med det.",
-  added: "La til {name}",
-  addedSomeone: "La dem til",
-  shortcutAdded: "Snarvei lagt til i Chatter",
-  shortcutHint: "Vises øverst i Chatter",
-  disappearingAfter: "Etter {length}",
-  permissions: "Gruppetillatelser",
-  export: "Eksporter chat",
+  "addNoMatch": "Ingen på Parley samsvarer med det.",
+  "added": "La til {name}",
+  "addedSomeone": "La dem til",
+  "shortcutAdded": "Snarvei lagt til i Chatter",
+  "shortcutHint": "Vises øverst i Chatter",
+  "disappearingAfter": "Etter {length}",
+  "permissions": "Gruppetillatelser",
+  "export": "Eksporter chat",
   "joinApproval.title": "Godkjenn nye medlemmer",
   "joinApproval.onHint": "Personer som blir med via lenken, venter på at en administrator godkjenner dem.",
   "joinApproval.offHint": "Alle med invitasjonslenken kan bli med.",
@@ -52,8 +52,8 @@ export const nb: Translation<typeof en> = {
   "privacy.onHint": "Eksport, videresending og lagring av medier er av her.",
   "privacy.offHint": "Stopp eksport, videresending og lagring av medier fra denne chatten.",
   "privacy.adminsOnly": "Bare administratorer kan endre dette.",
-  exported: "Chatten er eksportert",
-  exportFile: "{name} - chatteeksport.txt",
+  "exported": "Chatten er eksportert",
+  "exportFile": "{name} - chatteeksport.txt",
   "media.title": "Medier, lenker og dokumenter",
   "media.none": "Ingen bilder delt ennå",
   "media.photos_one": "{count} bilde",
@@ -71,6 +71,13 @@ export const nb: Translation<typeof en> = {
   "encryption.explain": "Sammenlign disse tallene med {name} på telefonen deres. Hvis de stemmer, er det bare dere to som kan lese denne chatten.",
   "encryption.working": "Regner ut nummeret…",
   "encryption.failed": "Nummeret kunne ikke regnes ut. Prøv igjen om et øyeblikk.",
+  "encryption.groupTitle": "Meldinger og samtaler er ende-til-ende-kryptert",
+  "encryption.groupExplain": "Bare personene i denne gruppen kan lese, lytte til eller dele dem. Ikke engang Parley-serveren kan det.",
+  "encryption.groupSealed": "Ende-til-ende-kryptert",
+  "encryption.groupMessages": "Meldinger, bilder, videoer, talemeldinger og dokumenter",
+  "encryption.groupPolls": "Avstemninger og delte posisjoner",
+  "encryption.groupCalls": "Stemme- og videosamtaler",
+  "encryption.groupName": "Gruppens navn og beskrivelse",
   "block.title": "Blokker {name}?",
   "block.body": "De kan ikke sende meldinger eller ringe deg, og dere vil ikke se hverandres oppdateringer.",
   "block.action": "Blokker",
@@ -148,7 +155,7 @@ export const nb: Translation<typeof en> = {
   "keys.bold": "Fet",
   "keys.italic": "Kursiv",
   "keys.strike": "Gjennomstreking",
-  "keys.mono": "Monospace",
+  "keys.mono": "Monospace", // en
   "keys.close": "Lukk et ark, en meny eller søket",
   "keys.writing": "Skrive en melding",
   "keys.marks": "Tekstmarkering",
@@ -178,7 +185,7 @@ export const nb: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumenter som deles i denne chatten, vises her.",
   "media.emptyLinks": "Ingen lenker ennå",
   "media.emptyLinksText": "Lenker som sendes i denne chatten, vises her.",
-  starredNone: "Ingen",
+  "starredNone": "Ingen",
   "bannerView": "Vis {name}s banner",
   "section.chat": "Chatinnstillinger",
   "section.privacy": "Personvern og sikkerhet",
@@ -236,7 +243,7 @@ export const nb: Translation<typeof en> = {
   "report.introContact": "Hva er galt? Velg den nærmeste grunnen. {name} får ikke vite at du rapporterte dem.",
   "report.introGroup": "Hva er galt? Velg den nærmeste grunnen. Gruppen får ikke vite at du rapporterte den.",
   "report.reasonLabel": "Grunn",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Uønskede annonser, lenker eller den samme meldingen igjen og igjen",
   "report.reason.scam": "Svindel eller bedrageri",
   "report.reason.scamText": "Ber om penger, koder eller passord, eller later som om de er noen andre",
@@ -303,55 +310,48 @@ export const nb: Translation<typeof en> = {
   "delete.reportText": "Fortell Parley hva som er galt, og slett deretter chatten.",
   "delete.groupReport": "Rapporter, forlat og slett",
   "delete.groupReportText": "Fortell Parley hva som er galt før du drar.",
-  "encryption.groupTitle": "Meldinger og samtaler er ende-til-ende-kryptert",
-  "encryption.groupExplain": "Bare personene i denne gruppen kan lese, lytte til eller dele dem. Ikke engang Parley-serveren kan det.",
-  "encryption.groupSealed": "Ende-til-ende-kryptert",
-  "encryption.groupMessages": "Meldinger, bilder, videoer, talemeldinger og dokumenter",
-  "encryption.groupPolls": "Avstemninger og delte posisjoner",
-  "encryption.groupCalls": "Stemme- og videosamtaler",
-  "encryption.groupName": "Gruppens navn og beskrivelse",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Varsler",
+  "notify.tone": "Meldingslyd",
+  "notify.default": "Standard ({name})",
+  "notify.silent": "Lydløs",
+  "notify.silentHint": "Ingen lyd eller vibrasjon; varsler kommer stille",
+  "notify.play": "Spill av {name}",
+  "notify.vibrate": "Vibrasjon",
+  "notify.vibrateDefault": "Standard",
+  "notify.vibrateOff": "Av",
+  "notify.vibrateShort": "Kort",
+  "notify.vibrateLong": "Lang",
+  "notify.vibrateNone": "Denne enheten vibrerer ikke for Parley. Valget gjelder likevel på telefonen din.",
+  "notify.vibrateHint": "En melding i denne chatten vibrerer slik mens Parley er åpen, og varslene gjør det der telefonen tillater det.",
+  "notify.summary": "{tone} · {vibration} vibrasjon",
+  "notify.note": "Bare for denne chatten, på alle enhetene dine. Varsler mens Parley er lukket bruker telefonens egen lyd, og kommer stille når chatten er satt til lydløs.",
+  "common.title_one": "{count} felles gruppe",
+  "common.title_other": "{count} felles grupper",
+  "common.none": "Ingen felles grupper",
+  "common.create": "Opprett gruppe med {name}",
+  "common.all_one": "Se alle {count}",
+  "common.all_other": "Se alle {count}",
+  "common.less": "Vis færre",
+  "common.justYou": "Du og {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaksjoner",
+  "encryption.groupOpen": "Ikke ende-til-ende-kryptert ennå: gruppebildet, hvem som er i gruppen og hvem som er administratorer, og hvilke meldinger som er festet (ikke hva de sier).",
+  "encryption.tabCode": "Kode",
+  "encryption.tabScan": "Skann",
+  "encryption.qrLabel": "Sikkerhetsnummeret ditt med {name}, som en QR-kode",
+  "encryption.explainScan": "Skann koden på telefonen til {name}, eller sammenlign tallene. Hvis de stemmer, er det bare dere to som kan lese denne chatten.",
+  "encryption.verified": "Verifisert",
+  "encryption.unverify": "Fjern",
+  "encryption.markVerified": "Merk som verifisert",
+  "encryption.pointCamera": "Pek mot koden på telefonen til {name}",
+  "encryption.scanAgain": "Skann på nytt",
+  "encryption.scan.match": "Sikkerhetsnummeret er verifisert",
+  "encryption.scan.matchBody": "Det stemmer med nummeret til {name}. Ingen står mellom dere to.",
+  "encryption.scan.mismatch": "Tallene stemmer ikke",
+  "encryption.scan.mismatchBody": "Sjekk at det er koden fra chatten til {name} med deg. Hvis en av dere nettopp logget inn et nytt sted, lukker du dette og åpner det på nytt på begge telefonene.",
+  "encryption.scan.other": "Det er ikke et sikkerhetsnummer",
+  "encryption.scan.otherBody": "Be {name} åpne sikkerhetsnummeret for chatten deres og vise koden.",
+  "encryption.scan.noCamera": "Kameraet er ikke tilgjengelig",
+  "encryption.scan.noCameraBody": "Gi Parley tilgang til kameraet, eller sammenlign tallene med {name} i stedet.",
 };

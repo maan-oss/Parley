@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const fa: Translation<typeof en> = {
-  gone: "این گفتگو دیگر اینجا نیست.",
-  lockedChat: "گفتگوی قفل‌شده",
-  groupInfo: "اطلاعات گروه",
-  contactInfo: "اطلاعات مخاطب",
-  channelInfo: "اطلاعات کانال",
-  backToChat: "بازگشت به گفتگو",
-  them: "آن‌ها",
-  admin: "مدیر",
-  memberAdmin: "{name}، مدیر",
-  members_one: "{count} عضو",
-  members_other: "{count} عضو",
+  "gone": "این گفتگو دیگر اینجا نیست.",
+  "lockedChat": "گفتگوی قفل‌شده",
+  "groupInfo": "اطلاعات گروه",
+  "contactInfo": "اطلاعات مخاطب",
+  "channelInfo": "اطلاعات کانال",
+  "backToChat": "بازگشت به گفتگو",
+  "them": "آن‌ها",
+  "admin": "مدیر",
+  "memberAdmin": "{name}، مدیر",
+  "members_one": "{count} عضو",
+  "members_other": "{count} عضو",
   "subtitle.group_one": "گروه · {count} عضو",
   "subtitle.group_other": "گروه · {count} عضو",
   "subtitle.channel_one": "کانال · {count} عضو",
   "subtitle.channel_other": "کانال · {count} عضو",
-  partOf: "بخشی از {name}",
-  editName: "ویرایش نام گروه",
-  editDescription: "ویرایش توضیحات گروه",
+  "partOf": "بخشی از {name}",
+  "editName": "ویرایش نام گروه",
+  "editDescription": "ویرایش توضیحات گروه",
   "description.add": "افزودن توضیحات گروه",
   "description.addHint": "به مردم بگویید گروه برای چیست",
-  groupName: "نام گروه",
-  groupDescription: "توضیحات گروه",
-  descriptionLabel: "توضیحات",
-  descriptionHint: "همه اعضای گروه و هر کسی که پیوند دعوت آن را باز کند، توضیحات را می‌بینند.",
+  "groupName": "نام گروه",
+  "groupDescription": "توضیحات گروه",
+  "descriptionLabel": "توضیحات",
+  "descriptionHint": "همه اعضای گروه و هر کسی که پیوند دعوت آن را باز کند، توضیحات را می‌بینند.",
   "photo.updated": "عکس گروه به‌روز شد",
   "photo.removed": "عکس گروه حذف شد",
   "action.audio": "صدا",
   "action.video": "تصویری",
   "action.schedule": "زمان‌بندی",
   "action.addPeople": "افزودن افراد",
-  addNoMatch: "کسی در Parley با این مشخصات پیدا نشد.",
-  added: "{name} اضافه شد",
-  addedSomeone: "آن‌ها اضافه شدند",
-  shortcutAdded: "میان‌بر به گفتگوها اضافه شد",
-  shortcutHint: "در بالای گفتگوها نشان داده می‌شود",
-  disappearingAfter: "بعد از {length}",
-  permissions: "مجوزهای گروه",
-  export: "خروجی گرفتن از گفتگو",
+  "addNoMatch": "کسی در Parley با این مشخصات پیدا نشد.",
+  "added": "{name} اضافه شد",
+  "addedSomeone": "آن‌ها اضافه شدند",
+  "shortcutAdded": "میان‌بر به گفتگوها اضافه شد",
+  "shortcutHint": "در بالای گفتگوها نشان داده می‌شود",
+  "disappearingAfter": "بعد از {length}",
+  "permissions": "مجوزهای گروه",
+  "export": "خروجی گرفتن از گفتگو",
   "joinApproval.title": "تأیید اعضای جدید",
   "joinApproval.onHint": "افرادی که با پیوند می‌پیوندند، منتظر تأیید یک مدیر می‌مانند.",
   "joinApproval.offHint": "هر کسی که پیوند دعوت را داشته باشد می‌تواند بپیوندد.",
@@ -52,8 +52,8 @@ export const fa: Translation<typeof en> = {
   "privacy.onHint": "خروجی گرفتن، هدایت و ذخیره رسانه در اینجا خاموش است.",
   "privacy.offHint": "جلوگیری از خروجی گرفتن، هدایت و ذخیره رسانه از این گفتگو.",
   "privacy.adminsOnly": "فقط مدیران می‌توانند این را تغییر دهند.",
-  exported: "گفتگو خروجی گرفته شد",
-  exportFile: "{name} - خروجی گفتگو.txt",
+  "exported": "گفتگو خروجی گرفته شد",
+  "exportFile": "{name} - خروجی گفتگو.txt",
   "media.title": "رسانه، پیوندها و اسناد",
   "media.none": "هنوز عکسی به اشتراک گذاشته نشده",
   "media.photos_one": "{count} عکس",
@@ -71,6 +71,13 @@ export const fa: Translation<typeof en> = {
   "encryption.explain": "این شماره‌ها را روی گوشی {name} با شماره‌های روی گوشی خودتان مقایسه کنید. اگر یکی بود، فقط شما دو نفر می‌توانید این گفتگو را بخوانید.",
   "encryption.working": "در حال محاسبه شماره…",
   "encryption.failed": "شماره محاسبه نشد. کمی بعد دوباره امتحان کنید.",
+  "encryption.groupTitle": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند",
+  "encryption.groupExplain": "فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند. حتی سرور Parley هم نمی‌تواند.",
+  "encryption.groupSealed": "رمزگذاری سرتاسری",
+  "encryption.groupMessages": "پیام‌ها، عکس‌ها، ویدیوها، پیام‌های صوتی و اسناد",
+  "encryption.groupPolls": "نظرسنجی‌ها و مکان‌های اشتراک‌گذاشته‌شده",
+  "encryption.groupCalls": "تماس‌های صوتی و تصویری",
+  "encryption.groupName": "نام و توضیحات گروه",
   "block.title": "{name} مسدود شود؟",
   "block.body": "آن‌ها نمی‌توانند به شما پیام بدهند یا با شما تماس بگیرند، و به‌روزرسانی‌های یکدیگر را نمی‌بینید.",
   "block.action": "مسدود کردن",
@@ -178,7 +185,7 @@ export const fa: Translation<typeof en> = {
   "media.emptyDocsText": "اسنادی که در این گفتگو به اشتراک گذاشته شوند، اینجا نشان داده می‌شوند.",
   "media.emptyLinks": "هنوز پیوندی نیست",
   "media.emptyLinksText": "پیوندهایی که در این گفتگو فرستاده شوند، اینجا نشان داده می‌شوند.",
-  starredNone: "هیچ",
+  "starredNone": "هیچ",
   "bannerView": "مشاهده بنر {name}",
   "section.chat": "تنظیمات گفتگو",
   "section.privacy": "حریم خصوصی و امنیت",
@@ -227,11 +234,11 @@ export const fa: Translation<typeof en> = {
   "export.incEvents": "رویدادهای گروه، مانند اینکه چه کسی پیوست یا ترک کرد",
   "export.incMedia": "عکس‌ها، ویدیوها و فایل‌ها فقط با نام",
   "export.incPrivate": "روی این دستگاه ذخیره می‌شود. به کسی گفته نمی‌شود.",
-  addedTo: "شما {name} را به {group} اضافه کردید",
-  nameHint: "همه اعضای گروه نام جدید را می‌بینند، همراه با خطی که نشان می‌دهد شما آن را تغییر داده‌اید.",
-  nameSaved: "نام گروه به‌روز شد",
-  descriptionSaved: "توضیحات به‌روز شد",
-  descriptionRemoved: "توضیحات حذف شد",
+  "addedTo": "شما {name} را به {group} اضافه کردید",
+  "nameHint": "همه اعضای گروه نام جدید را می‌بینند، همراه با خطی که نشان می‌دهد شما آن را تغییر داده‌اید.",
+  "nameSaved": "نام گروه به‌روز شد",
+  "descriptionSaved": "توضیحات به‌روز شد",
+  "descriptionRemoved": "توضیحات حذف شد",
   "report.titleName": "گزارش {name}",
   "report.introContact": "مشکل چیست؟ نزدیک‌ترین دلیل را انتخاب کنید. به {name} گفته نمی‌شود که شما او را گزارش کرده‌اید.",
   "report.introGroup": "مشکل چیست؟ نزدیک‌ترین دلیل را انتخاب کنید. به گروه گفته نمی‌شود که شما آن را گزارش کرده‌اید.",
@@ -303,55 +310,48 @@ export const fa: Translation<typeof en> = {
   "delete.reportText": "به Parley بگویید مشکل چیست، سپس گفتگو را حذف کنید.",
   "delete.groupReport": "گزارش، ترک و حذف",
   "delete.groupReportText": "قبل از رفتن، به Parley بگویید مشکل چیست.",
-  "encryption.groupTitle": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند",
-  "encryption.groupExplain": "فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند. حتی سرور Parley هم نمی‌تواند.",
-  "encryption.groupSealed": "رمزگذاری سرتاسری",
-  "encryption.groupMessages": "پیام‌ها، عکس‌ها، ویدیوها، پیام‌های صوتی و اسناد",
-  "encryption.groupPolls": "نظرسنجی‌ها و مکان‌های اشتراک‌گذاشته‌شده",
-  "encryption.groupCalls": "تماس‌های صوتی و تصویری",
-  "encryption.groupName": "نام و توضیحات گروه",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "اعلان‌ها",
+  "notify.tone": "آهنگ پیام",
+  "notify.default": "پیش‌فرض ({name})",
+  "notify.silent": "بی‌صدا",
+  "notify.silentHint": "بدون صدا یا لرزش؛ هشدارها بی‌صدا می‌رسند",
+  "notify.play": "پخش {name}",
+  "notify.vibrate": "لرزش",
+  "notify.vibrateDefault": "پیش‌فرض",
+  "notify.vibrateOff": "خاموش",
+  "notify.vibrateShort": "کوتاه",
+  "notify.vibrateLong": "بلند",
+  "notify.vibrateNone": "این دستگاه برای Parley نمی‌لرزد. این انتخاب همچنان روی تلفن شما اعمال می‌شود.",
+  "notify.vibrateHint": "وقتی Parley باز است، پیام در این گفتگو به این شکل می‌لرزد، و هشدارهایش هم تا جایی که تلفن اجازه دهد.",
+  "notify.summary": "{tone} · لرزش {vibration}",
+  "notify.note": "فقط برای این گفتگو، روی همه دستگاه‌های شما. هشدارها وقتی Parley بسته است از صدای خود تلفن استفاده می‌کنند و وقتی گفتگو روی بی‌صدا باشد بی‌صدا می‌رسند.",
+  "common.title_one": "{count} گروه مشترک",
+  "common.title_other": "{count} گروه مشترک",
+  "common.none": "گروه مشترکی نیست",
+  "common.create": "ساخت گروه با {name}",
+  "common.all_one": "دیدن همه ({count})",
+  "common.all_other": "دیدن همه ({count})",
+  "common.less": "نمایش کمتر",
+  "common.justYou": "شما و {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "واکنش‌ها",
+  "encryption.groupOpen": "هنوز سرتاسری رمزگذاری نشده: عکس گروه، اینکه چه کسانی در گروه هستند و مدیرانش چه کسانی‌اند، و اینکه کدام پیام‌ها سنجاق شده‌اند (نه محتوای آن‌ها).",
+  "encryption.tabCode": "کد",
+  "encryption.tabScan": "اسکن",
+  "encryption.qrLabel": "شماره امنیتی شما با {name}، به‌صورت کد QR",
+  "encryption.explainScan": "کد را روی گوشی {name} اسکن کنید، یا شماره‌ها را مقایسه کنید. اگر یکی بودند، فقط شما دو نفر می‌توانید این گفتگو را بخوانید.",
+  "encryption.verified": "تأییدشده",
+  "encryption.unverify": "پاک کردن",
+  "encryption.markVerified": "علامت‌گذاری به‌عنوان تأییدشده",
+  "encryption.pointCamera": "دوربین را روی کد گوشی {name} بگیرید",
+  "encryption.scanAgain": "اسکن دوباره",
+  "encryption.scan.match": "شماره امنیتی تأیید شد",
+  "encryption.scan.matchBody": "با شماره {name} یکی است. هیچ‌کس بین شما دو نفر نیست.",
+  "encryption.scan.mismatch": "شماره‌ها یکی نیستند",
+  "encryption.scan.mismatchBody": "مطمئن شوید این کد از گفتگوی {name} با شماست. اگر یکی از شما تازه در جای جدیدی وارد شده، این را ببندید و روی هر دو گوشی دوباره باز کنید.",
+  "encryption.scan.other": "این شماره امنیتی نیست",
+  "encryption.scan.otherBody": "از {name} بخواهید شماره امنیتی گفتگوی شما را باز کند و کد را نشان دهد.",
+  "encryption.scan.noCamera": "دوربین در دسترس نیست",
+  "encryption.scan.noCameraBody": "به Parley اجازه دسترسی به دوربین بدهید، یا به‌جای آن شماره‌ها را با {name} مقایسه کنید.",
 };

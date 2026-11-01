@@ -2,50 +2,50 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const pl: Translation<typeof en> = {
-  gone: "Tego czatu tu już nie ma.",
-  lockedChat: "Zablokowany czat",
-  groupInfo: "Informacje o grupie",
-  contactInfo: "Informacje o kontakcie",
-  channelInfo: "Informacje o kanale",
-  backToChat: "Wróć do czatu",
-  them: "nich",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} członek",
-  members_few: "{count} członkowie",
-  members_many: "{count} członków",
-  members_other: "{count} członków",
+  "gone": "Tego czatu tu już nie ma.",
+  "lockedChat": "Zablokowany czat",
+  "groupInfo": "Informacje o grupie",
+  "contactInfo": "Informacje o kontakcie",
+  "channelInfo": "Informacje o kanale",
+  "backToChat": "Wróć do czatu",
+  "them": "nich",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} członek",
+  "members_other": "{count} członków",
+  "members_few": "{count} członkowie",
+  "members_many": "{count} członków",
   "subtitle.group_one": "Grupa · {count} członek",
+  "subtitle.group_other": "Grupa · {count} członków",
   "subtitle.group_few": "Grupa · {count} członkowie",
   "subtitle.group_many": "Grupa · {count} członków",
-  "subtitle.group_other": "Grupa · {count} członków",
   "subtitle.channel_one": "Kanał · {count} członek",
+  "subtitle.channel_other": "Kanał · {count} członków",
   "subtitle.channel_few": "Kanał · {count} członkowie",
   "subtitle.channel_many": "Kanał · {count} członków",
-  "subtitle.channel_other": "Kanał · {count} członków",
-  partOf: "Część: {name}",
-  editName: "Edytuj nazwę grupy",
-  editDescription: "Edytuj opis grupy",
+  "partOf": "Część: {name}",
+  "editName": "Edytuj nazwę grupy",
+  "editDescription": "Edytuj opis grupy",
   "description.add": "Dodaj opis grupy",
   "description.addHint": "Napisz, po co jest ta grupa",
-  groupName: "Nazwa grupy",
-  groupDescription: "Opis grupy",
-  descriptionLabel: "Opis",
-  descriptionHint: "Opis widzą wszyscy w grupie oraz każdy, kto otworzy jej link z zaproszeniem.",
+  "groupName": "Nazwa grupy",
+  "groupDescription": "Opis grupy",
+  "descriptionLabel": "Opis",
+  "descriptionHint": "Opis widzą wszyscy w grupie oraz każdy, kto otworzy jej link z zaproszeniem.",
   "photo.updated": "Zaktualizowano zdjęcie grupy",
   "photo.removed": "Usunięto zdjęcie grupy",
   "action.audio": "Głos",
   "action.video": "Wideo",
   "action.schedule": "Zaplanuj",
   "action.addPeople": "Dodaj osoby",
-  addNoMatch: "Nikt w Parley nie pasuje do tego.",
-  added: "Dodano: {name}",
-  addedSomeone: "Dodano ich",
-  shortcutAdded: "Dodano skrót do Czatów",
-  shortcutHint: "Wyświetla się na górze Czatów",
-  disappearingAfter: "Po {length}",
-  permissions: "Uprawnienia w grupie",
-  export: "Eksportuj czat",
+  "addNoMatch": "Nikt w Parley nie pasuje do tego.",
+  "added": "Dodano: {name}",
+  "addedSomeone": "Dodano ich",
+  "shortcutAdded": "Dodano skrót do Czatów",
+  "shortcutHint": "Wyświetla się na górze Czatów",
+  "disappearingAfter": "Po {length}",
+  "permissions": "Uprawnienia w grupie",
+  "export": "Eksportuj czat",
   "joinApproval.title": "Zatwierdzaj nowych członków",
   "joinApproval.onHint": "Osoby dołączające z linku czekają na zatwierdzenie przez administratora.",
   "joinApproval.offHint": "Każdy, kto ma link z zaproszeniem, może dołączyć.",
@@ -58,18 +58,18 @@ export const pl: Translation<typeof en> = {
   "privacy.onHint": "Eksport, przekazywanie dalej i zapisywanie multimediów są tutaj wyłączone.",
   "privacy.offHint": "Wyłącz eksport, przekazywanie dalej i zapisywanie multimediów z tego czatu.",
   "privacy.adminsOnly": "Tylko administratorzy mogą to zmienić.",
-  exported: "Czat wyeksportowano",
-  exportFile: "{name} - eksport czatu.txt",
+  "exported": "Czat wyeksportowano",
+  "exportFile": "{name} - eksport czatu.txt",
   "media.title": "Multimedia, linki i dokumenty",
   "media.none": "Nie udostępniono jeszcze zdjęć",
   "media.photos_one": "{count} zdjęcie",
+  "media.photos_other": "{count} zdjęć",
   "media.photos_few": "{count} zdjęcia",
   "media.photos_many": "{count} zdjęć",
-  "media.photos_other": "{count} zdjęć",
   "media.documents_one": "{count} dokument",
+  "media.documents_other": "{count} dokumentów",
   "media.documents_few": "{count} dokumenty",
   "media.documents_many": "{count} dokumentów",
-  "media.documents_other": "{count} dokumentów",
   "clear.title": "Wyczyścić ten czat?",
   "clear.body": "Wiadomości zostaną usunięte z Twojej kopii tego czatu.",
   "clear.action": "Wyczyść czat",
@@ -81,6 +81,13 @@ export const pl: Translation<typeof en> = {
   "encryption.explain": "Porównaj te liczby z {name} na jego telefonie. Jeśli się zgadzają, tylko Wy dwoje możecie czytać ten czat.",
   "encryption.working": "Obliczanie numeru…",
   "encryption.failed": "Nie udało się obliczyć numeru. Spróbuj za chwilę.",
+  "encryption.groupTitle": "Wiadomości i połączenia są szyfrowane od końca do końca",
+  "encryption.groupExplain": "Tylko osoby w tej grupie mogą je czytać, słuchać ich lub je udostępniać. Nie może tego nawet serwer Parley.",
+  "encryption.groupSealed": "Szyfrowane od końca do końca",
+  "encryption.groupMessages": "Wiadomości, zdjęcia, filmy, wiadomości głosowe i dokumenty",
+  "encryption.groupPolls": "Ankiety i udostępnione lokalizacje",
+  "encryption.groupCalls": "Połączenia głosowe i wideo",
+  "encryption.groupName": "Nazwa i opis grupy",
   "block.title": "Zablokować {name}?",
   "block.body": "Nie będą mogli pisać do Ciebie ani dzwonić, a Wy nie będziecie widzieć swoich aktualizacji.",
   "block.action": "Zablokuj",
@@ -188,7 +195,7 @@ export const pl: Translation<typeof en> = {
   "media.emptyDocsText": "Dokumenty wysłane w tym czacie pojawią się tutaj.",
   "media.emptyLinks": "Brak linków",
   "media.emptyLinksText": "Linki wysłane w tym czacie pojawią się tutaj.",
-  starredNone: "Brak",
+  "starredNone": "Brak",
   "bannerView": "Zobacz baner: {name}",
   "section.chat": "Ustawienia czatu",
   "section.privacy": "Prywatność i bezpieczeństwo",
@@ -226,15 +233,15 @@ export const pl: Translation<typeof en> = {
   "export.hint": "Zapisz wiadomości jako plik tekstowy",
   "export.intro": "Kopia tego czatu jako plik tekstowy",
   "export.count_one": "{count} wiadomość",
+  "export.count_other": "{count} wiadomości",
   "export.count_few": "{count} wiadomości",
   "export.count_many": "{count} wiadomości",
-  "export.count_other": "{count} wiadomości",
   "export.range": "od {from} do {to}",
   "export.preview": "Dziennik czatu",
   "export.more_one": "Nie pokazano {count} wcześniejszej linii",
+  "export.more_other": "Nie pokazano {count} wcześniejszych linii",
   "export.more_few": "Nie pokazano {count} wcześniejszych linii",
   "export.more_many": "Nie pokazano {count} wcześniejszych linii",
-  "export.more_other": "Nie pokazano {count} wcześniejszych linii",
   "export.emptyTitle": "Nic do wyeksportowania",
   "export.emptyText": "Gdy w tym czacie pojawią się wiadomości, zobaczysz je tutaj jako dziennik.",
   "export.incText": "Każda wiadomość, z nadawcą i godziną",
@@ -250,7 +257,7 @@ export const pl: Translation<typeof en> = {
   "report.introContact": "Co jest nie tak? Wybierz najbliższy powód. {name} nie zostanie poinformowany o zgłoszeniu.",
   "report.introGroup": "Co jest nie tak? Wybierz najbliższy powód. Grupa nie zostanie poinformowana o zgłoszeniu.",
   "report.reasonLabel": "Powód",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Niechciane reklamy, linki albo ta sama wiadomość w kółko",
   "report.reason.scam": "Oszustwo lub wyłudzenie",
   "report.reason.scamText": "Prosi o pieniądze, kody lub hasła albo podaje się za kogoś innego",
@@ -317,55 +324,54 @@ export const pl: Translation<typeof en> = {
   "delete.reportText": "Powiedz Parley, co jest nie tak, a potem usuń czat.",
   "delete.groupReport": "Zgłoś, opuść i usuń",
   "delete.groupReportText": "Powiedz Parley, co jest nie tak, zanim wyjdziesz.",
-  "encryption.groupTitle": "Wiadomości i połączenia są szyfrowane od końca do końca",
-  "encryption.groupExplain": "Tylko osoby w tej grupie mogą je czytać, słuchać ich lub je udostępniać. Nie może tego nawet serwer Parley.",
-  "encryption.groupSealed": "Szyfrowane od końca do końca",
-  "encryption.groupMessages": "Wiadomości, zdjęcia, filmy, wiadomości głosowe i dokumenty",
-  "encryption.groupPolls": "Ankiety i udostępnione lokalizacje",
-  "encryption.groupCalls": "Połączenia głosowe i wideo",
-  "encryption.groupName": "Nazwa i opis grupy",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Powiadomienia",
+  "notify.tone": "Dźwięk wiadomości",
+  "notify.default": "Domyślny ({name})",
+  "notify.silent": "Cichy",
+  "notify.silentHint": "Bez dźwięku i wibracji; powiadomienia przychodzą po cichu",
+  "notify.play": "Odtwórz: {name}",
+  "notify.vibrate": "Wibracje",
+  "notify.vibrateDefault": "Domyślne",
+  "notify.vibrateOff": "Wyłączone",
+  "notify.vibrateShort": "Krótkie",
+  "notify.vibrateLong": "Długie",
+  "notify.vibrateNone": "To urządzenie nie wibruje dla Parley. Wybór nadal obowiązuje na Twoim telefonie.",
+  "notify.vibrateHint": "Wiadomość w tym czacie tak zawibruje, gdy Parley jest otwarty, a jej powiadomienia także, jeśli telefon na to pozwala.",
+  "notify.summary": "{tone} · wibracje: {vibration}",
+  "notify.note": "Dotyczy tylko tego czatu, na wszystkich Twoich urządzeniach. Powiadomienia przy zamkniętym Parley używają własnego dźwięku telefonu i przychodzą po cichu, gdy czat jest ustawiony na Cichy.",
+  "common.title_one": "{count} wspólna grupa",
+  "common.title_other": "{count} wspólnej grupy",
+  "common.title_few": "{count} wspólne grupy",
+  "common.title_many": "{count} wspólnych grup",
+  "common.none": "Brak wspólnych grup",
+  "common.create": "Utwórz grupę z: {name}",
+  "common.all_one": "Zobacz wszystkie: {count}",
+  "common.all_other": "Zobacz wszystkie: {count}",
+  "common.all_few": "Zobacz wszystkie: {count}",
+  "common.all_many": "Zobacz wszystkie: {count}",
+  "common.less": "Pokaż mniej",
+  "common.justYou": "Ty i {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reakcje",
+  "encryption.groupOpen": "Jeszcze nie szyfrowane end-to-end: zdjęcie grupy, kto jest w grupie i kto jest administratorem oraz które wiadomości są przypięte (nie ich treść).",
+  "encryption.tabCode": "Kod",
+  "encryption.tabScan": "Skanuj",
+  "encryption.qrLabel": "Twój numer bezpieczeństwa z {name} jako kod QR",
+  "encryption.explainScan": "Zeskanuj kod na telefonie użytkownika {name} lub porównaj numery. Jeśli się zgadzają, tylko Wy dwoje możecie czytać ten czat.",
+  "encryption.verified": "Zweryfikowano",
+  "encryption.unverify": "Wyczyść",
+  "encryption.markVerified": "Oznacz jako zweryfikowane",
+  "encryption.pointCamera": "Skieruj kamerę na kod na telefonie użytkownika {name}",
+  "encryption.scanAgain": "Skanuj ponownie",
+  "encryption.scan.match": "Numer bezpieczeństwa zweryfikowany",
+  "encryption.scan.matchBody": "Zgadza się z numerem użytkownika {name}. Nikt nie jest między Wami.",
+  "encryption.scan.mismatch": "Numery się nie zgadzają",
+  "encryption.scan.mismatchBody": "Upewnij się, że to kod z czatu użytkownika {name} z Tobą. Jeśli któreś z Was właśnie zalogowało się w nowym miejscu, zamknij to okno i otwórz je ponownie na obu telefonach.",
+  "encryption.scan.other": "To nie jest numer bezpieczeństwa",
+  "encryption.scan.otherBody": "Poproś użytkownika {name}, aby otworzył numer bezpieczeństwa Waszego czatu i pokazał kod.",
+  "encryption.scan.noCamera": "Kamera jest niedostępna",
+  "encryption.scan.noCameraBody": "Zezwól Parley na dostęp do kamery lub porównaj numery z użytkownikiem {name}.",
 };

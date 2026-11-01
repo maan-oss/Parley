@@ -17,6 +17,9 @@ export type MessageKind =
   | "video"
   | "event"
   | "payment"
+  // A pin or unpin of another message in the chat (lib/pins.ts). Sealed like any message, so the server never learns which
+  // message is pinned. Shown as "Ada pinned a message", or not at all for an unpin.
+  | "pin"
   | "system";
 
 export type Ticks = "sending" | "sent" | "delivered" | "read";
@@ -24,7 +27,8 @@ export type ChatKind = "direct" | "group" | "announcement";
 export type CallMedia = "voice" | "video";
 export type CallResult = "answered" | "missed" | "declined";
 // Light, Dark, or Automatic, which follows the phone's own setting (lib/theme.ts). Light is the default.
-export type ThemeMode = "light" | "dark" | "auto";
+// A schedule is dark between two times of day (Settings.darkHours).
+export type ThemeMode = "light" | "dark" | "auto" | "schedule";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
 export type ToneName = "glass" | "pop" | "chime" | "drop" | "silent";
@@ -141,6 +145,15 @@ export interface Meta {
   // The reminder an event's maker suggests (minutes before it starts; 0 is at the time). Sealed in the event's payload. Someone
   // who answers Going is reminded then, unless they have set a reminder of their own on it.
   remind?: number;
+  // More of an event, all sealed in its payload (lib/events.ts): when it ends, what it's about, whether it repeats every week or
+  // month, the time zone of the person who made it (so people elsewhere also see the time where they are), whether people
+  // may bring guests, and a Parley call link to join it by.
+  eventEnds?: number;
+  details?: string;
+  repeat?: "weekly" | "monthly";
+  tz?: string;
+  guests?: boolean;
+  callUrl?: string;
   // polls. An encrypted poll's question, options and multi are sealed in its message, so the server's copy has none of them.
   question?: string;
   options?: PollOption[];
@@ -153,6 +166,13 @@ export interface Meta {
   voteAt?: Record<Id, number>;
   // When voting on a poll closes, set by its maker. Sealed inside the poll like its question.
   endsAt?: number;
+  // A quiz: the poll's one right answer (an option's index) and, if its maker wrote one, why. Each person sees it once they
+  // have answered, and can't change their answer. Sealed inside the poll.
+  quiz?: { answer: number; explain?: string };
+  // Nobody is shown who voted for what, only how many, the maker included. Set when the poll is made and sealed in it.
+  hideVoters?: boolean;
+  // People in the chat can add options of their own (lib/e2e/poll.ts). Sealed in the poll.
+  addable?: boolean;
   // An encrypted message's reaction key: made by the sender's browser and sealed inside the message, so only the people in the
   // chat have it. Each reaction is sealed with it (lib/e2e/reactions.ts).
   rk?: string;
@@ -204,6 +224,17 @@ export interface Meta {
   // (lib/forwarding.ts). It travels inside the sealed payload, so the server never has it. Missing on messages that
   // were never forwarded, and on forwards from before the count existed (which then count as one).
   forwards?: number;
+  // A pin message (kind "pin"): the message it pins or unpins, and for how long (lib/pins.ts). Inside the sealed payload only.
+  pin?: PinChange;
+  // A line the thread makes in the browser for a pin message, pointing at the pinned message. Never sent.
+  pinNotice?: Id;
+}
+
+export interface PinChange {
+  target: Id;
+  value: boolean;
+  // How long the pin lasts, counted from the pin message's time: a day, a week, a month, or until someone unpins it.
+  span?: "day" | "week" | "month" | "always";
 }
 
 export interface Notice {
@@ -377,6 +408,10 @@ export interface GroupPermissions {
   addMembers: GroupWho;
   // Set member tags: everyone their own (admins anyone's), or only admins. Copies saved before tags read as everyone.
   tags: GroupWho;
+  // Share messages that have been forwarded many times (lib/forwarding.ts): everyone, or only admins, so a family or
+  // community group can keep chain messages out. Kept by the browser, which alone can read a message's forward count.
+  // Copies saved before this rule read as everyone.
+  viral: GroupWho;
 }
 
 // A broadcast list: one message from you goes to each recipient's own one-to-one chat with you.
@@ -546,6 +581,10 @@ export interface Community {
 
 export interface Settings {
   theme: ThemeMode;
+  // At night, true black instead of the warm dark grey (for OLED screens, which then light fewer pixels).
+  darkBlack?: boolean;
+  // When a scheduled theme is dark: from and to, in minutes after midnight on the device's clock.
+  darkHours?: { from: number; to: number };
   // The language of menus and labels (lib/i18n/languages.ts). Messages are never translated.
   language: Lang;
   wallpaperDefault: string;
@@ -646,6 +685,16 @@ export interface ChatFolder {
   id: Id;
   name: string;
   chatIds: Id[];
+  // Chats a folder takes in by itself, and leaves out, besides the ones picked for it (lib/folders.ts, inFolder).
+  rules?: FolderRules;
+}
+
+export interface FolderRules {
+  groups?: boolean;
+  direct?: boolean;
+  unread?: boolean;
+  excludeMuted?: boolean;
+  excludeRead?: boolean;
 }
 
 export interface State {

@@ -327,4 +327,11 @@ export const ta: Translation<typeof en> = {
   "select.unfavourited_one": "{count} உரையாடல் பிடித்தவையிலிருந்து நீக்கப்பட்டது",
   "select.unfavourited_other": "{count} உரையாடல்கள் பிடித்தவையிலிருந்து நீக்கப்பட்டன",
   "alert.reacted": "உங்கள் செய்திக்கு எதிர்வினையளித்தார்",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

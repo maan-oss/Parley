@@ -5,7 +5,7 @@ export const sv: Translation<typeof en> = {
   "badge_one": "{label}, {count} förfrågan väntar",
   "badge_other": "{label}, {count} förfrågningar väntar",
   "interest.music": "Musik",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Fotboll",
   "interest.cooking": "Matlagning",
   "interest.running": "Löpning",
@@ -14,7 +14,7 @@ export const sv: Translation<typeof en> = {
   "interest.movies": "Film",
   "interest.books": "Böcker",
   "interest.travel": "Resor",
-  "interest.gaming": "Gaming",
+  "interest.gaming": "Gaming", // en
   "interest.photography": "Fotografering",
   "interest.business": "Företagande",
   "interest.faith": "Tro",
@@ -24,14 +24,14 @@ export const sv: Translation<typeof en> = {
   "interest.gardening": "Trädgårdsodling",
   "interest.pets": "Husdjur",
   "interest.volunteering": "Volontärarbete",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Vandring",
   "interest.cycling": "Cykling",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dans",
   "interest.singing": "Sång",
   "interest.tv": "TV-serier",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Skrivande",
   "interest.fashion": "Mode",
   "interest.science": "Vetenskap",
@@ -45,16 +45,15 @@ export const sv: Translation<typeof en> = {
   "interestGroup.home": "Mat, hem och familj",
   "interestGroup.learn": "Lärande och arbete",
   "interestGroup.world": "Resor och gemenskap",
-  within: "Inom {km} km",
-  kmUnder: "Under 1 km",
-  "range.km": "{km} km",
+  "within": "Inom {km} km",
+  "kmUnder": "Under 1 km", // en
+  "range.km": "{km} km", // en
   "range.2": "Ert grannskap",
   "range.10": "Er del av stan",
   "range.25": "Er stad",
   "range.50": "Er stad och närliggande orter",
   "range.any": "Var som helst",
   "range.anyText": "Avståndet spelar ingen roll",
-
   "speak.search": "Sök språk",
   "speak.suggested": "Snabbval",
   "speak.yours": "Era språk",
@@ -65,7 +64,6 @@ export const sv: Translation<typeof en> = {
   "speak.interests.text": "Välj några saker ni tycker om. Det är lättare att börja prata med personer som delar dem.",
   "speak.interests.count": "{count} av {max} valda",
   "speak.interests.upTo": "Välj upp till {max}.",
-
   "nearby.useLocation": "Använd min plats",
   "nearby.locating": "Hittar er…",
   "nearby.denied": "Er webbläsare delar inte er plats. Sök i stället efter ert område.",
@@ -85,7 +83,6 @@ export const sv: Translation<typeof en> = {
   "visibility.everyoneText": "Alla som delar ett språk, ett intresse eller ett område med er.",
   "visibility.contactsText": "Bara personer som delar en vän med er.",
   "visibility.nobodyText": "Ingen kan hitta er under Personer. Era chattar påverkas inte.",
-
   "transparency.title": "Vad andra ser, och vad Parley sparar",
   "transparency.shows": "Andra ser",
   "transparency.showsText": "Ert namn, användarnamn, foto och presentationsrad (om de kan se dem), ert grannskap, era språk och era intressen.",
@@ -94,14 +91,12 @@ export const sv: Translation<typeof en> = {
   "transparency.why": "Varför någon föreslås",
   "transparency.whyText": "Bara det som finns på den här sidan används: närhet, gemensamma språk, gemensamma intressen och gemensamma vänner. Varje förslag anger vilket av dessa det matchar på.",
   "transparency.export": "Hämta mina Meet-uppgifter",
-
   "section.title": "Träffa personer",
   "section.sub": "Hitta personer via språk, område och intressen",
   "section.languages": "Språk",
   "section.interests": "Intressen",
   "section.area": "Ert område",
   "section.none": "Inte angivet",
-
   "people.title": "Personer",
   "people.forYou": "För er",
   "people.requests": "Förfrågningar",
@@ -121,7 +116,6 @@ export const sv: Translation<typeof en> = {
   "people.loading": "Hittar personer…",
   "people.loadFailed": "Personerna kunde inte läsas in. Kontrollera anslutningen och försök igen.",
   "people.retry": "Försök igen",
-
   "card.away": "{km} km bort",
   "card.nearAway": "Under 1 km bort",
   "card.sayHi": "Säg hej",
@@ -129,18 +123,16 @@ export const sv: Translation<typeof en> = {
   "card.requested": "Förfrågan skickad",
   "card.takeBack": "Ta tillbaka",
   "card.why": "Varför ni ser {name}",
-
   "reason.nearby": "{km} km från er",
   "reason.nearbyUnder": "Under 1 km från er",
   "reason.language": "Talar {languages}",
   "reason.interest": "Gillar {interests}",
   "reason.mutual_one": "1 gemensam vän",
   "reason.mutual_other": "{count} gemensamma vänner",
-
   "sayHi.title": "Säg hej till {name}",
   "sayHi.text": "Lägg gärna till en kort hälsning. {name} kan acceptera eller tacka nej. Om svaret är nej får ingen annan veta det, och ni kan fråga igen efter {days} dagar.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "De kan acceptera eller tacka nej. Ett nej går inte vidare, och ni kan fråga igen efter {days} dagar.",
+  "sayHi.noteLabel": "Lägg gärna till en kort hälsning",
   "sayHi.note": "Er hälsning",
   "sayHi.notePlaceholder": "Vad vill ni prata om?",
   "sayHi.count": "{count} av {max}",
@@ -149,7 +141,6 @@ export const sv: Translation<typeof en> = {
   "sayHi.sent": "Förfrågan är skickad till {name}.",
   "sayHi.cancel": "Avbryt",
   "sayHi.whyTitle": "Varför ni ser {name}",
-
   "requests.incoming": "Vill prata",
   "requests.outgoing": "Ni frågade",
   "requests.waiting": "Väntar på svar",
@@ -168,12 +159,9 @@ export const sv: Translation<typeof en> = {
   "requests.emptyText": "När någon vill prata visas det här. Förfrågningar ni skickar visas här också.",
   "requests.openChat": "Öppna chatt",
   "requests.more": "Fler alternativ",
-
   "hidden": "{name} kommer inte att föreslås på {days} dagar.",
-
   "push.title": "{name} vill prata",
   "push.body": "Öppna Personer för att svara",
-
   "translate.action": "Översätt",
   "translate.showOriginal": "Visa original",
   "translate.showTranslation": "Visa översättning",

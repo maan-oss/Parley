@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const kk: Translation<typeof en> = {
-  gone: "Бұл топ енді чаттарыңызда жоқ.",
-  nothingHere: "Бұл топта қазір қоңырау жоқ",
+  "gone": "Бұл топ енді чаттарыңызда жоқ.",
+  "nothingHere": "Бұл топта қазір қоңырау жоқ",
   "end.timeout": "Жауап жоқ",
   "end.permission": "Қосылу үшін микрофон мен камераға рұқсат беріңіз",
   "end.revoked": "Қоңырау сілтемесі кері қайтарылды",
   "end.expired": "Қоңырау сілтемесінің мерзімі өтті",
+  "end.lobbyClosed": "Сізді кіргізбей тұрып қоңырау аяқталды",
+  "end.removed": "{name} сізді қоңыраудан шығарды",
+  "end.transferred": "Сіз бұл қоңырауға басқа құрылғыда қосылдыңыз",
   "banner.label": "Топтық қоңырауға қосылу",
   "banner.title": "Топтық қоңырау жүріп жатыр",
   "banner.count_one": "Қоңырауда {count} адам бар",
@@ -19,9 +22,6 @@ export const kk: Translation<typeof en> = {
   "incoming.voice": "Кіріс топтық дауыстық қоңырау",
   "incoming.video": "Кіріс топтық бейнеқоңырау",
   "incoming.from": "{name} қоңырау бастады",
-  "end.lobbyClosed": "Сізді кіргізбей тұрып қоңырау аяқталды",
-  "end.removed": "{name} сізді қоңыраудан шығарды",
-  "end.transferred": "Сіз бұл қоңырауға басқа құрылғыда қосылдыңыз",
   "voiceChat.start": "Дауыстық чат",
   "voiceChat.title": "Дауыстық чат",
   "voiceChat.label": "Осы топтағы дауыстық чат",

@@ -14,12 +14,12 @@ export const ptPT: Translation<typeof en> = {
   "alerts.title": "Receber alertas?",
   "alerts.text": "Para não perder uma mensagem nem uma chamada.",
   "step.alerts": "Alertas",
-  label: "Configurar o Parley",
-  labelAgain: "Configurar o Parley novamente",
-  close: "Fechar configuração",
-  skipSetup: "Ignorar configuração",
-  finish: "Concluir",
-  progress: "Passo {step} de {total}",
+  "label": "Configurar o Parley",
+  "labelAgain": "Configurar o Parley novamente",
+  "close": "Fechar configuração",
+  "skipSetup": "Ignorar configuração",
+  "finish": "Concluir",
+  "progress": "Passo {step} de {total}",
   "stepper.done": "{step}: concluído. Voltar a este passo",
   "stepper.current": "{step}: passo atual",
   "stepper.next": "{step}: ainda não",
@@ -27,7 +27,7 @@ export const ptPT: Translation<typeof en> = {
   "alerts.list": "Vai ser avisado de",
   "alerts.messages": "Novas mensagens, individuais e em grupos",
   "alerts.calls": "Chamadas recebidas e perdidas",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Lembretes que define em mensagens e chamadas",
   "alerts.turningOn": "A ativar…",
   "alerts.turnOn": "Receber alertas",
   "alerts.notNow": "Agora não",
@@ -47,6 +47,6 @@ export const ptPT: Translation<typeof en> = {
   "alerts.deniedText": "Para os receber, permita as notificações para este site nas definições do navegador e, depois, ative-as em Definições → Notificações. O Parley funciona sem elas.",
   "alerts.unsupportedTitle": "Este navegador não consegue mostrar alertas",
   "alerts.unsupportedText": "O Parley funciona sem eles. No iPhone e no iPad, adicione o Parley ao ecrã principal, abra-o a partir daí e ative os alertas em Definições → Notificações.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "A importar as suas conversas…",
+  "alerts.noneOn": "As três estão desativadas, por isso o Parley não vai pedir alertas neste dispositivo.",
 };

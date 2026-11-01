@@ -2,57 +2,103 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const cs: Translation<typeof en> = {
-  "new.chooseContacts": "Vyberte kontakty",
-  "new.checkContacts_one": "Ověřit {count} kontakt",
-  "new.checkContacts_few": "Ověřit {count} kontakty",
-  "new.checkContacts_other": "Ověřit {count} kontaktů",
-  "new.noNumbers": "Žádný z vašich kontaktů nemá číslo.",
-  "new.contactsDenied": "Parley potřebuje přístup k vašim kontaktům. Povolte ho v nastavení telefonu.",
   "imported": "Importované chaty",
+  "new.scanQr": "Skenovat QR kód",
+  "new.scanQrHint": "Napište někomu naskenováním jeho kódu",
+  "contactLink.message": "Napsat",
+  "contactLink.opening": "Otevírání…",
+  "contactLink.notNow": "Teď ne",
+  "contactLink.self": "Toto je váš vlastní QR kód. Lidé ho naskenují, aby vám mohli napsat.",
+  "contactLink.signedOut": "Chcete-li napsat {name}, přihlaste se do Parley.",
+  "contactLink.invalidTitle": "Tento QR kód už neplatí",
+  "contactLink.invalidText": "Možná byl resetován. Požádejte dotyčného o jeho aktuální kód nebo odkaz.",
+  "contactLink.openParley": "Otevřít Parley",
   "new.fromContacts": "Z kontaktů v telefonu",
   "new.fromContactsHint": "Ověřte čísla z vašich kontaktů",
   "new.importing": "Ověřování…",
   "new.importNote": "Parley ověří tato čísla jen jednou a žádné si neuchová.",
   "new.importNone": "Žádné z těchto čísel není na Parley.",
-  title: "Chaty",
-  backToChats: "Zpět do chatů",
-  archived: "Archivované",
-  locked: "Zamčené chaty",
-  starred: "Označené zprávy",
-  newChat: "Nový chat",
-  messageYourself: "Napsat sobě",
-  messageYourselfHint: "Poznámky a připomínky pro sebe",
-  hideList: "Skrýt chaty",
-  showList: "Zobrazit chaty",
-  lockAgain: "Znovu zamknout chaty",
-  lockedHidden: "Zamčené chaty jsou znovu skryté",
-  lockedNote: "Skryté v Chatech a ve vyhledávání, dokud je neotevřete pomocí PINu. Upozornění z nich neukazují jména ani text.",
-  lockedNew: "Zamčené chaty, nové zprávy",
-  typing: "píše",
-  typingNames_one: "{names} píše",
-  typingNames_few: "{names} píší",
-  typingNames_other: "{names} píší",
-  recording: "nahrává zvuk",
-  recordingNames_one: "{names} nahrává zvuk",
-  recordingNames_few: "{names} nahrávají zvuk",
-  recordingNames_other: "{names} nahrávají zvuk",
-  mentionYou: "@vy",
-  mentioned: "Zmínka o vás",
-  unread_one: "{count} nepřečtená zpráva",
-  unread_few: "{count} nepřečtené zprávy",
-  unread_other: "{count} nepřečtených zpráv",
-  unreadMuted_one: "{count} nepřečtená zpráva, ztlumeno",
-  unreadMuted_few: "{count} nepřečtené zprávy, ztlumeno",
-  unreadMuted_other: "{count} nepřečtených zpráv, ztlumeno",
-  selected_one: "Vybráno: {count}",
-  selected_few: "Vybráno: {count}",
-  selected_other: "Vybráno: {count}",
+  "new.chooseContacts": "Vyberte kontakty",
+  "new.checkContacts_one": "Ověřit {count} kontakt",
+  "new.checkContacts_other": "Ověřit {count} kontaktů",
+  "new.checkContacts_few": "Ověřit {count} kontakty",
+  "new.noNumbers": "Žádný z vašich kontaktů nemá číslo.",
+  "new.contactsDenied": "Parley potřebuje přístup k vašim kontaktům. Povolte ho v nastavení telefonu.",
+  "title": "Chaty",
+  "backToChats": "Zpět do chatů",
+  "archived": "Archivované",
+  "locked": "Zamčené chaty",
+  "starred": "Označené zprávy",
+  "newChat": "Nový chat",
+  "messageYourself": "Napsat sobě",
+  "messageYourselfHint": "Poznámky a připomínky pro sebe",
+  "hideList": "Skrýt chaty",
+  "showList": "Zobrazit chaty",
+  "lockAgain": "Znovu zamknout chaty",
+  "lockedHidden": "Zamčené chaty jsou znovu skryté",
+  "lockedNote": "Skryté v Chatech a ve vyhledávání, dokud je neotevřete pomocí PINu. Upozornění z nich neukazují jména ani text.",
+  "lockedNew": "Zamčené chaty, nové zprávy",
+  "typing": "píše",
+  "typingNames_one": "{names} píše",
+  "typingNames_other": "{names} píší",
+  "typingNames_few": "{names} píší",
+  "recording": "nahrává zvuk",
+  "recordingNames_one": "{names} nahrává zvuk",
+  "recordingNames_other": "{names} nahrávají zvuk",
+  "recordingNames_few": "{names} nahrávají zvuk",
+  "recordingVideo": "nahrává video",
+  "recordingVideoNames_one": "{names} nahrává video",
+  "recordingVideoNames_other": "{names} nahrávají video",
+  "recordingVideoNames_few": "{names} nahrávají video",
+  "mentionYou": "@vy",
+  "mentioned": "Zmínka o vás",
+  "unread_one": "{count} nepřečtená zpráva",
+  "unread_other": "{count} nepřečtených zpráv",
+  "unread_few": "{count} nepřečtené zprávy",
+  "unreadMuted_one": "{count} nepřečtená zpráva, ztlumeno",
+  "unreadMuted_other": "{count} nepřečtených zpráv, ztlumeno",
+  "unreadMuted_few": "{count} nepřečtené zprávy, ztlumeno",
+  "selected_one": "Vybráno: {count}",
+  "selected_other": "Vybráno: {count}",
+  "selected_few": "Vybráno: {count}",
   "filter.label": "Filtrovat chaty",
   "filter.all": "Vše",
   "filter.unread": "Nepřečtené",
   "filter.groups": "Skupiny",
   "filter.personal": "Osobní",
+  "filter.favorites": "Oblíbené",
+  "favorites.title": "Oblíbené",
+  "favorites.add": "Přidat do oblíbených",
+  "favorites.remove": "Odebrat z oblíbených",
+  "favorites.added": "Přidáno do oblíbených: {name}",
+  "favorites.removed": "Odebráno z oblíbených: {name}",
+  "favorites.full": "Oblíbené jsou plné ({max}). Nejdřív některou položku odeberte.",
+  "favorites.edit": "Upravit oblíbené",
+  "favorites.editNote": "Lidé a skupiny, které vyberete, ve vámi zvoleném pořadí. Zobrazí se v Chatech pod Oblíbenými a nahoře v Hovorech. Pořadí změníte přetažením za úchyt.",
+  "favorites.none": "Zatím žádné oblíbené",
+  "favorites.noneHint": "Přidejte lidi a skupiny, se kterými si píšete nejčastěji, a dostanete se k nim jedním klepnutím.",
+  "favorites.emptyText": "Přidejte chaty, které otevíráte nejčastěji, a budou tu čekat ve vámi zvoleném pořadí.",
+  "favorites.emptyAction": "Přidat oblíbené",
+  "favorites.addTitle": "Přidat do oblíbených",
+  "favorites.addMore": "Přidat lidi nebo skupiny",
+  "favorites.addOne": "Přidat: {name}",
+  "favorites.search": "Hledat v chatech",
+  "favorites.noMatch": "Žádné další chaty k přidání",
+  "favorites.count": "{shown} z {max}",
+  "favorites.move": "Přesunout: {name}",
+  "favorites.removeOne": "Odebrat {name} z oblíbených",
+  "favorites.group": "Skupina",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "Oblíbené",
+  "favorites.rowHint": "Zobrazuje se v Oblíbených",
   "folders.new": "Nová složka",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Upravit složku",
   "folders.name": "Název složky",
   "folders.chats": "Chaty v této složce",
@@ -101,11 +147,11 @@ export const cs: Translation<typeof en> = {
   "desktop.title": "Parley pro počítač",
   "desktop.hint": "Vyberte chat a začněte. Stisknutím {keys} prohledáte všechny chaty a zprávy.",
   "desktop.signedIn": "Přihlášen jako {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Mezerník",
   "new.search": "Jméno, uživatelské jméno nebo telefon",
   "new.broadcastHint": "Jedna zpráva, každému odeslaná zvlášť",
@@ -122,14 +168,14 @@ export const cs: Translation<typeof en> = {
   "group.description": "Popis (nepovinný)",
   "group.inCommunity": "Tato skupina bude součástí {name}.",
   "group.members_one": "Člen · {count}",
-  "group.members_few": "Členové · {count}",
   "group.members_other": "Členů · {count}",
+  "group.members_few": "Členové · {count}",
   "group.creating": "Vytváření…",
   "group.create": "Vytvořit skupinu",
   "group.created": "Skupina „{name}“ vytvořena",
   "starredEmpty.title": "Žádné označené zprávy",
   "starredEmpty.text": "Podržte zprávu a vyberte Označit. Zobrazí se tady.",
-  starredUnstar: "Zrušit označení zprávy",
+  "starredUnstar": "Zrušit označení zprávy",
   "nav.label": "Hlavní",
   "nav.chats": "Chaty",
   "nav.people": "Lidé",
@@ -138,7 +184,7 @@ export const cs: Translation<typeof en> = {
   "nav.calls": "Hovory",
   "nav.settings": "Nastavení",
   "nav.updatesNew": "{label}, nové aktualizace",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Váš profil",
   "nav.search": "Hledat (Ctrl K)",
   "nav.themeLight": "Motiv: světlý",
@@ -147,15 +193,18 @@ export const cs: Translation<typeof en> = {
   "connection.connecting": "Připojování…",
   "connection.waiting": "Čekání na síť",
   "connection.back": "Připojeno",
+  "update.ready": "Aktualizace je připravena",
+  "update.restart": "Restartovat",
+  "update.later": "Teď ne",
   "nav.unread_one": "{label}, {count} nepřečtená zpráva",
-  "nav.unread_few": "{label}, {count} nepřečtené zprávy",
   "nav.unread_other": "{label}, {count} nepřečtených zpráv",
+  "nav.unread_few": "{label}, {count} nepřečtené zprávy",
   "palette.placeholder": "Hledat v chatech a zprávách",
   "palette.noMessages": "Zatím žádné zprávy",
   "palette.fromYou": "Vy: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Skupina",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Nic neodpovídá „{query}“.",
   "palette.move": "přesun",
   "palette.open": "otevřít",
@@ -163,18 +212,20 @@ export const cs: Translation<typeof en> = {
   "alert.locked": "Nová zpráva v zamčeném chatu",
   "alert.newMessage": "Nová zpráva",
   "alert.mentioned": "Zmínka o vás v chatu {chat}: {name}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Aktuální",
   "search.archived": "Hledat v archivovaných chatech",
   "search.messages": "Zprávy",
+  "search.groupsInCommon": "Společné skupiny",
+  "search.withNames": "S: {names}",
   "swipe.mute": "Ztlumit",
   "swipe.unmute": "Zrušit ztlumení",
   "swipe.read": "Přečteno",
   "swipe.unread": "Nepřečtené",
-  archivedKeep: "Tyto chaty zůstanou v archivu, i když přijdou nové zprávy.",
-  archivedReturn: "Chat se vrátí do Chatů, když přijde nová zpráva.",
+  "archivedKeep": "Tyto chaty zůstanou v archivu, i když přijdou nové zprávy.",
+  "archivedReturn": "Chat se vrátí do Chatů, když přijde nová zpráva.",
   "palette.recent": "Poslední chaty",
-  resizeList: "Změnit šířku seznamu chatů",
+  "resizeList": "Změnit šířku seznamu chatů",
   "empty.showAll": "Zobrazit všechny chaty",
   "feedback.title": "Nahlásit chybu",
   "feedback.intro": "Řekněte nám, co se pokazilo",
@@ -204,136 +255,110 @@ export const cs: Translation<typeof en> = {
   "nav.theme": "Motiv",
   "nav.themeLightShort": "Světlý",
   "nav.themeDarkShort": "Tmavý",
-  "recordingVideo": "nahrává video",
-  "recordingVideoNames_one": "{names} nahrává video",
-  "recordingVideoNames_other": "{names} nahrávají video",
-  "recordingVideoNames_few": "{names} nahrávají video",
-  "new.scanQr": "Skenovat QR kód",
-  "new.scanQrHint": "Napište někomu naskenováním jeho kódu",
-  "contactLink.message": "Napsat",
-  "contactLink.opening": "Otevírání…",
-  "contactLink.notNow": "Teď ne",
-  "contactLink.self": "Toto je váš vlastní QR kód. Lidé ho naskenují, aby vám mohli napsat.",
-  "contactLink.signedOut": "Chcete-li napsat {name}, přihlaste se do Parley.",
-  "contactLink.invalidTitle": "Tento QR kód už neplatí",
-  "contactLink.invalidText": "Možná byl resetován. Požádejte dotyčného o jeho aktuální kód nebo odkaz.",
-  "contactLink.openParley": "Otevřít Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Žádosti o zprávy",
+  "requests.row_one": "Žádosti o zprávy, čekající: {count}",
+  "requests.row_other": "Žádosti o zprávy, čekající: {count}",
+  "requests.row_few": "Žádosti o zprávy, čekající: {count}",
+  "requests.row_many": "Žádosti o zprávy, čekající: {count}",
+  "requests.note": "Zprávy od lidí, kteří nejsou ve vašich kontaktech. Nevydávají zvuk a odesílatel se nedozví, že jste je přečetli, dokud je nepřijmete.",
+  "requests.search": "Hledat v žádostech",
+  "requests.empty": "Žádné žádosti o zprávy",
+  "requests.accept": "Přijmout",
+  "requests.delete": "Smazat",
+  "requests.block": "Zablokovat",
+  "requests.report": "Nahlásit",
+  "requests.accepted": "Přesunuto do Chatů: {name}",
+  "requests.deleted": "Žádost smazána",
+  "requests.blocked": "Zablokováno: {name}",
+  "requests.blockTitle": "Zablokovat {name}?",
+  "requests.blockBody": "Nebude vám moct psát ani volat a tato žádost se smaže.",
+  "requests.panel": "Žádost o zprávu",
+  "requests.notContact": "{name} není ve vašich kontaktech",
+  "requests.noGroups": "Žádné společné skupiny",
+  "requests.oneGroup": "Oba jste ve skupině {name}",
+  "requests.groups_one": "{count} společná skupina",
+  "requests.groups_other": "{count} společných skupin",
+  "requests.groups_few": "{count} společné skupiny",
+  "requests.groups_many": "{count} společné skupiny",
+  "requests.explain": "Nedozvědí se, že jste si přečetli jejich zprávy, dokud žádost nepřijmete. Odpověď žádost také přijme.",
+  "requests.scam": "Možný podvod",
+  "requests.addedBy": "Přidal(a) {name} · Klepnutím zkontrolujete",
+  "requests.reviewGroup": "Čeká na vaše posouzení",
+  "reminder.alertTitle": "Připomínka",
+  "reminder.alertBody": "Požádali jste o připomenutí zprávy",
+  "reminder.menu": "Připomenout",
+  "reminder.menuSet": "Připomínka · {when}",
+  "reminder.title": "Připomenout mi tuto zprávu",
+  "reminder.inHour": "Za 1 hodinu",
+  "reminder.tonight": "Dnes večer",
+  "reminder.tomorrow": "Zítra ráno",
+  "reminder.custom": "Vybrat den a čas",
+  "reminder.setAt": "Připomenout mi {when}",
+  "reminder.setFor": "Připomínka nastavena na {when}",
+  "reminder.tomorrowAt": "Zítra, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Odebrat připomínku",
+  "reminder.removed": "Připomínka odebrána",
+  "reminder.badTime": "Vyberte čas v rozmezí od jedné minuty do jednoho roku od teď.",
+  "reminder.note": "Tuto připomínku vidíte jen vy. Čeho se týká, je zašifrováno na vašich zařízeních: server Parley uchovává jen to, kdy vám ji připomenout.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} v chatu {chat}: {text}",
+  "reminder.from": "Zpráva od {name}",
+  "reminder.fromIn": "Zpráva od {name} v chatu {chat}",
+  "reminder.yours": "Vaše zpráva",
+  "reminder.yoursIn": "Vaše zpráva v chatu {chat}",
+  "reminder.open": "Přejít na zprávu",
+  "reminder.dismiss": "Zavřít připomínku",
+  "reminder.gone": "Tato zpráva už v chatu není",
+  "reminder.set": "Připomínka nastavena",
+  "alerts.off": "Upozornění na ploše jsou vypnutá",
+  "alerts.dismiss": "Zavřít",
+  "select.start": "Vybrat chaty",
+  "select.count": "Vybráno: {count}",
+  "select.cancel": "Zrušit výběr",
+  "select.bar": "Akce pro vybrané chaty",
+  "select.read": "Označit jako přečtené",
+  "select.archive": "Archivovat",
+  "select.favourite": "Přidat do oblíbených",
+  "select.unfavourite": "Odebrat z oblíbených",
+  "select.mute": "Ztlumit",
+  "select.unmute": "Zrušit ztlumení",
+  "select.delete": "Smazat",
+  "select.deleteTitle": "Smazat vybrané chaty?",
+  "select.deleteBody": "Odeberou se ze seznamu Chatů spolu se zprávami. Pokud je mezi nimi skupina, nejdřív ji opustíte.",
+  "select.deleteAction": "Smazat chaty",
+  "folders.addTo": "Přidat do složky",
+  "folders.addToRow": "Vyberte složku pro tento chat",
+  "folders.addToHint": "Zaškrtněte složky, ve kterých se má tento chat zobrazit.",
+  "folders.addToNone": "Zatím nemáte žádné složky. Vytvořte jednu a přidejte do ní tento chat.",
+  "folders.saved": "Složky uloženy",
+  "select.marked_one": "{count} chat označen jako přečtený",
+  "select.marked_other": "{count} chatů označeno jako přečtené",
+  "select.marked_few": "{count} chaty označeny jako přečtené",
+  "select.marked_many": "{count} chatu označeno jako přečtené",
+  "select.archived_one": "{count} chat archivován",
+  "select.archived_other": "{count} chatů archivováno",
+  "select.archived_few": "{count} chaty archivovány",
+  "select.archived_many": "{count} chatu archivováno",
+  "select.deleted_one": "{count} chat smazán",
+  "select.deleted_other": "{count} chatů smazáno",
+  "select.deleted_few": "{count} chaty smazány",
+  "select.deleted_many": "{count} chatu smazáno",
+  "select.muted_one": "{count} chat ztlumen",
+  "select.muted_other": "{count} chatů ztlumeno",
+  "select.muted_few": "{count} chaty ztlumeny",
+  "select.muted_many": "{count} chatu ztlumeno",
+  "select.unmuted_one": "Ztlumení zrušeno u {count} chatu",
+  "select.unmuted_other": "Ztlumení zrušeno u {count} chatů",
+  "select.unmuted_few": "Ztlumení zrušeno u {count} chatů",
+  "select.unmuted_many": "Ztlumení zrušeno u {count} chatu",
+  "select.favourited_one": "{count} chat přidán do oblíbených",
+  "select.favourited_other": "{count} chatů přidáno do oblíbených",
+  "select.favourited_few": "{count} chaty přidány do oblíbených",
+  "select.favourited_many": "{count} chatu přidáno do oblíbených",
+  "select.unfavourited_one": "{count} chat odebrán z oblíbených",
+  "select.unfavourited_other": "{count} chatů odebráno z oblíbených",
+  "select.unfavourited_few": "{count} chaty odebrány z oblíbených",
+  "select.unfavourited_many": "{count} chatu odebráno z oblíbených",
+  "alert.reacted": "Reakce na vaši zprávu",
 };

@@ -11,7 +11,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, EyeOff, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
+  Settings as SettingsIcon, Mic, EyeOff, Clock3, MoonStar, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -20,6 +20,7 @@ import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
 import { strictOff, strictOn } from "@/lib/strict-mode";
+import { DEFAULT_DARK_HOURS } from "@/lib/theme";
 import type { AutoMediaKind, Disappearing, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
@@ -74,6 +75,7 @@ import type { PasskeyInfo } from "@/lib/server/passkeys";
 import { copyToClipboard } from "@/lib/clipboard";
 import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
 import * as motion from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 
 // The parts of Settings that only one section or one sheet uses load when first needed, so the Settings screen itself loads
 // light: payments (UPI), storage, Meet, linking a device and the QR code. They are fetched once Settings has settled
@@ -1977,13 +1979,36 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
 
 // ----- Appearance preferences -----
 
+// A time of day to pick, as a row: the label, and the device's own time field.
+function TimeRow({ label, minutes, onChange }: { label: string; minutes: number; onChange: (minutes: number) => void }) {
+  const value = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+  return (
+    <label className="flex min-h-[56px] items-center justify-between gap-3 px-4 py-2">
+      <span className="text-[15.5px] font-medium">{label}</span>
+      <input
+        type="time"
+        value={value}
+        onChange={(e) => {
+          const [h, m] = e.target.value.split(":").map(Number);
+          if (Number.isInteger(h) && Number.isInteger(m)) onChange(h * 60 + m);
+        }}
+        className="h-9 rounded-xl bg-foreground/[0.06] px-3 text-[15px] tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      />
+    </label>
+  );
+}
+
 // Everything about how the app looks and reads, in one place: light or dark, the chat theme (its background and its bubble
 // style), the text size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that
 // still name it.
 function AppearanceSection() {
   const { s, set } = useSettings();
   const t = useT();
+  const { format } = useI18n();
   const [wall, setWall] = useState(false);
+  const hours = s.darkHours ?? DEFAULT_DARK_HOURS;
+  // A time of day as this device writes it (9:00 pm, 21:00).
+  const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
   return (
     <Pad>
       <Group title={t("settings.appearance.theme")} plain>
@@ -1995,10 +2020,39 @@ function AppearanceSection() {
             { value: "dark", label: t("settings.appearance.themeDark") },
             { value: "auto", label: t("settings.appearance.themeAuto") },
           ]}
-          value={s.theme}
+          value={s.theme === "schedule" ? "auto" : s.theme}
           onChange={(v) => set({ theme: v })}
         />
       </Group>
+      {/* Automatic follows the phone, or a schedule of this person's own; and at night, true black if they want it. */}
+      <Group>
+        {(s.theme === "auto" || s.theme === "schedule") && (
+          <Row
+            icon={Clock3}
+            title={t("settings.appearance.schedule")}
+            subtitle={s.theme === "schedule" ? t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) : t("settings.appearance.scheduleOff")}
+            chevron={false}
+            trailing={<Switch checked={s.theme === "schedule"} onChange={(v) => set(v ? { theme: "schedule", darkHours: hours } : { theme: "auto" })} label={t("settings.appearance.schedule")} />}
+          />
+        )}
+        <Row
+          icon={MoonStar}
+          title={t("settings.appearance.black")}
+          subtitle={t("settings.appearance.blackSub")}
+          chevron={false}
+          trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
+        />
+      </Group>
+      <AnimatePresence initial={false}>
+        {s.theme === "schedule" && (
+          <motion.div key="hours" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+            <Group title={t("settings.appearance.darkHours")}>
+              <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />
+              <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />
+            </Group>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <Group>
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
       </Group>

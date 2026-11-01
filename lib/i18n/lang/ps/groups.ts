@@ -66,6 +66,37 @@ export const ps: Translation<typeof en> = {
   "admin.everyone": "ټول",
   "admin.onlyAdmins": "یوازې ادمینان",
   "admin.note": "ادمینان تل دا ټول کولی شي. بدلونونه د ټولو لپاره په ډله کې ښکاري.",
+  "admin.tags": "د غړو لیبلونه وټاکئ",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ټول: هر غړی خپل لیبل ټاکي، او ادمینان د هر چا لیبل ټاکلی شي. یوازې ادمینان: یوازې ادمینان لیبلونه ټاکي.",
+  "tags.yours": "ستاسو د غړي لیبل",
+  "tags.addHint": "دلته ستاسو د نوم تر څنګ یو لنډ لیبل، لکه “خزانه‌دار”",
+  "tags.label": "د غړي لیبل",
+  "tags.hint": "د ډلې هرڅوک یې د نوم تر څنګ، په پیغامونو او د غړو په لیست کې ویني. دا د ډلې په کیلي کوډ شوی، لکه څنګه چې د ډلې نوم دی. د لرې کولو لپاره یې خالي پریږدئ.",
+  "tags.forName": "د {name} د غړي لیبل",
+  "tags.set": "د غړي لیبل وټاکئ",
+  "tags.edit": "د غړي لیبل سم کړئ",
+  "tags.clear": "د غړي لیبل لرې کړئ",
+  "tags.saved": "د غړي لیبل خوندي شو",
+  "tags.cleared": "د غړي لیبل لرې شو",
+  "tags.noKey": "دا وسیله لا د دې ډلې کیلي نشي لوستلی، نو له دې ځایه لیبلونه نشي ټاکل کېدای.",
+  "share.title": "ایا {name} اضافه کړئ؟",
+  "share.lead": "{name} به {group} ته اضافه شي.",
+  "share.history": "وروستي پیغامونه شریک کړئ",
+  "share.none": "شریک مه کړئ",
+  "share.day": "تېرې ۲۴ ساعتونه",
+  "share.week": "تېرې ۷ ورځې",
+  "share.hundred": "وروستي ۱۰۰ پیغامونه",
+  "share.messages_one": "{count} پیغام",
+  "share.messages_other": "{count} پیغامونه",
+  "share.countNone": "هیڅ",
+  "share.note": "دا له دې وسیلې شریکېږي او یوازې د {name} د وسیلو لپاره کوډ کېږي: د Parley سرور یې نشي لوستلی. ډله ویني چې تاسو وروستي پیغامونه شریک کړل.",
+  "share.add": "اضافه کړئ",
+  "share.addShare": "اضافه او شریک کړئ",
+  "share.done_one": "{name} اضافه شو او {count} وروستی پیغام شریک شو",
+  "share.done_other": "{name} اضافه شو او {count} وروستي پیغامونه شریک شول",
+  "share.failed": "{name} اضافه شو، خو وروستي پیغامونه شریک نشول.",
   "summary.none": "ټول کولی شي معلومات سم کړي، پیغام ولیږي او خلک اضافه کړي",
   "summary.e": "یوازې ادمینان کولی شي معلومات سم کړي",
   "summary.s": "یوازې ادمینان کولی شي پیغام ولیږي",
@@ -125,9 +156,9 @@ export const ps: Translation<typeof en> = {
   "broadcast.readBy": "لوستل شوی له لوري",
   "broadcast.deliveredTo": "ورسېدلی ته",
   "broadcast.notDelivered": "تر اوسه نه دی رسېدلی",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "{recipients} ته لیږل کېږي…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "لیست ته بیرته ولاړ شئ",
   "broadcast.subtitle": "د خپرونې لیست · {recipients}",
   "broadcast.created": "جوړ شو {when}",
@@ -138,50 +169,21 @@ export const ps: Translation<typeof en> = {
   "invite.scan": "د {name} ډلې ته د ګډون لپاره د تلیفون کامرې سره سکن کړئ.",
   "invite.sendTitle": "بلنه ... ته ولېږئ",
   "invite.sent": "بلنه {chat} ته ولېږل شوه",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "ستاسو له اړیکو بهر یو چا تاسو دې ډلې ته اضافه کړل",
+  "safety.about": "د دې ډلې په اړه",
+  "safety.addedBy": "{name} تاسو اضافه کړل",
+  "safety.notContact": "ستاسو په اړیکو کې نه دی",
+  "safety.members_one": "{count} غړی",
+  "safety.members_other": "{count} غړي",
+  "safety.contactsIn_one": "ستاسو له اړیکو څخه {names} پکې دی",
+  "safety.contactsIn_other": "ستاسو له اړیکو څخه {count} تنه پکې دي، پشمول {names}",
+  "safety.noContacts": "ستاسو له اړیکو څخه هیڅوک پکې نشته",
+  "safety.made": "{when} جوړه شوې",
+  "safety.madeOn": "په {date} جوړه شوې",
+  "safety.community": "د {name} ټولنې برخه",
+  "safety.warning": "درغلګر خلک ډلو ته اضافه کوي ترڅو جعلي دندې، د پانګونې مشورې او لینکونه شریک کړي. که نه پېژنئ چې چا تاسو اضافه کړل، پرته له پرانیستلو ترې ووځئ.",
+  "safety.exit": "له ډلې ووځئ",
+  "safety.stay": "پاتې شئ",
+  "safety.quiet": "پیغامونه یې پټ پاتې کېږي او تر هغه چې تاسو ونه ټاکئ غږ نه کوي.",
+  "safety.left": "تاسو له ډلې ووتئ",
 };

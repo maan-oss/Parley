@@ -41,6 +41,6 @@ export const nb: Translation<typeof en> = {
   "check.twoStep": "Skriv inn koden fra autentiseringsappen din.",
   "recover.title": "Tilbakestill passordet ditt",
   "recover.text": "Bruk gjenopprettingskoden du lagret da du opprettet kontoen, og velg deretter et nytt passord.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Skriv inn brukernavnet ditt først. En gjenopprettingskode fungerer bare sammen med brukernavnet den hører til.",
+  "recovery.downloaded": "Lastet ned",
 };

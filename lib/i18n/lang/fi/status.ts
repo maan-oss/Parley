@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const fi: Translation<typeof en> = {
-  privacyButton: "Tilan yksityisyys",
-  newText: "Uusi tekstipäivitys",
+  "privacyButton": "Tilan yksityisyys",
+  "newText": "Uusi tekstipäivitys",
   "mine.title": "Oma tila",
   "mine.label_one": "Oma tila, {count} päivitys",
   "mine.label_other": "Oma tila, {count} päivitystä",
@@ -12,19 +12,19 @@ export const fi: Translation<typeof en> = {
   "mine.summary_other": "{count} päivitystä · {time}",
   "mine.tapToAdd": "Lisää tilapäivitys napauttamalla",
   "mine.addMore": "Lisää omaan tilaan",
-  recent: "Viimeisimmät päivitykset",
-  viewed: "Katsotut päivitykset",
-  muted: "Mykistetyt päivitykset",
+  "recent": "Viimeisimmät päivitykset",
+  "viewed": "Katsotut päivitykset",
+  "muted": "Mykistetyt päivitykset",
   "empty.title": "Yhteystietojenne päivityksiä ei ole vielä",
   "empty.text": "Aloita jakamalla ajatus, kuva tai lyhyt video.",
-  mute: "Mykistä päivitykset",
-  unmute: "Poista päivitysten mykistys",
-  mutedToast: "{name}:n päivitykset mykistettiin",
-  unmutedToast: "{name}:n päivitysten mykistys poistettiin",
-  newUpdate: "Uusi päivitys",
+  "mute": "Mykistä päivitykset",
+  "unmute": "Poista päivitysten mykistys",
+  "mutedToast": "{name}:n päivitykset mykistettiin",
+  "unmutedToast": "{name}:n päivitysten mykistys poistettiin",
+  "newUpdate": "Uusi päivitys",
   "tile.photo": "kuvapäivitys",
   "tile.video": "videopäivitys",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} päivitys",
   "tile.labelMany_other": "{name}: {what}, {count} päivitystä",
   "tile.more": "Lisää henkilöltä {name}",
@@ -72,7 +72,7 @@ export const fi: Translation<typeof en> = {
   "story.views_other": "{count} katselukertaa",
   "story.reactions_one": "{count} reaktio",
   "story.reactions_other": "{count} reaktiota",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Pikareaktiot",
   "story.reactWith": "Reagoi emojilla {emoji}",
   "story.moreReactions": "Lisää reaktioita",
@@ -125,26 +125,15 @@ export const fi: Translation<typeof en> = {
   "time.justNow": "Juuri nyt",
   "time.dayAt": "{day} klo {time}",
   "compose.close": "Sulje jakamatta",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Fontti: {name}",
   "compose.backgrounds": "Taustat",
-  "compose.audience": "Kuka näkee tämän: {audience}",
-  "compose.tooLongTitle": "Tämä video on kestoltaan {length}",
-  "compose.tooLongText": "Videopäivitys voi olla enintään {max} sekuntia. Valitse lyhyempi pätkä.",
-  "compose.chooseAnother": "Valitse toinen video",
-  "font.sans": "Selkeä",
-  "font.serif": "Serif",
-  "font.hand": "Käsiala",
-  "font.condensed": "Kapea",
-  "font.mono": "Kirjoituskone",
-  "story.more": "Lisää vaihtoehtoja",
-  "story.message": "Viesti henkilölle {name}",
   "bg.teal": "Sinivihreä",
   "bg.green": "Vihreä",
   "bg.blue": "Sininen",
-  "bg.indigo": "Indigo",
+  "bg.indigo": "Indigo", // en
   "bg.violet": "Violetti",
-  "bg.magenta": "Magenta",
+  "bg.magenta": "Magenta", // en
   "bg.rose": "Ruusu",
   "bg.coral": "Koralli",
   "bg.orange": "Oranssi",
@@ -152,98 +141,109 @@ export const fi: Translation<typeof en> = {
   "bg.slate": "Siniharmaa",
   "bg.midnight": "Yönsininen",
   "bg.cream": "Kerma",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Kuka näkee tämän: {audience}",
+  "compose.tooLongTitle": "Tämä video on kestoltaan {length}",
+  "compose.tooLongText": "Videopäivitys voi olla enintään {max} sekuntia. Valitse lyhyempi pätkä.",
+  "compose.chooseAnother": "Valitse toinen video",
+  "font.sans": "Selkeä",
+  "font.serif": "Serif", // en
+  "font.hand": "Käsiala",
+  "font.condensed": "Kapea",
+  "font.mono": "Kirjoituskone",
+  "story.more": "Lisää vaihtoehtoja",
+  "story.message": "Viesti henkilölle {name}",
+  "story.collageFrom_one": "Kollaasi, {count} kuva henkilöltä {name}",
+  "story.collageFrom_other": "Kollaasi, {count} kuvaa henkilöltä {name}",
+  "tile.voice": "äänipäivitys",
+  "tile.collage": "kollaasipäivitys",
+  "compose.removeLink": "Poista linkin esikatselu",
+  "compose.videoSmaller": "Noin {size} pienentämisen jälkeen",
+  "mention.list": "Mainittavat henkilöt",
+  "mention.add": "Mainitse joku",
+  "mention.you": "Mainitsi teidät",
+  "mention.alert": "{name} mainitsi teidät tilapäivityksessään",
+  "mention.alertBody": "Tilapäivitys",
+  "reshare.from": "Jaettu edelleen: {name}",
+  "reshare.button": "Jaa edelleen",
+  "reshare.failed": "Päivitystä ei voitu avata edelleen jakamista varten.",
+  "reshare.gone": "Tämä päivitys ei ole enää saatavilla.",
+  "sticker.add": "Lisää kysymys tai kysely",
+  "sticker.title": "Lisää tarra",
+  "sticker.editTitle": "Muuta tarraa",
+  "sticker.remove": "Poista tarra",
+  "sticker.kind": "Tarra",
+  "sticker.question": "Kysymys",
+  "sticker.poll": "Kysely",
+  "sticker.questionDefault": "Kysy minulta mitä tahansa",
+  "sticker.questionLabel": "Kysymyksenne",
+  "sticker.questionNote": "Vastaukset tulevat teille yksityisinä vastauksina keskusteluihinne. Kukaan muu ei näe niitä.",
+  "sticker.pollQuestion": "Kysy kysymys",
+  "sticker.pollNote": "Vain te näette tulokset ja sen, kuka äänesti mitäkin. Äänet on salattu päästä päähän.",
+  "sticker.answerPlaceholder": "Kirjoita jotain…",
+  "sticker.answerLabel": "Vastaa henkilön {name} kysymykseen",
+  "sticker.answerSend": "Lähetä vastaus",
+  "sticker.answerSent": "Lähetetty henkilölle {name}",
+  "sticker.answersToChats": "Vastaukset tulevat keskusteluihinne",
+  "sticker.votes_one": "{count} ääni",
+  "sticker.votes_other": "{count} ääntä",
+  "sticker.votesFor_one": "{count} ääni",
+  "sticker.votesFor_other": "{count} ääntä",
+  "sticker.noVotes": "Ei vielä ääniä",
+  "sticker.onlyOwner": "Vain {name} näkee tulokset",
+  "sticker.onlyYou": "Vain te näette tulokset",
+  "sticker.results": "Kyselyn tulokset",
+  "sticker.votersFor": "Kuka äänesti vaihtoehtoa {option}",
+  "sticker.voted": "Äänestitte vaihtoehtoa {option}",
+  "voice.title": "Uusi äänipäivitys",
+  "voice.record": "Nauhoita äänipäivitys",
+  "voice.prompt": "Sano jotain",
+  "voice.hint": "Enintään {max} sekuntia",
+  "voice.start": "Aloita nauhoitus",
+  "voice.stop": "Lopeta nauhoitus",
+  "voice.recording": "Nauhoitetaan…",
+  "voice.ready": "Kuuntele ja jaa sitten",
+  "voice.again": "Nauhoita uudelleen",
+  "voice.play": "Toista",
+  "voice.pause": "Keskeytä",
+  "voice.share": "Jaa äänipäivitys",
+  "collage.open": "Tee kollaasi",
+  "collage.title": "Uusi kollaasi",
+  "collage.layouts": "Asettelut",
+  "collage.layout.2-cols": "Rinnakkain",
+  "collage.layout.2-rows": "Päällekkäin",
+  "collage.layout.3-top": "Yksi suuri, kaksi alla",
+  "collage.layout.3-rows": "Kolme riviä",
+  "collage.layout.3-side": "Yksi korkea, kaksi sen vieressä",
+  "collage.layout.4-grid": "Neljän ruudukko",
+  "collage.layout.4-top": "Yksi suuri, kolme alla",
+  "collage.layout.4-rows": "Neljä riviä",
+  "collage.layout.5-split": "Kaksi ylhäällä, kolme alla",
+  "collage.layout.5-top": "Yksi suuri, neljä alla",
+  "collage.layout.6-grid": "Kaksi vierekkäin, kolme allekkain",
+  "collage.layout.6-tall": "Kolme vierekkäin, kaksi allekkain",
+  "collage.photo": "Kuva {n}/{count}",
+  "collage.swap": "Vaihda paikkaa seuraavan kuvan kanssa",
+  "collage.remove": "Poista tämä kuva",
+  "collage.add": "Lisää kuvia",
+  "collage.share": "Jaa kollaasi",
+  "collage.tooMany": "Kollaasissa voi olla enintään {max} kuvaa.",
+  "collage.needTwo": "Valitse kollaasiin {min}–{max} kuvaa.",
   "strip.yourStory": "Oma tarinasi",
   "empty.addStory": "Lisää tarina",
   "story.replyPill": "Lähetä viesti",
   "story.seenBy": "Nähnyt",
   "compose.tools": "Tarinan työkalut",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musiikki",
+  "music.add": "Lisää musiikkia",
+  "music.change": "Musiikki: {title}. Vaihda",
+  "music.remove": "Poista musiikki",
+  "music.choose": "Valitse kappale",
+  "music.chooseNote": "Puhelimenne tai tietokoneenne musiikista. Valitsemanne 15 sekuntia soi päivityksenne mukana.",
+  "music.tooBig": "Tiedosto on liian suuri. Valitse alle 60 MB:n kappale.",
+  "music.unreadable": "Tätä tiedostoa ei voi toistaa. Valitse toinen kappale.",
+  "music.listen": "Kuuntele",
+  "music.stop": "Pysäytä",
+  "music.part": "Kappaleen toistettava osa",
+  "music.dragNote": "Valitse toistettavat 15 sekuntia vetämällä kappaletta pitkin.",
+  "music.another": "Valitse toinen",
 };

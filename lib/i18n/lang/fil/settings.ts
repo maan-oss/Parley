@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fil: Translation<typeof en> = {
-  "appLock.biometric": "I-unlock gamit ang fingerprint o mukha",
-  "appLock.useBiometric": "Gamitin ang fingerprint o mukha",
-  "appLock.biometricReason": "I-unlock ang Parley",
-  "import.media.clear": "Burahin ang media",
-  "import.media.clearTitle": "Burahin ang media sa lahat ng iyong device?",
-  "import.media.clearText": "Mabubura sa lahat ng iyong device ang mga larawan, video, at file sa chat na ito. Mananatili ang mga mensahe.",
-  "import.media.clearConfirm": "Burahin ang media",
-  "import.media.cleared": "Nabura ang media",
   "import.contacts.title": "Mga contact mula sa file",
   "import.contacts.text": "Gamitin ang contacts file (.vcf) mula sa iyong telepono, iCloud, o Google Contacts.",
   "import.contacts.choose": "Pumili ng contacts file",
@@ -24,7 +16,7 @@ export const fil: Translation<typeof en> = {
   "import.empty.text": "Naka-end-to-end encrypt ang mga chat na iimport mo. Lumalabas ang mga ito sa lahat ng iyong device, at hindi ito mababasa ng Parley.",
   "import.count_one": "{count} mensahe",
   "import.count_other": "{count} na mensahe",
-  "import.files_one": "{count} file",
+  "import.files_one": "{count} file", // en
   "import.files_other": "{count} na file",
   "import.choose": "Pumili ng file",
   "import.another": "Pumili ng ibang file",
@@ -54,23 +46,13 @@ export const fil: Translation<typeof en> = {
   "import.how.title": "Paano mag-export",
   "import.how.whatsapp": "Sa WhatsApp, buksan ang chat at piliin ang I-export ang chat. Piliin ang Isama ang media para maidala ang mga larawan at voice note, saka i-save ang file.",
   "import.how.telegram": "Sa Telegram Desktop, piliin ang I-export ang kasaysayan ng chat at piliin ang JSON. Pagkatapos, piliin ang file na iyon dito.",
-  "chats.showUpdates": "Ipakita ang mga Update",
-  "chats.showUpdatesOn": "Lumalabas ang mga update sa iyong listahan ng chat",
-  "chats.showUpdatesOff": "Nakatago ang mga update sa iyong listahan ng chat",
-  "notify.testAlert": "Magpadala ng test alert",
-  "notify.testAlertSub": "Magpapadala ng isa sa bawat isa sa iyong mga device",
-  "notify.testAlertOff": "I-on muna ang mga alerto sa itaas",
-  "notify.testAlertSend": "Ipadala",
-  "notify.testSent": "Naipadala na ang test alert. Dapat itong dumating sa loob ng ilang segundo.",
-  "notify.testNone": "Wala pang device na naka-set up para sa mga alerto.",
-  "notify.testBody": "Gumagana ang mga alerto sa device na ito.",
   "privacy.messagesQuestion": "Sino ang maaaring mag-message sa iyo",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Sasabihan ang taong hindi makapag-message sa iyo kapag sinubukan nilang magsimula ng chat.",
   "privacy.noMessagesSub": "Walang makakapagsimula ng chat sa iyo",
   "backup.sub": "Itago ang iyong mga mensahe sa file na ang passphrase mo lang ang makakabukas",
   "backup.saveTitle": "I-save ang backup",
   "backup.saveBody": "Isusulat ng Parley ang mga mensaheng nabasa na ng browser na ito sa isang file, at ie-encrypt ito gamit ang iyong passphrase. Hindi itinatago ng Parley ang file. Kapag nawala ang passphrase, hindi na mabubuksan ang backup.",
-  "backup.passphrase": "Passphrase",
+  "backup.passphrase": "Passphrase", // en
   "backup.again": "I-type ulit",
   "backup.save": "I-save ang backup",
   "backup.saving": "Ginagawa ang backup…",
@@ -78,20 +60,140 @@ export const fil: Translation<typeof en> = {
   "backup.saved_other": "Na-save ang backup ng {count} mensahe.",
   "backup.restoreTitle": "Ibalik ang backup",
   "backup.restoreBody": "Pumili ng backup file at ilagay ang passphrase nito. Babalik ang mga mensahe sa browser na ito, at mag-re-reload ang pahina.",
-  "backup.file": "Backup file",
+  "backup.file": "Backup file", // en
   "backup.restore": "Ibalik",
   "backup.restoring": "Ibinabalik…",
   "backup.restored_one": "Naibalik ang {count} mensahe. Nagre-reload…",
   "backup.restored_other": "Naibalik ang {count} mensahe. Nagre-reload…",
-  back: "Bumalik sa mga setting",
-  title: "Mga setting",
-  "section.account": "Account",
-  "section.privacy": "Privacy",
+  "section.chatBackup": "Chat backup", // en
+  "chatBackup.row": "Chat backup", // en
+  "chatBackup.rowOff": "Naka-off",
+  "chatBackup.rowLast": "Huling backup: {when}",
+  "chatBackup.rowNone": "Naka-on, hindi pa tapos ang unang backup",
+  "chatBackup.offTitle": "I-back up ang iyong mga chat",
+  "chatBackup.offBody": "Maibalik ang mga mensahe mo kung mawala o magpalit ka ng telepono, nang hindi kailangan ng ibang device. Ang recovery key o passkey mo lang ang makakabukas ng backup. Hindi ito mabubuksan ng Parley.",
+  "chatBackup.turnOn": "I-on ang backup",
+  "chatBackup.onTitle": "Naka-back up ang mga chat mo",
+  "chatBackup.noneYetTitle": "Naka-on ang backup",
+  "chatBackup.noneYet": "Hindi pa tapos ang unang backup.",
+  "chatBackup.lastBackup": "Huling backup",
+  "chatBackup.size": "Laki",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Ginawa sa device na ito",
+  "chatBackup.madeOn": "Ginawa sa {device}",
+  "chatBackup.otherDevice": "Ang {device} ang gumagawa ng mga backup mo. Mag-back up ngayon para sa device na ito na lang gawin ang mga ito.",
+  "chatBackup.deviceGone": "Nag-sign out na ang device na gumagawa ng mga backup mo. Mag-back up ngayon para magpatuloy mula sa device na ito.",
+  "chatBackup.olderOnServer": "Mas luma ang backup na nakalista sa server ng Parley kaysa sa huling ginawa ng device na ito, kaya kailangan nang gumawa ng bago ngayon.",
+  "chatBackup.backUpNow": "Mag-back up ngayon",
+  "chatBackup.preparing": "Isinasara ang iyong mga mensahe…",
+  "chatBackup.backingUp": "Nagba-back up… {percent}",
+  "chatBackup.sent": "{size} ang naipadala, end-to-end encrypted",
+  "chatBackup.finishing": "Tinatapos…",
+  "chatBackup.doneToast": "Na-back up na ang mga chat mo.",
+  "chatBackup.settings": "Backup",
+  "chatBackup.frequency": "Awtomatikong mag-back up",
+  "chatBackup.daily": "Araw-araw",
+  "chatBackup.dailySub": "Minsan isang araw, habang bukas ang Parley",
+  "chatBackup.weekly": "Lingguhan",
+  "chatBackup.weeklySub": "Minsan isang linggo, habang bukas ang Parley",
+  "chatBackup.monthly": "Buwanan",
+  "chatBackup.monthlySub": "Minsan isang buwan, habang bukas ang Parley",
+  "chatBackup.off": "Naka-off",
+  "chatBackup.offSub": "Kapag tinap mo lang ang Mag-back up ngayon",
+  "chatBackup.videos": "Isama ang mga video",
+  "chatBackup.videosOn": "Mape-play ang mga video sa bagong telepono",
+  "chatBackup.videosOff": "Mananatiling naka-lock ang mga video sa bagong telepono",
+  "chatBackup.wifi": "Mag-back up sa Wi-Fi lang",
+  "chatBackup.wifiOn": "Naghihintay ng Wi-Fi ang mga awtomatikong backup",
+  "chatBackup.wifiOff": "Gumagamit din ng mobile data ang mga awtomatikong backup",
+  "chatBackup.settingsNote": "Naglalaman ang backup ng teksto ng mga mensahe mo at ng mga key sa iyong mga larawan, video at dokumento. Ang mga file mismo ay nananatili sa server ng Parley, nakasara, kaya nananatiling maliit ang backup.",
+  "chatBackup.protection": "End-to-end encryption", // en
+  "chatBackup.byKey": "Protektado ng recovery key",
+  "chatBackup.byKeySub": "Mabubuksan ito ng iyong 64-digit na key",
+  "chatBackup.byPasskey": "Protektado ng passkey",
+  "chatBackup.byPasskeySub": "Mabubuksan ito ng fingerprint, mukha o screen lock mo",
+  "chatBackup.protectionNote": "Hindi mabubuksan ng Parley ang backup mo o mai-reset ang key nito. Kung walang key o passkey mo, hindi maibabalik ang backup.",
+  "chatBackup.changeTitle": "Palitan ang proteksyon",
+  "chatBackup.changeKey": "Palitan ang recovery key",
+  "chatBackup.changeKeySub": "Kumuha ng bagong key. Hindi na gagana ang luma.",
+  "chatBackup.usePasskey": "Gumamit na lang ng passkey",
+  "chatBackup.usePasskeySub": "I-unlock ito gamit ang fingerprint, mukha o screen lock mo",
+  "chatBackup.useKey": "Gumamit na lang ng recovery key",
+  "chatBackup.useKeySub": "64-digit na key na gumagana sa kahit anong telepono",
+  "chatBackup.changeNote": "Agad na isasara ulit ang backup mo. Hindi na gagana ang lumang proteksyon kapag natapos na ito.",
+  "chatBackup.restoreRow": "Ibalik mula sa backup",
+  "chatBackup.restoreRowSub": "Ibalik ang mga mensahe mula sa backup mo sa device na ito",
+  "chatBackup.fileGroup": "Backup file", // en
+  "chatBackup.fileRow": "Backup file", // en
+  "chatBackup.turnOff": "I-off ang backup",
+  "chatBackup.turnOffSub": "Buburahin ang backup mo sa server ng Parley",
+  "chatBackup.turnOffTitle": "I-off ang chat backup?",
+  "chatBackup.turnOffBody": "Buburahin na ngayon ang backup mo sa server ng Parley. Mananatili ang mga mensahe sa mga device mo.",
+  "chatBackup.turnOffAction": "I-off",
+  "chatBackup.turnedOff": "Naka-off ang chat backup. Binura ang backup mo.",
+  "chatBackup.protectTitle": "Protektahan ang backup mo",
+  "chatBackup.protectBody": "Piliin kung ano ang magbubukas sa backup mo. Hindi ito mabubuksan ng Parley, at hindi rin nito ma-reset para sa iyo.",
+  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOptionSub": "Ang fingerprint, mukha o screen lock mo. Pinakamainam kapag sumasama sa iyo ang mga passkey mo sa bagong telepono.",
+  "chatBackup.passkeyNo": "Hindi ma-lock ng browser na ito ang backup gamit ang passkey.",
+  "chatBackup.keyOption": "64-digit na recovery key",
+  "chatBackup.keyOptionSub": "Isulat ito o itago sa password manager. Gumagana sa kahit anong telepono.",
+  "chatBackup.recommended": "Inirerekomenda",
+  "chatBackup.continue": "Magpatuloy",
+  "chatBackup.keyTitle": "Ang recovery key mo",
+  "chatBackup.keyBody": "Isulat ito o i-save sa ligtas na lugar, malayo sa telepono na ito. Kakailanganin mo ito para maibalik ang mga chat mo, at hindi na ito maipapakita ulit ng Parley.",
+  "chatBackup.keyAria": "Recovery key, 16 grupo ng 4 na digit",
+  "chatBackup.copy": "Kopyahin",
+  "chatBackup.copied": "Nakopya ang key. I-paste ito sa ligtas na lugar.",
+  "chatBackup.download": "I-save bilang file",
+  "chatBackup.saved": "Na-save ko na",
+  "chatBackup.group": "Grupo {n}",
+  "chatBackup.groupDigits": "Grupo {n}: {digits}",
+  "chatBackup.confirmTitle": "Kumpirmahin ang key mo",
+  "chatBackup.confirmBody": "I-type ang grupo {a} at {b} ng recovery key mo, para matiyak mong nasa iyo ito.",
+  "chatBackup.confirmWrong": "Hindi iyan tugma sa key mo. Tingnan ang dalawang grupong iyon at subukan ulit.",
+  "chatBackup.showAgain": "Ipakita ang key",
+  "chatBackup.confirm": "I-on ang backup",
+  "chatBackup.confirmChange": "Gamitin ang bagong key",
+  "chatBackup.passkeyWaiting": "Gamitin ang passkey mo para i-lock ang backup…",
+  "chatBackup.passkeyName": "Chat backup", // en
+  "chatBackup.keyFileTitle": "Chat backup ng Parley: recovery key para sa @{handle}",
+  "chatBackup.keyFileNote": "Itago ito sa ligtas na lugar, malayo sa telepono mo. Ito ang nagbubukas ng chat backup mo, at hindi ito ma-reset ng Parley.",
+  "chatBackup.restoreTitle": "Ibalik ang mga chat mo",
+  "chatBackup.restoreFrom": "Backup mula {when}",
+  "chatBackup.restoreSize": "{size}, ginawa sa {device}",
+  "chatBackup.restoreBody": "Ilagay ang recovery key na na-save mo noong in-on mo ang backup.",
+  "chatBackup.restorePasskeyBody": "Naka-lock ang backup na ito gamit ang passkey. Gamitin ito para maibalik ang mga chat mo.",
+  "chatBackup.keyLabel": "Recovery key", // en
+  "chatBackup.keyPlaceholder": "64 na digit",
+  "chatBackup.keyCount": "{count} sa 64 na digit",
+  "chatBackup.restore": "Ibalik",
+  "chatBackup.restorePasskey": "Ibalik gamit ang passkey",
+  "chatBackup.notNow": "Hindi muna",
+  "chatBackup.checking": "Sinusuri ang key mo…",
+  "chatBackup.downloading": "{got} sa {total}",
+  "chatBackup.restoring": "Ibinabalik… {percent}",
+  "chatBackup.restoredTitle": "Naibalik ang mga chat",
+  "chatBackup.restored_one": "{count} mensahe ang naibalik mula sa backup mo.",
+  "chatBackup.restored_other": "{count} mensahe ang naibalik mula sa backup mo.",
+  "chatBackup.restoredNone": "Nasa device na ito na ang lahat ng nasa backup mo.",
+  "chatBackup.restoredNote": "Ang mensaheng dumating pagkatapos ng {when} ay magpapakita ng “Naghihintay sa mensaheng ito” hanggang i-tap mo ang Humiling ulit, para ipadala itong muli ng telepono ng nagpadala.",
+  "chatBackup.close": "Tapos na",
+  "chatBackup.unlockTitle": "Mag-back up mula sa device na ito",
+  "chatBackup.unlockBody": "Ilagay nang isang beses ang recovery key mo, para magawa ng device na ito ang mga backup mo.",
+  "chatBackup.unlockPasskeyBody": "Gamitin nang isang beses ang passkey mo, para magawa ng device na ito ang mga backup mo.",
+  "chatBackup.unlock": "Magpatuloy",
+  "chatBackup.unlockPasskey": "Gamitin ang passkey",
+  "chatBackup.offerOther": "Puwede mo ring aprubahan ang device na ito sa telepono o computer na naka-sign in.",
+  "back": "Bumalik sa mga setting",
+  "title": "Mga setting",
+  "section.account": "Account", // en
+  "section.privacy": "Privacy", // en
   "section.devices": "Mga naka-link na device",
   "section.chats": "Mga chat",
   "section.notifications": "Mga notification",
-  "section.appearance": "Appearance preferences", // en
-  "section.accessibility": "Accessibility",
+  "section.appearance": "Appearance preferences",
+  "section.accessibility": "Accessibility", // en
   "section.storage": "Iyong data",
   "section.help": "Tulong at tungkol",
   "section.notFound": "Hindi nakita",
@@ -127,6 +229,26 @@ export const fil: Translation<typeof en> = {
   "profile.hint": "I-tap ang iyong pangalan, linya o banner para palitan ito.",
   "profile.bannerUpdated": "Na-update ang banner",
   "profile.bannerRemoved": "Inalis ang banner",
+  "qr.open": "QR code", // en
+  "qr.title": "QR code", // en
+  "qr.mine": "Aking code",
+  "qr.scan": "I-scan ang code",
+  "qr.contact": "Contact sa Parley",
+  "qr.codeLabel": "QR code para i-message si {name} sa Parley",
+  "qr.private": "Pribado ang iyong QR code. Ang sinumang pagbahagian mo nito ay maaaring i-scan ito para i-message ka, kahit ang mga contact mo lang ang puwedeng mag-message sa iyo.",
+  "qr.copyLink": "Kopyahin ang link",
+  "qr.copied": "Nakopya na ang link",
+  "qr.shareText": "I-message si {name} sa Parley",
+  "qr.reset": "I-reset ang QR code",
+  "qr.resetTitle": "I-reset ang iyong QR code?",
+  "qr.resetBody": "Hihinto sa paggana ang iyong kasalukuyang QR code at link. Kakailanganin ng sinumang may hawak nito ang iyong bagong code.",
+  "qr.resetAction": "I-reset",
+  "qr.resetDone": "Na-reset ang QR code",
+  "qr.pointCamera": "Itutok ang camera sa isang Parley QR code",
+  "qr.scanHint": "I-scan ang Parley QR code ng isang tao para makita kung sino siya at ma-message siya.",
+  "qr.fromPhoto": "Mag-scan mula sa larawan",
+  "qr.scanAgain": "I-scan ulit",
+  "qr.reading": "Binabasa ang larawan…",
   "bump.open": "I-bump para magbahagi",
   "bump.title": "I-bump para magbahagi",
   "bump.listenTitle": "Pagdikitin ang mga telepono",
@@ -137,7 +259,7 @@ export const fil: Translation<typeof en> = {
   "bump.save": "I-save ang contact",
   "bump.notNow": "Hindi muna",
   "bump.saved": "Na-save sa iyong mga contact",
-  "username.title": "Username",
+  "username.title": "Username", // en
   "username.changed": "Ang iyong username ay {handle} na ngayon.",
   "username.wait": "Kamakailan ninyong pinalitan ang username. Maaari ninyo itong palitan ulit sa {date}.",
   "username.invalid": "Gumamit ng 3 hanggang 24 na maliliit na letra, numero, tuldok o underscore.",
@@ -149,7 +271,7 @@ export const fil: Translation<typeof en> = {
   "phone.save": "I-save ang numero",
   "phone.saved": "Na-save ang numero ng telepono",
   "phone.removed": "Inalis ang numero ng telepono",
-  "password.title": "Password",
+  "password.title": "Password", // en
   "password.mismatch": "Hindi magkatugma ang mga bagong password.",
   "password.changed": "Napalitan na ang password. Na-sign out ang ibang device.",
   "password.current": "Kasalukuyang password",
@@ -159,7 +281,7 @@ export const fil: Translation<typeof en> = {
   "password.confirm": "Kumpirmahin ang bagong password",
   "password.changing": "Pinapalitan…",
   "password.change": "Palitan ang password",
-  "twoStep.title": "Two-step verification",
+  "twoStep.title": "Two-step verification", // en
   "passkeys.title": "Mga passkey",
   "passkeys.intro": "Mag-sign in gamit ang iyong fingerprint, mukha o screen lock sa halip na password.",
   "passkeys.none": "Wala pang passkey.",
@@ -174,7 +296,7 @@ export const fil: Translation<typeof en> = {
   "passkeys.removed": "Naalis ang passkey",
   "passkeys.added": "Naidagdag ang passkey",
   "passkeys.unsupported": "Hindi kayang gumamit ng passkey ang browser na ito.",
-  "passkeys.defaultName": "Passkey",
+  "passkeys.defaultName": "Passkey", // en
   "twoStep.turnedOn": "Naka-on ang two-step verification",
   "twoStep.turnedOff": "Naka-off ang two-step verification",
   "twoStep.checking": "Sinusuri…",
@@ -183,7 +305,7 @@ export const fil: Translation<typeof en> = {
   "twoStep.passwordLabel": "Password para i-off ang two-step",
   "twoStep.turnOff": "I-off",
   "twoStep.turnOffButton": "I-off ang two-step",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Idagdag ang key na ito sa isang authenticator app, saka ilagay ang anim na digit na code na ipapakita nito.",
   "twoStep.copyKey": "Kopyahin ang setup key",
   "twoStep.keyCopied": "Nakopya na ang setup key",
   "twoStep.codePlaceholder": "6-digit na code",
@@ -191,7 +313,7 @@ export const fil: Translation<typeof en> = {
   "twoStep.turnOn": "I-on",
   "twoStep.offText": "Naka-off. Magdagdag ng ikalawang hakbang para mag-sign in mula sa bagong device.",
   "twoStep.setUp": "I-set up",
-  "recovery.title": "Recovery code",
+  "recovery.title": "Recovery code", // en
   "recovery.created": "Nagawa na ang bagong recovery code. Hindi na gagana ang luma.",
   "recovery.text": "Gamitin ang code na ito kasama ang iyong username para i-reset ang nakalimutang password. Kapag gumawa ng bagong code, titigil sa paggana ang luma.",
   "recovery.passwordLabel": "Password para gumawa ng bagong recovery code",
@@ -215,17 +337,27 @@ export const fil: Translation<typeof en> = {
   "visibility.nobody": "Walang sinuman",
   "privacy.lastSeen": "Huling online",
   "privacy.lastSeenQuestion": "Sino ang makakakita kung kailan ka huling online",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Kapag pinili ang Walang sinuman, itatago rin sa iyo ang oras ng huling online ng ibang tao.",
   "privacy.photo": "Larawan sa profile",
   "privacy.photoQuestion": "Sino ang makakakita ng iyong larawan sa profile",
   "privacy.about": "Tungkol",
   "privacy.aboutQuestion": "Sino ang makakakita ng iyong linyang tungkol",
   "privacy.groups": "Mga grupo",
   "privacy.groupsQuestion": "Sino ang makakapagdagdag sa iyo sa mga grupo",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Ang sinumang hindi ka maidagdag ay puwedeng magpadala sa iyo ng link para sumali.",
   "privacy.calls": "Mga tawag",
+  "privacy.callFiltering": "Mga tawag mula sa hindi kilalang tao",
+  "privacy.callFilteringNote": "Laging nagri-ring ang mga tawag mula sa iyong mga contact.",
+  "privacy.filterNever": "Mag-ring gaya ng dati",
+  "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
+  "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
+  "privacy.filterAskSub": "Sasabihin nila kung sino sila at bakit sila tumatawag bago mag-ring.",
   "privacy.silenceCalls": "Patahimikin ang hindi kilalang tumatawag",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Hindi nagri-ring ang mga ito at lumalabas bilang hindi nasagot na tawag.",
+  "privacy.protectIp": "Protektahan ang IP address sa mga tawag",
+  "privacy.protectIpSub": "Dumadaan ang mga tawag sa relay ng Parley, kaya nananatiling nakatago ang IP address mo.",
+  "privacy.cameraEffects": "Payagan ang mga effect ng camera",
+  "privacy.cameraEffectsSub": "Mga filter at background sa mga video call.",
   "privacy.messages": "Mga mensahe",
   "privacy.readReceipts": "Read receipt",
   "privacy.readReceiptsSub": "Asul na tsek kapag nabasa mo na ang mensahe",
@@ -249,7 +381,7 @@ export const fil: Translation<typeof en> = {
   "devices.othersDone": "Naka-sign out na ang ibang device",
   "devices.signOutAll": "Mag-sign out sa lahat ng ibang device",
   "devices.label": "{browser} sa {os}",
-  "devices.browser": "Browser",
+  "devices.browser": "Browser", // en
   "devices.unknownOs": "Hindi kilalang device",
   "timer.off": "Naka-off",
   "timer.offSub": "Mananatili ang mga mensahe hanggang may magbura nito",
@@ -259,7 +391,7 @@ export const fil: Translation<typeof en> = {
   "timer.7dSub": "Mawawala ang mga mensahe pagkalipas ng isang linggo",
   "timer.90d": "90 araw",
   "timer.90dSub": "Mawawala ang mga mensahe pagkalipas ng tatlong buwan",
-  "chats.display": "Display",
+  "chats.display": "Display", // en
   "chats.enterSends": "Nagpapadala ang Enter",
   "chats.enterSendsSub": "Sa desktop: nagpapadala ang Enter, nagdadagdag ng linya ang Shift+Enter",
   "chats.listOpensOn": "Bumubukas ang listahan ng chat sa",
@@ -268,11 +400,14 @@ export const fil: Translation<typeof en> = {
   "chats.timerOffSub": "Naka-off. Pinananatili ng mga bagong chat ang kanilang mga mensahe",
   "chats.timerOn": "Nagsisimula ang mga bagong chat sa {length}",
   "chats.timerOff": "Pinananatili ng mga bagong chat ang kanilang mga mensahe",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
-  "chats.archive": "Archive",
+  "chats.timerNote": "Puwedeng palitan ng bawat chat ang sarili nitong timer mula sa info screen nito.",
+  "chats.archive": "Archive", // en
   "chats.keepArchived": "Panatilihing naka-archive ang mga chat",
   "chats.keepArchivedOn": "Hindi sila ibinabalik ng mga bagong mensahe",
   "chats.keepArchivedOff": "Ibinabalik sila ng mga bagong mensahe",
+  "chats.showUpdates": "Ipakita ang mga Update",
+  "chats.showUpdatesOn": "Lumalabas ang mga update sa iyong listahan ng chat",
+  "chats.showUpdatesOff": "Nakatago ang mga update sa iyong listahan ng chat",
   "chats.links": "Mga link",
   "chats.linkPreviews": "Preview ng link",
   "chats.linkPreviewsOn": "Mga card para sa web link sa mga chat",
@@ -280,8 +415,8 @@ export const fil: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcript ng voice message",
   "chats.voiceTranscriptsOn": "Makakakuha ng nakasulat na bersyon ang mga voice message, kasama nila itong ipapadala.",
   "chats.voiceTranscriptsOff": "Ipinapadala ang mga voice message nang walang nakasulat na bersyon.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Ipinapadala ng Chrome at Edge ang audio sa kanilang speech service. Walang ipinapadalang teksto ang ibang browser.",
+  "chats.linkPreviewsNote": "Kinukuha ng server ng Parley ang bawat link nang isang beses para gawin ang card nito.",
   "chats.history": "Kasaysayan",
   "chats.clearAll": "Burahin ang lahat ng chat",
   "chats.clearAllSub": "Walang lamang ang bawat chat. Mananatili ang mga chat sa iyong listahan.",
@@ -301,6 +436,7 @@ export const fil: Translation<typeof en> = {
   "locked.changePinSub": "Ang PIN na nagbubukas ng bawat naka-lock na chat",
   "locked.turnOff": "I-off ang chat lock",
   "locked.turnOffSub": "Ia-unlock ang bawat chat at kakalimutan ang PIN",
+  "locked.note": "Itinatago ng Chat lock ang mga chat sa iyong mga screen, at walang pangalan o teksto ang mga alerto nito. Naka-end-to-end encrypt ang mga naka-lock na chat gaya ng iba pang chat; itinatago lang sila ng PIN sa device na ito.",
   "locked.currentPin": "Ilagay ang kasalukuyan mong PIN",
   "locked.currentPinHint": "Ang ginagamit mo para buksan ang mga naka-lock na chat.",
   "locked.newPin": "Pumili ng bagong PIN",
@@ -315,6 +451,13 @@ export const fil: Translation<typeof en> = {
   "notify.pushOff": "Naka-off ang mga alerto para sa browser na ito",
   "notify.closedOn": "Naka-on para sa browser na ito, kahit sarado ang Parley",
   "notify.closedOff": "Makakatanggap ng mensahe at tawag sa browser na ito kapag sarado ang Parley",
+  "notify.testAlert": "Magpadala ng test alert",
+  "notify.testAlertSub": "Magpapadala ng isa sa bawat isa sa iyong mga device",
+  "notify.testAlertOff": "I-on muna ang mga alerto sa itaas",
+  "notify.testAlertSend": "Ipadala",
+  "notify.testSent": "Naipadala na ang test alert. Dapat itong dumating sa loob ng ilang segundo.",
+  "notify.testNone": "Wala pang device na naka-set up para sa mga alerto.",
+  "notify.testBody": "Gumagana ang mga alerto sa device na ito.",
   "notify.blocked": "Naka-block sa site settings ng browser",
   "notify.closedUnsupported": "Hindi kayang magpakita ng alerto ng browser na ito kapag sarado ang Parley",
   "notify.messages": "Mga mensahe",
@@ -323,100 +466,8 @@ export const fil: Translation<typeof en> = {
   "notify.groupsSub": "Mga bagong mensahe sa mga grupo at announcement",
   "notify.calls": "Mga tawag",
   "notify.callsSub": "Mga papasok na voice at video call",
-  "notify.previews": "Ipakita ang preview",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Mga tunog",
-  "notify.soundsSub": "Isang tunog sa bawat alerto",
-  "notify.permGranted": "Naka-on habang bukas ang Parley sa ibang tab",
-  "notify.permUnsupported": "Hindi suportado sa browser na ito",
-  "notify.permDefault": "Payagan ang alerto na lumitaw kapag nasa ibang lugar ka",
-  "notify.desktop": "Desktop alerts",
-  "notify.allow": "Payagan",
-  "notify.on": "Naka-on",
-  "notify.off": "Naka-off",
-  "notify.closed": "Mga alerto kapag sarado ang Parley",
-  "notify.sendFor": "Magpadala sa akin ng alerto para sa",
-  "notify.tone": "Tono ng mensahe",
-  "notify.play": "I-play ang {tone}",
-  "notify.toneOn": "Tumutunog kapag may dumating na mensahe habang bukas ang Parley, maliban kung nakikita sa screen ang chat na iyon o naka-mute.",
-  "notify.toneOff": "Naka-off ang mga tunog, kaya tahimik na dumarating ang mga mensahe. I-on ang Mga tunog sa itaas para marinig ang tonong ito.",
-  "notify.footer": "Lumalabas ang desktop alerts habang bukas ang Parley sa background tab. Ang mga alerto kapag sarado ang Parley ay itinatakda sa bawat browser. Sa iPhone at iPad, idagdag muna ang Parley sa Home Screen, saka i-on doon.",
-  "tone.glass": "Glass",
-  "tone.glassHint": "Dalawang maliwanag na tap",
-  "tone.pop": "Pop",
-  "tone.popHint": "Mabilis na tumataas na tunog",
-  "tone.chime": "Chime",
-  "tone.chimeHint": "Tatlong tumataas na nota",
-  "tone.drop": "Drop",
-  "tone.dropHint": "Bumababang patak ng tubig",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Naka-save para sa iyong account",
-  "storage.chats": "Mga chat",
-  "storage.texts": "Mga text message",
-  "storage.media": "Mga larawan, voice note at sticker",
-  "storage.documents": "Mga dokumento",
-  "storage.none": "Wala",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Mga status",
-  "storage.statusesValue": "{mine} sa iyo · {others} mula sa iba",
-  "storage.calls": "Mga entry sa talaan ng tawag",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Galaw at contrast",
-  "a11y.reduceMotion": "Bawasan ang galaw",
-  "a11y.reduceMotionSub": "I-off ang karamihan ng animation",
-  "a11y.highContrast": "Mataas na contrast",
-  "a11y.highContrastSub": "Mas matibay na border at teksto",
-  "a11y.textSize": "Laki ng teksto",
-  "a11y.sizeDefault": "Default",
-  "a11y.sizeLarger": "Mas malaki",
-  "a11y.sizeLargest": "Pinakamalaki",
-  "a11y.textNote": "Lumalaki ang teksto sa buong app.",
-  "help.shortcutsSub": "Paghahanap, bagong chat, naka-archive, pagpapadala",
-  "help.questions": "Mga karaniwang tanong",
-  "help.q1": "Paano ko mahahanap ang isang tao?",
-  "help.a1": "I-tap ang compose button sa Chats at maghanap gamit ang pangalan, username o numero ng telepono. Lalabas lang ang isang tao kung may Parley account siya.",
-  "help.q2": "Paano ako gagawa ng grupo?",
-  "help.a2": "I-tap ang compose button, piliin ang New group, pumili ng mga tao, saka bigyan ng pangalan.",
-  "help.q3": "Ano ang mga community?",
-  "help.a3": "May hawak na announcements channel ang isang community na ang mga admin lang ang nagpo-post, at anumang grupong sinimulan ng mga miyembro nito. Sumali sa isa mula sa Communities.",
-  "help.q4": "Paano gumagana ang mga naka-schedule na tawag?",
-  "help.q5": "Paano gumagana ang group call?",
-  "help.q6": "Paano ko itatago ang isang chat?",
-  "help.a6": "Buksan ang screen ng impormasyon nito at i-on ang Chat lock. Mapupunta ito sa Mga naka-lock na chat sa itaas ng Chats, na bumubukas gamit ang iyong PIN.",
-  "help.version": "Parley {version}",
-  "home.pick": "Pumili ng seksyon para makita at mabago ang mga setting nito.",
-  "chats.theme": "Tema ng chat",
-  "wallpaper.plain": "Simple",
-  "wallpaper.photo": "Iyong larawan",
-  "wallpaper.upload": "Mag-upload ng larawan",
-  "wallpaper.change": "Palitan ang larawan",
-  "wallpaper.uploading": "Ina-upload ang larawan…",
-  "wallpaper.photoSet": "Naitakda na ang larawan bilang tema ng chat",
-  "wallpaper.photoRemoved": "Inalis ang larawan",
-  "wallpaper.remove": "Alisin ang larawan",
-  "privacy.seen": "Ano ang nakikita ng iba",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Sinuman sa Parley",
-  "privacy.contactsSub": "Mga taong nakausap o natawagan ninyo",
-  "privacy.hiddenSub": "Nakatago sa lahat",
-  "privacy.noAddSub": "Walang makakapagdagdag sa inyo",
-  "privacy.photoNote": "Ang mga hindi makakakita ng inyong larawan ay makikita ang inyong inisyal.",
-  "privacy.blockedTitle": "Naka-block",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Para i-block ang isang tao, buksan ang impormasyon ng kanilang chat.",
-  "privacy.unblock": "I-unblock",
-  "privacy.unblockName": "I-unblock si {name}",
-  "notify.style": "Estilo ng alerto",
-  "notify.reactions": "Mga reaksyon",
-  "notify.reactionsSub": "Kapag may nag-react sa mensahe mo",
-  "chats.callLog": "Kasaysayan ng tawag",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Itinatago ang kasaysayan ng tawag hanggang burahin ito",
-  "chats.callLogOn": "Nabubura ang mga log ng tawag pagkalipas ng {length}",
-  "chats.fullQuality": "Magpadala ng mga larawan sa buong kalidad",
-  "chats.fullQualitySub": "Pinananatili ng mga larawan ang laki at detalye nila",
-  "appLock.title": "App lock",
+  "clockOff": "{minutes} minuto ang mali ng orasan ng device mo, kaya maaaring mali ang mga oras sa mga mensaheng ipinapadala mo. I-on ang awtomatikong petsa at oras sa mga setting ng device mo.",
+  "appLock.title": "App lock", // en
   "appLock.note": "Humihingi ng PIN para mabuksan ang Parley sa device na ito. Hindi ito lock ng iyong telepono. Nakatago lang ito sa device na ito at nila-lock nito ang screen; mananatili ang mga chat gaya ng dati.",
   "appLock.onSub": "Naka-on. Hihingi ang Parley ng PIN nito pagkatapos mong mawala nang ilang sandali",
   "appLock.offSub": "Naka-off. Bumubukas ang Parley nang walang PIN",
@@ -443,13 +494,61 @@ export const fil: Translation<typeof en> = {
   "appLock.lockedTitle": "Naka-lock ang Parley",
   "appLock.lockedSub": "Ilagay ang PIN ng app lock para buksan ito",
   "appLock.unlock": "I-unlock",
-  "clockOff": "{minutes} minuto ang mali ng orasan ng device mo, kaya maaaring mali ang mga oras sa mga mensaheng ipinapadala mo. I-on ang awtomatikong petsa at oras sa mga setting ng device mo.",
-  "home.invite": "Mag-imbita ng kaibigan",
-  "home.inviteSub": "Ipadala sa isang tao ang link ng Parley",
-  "home.inviteText": "Sumali ka sa akin sa Parley",
-  "help.feedbackSub": "Sabihin sa team kung ano ang gumagana at ano ang hindi",
-  "help.privacy": "Patakaran sa privacy",
-  "help.privacySub": "Paano hinahawakan ng Parley ang iyong data",
+  "appLock.biometric": "I-unlock gamit ang fingerprint o mukha",
+  "appLock.useBiometric": "Gamitin ang fingerprint o mukha",
+  "appLock.biometricReason": "I-unlock ang Parley",
+  "import.media.clear": "Burahin ang media",
+  "import.media.clearTitle": "Burahin ang media sa lahat ng iyong device?",
+  "import.media.clearText": "Mabubura sa lahat ng iyong device ang mga larawan, video, at file sa chat na ito. Mananatili ang mga mensahe.",
+  "import.media.clearConfirm": "Burahin ang media",
+  "import.media.cleared": "Nabura ang media",
+  "chats.callLog": "Kasaysayan ng tawag",
+  "chats.fullQuality": "Magpadala ng mga larawan sa buong kalidad",
+  "chats.fullQualitySub": "Pinananatili ng mga larawan ang laki at detalye nila",
+  "chats.callLogOff": "Itinatago ang kasaysayan ng tawag hanggang burahin ito",
+  "chats.callLogOn": "Nabubura ang mga log ng tawag pagkalipas ng {length}",
+  "chats.callLogNote": "Awtomatikong binubura ang mga lumang tawag.",
+  "notify.reactions": "Mga reaksyon",
+  "notify.reactionsSub": "Kapag may nag-react sa mensahe mo",
+  "notify.previews": "Ipakita ang preview",
+  "notify.previewsSub": "Ipakita ang teksto ng mga bagong mensahe sa alerto",
+  "notify.sounds": "Mga tunog",
+  "notify.soundsSub": "Isang tunog sa bawat alerto",
+  "notify.permGranted": "Naka-on habang bukas ang Parley sa ibang tab",
+  "notify.permUnsupported": "Hindi suportado sa browser na ito",
+  "notify.permDefault": "Payagan ang alerto na lumitaw kapag nasa ibang lugar ka",
+  "notify.desktop": "Mga alerto sa desktop",
+  "notify.allow": "Payagan",
+  "notify.on": "Naka-on",
+  "notify.off": "Naka-off",
+  "notify.closed": "Mga alerto kapag sarado ang Parley",
+  "notify.sendFor": "Magpadala sa akin ng alerto para sa",
+  "notify.tone": "Tono ng mensahe",
+  "notify.play": "I-play ang {tone}",
+  "notify.toneOn": "Tumutunog kapag may dumating na mensahe habang bukas ang Parley, maliban kung nakikita sa screen ang chat na iyon o naka-mute.",
+  "notify.toneOff": "Naka-off ang mga tunog, kaya tahimik na dumarating ang mga mensahe. I-on ang Mga tunog sa itaas para marinig ang tonong ito.",
+  "notify.footer": "Lumalabas ang desktop alerts habang bukas ang Parley sa background tab. Ang mga alerto kapag sarado ang Parley ay itinatakda sa bawat browser. Sa iPhone at iPad, idagdag muna ang Parley sa Home Screen, saka i-on doon.",
+  "tone.glass": "Glass",
+  "tone.glassHint": "Dalawang maliwanag na tap",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Mabilis na tumataas na tunog",
+  "tone.chime": "Chime", // en
+  "tone.chimeHint": "Tatlong tumataas na nota",
+  "tone.drop": "Drop", // en
+  "tone.dropHint": "Bumababang patak ng tubig",
+  "tone.silent": "Tahimik",
+  "tone.silentHint": "Walang tunog",
+  "storage.saved": "Naka-save para sa iyong account",
+  "storage.chats": "Mga chat",
+  "storage.texts": "Mga text message",
+  "storage.media": "Mga larawan, voice note at sticker",
+  "storage.documents": "Mga dokumento",
+  "storage.none": "Wala",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Mga status",
+  "storage.statusesValue": "{mine} sa iyo · {others} mula sa iba",
+  "storage.calls": "Mga entry sa talaan ng tawag",
+  "storage.note": "Nasa server ng Parley ang mga chat, kaya makikita ang mga ito sa bawat device na sina-sign in mo.",
   "storage.sent": "Naipadala",
   "storage.received": "Natanggap",
   "storage.mediaSent": "Mga larawan, video, voice note, at file na naipadala",
@@ -457,313 +556,222 @@ export const fil: Translation<typeof en> = {
   "storage.lessData": "Gumamit ng mas kaunting data sa mga tawag",
   "storage.lessDataOn": "Mas mababang kalidad, mas kaunting data",
   "storage.lessDataOff": "Buong kalidad",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Binabawasan ang kalidad ng tawag para mas kaunting mobile data ang magamit.",
   "storage.usage": "Paggamit ng network",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Protektahan ang IP address sa mga tawag",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Payagan ang mga effect ng camera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Mga tawag mula sa hindi kilalang tao",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Mag-ring gaya ng dati",
-  "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
-  "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Binibilang mula {date}. Hindi kasama ang mga tawag.",
+  "storage.resetUsage": "I-reset ang mga istatistika",
+  "storage.power": "Power saving", // en
+  "storage.powerOff": "Naka-off",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Awtomatiko",
+  "storage.powerNote": "Pinipigilan ang karamihan sa galaw at larawan para mas kaunting baterya ang magamit ng Parley.",
+  "storage.powerAutoNote": "Kusang mag-o-on kapag mababa sa {percent} ang baterya at hindi nagcha-charge.",
+  "storage.powerAutoNow": "Naka-on na ngayon: {percent} na lang ang baterya.",
+  "storage.powerAutoUnknown": "Hindi sinasabi ng browser na ito kung gaano na kapuno ang baterya, kaya nananatiling naka-off ang Awtomatiko rito.",
+  "a11y.motion": "Galaw at contrast",
+  "a11y.reduceMotion": "Bawasan ang galaw",
+  "a11y.reduceMotionSub": "I-off ang karamihan ng animation",
+  "a11y.highContrast": "Mataas na contrast",
+  "a11y.highContrastSub": "Mas matibay na border at teksto",
+  "a11y.textSize": "Laki ng teksto",
+  "a11y.sizeDefault": "Default", // en
+  "a11y.sizeLarger": "Mas malaki",
+  "a11y.sizeLargest": "Pinakamalaki",
+  "a11y.textNote": "Lumalaki ang teksto sa buong app.",
   "help.setupSub": "Ang iyong pangalan at larawan, mga chat na ii-import, at mga alerto",
+  "help.shortcutsSub": "Paghahanap, bagong chat, naka-archive, pagpapadala",
+  "help.questions": "Mga karaniwang tanong",
+  "help.q1": "Paano ko mahahanap ang isang tao?",
+  "help.a1": "I-tap ang compose button sa Chats at maghanap gamit ang pangalan, username o numero ng telepono. Lalabas lang ang isang tao kung may Parley account siya.",
+  "help.q2": "Paano ako gagawa ng grupo?",
+  "help.a2": "I-tap ang compose button, piliin ang New group, pumili ng mga tao, saka bigyan ng pangalan.",
+  "help.q3": "Ano ang mga community?",
+  "help.a3": "May hawak na announcements channel ang isang community na ang mga admin lang ang nagpo-post, at anumang grupong sinimulan ng mga miyembro nito. Sumali sa isa mula sa Communities.",
+  "help.q4": "Paano gumagana ang mga naka-schedule na tawag?",
   "help.a4": "Buksan ang Mga Tawag at i-tap ang Mag-iskedyul, o i-tap ang Mag-iskedyul sa impormasyon ng isang tao. Pumili kung sino, araw at oras. Ipapaalala ito sa iyo ng Parley limang minuto bago, at magsisimula ang tawag mula sa card nito sa ilalim ng Paparating.",
+  "help.q5": "Paano gumagana ang group call?",
   "help.a5": "I-tap ang call button sa isang grupo. Nagri-ring ang voice o video call sa lahat ng nasa grupo na libre; walang nire-ring ang voice chat at sasali ang iba kung kailan nila gusto. Puwedeng sumali ang sinuman sa grupo sa kasalukuyang tawag mula sa banner sa itaas ng chat. Hanggang 16 na tao.",
-  "locked.note": "Itinatago ng Chat lock ang mga chat sa iyong mga screen, at walang pangalan o teksto ang mga alerto nito. Naka-end-to-end encrypt ang mga naka-lock na chat gaya ng iba pang chat; itinatago lang sila ng PIN sa device na ito.",
-  "qr.open": "QR code",
-  "qr.title": "QR code",
-  "qr.mine": "Aking code",
-  "qr.scan": "I-scan ang code",
-  "qr.contact": "Contact sa Parley",
-  "qr.codeLabel": "QR code para i-message si {name} sa Parley",
-  "qr.private": "Pribado ang iyong QR code. Ang sinumang pagbahagian mo nito ay maaaring i-scan ito para i-message ka, kahit ang mga contact mo lang ang puwedeng mag-message sa iyo.",
-  "qr.copyLink": "Kopyahin ang link",
-  "qr.copied": "Nakopya na ang link",
-  "qr.shareText": "I-message si {name} sa Parley",
-  "qr.reset": "I-reset ang QR code",
-  "qr.resetTitle": "I-reset ang iyong QR code?",
-  "qr.resetBody": "Hihinto sa paggana ang iyong kasalukuyang QR code at link. Kakailanganin ng sinumang may hawak nito ang iyong bagong code.",
-  "qr.resetAction": "I-reset",
-  "qr.resetDone": "Na-reset ang QR code",
-  "qr.pointCamera": "Itutok ang camera sa isang Parley QR code",
-  "qr.scanHint": "I-scan ang Parley QR code ng isang tao para makita kung sino siya at ma-message siya.",
-  "qr.fromPhoto": "Mag-scan mula sa larawan",
-  "qr.scanAgain": "I-scan ulit",
-  "qr.reading": "Binabasa ang larawan…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
+  "help.q6": "Paano ko itatago ang isang chat?",
+  "help.a6": "Buksan ang screen ng impormasyon nito at i-on ang Chat lock. Mapupunta ito sa Mga naka-lock na chat sa itaas ng Chats, na bumubukas gamit ang iyong PIN.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Pumili ng seksyon para makita at mabago ang mga setting nito.",
+  "chats.theme": "Tema ng chat",
+  "wallpaper.plain": "Simple",
+  "wallpaper.photo": "Iyong larawan",
+  "wallpaper.upload": "Mag-upload ng larawan",
+  "wallpaper.change": "Palitan ang larawan",
+  "wallpaper.uploading": "Ina-upload ang larawan…",
+  "wallpaper.photoSet": "Naitakda na ang larawan bilang tema ng chat",
+  "wallpaper.photoRemoved": "Inalis ang larawan",
+  "wallpaper.remove": "Alisin ang larawan",
+  "privacy.seen": "Ano ang nakikita ng iba",
+  "privacy.seenNote": "Ang aking mga contact ay mga taong nakachat o natawagan mo na.",
+  "privacy.everyoneSub": "Sinuman sa Parley",
+  "privacy.contactsSub": "Mga taong nakausap o natawagan ninyo",
+  "privacy.hiddenSub": "Nakatago sa lahat",
+  "privacy.noAddSub": "Walang makakapagdagdag sa inyo",
+  "privacy.photoNote": "Ang mga hindi makakakita ng inyong larawan ay makikita ang inyong inisyal.",
+  "privacy.blockedTitle": "Naka-block",
+  "privacy.blockedNote": "Hindi makakapag-message, makakatawag o makakakita ng profile mo ang mga na-block.",
+  "privacy.howToBlock": "Para i-block ang isang tao, buksan ang impormasyon ng kanilang chat.",
+  "privacy.unblock": "I-unblock",
+  "privacy.unblockName": "I-unblock si {name}",
+  "notify.style": "Estilo ng alerto",
+  "home.invite": "Mag-imbita ng kaibigan",
+  "home.inviteSub": "Ipadala sa isang tao ang link ng Parley",
+  "home.inviteText": "Sumali ka sa akin sa Parley",
+  "help.feedbackSub": "Sabihin sa team kung ano ang gumagana at ano ang hindi",
+  "help.privacy": "Patakaran sa privacy",
+  "help.privacySub": "Paano hinahawakan ng Parley ang iyong data",
+  "section.manageStorage": "Pamahalaan ang storage",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kapag naka-off, pinaliliit ang mga larawan bago ipadala.",
+  "storage.device": "Sa device na ito",
+  "storage.manage": "Pamahalaan ang storage",
+  "storage.manageSub": "{size} ng media sa device na ito",
+  "storage.manageSubNone": "Wala pang media na nakaimbak sa device na ito",
   "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
+  "autoDownload.title": "Awtomatikong pag-download ng media",
+  "autoDownload.mobile": "Kapag gumagamit ng mobile data",
+  "autoDownload.wifi": "Kapag nakakonekta sa Wi-Fi",
+  "autoDownload.none": "Walang media",
+  "autoDownload.all": "Lahat ng media",
+  "autoDownload.photos": "Mga larawan",
   "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
+  "autoDownload.videos": "Mga video",
+  "autoDownload.documents": "Mga dokumento",
+  "autoDownload.audioSub": "Mga voice message at audio file",
+  "autoDownload.documentsSub": "Nakaimbak sa device na ito, kaya agad na nabubuksan",
+  "autoDownload.note": "Laging ipinapakita ang sarili mong media. Laging itinuturing na Wi-Fi ang mga computer.",
+  "autoDownload.sheetNote": "Kusang dina-download sa network na ito ang may tsek. Naghihintay ng tap ang iba.",
+  "quality.title": "Kalidad ng pag-upload ng media",
+  "quality.row": "Mga larawan at video",
+  "quality.standard": "Karaniwang kalidad",
+  "quality.standardSub": "Mas maliit at mas mabilis ipadala, pinakamainam sa mobile data",
+  "quality.hd": "Kalidad ng HD",
+  "quality.hdSub": "Mas malinaw, at humigit-kumulang apat na beses na mas malaki",
+  "quality.note": "Puwede pa ring baligtarin ang bawat larawan at video: i-tap ang HD bago mo ito ipadala.",
+  "manage.onDevice": "Media sa device na ito",
   "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Storage na ibinibigay ng browser na ito sa Parley: {media} ng media, {other} ng ibang data, {free} ang libre",
+  "manage.honest": "Ang pagbura rito ay nagbibigay lang ng espasyo sa device na ito. Dina-download ulit ang mga file kapag binuksan mo ang mga ito.",
+  "manage.review": "Suriin at burahin ang mga item",
+  "manage.large": "Mas malaki sa 5 MB",
+  "manage.chats": "Mga chat",
+  "manage.statuses": "Mga update ng status",
+  "manage.other": "Other media",
+  "manage.otherSub": "Mula sa mga chat na hindi pa nabubuksan ng browser na ito kamakailan",
+  "manage.count_one": "{count} na file · {size}",
+  "manage.count_other": "{count} na file · {size}",
+  "manage.files_one": "{count} na file",
+  "manage.files_other": "{count} na file",
+  "manage.emptyTitle": "Wala pang nakaimbak dito",
+  "manage.emptyText": "Ang media na binuksan mo ay nakaimbak sa device na ito, kaya hindi ito dina-download nang dalawang beses.",
+  "manage.sort": "Ayusin",
+  "manage.largest": "Pinakamalaki",
+  "manage.newest": "Pinakabago",
+  "manage.selectAll": "Piliin lahat",
+  "manage.selectNone": "Huwag pumili ng kahit ano",
+  "manage.selected_one": "{count} ang napili · {size}",
+  "manage.selected_other": "{count} ang napili · {size}",
+  "manage.delete": "Burahin sa device na ito",
+  "manage.deleteTitle_one": "Burahin ang {count} file sa device na ito?",
+  "manage.deleteTitle_other": "Burahin ang {count} file sa device na ito?",
+  "manage.deleteBody": "Mananatili ang mga ito sa chat. Dina-download ulit ang mga ito mula sa server ng Parley kapag binuksan mo.",
+  "manage.freeUp": "Magbakante ng espasyo",
+  "manage.freeUpTitle": "Magbakante ng {size}?",
+  "manage.freeUpBody": "Mananatili ang mga mensahe. Aalis sa device na ito ang mga larawan, video, voice message at dokumento ng chat na ito, at dina-download ulit kapag binuksan mo.",
+  "manage.freed": "Nabakante ang {size}",
+  "manage.pick": "Piliin ang {name}",
+  "manage.chatEmpty": "Walang mula sa chat na ito sa device na ito",
+  "manage.back": "Bumalik sa Pamahalaan ang storage",
   "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "section.payments": "Mga bayad",
+  "home.paymentsSub": "Ang UPI ID mo para sa mga hiling ng bayad",
+  "payments.yourId": "Ang UPI ID mo",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Maglagay ng UPI ID gaya ng name@bank.",
+  "payments.nameLabel": "Pangalang ipinapakita sa mga magbabayad",
+  "payments.sealedNote": "Nakasara para sa sarili mong mga device. Makikita lang ito ng iba sa mga payment card na ipinapadala mo sa kanila.",
+  "payments.saved": "Na-save ang UPI ID",
+  "payments.cantSave": "Hindi pa ito ma-save ng device na ito. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
+  "payments.emptyTitle": "Idagdag ang UPI ID mo",
+  "payments.emptyBody": "Para makapagbayad sa iyo ang mga tao mula sa hiling ng bayad, sa sarili nilang UPI app. Nakasara ito para sa mga device mo; makikita lang ito ng iba sa mga card na ipinapadala mo sa kanila.",
+  "payments.add": "Magdagdag ng UPI ID",
+  "payments.change": "Palitan ang UPI ID",
+  "payments.shownAs": "Ipinapakita bilang {name}",
+  "payments.idNote": "Dala ng mga hiling ng bayad na ipinapadala mo ang UPI ID na ito, nakasara sa card.",
+  "payments.showQr": "Ipakita ang UPI QR ko",
+  "payments.showQrSub": "Isang code na maaaring i-scan ninuman para magbayad sa iyo",
+  "payments.qrLabel": "UPI QR code para magbayad kay {name}",
+  "payments.qrScan": "I-scan gamit ang kahit anong UPI app para magbayad",
+  "payments.remove": "Alisin ang UPI ID",
+  "payments.removeTitle": "Alisin ang UPI ID mo?",
+  "payments.removeBody": "Aalisin ito sa lahat ng device mo. Nananatili sa mga card na naipadala mo na ang UPI ID na dala nila.",
+  "payments.lockedTitle": "Naka-save sa iba mong device",
+  "payments.lockedSub": "Nakasara para ang mga device mo lang ang makabasa",
+  "payments.lockedNote": "Lalabas ito rito kapag naipadala na sa device na ito ang key ng isa sa iba mong device na bukas ang Parley.",
+  "payments.lockedForm": "Nakasara para sa iba mong device ang naka-save mong UPI ID at hindi pa ito mabasa rito. Buksan ang Parley sa isa sa mga iyon, o i-type ito rito.",
+  "payments.howTitle": "Paano gumagana ang mga bayad",
+  "payments.how1": "Ang I-attach → Bayad sa isang chat ay humihiling sa isang tao na magbayad sa iyo, naghahati ng bill sa grupo, o nagbabayad sa isang tao. Binubuksan ng Magbayad gamit ang UPI ang sariling UPI app ng magbabayad na may nakalagay nang halaga; sa computer, nagpapakita ito ng UPI QR code na i-scan.",
+  "payments.how2": "Hindi naglilipat ng pera ang Parley at hindi nito nakikita ang mga bayad. Ang “Nabayaran ko na” at “Natanggap” ay tina-tap lang ng mga tao sa card, kaya tingnan ang UPI app o bangko mo para makatiyak.",
+  "payments.how3": "End-to-end encrypted ang mga card: hindi kailanman nakikita ng server ang halaga, ang note o ang UPI ID ninuman.",
+  "import.auto": "Sabay-sabay na ii-import ang bawat chat sa file. Hinahanap ng Parley ang pangalan mo sa bawat isa.",
+  "import.source.whatsapp": "Piliin ang .zip o .txt na na-export mo",
+  "import.source.telegram": "Piliin ang result.json na na-export mo",
+  "chatBackup.downloaded": "Na-download",
+  "chats.callLogKeep": "Panatilihin hanggang mabura",
+  "chats.callLogKeepSub": "Mananatili ang mga tawag hanggang burahin mo ang mga ito.",
+  "chats.callLogDay": "1 araw",
+  "chats.callLogDaySub": "Binubura ang mga tawag pagkalipas ng isang araw.",
+  "chats.callLogWeek": "1 linggo",
+  "chats.callLogWeekSub": "Binubura ang mga tawag pagkalipas ng isang linggo.",
+  "chats.callLogQuarter": "3 buwan",
+  "chats.callLogQuarterSub": "Binubura ang mga tawag pagkalipas ng tatlong buwan.",
+  "data.downloadAction": "I-download",
+  "data.started": "Nagsimula ang pag-download",
   "data.preparing": "Inihahanda ang iyong download",
   "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.statusSub": "Mga alerto kapag may bumanggit sa iyo sa status update",
+  "notify.outgoingSound": "Tunog para sa mga papalabas na mensahe",
+  "notify.outgoingSoundSub": "Pine-play ang tunog ng chat kapag nagpadala ka ng mensahe",
+  "security.title": "Seguridad",
+  "security.notify": "Mga notification sa seguridad",
+  "appearance.themeAuto": "Awtomatiko",
+  "appearance.themeNote": "Sinusunod ng Awtomatiko ang light o dark na setting ng telepono mo.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Makatanggap ng alerto sa iba mong device kapag nag-sign in ang account mo sa bagong lugar.",
+  "security.alertTitle": "Bagong pag-sign in sa account mo",
+  "security.alertBody": "{device}. Kung hindi ikaw ito, i-sign out ito sa Mga setting → Mga naka-link na device.",
+  "strict.group": "Mahigpit na mode",
+  "strict.title": "Mahigpit na mode",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Para sa sinumang maaaring targetin: mga mamamahayag, aktibista, pampublikong personalidad, o taong ginigipit.",
+  "strict.onNote": "Hawak ang mga setting na binago nito habang naka-on ito. Ibabalik ang mga ito sa dati kapag in-off ito.",
+  "strict.held": "Mahigpit na mode ang nagtatakda nito. I-off ito para mabago.",
+  "strict.heldShort": "Naka-off habang naka-on ang mahigpit na mode",
+  "strict.askTitle": "I-on ang mahigpit na mode?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Mananatiling naka-on ang mga notification sa seguridad",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "I-on",
+  "strict.turnedOn": "Naka-on ang mahigpit na mode",
+  "strict.turnedOff": "Naka-off ang mahigpit na mode. Naibalik ang mga setting mo sa dati.",
 };

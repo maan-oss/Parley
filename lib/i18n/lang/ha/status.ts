@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ha: Translation<typeof en> = {
-  privacyButton: "Sirrin matsayi",
-  newText: "Sabon sabuntawar rubutu",
+  "privacyButton": "Sirrin matsayi",
+  "newText": "Sabon sabuntawar rubutu",
   "mine.title": "Matsayina",
   "mine.label_one": "Matsayina, sabuntawa {count}",
   "mine.label_other": "Matsayina, sabuntawa {count}",
@@ -12,19 +12,19 @@ export const ha: Translation<typeof en> = {
   "mine.summary_other": "Sabuntawa {count} · {time}",
   "mine.tapToAdd": "Danna don ƙara sabuntawar matsayi",
   "mine.addMore": "Ƙara a matsayina",
-  recent: "Sabuntawa na baya-bayan nan",
-  viewed: "Sabuntawar da aka gani",
-  muted: "Sabuntawar da aka kashe sauti",
+  "recent": "Sabuntawa na baya-bayan nan",
+  "viewed": "Sabuntawar da aka gani",
+  "muted": "Sabuntawar da aka kashe sauti",
   "empty.title": "Babu sabuntawa daga lambobin sadarwarku tukuna",
   "empty.text": "Raba ra'ayi, hoto ko ɗan bidiyo don farawa.",
-  mute: "Kashe sautin sabuntawa",
-  unmute: "Kunna sautin sabuntawa",
-  mutedToast: "An kashe sautin sabuntawar {name}",
-  unmutedToast: "An kunna sautin sabuntawar {name}",
-  newUpdate: "Sabon sabuntawa",
+  "mute": "Kashe sautin sabuntawa",
+  "unmute": "Kunna sautin sabuntawa",
+  "mutedToast": "An kashe sautin sabuntawar {name}",
+  "unmutedToast": "An kunna sautin sabuntawar {name}",
+  "newUpdate": "Sabon sabuntawa",
   "tile.photo": "sabuntawar hoto",
   "tile.video": "sabuntawar bidiyo",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, sabuntawa {count}",
   "tile.labelMany_other": "{name}: {what}, sabuntawa {count}",
   "tile.more": "Ƙari na {name}",
@@ -72,7 +72,7 @@ export const ha: Translation<typeof en> = {
   "story.views_other": "Kallo {count}",
   "story.reactions_one": "Martani {count}",
   "story.reactions_other": "Martani {count}",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Martani masu sauri",
   "story.reactWith": "Mayar da martani da {emoji}",
   "story.moreReactions": "Ƙarin martani",
@@ -123,22 +123,11 @@ export const ha: Translation<typeof en> = {
   "mine.retryLabel": "Matsayina: sabuntawa ba ta aika ba. Sake gwadawa",
   "mine.discard": "Share sabuntawar da ba ta aika ba",
   "time.justNow": "Yanzu-yanzu",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Rufe ba tare da rabawa ba",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Nau'in rubutu: {name}",
   "compose.backgrounds": "Bayanan baya",
-  "compose.audience": "Wanda zai iya gani: {audience}",
-  "compose.tooLongTitle": "Wannan bidiyo yana da {length}",
-  "compose.tooLongText": "Sabuntawar bidiyo na iya zama har zuwa daƙiƙa {max}. Zaɓi ɗan gajeren faifai.",
-  "compose.chooseAnother": "Zaɓi wani bidiyo",
-  "font.sans": "Sauƙi",
-  "font.serif": "Serif",
-  "font.hand": "Rubutun hannu",
-  "font.condensed": "Matsattse",
-  "font.mono": "Injin buga rubutu",
-  "story.more": "Ƙarin zaɓuka",
-  "story.message": "Aika saƙo ga {name}",
   "bg.teal": "Shuɗi-kore",
   "bg.green": "Kore",
   "bg.blue": "Shuɗi",
@@ -152,98 +141,109 @@ export const ha: Translation<typeof en> = {
   "bg.slate": "Toka-shuɗi",
   "bg.midnight": "Shuɗi mai duhu",
   "bg.cream": "Ruwan madara",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Wanda zai iya gani: {audience}",
+  "compose.tooLongTitle": "Wannan bidiyo yana da {length}",
+  "compose.tooLongText": "Sabuntawar bidiyo na iya zama har zuwa daƙiƙa {max}. Zaɓi ɗan gajeren faifai.",
+  "compose.chooseAnother": "Zaɓi wani bidiyo",
+  "font.sans": "Sauƙi",
+  "font.serif": "Serif", // en
+  "font.hand": "Rubutun hannu",
+  "font.condensed": "Matsattse",
+  "font.mono": "Injin buga rubutu",
+  "story.more": "Ƙarin zaɓuka",
+  "story.message": "Aika saƙo ga {name}",
+  "story.collageFrom_one": "Haɗakar hoto {count} daga {name}",
+  "story.collageFrom_other": "Haɗakar hotuna {count} daga {name}",
+  "tile.voice": "sabuntawar murya",
+  "tile.collage": "sabuntawar haɗakar hotuna",
+  "compose.removeLink": "Cire samfotin hanyar haɗin",
+  "compose.videoSmaller": "Kusan {size} bayan an rage shi",
+  "mention.list": "Mutanen da za a ambata",
+  "mention.add": "Ambaci wani",
+  "mention.you": "Ya ambace ku",
+  "mention.alert": "{name} ya ambace ku a matsayinsa",
+  "mention.alertBody": "Sabuntawar matsayi",
+  "reshare.from": "An sake raba daga {name}",
+  "reshare.button": "Sake raba",
+  "reshare.failed": "Ba a iya buɗe wannan sabuntawar don a sake raba ta ba.",
+  "reshare.gone": "Wannan sabuntawar ba ta samuwa.",
+  "sticker.add": "Ƙara tambaya ko zaɓe",
+  "sticker.title": "Ƙara sitika",
+  "sticker.editTitle": "Canja sitikar",
+  "sticker.remove": "Cire sitikar",
+  "sticker.kind": "Sitika",
+  "sticker.question": "Tambaya",
+  "sticker.poll": "Zaɓe",
+  "sticker.questionDefault": "Ku tambaye ni komai",
+  "sticker.questionLabel": "Tambayarku",
+  "sticker.questionNote": "Amsoshi suna zuwa gare ku a matsayin amsoshi na sirri a hirarrakinku. Babu wani da ke ganinsu.",
+  "sticker.pollQuestion": "Yi tambaya",
+  "sticker.pollNote": "Ku kaɗai kuke ganin sakamako da wanda ya zaɓi me. An ɓoye ƙuri'u daga ƙarshe zuwa ƙarshe.",
+  "sticker.answerPlaceholder": "Rubuta wani abu…",
+  "sticker.answerLabel": "Amsa tambayar {name}",
+  "sticker.answerSend": "Aika amsa",
+  "sticker.answerSent": "An aika wa {name}",
+  "sticker.answersToChats": "Amsoshi suna zuwa hirarrakinku",
+  "sticker.votes_one": "Ƙuri'a {count}",
+  "sticker.votes_other": "Ƙuri'u {count}",
+  "sticker.votesFor_one": "Ƙuri'a {count}",
+  "sticker.votesFor_other": "Ƙuri'u {count}",
+  "sticker.noVotes": "Babu ƙuri'a tukuna",
+  "sticker.onlyOwner": "{name} ne kaɗai ke ganin sakamakon",
+  "sticker.onlyYou": "Ku kaɗai za ku ga sakamakon",
+  "sticker.results": "Sakamakon zaɓe",
+  "sticker.votersFor": "Waɗanda suka zaɓi {option}",
+  "sticker.voted": "Kun zaɓi {option}",
+  "voice.title": "Sabon sabuntawar murya",
+  "voice.record": "Yi rikodin sabuntawar murya",
+  "voice.prompt": "Faɗi wani abu",
+  "voice.hint": "Har zuwa daƙiƙa {max}",
+  "voice.start": "Fara rikodi",
+  "voice.stop": "Daina rikodi",
+  "voice.recording": "Ana rikodi…",
+  "voice.ready": "Ku saurara, sannan ku raba",
+  "voice.again": "Sake yin rikodi",
+  "voice.play": "Kunna",
+  "voice.pause": "Dakatar",
+  "voice.share": "Raba sabuntawar murya",
+  "collage.open": "Yi haɗakar hotuna",
+  "collage.title": "Sabuwar haɗakar hotuna",
+  "collage.layouts": "Tsare-tsare",
+  "collage.layout.2-cols": "Gefe da gefe",
+  "collage.layout.2-rows": "Ɗaya a sama da ɗaya",
+  "collage.layout.3-top": "Babba ɗaya, biyu a ƙasa",
+  "collage.layout.3-rows": "Layuka uku",
+  "collage.layout.3-side": "Dogo ɗaya, biyu a gefensa",
+  "collage.layout.4-grid": "Grid na hotuna huɗu",
+  "collage.layout.4-top": "Babba ɗaya, uku a ƙasa",
+  "collage.layout.4-rows": "Layuka huɗu",
+  "collage.layout.5-split": "Biyu a sama, uku a ƙasa",
+  "collage.layout.5-top": "Babba ɗaya, huɗu a ƙasa",
+  "collage.layout.6-grid": "Biyu a kwance, uku a tsaye",
+  "collage.layout.6-tall": "Uku a kwance, biyu a tsaye",
+  "collage.photo": "Hoto {n} daga {count}",
+  "collage.swap": "Musanya da hoto na gaba",
+  "collage.remove": "Fitar da wannan hoton",
+  "collage.add": "Ƙara hotuna",
+  "collage.share": "Raba haɗakar hotuna",
+  "collage.tooMany": "Haɗakar hotuna na iya ɗaukar hotuna har {max}.",
+  "collage.needTwo": "Ku zaɓi hotuna {min} zuwa {max} don haɗakar hotuna.",
   "strip.yourStory": "Labarinka",
   "empty.addStory": "Ƙara labari",
   "story.replyPill": "Aika saƙo",
   "story.seenBy": "Waɗanda suka gani",
   "compose.tools": "Kayan aikin labari",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Kiɗa",
+  "music.add": "Ƙara kiɗa",
+  "music.change": "Kiɗa: {title}. Canja shi",
+  "music.remove": "Cire kiɗa",
+  "music.choose": "Zaɓi waƙa",
+  "music.chooseNote": "Daga kiɗan da ke wayarku ko kwamfutarku. Daƙiƙa 15 da kuka zaɓa za su kunna tare da sabuntawarku.",
+  "music.tooBig": "Wannan fayil ɗin ya yi girma da yawa. Ku zaɓi waƙar da ba ta wuce 60 MB ba.",
+  "music.unreadable": "Ba za a iya kunna wannan fayil ɗin ba. Ku zaɓi wata waƙa.",
+  "music.listen": "Saurara",
+  "music.stop": "Dakatar",
+  "music.part": "Ɓangaren waƙar da ke kunnawa",
+  "music.dragNote": "Ja kan waƙar don zaɓar daƙiƙa 15 da za a kunna.",
+  "music.another": "Zaɓi wata",
 };

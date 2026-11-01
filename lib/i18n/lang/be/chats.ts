@@ -8,57 +8,102 @@ import type { en } from "../../ns/chats";
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
 
 export const be: Translation<typeof en> = {
-  "new.chooseContacts": "Выберыце кантакты",
-  "new.checkContacts_one": "Праверыць {count} кантакт",
-  "new.checkContacts_few": "Праверыць {count} кантакты",
-  "new.checkContacts_many": "Праверыць {count} кантактаў",
-  "new.checkContacts_other": "Праверыць {count} кантакта",
-  "new.noNumbers": "Ні ў аднаго з вашых кантактаў няма нумара.",
-  "new.contactsDenied": "Parley патрабуе доступ да вашых кантактаў. Дазвольце яго ў наладах тэлефона.",
   "imported": "Імпартаваныя чаты",
+  "new.scanQr": "Адсканіраваць QR-код",
+  "new.scanQrHint": "Напішыце чалавеку, адсканіраваўшы яго код",
+  "contactLink.message": "Напісаць",
+  "contactLink.opening": "Адкрываем…",
+  "contactLink.notNow": "Не зараз",
+  "contactLink.self": "Гэта ваш уласны QR-код. Людзі скануюць яго, каб напісаць вам.",
+  "contactLink.signedOut": "Увайдзіце ў Parley, каб напісаць {name}.",
+  "contactLink.invalidTitle": "Гэты QR-код больш не дзейнічае",
+  "contactLink.invalidText": "Магчыма, яго скінулі. Папрасіце ў чалавека яго цяперашні код або спасылку.",
+  "contactLink.openParley": "Адкрыць Parley",
   "new.fromContacts": "З кантактаў вашага тэлефона",
   "new.fromContactsHint": "Праверыць нумары з кантактаў",
   "new.importing": "Правяраем…",
   "new.importNote": "Parley правярае гэтыя нумары адзін раз і не захоўвае ніводнага.",
   "new.importNone": "Ніводнага з гэтых нумароў няма ў Parley.",
-  title: "Чаты",
-  backToChats: "Назад да чатаў",
-  archived: "Архіў",
-  locked: "Замкнёныя чаты",
-  starred: "Паведамленні са зоркай",
-  newChat: "Новы чат",
-  messageYourself: "Напісаць сабе",
-  messageYourselfHint: "Нататкі і нагадванні для сябе",
-  hideList: "Схаваць чаты",
-  showList: "Паказаць чаты",
-  lockAgain: "Зноў замкнуць чаты",
-  lockedHidden: "Замкнёныя чаты зноў схаваны",
-  lockedNote: "Схаваны з «Чатаў» і пошуку, пакуль вы не адкрыеце іх па PIN-коду. Апавяшчэнні з іх не паказваюць ні імёны, ні тэкст.",
-  lockedNew: "Замкнёныя чаты, новыя паведамленні",
-  typing: "друкуе",
-  typingNames_one: "{names} друкуе",
-  typingNames_other: "{names} друкуюць",
-  recording: "запісвае аўдыё",
-  recordingNames_one: "{names} запісвае аўдыё",
-  recordingNames_other: "{names} запісваюць аўдыё",
-  mentionYou: "@вы",
-  mentioned: "Згадалі вас",
-  unread_one: "{count} непрачытанае",
-  unread_few: "{count} непрачытаныя",
-  unread_many: "{count} непрачытаных",
-  unread_other: "{count} непрачытаных",
-  unreadMuted_one: "{count} непрачытанае, без гуку",
-  unreadMuted_few: "{count} непрачытаныя, без гуку",
-  unreadMuted_many: "{count} непрачытаных, без гуку",
-  unreadMuted_other: "{count} непрачытаных, без гуку",
-  selected_one: "Абрана: {count}",
-  selected_other: "Абрана: {count}",
+  "new.chooseContacts": "Выберыце кантакты",
+  "new.checkContacts_one": "Праверыць {count} кантакт",
+  "new.checkContacts_other": "Праверыць {count} кантакта",
+  "new.checkContacts_few": "Праверыць {count} кантакты",
+  "new.checkContacts_many": "Праверыць {count} кантактаў",
+  "new.noNumbers": "Ні ў аднаго з вашых кантактаў няма нумара.",
+  "new.contactsDenied": "Parley патрабуе доступ да вашых кантактаў. Дазвольце яго ў наладах тэлефона.",
+  "title": "Чаты",
+  "backToChats": "Назад да чатаў",
+  "archived": "Архіў",
+  "locked": "Замкнёныя чаты",
+  "starred": "Паведамленні са зоркай",
+  "newChat": "Новы чат",
+  "messageYourself": "Напісаць сабе",
+  "messageYourselfHint": "Нататкі і нагадванні для сябе",
+  "hideList": "Схаваць чаты",
+  "showList": "Паказаць чаты",
+  "lockAgain": "Зноў замкнуць чаты",
+  "lockedHidden": "Замкнёныя чаты зноў схаваны",
+  "lockedNote": "Схаваны з «Чатаў» і пошуку, пакуль вы не адкрыеце іх па PIN-коду. Апавяшчэнні з іх не паказваюць ні імёны, ні тэкст.",
+  "lockedNew": "Замкнёныя чаты, новыя паведамленні",
+  "typing": "друкуе",
+  "typingNames_one": "{names} друкуе",
+  "typingNames_other": "{names} друкуюць",
+  "recording": "запісвае аўдыё",
+  "recordingNames_one": "{names} запісвае аўдыё",
+  "recordingNames_other": "{names} запісваюць аўдыё",
+  "recordingVideo": "запісвае відэа",
+  "recordingVideoNames_one": "{names} запісвае відэа",
+  "recordingVideoNames_other": "{names} запісваюць відэа",
+  "mentionYou": "@вы",
+  "mentioned": "Згадалі вас",
+  "unread_one": "{count} непрачытанае",
+  "unread_other": "{count} непрачытаных",
+  "unread_few": "{count} непрачытаныя",
+  "unread_many": "{count} непрачытаных",
+  "unreadMuted_one": "{count} непрачытанае, без гуку",
+  "unreadMuted_other": "{count} непрачытаных, без гуку",
+  "unreadMuted_few": "{count} непрачытаныя, без гуку",
+  "unreadMuted_many": "{count} непрачытаных, без гуку",
+  "selected_one": "Абрана: {count}",
+  "selected_other": "Абрана: {count}",
   "filter.label": "Фільтраваць чаты",
   "filter.all": "Усе",
   "filter.unread": "Непрачытаныя",
   "filter.groups": "Групы",
   "filter.personal": "Асабістыя",
+  "filter.favorites": "Абраныя",
+  "favorites.title": "Абраныя",
+  "favorites.add": "Дадаць у абраныя",
+  "favorites.remove": "Выдаліць з абраных",
+  "favorites.added": "Дададзена ў абраныя: {name}",
+  "favorites.removed": "Выдалена з абраных: {name}",
+  "favorites.full": "Спіс абраных запоўнены ({max}). Спачатку выдаліце аднаго.",
+  "favorites.edit": "Змяніць абраныя",
+  "favorites.editNote": "Людзі і групы, якіх вы выбралі, у вашым парадку. Яны паказваюцца ў раздзеле «Абраныя» ў чатах і ўверсе ў выкліках. Каб перамясціць, перацягніце за ручку.",
+  "favorites.none": "Абраных пакуль няма",
+  "favorites.noneHint": "Дадайце людзей і групы, з якімі вы размаўляеце часцей за ўсё, каб звязвацца з імі ў адно націсканне.",
+  "favorites.emptyText": "Дадайце чаты, якія вы адкрываеце найчасцей, і яны будуць чакаць тут у вашым парадку.",
+  "favorites.emptyAction": "Дадаць абраных",
+  "favorites.addTitle": "Дадаць у абраныя",
+  "favorites.addMore": "Дадаць людзей або групы",
+  "favorites.addOne": "Дадаць: {name}",
+  "favorites.search": "Пошук чатаў",
+  "favorites.noMatch": "Больш няма чатаў для дадання",
+  "favorites.count": "{shown} з {max}",
+  "favorites.move": "Перамясціць: {name}",
+  "favorites.removeOne": "Выдаліць з абраных: {name}",
+  "favorites.group": "Група",
+  "favorites.person": "Кантакт",
+  "favorites.rowTitle": "Абранае",
+  "favorites.rowHint": "Паказваецца ў абраных",
   "folders.new": "Новая папка",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Змяніць папку",
   "folders.name": "Назва папкі",
   "folders.chats": "Чаты ў гэтай папцы",
@@ -107,11 +152,11 @@ export const be: Translation<typeof en> = {
   "desktop.title": "Parley для кампутара",
   "desktop.hint": "Выберыце чат, каб пачаць. Націсніце {keys}, каб шукаць па ўсіх чатах і паведамленнях.",
   "desktop.signedIn": "Вы ўвайшлі як {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Прабел",
   "new.search": "Імя, імя карыстальніка або нумар тэлефона",
   "new.broadcastHint": "Адно паведамленне, кожнаму асобна",
@@ -128,15 +173,15 @@ export const be: Translation<typeof en> = {
   "group.description": "Апісанне (неабавязкова)",
   "group.inCommunity": "Гэтая група будзе ў супольнасці «{name}».",
   "group.members_one": "Удзельнік · {count}",
+  "group.members_other": "Удзельнікаў · {count}",
   "group.members_few": "Удзельнікі · {count}",
   "group.members_many": "Удзельнікаў · {count}",
-  "group.members_other": "Удзельнікаў · {count}",
   "group.creating": "Стварэнне…",
   "group.create": "Стварыць групу",
   "group.created": "Група «{name}» створана",
   "starredEmpty.title": "Няма паведамленняў са зоркай",
   "starredEmpty.text": "Націсніце і ўтрымлівайце паведамленне, затым выберыце «Паставіць зорку». Яно з’явіцца тут.",
-  starredUnstar: "Прыбраць зорку",
+  "starredUnstar": "Прыбраць зорку",
   "nav.label": "Асноўныя",
   "nav.chats": "Чаты",
   "nav.people": "Людзі",
@@ -145,7 +190,7 @@ export const be: Translation<typeof en> = {
   "nav.calls": "Званкі",
   "nav.settings": "Налады",
   "nav.updatesNew": "{label}, новыя статусы",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Ваш профіль",
   "nav.search": "Пошук (Ctrl K)",
   "nav.themeLight": "Тэма: светлая",
@@ -154,16 +199,19 @@ export const be: Translation<typeof en> = {
   "connection.connecting": "Злучаемся…",
   "connection.waiting": "Чакаем сетку",
   "connection.back": "Злучана",
+  "update.ready": "Абнаўленне гатова",
+  "update.restart": "Перазапусціць",
+  "update.later": "Не зараз",
   "nav.unread_one": "{label}, {count} непрачытанае паведамленне",
+  "nav.unread_other": "{label}, {count} непрачытаных паведамленняў",
   "nav.unread_few": "{label}, {count} непрачытаныя паведамленні",
   "nav.unread_many": "{label}, {count} непрачытаных паведамленняў",
-  "nav.unread_other": "{label}, {count} непрачытаных паведамленняў",
   "palette.placeholder": "Пошук чатаў і паведамленняў",
   "palette.noMessages": "Паведамленняў пакуль няма",
   "palette.fromYou": "Вы: {text}",
   "palette.contact": "Кантакт",
   "palette.group": "Група",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Нічога не адпавядае «{query}».",
   "palette.move": "перайсці",
   "palette.open": "адкрыць",
@@ -171,18 +219,20 @@ export const be: Translation<typeof en> = {
   "alert.locked": "Новае паведамленне ў замкнёным чаце",
   "alert.newMessage": "Новае паведамленне",
   "alert.mentioned": "{name} згадаў(-ла) вас у чаце «{chat}»",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Усё актуальна",
   "search.archived": "Пошук у архіўных чатах",
   "search.messages": "Паведамленні",
+  "search.groupsInCommon": "Агульныя групы",
+  "search.withNames": "Удзельнікі: {names}",
   "swipe.mute": "Адключыць",
   "swipe.unmute": "Уключыць",
   "swipe.read": "Прачытана",
   "swipe.unread": "Непрачытана",
-  archivedKeep: "Гэтыя чаты застаюцца ў архіве, калі прыходзяць новыя паведамленні.",
-  archivedReturn: "Чат вяртаецца ў «Чаты», калі прыходзіць новае паведамленне.",
+  "archivedKeep": "Гэтыя чаты застаюцца ў архіве, калі прыходзяць новыя паведамленні.",
+  "archivedReturn": "Чат вяртаецца ў «Чаты», калі прыходзіць новае паведамленне.",
   "palette.recent": "Апошнія чаты",
-  resizeList: "Змяніць шырыню спісу чатаў",
+  "resizeList": "Змяніць шырыню спісу чатаў",
   "empty.showAll": "Паказаць усе чаты",
   "feedback.title": "Паведаміць пра памылку",
   "feedback.intro": "Раскажыце, што пайшло не так",
@@ -212,135 +262,110 @@ export const be: Translation<typeof en> = {
   "nav.theme": "Тэма",
   "nav.themeLightShort": "Светлая",
   "nav.themeDarkShort": "Цёмная",
-  "recordingVideo": "запісвае відэа",
-  "recordingVideoNames_one": "{names} запісвае відэа",
-  "recordingVideoNames_other": "{names} запісваюць відэа",
-  "new.scanQr": "Адсканіраваць QR-код",
-  "new.scanQrHint": "Напішыце чалавеку, адсканіраваўшы яго код",
-  "contactLink.message": "Напісаць",
-  "contactLink.opening": "Адкрываем…",
-  "contactLink.notNow": "Не зараз",
-  "contactLink.self": "Гэта ваш уласны QR-код. Людзі скануюць яго, каб напісаць вам.",
-  "contactLink.signedOut": "Увайдзіце ў Parley, каб напісаць {name}.",
-  "contactLink.invalidTitle": "Гэты QR-код больш не дзейнічае",
-  "contactLink.invalidText": "Магчыма, яго скінулі. Папрасіце ў чалавека яго цяперашні код або спасылку.",
-  "contactLink.openParley": "Адкрыць Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Запыты на паведамленні",
+  "requests.row_one": "Запыты на паведамленні: чакае {count}",
+  "requests.row_other": "Запыты на паведамленні: чакаюць {count}",
+  "requests.row_few": "Запыты на паведамленні: чакаюць {count}",
+  "requests.row_many": "Запыты на паведамленні: чакаюць {count}",
+  "requests.note": "Паведамленні ад людзей, якіх няма ў вашых кантактах. Яны прыходзяць без гуку, а адпраўшчык не даведаецца, што вы іх прачыталі, пакуль вы не прыміце запыт.",
+  "requests.search": "Пошук запытаў",
+  "requests.empty": "Запытаў на паведамленні няма",
+  "requests.accept": "Прыняць",
+  "requests.delete": "Выдаліць",
+  "requests.block": "Заблакіраваць",
+  "requests.report": "Паскардзіцца",
+  "requests.accepted": "Перанесена ў «Чаты»: {name}",
+  "requests.deleted": "Запыт выдалены",
+  "requests.blocked": "Заблакіравана: {name}",
+  "requests.blockTitle": "Заблакіраваць {name}?",
+  "requests.blockBody": "Гэты чалавек не зможа пісаць вам або тэлефанаваць, а запыт будзе выдалены.",
+  "requests.panel": "Запыт на паведамленне",
+  "requests.notContact": "{name} няма ў вашых кантактах",
+  "requests.noGroups": "Агульных груп няма",
+  "requests.oneGroup": "Вы абодва ў групе {name}",
+  "requests.groups_one": "{count} агульная група",
+  "requests.groups_other": "{count} агульнай групы",
+  "requests.groups_few": "{count} агульныя групы",
+  "requests.groups_many": "{count} агульных груп",
+  "requests.explain": "Яны не даведаюцца, што вы прачыталі іх паведамленні, пакуль вы не прыміце запыт. Адказ таксама прымае запыт.",
+  "requests.scam": "Магчымае махлярства",
+  "requests.addedBy": "Дадаў(-ла) {name} · Націсніце, каб праглядзець",
+  "requests.reviewGroup": "Чакае вашай праверкі",
+  "reminder.alertTitle": "Нагадванне",
+  "reminder.alertBody": "Вы прасілі нагадаць пра паведамленне",
+  "reminder.menu": "Нагадаць",
+  "reminder.menuSet": "Нагадванне · {when}",
+  "reminder.title": "Нагадаць пра гэта паведамленне",
+  "reminder.inHour": "Праз 1 гадзіну",
+  "reminder.tonight": "Сёння ўвечары",
+  "reminder.tomorrow": "Заўтра раніцай",
+  "reminder.custom": "Выбраць дату і час",
+  "reminder.setAt": "Нагадаць {when}",
+  "reminder.setFor": "Нагадванне ўсталявана на {when}",
+  "reminder.tomorrowAt": "Заўтра, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Выдаліць нагадванне",
+  "reminder.removed": "Нагадванне выдалена",
+  "reminder.badTime": "Абярыце час не раней чым праз хвіліну і не пазней чым праз год.",
+  "reminder.note": "Гэта нагадванне бачыце толькі вы. Тое, пра што яно, зашыфравана на вашых прыладах: сервер Parley захоўвае толькі час, калі вам нагадаць.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} у чаце «{chat}»: {text}",
+  "reminder.from": "Паведамленне ад {name}",
+  "reminder.fromIn": "Паведамленне ад {name} у чаце «{chat}»",
+  "reminder.yours": "Ваша паведамленне",
+  "reminder.yoursIn": "Ваша паведамленне ў чаце «{chat}»",
+  "reminder.open": "Перайсці да паведамлення",
+  "reminder.dismiss": "Закрыць нагадванне",
+  "reminder.gone": "Гэтага паведамлення больш няма ў чаце",
+  "reminder.set": "Нагадванне ўсталявана",
+  "alerts.off": "Апавяшчэнні на кампутары выключаны",
+  "alerts.dismiss": "Закрыць",
+  "select.start": "Выбраць чаты",
+  "select.count": "Выбрана: {count}",
+  "select.cancel": "Скасаваць выбар",
+  "select.bar": "Дзеянні для выбраных чатаў",
+  "select.read": "Пазначыць як прачытанае",
+  "select.archive": "Архіваваць",
+  "select.favourite": "У абраныя",
+  "select.unfavourite": "З абраных",
+  "select.mute": "Адключыць гук",
+  "select.unmute": "Уключыць гук",
+  "select.delete": "Выдаліць",
+  "select.deleteTitle": "Выдаліць выбраныя чаты?",
+  "select.deleteBody": "Яны знікнуць са спіса чатаў разам з паведамленнямі. З групы, якая сярод іх, вы спачатку выйдзеце.",
+  "select.deleteAction": "Выдаліць чаты",
+  "folders.addTo": "Дадаць у папку",
+  "folders.addToRow": "Выберыце папку для гэтага чата",
+  "folders.addToHint": "Адзначце папкі, у якіх павінен паказвацца гэты чат.",
+  "folders.addToNone": "У вас пакуль няма папак. Стварыце папку, а потым дадайце ў яе гэты чат.",
+  "folders.saved": "Папкі захаваны",
+  "select.marked_one": "{count} чат пазначаны як прачытаны",
+  "select.marked_other": "{count} чата пазначана як прачытанае",
+  "select.marked_few": "{count} чаты пазначаны як прачытаныя",
+  "select.marked_many": "{count} чатаў пазначана як прачытаныя",
+  "select.archived_one": "{count} чат заархіваваны",
+  "select.archived_other": "{count} чата заархівавана",
+  "select.archived_few": "{count} чаты заархіваваны",
+  "select.archived_many": "{count} чатаў заархівавана",
+  "select.deleted_one": "{count} чат выдалены",
+  "select.deleted_other": "{count} чата выдалена",
+  "select.deleted_few": "{count} чаты выдалены",
+  "select.deleted_many": "{count} чатаў выдалена",
+  "select.muted_one": "У {count} чаце адключаны гук",
+  "select.muted_other": "У {count} чатах адключаны гук",
+  "select.muted_few": "У {count} чатах адключаны гук",
+  "select.muted_many": "У {count} чатах адключаны гук",
+  "select.unmuted_one": "У {count} чаце ўключаны гук",
+  "select.unmuted_other": "У {count} чатах уключаны гук",
+  "select.unmuted_few": "У {count} чатах уключаны гук",
+  "select.unmuted_many": "У {count} чатах уключаны гук",
+  "select.favourited_one": "{count} чат дададзены ў абраныя",
+  "select.favourited_other": "{count} чата дададзена ў абраныя",
+  "select.favourited_few": "{count} чаты дададзены ў абраныя",
+  "select.favourited_many": "{count} чатаў дададзена ў абраныя",
+  "select.unfavourited_one": "{count} чат выдалены з абраных",
+  "select.unfavourited_other": "{count} чата выдалена з абраных",
+  "select.unfavourited_few": "{count} чаты выдалены з абраных",
+  "select.unfavourited_many": "{count} чатаў выдалена з абраных",
+  "alert.reacted": "Рэакцыя на ваша паведамленне",
 };

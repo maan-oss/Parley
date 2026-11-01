@@ -41,6 +41,6 @@ export const ha: Translation<typeof en> = {
   "check.twoStep": "Ku shigar da lambar daga app ɗin tabbatarwa.",
   "recover.title": "Sake saita kalmar sirrinku",
   "recover.text": "Yi amfani da lambar dawo da asusun da kuka ajiye lokacin da kuka ƙirƙiri asusun, sannan ku zaɓi sabuwar kalmar sirri.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Ku rubuta sunanku na mai amfani tukuna. Lambar dawo da asusu tana aiki ne kawai da sunan mai amfani na asusunta.",
+  "recovery.downloaded": "An sauke",
 };

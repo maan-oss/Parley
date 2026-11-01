@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ms: Translation<typeof en> = {
-  badge_one: "{label}, {count} permintaan menunggu",
-  badge_other: "{label}, {count} permintaan menunggu",
+  "badge_one": "{label}, {count} permintaan menunggu",
+  "badge_other": "{label}, {count} permintaan menunggu",
   "interest.music": "Muzik",
   "interest.cricket": "Kriket",
   "interest.football": "Bola sepak",
@@ -24,14 +24,14 @@ export const ms: Translation<typeof en> = {
   "interest.gardening": "Berkebun",
   "interest.pets": "Haiwan peliharaan",
   "interest.volunteering": "Sukarela",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Mendaki",
   "interest.cycling": "Berbasikal",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Tarian",
   "interest.singing": "Menyanyi",
   "interest.tv": "Rancangan TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Penulisan",
   "interest.fashion": "Fesyen",
   "interest.science": "Sains",
@@ -45,9 +45,9 @@ export const ms: Translation<typeof en> = {
   "interestGroup.home": "Makanan, rumah dan keluarga",
   "interestGroup.learn": "Pembelajaran dan kerja",
   "interestGroup.world": "Melancong dan komuniti",
-  within: "Dalam lingkungan {km} km",
-  kmUnder: "Kurang 1 km",
-  "range.km": "{km} km",
+  "within": "Dalam lingkungan {km} km",
+  "kmUnder": "Kurang 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Kawasan kejiranan anda",
   "range.10": "Sebahagian bandar anda",
   "range.25": "Bandar anda",
@@ -131,8 +131,8 @@ export const ms: Translation<typeof en> = {
   "reason.mutual_other": "{count} kawan bersama",
   "sayHi.title": "Tegur {name}",
   "sayHi.text": "Tambahkan nota ringkas jika mahu. {name} boleh menerima atau menolak. Jika mereka menolak, tiada sesiapa lain diberitahu, dan anda boleh meminta lagi selepas {days} hari.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Mereka boleh menerima atau menolak. Jika ditolak, ia tidak diteruskan, dan anda boleh meminta lagi selepas {days} hari.",
+  "sayHi.noteLabel": "Tambah nota ringkas jika anda mahu",
   "sayHi.note": "Nota anda",
   "sayHi.notePlaceholder": "Apa yang anda mahu bualkan?",
   "sayHi.count": "{count} daripada {max}",
@@ -159,7 +159,7 @@ export const ms: Translation<typeof en> = {
   "requests.emptyText": "Apabila seseorang meminta untuk berbual, ia akan muncul di sini. Permintaan yang anda hantar juga dipaparkan di sini.",
   "requests.openChat": "Buka sembang",
   "requests.more": "Lagi pilihan",
-  hidden: "{name} tidak akan dicadangkan selama {days} hari.",
+  "hidden": "{name} tidak akan dicadangkan selama {days} hari.",
   "push.title": "{name} mahu berbual",
   "push.body": "Buka Orang untuk menjawab",
   "translate.action": "Terjemah",

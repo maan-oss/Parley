@@ -2,57 +2,103 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const hr: Translation<typeof en> = {
-  "new.chooseContacts": "Odaberite kontakte",
-  "new.checkContacts_one": "Provjerite {count} kontakt",
-  "new.checkContacts_few": "Provjerite {count} kontakta",
-  "new.checkContacts_other": "Provjerite {count} kontakata",
-  "new.noNumbers": "Nijedan od vaših kontakata nema broj.",
-  "new.contactsDenied": "Parley treba pristup vašim kontaktima. Dopustite ga u postavkama telefona.",
   "imported": "Uvezeni razgovori",
+  "new.scanQr": "Skeniraj QR kod",
+  "new.scanQrHint": "Pošaljite nekome poruku skeniranjem njegova koda",
+  "contactLink.message": "Poruka",
+  "contactLink.opening": "Otvaranje…",
+  "contactLink.notNow": "Ne sada",
+  "contactLink.self": "Ovo je vaš QR kod. Drugi ga skeniraju kako bi vam poslali poruku.",
+  "contactLink.signedOut": "Prijavite se u Parley kako biste poslali poruku osobi {name}.",
+  "contactLink.invalidTitle": "Ovaj QR kod više nije valjan",
+  "contactLink.invalidText": "Možda je resetiran. Zamolite osobu za njezin trenutačni kod ili poveznicu.",
+  "contactLink.openParley": "Otvori Parley",
   "new.fromContacts": "Iz kontakata na telefonu",
   "new.fromContactsHint": "Provjerite brojeve iz kontakata",
   "new.importing": "Provjera…",
   "new.importNote": "Parley provjerava ove brojeve jednom i nijedan ne zadržava.",
   "new.importNone": "Nijedan od ovih brojeva nije na Parleyju.",
-  title: "Razgovori",
-  backToChats: "Natrag na razgovore",
-  archived: "Arhivirano",
-  locked: "Zaključani razgovori",
-  starred: "Označene poruke",
-  newChat: "Novi razgovor",
-  messageYourself: "Pošaljite poruku sebi",
-  messageYourselfHint: "Bilješke i podsjetnici za vas",
-  hideList: "Sakrij razgovore",
-  showList: "Prikaži razgovore",
-  lockAgain: "Ponovo zaključaj razgovore",
-  lockedHidden: "Zaključani razgovori opet su skriveni",
-  lockedNote: "Skriveni su iz razgovora i pretrage dok ih ne otvorite PIN-om. Obavijesti iz njih ne prikazuju imena ni tekst.",
-  lockedNew: "Zaključani razgovori, nove poruke",
-  typing: "piše",
-  typingNames_one: "{names} piše",
-  typingNames_few: "{names} pišu",
-  typingNames_other: "{names} pišu",
-  recording: "snima zvuk",
-  recordingNames_one: "{names} snima zvuk",
-  recordingNames_few: "{names} snimaju zvuk",
-  recordingNames_other: "{names} snimaju zvuk",
-  mentionYou: "@vi",
-  mentioned: "Spomenuli su vas",
-  unread_one: "{count} nepročitana poruka",
-  unread_few: "{count} nepročitane poruke",
-  unread_other: "{count} nepročitanih poruka",
-  unreadMuted_one: "{count} nepročitana poruka, utišano",
-  unreadMuted_few: "{count} nepročitane poruke, utišano",
-  unreadMuted_other: "{count} nepročitanih poruka, utišano",
-  selected_one: "{count} odabran",
-  selected_few: "{count} odabrana",
-  selected_other: "{count} odabranih",
+  "new.chooseContacts": "Odaberite kontakte",
+  "new.checkContacts_one": "Provjerite {count} kontakt",
+  "new.checkContacts_other": "Provjerite {count} kontakata",
+  "new.checkContacts_few": "Provjerite {count} kontakta",
+  "new.noNumbers": "Nijedan od vaših kontakata nema broj.",
+  "new.contactsDenied": "Parley treba pristup vašim kontaktima. Dopustite ga u postavkama telefona.",
+  "title": "Razgovori",
+  "backToChats": "Natrag na razgovore",
+  "archived": "Arhivirano",
+  "locked": "Zaključani razgovori",
+  "starred": "Označene poruke",
+  "newChat": "Novi razgovor",
+  "messageYourself": "Pošaljite poruku sebi",
+  "messageYourselfHint": "Bilješke i podsjetnici za vas",
+  "hideList": "Sakrij razgovore",
+  "showList": "Prikaži razgovore",
+  "lockAgain": "Ponovo zaključaj razgovore",
+  "lockedHidden": "Zaključani razgovori opet su skriveni",
+  "lockedNote": "Skriveni su iz razgovora i pretrage dok ih ne otvorite PIN-om. Obavijesti iz njih ne prikazuju imena ni tekst.",
+  "lockedNew": "Zaključani razgovori, nove poruke",
+  "typing": "piše",
+  "typingNames_one": "{names} piše",
+  "typingNames_other": "{names} pišu",
+  "typingNames_few": "{names} pišu",
+  "recording": "snima zvuk",
+  "recordingNames_one": "{names} snima zvuk",
+  "recordingNames_other": "{names} snimaju zvuk",
+  "recordingNames_few": "{names} snimaju zvuk",
+  "recordingVideo": "snima video",
+  "recordingVideoNames_one": "{names} snima video",
+  "recordingVideoNames_other": "{names} snimaju video",
+  "recordingVideoNames_few": "{names} snimaju video",
+  "mentionYou": "@vi",
+  "mentioned": "Spomenuli su vas",
+  "unread_one": "{count} nepročitana poruka",
+  "unread_other": "{count} nepročitanih poruka",
+  "unread_few": "{count} nepročitane poruke",
+  "unreadMuted_one": "{count} nepročitana poruka, utišano",
+  "unreadMuted_other": "{count} nepročitanih poruka, utišano",
+  "unreadMuted_few": "{count} nepročitane poruke, utišano",
+  "selected_one": "{count} odabran",
+  "selected_other": "{count} odabranih",
+  "selected_few": "{count} odabrana",
   "filter.label": "Filtriraj razgovore",
   "filter.all": "Svi",
   "filter.unread": "Nepročitani",
   "filter.groups": "Grupe",
   "filter.personal": "Osobni",
+  "filter.favorites": "Favoriti",
+  "favorites.title": "Favoriti",
+  "favorites.add": "Dodaj u favorite",
+  "favorites.remove": "Ukloni iz favorita",
+  "favorites.added": "Dodano u favorite: {name}",
+  "favorites.removed": "Uklonjeno iz favorita: {name}",
+  "favorites.full": "Favoriti su popunjeni ({max}). Najprije uklonite jednog.",
+  "favorites.edit": "Uredi favorite",
+  "favorites.editNote": "Osobe i grupe koje odaberete, vašim redoslijedom. Prikazuju se u Favoritima u Razgovorima, a osobe na vrhu Poziva. Povucite stavku za ručku da je premjestite.",
+  "favorites.none": "Još nema favorita",
+  "favorites.noneHint": "Dodajte osobe i grupe s kojima najviše razgovarate da ih dosegnete jednim dodirom.",
+  "favorites.emptyText": "Dodajte razgovore koje najčešće otvarate i oni će vas čekati ovdje, vašim redoslijedom.",
+  "favorites.emptyAction": "Dodaj favorite",
+  "favorites.addTitle": "Dodaj u favorite",
+  "favorites.addMore": "Dodaj osobe ili grupe",
+  "favorites.addOne": "Dodaj: {name}",
+  "favorites.search": "Pretraži razgovore",
+  "favorites.noMatch": "Nema više razgovora za dodavanje",
+  "favorites.count": "{shown} od {max}",
+  "favorites.move": "Premjesti: {name}",
+  "favorites.removeOne": "Ukloni {name} iz favorita",
+  "favorites.group": "Grupa",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "Favorit",
+  "favorites.rowHint": "Prikazuje se u Favoritima",
   "folders.new": "Nova mapa",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Uredi mapu",
   "folders.name": "Naziv mape",
   "folders.chats": "Razgovori u ovoj mapi",
@@ -101,11 +147,11 @@ export const hr: Translation<typeof en> = {
   "desktop.title": "Parley za računalo",
   "desktop.hint": "Odaberite razgovor za početak. Pritisnite {keys} za pretraživanje svih razgovora i poruka.",
   "desktop.signedIn": "Prijavljeni ste kao {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Razmaknica",
   "new.search": "Ime, korisničko ime ili broj telefona",
   "new.broadcastHint": "Jedna poruka, poslana svakoj osobi zasebno",
@@ -122,14 +168,14 @@ export const hr: Translation<typeof en> = {
   "group.description": "Opis (neobavezno)",
   "group.inCommunity": "Ova grupa bit će unutar zajednice {name}.",
   "group.members_one": "Članovi · {count}",
-  "group.members_few": "Članovi · {count}",
   "group.members_other": "Članovi · {count}",
+  "group.members_few": "Članovi · {count}",
   "group.creating": "Stvaranje…",
   "group.create": "Stvori grupu",
   "group.created": "Grupa „{name}“ je stvorena",
   "starredEmpty.title": "Nema označenih poruka",
   "starredEmpty.text": "Pritisnite i držite poruku, zatim odaberite Označi. Pojavit će se ovdje.",
-  starredUnstar: "Ukloni oznaku s poruke",
+  "starredUnstar": "Ukloni oznaku s poruke",
   "nav.label": "Glavno",
   "nav.chats": "Razgovori",
   "nav.people": "Osobe",
@@ -138,7 +184,7 @@ export const hr: Translation<typeof en> = {
   "nav.calls": "Pozivi",
   "nav.settings": "Postavke",
   "nav.updatesNew": "{label}, nova ažuriranja",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Vaš profil",
   "nav.search": "Pretraga (Ctrl K)",
   "nav.themeLight": "Tema: svijetla",
@@ -147,15 +193,18 @@ export const hr: Translation<typeof en> = {
   "connection.connecting": "Povezivanje…",
   "connection.waiting": "Čeka se mreža",
   "connection.back": "Povezano",
+  "update.ready": "Ažuriranje je spremno",
+  "update.restart": "Ponovo pokreni",
+  "update.later": "Ne sada",
   "nav.unread_one": "{label}, {count} nepročitana poruka",
-  "nav.unread_few": "{label}, {count} nepročitane poruke",
   "nav.unread_other": "{label}, {count} nepročitanih poruka",
+  "nav.unread_few": "{label}, {count} nepročitane poruke",
   "palette.placeholder": "Pretražite razgovore i poruke",
   "palette.noMessages": "Još nema poruka",
   "palette.fromYou": "Vi: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Grupa",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Ništa ne odgovara upitu „{query}“.",
   "palette.move": "pomakni",
   "palette.open": "otvori",
@@ -163,18 +212,20 @@ export const hr: Translation<typeof en> = {
   "alert.locked": "Nova poruka u zaključanom razgovoru",
   "alert.newMessage": "Nova poruka",
   "alert.mentioned": "{name} vas je spomenuo u razgovoru {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Ažurirano",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Ažurirano",
   "search.archived": "Pretraži arhivirane razgovore",
   "search.messages": "Poruke",
+  "search.groupsInCommon": "Zajedničke grupe",
+  "search.withNames": "S osobama: {names}",
   "swipe.mute": "Utišaj",
   "swipe.unmute": "Uključi zvuk",
   "swipe.read": "Pročitano",
   "swipe.unread": "Nepročitano",
-  archivedKeep: "Ovi razgovori ostaju u arhivi kad stignu nove poruke.",
-  archivedReturn: "Razgovor se vraća na popis razgovora kad stigne nova poruka.",
+  "archivedKeep": "Ovi razgovori ostaju u arhivi kad stignu nove poruke.",
+  "archivedReturn": "Razgovor se vraća na popis razgovora kad stigne nova poruka.",
   "palette.recent": "Nedavni razgovori",
-  resizeList: "Promijeni veličinu popisa razgovora",
+  "resizeList": "Promijeni veličinu popisa razgovora",
   "empty.showAll": "Prikaži sve razgovore",
   "feedback.title": "Prijavi grešku",
   "feedback.intro": "Recite nam što nije u redu",
@@ -204,136 +255,101 @@ export const hr: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Svijetla",
   "nav.themeDarkShort": "Tamna",
-  "recordingVideo": "snima video",
-  "recordingVideoNames_one": "{names} snima video",
-  "recordingVideoNames_other": "{names} snimaju video",
-  "recordingVideoNames_few": "{names} snimaju video",
-  "new.scanQr": "Skeniraj QR kod",
-  "new.scanQrHint": "Pošaljite nekome poruku skeniranjem njegova koda",
-  "contactLink.message": "Poruka",
-  "contactLink.opening": "Otvaranje…",
-  "contactLink.notNow": "Ne sada",
-  "contactLink.self": "Ovo je vaš QR kod. Drugi ga skeniraju kako bi vam poslali poruku.",
-  "contactLink.signedOut": "Prijavite se u Parley kako biste poslali poruku osobi {name}.",
-  "contactLink.invalidTitle": "Ovaj QR kod više nije valjan",
-  "contactLink.invalidText": "Možda je resetiran. Zamolite osobu za njezin trenutačni kod ili poveznicu.",
-  "contactLink.openParley": "Otvori Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Zahtjevi za poruke",
+  "requests.row_one": "Zahtjevi za poruke, na čekanju: {count}",
+  "requests.row_other": "Zahtjevi za poruke, na čekanju: {count}",
+  "requests.row_few": "Zahtjevi za poruke, na čekanju: {count}",
+  "requests.note": "Poruke osoba koje nisu u vašim kontaktima. Stižu bez zvuka, a pošiljatelj neće znati da ste ih pročitali dok ne prihvatite.",
+  "requests.search": "Pretraži zahtjeve",
+  "requests.empty": "Nema zahtjeva za poruke",
+  "requests.accept": "Prihvati",
+  "requests.delete": "Izbriši",
+  "requests.block": "Blokiraj",
+  "requests.report": "Prijavi",
+  "requests.accepted": "Premješteno u Razgovore: {name}",
+  "requests.deleted": "Zahtjev izbrisan",
+  "requests.blocked": "Blokirano: {name}",
+  "requests.blockTitle": "Blokirati {name}?",
+  "requests.blockBody": "Neće vam moći slati poruke ni vas zvati, a ovaj se zahtjev briše.",
+  "requests.panel": "Zahtjev za poruku",
+  "requests.notContact": "{name} nije u vašim kontaktima",
+  "requests.noGroups": "Nema zajedničkih grupa",
+  "requests.oneGroup": "Oboje ste u grupi {name}",
+  "requests.groups_one": "{count} zajednička grupa",
+  "requests.groups_other": "{count} zajedničkih grupa",
+  "requests.groups_few": "{count} zajedničke grupe",
+  "requests.explain": "Neće znati da ste pročitali njihove poruke dok ne prihvatite. I odgovor se računa kao prihvaćanje.",
+  "requests.scam": "Moguća prijevara",
+  "requests.addedBy": "Dodao/dodala: {name} · Dodirnite za pregled",
+  "requests.reviewGroup": "Čeka vaš pregled",
+  "reminder.alertTitle": "Podsjetnik",
+  "reminder.alertBody": "Tražili ste podsjetnik za poruku",
+  "reminder.menu": "Podsjeti me",
+  "reminder.menuSet": "Podsjetnik · {when}",
+  "reminder.title": "Podsjeti me na ovu poruku",
+  "reminder.inHour": "Za 1 sat",
+  "reminder.tonight": "Večeras",
+  "reminder.tomorrow": "Sutra ujutro",
+  "reminder.custom": "Odaberite dan i vrijeme",
+  "reminder.setAt": "Podsjeti me {when}",
+  "reminder.setFor": "Podsjetnik je postavljen za {when}",
+  "reminder.tomorrowAt": "Sutra, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Ukloni podsjetnik",
+  "reminder.removed": "Podsjetnik uklonjen",
+  "reminder.badTime": "Odaberite vrijeme od jedne minute od sada do godine dana unaprijed.",
+  "reminder.note": "Ovaj podsjetnik vidite samo vi. Na što se odnosi, šifrirano je na vašim uređajima: poslužitelj Parleyja čuva samo kada vas podsjetiti.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} u razgovoru {chat}: {text}",
+  "reminder.from": "Poruka od osobe {name}",
+  "reminder.fromIn": "Poruka od osobe {name} u razgovoru {chat}",
+  "reminder.yours": "Vaša poruka",
+  "reminder.yoursIn": "Vaša poruka u razgovoru {chat}",
+  "reminder.open": "Idi na poruku",
+  "reminder.dismiss": "Odbaci podsjetnik",
+  "reminder.gone": "Ove poruke više nema u razgovoru",
+  "reminder.set": "Podsjetnik postavljen",
+  "alerts.off": "Obavijesti na radnoj površini isključene su",
+  "alerts.dismiss": "Odbaci",
+  "select.start": "Odaberi razgovore",
+  "select.count": "Odabrano: {count}",
+  "select.cancel": "Poništi odabir",
+  "select.bar": "Radnje za odabrane razgovore",
+  "select.read": "Označi kao pročitano",
+  "select.archive": "Arhiviraj",
+  "select.favourite": "U favorite",
+  "select.unfavourite": "Iz favorita",
+  "select.mute": "Utišaj",
+  "select.unmute": "Uključi zvuk",
+  "select.delete": "Izbriši",
+  "select.deleteTitle": "Izbrisati odabrane razgovore?",
+  "select.deleteBody": "Nestaju s popisa razgovora zajedno sa svojim porukama. Ako je među njima grupa, najprije se napušta.",
+  "select.deleteAction": "Izbriši razgovore",
+  "folders.addTo": "Dodaj u mapu",
+  "folders.addToRow": "Odaberite mapu za ovaj razgovor",
+  "folders.addToHint": "Označite mape u kojima se ovaj razgovor treba prikazivati.",
+  "folders.addToNone": "Još nemate nijednu mapu. Napravite jednu, zatim joj dodajte ovaj razgovor.",
+  "folders.saved": "Mape spremljene",
+  "select.marked_one": "Označeno kao pročitano: {count}",
+  "select.marked_other": "Označeno kao pročitano: {count}",
+  "select.marked_few": "Označeno kao pročitano: {count}",
+  "select.archived_one": "Arhivirano: {count}",
+  "select.archived_other": "Arhivirano: {count}",
+  "select.archived_few": "Arhivirano: {count}",
+  "select.deleted_one": "Izbrisano: {count}",
+  "select.deleted_other": "Izbrisano: {count}",
+  "select.deleted_few": "Izbrisano: {count}",
+  "select.muted_one": "Utišano: {count}",
+  "select.muted_other": "Utišano: {count}",
+  "select.muted_few": "Utišano: {count}",
+  "select.unmuted_one": "Zvuk uključen: {count}",
+  "select.unmuted_other": "Zvuk uključen: {count}",
+  "select.unmuted_few": "Zvuk uključen: {count}",
+  "select.favourited_one": "Dodano u favorite: {count}",
+  "select.favourited_other": "Dodano u favorite: {count}",
+  "select.favourited_few": "Dodano u favorite: {count}",
+  "select.unfavourited_one": "Uklonjeno iz favorita: {count}",
+  "select.unfavourited_other": "Uklonjeno iz favorita: {count}",
+  "select.unfavourited_few": "Uklonjeno iz favorita: {count}",
+  "alert.reacted": "Reakcija na vašu poruku",
 };

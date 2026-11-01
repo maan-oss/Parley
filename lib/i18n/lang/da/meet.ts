@@ -2,10 +2,10 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const da: Translation<typeof en> = {
-  badge_one: "{label}, {count} anmodning venter",
-  badge_other: "{label}, {count} anmodninger venter",
+  "badge_one": "{label}, {count} anmodning venter",
+  "badge_other": "{label}, {count} anmodninger venter",
   "interest.music": "Musik",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Fodbold",
   "interest.cooking": "Madlavning",
   "interest.running": "Løb",
@@ -14,24 +14,24 @@ export const da: Translation<typeof en> = {
   "interest.movies": "Film",
   "interest.books": "Bøger",
   "interest.travel": "Rejser",
-  "interest.gaming": "Gaming",
+  "interest.gaming": "Gaming", // en
   "interest.photography": "Fotografering",
   "interest.business": "Forretning",
   "interest.faith": "Tro",
   "interest.parenting": "Forældreskab",
   "interest.food": "Mad",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Havearbejde",
   "interest.pets": "Kæledyr",
   "interest.volunteering": "Frivilligt arbejde",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Vandring",
   "interest.cycling": "Cykling",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dans",
   "interest.singing": "Sang",
   "interest.tv": "Tv-serier",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Skrivning",
   "interest.fashion": "Mode",
   "interest.science": "Videnskab",
@@ -45,16 +45,15 @@ export const da: Translation<typeof en> = {
   "interestGroup.home": "Mad, hjem og familie",
   "interestGroup.learn": "Læring og arbejde",
   "interestGroup.world": "Rejser og fællesskab",
-  within: "Inden for {km} km",
-  kmUnder: "Under 1 km",
-  "range.km": "{km} km",
+  "within": "Inden for {km} km",
+  "kmUnder": "Under 1 km", // en
+  "range.km": "{km} km", // en
   "range.2": "Dit nabolag",
   "range.10": "Din del af byen",
   "range.25": "Din by",
   "range.50": "Din by og nærliggende byer",
   "range.any": "Hvor som helst",
   "range.anyText": "Afstand betyder ikke noget",
-
   "speak.search": "Søg efter sprog",
   "speak.suggested": "Hurtige valg",
   "speak.yours": "Dine sprog",
@@ -65,7 +64,6 @@ export const da: Translation<typeof en> = {
   "speak.interests.text": "Vælg et par ting, du nyder. Personer, der deler dem, er nemmere at begynde at snakke med.",
   "speak.interests.count": "{count} af {max} valgt",
   "speak.interests.upTo": "Vælg op til {max}.",
-
   "nearby.useLocation": "Brug min placering",
   "nearby.locating": "Finder dig…",
   "nearby.denied": "Din browser deler ikke din placering. Søg i stedet efter dit område.",
@@ -85,7 +83,6 @@ export const da: Translation<typeof en> = {
   "visibility.everyoneText": "Alle, der deler et sprog, en interesse eller et område med dig.",
   "visibility.contactsText": "Kun personer, der deler en ven med dig.",
   "visibility.nobodyText": "Ingen kan finde dig under Personer. Dine chats påvirkes ikke.",
-
   "transparency.title": "Hvad andre ser, og hvad Parley gemmer",
   "transparency.shows": "Andre ser",
   "transparency.showsText": "Dit navn, brugernavn, foto og om-linje (hvis de kan se dem), dit nabolag, dine sprog og dine interesser.",
@@ -94,14 +91,12 @@ export const da: Translation<typeof en> = {
   "transparency.why": "Hvorfor en person foreslås",
   "transparency.whyText": "Kun det, der står på denne side, bruges: nærhed, fælles sprog, fælles interesser og fælles venner. Hvert forslag siger, hvilke af disse det matcher på.",
   "transparency.export": "Hent mine data fra Mød mennesker",
-
   "section.title": "Mød mennesker",
   "section.sub": "Find personer efter sprog, område og interesser",
   "section.languages": "Sprog",
   "section.interests": "Interesser",
   "section.area": "Dit område",
   "section.none": "Ikke angivet",
-
   "people.title": "Personer",
   "people.forYou": "Til dig",
   "people.requests": "Anmodninger",
@@ -121,7 +116,6 @@ export const da: Translation<typeof en> = {
   "people.loading": "Finder personer…",
   "people.loadFailed": "Personer kunne ikke indlæses. Tjek din forbindelse, og prøv igen.",
   "people.retry": "Prøv igen",
-
   "card.away": "{km} km væk",
   "card.nearAway": "Under 1 km væk",
   "card.sayHi": "Sig hej",
@@ -129,18 +123,16 @@ export const da: Translation<typeof en> = {
   "card.requested": "Anmodning sendt",
   "card.takeBack": "Tag tilbage",
   "card.why": "Hvorfor du ser {name}",
-
   "reason.nearby": "{km} km fra dig",
   "reason.nearbyUnder": "Under 1 km fra dig",
   "reason.language": "Taler {languages}",
   "reason.interest": "Kan lide {interests}",
   "reason.mutual_one": "1 fælles ven",
   "reason.mutual_other": "{count} fælles venner",
-
   "sayHi.title": "Sig hej til {name}",
   "sayHi.text": "Tilføj gerne en kort note. {name} kan acceptere eller afslå. Hvis de siger nej, får ingen andre besked, og du kan spørge igen efter {days} dage.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "De kan acceptere eller afslå. Et nej stopper her, og du kan spørge igen efter {days} dage.",
+  "sayHi.noteLabel": "Tilføj gerne en kort note",
   "sayHi.note": "Din note",
   "sayHi.notePlaceholder": "Hvad vil du gerne snakke om?",
   "sayHi.count": "{count} af {max}",
@@ -149,7 +141,6 @@ export const da: Translation<typeof en> = {
   "sayHi.sent": "Anmodning sendt til {name}.",
   "sayHi.cancel": "Annuller",
   "sayHi.whyTitle": "Hvorfor du ser {name}",
-
   "requests.incoming": "Bedt om at tale",
   "requests.outgoing": "Du bad om",
   "requests.waiting": "Venter på svar",
@@ -168,12 +159,9 @@ export const da: Translation<typeof en> = {
   "requests.emptyText": "Når nogen beder om at tale med dig, vises det her. Anmodninger, du sender, vises også her.",
   "requests.openChat": "Åbn chat",
   "requests.more": "Flere valg",
-
   "hidden": "{name} foreslås ikke i {days} dage.",
-
   "push.title": "{name} vil gerne tale",
   "push.body": "Åbn Personer for at svare",
-
   "translate.action": "Oversæt",
   "translate.showOriginal": "Vis original",
   "translate.showTranslation": "Vis oversættelse",

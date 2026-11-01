@@ -18,7 +18,23 @@ export const ka: Translation<typeof en> = {
   "backup.mismatch": "ორი საიდუმლო ფრაზა ერთმანეთს არ ემთხვევა.",
   "backup.nothing": "ამ ბრაუზერში სარეზერვო ასლისთვის შეტყობინებები ჯერ არ არის.",
   "backup.failed": "სარეზერვო ასლის შექმნისას რაღაც შეცდომა მოხდა. სცადეთ ხელახლა.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "აღდგენის გასაღები 64 ციფრისგან შედგება. შეამოწმეთ, რომ ყველა ციფრი აკრიფეთ.",
+  "cloudBackup.keyLong": "ეს 64 ციფრზე მეტია. შეამოწმეთ, ხომ არ არის გასაღებში ზედმეტი ციფრები.",
+  "cloudBackup.keyTypo": "ერთ-ერთი ციფრი არასწორია. გადაამოწმეთ გასაღები ჯგუფ-ჯგუფად.",
+  "cloudBackup.keyLetters": "აღდგენის გასაღები მხოლოდ ციფრებისგან შედგება. შეამოწმეთ, რა აკრიფეთ.",
+  "cloudBackup.wrongKey": "ეს გასაღები ამ სარეზერვო ასლს ვერ ხსნის. შესაძლოა, ეს გასაღები შეცვლამდე იყო.",
+  "cloudBackup.wrongPasskey": "ეს წვდომის გასაღები ამ სარეზერვო ასლს ვერ ხსნის. გამოიყენეთ ის, რომლითაც ჩაკეტეთ.",
+  "cloudBackup.damaged": "ეს სარეზერვო ასლი დაზიანებულია და ვერ აღდგება. შექმენით ახალი იმ მოწყობილობიდან, რომელზეც თქვენი ჩატებია.",
+  "cloudBackup.newer": "ეს სარეზერვო ასლი Parley-ის უფრო ახალმა ვერსიამ შექმნა. განაახლეთ Parley და სცადეთ ხელახლა.",
+  "cloudBackup.tooOld": "ეს სარეზერვო ასლი Parley-ის ამ ვერსიისთვის ძალიან ძველია და ვერ აღდგება.",
+  "cloudBackup.none": "ამ ანგარიშისთვის სარეზერვო ასლი არ არსებობს.",
+  "cloudBackup.noKey": "ეს მოწყობილობა სარეზერვო ასლს ჯერ ვერ ხსნის. შეიყვანეთ აღდგენის გასაღები ან გამოიყენეთ წვდომის გასაღები.",
+  "cloudBackup.tooLarge": "თქვენი სარეზერვო ასლი იმაზე დიდია, რასაც Parley ინახავს.",
+  "cloudBackup.tooMany": "ამ საათში ძალიან ბევრჯერ შექმენით სარეზერვო ასლი. სცადეთ მოგვიანებით.",
+  "cloudBackup.network": "Parley-თან დაკავშირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+  "cloudBackup.passkeyCancelled": "წვდომის გასაღები არ გამოუყენებიათ. სცადეთ ხელახლა, როცა მზად იქნებით.",
+  "cloudBackup.passkeyUnsupported": "ეს წვდომის გასაღები ან ბრაუზერი სარეზერვო ასლს ვერ ჩაკეტავს. გამოიყენეთ აღდგენის გასაღები.",
+  "cloudBackup.failed": "სარეზერვო ასლის შექმნისას რაღაც არასწორად მოხდა. სცადეთ ხელახლა.",
   "meet.invalid": "ის ვერ შეინახა. შეამოწმეთ ენები, ინტერესები და ადგილი, შემდეგ სცადეთ ხელახლა.",
   "meet.lookupLimit": "ერთდროულად ძალიან ბევრი ადგილის ძებნაა. დაელოდეთ ერთ წუთს და სცადეთ ხელახლა.",
   "meet.placeFailed": "Parley ამ ადგილს ვერ იპოვა. სცადეთ უახლოესი ქალაქის ან სოფლის სახელი.",
@@ -37,7 +53,7 @@ export const ka: Translation<typeof en> = {
   "meet.translateOff": "თარგმანი ამ Parley-ის სერვერზე არ არის ჩართული.",
   "meet.translateLimit": "ერთდროულად ძალიან ბევრი თარგმანია. დაელოდეთ ერთ წუთს და სცადეთ ხელახლა.",
   "meet.translateTooLong": "ეს შეტყობინება თარგმნისთვის ძალიან გრძელია.",
-  network: "რაღაც შეცდომა მოხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+  "network": "რაღაც შეცდომა მოხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
   "auth.nameMissing": "შეიყვანეთ თქვენი სახელი.",
   "auth.handleInvalid": "მომხმარებლის სახელში გამოიყენეთ 3–24 ასო, ციფრი, წერტილი ან ქვედა ტირე.",
   "auth.passwordShort": "პაროლისთვის გამოიყენეთ მინიმუმ {min} სიმბოლო.",
@@ -96,6 +112,16 @@ export const ka: Translation<typeof en> = {
   "calls.mediaFailed": "Parley-მ ამ ზარს ვერ დაუკავშირდა. გასვლა და ხელახლა შემოერთება სცადეთ.",
   "calls.openLink": "ამ ზარში შესაერთებლად გახსენით ზარის ბმული.",
   "calls.onlyCreator": "ამ ბმულის გაუქმება მხოლოდ მას შეუძლია, ვინც შექმნა.",
+  "calls.onlyCreatorApproves": "ადამიანების შემოშვება მხოლოდ მას შეუძლია, ვინც ეს ბმული შექმნა.",
+  "calls.onlyCreatorRemoves": "ამ ზარიდან ადამიანების წაშლა მხოლოდ მას შეუძლია, ვინც ეს ბმული შექმნა.",
+  "calls.removedFromCall": "ამ ზარიდან წაგშალეს.",
+  "calls.waitApproval": "ველოდებით, რომ ორგანიზატორმა შემოგიშვათ.",
+  "calls.lobbyFull": "ამ ზარში შემოერთებას ძალიან ბევრი ადამიანი ელოდება. სცადეთ მოგვიანებით.",
+  "calls.guestSignedIn": "Parley-ში შესული ხართ. ამის ნაცვლად შემოუერთდით თქვენი ანგარიშით.",
+  "calls.guestName": "შემოსაერთებლად შეიყვანეთ თქვენი სახელი.",
+  "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
+  "calls.reminderUnavailable": "ამ შეხსენების დაყენება შეუძლებელია.",
+  "calls.reminderTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",
   "calls.signInToJoin": "ამ ზარში შესაერთებლად შედით ანგარიშში.",
   "calls.notMember": "თქვენ ამ ჯგუფის წევრი არ ხართ.",
   "device.tooManyWrong_one": "ზედმეტად ბევრი არასწორი კოდი. დაელოდეთ {count} წუთს და სცადეთ ხელახლა.",
@@ -151,6 +177,11 @@ export const ka: Translation<typeof en> = {
   "chats.notInList": "ეს ჩატი თქვენს სიაში არ არის.",
   "chats.lockFromInfo": "ჩატის ჩაკეტვა ან განბლოკვა მის ინფორმაციის ეკრანიდან შეიძლება.",
   "chats.muteUnavailable": "გაჩუმების ეს ხანგრძლივობა ხელმისაწვდომი არ არის.",
+  "chats.favoritesUnavailable": "რჩეულების შენახვა ვერ მოხერხდა.",
+  "chats.reminderUnavailable": "შეხსენების დაყენება ვერ მოხერხდა.",
+  "chats.reminderTime": "აირჩიეთ დრო, რომელიც ჯერ არ გასულა.",
+  "chats.remindersFull": "თქვენ გაქვთ {max} მოლოდინში მყოფი შეხსენება. ჯერ ერთი წაშალეთ.",
+  "chats.reminderLocked": "ამ მოწყობილობას შეხსენებების დაყენება ჯერ არ შეუძლია. ჯერ გახსენით Parley თქვენს სხვა მოწყობილობაზე, რომ მან ამ მოწყობილობას გასაღები გამოუგზავნოს.",
   "message.kindUnsupported": "შეტყობინების ეს ტიპი მხარდაუჭერელია.",
   "message.tooLong": "ეს შეტყობინება ძალიან გრძელია.",
   "message.notSent": "არ გაიგზავნა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
@@ -163,6 +194,9 @@ export const ka: Translation<typeof en> = {
   "e2e.historyGone": "ეს მოთხოვნა დასრულდა, ამიტომ ადრინდელი შეტყობინებები ახლა ამ მოწყობილობას ვერ გაუზიარდება.",
   "e2e.historyTaken": "სხვა მოწყობილობა უკვე უზიარებს ადრინდელ შეტყობინებებს ამ მოწყობილობას.",
   "e2e.historyFailed": "ადრინდელი შეტყობინებები ვერ გაუზიარდა. სცადეთ ხელახლა ამ მოწყობილობიდან.",
+  "e2e.groupDevices": "ამ ჯგუფში ვიღაცას ახალი მოწყობილობა აქვს, ამიტომ შეტყობინება არ გაიგზავნა. სცადეთ ხელახლა გაგზავნა.",
+  "e2e.groupRotate": "შეტყობინების გზაში ყოფნისას ჯგუფი შეიცვალა, ამიტომ ის არ გაიგზავნა. სცადეთ ხელახლა გაგზავნა.",
+  "e2e.groupTooMany": "ბოლო საათში ძალიან ბევრი ახალი დაშიფვრის გასაღები შეიქმნა. სცადეთ მოგვიანებით.",
   "message.empty": "დასაწერად რაიმე ჩაწერეთ.",
   "message.nothingToChange": "შესაცვლელი არაფერია.",
   "message.gone": "ეს შეტყობინება აღარ არის ამ ჩატში.",
@@ -171,11 +205,13 @@ export const ka: Translation<typeof en> = {
   "message.cantEdit": "ეს შეტყობინება ვერ დარედაქტირდება.",
   "message.notPoll": "ეს გამოკითხვა არ არის.",
   "message.notEvent": "ეს ღონისძიება არ არის.",
+  "message.notPayment": "ეს გადახდის ბარათი არ არის.",
   "passkey.limit": "შეგიძლიათ მაქსიმუმ {max} წვდომის გასაღების შენახვა. წაშალეთ ერთი, რომ სხვა დაამატოთ.",
   "passkey.failed": "ეს წვდომის გასაღები ვერ შემოწმდა. სცადეთ ხელახლა.",
   "passkey.notFound": "ეს წვდომის გასაღები თქვენს ანგარიშთან დაკავშირებული არ არის.",
   "passkey.signInFailed": "ეს წვდომის გასაღები არ იმუშავა. სცადეთ ხელახლა ან შედით პაროლით.",
   "message.rsvpChoice": "ეს პასუხი არჩევანთაგან არ არის.",
+  "message.eventChatsOnly": "ღონისძიების შექმნა შესაძლებელია ჯგუფებსა და პირად ჩატებში.",
   "message.eventTitle": "მიანიჭეთ ღონისძიებას სახელი, მაქსიმუმ 120 სიმბოლო.",
   "message.eventTime": "აირჩიეთ დრო, რომელიც არ გასულა და მომდევნო ორ წელში მოდის.",
   "message.eventPlace": "ადგილი ძალიან გრძელია. გამოიყენეთ 120 სიმბოლოზე ნაკლები.",
@@ -208,6 +244,10 @@ export const ka: Translation<typeof en> = {
   "media.micMissing": "მიკროფონი ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
   "media.micUnsupported": "ეს ბრაუზერი აქ აუდიოს ვერ ჩაწერს. ხმოვან შეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",
   "media.voiceLimit": "ჩანაწერმა მიაღწია {mb} MB-იან ლიმიტს, ამიტომ იქ შეჩერდა.",
+  "media.cameraDenied": "Parley ვერ იყენებს თქვენს კამერას ან მიკროფონს. ამ საიტისთვის ჩართეთ ისინი ბრაუზერის პარამეტრებში, შემდეგ სცადეთ ხელახლა.",
+  "media.cameraMissing": "კამერა ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
+  "media.cameraBusy": "თქვენს კამერას სხვა აპი იყენებს. დახურეთ იგი და სცადეთ ხელახლა.",
+  "media.cameraUnsupported": "ეს ბრაუზერი აქ ვიდეოს ვერ ჩაწერს. ვიდეოშეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",
   "media.gifInvalid": "ეს GIF ვერ გამოიყენება.",
   "media.gifNotLoaded": "ეს GIF ვერ ჩაიტვირთა.",
   "media.gifTooBig": "ეს GIF ძალიან დიდია.",
@@ -249,6 +289,11 @@ export const ka: Translation<typeof en> = {
   "groups.pickToAdd": "აირჩიეთ ვინ დაამატოთ.",
   "groups.addAdminsOnly": "ამ ჯგუფში ადამიანებს მხოლოდ ადმინისტრატორები დაამატებენ.",
   "groups.leaveDirect": "ერთ-ერთი ჩატიდან ვერ გახვალთ.",
+  "groups.tagsUnavailable": "წევრის ტეგები ამ ჯგუფში ხელმისაწვდომი არ არის.",
+  "groups.tagNotMember": "ეს ადამიანი ამ ჯგუფში აღარ არის.",
+  "groups.tagAdminsOnly": "ამ ჯგუფში წევრის ტეგის დაყენება მხოლოდ ადმინებს შეუძლიათ.",
+  "groups.shareUnavailable": "ამ შეტყობინებების გაზიარება ვერ მოხერხდა.",
+  "groups.shareTooLate": "ახლახან გაგზავნილი შეტყობინებების გაზიარება მხოლოდ ადამიანების დამატებისას შეიძლება.",
   "invite.groupsOnly": "მოსაწვევი ბმულები ჯგუფებისთვისაა.",
   "invite.adminsOnly": "ამ ჯგუფში ადამიანების მოწვევა მხოლოდ ადმინისტრატორებს შეუძლიათ.",
   "invite.pickSomeone": "აირჩიეთ ვინ მოიწვიოთ.",
@@ -273,6 +318,12 @@ export const ka: Translation<typeof en> = {
   "contacts.youBlocked": "ეს კონტაქტი დაბლოკილი გაქვთ. ჩატის დასაწყებად განბლოკეთ.",
   "contacts.cantBlock": "ამ პირის დაბლოკვა შეუძლებელია.",
   "bump.gone": "ეს შეხება ვადაგასულია. ხელახლა შეახეთ ტელეფონები.",
+  "qr.invalid": "ეს QR კოდი აღარ მოქმედებს. მოითხოვეთ ახალი.",
+  "qr.ownCode": "ეს თქვენი საკუთარი QR კოდია.",
+  "qr.notParley": "ეს QR კოდი Parley-ის კოდი არ არის.",
+  "qr.noCode": "ამ ფოტოში QR კოდი ვერ მოიძებნა. სცადეთ ფოტო, სადაც კოდი მკვეთრია და სურათის უფრო დიდ ნაწილს იკავებს.",
+  "qr.photoUnreadable": "ამ ფოტოს გახსნა ვერ ხერხდება.",
+  "qr.cameraUnavailable": "კამერა მიუწვდომელია. სანაცვლოდ დაასკანერეთ ფოტოდან.",
   "settings.toneUnavailable": "ეს ტონი ხელმისაწვდომი არ არის.",
   "settings.timerUnavailable": "ეს ტაიმერი ხელმისაწვდომი არ არის.",
   "settings.downloadUnavailable": "ჩამოტვირთვის ეს არჩევანი ხელმისაწვდომი არ არის.",
@@ -293,10 +344,13 @@ export const ka: Translation<typeof en> = {
   "status.reactOwn": "საკუთარ განახლებაზე რეაგირება შეუძლებელია.",
   "status.replyOwn": "საკუთარ განახლებაზე პასუხი შეუძლებელია.",
   "status.replyInChat": "განახლებაზე უპასუხეთ თქვენს ჩატში იმ ადამიანთან, ვინც გააზიარა.",
+  "status.voteOwn": "საკუთარ გამოკითხვაში ხმას ვერ მისცემთ.",
+  "status.videoTooBig": "ეს ვიდეო გასაზიარებლად ძალიან დიდია, შემცირების შემდეგაც. ვიდეო სტატუსი შეიძლება იყოს მაქსიმუმ {mb} MB.",
   "status.cantMute": "ეს გაჩუმება შეუძლებელია.",
   "calls.pickPerson": "აირჩიეთ ვინ დაირეკოს.",
   "calls.pickTime": "აირჩიეთ დრო.",
   "calls.scheduledGone": "ეს ზარი აღარ არსებობს.",
+  "appLock.storage": "ეს ბრაუზერი არ ინახავს აპლიკაციის ჩაკეტვის PIN-კოდს, ამიტომ აპლიკაციის ჩაკეტვა აქ ვერ ჩაირთვება.",
   "pin.notSet": "ჯერ დააყენეთ ჩატის ჩაკეტვის PIN-კოდი.",
   "pin.digitsPin": "თქვენი PIN-კოდისთვის გამოიყენეთ 4-დან 6-მდე ციფრი.",
   "pin.digitsNew": "თქვენი ახალი PIN-კოდისთვის გამოიყენეთ 4-დან 6-მდე ციფრი.",
@@ -305,78 +359,22 @@ export const ka: Translation<typeof en> = {
   "pin.wrongWait_one": "არასწორი PIN-კოდი. ზედმეტად ბევრი ცდა იყო, ამიტომ შემდეგამდე {count} წამი დაელოდეთ.",
   "pin.wrongWait_other": "არასწორი PIN-კოდი. ზედმეტად ბევრი ცდა იყო, ამიტომ შემდეგამდე {count} წამი დაელოდეთ.",
   "export.unreadable": "თქვენი მონაცემების წაკითხვა ვერ მოხერხდა.",
-  "appLock.storage": "ეს ბრაუზერი არ ინახავს აპლიკაციის ჩაკეტვის PIN-კოდს, ამიტომ აპლიკაციის ჩაკეტვა აქ ვერ ჩაირთვება.",
-  "calls.onlyCreatorApproves": "ადამიანების შემოშვება მხოლოდ მას შეუძლია, ვინც ეს ბმული შექმნა.",
-  "calls.onlyCreatorRemoves": "ამ ზარიდან ადამიანების წაშლა მხოლოდ მას შეუძლია, ვინც ეს ბმული შექმნა.",
-  "calls.removedFromCall": "ამ ზარიდან წაგშალეს.",
-  "calls.waitApproval": "ველოდებით, რომ ორგანიზატორმა შემოგიშვათ.",
-  "calls.lobbyFull": "ამ ზარში შემოერთებას ძალიან ბევრი ადამიანი ელოდება. სცადეთ მოგვიანებით.",
-  "calls.guestSignedIn": "Parley-ში შესული ხართ. ამის ნაცვლად შემოუერთდით თქვენი ანგარიშით.",
-  "calls.guestName": "შემოსაერთებლად შეიყვანეთ თქვენი სახელი.",
-  "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
-  "calls.reminderUnavailable": "ამ შეხსენების დაყენება შეუძლებელია.",
-  "calls.reminderTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",
-  "media.cameraDenied": "Parley ვერ იყენებს თქვენს კამერას ან მიკროფონს. ამ საიტისთვის ჩართეთ ისინი ბრაუზერის პარამეტრებში, შემდეგ სცადეთ ხელახლა.",
-  "media.cameraMissing": "კამერა ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
-  "media.cameraBusy": "თქვენს კამერას სხვა აპი იყენებს. დახურეთ იგი და სცადეთ ხელახლა.",
-  "media.cameraUnsupported": "ეს ბრაუზერი აქ ვიდეოს ვერ ჩაწერს. ვიდეოშეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",
-  "qr.invalid": "ეს QR კოდი აღარ მოქმედებს. მოითხოვეთ ახალი.",
-  "qr.ownCode": "ეს თქვენი საკუთარი QR კოდია.",
-  "qr.notParley": "ეს QR კოდი Parley-ის კოდი არ არის.",
-  "qr.noCode": "ამ ფოტოში QR კოდი ვერ მოიძებნა. სცადეთ ფოტო, სადაც კოდი მკვეთრია და სურათის უფრო დიდ ნაწილს იკავებს.",
-  "qr.photoUnreadable": "ამ ფოტოს გახსნა ვერ ხერხდება.",
-  "qr.cameraUnavailable": "კამერა მიუწვდომელია. სანაცვლოდ დაასკანერეთ ფოტოდან.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "ეს არხი აღარ არსებობს. შეამოწმეთ მისი ბმული.",
+  "channels.invalid": "ვერ შეინახა. შეამოწმეთ სახელი და აღწერა და სცადეთ ხელახლა.",
+  "channels.nameRequired": "მიანიჭეთ არხს სახელი.",
+  "channels.nameTooLong": "არხის სახელი შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.descriptionTooLong": "აღწერა შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.tooMany": "ამას ძალიან ბევრჯერ აკეთებთ. ცოტა ხანს დაიცადეთ და სცადეთ ხელახლა.",
+  "channels.notOwner": "ამ არხში პოსტის გამოქვეყნება მხოლოდ მფლობელს შეუძლია.",
+  "channels.followFirst": "არხის პოსტების სანახავად და მათზე რეაგირებისთვის გამოიწერეთ არხი.",
+  "channels.ownerCannotUnfollow": "მფლობელს საკუთარი არხის გამოწერის გაუქმება არ შეუძლია.",
+  "channels.bodyRequired": "გამოქვეყნებამდე დაწერეთ რამე ან დაამატეთ სურათი.",
+  "channels.bodyTooLong": "პოსტი შეიძლება იყოს მაქსიმუმ {max} სიმბოლო.",
+  "channels.mediaMissing": "ეს სურათი ბოლომდე არ ატვირთულა. თავიდან მიამაგრეთ.",
+  "channels.mediaNotImage": "პოსტზე მხოლოდ სურათების მიმაგრება შეიძლება.",
+  "channels.mediaUsed": "ეს სურათი უკვე გამოქვეყნებულია.",
+  "channels.emojiInvalid": "ეს ერთი ემოჯი არ არის.",
+  "channels.postNotFound": "ეს პოსტი აღარ არსებობს.",
+  "e2e.directDevices": "ამ ადამიანს ახალი მოწყობილობა აქვს, ამიტომ შეტყობინება არ გაიგზავნა. სცადეთ ხელახლა გაგზავნა.",
+  "channels.editWindowClosed": "პოსტის რედაქტირება გამოქვეყნებიდან 30 დღის განმავლობაში შეიძლება.",
 };

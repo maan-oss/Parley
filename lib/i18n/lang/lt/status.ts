@@ -2,42 +2,42 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const lt: Translation<typeof en> = {
-  privacyButton: "Būsenos privatumas",
-  newText: "Naujas tekstinis atnaujinimas",
+  "privacyButton": "Būsenos privatumas",
+  "newText": "Naujas tekstinis atnaujinimas",
   "mine.title": "Mano būsena",
   "mine.label_one": "Mano būsena, {count} atnaujinimas",
-  "mine.label_few": "Mano būsena, {count} atnaujinimai",
   "mine.label_other": "Mano būsena, {count} atnaujinimų",
+  "mine.label_few": "Mano būsena, {count} atnaujinimai",
   "mine.add": "Mano būsena: pridėti būsenos atnaujinimą",
   "mine.summary_one": "{count} atnaujinimas · {time}",
-  "mine.summary_few": "{count} atnaujinimai · {time}",
   "mine.summary_other": "{count} atnaujinimų · {time}",
+  "mine.summary_few": "{count} atnaujinimai · {time}",
   "mine.tapToAdd": "Palieskite, kad pridėtumėte būsenos atnaujinimą",
   "mine.addMore": "Pridėti prie mano būsenos",
-  recent: "Naujausi atnaujinimai",
-  viewed: "Peržiūrėti atnaujinimai",
-  muted: "Nutildyti atnaujinimai",
+  "recent": "Naujausi atnaujinimai",
+  "viewed": "Peržiūrėti atnaujinimai",
+  "muted": "Nutildyti atnaujinimai",
   "empty.title": "Kontaktų atnaujinimų dar nėra",
   "empty.text": "Pradėkite pasidalydami mintimi, nuotrauka ar trumpu vaizdo įrašu.",
-  mute: "Nutildyti atnaujinimus",
-  unmute: "Įjungti atnaujinimų garsą",
-  mutedToast: "{name} atnaujinimai nutildyti",
-  unmutedToast: "{name} atnaujinimų garsas įjungtas",
-  newUpdate: "Naujas atnaujinimas",
+  "mute": "Nutildyti atnaujinimus",
+  "unmute": "Įjungti atnaujinimų garsą",
+  "mutedToast": "{name} atnaujinimai nutildyti",
+  "unmutedToast": "{name} atnaujinimų garsas įjungtas",
+  "newUpdate": "Naujas atnaujinimas",
   "tile.photo": "nuotraukos atnaujinimas",
   "tile.video": "vaizdo įrašo atnaujinimas",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} atnaujinimas",
-  "tile.labelMany_few": "{name}: {what}, {count} atnaujinimai",
   "tile.labelMany_other": "{name}: {what}, {count} atnaujinimų",
+  "tile.labelMany_few": "{name}: {what}, {count} atnaujinimai",
   "tile.more": "Daugiau: {name}",
   "audience.contacts": "Jūsų kontaktai",
   "audience.except_one": "Jūsų kontaktai, išskyrus {count} asmenį",
-  "audience.except_few": "Jūsų kontaktai, išskyrus {count} asmenis",
   "audience.except_other": "Jūsų kontaktai, išskyrus {count} asmenų",
+  "audience.except_few": "Jūsų kontaktai, išskyrus {count} asmenis",
   "audience.only_one": "Tik {count} asmuo",
-  "audience.only_few": "Tik {count} asmenys",
   "audience.only_other": "Tik {count} asmenų",
+  "audience.only_few": "Tik {count} asmenys",
   "audience.noOne": "Kol kas niekam",
   "audience.change": "Keisti",
   "compose.videoType": "Bendrinkite MP4, WebM arba QuickTime vaizdo įrašą.",
@@ -74,12 +74,12 @@ export const lt: Translation<typeof en> = {
   "story.next": "Kitas atnaujinimas",
   "story.noViews": "Peržiūrų dar nėra",
   "story.views_one": "{count} peržiūra",
-  "story.views_few": "{count} peržiūros",
   "story.views_other": "{count} peržiūrų",
+  "story.views_few": "{count} peržiūros",
   "story.reactions_one": "{count} reakcija",
-  "story.reactions_few": "{count} reakcijos",
   "story.reactions_other": "{count} reakcijų",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.reactions_few": "{count} reakcijos",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Greitos reakcijos",
   "story.reactWith": "Reaguoti su {emoji}",
   "story.moreReactions": "Daugiau reakcijų",
@@ -107,8 +107,8 @@ export const lt: Translation<typeof en> = {
   "privacy.onlySub": "Bendrinama su: {who}",
   "privacy.onlyEmpty": "Pasirinkite, kas mato jūsų atnaujinimus",
   "privacy.people_one": "{count} asmuo",
-  "privacy.people_few": "{count} asmenys",
   "privacy.people_other": "{count} asmenų",
+  "privacy.people_few": "{count} asmenys",
   "privacy.sharedAll": "Būsena bendrinama su visais jūsų kontaktais",
   "privacy.hiddenFrom": "Būsena paslėpta nuo: {who}",
   "privacy.sharedOnly": "Būsena bendrinama tik su: {who}",
@@ -116,12 +116,12 @@ export const lt: Translation<typeof en> = {
   "privacy.note": "Pakeitimai taikomi ir jau bendrintiems atnaujinimams. Praleistas asmuo iškart nustoja juos matyti.",
   "privacy.exceptAll": "Visi jūsų kontaktai matys jūsų atnaujinimus",
   "privacy.exceptCount_one": "{count} asmuo nematys jūsų atnaujinimų",
-  "privacy.exceptCount_few": "{count} asmenys nematys jūsų atnaujinimų",
   "privacy.exceptCount_other": "{count} asmenų nematys jūsų atnaujinimų",
+  "privacy.exceptCount_few": "{count} asmenys nematys jūsų atnaujinimų",
   "privacy.onlyNone": "Niekas nematys jūsų atnaujinimų",
   "privacy.onlyCount_one": "{count} asmuo matys jūsų atnaujinimus",
-  "privacy.onlyCount_few": "{count} asmenys matys jūsų atnaujinimus",
   "privacy.onlyCount_other": "{count} asmenų matys jūsų atnaujinimus",
+  "privacy.onlyCount_few": "{count} asmenys matys jūsų atnaujinimus",
   "privacy.hideFrom": "Slėpti būseną nuo…",
   "privacy.shareWith": "Bendrinti būseną su…",
   "privacy.search": "Ieškoti tarp kontaktų",
@@ -133,11 +133,24 @@ export const lt: Translation<typeof en> = {
   "mine.retryLabel": "Mano būsena: atnaujinimas neišsiųstas. Bandyti dar kartą",
   "mine.discard": "Atmesti neišsiųstą atnaujinimą",
   "time.justNow": "Ką tik",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Uždaryti be bendrinimo",
   "compose.emoji": "Jaustukai",
   "compose.font": "Šriftas: {name}",
   "compose.backgrounds": "Fonai",
+  "bg.teal": "Žalsvai mėlyna",
+  "bg.green": "Žalia",
+  "bg.blue": "Mėlyna",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violetinė",
+  "bg.magenta": "Purpurinė",
+  "bg.rose": "Rožinė",
+  "bg.coral": "Koralinė",
+  "bg.orange": "Oranžinė",
+  "bg.amber": "Gintarinė",
+  "bg.slate": "Melsvai pilka",
+  "bg.midnight": "Tamsiai mėlyna",
+  "bg.cream": "Kreminė",
   "compose.audience": "Kas tai gali matyti: {audience}",
   "compose.tooLongTitle": "Šis vaizdo įrašas trunka {length}",
   "compose.tooLongText": "Vaizdo įrašų atnaujinimai gali trukti iki {max} sekundžių. Pasirinkite trumpesnį įrašą.",
@@ -149,111 +162,104 @@ export const lt: Translation<typeof en> = {
   "font.mono": "Rašomoji mašinėlė",
   "story.more": "Daugiau parinkčių",
   "story.message": "Rašyti {name}",
-  "bg.teal": "Žalsvai mėlyna",
-  "bg.green": "Žalia",
-  "bg.blue": "Mėlyna",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violetinė",
-  "bg.magenta": "Purpurinė",
-  "bg.rose": "Rožinė",
-  "bg.coral": "Koralinė",
-  "bg.orange": "Oranžinė",
-  "bg.amber": "Gintarinė",
-  "bg.slate": "Melsvai pilka",
-  "bg.midnight": "Tamsiai mėlyna",
-  "bg.cream": "Kreminė",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Koliažas iš {count} nuotraukos nuo {name}",
+  "story.collageFrom_other": "Koliažas iš {count} nuotraukų nuo {name}",
+  "story.collageFrom_few": "Koliažas iš {count} nuotraukų nuo {name}",
+  "story.collageFrom_many": "Koliažas iš {count} nuotraukos nuo {name}",
+  "tile.voice": "balso atnaujinimas",
+  "tile.collage": "koliažo atnaujinimas",
+  "compose.removeLink": "Pašalinti nuorodos peržiūrą",
+  "compose.videoSmaller": "Apie {size} sumažinus",
+  "mention.list": "Žmonės, kuriuos galima paminėti",
+  "mention.add": "Paminėti ką nors",
+  "mention.you": "Paminėjo jus",
+  "mention.alert": "{name} paminėjo jus savo būsenoje",
+  "mention.alertBody": "Būsenos atnaujinimas",
+  "reshare.from": "Pakartotinai bendrinta iš {name}",
+  "reshare.button": "Bendrinti dar kartą",
+  "reshare.failed": "Nepavyko atidaryti to atnaujinimo, kad jį būtų galima bendrinti dar kartą.",
+  "reshare.gone": "Šis atnaujinimas nebepasiekiamas.",
+  "sticker.add": "Pridėti klausimą arba apklausą",
+  "sticker.title": "Pridėti lipduką",
+  "sticker.editTitle": "Keisti lipduką",
+  "sticker.remove": "Pašalinti lipduką",
+  "sticker.kind": "Lipdukas",
+  "sticker.question": "Klausimas",
+  "sticker.poll": "Apklausa",
+  "sticker.questionDefault": "Klauskite manęs bet ko",
+  "sticker.questionLabel": "Jūsų klausimas",
+  "sticker.questionNote": "Atsakymai ateina jums kaip privatūs atsakymai jūsų pokalbiuose. Kiti jų nemato.",
+  "sticker.pollQuestion": "Užduokite klausimą",
+  "sticker.pollNote": "Rezultatus ir tai, kas už ką balsavo, matote tik jūs. Balsai šifruojami nuo galo iki galo.",
+  "sticker.answerPlaceholder": "Parašykite ką nors…",
+  "sticker.answerLabel": "Atsakyti į {name} klausimą",
+  "sticker.answerSend": "Siųsti atsakymą",
+  "sticker.answerSent": "Išsiųsta: {name}",
+  "sticker.answersToChats": "Atsakymai ateina į jūsų pokalbius",
+  "sticker.votes_one": "{count} balsas",
+  "sticker.votes_other": "{count} balsų",
+  "sticker.votes_few": "{count} balsai",
+  "sticker.votes_many": "{count} balso",
+  "sticker.votesFor_one": "{count} balsas",
+  "sticker.votesFor_other": "{count} balsų",
+  "sticker.votesFor_few": "{count} balsai",
+  "sticker.votesFor_many": "{count} balso",
+  "sticker.noVotes": "Balsų dar nėra",
+  "sticker.onlyOwner": "Rezultatus mato tik {name}",
+  "sticker.onlyYou": "Rezultatus matysite tik jūs",
+  "sticker.results": "Apklausos rezultatai",
+  "sticker.votersFor": "Kas balsavo už: {option}",
+  "sticker.voted": "Balsavote už: {option}",
+  "voice.title": "Naujas balso atnaujinimas",
+  "voice.record": "Įrašyti balso atnaujinimą",
+  "voice.prompt": "Pasakykite ką nors",
+  "voice.hint": "Iki {max} sekundžių",
+  "voice.start": "Pradėti įrašymą",
+  "voice.stop": "Sustabdyti įrašymą",
+  "voice.recording": "Įrašoma…",
+  "voice.ready": "Pasiklausykite, tada bendrinkite",
+  "voice.again": "Įrašyti iš naujo",
+  "voice.play": "Paleisti",
+  "voice.pause": "Pauzė",
+  "voice.share": "Bendrinti balso atnaujinimą",
+  "collage.open": "Sukurti koliažą",
+  "collage.title": "Naujas koliažas",
+  "collage.layouts": "Išdėstymai",
+  "collage.layout.2-cols": "Greta",
+  "collage.layout.2-rows": "Vienas virš kito",
+  "collage.layout.3-top": "Vienas didelis, du apačioje",
+  "collage.layout.3-rows": "Trys eilutės",
+  "collage.layout.3-side": "Vienas aukštas, du šalia",
+  "collage.layout.4-grid": "Keturių tinklelis",
+  "collage.layout.4-top": "Vienas didelis, trys apačioje",
+  "collage.layout.4-rows": "Keturios eilutės",
+  "collage.layout.5-split": "Du viršuje, trys apačioje",
+  "collage.layout.5-top": "Vienas didelis, keturi apačioje",
+  "collage.layout.6-grid": "Du stulpeliai, trys eilutės",
+  "collage.layout.6-tall": "Trys stulpeliai, dvi eilutės",
+  "collage.photo": "{n} nuotrauka iš {count}",
+  "collage.swap": "Sukeisti su kita nuotrauka",
+  "collage.remove": "Pašalinti šią nuotrauką",
+  "collage.add": "Pridėti nuotraukų",
+  "collage.share": "Bendrinti koliažą",
+  "collage.tooMany": "Koliaže gali būti ne daugiau kaip {max} nuotraukų.",
+  "collage.needTwo": "Koliažui pasirinkite nuo {min} iki {max} nuotraukų.",
   "strip.yourStory": "Jūsų istorija",
   "empty.addStory": "Pridėti istoriją",
   "story.replyPill": "Siųsti žinutę",
   "story.seenBy": "Peržiūrėjo",
   "compose.tools": "Istorijos įrankiai",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Muzika",
+  "music.add": "Pridėti muzikos",
+  "music.change": "Muzika: {title}. Keisti",
+  "music.remove": "Pašalinti muziką",
+  "music.choose": "Pasirinkti dainą",
+  "music.chooseNote": "Iš muzikos jūsų telefone ar kompiuteryje. Jūsų pasirinktos 15 sekundžių grojamos kartu su jūsų atnaujinimu.",
+  "music.tooBig": "Šis failas per didelis. Pasirinkite dainą, mažesnę nei 60 MB.",
+  "music.unreadable": "Šio failo negalima paleisti. Pasirinkite kitą dainą.",
+  "music.listen": "Klausyti",
+  "music.stop": "Sustabdyti",
+  "music.part": "Dainos dalis, kuri grojama",
+  "music.dragNote": "Vilkite išilgai dainos, kad pasirinktumėte 15 sekundžių, kurios grojamos.",
+  "music.another": "Pasirinkti kitą",
 };

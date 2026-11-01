@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ps: Translation<typeof en> = {
-  gone: "دا چټ نور دلته نشته.",
-  lockedChat: "قفل شوی چټ",
-  groupInfo: "د ډلې معلومات",
-  contactInfo: "د اړیکې معلومات",
-  channelInfo: "د چینل معلومات",
-  backToChat: "چټ ته بیرته ولاړ شئ",
-  them: "هغوی",
-  admin: "ادمین",
-  memberAdmin: "{name}، ادمین",
-  members_one: "{count} غړی",
-  members_other: "{count} غړي",
+  "gone": "دا چټ نور دلته نشته.",
+  "lockedChat": "قفل شوی چټ",
+  "groupInfo": "د ډلې معلومات",
+  "contactInfo": "د اړیکې معلومات",
+  "channelInfo": "د چینل معلومات",
+  "backToChat": "چټ ته بیرته ولاړ شئ",
+  "them": "هغوی",
+  "admin": "ادمین",
+  "memberAdmin": "{name}، ادمین",
+  "members_one": "{count} غړی",
+  "members_other": "{count} غړي",
   "subtitle.group_one": "ډله · {count} غړی",
   "subtitle.group_other": "ډله · {count} غړي",
   "subtitle.channel_one": "چینل · {count} غړی",
   "subtitle.channel_other": "چینل · {count} غړي",
-  partOf: "د {name} برخه",
-  editName: "د ډلې نوم سم کړئ",
-  editDescription: "د ډلې تشریح سم کړئ",
+  "partOf": "د {name} برخه",
+  "editName": "د ډلې نوم سم کړئ",
+  "editDescription": "د ډلې تشریح سم کړئ",
   "description.add": "د ډلې تشریح اضافه کړئ",
   "description.addHint": "خلکو ته ووایئ چې ډله د څه لپاره ده",
-  groupName: "د ډلې نوم",
-  groupDescription: "د ډلې تشریح",
-  descriptionLabel: "تشریح",
-  descriptionHint: "د ډلې ټول غړي تشریح وینی، او هر هغه څوک چې د بلنې لینک یې پرانیزي.",
+  "groupName": "د ډلې نوم",
+  "groupDescription": "د ډلې تشریح",
+  "descriptionLabel": "تشریح",
+  "descriptionHint": "د ډلې ټول غړي تشریح وینی، او هر هغه څوک چې د بلنې لینک یې پرانیزي.",
   "photo.updated": "د ډلې عکس تازه شو",
   "photo.removed": "د ډلې عکس لرې شو",
   "action.audio": "غږ",
   "action.video": "ویډیو",
   "action.schedule": "پلان کړئ",
   "action.addPeople": "خلک اضافه کړئ",
-  addNoMatch: "په Parley کې دې سره سمون لرونکی هیچا نشته.",
-  added: "{name} اضافه شو",
-  addedSomeone: "هغوی اضافه شول",
-  shortcutAdded: "لنډه لاره چټونو ته اضافه شوه",
-  shortcutHint: "د چټونو په پیل کې ښکاري",
-  disappearingAfter: "له {length} وروسته",
-  permissions: "د ډلې اجازې",
-  export: "چټ صادر کړئ",
+  "addNoMatch": "په Parley کې دې سره سمون لرونکی هیچا نشته.",
+  "added": "{name} اضافه شو",
+  "addedSomeone": "هغوی اضافه شول",
+  "shortcutAdded": "لنډه لاره چټونو ته اضافه شوه",
+  "shortcutHint": "د چټونو په پیل کې ښکاري",
+  "disappearingAfter": "له {length} وروسته",
+  "permissions": "د ډلې اجازې",
+  "export": "چټ صادر کړئ",
   "joinApproval.title": "نوي غړي تصدیق کړئ",
   "joinApproval.onHint": "هغه کسان چې د لینک په مرسته ګډون کوي، د ادمین د تصدیق انتظار کوي.",
   "joinApproval.offHint": "هر هغه څوک چې د بلنې لینک لري، ګډون کولی شي.",
@@ -52,8 +52,8 @@ export const ps: Translation<typeof en> = {
   "privacy.onHint": "دلته صادرول، لېږل او رسنۍ خوندي کول بند دي.",
   "privacy.offHint": "د دې چټ څخه صادرول، لېږل او رسنۍ خوندي کول بند کړئ.",
   "privacy.adminsOnly": "یوازې ادمینان کولی شي دا بدل کړي.",
-  exported: "چټ صادر شو",
-  exportFile: "{name} - د چټ صادرول.txt",
+  "exported": "چټ صادر شو",
+  "exportFile": "{name} - د چټ صادرول.txt",
   "media.title": "رسنۍ، لینکونه او اسناد",
   "media.none": "تر اوسه هیڅ عکس شریک شوی نه دی",
   "media.photos_one": "{count} عکس",
@@ -71,6 +71,13 @@ export const ps: Translation<typeof en> = {
   "encryption.explain": "دا شمېرې د {name} په تلیفون کې سره پرتله کړئ. که سمون ولري، یوازې تاسو دواړه کولی شئ دا چټ ولولئ.",
   "encryption.working": "شمېره جوړېږي…",
   "encryption.failed": "شمېره ونشو جوړېدای. یو څه وروسته بیا هڅه وکړئ.",
+  "encryption.groupTitle": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي",
+  "encryption.groupExplain": "یوازې د دې ډلې خلک کولی شي دا ولولي، واوري یا یې شریک کړي. حتی د Parley سرور هم نشي کولی.",
+  "encryption.groupSealed": "له سره تر پایه انکرپت شوي",
+  "encryption.groupMessages": "پیغامونه، عکسونه، ویډیوګانې، غږیز پیغامونه او اسناد",
+  "encryption.groupPolls": "رایه ګیرۍ او شریک شوي موقعیتونه",
+  "encryption.groupCalls": "غږیز او ویډیويي زنګونه",
+  "encryption.groupName": "د ډلې نوم او تشریح",
   "block.title": "ایا {name} بلاک کړئ؟",
   "block.body": "هغوی نشي کولی تاسو ته پیغام ولیږي یا زنګ وهي، او تاسو به د یو بل حالتونه ونه ویني.",
   "block.action": "بلاک کړئ",
@@ -178,7 +185,7 @@ export const ps: Translation<typeof en> = {
   "media.emptyDocsText": "په دې چټ کې شریک شوي اسناد دلته ښکاري.",
   "media.emptyLinks": "تر اوسه هیڅ لینک نشته",
   "media.emptyLinksText": "په دې چټ کې لیږل شوي لینکونه دلته ښکاري.",
-  starredNone: "هیڅ",
+  "starredNone": "هیڅ",
   "bannerView": "د {name} بینر وګورئ",
   "section.chat": "د چټ تنظیمات",
   "section.privacy": "محرمیت او خوندیتوب",
@@ -227,11 +234,11 @@ export const ps: Translation<typeof en> = {
   "export.incEvents": "د ډلې پېښې، لکه څوک چې ګډون یا وتل",
   "export.incMedia": "عکسونه، ویډیوګانې او فایلونه یوازې په نوم",
   "export.incPrivate": "په دې وسیله کې خوندي شوي. هیچا ته نه ښودل کېږي.",
-  addedTo: "تاسو {name} په {group} کې اضافه کړ",
-  nameHint: "د ډلې ټول غړي نوی نوم وینی، د یوې کرښې سره چې بدل مو کړی.",
-  nameSaved: "د ډلې نوم تازه شو",
-  descriptionSaved: "تشریح تازه شوه",
-  descriptionRemoved: "تشریح لرې شوه",
+  "addedTo": "تاسو {name} په {group} کې اضافه کړ",
+  "nameHint": "د ډلې ټول غړي نوی نوم وینی، د یوې کرښې سره چې بدل مو کړی.",
+  "nameSaved": "د ډلې نوم تازه شو",
+  "descriptionSaved": "تشریح تازه شوه",
+  "descriptionRemoved": "تشریح لرې شوه",
   "report.titleName": "{name} راپور کړئ",
   "report.introContact": "ستونزه څه ده؟ نږدې دلیل وټاکئ. {name} ته نه ویل کېږي چې تاسو یې راپور کړی.",
   "report.introGroup": "ستونزه څه ده؟ نږدې دلیل وټاکئ. ډلې ته نه ویل کېږي چې تاسو یې راپور کړی.",
@@ -303,55 +310,48 @@ export const ps: Translation<typeof en> = {
   "delete.reportText": "Parley ته ووایئ چې څه ستونزه ده، بیا چټ حذف کړئ.",
   "delete.groupReport": "راپور ورکړئ، پرېږدئ او حذف یې کړئ",
   "delete.groupReportText": "مخکې له دې چې ووځئ، Parley ته ووایئ چې څه ستونزه ده.",
-  "encryption.groupTitle": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي",
-  "encryption.groupExplain": "یوازې د دې ډلې خلک کولی شي دا ولولي، واوري یا یې شریک کړي. حتی د Parley سرور هم نشي کولی.",
-  "encryption.groupSealed": "له سره تر پایه انکرپت شوي",
-  "encryption.groupMessages": "پیغامونه، عکسونه، ویډیوګانې، غږیز پیغامونه او اسناد",
-  "encryption.groupPolls": "رایه ګیرۍ او شریک شوي موقعیتونه",
-  "encryption.groupCalls": "غږیز او ویډیويي زنګونه",
-  "encryption.groupName": "د ډلې نوم او تشریح",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "خبرتیاوې",
+  "notify.tone": "د پیغام غږ",
+  "notify.default": "اصلي ({name})",
+  "notify.silent": "بې غږه",
+  "notify.silentHint": "پرته له غږ یا ارتعاش؛ خبرتیاوې په خاموشۍ رسېږي",
+  "notify.play": "{name} غږ کړئ",
+  "notify.vibrate": "ارتعاش",
+  "notify.vibrateDefault": "اصلي",
+  "notify.vibrateOff": "بند",
+  "notify.vibrateShort": "لنډ",
+  "notify.vibrateLong": "اوږد",
+  "notify.vibrateNone": "دا وسیله د Parley لپاره نه ارتعاشېږي. دا انتخاب بیا هم ستاسو په تلیفون کې پلي کېږي.",
+  "notify.vibrateHint": "پدې چټ کې یو پیغام داسې ارتعاشوي کله چې Parley خلاص وي، او خبرتیاوې یې هم چې تلیفون اجازه ورکوي.",
+  "notify.summary": "{tone} · ارتعاش: {vibration}",
+  "notify.note": "یوازې د دې چټ لپاره، په ټولو وسیلو کې. کله چې Parley تړل شوی وي خبرتیاوې د تلیفون خپل غږ کاروي، او کله چې چټ بې غږه وي په خاموشۍ رسېږي.",
+  "common.title_one": "{count} ګډه ډله",
+  "common.title_other": "{count} ګډې ډلې",
+  "common.none": "هیڅ ګډه ډله نشته",
+  "common.create": "له {name} سره ډله جوړه کړئ",
+  "common.all_one": "ټول وګورئ ({count})",
+  "common.all_other": "ټول وګورئ ({count})",
+  "common.less": "لږ وښایئ",
+  "common.justYou": "تاسو او {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "عکس‌العملونه",
+  "encryption.groupOpen": "لا له سره تر پایه انکرپت شوي نه دي: د ډلې عکس، په ډله کې څوک شته او ادمینان یې څوک دي، او کوم پیغامونه پین شوي دي (نه دا چې څه وايي).",
+  "encryption.tabCode": "کوډ",
+  "encryption.tabScan": "سکین",
+  "encryption.qrLabel": "له {name} سره ستاسو د خوندیتوب شمېره، د QR کوډ په بڼه",
+  "encryption.explainScan": "کوډ د {name} په تلیفون سکین کړئ، یا شمېرې سره پرتله کړئ. که سمون ولري، یوازې تاسو دواړه کولی شئ دا چټ ولولئ.",
+  "encryption.verified": "تایید شوی",
+  "encryption.unverify": "پاک کړئ",
+  "encryption.markVerified": "د تایید شوي په توګه نښه کړئ",
+  "encryption.pointCamera": "کامره د {name} په تلیفون د کوډ پر لور ونیسئ",
+  "encryption.scanAgain": "بیا سکین کړئ",
+  "encryption.scan.match": "د خوندیتوب شمېره تایید شوه",
+  "encryption.scan.matchBody": "دا د {name} له شمېرې سره سمون لري. ستاسو تر منځ هیڅوک نشته.",
+  "encryption.scan.mismatch": "شمېرې سمون نه لري",
+  "encryption.scan.mismatchBody": "ډاډ ترلاسه کړئ چې دا هغه کوډ دی چې ستاسو سره د {name} له چټ څخه دی. که یو له تاسو څخه اوس په یو نوي ځای کې ننوتی وي، دا وتړئ او په دواړو تلیفونونو کې بیا یې پرانیزئ.",
+  "encryption.scan.other": "دا د خوندیتوب شمېره نه ده",
+  "encryption.scan.otherBody": "له {name} وغواړئ چې ستاسو د چټ د خوندیتوب شمېره پرانیزي او کوډ وښيي.",
+  "encryption.scan.noCamera": "کامره شتون نلري",
+  "encryption.scan.noCameraBody": "Parley ته د کامرې اجازه ورکړئ، یا پر ځای یې شمېرې له {name} سره پرتله کړئ.",
 };

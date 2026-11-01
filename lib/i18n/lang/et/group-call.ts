@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const et: Translation<typeof en> = {
-  gone: "See grupp ei ole enam teie vestluste hulgas.",
-  nothingHere: "Selles grupis ei toimu praegu kõnet",
+  "gone": "See grupp ei ole enam teie vestluste hulgas.",
+  "nothingHere": "Selles grupis ei toimu praegu kõnet",
   "end.timeout": "Vastust ei tulnud",
   "end.permission": "Liitumiseks lubage mikrofon ja kaamera",
   "end.revoked": "Kõnelingi tühistati",
   "end.expired": "Kõnelingi kehtivusaeg on läbi",
+  "end.lobbyClosed": "Kõne lõppes enne, kui teid sisse lasti",
+  "end.removed": "{name} eemaldas teid kõnest",
+  "end.transferred": "Liitusite selle kõnega teises seadmes",
   "banner.label": "Liitu grupikõnega",
   "banner.title": "Käib grupikõne",
   "banner.count_one": "Kõnes on {count} inimene",
@@ -19,9 +22,6 @@ export const et: Translation<typeof en> = {
   "incoming.voice": "Sissetulev grupi häälkõne",
   "incoming.video": "Sissetulev grupi videokõne",
   "incoming.from": "{name} alustas kõnet",
-  "end.lobbyClosed": "Kõne lõppes enne, kui teid sisse lasti",
-  "end.removed": "{name} eemaldas teid kõnest",
-  "end.transferred": "Liitusite selle kõnega teises seadmes",
   "voiceChat.start": "Häälvestlus",
   "voiceChat.title": "Häälvestlus",
   "voiceChat.label": "Häälvestlus selles grupis",

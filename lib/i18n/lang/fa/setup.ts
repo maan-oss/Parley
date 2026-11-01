@@ -14,12 +14,12 @@ export const fa: Translation<typeof en> = {
   "alerts.title": "هشدار دریافت کنید؟",
   "alerts.text": "تا پیام یا تماسی را از دست ندهید.",
   "step.alerts": "هشدارها",
-  label: "راه‌اندازی Parley",
-  labelAgain: "دوباره راه‌اندازی Parley",
-  close: "بستن راه‌اندازی",
-  skipSetup: "رد کردن راه‌اندازی",
-  finish: "پایان",
-  progress: "مرحله {step} از {total}",
+  "label": "راه‌اندازی Parley",
+  "labelAgain": "دوباره راه‌اندازی Parley",
+  "close": "بستن راه‌اندازی",
+  "skipSetup": "رد کردن راه‌اندازی",
+  "finish": "پایان",
+  "progress": "مرحله {step} از {total}",
   "stepper.done": "{step}: انجام شد. برگردید به آن",
   "stepper.current": "{step}: مرحله فعلی",
   "stepper.next": "{step}: هنوز نه",
@@ -27,7 +27,7 @@ export const fa: Translation<typeof en> = {
   "alerts.list": "از این‌ها مطلع می‌شوید",
   "alerts.messages": "پیام‌های جدید، یک‌به‌یک و در گروه‌ها",
   "alerts.calls": "تماس‌های ورودی و بی‌پاسخ",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "یادآورهایی که برای پیام‌ها و تماس‌ها تنظیم می‌کنید",
   "alerts.turningOn": "در حال روشن کردن…",
   "alerts.turnOn": "دریافت هشدار",
   "alerts.notNow": "نه الان",
@@ -47,6 +47,6 @@ export const fa: Translation<typeof en> = {
   "alerts.deniedText": "برای دریافت آن‌ها، اعلان‌ها را برای این سایت در تنظیمات مرورگر مجاز کنید، سپس در تنظیمات ← اعلان‌ها روشنشان کنید. Parley بدون آن‌ها هم کار می‌کند.",
   "alerts.unsupportedTitle": "این مرورگر نمی‌تواند هشدار نشان دهد",
   "alerts.unsupportedText": "Parley بدون آن‌ها هم کار می‌کند. در iPhone و iPad، Parley را به صفحه اصلی اضافه کنید، از آنجا بازش کنید، و هشدارها را در تنظیمات ← اعلان‌ها روشن کنید.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "در حال وارد کردن گفتگوهای شما…",
+  "alerts.noneOn": "هر سه خاموش‌اند، پس Parley در این دستگاه درخواست هشدار نمی‌کند.",
 };

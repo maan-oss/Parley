@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const el: Translation<typeof en> = {
-  "appLock.biometric": "Ξεκλείδωμα με δακτυλικό αποτύπωμα ή πρόσωπο",
-  "appLock.useBiometric": "Χρήση δακτυλικού αποτυπώματος ή προσώπου",
-  "appLock.biometricReason": "Ξεκλείδωμα του Parley",
-  "import.media.clear": "Εκκαθάριση πολυμέσων",
-  "import.media.clearTitle": "Να διαγραφούν τα πολυμέσα από όλες τις συσκευές σας;",
-  "import.media.clearText": "Οι φωτογραφίες, τα βίντεο και τα αρχεία αυτής της συνομιλίας θα αφαιρεθούν από όλες τις συσκευές σας. Τα μηνύματα παραμένουν.",
-  "import.media.clearConfirm": "Εκκαθάριση πολυμέσων",
-  "import.media.cleared": "Τα πολυμέσα διαγράφηκαν",
   "import.contacts.title": "Επαφές από αρχείο",
   "import.contacts.text": "Χρησιμοποιήστε ένα αρχείο επαφών (.vcf) από το τηλέφωνό σας, το iCloud ή τις Google Contacts.",
   "import.contacts.choose": "Επιλέξτε αρχείο επαφών",
@@ -54,18 +46,8 @@ export const el: Translation<typeof en> = {
   "import.how.title": "Πώς να εξαγάγετε",
   "import.how.whatsapp": "Στο WhatsApp, ανοίξτε τη συνομιλία και επιλέξτε Εξαγωγή συνομιλίας. Επιλέξτε Συμπερίληψη πολυμέσων για να εισάγετε φωτογραφίες και φωνητικά μηνύματα, και μετά αποθηκεύστε το αρχείο.",
   "import.how.telegram": "Στο Telegram Desktop, επιλέξτε Εξαγωγή ιστορικού συνομιλίας και επιλέξτε JSON. Έπειτα επιλέξτε εδώ αυτό το αρχείο.",
-  "chats.showUpdates": "Εμφάνιση ενημερώσεων",
-  "chats.showUpdatesOn": "Οι ενημερώσεις εμφανίζονται στη λίστα συνομιλιών σας",
-  "chats.showUpdatesOff": "Οι ενημερώσεις είναι κρυφές από τη λίστα συνομιλιών σας",
-  "notify.testAlert": "Αποστολή δοκιμαστικής ειδοποίησης",
-  "notify.testAlertSub": "Στέλνεται μία σε καθεμία από τις συσκευές σας",
-  "notify.testAlertOff": "Ενεργοποιήστε πρώτα τις ειδοποιήσεις παραπάνω",
-  "notify.testAlertSend": "Αποστολή",
-  "notify.testSent": "Η δοκιμαστική ειδοποίηση στάλθηκε. Θα πρέπει να φτάσει σε λίγα δευτερόλεπτα.",
-  "notify.testNone": "Δεν έχει ρυθμιστεί ακόμη καμία συσκευή για ειδοποιήσεις.",
-  "notify.testBody": "Οι ειδοποιήσεις λειτουργούν σε αυτή τη συσκευή.",
   "privacy.messagesQuestion": "Ποιος μπορεί να σας στείλει μήνυμα",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Όποιος δεν μπορεί να σας στείλει μήνυμα ενημερώνεται όταν προσπαθεί να ξεκινήσει συνομιλία.",
   "privacy.noMessagesSub": "Κανείς δεν μπορεί να ξεκινήσει συνομιλία μαζί σας",
   "backup.sub": "Κρατήστε τα μηνύματά σας σε ένα αρχείο που ανοίγει μόνο με τη φράση πρόσβασής σας",
   "backup.saveTitle": "Αποθήκευση αντιγράφου ασφαλείας",
@@ -83,14 +65,134 @@ export const el: Translation<typeof en> = {
   "backup.restoring": "Επαναφορά…",
   "backup.restored_one": "Επαναφέρθηκε {count} μήνυμα. Φόρτωση…",
   "backup.restored_other": "Επαναφέρθηκαν {count} μηνύματα. Φόρτωση…",
-  back: "Επιστροφή στις ρυθμίσεις",
-  title: "Ρυθμίσεις",
+  "section.chatBackup": "Αντίγραφο ασφαλείας συνομιλιών",
+  "chatBackup.row": "Αντίγραφο ασφαλείας συνομιλιών",
+  "chatBackup.rowOff": "Ανενεργό",
+  "chatBackup.rowLast": "Τελευταίο αντίγραφο: {when}",
+  "chatBackup.rowNone": "Ενεργό, το πρώτο αντίγραφο δεν έχει ολοκληρωθεί",
+  "chatBackup.offTitle": "Δημιουργήστε αντίγραφο ασφαλείας των συνομιλιών σας",
+  "chatBackup.offBody": "Ανακτήστε τα μηνύματά σας αν χάσετε ή αλλάξετε τηλέφωνο, χωρίς να χρειάζεστε άλλη συσκευή. Μόνο το κλειδί ανάκτησης ή το κλειδί πρόσβασής σας μπορεί να ανοίξει το αντίγραφο ασφαλείας. Το Parley δεν μπορεί.",
+  "chatBackup.turnOn": "Ενεργοποίηση αντιγράφου ασφαλείας",
+  "chatBackup.onTitle": "Οι συνομιλίες σας έχουν αντίγραφο ασφαλείας",
+  "chatBackup.noneYetTitle": "Το αντίγραφο ασφαλείας είναι ενεργό",
+  "chatBackup.noneYet": "Το πρώτο αντίγραφο ασφαλείας δεν έχει ολοκληρωθεί ακόμη.",
+  "chatBackup.lastBackup": "Τελευταίο αντίγραφο ασφαλείας",
+  "chatBackup.size": "Μέγεθος",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Δημιουργήθηκε σε αυτή τη συσκευή",
+  "chatBackup.madeOn": "Δημιουργήθηκε στη συσκευή {device}",
+  "chatBackup.otherDevice": "Τα αντίγραφα ασφαλείας σας δημιουργούνται από τη συσκευή {device}. Δημιουργήστε αντίγραφο τώρα για να δημιουργούνται από αυτή τη συσκευή.",
+  "chatBackup.deviceGone": "Η συσκευή που δημιουργούσε τα αντίγραφα ασφαλείας σας έχει αποσυνδεθεί. Δημιουργήστε αντίγραφο τώρα για να συνεχίσετε από αυτή τη συσκευή.",
+  "chatBackup.olderOnServer": "Ο διακομιστής του Parley εμφανίζει παλαιότερο αντίγραφο ασφαλείας από το τελευταίο που δημιούργησε αυτή η συσκευή, γι’ αυτό πρέπει να δημιουργηθεί νέο τώρα.",
+  "chatBackup.backUpNow": "Δημιουργία αντιγράφου τώρα",
+  "chatBackup.preparing": "Κρυπτογράφηση των μηνυμάτων σας…",
+  "chatBackup.backingUp": "Δημιουργία αντιγράφου… {percent}",
+  "chatBackup.sent": "Στάλθηκαν {size}, κρυπτογραφημένα από άκρο σε άκρο",
+  "chatBackup.finishing": "Ολοκλήρωση…",
+  "chatBackup.doneToast": "Δημιουργήθηκε αντίγραφο ασφαλείας των συνομιλιών σας.",
+  "chatBackup.settings": "Αντίγραφο ασφαλείας",
+  "chatBackup.frequency": "Αυτόματο αντίγραφο ασφαλείας",
+  "chatBackup.daily": "Καθημερινά",
+  "chatBackup.dailySub": "Μία φορά την ημέρα, ενώ το Parley είναι ανοιχτό",
+  "chatBackup.weekly": "Εβδομαδιαία",
+  "chatBackup.weeklySub": "Μία φορά την εβδομάδα, ενώ το Parley είναι ανοιχτό",
+  "chatBackup.monthly": "Μηνιαία",
+  "chatBackup.monthlySub": "Μία φορά τον μήνα, ενώ το Parley είναι ανοιχτό",
+  "chatBackup.off": "Ανενεργό",
+  "chatBackup.offSub": "Μόνο όταν πατάτε «Δημιουργία αντιγράφου τώρα»",
+  "chatBackup.videos": "Συμπερίληψη βίντεο",
+  "chatBackup.videosOn": "Τα βίντεο παίζουν σε νέο τηλέφωνο",
+  "chatBackup.videosOff": "Τα βίντεο παραμένουν κλειδωμένα σε νέο τηλέφωνο",
+  "chatBackup.wifi": "Αντίγραφο ασφαλείας μόνο μέσω Wi-Fi",
+  "chatBackup.wifiOn": "Τα αυτόματα αντίγραφα περιμένουν Wi-Fi",
+  "chatBackup.wifiOff": "Τα αυτόματα αντίγραφα χρησιμοποιούν και δεδομένα κινητής",
+  "chatBackup.settingsNote": "Ένα αντίγραφο ασφαλείας περιέχει το κείμενο των μηνυμάτων σας και τα κλειδιά για τις φωτογραφίες, τα βίντεο και τα έγγραφά σας. Τα ίδια τα αρχεία μένουν στον διακομιστή του Parley, κρυπτογραφημένα, ώστε το αντίγραφο να παραμένει μικρό.",
+  "chatBackup.protection": "Κρυπτογράφηση από άκρο σε άκρο",
+  "chatBackup.byKey": "Προστατεύεται με κλειδί ανάκτησης",
+  "chatBackup.byKeySub": "Το κλειδί σας των 64 ψηφίων το ανοίγει",
+  "chatBackup.byPasskey": "Προστατεύεται με κλειδί πρόσβασης",
+  "chatBackup.byPasskeySub": "Το δακτυλικό αποτύπωμα, το πρόσωπο ή το κλείδωμα οθόνης το ανοίγει",
+  "chatBackup.protectionNote": "Το Parley δεν μπορεί να ανοίξει το αντίγραφο ασφαλείας σας ούτε να επαναφέρει το κλειδί του. Χωρίς το κλειδί ή το κλειδί πρόσβασής σας, το αντίγραφο δεν μπορεί να επαναφερθεί.",
+  "chatBackup.changeTitle": "Αλλαγή προστασίας",
+  "chatBackup.changeKey": "Αλλαγή κλειδιού ανάκτησης",
+  "chatBackup.changeKeySub": "Αποκτήστε νέο κλειδί. Το παλιό σταματά να λειτουργεί.",
+  "chatBackup.usePasskey": "Χρήση κλειδιού πρόσβασης",
+  "chatBackup.usePasskeySub": "Ξεκλειδώστε το με δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης",
+  "chatBackup.useKey": "Χρήση κλειδιού ανάκτησης",
+  "chatBackup.useKeySub": "Ένα κλειδί 64 ψηφίων που λειτουργεί σε οποιοδήποτε τηλέφωνο",
+  "chatBackup.changeNote": "Το αντίγραφο ασφαλείας σας κρυπτογραφείται αμέσως ξανά. Η παλιά προστασία παύει να λειτουργεί μόλις γίνει αυτό.",
+  "chatBackup.restoreRow": "Επαναφορά από αντίγραφο ασφαλείας",
+  "chatBackup.restoreRowSub": "Επαναφέρετε μηνύματα από το αντίγραφο ασφαλείας σε αυτή τη συσκευή",
+  "chatBackup.fileGroup": "Αρχείο αντιγράφου ασφαλείας",
+  "chatBackup.fileRow": "Αρχείο αντιγράφου ασφαλείας",
+  "chatBackup.turnOff": "Απενεργοποίηση αντιγράφου ασφαλείας",
+  "chatBackup.turnOffSub": "Διαγράφει το αντίγραφο ασφαλείας από τον διακομιστή του Parley",
+  "chatBackup.turnOffTitle": "Απενεργοποίηση αντιγράφου ασφαλείας συνομιλιών;",
+  "chatBackup.turnOffBody": "Το αντίγραφο ασφαλείας σας διαγράφεται τώρα από τον διακομιστή του Parley. Τα μηνύματα στις συσκευές σας παραμένουν.",
+  "chatBackup.turnOffAction": "Απενεργοποίηση",
+  "chatBackup.turnedOff": "Το αντίγραφο ασφαλείας συνομιλιών είναι απενεργοποιημένο. Το αντίγραφό σας διαγράφηκε.",
+  "chatBackup.protectTitle": "Προστατέψτε το αντίγραφο ασφαλείας σας",
+  "chatBackup.protectBody": "Επιλέξτε τι ανοίγει το αντίγραφο ασφαλείας σας. Το Parley δεν μπορεί να το ανοίξει ούτε να το επαναφέρει για εσάς.",
+  "chatBackup.passkeyOption": "Κλειδί πρόσβασης",
+  "chatBackup.passkeyOptionSub": "Το δακτυλικό αποτύπωμα, το πρόσωπο ή το κλείδωμα οθόνης σας. Ιδανικό όταν τα κλειδιά πρόσβασής σας μεταφέρονται μαζί σας σε νέο τηλέφωνο.",
+  "chatBackup.passkeyNo": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να κλειδώσει αντίγραφο ασφαλείας με κλειδί πρόσβασης.",
+  "chatBackup.keyOption": "Κλειδί ανάκτησης 64 ψηφίων",
+  "chatBackup.keyOptionSub": "Σημειώστε το ή κρατήστε το σε διαχειριστή κωδικών. Λειτουργεί σε οποιοδήποτε τηλέφωνο.",
+  "chatBackup.recommended": "Προτεινόμενο",
+  "chatBackup.continue": "Συνέχεια",
+  "chatBackup.keyTitle": "Το κλειδί ανάκτησής σας",
+  "chatBackup.keyBody": "Σημειώστε το ή αποθηκεύστε το σε ασφαλές μέρος, μακριά από αυτό το τηλέφωνο. Θα το χρειαστείτε για να επαναφέρετε τις συνομιλίες σας και το Parley δεν μπορεί να το εμφανίσει ξανά.",
+  "chatBackup.keyAria": "Κλειδί ανάκτησης, 16 ομάδες των 4 ψηφίων",
+  "chatBackup.copy": "Αντιγραφή",
+  "chatBackup.copied": "Το κλειδί αντιγράφηκε. Επικολλήστε το σε ασφαλές μέρος.",
+  "chatBackup.download": "Αποθήκευση ως αρχείο",
+  "chatBackup.saved": "Το αποθήκευσα",
+  "chatBackup.group": "Ομάδα {n}",
+  "chatBackup.groupDigits": "Ομάδα {n}: {digits}",
+  "chatBackup.confirmTitle": "Επιβεβαιώστε το κλειδί σας",
+  "chatBackup.confirmBody": "Πληκτρολογήστε τις ομάδες {a} και {b} του κλειδιού ανάκτησης, για να βεβαιωθείτε ότι το έχετε.",
+  "chatBackup.confirmWrong": "Αυτό δεν ταιριάζει με το κλειδί σας. Ελέγξτε αυτές τις δύο ομάδες και δοκιμάστε ξανά.",
+  "chatBackup.showAgain": "Εμφάνιση κλειδιού",
+  "chatBackup.confirm": "Ενεργοποίηση αντιγράφου ασφαλείας",
+  "chatBackup.confirmChange": "Χρήση του νέου κλειδιού",
+  "chatBackup.passkeyWaiting": "Χρησιμοποιήστε το κλειδί πρόσβασής σας για να κλειδώσετε το αντίγραφο ασφαλείας…",
+  "chatBackup.passkeyName": "Αντίγραφο ασφαλείας συνομιλιών",
+  "chatBackup.keyFileTitle": "Αντίγραφο ασφαλείας συνομιλιών Parley: κλειδί ανάκτησης για @{handle}",
+  "chatBackup.keyFileNote": "Φυλάξτε το σε ασφαλές μέρος, μακριά από το τηλέφωνό σας. Ανοίγει το αντίγραφο ασφαλείας των συνομιλιών σας και το Parley δεν μπορεί να το επαναφέρει.",
+  "chatBackup.restoreTitle": "Επαναφορά των συνομιλιών σας",
+  "chatBackup.restoreFrom": "Αντίγραφο ασφαλείας από {when}",
+  "chatBackup.restoreSize": "{size}, δημιουργήθηκε στη συσκευή {device}",
+  "chatBackup.restoreBody": "Εισαγάγετε το κλειδί ανάκτησης που αποθηκεύσατε όταν ενεργοποιήσατε το αντίγραφο ασφαλείας.",
+  "chatBackup.restorePasskeyBody": "Αυτό το αντίγραφο ασφαλείας είναι κλειδωμένο με κλειδί πρόσβασης. Χρησιμοποιήστε το για να επαναφέρετε τις συνομιλίες σας.",
+  "chatBackup.keyLabel": "Κλειδί ανάκτησης",
+  "chatBackup.keyPlaceholder": "64 ψηφία",
+  "chatBackup.keyCount": "{count} από 64 ψηφία",
+  "chatBackup.restore": "Επαναφορά",
+  "chatBackup.restorePasskey": "Επαναφορά με κλειδί πρόσβασης",
+  "chatBackup.notNow": "Όχι τώρα",
+  "chatBackup.checking": "Έλεγχος του κλειδιού σας…",
+  "chatBackup.downloading": "{got} από {total}",
+  "chatBackup.restoring": "Επαναφορά… {percent}",
+  "chatBackup.restoredTitle": "Οι συνομιλίες επαναφέρθηκαν",
+  "chatBackup.restored_one": "{count} μήνυμα επαναφέρθηκε από το αντίγραφο ασφαλείας σας.",
+  "chatBackup.restored_other": "{count} μηνύματα επαναφέρθηκαν από το αντίγραφο ασφαλείας σας.",
+  "chatBackup.restoredNone": "Όλα στο αντίγραφο ασφαλείας σας υπήρχαν ήδη σε αυτή τη συσκευή.",
+  "chatBackup.restoredNote": "Ένα μήνυμα που έφτασε μετά από {when} εμφανίζει «Αναμονή για αυτό το μήνυμα» μέχρι να πατήσετε Ζητήστε ξανά, ώστε το τηλέφωνο του αποστολέα να το στείλει ξανά.",
+  "chatBackup.close": "Τέλος",
+  "chatBackup.unlockTitle": "Αντίγραφο ασφαλείας από αυτή τη συσκευή",
+  "chatBackup.unlockBody": "Εισαγάγετε το κλειδί ανάκτησης μία φορά, ώστε αυτή η συσκευή να μπορεί να δημιουργεί τα αντίγραφα ασφαλείας σας.",
+  "chatBackup.unlockPasskeyBody": "Χρησιμοποιήστε το κλειδί πρόσβασής σας μία φορά, ώστε αυτή η συσκευή να μπορεί να δημιουργεί τα αντίγραφα ασφαλείας σας.",
+  "chatBackup.unlock": "Συνέχεια",
+  "chatBackup.unlockPasskey": "Χρήση κλειδιού πρόσβασης",
+  "chatBackup.offerOther": "Μπορείτε επίσης να εγκρίνετε αυτή τη συσκευή από ένα τηλέφωνο ή υπολογιστή που είναι συνδεδεμένος.",
+  "back": "Επιστροφή στις ρυθμίσεις",
+  "title": "Ρυθμίσεις",
   "section.account": "Λογαριασμός",
   "section.privacy": "Απόρρητο",
   "section.devices": "Συνδεδεμένες συσκευές",
   "section.chats": "Συνομιλίες",
   "section.notifications": "Ειδοποιήσεις",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Προσβασιμότητα",
   "section.storage": "Τα δεδομένα σας",
   "section.help": "Βοήθεια και πληροφορίες",
@@ -127,6 +229,26 @@ export const el: Translation<typeof en> = {
   "profile.hint": "Πατήστε το όνομα, τη γραμμή σας ή το banner σας για να το αλλάξετε.",
   "profile.bannerUpdated": "Το banner ενημερώθηκε",
   "profile.bannerRemoved": "Το banner αφαιρέθηκε",
+  "qr.open": "Κωδικός QR",
+  "qr.title": "Κωδικός QR",
+  "qr.mine": "Ο κωδικός μου",
+  "qr.scan": "Σάρωση κωδικού",
+  "qr.contact": "Επαφή Parley",
+  "qr.codeLabel": "Κωδικός QR για μήνυμα στον/στην {name} στο Parley",
+  "qr.private": "Ο κωδικός QR σας είναι ιδιωτικός. Όποιος τον λάβει από εσάς μπορεί να τον σαρώσει για να σας στείλει μήνυμα, ακόμη κι αν μόνο οι επαφές σας μπορούν να σας στέλνουν μηνύματα.",
+  "qr.copyLink": "Αντιγραφή συνδέσμου",
+  "qr.copied": "Ο σύνδεσμος αντιγράφηκε",
+  "qr.shareText": "Στείλτε μήνυμα στον/στην {name} στο Parley",
+  "qr.reset": "Επαναφορά κωδικού QR",
+  "qr.resetTitle": "Επαναφορά του κωδικού QR σας;",
+  "qr.resetBody": "Ο τρέχων κωδικός QR και ο σύνδεσμός σας θα σταματήσουν να λειτουργούν. Όποιος τα έχει θα χρειαστεί τον νέο σας κωδικό.",
+  "qr.resetAction": "Επαναφορά",
+  "qr.resetDone": "Έγινε επαναφορά του κωδικού QR",
+  "qr.pointCamera": "Στρέψτε την κάμερα σε έναν κωδικό QR του Parley",
+  "qr.scanHint": "Σαρώστε τον κωδικό QR του Parley κάποιου για να δείτε ποιος είναι και να του στείλετε μήνυμα.",
+  "qr.fromPhoto": "Σάρωση από φωτογραφία",
+  "qr.scanAgain": "Νέα σάρωση",
+  "qr.reading": "Ανάγνωση φωτογραφίας…",
   "bump.open": "Bump για κοινοποίηση",
   "bump.title": "Bump για κοινοποίηση",
   "bump.listenTitle": "Ακουμπήστε τα τηλέφωνα μεταξύ τους",
@@ -183,7 +305,7 @@ export const el: Translation<typeof en> = {
   "twoStep.passwordLabel": "Κωδικός πρόσβασης για απενεργοποίηση της επαλήθευσης σε δύο βήματα",
   "twoStep.turnOff": "Απενεργοποίηση",
   "twoStep.turnOffButton": "Απενεργοποίηση επαλήθευσης σε δύο βήματα",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Προσθέστε αυτό το κλειδί σε μια εφαρμογή ταυτοποίησης και μετά εισαγάγετε τον εξαψήφιο κωδικό που εμφανίζει.",
   "twoStep.copyKey": "Αντιγραφή κλειδιού ρύθμισης",
   "twoStep.keyCopied": "Το κλειδί ρύθμισης αντιγράφηκε",
   "twoStep.codePlaceholder": "Εξαψήφιος κωδικός",
@@ -215,17 +337,27 @@ export const el: Translation<typeof en> = {
   "visibility.nobody": "Κανείς",
   "privacy.lastSeen": "Τελευταία εμφάνιση στο διαδίκτυο",
   "privacy.lastSeenQuestion": "Ποιος μπορεί να βλέπει πότε ήσασταν τελευταία φορά online",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Αν επιλέξετε «Κανένας», δεν βλέπετε ούτε εσείς την τελευταία εμφάνιση των άλλων.",
   "privacy.photo": "Φωτογραφία προφίλ",
   "privacy.photoQuestion": "Ποιος μπορεί να βλέπει τη φωτογραφία προφίλ σας",
   "privacy.about": "Σχετικά",
   "privacy.aboutQuestion": "Ποιος μπορεί να βλέπει τη γραμμή σας «σχετικά»",
   "privacy.groups": "Ομάδες",
   "privacy.groupsQuestion": "Ποιος μπορεί να σας προσθέσει σε ομάδες",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Όποιος δεν μπορεί να σας προσθέσει μπορεί να σας στείλει αντί γι’ αυτό έναν σύνδεσμο συμμετοχής.",
   "privacy.calls": "Κλήσεις",
+  "privacy.callFiltering": "Κλήσεις από άγνωστα άτομα",
+  "privacy.callFilteringNote": "Οι κλήσεις από τις επαφές σας χτυπούν πάντα.",
+  "privacy.filterNever": "Κανονικό κουδούνισμα",
+  "privacy.filterNeverSub": "Οι κλήσεις από όποιον μπορεί να σας καλέσει χτυπούν κανονικά.",
+  "privacy.filterAsk": "Ερώτηση για τον λόγο της κλήσης",
+  "privacy.filterAskSub": "Λένε ποιοι είναι και γιατί καλούν πριν χτυπήσει.",
   "privacy.silenceCalls": "Σίγαση άγνωστων καλούντων",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Δεν χτυπούν και εμφανίζονται ως αναπάντητες κλήσεις.",
+  "privacy.protectIp": "Προστασία διεύθυνσης IP στις κλήσεις",
+  "privacy.protectIpSub": "Οι κλήσεις περνούν από τον ενδιάμεσο διακομιστή του Parley, ώστε η διεύθυνση IP σας να μένει κρυφή.",
+  "privacy.cameraEffects": "Να επιτρέπονται τα εφέ κάμερας",
+  "privacy.cameraEffectsSub": "Φίλτρα και φόντα στις βιντεοκλήσεις.",
   "privacy.messages": "Μηνύματα",
   "privacy.readReceipts": "Αποδείξεις ανάγνωσης",
   "privacy.readReceiptsSub": "Μπλε σημάδια όταν έχετε διαβάσει ένα μήνυμα",
@@ -268,11 +400,14 @@ export const el: Translation<typeof en> = {
   "chats.timerOffSub": "Ανενεργό. Οι νέες συνομιλίες κρατούν τα μηνύματά τους",
   "chats.timerOn": "Οι νέες συνομιλίες ξεκινούν με {length}",
   "chats.timerOff": "Οι νέες συνομιλίες κρατούν τα μηνύματά τους",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Κάθε συνομιλία μπορεί να αλλάξει τον δικό της χρονοδιακόπτη από την οθόνη πληροφοριών της.",
   "chats.archive": "Αρχειοθέτηση",
   "chats.keepArchived": "Διατήρηση των συνομιλιών αρχειοθετημένων",
   "chats.keepArchivedOn": "Τα νέα μηνύματα δεν τις βγάζουν από το αρχείο",
   "chats.keepArchivedOff": "Τα νέα μηνύματα τις επαναφέρουν",
+  "chats.showUpdates": "Εμφάνιση ενημερώσεων",
+  "chats.showUpdatesOn": "Οι ενημερώσεις εμφανίζονται στη λίστα συνομιλιών σας",
+  "chats.showUpdatesOff": "Οι ενημερώσεις είναι κρυφές από τη λίστα συνομιλιών σας",
   "chats.links": "Σύνδεσμοι",
   "chats.linkPreviews": "Προεπισκοπήσεις συνδέσμων",
   "chats.linkPreviewsOn": "Κάρτες για συνδέσμους ιστού στις συνομιλίες",
@@ -280,8 +415,8 @@ export const el: Translation<typeof en> = {
   "chats.voiceTranscripts": "Μεταγραφές φωνητικών μηνυμάτων",
   "chats.voiceTranscriptsOn": "Τα φωνητικά μηνύματα αποστέλλονται με γραπτή εκδοχή.",
   "chats.voiceTranscriptsOff": "Τα φωνητικά μηνύματα αποστέλλονται χωρίς γραπτή εκδοχή.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Το Chrome και το Edge στέλνουν τον ήχο στη δική τους υπηρεσία ομιλίας. Άλλα προγράμματα περιήγησης δεν στέλνουν κείμενο.",
+  "chats.linkPreviewsNote": "Ο διακομιστής του Parley ανακτά κάθε σύνδεσμο μία φορά για να δημιουργήσει την κάρτα του.",
   "chats.history": "Ιστορικό",
   "chats.clearAll": "Εκκαθάριση όλων των συνομιλιών",
   "chats.clearAllSub": "Αδειάζει κάθε συνομιλία. Οι συνομιλίες μένουν στη λίστα σας.",
@@ -301,6 +436,7 @@ export const el: Translation<typeof en> = {
   "locked.changePinSub": "Το PIN που ανοίγει κάθε κλειδωμένη συνομιλία",
   "locked.turnOff": "Απενεργοποίηση κλειδώματος συνομιλιών",
   "locked.turnOffSub": "Ξεκλειδώνει κάθε συνομιλία και ξεχνά το PIN",
+  "locked.note": "Το Κλείδωμα συνομιλίας κρατά τις συνομιλίες μακριά από τα βλέμματα στις οθόνες σας, και οι ειδοποιήσεις τους δεν δείχνουν ονόματα ή κείμενο. Οι κλειδωμένες συνομιλίες είναι κρυπτογραφημένες από άκρο σε άκρο όπως κάθε άλλη συνομιλία· το PIN απλώς τις κρύβει σε αυτή τη συσκευή.",
   "locked.currentPin": "Εισαγάγετε το τρέχον PIN σας",
   "locked.currentPinHint": "Αυτό που χρησιμοποιείτε για να ανοίγετε τις κλειδωμένες συνομιλίες.",
   "locked.newPin": "Επιλέξτε νέο PIN",
@@ -315,6 +451,13 @@ export const el: Translation<typeof en> = {
   "notify.pushOff": "Οι ειδοποιήσεις είναι ανενεργές σε αυτό το πρόγραμμα περιήγησης",
   "notify.closedOn": "Ενεργό σε αυτό το πρόγραμμα περιήγησης, ακόμη και όταν το Parley είναι κλειστό",
   "notify.closedOff": "Λάβετε μηνύματα και κλήσεις σε αυτό το πρόγραμμα περιήγησης όταν το Parley είναι κλειστό",
+  "notify.testAlert": "Αποστολή δοκιμαστικής ειδοποίησης",
+  "notify.testAlertSub": "Στέλνεται μία σε καθεμία από τις συσκευές σας",
+  "notify.testAlertOff": "Ενεργοποιήστε πρώτα τις ειδοποιήσεις παραπάνω",
+  "notify.testAlertSend": "Αποστολή",
+  "notify.testSent": "Η δοκιμαστική ειδοποίηση στάλθηκε. Θα πρέπει να φτάσει σε λίγα δευτερόλεπτα.",
+  "notify.testNone": "Δεν έχει ρυθμιστεί ακόμη καμία συσκευή για ειδοποιήσεις.",
+  "notify.testBody": "Οι ειδοποιήσεις λειτουργούν σε αυτή τη συσκευή.",
   "notify.blocked": "Αποκλεισμένο στις ρυθμίσεις ιστοτόπων του προγράμματος περιήγησης",
   "notify.closedUnsupported": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να δείξει ειδοποιήσεις όταν το Parley είναι κλειστό",
   "notify.messages": "Μηνύματα",
@@ -323,99 +466,7 @@ export const el: Translation<typeof en> = {
   "notify.groupsSub": "Νέα μηνύματα σε ομάδες και ανακοινώσεις",
   "notify.calls": "Κλήσεις",
   "notify.callsSub": "Εισερχόμενες φωνητικές και βιντεοκλήσεις",
-  "notify.previews": "Εμφάνιση προεπισκοπήσεων",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Ήχοι",
-  "notify.soundsSub": "Ένας ήχος με κάθε ειδοποίηση",
-  "notify.permGranted": "Ενεργό όσο το Parley είναι ανοιχτό σε άλλη καρτέλα",
-  "notify.permUnsupported": "Δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης",
-  "notify.permDefault": "Επιτρέψτε τις ειδοποιήσεις για να εμφανίζονται όταν είστε αλλού",
-  "notify.desktop": "Ειδοποιήσεις επιφάνειας εργασίας",
-  "notify.allow": "Να επιτραπεί",
-  "notify.on": "Ενεργές",
-  "notify.off": "Ανενεργές",
-  "notify.closed": "Ειδοποιήσεις όταν το Parley είναι κλειστό",
-  "notify.sendFor": "Στείλτε μου ειδοποιήσεις για",
-  "notify.tone": "Ήχος μηνυμάτων",
-  "notify.play": "Αναπαραγωγή {tone}",
-  "notify.toneOn": "Ακούγεται όταν φτάνει μήνυμα ενώ το Parley είναι ανοιχτό, εκτός αν αυτή η συνομιλία είναι στην οθόνη ή σε σίγαση.",
-  "notify.toneOff": "Οι ήχοι είναι ανενεργοί, οπότε τα μηνύματα φτάνουν χωρίς ήχο. Ενεργοποιήστε τους Ήχους παραπάνω για να ακούσετε αυτόν τον ήχο.",
-  "notify.footer": "Οι ειδοποιήσεις επιφάνειας εργασίας εμφανίζονται όσο το Parley είναι ανοιχτό σε καρτέλα στο παρασκήνιο. Οι ειδοποιήσεις όταν το Parley είναι κλειστό ορίζονται ανά πρόγραμμα περιήγησης. Στο iPhone και στο iPad, προσθέστε πρώτα το Parley στην αρχική οθόνη σας και μετά ενεργοποιήστε τις εκεί.",
-  "tone.glass": "Γυαλί",
-  "tone.glassHint": "Δύο φωτεινά χτυπήματα",
-  "tone.pop": "Ποπ",
-  "tone.popHint": "Ένας γρήγορος ανερχόμενος ήχος",
-  "tone.chime": "Κουδούνι",
-  "tone.chimeHint": "Τρεις ανερχόμενες νότες",
-  "tone.drop": "Σταγόνα",
-  "tone.dropHint": "Μια πέφτουσα σταγόνα νερού",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Αποθηκευμένα για τον λογαριασμό σας",
-  "storage.chats": "Συνομιλίες",
-  "storage.texts": "Μηνύματα κειμένου",
-  "storage.media": "Φωτογραφίες, φωνητικά μηνύματα και αυτοκόλλητα",
-  "storage.documents": "Έγγραφα",
-  "storage.none": "Κανένα",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Ενημερώσεις κατάστασης",
-  "storage.statusesValue": "{mine} δικές σας · {others} από άλλους",
-  "storage.calls": "Εγγραφές ιστορικού κλήσεων",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Κίνηση και αντίθεση",
-  "a11y.reduceMotion": "Μείωση κίνησης",
-  "a11y.reduceMotionSub": "Απενεργοποιεί τις περισσότερες κινούμενες εικόνες",
-  "a11y.highContrast": "Υψηλή αντίθεση",
-  "a11y.highContrastSub": "Πιο έντονα περιγράμματα και κείμενο",
-  "a11y.textSize": "Μέγεθος κειμένου",
-  "a11y.sizeDefault": "Προεπιλεγμένο",
-  "a11y.sizeLarger": "Μεγαλύτερο",
-  "a11y.sizeLargest": "Το μεγαλύτερο",
-  "a11y.textNote": "Το κείμενο μεγαλώνει σε όλη την εφαρμογή.",
-  "help.shortcutsSub": "Αναζήτηση, νέα συνομιλία, αρχειοθετημένες, αποστολή",
-  "help.questions": "Συχνές ερωτήσεις",
-  "help.q1": "Πώς βρίσκω κάποιον;",
-  "help.a1": "Πατήστε το κουμπί σύνταξης στις Συνομιλίες και αναζητήστε με όνομα, όνομα χρήστη ή αριθμό τηλεφώνου. Κάποιος εμφανίζεται μόνο αν έχει λογαριασμό στο Parley.",
-  "help.q2": "Πώς ξεκινάω μια ομάδα;",
-  "help.a2": "Πατήστε το κουμπί σύνταξης, επιλέξτε Νέα ομάδα, επιλέξτε άτομα και μετά δώστε της όνομα.",
-  "help.q3": "Τι είναι οι κοινότητες;",
-  "help.a3": "Μια κοινότητα περιλαμβάνει ένα κανάλι ανακοινώσεων στο οποίο δημοσιεύουν μόνο οι διαχειριστές της, και όσες ομάδες ξεκινήσουν τα μέλη της. Συμμετάσχετε σε μία από την ενότητα Κοινότητες.",
-  "help.q4": "Πώς λειτουργούν οι προγραμματισμένες κλήσεις;",
-  "help.q5": "Πώς λειτουργούν οι ομαδικές κλήσεις;",
-  "help.q6": "Πώς κρύβω μια συνομιλία;",
-  "help.a6": "Ανοίξτε την οθόνη πληροφοριών της και ενεργοποιήστε το Κλείδωμα συνομιλίας. Μεταφέρεται στις Κλειδωμένες συνομιλίες στην κορυφή των Συνομιλιών, που ανοίγουν με το PIN σας.",
-  "help.version": "Parley {version}",
-  "home.pick": "Επιλέξτε μια ενότητα για να δείτε και να αλλάξετε τις ρυθμίσεις της.",
-  "chats.theme": "Θέμα συνομιλίας",
-  "wallpaper.plain": "Απλό",
-  "wallpaper.photo": "Η φωτογραφία σας",
-  "wallpaper.upload": "Μεταφόρτωση φωτογραφίας",
-  "wallpaper.change": "Αλλαγή φωτογραφίας",
-  "wallpaper.uploading": "Μεταφόρτωση φωτογραφίας…",
-  "wallpaper.photoSet": "Η φωτογραφία ορίστηκε ως θέμα συνομιλίας",
-  "wallpaper.photoRemoved": "Η φωτογραφία αφαιρέθηκε",
-  "wallpaper.remove": "Αφαίρεση φωτογραφίας",
-  "privacy.seen": "Τι βλέπουν οι άλλοι",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Οποιοσδήποτε στο Parley",
-  "privacy.contactsSub": "Άτομα με τα οποία έχετε συνομιλήσει ή μιλήσει",
-  "privacy.hiddenSub": "Κρυφό από όλους",
-  "privacy.noAddSub": "Κανείς δεν μπορεί να σας προσθέσει",
-  "privacy.photoNote": "Όσοι δεν μπορούν να δουν τη φωτογραφία σας βλέπουν τα αρχικά σας.",
-  "privacy.blockedTitle": "Αποκλεισμένοι",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Για να αποκλείσετε κάποιον, ανοίξτε τις πληροφορίες της συνομιλίας του.",
-  "privacy.unblock": "Άρση αποκλεισμού",
-  "privacy.unblockName": "Άρση αποκλεισμού του/της {name}",
-  "notify.style": "Στυλ ειδοποίησης",
-  "notify.reactions": "Αντιδράσεις",
-  "notify.reactionsSub": "Όταν κάποιος αντιδρά στο μήνυμά σας",
-  "chats.callLog": "Ιστορικό κλήσεων",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Το ιστορικό κλήσεων διατηρείται έως ότου διαγραφεί",
-  "chats.callLogOn": "Τα αρχεία κλήσεων διαγράφονται μετά από {length}",
-  "chats.fullQuality": "Αποστολή φωτογραφιών σε πλήρη ποιότητα",
-  "chats.fullQualitySub": "Οι φωτογραφίες διατηρούν το μέγεθος και τις λεπτομέρειές τους",
+  "clockOff": "Το ρολόι της συσκευής σας πάει {minutes} λεπτά λάθος, οπότε οι ώρες στα μηνύματα που στέλνετε ενδέχεται να είναι λανθασμένες. Ενεργοποιήστε την αυτόματη ημερομηνία και ώρα στις ρυθμίσεις της συσκευής σας.",
   "appLock.title": "Κλείδωμα εφαρμογής",
   "appLock.note": "Ζητά PIN για να ανοίξει το Parley σε αυτή τη συσκευή. Δεν είναι το κλείδωμα του τηλεφώνου σας. Αποθηκεύεται μόνο σε αυτή τη συσκευή και κλειδώνει την οθόνη· οι συνομιλίες μένουν όπως είναι.",
   "appLock.onSub": "Ενεργό. Το Parley ζητά το PIN του αφού απομακρυνθείτε",
@@ -443,13 +494,61 @@ export const el: Translation<typeof en> = {
   "appLock.lockedTitle": "Το Parley είναι κλειδωμένο",
   "appLock.lockedSub": "Εισαγάγετε το PIN κλειδώματος εφαρμογής για να το ανοίξετε",
   "appLock.unlock": "Ξεκλείδωμα",
-  "clockOff": "Το ρολόι της συσκευής σας πάει {minutes} λεπτά λάθος, οπότε οι ώρες στα μηνύματα που στέλνετε ενδέχεται να είναι λανθασμένες. Ενεργοποιήστε την αυτόματη ημερομηνία και ώρα στις ρυθμίσεις της συσκευής σας.",
-  "home.invite": "Πρόσκληση φίλου",
-  "home.inviteSub": "Στείλε σε κάποιον τον σύνδεσμο του Parley",
-  "home.inviteText": "Έλα στο Parley μαζί μου",
-  "help.feedbackSub": "Πες στην ομάδα τι λειτουργεί και τι όχι",
-  "help.privacy": "Πολιτική απορρήτου",
-  "help.privacySub": "Πώς το Parley χειρίζεται τα δεδομένα σου",
+  "appLock.biometric": "Ξεκλείδωμα με δακτυλικό αποτύπωμα ή πρόσωπο",
+  "appLock.useBiometric": "Χρήση δακτυλικού αποτυπώματος ή προσώπου",
+  "appLock.biometricReason": "Ξεκλείδωμα του Parley",
+  "import.media.clear": "Εκκαθάριση πολυμέσων",
+  "import.media.clearTitle": "Να διαγραφούν τα πολυμέσα από όλες τις συσκευές σας;",
+  "import.media.clearText": "Οι φωτογραφίες, τα βίντεο και τα αρχεία αυτής της συνομιλίας θα αφαιρεθούν από όλες τις συσκευές σας. Τα μηνύματα παραμένουν.",
+  "import.media.clearConfirm": "Εκκαθάριση πολυμέσων",
+  "import.media.cleared": "Τα πολυμέσα διαγράφηκαν",
+  "chats.callLog": "Ιστορικό κλήσεων",
+  "chats.fullQuality": "Αποστολή φωτογραφιών σε πλήρη ποιότητα",
+  "chats.fullQualitySub": "Οι φωτογραφίες διατηρούν το μέγεθος και τις λεπτομέρειές τους",
+  "chats.callLogOff": "Το ιστορικό κλήσεων διατηρείται έως ότου διαγραφεί",
+  "chats.callLogOn": "Τα αρχεία κλήσεων διαγράφονται μετά από {length}",
+  "chats.callLogNote": "Οι παλαιότερες κλήσεις διαγράφονται αυτόματα.",
+  "notify.reactions": "Αντιδράσεις",
+  "notify.reactionsSub": "Όταν κάποιος αντιδρά στο μήνυμά σας",
+  "notify.previews": "Εμφάνιση προεπισκοπήσεων",
+  "notify.previewsSub": "Εμφάνιση του κειμένου των νέων μηνυμάτων στην ειδοποίηση",
+  "notify.sounds": "Ήχοι",
+  "notify.soundsSub": "Ένας ήχος με κάθε ειδοποίηση",
+  "notify.permGranted": "Ενεργό όσο το Parley είναι ανοιχτό σε άλλη καρτέλα",
+  "notify.permUnsupported": "Δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης",
+  "notify.permDefault": "Επιτρέψτε τις ειδοποιήσεις για να εμφανίζονται όταν είστε αλλού",
+  "notify.desktop": "Ειδοποιήσεις επιφάνειας εργασίας",
+  "notify.allow": "Να επιτραπεί",
+  "notify.on": "Ενεργές",
+  "notify.off": "Ανενεργές",
+  "notify.closed": "Ειδοποιήσεις όταν το Parley είναι κλειστό",
+  "notify.sendFor": "Στείλτε μου ειδοποιήσεις για",
+  "notify.tone": "Ήχος μηνυμάτων",
+  "notify.play": "Αναπαραγωγή {tone}",
+  "notify.toneOn": "Ακούγεται όταν φτάνει μήνυμα ενώ το Parley είναι ανοιχτό, εκτός αν αυτή η συνομιλία είναι στην οθόνη ή σε σίγαση.",
+  "notify.toneOff": "Οι ήχοι είναι ανενεργοί, οπότε τα μηνύματα φτάνουν χωρίς ήχο. Ενεργοποιήστε τους Ήχους παραπάνω για να ακούσετε αυτόν τον ήχο.",
+  "notify.footer": "Οι ειδοποιήσεις επιφάνειας εργασίας εμφανίζονται όσο το Parley είναι ανοιχτό σε καρτέλα στο παρασκήνιο. Οι ειδοποιήσεις όταν το Parley είναι κλειστό ορίζονται ανά πρόγραμμα περιήγησης. Στο iPhone και στο iPad, προσθέστε πρώτα το Parley στην αρχική οθόνη σας και μετά ενεργοποιήστε τις εκεί.",
+  "tone.glass": "Γυαλί",
+  "tone.glassHint": "Δύο φωτεινά χτυπήματα",
+  "tone.pop": "Ποπ",
+  "tone.popHint": "Ένας γρήγορος ανερχόμενος ήχος",
+  "tone.chime": "Κουδούνι",
+  "tone.chimeHint": "Τρεις ανερχόμενες νότες",
+  "tone.drop": "Σταγόνα",
+  "tone.dropHint": "Μια πέφτουσα σταγόνα νερού",
+  "tone.silent": "Αθόρυβο",
+  "tone.silentHint": "Χωρίς ήχο",
+  "storage.saved": "Αποθηκευμένα για τον λογαριασμό σας",
+  "storage.chats": "Συνομιλίες",
+  "storage.texts": "Μηνύματα κειμένου",
+  "storage.media": "Φωτογραφίες, φωνητικά μηνύματα και αυτοκόλλητα",
+  "storage.documents": "Έγγραφα",
+  "storage.none": "Κανένα",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Ενημερώσεις κατάστασης",
+  "storage.statusesValue": "{mine} δικές σας · {others} από άλλους",
+  "storage.calls": "Εγγραφές ιστορικού κλήσεων",
+  "storage.note": "Οι συνομιλίες βρίσκονται στον διακομιστή του Parley, γι’ αυτό κάθε συσκευή στην οποία συνδέεστε τις εμφανίζει.",
   "storage.sent": "Εστάλη",
   "storage.received": "Ελήφθη",
   "storage.mediaSent": "Εστάλησαν φωτογραφίες, βίντεο, φωνητικά μηνύματα και αρχεία",
@@ -457,313 +556,222 @@ export const el: Translation<typeof en> = {
   "storage.lessData": "Χρήση λιγότερων δεδομένων για κλήσεις",
   "storage.lessDataOn": "Χαμηλότερη ποιότητα, λιγότερα δεδομένα",
   "storage.lessDataOff": "Πλήρης ποιότητα",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Μειώνει την ποιότητα κλήσεων ώστε οι κλήσεις να χρησιμοποιούν λιγότερα δεδομένα κινητής.",
   "storage.usage": "Χρήση δικτύου",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Προστασία διεύθυνσης IP στις κλήσεις",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Να επιτρέπονται τα εφέ κάμερας",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Κλήσεις από άγνωστα άτομα",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Κανονικό κουδούνισμα",
-  "privacy.filterNeverSub": "Οι κλήσεις από όποιον μπορεί να σας καλέσει χτυπούν κανονικά.",
-  "privacy.filterAsk": "Ερώτηση για τον λόγο της κλήσης",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Μετράται από {date}. Οι κλήσεις δεν περιλαμβάνονται.",
+  "storage.resetUsage": "Επαναφορά στατιστικών",
+  "storage.power": "Εξοικονόμηση ενέργειας",
+  "storage.powerOff": "Ανενεργό",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Αυτόματο",
+  "storage.powerNote": "Σταματά τα περισσότερα εφέ κίνησης και εικόνες ώστε το Parley να καταναλώνει λιγότερη μπαταρία.",
+  "storage.powerAutoNote": "Ενεργοποιείται από μόνο του όταν η μπαταρία είναι κάτω από {percent} και δεν φορτίζει.",
+  "storage.powerAutoNow": "Ενεργό τώρα: η μπαταρία είναι στο {percent}.",
+  "storage.powerAutoUnknown": "Αυτό το πρόγραμμα περιήγησης δεν δηλώνει πόσο φορτισμένη είναι η μπαταρία, οπότε το Αυτόματο παραμένει ανενεργό εδώ.",
+  "a11y.motion": "Κίνηση και αντίθεση",
+  "a11y.reduceMotion": "Μείωση κίνησης",
+  "a11y.reduceMotionSub": "Απενεργοποιεί τις περισσότερες κινούμενες εικόνες",
+  "a11y.highContrast": "Υψηλή αντίθεση",
+  "a11y.highContrastSub": "Πιο έντονα περιγράμματα και κείμενο",
+  "a11y.textSize": "Μέγεθος κειμένου",
+  "a11y.sizeDefault": "Προεπιλεγμένο",
+  "a11y.sizeLarger": "Μεγαλύτερο",
+  "a11y.sizeLargest": "Το μεγαλύτερο",
+  "a11y.textNote": "Το κείμενο μεγαλώνει σε όλη την εφαρμογή.",
   "help.setupSub": "Το όνομα και η φωτογραφία σας, συνομιλίες για εισαγωγή και ειδοποιήσεις",
+  "help.shortcutsSub": "Αναζήτηση, νέα συνομιλία, αρχειοθετημένες, αποστολή",
+  "help.questions": "Συχνές ερωτήσεις",
+  "help.q1": "Πώς βρίσκω κάποιον;",
+  "help.a1": "Πατήστε το κουμπί σύνταξης στις Συνομιλίες και αναζητήστε με όνομα, όνομα χρήστη ή αριθμό τηλεφώνου. Κάποιος εμφανίζεται μόνο αν έχει λογαριασμό στο Parley.",
+  "help.q2": "Πώς ξεκινάω μια ομάδα;",
+  "help.a2": "Πατήστε το κουμπί σύνταξης, επιλέξτε Νέα ομάδα, επιλέξτε άτομα και μετά δώστε της όνομα.",
+  "help.q3": "Τι είναι οι κοινότητες;",
+  "help.a3": "Μια κοινότητα περιλαμβάνει ένα κανάλι ανακοινώσεων στο οποίο δημοσιεύουν μόνο οι διαχειριστές της, και όσες ομάδες ξεκινήσουν τα μέλη της. Συμμετάσχετε σε μία από την ενότητα Κοινότητες.",
+  "help.q4": "Πώς λειτουργούν οι προγραμματισμένες κλήσεις;",
   "help.a4": "Ανοίξτε τις Κλήσεις και πατήστε Προγραμματισμός ή πατήστε Προγραμματισμός στις πληροφορίες κάποιου. Επιλέξτε ποιον, μια μέρα και μια ώρα. Το Parley σας υπενθυμίζει πέντε λεπτά πριν και η κλήση ξεκινά από την κάρτα της στις Επερχόμενες.",
+  "help.q5": "Πώς λειτουργούν οι ομαδικές κλήσεις;",
   "help.a5": "Πατήστε το κουμπί κλήσης σε μια ομάδα. Μια φωνητική κλήση ή βιντεοκλήση καλεί όλους στην ομάδα που είναι διαθέσιμοι· μια φωνητική συνομιλία δεν καλεί κανέναν και οι άλλοι συμμετέχουν όποτε θέλουν. Οποιοσδήποτε στην ομάδα μπορεί να συμμετάσχει σε κλήση σε εξέλιξη από τη λωρίδα στο πάνω μέρος της συνομιλίας. Έως 16 άτομα.",
-  "locked.note": "Το Κλείδωμα συνομιλίας κρατά τις συνομιλίες μακριά από τα βλέμματα στις οθόνες σας, και οι ειδοποιήσεις τους δεν δείχνουν ονόματα ή κείμενο. Οι κλειδωμένες συνομιλίες είναι κρυπτογραφημένες από άκρο σε άκρο όπως κάθε άλλη συνομιλία· το PIN απλώς τις κρύβει σε αυτή τη συσκευή.",
-  "qr.open": "Κωδικός QR",
-  "qr.title": "Κωδικός QR",
-  "qr.mine": "Ο κωδικός μου",
-  "qr.scan": "Σάρωση κωδικού",
-  "qr.contact": "Επαφή Parley",
-  "qr.codeLabel": "Κωδικός QR για μήνυμα στον/στην {name} στο Parley",
-  "qr.private": "Ο κωδικός QR σας είναι ιδιωτικός. Όποιος τον λάβει από εσάς μπορεί να τον σαρώσει για να σας στείλει μήνυμα, ακόμη κι αν μόνο οι επαφές σας μπορούν να σας στέλνουν μηνύματα.",
-  "qr.copyLink": "Αντιγραφή συνδέσμου",
-  "qr.copied": "Ο σύνδεσμος αντιγράφηκε",
-  "qr.shareText": "Στείλτε μήνυμα στον/στην {name} στο Parley",
-  "qr.reset": "Επαναφορά κωδικού QR",
-  "qr.resetTitle": "Επαναφορά του κωδικού QR σας;",
-  "qr.resetBody": "Ο τρέχων κωδικός QR και ο σύνδεσμός σας θα σταματήσουν να λειτουργούν. Όποιος τα έχει θα χρειαστεί τον νέο σας κωδικό.",
-  "qr.resetAction": "Επαναφορά",
-  "qr.resetDone": "Έγινε επαναφορά του κωδικού QR",
-  "qr.pointCamera": "Στρέψτε την κάμερα σε έναν κωδικό QR του Parley",
-  "qr.scanHint": "Σαρώστε τον κωδικό QR του Parley κάποιου για να δείτε ποιος είναι και να του στείλετε μήνυμα.",
-  "qr.fromPhoto": "Σάρωση από φωτογραφία",
-  "qr.scanAgain": "Νέα σάρωση",
-  "qr.reading": "Ανάγνωση φωτογραφίας…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "Πώς κρύβω μια συνομιλία;",
+  "help.a6": "Ανοίξτε την οθόνη πληροφοριών της και ενεργοποιήστε το Κλείδωμα συνομιλίας. Μεταφέρεται στις Κλειδωμένες συνομιλίες στην κορυφή των Συνομιλιών, που ανοίγουν με το PIN σας.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Επιλέξτε μια ενότητα για να δείτε και να αλλάξετε τις ρυθμίσεις της.",
+  "chats.theme": "Θέμα συνομιλίας",
+  "wallpaper.plain": "Απλό",
+  "wallpaper.photo": "Η φωτογραφία σας",
+  "wallpaper.upload": "Μεταφόρτωση φωτογραφίας",
+  "wallpaper.change": "Αλλαγή φωτογραφίας",
+  "wallpaper.uploading": "Μεταφόρτωση φωτογραφίας…",
+  "wallpaper.photoSet": "Η φωτογραφία ορίστηκε ως θέμα συνομιλίας",
+  "wallpaper.photoRemoved": "Η φωτογραφία αφαιρέθηκε",
+  "wallpaper.remove": "Αφαίρεση φωτογραφίας",
+  "privacy.seen": "Τι βλέπουν οι άλλοι",
+  "privacy.seenNote": "Οι επαφές μου είναι άτομα με τα οποία έχετε συνομιλήσει ή μιλήσει στο τηλέφωνο.",
+  "privacy.everyoneSub": "Οποιοσδήποτε στο Parley",
+  "privacy.contactsSub": "Άτομα με τα οποία έχετε συνομιλήσει ή μιλήσει",
+  "privacy.hiddenSub": "Κρυφό από όλους",
+  "privacy.noAddSub": "Κανείς δεν μπορεί να σας προσθέσει",
+  "privacy.photoNote": "Όσοι δεν μπορούν να δουν τη φωτογραφία σας βλέπουν τα αρχικά σας.",
+  "privacy.blockedTitle": "Αποκλεισμένοι",
+  "privacy.blockedNote": "Τα αποκλεισμένα άτομα δεν μπορούν να σας στείλουν μήνυμα, να σας καλέσουν ή να δουν το προφίλ σας.",
+  "privacy.howToBlock": "Για να αποκλείσετε κάποιον, ανοίξτε τις πληροφορίες της συνομιλίας του.",
+  "privacy.unblock": "Άρση αποκλεισμού",
+  "privacy.unblockName": "Άρση αποκλεισμού του/της {name}",
+  "notify.style": "Στυλ ειδοποίησης",
+  "home.invite": "Πρόσκληση φίλου",
+  "home.inviteSub": "Στείλε σε κάποιον τον σύνδεσμο του Parley",
+  "home.inviteText": "Έλα στο Parley μαζί μου",
+  "help.feedbackSub": "Πες στην ομάδα τι λειτουργεί και τι όχι",
+  "help.privacy": "Πολιτική απορρήτου",
+  "help.privacySub": "Πώς το Parley χειρίζεται τα δεδομένα σου",
+  "section.manageStorage": "Διαχείριση αποθηκευτικού χώρου",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Όταν είναι απενεργοποιημένο, οι φωτογραφίες μικραίνουν πριν σταλούν.",
+  "storage.device": "Σε αυτή τη συσκευή",
+  "storage.manage": "Διαχείριση αποθηκευτικού χώρου",
+  "storage.manageSub": "{size} πολυμέσων σε αυτή τη συσκευή",
+  "storage.manageSubNone": "Δεν υπάρχουν ακόμη πολυμέσα σε αυτή τη συσκευή",
+  "storage.network": "Δίκτυο",
+  "autoDownload.title": "Αυτόματη λήψη πολυμέσων",
+  "autoDownload.mobile": "Όταν χρησιμοποιείτε δεδομένα κινητής",
+  "autoDownload.wifi": "Όταν είστε συνδεδεμένοι σε Wi-Fi",
+  "autoDownload.none": "Κανένα πολυμέσο",
+  "autoDownload.all": "Όλα τα πολυμέσα",
+  "autoDownload.photos": "Φωτογραφίες",
+  "autoDownload.audio": "Ήχος",
+  "autoDownload.videos": "Βίντεο",
+  "autoDownload.documents": "Έγγραφα",
+  "autoDownload.audioSub": "Φωνητικά μηνύματα και αρχεία ήχου",
+  "autoDownload.documentsSub": "Αποθηκεύονται σε αυτή τη συσκευή, ώστε να ανοίγουν αμέσως",
+  "autoDownload.note": "Τα δικά σας πολυμέσα εμφανίζονται πάντα. Οι υπολογιστές θεωρούνται πάντα Wi-Fi.",
+  "autoDownload.sheetNote": "Ό,τι είναι επιλεγμένο κατεβαίνει από μόνο του σε αυτό το δίκτυο. Τα υπόλοιπα περιμένουν ένα πάτημα.",
+  "quality.title": "Ποιότητα μεταφόρτωσης πολυμέσων",
+  "quality.row": "Φωτογραφίες και βίντεο",
+  "quality.standard": "Τυπική ποιότητα",
+  "quality.standardSub": "Μικρότερα και ταχύτερα στην αποστολή, ιδανικά για δεδομένα κινητής",
+  "quality.hd": "Ποιότητα HD",
+  "quality.hdSub": "Πιο καθαρά και περίπου τέσσερις φορές μεγαλύτερα",
+  "quality.note": "Κάθε φωτογραφία και βίντεο μπορεί να σταλεί και με την άλλη ρύθμιση: πατήστε HD πριν τη στείλετε.",
+  "manage.onDevice": "Πολυμέσα σε αυτή τη συσκευή",
+  "manage.legendMedia": "Πολυμέσα",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Χώρος αποθήκευσης που δίνει αυτό το πρόγραμμα περιήγησης στο Parley: {media} πολυμέσα, {other} άλλα δεδομένα, {free} ελεύθερα",
+  "manage.honest": "Η διαγραφή εδώ ελευθερώνει χώρο μόνο σε αυτή τη συσκευή. Τα αρχεία κατεβαίνουν ξανά όταν τα ανοίγετε.",
+  "manage.review": "Έλεγχος και διαγραφή στοιχείων",
+  "manage.large": "Μεγαλύτερα από 5 MB",
+  "manage.chats": "Συνομιλίες",
+  "manage.statuses": "Ενημερώσεις κατάστασης",
+  "manage.other": "Other media",
+  "manage.otherSub": "Από συνομιλίες που αυτό το πρόγραμμα περιήγησης δεν άνοιξε πρόσφατα",
+  "manage.count_one": "{count} αρχείο · {size}",
+  "manage.count_other": "{count} αρχεία · {size}",
+  "manage.files_one": "{count} αρχείο",
+  "manage.files_other": "{count} αρχεία",
+  "manage.emptyTitle": "Δεν υπάρχει ακόμη τίποτα εδώ",
+  "manage.emptyText": "Τα πολυμέσα που ανοίγετε αποθηκεύονται σε αυτή τη συσκευή, ώστε να μην κατεβαίνουν ποτέ δύο φορές.",
+  "manage.sort": "Ταξινόμηση",
+  "manage.largest": "Μεγαλύτερα",
+  "manage.newest": "Νεότερα",
+  "manage.selectAll": "Επιλογή όλων",
+  "manage.selectNone": "Αποεπιλογή όλων",
+  "manage.selected_one": "{count} επιλεγμένο · {size}",
+  "manage.selected_other": "{count} επιλεγμένα · {size}",
+  "manage.delete": "Διαγραφή από αυτή τη συσκευή",
+  "manage.deleteTitle_one": "Διαγραφή {count} αρχείου από αυτή τη συσκευή;",
+  "manage.deleteTitle_other": "Διαγραφή {count} αρχείων από αυτή τη συσκευή;",
+  "manage.deleteBody": "Παραμένουν στη συνομιλία. Κατεβαίνουν ξανά από τον διακομιστή του Parley όταν τα ανοίγετε.",
+  "manage.freeUp": "Ελευθέρωση χώρου",
+  "manage.freeUpTitle": "Ελευθέρωση {size};",
+  "manage.freeUpBody": "Τα μηνύματα παραμένουν. Οι φωτογραφίες, τα βίντεο, τα φωνητικά μηνύματα και τα έγγραφα αυτής της συνομιλίας φεύγουν από αυτή τη συσκευή και κατεβαίνουν ξανά όταν τα ανοίγετε.",
+  "manage.freed": "Ελευθερώθηκαν {size}",
+  "manage.pick": "Επιλογή: {name}",
+  "manage.chatEmpty": "Τίποτα από αυτή τη συνομιλία δεν βρίσκεται σε αυτή τη συσκευή",
+  "manage.back": "Πίσω στη Διαχείριση αποθηκευτικού χώρου",
+  "manage.file": "Αρχείο",
+  "section.payments": "Πληρωμές",
+  "home.paymentsSub": "Το UPI ID σας για αιτήματα πληρωμής",
+  "payments.yourId": "Το UPI ID σας",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Εισαγάγετε ένα UPI ID, όπως name@bank.",
+  "payments.nameLabel": "Όνομα που εμφανίζεται στους πληρωτές",
+  "payments.sealedNote": "Κρυπτογραφημένο μόνο για τις δικές σας συσκευές. Οι άλλοι το βλέπουν μόνο στις κάρτες πληρωμής που τους στέλνετε.",
+  "payments.saved": "Το UPI ID αποθηκεύτηκε",
+  "payments.cantSave": "Αυτή η συσκευή δεν μπορεί ακόμη να το αποθηκεύσει. Ανοίξτε το Parley σε μία από τις άλλες συσκευές σας και δοκιμάστε ξανά.",
+  "payments.emptyTitle": "Προσθέστε το UPI ID σας",
+  "payments.emptyBody": "Ώστε οι άλλοι να μπορούν να σας πληρώνουν από ένα αίτημα πληρωμής, στη δική τους εφαρμογή UPI. Είναι κρυπτογραφημένο για τις συσκευές σας· οι άλλοι το βλέπουν μόνο στις κάρτες που τους στέλνετε.",
+  "payments.add": "Προσθήκη UPI ID",
+  "payments.change": "Αλλαγή UPI ID",
+  "payments.shownAs": "Εμφανίζεται ως {name}",
+  "payments.idNote": "Τα αιτήματα πληρωμής που στέλνετε περιέχουν αυτό το UPI ID, κρυπτογραφημένο στην κάρτα.",
+  "payments.showQr": "Εμφάνιση του κωδικού QR UPI μου",
+  "payments.showQrSub": "Ένας κωδικός που μπορεί να σαρώσει οποιοσδήποτε για να σας πληρώσει",
+  "payments.qrLabel": "Κωδικός QR UPI για πληρωμή στον/στην {name}",
+  "payments.qrScan": "Σαρώστε με οποιαδήποτε εφαρμογή UPI για πληρωμή",
+  "payments.remove": "Αφαίρεση UPI ID",
+  "payments.removeTitle": "Αφαίρεση του UPI ID σας;",
+  "payments.removeBody": "Αφαιρείται από όλες τις συσκευές σας. Οι κάρτες που έχετε ήδη στείλει διατηρούν το UPI ID που περιέχουν.",
+  "payments.lockedTitle": "Αποθηκευμένο στις άλλες συσκευές σας",
+  "payments.lockedSub": "Κρυπτογραφημένο ώστε να το διαβάζουν μόνο οι συσκευές σας",
+  "payments.lockedNote": "Εμφανίζεται εδώ μόλις μία από τις άλλες συσκευές σας με ανοιχτό το Parley στείλει σε αυτή το κλειδί.",
+  "payments.lockedForm": "Το αποθηκευμένο UPI ID σας είναι κρυπτογραφημένο για τις άλλες συσκευές σας και δεν μπορεί ακόμη να διαβαστεί εδώ. Ανοίξτε το Parley σε μία από αυτές ή πληκτρολογήστε το εδώ.",
+  "payments.howTitle": "Πώς λειτουργούν οι πληρωμές",
+  "payments.how1": "Το Συνημμένο → Πληρωμή σε μια συνομιλία ζητά από κάποιον να σας πληρώσει, μοιράζει έναν λογαριασμό σε μια ομάδα ή πληρώνει κάποιον. Η Πληρωμή με UPI ανοίγει τη δική του εφαρμογή UPI του πληρωτή με συμπληρωμένο το ποσό· σε υπολογιστή εμφανίζει έναν κωδικό QR UPI για σάρωση.",
+  "payments.how2": "Το Parley δεν μετακινεί χρήματα και δεν βλέπει τις πληρωμές. Τα «Πλήρωσα» και «Ελήφθη» είναι αυτά που πατούν οι χρήστες στην κάρτα, γι’ αυτό ελέγξτε την εφαρμογή UPI ή την τράπεζά σας για να βεβαιωθείτε.",
+  "payments.how3": "Οι κάρτες είναι κρυπτογραφημένες από άκρο σε άκρο: ο διακομιστής δεν βλέπει ποτέ το ποσό, τη σημείωση ή το UPI ID κανενός.",
+  "import.auto": "Όλες οι συνομιλίες του αρχείου εισάγονται μονομιάς. Το Parley βρίσκει το όνομά σας σε καθεμία.",
+  "import.source.whatsapp": "Επιλέξτε το .zip ή .txt που εξαγάγατε",
+  "import.source.telegram": "Επιλέξτε το result.json που εξαγάγατε",
+  "chatBackup.downloaded": "Λήφθηκε",
+  "chats.callLogKeep": "Διατήρηση μέχρι τη διαγραφή",
+  "chats.callLogKeepSub": "Οι κλήσεις μένουν μέχρι να τις διαγράψετε.",
+  "chats.callLogDay": "1 ημέρα",
+  "chats.callLogDaySub": "Οι κλήσεις διαγράφονται μετά από μία ημέρα.",
+  "chats.callLogWeek": "1 εβδομάδα",
+  "chats.callLogWeekSub": "Οι κλήσεις διαγράφονται μετά από μία εβδομάδα.",
+  "chats.callLogQuarter": "3 μήνες",
+  "chats.callLogQuarterSub": "Οι κλήσεις διαγράφονται μετά από τρεις μήνες.",
+  "data.downloadAction": "Λήψη",
+  "data.started": "Η λήψη ξεκίνησε",
   "data.preparing": "Προετοιμασία της λήψης σας",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Ενημερώσεις",
+  "notify.statusSub": "Ειδοποιήσεις όταν κάποιος σας αναφέρει σε μια ενημέρωση",
+  "notify.outgoingSound": "Ήχος για εξερχόμενα μηνύματα",
+  "notify.outgoingSoundSub": "Παίζει τον ήχο της συνομιλίας όταν στέλνετε μήνυμα",
+  "security.title": "Ασφάλεια",
+  "security.notify": "Ειδοποιήσεις ασφαλείας",
+  "appearance.themeAuto": "Αυτόματο",
+  "appearance.themeNote": "Το Αυτόματο ακολουθεί τη ρύθμιση φωτεινού ή σκούρου θέματος του τηλεφώνου σας.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Λάβετε ειδοποίηση στις άλλες συσκευές σας όταν ο λογαριασμός σας συνδεθεί κάπου νέα.",
+  "security.alertTitle": "Νέα σύνδεση στον λογαριασμό σας",
+  "security.alertBody": "{device}. Αν δεν ήσασταν εσείς, αποσυνδέστε την από τις Ρυθμίσεις → Συνδεδεμένες συσκευές.",
+  "strict.group": "Αυστηρή λειτουργία",
+  "strict.title": "Αυστηρή λειτουργία",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Για όποιον μπορεί να γίνει στόχος: δημοσιογράφους, ακτιβιστές, δημόσια πρόσωπα ή άτομα που δέχονται παρενόχληση.",
+  "strict.onNote": "Οι ρυθμίσεις που άλλαξε παραμένουν κλειδωμένες όσο είναι ενεργή. Όταν την απενεργοποιήσετε, επιστρέφουν όπως ήταν.",
+  "strict.held": "Αυτό ορίζεται από την αυστηρή λειτουργία. Απενεργοποιήστε την για να το αλλάξετε.",
+  "strict.heldShort": "Απενεργοποιημένο όσο είναι ενεργή η αυστηρή λειτουργία",
+  "strict.askTitle": "Ενεργοποίηση αυστηρής λειτουργίας;",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Οι ειδοποιήσεις ασφαλείας παραμένουν ενεργές",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Ενεργοποίηση",
+  "strict.turnedOn": "Η αυστηρή λειτουργία είναι ενεργή",
+  "strict.turnedOff": "Η αυστηρή λειτουργία είναι απενεργοποιημένη. Οι ρυθμίσεις σας επανήλθαν όπως ήταν.",
 };

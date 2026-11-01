@@ -5,7 +5,7 @@ export const nl: Translation<typeof en> = {
   "badge_one": "{label}, {count} verzoek wacht",
   "badge_other": "{label}, {count} verzoeken wachten",
   "interest.music": "Muziek",
-  "interest.cricket": "Cricket",
+  "interest.cricket": "Cricket", // en
   "interest.football": "Voetbal",
   "interest.cooking": "Koken",
   "interest.running": "Hardlopen",
@@ -20,18 +20,18 @@ export const nl: Translation<typeof en> = {
   "interest.faith": "Geloof",
   "interest.parenting": "Opvoeden",
   "interest.food": "Eten",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Tuinieren",
   "interest.pets": "Huisdieren",
   "interest.volunteering": "Vrijwilligerswerk",
-  "interest.yoga": "Yoga",
+  "interest.yoga": "Yoga", // en
   "interest.hiking": "Wandelen",
   "interest.cycling": "Fietsen",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Dansen",
   "interest.singing": "Zingen",
   "interest.tv": "Tv-series",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Schrijven",
   "interest.fashion": "Mode",
   "interest.science": "Wetenschap",
@@ -45,16 +45,15 @@ export const nl: Translation<typeof en> = {
   "interestGroup.home": "Eten, thuis en familie",
   "interestGroup.learn": "Leren en werk",
   "interestGroup.world": "Reizen en gemeenschap",
-  within: "Binnen {km} km",
-  kmUnder: "Minder dan 1 km",
-  "range.km": "{km} km",
+  "within": "Binnen {km} km",
+  "kmUnder": "Minder dan 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Uw buurt",
   "range.10": "Uw deel van de stad",
   "range.25": "Uw stad",
   "range.50": "Uw stad en omliggende plaatsen",
   "range.any": "Overal",
   "range.anyText": "Afstand maakt niet uit",
-
   "speak.search": "Talen zoeken",
   "speak.suggested": "Snelle keuzes",
   "speak.yours": "Uw talen",
@@ -65,7 +64,6 @@ export const nl: Translation<typeof en> = {
   "speak.interests.text": "Kies een paar dingen die u leuk vindt. Met mensen die dezelfde dingen leuk vinden, raakt u makkelijker in gesprek.",
   "speak.interests.count": "{count} van {max} gekozen",
   "speak.interests.upTo": "Kies er maximaal {max}.",
-
   "nearby.useLocation": "Mijn locatie gebruiken",
   "nearby.locating": "Uw locatie zoeken…",
   "nearby.denied": "Uw browser deelt uw locatie niet. Zoek in plaats daarvan uw gebied op.",
@@ -85,7 +83,6 @@ export const nl: Translation<typeof en> = {
   "visibility.everyoneText": "Iedereen die een taal, interesse of gebied met u deelt.",
   "visibility.contactsText": "Alleen mensen die een vriend met u gemeen hebben.",
   "visibility.nobodyText": "Niemand kan u vinden bij Mensen. Uw chats worden hierdoor niet beïnvloed.",
-
   "transparency.title": "Wat anderen zien, en wat Parley bewaart",
   "transparency.shows": "Anderen zien",
   "transparency.showsText": "Uw naam, gebruikersnaam, foto en over-mij-tekst (als zij die kunnen zien), uw buurt, uw talen en uw interesses.",
@@ -94,14 +91,12 @@ export const nl: Translation<typeof en> = {
   "transparency.why": "Waarom iemand wordt voorgesteld",
   "transparency.whyText": "Alleen wat op deze pagina staat wordt gebruikt: in de buurt, gedeelde talen, gedeelde interesses en gemeenschappelijke vrienden. Elk voorstel zegt op welke daarvan het past.",
   "transparency.export": "Mijn Meet-gegevens downloaden",
-
   "section.title": "Mensen ontmoeten",
   "section.sub": "Vind mensen op taal, gebied en interesses",
   "section.languages": "Talen",
   "section.interests": "Interesses",
   "section.area": "Uw gebied",
   "section.none": "Niet ingesteld",
-
   "people.title": "Mensen",
   "people.forYou": "Voor u",
   "people.requests": "Verzoeken",
@@ -121,7 +116,6 @@ export const nl: Translation<typeof en> = {
   "people.loading": "Mensen zoeken…",
   "people.loadFailed": "Mensen konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
   "people.retry": "Probeer opnieuw",
-
   "card.away": "{km} km verderop",
   "card.nearAway": "Minder dan 1 km verderop",
   "card.sayHi": "Zeg hoi",
@@ -129,18 +123,16 @@ export const nl: Translation<typeof en> = {
   "card.requested": "Verzoek verstuurd",
   "card.takeBack": "Intrekken",
   "card.why": "Waarom u {name} ziet",
-
   "reason.nearby": "{km} km bij u vandaan",
   "reason.nearbyUnder": "Minder dan 1 km bij u vandaan",
   "reason.language": "Spreekt {languages}",
   "reason.interest": "Houdt van {interests}",
   "reason.mutual_one": "1 gemeenschappelijke vriend",
   "reason.mutual_other": "{count} gemeenschappelijke vrienden",
-
   "sayHi.title": "{name} begroeten",
   "sayHi.text": "Voeg desgewenst een korte notitie toe. {name} kan accepteren of weigeren. Bij een nee wordt niemand anders ingelicht, en kunt u na {days} dagen opnieuw vragen.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Ze kunnen accepteren of weigeren. Bij een nee gebeurt er verder niets, en u kunt het na {days} dagen opnieuw vragen.",
+  "sayHi.noteLabel": "Voeg desgewenst een korte notitie toe",
   "sayHi.note": "Uw notitie",
   "sayHi.notePlaceholder": "Waar wilt u over praten?",
   "sayHi.count": "{count} van {max}",
@@ -149,7 +141,6 @@ export const nl: Translation<typeof en> = {
   "sayHi.sent": "Verzoek verstuurd naar {name}.",
   "sayHi.cancel": "Annuleren",
   "sayHi.whyTitle": "Waarom u {name} ziet",
-
   "requests.incoming": "Wil praten",
   "requests.outgoing": "U vroeg",
   "requests.waiting": "Wachten op antwoord",
@@ -168,12 +159,9 @@ export const nl: Translation<typeof en> = {
   "requests.emptyText": "Als iemand met u wil praten, verschijnt dat hier. Verzoeken die u verstuurt, staan hier ook.",
   "requests.openChat": "Chat openen",
   "requests.more": "Meer opties",
-
   "hidden": "{name} wordt {days} dagen niet voorgesteld.",
-
   "push.title": "{name} wil praten",
   "push.body": "Open Mensen om te antwoorden",
-
   "translate.action": "Vertalen",
   "translate.showOriginal": "Origineel tonen",
   "translate.showTranslation": "Vertaling tonen",

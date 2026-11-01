@@ -7,35 +7,43 @@ export const ms: Translation<typeof en> = {
   "scam.block": "Sekat",
   "scam.report": "Laporkan",
   "scam.trust": "Percayai sembang ini",
-  gone: "Sembang ini tidak wujud lagi",
-  goneText: "Ia mungkin telah dipadamkan, atau pautannya mungkin salah. Sembang anda yang lain ada dalam senarai.",
-  label: "Sembang dengan {name}",
-  blocked: "Disekat",
-  tapForInfo: "Ketik untuk maklumat",
-  channelSubtitle_one: "{count} ahli · Pengumuman",
-  channelSubtitle_other: "{count} ahli · Pengumuman",
-  noLongerIn: "Anda tidak lagi berada dalam kumpulan ini",
-  justYou: "Anda sahaja",
-  typingNames_one: "{names} sedang menaip",
-  typingNames_other: "{names} sedang menaip",
-  typingNamed: "{name} sedang menaip",
-  typingSomeone: "Seseorang sedang menaip",
-  recordingNames_one: "{names} sedang merakam audio",
-  recordingNames_other: "{names} sedang merakam audio",
-  moreOptions: "Lagi pilihan",
-  youBlocked: "Anda menyekat {name}.",
-  unblock: "Nyahsekat",
-  adminsOnlyChannel: "Hanya admin boleh menghantar dalam saluran ini.",
-  adminsOnlySend: "Hanya admin boleh menghantar mesej",
-  clearBody: "Mesej dialih keluar daripada salinan sembang ini. Sembang kekal dalam senarai anda.",
-  edited: "Diedit",
-  forwarded: "Dimajukan",
-  someone: "Seseorang",
-  statusQuote: "{name} · Status",
-  unreadDivider_one: "{count} mesej belum dibaca",
-  unreadDivider_other: "{count} mesej belum dibaca",
-  deleteMany_one: "Padam {count} mesej?",
-  deleteMany_other: "Padam {count} mesej?",
+  "gone": "Sembang ini tidak wujud lagi",
+  "goneText": "Ia mungkin telah dipadamkan, atau pautannya mungkin salah. Sembang anda yang lain ada dalam senarai.",
+  "label": "Sembang dengan {name}",
+  "blocked": "Disekat",
+  "tapForInfo": "Ketik untuk maklumat",
+  "channelSubtitle_one": "{count} ahli · Pengumuman",
+  "channelSubtitle_other": "{count} ahli · Pengumuman",
+  "noLongerIn": "Anda tidak lagi berada dalam kumpulan ini",
+  "justYou": "Anda sahaja",
+  "typingNames_one": "{names} sedang menaip",
+  "typingNames_other": "{names} sedang menaip",
+  "typingNamed": "{name} sedang menaip",
+  "typingSomeone": "Seseorang sedang menaip",
+  "recordingNames_one": "{names} sedang merakam audio",
+  "recordingNames_other": "{names} sedang merakam audio",
+  "recordingVideoNames_one": "{names} sedang merakam video",
+  "recordingVideoNames_other": "{names} sedang merakam video",
+  "moreOptions": "Lagi pilihan",
+  "youBlocked": "Anda menyekat {name}.",
+  "unblock": "Nyahsekat",
+  "adminsOnlyChannel": "Hanya admin boleh menghantar dalam saluran ini.",
+  "adminsOnlySend": "Hanya admin boleh menghantar mesej",
+  "clearBody": "Mesej dialih keluar daripada salinan sembang ini. Sembang kekal dalam senarai anda.",
+  "edited": "Diedit",
+  "forwarded": "Dimajukan",
+  "someone": "Seseorang",
+  "statusQuote": "Status {name}",
+  "statusAnswer": "{name} · Soalan",
+  "statusMention.label": "Sebutan status",
+  "statusMention.theirs": "{name} menyebut anda dalam statusnya",
+  "statusMention.mine": "Anda menyebut mereka dalam status anda",
+  "statusMention.view": "Lihat",
+  "statusMention.gone": "Kemas kini status ini telah tamat.",
+  "unreadDivider_one": "{count} mesej belum dibaca",
+  "unreadDivider_other": "{count} mesej belum dibaca",
+  "deleteMany_one": "Padam {count} mesej?",
+  "deleteMany_other": "Padam {count} mesej?",
   "call.video": "Panggilan video",
   "call.voice": "Panggilan suara",
   "search.inChat": "Cari dalam sembang",
@@ -44,6 +52,11 @@ export const ms: Translation<typeof en> = {
   "search.found_other": "{count} ditemui",
   "search.close": "Tutup carian",
   "search.none": "Tiada mesej yang sepadan.",
+  "search.byDate": "Cari mengikut tarikh",
+  "search.byDateTitle": "Pergi ke tarikh",
+  "search.byDateEmpty": "Belum ada mesej di sini.",
+  "search.byDateNote": "Pilih hari yang ada mesej, sejak {from}, untuk pergi ke mesej pertamanya.",
+  "search.filters": "Penapis carian",
   "select.cancel": "Batalkan pilihan",
   "pinned.go": "Pergi ke mesej yang disemat",
   "pinned.one": "Mesej yang disemat",
@@ -59,15 +72,20 @@ export const ms: Translation<typeof en> = {
   "scheduled.today": "Panggilan hari ini pada {time}",
   "scheduled.tomorrow": "Panggilan esok pada {time}",
   "scheduled.on": "Panggilan pada {day} pada {time}",
-  "scheduled.video": "video",
+  "scheduled.video": "video", // en
   "scheduled.voice": "suara",
+  "intro.encrypted": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam sembang ini boleh membaca, mendengar atau berkongsinya.",
+  "intro.learnMore": "Ketahui lebih lanjut",
   "intro.channel": "Hanya admin menghantar dalam saluran ini.",
+  "intro.encryptedGroup": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam kumpulan ini boleh membaca, mendengar atau berkongsinya.",
+  "intro.sealed": "Mesej dan panggilan disulitkan hujung ke hujung.",
+  "intro.sealedGroup": "Mesej dan panggilan dalam kumpulan ini disulitkan hujung ke hujung.",
   "intro.self": "Hanya anda boleh membaca apa yang anda tulis di sini.",
   "intro.disappearing": "Hilang selepas {length}",
   "export.deleted": "(dipadamkan)",
   "forward.title": "Majukan kepada",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Tunjukkan lagi",
+  "text.less": "Tunjukkan kurang",
   "forward.done_one": "Dimajukan",
   "forward.done_other": "{count} mesej dimajukan",
   "forward.partial_one": "{count} dimajukan. Mesej lihat sekali dan lokasi langsung tidak boleh dimajukan.",
@@ -84,7 +102,7 @@ export const ms: Translation<typeof en> = {
   "msg.pin": "Semat",
   "msg.unpin": "Nyahsemat",
   "msg.select": "Pilih",
-  "msg.edit": "Edit",
+  "msg.edit": "Sunting",
   "msg.info": "Maklumat mesej",
   "msg.deleteForMe": "Padam untuk saya",
   "msg.deleteForEveryone": "Padam untuk semua",
@@ -93,10 +111,11 @@ export const ms: Translation<typeof en> = {
   "preview.photo": "Foto",
   "preview.photos_one": "{count} foto",
   "preview.photos_other": "{count} foto",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokumen",
   "preview.voice": "Mesej suara",
   "preview.voiceLength": "Mesej suara · {seconds}s",
+  "preview.videoNote": "Mesej video",
   "preview.contact": "Kenalan",
   "preview.contactNamed": "Kenalan · {name}",
   "preview.poll": "Undian",
@@ -108,18 +127,66 @@ export const ms: Translation<typeof en> = {
   "preview.liveEnded": "Lokasi langsung tamat",
   "preview.sticker": "Pelekat",
   "preview.message": "Mesej",
-  waiting: "Menunggu mesej ini. Ia mungkin mengambil masa.",
-  askAgain: "Minta semula",
-  askedAgain: "Diminta semula. Ia akan sampai apabila peranti mereka dalam talian.",
-  askAgainFailed: "Mesej ini tidak boleh diminta semula dari sini.",
+  "preview.statusMention": "Sebutan status",
+  "waiting": "Menunggu mesej ini. Ia mungkin mengambil masa.",
+  "askAgain": "Minta semula",
+  "askedAgain": "Diminta semula. Ia akan sampai apabila peranti mereka dalam talian.",
+  "askAgainFailed": "Mesej ini tidak boleh diminta semula dari sini.",
   "event.new": "Acara baharu",
   "event.send": "Hantar acara",
   "event.title": "Nama acara",
   "event.place": "Tempat (pilihan)",
+  "event.past": "Pilih masa yang belum berlalu.",
   "event.going": "Hadir",
   "event.maybe": "Mungkin",
   "event.cantGo": "Tidak dapat hadir",
   "event.goingNames": "Hadir: {names}",
+  "event.remind.title": "Ingatkan saya",
+  "event.remind.atTime": "Pada masanya",
+  "event.remind.min15": "15 minit sebelum",
+  "event.remind.hour1": "1 jam sebelum",
+  "event.remind.day1": "1 hari sebelum",
+  "event.remind.none": "Jangan ingatkan saya",
+  "event.remind.on": "Peringatan · {when}",
+  "event.remind.off": "Ingatkan saya",
+  "event.remind.done": "Anda akan diingatkan {when}",
+  "event.remind.alertTitle": "Peringatan acara",
+  "event.remind.startsNow": "Bermula sekarang · {time}",
+  "event.remind.startsAt": "Bermula pada {time}",
+  "event.remind.startsTomorrow": "Bermula esok pada {time}",
+  "event.remind.open": "Buka acara",
+  "event.remind.form": "Ingatkan orang yang akan hadir",
+  "event.remind.formHint": "Semua orang yang menjawab Hadir akan diingatkan pada masa itu. Setiap orang boleh mengubah peringatan mereka sendiri.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Tambah ke kalendar",
+  "event.calendar.title": "Tambah ke kalendar",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Membuka Google Calendar dengan acara yang telah diisi",
+  "event.calendar.file": "Fail kalendar (.ics)",
+  "event.calendar.fileHint": "Untuk Apple Calendar, Outlook dan kebanyakan aplikasi kalendar",
+  "event.calendar.note": "Nama, masa dan tempat acara meninggalkan Parley ke kalendar yang anda pilih.",
+  "event.calendar.saved": "Fail kalendar disimpan",
+  "event.calendar.from": "Daripada sembang Parley",
+  "event.past.card": "Acara ini telah berlalu",
   "doc.pages_one": "{count} halaman",
   "doc.pages_other": "{count} halaman",
   "doc.download": "Muat turun",
@@ -174,6 +241,24 @@ export const ms: Translation<typeof en> = {
   "voice.locked": "Merakam. Hantarkannya apabila anda selesai.",
   "voice.cancelled": "Rakaman dipadamkan",
   "voice.level": "Aras bunyi",
+  "videoNote.record": "Rakam mesej video",
+  "videoNote.holdHint": "Tekan dan tahan untuk merakam video, lepaskan untuk menghantar",
+  "videoNote.switchToVideo": "Tukar kepada mesej video",
+  "videoNote.switchToVoice": "Tukar kepada mesej suara",
+  "videoNote.send": "Hantar mesej video",
+  "videoNote.flip": "Tukar kamera",
+  "videoNote.camera": "Pratonton kamera",
+  "videoNote.time": "Masa dirakam",
+  "videoNote.locked": "Merakam mesej video. Hantarkannya apabila anda selesai.",
+  "videoNote.hold": "Merakam mesej video. Lepaskan untuk menghantar.",
+  "videoNote.limitSent": "Mesej video boleh mencapai 1 minit sahaja, jadi mesej anda telah dihantar.",
+  "videoNote.play": "Main mesej video",
+  "videoNote.pause": "Jeda mesej video",
+  "videoNote.length": "Mesej video · {length}",
+  "videoNote.load": "Muatkan mesej video",
+  "videoNote.muted": "Dimainkan tanpa bunyi",
+  "videoNote.yours": "Mesej video anda",
+  "videoNote.theirs": "Mesej video",
   "mention.message": "Mesej {name}",
   "mention.everyone": "Semua ahli kumpulan ini",
   "mention.list": "Sebut seseorang",
@@ -204,6 +289,21 @@ export const ms: Translation<typeof en> = {
   "location.shareLive": "Kongsi lokasi langsung",
   "location.liveHint": "Dikemas kini di sini kira-kira setiap 15 saat semasa Parley dibuka pada peranti ini.",
   "location.liveFor": "Kongsi lokasi langsung selama",
+  "location.openGoogle": "Buka dalam Google Maps",
+  "location.modes": "Apa yang hendak dikongsi",
+  "location.mode.current": "Semasa",
+  "location.mode.live": "Langsung",
+  "location.mode.search": "Cari",
+  "location.mode.pin": "Semat lokasi",
+  "location.searchPlaceholder": "Cari tempat",
+  "location.searchTitle": "Cari tempat",
+  "location.searchHint": "Taip tempat atau alamat. Keputusan muncul semasa anda menaip.",
+  "location.searchEmpty": "Tiada yang sepadan dengan “{query}”.",
+  "location.searchFailed": "Carian tempat tidak tersedia sekarang. Cuba lagi sebentar lagi.",
+  "location.sendPlace": "Hantar tempat ini",
+  "location.pinHint": "Seret peta sehingga pin berada pada lokasi yang anda mahu hantar.",
+  "location.sendSpot": "Hantar lokasi ini",
+  "location.pinned": "Lokasi disemat",
   "emoji.smileys": "Muka senyum",
   "emoji.gestures": "Isyarat",
   "emoji.hearts": "Hati",
@@ -213,7 +313,7 @@ export const ms: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Pelekat",
   "emoji.insert": "Masukkan {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Cari emoji",
   "emoji.recent": "Baru digunakan",
   "emoji.activities": "Aktiviti",
@@ -237,11 +337,53 @@ export const ms: Translation<typeof en> = {
   "contactSheet.contacts": "Kenalan",
   "contactSheet.noMatch": "Belum ada sesiapa yang sepadan.",
   "contactSheet.empty": "Kenalan anda akan muncul di sini apabila anda telah bersembang atau memanggil seseorang.",
+  "sticker.search": "Cari pelekat",
+  "sticker.searchNote": "Mencari mengikut nama pelekat",
+  "sticker.noResults": "Tiada pelekat sepadan dengan “{query}”",
+  "sticker.sections": "Pek pelekat",
+  "sticker.recent": "Terkini",
+  "sticker.favourites": "Kegemaran",
+  "sticker.yours": "Pelekat anda",
+  "sticker.create": "Cipta",
+  "sticker.createLabel": "Buat pelekat daripada foto",
+  "sticker.sendNamed": "Hantar pelekat: {name}",
+  "sticker.sendPicture": "Hantar pelekat ini",
+  "sticker.addFavourite": "Tambah ke kegemaran",
+  "sticker.removeFavourite": "Alih keluar daripada kegemaran",
+  "sticker.favourited": "Ditambah ke pelekat kegemaran",
+  "sticker.unfavourited": "Dialih keluar daripada pelekat kegemaran",
+  "sticker.favouriteFailed": "Pelekat itu tidak dapat disimpan pada peranti ini.",
+  "sticker.delete": "Padam pelekat",
+  "sticker.deleted": "Pelekat dipadamkan",
+  "sticker.credit": "Pelekat animasi daripada Noto Emoji oleh Google, dilesenkan di bawah CC BY 4.0",
+  "stickerMaker.title": "Pelekat baharu",
+  "stickerMaker.preview": "Rupa pelekat anda nanti",
+  "stickerMaker.hint": "Seret foto untuk meletakkannya. Cubit atau gunakan peluncur untuk zum.",
+  "stickerMaker.zoom": "Zum",
+  "stickerMaker.zoomIn": "Zum masuk",
+  "stickerMaker.zoomOut": "Zum keluar",
+  "stickerMaker.shape": "Bentuk pelekat",
+  "stickerMaker.rounded": "Bulat",
+  "stickerMaker.cutOut": "Potong keluar orang",
+  "stickerMaker.cutting": "Mencari orang…",
+  "stickerMaker.noPerson": "Tiada orang untuk dipotong keluar dalam foto ini, jadi pelekat kekal bulat.",
+  "stickerMaker.cutFailed": "Potong keluar tidak tersedia pada peranti ini, jadi pelekat kekal bulat.",
+  "stickerMaker.outline": "Garis luar putih",
+  "stickerMaker.send": "Hantar pelekat",
   "wallpaper.title": "Tema sembang",
   "wallpaper.applied": "{name} digunakan",
   "wallpaper.chatOnly": "Tema sembang hanya digunakan untuk sembang ini.",
   "wallpaper.defaultHint": "Digunakan untuk sembang yang tiada tema sendiri.",
   "wallpaper.default": "Lalai",
+  "wallpaper.doodles": "Contengan",
+  "wallpaper.sage": "Hijau kelabu",
+  "wallpaper.mint": "Pudina",
+  "wallpaper.sky": "Langit",
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Merah jambu",
+  "wallpaper.peach": "Pic",
+  "wallpaper.butter": "Mentega",
   "wallpaper.paper": "Kertas",
   "wallpaper.dusk": "Senja",
   "wallpaper.ocean": "Lautan",
@@ -268,11 +410,11 @@ export const ms: Translation<typeof en> = {
   "info.sentToChannel_one": "Dihantar kepada {count} orang lain dalam saluran ini.",
   "info.sentToChannel_other": "Dihantar kepada {count} orang lain dalam saluran ini.",
   "preview.deletedYou": "Anda memadamkan mesej ini",
-  deleteOne: "Padam mesej?",
-  scrollDown: "Pergi ke mesej terbaharu",
-  messages: "Mesej",
-  newBelow_one: "{count} mesej baharu",
-  newBelow_other: "{count} mesej baharu",
+  "deleteOne": "Padam mesej?",
+  "scrollDown": "Pergi ke mesej terbaharu",
+  "messages": "Mesej",
+  "newBelow_one": "{count} mesej baharu",
+  "newBelow_other": "{count} mesej baharu",
   "react.more": "Lagi tindak balas",
   "react.title": "Tindak balas",
   "react.all": "Semua {count}",
@@ -309,399 +451,298 @@ export const ms: Translation<typeof en> = {
   "schedule.period": "AM atau PM",
   "info.noTime": "Masa tidak direkodkan",
   "msg.privately": "Hantar mesej secara peribadi",
-  "recordingVideoNames_one": "{names} sedang merakam video",
-  "recordingVideoNames_other": "{names} sedang merakam video",
-  "preview.videoNote": "Mesej video",
-  "videoNote.record": "Rakam mesej video",
-  "videoNote.holdHint": "Tekan dan tahan untuk merakam video, lepaskan untuk menghantar",
-  "videoNote.switchToVideo": "Tukar kepada mesej video",
-  "videoNote.switchToVoice": "Tukar kepada mesej suara",
-  "videoNote.send": "Hantar mesej video",
-  "videoNote.flip": "Tukar kamera",
-  "videoNote.camera": "Pratonton kamera",
-  "videoNote.time": "Masa dirakam",
-  "videoNote.locked": "Merakam mesej video. Hantarkannya apabila anda selesai.",
-  "videoNote.hold": "Merakam mesej video. Lepaskan untuk menghantar.",
-  "videoNote.limitSent": "Mesej video boleh mencapai 1 minit sahaja, jadi mesej anda telah dihantar.",
-  "videoNote.play": "Main mesej video",
-  "videoNote.pause": "Jeda mesej video",
-  "videoNote.length": "Mesej video · {length}",
-  "videoNote.load": "Muatkan mesej video",
-  "videoNote.muted": "Dimainkan tanpa bunyi",
-  "videoNote.yours": "Mesej video anda",
-  "videoNote.theirs": "Mesej video",
-  "intro.encrypted": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam sembang ini boleh membaca, mendengar atau berkongsinya.",
-  "intro.learnMore": "Ketahui lebih lanjut",
-  "intro.encryptedGroup": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam kumpulan ini boleh membaca, mendengar atau berkongsinya.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Pilih masa yang belum berlalu.",
-  "wallpaper.doodles": "Contengan",
-  "wallpaper.sage": "Hijau kelabu",
-  "wallpaper.mint": "Pudina",
-  "wallpaper.sky": "Langit",
-  "wallpaper.iris": "Iris",
-  "wallpaper.lavender": "Lavender",
-  "wallpaper.blush": "Merah jambu",
-  "wallpaper.peach": "Pic",
-  "wallpaper.butter": "Mentega",
-  "sticker.search": "Cari pelekat",
-  "sticker.searchNote": "Mencari mengikut nama pelekat",
-  "sticker.noResults": "Tiada pelekat sepadan dengan “{query}”",
-  "sticker.sections": "Pek pelekat",
-  "sticker.recent": "Terkini",
-  "sticker.favourites": "Kegemaran",
-  "sticker.yours": "Pelekat anda",
-  "sticker.create": "Cipta",
-  "sticker.createLabel": "Buat pelekat daripada foto",
-  "sticker.sendNamed": "Hantar pelekat: {name}",
-  "sticker.addFavourite": "Tambah ke kegemaran",
-  "sticker.removeFavourite": "Alih keluar daripada kegemaran",
-  "sticker.favourited": "Ditambah ke pelekat kegemaran",
-  "sticker.unfavourited": "Dialih keluar daripada pelekat kegemaran",
-  "sticker.favouriteFailed": "Pelekat itu tidak dapat disimpan pada peranti ini.",
-  "sticker.delete": "Padam pelekat",
-  "sticker.deleted": "Pelekat dipadamkan",
-  "sticker.credit": "Pelekat animasi daripada Noto Emoji oleh Google, dilesenkan di bawah CC BY 4.0",
-  "stickerMaker.title": "Pelekat baharu",
-  "stickerMaker.preview": "Rupa pelekat anda nanti",
-  "stickerMaker.hint": "Seret foto untuk meletakkannya. Cubit atau gunakan peluncur untuk zum.",
-  "stickerMaker.zoom": "Zum",
-  "stickerMaker.zoomIn": "Zum masuk",
-  "stickerMaker.zoomOut": "Zum keluar",
-  "stickerMaker.shape": "Bentuk pelekat",
-  "stickerMaker.rounded": "Bulat",
-  "stickerMaker.cutOut": "Potong keluar orang",
-  "stickerMaker.cutting": "Mencari orang…",
-  "stickerMaker.noPerson": "Tiada orang untuk dipotong keluar dalam foto ini, jadi pelekat kekal bulat.",
-  "stickerMaker.cutFailed": "Potong keluar tidak tersedia pada peranti ini, jadi pelekat kekal bulat.",
-  "stickerMaker.outline": "Garis luar putih",
-  "stickerMaker.send": "Hantar pelekat",
-  "sticker.sendPicture": "Hantar pelekat ini",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Dimajukan berkali-kali",
+  "forward.search": "Cari sembang",
+  "forward.picked": "Sembang yang dipilih",
+  "forward.chats": "Sembang",
+  "forward.unpick": "Alih keluar {name}",
+  "forward.send": "Hantar",
+  "forward.count": "{n} daripada {max}",
+  "forward.pickOne": "Pilih satu sembang",
+  "forward.pickUpTo": "Pilih sehingga {count} sembang",
+  "forward.forwardedNote": "Ini pernah dimajukan sebelum ini, jadi ia hanya boleh dihantar ke satu kumpulan pada satu masa.",
+  "forward.manyNote": "Dimajukan berkali-kali. Untuk memperlahankan khabar angin, ia hanya boleh dihantar ke satu sembang pada satu masa.",
+  "forward.limitChats": "Anda boleh memajukan kepada sehingga {count} sembang pada satu masa",
+  "forward.limitGroups": "Mesej yang dimajukan hanya boleh dihantar ke satu kumpulan pada satu masa",
+  "forward.noMatch": "Tiada sembang yang sepadan dengan “{query}”",
+  "forward.noChats": "Belum ada sembang untuk dimajukan",
+  "forward.doneChats_one": "Dimajukan kepada {count} sembang",
+  "forward.doneChats_other": "Dimajukan kepada {count} sembang",
+  "searchWeb.action": "Cari di web",
+  "searchWeb.title": "Cari di web?",
+  "searchWeb.body": "Perkataan mesej ini dihantar ke Google dalam tab baharu, di luar Parley, supaya anda boleh menyemak sama ada ia benar. Tiada yang lain daripada sembang dihantar bersamanya.",
+  "searchWeb.go": "Cari",
+  "preview.payment": "Pembayaran",
+  "preview.paymentRequest": "Permintaan pembayaran",
+  "pay.preview.request": "Permintaan {amount}",
+  "pay.preview.send": "Pembayaran {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.attach": "Pembayaran",
+  "pay.copyId": "Salin ID UPI",
+  "pay.note.unverified": "Parley tidak memindahkan wang dan tidak dapat melihat pembayaran. “Dibayar” dan “Diterima” ialah apa yang diketik orang di sini, jadi semak aplikasi UPI atau bank anda sebelum bergantung kepadanya.",
+  "pay.note.appRefuses": "Jika aplikasi UPI anda tidak membuka pembayaran ini, bayar {id} sendiri daripada aplikasi itu, atau imbas kod QR.",
+  "pay.chooser": "Bayar dengan",
+  "pay.payShare": "Bayar {amount}",
+  "pay.payWithUpi": "Bayar dengan UPI",
+  "pay.iPaid": "Saya telah membayar",
+  "pay.shareId": "Kongsi ID UPI saya",
+  "pay.shared": "ID UPI anda ada pada kad",
+  "pay.received": "Diterima",
+  "pay.notReceived": "Belum diterima",
+  "pay.label.send": "Pembayaran",
+  "pay.label.split_one": "Bahagi bil · {count} orang",
+  "pay.label.split_other": "Bahagi bil · {count} orang",
+  "pay.label.request": "Permintaan pembayaran",
+  "pay.stranger.title": "{name} tiada dalam kenalan anda.",
+  "pay.stranger.body": "Hanya bayar orang yang anda kenali.",
+  "pay.stranger.bodySend": "Anda tidak pernah memerlukan PIN atau kod untuk menerima wang.",
+  "pay.details": "Butiran",
+  "pay.detailsTitle": "Butiran pembayaran",
+  "pay.qr.title": "Bayar dengan UPI",
+  "pay.qr.noApp": "Tiada aplikasi UPI dibuka pada telefon ini. Imbas kod ini daripada telefon yang mempunyainya.",
+  "pay.noAppToast": "Tiada aplikasi UPI pada telefon ini. Butiran kad mempunyai kod QR-nya, untuk diimbas daripada telefon lain.",
+  "pay.qr.to": "kepada {name}",
+  "pay.qr.toFor": "kepada {name} · {note}",
+  "pay.qr.label": "Kod QR UPI untuk membayar {amount} kepada {name}",
+  "pay.qr.scan": "Imbas dengan mana-mana aplikasi UPI",
+  "pay.qr.scanShare": "Imbas untuk membayar {amount} daripada telefon lain",
+  "pay.upiId": "ID UPI",
+  "pay.strangerSheet.title": "Bayar kepada seseorang yang anda tidak kenali?",
+  "pay.strangerSheet.body": "{name} tiada dalam kenalan anda. Penipu menghantar permintaan pembayaran yang kelihatan sebenar: bayar hanya jika anda tahu siapa ini dan untuk apa.",
+  "pay.strangerSheet.tip1": "Aplikasi UPI anda menunjukkan akaun siapa yang anda bayar. Semak nama sebelum anda memasukkan PIN.",
+  "pay.strangerSheet.tip2": "Anda tidak pernah memasukkan PIN UPI untuk menerima wang.",
+  "pay.strangerSheet.payAnyway": "Bayar juga",
+  "pay.cancel.title": "Batalkan permintaan ini?",
+  "pay.cancel.body": "Kad akan menyatakan ia dibatalkan, dan tiada sesiapa boleh membayarnya daripada Parley lagi.",
+  "pay.cancel.action": "Batalkan permintaan",
+  "pay.cancel.sendTitle": "Batalkan pembayaran ini?",
+  "pay.cancel.sendBody": "Kad akan menyatakan ia dibatalkan. Jika anda sudah membayar dalam aplikasi UPI anda, ini tidak membatalkannya.",
+  "pay.cancel.sendAction": "Batalkan pembayaran",
+  "pay.status.due": "Belum dibayar",
+  "pay.status.dueYou": "Belum dibayar",
+  "pay.status.waiting": "Menunggu {name} membayar",
+  "pay.status.paid": "Dibayar · menunggu {name} mengesahkan",
+  "pay.status.paidYou": "Dibayar · menunggu anda mengesahkan",
+  "pay.status.received": "Diterima · disahkan oleh {name}",
+  "pay.status.receivedYou": "Diterima · anda telah mengesahkannya",
+  "pay.status.missing": "{name} berkata ia belum tiba",
+  "pay.status.missingYou": "Anda berkata ia belum tiba",
+  "pay.status.declined": "{name} menolak",
+  "pay.status.declinedYou": "Anda menolak",
+  "pay.status.askedId": "{name} mahu membayar anda. Kongsi ID UPI anda untuk menerimanya.",
+  "pay.status.waitingId": "Menunggu ID UPI {name}",
+  "pay.status.cancelled": "{name} membatalkan permintaan ini",
+  "pay.status.cancelledYou": "Anda membatalkan permintaan ini",
+  "pay.status.cancelledSend": "{name} membatalkan pembayaran ini",
+  "pay.status.cancelledSendYou": "Anda membatalkan pembayaran ini",
+  "pay.status.cancelledSplit": "Dibatalkan",
+  "pay.tally": "{received} daripada {total} diterima",
+  "pay.confirmShort": "Sahkan",
+  "pay.chip.due": "Belum dibayar",
+  "pay.chip.paid": "Dibayar",
+  "pay.chip.received": "Diterima",
+  "pay.chip.missing": "Belum diterima",
+  "pay.chip.declined": "Ditolak",
+  "pay.paid.title": "Tandakan sebagai dibayar",
+  "pay.paid.body": "Beritahu {name} bahawa anda telah membayar {amount}. Mereka akan diminta mengesahkan ia telah tiba.",
+  "pay.paid.utr": "ID transaksi UPI (pilihan)",
+  "pay.paid.utrHint": "UTR 12 digit atau ID transaksi yang ditunjukkan aplikasi UPI anda selepas membayar.",
+  "pay.paid.notYet": "Belum",
+  "pay.confirm.title": "Pembayaran daripada {name}",
+  "pay.confirm.said": "{name} berkata mereka telah membayar anda {amount}. Adakah ia sampai ke akaun anda?",
+  "pay.confirm.notSaid": "{name} belum menyatakan mereka telah membayar {amount}. Tandakan sebagai diterima jika ia sampai kepada anda dengan cara lain.",
+  "pay.confirm.check": "Semak aplikasi UPI atau bank anda dahulu: Parley tidak dapat melihat pembayaran.",
+  "pay.utr": "ID transaksi",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
+  "pay.detail.paid": "Dibayar · {time}",
+  "pay.detail.received": "Diterima · {time}",
+  "pay.detail.missing": "Belum diterima · {time}",
+  "pay.payTo": "Bayar kepada",
+  "pay.noIdYet": "Belum ada ID UPI dikongsi",
+  "pay.from": "Daripada",
+  "pay.who": "Siapa yang membayar",
+  "pay.markReceived": "Tandakan diterima",
+  "pay.unpaid": "Saya belum membayar",
+  "pay.decline": "Tolak permintaan",
+  "pay.declineSend": "Tolak pembayaran",
+  "pay.sheetTitle": "Pembayaran",
+  "pay.form.request": "Minta wang",
+  "pay.form.send": "Hantar wang",
+  "pay.form.payWho": "Bayar kepada siapa?",
+  "pay.form.total": "Jumlah",
+  "pay.form.amount": "Jumlah",
+  "pay.form.limit": "Sehingga {max} bagi setiap pembayaran",
+  "pay.form.each_one": "{each} daripada 1 orang",
+  "pay.form.each_other": "{each} setiap seorang daripada {count} orang",
+  "pay.form.eachWithYou_one": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",
+  "pay.form.eachWithYou_other": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",
+  "pay.form.notePlaceholder": "Untuk apa? (pilihan)",
+  "pay.form.note": "Nota",
+  "pay.form.splitWith": "Bahagi dengan",
+  "pay.form.all": "Semua",
+  "pay.form.none": "Tiada",
+  "pay.form.equally": "Sama rata",
+  "pay.form.custom": "Jumlah tersuai",
+  "pay.form.withMe": "Kira bahagian saya",
+  "pay.form.withMeSub": "Anda membayar bil dan menyimpan bahagian anda sendiri",
+  "pay.form.shareOf": "Bahagian {name}",
+  "pay.form.paidTo": "Dibayar ke ID UPI anda",
+  "pay.form.change": "Tukar",
+  "pay.form.savedForNext": "Disimpan dalam Tetapan → Pembayaran untuk lain kali. Orang hanya melihatnya pada kad yang anda hantar kepada mereka.",
+  "pay.form.idFromCard": "Daripada kad pembayaran yang dihantar {name}",
+  "pay.form.noIdKnown": "{name} belum berkongsi ID UPI dengan anda. Parley akan memintanya pada kad, dan anda boleh membayar sebaik sahaja mereka berkongsinya.",
+  "pay.form.footnote": "Anda membayar dan dibayar dalam aplikasi UPI anda sendiri. Parley tidak pernah melihat butiran bank atau PIN anda.",
+  "pay.form.pickSomeone": "Pilih sekurang-kurangnya seorang.",
+  "pay.form.pickPayee": "Pilih siapa yang anda bayar.",
+  "pay.form.enterAmount": "Masukkan jumlah.",
+  "pay.form.range": "Masukkan jumlah antara {min} dan {max}.",
+  "pay.form.shareRange": "Bahagian setiap orang mesti antara {min} dan {max}.",
+  "pay.form.requestAmount": "Minta {amount}",
+  "pay.form.requestAction": "Minta wang",
+  "pay.form.payAmount": "Bayar {amount}",
+  "pay.form.payAction": "Bayar",
+  "pay.form.askId": "Minta ID UPI daripada {name}",
+  "wallpaper.tabs": "Bahagian tema",
+  "wallpaper.tabBackground": "Latar belakang",
+  "wallpaper.tabChat": "Sembang",
+  "wallpaper.bubble.classic": "Klasik",
+  "wallpaper.bubble.soft": "Lembut",
+  "wallpaper.bubble.outline": "Garis luar",
+  "wallpaper.bubble.glass": "Kaca",
+  "wallpaper.bubble.sharp": "Tajam",
+  "wallpaper.bubble.pill": "Pil",
+  "wallpaper.bubble.plain": "Biasa",
+  "wallpaper.bubble.original": "Asal",
+  "wallpaper.bubble.candy": "Gula-gula",
+  "wallpaper.bubble.forest": "Hutan",
+  "wallpaper.bubbleApplied": "Gelembung {name} digunakan",
+  "wallpaper.bubbleGroup": "Gaya gelembung",
+  "wallpaper.bubbleColours": "Warna",
+  "wallpaper.customColour": "Warna tersuai",
+  "wallpaper.hue": "Rona",
+  "wallpaper.shade": "Ketepuan dan kecerahan",
+  "wallpaper.bubbleHint": "Mesej anda dan yang anda terima menggunakan gaya ini.",
+  "wallpaper.bubbleDefault": "Lalai ({name})",
+  "wallpaper.uploadTile": "Muat naik",
+  "wallpaper.cat.basic": "Asas",
+  "wallpaper.poppy": "Popi",
+  "wallpaper.reeds": "Gelagah",
+  "wallpaper.wheat": "Gandum",
+  "wallpaper.dots": "Titik",
   "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
+  "wallpaper.waves": "Ombak",
+  "wallpaper.rings": "Cincin",
+  "wallpaper.circles": "Bulatan",
+  "wallpaper.triangles": "Segi tiga",
+  "wallpaper.diamonds": "Berlian",
+  "wallpaper.cream": "Krim",
+  "wallpaper.stone": "Batu",
+  "wallpaper.coral": "Koral",
+  "wallpaper.teal": "Biru kehijauan",
+  "wallpaper.rose": "Ros",
+  "wallpaper.fog": "Kabus",
+  "wallpaper.sand": "Pasir",
+  "wallpaper.pearl": "Mutiara",
+  "wallpaper.cat.shapes": "Bentuk",
+  "wallpaper.fern": "Paku-pakis",
+  "wallpaper.olive": "Zaitun",
+  "wallpaper.arches": "Gerbang",
+  "wallpaper.bands": "Jalur",
+  "wallpaper.blocks": "Blok",
   "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.cat.art": "Karya seni",
+  "wallpaper.leaves": "Daun",
+  "wallpaper.sleepyOtter": "Memerang mengantuk",
+  "wallpaper.paperBoats": "Bot kertas",
+  "wallpaper.mossHillside": "Lereng bukit berlumut",
+  "wallpaper.tangerineDunes": "Bukit pasir tangerin",
+  "wallpaper.blueTiles": "Jubin biru",
+  "wallpaper.cherryBlossom": "Bunga sakura",
+  "wallpaper.nightHarbour": "Pelabuhan waktu malam",
+  "wallpaper.lavenderClouds": "Awan lavender",
+  "wallpaper.mistyPines": "Pain berkabus",
+  "wallpaper.openOcean": "Lautan terbuka",
+  "wallpaper.creamMarble": "Marmar krim",
+  "wallpaper.linenPaper": "Kertas linen",
+  "wallpaper.rainyNight": "Malam hujan",
+  "wallpaper.desertDunes": "Bukit pasir gurun",
+  "wallpaper.inkMountains": "Gunung dakwat",
+  "wallpaper.plumSilk": "Sutera plum",
+  "wallpaper.watercolourWash": "Basuhan cat air",
+  "wallpaper.milkyWayLake": "Tasik Bima Sakti",
+  "wallpaper.northernLights": "Cahaya utara",
+  "wallpaper.autumnBirches": "Birch musim luruh",
+  "wallpaper.pastelTerrazzo": "Terrazzo pastel",
+  "wallpaper.monsteraShadow": "Bayang monstera",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Taman",
+  "wallpaper.scribbles": "Lakaran",
+  "wallpaper.bars": "Palang",
+  "wallpaper.moon": "Bulan",
+  "wallpaper.bubble.sticker": "Pelekat",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Padan tema",
+  "wallpaper.cat.basics": "Asas",
+  "wallpaper.cat.colours": "Warna",
+  "wallpaper.cat.custom": "Warna tersuai",
+  "wallpaper.cat.live": "Langsung",
+  "wallpaper.cat.photos": "Foto anda",
+  "wallpaper.custom": "Warna tersuai",
+  "wallpaper.custom.brightness": "Kecerahan",
+  "wallpaper.custom.swatch": "Warna {n}",
+  "wallpaper.live": "Langsung",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Pasang surut",
+  "wallpaper.glow": "Cahaya",
+  "wallpaper.select": "Pilih",
+  "wallpaper.cancel": "Batal",
+  "wallpaper.selected": "{n} dipilih",
+  "wallpaper.deleteSelected": "Padam ({n})",
+  "wallpaper.photosDeleted": "Foto dipadam",
+  "wallpaper.photoN": "Foto {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Halaman {n} daripada {count}",
+  "pdf.cantOpen": "PDF ini tidak dapat dibuka di sini.",
+  "pdf.share": "Kongsi",
+  "pdf.zoomIn": "Zum masuk",
+  "pdf.zoomOut": "Zum keluar",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley tidak dapat memaparkan jenis fail ini. Buka dalam aplikasi lain, atau simpan.",
+  "doc.openElsewhere": "Buka dalam aplikasi lain",
+  "doc.cantRead": "Fail ini tidak dapat dipaparkan di sini.",
+  "doc.cutShort": "Memaparkan permulaan fail yang panjang. Simpan untuk melihat semuanya.",
+  "pinSheet.always": "Sehingga saya nyahsemat",
+  "pinned.noEnd": "Sehingga seseorang menyahsemat",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Undian ditutup",
+  "poll.end.never": "Tidak pernah",
+  "poll.end.hour": "Dalam 1 jam",
+  "poll.end.day": "Dalam 24 jam",
+  "poll.end.threeDays": "Dalam 3 hari",
+  "poll.end.week": "Dalam 7 hari",
+  "poll.endsAt": "{choice} · Ditutup {when}",
+  "poll.closed": "Undian telah ditutup",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Nombor keselamatan {name} telah berubah. Ketik untuk menyemaknya.",
 };

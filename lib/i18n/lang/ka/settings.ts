@@ -9,14 +9,6 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const ka: Translation<typeof en> = {
-  "appLock.biometric": "განბლოკვა თითის ანაბეჭდით ან სახით",
-  "appLock.useBiometric": "თითის ანაბეჭდის ან სახის გამოყენება",
-  "appLock.biometricReason": "Parley-ის განბლოკვა",
-  "import.media.clear": "მედიის გასუფთავება",
-  "import.media.clearTitle": "წაიშალოს მედია თქვენი ყველა მოწყობილობიდან?",
-  "import.media.clearText": "ამ ჩატის სურათები, ვიდეოები და ფაილები თქვენი ყველა მოწყობილობიდან წაიშლება. შეტყობინებები დარჩება.",
-  "import.media.clearConfirm": "მედიის გასუფთავება",
-  "import.media.cleared": "მედია წაშლილია",
   "import.contacts.title": "ფაილიდან კონტაქტები",
   "import.contacts.text": "გამოიყენეთ კონტაქტების ფაილი (.vcf) თქვენი ტელეფონიდან, iCloud-იდან ან Google Contacts-იდან.",
   "import.contacts.choose": "აირჩიეთ კონტაქტების ფაილი",
@@ -61,18 +53,8 @@ export const ka: Translation<typeof en> = {
   "import.how.title": "როგორ გავაკეთოთ ექსპორტი",
   "import.how.whatsapp": "WhatsApp-ში გახსენით ჩატი და აირჩიეთ ჩატის ექსპორტი. მედიის ჩართვა აირჩიეთ ფოტოებისა და ხმოვანი შეტყობინებების შესატანად, შემდეგ შეინახეთ ფაილი.",
   "import.how.telegram": "Telegram Desktop-ში აირჩიეთ ჩატის ისტორიის ექსპორტი და შემდეგ JSON. ამის შემდეგ აქ აირჩიეთ ეს ფაილი.",
-  "chats.showUpdates": "განახლებების ჩვენება",
-  "chats.showUpdatesOn": "განახლებები ჩატების სიაში გამოჩნდება",
-  "chats.showUpdatesOff": "განახლებები ჩატების სიაში დამალულია",
-  "notify.testAlert": "სატესტო შეტყობინების გაგზავნა",
-  "notify.testAlertSub": "თითო შეტყობინება გაიგზავნება თქვენს თითოეულ მოწყობილობაზე",
-  "notify.testAlertOff": "ჯერ ჩართეთ ზემოთ შეტყობინებები",
-  "notify.testAlertSend": "გაგზავნა",
-  "notify.testSent": "სატესტო შეტყობინება გაიგზავნა. რამდენიმე წამში უნდა მიიღოთ.",
-  "notify.testNone": "ჯერ არცერთი მოწყობილობა არ არის შეტყობინებებისთვის დაყენებული.",
-  "notify.testBody": "შეტყობინებები ამ მოწყობილობაზე მუშაობს.",
   "privacy.messagesQuestion": "ვის შეუძლია თქვენთვის მიწერა",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "ვინც თქვენთვის ვერ წერს, ჩატის დაწყებისას გაიგებს ამის შესახებ.",
   "privacy.noMessagesSub": "ვერავინ დაიწყებს თქვენთან ჩატს",
   "backup.sub": "შეინახეთ თქვენი შეტყობინებები ფაილში, რომელსაც მხოლოდ თქვენი საიდუმლო ფრაზა გახსნის",
   "backup.saveTitle": "სარეზერვო ასლის შენახვა",
@@ -90,14 +72,134 @@ export const ka: Translation<typeof en> = {
   "backup.restoring": "მიმდინარეობს აღდგენა…",
   "backup.restored_one": "აღდგენილია {count} შეტყობინება. იტვირთება…",
   "backup.restored_other": "აღდგენილია {count} შეტყობინება. იტვირთება…",
-  back: "პარამეტრებზე დაბრუნება",
-  title: "პარამეტრები",
+  "section.chatBackup": "ჩატების სარეზერვო ასლი",
+  "chatBackup.row": "ჩატების სარეზერვო ასლი",
+  "chatBackup.rowOff": "გამორთულია",
+  "chatBackup.rowLast": "ბოლო სარეზერვო ასლი: {when}",
+  "chatBackup.rowNone": "ჩართულია, პირველი სარეზერვო ასლი ჯერ არ დასრულებულა",
+  "chatBackup.offTitle": "შექმენით ჩატების სარეზერვო ასლი",
+  "chatBackup.offBody": "დააბრუნეთ შეტყობინებები, თუ ტელეფონი დაგეკარგათ ან გამოცვალეთ, სხვა მოწყობილობის გარეშე. სარეზერვო ასლს მხოლოდ თქვენი აღდგენის გასაღები ან წვდომის გასაღები გახსნის. Parley ვერ გახსნის.",
+  "chatBackup.turnOn": "სარეზერვო ასლის ჩართვა",
+  "chatBackup.onTitle": "თქვენი ჩატების სარეზერვო ასლი შექმნილია",
+  "chatBackup.noneYetTitle": "სარეზერვო ასლი ჩართულია",
+  "chatBackup.noneYet": "პირველი სარეზერვო ასლი ჯერ არ დასრულებულა.",
+  "chatBackup.lastBackup": "ბოლო სარეზერვო ასლი",
+  "chatBackup.size": "ზომა",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "შექმნილია ამ მოწყობილობაზე",
+  "chatBackup.madeOn": "შექმნილია მოწყობილობაზე: {device}",
+  "chatBackup.otherDevice": "თქვენს სარეზერვო ასლებს ქმნის {device}. ახლავე შექმენით სარეზერვო ასლი, რომ ამ მოწყობილობაზე შეიქმნას.",
+  "chatBackup.deviceGone": "მოწყობილობა, რომელიც თქვენს სარეზერვო ასლებს ქმნიდა, სისტემიდან გავიდა. ახლავე შექმენით სარეზერვო ასლი, რომ ამ მოწყობილობიდან გააგრძელოთ.",
+  "chatBackup.olderOnServer": "Parley-ის სერვერზე ამ მოწყობილობის ბოლო სარეზერვო ასლზე უფრო ძველი ასლია ჩამოთვლილი, ამიტომ ახლა ახალი უნდა შეიქმნას.",
+  "chatBackup.backUpNow": "ახლავე სარეზერვო ასლის შექმნა",
+  "chatBackup.preparing": "შეტყობინებები იშიფრება…",
+  "chatBackup.backingUp": "იქმნება სარეზერვო ასლი… {percent}",
+  "chatBackup.sent": "გაიგზავნა {size}, ბოლომდე დაშიფრული",
+  "chatBackup.finishing": "მთავრდება…",
+  "chatBackup.doneToast": "თქვენი ჩატების სარეზერვო ასლი შეიქმნა.",
+  "chatBackup.settings": "სარეზერვო ასლის შექმნა",
+  "chatBackup.frequency": "ავტომატური სარეზერვო ასლი",
+  "chatBackup.daily": "ყოველდღე",
+  "chatBackup.dailySub": "დღეში ერთხელ, სანამ Parley ღიაა",
+  "chatBackup.weekly": "ყოველკვირა",
+  "chatBackup.weeklySub": "კვირაში ერთხელ, სანამ Parley ღიაა",
+  "chatBackup.monthly": "ყოველთვე",
+  "chatBackup.monthlySub": "თვეში ერთხელ, სანამ Parley ღიაა",
+  "chatBackup.off": "გამორთულია",
+  "chatBackup.offSub": "მხოლოდ მაშინ, როცა შეეხებით ღილაკს „ახლავე სარეზერვო ასლის შექმნა“",
+  "chatBackup.videos": "ვიდეოების ჩართვა",
+  "chatBackup.videosOn": "ვიდეოები ახალ ტელეფონზე დაუკრავს",
+  "chatBackup.videosOff": "ვიდეოები ახალ ტელეფონზე ჩაკეტილი დარჩება",
+  "chatBackup.wifi": "სარეზერვო ასლი მხოლოდ Wi-Fi-ით",
+  "chatBackup.wifiOn": "ავტომატური სარეზერვო ასლები Wi-Fi-ს დაელოდება",
+  "chatBackup.wifiOff": "ავტომატური სარეზერვო ასლები მობილურ ინტერნეტსაც გამოიყენებს",
+  "chatBackup.settingsNote": "სარეზერვო ასლი შეიცავს თქვენი შეტყობინებების ტექსტს და ფოტოების, ვიდეოებისა და დოკუმენტების გასაღებებს. თავად ფაილები Parley-ის სერვერზე რჩება დაშიფრული, ამიტომ სარეზერვო ასლი მცირე ზომისაა.",
+  "chatBackup.protection": "ბოლომდე დაშიფვრა",
+  "chatBackup.byKey": "დაცულია აღდგენის გასაღებით",
+  "chatBackup.byKeySub": "მას თქვენი 64-ციფრიანი გასაღები ხსნის",
+  "chatBackup.byPasskey": "დაცულია წვდომის გასაღებით",
+  "chatBackup.byPasskeySub": "მას თქვენი თითის ანაბეჭდი, სახე ან ეკრანის ჩაკეტვა ხსნის",
+  "chatBackup.protectionNote": "Parley ვერ გახსნის თქვენს სარეზერვო ასლს და ვერ გადააყენებს მის გასაღებს. გასაღების ან წვდომის გასაღების გარეშე სარეზერვო ასლის აღდგენა შეუძლებელია.",
+  "chatBackup.changeTitle": "დაცვის შეცვლა",
+  "chatBackup.changeKey": "აღდგენის გასაღების შეცვლა",
+  "chatBackup.changeKeySub": "მიიღეთ ახალი გასაღები. ძველი აღარ იმუშავებს.",
+  "chatBackup.usePasskey": "წვდომის გასაღების გამოყენება",
+  "chatBackup.usePasskeySub": "განბლოკეთ თითის ანაბეჭდით, სახით ან ეკრანის ჩაკეტვით",
+  "chatBackup.useKey": "აღდგენის გასაღების გამოყენება",
+  "chatBackup.useKeySub": "64-ციფრიანი გასაღები, რომელიც ნებისმიერ ტელეფონზე მუშაობს",
+  "chatBackup.changeNote": "თქვენი სარეზერვო ასლი მაშინვე ხელახლა დაიშიფრება. ძველი დაცვა ამის შემდეგ აღარ იმუშავებს.",
+  "chatBackup.restoreRow": "სარეზერვო ასლიდან აღდგენა",
+  "chatBackup.restoreRowSub": "დააბრუნეთ სარეზერვო ასლიდან შეტყობინებები ამ მოწყობილობაზე",
+  "chatBackup.fileGroup": "სარეზერვო ფაილი",
+  "chatBackup.fileRow": "სარეზერვო ფაილი",
+  "chatBackup.turnOff": "სარეზერვო ასლის გამორთვა",
+  "chatBackup.turnOffSub": "თქვენს სარეზერვო ასლს Parley-ის სერვერიდან წაშლის",
+  "chatBackup.turnOffTitle": "გამოვრთოთ ჩატების სარეზერვო ასლი?",
+  "chatBackup.turnOffBody": "თქვენი სარეზერვო ასლი Parley-ის სერვერიდან ახლავე წაიშლება. შეტყობინებები თქვენს მოწყობილობებზე დარჩება.",
+  "chatBackup.turnOffAction": "გამორთვა",
+  "chatBackup.turnedOff": "ჩატების სარეზერვო ასლი გამორთულია. თქვენი სარეზერვო ასლი წაიშალა.",
+  "chatBackup.protectTitle": "დაიცავით თქვენი სარეზერვო ასლი",
+  "chatBackup.protectBody": "აირჩიეთ, რა გახსნის თქვენს სარეზერვო ასლს. Parley ვერ გახსნის და თქვენს მაგივრად ვერც გადააყენებს.",
+  "chatBackup.passkeyOption": "წვდომის გასაღები",
+  "chatBackup.passkeyOptionSub": "თქვენი თითის ანაბეჭდი, სახე ან ეკრანის ჩაკეტვა. საუკეთესოა, როცა წვდომის გასაღებები ახალ ტელეფონზეც გადადის.",
+  "chatBackup.passkeyNo": "ამ ბრაუზერს სარეზერვო ასლის წვდომის გასაღებით ჩაკეტვა არ შეუძლია.",
+  "chatBackup.keyOption": "64-ციფრიანი აღდგენის გასაღები",
+  "chatBackup.keyOptionSub": "ჩაიწერეთ ან შეინახეთ პაროლების მენეჯერში. ნებისმიერ ტელეფონზე მუშაობს.",
+  "chatBackup.recommended": "რეკომენდებული",
+  "chatBackup.continue": "გაგრძელება",
+  "chatBackup.keyTitle": "თქვენი აღდგენის გასაღები",
+  "chatBackup.keyBody": "ჩაიწერეთ ან შეინახეთ უსაფრთხო ადგილას, ამ ტელეფონისგან მოშორებით. ის დაგჭირდებათ ჩატების აღსადგენად, Parley კი მას ხელახლა ვეღარ აჩვენებს.",
+  "chatBackup.keyAria": "აღდგენის გასაღები, 4 ციფრისგან შემდგარი 16 ჯგუფი",
+  "chatBackup.copy": "კოპირება",
+  "chatBackup.copied": "გასაღები დაკოპირდა. ჩასვით უსაფრთხო ადგილას.",
+  "chatBackup.download": "ფაილად შენახვა",
+  "chatBackup.saved": "შევინახე",
+  "chatBackup.group": "ჯგუფი {n}",
+  "chatBackup.groupDigits": "ჯგუფი {n}: {digits}",
+  "chatBackup.confirmTitle": "დაადასტურეთ თქვენი გასაღები",
+  "chatBackup.confirmBody": "აკრიფეთ თქვენი აღდგენის გასაღების {a} და {b} ჯგუფები, რომ დარწმუნდეთ, რომ ის გაქვთ.",
+  "chatBackup.confirmWrong": "ეს თქვენს გასაღებს არ ემთხვევა. შეამოწმეთ ეს ორი ჯგუფი და სცადეთ ხელახლა.",
+  "chatBackup.showAgain": "გასაღების ჩვენება",
+  "chatBackup.confirm": "სარეზერვო ასლის ჩართვა",
+  "chatBackup.confirmChange": "ახალი გასაღების გამოყენება",
+  "chatBackup.passkeyWaiting": "სარეზერვო ასლის ჩასაკეტად გამოიყენეთ თქვენი წვდომის გასაღები…",
+  "chatBackup.passkeyName": "ჩატების სარეზერვო ასლი",
+  "chatBackup.keyFileTitle": "Parley-ის ჩატების სარეზერვო ასლი: აღდგენის გასაღები, @{handle}",
+  "chatBackup.keyFileNote": "შეინახეთ ეს უსაფრთხო ადგილას, ტელეფონისგან მოშორებით. ის თქვენი ჩატების სარეზერვო ასლს ხსნის, Parley კი მას ვერ გადააყენებს.",
+  "chatBackup.restoreTitle": "ჩატების აღდგენა",
+  "chatBackup.restoreFrom": "სარეზერვო ასლი: {when}",
+  "chatBackup.restoreSize": "{size}, შექმნილია მოწყობილობაზე: {device}",
+  "chatBackup.restoreBody": "შეიყვანეთ აღდგენის გასაღები, რომელიც სარეზერვო ასლის ჩართვისას შეინახეთ.",
+  "chatBackup.restorePasskeyBody": "ეს სარეზერვო ასლი წვდომის გასაღებითაა ჩაკეტილი. გამოიყენეთ ის ჩატების აღსადგენად.",
+  "chatBackup.keyLabel": "აღდგენის გასაღები",
+  "chatBackup.keyPlaceholder": "64 ციფრი",
+  "chatBackup.keyCount": "{count} 64 ციფრიდან",
+  "chatBackup.restore": "აღდგენა",
+  "chatBackup.restorePasskey": "აღდგენა წვდომის გასაღებით",
+  "chatBackup.notNow": "ახლა არა",
+  "chatBackup.checking": "გასაღები მოწმდება…",
+  "chatBackup.downloading": "{got} {total}-დან",
+  "chatBackup.restoring": "მიმდინარეობს აღდგენა… {percent}",
+  "chatBackup.restoredTitle": "ჩატები აღდგა",
+  "chatBackup.restored_one": "სარეზერვო ასლიდან დაბრუნდა {count} შეტყობინება.",
+  "chatBackup.restored_other": "სარეზერვო ასლიდან დაბრუნდა {count} შეტყობინება.",
+  "chatBackup.restoredNone": "თქვენი სარეზერვო ასლის ყველაფერი უკვე ამ მოწყობილობაზე იყო.",
+  "chatBackup.restoredNote": "შეტყობინებას, რომელიც {when}-ის შემდეგ მოვიდა, ეწერება „ამ შეტყობინების მოლოდინში“, სანამ არ შეეხებით „ხელახლა თხოვნას“ — მაშინ გამგზავნის ტელეფონი მას ხელახლა გამოგიგზავნით.",
+  "chatBackup.close": "მზადაა",
+  "chatBackup.unlockTitle": "სარეზერვო ასლი ამ მოწყობილობიდან",
+  "chatBackup.unlockBody": "შეიყვანეთ აღდგენის გასაღები ერთხელ, რომ ამ მოწყობილობამ თქვენი სარეზერვო ასლები შექმნას.",
+  "chatBackup.unlockPasskeyBody": "გამოიყენეთ წვდომის გასაღები ერთხელ, რომ ამ მოწყობილობამ თქვენი სარეზერვო ასლები შექმნას.",
+  "chatBackup.unlock": "გაგრძელება",
+  "chatBackup.unlockPasskey": "წვდომის გასაღების გამოყენება",
+  "chatBackup.offerOther": "ამ მოწყობილობის დადასტურება ასევე შეგიძლიათ ტელეფონზე ან კომპიუტერზე, სადაც სისტემაში შესული ხართ.",
+  "back": "პარამეტრებზე დაბრუნება",
+  "title": "პარამეტრები",
   "section.account": "ანგარიში",
   "section.privacy": "კონფიდენციალურობა",
   "section.devices": "დაკავშირებული მოწყობილობები",
   "section.chats": "ჩატები",
   "section.notifications": "გაფრთხილებები",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "ხელმისაწვდომობა",
   "section.storage": "თქვენი მონაცემები",
   "section.help": "დახმარება და ინფორმაცია",
@@ -134,6 +236,26 @@ export const ka: Translation<typeof en> = {
   "profile.hint": "შეეხეთ თქვენს სახელს, ხაზს ან ბანერს მის შესაცვლელად.",
   "profile.bannerUpdated": "ბანერი განახლდა",
   "profile.bannerRemoved": "ბანერი წაიშალა",
+  "qr.open": "QR კოდი",
+  "qr.title": "QR კოდი",
+  "qr.mine": "ჩემი კოდი",
+  "qr.scan": "კოდის სკანირება",
+  "qr.contact": "Parley-ის კონტაქტი",
+  "qr.codeLabel": "QR კოდი Parley-ზე {name}-თვის მისაწერად",
+  "qr.private": "თქვენი QR კოდი პირადია. ნებისმიერს, ვისაც მას გაუზიარებთ, შეუძლია დაასკანეროს და მოგწეროთ, მაშინაც კი, თუ მოწერა მხოლოდ თქვენს კონტაქტებს შეუძლიათ.",
+  "qr.copyLink": "ბმულის კოპირება",
+  "qr.copied": "ბმული კოპირებულია",
+  "qr.shareText": "მიწერეთ {name}-ს Parley-ზე",
+  "qr.reset": "QR კოდის გადაყენება",
+  "qr.resetTitle": "გადავაყენოთ თქვენი QR კოდი?",
+  "qr.resetBody": "თქვენი ამჟამინდელი QR კოდი და ბმული აღარ იმუშავებს. ვისაც ისინი აქვს, თქვენი ახალი კოდი დასჭირდება.",
+  "qr.resetAction": "გადაყენება",
+  "qr.resetDone": "QR კოდი გადაყენებულია",
+  "qr.pointCamera": "მიმართეთ კამერა Parley-ის QR კოდზე",
+  "qr.scanHint": "დაასკანერეთ ვინმეს Parley QR კოდი, რომ ნახოთ, ვინ არის, და მისწეროთ.",
+  "qr.fromPhoto": "ფოტოდან სკანირება",
+  "qr.scanAgain": "ხელახლა სკანირება",
+  "qr.reading": "ფოტო იკითხება…",
   "bump.open": "შეხებით გაზიარება",
   "bump.title": "შეხებით გაზიარება",
   "bump.listenTitle": "შეახეთ ტელეფონები ერთმანეთს",
@@ -190,7 +312,7 @@ export const ka: Translation<typeof en> = {
   "twoStep.passwordLabel": "პაროლი ორსაფეხურიანი დადასტურების გამოსართავად",
   "twoStep.turnOff": "გამორთვა",
   "twoStep.turnOffButton": "ორსაფეხურიანი დადასტურების გამორთვა",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "დაამატეთ ეს გასაღები ავთენტიფიკატორის აპში და შემდეგ შეიყვანეთ მის მიერ ნაჩვენები ექვსნიშნა კოდი.",
   "twoStep.copyKey": "დაყენების გასაღების კოპირება",
   "twoStep.keyCopied": "დაყენების გასაღები კოპირებულია",
   "twoStep.codePlaceholder": "6-ნიშნა კოდი",
@@ -222,17 +344,27 @@ export const ka: Translation<typeof en> = {
   "visibility.nobody": "არავინ",
   "privacy.lastSeen": "ბოლო ნახვა ონლაინ",
   "privacy.lastSeenQuestion": "ვინ ხედავს, როდის იყავით ბოლოს ონლაინ",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "თუ აირჩევთ „არავინ“-ს, სხვა ადამიანების ბოლო ნახვის დროც დაგიმალებათ.",
   "privacy.photo": "პროფილის ფოტო",
   "privacy.photoQuestion": "ვინ ხედავს თქვენს პროფილის ფოტოს",
   "privacy.about": "ინფორმაცია",
   "privacy.aboutQuestion": "ვინ ხედავს თქვენს ინფორმაციას",
   "privacy.groups": "ჯგუფები",
   "privacy.groupsQuestion": "ვის შეუძლია თქვენი ჯგუფებში დამატება",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "ვისაც თქვენი დამატება არ შეუძლია, მას შეუძლია გამოგიგზავნოთ შესაერთებელი ბმული.",
   "privacy.calls": "ზარები",
+  "privacy.callFiltering": "ზარები უცნობი ადამიანებისგან",
+  "privacy.callFilteringNote": "თქვენი კონტაქტების ზარები ყოველთვის რეკავს.",
+  "privacy.filterNever": "ჩვეულებრივად დარეკვა",
+  "privacy.filterNeverSub": "ყველა, ვისაც შეუძლია დაგირეკოთ, ჩვეულებრივად დაგირეკავთ.",
+  "privacy.filterAsk": "ზარის მიზეზის კითხვა",
+  "privacy.filterAskSub": "ისინი ზარამდე გეტყვიან, ვინ არიან და რატომ რეკავენ.",
   "privacy.silenceCalls": "უცნობი დამრეკავების დადუმება",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "ისინი არ რეკავს და გამოტოვებულ ზარებად ჩანს.",
+  "privacy.protectIp": "IP მისამართის დაცვა ზარებში",
+  "privacy.protectIpSub": "ზარები Parley-ის რელეს გავლით მიდის, ამიტომ თქვენი IP მისამართი დაფარული რჩება.",
+  "privacy.cameraEffects": "კამერის ეფექტების დაშვება",
+  "privacy.cameraEffectsSub": "ფილტრები და ფონები ვიდეოზარებში.",
   "privacy.messages": "შეტყობინებები",
   "privacy.readReceipts": "წაკითხვის ნიშნები",
   "privacy.readReceiptsSub": "ლურჯი ნიშნები, როცა შეტყობინებას წაიკითხავთ",
@@ -275,11 +407,14 @@ export const ka: Translation<typeof en> = {
   "chats.timerOffSub": "გამორთულია. ახალი ჩატები თავის შეტყობინებებს ინახავს",
   "chats.timerOn": "ახალი ჩატები იწყება {length}-იანი ტაიმერით",
   "chats.timerOff": "ახალი ჩატები თავის შეტყობინებებს ინახავს",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "თითოეულ ჩატს საკუთარი ტაიმერის შეცვლა შეუძლია მისი ინფორმაციის ეკრანიდან.",
   "chats.archive": "არქივი",
   "chats.keepArchived": "ჩატების არქივში შენახვა",
   "chats.keepArchivedOn": "ახალი შეტყობინებები მათ არქივიდან არ ამოიღებს",
   "chats.keepArchivedOff": "ახალი შეტყობინებები მათ დააბრუნებს",
+  "chats.showUpdates": "განახლებების ჩვენება",
+  "chats.showUpdatesOn": "განახლებები ჩატების სიაში გამოჩნდება",
+  "chats.showUpdatesOff": "განახლებები ჩატების სიაში დამალულია",
   "chats.links": "ბმულები",
   "chats.linkPreviews": "ბმულების გადახედვა",
   "chats.linkPreviewsOn": "ბმულების ბარათები ჩატებში",
@@ -287,8 +422,8 @@ export const ka: Translation<typeof en> = {
   "chats.voiceTranscripts": "ხმოვანი შეტყობინებების ტექსტები",
   "chats.voiceTranscriptsOn": "ხმოვან შეტყობინებებს მათთან ერთად იგზავნება დაწერილი ვერსია.",
   "chats.voiceTranscriptsOff": "ხმოვანი შეტყობინებები იგზავნება დაწერილი ვერსიის გარეშე.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome და Edge აუდიოს თავიანთ მეტყველების სერვისს უგზავნიან. სხვა ბრაუზერებში ტექსტი არ იგზავნება.",
+  "chats.linkPreviewsNote": "Parley-ის სერვერი თითოეულ ბმულს ერთხელ იღებს მისი ბარათის შესაქმნელად.",
   "chats.history": "ისტორია",
   "chats.clearAll": "ყველა ჩატის გასუფთავება",
   "chats.clearAllSub": "ცარიელდება ყველა ჩატი. ჩატები თქვენს სიაში რჩება.",
@@ -308,6 +443,7 @@ export const ka: Translation<typeof en> = {
   "locked.changePinSub": "PIN-კოდი, რომელიც ყველა ჩაკეტილ ჩატს ხსნის",
   "locked.turnOff": "ჩატის ჩაკეტვის გამორთვა",
   "locked.turnOffSub": "ყველა ჩატს განბლოკავს და PIN-კოდს დაივიწყებს",
+  "locked.note": "ჩატის ჩაკეტვა ჩატებს თქვენს ეკრანებზე მალავს, მათი შეტყობინებები კი სახელებსა და ტექსტს არ აჩვენებს. ჩაკეტილი ჩატები ისევე ბოლომდე დაშიფრულია, როგორც ყველა სხვა ჩატი; PIN-კოდი მათ მხოლოდ ამ მოწყობილობაზე მალავს.",
   "locked.currentPin": "შეიყვანეთ მიმდინარე PIN-კოდი",
   "locked.currentPinHint": "ის, რომელსაც ჩაკეტილი ჩატების გასახსნელად იყენებთ.",
   "locked.newPin": "აირჩიეთ ახალი PIN-კოდი",
@@ -322,6 +458,13 @@ export const ka: Translation<typeof en> = {
   "notify.pushOff": "გაფრთხილებები გამორთულია ამ ბრაუზერისთვის",
   "notify.closedOn": "ჩართულია ამ ბრაუზერისთვის, მაშინაც კი, როცა Parley დახურულია",
   "notify.closedOff": "მიიღეთ შეტყობინებები და ზარები ამ ბრაუზერში, როცა Parley დახურულია",
+  "notify.testAlert": "სატესტო შეტყობინების გაგზავნა",
+  "notify.testAlertSub": "თითო შეტყობინება გაიგზავნება თქვენს თითოეულ მოწყობილობაზე",
+  "notify.testAlertOff": "ჯერ ჩართეთ ზემოთ შეტყობინებები",
+  "notify.testAlertSend": "გაგზავნა",
+  "notify.testSent": "სატესტო შეტყობინება გაიგზავნა. რამდენიმე წამში უნდა მიიღოთ.",
+  "notify.testNone": "ჯერ არცერთი მოწყობილობა არ არის შეტყობინებებისთვის დაყენებული.",
+  "notify.testBody": "შეტყობინებები ამ მოწყობილობაზე მუშაობს.",
   "notify.blocked": "დაბლოკილია თქვენი ბრაუზერის საიტის პარამეტრებში",
   "notify.closedUnsupported": "ეს ბრაუზერი Parley-ის დახურვისას გაფრთხილებებს ვერ აჩვენებს",
   "notify.messages": "შეტყობინებები",
@@ -330,99 +473,7 @@ export const ka: Translation<typeof en> = {
   "notify.groupsSub": "ახალი შეტყობინებები ჯგუფებსა და განცხადებებში",
   "notify.calls": "ზარები",
   "notify.callsSub": "შემომავალი ხმოვანი და ვიდეოზარები",
-  "notify.previews": "გადახედვის ჩვენება",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "ხმები",
-  "notify.soundsSub": "ხმა ყოველ გაფრთხილებასთან ერთად",
-  "notify.permGranted": "ჩართულია, როცა Parley სხვა ჩანართში გახსნილია",
-  "notify.permUnsupported": "ამ ბრაუზერში მხარდაუჭერელია",
-  "notify.permDefault": "ნებართვა მიეცით, რომ გაფრთხილებები გამოჩნდეს, როცა სხვაგან ხართ",
-  "notify.desktop": "სამუშაო მაგიდის გაფრთხილებები",
-  "notify.allow": "ნებართვა",
-  "notify.on": "ჩართული",
-  "notify.off": "გამორთული",
-  "notify.closed": "გაფრთხილებები, როცა Parley დახურულია",
-  "notify.sendFor": "გამომიგზავნეთ გაფრთხილებები",
-  "notify.tone": "შეტყობინების ხმა",
-  "notify.play": "{tone}-ის დაკვრა",
-  "notify.toneOn": "ირთვება, როცა შეტყობინება მოდის და Parley ღიაა, თუ ეს ჩატი ეკრანზე არ არის ან გაჩუმებული არ არის.",
-  "notify.toneOff": "ხმები გამორთულია, ამიტომ შეტყობინებები ჩუმად მოდის. ამ ტონის მოსასმენად ზემოთ ჩართეთ ხმები.",
-  "notify.footer": "სამუშაო მაგიდის გაფრთხილებები ჩანს, როცა Parley ღიაა სხვა ჩანართში. გაფრთხილებები, როცა Parley დახურულია, თითო ბრაუზერზე ირჩევა. iPhone-სა და iPad-ზე ჯერ დაამატეთ Parley თქვენს მთავარ ეკრანზე, შემდეგ იქ ჩართეთ.",
-  "tone.glass": "მინა",
-  "tone.glassHint": "ორი ნათელი შეხება",
-  "tone.pop": "პოპი",
-  "tone.popHint": "სწრაფი, ამაღლებული ხმა",
-  "tone.chime": "მელოდია",
-  "tone.chimeHint": "სამი ამაღლებული ნოტა",
-  "tone.drop": "წვეთი",
-  "tone.dropHint": "ჩამოვარდნილი წყლის წვეთის ხმა",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "შენახულია თქვენი ანგარიშისთვის",
-  "storage.chats": "ჩატები",
-  "storage.texts": "ტექსტური შეტყობინებები",
-  "storage.media": "ფოტოები, ხმოვანი შეტყობინებები და სტიკერები",
-  "storage.documents": "დოკუმენტები",
-  "storage.none": "არ არის",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "სტატუსები",
-  "storage.statusesValue": "{mine} თქვენი · {others} სხვისი",
-  "storage.calls": "ზარების ჟურნალის ჩანაწერები",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "მოძრაობა და კონტრასტი",
-  "a11y.reduceMotion": "მოძრაობის შემცირება",
-  "a11y.reduceMotionSub": "ანიმაციების უმეტესობის გამორთვა",
-  "a11y.highContrast": "მაღალი კონტრასტი",
-  "a11y.highContrastSub": "უფრო მკვეთრი საზღვრები და ტექსტი",
-  "a11y.textSize": "ტექსტის ზომა",
-  "a11y.sizeDefault": "ნაგულისხმევი",
-  "a11y.sizeLarger": "უფრო დიდი",
-  "a11y.sizeLargest": "ყველაზე დიდი",
-  "a11y.textNote": "ტექსტი მთელ აპში იზრდება.",
-  "help.shortcutsSub": "ძებნა, ახალი ჩატი, არქივი, გაგზავნა",
-  "help.questions": "ხშირად დასმული კითხვები",
-  "help.q1": "როგორ ვიპოვო ვინმე?",
-  "help.a1": "შეეხეთ ჩატებში ახალი შეტყობინების ღილაკს და ძებნა მოახდინეთ სახელით, მომხმარებლის სახელით ან ტელეფონის ნომრით. ვინმე მხოლოდ მაშინ გამოჩნდება, თუ მას Parley-ზე ანგარიში აქვს.",
-  "help.q2": "როგორ შევქმნა ჯგუფი?",
-  "help.a2": "შეეხეთ ახალი შეტყობინების ღილაკს, აირჩიეთ „ახალი ჯგუფი“, მონიშნეთ ადამიანები, შემდეგ დაარქვით სახელი.",
-  "help.q3": "რა არის საზოგადოებები?",
-  "help.a3": "საზოგადოება შეიცავს განცხადებების არხს, სადაც მხოლოდ მისი ადმინისტრატორები წერენ, და ნებისმიერ ჯგუფს, რომელსაც მისი წევრები შექმნიან. შემოუერთდით ერთს საზოგადოებებიდან.",
-  "help.q4": "როგორ მუშაობს დაგეგმილი ზარები?",
-  "help.q5": "როგორ მუშაობს ჯგუფური ზარები?",
-  "help.q6": "როგორ დავმალო ჩატი?",
-  "help.a6": "გახსენით მისი ინფორმაციის ეკრანი და ჩართეთ ჩატის ჩაკეტვა. ის გადავა ჩაკეტილ ჩატებში, ჩატების ზედა ნაწილში, რომელიც თქვენი PIN-კოდით იხსნება.",
-  "help.version": "Parley {version}",
-  "home.pick": "აირჩიეთ განყოფილება, რომ ნახოთ და შეცვალოთ მისი პარამეტრები.",
-  "chats.theme": "ჩატის თემა",
-  "wallpaper.plain": "უბრალო",
-  "wallpaper.photo": "თქვენი ფოტო",
-  "wallpaper.upload": "ფოტოს ატვირთვა",
-  "wallpaper.change": "ფოტოს შეცვლა",
-  "wallpaper.uploading": "ფოტო იტვირთება…",
-  "wallpaper.photoSet": "ფოტო დაყენდა ჩატის თემად",
-  "wallpaper.photoRemoved": "ფოტო წაიშალა",
-  "wallpaper.remove": "ფოტოს წაშლა",
-  "privacy.seen": "რას ხედავენ სხვები",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "ნებისმიერი Parley-ის მომხმარებელი",
-  "privacy.contactsSub": "ადამიანები, ვისთანაც ჩატი ან ზარი გქონდათ",
-  "privacy.hiddenSub": "ყველასთვის დამალული",
-  "privacy.noAddSub": "ვერავინ დაგამატებთ",
-  "privacy.photoNote": "ვინც თქვენს ფოტოს ვერ ხედავს, იმას თქვენი ინიციალები ეჩვენება.",
-  "privacy.blockedTitle": "დაბლოკილი",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "ადამიანის დასაბლოკად გახსენით მისი ჩატის ინფორმაცია.",
-  "privacy.unblock": "განბლოკვა",
-  "privacy.unblockName": "{name}-ის განბლოკვა",
-  "notify.style": "გაფრთხილების სტილი",
-  "notify.reactions": "რეაქციები",
-  "notify.reactionsSub": "როდესაც ვინმე თქვენს შეტყობინებაზე რეაგირებს",
-  "chats.callLog": "ზარების ისტორია",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "ზარების ისტორია ინახება, სანამ არ წაიშლება",
-  "chats.callLogOn": "ზარების ჟურნალები იშლება {length}-ის შემდეგ",
-  "chats.fullQuality": "ფოტოების გაგზავნა სრული ხარისხით",
-  "chats.fullQualitySub": "ფოტოები ინარჩუნებენ ზომასა და დეტალებს",
+  "clockOff": "თქვენი მოწყობილობის საათი {minutes} წუთით არასწორია, ამიტომ თქვენს მიერ გაგზავნილი შეტყობინებების დრო შეიძლება არასწორი იყოს. ჩართეთ თარიღისა და დროის ავტომატური რეჟიმი მოწყობილობის პარამეტრებში.",
   "appLock.title": "აპლიკაციის ჩაკეტვა",
   "appLock.note": "ითხოვს PIN-კოდს Parley-ს ამ მოწყობილობაზე გასახსნელად. ეს თქვენი ტელეფონის ჩაკეტვა არ არის. ის მხოლოდ ამ მოწყობილობაზე ინახება და ჩაკეტავს ეკრანს; ჩატები უცვლელად რჩება.",
   "appLock.onSub": "ჩართულია. Parley ითხოვს თავის PIN-კოდს, როცა ხანგრძლივად არ ხართ",
@@ -450,13 +501,61 @@ export const ka: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley ჩაკეტილია",
   "appLock.lockedSub": "გასახსნელად შეიყვანეთ აპლიკაციის ჩაკეტვის PIN-კოდი",
   "appLock.unlock": "განბლოკვა",
-  "clockOff": "თქვენი მოწყობილობის საათი {minutes} წუთით არასწორია, ამიტომ თქვენს მიერ გაგზავნილი შეტყობინებების დრო შეიძლება არასწორი იყოს. ჩართეთ თარიღისა და დროის ავტომატური რეჟიმი მოწყობილობის პარამეტრებში.",
-  "home.invite": "მეგობრის მოწვევა",
-  "home.inviteSub": "ვინმესთვის Parley-ის ბმულის გაგზავნა",
-  "home.inviteText": "შემოგვიერთდი Parley-ზე",
-  "help.feedbackSub": "უთხარი გუნდს, რა მუშაობს და რა არა",
-  "help.privacy": "კონფიდენციალურობის პოლიტიკა",
-  "help.privacySub": "როგორ ეპყრობა Parley თქვენს მონაცემებს",
+  "appLock.biometric": "განბლოკვა თითის ანაბეჭდით ან სახით",
+  "appLock.useBiometric": "თითის ანაბეჭდის ან სახის გამოყენება",
+  "appLock.biometricReason": "Parley-ის განბლოკვა",
+  "import.media.clear": "მედიის გასუფთავება",
+  "import.media.clearTitle": "წაიშალოს მედია თქვენი ყველა მოწყობილობიდან?",
+  "import.media.clearText": "ამ ჩატის სურათები, ვიდეოები და ფაილები თქვენი ყველა მოწყობილობიდან წაიშლება. შეტყობინებები დარჩება.",
+  "import.media.clearConfirm": "მედიის გასუფთავება",
+  "import.media.cleared": "მედია წაშლილია",
+  "chats.callLog": "ზარების ისტორია",
+  "chats.fullQuality": "ფოტოების გაგზავნა სრული ხარისხით",
+  "chats.fullQualitySub": "ფოტოები ინარჩუნებენ ზომასა და დეტალებს",
+  "chats.callLogOff": "ზარების ისტორია ინახება, სანამ არ წაიშლება",
+  "chats.callLogOn": "ზარების ჟურნალები იშლება {length}-ის შემდეგ",
+  "chats.callLogNote": "ძველი ზარები ავტომატურად იშლება.",
+  "notify.reactions": "რეაქციები",
+  "notify.reactionsSub": "როდესაც ვინმე თქვენს შეტყობინებაზე რეაგირებს",
+  "notify.previews": "გადახედვის ჩვენება",
+  "notify.previewsSub": "გაფრთხილებაში ახალი შეტყობინებების ტექსტის ჩვენება",
+  "notify.sounds": "ხმები",
+  "notify.soundsSub": "ხმა ყოველ გაფრთხილებასთან ერთად",
+  "notify.permGranted": "ჩართულია, როცა Parley სხვა ჩანართში გახსნილია",
+  "notify.permUnsupported": "ამ ბრაუზერში მხარდაუჭერელია",
+  "notify.permDefault": "ნებართვა მიეცით, რომ გაფრთხილებები გამოჩნდეს, როცა სხვაგან ხართ",
+  "notify.desktop": "სამუშაო მაგიდის გაფრთხილებები",
+  "notify.allow": "ნებართვა",
+  "notify.on": "ჩართული",
+  "notify.off": "გამორთული",
+  "notify.closed": "გაფრთხილებები, როცა Parley დახურულია",
+  "notify.sendFor": "გამომიგზავნეთ გაფრთხილებები",
+  "notify.tone": "შეტყობინების ხმა",
+  "notify.play": "{tone}-ის დაკვრა",
+  "notify.toneOn": "ირთვება, როცა შეტყობინება მოდის და Parley ღიაა, თუ ეს ჩატი ეკრანზე არ არის ან გაჩუმებული არ არის.",
+  "notify.toneOff": "ხმები გამორთულია, ამიტომ შეტყობინებები ჩუმად მოდის. ამ ტონის მოსასმენად ზემოთ ჩართეთ ხმები.",
+  "notify.footer": "სამუშაო მაგიდის გაფრთხილებები ჩანს, როცა Parley ღიაა სხვა ჩანართში. გაფრთხილებები, როცა Parley დახურულია, თითო ბრაუზერზე ირჩევა. iPhone-სა და iPad-ზე ჯერ დაამატეთ Parley თქვენს მთავარ ეკრანზე, შემდეგ იქ ჩართეთ.",
+  "tone.glass": "მინა",
+  "tone.glassHint": "ორი ნათელი შეხება",
+  "tone.pop": "პოპი",
+  "tone.popHint": "სწრაფი, ამაღლებული ხმა",
+  "tone.chime": "მელოდია",
+  "tone.chimeHint": "სამი ამაღლებული ნოტა",
+  "tone.drop": "წვეთი",
+  "tone.dropHint": "ჩამოვარდნილი წყლის წვეთის ხმა",
+  "tone.silent": "უხმო",
+  "tone.silentHint": "ხმის გარეშე",
+  "storage.saved": "შენახულია თქვენი ანგარიშისთვის",
+  "storage.chats": "ჩატები",
+  "storage.texts": "ტექსტური შეტყობინებები",
+  "storage.media": "ფოტოები, ხმოვანი შეტყობინებები და სტიკერები",
+  "storage.documents": "დოკუმენტები",
+  "storage.none": "არ არის",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "სტატუსები",
+  "storage.statusesValue": "{mine} თქვენი · {others} სხვისი",
+  "storage.calls": "ზარების ჟურნალის ჩანაწერები",
+  "storage.note": "ჩატები Parley-ის სერვერზე ინახება, ამიტომ თითოეულ მოწყობილობაზე, სადაც შედიხართ, ისინი ჩანს.",
   "storage.sent": "გაგზავნილი",
   "storage.received": "მიღებული",
   "storage.mediaSent": "გაგზავნილი ფოტოები, ვიდეოები, ხმოვანი შეტყობინებები და ფაილები",
@@ -464,313 +563,222 @@ export const ka: Translation<typeof en> = {
   "storage.lessData": "ზარებში ნაკლები მონაცემის გამოყენება",
   "storage.lessDataOn": "დაბალი ხარისხი, ნაკლები მონაცემი",
   "storage.lessDataOff": "სრული ხარისხი",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "ამცირებს ზარის ხარისხს, რომ ზარებმა ნაკლები მობილური ინტერნეტი მოიხმაროს.",
   "storage.usage": "ქსელის გამოყენება",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "IP მისამართის დაცვა ზარებში",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "კამერის ეფექტების დაშვება",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "ზარები უცნობი ადამიანებისგან",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "ჩვეულებრივად დარეკვა",
-  "privacy.filterNeverSub": "ყველა, ვისაც შეუძლია დაგირეკოთ, ჩვეულებრივად დაგირეკავთ.",
-  "privacy.filterAsk": "ზარის მიზეზის კითხვა",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "დათვლილია {date}-დან. ზარები არ შედის.",
+  "storage.resetUsage": "სტატისტიკის განულება",
+  "storage.power": "ენერგიის დაზოგვა",
+  "storage.powerOff": "გამორთულია",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "ავტომატური",
+  "storage.powerNote": "ამცირებს მოძრაობასა და სურათებს, რომ Parley-მ ნაკლები ბატარეა მოიხმაროს.",
+  "storage.powerAutoNote": "ავტომატურად ირთვება, როცა ბატარეა {percent}-ზე დაბალია და არ იტენება.",
+  "storage.powerAutoNow": "ახლა ჩართულია: ბატარეა {percent}-ზეა.",
+  "storage.powerAutoUnknown": "ეს ბრაუზერი ბატარეის დონეს არ აჩვენებს, ამიტომ ავტომატური რეჟიმი აქ გამორთული რჩება.",
+  "a11y.motion": "მოძრაობა და კონტრასტი",
+  "a11y.reduceMotion": "მოძრაობის შემცირება",
+  "a11y.reduceMotionSub": "ანიმაციების უმეტესობის გამორთვა",
+  "a11y.highContrast": "მაღალი კონტრასტი",
+  "a11y.highContrastSub": "უფრო მკვეთრი საზღვრები და ტექსტი",
+  "a11y.textSize": "ტექსტის ზომა",
+  "a11y.sizeDefault": "ნაგულისხმევი",
+  "a11y.sizeLarger": "უფრო დიდი",
+  "a11y.sizeLargest": "ყველაზე დიდი",
+  "a11y.textNote": "ტექსტი მთელ აპში იზრდება.",
   "help.setupSub": "თქვენი სახელი და ფოტო, შემოსატანი ჩატები და შეტყობინებები",
+  "help.shortcutsSub": "ძებნა, ახალი ჩატი, არქივი, გაგზავნა",
+  "help.questions": "ხშირად დასმული კითხვები",
+  "help.q1": "როგორ ვიპოვო ვინმე?",
+  "help.a1": "შეეხეთ ჩატებში ახალი შეტყობინების ღილაკს და ძებნა მოახდინეთ სახელით, მომხმარებლის სახელით ან ტელეფონის ნომრით. ვინმე მხოლოდ მაშინ გამოჩნდება, თუ მას Parley-ზე ანგარიში აქვს.",
+  "help.q2": "როგორ შევქმნა ჯგუფი?",
+  "help.a2": "შეეხეთ ახალი შეტყობინების ღილაკს, აირჩიეთ „ახალი ჯგუფი“, მონიშნეთ ადამიანები, შემდეგ დაარქვით სახელი.",
+  "help.q3": "რა არის საზოგადოებები?",
+  "help.a3": "საზოგადოება შეიცავს განცხადებების არხს, სადაც მხოლოდ მისი ადმინისტრატორები წერენ, და ნებისმიერ ჯგუფს, რომელსაც მისი წევრები შექმნიან. შემოუერთდით ერთს საზოგადოებებიდან.",
+  "help.q4": "როგორ მუშაობს დაგეგმილი ზარები?",
   "help.a4": "გახსენით „ზარები“ და შეეხეთ ღილაკს „დაგეგმვა“, ან შეეხეთ „დაგეგმვას“ ვინმეს ინფორმაციაში. აირჩიეთ ვისთან, დღე და დრო. Parley ხუთი წუთით ადრე შეგახსენებთ, ზარი კი მისი ბარათიდან იწყება განყოფილებაში „მომავალი“.",
+  "help.q5": "როგორ მუშაობს ჯგუფური ზარები?",
   "help.a5": "შეეხეთ ზარის ღილაკს ჯგუფში. ხმოვანი ან ვიდეოზარი ურეკავს ჯგუფის ყველა თავისუფალ წევრს; ხმოვანი ჩატი არავის ურეკავს და სხვები შემოუერთდებიან, როცა მოისურვებენ. ჯგუფის ნებისმიერ წევრს შეუძლია მიმდინარე ზარს შემოუერთდეს ჩატის ზედა ნაწილში არსებული ბანერიდან. მაქსიმუმ 16 ადამიანი.",
-  "locked.note": "ჩატის ჩაკეტვა ჩატებს თქვენს ეკრანებზე მალავს, მათი შეტყობინებები კი სახელებსა და ტექსტს არ აჩვენებს. ჩაკეტილი ჩატები ისევე ბოლომდე დაშიფრულია, როგორც ყველა სხვა ჩატი; PIN-კოდი მათ მხოლოდ ამ მოწყობილობაზე მალავს.",
-  "qr.open": "QR კოდი",
-  "qr.title": "QR კოდი",
-  "qr.mine": "ჩემი კოდი",
-  "qr.scan": "კოდის სკანირება",
-  "qr.contact": "Parley-ის კონტაქტი",
-  "qr.codeLabel": "QR კოდი Parley-ზე {name}-თვის მისაწერად",
-  "qr.private": "თქვენი QR კოდი პირადია. ნებისმიერს, ვისაც მას გაუზიარებთ, შეუძლია დაასკანეროს და მოგწეროთ, მაშინაც კი, თუ მოწერა მხოლოდ თქვენს კონტაქტებს შეუძლიათ.",
-  "qr.copyLink": "ბმულის კოპირება",
-  "qr.copied": "ბმული კოპირებულია",
-  "qr.shareText": "მიწერეთ {name}-ს Parley-ზე",
-  "qr.reset": "QR კოდის გადაყენება",
-  "qr.resetTitle": "გადავაყენოთ თქვენი QR კოდი?",
-  "qr.resetBody": "თქვენი ამჟამინდელი QR კოდი და ბმული აღარ იმუშავებს. ვისაც ისინი აქვს, თქვენი ახალი კოდი დასჭირდება.",
-  "qr.resetAction": "გადაყენება",
-  "qr.resetDone": "QR კოდი გადაყენებულია",
-  "qr.pointCamera": "მიმართეთ კამერა Parley-ის QR კოდზე",
-  "qr.scanHint": "დაასკანერეთ ვინმეს Parley QR კოდი, რომ ნახოთ, ვინ არის, და მისწეროთ.",
-  "qr.fromPhoto": "ფოტოდან სკანირება",
-  "qr.scanAgain": "ხელახლა სკანირება",
-  "qr.reading": "ფოტო იკითხება…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "help.q6": "როგორ დავმალო ჩატი?",
+  "help.a6": "გახსენით მისი ინფორმაციის ეკრანი და ჩართეთ ჩატის ჩაკეტვა. ის გადავა ჩაკეტილ ჩატებში, ჩატების ზედა ნაწილში, რომელიც თქვენი PIN-კოდით იხსნება.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "აირჩიეთ განყოფილება, რომ ნახოთ და შეცვალოთ მისი პარამეტრები.",
+  "chats.theme": "ჩატის თემა",
+  "wallpaper.plain": "უბრალო",
+  "wallpaper.photo": "თქვენი ფოტო",
+  "wallpaper.upload": "ფოტოს ატვირთვა",
+  "wallpaper.change": "ფოტოს შეცვლა",
+  "wallpaper.uploading": "ფოტო იტვირთება…",
+  "wallpaper.photoSet": "ფოტო დაყენდა ჩატის თემად",
+  "wallpaper.photoRemoved": "ფოტო წაიშალა",
+  "wallpaper.remove": "ფოტოს წაშლა",
+  "privacy.seen": "რას ხედავენ სხვები",
+  "privacy.seenNote": "„ჩემი კონტაქტები“ არიან ადამიანები, ვისთანაც ჩატი ან ზარი გქონიათ.",
+  "privacy.everyoneSub": "ნებისმიერი Parley-ის მომხმარებელი",
+  "privacy.contactsSub": "ადამიანები, ვისთანაც ჩატი ან ზარი გქონდათ",
+  "privacy.hiddenSub": "ყველასთვის დამალული",
+  "privacy.noAddSub": "ვერავინ დაგამატებთ",
+  "privacy.photoNote": "ვინც თქვენს ფოტოს ვერ ხედავს, იმას თქვენი ინიციალები ეჩვენება.",
+  "privacy.blockedTitle": "დაბლოკილი",
+  "privacy.blockedNote": "დაბლოკილ ადამიანებს არ შეუძლიათ თქვენთვის მიწერა, დარეკვა ან თქვენი პროფილის ნახვა.",
+  "privacy.howToBlock": "ადამიანის დასაბლოკად გახსენით მისი ჩატის ინფორმაცია.",
+  "privacy.unblock": "განბლოკვა",
+  "privacy.unblockName": "{name}-ის განბლოკვა",
+  "notify.style": "გაფრთხილების სტილი",
+  "home.invite": "მეგობრის მოწვევა",
+  "home.inviteSub": "ვინმესთვის Parley-ის ბმულის გაგზავნა",
+  "home.inviteText": "შემოგვიერთდი Parley-ზე",
+  "help.feedbackSub": "უთხარი გუნდს, რა მუშაობს და რა არა",
+  "help.privacy": "კონფიდენციალურობის პოლიტიკა",
+  "help.privacySub": "როგორ ეპყრობა Parley თქვენს მონაცემებს",
+  "section.manageStorage": "მეხსიერების მართვა",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "გამორთულის შემთხვევაში ფოტოები გაგზავნამდე პატარავდება.",
+  "storage.device": "ამ მოწყობილობაზე",
+  "storage.manage": "მეხსიერების მართვა",
+  "storage.manageSub": "ამ მოწყობილობაზე {size} მედიაა",
+  "storage.manageSubNone": "ამ მოწყობილობაზე მედია ჯერ არ ინახება",
+  "storage.network": "ქსელი",
+  "autoDownload.title": "მედიის ავტომატური ჩამოტვირთვა",
+  "autoDownload.mobile": "მობილური ინტერნეტის გამოყენებისას",
+  "autoDownload.wifi": "Wi-Fi-ზე დაკავშირებისას",
+  "autoDownload.none": "მედიის გარეშე",
+  "autoDownload.all": "ყველა მედია",
+  "autoDownload.photos": "ფოტოები",
+  "autoDownload.audio": "აუდიო",
+  "autoDownload.videos": "ვიდეოები",
+  "autoDownload.documents": "დოკუმენტები",
+  "autoDownload.audioSub": "ხმოვანი შეტყობინებები და აუდიოფაილები",
+  "autoDownload.documentsSub": "ინახება ამ მოწყობილობაზე, ამიტომ მაშინვე იხსნება",
+  "autoDownload.note": "თქვენი საკუთარი მედია ყოველთვის ჩანს. კომპიუტერები ყოველთვის Wi-Fi-ად ითვლება.",
+  "autoDownload.sheetNote": "მონიშნული ამ ქსელში თავისით ჩამოიტვირთება. დანარჩენი შეხებას დაელოდება.",
+  "quality.title": "მედიის ატვირთვის ხარისხი",
+  "quality.row": "ფოტოები და ვიდეოები",
+  "quality.standard": "სტანდარტული ხარისხი",
+  "quality.standardSub": "უფრო პატარა და სწრაფად იგზავნება, საუკეთესოა მობილური ინტერნეტისთვის",
+  "quality.hd": "HD ხარისხი",
+  "quality.hdSub": "უფრო მკაფიო და დაახლოებით ოთხჯერ დიდი",
+  "quality.note": "თითოეული ფოტო და ვიდეო მაინც შეიძლება სხვანაირად გაიგზავნოს: გაგზავნამდე შეეხეთ HD-ს.",
+  "manage.onDevice": "მედია ამ მოწყობილობაზე",
+  "manage.legendMedia": "მედია",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "მეხსიერება, რომელსაც ეს ბრაუზერი Parley-ს აძლევს: მედია {media}, სხვა მონაცემები {other}, თავისუფალია {free}",
+  "manage.honest": "აქ წაშლა მეხსიერებას მხოლოდ ამ მოწყობილობაზე ათავისუფლებს. ფაილები ხელახლა ჩამოიტვირთება, როცა გახსნით.",
+  "manage.review": "ელემენტების გადახედვა და წაშლა",
+  "manage.large": "5 MB-ზე დიდი",
+  "manage.chats": "ჩატები",
+  "manage.statuses": "სტატუსები",
+  "manage.other": "Other media",
+  "manage.otherSub": "ჩატებიდან, რომლებიც ამ ბრაუზერმა ბოლო დროს არ გახსნა",
+  "manage.count_one": "{count} ფაილი · {size}",
+  "manage.count_other": "{count} ფაილი · {size}",
+  "manage.files_one": "{count} ფაილი",
+  "manage.files_other": "{count} ფაილი",
+  "manage.emptyTitle": "აქ ჯერ არაფერი ინახება",
+  "manage.emptyText": "მედია, რომელსაც ხსნით, ამ მოწყობილობაზე ინახება, ამიტომ ორჯერ აღარ ჩამოიტვირთება.",
+  "manage.sort": "დალაგება",
+  "manage.largest": "უდიდესი",
+  "manage.newest": "უახლესი",
+  "manage.selectAll": "ყველას არჩევა",
+  "manage.selectNone": "არჩევის მოხსნა",
+  "manage.selected_one": "არჩეულია {count} · {size}",
+  "manage.selected_other": "არჩეულია {count} · {size}",
+  "manage.delete": "ამ მოწყობილობიდან წაშლა",
+  "manage.deleteTitle_one": "წავშალოთ {count} ფაილი ამ მოწყობილობიდან?",
+  "manage.deleteTitle_other": "წავშალოთ {count} ფაილი ამ მოწყობილობიდან?",
+  "manage.deleteBody": "ისინი ჩატში დარჩება. გახსნისას Parley-ის სერვერიდან ხელახლა ჩამოიტვირთება.",
+  "manage.freeUp": "მეხსიერების გათავისუფლება",
+  "manage.freeUpTitle": "გავათავისუფლოთ {size}?",
+  "manage.freeUpBody": "შეტყობინებები დარჩება. ამ ჩატის ფოტოები, ვიდეოები, ხმოვანი შეტყობინებები და დოკუმენტები ამ მოწყობილობიდან წაიშლება და გახსნისას ხელახლა ჩამოიტვირთება.",
+  "manage.freed": "გათავისუფლდა {size}",
+  "manage.pick": "{name}-ის არჩევა",
+  "manage.chatEmpty": "ამ ჩატიდან ამ მოწყობილობაზე არაფერია",
+  "manage.back": "მეხსიერების მართვაზე დაბრუნება",
+  "manage.file": "ფაილი",
+  "section.payments": "გადახდები",
+  "home.paymentsSub": "თქვენი UPI ID გადახდის მოთხოვნებისთვის",
+  "payments.yourId": "თქვენი UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "შეიყვანეთ UPI ID, როგორიცაა name@bank.",
+  "payments.nameLabel": "გადამხდელებისთვის ნაჩვენები სახელი",
+  "payments.sealedNote": "დაშიფრულია თქვენი საკუთარი მოწყობილობებისთვის. სხვები მას მხოლოდ თქვენ მიერ გაგზავნილ გადახდის ბარათებზე ხედავენ.",
+  "payments.saved": "UPI ID შენახულია",
+  "payments.cantSave": "ამ მოწყობილობას მისი შენახვა ჯერ არ შეუძლია. გახსენით Parley თქვენს სხვა მოწყობილობაზე და სცადეთ ხელახლა.",
+  "payments.emptyTitle": "დაამატეთ თქვენი UPI ID",
+  "payments.emptyBody": "რომ ადამიანებმა გადახდის მოთხოვნიდან საკუთარ UPI აპში გადაგიხადონ. ის დაშიფრულია თქვენი მოწყობილობებისთვის; სხვები მას მხოლოდ თქვენ გაგზავნილ ბარათებზე ხედავენ.",
+  "payments.add": "UPI ID-ის დამატება",
+  "payments.change": "UPI ID-ის შეცვლა",
+  "payments.shownAs": "ნაჩვენებია სახელით: {name}",
+  "payments.idNote": "თქვენ მიერ გაგზავნილი გადახდის მოთხოვნები ამ UPI ID-ს შეიცავს, ბარათში დაშიფრულს.",
+  "payments.showQr": "ჩემი UPI QR-ის ჩვენება",
+  "payments.showQrSub": "კოდი, რომელსაც ნებისმიერს შეუძლია დაასკანიროს და გადაგიხადოთ",
+  "payments.qrLabel": "UPI QR კოდი {name}-ისთვის გადასახდელად",
+  "payments.qrScan": "გადასახდელად დაასკანირეთ ნებისმიერი UPI აპით",
+  "payments.remove": "UPI ID-ის წაშლა",
+  "payments.removeTitle": "წავშალოთ თქვენი UPI ID?",
+  "payments.removeBody": "ის თქვენი ყველა მოწყობილობიდან წაიშლება. უკვე გაგზავნილი ბარათები თავიანთ UPI ID-ს შეინარჩუნებს.",
+  "payments.lockedTitle": "შენახულია თქვენს სხვა მოწყობილობებზე",
+  "payments.lockedSub": "დაშიფრულია, რომ მხოლოდ თქვენს მოწყობილობებს შეეძლოთ მისი წაკითხვა",
+  "payments.lockedNote": "ის აქ გამოჩნდება, როცა თქვენი სხვა მოწყობილობა, რომელზეც Parley ღიაა, ამ მოწყობილობას გასაღებს გამოუგზავნის.",
+  "payments.lockedForm": "თქვენი შენახული UPI ID დაშიფრულია თქვენი სხვა მოწყობილობებისთვის და აქ ჯერ ვერ იკითხება. გახსენით Parley ერთ-ერთზე ან აკრიფეთ აქ.",
+  "payments.howTitle": "როგორ მუშაობს გადახდები",
+  "payments.how1": "ჩატში „მიბმა → გადახდა“ ვინმეს გადახდას სთხოვს, ჯგუფში ანგარიშს ყოფს ან ვინმეს უხდის. „გადახდა UPI-ით“ გადამხდელის საკუთარ UPI აპს ხსნის თანხით შევსებული; კომპიუტერზე კი დასასკანირებელ UPI QR კოდს აჩვენებს.",
+  "payments.how2": "Parley ფულს არ გადაიტანს და გადახდებს ვერ ხედავს. „გადავიხადე“ და „მიღებულია“ ის ღილაკებია, რომლებსაც ადამიანები ბარათზე ეხებიან, ამიტომ დარწმუნებისთვის შეამოწმეთ თქვენი UPI აპი ან ბანკი.",
+  "payments.how3": "ბარათები ბოლომდე დაშიფრულია: სერვერი არასოდეს ხედავს თანხას, შენიშვნას და არც არავის UPI ID-ს.",
+  "import.auto": "ფაილში არსებული ყველა ჩატი ერთდროულად შემოდის. Parley თითოეულში თქვენს სახელს თავად პოულობს.",
+  "import.source.whatsapp": "აირჩიეთ ექსპორტირებული .zip ან .txt ფაილი",
+  "import.source.telegram": "აირჩიეთ ექსპორტირებული result.json",
+  "chatBackup.downloaded": "ჩამოტვირთულია",
+  "chats.callLogKeep": "შენახვა წაშლამდე",
+  "chats.callLogKeepSub": "ზარები რჩება, სანამ არ წაშლით.",
+  "chats.callLogDay": "1 დღე",
+  "chats.callLogDaySub": "ზარები დღის შემდეგ იშლება.",
+  "chats.callLogWeek": "1 კვირა",
+  "chats.callLogWeekSub": "ზარები კვირის შემდეგ იშლება.",
+  "chats.callLogQuarter": "3 თვე",
+  "chats.callLogQuarterSub": "ზარები სამი თვის შემდეგ იშლება.",
+  "data.downloadAction": "ჩამოტვირთვა",
+  "data.started": "ჩამოტვირთვა დაიწყო",
   "data.preparing": "თქვენი ჩამოტვირთვა მზადდება",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "სტატუსი",
+  "notify.statusSub": "გაფრთხილებები, როცა ვინმე სტატუსის განახლებაში გახსენებთ",
+  "notify.outgoingSound": "ხმა გამავალი შეტყობინებებისთვის",
+  "notify.outgoingSoundSub": "შეტყობინების გაგზავნისას ჩატის ხმას უკრავს",
+  "security.title": "უსაფრთხოება",
+  "security.notify": "უსაფრთხოების შეტყობინებები",
+  "appearance.themeAuto": "ავტომატური",
+  "appearance.themeNote": "ავტომატური თქვენი ტელეფონის ღია ან მუქ რეჟიმს მისდევს.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "მიიღეთ გაფრთხილება თქვენს სხვა მოწყობილობებზე, როცა თქვენს ანგარიშში ახალ ადგილას შეიყვანენ.",
+  "security.alertTitle": "თქვენს ანგარიშში ახალი შესვლა",
+  "security.alertBody": "{device}. თუ ეს თქვენ არ იყავით, გამოიყვანეთ ის: პარამეტრები → დაკავშირებული მოწყობილობები.",
+  "strict.group": "მკაცრი რეჟიმი",
+  "strict.title": "მკაცრი რეჟიმი",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "მათთვის, ვინც შეიძლება სამიზნე გახდეს: ჟურნალისტებისთვის, აქტივისტებისთვის, საჯარო პირებისთვის ან ადამიანისთვის, რომელსაც ავიწროებენ.",
+  "strict.onNote": "მის მიერ შეცვლილი პარამეტრები ჩართვის პერიოდში ფიქსირდება. გამორთვისას ისინი ძველ მდგომარეობას დაუბრუნდება.",
+  "strict.held": "ამას მკაცრი რეჟიმი აყენებს. შესაცვლელად გამორთეთ.",
+  "strict.heldShort": "გამორთულია მკაცრი რეჟიმის ჩართვისას",
+  "strict.askTitle": "ჩავრთოთ მკაცრი რეჟიმი?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "უსაფრთხოების შეტყობინებები ჩართული რჩება",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "ჩართვა",
+  "strict.turnedOn": "მკაცრი რეჟიმი ჩართულია",
+  "strict.turnedOff": "მკაცრი რეჟიმი გამორთულია. თქვენი პარამეტრები ძველ მდგომარეობას დაუბრუნდა.",
 };

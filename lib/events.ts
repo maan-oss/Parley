@@ -14,18 +14,112 @@ export function beforeLabel(before: number, t: Translate): string {
   return t("thread.event.remind.day1");
 }
 
-// An event has a start and no end, so a calendar gets an hour.
+// An event with no end of its own gets an hour in a calendar.
 export const EVENT_LENGTH_MS = 60 * 60_000;
+
+// How an event can repeat: every week or every month, on the same weekday or date, at the same time where its maker is.
+export type EventRepeat = "weekly" | "monthly";
+export const EVENT_REPEATS: readonly EventRepeat[] = ["weekly", "monthly"];
+
+// The most guests one person can bring to an event that allows them.
+export const EVENT_GUESTS_MAX = 5;
+
+// An event's times, from its sealed meta: its first start, its length, and how it repeats.
+interface EventTimes {
+  startsAt?: number;
+  eventEnds?: number;
+  repeat?: EventRepeat;
+}
+
+// The length of one occurrence.
+export function eventLength(meta: EventTimes): number {
+  return meta.startsAt !== undefined && meta.eventEnds !== undefined && meta.eventEnds > meta.startsAt ? meta.eventEnds - meta.startsAt : EVENT_LENGTH_MS;
+}
+
+// The start of the n-th occurrence (0 is the first). A monthly event on the 31st falls on the last day of a shorter month.
+export function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number): number {
+  if (!repeat || n === 0) return startsAt;
+  if (repeat === "weekly") {
+    // Counted on the calendar, not in hours, so the time of day holds across a change of daylight saving.
+    const d = new Date(startsAt);
+    d.setDate(d.getDate() + 7 * n);
+    return d.getTime();
+  }
+  const d = new Date(startsAt);
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return d.getTime();
+}
+
+// When the event next starts: its start, or for one that repeats, the first occurrence that hasn't ended yet.
+export function eventStart(meta: EventTimes, now: number): number {
+  const first = meta.startsAt ?? 0;
+  if (!meta.repeat) return first;
+  const length = eventLength(meta);
+  let n = 0;
+  // A rough jump close to now first, then step: at most a few steps either way.
+  const step = meta.repeat === "weekly" ? 7 * 86_400_000 : 28 * 86_400_000;
+  if (now > first) n = Math.max(0, Math.floor((now - first) / step) - 1);
+  while (occurrence(first, meta.repeat, n) + length <= now && n < 5000) n++;
+  return occurrence(first, meta.repeat, n);
+}
+
+// An event has passed when it has ended and doesn't repeat.
+export function eventPast(meta: EventTimes, now: number): boolean {
+  return !meta.repeat && meta.startsAt !== undefined && meta.startsAt + eventLength(meta) < now;
+}
+
+// The city of a time zone, for "7:00 pm in Brisbane": the last part of its name, with spaces for underscores.
+export function zoneCity(zone: string): string {
+  return (zone.split("/").pop() ?? zone).replace(/_/g, " ");
+}
+
+// This device's time zone, which a new event carries so people elsewhere see the time where its maker is too.
+export function deviceZone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Whether two time zones show a different time at this moment.
+export function zonesDiffer(a: string | undefined, b: string | undefined, at: number): boolean {
+  if (!a || !b || a === b) return false;
+  try {
+    const f = (zone: string) => new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "numeric", day: "numeric", hourCycle: "h23" }).format(at);
+    return f(a) !== f(b);
+  } catch {
+    return false;
+  }
+}
 
 export interface CalendarEvent {
   id: string;
   title: string;
   startsAt: number;
+  // When it ends; an hour after it starts when it has no end of its own.
+  endsAt?: number;
+  repeat?: EventRepeat;
   place?: string;
+  // What the event is about, and its call link, as its maker wrote them.
+  details?: string;
+  callUrl?: string;
   // A line about where the event comes from, in the person's language.
   note: string;
   // A reminder this many minutes before, when the person has one.
   before?: number;
+}
+
+function calendarNote(e: CalendarEvent): string {
+  return [e.details, e.callUrl, e.note].filter(Boolean).join("\n\n");
+}
+
+function rrule(repeat: EventRepeat | undefined): string | null {
+  return repeat === "weekly" ? "RRULE:FREQ=WEEKLY" : repeat === "monthly" ? "RRULE:FREQ=MONTHLY" : null;
 }
 
 // A time as iCalendar and Google write it in UTC: 20261023T183000Z.
@@ -38,10 +132,12 @@ export function googleCalendarUrl(e: CalendarEvent): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: e.title,
-    dates: `${utc(e.startsAt)}/${utc(e.startsAt + EVENT_LENGTH_MS)}`,
-    details: e.note,
+    dates: `${utc(e.startsAt)}/${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`,
+    details: calendarNote(e),
   });
   if (e.place) params.set("location", e.place);
+  const rule = rrule(e.repeat);
+  if (rule) params.set("recur", rule);
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
@@ -84,10 +180,12 @@ export function icsFor(e: CalendarEvent, now = Date.now()): string {
     `UID:${e.id.replace(/[^A-Za-z0-9_-]/g, "")}@parley`,
     `DTSTAMP:${utc(now)}`,
     `DTSTART:${utc(e.startsAt)}`,
-    `DTEND:${utc(e.startsAt + EVENT_LENGTH_MS)}`,
+    `DTEND:${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`,
+    ...(rrule(e.repeat) ? [rrule(e.repeat)!] : []),
     `SUMMARY:${text(e.title)}`,
     ...(e.place ? [`LOCATION:${text(e.place)}`] : []),
-    `DESCRIPTION:${text(e.note)}`,
+    ...(e.callUrl ? [`URL:${e.callUrl}`] : []),
+    `DESCRIPTION:${text(calendarNote(e))}`,
     ...(e.before !== undefined
       ? ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text(e.title)}`, `TRIGGER:${e.before === 0 ? "PT0M" : `-PT${e.before}M`}`, "END:VALARM"]
       : []),

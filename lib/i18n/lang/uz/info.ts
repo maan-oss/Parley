@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const uz: Translation<typeof en> = {
-  gone: "Bu suhbat endi mavjud emas.",
-  lockedChat: "Qulflangan suhbat",
-  groupInfo: "Guruh haqida",
-  contactInfo: "Kontakt haqida",
-  channelInfo: "Kanal haqida",
-  backToChat: "Suhbatga qaytish",
-  them: "ular",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} a’zo",
-  members_other: "{count} a’zo",
+  "gone": "Bu suhbat endi mavjud emas.",
+  "lockedChat": "Qulflangan suhbat",
+  "groupInfo": "Guruh haqida",
+  "contactInfo": "Kontakt haqida",
+  "channelInfo": "Kanal haqida",
+  "backToChat": "Suhbatga qaytish",
+  "them": "ular",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} a’zo",
+  "members_other": "{count} a’zo",
   "subtitle.group_one": "Guruh · {count} a’zo",
   "subtitle.group_other": "Guruh · {count} a’zo",
   "subtitle.channel_one": "Kanal · {count} a’zo",
   "subtitle.channel_other": "Kanal · {count} a’zo",
-  partOf: "{name} tarkibida",
-  editName: "Guruh nomini tahrirlash",
-  editDescription: "Guruh tavsifini tahrirlash",
+  "partOf": "{name} tarkibida",
+  "editName": "Guruh nomini tahrirlash",
+  "editDescription": "Guruh tavsifini tahrirlash",
   "description.add": "Guruh tavsifini qo‘shish",
   "description.addHint": "Odamlarga guruh nima uchun ekanini ayting",
-  groupName: "Guruh nomi",
-  groupDescription: "Guruh tavsifi",
-  descriptionLabel: "Tavsif",
-  descriptionHint: "Guruhdagi hamma tavsifni ko‘radi, shuningdek taklif havolasini ochgan har kim ham ko‘radi.",
+  "groupName": "Guruh nomi",
+  "groupDescription": "Guruh tavsifi",
+  "descriptionLabel": "Tavsif",
+  "descriptionHint": "Guruhdagi hamma tavsifni ko‘radi, shuningdek taklif havolasini ochgan har kim ham ko‘radi.",
   "photo.updated": "Guruh rasmi yangilandi",
   "photo.removed": "Guruh rasmi o‘chirildi",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Ovozli",
+  "action.video": "Video", // en
   "action.schedule": "Rejalashtirish",
   "action.addPeople": "Odam qo‘shish",
-  addNoMatch: "Parley’da bunga mos keladigan hech kim yo‘q.",
-  added: "{name} qo‘shildi",
-  addedSomeone: "Ular qo‘shildi",
-  shortcutAdded: "Suhbatlarga yorliq qo‘shildi",
-  shortcutHint: "Suhbatlarning yuqori qismida ko‘rinadi",
-  disappearingAfter: "{length} dan keyin",
-  permissions: "Guruh ruxsatlari",
-  export: "Suhbatni eksport qilish",
+  "addNoMatch": "Parley’da bunga mos keladigan hech kim yo‘q.",
+  "added": "{name} qo‘shildi",
+  "addedSomeone": "Ular qo‘shildi",
+  "shortcutAdded": "Suhbatlarga yorliq qo‘shildi",
+  "shortcutHint": "Suhbatlarning yuqori qismida ko‘rinadi",
+  "disappearingAfter": "{length} dan keyin",
+  "permissions": "Guruh ruxsatlari",
+  "export": "Suhbatni eksport qilish",
   "joinApproval.title": "Yangi a’zolarni tasdiqlash",
   "joinApproval.onHint": "Havola orqali qo‘shiladiganlar administrator tasdiqlashini kutadi.",
   "joinApproval.offHint": "Taklif havolasi bor har kim qo‘shilishi mumkin.",
@@ -52,8 +52,8 @@ export const uz: Translation<typeof en> = {
   "privacy.onHint": "Bu yerda eksport, yo‘naltirish va media saqlash o‘chiq.",
   "privacy.offHint": "Bu suhbatdan eksport, yo‘naltirish va media saqlashni to‘xtatish.",
   "privacy.adminsOnly": "Buni faqat administratorlar o‘zgartira oladi.",
-  exported: "Suhbat eksport qilindi",
-  exportFile: "{name} - suhbat eksporti.txt",
+  "exported": "Suhbat eksport qilindi",
+  "exportFile": "{name} - suhbat eksporti.txt",
   "media.title": "Media, havolalar va hujjatlar",
   "media.none": "Hali rasm ulashilmagan",
   "media.photos_one": "{count} ta rasm",
@@ -71,6 +71,13 @@ export const uz: Translation<typeof en> = {
   "encryption.explain": "Bu raqamlarni {name} telefonidagi raqamlar bilan solishtiring. Mos kelsa, bu suhbatni faqat ikkingiz o‘qiy oladi.",
   "encryption.working": "Raqam hisoblanmoqda…",
   "encryption.failed": "Raqamni hisoblab bo‘lmadi. Biroz vaqtdan keyin qayta urinib ko‘ring.",
+  "encryption.groupTitle": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan",
+  "encryption.groupExplain": "Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi. Hatto Parley serveri ham buni qila olmaydi.",
+  "encryption.groupSealed": "Uchdan uchgacha shifrlangan",
+  "encryption.groupMessages": "Xabarlar, rasmlar, videolar, ovozli xabarlar va hujjatlar",
+  "encryption.groupPolls": "So‘rovnomalar va ulashilgan joylashuvlar",
+  "encryption.groupCalls": "Ovozli va video qo‘ng‘iroqlar",
+  "encryption.groupName": "Guruh nomi va tavsifi",
   "block.title": "{name} bloklansinmi?",
   "block.body": "Ular sizga xabar yoza olmaydi yoki qo‘ng‘iroq qila olmaydi va bir-biringizning yangilanishlarini ko‘rmaysiz.",
   "block.action": "Bloklash",
@@ -166,9 +173,9 @@ export const uz: Translation<typeof en> = {
   "keys.mute": "Videoni ovozsiz qilish yoki ovozini yoqish",
   "keys.closeUpdates": "Yangilanishlarni yopish",
   "keys.note": "Yozish yorliqlari kompyuter klaviaturasida ishlaydi. Telefonda Enter tugmasi yangi qator qo‘shadi.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Hujjatlar",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Hali ovozli xabarlar yo‘q",
   "media.emptyAudioText": "Bu suhbatda ulashilgan ovozli xabarlar shu yerda ko‘rinadi.",
   "media.tabLinks": "Havolalar",
@@ -178,7 +185,7 @@ export const uz: Translation<typeof en> = {
   "media.emptyDocsText": "Bu suhbatda ulashilgan hujjatlar shu yerda ko‘rinadi.",
   "media.emptyLinks": "Hali havolalar yo‘q",
   "media.emptyLinksText": "Bu suhbatda yuborilgan havolalar shu yerda ko‘rinadi.",
-  starredNone: "Yo‘q",
+  "starredNone": "Yo‘q",
   "bannerView": "{name} bannerini ko‘rish",
   "section.chat": "Suhbat sozlamalari",
   "section.privacy": "Maxfiylik va xavfsizlik",
@@ -236,7 +243,7 @@ export const uz: Translation<typeof en> = {
   "report.introContact": "Nima noto‘g‘ri? Eng yaqin sababni tanlang. {name} ga siz shikoyat qilganingiz haqida xabar berilmaydi.",
   "report.introGroup": "Nima noto‘g‘ri? Eng yaqin sababni tanlang. Guruhga siz shikoyat qilganingiz haqida xabar berilmaydi.",
   "report.reasonLabel": "Sabab",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Istalmagan reklamalar, havolalar yoki bir xil xabarning takrorlanishi",
   "report.reason.scam": "Firibgarlik yoki aldov",
   "report.reason.scamText": "Pul, kod yoki parol so‘raydi yoki boshqa odam bo‘lib ko‘rinadi",
@@ -303,55 +310,48 @@ export const uz: Translation<typeof en> = {
   "delete.reportText": "Parley’ga nima noto‘g‘ri ekanini ayting, so‘ng suhbatni o‘chiring.",
   "delete.groupReport": "Shikoyat qilib, chiqib, o‘chirish",
   "delete.groupReportText": "Ketishingizdan oldin Parley’ga nima noto‘g‘ri ekanini ayting.",
-  "encryption.groupTitle": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan",
-  "encryption.groupExplain": "Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi. Hatto Parley serveri ham buni qila olmaydi.",
-  "encryption.groupSealed": "Uchdan uchgacha shifrlangan",
-  "encryption.groupMessages": "Xabarlar, rasmlar, videolar, ovozli xabarlar va hujjatlar",
-  "encryption.groupPolls": "So‘rovnomalar va ulashilgan joylashuvlar",
-  "encryption.groupCalls": "Ovozli va video qo‘ng‘iroqlar",
-  "encryption.groupName": "Guruh nomi va tavsifi",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Bildirishnomalar",
+  "notify.tone": "Xabar ohangi",
+  "notify.default": "Standart ({name})",
+  "notify.silent": "Ovozsiz",
+  "notify.silentHint": "Ovoz ham, tebranish ham yo‘q; ogohlantirishlar jimgina keladi",
+  "notify.play": "{name} ni ijro etish",
+  "notify.vibrate": "Tebranish",
+  "notify.vibrateDefault": "Standart",
+  "notify.vibrateOff": "O‘chiq",
+  "notify.vibrateShort": "Qisqa",
+  "notify.vibrateLong": "Uzun",
+  "notify.vibrateNone": "Bu qurilma Parley uchun tebranmaydi. Tanlovingiz telefoningizda baribir amal qiladi.",
+  "notify.vibrateHint": "Parley ochiq bo‘lganda bu suhbatdagi xabar shunday tebranadi, telefon ruxsat bergan joyda ogohlantirishlar ham shunday tebranadi.",
+  "notify.summary": "{tone} · tebranish: {vibration}",
+  "notify.note": "Faqat shu suhbat uchun, barcha qurilmalaringizda. Parley yopiq bo‘lganda ogohlantirishlar telefonning o‘z ovozidan foydalanadi, suhbat “Ovozsiz” qilingan bo‘lsa, jimgina keladi.",
+  "common.title_one": "{count} ta umumiy guruh",
+  "common.title_other": "{count} ta umumiy guruh",
+  "common.none": "Umumiy guruhlar yo‘q",
+  "common.create": "{name} bilan guruh yaratish",
+  "common.all_one": "Hammasini ko‘rish ({count})",
+  "common.all_other": "Hammasini ko‘rish ({count})",
+  "common.less": "Kamroq ko‘rsatish",
+  "common.justYou": "Siz va {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaksiyalar",
+  "encryption.groupOpen": "Hali uchidan uchigacha shifrlanmagan: guruh rasmi, guruhda kimlar borligi va administratorlar kimligi, qaysi xabarlar mahkamlangani (ularning mazmuni emas).",
+  "encryption.tabCode": "Kod",
+  "encryption.tabScan": "Skanerlash",
+  "encryption.qrLabel": "{name} bilan xavfsizlik raqamingiz, QR kod ko‘rinishida",
+  "encryption.explainScan": "{name} telefonidagi kodni skanerlang yoki raqamlarni solishtiring. Mos kelsa, bu suhbatni faqat ikkingiz o‘qiy oladi.",
+  "encryption.verified": "Tasdiqlangan",
+  "encryption.unverify": "Tozalash",
+  "encryption.markVerified": "Tasdiqlangan deb belgilash",
+  "encryption.pointCamera": "Kamerani {name} telefonidagi kodga qarating",
+  "encryption.scanAgain": "Qayta skanerlash",
+  "encryption.scan.match": "Xavfsizlik raqami tasdiqlandi",
+  "encryption.scan.matchBody": "U {name} dagi raqam bilan mos keldi. Ikkingiz o‘rtangizda hech kim yo‘q.",
+  "encryption.scan.mismatch": "Raqamlar mos kelmadi",
+  "encryption.scan.mismatchBody": "Bu {name} bilan suhbatingizdagi kod ekanligiga ishonch hosil qiling. Agar birortangiz yangi joydan tizimga kirgan bo‘lsa, buni yoping va ikkala telefonda qayta oching.",
+  "encryption.scan.other": "Bu xavfsizlik raqami emas",
+  "encryption.scan.otherBody": "{name} dan suhbatingizning xavfsizlik raqamini ochib, kodni ko‘rsatishini so‘rang.",
+  "encryption.scan.noCamera": "Kamera mavjud emas",
+  "encryption.scan.noCameraBody": "Parley uchun kameraga ruxsat bering yoki buning o‘rniga raqamlarni {name} bilan solishtiring.",
 };

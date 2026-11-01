@@ -55,4 +55,8 @@ export const ja: Translation<typeof en> = {
   "historyShared": "{who}が{names}に最近のメッセージを共有しました",
   "historySharedYou": "あなたが{names}に最近のメッセージを共有しました",
   "historySharedWithYou": "{who}があなたに最近のメッセージを共有しました",
+  "rule.viralAdmins": "{who} changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAdminsYou": "You changed this group's settings to allow only admins to share messages forwarded many times", // en
+  "rule.viralAll": "{who} changed this group's settings to allow all members to share messages forwarded many times", // en
+  "rule.viralAllYou": "You changed this group's settings to allow all members to share messages forwarded many times", // en
 };

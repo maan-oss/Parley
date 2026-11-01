@@ -15,8 +15,8 @@ export const sk: Translation<typeof en> = {
   "join.invalidTitle": "Tento pozvánkový odkaz už nie je platný",
   "join.invalidText": "Požiadajte niekoho zo skupiny o nový.",
   "join.members_one": "{count} člen",
-  "join.members_few": "{count} členovia",
   "join.members_other": "{count} členov",
+  "join.members_few": "{count} členovia",
   "join.already": "Už ste v tejto skupine.",
   "join.note": "Pripojíte sa so svojím menom, aby skupina vedela, že ste tu.",
   "join.open": "Otvoriť skupinu",
@@ -38,21 +38,21 @@ export const sk: Translation<typeof en> = {
   "community.noDescription": "Bez popisu",
   "community.discover": "Objaviť",
   "community.members_one": "{count} člen",
-  "community.members_few": "{count} členovia",
   "community.members_other": "{count} členov",
+  "community.members_few": "{count} členovia",
   "community.joinButton": "Pripojiť sa",
   "community.joined": "Pripojili ste sa do komunity {name}",
   "community.empty": "Zatiaľ žiadne komunity. Založte si jednu pre skupinu skupín s kanálom oznamov.",
   "community.notFound": "Komunita sa nenašla.",
   "community.heading": "Komunita",
   "community.groups_one": "{count} skupina",
-  "community.groups_few": "{count} skupiny",
   "community.groups_other": "{count} skupín",
+  "community.groups_few": "{count} skupiny",
   "community.groupsTitle": "Skupiny",
   "community.announcements": "Oznamy · písať môžu iba správcovia",
   "community.tapToJoin_one": "{count} člen · klepnutím sa pripojíte",
-  "community.tapToJoin_few": "{count} členovia · klepnutím sa pripojíte",
   "community.tapToJoin_other": "{count} členov · klepnutím sa pripojíte",
+  "community.tapToJoin_few": "{count} členovia · klepnutím sa pripojíte",
   "community.noGroups": "Zatiaľ žiadne skupiny.",
   "community.newGroup": "Nová skupina v tejto komunite",
   "community.leaveConfirm": "Opustiť {name}? Opustíte aj jej skupiny.",
@@ -70,6 +70,41 @@ export const sk: Translation<typeof en> = {
   "admin.everyone": "Všetci",
   "admin.onlyAdmins": "Iba správcovia",
   "admin.note": "Správcovia môžu toto všetko robiť vždy. Zmeny sa v skupine zobrazia všetkým.",
+  "admin.tags": "Nastavenie štítkov členov",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Všetci: každý člen si nastaví vlastný štítok a správcovia môžu nastaviť štítok komukoľvek. Iba správcovia: štítky nastavujú iba správcovia.",
+  "tags.yours": "Váš štítok člena",
+  "tags.addHint": "Krátky popis vedľa vášho mena, napríklad „Pokladník“",
+  "tags.label": "Štítok člena",
+  "tags.hint": "Vidia ho všetci v skupine vedľa mena, pri správach aj v zozname členov. Je zašifrovaný kľúčom skupiny, rovnako ako názov skupiny. Ak ho chcete odstrániť, nechajte pole prázdne.",
+  "tags.forName": "Štítok člena: {name}",
+  "tags.set": "Nastaviť štítok člena",
+  "tags.edit": "Upraviť štítok člena",
+  "tags.clear": "Odstrániť štítok člena",
+  "tags.saved": "Štítok člena uložený",
+  "tags.cleared": "Štítok člena odstránený",
+  "tags.noKey": "Toto zariadenie zatiaľ nemôže prečítať kľúč tejto skupiny, takže odtiaľto sa štítky nedajú nastaviť.",
+  "share.title": "Pridať {name}?",
+  "share.lead": "Do skupiny {group} bude pridaný(á) {name}.",
+  "share.history": "Zdieľať nedávne správy",
+  "share.none": "Nezdieľať",
+  "share.day": "Posledných 24 hodín",
+  "share.week": "Posledných 7 dní",
+  "share.hundred": "Posledných 100 správ",
+  "share.messages_one": "{count} správa",
+  "share.messages_other": "{count} správ",
+  "share.messages_few": "{count} správy",
+  "share.messages_many": "{count} správy",
+  "share.countNone": "Žiadne",
+  "share.note": "Zdieľajú sa z tohto zariadenia a sú zašifrované iba pre zariadenia používateľa {name}: server Parley ich nedokáže prečítať. Skupina uvidí, že ste zdieľali nedávne správy.",
+  "share.add": "Pridať",
+  "share.addShare": "Pridať a zdieľať",
+  "share.done_one": "Pridaný(á) {name}, zdieľaná {count} nedávna správa",
+  "share.done_other": "Pridaný(á) {name}, zdieľaných {count} nedávnych správ",
+  "share.done_few": "Pridaný(á) {name}, zdieľané {count} nedávne správy",
+  "share.done_many": "Pridaný(á) {name}, zdieľané {count} nedávnej správy",
+  "share.failed": "{name} bol(a) pridaný(á), ale nedávne správy sa nepodarilo zdieľať.",
   "summary.none": "Všetci môžu upravovať informácie, posielať správy a pridávať ľudí",
   "summary.e": "Upravovať informácie môžu iba správcovia",
   "summary.s": "Posielať správy môžu iba správcovia",
@@ -80,25 +115,25 @@ export const sk: Translation<typeof en> = {
   "summary.esa": "Upravovať informácie, posielať správy a pridávať ľudí môžu iba správcovia",
   "refused.titleOne": "Nepodarilo sa pridať {name}",
   "refused.titleMany_one": "Nepodarilo sa pridať {count} osobu",
-  "refused.titleMany_few": "Nepodarilo sa pridať {count} osoby",
   "refused.titleMany_other": "Nepodarilo sa pridať {count} osôb",
+  "refused.titleMany_few": "Nepodarilo sa pridať {count} osoby",
   "refused.list": "Ľudia, ktorých sa nepodarilo pridať",
   "refused.text_one": "Pridať {names} nie je možné kvôli nastaveniam súkromia.",
-  "refused.text_few": "Pridať {names} nie je možné kvôli nastaveniam súkromia.",
   "refused.text_other": "Pridať {names} nie je možné kvôli nastaveniam súkromia.",
+  "refused.text_few": "Pridať {names} nie je možné kvôli nastaveniam súkromia.",
   "refused.invite": "Namiesto toho im môžete poslať súkromný odkaz na pripojenie.",
   "refused.notNow": "Teraz nie",
   "refused.sending": "Odosiela sa…",
   "refused.send": "Poslať pozvánkový odkaz",
   "refused.sent": "Pozvánkový odkaz bol odoslaný",
   "refused.sentTo_one": "Pozvánkový odkaz odoslaný: {count} osoba",
-  "refused.sentTo_few": "Pozvánkový odkaz odoslaný: {count} osoby",
   "refused.sentTo_other": "Pozvánkový odkaz odoslaný: {count} osôb",
-  "refused.ok": "OK",
+  "refused.sentTo_few": "Pozvánkový odkaz odoslaný: {count} osoby",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} príjemca",
-  "broadcast.recipients_few": "{count} príjemcovia",
   "broadcast.recipients_other": "{count} príjemcov",
-  "broadcast.separator": ", ",
+  "broadcast.recipients_few": "{count} príjemcovia",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} a ešte {count}",
   "broadcast.chosen": "Vybraní",
   "broadcast.remove": "Odstrániť {name}",
@@ -133,9 +168,9 @@ export const sk: Translation<typeof en> = {
   "broadcast.readBy": "Prečítali",
   "broadcast.deliveredTo": "Doručené",
   "broadcast.notDelivered": "Zatiaľ nedoručené",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Posiela sa: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Späť na zoznam",
   "broadcast.subtitle": "Zoznam na vysielanie · {recipients}",
   "broadcast.created": "Vytvorené {when}",
@@ -146,50 +181,25 @@ export const sk: Translation<typeof en> = {
   "invite.scan": "Naskenujte fotoaparátom telefónu a pridajte sa do skupiny {name}.",
   "invite.sendTitle": "Poslať pozvánku…",
   "invite.sent": "Pozvánka bola odoslaná do chatu {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Niekto mimo vašich kontaktov vás pridal do tejto skupiny",
+  "safety.about": "O tejto skupine",
+  "safety.addedBy": "Pridal(a) vás {name}",
+  "safety.notContact": "Nie je vo vašich kontaktoch",
+  "safety.members_one": "{count} člen",
+  "safety.members_other": "{count} členov",
+  "safety.members_few": "{count} členovia",
+  "safety.members_many": "{count} člena",
+  "safety.contactsIn_one": "Je v nej {names} z vašich kontaktov",
+  "safety.contactsIn_other": "Je v nej {count} vašich kontaktov, vrátane {names}",
+  "safety.contactsIn_few": "Sú v nej {count} vaše kontakty, vrátane {names}",
+  "safety.contactsIn_many": "Je v nej {count} vášho kontaktu, vrátane {names}",
+  "safety.noContacts": "Nikto z vašich kontaktov v nej nie je",
+  "safety.made": "Vytvorené {when}",
+  "safety.madeOn": "Vytvorené {date}",
+  "safety.community": "Súčasť komunity {name}",
+  "safety.warning": "Podvodníci pridávajú ľudí do skupín, aby zdieľali falošné pracovné ponuky, investičné tipy a odkazy. Ak neviete, kto vás pridal, odíďte bez toho, aby ste skupinu otvorili.",
+  "safety.exit": "Opustiť skupinu",
+  "safety.stay": "Zostať",
+  "safety.quiet": "Jej správy zostanú skryté a skupina nevydá žiadny zvuk, kým sa nerozhodnete inak.",
+  "safety.left": "Opustili ste skupinu",
 };

@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const nl: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Kanalen",
+  "title": "Kanalen",
+  "create": "Kanaal maken",
+  "filter": "Kanalen filteren",
+  "following": "Gevolgd",
+  "discover": "Ontdekken",
+  "followingEmpty": "Kanalen die u volgt, verschijnen hier.",
+  "discoverEmpty": "Er zijn nog geen kanalen om te ontdekken.",
+  "noMatch": "Geen kanalen komen overeen met “{query}”.",
+  "noPosts": "Nog geen posts",
+  "picture": "Afbeelding",
+  "unread": "Nieuwe posts",
+  "muted": "Gedempt",
+  "followers_one": "{count} volger",
+  "followers_other": "{count} volgers",
+  "follow": "Volgen",
+  "emptyTitle": "Geen kanaal geopend",
+  "emptyText": "Een kanaal is een feed die mensen volgen om te lezen wat u plaatst. Kies er links een of maak uw eigen kanaal.",
+  "feed.ownerTag": "Uw kanaal",
+  "feed.unfollow": "Ontvolgen",
+  "feed.mute": "Kanaal dempen",
+  "feed.unmute": "Dempen van kanaal opheffen",
+  "feed.more": "Meer",
+  "feed.copyLink": "Link kopiëren",
+  "feed.linkCopied": "Link gekopieerd",
+  "feed.linkFailed": "Kopiëren van de link is niet gelukt. Kopieer hem uit de adresbalk.",
+  "feed.report": "Kanaal melden",
+  "feed.followHint": "Volg dit kanaal om de posts te lezen.",
+  "feed.emptyOwner": "Er is nog niets geplaatst. Mensen die dit kanaal volgen, zien hier wat u plaatst.",
+  "feed.emptyFollower": "Er is nog niets geplaatst.",
+  "feed.missingTitle": "Kanaal niet gevonden",
+  "feed.missingText": "Controleer de link of kies een ander kanaal.",
+  "feed.unfollowTitle": "{name} ontvolgen?",
+  "feed.unfollowText": "U ziet de posts niet meer totdat u het kanaal opnieuw volgt.",
+  "feed.reportTitle": "{name} melden?",
+  "feed.reportText": "Uw melding gaat naar het Parley-team ter beoordeling. De eigenaar van het kanaal hoort niet wie de melding heeft gedaan.",
+  "feed.reportSend": "Melden",
+  "feed.reported": "Bedankt. Uw melding is verzonden.",
+  "feed.followed": "U volgt nu {name}",
+  "feed.unfollowed": "U volgt {name} niet meer",
+  "feed.muted": "{name} gedempt",
+  "feed.unmuted": "Dempen van {name} opgeheven",
+  "post.picture": "Afbeelding van {name}",
+  "post.addReaction": "Een reactie toevoegen",
+  "post.chooseReaction": "Kies een reactie",
+  "composer.placeholder": "Schrijf een post",
+  "composer.attach": "Een afbeelding toevoegen",
+  "composer.remove": "Afbeelding verwijderen",
+  "composer.post": "Plaatsen",
+  "composer.posting": "Plaatsen…",
+  "create.title": "Kanaal maken",
+  "create.name": "Kanaalnaam",
+  "create.description": "Beschrijving (optioneel)",
+  "create.visibility": "Wie het kan vinden",
+  "create.discoverable": "Vindbaar",
+  "create.discoverableText": "Staat bij Ontdekken voor iedereen op Parley.",
+  "create.linkOnly": "Alleen via uitnodigingslink",
+  "create.linkOnlyText": "Alleen mensen met de link kunnen het vinden.",
+  "create.note": "Iedereen die dit kanaal volgt, kan de posts lezen. Posts zijn niet eind-tot-eind versleuteld zoals chats.",
+  "create.submit": "Maken",
+  "create.creating": "Bezig met maken…",
+  "create.ready": "{name} is klaar",
+  "post.menu": "Postopties",
+  "post.edit": "Bewerken",
+  "post.editTitle": "Post bewerken",
+  "post.editNote": "Volgers zien dat de post is bewerkt.",
+  "post.edited": "Post bijgewerkt",
+  "post.editedAt": "Bewerkt · {time}",
+  "post.deleteTitle": "Deze post verwijderen?",
+  "post.deleteText": "De post wordt verwijderd voor iedereen die dit kanaal volgt, samen met de reacties.",
+  "post.deleted": "Post verwijderd",
+  "post.copied": "Gekopieerd",
+  "post.views_one": "Gezien door {count} volger",
+  "post.views_other": "Gezien door {count} volgers",
 };

@@ -327,4 +327,11 @@ export const mr: Translation<typeof en> = {
   "select.unfavourited_one": "{count} चॅट आवडत्यांमधून काढली",
   "select.unfavourited_other": "{count} चॅट आवडत्यांमधून काढल्या",
   "alert.reacted": "तुमच्या संदेशावर प्रतिक्रिया दिली",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

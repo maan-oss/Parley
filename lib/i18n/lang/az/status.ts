@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const az: Translation<typeof en> = {
-  privacyButton: "Status məxfiliyi",
-  newText: "Yeni mətnli yenilik",
+  "privacyButton": "Status məxfiliyi",
+  "newText": "Yeni mətnli yenilik",
   "mine.title": "Mənim statusum",
   "mine.label_one": "Mənim statusum, {count} yenilik",
   "mine.label_other": "Mənim statusum, {count} yenilik",
@@ -12,19 +12,19 @@ export const az: Translation<typeof en> = {
   "mine.summary_other": "{count} yenilik · {time}",
   "mine.tapToAdd": "Status yenilik əlavə etmək üçün toxunun",
   "mine.addMore": "Statusuma əlavə edin",
-  recent: "Son yeniliklər",
-  viewed: "Baxılan yeniliklər",
-  muted: "Səssiz yeniliklər",
+  "recent": "Son yeniliklər",
+  "viewed": "Baxılan yeniliklər",
+  "muted": "Səssiz yeniliklər",
   "empty.title": "Kontaktlarınızdan hələ yenilik yoxdur",
   "empty.text": "Başlamaq üçün fikir, şəkil və ya qısa video paylaşın.",
-  mute: "Yeniliklərin səsini bağlayın",
-  unmute: "Yeniliklərin səsini açın",
-  mutedToast: "{name}: yeniliklərin səsi bağlandı",
-  unmutedToast: "{name}: yeniliklərin səsi açıldı",
-  newUpdate: "Yeni yenilik",
+  "mute": "Yeniliklərin səsini bağlayın",
+  "unmute": "Yeniliklərin səsini açın",
+  "mutedToast": "{name}: yeniliklərin səsi bağlandı",
+  "unmutedToast": "{name}: yeniliklərin səsi açıldı",
+  "newUpdate": "Yeni yenilik",
   "tile.photo": "şəkilli yenilik",
   "tile.video": "videolu yenilik",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} yenilik",
   "tile.labelMany_other": "{name}: {what}, {count} yenilik",
   "tile.more": "{name} üçün daha çox",
@@ -72,7 +72,7 @@ export const az: Translation<typeof en> = {
   "story.views_other": "{count} baxış",
   "story.reactions_one": "{count} reaksiya",
   "story.reactions_other": "{count} reaksiya",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Sürətli reaksiyalar",
   "story.reactWith": "{emoji} ilə reaksiya verin",
   "story.moreReactions": "Daha çox reaksiya",
@@ -90,7 +90,7 @@ export const az: Translation<typeof en> = {
   "viewers.reactions": "Reaksiyalar",
   "viewers.none": "Bu yenilikə hələ heç kim baxmayıb.",
   "viewers.reacted": "{emoji} reaksiyası verdi",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Status yeniliklərimi kim görə bilər",
   "privacy.contactsSub": "Söhbət etdiyiniz və ya zəng etdiyiniz hər kəs",
   "privacy.except": "Kontaktlarım, istisna olmaqla…",
@@ -123,22 +123,11 @@ export const az: Translation<typeof en> = {
   "mine.retryLabel": "Mənim statusum: bir yenilik göndərilmədi. Yenidən cəhd edin",
   "mine.discard": "Göndərilməyən yeniliyi silin",
   "time.justNow": "İndicə",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Paylaşmadan bağlayın",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Şrift: {name}",
   "compose.backgrounds": "Arxa fonlar",
-  "compose.audience": "Bunu kim görə bilər: {audience}",
-  "compose.tooLongTitle": "Bu video {length} uzunluğundadır",
-  "compose.tooLongText": "Video yeniliklər {max} saniyəyə qədər ola bilər. Daha qısa klip seçin.",
-  "compose.chooseAnother": "Başqa video seçin",
-  "font.sans": "Sadə",
-  "font.serif": "Serif",
-  "font.hand": "Əl yazısı",
-  "font.condensed": "Sıx",
-  "font.mono": "Makinada yazı",
-  "story.more": "Daha çox seçim",
-  "story.message": "{name} adlı kontakta mesaj yazın",
   "bg.teal": "Firuzəyi",
   "bg.green": "Yaşıl",
   "bg.blue": "Mavi",
@@ -152,98 +141,109 @@ export const az: Translation<typeof en> = {
   "bg.slate": "Boz-mavi",
   "bg.midnight": "Gecə mavisi",
   "bg.cream": "Krem",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Bunu kim görə bilər: {audience}",
+  "compose.tooLongTitle": "Bu video {length} uzunluğundadır",
+  "compose.tooLongText": "Video yeniliklər {max} saniyəyə qədər ola bilər. Daha qısa klip seçin.",
+  "compose.chooseAnother": "Başqa video seçin",
+  "font.sans": "Sadə",
+  "font.serif": "Serif", // en
+  "font.hand": "Əl yazısı",
+  "font.condensed": "Sıx",
+  "font.mono": "Makinada yazı",
+  "story.more": "Daha çox seçim",
+  "story.message": "{name} adlı kontakta mesaj yazın",
+  "story.collageFrom_one": "{name} tərəfindən {count} şəkildən kolaj",
+  "story.collageFrom_other": "{name} tərəfindən {count} şəkildən kolaj",
+  "tile.voice": "səsli yenilik",
+  "tile.collage": "kolajlı yenilik",
+  "compose.removeLink": "Linkin önizləməsini silin",
+  "compose.videoSmaller": "Kiçildildikdən sonra təxminən {size}",
+  "mention.list": "Qeyd ediləcək şəxslər",
+  "mention.add": "Kimisə qeyd edin",
+  "mention.you": "Sizi qeyd etdi",
+  "mention.alert": "{name} statusunda sizi qeyd etdi",
+  "mention.alertBody": "Status yeniliyi",
+  "reshare.from": "{name} tərəfindən yenidən paylaşılıb",
+  "reshare.button": "Yenidən paylaşın",
+  "reshare.failed": "Həmin yeniliyi yenidən paylaşmaq üçün açmaq mümkün olmadı.",
+  "reshare.gone": "Həmin yenilik artıq əlçatan deyil.",
+  "sticker.add": "Sual və ya sorğu əlavə edin",
+  "sticker.title": "Stiker əlavə edin",
+  "sticker.editTitle": "Stikeri dəyişin",
+  "sticker.remove": "Stikeri silin",
+  "sticker.kind": "Stiker",
+  "sticker.question": "Sual",
+  "sticker.poll": "Sorğu",
+  "sticker.questionDefault": "İstədiyinizi soruşun",
+  "sticker.questionLabel": "Sualınız",
+  "sticker.questionNote": "Cavablar söhbətlərinizdə şəxsi cavab kimi sizə gəlir. Başqa heç kim onları görmür.",
+  "sticker.pollQuestion": "Sual verin",
+  "sticker.pollNote": "Nəticələri və kimin nəyə səs verdiyini yalnız siz görürsünüz. Səslər başdan-sona şifrələnib.",
+  "sticker.answerPlaceholder": "Nəsə yazın…",
+  "sticker.answerLabel": "{name} adlı şəxsin sualını cavablandırın",
+  "sticker.answerSend": "Cavabı göndərin",
+  "sticker.answerSent": "{name} adlı şəxsə göndərildi",
+  "sticker.answersToChats": "Cavablar söhbətlərinizə gəlir",
+  "sticker.votes_one": "{count} səs",
+  "sticker.votes_other": "{count} səs",
+  "sticker.votesFor_one": "{count} səs",
+  "sticker.votesFor_other": "{count} səs",
+  "sticker.noVotes": "Hələ səs yoxdur",
+  "sticker.onlyOwner": "Nəticələri yalnız {name} görür",
+  "sticker.onlyYou": "Nəticələri yalnız siz görəcəksiniz",
+  "sticker.results": "Sorğu nəticələri",
+  "sticker.votersFor": "{option} üçün kim səs verdi",
+  "sticker.voted": "Siz {option} üçün səs verdiniz",
+  "voice.title": "Yeni səsli yenilik",
+  "voice.record": "Səsli yenilik yazın",
+  "voice.prompt": "Nəsə deyin",
+  "voice.hint": "{max} saniyəyə qədər",
+  "voice.start": "Yazmağa başlayın",
+  "voice.stop": "Yazmağı dayandırın",
+  "voice.recording": "Yazılır…",
+  "voice.ready": "Yenidən dinləyin, sonra paylaşın",
+  "voice.again": "Yenidən yazın",
+  "voice.play": "Oynadın",
+  "voice.pause": "Pauza",
+  "voice.share": "Səsli yeniliyi paylaşın",
+  "collage.open": "Kolaj yaradın",
+  "collage.title": "Yeni kolaj",
+  "collage.layouts": "Düzənlər",
+  "collage.layout.2-cols": "Yan-yana",
+  "collage.layout.2-rows": "Biri digərinin üstündə",
+  "collage.layout.3-top": "Biri böyük, ikisi aşağıda",
+  "collage.layout.3-rows": "Üç sıra",
+  "collage.layout.3-side": "Biri hündür, ikisi yanında",
+  "collage.layout.4-grid": "Dördlük şəbəkə",
+  "collage.layout.4-top": "Biri böyük, üçü aşağıda",
+  "collage.layout.4-rows": "Dörd sıra",
+  "collage.layout.5-split": "İkisi yuxarıda, üçü aşağıda",
+  "collage.layout.5-top": "Biri böyük, dördü aşağıda",
+  "collage.layout.6-grid": "İki sütun, üç sıra",
+  "collage.layout.6-tall": "Üç sütun, iki sıra",
+  "collage.photo": "Şəkil {n} / {count}",
+  "collage.swap": "Növbəti şəkillə yerini dəyişin",
+  "collage.remove": "Bu şəkli çıxarın",
+  "collage.add": "Şəkillər əlavə edin",
+  "collage.share": "Kolajı paylaşın",
+  "collage.tooMany": "Kolajda ən çox {max} şəkil ola bilər.",
+  "collage.needTwo": "Kolaj üçün {min} ilə {max} arasında şəkil seçin.",
   "strip.yourStory": "Sizin hekayəniz",
   "empty.addStory": "Hekayə əlavə edin",
   "story.replyPill": "Mesaj göndərin",
   "story.seenBy": "Baxanlar",
   "compose.tools": "Hekayə alətləri",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musiqi",
+  "music.add": "Musiqi əlavə edin",
+  "music.change": "Musiqi: {title}. Dəyişin",
+  "music.remove": "Musiqini silin",
+  "music.choose": "Mahnı seçin",
+  "music.chooseNote": "Telefonunuzdakı və ya kompüterinizdəki musiqidən. Seçdiyiniz 15 saniyə yeniliyinizlə birlikdə oxunur.",
+  "music.tooBig": "Bu fayl çox böyükdür. 60 MB-dan kiçik mahnı seçin.",
+  "music.unreadable": "Bu fayl oxuna bilmir. Başqa mahnı seçin.",
+  "music.listen": "Dinləyin",
+  "music.stop": "Dayandırın",
+  "music.part": "Mahnının oxunan hissəsi",
+  "music.dragNote": "Oxunacaq 15 saniyəni seçmək üçün mahnı boyunca sürükləyin.",
+  "music.another": "Başqasını seçin",
 };

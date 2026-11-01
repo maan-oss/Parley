@@ -14,7 +14,23 @@ export const fi: Translation<typeof en> = {
   "backup.mismatch": "Salalauseet eivät täsmää.",
   "backup.nothing": "Tällä selaimella ei ole vielä viestejä varmuuskopioitavaksi.",
   "backup.failed": "Varmuuskopioinnissa tapahtui virhe. Yritä uudelleen.",
-  // Meet people (lib/server/meet.ts, lib/server/translate.ts).
+  "cloudBackup.keyShort": "Palautusavaimessa on 64 numeroa. Tarkista, että olette kirjoittaneet kaikki.",
+  "cloudBackup.keyLong": "Numeroita on yli 64. Tarkista, onko avaimessa ylimääräisiä numeroita.",
+  "cloudBackup.keyTypo": "Yksi numeroista on väärin. Tarkista avain ryhmä kerrallaan.",
+  "cloudBackup.keyLetters": "Palautusavain koostuu vain numeroista. Tarkista kirjoittamanne.",
+  "cloudBackup.wrongKey": "Tämä avain ei avaa tätä varmuuskopiota. Se voi olla avain ajalta ennen muutosta.",
+  "cloudBackup.wrongPasskey": "Tämä pääsyavain ei avaa tätä varmuuskopiota. Käytä sitä, jolla lukitsitte sen.",
+  "cloudBackup.damaged": "Tämä varmuuskopio on vioittunut, eikä sitä voi palauttaa. Tee uusi laitteelta, jolla keskustelunne ovat.",
+  "cloudBackup.newer": "Tämän varmuuskopion on tehnyt Parleyn uudempi versio. Päivitä Parley ja yritä uudelleen.",
+  "cloudBackup.tooOld": "Tämä varmuuskopio on liian vanha, jotta tämä Parleyn versio voisi palauttaa sen.",
+  "cloudBackup.none": "Tälle tilille ei ole varmuuskopiota.",
+  "cloudBackup.noKey": "Tämä laite ei voi vielä avata varmuuskopiota. Syötä palautusavaimenne tai käytä pääsyavaintanne.",
+  "cloudBackup.tooLarge": "Varmuuskopionne on suurempi kuin Parley voi säilyttää.",
+  "cloudBackup.tooMany": "Olette tehneet varmuuskopion monta kertaa tunnin aikana. Yritä myöhemmin uudelleen.",
+  "cloudBackup.network": "Parleyhin ei saatu yhteyttä. Tarkista verkkoyhteytenne ja yritä uudelleen.",
+  "cloudBackup.passkeyCancelled": "Pääsyavainta ei käytetty. Yritä uudelleen, kun olette valmiina.",
+  "cloudBackup.passkeyUnsupported": "Tämä pääsyavain tai selain ei voi lukita varmuuskopiota. Käytä sen sijaan palautusavainta.",
+  "cloudBackup.failed": "Varmuuskopioinnissa tapahtui virhe. Yritä uudelleen.",
   "meet.invalid": "Tietoja ei voitu tallentaa. Tarkista kielenne, kiinnostuksenne ja alueenne ja yritä uudelleen.",
   "meet.lookupLimit": "Paikkahakuja on tehty liian monta kerralla. Odota minuutti ja yritä uudelleen.",
   "meet.placeFailed": "Parley ei löytänyt tätä paikkaa. Kokeile lähellä olevan kaupungin tai kunnan nimeä.",
@@ -33,7 +49,7 @@ export const fi: Translation<typeof en> = {
   "meet.translateOff": "Käännös ei ole käytössä tällä Parley-palvelimella.",
   "meet.translateLimit": "Käännöksiä on pyydetty liian monta kerralla. Odota minuutti ja yritä uudelleen.",
   "meet.translateTooLong": "Tämä viesti on liian pitkä käännettäväksi.",
-  network: "Jotain meni pieleen. Tarkista yhteytenne ja yritä uudelleen.",
+  "network": "Jotain meni pieleen. Tarkista yhteytenne ja yritä uudelleen.",
   "auth.nameMissing": "Lisää nimenne.",
   "auth.handleInvalid": "Käyttäjätunnuksessa voi olla 3–24 kirjainta, numeroa, pistettä tai alaviivaa.",
   "auth.passwordShort": "Käytä salasanassa vähintään {min} merkkiä.",
@@ -61,7 +77,6 @@ export const fi: Translation<typeof en> = {
   "media.mic": "Salli mikrofonin käyttö, jotta voitte lähettää ääniviestejä.",
   "media.photoNotLoaded": "Kuvaa ei voitu ladata.",
   "media.videoNotLoaded": "Videota ei voitu ladata.",
-
   "calls.cameraDenied": "Parley ei voi käyttää kameraanne",
   "calls.micDenied": "Parley ei voi käyttää mikrofonianne",
   "calls.micMissing": "Mikrofonia ei löytynyt",
@@ -93,6 +108,16 @@ export const fi: Translation<typeof en> = {
   "calls.mediaFailed": "Parley ei voinut yhdistää tätä puhelua. Poistu ja liity uudelleen.",
   "calls.openLink": "Avaa puhelulinkki liittyäksenne tähän puheluun.",
   "calls.onlyCreator": "Vain linkin luoja voi peruuttaa sen.",
+  "calls.onlyCreatorApproves": "Vain linkin luoja voi päästää henkilöitä sisään.",
+  "calls.onlyCreatorRemoves": "Vain linkin luoja voi poistaa henkilöitä sen puhelusta.",
+  "calls.removedFromCall": "Teidät poistettiin tästä puhelusta.",
+  "calls.waitApproval": "Odotetaan, että isäntä päästää teidät sisään.",
+  "calls.lobbyFull": "Liian moni odottaa pääsyä tähän puheluun. Yritä myöhemmin uudelleen.",
+  "calls.guestSignedIn": "Olette kirjautuneet Parleyyn. Liittykää sen sijaan omalla tilillänne.",
+  "calls.guestName": "Kirjoita nimi, jotta voitte liittyä.",
+  "calls.reasonEmpty": "Kertokaa tai kirjoittakaa ensin, miksi soitatte.",
+  "calls.reminderUnavailable": "Tätä muistutusta ei voi asettaa.",
+  "calls.reminderTime": "Valitse aika, joka on vähintään minuutin ja enintään 30 päivän päässä.",
   "calls.signInToJoin": "Kirjaudu sisään liittyäksenne tähän puheluun.",
   "calls.notMember": "Ette ole tässä ryhmässä.",
   "device.tooManyWrong_one": "Liian monta väärää koodia. Odota {count} minuutti ja yritä uudelleen.",
@@ -148,6 +173,11 @@ export const fi: Translation<typeof en> = {
   "chats.notInList": "Tämä keskustelu ei ole listallanne.",
   "chats.lockFromInfo": "Lukitse tai avaa keskustelun lukitus keskustelun tiedoista.",
   "chats.muteUnavailable": "Tuo mykistysaika ei ole käytettävissä.",
+  "chats.favoritesUnavailable": "Suosikkeja ei voitu tallentaa.",
+  "chats.reminderUnavailable": "Muistutusta ei voitu asettaa.",
+  "chats.reminderTime": "Valitse ajankohta, joka ei ole vielä mennyt.",
+  "chats.remindersFull": "Teillä on {max} odottavaa muistutusta. Poista ensin yksi.",
+  "chats.reminderLocked": "Tämä laite ei voi vielä asettaa muistutuksia. Avaa ensin Parley toisella laitteellanne, jotta se voi lähettää tälle avaimensa.",
   "message.kindUnsupported": "Tämäntyyppinen viesti ei ole tuettu.",
   "message.tooLong": "Tuo viesti on liian pitkä.",
   "message.notSent": "Ei lähetetty. Tarkista yhteytenne ja yritä uudelleen.",
@@ -160,6 +190,9 @@ export const fi: Translation<typeof en> = {
   "e2e.historyGone": "Tämä pyyntö on päättynyt, joten aiempia viestejä ei voi jakaa tälle laitteelle nyt.",
   "e2e.historyTaken": "Toinen laite jakaa jo aiempia viestejä tälle laitteelle.",
   "e2e.historyFailed": "Aiempia viestejä ei voitu jakaa. Yritä uudelleen tältä laitteelta.",
+  "e2e.groupDevices": "Jollakulla tässä ryhmässä on uusi laite, joten viestiä ei lähetetty. Yritä lähettää se uudelleen.",
+  "e2e.groupRotate": "Ryhmä muuttui viestin ollessa matkalla, joten sitä ei lähetetty. Yritä lähettää se uudelleen.",
+  "e2e.groupTooMany": "Liian monta uutta salausavainta viimeisen tunnin aikana. Yritä myöhemmin uudelleen.",
   "message.empty": "Kirjoita jotain lähetettäväksi.",
   "message.nothingToChange": "Ei muutettavaa.",
   "message.gone": "Tätä viestiä ei ole enää tässä keskustelussa.",
@@ -168,11 +201,13 @@ export const fi: Translation<typeof en> = {
   "message.cantEdit": "Tätä viestiä ei voi muokata.",
   "message.notPoll": "Tämä ei ole kysely.",
   "message.notEvent": "Tämä ei ole tapahtuma.",
+  "message.notPayment": "Tämä ei ole maksukortti.",
   "passkey.limit": "Voitte tallentaa enintään {max} pääsyavainta. Poista yksi, jotta voitte lisätä toisen.",
   "passkey.failed": "Pääsyavainta ei voitu tarkistaa. Yritä uudelleen.",
   "passkey.notFound": "Tämä pääsyavain ei ole linkitetty tiliinne.",
   "passkey.signInFailed": "Tämä pääsyavain ei toiminut. Yritä uudelleen tai kirjaudu salasanalla.",
   "message.rsvpChoice": "Tuo vastaus ei ole yksi vaihtoehdoista.",
+  "message.eventChatsOnly": "Tapahtumia voi luoda ryhmiin ja kahdenkeskisiin keskusteluihin.",
   "message.eventTitle": "Anna tapahtumalle nimi, enintään 120 merkkiä.",
   "message.eventTime": "Valitse aika, joka ei ole mennyt ja on seuraavien kahden vuoden sisällä.",
   "message.eventPlace": "Paikka on liian pitkä. Pidä se alle 120 merkissä.",
@@ -205,6 +240,10 @@ export const fi: Translation<typeof en> = {
   "media.micMissing": "Mikrofonia ei löytynyt. Liitä mikrofoni ja yritä uudelleen.",
   "media.micUnsupported": "Tämä selain ei voi tallentaa ääntä täällä. Ääniviestit vaativat suojatun (HTTPS) yhteyden.",
   "media.voiceLimit": "Tallenne saavutti {mb} Mt:n rajan, joten se pysäytettiin siihen.",
+  "media.cameraDenied": "Parley ei voi käyttää kameraanne tai mikrofonianne. Salli ne tälle sivustolle selaimen asetuksista ja yritä uudelleen.",
+  "media.cameraMissing": "Kameraa ei löytynyt. Liitä kamera ja yritä uudelleen.",
+  "media.cameraBusy": "Toinen sovellus käyttää kameraanne. Sulje se ja yritä uudelleen.",
+  "media.cameraUnsupported": "Tämä selain ei voi tallentaa videota täällä. Videoviestit vaativat suojatun (HTTPS) yhteyden.",
   "media.gifInvalid": "Tätä GIF-kuvaa ei voi käyttää.",
   "media.gifNotLoaded": "Tätä GIF-kuvaa ei voitu ladata.",
   "media.gifTooBig": "Tämä GIF-kuva on liian suuri.",
@@ -246,6 +285,11 @@ export const fi: Translation<typeof en> = {
   "groups.pickToAdd": "Valitse lisättävä henkilö.",
   "groups.addAdminsOnly": "Vain ylläpitäjät voivat lisätä henkilöitä tähän ryhmään.",
   "groups.leaveDirect": "Ette voi poistua kahden hengen keskustelusta.",
+  "groups.tagsUnavailable": "Jäsennimikkeet eivät ole käytettävissä tässä ryhmässä.",
+  "groups.tagNotMember": "Tämä henkilö ei ole enää tässä ryhmässä.",
+  "groups.tagAdminsOnly": "Vain ylläpitäjät voivat asettaa jäsennimikkeitä tässä ryhmässä.",
+  "groups.shareUnavailable": "Näitä viestejä ei voitu jakaa.",
+  "groups.shareTooLate": "Viimeisimpiä viestejä voi jakaa vain henkilöitä lisättäessä.",
   "invite.groupsOnly": "Kutsulinkit ovat ryhmille.",
   "invite.adminsOnly": "Vain ylläpitäjät voivat kutsua henkilöitä tähän ryhmään.",
   "invite.pickSomeone": "Valitse kutsuttava henkilö.",
@@ -270,6 +314,12 @@ export const fi: Translation<typeof en> = {
   "contacts.youBlocked": "Olette estäneet tämän yhteystiedon. Poista esto, jotta voitte aloittaa keskustelun.",
   "contacts.cantBlock": "Tätä henkilöä ei voi estää.",
   "bump.gone": "Tämä törmäys on vanhentunut. Törmäytä puhelimet uudelleen.",
+  "qr.invalid": "Tämä QR-koodi ei ole enää voimassa. Pyydä uusi.",
+  "qr.ownCode": "Tämä on oma QR-koodinne.",
+  "qr.notParley": "Tämä QR-koodi ei ole Parley-koodi.",
+  "qr.noCode": "Kuvasta ei löytynyt QR-koodia. Kokeile kuvaa, jossa koodi on tarkka ja täyttää suuremman osan kuvasta.",
+  "qr.photoUnreadable": "Kuvaa ei voi avata.",
+  "qr.cameraUnavailable": "Kamera ei ole käytettävissä. Skannaa koodi kuvasta.",
   "settings.toneUnavailable": "Tuo ääni ei ole käytettävissä.",
   "settings.timerUnavailable": "Tuo ajastin ei ole käytettävissä.",
   "settings.downloadUnavailable": "Tuo latausvalinta ei ole käytettävissä.",
@@ -290,10 +340,13 @@ export const fi: Translation<typeof en> = {
   "status.reactOwn": "Ette voi reagoida omaan päivitykseenne.",
   "status.replyOwn": "Ette voi vastata omaan päivitykseenne.",
   "status.replyInChat": "Vastaa päivitykseen keskustelussanne sen jakaneen henkilön kanssa.",
+  "status.voteOwn": "Ette voi äänestää omassa kyselyssänne.",
+  "status.videoTooBig": "Video on liian suuri jaettavaksi, vaikka sitä pienennettäisiin. Videopäivitys voi olla enintään {mb} MB.",
   "status.cantMute": "Tätä ei voi mykistää.",
   "calls.pickPerson": "Valitse henkilö, jolle soitetaan.",
   "calls.pickTime": "Valitse aika.",
   "calls.scheduledGone": "Tätä puhelua ei ole enää olemassa.",
+  "appLock.storage": "Tämä selain ei tallenna sovelluslukon PIN-koodia, joten sovelluslukkoa ei voi ottaa käyttöön täällä.",
   "pin.notSet": "Aseta ensin keskustelun lukituksen PIN-koodi.",
   "pin.digitsPin": "Käytä PIN-koodissanne 4–6 numeroa.",
   "pin.digitsNew": "Käytä uudessa PIN-koodissanne 4–6 numeroa.",
@@ -302,78 +355,22 @@ export const fi: Translation<typeof en> = {
   "pin.wrongWait_one": "Väärä PIN-koodi. Yrityksiä oli liian monta, joten odota {count} sekunti ennen seuraavaa yritystä.",
   "pin.wrongWait_other": "Väärä PIN-koodi. Yrityksiä oli liian monta, joten odota {count} sekuntia ennen seuraavaa yritystä.",
   "export.unreadable": "Tietojanne ei voitu lukea.",
-  "appLock.storage": "Tämä selain ei tallenna sovelluslukon PIN-koodia, joten sovelluslukkoa ei voi ottaa käyttöön täällä.",
-  "calls.onlyCreatorApproves": "Vain linkin luoja voi päästää henkilöitä sisään.",
-  "calls.onlyCreatorRemoves": "Vain linkin luoja voi poistaa henkilöitä sen puhelusta.",
-  "calls.removedFromCall": "Teidät poistettiin tästä puhelusta.",
-  "calls.waitApproval": "Odotetaan, että isäntä päästää teidät sisään.",
-  "calls.lobbyFull": "Liian moni odottaa pääsyä tähän puheluun. Yritä myöhemmin uudelleen.",
-  "calls.guestSignedIn": "Olette kirjautuneet Parleyyn. Liittykää sen sijaan omalla tilillänne.",
-  "calls.guestName": "Kirjoita nimi, jotta voitte liittyä.",
-  "calls.reasonEmpty": "Kertokaa tai kirjoittakaa ensin, miksi soitatte.",
-  "calls.reminderUnavailable": "Tätä muistutusta ei voi asettaa.",
-  "calls.reminderTime": "Valitse aika, joka on vähintään minuutin ja enintään 30 päivän päässä.",
-  "media.cameraDenied": "Parley ei voi käyttää kameraanne tai mikrofonianne. Salli ne tälle sivustolle selaimen asetuksista ja yritä uudelleen.",
-  "media.cameraMissing": "Kameraa ei löytynyt. Liitä kamera ja yritä uudelleen.",
-  "media.cameraBusy": "Toinen sovellus käyttää kameraanne. Sulje se ja yritä uudelleen.",
-  "media.cameraUnsupported": "Tämä selain ei voi tallentaa videota täällä. Videoviestit vaativat suojatun (HTTPS) yhteyden.",
-  "qr.invalid": "Tämä QR-koodi ei ole enää voimassa. Pyydä uusi.",
-  "qr.ownCode": "Tämä on oma QR-koodinne.",
-  "qr.notParley": "Tämä QR-koodi ei ole Parley-koodi.",
-  "qr.noCode": "Kuvasta ei löytynyt QR-koodia. Kokeile kuvaa, jossa koodi on tarkka ja täyttää suuremman osan kuvasta.",
-  "qr.photoUnreadable": "Kuvaa ei voi avata.",
-  "qr.cameraUnavailable": "Kamera ei ole käytettävissä. Skannaa koodi kuvasta.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Tätä kanavaa ei ole enää olemassa. Tarkista linkki.",
+  "channels.invalid": "Tallennus ei onnistunut. Tarkista nimi ja kuvaus ja yritä uudelleen.",
+  "channels.nameRequired": "Anna kanavalle nimi.",
+  "channels.nameTooLong": "Kanavan nimi voi olla enintään {max} merkkiä pitkä.",
+  "channels.descriptionTooLong": "Kuvaus voi olla enintään {max} merkkiä pitkä.",
+  "channels.tooMany": "Olette tehneet tämän liian monta kertaa. Odota hetki ja yritä uudelleen.",
+  "channels.notOwner": "Vain omistaja voi julkaista tähän kanavaan.",
+  "channels.followFirst": "Seuraa kanavaa lukeaksenne sen julkaisuja ja reagoidaksenne niihin.",
+  "channels.ownerCannotUnfollow": "Omistaja ei voi lopettaa oman kanavansa seuraamista.",
+  "channels.bodyRequired": "Kirjoita jotain tai lisää kuva ennen julkaisemista.",
+  "channels.bodyTooLong": "Julkaisu voi olla enintään {max} merkkiä pitkä.",
+  "channels.mediaMissing": "Kuvan lataus ei valmistunut. Liitä se uudelleen.",
+  "channels.mediaNotImage": "Julkaisuun voi liittää vain kuvia.",
+  "channels.mediaUsed": "Tämä kuva on jo julkaistu.",
+  "channels.emojiInvalid": "Tämä ei ole yksittäinen emoji.",
+  "channels.postNotFound": "Tätä julkaisua ei ole enää olemassa.",
+  "e2e.directDevices": "Tällä henkilöllä on uusi laite, joten viestiä ei lähetetty. Yritä lähettää se uudelleen.",
+  "channels.editWindowClosed": "Julkaisua voi muokata 30 päivän ajan sen julkaisemisesta.",
 };

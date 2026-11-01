@@ -2,20 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lv: Translation<typeof en> = {
-  "appLock.biometric": "Atbloķēt ar pirksta nospiedumu vai seju",
-  "appLock.useBiometric": "Izmantot pirksta nospiedumu vai seju",
-  "appLock.biometricReason": "Atbloķēt Parley",
-  "import.media.clear": "Notīrīt multividi",
-  "import.media.clearTitle": "Dzēst multividi no visām jūsu ierīcēm?",
-  "import.media.clearText": "Šajā tērzēšanā esošie attēli, video un faili tiks noņemti no visām jūsu ierīcēm. Ziņas paliks.",
-  "import.media.clearConfirm": "Notīrīt multividi",
-  "import.media.cleared": "Multivide dzēsta",
   "import.contacts.title": "Kontakti no faila",
   "import.contacts.text": "Izmantojiet kontaktu failu (.vcf) no sava tālruņa, iCloud vai Google Contacts.",
   "import.contacts.choose": "Izvēlieties kontaktu failu",
-  "import.contacts.count_zero": "{count} kontaktu ar numuru",
   "import.contacts.count_one": "{count} kontakts ar numuru",
   "import.contacts.count_other": "{count} kontakti ar numuru",
+  "import.contacts.count_zero": "{count} kontaktu ar numuru",
   "import.contacts.find": "Meklēt Parley",
   "import.contacts.error": "Šajā failā nav kontaktu ar numuru.",
   "import.row.title": "Importēt tērzēšanas",
@@ -23,12 +15,12 @@ export const lv: Translation<typeof en> = {
   "import.title": "Importētās tērzēšanas",
   "import.empty.title": "Nav importētu tērzēšanu",
   "import.empty.text": "Importētās tērzēšanas ir šifrētas no gala līdz galam. Tās redzamas visās jūsu ierīcēs, un Parley tās nevar nolasīt.",
-  "import.count_zero": "{count} ziņojumu",
   "import.count_one": "{count} ziņojums",
   "import.count_other": "{count} ziņojumi",
-  "import.files_zero": "{count} failu",
+  "import.count_zero": "{count} ziņojumu",
   "import.files_one": "{count} fails",
   "import.files_other": "{count} faili",
+  "import.files_zero": "{count} failu",
   "import.choose": "Izvēlēties failu",
   "import.another": "Izvēlēties citu failu",
   "import.reading": "Notiek faila lasīšana…",
@@ -57,18 +49,8 @@ export const lv: Translation<typeof en> = {
   "import.how.title": "Kā eksportēt",
   "import.how.whatsapp": "WhatsApp atveriet tērzēšanu un izvēlieties Eksportēt tērzēšanu. Lai importētu fotoattēlus un balss ziņas, izvēlieties Iekļaut multividi, pēc tam saglabājiet failu.",
   "import.how.telegram": "Telegram Desktop izvēlieties Eksportēt tērzēšanas vēsturi un izvēlieties JSON. Pēc tam šeit izvēlieties šo failu.",
-  "chats.showUpdates": "Rādīt atjauninājumus",
-  "chats.showUpdatesOn": "Atjauninājumi tiek rādīti jūsu sarunu sarakstā",
-  "chats.showUpdatesOff": "Atjauninājumi ir paslēpti no jūsu sarunu saraksta",
-  "notify.testAlert": "Nosūtīt testa paziņojumu",
-  "notify.testAlertSub": "Tiks nosūtīts pa vienam katrā no jūsu ierīcēm",
-  "notify.testAlertOff": "Vispirms ieslēdziet augstāk esošos paziņojumus",
-  "notify.testAlertSend": "Nosūtīt",
-  "notify.testSent": "Testa paziņojums nosūtīts. Tam vajadzētu ierasties dažu sekunžu laikā.",
-  "notify.testNone": "Vēl nav iestatīta neviena ierīce paziņojumiem.",
-  "notify.testBody": "Paziņojumi šajā ierīcē darbojas.",
   "privacy.messagesQuestion": "Kas var jums rakstīt",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Ja kāds nevar jums rakstīt, viņš saņem paziņojumu, mēģinot sākt tērzēšanu.",
   "privacy.noMessagesSub": "Neviens nevar sākt tērzēšanu ar jums",
   "backup.sub": "Glabājiet savas ziņas failā, ko var atvērt tikai ar jūsu paroles frāzi",
   "backup.saveTitle": "Saglabāt dublējumu",
@@ -86,14 +68,135 @@ export const lv: Translation<typeof en> = {
   "backup.restoring": "Atjauno…",
   "backup.restored_one": "Atjaunots. Ziņu skaits: {count}. Notiek lapas pārlāde…",
   "backup.restored_other": "Atjaunots. Ziņu skaits: {count}. Notiek lapas pārlāde…",
-  back: "Atpakaļ uz iestatījumiem",
-  title: "Iestatījumi",
+  "section.chatBackup": "Tērzēšanu dublējums",
+  "chatBackup.row": "Tērzēšanu dublējums",
+  "chatBackup.rowOff": "Izslēgts",
+  "chatBackup.rowLast": "Pēdējais dublējums: {when}",
+  "chatBackup.rowNone": "Ieslēgts, pirmais dublējums vēl nav pabeigts",
+  "chatBackup.offTitle": "Dublējiet savas tērzēšanas",
+  "chatBackup.offBody": "Atgūstiet savas ziņas, ja pazaudējat vai nomaināt tālruni, un citu ierīci nevajag. Dublējumu var atvērt tikai jūsu atkopšanas atslēga vai piekļuves atslēga. Parley to nevar.",
+  "chatBackup.turnOn": "Ieslēgt dublēšanu",
+  "chatBackup.onTitle": "Jūsu tērzēšanas ir dublētas",
+  "chatBackup.noneYetTitle": "Dublēšana ir ieslēgta",
+  "chatBackup.noneYet": "Pirmais dublējums vēl nav pabeigts.",
+  "chatBackup.lastBackup": "Pēdējais dublējums",
+  "chatBackup.size": "Izmērs",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Izveidots šajā ierīcē",
+  "chatBackup.madeOn": "Izveidots ierīcē {device}",
+  "chatBackup.otherDevice": "Jūsu dublējumus veido {device}. Dublējiet tūlīt, lai tos veidotu šajā ierīcē.",
+  "chatBackup.deviceGone": "Ierīce, kas veidoja jūsu dublējumus, ir izrakstīta. Dublējiet tūlīt, lai turpinātu no šīs ierīces.",
+  "chatBackup.olderOnServer": "Parley serverī ir norādīts vecāks dublējums nekā pēdējais, ko izveidoja šī ierīce, tāpēc tagad jāizveido jauns.",
+  "chatBackup.backUpNow": "Dublēt tūlīt",
+  "chatBackup.preparing": "Šifrē jūsu ziņas…",
+  "chatBackup.backingUp": "Dublē… {percent}",
+  "chatBackup.sent": "Nosūtīts: {size}, šifrēts no gala līdz galam",
+  "chatBackup.finishing": "Pabeidz…",
+  "chatBackup.doneToast": "Jūsu tērzēšanas ir dublētas.",
+  "chatBackup.settings": "Dublēt",
+  "chatBackup.frequency": "Dublēt automātiski",
+  "chatBackup.daily": "Katru dienu",
+  "chatBackup.dailySub": "Reizi dienā, kamēr Parley ir atvērts",
+  "chatBackup.weekly": "Katru nedēļu",
+  "chatBackup.weeklySub": "Reizi nedēļā, kamēr Parley ir atvērts",
+  "chatBackup.monthly": "Katru mēnesi",
+  "chatBackup.monthlySub": "Reizi mēnesī, kamēr Parley ir atvērts",
+  "chatBackup.off": "Izslēgts",
+  "chatBackup.offSub": "Tikai tad, kad pieskaraties pie „Dublēt tūlīt“",
+  "chatBackup.videos": "Iekļaut video",
+  "chatBackup.videosOn": "Video tiek atskaņoti jaunā tālrunī",
+  "chatBackup.videosOff": "Video jaunā tālrunī paliek aizslēgti",
+  "chatBackup.wifi": "Dublēt tikai Wi-Fi tīklā",
+  "chatBackup.wifiOn": "Automātiskie dublējumi gaida Wi-Fi",
+  "chatBackup.wifiOff": "Automātiskie dublējumi izmanto arī mobilos datus",
+  "chatBackup.settingsNote": "Dublējums satur jūsu ziņu tekstu un atslēgas uz jūsu fotoattēliem, video un dokumentiem. Paši faili paliek Parley serverī šifrēti, tāpēc dublējums paliek neliels.",
+  "chatBackup.protection": "Šifrēšana no gala līdz galam",
+  "chatBackup.byKey": "Aizsargāts ar atkopšanas atslēgu",
+  "chatBackup.byKeySub": "To atver jūsu 64 ciparu atslēga",
+  "chatBackup.byPasskey": "Aizsargāts ar piekļuves atslēgu",
+  "chatBackup.byPasskeySub": "To atver jūsu pirksta nospiedums, seja vai ekrāna bloķēšana",
+  "chatBackup.protectionNote": "Parley nevar atvērt jūsu dublējumu vai atiestatīt tā atslēgu. Bez jūsu atslēgas vai piekļuves atslēgas dublējumu nevar atjaunot.",
+  "chatBackup.changeTitle": "Mainīt aizsardzību",
+  "chatBackup.changeKey": "Mainīt atkopšanas atslēgu",
+  "chatBackup.changeKeySub": "Iegūstiet jaunu atslēgu. Vecā pārstās darboties.",
+  "chatBackup.usePasskey": "Tā vietā izmantot piekļuves atslēgu",
+  "chatBackup.usePasskeySub": "Atslēdziet ar pirksta nospiedumu, seju vai ekrāna bloķēšanu",
+  "chatBackup.useKey": "Tā vietā izmantot atkopšanas atslēgu",
+  "chatBackup.useKeySub": "64 ciparu atslēga, kas darbojas jebkurā tālrunī",
+  "chatBackup.changeNote": "Jūsu dublējums uzreiz tiek šifrēts no jauna. Kad tas ir izdarīts, vecā aizsardzība pārstāj darboties.",
+  "chatBackup.restoreRow": "Atjaunot no dublējuma",
+  "chatBackup.restoreRowSub": "Atgūt ziņas šajā ierīcē no sava dublējuma",
+  "chatBackup.fileGroup": "Dublējuma fails",
+  "chatBackup.fileRow": "Dublējuma fails",
+  "chatBackup.turnOff": "Izslēgt dublēšanu",
+  "chatBackup.turnOffSub": "Dzēš jūsu dublējumu no Parley servera",
+  "chatBackup.turnOffTitle": "Izslēgt tērzēšanu dublēšanu?",
+  "chatBackup.turnOffBody": "Jūsu dublējums tagad tiek izdzēsts no Parley servera. Ziņas jūsu ierīcēs paliek.",
+  "chatBackup.turnOffAction": "Izslēgt",
+  "chatBackup.turnedOff": "Tērzēšanu dublēšana ir izslēgta. Jūsu dublējums tika izdzēsts.",
+  "chatBackup.protectTitle": "Aizsargājiet savu dublējumu",
+  "chatBackup.protectBody": "Izvēlieties, kas atver jūsu dublējumu. Parley to nevar atvērt un nevar jūsu vietā atiestatīt.",
+  "chatBackup.passkeyOption": "Piekļuves atslēga",
+  "chatBackup.passkeyOptionSub": "Jūsu pirksta nospiedums, seja vai ekrāna bloķēšana. Vislabāk, ja jūsu piekļuves atslēgas pārceļas uz jaunu tālruni kopā ar jums.",
+  "chatBackup.passkeyNo": "Šī pārlūkprogramma nevar aizslēgt dublējumu ar piekļuves atslēgu.",
+  "chatBackup.keyOption": "64 ciparu atkopšanas atslēga",
+  "chatBackup.keyOptionSub": "Pierakstiet to vai glabājiet paroļu pārvaldniekā. Darbojas jebkurā tālrunī.",
+  "chatBackup.recommended": "Ieteicams",
+  "chatBackup.continue": "Turpināt",
+  "chatBackup.keyTitle": "Jūsu atkopšanas atslēga",
+  "chatBackup.keyBody": "Pierakstiet to vai saglabājiet drošā vietā, prom no šī tālruņa. Tā jums būs vajadzīga, lai atjaunotu tērzēšanas, un Parley to nevar parādīt vēlreiz.",
+  "chatBackup.keyAria": "Atkopšanas atslēga, 16 grupas pa 4 cipariem",
+  "chatBackup.copy": "Kopēt",
+  "chatBackup.copied": "Atslēga nokopēta. Ielīmējiet to drošā vietā.",
+  "chatBackup.download": "Saglabāt kā failu",
+  "chatBackup.saved": "Atslēga ir saglabāta",
+  "chatBackup.group": "{n}. grupa",
+  "chatBackup.groupDigits": "{n}. grupa: {digits}",
+  "chatBackup.confirmTitle": "Apstipriniet savu atslēgu",
+  "chatBackup.confirmBody": "Ievadiet savas atkopšanas atslēgas {a}. un {b}. grupu, lai pārliecinātos, ka tā jums ir.",
+  "chatBackup.confirmWrong": "Tas nesakrīt ar jūsu atslēgu. Pārbaudiet šīs divas grupas un mēģiniet vēlreiz.",
+  "chatBackup.showAgain": "Rādīt atslēgu",
+  "chatBackup.confirm": "Ieslēgt dublēšanu",
+  "chatBackup.confirmChange": "Izmantot jauno atslēgu",
+  "chatBackup.passkeyWaiting": "Izmantojiet savu piekļuves atslēgu, lai aizslēgtu dublējumu…",
+  "chatBackup.passkeyName": "Tērzēšanu dublējums",
+  "chatBackup.keyFileTitle": "Parley tērzēšanu dublējums: atkopšanas atslēga lietotājam @{handle}",
+  "chatBackup.keyFileNote": "Glabājiet to drošā vietā, prom no tālruņa. Tā atver jūsu tērzēšanu dublējumu, un Parley to nevar atiestatīt.",
+  "chatBackup.restoreTitle": "Atjaunojiet savas tērzēšanas",
+  "chatBackup.restoreFrom": "Dublējums no {when}",
+  "chatBackup.restoreSize": "{size}, izveidots ierīcē {device}",
+  "chatBackup.restoreBody": "Ievadiet atkopšanas atslēgu, ko saglabājāt, ieslēdzot dublēšanu.",
+  "chatBackup.restorePasskeyBody": "Šis dublējums ir aizslēgts ar piekļuves atslēgu. Izmantojiet to, lai atjaunotu savas tērzēšanas.",
+  "chatBackup.keyLabel": "Atkopšanas atslēga",
+  "chatBackup.keyPlaceholder": "64 cipari",
+  "chatBackup.keyCount": "{count} no 64 cipariem",
+  "chatBackup.restore": "Atjaunot",
+  "chatBackup.restorePasskey": "Atjaunot ar piekļuves atslēgu",
+  "chatBackup.notNow": "Ne tagad",
+  "chatBackup.checking": "Pārbauda jūsu atslēgu…",
+  "chatBackup.downloading": "{got} no {total}",
+  "chatBackup.restoring": "Atjauno… {percent}",
+  "chatBackup.restoredTitle": "Tērzēšanas atjaunotas",
+  "chatBackup.restored_one": "No jūsu dublējuma atgūta {count} ziņa.",
+  "chatBackup.restored_other": "No jūsu dublējuma atgūtas {count} ziņas.",
+  "chatBackup.restored_zero": "No jūsu dublējuma atgūtas ziņas: {count}.",
+  "chatBackup.restoredNone": "Viss jūsu dublējumā jau bija šajā ierīcē.",
+  "chatBackup.restoredNote": "Ziņa, kas ienāca pēc {when}, rāda „Gaida šo ziņu“, līdz pieskaraties pie „Pieprasīt vēlreiz“, lai sūtītāja tālrunis to nosūtītu vēlreiz.",
+  "chatBackup.close": "Gatavs",
+  "chatBackup.unlockTitle": "Dublēšana no šīs ierīces",
+  "chatBackup.unlockBody": "Vienreiz ievadiet atkopšanas atslēgu, lai šī ierīce varētu veidot jūsu dublējumus.",
+  "chatBackup.unlockPasskeyBody": "Vienreiz izmantojiet piekļuves atslēgu, lai šī ierīce varētu veidot jūsu dublējumus.",
+  "chatBackup.unlock": "Turpināt",
+  "chatBackup.unlockPasskey": "Izmantot piekļuves atslēgu",
+  "chatBackup.offerOther": "Šo ierīci varat apstiprināt arī tālrunī vai datorā, kurā esat pierakstījies.",
+  "back": "Atpakaļ uz iestatījumiem",
+  "title": "Iestatījumi",
   "section.account": "Konts",
   "section.privacy": "Privātums",
   "section.devices": "Saistītās ierīces",
   "section.chats": "Tērzēšanas",
   "section.notifications": "Paziņojumi",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Pieejamība",
   "section.storage": "Jūsu dati",
   "section.help": "Palīdzība un par",
@@ -130,6 +233,26 @@ export const lv: Translation<typeof en> = {
   "profile.hint": "Pieskarieties savam vārdam, aprakstam vai baneram, lai to mainītu.",
   "profile.bannerUpdated": "Baneris atjaunināts",
   "profile.bannerRemoved": "Baneris noņemts",
+  "qr.open": "QR kods",
+  "qr.title": "QR kods",
+  "qr.mine": "Mans kods",
+  "qr.scan": "Skenēt kodu",
+  "qr.contact": "Parley kontakts",
+  "qr.codeLabel": "QR kods, lai sarakstītos ar {name} Parley",
+  "qr.private": "Jūsu QR kods ir privāts. Ikviens, ar ko to kopīgojat, var to noskenēt, lai jums rakstītu, pat ja rakstīt jums var tikai jūsu kontakti.",
+  "qr.copyLink": "Kopēt saiti",
+  "qr.copied": "Saite nokopēta",
+  "qr.shareText": "Sazinieties ar {name} Parley",
+  "qr.reset": "Atiestatīt QR kodu",
+  "qr.resetTitle": "Atiestatīt QR kodu?",
+  "qr.resetBody": "Jūsu pašreizējais QR kods un saite vairs nedarbosies. Ikvienam, kam tie ir, būs vajadzīgs jūsu jaunais kods.",
+  "qr.resetAction": "Atiestatīt",
+  "qr.resetDone": "QR kods atiestatīts",
+  "qr.pointCamera": "Pavērsiet kameru pret Parley QR kodu",
+  "qr.scanHint": "Noskenējiet kāda Parley QR kodu, lai redzētu, kas tas ir, un rakstītu viņam.",
+  "qr.fromPhoto": "Skenēt no fotoattēla",
+  "qr.scanAgain": "Skenēt vēlreiz",
+  "qr.reading": "Nolasa fotoattēlu…",
   "bump.open": "Piesitiet, lai kopīgotu",
   "bump.title": "Piesitiet, lai kopīgotu",
   "bump.listenTitle": "Savieniet tālruņus kopā",
@@ -186,7 +309,7 @@ export const lv: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parole divpakāpju verifikācijas izslēgšanai",
   "twoStep.turnOff": "Izslēgt",
   "twoStep.turnOffButton": "Izslēgt divpakāpju verifikāciju",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Pievienojiet šo atslēgu autentifikācijas lietotnei un pēc tam ievadiet tās parādīto sešciparu kodu.",
   "twoStep.copyKey": "Kopēt iestatīšanas atslēgu",
   "twoStep.keyCopied": "Iestatīšanas atslēga nokopēta",
   "twoStep.codePlaceholder": "6 ciparu kods",
@@ -218,17 +341,27 @@ export const lv: Translation<typeof en> = {
   "visibility.nobody": "Neviens",
   "privacy.lastSeen": "Pēdējo reizi tiešsaistē",
   "privacy.lastSeenQuestion": "Kas var redzēt, kad jūs pēdējo reizi bijāt tiešsaistē",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Izvēloties „Neviens“, jūs neredzēsiet arī citu cilvēku pēdējo reizi tiešsaistē.",
   "privacy.photo": "Profila fotoattēls",
   "privacy.photoQuestion": "Kas var redzēt jūsu profila fotoattēlu",
   "privacy.about": "Apraksts",
   "privacy.aboutQuestion": "Kas var redzēt jūsu aprakstu",
   "privacy.groups": "Grupas",
   "privacy.groupsQuestion": "Kas var jūs pievienot grupām",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Ikviens, kas nevar jūs pievienot, tā vietā var nosūtīt jums saiti, lai pievienotos.",
   "privacy.calls": "Zvani",
+  "privacy.callFiltering": "Zvani no nepazīstamiem cilvēkiem",
+  "privacy.callFilteringNote": "Zvani no jūsu kontaktiem vienmēr zvana.",
+  "privacy.filterNever": "Zvanīt kā parasti",
+  "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
+  "privacy.filterAsk": "Jautāt, kāpēc zvana",
+  "privacy.filterAskSub": "Zvanītāji pasaka, kas viņi ir un kāpēc zvana, pirms tālrunis zvana.",
   "privacy.silenceCalls": "Klusēt nepazīstamu zvanītāju zvanus",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "Tie neskan un tiek rādīti kā neatbildēti zvani.",
+  "privacy.protectIp": "Aizsargāt IP adresi zvanos",
+  "privacy.protectIpSub": "Zvani iet caur Parley releju, tāpēc jūsu IP adrese paliek slēpta.",
+  "privacy.cameraEffects": "Atļaut kameras efektus",
+  "privacy.cameraEffectsSub": "Filtri un fons video zvanos.",
   "privacy.messages": "Ziņas",
   "privacy.readReceipts": "Lasīšanas apliecinājumi",
   "privacy.readReceiptsSub": "Zilas atzīmes, kad esat izlasījis ziņu",
@@ -271,11 +404,14 @@ export const lv: Translation<typeof en> = {
   "chats.timerOffSub": "Izslēgts. Jaunās tērzēšanas saglabā savas ziņas",
   "chats.timerOn": "Jaunās tērzēšanas sākas ar {length}",
   "chats.timerOff": "Jaunās tērzēšanas saglabā savas ziņas",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Katra tērzēšana var mainīt savu taimeri savā informācijas ekrānā.",
   "chats.archive": "Arhīvs",
   "chats.keepArchived": "Turēt tērzēšanas arhivētas",
   "chats.keepArchivedOn": "Jaunas ziņas tās neizņem no arhīva",
   "chats.keepArchivedOff": "Jaunas ziņas tās atgriež",
+  "chats.showUpdates": "Rādīt atjauninājumus",
+  "chats.showUpdatesOn": "Atjauninājumi tiek rādīti jūsu sarunu sarakstā",
+  "chats.showUpdatesOff": "Atjauninājumi ir paslēpti no jūsu sarunu saraksta",
   "chats.links": "Saites",
   "chats.linkPreviews": "Saišu priekšskatījumi",
   "chats.linkPreviewsOn": "Kartītes tīmekļa saitēm tērzēšanās",
@@ -283,8 +419,8 @@ export const lv: Translation<typeof en> = {
   "chats.voiceTranscripts": "Balss ziņu transkripti",
   "chats.voiceTranscriptsOn": "Balss ziņas tiek nosūtītas ar rakstisku versiju.",
   "chats.voiceTranscriptsOff": "Balss ziņas tiek nosūtītas bez rakstiskas versijas.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome un Edge sūta audio savam runas pakalpojumam. Citas pārlūkprogrammas tekstu nesniedz.",
+  "chats.linkPreviewsNote": "Parley serveris katru saiti ielādē vienu reizi, lai izveidotu tās kartīti.",
   "chats.history": "Vēsture",
   "chats.clearAll": "Notīrīt visas tērzēšanas",
   "chats.clearAllSub": "Iztukšo katru tērzēšanu. Tērzēšanas paliek jūsu sarakstā.",
@@ -292,9 +428,9 @@ export const lv: Translation<typeof en> = {
   "chats.clearAllBody": "Katra ziņa tiek noņemta no jūsu tērzēšanām. Grupas un kontakti paliek.",
   "chats.clearAllAction": "Notīrīt visu",
   "chats.cleared": "Visas tērzēšanas notīrītas",
-  "locked.count_zero": "{count} tērzēšanu, ko atver jūsu PIN kods",
   "locked.count_one": "{count} tērzēšana, ko atver jūsu PIN kods",
   "locked.count_other": "{count} tērzēšanas, ko atver jūsu PIN kods",
+  "locked.count_zero": "{count} tērzēšanu, ko atver jūsu PIN kods",
   "locked.none": "Pašlaik nav nevienas slēgtas tērzēšanas",
   "locked.start": "Lai sāktu, slēdziet tērzēšanu no tās informācijas ekrāna",
   "locked.show": "Rādīt tērzēšanu sarakstā",
@@ -305,6 +441,7 @@ export const lv: Translation<typeof en> = {
   "locked.changePinSub": "PIN kods, kas atver katru slēgto tērzēšanu",
   "locked.turnOff": "Izslēgt tērzēšanas slēgšanu",
   "locked.turnOffSub": "Atslēdz katru tērzēšanu un aizmirst PIN kodu",
+  "locked.note": "Tērzēšanas slēgšana paslēpj tērzēšanas no jūsu ekrāniem, un to brīdinājumos nav redzami ne vārdi, ne teksts. Slēgtās tērzēšanas ir pilnībā šifrētas tāpat kā visas citas tērzēšanas; PIN kods tās tikai paslēpj šajā ierīcē.",
   "locked.currentPin": "Ievadiet pašreizējo PIN kodu",
   "locked.currentPinHint": "Tas, ko izmantojat slēgto tērzēšanu atvēršanai.",
   "locked.newPin": "Izvēlieties jaunu PIN kodu",
@@ -319,6 +456,13 @@ export const lv: Translation<typeof en> = {
   "notify.pushOff": "Brīdinājumi izslēgti šai pārlūkprogrammai",
   "notify.closedOn": "Ieslēgts šai pārlūkprogrammai, pat kad Parley ir aizvērts",
   "notify.closedOff": "Saņemiet ziņas un zvanus šajā pārlūkprogrammā, kad Parley ir aizvērts",
+  "notify.testAlert": "Nosūtīt testa paziņojumu",
+  "notify.testAlertSub": "Tiks nosūtīts pa vienam katrā no jūsu ierīcēm",
+  "notify.testAlertOff": "Vispirms ieslēdziet augstāk esošos paziņojumus",
+  "notify.testAlertSend": "Nosūtīt",
+  "notify.testSent": "Testa paziņojums nosūtīts. Tam vajadzētu ierasties dažu sekunžu laikā.",
+  "notify.testNone": "Vēl nav iestatīta neviena ierīce paziņojumiem.",
+  "notify.testBody": "Paziņojumi šajā ierīcē darbojas.",
   "notify.blocked": "Bloķēts jūsu pārlūkprogrammas vietņu iestatījumos",
   "notify.closedUnsupported": "Šī pārlūkprogramma nevar rādīt brīdinājumus, kad Parley ir aizvērts",
   "notify.messages": "Ziņas",
@@ -327,99 +471,7 @@ export const lv: Translation<typeof en> = {
   "notify.groupsSub": "Jaunas ziņas grupās un sludinājumos",
   "notify.calls": "Zvani",
   "notify.callsSub": "Ienākošie balss un video zvani",
-  "notify.previews": "Rādīt priekšskatījumus",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Skaņas",
-  "notify.soundsSub": "Skaņa katram brīdinājumam",
-  "notify.permGranted": "Ieslēgts, kamēr Parley ir atvērts citā cilnē",
-  "notify.permUnsupported": "Šajā pārlūkprogrammā netiek atbalstīts",
-  "notify.permDefault": "Atļaut brīdinājumus, kad atrodaties citur",
-  "notify.desktop": "Darbvirsmas brīdinājumi",
-  "notify.allow": "Atļaut",
-  "notify.on": "Ieslēgts",
-  "notify.off": "Izslēgts",
-  "notify.closed": "Brīdinājumi, kad Parley ir aizvērts",
-  "notify.sendFor": "Sūtīt man brīdinājumus par",
-  "notify.tone": "Ziņu signāls",
-  "notify.play": "Atskaņot {tone}",
-  "notify.toneOn": "Atskan, kad ierodas ziņa, kamēr Parley ir atvērts, ja vien šī tērzēšana nav ekrānā vai izslēgta.",
-  "notify.toneOff": "Skaņas ir izslēgtas, tāpēc ziņas ienāk klusi. Lai dzirdētu šo signālu, ieslēdziet augstāk esošo „Skaņas”.",
-  "notify.footer": "Darbvirsmas brīdinājumi tiek rādīti, kamēr Parley ir atvērts fona cilnē. Brīdinājumi, kad Parley ir aizvērts, tiek iestatīti katrā pārlūkprogrammā atsevišķi. iPhone un iPad ierīcēs vispirms pievienojiet Parley sākuma ekrānam, un tad tur tos ieslēdziet.",
-  "tone.glass": "Stikls",
-  "tone.glassHint": "Divi spilgti klauvējieni",
-  "tone.pop": "Pops",
-  "tone.popHint": "Īss augošs signāls",
-  "tone.chime": "Zvaniņš",
-  "tone.chimeHint": "Trīs augošas notis",
-  "tone.drop": "Piles",
-  "tone.dropHint": "Krītoša ūdens piles",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Saglabāts jūsu kontam",
-  "storage.chats": "Tērzēšanas",
-  "storage.texts": "Teksta ziņas",
-  "storage.media": "Fotoattēli, balss ieraksti un uzlīmes",
-  "storage.documents": "Dokumenti",
-  "storage.none": "Nav",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Statusi",
-  "storage.statusesValue": "{mine} jūsu · {others} no citiem",
-  "storage.calls": "Zvanu žurnāla ieraksti",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Kustība un kontrasts",
-  "a11y.reduceMotion": "Samazināt kustību",
-  "a11y.reduceMotionSub": "Izslēgt vairumu animāciju",
-  "a11y.highContrast": "Augsts kontrasts",
-  "a11y.highContrastSub": "Spēcīgākas malas un teksts",
-  "a11y.textSize": "Teksta izmērs",
-  "a11y.sizeDefault": "Noklusējums",
-  "a11y.sizeLarger": "Lielāks",
-  "a11y.sizeLargest": "Vislielākais",
-  "a11y.textNote": "Teksts visā lietotnē palielinās.",
-  "help.shortcutsSub": "Meklēšana, jauna tērzēšana, arhīvs, sūtīšana",
-  "help.questions": "Biežākie jautājumi",
-  "help.q1": "Kā atrast kādu?",
-  "help.a1": "Pieskarieties rakstīšanas pogai sadaļā Tērzēšanas un meklējiet pēc vārda, lietotājvārda vai tālruņa numura. Persona parādās tikai tad, ja tai ir Parley konts.",
-  "help.q2": "Kā izveidot grupu?",
-  "help.a2": "Pieskarieties rakstīšanas pogai, izvēlieties „Jauna grupa”, izvēlieties cilvēkus un pēc tam nosauciet grupu.",
-  "help.q3": "Kas ir kopienas?",
-  "help.a3": "Kopienā ir sludinājumu kanāls, kurā publicē tikai tās administratori, un visas grupas, ko izveido tās dalībnieki. Pievienojieties kopienai sadaļā Kopienas.",
-  "help.q4": "Kā darbojas ieplānotie zvani?",
-  "help.q5": "Kā darbojas grupu zvani?",
-  "help.q6": "Kā paslēpt tērzēšanu?",
-  "help.a6": "Atveriet tās informācijas ekrānu un ieslēdziet Tērzēšanas slēgšanu. Tā pārvietojas uz Slēgtajām tērzēšanām tērzēšanu sarakstā augšdaļā, un to atver ar jūsu PIN kodu.",
-  "help.version": "Parley {version}",
-  "home.pick": "Izvēlieties sadaļu, lai skatītu un mainītu tās iestatījumus.",
-  "chats.theme": "Tērzēšanas motīvs",
-  "wallpaper.plain": "Vienkāršs",
-  "wallpaper.photo": "Jūsu fotoattēls",
-  "wallpaper.upload": "Augšupielādēt fotoattēlu",
-  "wallpaper.change": "Mainīt fotoattēlu",
-  "wallpaper.uploading": "Augšupielādē fotoattēlu…",
-  "wallpaper.photoSet": "Fotoattēls iestatīts kā tērzēšanas motīvs",
-  "wallpaper.photoRemoved": "Fotoattēls noņemts",
-  "wallpaper.remove": "Noņemt fotoattēlu",
-  "privacy.seen": "Ko redz citi",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Ikviens Parley",
-  "privacy.contactsSub": "Cilvēki, ar kuriem esat tērzējis vai zvanījis",
-  "privacy.hiddenSub": "Paslēpts no visiem",
-  "privacy.noAddSub": "Neviens nevar jūs pievienot",
-  "privacy.photoNote": "Cilvēki, kas nevar redzēt jūsu fotoattēlu, redz jūsu iniciāļus.",
-  "privacy.blockedTitle": "Bloķētie",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Lai bloķētu kādu, atveriet viņa tērzēšanas informāciju.",
-  "privacy.unblock": "Atbloķēt",
-  "privacy.unblockName": "Atbloķēt {name}",
-  "notify.style": "Brīdinājumu stils",
-  "notify.reactions": "Reakcijas",
-  "notify.reactionsSub": "Kad kāds reaģē uz jūsu ziņu",
-  "chats.callLog": "Zvanu vēsture",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "Zvanu vēsture tiek glabāta, līdz to dzēš",
-  "chats.callLogOn": "Zvanu žurnāli tiek dzēsti pēc {length}",
-  "chats.fullQuality": "Sūtīt fotoattēlus pilnā kvalitātē",
-  "chats.fullQualitySub": "Fotoattēli saglabā izmēru un detaļas",
+  "clockOff": "Jūsu ierīces pulkstenis ir par {minutes} minūtēm novirzījies, tāpēc jūsu nosūtīto ziņu laiks var būt nepareizs. Ierīces iestatījumos ieslēdziet automātisku datumu un laiku.",
   "appLock.title": "Lietotnes bloķēšana",
   "appLock.note": "Pieprasa PIN kodu, lai šajā ierīcē atvērtu Parley. Tā nav jūsu tālruņa bloķēšana. PIN kods tiek glabāts tikai šajā ierīcē un bloķē ekrānu; sarunas paliek kā ir.",
   "appLock.onSub": "Ieslēgts. Parley pēc prombūtnes pieprasa savu PIN kodu",
@@ -447,13 +499,61 @@ export const lv: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley ir bloķēts",
   "appLock.lockedSub": "Lai atvērtu, ievadiet lietotnes bloķēšanas PIN kodu",
   "appLock.unlock": "Atbloķēt",
-  "clockOff": "Jūsu ierīces pulkstenis ir par {minutes} minūtēm novirzījies, tāpēc jūsu nosūtīto ziņu laiks var būt nepareizs. Ierīces iestatījumos ieslēdziet automātisku datumu un laiku.",
-  "home.invite": "Uzaicini draugu",
-  "home.inviteSub": "Nosūtīt kādam saiti uz Parley",
-  "home.inviteText": "Pievienojies man Parley",
-  "help.feedbackSub": "Pastāsti komandai, kas darbojas un kas ne",
-  "help.privacy": "Privātuma politika",
-  "help.privacySub": "Kā Parley apstrādā tavus datus",
+  "appLock.biometric": "Atbloķēt ar pirksta nospiedumu vai seju",
+  "appLock.useBiometric": "Izmantot pirksta nospiedumu vai seju",
+  "appLock.biometricReason": "Atbloķēt Parley",
+  "import.media.clear": "Notīrīt multividi",
+  "import.media.clearTitle": "Dzēst multividi no visām jūsu ierīcēm?",
+  "import.media.clearText": "Šajā tērzēšanā esošie attēli, video un faili tiks noņemti no visām jūsu ierīcēm. Ziņas paliks.",
+  "import.media.clearConfirm": "Notīrīt multividi",
+  "import.media.cleared": "Multivide dzēsta",
+  "chats.callLog": "Zvanu vēsture",
+  "chats.fullQuality": "Sūtīt fotoattēlus pilnā kvalitātē",
+  "chats.fullQualitySub": "Fotoattēli saglabā izmēru un detaļas",
+  "chats.callLogOff": "Zvanu vēsture tiek glabāta, līdz to dzēš",
+  "chats.callLogOn": "Zvanu žurnāli tiek dzēsti pēc {length}",
+  "chats.callLogNote": "Vecāki zvani tiek dzēsti automātiski.",
+  "notify.reactions": "Reakcijas",
+  "notify.reactionsSub": "Kad kāds reaģē uz jūsu ziņu",
+  "notify.previews": "Rādīt priekšskatījumus",
+  "notify.previewsSub": "Rādīt jauno ziņu tekstu paziņojumā",
+  "notify.sounds": "Skaņas",
+  "notify.soundsSub": "Skaņa katram brīdinājumam",
+  "notify.permGranted": "Ieslēgts, kamēr Parley ir atvērts citā cilnē",
+  "notify.permUnsupported": "Šajā pārlūkprogrammā netiek atbalstīts",
+  "notify.permDefault": "Atļaut brīdinājumus, kad atrodaties citur",
+  "notify.desktop": "Darbvirsmas brīdinājumi",
+  "notify.allow": "Atļaut",
+  "notify.on": "Ieslēgts",
+  "notify.off": "Izslēgts",
+  "notify.closed": "Brīdinājumi, kad Parley ir aizvērts",
+  "notify.sendFor": "Sūtīt man brīdinājumus par",
+  "notify.tone": "Ziņu signāls",
+  "notify.play": "Atskaņot {tone}",
+  "notify.toneOn": "Atskan, kad ierodas ziņa, kamēr Parley ir atvērts, ja vien šī tērzēšana nav ekrānā vai izslēgta.",
+  "notify.toneOff": "Skaņas ir izslēgtas, tāpēc ziņas ienāk klusi. Lai dzirdētu šo signālu, ieslēdziet augstāk esošo „Skaņas”.",
+  "notify.footer": "Darbvirsmas brīdinājumi tiek rādīti, kamēr Parley ir atvērts fona cilnē. Brīdinājumi, kad Parley ir aizvērts, tiek iestatīti katrā pārlūkprogrammā atsevišķi. iPhone un iPad ierīcēs vispirms pievienojiet Parley sākuma ekrānam, un tad tur tos ieslēdziet.",
+  "tone.glass": "Stikls",
+  "tone.glassHint": "Divi spilgti klauvējieni",
+  "tone.pop": "Pops",
+  "tone.popHint": "Īss augošs signāls",
+  "tone.chime": "Zvaniņš",
+  "tone.chimeHint": "Trīs augošas notis",
+  "tone.drop": "Piles",
+  "tone.dropHint": "Krītoša ūdens piles",
+  "tone.silent": "Bez skaņas",
+  "tone.silentHint": "Bez skaņas",
+  "storage.saved": "Saglabāts jūsu kontam",
+  "storage.chats": "Tērzēšanas",
+  "storage.texts": "Teksta ziņas",
+  "storage.media": "Fotoattēli, balss ieraksti un uzlīmes",
+  "storage.documents": "Dokumenti",
+  "storage.none": "Nav",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Statusi",
+  "storage.statusesValue": "{mine} jūsu · {others} no citiem",
+  "storage.calls": "Zvanu žurnāla ieraksti",
+  "storage.note": "Tērzēšanas atrodas Parley serverī, tāpēc tās rāda katra ierīce, kurā pierakstāties.",
   "storage.sent": "Nosūtīts",
   "storage.received": "Saņemts",
   "storage.mediaSent": "Nosūtītās fotogrāfijas, videoklipi, balss ziņas un faili",
@@ -461,313 +561,226 @@ export const lv: Translation<typeof en> = {
   "storage.lessData": "Zvanos izmantot mazāk datu",
   "storage.lessDataOn": "Zemāka kvalitāte, mazāk datu",
   "storage.lessDataOff": "Pilna kvalitāte",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Pazemina zvanu kvalitāti, lai zvaniem tiktu izmantots mazāk mobilo datu.",
   "storage.usage": "Tīkla lietojums",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Aizsargāt IP adresi zvanos",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Atļaut kameras efektus",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Zvani no nepazīstamiem cilvēkiem",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Zvanīt kā parasti",
-  "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
-  "privacy.filterAsk": "Jautāt, kāpēc zvana",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "storage.usageNote": "Skaitīts kopš {date}. Zvani nav iekļauti.",
+  "storage.resetUsage": "Atiestatīt statistiku",
+  "storage.power": "Enerģijas taupīšana",
+  "storage.powerOff": "Izslēgta",
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automātiska",
+  "storage.powerNote": "Aptur lielāko daļu kustības un attēlu, lai Parley patērētu mazāk akumulatora enerģijas.",
+  "storage.powerAutoNote": "Ieslēdzas pati, kamēr akumulatora uzlādes līmenis ir zem {percent} un ierīce neuzlādējas.",
+  "storage.powerAutoNow": "Tagad ieslēgta: akumulatora uzlādes līmenis ir {percent}.",
+  "storage.powerAutoUnknown": "Šī pārlūkprogramma nesaka, cik uzlādēts ir akumulators, tāpēc režīms „Automātiska“ šeit paliek izslēgts.",
+  "a11y.motion": "Kustība un kontrasts",
+  "a11y.reduceMotion": "Samazināt kustību",
+  "a11y.reduceMotionSub": "Izslēgt vairumu animāciju",
+  "a11y.highContrast": "Augsts kontrasts",
+  "a11y.highContrastSub": "Spēcīgākas malas un teksts",
+  "a11y.textSize": "Teksta izmērs",
+  "a11y.sizeDefault": "Noklusējums",
+  "a11y.sizeLarger": "Lielāks",
+  "a11y.sizeLargest": "Vislielākais",
+  "a11y.textNote": "Teksts visā lietotnē palielinās.",
   "help.setupSub": "Jūsu vārds un fotoattēls, tērzēšanas, ko pārnest, un brīdinājumi",
+  "help.shortcutsSub": "Meklēšana, jauna tērzēšana, arhīvs, sūtīšana",
+  "help.questions": "Biežākie jautājumi",
+  "help.q1": "Kā atrast kādu?",
+  "help.a1": "Pieskarieties rakstīšanas pogai sadaļā Tērzēšanas un meklējiet pēc vārda, lietotājvārda vai tālruņa numura. Persona parādās tikai tad, ja tai ir Parley konts.",
+  "help.q2": "Kā izveidot grupu?",
+  "help.a2": "Pieskarieties rakstīšanas pogai, izvēlieties „Jauna grupa”, izvēlieties cilvēkus un pēc tam nosauciet grupu.",
+  "help.q3": "Kas ir kopienas?",
+  "help.a3": "Kopienā ir sludinājumu kanāls, kurā publicē tikai tās administratori, un visas grupas, ko izveido tās dalībnieki. Pievienojieties kopienai sadaļā Kopienas.",
+  "help.q4": "Kā darbojas ieplānotie zvani?",
   "help.a4": "Atveriet sadaļu Zvani un pieskarieties „Ieplānot“ vai pieskarieties „Ieplānot“ kādas personas informācijā. Izvēlieties, kam zvanīt, dienu un laiku. Parley jums atgādinās piecas minūtes iepriekš, un zvans sākas no tā kartītes sadaļā „Gaidāmie“.",
+  "help.q5": "Kā darbojas grupu zvani?",
   "help.a5": "Grupā pieskarieties zvana pogai. Balss vai video zvans zvana visiem grupas dalībniekiem, kuri ir brīvi; balss tērzēšana nezvana nevienam, un citi pievienojas, kad vēlas. Ikviens grupas dalībnieks var pievienoties notiekošam zvanam no banera tērzēšanas augšdaļā. Līdz 16 cilvēkiem.",
-  "locked.note": "Tērzēšanas slēgšana paslēpj tērzēšanas no jūsu ekrāniem, un to brīdinājumos nav redzami ne vārdi, ne teksts. Slēgtās tērzēšanas ir pilnībā šifrētas tāpat kā visas citas tērzēšanas; PIN kods tās tikai paslēpj šajā ierīcē.",
-  "qr.open": "QR kods",
-  "qr.title": "QR kods",
-  "qr.mine": "Mans kods",
-  "qr.scan": "Skenēt kodu",
-  "qr.contact": "Parley kontakts",
-  "qr.codeLabel": "QR kods, lai sarakstītos ar {name} Parley",
-  "qr.private": "Jūsu QR kods ir privāts. Ikviens, ar ko to kopīgojat, var to noskenēt, lai jums rakstītu, pat ja rakstīt jums var tikai jūsu kontakti.",
-  "qr.copyLink": "Kopēt saiti",
-  "qr.copied": "Saite nokopēta",
-  "qr.shareText": "Sazinieties ar {name} Parley",
-  "qr.reset": "Atiestatīt QR kodu",
-  "qr.resetTitle": "Atiestatīt QR kodu?",
-  "qr.resetBody": "Jūsu pašreizējais QR kods un saite vairs nedarbosies. Ikvienam, kam tie ir, būs vajadzīgs jūsu jaunais kods.",
-  "qr.resetAction": "Atiestatīt",
-  "qr.resetDone": "QR kods atiestatīts",
-  "qr.pointCamera": "Pavērsiet kameru pret Parley QR kodu",
-  "qr.scanHint": "Noskenējiet kāda Parley QR kodu, lai redzētu, kas tas ir, un rakstītu viņam.",
-  "qr.fromPhoto": "Skenēt no fotoattēla",
-  "qr.scanAgain": "Skenēt vēlreiz",
-  "qr.reading": "Nolasa fotoattēlu…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
+  "help.q6": "Kā paslēpt tērzēšanu?",
+  "help.a6": "Atveriet tās informācijas ekrānu un ieslēdziet Tērzēšanas slēgšanu. Tā pārvietojas uz Slēgtajām tērzēšanām tērzēšanu sarakstā augšdaļā, un to atver ar jūsu PIN kodu.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Izvēlieties sadaļu, lai skatītu un mainītu tās iestatījumus.",
+  "chats.theme": "Tērzēšanas motīvs",
+  "wallpaper.plain": "Vienkāršs",
+  "wallpaper.photo": "Jūsu fotoattēls",
+  "wallpaper.upload": "Augšupielādēt fotoattēlu",
+  "wallpaper.change": "Mainīt fotoattēlu",
+  "wallpaper.uploading": "Augšupielādē fotoattēlu…",
+  "wallpaper.photoSet": "Fotoattēls iestatīts kā tērzēšanas motīvs",
+  "wallpaper.photoRemoved": "Fotoattēls noņemts",
+  "wallpaper.remove": "Noņemt fotoattēlu",
+  "privacy.seen": "Ko redz citi",
+  "privacy.seenNote": "Mani kontakti ir cilvēki, ar kuriem esat tērzējuši vai zvanījuši.",
+  "privacy.everyoneSub": "Ikviens Parley",
+  "privacy.contactsSub": "Cilvēki, ar kuriem esat tērzējis vai zvanījis",
+  "privacy.hiddenSub": "Paslēpts no visiem",
+  "privacy.noAddSub": "Neviens nevar jūs pievienot",
+  "privacy.photoNote": "Cilvēki, kas nevar redzēt jūsu fotoattēlu, redz jūsu iniciāļus.",
+  "privacy.blockedTitle": "Bloķētie",
+  "privacy.blockedNote": "Bloķēti cilvēki nevar jums rakstīt, zvanīt vai redzēt jūsu profilu.",
+  "privacy.howToBlock": "Lai bloķētu kādu, atveriet viņa tērzēšanas informāciju.",
+  "privacy.unblock": "Atbloķēt",
+  "privacy.unblockName": "Atbloķēt {name}",
+  "notify.style": "Brīdinājumu stils",
+  "home.invite": "Uzaicini draugu",
+  "home.inviteSub": "Nosūtīt kādam saiti uz Parley",
+  "home.inviteText": "Pievienojies man Parley",
+  "help.feedbackSub": "Pastāsti komandai, kas darbojas un kas ne",
+  "help.privacy": "Privātuma politika",
+  "help.privacySub": "Kā Parley apstrādā tavus datus",
+  "section.manageStorage": "Pārvaldīt krātuvi",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Kad izslēgts, fotoattēli pirms nosūtīšanas tiek samazināti.",
+  "storage.device": "Šajā ierīcē",
+  "storage.manage": "Pārvaldīt krātuvi",
+  "storage.manageSub": "{size} multivides šajā ierīcē",
+  "storage.manageSubNone": "Šajā ierīcē vēl nav saglabātas multivides",
+  "storage.network": "Tīkls",
+  "autoDownload.title": "Automātiska multivides lejupielāde",
+  "autoDownload.mobile": "Izmantojot mobilos datus",
+  "autoDownload.wifi": "Pieslēdzoties Wi-Fi tīklam",
+  "autoDownload.none": "Nekāda multivide",
+  "autoDownload.all": "Visa multivide",
+  "autoDownload.photos": "Fotoattēli",
   "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
+  "autoDownload.videos": "Video",
+  "autoDownload.documents": "Dokumenti",
+  "autoDownload.audioSub": "Balss ziņas un audio faili",
+  "autoDownload.documentsSub": "Glabājas šajā ierīcē, tāpēc atveras uzreiz",
+  "autoDownload.note": "Jūsu pašu multivide vienmēr tiek rādīta. Datori vienmēr tiek uzskatīti par Wi-Fi.",
+  "autoDownload.sheetNote": "Atzīmētais šajā tīklā tiek lejupielādēts pats. Pārējais gaida pieskārienu.",
+  "quality.title": "Multivides augšupielādes kvalitāte",
+  "quality.row": "Fotoattēli un video",
+  "quality.standard": "Standarta kvalitāte",
+  "quality.standardSub": "Mazāki un ātrāk nosūtāmi, vislabāk mobilajiem datiem",
+  "quality.hd": "HD kvalitāte",
+  "quality.hdSub": "Asāki un aptuveni četras reizes lielāki",
+  "quality.note": "Katru fotoattēlu un video joprojām var sūtīt citādi: pirms sūtīšanas pieskarieties HD.",
+  "manage.onDevice": "Multivide šajā ierīcē",
+  "manage.legendMedia": "Multivide",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Krātuve, ko šī pārlūkprogramma piešķir Parley: {media} multivides, {other} citu datu, {free} brīvs",
+  "manage.honest": "Dzēšana šeit atbrīvo vietu tikai šajā ierīcē. Faili tiek lejupielādēti vēlreiz, kad tos atverat.",
+  "manage.review": "Pārskatīt un dzēst vienumus",
+  "manage.large": "Lielāki par 5 MB",
+  "manage.chats": "Tērzēšanas",
+  "manage.statuses": "Statusa atjauninājumi",
+  "manage.other": "Other media",
+  "manage.otherSub": "No tērzēšanām, ko šī pārlūkprogramma nesen nav atvērusi",
+  "manage.count_one": "{count} fails · {size}",
+  "manage.count_other": "{count} faili · {size}",
+  "manage.count_zero": "{count} failu · {size}",
+  "manage.files_one": "{count} fails",
+  "manage.files_other": "{count} faili",
+  "manage.files_zero": "{count} failu",
+  "manage.emptyTitle": "Šeit vēl nekas nav saglabāts",
+  "manage.emptyText": "Multivide, ko atverat, tiek glabāta šajā ierīcē, tāpēc to nekad nelejupielādē divreiz.",
+  "manage.sort": "Kārtot",
+  "manage.largest": "Lielākie",
+  "manage.newest": "Jaunākie",
+  "manage.selectAll": "Atlasīt visu",
+  "manage.selectNone": "Neatlasīt nevienu",
+  "manage.selected_one": "Atlasīts: {count} · {size}",
+  "manage.selected_other": "Atlasīts: {count} · {size}",
+  "manage.selected_zero": "Atlasīts: {count} · {size}",
+  "manage.delete": "Dzēst no šīs ierīces",
+  "manage.deleteTitle_one": "Dzēst {count} failu no šīs ierīces?",
+  "manage.deleteTitle_other": "Dzēst {count} failus no šīs ierīces?",
+  "manage.deleteTitle_zero": "Dzēst {count} failu no šīs ierīces?",
+  "manage.deleteBody": "Tie paliek tērzēšanā. Tie tiek lejupielādēti no Parley servera vēlreiz, kad tos atverat.",
+  "manage.freeUp": "Atbrīvot vietu",
+  "manage.freeUpTitle": "Atbrīvot {size}?",
+  "manage.freeUpBody": "Ziņas paliek. Šīs tērzēšanas fotoattēli, video, balss ziņas un dokumenti tiek noņemti no šīs ierīces un lejupielādēti vēlreiz, kad tos atverat.",
+  "manage.freed": "Atbrīvots: {size}",
+  "manage.pick": "Atlasīt: {name}",
+  "manage.chatEmpty": "No šīs tērzēšanas šajā ierīcē nekā nav",
+  "manage.back": "Atpakaļ uz sadaļu Pārvaldīt krātuvi",
+  "manage.file": "Fails",
+  "section.payments": "Maksājumi",
+  "home.paymentsSub": "Jūsu UPI ID maksājumu pieprasījumiem",
+  "payments.yourId": "Jūsu UPI ID",
   "payments.idLabel": "UPI ID", // en
   "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "payments.idInvalid": "Ievadiet UPI ID, piemēram, name@bank.",
+  "payments.nameLabel": "Maksātājiem rādītais vārds",
+  "payments.sealedNote": "Šifrēts tikai jūsu pašu ierīcēm. Citi to redz tikai maksājumu kartēs, ko tiem nosūtāt.",
+  "payments.saved": "UPI ID saglabāts",
+  "payments.cantSave": "Šī ierīce to vēl nevar saglabāt. Atveriet Parley kādā no citām savām ierīcēm un mēģiniet vēlreiz.",
+  "payments.emptyTitle": "Pievienojiet savu UPI ID",
+  "payments.emptyBody": "Lai cilvēki varētu jums maksāt no maksājuma pieprasījuma savā UPI lietotnē. Tas ir šifrēts jūsu ierīcēm; citi to redz tikai kartēs, ko tiem nosūtāt.",
+  "payments.add": "Pievienot UPI ID",
+  "payments.change": "Mainīt UPI ID",
+  "payments.shownAs": "Rādīts kā {name}",
+  "payments.idNote": "Jūsu nosūtītie maksājumu pieprasījumi satur šo UPI ID, šifrētu kartē.",
+  "payments.showQr": "Rādīt manu UPI QR kodu",
+  "payments.showQrSub": "Kods, ko ikviens var noskenēt, lai jums maksātu",
+  "payments.qrLabel": "UPI QR kods maksājumam lietotājam {name}",
+  "payments.qrScan": "Noskenējiet ar jebkuru UPI lietotni, lai maksātu",
+  "payments.remove": "Noņemt UPI ID",
+  "payments.removeTitle": "Noņemt jūsu UPI ID?",
+  "payments.removeBody": "Tas tiek noņemts no visām jūsu ierīcēm. Jau nosūtītās kartes saglabā tajās esošo UPI ID.",
+  "payments.lockedTitle": "Saglabāts jūsu citās ierīcēs",
+  "payments.lockedSub": "Šifrēts tā, lai to varētu nolasīt tikai jūsu ierīces",
+  "payments.lockedNote": "Tas tiks rādīts šeit, kad kāda no jūsu citām ierīcēm ar atvērtu Parley būs nosūtījusi šai ierīcei atslēgu.",
+  "payments.lockedForm": "Jūsu saglabātais UPI ID ir šifrēts jūsu citām ierīcēm, un šeit to vēl nevar nolasīt. Atveriet Parley kādā no tām vai ierakstiet to šeit.",
+  "payments.howTitle": "Kā darbojas maksājumi",
+  "payments.how1": "Izvēlne Pievienot → Maksājums tērzēšanā lūdz kādam jums samaksāt, sadala rēķinu grupā vai maksā kādam. Poga „Maksāt ar UPI“ atver maksātāja paša UPI lietotni ar jau ievadītu summu; datorā tiek rādīts UPI QR kods skenēšanai.",
+  "payments.how2": "Parley nepārvieto naudu un neredz maksājumus. „Samaksāts“ un „Saņemts“ ir tas, uz ko cilvēki pieskaras kartē, tāpēc pārliecinieties savā UPI lietotnē vai bankā.",
+  "payments.how3": "Kartes ir šifrētas no gala līdz galam: serveris nekad neredz summu, piezīmi vai kāda UPI ID.",
+  "import.auto": "Katra faila tērzēšana tiek ievietota uzreiz. Parley atrod jūsu vārdu katrā no tām.",
+  "import.source.whatsapp": "Izvēlieties eksportēto .zip vai .txt",
+  "import.source.telegram": "Izvēlieties eksportēto result.json",
+  "chatBackup.downloaded": "Lejupielādēts",
+  "chats.callLogKeep": "Glabāt, līdz izdzēšu",
+  "chats.callLogKeepSub": "Zvani paliek, līdz tos izdzēšat.",
+  "chats.callLogDay": "1 diena",
+  "chats.callLogDaySub": "Zvani tiek dzēsti pēc vienas dienas.",
+  "chats.callLogWeek": "1 nedēļa",
+  "chats.callLogWeekSub": "Zvani tiek dzēsti pēc nedēļas.",
+  "chats.callLogQuarter": "3 mēneši",
+  "chats.callLogQuarterSub": "Zvani tiek dzēsti pēc trim mēnešiem.",
+  "data.downloadAction": "Lejupielādēt",
+  "data.started": "Lejupielāde sākta",
   "data.preparing": "Sagatavo jūsu lejupielādi",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Statuss",
+  "notify.statusSub": "Paziņojumi, kad kāds jūs piemin statusa atjauninājumā",
+  "notify.outgoingSound": "Izejošo ziņu skaņa",
+  "notify.outgoingSoundSub": "Atskaņo tērzēšanas signālu, kad sūtāt ziņu",
+  "security.title": "Drošība",
+  "security.notify": "Drošības paziņojumi",
+  "appearance.themeAuto": "Automātiski",
+  "appearance.themeNote": "Automātiski seko jūsu tālruņa gaišajam vai tumšajam iestatījumam.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Saņemiet paziņojumu savās citās ierīcēs, kad jūsu kontā kāds pierakstās jaunā vietā.",
+  "security.alertTitle": "Jauna pierakstīšanās jūsu kontā",
+  "security.alertBody": "{device}. Ja tas nebijāt jūs, izrakstiet to sadaļā Iestatījumi → Saistītās ierīces.",
+  "strict.group": "Stingrais režīms",
+  "strict.title": "Stingrais režīms",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Tiem, kas var tikt izvēlēti par mērķi: žurnālistiem, aktīvistiem, publiskām personām vai cilvēkiem, kurus ļaunprātīgi vajā.",
+  "strict.onNote": "Tā mainītie iestatījumi tiek paturēti, kamēr tas ir ieslēgts. Izslēdzot tie atgriežas tādi, kādi bija.",
+  "strict.held": "Šo iestata stingrais režīms. Izslēdziet to, lai mainītu.",
+  "strict.heldShort": "Izslēgts, kamēr stingrais režīms ir ieslēgts",
+  "strict.askTitle": "Ieslēgt stingro režīmu?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Drošības paziņojumi paliek ieslēgti",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Ieslēgt",
+  "strict.turnedOn": "Stingrais režīms ir ieslēgts",
+  "strict.turnedOff": "Stingrais režīms ir izslēgts. Jūsu iestatījumi ir atgriezti tādi, kādi bija.",
 };

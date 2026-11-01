@@ -14,6 +14,23 @@ export const zu: Translation<typeof en> = {
   "backup.mismatch": "Ziphasiphrezi ezimbili azifani.",
   "backup.nothing": "Akukho milayezo kulesi siphequluli okwamanje ongayigcina.",
   "backup.failed": "Kukhona okungahambanga kahle ngekhophi yokugcina. Zama futhi.",
+  "cloudBackup.keyShort": "Ukhiye wokubuyisa unamadijithi angu-64. Qinisekisa ukuthi uwabhale wonke.",
+  "cloudBackup.keyLong": "Lokho kudlula amadijithi angu-64. Hlola ukhiye ukuthi awukho yini amadijithi angeziwe.",
+  "cloudBackup.keyTypo": "Elinye lamadijithi alilungile. Hlola ukhiye iqoqo ngeqoqo.",
+  "cloudBackup.keyLetters": "Ukhiye wokubuyisa unamadijithi kuphela. Hlola lokho obhale.",
+  "cloudBackup.wrongKey": "Lowo khiye awuyivuli le khophi yokugcina. Kungenzeka ukuthi ukhiye wangaphambi kokuba ushintshwe.",
+  "cloudBackup.wrongPasskey": "Leyo passkey ayiyivuli le khophi yokugcina. Sebenzisa leyo oyikhiyele ngayo.",
+  "cloudBackup.damaged": "Le khophi yokugcina yonakele futhi ayikwazi ukubuyiselwa. Yenza entsha kwidivayisi enezingxoxo zakho.",
+  "cloudBackup.newer": "Le khophi yokugcina yenziwe inguqulo entsha ye-Parley. Buyekeza i-Parley, bese uzama futhi.",
+  "cloudBackup.tooOld": "Le khophi yokugcina ixhegile kakhulu ukuthi lenguqulo ye-Parley iyibuyisele.",
+  "cloudBackup.none": "Ayikho ikhophi yokugcina yale akhawunti.",
+  "cloudBackup.noKey": "Le divayisi ayikakwazi ukuvula ikhophi yokugcina. Faka ukhiye wakho wokubuyisa noma usebenzise i-passkey yakho.",
+  "cloudBackup.tooLarge": "Ikhophi yakho yokugcina inkulu kunalokho i-Parley engakugcina.",
+  "cloudBackup.tooMany": "Ugcine ikhophi izikhathi eziningi kuleli hora. Zama futhi kamuva.",
+  "cloudBackup.network": "Ayikwazanga ukufinyelela i-Parley. Hlola uxhumano lwakho bese uzama futhi.",
+  "cloudBackup.passkeyCancelled": "I-passkey ayisetshenzisiwe. Zama futhi lapho usulungile.",
+  "cloudBackup.passkeyUnsupported": "Le passkey noma lesi siphequluli ayikwazi ukukhiya ikhophi yokugcina. Sebenzisa ukhiye wokubuyisa esikhundleni.",
+  "cloudBackup.failed": "Kukhona okungahambanga kahle ekhophini yokugcina. Zama futhi.",
   "meet.invalid": "Lokho akukwazanga ukugcinwa. Hlola izilimi zakho, izintandokazi nendawo, bese uzama futhi.",
   "meet.lookupLimit": "Kusesha izindawo eziningi ngesikhathi esisodwa. Linda umzuzu bese uzama futhi.",
   "meet.placeFailed": "I-Parley ayikwazanga ukuthola leyo ndawo. Zama igama ledolobhana noma idolobha eliseduze.",
@@ -32,7 +49,7 @@ export const zu: Translation<typeof en> = {
   "meet.translateOff": "Ukuhumusha akusethwanga kule seva ye-Parley.",
   "meet.translateLimit": "Kuhunyushwa okuningi ngesikhathi esisodwa. Linda umzuzu bese uzama futhi.",
   "meet.translateTooLong": "Lo mlayezo mude kakhulu ukuhunyushwa.",
-  network: "Kukhona okungahambanga kahle. Hlola uxhumo lwakho bese uzama futhi.",
+  "network": "Kukhona okungahambanga kahle. Hlola uxhumo lwakho bese uzama futhi.",
   "auth.nameMissing": "Engeza igama lakho.",
   "auth.handleInvalid": "Amagama omsebenzisi asebenzisa izinhlamvu ezingu-3–24, izinombolo, amachashazi noma amabha aphansi.",
   "auth.passwordShort": "Sebenzisa okungenani izinhlamvu ezingu-{min} ephasiwedini lakho.",
@@ -91,6 +108,16 @@ export const zu: Translation<typeof en> = {
   "calls.mediaFailed": "I-Parley ayikwazanga ukuxhuma le kholi. Yishiye bese uyijoyina futhi.",
   "calls.openLink": "Vula ixhumanisi lekholi ukuze ujoyine le kholi.",
   "calls.onlyCreator": "Umuntu owenza leli xhumanisi kuphela ongalihoxisa.",
+  "calls.onlyCreatorApproves": "Umuntu owenza leli xhumanisi kuphela ongangenisa abantu.",
+  "calls.onlyCreatorRemoves": "Umuntu owenza leli xhumanisi kuphela ongasusa abantu ekholini yalo.",
+  "calls.removedFromCall": "Ususiwe kule kholi.",
+  "calls.waitApproval": "Silinde umsingathi ukuthi akungenise.",
+  "calls.lobbyFull": "Baningi kakhulu abantu abalinde ukujoyina le kholi. Zama futhi ngemva kwesikhathi.",
+  "calls.guestSignedIn": "Ungenile ku-Parley. Joyina nge-akhawunti yakho esikhundleni salokho.",
+  "calls.guestName": "Bhala igama lakho ukuze ujoyine.",
+  "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
+  "calls.reminderUnavailable": "Lesi sikhumbuzo asikwazi ukusethwa.",
+  "calls.reminderTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",
   "calls.signInToJoin": "Ngena ukuze ujoyine le kholi.",
   "calls.notMember": "Awusoqenjini lalo.",
   "device.tooManyWrong_one": "Amakhodi angalungile amaningi kakhulu. Linda umzuzu ongu-{count} bese uzama futhi.",
@@ -146,6 +173,11 @@ export const zu: Translation<typeof en> = {
   "chats.notInList": "Leyo ngxoxo ayisohlwini lwakho.",
   "chats.lockFromInfo": "Khiya noma vula ingxoxo kusuka kuskrini solwazi lwayo.",
   "chats.muteUnavailable": "Leyo mpilo yokuthulisa ayitholakali.",
+  "chats.favoritesUnavailable": "Izintandokazi azikwazanga ukugcinwa.",
+  "chats.reminderUnavailable": "Lesi sikhumbuzo asikwazanga ukusethwa.",
+  "chats.reminderTime": "Khetha isikhathi esingakadluli.",
+  "chats.remindersFull": "Unezikhumbuzo ezingu-{max} ezilindile. Susa esisodwa kuqala.",
+  "chats.reminderLocked": "Le divayisi ayikwazi ukusetha izikhumbuzo okwamanje. Vula i-Parley kwenye yamadivayisi akho kuqala, ukuze ithumele le divayisi ukhiye wayo.",
   "message.kindUnsupported": "Lolo hlobo lomlayezo alusekelwe.",
   "message.tooLong": "Lowo mlayezo mude kakhulu.",
   "message.notSent": "Akuthunyelwanga. Hlola uxhumo lwakho bese uzama futhi.",
@@ -158,6 +190,9 @@ export const zu: Translation<typeof en> = {
   "e2e.historyGone": "Lesi sicelo siphelile, ngakho imilayezo yangaphambilini awukwazi ukwabelwa kule divayisi manje.",
   "e2e.historyTaken": "Enye idivayisi sesivele ibelana nemilayezo yangaphambilini nale divayisi.",
   "e2e.historyFailed": "Imilayezo yangaphambilini ayikwazanga ukwabelwa. Zama futhi kusuka kule divayisi.",
+  "e2e.groupDevices": "Othile kuleli qembu unedivayisi entsha, ngakho umlayezo awuthunyelwanga. Zama ukuwuthumela futhi.",
+  "e2e.groupRotate": "Leli qembu lishintshile umlayezo usendleleni, ngakho awuthunyelwanga. Zama ukuwuthumela futhi.",
+  "e2e.groupTooMany": "Kunokhiye abasha bokubethela abaningi kakhulu ehoreni eledlule. Zama futhi kamuva.",
   "message.empty": "Bhala okuthile ukuze uthumele.",
   "message.nothingToChange": "Akukho okuzoshintsha.",
   "message.gone": "Lowo mlayezo awusaseyingxoxo le.",
@@ -166,11 +201,13 @@ export const zu: Translation<typeof en> = {
   "message.cantEdit": "Lowo mlayezo awukwazi ukuhlelwa.",
   "message.notPoll": "Lokho akuyona inhlolovo.",
   "message.notEvent": "Lokho akusona isigameko.",
+  "message.notPayment": "Leyo akusiyo ikhadi lokukhokha.",
   "passkey.limit": "Ungagcina ama-passkey angafika ku-{max}. Susa eyodwa ukuze wengeze enye.",
   "passkey.failed": "Leyo passkey ayikwazanga ukuhlolwa. Zama futhi.",
   "passkey.notFound": "Leyo passkey ayixhunyiwe ne-akhawunti yakho.",
   "passkey.signInFailed": "Leyo passkey ayisebenzanga. Zama futhi, noma ngena ngephasiwedi yakho.",
   "message.rsvpChoice": "Lokho akusona esinye sezinketho.",
+  "message.eventChatsOnly": "Izigameko zingenziwa emaqenjini nasezingxoxweni zabantu ababili.",
   "message.eventTitle": "Nika isigameko igama, elingafika kuzinhlamvu ezingu-120.",
   "message.eventTime": "Khetha isikhathi esingakadlule, ezinyakeni ezimbili ezizayo.",
   "message.eventPlace": "Indawo inde kakhulu. Gcina ingaphansi kwezinhlamvu ezingu-120.",
@@ -203,6 +240,10 @@ export const zu: Translation<typeof en> = {
   "media.micMissing": "Akutholakalanga imakrofoni. Xhuma enye bese uzama futhi.",
   "media.micUnsupported": "Lesi siphequluli asikwazi ukuqopha umsindo lapha. Imilayezo yezwi idinga uxhumo oluphephile (HTTPS).",
   "media.voiceLimit": "Ukuqopha kufinyelele umkhawulo we-{mb} MB, ngakho kumisiwe lapho.",
+  "media.cameraDenied": "I-Parley ayikwazi ukusebenzisa ikhamera noma imakrofoni yakho. Zivumele kule sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
+  "media.cameraMissing": "Akutholakalanga ikhamera. Xhuma enye bese uzama futhi.",
+  "media.cameraBusy": "Ikhamera yakho isetshenziswa enye i-app. Yivale bese uzama futhi.",
+  "media.cameraUnsupported": "Lesi siphequluli asikwazi ukuqopha ividiyo lapha. Imilayezo yevidiyo idinga uxhumo oluphephile (HTTPS).",
   "media.gifInvalid": "Leyo GIF ayikwazi ukusetshenziswa.",
   "media.gifNotLoaded": "Leyo GIF ayikwazanga ukulayishwa.",
   "media.gifTooBig": "Leyo GIF inkulu kakhulu.",
@@ -244,6 +285,11 @@ export const zu: Translation<typeof en> = {
   "groups.pickToAdd": "Khetha umuntu ongezwayo.",
   "groups.addAdminsOnly": "Abaphathi kuphela abangangeza abantu kule qembu.",
   "groups.leaveDirect": "Awukwazi ukushiya ingxoxo yabantu ababili.",
+  "groups.tagsUnavailable": "Amalebula amalungu awatholakali kuleli qembu.",
+  "groups.tagNotMember": "Lowo muntu akasekho kuleli qembu.",
+  "groups.tagAdminsOnly": "Abaphathi kuphela abangasetha amalebula amalungu kuleli qembu.",
+  "groups.shareUnavailable": "Leyo milayezo ayikwazanga ukwabelwana ngayo.",
+  "groups.shareTooLate": "Imilayezo yakamuva ingabelwana ngayo kuphela njengoba kungezwa abantu.",
   "invite.groupsOnly": "Amaxhumanisi okumemela ngawamaqembu.",
   "invite.adminsOnly": "Abaphathi kuphela abangamemela abantu kule qembu.",
   "invite.pickSomeone": "Khetha umuntu ozomemela.",
@@ -268,6 +314,12 @@ export const zu: Translation<typeof en> = {
   "contacts.youBlocked": "Uvinjele loxhumana naye. Mvulele ukuze uqale ingxoxo.",
   "contacts.cantBlock": "Lowo muntu awukwazi ukuvinjelwa.",
   "bump.gone": "Leyo bhampa iphelelwe yisikhathi. Shaya amafoni futhi.",
+  "qr.invalid": "Le khodi ye-QR ayisasebenzi. Cela entsha.",
+  "qr.ownCode": "Le yikhodi yakho ye-QR.",
+  "qr.notParley": "Leyo khodi ye-QR akuyona ikhodi ye-Parley.",
+  "qr.noCode": "Ayikho ikhodi ye-QR etholakele kuleso sithombe. Zama esinye lapho ikhodi icacile futhi igcwalisa ingxenye enkulu yesithombe.",
+  "qr.photoUnreadable": "Leso sithombe asikwazi ukuvulwa.",
+  "qr.cameraUnavailable": "Ikhamera ayitholakali. Skena esithombeni esikhundleni salokho.",
   "settings.toneUnavailable": "Leyo thoni alitholakali.",
   "settings.timerUnavailable": "Lowo sikhathi alitholakali.",
   "settings.downloadUnavailable": "Leyo nketho yokulanda alitholakali.",
@@ -288,10 +340,13 @@ export const zu: Translation<typeof en> = {
   "status.reactOwn": "Awukwazi ukuphendula esibuyekezweni sakho.",
   "status.replyOwn": "Awukwazi ukuphendula esibuyekezweni sakho.",
   "status.replyInChat": "Phendula isibuyekezo engxoxweni yakho nalowo owabelana ngaso.",
+  "status.voteOwn": "Awukwazi ukuvotela inhlolovo yakho.",
+  "status.videoTooBig": "Leyo vidiyo inkulu kakhulu ukuthi yabelwane ngayo, ngisho nasemva kokuncishiswa. Izibuyekezo zevidiyo zingafika ku-{mb} MB.",
   "status.cantMute": "Lokho akukwazi ukuthulisa.",
   "calls.pickPerson": "Khetha umuntu ozoshayela.",
   "calls.pickTime": "Khetha isikhathi.",
   "calls.scheduledGone": "Leyo kholi awusekho.",
+  "appLock.storage": "Lesi sisishi sewebhu asigcini i-PIN yokukhiya uhlelo lokusebenza, ngakho ukukhiya uhlelo lokusebenza akukwazi ukuvulwa lapha.",
   "pin.notSet": "Setha i-PIN yokukhiya ingxoxo kuqala.",
   "pin.digitsPin": "Sebenzisa amadijithi angu-4 kuya kwangu-6 ku-PIN yakho.",
   "pin.digitsNew": "Sebenzisa amadijithi angu-4 kuya kwangu-6 ku-PIN yakho entsha.",
@@ -300,78 +355,22 @@ export const zu: Translation<typeof en> = {
   "pin.wrongWait_one": "I-PIN engalungile. Imizamo eminingi kakhulu, ngakho linda isekhondi elingu-{count} ngaphambi kolandelayo.",
   "pin.wrongWait_other": "I-PIN engalungile. Imizamo eminingi kakhulu, ngakho linda imizuzwana engu-{count} ngaphambi kolandelayo.",
   "export.unreadable": "Idatha yakho ayikwazanga ukufundwa.",
-  "appLock.storage": "Lesi sisishi sewebhu asigcini i-PIN yokukhiya uhlelo lokusebenza, ngakho ukukhiya uhlelo lokusebenza akukwazi ukuvulwa lapha.",
-  "calls.onlyCreatorApproves": "Umuntu owenza leli xhumanisi kuphela ongangenisa abantu.",
-  "calls.onlyCreatorRemoves": "Umuntu owenza leli xhumanisi kuphela ongasusa abantu ekholini yalo.",
-  "calls.removedFromCall": "Ususiwe kule kholi.",
-  "calls.waitApproval": "Silinde umsingathi ukuthi akungenise.",
-  "calls.lobbyFull": "Baningi kakhulu abantu abalinde ukujoyina le kholi. Zama futhi ngemva kwesikhathi.",
-  "calls.guestSignedIn": "Ungenile ku-Parley. Joyina nge-akhawunti yakho esikhundleni salokho.",
-  "calls.guestName": "Bhala igama lakho ukuze ujoyine.",
-  "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
-  "calls.reminderUnavailable": "Lesi sikhumbuzo asikwazi ukusethwa.",
-  "calls.reminderTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",
-  "media.cameraDenied": "I-Parley ayikwazi ukusebenzisa ikhamera noma imakrofoni yakho. Zivumele kule sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
-  "media.cameraMissing": "Akutholakalanga ikhamera. Xhuma enye bese uzama futhi.",
-  "media.cameraBusy": "Ikhamera yakho isetshenziswa enye i-app. Yivale bese uzama futhi.",
-  "media.cameraUnsupported": "Lesi siphequluli asikwazi ukuqopha ividiyo lapha. Imilayezo yevidiyo idinga uxhumo oluphephile (HTTPS).",
-  "qr.invalid": "Le khodi ye-QR ayisasebenzi. Cela entsha.",
-  "qr.ownCode": "Le yikhodi yakho ye-QR.",
-  "qr.notParley": "Leyo khodi ye-QR akuyona ikhodi ye-Parley.",
-  "qr.noCode": "Ayikho ikhodi ye-QR etholakele kuleso sithombe. Zama esinye lapho ikhodi icacile futhi igcwalisa ingxenye enkulu yesithombe.",
-  "qr.photoUnreadable": "Leso sithombe asikwazi ukuvulwa.",
-  "qr.cameraUnavailable": "Ikhamera ayitholakali. Skena esithombeni esikhundleni salokho.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Leli chaneli alisekho. Hlola isixhumanisi salo.",
+  "channels.invalid": "Lokho akukwazanga ukugcinwa. Hlola igama nencazelo, bese uzama futhi.",
+  "channels.nameRequired": "Linike ichaneli igama.",
+  "channels.nameTooLong": "Igama lechaneli lingaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.descriptionTooLong": "Incazelo ingaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.tooMany": "Lokho ukwenze izikhathi eziningi kakhulu. Linda kancane, bese uzama futhi.",
+  "channels.notOwner": "Umnikazi kuphela ongashicilela kuleli chaneli.",
+  "channels.followFirst": "Landela leli chaneli ukuze ufunde okushicilelwe kulo futhi uphendule.",
+  "channels.ownerCannotUnfollow": "Umnikazi akakwazi ukuyeka ukulandela ichaneli lakhe.",
+  "channels.bodyRequired": "Bhala okuthile, noma wengeze isithombe, ngaphambi kokushicilela.",
+  "channels.bodyTooLong": "Okushicilelwayo kungaba nezinhlamvu ezingafika ku-{max}.",
+  "channels.mediaMissing": "Leso sithombe asiphelelanga ukulayishwa. Sinamathisele futhi.",
+  "channels.mediaNotImage": "Izithombe kuphela ezingenamathiselwa okushicilelwayo.",
+  "channels.mediaUsed": "Leso sithombe sesishicilelwe kakade.",
+  "channels.emojiInvalid": "Lokho akusiyo i-emoji eyodwa.",
+  "channels.postNotFound": "Lokho okushicilelwe akusekho.",
+  "e2e.directDevices": "Lo muntu unedivayisi entsha, ngakho umlayezo awuthunyelwanga. Zama ukuwuthumela futhi.",
+  "channels.editWindowClosed": "Okushicilelwe kungahlelwa izinsuku ezingu-30 ngemva kokushicilelwa.",
 };

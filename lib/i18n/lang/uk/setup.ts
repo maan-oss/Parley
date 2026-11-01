@@ -14,12 +14,12 @@ export const uk: Translation<typeof en> = {
   "alerts.title": "Увімкнути сповіщення?",
   "alerts.text": "Щоб ви не пропустили повідомлення чи дзвінок.",
   "step.alerts": "Сповіщення",
-  label: "Налаштувати Parley",
-  labelAgain: "Налаштувати Parley знову",
-  close: "Закрити налаштування",
-  skipSetup: "Пропустити налаштування",
-  finish: "Завершити",
-  progress: "Крок {step} з {total}",
+  "label": "Налаштувати Parley",
+  "labelAgain": "Налаштувати Parley знову",
+  "close": "Закрити налаштування",
+  "skipSetup": "Пропустити налаштування",
+  "finish": "Завершити",
+  "progress": "Крок {step} з {total}",
   "stepper.done": "{step}: виконано. Повернутися до нього",
   "stepper.current": "{step}: поточний крок",
   "stepper.next": "{step}: ще не виконано",
@@ -27,7 +27,7 @@ export const uk: Translation<typeof en> = {
   "alerts.list": "Ви отримуватимете сповіщення про",
   "alerts.messages": "Нові повідомлення в особистих чатах і групах",
   "alerts.calls": "Вхідні та пропущені дзвінки",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Нагадування, які ви встановлюєте для повідомлень і дзвінків",
   "alerts.turningOn": "Вмикаємо…",
   "alerts.turnOn": "Увімкнути сповіщення",
   "alerts.notNow": "Не зараз",
@@ -47,6 +47,6 @@ export const uk: Translation<typeof en> = {
   "alerts.deniedText": "Щоб отримувати сповіщення, дозвольте їх для цього сайту в налаштуваннях браузера, а потім увімкніть у Налаштування → Сповіщення. Parley працює і без них.",
   "alerts.unsupportedTitle": "Цей браузер не може показувати сповіщення",
   "alerts.unsupportedText": "Parley працює і без них. На iPhone та iPad додайте Parley на початковий екран, відкрийте його звідти та увімкніть сповіщення в Налаштування → Сповіщення.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Переносимо ваші чати…",
+  "alerts.noneOn": "Усі три вимкнено, тож Parley не проситиме дозволу на сповіщення на цьому пристрої.",
 };

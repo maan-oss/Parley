@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const sv: Translation<typeof en> = {
-  privacyButton: "Sekretess för status",
-  newText: "Ny textuppdatering",
+  "privacyButton": "Sekretess för status",
+  "newText": "Ny textuppdatering",
   "mine.title": "Min status",
   "mine.label_one": "Min status, {count} uppdatering",
   "mine.label_other": "Min status, {count} uppdateringar",
@@ -12,19 +12,19 @@ export const sv: Translation<typeof en> = {
   "mine.summary_other": "{count} uppdateringar · {time}",
   "mine.tapToAdd": "Tryck för att lägga till en statusuppdatering",
   "mine.addMore": "Lägg till i min status",
-  recent: "Senaste uppdateringar",
-  viewed: "Visade uppdateringar",
-  muted: "Tystade uppdateringar",
+  "recent": "Senaste uppdateringar",
+  "viewed": "Visade uppdateringar",
+  "muted": "Tystade uppdateringar",
   "empty.title": "Inga uppdateringar från era kontakter än",
   "empty.text": "Dela en tanke, ett foto eller en kort video för att komma igång.",
-  mute: "Tysta uppdateringar",
-  unmute: "Ljud på för uppdateringar",
-  mutedToast: "Uppdateringarna från {name} är tystade",
-  unmutedToast: "Uppdateringarna från {name} är inte tystade längre",
-  newUpdate: "Ny uppdatering",
+  "mute": "Tysta uppdateringar",
+  "unmute": "Ljud på för uppdateringar",
+  "mutedToast": "Uppdateringarna från {name} är tystade",
+  "unmutedToast": "Uppdateringarna från {name} är inte tystade längre",
+  "newUpdate": "Ny uppdatering",
   "tile.photo": "fotouppdatering",
   "tile.video": "videouppdatering",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} uppdatering",
   "tile.labelMany_other": "{name}: {what}, {count} uppdateringar",
   "tile.more": "Mer från {name}",
@@ -72,7 +72,7 @@ export const sv: Translation<typeof en> = {
   "story.views_other": "{count} visningar",
   "story.reactions_one": "{count} reaktion",
   "story.reactions_other": "{count} reaktioner",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Snabbreaktioner",
   "story.reactWith": "Reagera med {emoji}",
   "story.moreReactions": "Fler reaktioner",
@@ -90,7 +90,7 @@ export const sv: Translation<typeof en> = {
   "viewers.reactions": "Reaktioner",
   "viewers.none": "Ingen har sett uppdateringen än.",
   "viewers.reacted": "Reagerade {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Vem kan se mina statusuppdateringar",
   "privacy.contactsSub": "Alla ni chattar med eller har ringt",
   "privacy.except": "Mina kontakter utom…",
@@ -99,7 +99,7 @@ export const sv: Translation<typeof en> = {
   "privacy.only": "Dela bara med…",
   "privacy.onlySub": "Delad med {who}",
   "privacy.onlyEmpty": "Välj vilka som ser uppdateringarna",
-  "privacy.people_one": "{count} person",
+  "privacy.people_one": "{count} person", // en
   "privacy.people_other": "{count} personer",
   "privacy.sharedAll": "Status delas med alla era kontakter",
   "privacy.hiddenFrom": "Status dold för {who}",
@@ -123,127 +123,127 @@ export const sv: Translation<typeof en> = {
   "mine.retryLabel": "Min status: en uppdatering skickades inte. Försök igen",
   "mine.discard": "Ta bort uppdateringen som inte skickades",
   "time.justNow": "Just nu",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Stäng utan att dela",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Typsnitt: {name}",
   "compose.backgrounds": "Bakgrunder",
+  "bg.teal": "Blågrön",
+  "bg.green": "Grön",
+  "bg.blue": "Blå",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violett",
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rosa",
+  "bg.coral": "Korall",
+  "bg.orange": "Orange", // en
+  "bg.amber": "Bärnsten",
+  "bg.slate": "Skiffergrå",
+  "bg.midnight": "Midnattsblå",
+  "bg.cream": "Gräddvit",
   "compose.audience": "Vem som kan se det här: {audience}",
   "compose.tooLongTitle": "Den här videon är {length}",
   "compose.tooLongText": "Videouppdateringar kan vara upp till {max} sekunder. Välj ett kortare klipp.",
   "compose.chooseAnother": "Välj en annan video",
   "font.sans": "Ren",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Handskrift",
   "font.condensed": "Smal",
   "font.mono": "Skrivmaskin",
   "story.more": "Fler alternativ",
   "story.message": "Skicka meddelande till {name}",
-  "bg.teal": "Blågrön",
-  "bg.green": "Grön",
-  "bg.blue": "Blå",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violett",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Rosa",
-  "bg.coral": "Korall",
-  "bg.orange": "Orange",
-  "bg.amber": "Bärnsten",
-  "bg.slate": "Skiffergrå",
-  "bg.midnight": "Midnattsblå",
-  "bg.cream": "Gräddvit",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Collage med {count} foto från {name}",
+  "story.collageFrom_other": "Collage med {count} foton från {name}",
+  "tile.voice": "röstuppdatering",
+  "tile.collage": "collageuppdatering",
+  "compose.removeLink": "Ta bort förhandsvisningen av länken",
+  "compose.videoSmaller": "Cirka {size} efter komprimering",
+  "mention.list": "Personer att nämna",
+  "mention.add": "Nämn någon",
+  "mention.you": "Nämnde er",
+  "mention.alert": "{name} nämnde er i sin status",
+  "mention.alertBody": "Statusuppdatering",
+  "reshare.from": "Delad vidare från {name}",
+  "reshare.button": "Dela vidare",
+  "reshare.failed": "Uppdateringen kunde inte öppnas för att delas vidare.",
+  "reshare.gone": "Uppdateringen är inte tillgänglig längre.",
+  "sticker.add": "Lägg till en fråga eller omröstning",
+  "sticker.title": "Lägg till ett klistermärke",
+  "sticker.editTitle": "Ändra klistermärket",
+  "sticker.remove": "Ta bort klistermärket",
+  "sticker.kind": "Klistermärke",
+  "sticker.question": "Fråga",
+  "sticker.poll": "Omröstning",
+  "sticker.questionDefault": "Fråga mig vad som helst",
+  "sticker.questionLabel": "Er fråga",
+  "sticker.questionNote": "Svaren kommer till er som privata svar i era chattar. Ingen annan ser dem.",
+  "sticker.pollQuestion": "Ställ en fråga",
+  "sticker.pollNote": "Bara ni ser resultatet och vem som röstade på vad. Rösterna är krypterade från början till slut.",
+  "sticker.answerPlaceholder": "Skriv något…",
+  "sticker.answerLabel": "Svara på frågan från {name}",
+  "sticker.answerSend": "Skicka svar",
+  "sticker.answerSent": "Skickat till {name}",
+  "sticker.answersToChats": "Svaren kommer till era chattar",
+  "sticker.votes_one": "{count} röst",
+  "sticker.votes_other": "{count} röster",
+  "sticker.votesFor_one": "{count} röst",
+  "sticker.votesFor_other": "{count} röster",
+  "sticker.noVotes": "Inga röster än",
+  "sticker.onlyOwner": "Bara {name} ser resultatet",
+  "sticker.onlyYou": "Bara ni ser resultatet",
+  "sticker.results": "Omröstningsresultat",
+  "sticker.votersFor": "Vem som röstade på {option}",
+  "sticker.voted": "Ni röstade på {option}",
+  "voice.title": "Ny röstuppdatering",
+  "voice.record": "Spela in en röstuppdatering",
+  "voice.prompt": "Säg något",
+  "voice.hint": "Upp till {max} sekunder",
+  "voice.start": "Starta inspelningen",
+  "voice.stop": "Stoppa inspelningen",
+  "voice.recording": "Spelar in…",
+  "voice.ready": "Lyssna igenom och dela sedan",
+  "voice.again": "Spela in igen",
+  "voice.play": "Spela upp",
+  "voice.pause": "Pausa",
+  "voice.share": "Dela röstuppdatering",
+  "collage.open": "Skapa ett collage",
+  "collage.title": "Nytt collage",
+  "collage.layouts": "Layouter",
+  "collage.layout.2-cols": "Sida vid sida",
+  "collage.layout.2-rows": "En ovanför den andra",
+  "collage.layout.3-top": "En stor, två under",
+  "collage.layout.3-rows": "Tre rader",
+  "collage.layout.3-side": "En hög, två bredvid",
+  "collage.layout.4-grid": "Rutnät med fyra",
+  "collage.layout.4-top": "En stor, tre under",
+  "collage.layout.4-rows": "Fyra rader",
+  "collage.layout.5-split": "Två ovanför, tre under",
+  "collage.layout.5-top": "En stor, fyra under",
+  "collage.layout.6-grid": "Två i bredd, tre i höjd",
+  "collage.layout.6-tall": "Tre i bredd, två i höjd",
+  "collage.photo": "Foto {n} av {count}",
+  "collage.swap": "Byt plats med nästa foto",
+  "collage.remove": "Ta bort det här fotot",
+  "collage.add": "Lägg till foton",
+  "collage.share": "Dela collage",
+  "collage.tooMany": "Ett collage kan ha upp till {max} foton.",
+  "collage.needTwo": "Välj {min} till {max} foton till ett collage.",
   "strip.yourStory": "Din berättelse",
   "empty.addStory": "Lägg till en berättelse",
   "story.replyPill": "Skicka meddelande",
   "story.seenBy": "Sedd av",
   "compose.tools": "Verktyg för berättelsen",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musik",
+  "music.add": "Lägg till musik",
+  "music.change": "Musik: {title}. Ändra",
+  "music.remove": "Ta bort musik",
+  "music.choose": "Välj en låt",
+  "music.chooseNote": "Från musiken på er telefon eller dator. De 15 sekunderna ni väljer spelas upp tillsammans med er uppdatering.",
+  "music.tooBig": "Filen är för stor. Välj en låt under 60 MB.",
+  "music.unreadable": "Filen kan inte spelas upp. Välj en annan låt.",
+  "music.listen": "Lyssna",
+  "music.stop": "Stopp",
+  "music.part": "Den del av låten som spelas upp",
+  "music.dragNote": "Dra längs låten för att välja de 15 sekunder som spelas upp.",
+  "music.another": "Välj en annan",
 };

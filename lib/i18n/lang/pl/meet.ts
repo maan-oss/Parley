@@ -3,9 +3,9 @@ import type { en } from "../../ns/meet";
 
 export const pl: Translation<typeof en> = {
   "badge_one": "{label}, {count} prośba oczekuje",
+  "badge_other": "{label}, {count} prośby oczekują",
   "badge_few": "{label}, {count} prośby oczekują",
   "badge_many": "{label}, {count} próśb oczekuje",
-  "badge_other": "{label}, {count} prośby oczekują",
   "interest.music": "Muzyka",
   "interest.cricket": "Krykiet",
   "interest.football": "Piłka nożna",
@@ -22,18 +22,18 @@ export const pl: Translation<typeof en> = {
   "interest.faith": "Wiara",
   "interest.parenting": "Rodzicielstwo",
   "interest.food": "Jedzenie",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Ogrodnictwo",
   "interest.pets": "Zwierzęta",
   "interest.volunteering": "Wolontariat",
   "interest.yoga": "Joga",
   "interest.hiking": "Wędrówki",
   "interest.cycling": "Kolarstwo",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Taniec",
   "interest.singing": "Śpiew",
   "interest.tv": "Seriale",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Pisanie",
   "interest.fashion": "Moda",
   "interest.science": "Nauka",
@@ -47,16 +47,15 @@ export const pl: Translation<typeof en> = {
   "interestGroup.home": "Jedzenie, dom i rodzina",
   "interestGroup.learn": "Nauka i praca",
   "interestGroup.world": "Podróże i społeczność",
-  within: "W promieniu {km} km",
-  kmUnder: "Mniej niż 1 km",
-  "range.km": "{km} km",
+  "within": "W promieniu {km} km",
+  "kmUnder": "Mniej niż 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Twoje sąsiedztwo",
   "range.10": "Twoja część miasta",
   "range.25": "Twoje miasto",
   "range.50": "Twoje miasto i pobliskie miejscowości",
   "range.any": "Gdziekolwiek",
   "range.anyText": "Odległość nie ma znaczenia",
-
   "speak.search": "Szukaj języków",
   "speak.suggested": "Szybki wybór",
   "speak.yours": "Twoje języki",
@@ -67,7 +66,6 @@ export const pl: Translation<typeof en> = {
   "speak.interests.text": "Wybierz kilka rzeczy, które lubisz. Łatwiej zacząć rozmowę z osobami, które podzielają te zainteresowania.",
   "speak.interests.count": "Wybrano {count} z {max}",
   "speak.interests.upTo": "Wybierz maksymalnie {max}.",
-
   "nearby.useLocation": "Użyj mojej lokalizacji",
   "nearby.locating": "Ustalanie lokalizacji…",
   "nearby.denied": "Przeglądarka nie udostępnia Twojej lokalizacji. Wyszukaj zamiast tego swoją okolicę.",
@@ -87,7 +85,6 @@ export const pl: Translation<typeof en> = {
   "visibility.everyoneText": "Każdy, kto ma z Tobą wspólny język, zainteresowanie lub okolicę.",
   "visibility.contactsText": "Tylko osoby, które mają z Tobą wspólnego znajomego.",
   "visibility.nobodyText": "Nikt nie może Cię znaleźć w sekcji Osoby. Twoje czaty pozostają bez zmian.",
-
   "transparency.title": "Co widzą inni i co przechowuje Parley",
   "transparency.shows": "Inni widzą",
   "transparency.showsText": "Twoje imię, nazwę użytkownika, zdjęcie i opis (jeśli mogą je zobaczyć), Twoje sąsiedztwo, języki i zainteresowania.",
@@ -96,14 +93,12 @@ export const pl: Translation<typeof en> = {
   "transparency.why": "Dlaczego ktoś jest proponowany",
   "transparency.whyText": "Używane jest tylko to, co jest na tej stronie: bliskość, wspólne języki, wspólne zainteresowania i wspólni znajomi. Każda propozycja mówi, na podstawie którego z nich się pojawiła.",
   "transparency.export": "Pobierz moje dane z Poznawania ludzi",
-
   "section.title": "Poznawanie ludzi",
   "section.sub": "Znajdź osoby według języka, okolicy i zainteresowań",
   "section.languages": "Języki",
   "section.interests": "Zainteresowania",
   "section.area": "Twoja okolica",
   "section.none": "Nie ustawiono",
-
   "people.title": "Osoby",
   "people.forYou": "Dla Ciebie",
   "people.requests": "Prośby",
@@ -123,7 +118,6 @@ export const pl: Translation<typeof en> = {
   "people.loading": "Szukanie osób…",
   "people.loadFailed": "Nie udało się wczytać osób. Sprawdź połączenie i spróbuj ponownie.",
   "people.retry": "Spróbuj ponownie",
-
   "card.away": "{km} km stąd",
   "card.nearAway": "Mniej niż 1 km stąd",
   "card.sayHi": "Przywitaj się",
@@ -131,20 +125,18 @@ export const pl: Translation<typeof en> = {
   "card.requested": "Prośba wysłana",
   "card.takeBack": "Cofnij",
   "card.why": "Dlaczego widzisz: {name}",
-
   "reason.nearby": "{km} km od Ciebie",
   "reason.nearbyUnder": "Mniej niż 1 km od Ciebie",
   "reason.language": "Mówi: {languages}",
   "reason.interest": "Lubi: {interests}",
   "reason.mutual_one": "1 wspólny znajomy",
+  "reason.mutual_other": "{count} wspólnych znajomych",
   "reason.mutual_few": "{count} wspólnych znajomych",
   "reason.mutual_many": "{count} wspólnych znajomych",
-  "reason.mutual_other": "{count} wspólnych znajomych",
-
   "sayHi.title": "Przywitaj się z: {name}",
   "sayHi.text": "Jeśli chcesz, dodaj krótką notatkę. {name} może zaakceptować lub odrzucić prośbę. Jeśli odmówi, nikt inny się o tym nie dowie, a Ty możesz ponowić prośbę po {days} dniach.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Mogą ją zaakceptować lub odrzucić. Odmowa nie idzie dalej, a po {days} dniach możesz zapytać ponownie.",
+  "sayHi.noteLabel": "Jeśli chcesz, dodaj krótką notatkę",
   "sayHi.note": "Twoja notatka",
   "sayHi.notePlaceholder": "O czym chcesz porozmawiać?",
   "sayHi.count": "{count} z {max}",
@@ -153,7 +145,6 @@ export const pl: Translation<typeof en> = {
   "sayHi.sent": "Wysłano prośbę do: {name}.",
   "sayHi.cancel": "Anuluj",
   "sayHi.whyTitle": "Dlaczego widzisz: {name}",
-
   "requests.incoming": "Prośby o rozmowę",
   "requests.outgoing": "Wysłane prośby",
   "requests.waiting": "Czeka na odpowiedź",
@@ -172,12 +163,9 @@ export const pl: Translation<typeof en> = {
   "requests.emptyText": "Gdy ktoś poprosi o rozmowę, pojawi się tutaj. Wysłane prośby też są tu widoczne.",
   "requests.openChat": "Otwórz czat",
   "requests.more": "Więcej opcji",
-
   "hidden": "{name} nie będzie proponowany przez {days} dni.",
-
   "push.title": "{name} chce porozmawiać",
   "push.body": "Otwórz Osoby, aby odpowiedzieć",
-
   "translate.action": "Przetłumacz",
   "translate.showOriginal": "Pokaż oryginał",
   "translate.showTranslation": "Pokaż tłumaczenie",

@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const th: Translation<typeof en> = {
-  privacyButton: "ความเป็นส่วนตัวของสถานะ",
-  newText: "อัปเดตสถานะข้อความใหม่",
+  "privacyButton": "ความเป็นส่วนตัวของสถานะ",
+  "newText": "อัปเดตสถานะข้อความใหม่",
   "mine.title": "สถานะของฉัน",
   "mine.label_one": "สถานะของฉัน มี {count} อัปเดต",
   "mine.label_other": "สถานะของฉัน มี {count} อัปเดต",
@@ -12,19 +12,19 @@ export const th: Translation<typeof en> = {
   "mine.summary_other": "{count} อัปเดต · {time}",
   "mine.tapToAdd": "แตะเพื่อเพิ่มอัปเดตสถานะ",
   "mine.addMore": "เพิ่มในสถานะของฉัน",
-  recent: "อัปเดตล่าสุด",
-  viewed: "อัปเดตที่ดูแล้ว",
-  muted: "อัปเดตที่ปิดเสียง",
+  "recent": "อัปเดตล่าสุด",
+  "viewed": "อัปเดตที่ดูแล้ว",
+  "muted": "อัปเดตที่ปิดเสียง",
   "empty.title": "ยังไม่มีอัปเดตจากรายชื่อติดต่อของคุณ",
   "empty.text": "แชร์ความคิด รูปภาพ หรือวิดีโอสั้นๆ เพื่อเริ่มต้น",
-  mute: "ปิดเสียงอัปเดต",
-  unmute: "เปิดเสียงอัปเดต",
-  mutedToast: "ปิดเสียงอัปเดตของ {name} แล้ว",
-  unmutedToast: "เปิดเสียงอัปเดตของ {name} แล้ว",
-  newUpdate: "อัปเดตใหม่",
+  "mute": "ปิดเสียงอัปเดต",
+  "unmute": "เปิดเสียงอัปเดต",
+  "mutedToast": "ปิดเสียงอัปเดตของ {name} แล้ว",
+  "unmutedToast": "เปิดเสียงอัปเดตของ {name} แล้ว",
+  "newUpdate": "อัปเดตใหม่",
   "tile.photo": "อัปเดตรูปภาพ",
   "tile.video": "อัปเดตวิดีโอ",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what} มี {count} อัปเดต",
   "tile.labelMany_other": "{name}: {what} มี {count} อัปเดต",
   "tile.more": "เพิ่มเติมสำหรับ {name}",
@@ -72,7 +72,7 @@ export const th: Translation<typeof en> = {
   "story.views_other": "ดู {count} ครั้ง",
   "story.reactions_one": "ความรู้สึก {count} รายการ",
   "story.reactions_other": "ความรู้สึก {count} รายการ",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ความรู้สึกด่วน",
   "story.reactWith": "แสดงความรู้สึกด้วย {emoji}",
   "story.moreReactions": "ความรู้สึกเพิ่มเติม",
@@ -128,17 +128,6 @@ export const th: Translation<typeof en> = {
   "compose.emoji": "อีโมจิ",
   "compose.font": "แบบอักษร: {name}",
   "compose.backgrounds": "พื้นหลัง",
-  "compose.audience": "ใครเห็นได้: {audience}",
-  "compose.tooLongTitle": "วิดีโอนี้ยาว {length}",
-  "compose.tooLongText": "อัปเดตวิดีโอต้องไม่เกิน {max} วินาที กรุณาเลือกคลิปที่สั้นกว่า",
-  "compose.chooseAnother": "เลือกวิดีโออื่น",
-  "font.sans": "เรียบ",
-  "font.serif": "เซอริฟ",
-  "font.hand": "ลายมือ",
-  "font.condensed": "แคบ",
-  "font.mono": "พิมพ์ดีด",
-  "story.more": "ตัวเลือกเพิ่มเติม",
-  "story.message": "ส่งข้อความถึง {name}",
   "bg.teal": "เขียวอมฟ้า",
   "bg.green": "เขียว",
   "bg.blue": "น้ำเงิน",
@@ -152,98 +141,109 @@ export const th: Translation<typeof en> = {
   "bg.slate": "เทาอมฟ้า",
   "bg.midnight": "น้ำเงินเข้ม",
   "bg.cream": "ครีม",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ใครเห็นได้: {audience}",
+  "compose.tooLongTitle": "วิดีโอนี้ยาว {length}",
+  "compose.tooLongText": "อัปเดตวิดีโอต้องไม่เกิน {max} วินาที กรุณาเลือกคลิปที่สั้นกว่า",
+  "compose.chooseAnother": "เลือกวิดีโออื่น",
+  "font.sans": "เรียบ",
+  "font.serif": "เซอริฟ",
+  "font.hand": "ลายมือ",
+  "font.condensed": "แคบ",
+  "font.mono": "พิมพ์ดีด",
+  "story.more": "ตัวเลือกเพิ่มเติม",
+  "story.message": "ส่งข้อความถึง {name}",
+  "story.collageFrom_one": "ภาพคอลลาจ {count} รูปจาก {name}",
+  "story.collageFrom_other": "ภาพคอลลาจ {count} รูปจาก {name}",
+  "tile.voice": "อัปเดตเสียง",
+  "tile.collage": "อัปเดตคอลลาจ",
+  "compose.removeLink": "นำตัวอย่างลิงก์ออก",
+  "compose.videoSmaller": "ประมาณ {size} เมื่อทำให้เล็กลง",
+  "mention.list": "คนที่จะกล่าวถึง",
+  "mention.add": "กล่าวถึงใครบางคน",
+  "mention.you": "กล่าวถึงคุณ",
+  "mention.alert": "{name} กล่าวถึงคุณในสถานะของเขา",
+  "mention.alertBody": "อัปเดตสถานะ",
+  "reshare.from": "แชร์ต่อจาก {name}",
+  "reshare.button": "แชร์ต่อ",
+  "reshare.failed": "เปิดอัปเดตนั้นเพื่อแชร์ต่อไม่ได้",
+  "reshare.gone": "อัปเดตนั้นไม่มีอีกแล้ว",
+  "sticker.add": "เพิ่มคำถามหรือโพล",
+  "sticker.title": "เพิ่มสติกเกอร์",
+  "sticker.editTitle": "เปลี่ยนสติกเกอร์",
+  "sticker.remove": "นำสติกเกอร์ออก",
+  "sticker.kind": "สติกเกอร์",
+  "sticker.question": "คำถาม",
+  "sticker.poll": "โพล",
+  "sticker.questionDefault": "ถามอะไรก็ได้",
+  "sticker.questionLabel": "คำถามของคุณ",
+  "sticker.questionNote": "คำตอบจะส่งถึงคุณเป็นการตอบกลับส่วนตัวในแชทของคุณ คนอื่นจะไม่เห็น",
+  "sticker.pollQuestion": "ถามคำถาม",
+  "sticker.pollNote": "มีเพียงคุณที่เห็นผลและเห็นว่าใครโหวตอะไร การโหวตเข้ารหัสแบบ end-to-end",
+  "sticker.answerPlaceholder": "พิมพ์อะไรสักอย่าง…",
+  "sticker.answerLabel": "ตอบคำถามของ {name}",
+  "sticker.answerSend": "ส่งคำตอบ",
+  "sticker.answerSent": "ส่งถึง {name} แล้ว",
+  "sticker.answersToChats": "คำตอบจะส่งมาที่แชทของคุณ",
+  "sticker.votes_one": "{count} เสียงโหวต",
+  "sticker.votes_other": "{count} เสียงโหวต",
+  "sticker.votesFor_one": "{count} เสียงโหวต",
+  "sticker.votesFor_other": "{count} เสียงโหวต",
+  "sticker.noVotes": "ยังไม่มีผลโหวต",
+  "sticker.onlyOwner": "มีเพียง {name} ที่เห็นผล",
+  "sticker.onlyYou": "มีเพียงคุณที่จะเห็นผล",
+  "sticker.results": "ผลโพล",
+  "sticker.votersFor": "ใครโหวตให้ {option}",
+  "sticker.voted": "คุณโหวตให้ {option}",
+  "voice.title": "อัปเดตเสียงใหม่",
+  "voice.record": "บันทึกอัปเดตเสียง",
+  "voice.prompt": "พูดอะไรสักอย่าง",
+  "voice.hint": "ไม่เกิน {max} วินาที",
+  "voice.start": "เริ่มบันทึก",
+  "voice.stop": "หยุดบันทึก",
+  "voice.recording": "กำลังบันทึก…",
+  "voice.ready": "ฟังย้อนหลังก่อน แล้วค่อยแชร์",
+  "voice.again": "บันทึกใหม่",
+  "voice.play": "เล่น",
+  "voice.pause": "หยุดชั่วคราว",
+  "voice.share": "แชร์อัปเดตเสียง",
+  "collage.open": "สร้างคอลลาจ",
+  "collage.title": "คอลลาจใหม่",
+  "collage.layouts": "เลย์เอาต์",
+  "collage.layout.2-cols": "เคียงข้างกัน",
+  "collage.layout.2-rows": "บนและล่าง",
+  "collage.layout.3-top": "ใหญ่หนึ่งรูป เล็กสองรูปด้านล่าง",
+  "collage.layout.3-rows": "สามแถว",
+  "collage.layout.3-side": "สูงหนึ่งรูป อีกสองรูปอยู่ข้างๆ",
+  "collage.layout.4-grid": "ตารางสี่ช่อง",
+  "collage.layout.4-top": "ใหญ่หนึ่งรูป เล็กสามรูปด้านล่าง",
+  "collage.layout.4-rows": "สี่แถว",
+  "collage.layout.5-split": "สองรูปด้านบน สามรูปด้านล่าง",
+  "collage.layout.5-top": "ใหญ่หนึ่งรูป เล็กสี่รูปด้านล่าง",
+  "collage.layout.6-grid": "สองรูปต่อแถว สามแถว",
+  "collage.layout.6-tall": "สามรูปต่อแถว สองแถว",
+  "collage.photo": "รูปภาพที่ {n} จาก {count}",
+  "collage.swap": "สลับกับรูปภาพถัดไป",
+  "collage.remove": "นำรูปภาพนี้ออก",
+  "collage.add": "เพิ่มรูปภาพ",
+  "collage.share": "แชร์คอลลาจ",
+  "collage.tooMany": "คอลลาจมีรูปภาพได้ไม่เกิน {max} รูป",
+  "collage.needTwo": "เลือกรูปภาพ {min} ถึง {max} รูปสำหรับคอลลาจ",
   "strip.yourStory": "สตอรี่ของคุณ",
   "empty.addStory": "เพิ่มสตอรี่",
   "story.replyPill": "ส่งข้อความ",
   "story.seenBy": "ดูโดย",
   "compose.tools": "เครื่องมือสตอรี่",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "เพลง",
+  "music.add": "เพิ่มเพลง",
+  "music.change": "เพลง: {title} เปลี่ยนเพลง",
+  "music.remove": "นำเพลงออก",
+  "music.choose": "เลือกเพลง",
+  "music.chooseNote": "จากเพลงในโทรศัพท์หรือคอมพิวเตอร์ของคุณ ช่วง 15 วินาทีที่คุณเลือกจะเล่นพร้อมกับอัปเดตของคุณ",
+  "music.tooBig": "ไฟล์นั้นใหญ่เกินไป เลือกเพลงที่มีขนาดไม่เกิน 60 MB",
+  "music.unreadable": "เล่นไฟล์นั้นไม่ได้ เลือกเพลงอื่น",
+  "music.listen": "ฟัง",
+  "music.stop": "หยุด",
+  "music.part": "ช่วงของเพลงที่จะเล่น",
+  "music.dragNote": "ลากไปตามเพลงเพื่อเลือกช่วง 15 วินาทีที่จะเล่น",
+  "music.another": "เลือกเพลงอื่น",
 };

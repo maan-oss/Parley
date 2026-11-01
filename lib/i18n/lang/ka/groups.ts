@@ -66,6 +66,37 @@ export const ka: Translation<typeof en> = {
   "admin.everyone": "ყველა",
   "admin.onlyAdmins": "მხოლოდ ადმინები",
   "admin.note": "ადმინებს ეს ყველაფერი შეუძლიათ. ცვლილებები ყველასთვის ჩანს ჯგუფში.",
+  "admin.tags": "წევრის ტეგების დაყენება",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "ყველა: თითოეული წევრი საკუთარ ტეგს აყენებს, ადმინები კი — ნებისმიერისას. მხოლოდ ადმინები: ტეგებს მხოლოდ ადმინები აყენებენ.",
+  "tags.yours": "თქვენი წევრის ტეგი",
+  "tags.addHint": "მოკლე წარწერა თქვენი სახელის გვერდით, მაგალითად, „ხაზინადარი“",
+  "tags.label": "წევრის ტეგი",
+  "tags.hint": "ჯგუფის ყველა წევრი მას სახელის გვერდით ხედავს — შეტყობინებებში და წევრების სიაში. ის დაშიფრულია ჯგუფის გასაღებით, ისევე როგორც ჯგუფის სახელი. წასაშლელად დატოვეთ ცარიელი.",
+  "tags.forName": "{name}-ის წევრის ტეგი",
+  "tags.set": "წევრის ტეგის დაყენება",
+  "tags.edit": "წევრის ტეგის რედაქტირება",
+  "tags.clear": "წევრის ტეგის წაშლა",
+  "tags.saved": "წევრის ტეგი შენახულია",
+  "tags.cleared": "წევრის ტეგი წაშლილია",
+  "tags.noKey": "ამ მოწყობილობას ჯგუფის გასაღების წაკითხვა ჯერ არ შეუძლია, ამიტომ აქედან ტეგების დაყენება შეუძლებელია.",
+  "share.title": "დაემატოს {name}?",
+  "share.lead": "{name} დაემატება ჯგუფს: {group}.",
+  "share.history": "ახლახან გაგზავნილი შეტყობინებების გაზიარება",
+  "share.none": "არ გაზიარდეს",
+  "share.day": "ბოლო 24 საათი",
+  "share.week": "ბოლო 7 დღე",
+  "share.hundred": "ბოლო 100 შეტყობინება",
+  "share.messages_one": "{count} შეტყობინება",
+  "share.messages_other": "{count} შეტყობინება",
+  "share.countNone": "არცერთი",
+  "share.note": "ისინი ამ მოწყობილობიდან გაიზიარება და დაშიფრულია მხოლოდ {name}-ის მოწყობილობებისთვის: Parley-ის სერვერს მათი წაკითხვა არ შეუძლია. ჯგუფი დაინახავს, რომ ახლახან გაგზავნილი შეტყობინებები გააზიარეთ.",
+  "share.add": "დამატება",
+  "share.addShare": "დამატება და გაზიარება",
+  "share.done_one": "{name} დაემატა და გაზიარდა {count} ახლახან გაგზავნილი შეტყობინება",
+  "share.done_other": "{name} დაემატა და გაზიარდა {count} ახლახან გაგზავნილი შეტყობინება",
+  "share.failed": "{name} დაემატა, მაგრამ ახლახან გაგზავნილი შეტყობინებების გაზიარება ვერ მოხერხდა.",
   "summary.none": "ყველას შეუძლია ინფორმაციის რედაქტირება, გაგზავნა და ადამიანების დამატება",
   "summary.e": "მხოლოდ ადმინებს შეუძლიათ ინფორმაციის რედაქტირება",
   "summary.s": "მხოლოდ ადმინებს შეუძლიათ გაგზავნა",
@@ -87,10 +118,10 @@ export const ka: Translation<typeof en> = {
   "refused.sent": "მოსაწვევი ბმული გაიგზავნა",
   "refused.sentTo_one": "მოსაწვევი ბმული გაიგზავნა {count} ადამიანთან",
   "refused.sentTo_other": "მოსაწვევი ბმული გაიგზავნა {count} ადამიანთან",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} მიმღები",
   "broadcast.recipients_other": "{count} მიმღები",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} და კიდევ {count}",
   "broadcast.chosen": "არჩეული",
   "broadcast.remove": "ამოშლა: {name}",
@@ -125,9 +156,9 @@ export const ka: Translation<typeof en> = {
   "broadcast.readBy": "წაიკითხა",
   "broadcast.deliveredTo": "მიეწოდა",
   "broadcast.notDelivered": "ჯერ არ მიწოდებულა",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "იგზავნება მიმღებებთან: {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "სიაზე დაბრუნება",
   "broadcast.subtitle": "სამაუწყებლო სია · {recipients}",
   "broadcast.created": "შეიქმნა {when}",
@@ -138,50 +169,21 @@ export const ka: Translation<typeof en> = {
   "invite.scan": "დაასკანერეთ ტელეფონის კამერით, რომ შეუერთდეთ ჯგუფს: {name}.",
   "invite.sendTitle": "მოსაწვევის გაგზავნა…",
   "invite.sent": "მოსაწვევი გაიგზავნა ჩატში: {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "თქვენს კონტაქტებს გარეთ მყოფმა ადამიანმა დაგამატათ ამ ჯგუფში",
+  "safety.about": "ამ ჯგუფის შესახებ",
+  "safety.addedBy": "{name}-მა დაგამატათ",
+  "safety.notContact": "თქვენს კონტაქტებში არ არის",
+  "safety.members_one": "{count} წევრი",
+  "safety.members_other": "{count} წევრი",
+  "safety.contactsIn_one": "მასში თქვენი კონტაქტებიდან არის {names}",
+  "safety.contactsIn_other": "მასში თქვენი {count} კონტაქტია, მათ შორის {names}",
+  "safety.noContacts": "თქვენი კონტაქტებიდან მასში არავინ არის",
+  "safety.made": "შეიქმნა {when}",
+  "safety.madeOn": "შეიქმნა {date}",
+  "safety.community": "{name} საზოგადოების ნაწილი",
+  "safety.warning": "თაღლითები ადამიანებს ჯგუფებში ამატებენ, რათა ყალბი სამუშაო შეთავაზებები, საინვესტიციო რჩევები და ბმულები გაავრცელონ. თუ არ იცით, ვინ დაგამატათ, გამოდით მისი გახსნის გარეშე.",
+  "safety.exit": "ჯგუფიდან გასვლა",
+  "safety.stay": "დარჩენა",
+  "safety.quiet": "მისი შეტყობინებები დამალული რჩება და ხმას არ გამოსცემს, სანამ თავად არ გადაწყვეტთ.",
+  "safety.left": "ჯგუფიდან გახვედით",
 };

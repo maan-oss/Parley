@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ptPT: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} pedido à espera",
   "badge_other": "{label}, {count} pedidos à espera",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "Música",
   "interest.cricket": "Críquete",
   "interest.football": "Futebol",
@@ -26,16 +24,14 @@ export const ptPT: Translation<typeof en> = {
   "interest.gardening": "Jardinagem",
   "interest.pets": "Animais de estimação",
   "interest.volunteering": "Voluntariado",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "Ioga",
   "interest.hiking": "Caminhadas",
   "interest.cycling": "Ciclismo",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badmínton",
   "interest.dance": "Dança",
   "interest.singing": "Canto",
   "interest.tv": "Séries de TV",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Escrita",
   "interest.fashion": "Moda",
   "interest.science": "Ciência",
@@ -43,25 +39,21 @@ export const ptPT: Translation<typeof en> = {
   "interest.cars": "Automóveis",
   "interest.chess": "Xadrez",
   "interest.learnLanguages": "Aprender idiomas",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "Desporto e exercício",
   "interestGroup.screen": "Música, cinema e jogos",
   "interestGroup.create": "Arte, livros e estilo",
   "interestGroup.home": "Comida, casa e família",
   "interestGroup.learn": "Aprendizagem e trabalho",
   "interestGroup.world": "Viagens e comunidade",
-  within: "Até {km} km",
-  kmUnder: "Menos de 1 km",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
-  "range.km": "{km} km",
+  "within": "Até {km} km",
+  "kmUnder": "Menos de 1 km",
+  "range.km": "{km} km", // en
   "range.2": "O seu bairro",
   "range.10": "A sua zona da cidade",
   "range.25": "A sua cidade",
   "range.50": "A sua cidade e localidades próximas",
   "range.any": "Em qualquer lugar",
   "range.anyText": "A distância não importa",
-
-  // Setup: languages and interests.
   "speak.search": "Pesquisar idiomas",
   "speak.suggested": "Sugestões",
   "speak.yours": "Os seus idiomas",
@@ -72,8 +64,6 @@ export const ptPT: Translation<typeof en> = {
   "speak.interests.text": "Escolha algumas coisas de que goste. É mais fácil começar a conversar com pessoas que partilham os mesmos interesses.",
   "speak.interests.count": "{count} de {max} escolhidos",
   "speak.interests.upTo": "Escolha até {max}.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "Usar a minha localização",
   "nearby.locating": "A localizá-lo…",
   "nearby.denied": "O seu navegador não está a partilhar a sua localização. Pesquise a sua zona em vez disso.",
@@ -93,8 +83,6 @@ export const ptPT: Translation<typeof en> = {
   "visibility.everyoneText": "Qualquer pessoa que partilhe consigo um idioma, um interesse ou uma zona.",
   "visibility.contactsText": "Apenas pessoas que partilham consigo um amigo.",
   "visibility.nobodyText": "Ninguém o consegue encontrar em Pessoas. As suas conversas não são afetadas.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "O que os outros veem e o que o Parley guarda",
   "transparency.shows": "Os outros veem",
   "transparency.showsText": "O seu nome, nome de utilizador, foto e frase de apresentação (se puderem ver estes dados), o seu bairro, os seus idiomas e os seus interesses.",
@@ -103,16 +91,12 @@ export const ptPT: Translation<typeof en> = {
   "transparency.why": "Porque é sugerida uma pessoa",
   "transparency.whyText": "Só é usado o que está nesta página: proximidade, idiomas em comum, interesses em comum e amigos em comum. Cada sugestão indica em qual destes critérios se baseou.",
   "transparency.export": "Transferir os meus dados de Conhecer pessoas",
-
-  // Settings → Meet people.
   "section.title": "Conhecer pessoas",
   "section.sub": "Encontre pessoas por idioma, zona e interesses",
   "section.languages": "Idiomas",
   "section.interests": "Interesses",
   "section.area": "A sua zona",
   "section.none": "Não definido",
-
-  // The People screen.
   "people.title": "Pessoas",
   "people.forYou": "Para si",
   "people.requests": "Pedidos",
@@ -132,8 +116,6 @@ export const ptPT: Translation<typeof en> = {
   "people.loading": "A procurar pessoas…",
   "people.loadFailed": "Não foi possível carregar as pessoas. Verifique a sua ligação e tente novamente.",
   "people.retry": "Tentar novamente",
-
-  // A person's card.
   "card.away": "a {km} km",
   "card.nearAway": "a menos de 1 km",
   "card.sayHi": "Dizer olá",
@@ -141,20 +123,16 @@ export const ptPT: Translation<typeof en> = {
   "card.requested": "Pedido enviado",
   "card.takeBack": "Retirar",
   "card.why": "Porque está a ver {name}",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "a {km} km de si",
   "reason.nearbyUnder": "a menos de 1 km de si",
   "reason.language": "Fala {languages}",
   "reason.interest": "Gosta de {interests}",
   "reason.mutual_one": "1 amigo em comum",
   "reason.mutual_other": "{count} amigos em comum",
-
-  // Saying hi.
   "sayHi.title": "Diga olá a {name}",
   "sayHi.text": "Se quiser, acrescente uma nota curta. {name} pode aceitar ou recusar. Se disser que não, ninguém mais é informado, e pode voltar a pedir depois de {days} dias.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Pode aceitar ou recusar. Se disser que não, fica por aí e pode voltar a pedir passados {days} dias.",
+  "sayHi.noteLabel": "Se quiser, acrescente uma nota curta",
   "sayHi.note": "A sua nota",
   "sayHi.notePlaceholder": "Sobre o que gostaria de conversar?",
   "sayHi.count": "{count} de {max}",
@@ -163,8 +141,6 @@ export const ptPT: Translation<typeof en> = {
   "sayHi.sent": "Pedido enviado a {name}.",
   "sayHi.cancel": "Cancelar",
   "sayHi.whyTitle": "Porque está a ver {name}",
-
-  // Requests.
   "requests.incoming": "Pediram para conversar",
   "requests.outgoing": "Você pediu",
   "requests.waiting": "A aguardar resposta",
@@ -183,15 +159,9 @@ export const ptPT: Translation<typeof en> = {
   "requests.emptyText": "Quando alguém pedir para conversar, aparece aqui. Os pedidos que enviar também aparecem aqui.",
   "requests.openChat": "Abrir conversa",
   "requests.more": "Mais opções",
-
-  // Hiding someone for a while.
   "hidden": "{name} não será sugerido durante {days} dias.",
-
-  // The push that announces a request.
   "push.title": "{name} quer conversar",
   "push.body": "Abra Pessoas para responder",
-
-  // Translating messages.
   "translate.action": "Traduzir",
   "translate.showOriginal": "Mostrar original",
   "translate.showTranslation": "Mostrar tradução",

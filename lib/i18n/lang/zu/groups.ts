@@ -66,6 +66,37 @@ export const zu: Translation<typeof en> = {
   "admin.everyone": "Wonke umuntu",
   "admin.onlyAdmins": "Abaphathi kuphela",
   "admin.note": "Abaphathi bangakwenza konke lokhu njalo. Izinguquko zibonakala eqenjini kubo bonke.",
+  "admin.tags": "Setha amalebula amalungu",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Wonke umuntu: ilungu ngalinye lisetha ilebula lalo, futhi abaphathi bangasetha elanoma ubani. Abaphathi kuphela: abaphathi kuphela abasetha amalebula.",
+  "tags.yours": "Ilebula lakho lelungu",
+  "tags.addHint": "Ilebula elifushane eduze negama lakho lapha, njengokuthi “Umgcini-mali”",
+  "tags.label": "Ilebula lelungu",
+  "tags.hint": "Wonke umuntu eqenjini uyalibona eduze negama, emilayezweni nohlwini lwamalungu. Libethelwe ngokhiye weqembu, njengegama leqembu. Lishiye lingenalutho ukuze ulisuse.",
+  "tags.forName": "Ilebula lika-{name} lelungu",
+  "tags.set": "Setha ilebula lelungu",
+  "tags.edit": "Hlela ilebula lelungu",
+  "tags.clear": "Susa ilebula lelungu",
+  "tags.saved": "Ilebula lelungu ligciniwe",
+  "tags.cleared": "Ilebula lelungu lisusiwe",
+  "tags.noKey": "Le divayisi ayikwazi ukufunda ukhiye walelo qembu okwamanje, ngakho amalebula awakwazi ukusethwa lapha.",
+  "share.title": "Engeza u-{name}?",
+  "share.lead": "U-{name} uzongezwa ku-{group}.",
+  "share.history": "Yabelana ngemilayezo yakamuva",
+  "share.none": "Ungabelani",
+  "share.day": "Amahora angu-24 edlule",
+  "share.week": "Izinsuku ezingu-7 ezedlule",
+  "share.hundred": "Imilayezo engu-100 yokugcina",
+  "share.messages_one": "Umlayezo ongu-{count}",
+  "share.messages_other": "Imilayezo engu-{count}",
+  "share.countNone": "Lutho",
+  "share.note": "Yabelwana ngayo kusuka kule divayisi futhi ibethelwe amadivayisi ka-{name} kuphela: iseva ye-Parley ayikwazi ukuyifunda. Iqembu libona ukuthi wabelane ngemilayezo yakamuva.",
+  "share.add": "Engeza",
+  "share.addShare": "Engeza futhi wabelane",
+  "share.done_one": "U-{name} wengeziwe futhi kwabelwana ngomlayezo ongu-{count} wakamuva",
+  "share.done_other": "U-{name} wengeziwe futhi kwabelwana ngemilayezo engu-{count} yakamuva",
+  "share.failed": "U-{name} wengeziwe, kodwa imilayezo yakamuva ayikwazanga ukwabelwana ngayo.",
   "summary.none": "Wonke umuntu angahlela ulwazi, athumele futhi engeze abantu",
   "summary.e": "Abaphathi kuphela abangahlela ulwazi",
   "summary.s": "Abaphathi kuphela abangathumela",
@@ -87,10 +118,10 @@ export const zu: Translation<typeof en> = {
   "refused.sent": "Ixhumanisi lokumemela lithunyelwe",
   "refused.sentTo_one": "Ixhumanisi lokumemela lithunyelwe kumuntu ongu-{count}",
   "refused.sentTo_other": "Ixhumanisi lokumemela lithunyelwe kubantu aba-{count}",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "umamukeli ongu-{count}",
   "broadcast.recipients_other": "abamukeli aba-{count}",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} nabanye aba-{count}",
   "broadcast.chosen": "Okukhethiwe",
   "broadcast.remove": "Susa {name}",
@@ -125,9 +156,9 @@ export const zu: Translation<typeof en> = {
   "broadcast.readBy": "Ifundwe ngabo",
   "broadcast.deliveredTo": "Ilethelwe",
   "broadcast.notDelivered": "Akulethwe okwamanje",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Ithumelela ku-{recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Buyela kuhlu",
   "broadcast.subtitle": "Uhlu lokusakaza · {recipients}",
   "broadcast.created": "Kwadalwa {when}",
@@ -138,50 +169,21 @@ export const zu: Translation<typeof en> = {
   "invite.scan": "Skena ngekhamera yefoni ukuze ujoyine {name}.",
   "invite.sendTitle": "Thumela isimemo ku…",
   "invite.sent": "Isimemo sithunyelwe ku-{chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Umuntu ongekho kuoxhumana nabo bakho ukungeze kuleli qembu",
+  "safety.about": "Mayelana neli qembu",
+  "safety.addedBy": "U-{name} ukungezile",
+  "safety.notContact": "Akekho kuoxhumana nabo bakho",
+  "safety.members_one": "Ilungu elingu-{count}",
+  "safety.members_other": "Amalungu angu-{count}",
+  "safety.contactsIn_one": "{names} ovela kuoxhumana nabo bakho useqenjini",
+  "safety.contactsIn_other": "Oxhumana nabo bakho abangu-{count} baseqenjini, kuhlanganise no-{names}",
+  "safety.noContacts": "Akekho kuoxhumana nabo bakho oseqenjini",
+  "safety.made": "Lenziwe {when}",
+  "safety.madeOn": "Lenziwe ngo-{date}",
+  "safety.community": "Ingxenye yomphakathi ka-{name}",
+  "safety.warning": "Abakhohlisi bengeza abantu emaqenjini ukuze babelane ngezinsiza zomsebenzi ezingelona iqiniso, iziqondiso zotshalomali nezixhumanisi. Uma ungamazi owukungezile, phuma ungalivulanga.",
+  "safety.exit": "Phuma eqenjini",
+  "safety.stay": "Hlala",
+  "safety.quiet": "Imilayezo yalo ihlala ifihliwe futhi alimsindo uze ukhethe.",
+  "safety.left": "Ushiye iqembu",
 };

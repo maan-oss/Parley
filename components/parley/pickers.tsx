@@ -254,12 +254,29 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   const [options, setOptions] = useState(["", ""]);
   const [multi, setMulti] = useState(false);
   const [ends, setEnds] = useState<PollEnd>("never");
-  const valid = question.trim() && options.filter((o) => o.trim()).length >= 2;
+  // A quiz has one right answer (an index into the options as typed) and, if wanted, why it's right.
+  const [quiz, setQuiz] = useState(false);
+  const [answer, setAnswer] = useState<number | null>(null);
+  const [explain, setExplain] = useState("");
+  const [hideVoters, setHideVoters] = useState(false);
+  const [addable, setAddable] = useState(false);
+  const filled = options.map((o, i) => ({ text: o.trim(), i })).filter((o) => o.text);
+  const answerOk = !quiz || (answer !== null && !!options[answer]?.trim());
+  const valid = question.trim() && filled.length >= 2 && answerOk;
   const reset = () => {
     setQuestion("");
     setOptions(["", ""]);
     setMulti(false);
     setEnds("never");
+    setQuiz(false);
+    setAnswer(null);
+    setExplain("");
+    setHideVoters(false);
+    setAddable(false);
+  };
+  const removeOption = (i: number) => {
+    setOptions((arr) => arr.filter((_, j) => j !== i));
+    setAnswer((a) => (a === null || a === i ? null : a > i ? a - 1 : a));
   };
   return (
     <PickerSheet
@@ -275,9 +292,13 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
           e.currentTarget.closest("[role=dialog]")?.setAttribute("data-flight-morph", "");
           onCreate({
             question: question.trim(),
-            multi,
-            options: options.filter((o) => o.trim()).map((text) => ({ text: text.trim(), votes: [] })),
+            multi: quiz ? false : multi,
+            options: filled.map((o) => ({ text: o.text, votes: [] })),
             ...(ends === "never" ? {} : { endsAt: Date.now() + POLL_ENDS[ends] }),
+            // The right answer as an index into the options that are sent (the empty ones are left out).
+            ...(quiz && answer !== null ? { quiz: { answer: filled.findIndex((o) => o.i === answer), ...(explain.trim() ? { explain: explain.trim().slice(0, 200) } : {}) } } : {}),
+            ...(hideVoters ? { hideVoters: true } : {}),
+            ...(addable && !quiz ? { addable: true } : {}),
           });
           onClose();
           reset();
@@ -288,30 +309,69 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
     >
       <div className="flex flex-col gap-3">
         <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("thread.poll.question")} aria-label={t("thread.poll.question")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
-        {options.map((o, i) => (
-          <div key={i} className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
-            <input
-              value={o}
-              onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
-              placeholder={t("thread.poll.option", { n: i + 1 })}
-              aria-label={t("thread.poll.option", { n: i + 1 })}
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
-            />
-            {options.length > 2 && (
-              <button aria-label={t("thread.poll.removeOption")} onClick={() => setOptions((arr) => arr.filter((_, j) => j !== i))} className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]">
-                <Minus size={15} />
-              </button>
-            )}
-          </div>
-        ))}
+        {options.map((o, i) => {
+          const right = quiz && answer === i;
+          return (
+            <div key={i} className={cn("glass flex h-12 items-center gap-2 rounded-2xl pe-2 transition-[padding] duration-200", quiz ? "ps-2" : "ps-4")}>
+              <AnimatePresence initial={false}>
+                {quiz && (
+                  <motion.button
+                    key="right"
+                    type="button"
+                    role="radio"
+                    aria-checked={right}
+                    aria-label={t("thread.poll.pickRight", { option: o.trim() || t("thread.poll.option", { n: i + 1 }) })}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0, opacity: 0 }}
+                    transition={spring}
+                    onClick={() => setAnswer(i)}
+                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full"
+                  >
+                    <span className={cn("grid size-[22px] place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", right ? "border-transparent bg-[#22A06B] text-white" : "border-foreground/30")}>
+                      {right && <Check size={13} strokeWidth={2.8} />}
+                    </span>
+                  </motion.button>
+                )}
+              </AnimatePresence>
+              <input
+                value={o}
+                onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
+                placeholder={t("thread.poll.option", { n: i + 1 })}
+                aria-label={t("thread.poll.option", { n: i + 1 })}
+                maxLength={100}
+                className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+              />
+              {options.length > 2 && (
+                <button aria-label={t("thread.poll.removeOption")} onClick={() => removeOption(i)} className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]">
+                  <Minus size={15} />
+                </button>
+              )}
+            </div>
+          );
+        })}
         {options.length < POLL_OPTIONS_MAX && (
           <button onClick={() => setOptions((arr) => [...arr, ""])} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
             <Plus size={16} /> {t("thread.poll.addOption")}
           </button>
         )}
-        <div className="glass flex items-center justify-between rounded-2xl px-4 py-3">
-          <span className="text-[15px]">{t("thread.poll.multiple")}</span>
-          <Switch checked={multi} onChange={setMulti} label={t("thread.poll.multiple")} />
+        <div className="glass flex flex-col rounded-2xl">
+          <PollSwitch label={t("thread.poll.quizMode")} note={quiz ? (answer === null ? t("thread.poll.pickRightFirst") : t("thread.poll.quizModeNote")) : undefined} checked={quiz} onChange={(on) => {
+            setQuiz(on);
+            if (on) setAddable(false);
+          }} />
+          <AnimatePresence initial={false}>
+            {quiz && (
+              <motion.div key="why" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                <div className="px-4 pb-3">
+                  <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="h-10 w-full rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground" />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <PollSwitch label={t("thread.poll.multiple")} checked={multi && !quiz} disabled={quiz} onChange={setMulti} />
+          <PollSwitch label={t("thread.poll.hideVoters")} note={hideVoters ? t("thread.poll.hideVotersNote") : undefined} checked={hideVoters} onChange={setHideVoters} />
+          <PollSwitch label={t("thread.poll.letAdd")} checked={addable && !quiz} disabled={quiz} onChange={setAddable} />
         </div>
         <div className="glass flex flex-col gap-2.5 rounded-2xl px-4 pt-3 pb-3.5">
           <span id="poll-ends" className="text-[15px]">{t("thread.poll.ends")}</span>
@@ -335,6 +395,19 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
         </div>
       </div>
     </PickerSheet>
+  );
+}
+
+// One of a new poll's switches, a row of the card that holds them, with a note under it when it needs one.
+function PollSwitch({ label, note, checked, disabled, onChange }: { label: string; note?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className="flex flex-col border-b border-foreground/[0.07] px-4 py-3 last:border-b-0">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[15px]">{label}</span>
+        <Switch checked={checked} disabled={disabled} onChange={onChange} label={label} />
+      </div>
+      {note && <p className="mt-1 pe-12 text-[12.5px] leading-snug text-muted-foreground">{note}</p>}
+    </div>
   );
 }
 

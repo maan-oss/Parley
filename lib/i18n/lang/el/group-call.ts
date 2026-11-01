@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const el: Translation<typeof en> = {
-  gone: "Αυτή η ομάδα δεν βρίσκεται πια στις συνομιλίες σας.",
-  nothingHere: "Δεν υπάρχει κλήση σε εξέλιξη σε αυτή την ομάδα",
+  "gone": "Αυτή η ομάδα δεν βρίσκεται πια στις συνομιλίες σας.",
+  "nothingHere": "Δεν υπάρχει κλήση σε εξέλιξη σε αυτή την ομάδα",
   "end.timeout": "Καμία απάντηση",
   "end.permission": "Επιτρέψτε το μικρόφωνο και την κάμερα για να συμμετάσχετε",
   "end.revoked": "Ο σύνδεσμος της κλήσης ανακλήθηκε",
   "end.expired": "Ο σύνδεσμος της κλήσης έχει λήξει",
+  "end.lobbyClosed": "Η κλήση τερματίστηκε πριν σας επιτραπεί η είσοδος",
+  "end.removed": "Ο/Η {name} σας αφαίρεσε από την κλήση",
+  "end.transferred": "Συνδεθήκατε σε αυτή την κλήση από άλλη συσκευή",
   "banner.label": "Συμμετοχή στην ομαδική κλήση",
   "banner.title": "Ομαδική κλήση σε εξέλιξη",
   "banner.count_one": "{count} άτομο στην κλήση",
@@ -19,9 +22,6 @@ export const el: Translation<typeof en> = {
   "incoming.voice": "Εισερχόμενη ομαδική φωνητική κλήση",
   "incoming.video": "Εισερχόμενη ομαδική βιντεοκλήση",
   "incoming.from": "{name} ξεκίνησε την κλήση",
-  "end.lobbyClosed": "Η κλήση τερματίστηκε πριν σας επιτραπεί η είσοδος",
-  "end.removed": "Ο/Η {name} σας αφαίρεσε από την κλήση",
-  "end.transferred": "Συνδεθήκατε σε αυτή την κλήση από άλλη συσκευή",
   "voiceChat.start": "Φωνητική συνομιλία",
   "voiceChat.title": "Φωνητική συνομιλία",
   "voiceChat.label": "Φωνητική συνομιλία σε αυτή την ομάδα",

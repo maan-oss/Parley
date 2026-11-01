@@ -7,35 +7,43 @@ export const el: Translation<typeof en> = {
   "scam.block": "Αποκλεισμός",
   "scam.report": "Αναφορά",
   "scam.trust": "Εμπιστοσύνη σε αυτή τη συνομιλία",
-  gone: "Αυτή η συνομιλία δεν υπάρχει πια",
+  "gone": "Αυτή η συνομιλία δεν υπάρχει πια",
   "goneText": "Μπορεί να έχει διαγραφεί, ή ο σύνδεσμος να είναι λάθος. Οι άλλες συνομιλίες σας βρίσκονται στη λίστα.",
-  label: "Συνομιλία με τον/την {name}",
-  blocked: "Αποκλεισμένο",
-  tapForInfo: "Πατήστε για πληροφορίες",
-  channelSubtitle_one: "{count} μέλος · Ανακοινώσεις",
-  channelSubtitle_other: "{count} μέλη · Ανακοινώσεις",
-  noLongerIn: "Δεν είστε πια μέλος αυτής της ομάδας",
-  justYou: "Μόνο εσείς",
-  typingNames_one: "Ο/Η {names} πληκτρολογεί",
-  typingNames_other: "Οι {names} πληκτρολογούν",
-  typingNamed: "Ο/Η {name} πληκτρολογεί",
-  typingSomeone: "Κάποιος πληκτρολογεί",
-  recordingNames_one: "Ο/Η {names} εγγράφει ήχο",
-  recordingNames_other: "Οι {names} εγγράφουν ήχο",
-  moreOptions: "Περισσότερες επιλογές",
-  youBlocked: "Αποκλείσατε τον/την {name}.",
-  unblock: "Άρση αποκλεισμού",
-  adminsOnlyChannel: "Μόνο διαχειριστές μπορούν να δημοσιεύουν σε αυτό το κανάλι.",
-  adminsOnlySend: "Μόνο διαχειριστές μπορούν να στέλνουν μηνύματα",
-  clearBody: "Τα μηνύματα αφαιρούνται από το αντίγραφό σας αυτής της συνομιλίας. Η συνομιλία παραμένει στη λίστα σας.",
-  edited: "Επεξεργάστηκε",
-  forwarded: "Προωθήθηκε",
-  someone: "Κάποιος",
-  statusQuote: "{name} · Ενημέρωση κατάστασης",
-  unreadDivider_one: "{count} μη διαβασμένο μήνυμα",
-  unreadDivider_other: "{count} μη διαβασμένα μηνύματα",
-  deleteMany_one: "Διαγραφή {count} μηνύματος;",
-  deleteMany_other: "Διαγραφή {count} μηνυμάτων;",
+  "label": "Συνομιλία με τον/την {name}",
+  "blocked": "Αποκλεισμένο",
+  "tapForInfo": "Πατήστε για πληροφορίες",
+  "channelSubtitle_one": "{count} μέλος · Ανακοινώσεις",
+  "channelSubtitle_other": "{count} μέλη · Ανακοινώσεις",
+  "noLongerIn": "Δεν είστε πια μέλος αυτής της ομάδας",
+  "justYou": "Μόνο εσείς",
+  "typingNames_one": "Ο/Η {names} πληκτρολογεί",
+  "typingNames_other": "Οι {names} πληκτρολογούν",
+  "typingNamed": "Ο/Η {name} πληκτρολογεί",
+  "typingSomeone": "Κάποιος πληκτρολογεί",
+  "recordingNames_one": "Ο/Η {names} εγγράφει ήχο",
+  "recordingNames_other": "Οι {names} εγγράφουν ήχο",
+  "recordingVideoNames_one": "Ο/Η {names} εγγράφει βίντεο",
+  "recordingVideoNames_other": "Οι {names} εγγράφουν βίντεο",
+  "moreOptions": "Περισσότερες επιλογές",
+  "youBlocked": "Αποκλείσατε τον/την {name}.",
+  "unblock": "Άρση αποκλεισμού",
+  "adminsOnlyChannel": "Μόνο διαχειριστές μπορούν να δημοσιεύουν σε αυτό το κανάλι.",
+  "adminsOnlySend": "Μόνο διαχειριστές μπορούν να στέλνουν μηνύματα",
+  "clearBody": "Τα μηνύματα αφαιρούνται από το αντίγραφό σας αυτής της συνομιλίας. Η συνομιλία παραμένει στη λίστα σας.",
+  "edited": "Επεξεργάστηκε",
+  "forwarded": "Προωθήθηκε",
+  "someone": "Κάποιος",
+  "statusQuote": "{name} · Ενημέρωση κατάστασης",
+  "statusAnswer": "{name} · Ερώτηση",
+  "statusMention.label": "Αναφορά σε ενημέρωση",
+  "statusMention.theirs": "Ο/Η {name} σας ανέφερε στην ενημέρωσή του/της",
+  "statusMention.mine": "Τον/Την αναφέρατε στην ενημέρωσή σας",
+  "statusMention.view": "Προβολή",
+  "statusMention.gone": "Αυτή η ενημέρωση έχει λήξει.",
+  "unreadDivider_one": "{count} μη διαβασμένο μήνυμα",
+  "unreadDivider_other": "{count} μη διαβασμένα μηνύματα",
+  "deleteMany_one": "Διαγραφή {count} μηνύματος;",
+  "deleteMany_other": "Διαγραφή {count} μηνυμάτων;",
   "call.video": "Βιντεοκλήση",
   "call.voice": "Φωνητική κλήση",
   "search.inChat": "Αναζήτηση στη συνομιλία",
@@ -44,6 +52,11 @@ export const el: Translation<typeof en> = {
   "search.found_other": "Βρέθηκαν {count}",
   "search.close": "Κλείσιμο αναζήτησης",
   "search.none": "Κανένα μήνυμα δεν ταιριάζει.",
+  "search.byDate": "Αναζήτηση ανά ημερομηνία",
+  "search.byDateTitle": "Μετάβαση σε ημερομηνία",
+  "search.byDateEmpty": "Δεν υπάρχουν ακόμη μηνύματα εδώ.",
+  "search.byDateNote": "Επιλέξτε μια ημέρα με μηνύματα, έως και {from}, για να μεταβείτε στο πρώτο της μήνυμα.",
+  "search.filters": "Φίλτρα αναζήτησης",
   "select.cancel": "Ακύρωση επιλογής",
   "pinned.go": "Μετάβαση στο καρφιτσωμένο μήνυμα",
   "pinned.one": "Καρφιτσωμένο μήνυμα",
@@ -61,13 +74,18 @@ export const el: Translation<typeof en> = {
   "scheduled.on": "Κλήση {day} στις {time}",
   "scheduled.video": "βίντεο",
   "scheduled.voice": "φωνητική",
+  "intro.encrypted": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή τη συνομιλία μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
+  "intro.learnMore": "Μάθετε περισσότερα",
   "intro.channel": "Μόνο διαχειριστές δημοσιεύουν σε αυτό το κανάλι.",
+  "intro.encryptedGroup": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
+  "intro.sealed": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο.",
+  "intro.sealedGroup": "Τα μηνύματα και οι κλήσεις σε αυτή την ομάδα είναι κρυπτογραφημένα από άκρο σε άκρο.",
   "intro.self": "Μόνο εσείς μπορείτε να διαβάσετε όσα γράφετε εδώ.",
   "intro.disappearing": "Εξαφανίζεται μετά από {length}",
   "export.deleted": "(διαγράφηκε)",
   "forward.title": "Προώθηση σε",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Εμφάνιση περισσότερων",
+  "text.less": "Εμφάνιση λιγότερων",
   "forward.done_one": "Προωθήθηκε",
   "forward.done_other": "Προωθήθηκαν {count} μηνύματα",
   "forward.partial_one": "Προωθήθηκε το {count}. Τα μηνύματα προβολής μία φοράς και οι ζωντανές τοποθεσίες δεν μπορούν να προωθηθούν.",
@@ -97,6 +115,7 @@ export const el: Translation<typeof en> = {
   "preview.document": "Έγγραφο",
   "preview.voice": "Φωνητικό μήνυμα",
   "preview.voiceLength": "Φωνητικό μήνυμα · {seconds} δευτ.",
+  "preview.videoNote": "Μήνυμα βίντεο",
   "preview.contact": "Επαφή",
   "preview.contactNamed": "Επαφή · {name}",
   "preview.poll": "Δημοσκόπηση",
@@ -108,18 +127,66 @@ export const el: Translation<typeof en> = {
   "preview.liveEnded": "Η ζωντανή τοποθεσία τερματίστηκε",
   "preview.sticker": "Αυτοκόλλητο",
   "preview.message": "Μήνυμα",
-  waiting: "Αναμονή για αυτό το μήνυμα. Μπορεί να πάρει λίγο χρόνο.",
-  askAgain: "Ζητήστε ξανά",
-  askedAgain: "Ζητήθηκε ξανά. Φτάνει όταν η συσκευή του/της είναι online.",
-  askAgainFailed: "Αυτό το μήνυμα δεν μπορεί να ζητηθεί ξανά από εδώ.",
+  "preview.statusMention": "Αναφορά σε ενημέρωση",
+  "waiting": "Αναμονή για αυτό το μήνυμα. Μπορεί να πάρει λίγο χρόνο.",
+  "askAgain": "Ζητήστε ξανά",
+  "askedAgain": "Ζητήθηκε ξανά. Φτάνει όταν η συσκευή του/της είναι online.",
+  "askAgainFailed": "Αυτό το μήνυμα δεν μπορεί να ζητηθεί ξανά από εδώ.",
   "event.new": "Νέα εκδήλωση",
   "event.send": "Αποστολή εκδήλωσης",
   "event.title": "Όνομα εκδήλωσης",
   "event.place": "Τοποθεσία (προαιρετικό)",
+  "event.past": "Επιλέξτε μια ώρα που δεν έχει περάσει ακόμη.",
   "event.going": "Θα έρθω",
   "event.maybe": "Ίσως",
   "event.cantGo": "Δεν μπορώ",
   "event.goingNames": "Θα έρθουν: {names}",
+  "event.remind.title": "Υπενθύμιση",
+  "event.remind.atTime": "Την ώρα της εκδήλωσης",
+  "event.remind.min15": "15 λεπτά πριν",
+  "event.remind.hour1": "1 ώρα πριν",
+  "event.remind.day1": "1 ημέρα πριν",
+  "event.remind.none": "Να μην γίνει υπενθύμιση",
+  "event.remind.on": "Υπενθύμιση · {when}",
+  "event.remind.off": "Υπενθύμιση",
+  "event.remind.done": "Θα λάβετε υπενθύμιση {when}",
+  "event.remind.alertTitle": "Υπενθύμιση εκδήλωσης",
+  "event.remind.startsNow": "Ξεκινά τώρα · {time}",
+  "event.remind.startsAt": "Ξεκινά στις {time}",
+  "event.remind.startsTomorrow": "Ξεκινά αύριο στις {time}",
+  "event.remind.open": "Άνοιγμα εκδήλωσης",
+  "event.remind.form": "Υπενθύμιση σε όσους θα έρθουν",
+  "event.remind.formHint": "Όλοι όσοι απαντούν «Θα έρθω» λαμβάνουν τότε υπενθύμιση. Ο καθένας μπορεί να αλλάξει τη δική του.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Προσθήκη στο ημερολόγιο",
+  "event.calendar.title": "Προσθήκη στο ημερολόγιο",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Ανοίγει το Google Calendar με συμπληρωμένη την εκδήλωση",
+  "event.calendar.file": "Αρχείο ημερολογίου (.ics)",
+  "event.calendar.fileHint": "Για Apple Calendar, Outlook και τις περισσότερες εφαρμογές ημερολογίου",
+  "event.calendar.note": "Το όνομα, η ώρα και ο τόπος της εκδήλωσης φεύγουν από το Parley και πηγαίνουν στο ημερολόγιο που επιλέγετε.",
+  "event.calendar.saved": "Το αρχείο ημερολογίου αποθηκεύτηκε",
+  "event.calendar.from": "Από μια συνομιλία στο Parley",
+  "event.past.card": "Αυτή η εκδήλωση έχει περάσει",
   "doc.pages_one": "{count} σελίδα",
   "doc.pages_other": "{count} σελίδες",
   "doc.download": "Λήψη",
@@ -174,6 +241,24 @@ export const el: Translation<typeof en> = {
   "voice.locked": "Εγγραφή. Στείλτε την όταν τελειώσετε.",
   "voice.cancelled": "Η εγγραφή διαγράφηκε",
   "voice.level": "Ένταση ήχου",
+  "videoNote.record": "Εγγραφή μηνύματος βίντεο",
+  "videoNote.holdHint": "Κρατήστε για εγγραφή βίντεο, αφήστε για αποστολή",
+  "videoNote.switchToVideo": "Εναλλαγή σε μήνυμα βίντεο",
+  "videoNote.switchToVoice": "Εναλλαγή σε φωνητικό μήνυμα",
+  "videoNote.send": "Αποστολή μηνύματος βίντεο",
+  "videoNote.flip": "Εναλλαγή κάμερας",
+  "videoNote.camera": "Προεπισκόπηση κάμερας",
+  "videoNote.time": "Χρόνος εγγραφής",
+  "videoNote.locked": "Εγγραφή μηνύματος βίντεο. Στείλτε το όταν τελειώσετε.",
+  "videoNote.hold": "Εγγραφή μηνύματος βίντεο. Αφήστε για αποστολή.",
+  "videoNote.limitSent": "Τα μηνύματα βίντεο μπορούν να διαρκούν έως 1 λεπτό, οπότε το δικό σας στάλθηκε.",
+  "videoNote.play": "Αναπαραγωγή μηνύματος βίντεο",
+  "videoNote.pause": "Παύση μηνύματος βίντεο",
+  "videoNote.length": "Μήνυμα βίντεο · {length}",
+  "videoNote.load": "Φόρτωση μηνύματος βίντεο",
+  "videoNote.muted": "Αναπαραγωγή χωρίς ήχο",
+  "videoNote.yours": "Το δικό σας μήνυμα βίντεο",
+  "videoNote.theirs": "Ένα μήνυμα βίντεο",
   "mention.message": "Μήνυμα στον/στην {name}",
   "mention.everyone": "Όλοι στην ομάδα",
   "mention.list": "Αναφορά σε κάποιον",
@@ -204,6 +289,21 @@ export const el: Translation<typeof en> = {
   "location.shareLive": "Κοινοποίηση ζωντανής τοποθεσίας",
   "location.liveHint": "Ενημερώνεται εδώ περίπου κάθε 15 δευτερόλεπτα όσο το Parley είναι ανοιχτό σε αυτή τη συσκευή.",
   "location.liveFor": "Κοινοποίηση ζωντανής τοποθεσίας για",
+  "location.openGoogle": "Άνοιγμα στο Google Maps",
+  "location.modes": "Τι να κοινοποιήσετε",
+  "location.mode.current": "Τρέχουσα",
+  "location.mode.live": "Ζωντανή",
+  "location.mode.search": "Αναζήτηση",
+  "location.mode.pin": "Καρφίτσωμα σημείου",
+  "location.searchPlaceholder": "Αναζήτηση τοποθεσίας",
+  "location.searchTitle": "Αναζήτηση τοποθεσίας",
+  "location.searchHint": "Πληκτρολογήστε ένα μέρος ή μια διεύθυνση. Τα αποτελέσματα εμφανίζονται καθώς πληκτρολογείτε.",
+  "location.searchEmpty": "Τίποτα δεν ταιριάζει με «{query}».",
+  "location.searchFailed": "Η αναζήτηση τοποθεσίας δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.",
+  "location.sendPlace": "Αποστολή αυτής της τοποθεσίας",
+  "location.pinHint": "Σύρετε τον χάρτη μέχρι η καρφίτσα να βρεθεί στο σημείο που θέλετε να στείλετε.",
+  "location.sendSpot": "Αποστολή αυτού του σημείου",
+  "location.pinned": "Καρφιτσωμένο σημείο",
   "emoji.smileys": "Φατσούλες",
   "emoji.gestures": "Χειρονομίες",
   "emoji.hearts": "Καρδιές",
@@ -213,7 +313,7 @@ export const el: Translation<typeof en> = {
   "emoji.gifs": "GIF",
   "emoji.stickers": "Αυτοκόλλητα",
   "emoji.insert": "Εισαγωγή {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Αναζήτηση emoji",
   "emoji.recent": "Πρόσφατα χρησιμοποιημένα",
   "emoji.activities": "Δραστηριότητες",
@@ -237,11 +337,53 @@ export const el: Translation<typeof en> = {
   "contactSheet.contacts": "Επαφές",
   "contactSheet.noMatch": "Κανείς δεν ταιριάζει ακόμη.",
   "contactSheet.empty": "Οι επαφές σας εμφανίζονται εδώ αφού συνομιλήσετε ή καλέσετε κάποιον.",
+  "sticker.search": "Αναζήτηση αυτοκόλλητων",
+  "sticker.searchNote": "Αναζητά στα ονόματα των αυτοκόλλητων",
+  "sticker.noResults": "Κανένα αυτοκόλλητο δεν ταιριάζει με το “{query}”",
+  "sticker.sections": "Πακέτα αυτοκόλλητων",
+  "sticker.recent": "Πρόσφατα",
+  "sticker.favourites": "Αγαπημένα",
+  "sticker.yours": "Τα αυτοκόλλητά σας",
+  "sticker.create": "Δημιουργία",
+  "sticker.createLabel": "Δημιουργία αυτοκόλλητου από φωτογραφία",
+  "sticker.sendNamed": "Αποστολή αυτοκόλλητου: {name}",
+  "sticker.sendPicture": "Αποστολή αυτού του αυτοκόλλητου",
+  "sticker.addFavourite": "Προσθήκη στα αγαπημένα",
+  "sticker.removeFavourite": "Αφαίρεση από τα αγαπημένα",
+  "sticker.favourited": "Προστέθηκε στα αγαπημένα αυτοκόλλητα",
+  "sticker.unfavourited": "Αφαιρέθηκε από τα αγαπημένα αυτοκόλλητα",
+  "sticker.favouriteFailed": "Δεν ήταν δυνατή η αποθήκευση αυτού του αυτοκόλλητου σε αυτή τη συσκευή.",
+  "sticker.delete": "Διαγραφή αυτοκόλλητου",
+  "sticker.deleted": "Το αυτοκόλλητο διαγράφηκε",
+  "sticker.credit": "Κινούμενα αυτοκόλλητα από το Noto Emoji της Google, με άδεια CC BY 4.0",
+  "stickerMaker.title": "Νέο αυτοκόλλητο",
+  "stickerMaker.preview": "Έτσι θα φαίνεται το αυτοκόλλητό σας",
+  "stickerMaker.hint": "Σύρετε τη φωτογραφία για να την τοποθετήσετε. Τσιμπήστε ή χρησιμοποιήστε το ρυθμιστικό για ζουμ.",
+  "stickerMaker.zoom": "Ζουμ",
+  "stickerMaker.zoomIn": "Μεγέθυνση",
+  "stickerMaker.zoomOut": "Σμίκρυνση",
+  "stickerMaker.shape": "Σχήμα αυτοκόλλητου",
+  "stickerMaker.rounded": "Στρογγυλεμένο",
+  "stickerMaker.cutOut": "Αποκοπή ατόμου",
+  "stickerMaker.cutting": "Εντοπισμός του ατόμου…",
+  "stickerMaker.noPerson": "Δεν υπάρχει κανείς για αποκοπή σε αυτή τη φωτογραφία, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
+  "stickerMaker.cutFailed": "Η αποκοπή δεν είναι διαθέσιμη σε αυτή τη συσκευή, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
+  "stickerMaker.outline": "Λευκό περίγραμμα",
+  "stickerMaker.send": "Αποστολή αυτοκόλλητου",
   "wallpaper.title": "Θέμα συνομιλίας",
   "wallpaper.applied": "Εφαρμόστηκε το {name}",
   "wallpaper.chatOnly": "Τα θέματα συνομιλίας ισχύουν μόνο για αυτή τη συνομιλία.",
   "wallpaper.defaultHint": "Χρησιμοποιείται για συνομιλίες χωρίς δικό τους θέμα.",
   "wallpaper.default": "Προεπιλογή",
+  "wallpaper.doodles": "Σχεδιάκια",
+  "wallpaper.sage": "Φασκόμηλο",
+  "wallpaper.mint": "Μέντα",
+  "wallpaper.sky": "Ουρανός",
+  "wallpaper.iris": "Ίριδα",
+  "wallpaper.lavender": "Λεβάντα",
+  "wallpaper.blush": "Ροζ πούδρα",
+  "wallpaper.peach": "Ροδακινί",
+  "wallpaper.butter": "Βούτυρο",
   "wallpaper.paper": "Χαρτί",
   "wallpaper.dusk": "Σούρουπο",
   "wallpaper.ocean": "Ωκεανός",
@@ -268,11 +410,11 @@ export const el: Translation<typeof en> = {
   "info.sentToChannel_one": "Στάλθηκε σε {count} άλλο άτομο σε αυτό το κανάλι.",
   "info.sentToChannel_other": "Στάλθηκε σε {count} άλλα άτομα σε αυτό το κανάλι.",
   "preview.deletedYou": "Διαγράψατε αυτό το μήνυμα",
-  deleteOne: "Διαγραφή μηνύματος;",
-  scrollDown: "Μετάβαση στο πιο πρόσφατο μήνυμα",
+  "deleteOne": "Διαγραφή μηνύματος;",
+  "scrollDown": "Μετάβαση στο πιο πρόσφατο μήνυμα",
   "messages": "Μηνύματα",
-  newBelow_one: "{count} νέο μήνυμα",
-  newBelow_other: "{count} νέα μηνύματα",
+  "newBelow_one": "{count} νέο μήνυμα",
+  "newBelow_other": "{count} νέα μηνύματα",
   "react.more": "Περισσότερες αντιδράσεις",
   "react.title": "Αντιδράσεις",
   "react.all": "Όλες {count}",
@@ -309,399 +451,298 @@ export const el: Translation<typeof en> = {
   "schedule.period": "π.μ. ή μ.μ.",
   "info.noTime": "Η ώρα δεν έχει καταγραφεί",
   "msg.privately": "Ιδιωτικό μήνυμα",
-  "recordingVideoNames_one": "Ο/Η {names} εγγράφει βίντεο",
-  "recordingVideoNames_other": "Οι {names} εγγράφουν βίντεο",
-  "preview.videoNote": "Μήνυμα βίντεο",
-  "videoNote.record": "Εγγραφή μηνύματος βίντεο",
-  "videoNote.holdHint": "Κρατήστε για εγγραφή βίντεο, αφήστε για αποστολή",
-  "videoNote.switchToVideo": "Εναλλαγή σε μήνυμα βίντεο",
-  "videoNote.switchToVoice": "Εναλλαγή σε φωνητικό μήνυμα",
-  "videoNote.send": "Αποστολή μηνύματος βίντεο",
-  "videoNote.flip": "Εναλλαγή κάμερας",
-  "videoNote.camera": "Προεπισκόπηση κάμερας",
-  "videoNote.time": "Χρόνος εγγραφής",
-  "videoNote.locked": "Εγγραφή μηνύματος βίντεο. Στείλτε το όταν τελειώσετε.",
-  "videoNote.hold": "Εγγραφή μηνύματος βίντεο. Αφήστε για αποστολή.",
-  "videoNote.limitSent": "Τα μηνύματα βίντεο μπορούν να διαρκούν έως 1 λεπτό, οπότε το δικό σας στάλθηκε.",
-  "videoNote.play": "Αναπαραγωγή μηνύματος βίντεο",
-  "videoNote.pause": "Παύση μηνύματος βίντεο",
-  "videoNote.length": "Μήνυμα βίντεο · {length}",
-  "videoNote.load": "Φόρτωση μηνύματος βίντεο",
-  "videoNote.muted": "Αναπαραγωγή χωρίς ήχο",
-  "videoNote.yours": "Το δικό σας μήνυμα βίντεο",
-  "videoNote.theirs": "Ένα μήνυμα βίντεο",
-  "intro.encrypted": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή τη συνομιλία μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
-  "intro.learnMore": "Μάθετε περισσότερα",
-  "intro.encryptedGroup": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Επιλέξτε μια ώρα που δεν έχει περάσει ακόμη.",
-  "wallpaper.doodles": "Σχεδιάκια",
-  "wallpaper.sage": "Φασκόμηλο",
-  "wallpaper.mint": "Μέντα",
-  "wallpaper.sky": "Ουρανός",
-  "wallpaper.iris": "Ίριδα",
-  "wallpaper.lavender": "Λεβάντα",
-  "wallpaper.blush": "Ροζ πούδρα",
-  "wallpaper.peach": "Ροδακινί",
-  "wallpaper.butter": "Βούτυρο",
-  "sticker.search": "Αναζήτηση αυτοκόλλητων",
-  "sticker.searchNote": "Αναζητά στα ονόματα των αυτοκόλλητων",
-  "sticker.noResults": "Κανένα αυτοκόλλητο δεν ταιριάζει με το “{query}”",
-  "sticker.sections": "Πακέτα αυτοκόλλητων",
-  "sticker.recent": "Πρόσφατα",
-  "sticker.favourites": "Αγαπημένα",
-  "sticker.yours": "Τα αυτοκόλλητά σας",
-  "sticker.create": "Δημιουργία",
-  "sticker.createLabel": "Δημιουργία αυτοκόλλητου από φωτογραφία",
-  "sticker.sendNamed": "Αποστολή αυτοκόλλητου: {name}",
-  "sticker.addFavourite": "Προσθήκη στα αγαπημένα",
-  "sticker.removeFavourite": "Αφαίρεση από τα αγαπημένα",
-  "sticker.favourited": "Προστέθηκε στα αγαπημένα αυτοκόλλητα",
-  "sticker.unfavourited": "Αφαιρέθηκε από τα αγαπημένα αυτοκόλλητα",
-  "sticker.favouriteFailed": "Δεν ήταν δυνατή η αποθήκευση αυτού του αυτοκόλλητου σε αυτή τη συσκευή.",
-  "sticker.delete": "Διαγραφή αυτοκόλλητου",
-  "sticker.deleted": "Το αυτοκόλλητο διαγράφηκε",
-  "sticker.credit": "Κινούμενα αυτοκόλλητα από το Noto Emoji της Google, με άδεια CC BY 4.0",
-  "stickerMaker.title": "Νέο αυτοκόλλητο",
-  "stickerMaker.preview": "Έτσι θα φαίνεται το αυτοκόλλητό σας",
-  "stickerMaker.hint": "Σύρετε τη φωτογραφία για να την τοποθετήσετε. Τσιμπήστε ή χρησιμοποιήστε το ρυθμιστικό για ζουμ.",
-  "stickerMaker.zoom": "Ζουμ",
-  "stickerMaker.zoomIn": "Μεγέθυνση",
-  "stickerMaker.zoomOut": "Σμίκρυνση",
-  "stickerMaker.shape": "Σχήμα αυτοκόλλητου",
-  "stickerMaker.rounded": "Στρογγυλεμένο",
-  "stickerMaker.cutOut": "Αποκοπή ατόμου",
-  "stickerMaker.cutting": "Εντοπισμός του ατόμου…",
-  "stickerMaker.noPerson": "Δεν υπάρχει κανείς για αποκοπή σε αυτή τη φωτογραφία, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
-  "stickerMaker.cutFailed": "Η αποκοπή δεν είναι διαθέσιμη σε αυτή τη συσκευή, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
-  "stickerMaker.outline": "Λευκό περίγραμμα",
-  "stickerMaker.send": "Αποστολή αυτοκόλλητου",
-  "sticker.sendPicture": "Αποστολή αυτού του αυτοκόλλητου",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "forwardedMany": "Προωθήθηκε πολλές φορές",
+  "forward.search": "Αναζήτηση συνομιλιών",
+  "forward.picked": "Επιλεγμένες συνομιλίες",
+  "forward.chats": "Συνομιλίες",
+  "forward.unpick": "Αφαίρεση: {name}",
+  "forward.send": "Αποστολή",
+  "forward.count": "{n} από {max}",
+  "forward.pickOne": "Επιλέξτε μία συνομιλία",
+  "forward.pickUpTo": "Επιλέξτε έως {count} συνομιλίες",
+  "forward.forwardedNote": "Αυτό έχει προωθηθεί και πριν, γι’ αυτό μπορεί να σταλεί σε μία ομάδα τη φορά.",
+  "forward.manyNote": "Έχει προωθηθεί πολλές φορές. Για να περιοριστεί η διάδοση φημών, μπορεί να σταλεί σε μία συνομιλία τη φορά.",
+  "forward.limitChats": "Μπορείτε να προωθήσετε σε έως {count} συνομιλίες τη φορά",
+  "forward.limitGroups": "Ένα προωθημένο μήνυμα μπορεί να σταλεί σε μία ομάδα τη φορά",
+  "forward.noMatch": "Καμία συνομιλία δεν ταιριάζει με «{query}»",
+  "forward.noChats": "Δεν υπάρχουν ακόμη συνομιλίες για προώθηση",
+  "forward.doneChats_one": "Προωθήθηκε σε {count} συνομιλία",
+  "forward.doneChats_other": "Προωθήθηκε σε {count} συνομιλίες",
+  "searchWeb.action": "Αναζήτηση στον ιστό",
+  "searchWeb.title": "Αναζήτηση στον ιστό;",
+  "searchWeb.body": "Τα λόγια αυτού του μηνύματος πηγαίνουν στη Google σε νέα καρτέλα, εκτός Parley, ώστε να ελέγξετε αν είναι αληθή. Τίποτα άλλο από τη συνομιλία δεν πηγαίνει μαζί τους.",
+  "searchWeb.go": "Αναζήτηση",
+  "preview.payment": "Πληρωμή",
+  "preview.paymentRequest": "Αίτημα πληρωμής",
+  "pay.preview.request": "Αίτημα {amount}",
+  "pay.preview.send": "Πληρωμή {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Πληρωμή",
+  "pay.copyId": "Αντιγραφή UPI ID",
+  "pay.note.unverified": "Το Parley δεν μετακινεί χρήματα και δεν βλέπει τις πληρωμές. Τα «Πληρώθηκε» και «Ελήφθη» είναι αυτά που πατούν οι χρήστες εδώ, γι’ αυτό ελέγξτε την εφαρμογή UPI ή την τράπεζά σας πριν βασιστείτε σε αυτά.",
+  "pay.note.appRefuses": "Αν η εφαρμογή UPI σας δεν ανοίξει αυτή την πληρωμή, πληρώστε το {id} μόνοι σας από την εφαρμογή ή σαρώστε τον κωδικό QR.",
+  "pay.chooser": "Πληρωμή με",
+  "pay.payShare": "Πληρωμή {amount}",
+  "pay.payWithUpi": "Πληρωμή με UPI",
+  "pay.iPaid": "Πλήρωσα",
+  "pay.shareId": "Κοινοποίηση του UPI ID μου",
+  "pay.shared": "Το UPI ID σας βρίσκεται στην κάρτα",
+  "pay.received": "Ελήφθη",
+  "pay.notReceived": "Δεν ελήφθη",
+  "pay.label.send": "Πληρωμή",
+  "pay.label.split_one": "Μοιρασμός λογαριασμού · {count} άτομο",
+  "pay.label.split_other": "Μοιρασμός λογαριασμού · {count} άτομα",
+  "pay.label.request": "Αίτημα πληρωμής",
+  "pay.stranger.title": "Ο/Η {name} δεν είναι στις επαφές σας.",
+  "pay.stranger.body": "Πληρώνετε μόνο άτομα που γνωρίζετε.",
+  "pay.stranger.bodySend": "Δεν χρειάζεστε ποτέ PIN ή κωδικό για να λάβετε χρήματα.",
+  "pay.details": "Λεπτομέρειες",
+  "pay.detailsTitle": "Στοιχεία πληρωμής",
+  "pay.qr.title": "Πληρωμή με UPI",
+  "pay.qr.noApp": "Δεν άνοιξε καμία εφαρμογή UPI σε αυτό το τηλέφωνο. Σαρώστε αυτόν τον κωδικό από τηλέφωνο που έχει μία.",
+  "pay.noAppToast": "Δεν υπάρχει εφαρμογή UPI σε αυτό το τηλέφωνο. Στις Λεπτομέρειες της κάρτας υπάρχει ο κωδικός QR, για σάρωση από άλλο τηλέφωνο.",
+  "pay.qr.to": "προς {name}",
+  "pay.qr.toFor": "προς {name} · {note}",
+  "pay.qr.label": "Κωδικός QR UPI για πληρωμή {amount} προς {name}",
+  "pay.qr.scan": "Σαρώστε με οποιαδήποτε εφαρμογή UPI",
+  "pay.qr.scanShare": "Σαρώστε για να πληρώσετε {amount} από άλλο τηλέφωνο",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Πληρωμή σε κάποιον που δεν γνωρίζετε;",
+  "pay.strangerSheet.body": "Ο/Η {name} δεν είναι στις επαφές σας. Οι απατεώνες στέλνουν αιτήματα πληρωμής που μοιάζουν αληθινά: πληρώστε μόνο αν γνωρίζετε ποιος είναι και για ποιον λόγο.",
+  "pay.strangerSheet.tip1": "Η εφαρμογή UPI σας δείχνει σε ποιανού τον λογαριασμό πληρώνετε. Ελέγξτε το όνομα πριν εισαγάγετε το PIN σας.",
+  "pay.strangerSheet.tip2": "Δεν εισάγετε ποτέ το PIN UPI σας για να λάβετε χρήματα.",
+  "pay.strangerSheet.payAnyway": "Πληρωμή παρ’ όλα αυτά",
+  "pay.cancel.title": "Ακύρωση αυτού του αιτήματος;",
+  "pay.cancel.body": "Η κάρτα θα δείχνει ότι ακυρώθηκε και κανείς δεν θα μπορεί πια να πληρώσει από το Parley.",
+  "pay.cancel.action": "Ακύρωση αιτήματος",
+  "pay.cancel.sendTitle": "Ακύρωση αυτής της πληρωμής;",
+  "pay.cancel.sendBody": "Η κάρτα θα δείχνει ότι ακυρώθηκε. Αν έχετε ήδη πληρώσει στην εφαρμογή UPI σας, αυτό δεν το αναιρεί.",
+  "pay.cancel.sendAction": "Ακύρωση πληρωμής",
+  "pay.status.due": "Δεν έχει πληρωθεί ακόμη",
+  "pay.status.dueYou": "Δεν έχει πληρωθεί ακόμη",
+  "pay.status.waiting": "Αναμονή πληρωμής από τον/την {name}",
+  "pay.status.paid": "Πληρώθηκε · αναμονή επιβεβαίωσης από τον/την {name}",
+  "pay.status.paidYou": "Πληρώθηκε · αναμονή για την επιβεβαίωσή σας",
+  "pay.status.received": "Ελήφθη · επιβεβαιώθηκε από τον/την {name}",
+  "pay.status.receivedYou": "Ελήφθη · το επιβεβαιώσατε",
+  "pay.status.missing": "Ο/Η {name} λέει ότι δεν έφτασε",
+  "pay.status.missingYou": "Είπατε ότι δεν έφτασε",
+  "pay.status.declined": "Ο/Η {name} απέρριψε",
+  "pay.status.declinedYou": "Απορρίψατε",
+  "pay.status.askedId": "Ο/Η {name} θέλει να σας πληρώσει. Κοινοποιήστε το UPI ID σας για να το λάβετε.",
+  "pay.status.waitingId": "Αναμονή για το UPI ID του/της {name}",
+  "pay.status.cancelled": "Ο/Η {name} ακύρωσε αυτό το αίτημα",
+  "pay.status.cancelledYou": "Ακυρώσατε αυτό το αίτημα",
+  "pay.status.cancelledSend": "Ο/Η {name} ακύρωσε αυτή την πληρωμή",
+  "pay.status.cancelledSendYou": "Ακυρώσατε αυτή την πληρωμή",
+  "pay.status.cancelledSplit": "Ακυρώθηκε",
+  "pay.tally": "{received} από {total} ελήφθησαν",
+  "pay.confirmShort": "Επιβεβαίωση",
+  "pay.chip.due": "Απλήρωτο",
+  "pay.chip.paid": "Πληρώθηκε",
+  "pay.chip.received": "Ελήφθη",
+  "pay.chip.missing": "Δεν ελήφθη",
+  "pay.chip.declined": "Απορρίφθηκε",
+  "pay.paid.title": "Σήμανση ως πληρωμένου",
+  "pay.paid.body": "Ενημερώστε τον/την {name} ότι πληρώσατε {amount}. Θα του/της ζητηθεί να επιβεβαιώσει ότι έφτασε.",
+  "pay.paid.utr": "Αναγνωριστικό συναλλαγής UPI (προαιρετικό)",
+  "pay.paid.utrHint": "Το UTR 12 ψηφίων ή το αναγνωριστικό συναλλαγής που εμφανίζει η εφαρμογή UPI σας μετά την πληρωμή.",
+  "pay.paid.notYet": "Όχι ακόμη",
+  "pay.confirm.title": "Πληρωμή από τον/την {name}",
+  "pay.confirm.said": "Ο/Η {name} λέει ότι σας πλήρωσε {amount}. Έφτασε στον λογαριασμό σας;",
+  "pay.confirm.notSaid": "Ο/Η {name} δεν έχει πει ακόμη ότι πλήρωσε {amount}. Σημειώστε το ως ληφθέν αν σας έφτασε με άλλο τρόπο.",
+  "pay.confirm.check": "Ελέγξτε πρώτα την εφαρμογή UPI ή την τράπεζά σας: το Parley δεν βλέπει τις πληρωμές.",
+  "pay.utr": "Αναγνωριστικό συναλλαγής",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
-  "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "pay.detail.paid": "Πληρώθηκε · {time}",
+  "pay.detail.received": "Ελήφθη · {time}",
+  "pay.detail.missing": "Δεν ελήφθη · {time}",
+  "pay.payTo": "Πληρωμή προς",
+  "pay.noIdYet": "Δεν έχει κοινοποιηθεί ακόμη UPI ID",
+  "pay.from": "Από",
+  "pay.who": "Ποιος πληρώνει",
+  "pay.markReceived": "Σήμανση ως ληφθέν",
+  "pay.unpaid": "Δεν έχω πληρώσει ακόμη",
+  "pay.decline": "Απόρριψη αιτήματος",
+  "pay.declineSend": "Απόρριψη πληρωμής",
+  "pay.sheetTitle": "Πληρωμή",
+  "pay.form.request": "Αίτημα χρημάτων",
+  "pay.form.send": "Αποστολή χρημάτων",
+  "pay.form.payWho": "Σε ποιον πληρώνετε;",
+  "pay.form.total": "Σύνολο",
+  "pay.form.amount": "Ποσό",
+  "pay.form.limit": "Έως {max} ανά πληρωμή",
+  "pay.form.each_one": "{each} από 1 άτομο",
+  "pay.form.each_other": "{each} από τον καθένα, από {count} άτομα",
+  "pay.form.eachWithYou_one": "{each} ο καθένας, μοιρασμένο σε {count} μερίδα μαζί σας",
+  "pay.form.eachWithYou_other": "{each} ο καθένας, μοιρασμένο σε {count} μερίδες μαζί σας",
+  "pay.form.notePlaceholder": "Για ποιο λόγο; (προαιρετικό)",
+  "pay.form.note": "Σημείωση",
+  "pay.form.splitWith": "Μοιρασμός με",
+  "pay.form.all": "Όλοι",
+  "pay.form.none": "Κανένας",
+  "pay.form.equally": "Εξίσου",
+  "pay.form.custom": "Προσαρμοσμένα ποσά",
+  "pay.form.withMe": "Να υπολογιστεί και το μερίδιό μου",
+  "pay.form.withMeSub": "Πληρώσατε εσείς τον λογαριασμό και κρατάτε το δικό σας μερίδιο",
+  "pay.form.shareOf": "Το μερίδιο του/της {name}",
+  "pay.form.paidTo": "Πληρωμή στο UPI ID σας",
+  "pay.form.change": "Αλλαγή",
+  "pay.form.savedForNext": "Αποθηκεύτηκε στις Ρυθμίσεις → Πληρωμές για την επόμενη φορά. Οι άλλοι το βλέπουν μόνο στις κάρτες που τους στέλνετε.",
+  "pay.form.idFromCard": "Από κάρτα πληρωμής που έστειλε ο/η {name}",
+  "pay.form.noIdKnown": "Ο/Η {name} δεν έχει κοινοποιήσει ακόμη UPI ID μαζί σας. Το Parley θα το ζητήσει στην κάρτα και μπορείτε να πληρώσετε μόλις το κοινοποιήσει.",
+  "pay.form.footnote": "Πληρώνετε και πληρώνεστε στη δική σας εφαρμογή UPI. Το Parley δεν βλέπει ποτέ τα τραπεζικά σας στοιχεία ή το PIN σας.",
+  "pay.form.pickSomeone": "Επιλέξτε τουλάχιστον ένα άτομο.",
+  "pay.form.pickPayee": "Επιλέξτε σε ποιον πληρώνετε.",
+  "pay.form.enterAmount": "Εισαγάγετε ένα ποσό.",
+  "pay.form.range": "Εισαγάγετε ένα ποσό από {min} έως {max}.",
+  "pay.form.shareRange": "Το μερίδιο κάθε ατόμου πρέπει να είναι από {min} έως {max}.",
+  "pay.form.requestAmount": "Αίτημα {amount}",
+  "pay.form.requestAction": "Αίτημα χρημάτων",
+  "pay.form.payAmount": "Πληρωμή {amount}",
+  "pay.form.payAction": "Πληρωμή",
+  "pay.form.askId": "Ζητήστε το UPI ID του/της {name}",
+  "wallpaper.tabs": "Ενότητες θέματος",
+  "wallpaper.tabBackground": "Φόντο",
+  "wallpaper.tabChat": "Συνομιλία",
+  "wallpaper.bubble.classic": "Κλασικό",
+  "wallpaper.bubble.soft": "Απαλό",
+  "wallpaper.bubble.outline": "Περίγραμμα",
+  "wallpaper.bubble.glass": "Γυαλί",
+  "wallpaper.bubble.sharp": "Γωνιώδες",
+  "wallpaper.bubble.pill": "Κάψουλα",
+  "wallpaper.bubble.plain": "Απλό",
+  "wallpaper.bubble.original": "Πρωτότυπο",
+  "wallpaper.bubble.candy": "Καραμέλα",
+  "wallpaper.bubble.forest": "Δάσος",
+  "wallpaper.bubbleApplied": "Εφαρμόστηκαν οι φυσαλίδες {name}",
+  "wallpaper.bubbleGroup": "Στυλ φυσαλίδων",
+  "wallpaper.bubbleColours": "Χρώματα",
+  "wallpaper.customColour": "Προσαρμοσμένο χρώμα",
+  "wallpaper.hue": "Απόχρωση",
+  "wallpaper.shade": "Κορεσμός και φωτεινότητα",
+  "wallpaper.bubbleHint": "Τα μηνύματά σας και αυτά που λαμβάνετε έχουν αυτό το στυλ.",
+  "wallpaper.bubbleDefault": "Προεπιλογή ({name})",
+  "wallpaper.uploadTile": "Μεταφόρτωση",
+  "wallpaper.cat.basic": "Βασικά",
+  "wallpaper.poppy": "Παπαρούνα",
+  "wallpaper.reeds": "Καλάμια",
+  "wallpaper.wheat": "Σιτάρι",
+  "wallpaper.dots": "Τελείες",
+  "wallpaper.grid": "Πλέγμα",
+  "wallpaper.waves": "Κύματα",
+  "wallpaper.rings": "Δακτύλιοι",
+  "wallpaper.circles": "Κύκλοι",
+  "wallpaper.triangles": "Τρίγωνα",
+  "wallpaper.diamonds": "Ρόμβοι",
+  "wallpaper.cream": "Κρεμ",
+  "wallpaper.stone": "Πέτρα",
+  "wallpaper.coral": "Κοραλί",
+  "wallpaper.teal": "Γαλαζοπράσινο",
+  "wallpaper.rose": "Ροζ",
+  "wallpaper.fog": "Ομίχλη",
+  "wallpaper.sand": "Άμμος",
+  "wallpaper.pearl": "Μαργαριτάρι",
+  "wallpaper.cat.shapes": "Σχήματα",
+  "wallpaper.fern": "Φτέρη",
+  "wallpaper.olive": "Ελιά",
+  "wallpaper.arches": "Αψίδες",
+  "wallpaper.bands": "Λωρίδες",
+  "wallpaper.blocks": "Μπλοκ",
+  "wallpaper.orbit": "Τροχιά",
+  "wallpaper.cat.art": "Έργα τέχνης",
+  "wallpaper.leaves": "Φύλλα",
+  "wallpaper.sleepyOtter": "Νυσταγμένη βίδρα",
+  "wallpaper.paperBoats": "Χάρτινες βάρκες",
+  "wallpaper.mossHillside": "Πλαγιά με βρύα",
+  "wallpaper.tangerineDunes": "Αμμόλοφοι μανταρινιού",
+  "wallpaper.blueTiles": "Μπλε πλακάκια",
+  "wallpaper.cherryBlossom": "Άνθη κερασιάς",
+  "wallpaper.nightHarbour": "Λιμάνι τη νύχτα",
+  "wallpaper.lavenderClouds": "Σύννεφα λεβάντας",
+  "wallpaper.mistyPines": "Πεύκα στην ομίχλη",
+  "wallpaper.openOcean": "Ανοιχτός ωκεανός",
+  "wallpaper.creamMarble": "Κρεμ μάρμαρο",
+  "wallpaper.linenPaper": "Λινό χαρτί",
+  "wallpaper.rainyNight": "Βροχερή νύχτα",
+  "wallpaper.desertDunes": "Αμμόλοφοι της ερήμου",
+  "wallpaper.inkMountains": "Βουνά από μελάνι",
+  "wallpaper.plumSilk": "Μεταξωτό δαμάσκηνο",
+  "wallpaper.watercolourWash": "Ακουαρέλα",
+  "wallpaper.milkyWayLake": "Γαλαξίας πάνω από λίμνη",
+  "wallpaper.northernLights": "Βόρειο σέλας",
+  "wallpaper.autumnBirches": "Φθινοπωρινές σημύδες",
+  "wallpaper.pastelTerrazzo": "Παστέλ τεράτσο",
+  "wallpaper.monsteraShadow": "Σκιά μονστέρας",
+  "wallpaper.monstera": "Μονστέρα",
+  "wallpaper.garden": "Κήπος",
+  "wallpaper.scribbles": "Σκίτσο",
+  "wallpaper.bars": "Ράβδοι",
+  "wallpaper.moon": "Φεγγάρι",
+  "wallpaper.bubble.sticker": "Αυτοκόλλητο",
   "wallpaper.bubble.pop": "Pop", // en
-  "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.neon": "Νέον",
+  "wallpaper.bubble.auto": "Ταίριασμα με το θέμα",
+  "wallpaper.cat.basics": "Βασικά",
+  "wallpaper.cat.colours": "Χρώματα",
+  "wallpaper.cat.custom": "Προσαρμοσμένο χρώμα",
+  "wallpaper.cat.live": "Κινούμενα",
+  "wallpaper.cat.photos": "Οι φωτογραφίες σας",
+  "wallpaper.custom": "Προσαρμοσμένο χρώμα",
+  "wallpaper.custom.brightness": "Φωτεινότητα",
+  "wallpaper.custom.swatch": "Χρώμα {n}",
+  "wallpaper.live": "Κινούμενα",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Παλίρροια",
+  "wallpaper.glow": "Λάμψη",
+  "wallpaper.select": "Επιλογή",
+  "wallpaper.cancel": "Ακύρωση",
+  "wallpaper.selected": "{n} επιλεγμένα",
+  "wallpaper.deleteSelected": "Διαγραφή ({n})",
+  "wallpaper.photosDeleted": "Οι φωτογραφίες διαγράφηκαν",
+  "wallpaper.photoN": "Φωτογραφία {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Σελίδα {n} από {count}",
+  "pdf.cantOpen": "Αυτό το PDF δεν μπορεί να ανοιχτεί εδώ.",
+  "pdf.share": "Κοινοποίηση",
+  "pdf.zoomIn": "Μεγέθυνση",
+  "pdf.zoomOut": "Σμίκρυνση",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Το Parley δεν μπορεί να εμφανίσει αυτό το είδος αρχείου. Ανοίξτε το σε άλλη εφαρμογή ή αποθηκεύστε το.",
+  "doc.openElsewhere": "Άνοιγμα σε άλλη εφαρμογή",
+  "doc.cantRead": "Αυτό το αρχείο δεν μπορεί να εμφανιστεί εδώ.",
+  "doc.cutShort": "Εμφανίζεται η αρχή ενός μεγάλου αρχείου. Αποθηκεύστε το για να το δείτε ολόκληρο.",
+  "pinSheet.always": "Μέχρι να το ξεκαρφιτσώσω",
+  "pinned.noEnd": "Μέχρι να το ξεκαρφιτσώσει κάποιος",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Λήξη δημοσκόπησης",
+  "poll.end.never": "Ποτέ",
+  "poll.end.hour": "Σε 1 ώρα",
+  "poll.end.day": "Σε 24 ώρες",
+  "poll.end.threeDays": "Σε 3 ημέρες",
+  "poll.end.week": "Σε 7 ημέρες",
+  "poll.endsAt": "{choice} · Λήγει {when}",
+  "poll.closed": "Η δημοσκόπηση έκλεισε",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Ο αριθμός ασφαλείας του/της {name} άλλαξε. Πατήστε για έλεγχο.",
 };

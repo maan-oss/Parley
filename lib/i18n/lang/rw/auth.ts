@@ -41,6 +41,6 @@ export const rw: Translation<typeof en> = {
   "check.twoStep": "Andika kode iva muri porogaramu yo kwemeza.",
   "recover.title": "Subiramo ijambobanga ryawe",
   "recover.text": "Koresha kode yo kugarura wabitse igihe wafunguraga konti, hanyuma uhitemo ijambobanga rishya.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "Banza wandike izina ry’ukoresha. Kode yo kugarura ikora gusa ku zina ry’ukoresha ifitanye isano na yo.",
+  "recovery.downloaded": "Byamanuwe",
 };

@@ -15,8 +15,8 @@ export const ro: Translation<typeof en> = {
   "join.invalidTitle": "Acest link de invitație nu mai este valabil",
   "join.invalidText": "Cereți cuiva din grup unul nou.",
   "join.members_one": "{count} membru",
-  "join.members_few": "{count} membri",
   "join.members_other": "{count} de membri",
+  "join.members_few": "{count} membri",
   "join.already": "Sunteți deja în acest grup.",
   "join.note": "Vă veți alătura cu numele dumneavoastră, ca grupul să vadă că sunteți aici.",
   "join.open": "Deschideți grupul",
@@ -38,21 +38,21 @@ export const ro: Translation<typeof en> = {
   "community.noDescription": "Fără descriere",
   "community.discover": "Descoperiți",
   "community.members_one": "{count} membru",
-  "community.members_few": "{count} membri",
   "community.members_other": "{count} de membri",
+  "community.members_few": "{count} membri",
   "community.joinButton": "Alăturați-vă",
   "community.joined": "Ați intrat în {name}",
   "community.empty": "Nu există încă nicio comunitate. Creați una pentru un grup de grupuri, cu un canal de anunțuri.",
   "community.notFound": "Comunitatea nu a fost găsită.",
   "community.heading": "Comunitate",
   "community.groups_one": "{count} grup",
-  "community.groups_few": "{count} grupuri",
   "community.groups_other": "{count} de grupuri",
+  "community.groups_few": "{count} grupuri",
   "community.groupsTitle": "Grupuri",
   "community.announcements": "Anunțuri · scriu doar administratorii",
   "community.tapToJoin_one": "{count} membru · atingeți pentru a vă alătura",
-  "community.tapToJoin_few": "{count} membri · atingeți pentru a vă alătura",
   "community.tapToJoin_other": "{count} de membri · atingeți pentru a vă alătura",
+  "community.tapToJoin_few": "{count} membri · atingeți pentru a vă alătura",
   "community.noGroups": "Nu există încă grupuri.",
   "community.newGroup": "Grup nou în această comunitate",
   "community.leaveConfirm": "Părăsiți {name}? Veți părăsi și grupurile ei.",
@@ -70,6 +70,39 @@ export const ro: Translation<typeof en> = {
   "admin.everyone": "Toată lumea",
   "admin.onlyAdmins": "Doar administratorii",
   "admin.note": "Administratorii pot face întotdeauna toate acestea. Modificările apar în grup pentru toată lumea.",
+  "admin.tags": "Setați etichetele membrilor",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Toți: fiecare membru își setează propria etichetă, iar administratorii pot seta eticheta oricui. Doar administratorii: doar ei setează etichetele.",
+  "tags.yours": "Eticheta dumneavoastră de membru",
+  "tags.addHint": "O etichetă scurtă lângă numele dumneavoastră aici, de exemplu „Trezorier”",
+  "tags.label": "Etichetă de membru",
+  "tags.hint": "Toți cei din grup o văd lângă nume, la mesaje și în lista de membri. Este criptată cu cheia grupului, la fel ca numele grupului. Lăsați-o goală pentru a o elimina.",
+  "tags.forName": "Eticheta de membru a lui {name}",
+  "tags.set": "Setați eticheta de membru",
+  "tags.edit": "Editați eticheta de membru",
+  "tags.clear": "Eliminați eticheta de membru",
+  "tags.saved": "Eticheta de membru a fost salvată",
+  "tags.cleared": "Eticheta de membru a fost eliminată",
+  "tags.noKey": "Acest dispozitiv nu poate citi încă cheia acestui grup, așa că de aici nu se pot seta etichete.",
+  "share.title": "Adăugați pe {name}?",
+  "share.lead": "{name} va fi adăugat în {group}.",
+  "share.history": "Partajați mesajele recente",
+  "share.none": "Nu partajați",
+  "share.day": "Ultimele 24 de ore",
+  "share.week": "Ultimele 7 zile",
+  "share.hundred": "Ultimele 100 de mesaje",
+  "share.messages_one": "{count} mesaj",
+  "share.messages_other": "{count} de mesaje",
+  "share.messages_few": "{count} mesaje",
+  "share.countNone": "Niciunul",
+  "share.note": "Sunt partajate de pe acest dispozitiv și criptate doar pentru dispozitivele lui {name}: serverul Parley nu le poate citi. Grupul vede că ați partajat mesaje recente.",
+  "share.add": "Adăugați",
+  "share.addShare": "Adăugați și partajați",
+  "share.done_one": "Ați adăugat pe {name} și ați partajat {count} mesaj recent",
+  "share.done_other": "Ați adăugat pe {name} și ați partajat {count} de mesaje recente",
+  "share.done_few": "Ați adăugat pe {name} și ați partajat {count} mesaje recente",
+  "share.failed": "{name} a fost adăugat, dar mesajele recente nu au putut fi partajate.",
   "summary.none": "Toată lumea poate edita informațiile, trimite mesaje și adăuga persoane",
   "summary.e": "Doar administratorii pot edita informațiile",
   "summary.s": "Doar administratorii pot trimite mesaje",
@@ -80,8 +113,8 @@ export const ro: Translation<typeof en> = {
   "summary.esa": "Doar administratorii pot edita informațiile, trimite mesaje și adăuga persoane",
   "refused.titleOne": "Nu s-a putut adăuga {name}",
   "refused.titleMany_one": "Nu s-a putut adăuga {count} persoană",
-  "refused.titleMany_few": "Nu s-au putut adăuga {count} persoane",
   "refused.titleMany_other": "Nu s-au putut adăuga {count} de persoane",
+  "refused.titleMany_few": "Nu s-au putut adăuga {count} persoane",
   "refused.list": "Persoanele care nu au putut fi adăugate",
   "refused.text_one": "Nu se poate adăuga {names} din cauza setărilor de confidențialitate.",
   "refused.text_other": "Nu se pot adăuga {names} din cauza setărilor de confidențialitate.",
@@ -91,13 +124,13 @@ export const ro: Translation<typeof en> = {
   "refused.send": "Trimiteți linkul de invitație",
   "refused.sent": "Linkul de invitație a fost trimis",
   "refused.sentTo_one": "Linkul de invitație a fost trimis către {count} persoană",
-  "refused.sentTo_few": "Linkul de invitație a fost trimis către {count} persoane",
   "refused.sentTo_other": "Linkul de invitație a fost trimis către {count} de persoane",
-  "refused.ok": "OK",
+  "refused.sentTo_few": "Linkul de invitație a fost trimis către {count} persoane",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} destinatar",
-  "broadcast.recipients_few": "{count} destinatari",
   "broadcast.recipients_other": "{count} de destinatari",
-  "broadcast.separator": ", ",
+  "broadcast.recipients_few": "{count} destinatari",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} și încă {count}",
   "broadcast.chosen": "Alese",
   "broadcast.remove": "Eliminați pe {name}",
@@ -132,9 +165,9 @@ export const ro: Translation<typeof en> = {
   "broadcast.readBy": "Citit de",
   "broadcast.deliveredTo": "Livrat către",
   "broadcast.notDelivered": "Nelivrat încă",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Se trimite către {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Înapoi la listă",
   "broadcast.subtitle": "Listă de difuzare · {recipients}",
   "broadcast.created": "Creată {when}",
@@ -145,50 +178,23 @@ export const ro: Translation<typeof en> = {
   "invite.scan": "Scanați cu camera telefonului ca să vă alăturați grupului {name}.",
   "invite.sendTitle": "Trimiteți invitația către…",
   "invite.sent": "Invitație trimisă către {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Cineva din afara contactelor dumneavoastră v-a adăugat în acest grup",
+  "safety.about": "Despre acest grup",
+  "safety.addedBy": "{name} v-a adăugat",
+  "safety.notContact": "Nu este în contactele dumneavoastră",
+  "safety.members_one": "{count} membru",
+  "safety.members_other": "{count} de membri",
+  "safety.members_few": "{count} membri",
+  "safety.contactsIn_one": "{names} din contactele dumneavoastră se află în el",
+  "safety.contactsIn_other": "{count} dintre contactele dumneavoastră se află în el, printre care {names}",
+  "safety.contactsIn_few": "{count} dintre contactele dumneavoastră se află în el, printre care {names}",
+  "safety.noContacts": "Niciunul dintre contactele dumneavoastră nu se află în el",
+  "safety.made": "Creat {when}",
+  "safety.madeOn": "Creat la {date}",
+  "safety.community": "Face parte din comunitatea {name}",
+  "safety.warning": "Escrocii adaugă oameni în grupuri ca să distribuie oferte de muncă false, sfaturi de investiții și linkuri. Dacă nu știți cine v-a adăugat, părăsiți grupul fără să-l deschideți.",
+  "safety.exit": "Părăsiți grupul",
+  "safety.stay": "Rămâneți",
+  "safety.quiet": "Mesajele sale rămân ascunse și nu face niciun sunet până când alegeți dumneavoastră.",
+  "safety.left": "Ați părăsit grupul",
 };

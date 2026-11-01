@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const da: Translation<typeof en> = {
-  privacyButton: "Statusprivatliv",
-  newText: "Ny tekstopdatering",
+  "privacyButton": "Statusprivatliv",
+  "newText": "Ny tekstopdatering",
   "mine.title": "Min status",
   "mine.label_one": "Min status, {count} opdatering",
   "mine.label_other": "Min status, {count} opdateringer",
@@ -12,19 +12,19 @@ export const da: Translation<typeof en> = {
   "mine.summary_other": "{count} opdateringer · {time}",
   "mine.tapToAdd": "Tryk for at tilføje en statusopdatering",
   "mine.addMore": "Tilføj til min status",
-  recent: "Seneste opdateringer",
-  viewed: "Sete opdateringer",
-  muted: "Opdateringer med lyden slået fra",
+  "recent": "Seneste opdateringer",
+  "viewed": "Sete opdateringer",
+  "muted": "Opdateringer med lyden slået fra",
   "empty.title": "Ingen opdateringer fra dine kontakter endnu",
   "empty.text": "Del en tanke, et foto eller en kort video for at komme i gang.",
-  mute: "Slå lyd fra for opdateringer",
-  unmute: "Slå lyd til for opdateringer",
-  mutedToast: "Opdateringer fra {name} er slået fra",
-  unmutedToast: "Opdateringer fra {name} er slået til",
-  newUpdate: "Ny opdatering",
+  "mute": "Slå lyd fra for opdateringer",
+  "unmute": "Slå lyd til for opdateringer",
+  "mutedToast": "Opdateringer fra {name} er slået fra",
+  "unmutedToast": "Opdateringer fra {name} er slået til",
+  "newUpdate": "Ny opdatering",
   "tile.photo": "fotoopdatering",
   "tile.video": "videoopdatering",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} opdatering",
   "tile.labelMany_other": "{name}: {what}, {count} opdateringer",
   "tile.more": "Flere fra {name}",
@@ -57,7 +57,7 @@ export const da: Translation<typeof en> = {
   "story.replySent": "Svar sendt til {name}",
   "story.paused": "Sat på pause",
   "story.play": "Afspil",
-  "story.pause": "Pause",
+  "story.pause": "Pause", // en
   "story.mute": "Slå lyd fra",
   "story.unmute": "Slå lyd til",
   "story.delete": "Slet opdatering",
@@ -72,7 +72,7 @@ export const da: Translation<typeof en> = {
   "story.views_other": "{count} visninger",
   "story.reactions_one": "{count} reaktion",
   "story.reactions_other": "{count} reaktioner",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Hurtige reaktioner",
   "story.reactWith": "Reagér med {emoji}",
   "story.moreReactions": "Flere reaktioner",
@@ -90,7 +90,7 @@ export const da: Translation<typeof en> = {
   "viewers.reactions": "Reaktioner",
   "viewers.none": "Ingen har set denne opdatering endnu.",
   "viewers.reacted": "Reagerede {emoji}",
-  "privacy.title": "Status",
+  "privacy.title": "Status", // en
   "privacy.question": "Hvem kan se mine statusopdateringer",
   "privacy.contactsSub": "Alle, du har chattet med eller ringet til",
   "privacy.except": "Mine kontakter undtagen…",
@@ -99,7 +99,7 @@ export const da: Translation<typeof en> = {
   "privacy.only": "Del kun med…",
   "privacy.onlySub": "Delt med {who}",
   "privacy.onlyEmpty": "Vælg hvem der kan se dine opdateringer",
-  "privacy.people_one": "{count} person",
+  "privacy.people_one": "{count} person", // en
   "privacy.people_other": "{count} personer",
   "privacy.sharedAll": "Status deles med alle dine kontakter",
   "privacy.hiddenFrom": "Status skjult for {who}",
@@ -123,127 +123,127 @@ export const da: Translation<typeof en> = {
   "mine.retryLabel": "Min status: en opdatering blev ikke sendt. Prøv igen",
   "mine.discard": "Kassér opdateringen, der ikke blev sendt",
   "time.justNow": "Lige nu",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Luk uden at dele",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Skrifttype: {name}",
   "compose.backgrounds": "Baggrunde",
+  "bg.teal": "Blågrøn",
+  "bg.green": "Grøn",
+  "bg.blue": "Blå",
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rosa",
+  "bg.coral": "Koral",
+  "bg.orange": "Orange", // en
+  "bg.amber": "Rav",
+  "bg.slate": "Skifer",
+  "bg.midnight": "Midnatsblå",
+  "bg.cream": "Creme",
   "compose.audience": "Hvem der kan se dette: {audience}",
   "compose.tooLongTitle": "Denne video er {length}",
   "compose.tooLongText": "Videoopdateringer kan være op til {max} sekunder. Vælg et kortere klip.",
   "compose.chooseAnother": "Vælg en anden video",
   "font.sans": "Ren",
-  "font.serif": "Serif",
+  "font.serif": "Serif", // en
   "font.hand": "Håndskrift",
   "font.condensed": "Smal",
   "font.mono": "Skrivemaskine",
   "story.more": "Flere valg",
   "story.message": "Skriv til {name}",
-  "bg.teal": "Blågrøn",
-  "bg.green": "Grøn",
-  "bg.blue": "Blå",
-  "bg.indigo": "Indigo",
-  "bg.violet": "Violet",
-  "bg.magenta": "Magenta",
-  "bg.rose": "Rosa",
-  "bg.coral": "Koral",
-  "bg.orange": "Orange",
-  "bg.amber": "Rav",
-  "bg.slate": "Skifer",
-  "bg.midnight": "Midnatsblå",
-  "bg.cream": "Creme",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
+  "story.collageFrom_one": "Collage af {count} foto fra {name}",
+  "story.collageFrom_other": "Collage af {count} fotos fra {name}",
+  "tile.voice": "taleopdatering",
+  "tile.collage": "collageopdatering",
+  "compose.removeLink": "Fjern linkets forhåndsvisning",
+  "compose.videoSmaller": "Cirka {size}, når den er gjort mindre",
+  "mention.list": "Personer at nævne",
+  "mention.add": "Nævn nogen",
+  "mention.you": "Nævnte dig",
+  "mention.alert": "{name} nævnte dig i sin status",
+  "mention.alertBody": "Statusopdatering",
+  "reshare.from": "Delt igen fra {name}",
+  "reshare.button": "Del igen",
+  "reshare.failed": "Opdateringen kunne ikke åbnes for at blive delt igen.",
+  "reshare.gone": "Den opdatering er ikke længere tilgængelig.",
+  "sticker.add": "Tilføj et spørgsmål eller en afstemning",
+  "sticker.title": "Tilføj et klistermærke",
+  "sticker.editTitle": "Skift klistermærket",
+  "sticker.remove": "Fjern klistermærket",
+  "sticker.kind": "Klistermærke",
+  "sticker.question": "Spørgsmål",
+  "sticker.poll": "Afstemning",
+  "sticker.questionDefault": "Spørg mig om hvad som helst",
+  "sticker.questionLabel": "Dit spørgsmål",
+  "sticker.questionNote": "Svar kommer til dig som private svar i dine chats. Ingen andre kan se dem.",
+  "sticker.pollQuestion": "Stil et spørgsmål",
+  "sticker.pollNote": "Kun du kan se resultaterne og hvem, der har stemt på hvad. Stemmer er end-to-end-krypterede.",
+  "sticker.answerPlaceholder": "Skriv noget…",
+  "sticker.answerLabel": "Besvar {name}s spørgsmål",
+  "sticker.answerSend": "Send svar",
+  "sticker.answerSent": "Sendt til {name}",
+  "sticker.answersToChats": "Svar kommer til dine chats",
+  "sticker.votes_one": "{count} stemme",
+  "sticker.votes_other": "{count} stemmer",
+  "sticker.votesFor_one": "{count} stemme",
+  "sticker.votesFor_other": "{count} stemmer",
+  "sticker.noVotes": "Ingen stemmer endnu",
+  "sticker.onlyOwner": "Kun {name} kan se resultaterne",
+  "sticker.onlyYou": "Kun du kan se resultaterne",
+  "sticker.results": "Resultater af afstemningen",
+  "sticker.votersFor": "Hvem der stemte på {option}",
+  "sticker.voted": "Du stemte på {option}",
+  "voice.title": "Ny taleopdatering",
+  "voice.record": "Optag en taleopdatering",
+  "voice.prompt": "Sig noget",
+  "voice.hint": "Op til {max} sekunder",
+  "voice.start": "Start optagelse",
+  "voice.stop": "Stop optagelse",
+  "voice.recording": "Optager…",
+  "voice.ready": "Lyt tilbage, og del derefter",
+  "voice.again": "Optag igen",
+  "voice.play": "Afspil",
   "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
+  "voice.share": "Del taleopdatering",
+  "collage.open": "Lav en collage",
+  "collage.title": "Ny collage",
   "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "collage.layout.2-cols": "Side om side",
+  "collage.layout.2-rows": "Over hinanden",
+  "collage.layout.3-top": "Ét stort, to nedenunder",
+  "collage.layout.3-rows": "Tre rækker",
+  "collage.layout.3-side": "Ét højt, to ved siden af",
+  "collage.layout.4-grid": "Gitter med fire",
+  "collage.layout.4-top": "Ét stort, tre nedenunder",
+  "collage.layout.4-rows": "Fire rækker",
+  "collage.layout.5-split": "To øverst, tre nederst",
+  "collage.layout.5-top": "Ét stort, fire nedenunder",
+  "collage.layout.6-grid": "To på tværs, tre nedad",
+  "collage.layout.6-tall": "Tre på tværs, to nedad",
+  "collage.photo": "Foto {n} af {count}",
+  "collage.swap": "Byt med det næste foto",
+  "collage.remove": "Fjern dette foto",
+  "collage.add": "Tilføj fotos",
+  "collage.share": "Del collage",
+  "collage.tooMany": "En collage kan have op til {max} fotos.",
+  "collage.needTwo": "Vælg {min} til {max} fotos til en collage.",
   "strip.yourStory": "Din historie",
   "empty.addStory": "Tilføj en historie",
   "story.replyPill": "Send besked",
   "story.seenBy": "Set af",
   "compose.tools": "Værktøjer til historien",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
+  "music.title": "Musik",
+  "music.add": "Tilføj musik",
+  "music.change": "Musik: {title}. Skift den",
+  "music.remove": "Fjern musik",
+  "music.choose": "Vælg en sang",
+  "music.chooseNote": "Fra musikken på din telefon eller computer. De 15 sekunder, du vælger, afspilles sammen med din opdatering.",
+  "music.tooBig": "Filen er for stor. Vælg en sang på under 60 MB.",
+  "music.unreadable": "Filen kan ikke afspilles. Vælg en anden sang.",
+  "music.listen": "Lyt",
   "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.part": "Den del af sangen, der afspilles",
+  "music.dragNote": "Træk langs sangen for at vælge de 15 sekunder, der afspilles.",
+  "music.another": "Vælg en anden",
 };

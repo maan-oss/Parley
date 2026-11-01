@@ -8,44 +8,44 @@ import type { en } from "../../ns/info";
 // chat-controls.tsx); "share.*" the contact card with its QR code; "export.*" the chat log sheet.
 
 export const ka: Translation<typeof en> = {
-  gone: "ეს ჩატი აღარ არის.",
-  lockedChat: "ჩაკეტილი ჩატი",
-  groupInfo: "ჯგუფის ინფორმაცია",
-  contactInfo: "კონტაქტის ინფორმაცია",
-  channelInfo: "არხის ინფორმაცია",
-  backToChat: "ჩატზე დაბრუნება",
-  them: "მათ",
-  admin: "ადმინისტრატორი",
-  memberAdmin: "{name}, ადმინისტრატორი",
-  members_one: "{count} წევრი",
-  members_other: "{count} წევრი",
+  "gone": "ეს ჩატი აღარ არის.",
+  "lockedChat": "ჩაკეტილი ჩატი",
+  "groupInfo": "ჯგუფის ინფორმაცია",
+  "contactInfo": "კონტაქტის ინფორმაცია",
+  "channelInfo": "არხის ინფორმაცია",
+  "backToChat": "ჩატზე დაბრუნება",
+  "them": "მათ",
+  "admin": "ადმინისტრატორი",
+  "memberAdmin": "{name}, ადმინისტრატორი",
+  "members_one": "{count} წევრი",
+  "members_other": "{count} წევრი",
   "subtitle.group_one": "ჯგუფი · {count} წევრი",
   "subtitle.group_other": "ჯგუფი · {count} წევრი",
   "subtitle.channel_one": "არხი · {count} წევრი",
   "subtitle.channel_other": "არხი · {count} წევრი",
-  partOf: "ეს არის {name}-ის ნაწილი",
-  editName: "ჯგუფის სახელის რედაქტირება",
-  editDescription: "ჯგუფის აღწერის რედაქტირება",
+  "partOf": "ეს არის {name}-ის ნაწილი",
+  "editName": "ჯგუფის სახელის რედაქტირება",
+  "editDescription": "ჯგუფის აღწერის რედაქტირება",
   "description.add": "ჯგუფის აღწერის დამატება",
   "description.addHint": "უთხარით ადამიანებს, რისთვისაა ჯგუფი",
-  groupName: "ჯგუფის სახელი",
-  groupDescription: "ჯგუფის აღწერა",
-  descriptionLabel: "აღწერა",
-  descriptionHint: "აღწერას ჯგუფის ყველა წევრი ხედავს და ყველა, ვინც ჯგუფის მოსაწვევ ბმულს გახსნის.",
+  "groupName": "ჯგუფის სახელი",
+  "groupDescription": "ჯგუფის აღწერა",
+  "descriptionLabel": "აღწერა",
+  "descriptionHint": "აღწერას ჯგუფის ყველა წევრი ხედავს და ყველა, ვინც ჯგუფის მოსაწვევ ბმულს გახსნის.",
   "photo.updated": "ჯგუფის ფოტო განახლდა",
   "photo.removed": "ჯგუფის ფოტო წაიშალა",
   "action.audio": "აუდიო",
   "action.video": "ვიდეო",
   "action.schedule": "დაგეგმვა",
   "action.addPeople": "ადამიანების დამატება",
-  addNoMatch: "Parley-ზე ამის შესაბამისი არავინ არის.",
-  added: "დაემატა {name}",
-  addedSomeone: "დაემატნენ",
-  shortcutAdded: "მალსახმობი ჩატებში დაემატა",
-  shortcutHint: "გამოჩნდება ჩატების ზედა ნაწილში",
-  disappearingAfter: "{length}-ის შემდეგ",
-  permissions: "ჯგუფის უფლებები",
-  export: "ჩატის ექსპორტი",
+  "addNoMatch": "Parley-ზე ამის შესაბამისი არავინ არის.",
+  "added": "დაემატა {name}",
+  "addedSomeone": "დაემატნენ",
+  "shortcutAdded": "მალსახმობი ჩატებში დაემატა",
+  "shortcutHint": "გამოჩნდება ჩატების ზედა ნაწილში",
+  "disappearingAfter": "{length}-ის შემდეგ",
+  "permissions": "ჯგუფის უფლებები",
+  "export": "ჩატის ექსპორტი",
   "joinApproval.title": "ახალი წევრების დამტკიცება",
   "joinApproval.onHint": "ბმულით შემომავლები ადმინისტრატორის დამტკიცებას დაელოდებიან.",
   "joinApproval.offHint": "მოსაწვევი ბმულის მქონე ნებისმიერს შეუძლია შემოერთება.",
@@ -58,8 +58,8 @@ export const ka: Translation<typeof en> = {
   "privacy.onHint": "ექსპორტი, გადაგზავნა და მედიის შენახვა აქ გამორთულია.",
   "privacy.offHint": "ამ ჩატიდან ექსპორტის, გადაგზავნისა და მედიის შენახვის შეწყვეტა.",
   "privacy.adminsOnly": "ამის შეცვლა მხოლოდ ადმინისტრატორებს შეუძლიათ.",
-  exported: "ჩატი ექსპორტირებულია",
-  exportFile: "{name} - ჩატის ექსპორტი.txt",
+  "exported": "ჩატი ექსპორტირებულია",
+  "exportFile": "{name} - ჩატის ექსპორტი.txt",
   "media.title": "მედია, ბმულები და დოკუმენტები",
   "media.none": "ფოტოები ჯერ არ არის გაზიარებული",
   "media.photos_one": "{count} ფოტო",
@@ -77,6 +77,13 @@ export const ka: Translation<typeof en> = {
   "encryption.explain": "შეადარეთ ეს ნომრები {name}-ს მის ტელეფონზე. თუ ემთხვევა, ამ ჩატს მხოლოდ თქვენ ორი წაიკითხავთ.",
   "encryption.working": "ნომერი ითვლება…",
   "encryption.failed": "ნომრის გამოთვლა ვერ მოხერხდა. სცადეთ მალე.",
+  "encryption.groupTitle": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია",
+  "encryption.groupExplain": "მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჯგუფის წევრებს შეუძლიათ. Parley-ის სერვერსაც კი არ შეუძლია.",
+  "encryption.groupSealed": "ბოლომდე დაშიფრულია",
+  "encryption.groupMessages": "შეტყობინებები, ფოტოები, ვიდეოები, ხმოვანი შეტყობინებები და დოკუმენტები",
+  "encryption.groupPolls": "გამოკითხვები და გაზიარებული მდებარეობები",
+  "encryption.groupCalls": "ხმოვანი და ვიდეოზარები",
+  "encryption.groupName": "ჯგუფის სახელი და აღწერა",
   "block.title": "დავბლოკოთ {name}?",
   "block.body": "ისინი ვერ მოგწერენ ან დაგირეკავენ, და ერთმანეთის განახლებებს ვერ ნახავთ.",
   "block.action": "დაბლოკვა",
@@ -184,7 +191,7 @@ export const ka: Translation<typeof en> = {
   "media.emptyDocsText": "ამ ჩატში გაზიარებული დოკუმენტები აქ გამოჩნდება.",
   "media.emptyLinks": "ბმულები ჯერ არ არის",
   "media.emptyLinksText": "ამ ჩატში გაგზავნილი ბმულები აქ გამოჩნდება.",
-  starredNone: "არ არის",
+  "starredNone": "არ არის",
   "bannerView": "{name}-ის ბანერის ნახვა",
   "section.chat": "ჩატის პარამეტრები",
   "section.privacy": "კონფიდენციალურობა და უსაფრთხოება",
@@ -309,55 +316,48 @@ export const ka: Translation<typeof en> = {
   "delete.reportText": "შეატყობინეთ Parley-ს, რა არის არასწორი, შემდეგ წაშალეთ ჩატი.",
   "delete.groupReport": "საჩივარი, გასვლა და წაშლა",
   "delete.groupReportText": "შეატყობინეთ Parley-ს, რა არის არასწორი, სანამ წახვალთ.",
-  "encryption.groupTitle": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია",
-  "encryption.groupExplain": "მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჯგუფის წევრებს შეუძლიათ. Parley-ის სერვერსაც კი არ შეუძლია.",
-  "encryption.groupSealed": "ბოლომდე დაშიფრულია",
-  "encryption.groupMessages": "შეტყობინებები, ფოტოები, ვიდეოები, ხმოვანი შეტყობინებები და დოკუმენტები",
-  "encryption.groupPolls": "გამოკითხვები და გაზიარებული მდებარეობები",
-  "encryption.groupCalls": "ხმოვანი და ვიდეოზარები",
-  "encryption.groupName": "ჯგუფის სახელი და აღწერა",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "შეტყობინებები",
+  "notify.tone": "შეტყობინების ხმა",
+  "notify.default": "ნაგულისხმევი ({name})",
+  "notify.silent": "უხმო",
+  "notify.silentHint": "ხმისა და ვიბრაციის გარეშე; გაფრთხილებები ჩუმად მოდის",
+  "notify.play": "{name}-ის დაკვრა",
+  "notify.vibrate": "ვიბრაცია",
+  "notify.vibrateDefault": "ნაგულისხმევი",
+  "notify.vibrateOff": "გამორთულია",
+  "notify.vibrateShort": "მოკლე",
+  "notify.vibrateLong": "გრძელი",
+  "notify.vibrateNone": "ეს მოწყობილობა Parley-სთვის არ ვიბრირებს. არჩევანი თქვენს ტელეფონზე მაინც მოქმედებს.",
+  "notify.vibrateHint": "ამ ჩატის შეტყობინება Parley-ის გახსნისას ასე ვიბრირებს, გაფრთხილებები კი — იქ, სადაც ტელეფონი ამის საშუალებას იძლევა.",
+  "notify.summary": "{tone} · ვიბრაცია: {vibration}",
+  "notify.note": "მხოლოდ ამ ჩატისთვის, თქვენს ყველა მოწყობილობაზე. Parley-ის დახურვისას გაფრთხილებები ტელეფონის საკუთარ ხმას იყენებს და ჩუმად მოდის, თუ ჩატი უხმოზეა დაყენებული.",
+  "common.title_one": "{count} საერთო ჯგუფი",
+  "common.title_other": "{count} საერთო ჯგუფი",
+  "common.none": "საერთო ჯგუფები არ არის",
+  "common.create": "ჯგუფის შექმნა {name}-თან ერთად",
+  "common.all_one": "ყველას ნახვა ({count})",
+  "common.all_other": "ყველას ნახვა ({count})",
+  "common.less": "ნაკლების ჩვენება",
+  "common.justYou": "თქვენ და {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "რეაქციები",
+  "encryption.groupOpen": "ჯერ ბოლომდე დაშიფრული არ არის: ჯგუფის ფოტო, ჯგუფის წევრები და ადმინები, და დამაგრებული შეტყობინებები (არა მათი შინაარსი).",
+  "encryption.tabCode": "კოდი",
+  "encryption.tabScan": "სკანირება",
+  "encryption.qrLabel": "თქვენი უსაფრთხოების ნომერი {name}-თან, QR კოდის სახით",
+  "encryption.explainScan": "დაასკანირეთ კოდი {name}-ის ტელეფონზე ან შეადარეთ ნომრები. თუ ემთხვევა, ამ ჩატს მხოლოდ თქვენ ორი წაიკითხავთ.",
+  "encryption.verified": "დადასტურებულია",
+  "encryption.unverify": "მოხსნა",
+  "encryption.markVerified": "დადასტურებულად მონიშვნა",
+  "encryption.pointCamera": "მიმართეთ კამერა კოდისკენ {name}-ის ტელეფონზე",
+  "encryption.scanAgain": "ხელახლა სკანირება",
+  "encryption.scan.match": "უსაფრთხოების ნომერი დადასტურებულია",
+  "encryption.scan.matchBody": "ის {name}-ის ნომერს ემთხვევა. თქვენ შორის არავინ არის.",
+  "encryption.scan.mismatch": "ნომრები არ ემთხვევა",
+  "encryption.scan.mismatchBody": "დარწმუნდით, რომ ეს არის {name}-ის ჩატის კოდი თქვენთან. თუ ერთ-ერთმა თქვენგანმა ახლახან სხვაგან შეხვედით, დახურეთ ეს და ხელახლა გახსენით ორივე ტელეფონზე.",
+  "encryption.scan.other": "ეს უსაფრთხოების ნომერი არ არის",
+  "encryption.scan.otherBody": "სთხოვეთ {name}-ს, გახსნას თქვენი ჩატის უსაფრთხოების ნომერი და აჩვენოს კოდი.",
+  "encryption.scan.noCamera": "კამერა მიუწვდომელია",
+  "encryption.scan.noCameraBody": "მიეცით Parley-ს კამერის გამოყენების ნებართვა ან ნომრები შეადარეთ {name}-თან.",
 };

@@ -2,50 +2,50 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const be: Translation<typeof en> = {
-  gone: "Гэты чат больш недаступны.",
-  lockedChat: "Заблакаваны чат",
-  groupInfo: "Інфармацыя пра групу",
-  contactInfo: "Інфармацыя пра кантакт",
-  channelInfo: "Інфармацыя пра канал",
-  backToChat: "Назад да чата",
-  them: "іх",
-  admin: "Адміністратар",
-  memberAdmin: "{name}, адміністратар",
-  members_one: "{count} удзельнік",
-  members_few: "{count} удзельнікі",
-  members_many: "{count} удзельнікаў",
-  members_other: "{count} удзельнікаў",
+  "gone": "Гэты чат больш недаступны.",
+  "lockedChat": "Заблакаваны чат",
+  "groupInfo": "Інфармацыя пра групу",
+  "contactInfo": "Інфармацыя пра кантакт",
+  "channelInfo": "Інфармацыя пра канал",
+  "backToChat": "Назад да чата",
+  "them": "іх",
+  "admin": "Адміністратар",
+  "memberAdmin": "{name}, адміністратар",
+  "members_one": "{count} удзельнік",
+  "members_other": "{count} удзельнікаў",
+  "members_few": "{count} удзельнікі",
+  "members_many": "{count} удзельнікаў",
   "subtitle.group_one": "Група · {count} удзельнік",
+  "subtitle.group_other": "Група · {count} удзельнікаў",
   "subtitle.group_few": "Група · {count} удзельнікі",
   "subtitle.group_many": "Група · {count} удзельнікаў",
-  "subtitle.group_other": "Група · {count} удзельнікаў",
   "subtitle.channel_one": "Канал · {count} удзельнік",
+  "subtitle.channel_other": "Канал · {count} удзельнікаў",
   "subtitle.channel_few": "Канал · {count} удзельнікі",
   "subtitle.channel_many": "Канал · {count} удзельнікаў",
-  "subtitle.channel_other": "Канал · {count} удзельнікаў",
-  partOf: "Частка {name}",
-  editName: "Змяніць назву групы",
-  editDescription: "Змяніць апісанне групы",
+  "partOf": "Частка {name}",
+  "editName": "Змяніць назву групы",
+  "editDescription": "Змяніць апісанне групы",
   "description.add": "Дадаць апісанне групы",
   "description.addHint": "Раскажыце людзям, для чаго гэтая група",
-  groupName: "Назва групы",
-  groupDescription: "Апісанне групы",
-  descriptionLabel: "Апісанне",
-  descriptionHint: "Апісанне бачаць усе ў групе і кожны, хто адкрые запрашальную спасылку групы.",
+  "groupName": "Назва групы",
+  "groupDescription": "Апісанне групы",
+  "descriptionLabel": "Апісанне",
+  "descriptionHint": "Апісанне бачаць усе ў групе і кожны, хто адкрые запрашальную спасылку групы.",
   "photo.updated": "Фота групы абноўлена",
   "photo.removed": "Фота групы выдалена",
   "action.audio": "Аўдыя",
   "action.video": "Відэа",
   "action.schedule": "Расклад",
   "action.addPeople": "Дадаць людзей",
-  addNoMatch: "Ніхто ў Parley не адпавядае гэтаму запыту.",
-  added: "Дададзена: {name}",
-  addedSomeone: "Дададзены",
-  shortcutAdded: "Ярлык дададзены ў Чаты",
-  shortcutHint: "Паказваецца ўверсе спісу чатаў",
-  disappearingAfter: "Праз {length}",
-  permissions: "Дазволы групы",
-  export: "Экспарт чата",
+  "addNoMatch": "Ніхто ў Parley не адпавядае гэтаму запыту.",
+  "added": "Дададзена: {name}",
+  "addedSomeone": "Дададзены",
+  "shortcutAdded": "Ярлык дададзены ў Чаты",
+  "shortcutHint": "Паказваецца ўверсе спісу чатаў",
+  "disappearingAfter": "Праз {length}",
+  "permissions": "Дазволы групы",
+  "export": "Экспарт чата",
   "joinApproval.title": "Пацвярджаць новых удзельнікаў",
   "joinApproval.onHint": "Тыя, хто далучаецца па спасылцы, чакаюць пацверджання адміністратара.",
   "joinApproval.offHint": "Кожны, у каго ёсць запрашальная спасылка, можа далучыцца.",
@@ -58,16 +58,16 @@ export const be: Translation<typeof en> = {
   "privacy.onHint": "Экспарт, перасылка і захаванне медыя тут адключаны.",
   "privacy.offHint": "Спыніць экспарт, перасылку і захаванне медыя з гэтага чата.",
   "privacy.adminsOnly": "Змяняць гэта могуць толькі адміністратары.",
-  exported: "Чат экспартаваны",
-  exportFile: "{name} - экспарт чата.txt",
+  "exported": "Чат экспартаваны",
+  "exportFile": "{name} - экспарт чата.txt",
   "media.title": "Медыя, спасылкі і дакументы",
   "media.none": "Фота пакуль не адпраўлялі",
   "media.photos_one": "{count} фота",
   "media.photos_other": "{count} фота",
   "media.documents_one": "{count} дакумент",
+  "media.documents_other": "{count} дакументаў",
   "media.documents_few": "{count} дакументы",
   "media.documents_many": "{count} дакументаў",
-  "media.documents_other": "{count} дакументаў",
   "clear.title": "Ачысціць гэты чат?",
   "clear.body": "Паведамленні выдаляюцца з вашай копіі гэтага чата.",
   "clear.action": "Ачысціць чат",
@@ -79,6 +79,13 @@ export const be: Translation<typeof en> = {
   "encryption.explain": "Параўнайце гэтыя лічбы з {name} на яго тэлефоне. Калі яны супадаюць, чытаць гэты чат могуць толькі вы двое.",
   "encryption.working": "Вылічэнне нумара…",
   "encryption.failed": "Нумар не атрымалася вылічыць. Паспрабуйце крыху пазней.",
+  "encryption.groupTitle": "Паведамленні і выклікі абаронены скразным шыфраваннем",
+  "encryption.groupExplain": "Чытаць і слухаць іх або дзяліцца імі могуць толькі ўдзельнікі гэтай групы. Нават сервер Parley не можа.",
+  "encryption.groupSealed": "Скразное шыфраванне",
+  "encryption.groupMessages": "Паведамленні, фота, відэа, галасавыя паведамленні і дакументы",
+  "encryption.groupPolls": "Апытанні і месцазнаходжанні, якімі падзяліліся",
+  "encryption.groupCalls": "Галасавыя і відэавыклікі",
+  "encryption.groupName": "Назва і апісанне групы",
   "block.title": "Заблакіраваць {name}?",
   "block.body": "Гэты чалавек не зможа пісаць вам або тэлефанаваць, і вы не будзеце бачыць абнаўленні адзін аднаго.",
   "block.action": "Заблакіраваць",
@@ -186,8 +193,8 @@ export const be: Translation<typeof en> = {
   "media.emptyDocsText": "Дакументы, якімі падзяляюцца ў гэтым чаце, з'явяцца тут.",
   "media.emptyLinks": "Спасылак пакуль няма",
   "media.emptyLinksText": "Спасылкі, адпраўленыя ў гэтым чаце, з'явяцца тут.",
-  starredNone: "Няма",
-  bannerView: "Паглядзець банер {name}",
+  "starredNone": "Няма",
+  "bannerView": "Паглядзець банер {name}",
   "section.chat": "Налады чата",
   "section.privacy": "Прыватнасць і бяспека",
   "mute.offHint": "Гук і апавяшчэнні ўключаны",
@@ -224,26 +231,26 @@ export const be: Translation<typeof en> = {
   "export.hint": "Захаваць паведамленні ў тэкставым файле",
   "export.intro": "Копія гэтага чата ў тэкставым файле",
   "export.count_one": "{count} паведамленне",
+  "export.count_other": "{count} паведамленняў",
   "export.count_few": "{count} паведамленні",
   "export.count_many": "{count} паведамленняў",
-  "export.count_other": "{count} паведамленняў",
   "export.range": "Ад {from} да {to}",
   "export.preview": "Журнал чата",
   "export.more_one": "{count} ранейшы радок не паказаны",
+  "export.more_other": "{count} ранейшых радкоў не паказана",
   "export.more_few": "{count} ранейшыя радкі не паказаны",
   "export.more_many": "{count} ранейшых радкоў не паказана",
-  "export.more_other": "{count} ранейшых радкоў не паказана",
   "export.emptyTitle": "Пакуль няма чаго экспартаваць",
   "export.emptyText": "Калі ў гэтым чаце будуць адпраўлены паведамленні, яны з'явяцца тут у выглядзе журнала.",
   "export.incText": "Усе паведамленні з указаннем, хто і калі іх адправіў",
   "export.incEvents": "Падзеі групы, напрыклад, хто далучыўся або выйшаў",
   "export.incMedia": "Фота, відэа і файлы толькі з назвамі",
   "export.incPrivate": "Захоўваецца на гэтай прыладзе. Нікому не паведамляецца.",
-  addedTo: "Вы дадалі {name} у {group}",
-  nameHint: "Усе ў групе бачаць новую назву і радок пра тое, што вы яе змянілі.",
-  nameSaved: "Назва групы абноўлена",
-  descriptionSaved: "Апісанне абноўлена",
-  descriptionRemoved: "Апісанне выдалена",
+  "addedTo": "Вы дадалі {name} у {group}",
+  "nameHint": "Усе ў групе бачаць новую назву і радок пра тое, што вы яе змянілі.",
+  "nameSaved": "Назва групы абноўлена",
+  "descriptionSaved": "Апісанне абноўлена",
+  "descriptionRemoved": "Апісанне выдалена",
   "report.titleName": "Паскардзіцца на {name}",
   "report.introContact": "Што не так? Абярыце найбліжэйшую прычыну. {name} не будзе паведамлена, што вы на яго паскардзіліся.",
   "report.introGroup": "Што не так? Абярыце найбліжэйшую прычыну. Група не будзе паведамлена, што вы на яе паскардзіліся.",
@@ -315,55 +322,54 @@ export const be: Translation<typeof en> = {
   "delete.reportText": "Раскажыце Parley, што не так, а затым выдаліце чат.",
   "delete.groupReport": "Паскардзіцца, выйсці і выдаліць",
   "delete.groupReportText": "Раскажыце Parley, што не так, перш чым выйсці.",
-  "encryption.groupTitle": "Паведамленні і выклікі абаронены скразным шыфраваннем",
-  "encryption.groupExplain": "Чытаць і слухаць іх або дзяліцца імі могуць толькі ўдзельнікі гэтай групы. Нават сервер Parley не можа.",
-  "encryption.groupSealed": "Скразное шыфраванне",
-  "encryption.groupMessages": "Паведамленні, фота, відэа, галасавыя паведамленні і дакументы",
-  "encryption.groupPolls": "Апытанні і месцазнаходжанні, якімі падзяліліся",
-  "encryption.groupCalls": "Галасавыя і відэавыклікі",
-  "encryption.groupName": "Назва і апісанне групы",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Апавяшчэнні",
+  "notify.tone": "Мелодыя паведамленняў",
+  "notify.default": "Па змаўчанні ({name})",
+  "notify.silent": "Без гуку",
+  "notify.silentHint": "Без гуку і вібрацыі; апавяшчэнні прыходзяць ціха",
+  "notify.play": "Прайграць {name}",
+  "notify.vibrate": "Вібрацыя",
+  "notify.vibrateDefault": "Па змаўчанні",
+  "notify.vibrateOff": "Выключана",
+  "notify.vibrateShort": "Кароткая",
+  "notify.vibrateLong": "Доўгая",
+  "notify.vibrateNone": "Гэта прылада не вібруе для Parley. Выбар усё роўна дзейнічае на вашым тэлефоне.",
+  "notify.vibrateHint": "Паведамленне ў гэтым чаце вібруе так, пакуль Parley адкрыты, а таксама для апавяшчэнняў, калі тэлефон гэта дазваляе.",
+  "notify.summary": "{tone} · вібрацыя: {vibration}",
+  "notify.note": "Толькі для гэтага чата, на ўсіх вашых прыладах. Калі Parley закрыты, апавяшчэнні гучаць уласным гукам тэлефона і прыходзяць ціха, калі для чата ўстаноўлена «Без гуку».",
+  "common.title_one": "{count} агульная група",
+  "common.title_other": "{count} агульнай групы",
+  "common.title_few": "{count} агульныя групы",
+  "common.title_many": "{count} агульных груп",
+  "common.none": "Агульных груп няма",
+  "common.create": "Стварыць групу з {name}",
+  "common.all_one": "Паказаць усе: {count}",
+  "common.all_other": "Паказаць усе: {count}",
+  "common.all_few": "Паказаць усе: {count}",
+  "common.all_many": "Паказаць усе: {count}",
+  "common.less": "Паказаць менш",
+  "common.justYou": "Вы і {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Рэакцыі",
+  "encryption.groupOpen": "Пакуль без скразнога шыфравання: фота групы, склад групы і яе адміністратары, а таксама тое, якія паведамленні замацаваны (але не іх змест).",
+  "encryption.tabCode": "Код",
+  "encryption.tabScan": "Сканіраванне",
+  "encryption.qrLabel": "Ваш нумар бяспекі з {name} у выглядзе QR-кода",
+  "encryption.explainScan": "Адсканіруйце код на тэлефоне {name} або параўнайце нумары. Калі яны супадаюць, гэты чат можаце чытаць толькі вы двое.",
+  "encryption.verified": "Правераны",
+  "encryption.unverify": "Скінуць",
+  "encryption.markVerified": "Пазначыць як правераны",
+  "encryption.pointCamera": "Навядзіце камеру на код на тэлефоне {name}",
+  "encryption.scanAgain": "Сканіраваць яшчэ раз",
+  "encryption.scan.match": "Нумар бяспекі правераны",
+  "encryption.scan.matchBody": "Ён супадае з нумарам {name}. Паміж вамі двума нікога няма.",
+  "encryption.scan.mismatch": "Нумары не супадаюць",
+  "encryption.scan.mismatchBody": "Пераканайцеся, што гэта код з чата {name} з вамі. Калі хтосьці з вас толькі што ўвайшоў на новай прыладзе, зачыніце гэта і адкрыйце яшчэ раз на абодвух тэлефонах.",
+  "encryption.scan.other": "Гэта не нумар бяспекі",
+  "encryption.scan.otherBody": "Папрасіце {name} адкрыць нумар бяспекі вашага чата і паказаць код.",
+  "encryption.scan.noCamera": "Камера недаступная",
+  "encryption.scan.noCameraBody": "Дазвольце Parley доступ да камеры або параўнайце нумары з {name} уручную.",
 };

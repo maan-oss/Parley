@@ -7,55 +7,69 @@ export const cs: Translation<typeof en> = {
   "scam.block": "Zablokovat",
   "scam.report": "Nahlásit",
   "scam.trust": "Důvěřovat tomuto chatu",
-  gone: "Tento chat tu už není",
+  "gone": "Tento chat tu už není",
   "goneText": "Mohl být smazán, nebo může být odkaz špatný. Vaše ostatní chaty jsou v seznamu.",
-  label: "Chat s {name}",
-  blocked: "Zablokováno",
-  tapForInfo: "Klepněte pro informace",
-  channelSubtitle_one: "{count} člen · Oznámení",
-  channelSubtitle_few: "{count} členové · Oznámení",
-  channelSubtitle_other: "{count} členů · Oznámení",
-  noLongerIn: "Už nejste ve skupině",
-  justYou: "Jen vy",
-  typingNames_one: "{names} píše",
-  typingNames_few: "{names} píší",
-  typingNames_other: "{names} píší",
-  typingNamed: "{name} píše",
-  typingSomeone: "Někdo píše",
-  recordingNames_one: "{names} nahrává zvuk",
-  recordingNames_few: "{names} nahrávají zvuk",
-  recordingNames_other: "{names} nahrávají zvuk",
-  moreOptions: "Další možnosti",
-  youBlocked: "Zablokovali jste {name}.",
-  unblock: "Odblokovat",
-  adminsOnlyChannel: "Do tohoto kanálu mohou psát jen správci.",
-  adminsOnlySend: "Zprávy mohou posílat jen správci",
-  clearBody: "Zprávy se odeberou z vaší kopie tohoto chatu. Chat zůstane ve vašem seznamu.",
-  edited: "Upraveno",
-  forwarded: "Přeposláno",
-  someone: "Někdo",
-  statusQuote: "{name} · Stav",
-  unreadDivider_one: "{count} nepřečtená zpráva",
-  unreadDivider_few: "{count} nepřečtené zprávy",
-  unreadDivider_other: "{count} nepřečtených zpráv",
-  deleteMany_one: "Smazat {count} zprávu?",
-  deleteMany_few: "Smazat {count} zprávy?",
-  deleteMany_other: "Smazat {count} zpráv?",
+  "label": "Chat s {name}",
+  "blocked": "Zablokováno",
+  "tapForInfo": "Klepněte pro informace",
+  "channelSubtitle_one": "{count} člen · Oznámení",
+  "channelSubtitle_other": "{count} členů · Oznámení",
+  "channelSubtitle_few": "{count} členové · Oznámení",
+  "noLongerIn": "Už nejste ve skupině",
+  "justYou": "Jen vy",
+  "typingNames_one": "{names} píše",
+  "typingNames_other": "{names} píší",
+  "typingNames_few": "{names} píší",
+  "typingNamed": "{name} píše",
+  "typingSomeone": "Někdo píše",
+  "recordingNames_one": "{names} nahrává zvuk",
+  "recordingNames_other": "{names} nahrávají zvuk",
+  "recordingNames_few": "{names} nahrávají zvuk",
+  "recordingVideoNames_one": "{names} nahrává video",
+  "recordingVideoNames_other": "{names} nahrávají video",
+  "recordingVideoNames_few": "{names} nahrávají video",
+  "moreOptions": "Další možnosti",
+  "youBlocked": "Zablokovali jste {name}.",
+  "unblock": "Odblokovat",
+  "adminsOnlyChannel": "Do tohoto kanálu mohou psát jen správci.",
+  "adminsOnlySend": "Zprávy mohou posílat jen správci",
+  "clearBody": "Zprávy se odeberou z vaší kopie tohoto chatu. Chat zůstane ve vašem seznamu.",
+  "edited": "Upraveno",
+  "forwarded": "Přeposláno",
+  "someone": "Někdo",
+  "statusQuote": "{name} · Stav",
+  "statusAnswer": "{name} · Otázka",
+  "statusMention.label": "Zmínka ve stavu",
+  "statusMention.theirs": "{name} vás zmínil(a) ve svém stavu",
+  "statusMention.mine": "Zmínili jste tuto osobu ve svém stavu",
+  "statusMention.view": "Zobrazit",
+  "statusMention.gone": "Tato aktualizace stavu skončila.",
+  "unreadDivider_one": "{count} nepřečtená zpráva",
+  "unreadDivider_other": "{count} nepřečtených zpráv",
+  "unreadDivider_few": "{count} nepřečtené zprávy",
+  "deleteMany_one": "Smazat {count} zprávu?",
+  "deleteMany_other": "Smazat {count} zpráv?",
+  "deleteMany_few": "Smazat {count} zprávy?",
   "call.video": "Videohovor",
   "call.voice": "Hlasový hovor",
   "search.inChat": "Hledat v chatu",
   "search.placeholder": "Hledat v tomto chatu",
   "search.found_one": "Nalezeno: {count}",
-  "search.found_few": "Nalezeno: {count}",
   "search.found_other": "Nalezeno: {count}",
+  "search.found_few": "Nalezeno: {count}",
   "search.close": "Zavřít hledání",
   "search.none": "Žádné zprávy neodpovídají.",
+  "search.byDate": "Hledat podle data",
+  "search.byDateTitle": "Přejít na datum",
+  "search.byDateEmpty": "Zatím tu nejsou žádné zprávy.",
+  "search.byDateNote": "Vyberte den se zprávami (zpět až do {from}) a přejdete na jeho první zprávu.",
+  "search.filters": "Filtry hledání",
   "select.cancel": "Zrušit výběr",
   "pinned.go": "Přejít na připnutou zprávu",
   "pinned.one": "Připnutá zpráva",
   "pinned.many_one": "Připnuto · {count} zpráva",
-  "pinned.many_few": "Připnuto · {count} zprávy",
   "pinned.many_other": "Připnuto · {count} zpráv",
+  "pinned.many_few": "Připnuto · {count} zprávy",
   "pinSheet.title": "Připnout zprávu",
   "pinSheet.day": "Na 24 hodin",
   "pinSheet.week": "Na 7 dní",
@@ -68,19 +82,24 @@ export const cs: Translation<typeof en> = {
   "scheduled.on": "Hovor {day} v {time}",
   "scheduled.video": "videohovor",
   "scheduled.voice": "hlasový hovor",
+  "intro.encrypted": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v tomto chatu.",
+  "intro.learnMore": "Další informace",
   "intro.channel": "Do tohoto kanálu píší jen správci.",
+  "intro.encryptedGroup": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině.",
+  "intro.sealed": "Zprávy a hovory jsou šifrované end-to-end.",
+  "intro.sealedGroup": "Zprávy a hovory v této skupině jsou šifrované end-to-end.",
   "intro.self": "Co sem napíšete, může číst jen vy.",
   "intro.disappearing": "Zmizí po {length}",
   "export.deleted": "(smazáno)",
   "forward.title": "Přeposlat do",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Zobrazit více",
+  "text.less": "Zobrazit méně",
   "forward.done_one": "Přeposláno",
-  "forward.done_few": "Přeposláno {count} zprávy",
   "forward.done_other": "Přeposláno {count} zpráv",
+  "forward.done_few": "Přeposláno {count} zprávy",
   "forward.partial_one": "Přeposláno {count}. Zprávy k jednorázovému zobrazení a živé polohy nelze přeposílat.",
-  "forward.partial_few": "Přeposláno {count}. Zprávy k jednorázovému zobrazení a živé polohy nelze přeposílat.",
   "forward.partial_other": "Přeposláno {count}. Zprávy k jednorázovému zobrazení a živé polohy nelze přeposílat.",
+  "forward.partial_few": "Přeposláno {count}. Zprávy k jednorázovému zobrazení a živé polohy nelze přeposílat.",
   "forward.none": "Zprávy k jednorázovému zobrazení a živé polohy nelze přeposílat.",
   "react.bar": "Reagovat na zprávu",
   "react.with": "Reagovat: {emoji}",
@@ -101,12 +120,13 @@ export const cs: Translation<typeof en> = {
   "preview.deleted": "Tato zpráva byla smazána",
   "preview.photo": "Fotka",
   "preview.photos_one": "{count} fotka",
-  "preview.photos_few": "{count} fotky",
   "preview.photos_other": "{count} fotek",
-  "preview.video": "Video",
+  "preview.photos_few": "{count} fotky",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Hlasová zpráva",
   "preview.voiceLength": "Hlasová zpráva · {seconds} s",
+  "preview.videoNote": "Videozpráva",
   "preview.contact": "Kontakt",
   "preview.contactNamed": "Kontakt · {name}",
   "preview.poll": "Anketa",
@@ -118,29 +138,77 @@ export const cs: Translation<typeof en> = {
   "preview.liveEnded": "Živá poloha skončila",
   "preview.sticker": "Samolepka",
   "preview.message": "Zpráva",
-  waiting: "Čeká se na tuto zprávu. Může to chvíli trvat.",
-  askAgain: "Požádat znovu",
-  askedAgain: "Požádáno znovu. Dorazí, až bude jejich zařízení online.",
-  askAgainFailed: "Tuto zprávu odsud nelze požádat znovu.",
+  "preview.statusMention": "Zmínka ve stavu",
+  "waiting": "Čeká se na tuto zprávu. Může to chvíli trvat.",
+  "askAgain": "Požádat znovu",
+  "askedAgain": "Požádáno znovu. Dorazí, až bude jejich zařízení online.",
+  "askAgainFailed": "Tuto zprávu odsud nelze požádat znovu.",
   "event.new": "Nová událost",
   "event.send": "Odeslat událost",
   "event.title": "Název události",
   "event.place": "Místo (nepovinné)",
+  "event.past": "Vyberte čas, který ještě neuplynul.",
   "event.going": "Přijdu",
   "event.maybe": "Možná",
   "event.cantGo": "Nemohu",
   "event.goingNames": "Přijdou: {names}",
+  "event.remind.title": "Připomenout mi",
+  "event.remind.atTime": "V daný čas",
+  "event.remind.min15": "15 minut předem",
+  "event.remind.hour1": "1 hodinu předem",
+  "event.remind.day1": "1 den předem",
+  "event.remind.none": "Nepřipomínat",
+  "event.remind.on": "Připomínka · {when}",
+  "event.remind.off": "Připomenout mi",
+  "event.remind.done": "Připomeneme vám to {when}",
+  "event.remind.alertTitle": "Připomínka události",
+  "event.remind.startsNow": "Začíná teď · {time}",
+  "event.remind.startsAt": "Začíná v {time}",
+  "event.remind.startsTomorrow": "Začíná zítra v {time}",
+  "event.remind.open": "Otevřít událost",
+  "event.remind.form": "Připomenout lidem, kteří přijdou",
+  "event.remind.formHint": "Všem, kdo odpoví Přijdu, se to v daný čas připomene. Každý si to může změnit sám.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Přidat do kalendáře",
+  "event.calendar.title": "Přidat do kalendáře",
+  "event.calendar.google": "Kalendář Google",
+  "event.calendar.googleHint": "Otevře Kalendář Google s vyplněnou událostí",
+  "event.calendar.file": "Soubor kalendáře (.ics)",
+  "event.calendar.fileHint": "Pro Kalendář Apple, Outlook a většinu aplikací kalendáře",
+  "event.calendar.note": "Název, čas a místo události opustí Parley a odejdou do kalendáře, který vyberete.",
+  "event.calendar.saved": "Soubor kalendáře uložen",
+  "event.calendar.from": "Z chatu Parley",
+  "event.past.card": "Tato událost už proběhla",
   "doc.pages_one": "{count} strana",
-  "doc.pages_few": "{count} strany",
   "doc.pages_other": "{count} stran",
+  "doc.pages_few": "{count} strany",
   "doc.download": "Stáhnout",
   "contact.unavailable": "Kontakt není k dispozici",
   "contact.message": "Zpráva",
   "poll.single": "Vyberte jednu možnost",
   "poll.multi": "Vyberte jednu nebo více možností",
   "poll.votes_one": "{count} hlas",
-  "poll.votes_few": "{count} hlasy",
   "poll.votes_other": "{count} hlasů",
+  "poll.votes_few": "{count} hlasy",
   "poll.new": "Nová anketa",
   "poll.send": "Odeslat anketu",
   "schedule.menu": "Naplánovat zprávu",
@@ -186,6 +254,24 @@ export const cs: Translation<typeof en> = {
   "voice.locked": "Nahrává se. Až budete hotovi, odešlete ji.",
   "voice.cancelled": "Nahrávka smazána",
   "voice.level": "Hlasitost",
+  "videoNote.record": "Nahrát videozprávu",
+  "videoNote.holdHint": "Podržte pro nahrávání videa, pusťte pro odeslání",
+  "videoNote.switchToVideo": "Přepnout na videozprávu",
+  "videoNote.switchToVoice": "Přepnout na hlasovou zprávu",
+  "videoNote.send": "Odeslat videozprávu",
+  "videoNote.flip": "Přepnout kameru",
+  "videoNote.camera": "Náhled kamery",
+  "videoNote.time": "Nahraný čas",
+  "videoNote.locked": "Nahrává se videozpráva. Až budete hotovi, odešlete ji.",
+  "videoNote.hold": "Nahrává se videozpráva. Pusťte pro odeslání.",
+  "videoNote.limitSent": "Videozprávy mohou mít nejvýše 1 minutu, takže vaše byla odeslána.",
+  "videoNote.play": "Přehrát videozprávu",
+  "videoNote.pause": "Pozastavit videozprávu",
+  "videoNote.length": "Videozpráva · {length}",
+  "videoNote.load": "Načíst videozprávu",
+  "videoNote.muted": "Přehrává se bez zvuku",
+  "videoNote.yours": "Vaše videozpráva",
+  "videoNote.theirs": "Videozpráva",
   "mention.message": "Napsat {name}",
   "mention.everyone": "Všichni ve skupině",
   "mention.list": "Zmínit někoho",
@@ -216,6 +302,21 @@ export const cs: Translation<typeof en> = {
   "location.shareLive": "Sdílet živou polohu",
   "location.liveHint": "Aktualizuje se tady přibližně každých 15 sekund, dokud je Parley na tomto zařízení otevřený.",
   "location.liveFor": "Sdílet živou polohu po dobu",
+  "location.openGoogle": "Otevřít v Mapách Google",
+  "location.modes": "Co sdílet",
+  "location.mode.current": "Aktuální",
+  "location.mode.live": "Živě",
+  "location.mode.search": "Hledat",
+  "location.mode.pin": "Vybrat místo",
+  "location.searchPlaceholder": "Hledat místo",
+  "location.searchTitle": "Hledat místo",
+  "location.searchHint": "Zadejte místo nebo adresu. Výsledky se zobrazují během psaní.",
+  "location.searchEmpty": "Hledání „{query}“ nic nenašlo.",
+  "location.searchFailed": "Hledání míst teď není dostupné. Zkuste to za chvíli znovu.",
+  "location.sendPlace": "Odeslat toto místo",
+  "location.pinHint": "Posouvejte mapu, dokud špendlík neukazuje na místo, které chcete odeslat.",
+  "location.sendSpot": "Odeslat toto místo",
+  "location.pinned": "Vybrané místo",
   "emoji.smileys": "Smajlíci",
   "emoji.gestures": "Gesta",
   "emoji.hearts": "Srdíčka",
@@ -225,7 +326,7 @@ export const cs: Translation<typeof en> = {
   "emoji.gifs": "GIFy",
   "emoji.stickers": "Samolepky",
   "emoji.insert": "Vložit {emoji}",
-  "emoji.tab": "Emoji",
+  "emoji.tab": "Emoji", // en
   "emoji.search": "Hledat emoji",
   "emoji.recent": "Naposledy použité",
   "emoji.activities": "Aktivity",
@@ -249,120 +350,6 @@ export const cs: Translation<typeof en> = {
   "contactSheet.contacts": "Kontakty",
   "contactSheet.noMatch": "Zatím nikdo neodpovídá.",
   "contactSheet.empty": "Vaše kontakty se zobrazí tady, jakmile si s někým napíšete nebo zavoláte.",
-  "wallpaper.title": "Motiv chatu",
-  "wallpaper.applied": "Použito: {name}",
-  "wallpaper.chatOnly": "Motivy chatu se použijí jen na tento chat.",
-  "wallpaper.defaultHint": "Používá se u chatů bez vlastního motivu.",
-  "wallpaper.default": "Výchozí",
-  "wallpaper.paper": "Papír",
-  "wallpaper.dusk": "Soumrak",
-  "wallpaper.ocean": "Oceán",
-  "wallpaper.ember": "Žár",
-  "wallpaper.moss": "Mech",
-  "background.label": "Pozadí: {name}",
-  "disappearing.title": "Mizející zprávy",
-  "disappearing.off": "Vypnuto",
-  "disappearing.offHint": "Zprávy zůstanou, dokud je nesmažete",
-  "disappearing.dayHint": "Zprávy zmizí po jednom dni",
-  "disappearing.weekHint": "Zprávy zmizí po jednom týdnu",
-  "disappearing.monthsHint": "Zprávy zmizí po třech měsících",
-  "disappearing.note": "Nové zprávy se řídí tímto nastavením. Stávající zprávy se nemění.",
-  "disappearing.offToast": "Mizející zprávy vypnuty",
-  "disappearing.onToast": "Zprávy zmizí po {length}",
-  "info.sent": "Odesláno",
-  "info.sending": "Odesílání",
-  "info.delivered": "Doručeno",
-  "info.notDelivered": "Zatím nedoručeno",
-  "info.read": "Přečteno",
-  "info.notRead": "Zatím nepřečteno",
-  "info.sentToGroup_one": "Odesláno {count} další osobě v této skupině.",
-  "info.sentToGroup_few": "Odesláno {count} dalším osobám v této skupině.",
-  "info.sentToGroup_other": "Odesláno {count} dalším osobám v této skupině.",
-  "info.sentToChannel_one": "Odesláno {count} další osobě v tomto kanálu.",
-  "info.sentToChannel_few": "Odesláno {count} dalším osobám v tomto kanálu.",
-  "info.sentToChannel_other": "Odesláno {count} dalším osobám v tomto kanálu.",
-  "preview.deletedYou": "Tuto zprávu jste smazali",
-  deleteOne: "Smazat zprávu?",
-  scrollDown: "Přejít na nejnovější zprávu",
-  "messages": "Zprávy",
-  newBelow_one: "{count} nová zpráva",
-  newBelow_few: "{count} nové zprávy",
-  newBelow_other: "{count} nových zpráv",
-  "react.more": "Další reakce",
-  "react.title": "Reakce",
-  "react.all": "Všechny {count}",
-  "react.tapToRemove": "Klepnutím odeberete",
-  "react.summary_one": "{count} reakce. Zobrazit, kdo reagoval",
-  "react.summary_few": "{count} reakce. Zobrazit, kdo reagoval",
-  "react.summary_other": "{count} reakcí. Zobrazit, kdo reagoval",
-  "voice.speed": "Rychlost přehrávání {speed}",
-  "voice.position": "Pozice hlasové zprávy",
-  "doc.open": "Otevřít {name}",
-  "poll.viewVotes": "Zobrazit hlasy",
-  "poll.noVotes": "Žádné hlasy",
-  "reply.label": "V odpovědi na {name}: {text}",
-  "reply.labelYou": "V odpovědi na vaši zprávu: {text}",
-  "contact.saveName": "Uložit {name} do kontaktů",
-  "pinned.of": "Připnutá zpráva {index} z {total}",
-  "pinned.all": "Připnuté zprávy",
-  "pinned.until": "Připnuto do {when}",
-  "tray.remove": "Odebrat tuto fotku",
-  "tray.photo": "Fotka {index} z {total}",
-  "tray.previous": "Předchozí fotka",
-  "tray.next": "Další fotka",
-  "tray.show": "Zobrazit fotku {index} z {total}",
-  "tray.add": "Přidat fotky",
-  "tray.caption": "Přidat popisek",
-  "contactSheet.unpick": "Odebrat {name}",
-  "contactSheet.send_one": "Odeslat kontakt",
-  "contactSheet.send_few": "Odeslat {count} kontakty",
-  "contactSheet.send_other": "Odeslat {count} kontaktů",
-  "contactSheet.pick": "Vyberte, komu sdílet",
-  "schedule.actionAt": "Naplánovat na {when}",
-  "schedule.prevMonth": "Předchozí měsíc",
-  "schedule.nextMonth": "Další měsíc",
-  "schedule.hour": "Hodina",
-  "schedule.minute": "Minuta",
-  "schedule.period": "AM nebo PM",
-  "info.noTime": "Čas nebyl zaznamenán",
-  "msg.privately": "Napsat soukromě",
-  "recordingVideoNames_one": "{names} nahrává video",
-  "recordingVideoNames_other": "{names} nahrávají video",
-  "recordingVideoNames_few": "{names} nahrávají video",
-  "preview.videoNote": "Videozpráva",
-  "videoNote.record": "Nahrát videozprávu",
-  "videoNote.holdHint": "Podržte pro nahrávání videa, pusťte pro odeslání",
-  "videoNote.switchToVideo": "Přepnout na videozprávu",
-  "videoNote.switchToVoice": "Přepnout na hlasovou zprávu",
-  "videoNote.send": "Odeslat videozprávu",
-  "videoNote.flip": "Přepnout kameru",
-  "videoNote.camera": "Náhled kamery",
-  "videoNote.time": "Nahraný čas",
-  "videoNote.locked": "Nahrává se videozpráva. Až budete hotovi, odešlete ji.",
-  "videoNote.hold": "Nahrává se videozpráva. Pusťte pro odeslání.",
-  "videoNote.limitSent": "Videozprávy mohou mít nejvýše 1 minutu, takže vaše byla odeslána.",
-  "videoNote.play": "Přehrát videozprávu",
-  "videoNote.pause": "Pozastavit videozprávu",
-  "videoNote.length": "Videozpráva · {length}",
-  "videoNote.load": "Načíst videozprávu",
-  "videoNote.muted": "Přehrává se bez zvuku",
-  "videoNote.yours": "Vaše videozpráva",
-  "videoNote.theirs": "Videozpráva",
-  "intro.encrypted": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v tomto chatu.",
-  "intro.learnMore": "Další informace",
-  "intro.encryptedGroup": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Vyberte čas, který ještě neuplynul.",
-  "wallpaper.doodles": "Čmáranice",
-  "wallpaper.sage": "Šalvěj",
-  "wallpaper.mint": "Máta",
-  "wallpaper.sky": "Nebe",
-  "wallpaper.iris": "Kosatec",
-  "wallpaper.lavender": "Levandule",
-  "wallpaper.blush": "Ruměnec",
-  "wallpaper.peach": "Broskev",
-  "wallpaper.butter": "Máslo",
   "sticker.search": "Hledat samolepky",
   "sticker.searchNote": "Hledá podle názvů samolepek",
   "sticker.noResults": "Žádné samolepky neodpovídají „{query}“",
@@ -373,6 +360,7 @@ export const cs: Translation<typeof en> = {
   "sticker.create": "Vytvořit",
   "sticker.createLabel": "Vytvořit samolepku z fotky",
   "sticker.sendNamed": "Odeslat samolepku: {name}",
+  "sticker.sendPicture": "Odeslat tuto samolepku",
   "sticker.addFavourite": "Přidat do oblíbených",
   "sticker.removeFavourite": "Odebrat z oblíbených",
   "sticker.favourited": "Přidáno do oblíbených samolepek",
@@ -395,331 +383,392 @@ export const cs: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Vystřižení není na tomto zařízení k dispozici, takže samolepka zůstane zaoblená.",
   "stickerMaker.outline": "Bílý obrys",
   "stickerMaker.send": "Odeslat samolepku",
-  "sticker.sendPicture": "Odeslat tuto samolepku",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Motiv chatu",
+  "wallpaper.applied": "Použito: {name}",
+  "wallpaper.chatOnly": "Motivy chatu se použijí jen na tento chat.",
+  "wallpaper.defaultHint": "Používá se u chatů bez vlastního motivu.",
+  "wallpaper.default": "Výchozí",
+  "wallpaper.doodles": "Čmáranice",
+  "wallpaper.sage": "Šalvěj",
+  "wallpaper.mint": "Máta",
+  "wallpaper.sky": "Nebe",
+  "wallpaper.iris": "Kosatec",
+  "wallpaper.lavender": "Levandule",
+  "wallpaper.blush": "Ruměnec",
+  "wallpaper.peach": "Broskev",
+  "wallpaper.butter": "Máslo",
+  "wallpaper.paper": "Papír",
+  "wallpaper.dusk": "Soumrak",
+  "wallpaper.ocean": "Oceán",
+  "wallpaper.ember": "Žár",
+  "wallpaper.moss": "Mech",
+  "background.label": "Pozadí: {name}",
+  "disappearing.title": "Mizející zprávy",
+  "disappearing.off": "Vypnuto",
+  "disappearing.offHint": "Zprávy zůstanou, dokud je nesmažete",
+  "disappearing.dayHint": "Zprávy zmizí po jednom dni",
+  "disappearing.weekHint": "Zprávy zmizí po jednom týdnu",
+  "disappearing.monthsHint": "Zprávy zmizí po třech měsících",
+  "disappearing.note": "Nové zprávy se řídí tímto nastavením. Stávající zprávy se nemění.",
+  "disappearing.offToast": "Mizející zprávy vypnuty",
+  "disappearing.onToast": "Zprávy zmizí po {length}",
+  "info.sent": "Odesláno",
+  "info.sending": "Odesílání",
+  "info.delivered": "Doručeno",
+  "info.notDelivered": "Zatím nedoručeno",
+  "info.read": "Přečteno",
+  "info.notRead": "Zatím nepřečteno",
+  "info.sentToGroup_one": "Odesláno {count} další osobě v této skupině.",
+  "info.sentToGroup_other": "Odesláno {count} dalším osobám v této skupině.",
+  "info.sentToGroup_few": "Odesláno {count} dalším osobám v této skupině.",
+  "info.sentToChannel_one": "Odesláno {count} další osobě v tomto kanálu.",
+  "info.sentToChannel_other": "Odesláno {count} dalším osobám v tomto kanálu.",
+  "info.sentToChannel_few": "Odesláno {count} dalším osobám v tomto kanálu.",
+  "preview.deletedYou": "Tuto zprávu jste smazali",
+  "deleteOne": "Smazat zprávu?",
+  "scrollDown": "Přejít na nejnovější zprávu",
+  "messages": "Zprávy",
+  "newBelow_one": "{count} nová zpráva",
+  "newBelow_other": "{count} nových zpráv",
+  "newBelow_few": "{count} nové zprávy",
+  "react.more": "Další reakce",
+  "react.title": "Reakce",
+  "react.all": "Všechny {count}",
+  "react.tapToRemove": "Klepnutím odeberete",
+  "react.summary_one": "{count} reakce. Zobrazit, kdo reagoval",
+  "react.summary_other": "{count} reakcí. Zobrazit, kdo reagoval",
+  "react.summary_few": "{count} reakce. Zobrazit, kdo reagoval",
+  "voice.speed": "Rychlost přehrávání {speed}",
+  "voice.position": "Pozice hlasové zprávy",
+  "doc.open": "Otevřít {name}",
+  "poll.viewVotes": "Zobrazit hlasy",
+  "poll.noVotes": "Žádné hlasy",
+  "reply.label": "V odpovědi na {name}: {text}",
+  "reply.labelYou": "V odpovědi na vaši zprávu: {text}",
+  "contact.saveName": "Uložit {name} do kontaktů",
+  "pinned.of": "Připnutá zpráva {index} z {total}",
+  "pinned.all": "Připnuté zprávy",
+  "pinned.until": "Připnuto do {when}",
+  "tray.remove": "Odebrat tuto fotku",
+  "tray.photo": "Fotka {index} z {total}",
+  "tray.previous": "Předchozí fotka",
+  "tray.next": "Další fotka",
+  "tray.show": "Zobrazit fotku {index} z {total}",
+  "tray.add": "Přidat fotky",
+  "tray.caption": "Přidat popisek",
+  "contactSheet.unpick": "Odebrat {name}",
+  "contactSheet.send_one": "Odeslat kontakt",
+  "contactSheet.send_other": "Odeslat {count} kontaktů",
+  "contactSheet.send_few": "Odeslat {count} kontakty",
+  "contactSheet.pick": "Vyberte, komu sdílet",
+  "schedule.actionAt": "Naplánovat na {when}",
+  "schedule.prevMonth": "Předchozí měsíc",
+  "schedule.nextMonth": "Další měsíc",
+  "schedule.hour": "Hodina",
+  "schedule.minute": "Minuta",
+  "schedule.period": "AM nebo PM",
+  "info.noTime": "Čas nebyl zaznamenán",
+  "msg.privately": "Napsat soukromě",
+  "forwardedMany": "Přeposláno mnohokrát",
+  "forward.search": "Hledat v chatech",
+  "forward.picked": "Vybrané chaty",
+  "forward.chats": "Chaty",
+  "forward.unpick": "Odebrat {name}",
+  "forward.send": "Odeslat",
+  "forward.count": "{n} z {max}",
+  "forward.pickOne": "Vyberte jeden chat",
+  "forward.pickUpTo": "Vyberte nejvýše {count} chatů",
+  "forward.forwardedNote": "Tato zpráva už byla přeposlána, takže ji lze poslat jen do jedné skupiny najednou.",
+  "forward.manyNote": "Přeposláno mnohokrát. Aby se zpomalily fámy, lze ji poslat jen do jednoho chatu najednou.",
+  "forward.limitChats": "Najednou můžete přeposlat nejvýše do {count} chatů",
+  "forward.limitGroups": "Přeposlanou zprávu lze poslat jen do jedné skupiny najednou",
+  "forward.noMatch": "Hledání „{query}“ neodpovídá žádný chat",
+  "forward.noChats": "Zatím není kam přeposílat",
+  "forward.doneChats_one": "Přeposláno do {count} chatu",
+  "forward.doneChats_other": "Přeposláno do {count} chatů",
+  "forward.doneChats_few": "Přeposláno do {count} chatů",
+  "forward.doneChats_many": "Přeposláno do {count} chatu",
+  "searchWeb.action": "Vyhledat na webu",
+  "searchWeb.title": "Vyhledat na webu?",
+  "searchWeb.body": "Text této zprávy se otevře v Googlu na nové kartě, mimo Parley, abyste mohli ověřit, zda je pravdivý. Nic dalšího z chatu s ním nejde.",
+  "searchWeb.go": "Hledat",
+  "preview.payment": "Platba",
+  "preview.paymentRequest": "Žádost o platbu",
+  "pay.preview.request": "Žádost: {amount}",
+  "pay.preview.send": "Platba: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Platba",
+  "pay.copyId": "Kopírovat UPI ID",
+  "pay.note.unverified": "Parley nepřesouvá peníze a platby nevidí. „Zaplaceno“ a „Přijato“ jsou to, na co tu lidé klepnou, takže si je před spolehnutím ověřte v aplikaci UPI nebo v bance.",
+  "pay.note.appRefuses": "Pokud vaše aplikace UPI tuto platbu neotevře, zaplaťte {id} přímo z aplikace, nebo naskenujte QR kód.",
+  "pay.chooser": "Zaplatit přes",
+  "pay.payShare": "Zaplatit {amount}",
+  "pay.payWithUpi": "Zaplatit přes UPI",
+  "pay.iPaid": "Zaplatil(a) jsem",
+  "pay.shareId": "Sdílet moje UPI ID",
+  "pay.shared": "Vaše UPI ID je na kartě",
+  "pay.received": "Přijato",
+  "pay.notReceived": "Nepřijato",
+  "pay.label.send": "Platba",
+  "pay.label.split_one": "Rozúčtování · {count} osoba",
+  "pay.label.split_other": "Rozúčtování · {count} osob",
+  "pay.label.split_few": "Rozúčtování · {count} osoby",
+  "pay.label.split_many": "Rozúčtování · {count} osoby",
+  "pay.label.request": "Žádost o platbu",
+  "pay.stranger.title": "{name} není ve vašich kontaktech.",
+  "pay.stranger.body": "Platte jen lidem, které znáte.",
+  "pay.stranger.bodySend": "K přijetí peněz nikdy nepotřebujete PIN ani kód.",
+  "pay.details": "Podrobnosti",
+  "pay.detailsTitle": "Podrobnosti platby",
+  "pay.qr.title": "Zaplatit přes UPI",
+  "pay.qr.noApp": "Na tomto telefonu se neotevřela žádná aplikace UPI. Naskenujte tento kód z telefonu, který ji má.",
+  "pay.noAppToast": "V tomto telefonu není aplikace UPI. V Podrobnostech karty je její QR kód k naskenování z jiného telefonu.",
+  "pay.qr.to": "pro {name}",
+  "pay.qr.toFor": "pro {name} · {note}",
+  "pay.qr.label": "UPI QR kód k zaplacení {amount} uživateli {name}",
+  "pay.qr.scan": "Naskenujte v jakékoli aplikaci UPI",
+  "pay.qr.scanShare": "Naskenujte a zaplaťte {amount} z jiného telefonu",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Zaplatit někomu, koho neznáte?",
+  "pay.strangerSheet.body": "{name} není ve vašich kontaktech. Podvodníci posílají žádosti o platbu, které vypadají věrohodně: platte, jen pokud víte, kdo to je a k čemu platba slouží.",
+  "pay.strangerSheet.tip1": "Vaše aplikace UPI ukazuje, na čí účet platíte. Před zadáním PINu zkontrolujte jméno.",
+  "pay.strangerSheet.tip2": "K přijetí peněz nikdy nezadáváte PIN UPI.",
+  "pay.strangerSheet.payAnyway": "Přesto zaplatit",
+  "pay.cancel.title": "Zrušit tuto žádost?",
+  "pay.cancel.body": "Na kartě bude napsáno, že byla zrušena, a nikdo ji už z Parley nemůže zaplatit.",
+  "pay.cancel.action": "Zrušit žádost",
+  "pay.cancel.sendTitle": "Zrušit tuto platbu?",
+  "pay.cancel.sendBody": "Na kartě bude napsáno, že byla zrušena. Pokud jste už zaplatili ve své aplikaci UPI, toto to nevrátí zpět.",
+  "pay.cancel.sendAction": "Zrušit platbu",
+  "pay.status.due": "Zatím nezaplaceno",
+  "pay.status.dueYou": "Zatím nezaplaceno",
+  "pay.status.waiting": "Čeká se, až zaplatí {name}",
+  "pay.status.paid": "Zaplaceno · čeká se na potvrzení od {name}",
+  "pay.status.paidYou": "Zaplaceno · čeká se na vaše potvrzení",
+  "pay.status.received": "Přijato · potvrdil(a) {name}",
+  "pay.status.receivedYou": "Přijato · potvrdili jste to",
+  "pay.status.missing": "{name} říká, že to nedorazilo",
+  "pay.status.missingYou": "Řekli jste, že to nedorazilo",
+  "pay.status.declined": "{name} odmítl(a)",
+  "pay.status.declinedYou": "Odmítli jste",
+  "pay.status.askedId": "{name} vám chce zaplatit. Sdílejte své UPI ID, abyste platbu dostali.",
+  "pay.status.waitingId": "Čeká se na UPI ID uživatele {name}",
+  "pay.status.cancelled": "{name} zrušil(a) tuto žádost",
+  "pay.status.cancelledYou": "Zrušili jste tuto žádost",
+  "pay.status.cancelledSend": "{name} zrušil(a) tuto platbu",
+  "pay.status.cancelledSendYou": "Zrušili jste tuto platbu",
+  "pay.status.cancelledSplit": "Zrušeno",
+  "pay.tally": "Přijato: {received} z {total}",
+  "pay.confirmShort": "Potvrdit",
+  "pay.chip.due": "Nezaplaceno",
+  "pay.chip.paid": "Zaplaceno",
+  "pay.chip.received": "Přijato",
+  "pay.chip.missing": "Nepřijato",
+  "pay.chip.declined": "Odmítnuto",
+  "pay.paid.title": "Označit jako zaplacené",
+  "pay.paid.body": "Dejte uživateli {name} vědět, že jste zaplatili {amount}. Bude požádán(a) o potvrzení, že platba dorazila.",
+  "pay.paid.utr": "ID transakce UPI (nepovinné)",
+  "pay.paid.utrHint": "12místné UTR nebo ID transakce, které vaše aplikace UPI zobrazí po zaplacení.",
+  "pay.paid.notYet": "Ještě ne",
+  "pay.confirm.title": "Platba od {name}",
+  "pay.confirm.said": "{name} říká, že vám zaplatil(a) {amount}. Dorazilo to na váš účet?",
+  "pay.confirm.notSaid": "{name} zatím neřekl(a), že zaplatil(a) {amount}. Označte platbu jako přijatou, pokud vám dorazila jinou cestou.",
+  "pay.confirm.check": "Nejdřív zkontrolujte aplikaci UPI nebo banku: Parley platby nevidí.",
+  "pay.utr": "ID transakce",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
+  "pay.detail.paid": "Zaplaceno · {time}",
+  "pay.detail.received": "Přijato · {time}",
+  "pay.detail.missing": "Nepřijato · {time}",
+  "pay.payTo": "Zaplatit komu",
+  "pay.noIdYet": "Zatím nesdíleno žádné UPI ID",
+  "pay.from": "Od",
+  "pay.who": "Kdo platí",
+  "pay.markReceived": "Označit jako přijaté",
+  "pay.unpaid": "Ještě jsem nezaplatil(a)",
+  "pay.decline": "Odmítnout žádost",
+  "pay.declineSend": "Odmítnout platbu",
+  "pay.sheetTitle": "Platba",
+  "pay.form.request": "Požádat o peníze",
+  "pay.form.send": "Poslat peníze",
+  "pay.form.payWho": "Komu zaplatit?",
+  "pay.form.total": "Celkem",
+  "pay.form.amount": "Částka",
+  "pay.form.limit": "Nejvýše {max} na jednu platbu",
+  "pay.form.each_one": "{each} od 1 osoby",
+  "pay.form.each_other": "{each} od každé z {count} osob",
+  "pay.form.each_few": "{each} od každé z {count} osob",
+  "pay.form.each_many": "{each} od každé z {count} osob",
+  "pay.form.eachWithYou_one": "{each} na osobu, dělíte se s {count} člověkem",
+  "pay.form.eachWithYou_other": "{each} na osobu, dělíte se s {count} lidmi",
+  "pay.form.eachWithYou_few": "{each} na osobu, dělíte se s {count} lidmi",
+  "pay.form.eachWithYou_many": "{each} na osobu, dělíte se s {count} člověkem",
+  "pay.form.notePlaceholder": "Na co to je? (nepovinné)",
+  "pay.form.note": "Poznámka",
+  "pay.form.splitWith": "Rozdělit mezi",
+  "pay.form.all": "Všichni",
+  "pay.form.none": "Nikdo",
+  "pay.form.equally": "Rovným dílem",
+  "pay.form.custom": "Vlastní částky",
+  "pay.form.withMe": "Započítat můj podíl",
+  "pay.form.withMeSub": "Účet jste zaplatili vy a svou část si necháváte",
+  "pay.form.shareOf": "Podíl: {name}",
+  "pay.form.paidTo": "Zaplaceno na vaše UPI ID",
+  "pay.form.change": "Změnit",
+  "pay.form.savedForNext": "Uloženo v Nastavení → Platby pro příště. Lidé ho vidí jen na kartách, které jim pošlete.",
+  "pay.form.idFromCard": "Z platební karty, kterou poslal(a) {name}",
+  "pay.form.noIdKnown": "{name} s vámi zatím nesdílel(a) UPI ID. Parley o něj požádá na kartě a po jeho sdílení budete moci zaplatit.",
+  "pay.form.footnote": "Platíte a dostáváte platby ve vlastní aplikaci UPI. Parley nikdy nevidí vaše bankovní údaje ani PIN.",
+  "pay.form.pickSomeone": "Vyberte alespoň jednoho člověka.",
+  "pay.form.pickPayee": "Vyberte, komu platíte.",
+  "pay.form.enterAmount": "Zadejte částku.",
+  "pay.form.range": "Zadejte částku mezi {min} a {max}.",
+  "pay.form.shareRange": "Podíl každého musí být mezi {min} a {max}.",
+  "pay.form.requestAmount": "Požádat o {amount}",
+  "pay.form.requestAction": "Požádat o peníze",
+  "pay.form.payAmount": "Zaplatit {amount}",
+  "pay.form.payAction": "Zaplatit",
+  "pay.form.askId": "Požádat uživatele {name} o UPI ID",
+  "wallpaper.tabs": "Sekce motivu",
+  "wallpaper.tabBackground": "Pozadí",
   "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.bubble.classic": "Klasické",
+  "wallpaper.bubble.soft": "Jemné",
+  "wallpaper.bubble.outline": "Obrys",
+  "wallpaper.bubble.glass": "Sklo",
+  "wallpaper.bubble.sharp": "Ostré",
+  "wallpaper.bubble.pill": "Kapsle",
+  "wallpaper.bubble.plain": "Prosté",
+  "wallpaper.bubble.original": "Původní",
+  "wallpaper.bubble.candy": "Bonbón",
+  "wallpaper.bubble.forest": "Les",
+  "wallpaper.bubbleApplied": "Použity bubliny: {name}",
+  "wallpaper.bubbleGroup": "Styly bublin",
+  "wallpaper.bubbleColours": "Barvy",
+  "wallpaper.customColour": "Vlastní barva",
+  "wallpaper.hue": "Odstín",
+  "wallpaper.shade": "Sytost a jas",
+  "wallpaper.bubbleHint": "Vaše zprávy i ty, které dostáváte, mají tento styl.",
+  "wallpaper.bubbleDefault": "Výchozí ({name})",
+  "wallpaper.uploadTile": "Nahrát",
+  "wallpaper.cat.basic": "Základní",
+  "wallpaper.poppy": "Mák",
+  "wallpaper.reeds": "Rákos",
+  "wallpaper.wheat": "Pšenice",
+  "wallpaper.dots": "Tečky",
+  "wallpaper.grid": "Mřížka",
+  "wallpaper.waves": "Vlny",
+  "wallpaper.rings": "Prstence",
+  "wallpaper.circles": "Kruhy",
+  "wallpaper.triangles": "Trojúhelníky",
+  "wallpaper.diamonds": "Kosočtverce",
+  "wallpaper.cream": "Krémová",
+  "wallpaper.stone": "Kámen",
+  "wallpaper.coral": "Korálová",
+  "wallpaper.teal": "Modrozelená",
+  "wallpaper.rose": "Růžová",
+  "wallpaper.fog": "Mlha",
+  "wallpaper.sand": "Písek",
+  "wallpaper.pearl": "Perla",
+  "wallpaper.cat.shapes": "Tvary",
+  "wallpaper.fern": "Kapradina",
+  "wallpaper.olive": "Olivová",
+  "wallpaper.arches": "Oblouky",
+  "wallpaper.bands": "Pásy",
+  "wallpaper.blocks": "Bloky",
+  "wallpaper.orbit": "Oběžná dráha",
+  "wallpaper.cat.art": "Umělecká díla",
+  "wallpaper.leaves": "Listy",
+  "wallpaper.sleepyOtter": "Ospalá vydra",
+  "wallpaper.paperBoats": "Papírové lodičky",
+  "wallpaper.mossHillside": "Mechový svah",
+  "wallpaper.tangerineDunes": "Mandarinkové duny",
+  "wallpaper.blueTiles": "Modré dlaždice",
+  "wallpaper.cherryBlossom": "Třešňový květ",
+  "wallpaper.nightHarbour": "Noční přístav",
+  "wallpaper.lavenderClouds": "Levandulové mraky",
+  "wallpaper.mistyPines": "Borovice v mlze",
+  "wallpaper.openOcean": "Otevřený oceán",
+  "wallpaper.creamMarble": "Krémový mramor",
+  "wallpaper.linenPaper": "Lněný papír",
+  "wallpaper.rainyNight": "Deštivá noc",
+  "wallpaper.desertDunes": "Pouštní duny",
+  "wallpaper.inkMountains": "Inkoustové hory",
+  "wallpaper.plumSilk": "Švestkové hedvábí",
+  "wallpaper.watercolourWash": "Akvarelový závoj",
+  "wallpaper.milkyWayLake": "Jezero s Mléčnou dráhou",
+  "wallpaper.northernLights": "Polární záře",
+  "wallpaper.autumnBirches": "Podzimní břízy",
+  "wallpaper.pastelTerrazzo": "Pastelové terazzo",
+  "wallpaper.monsteraShadow": "Stín monstery",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Zahrada",
+  "wallpaper.scribbles": "Skica",
+  "wallpaper.bars": "Pruhy",
+  "wallpaper.moon": "Měsíc",
+  "wallpaper.bubble.sticker": "Samolepka",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Podle motivu",
+  "wallpaper.cat.basics": "Základní",
+  "wallpaper.cat.colours": "Barvy",
+  "wallpaper.cat.custom": "Vlastní barva",
+  "wallpaper.cat.live": "Živé",
+  "wallpaper.cat.photos": "Vaše fotografie",
+  "wallpaper.custom": "Vlastní barva",
+  "wallpaper.custom.brightness": "Jas",
+  "wallpaper.custom.swatch": "Barva {n}",
+  "wallpaper.live": "Živé",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Příliv",
+  "wallpaper.glow": "Záře",
+  "wallpaper.select": "Vybrat",
+  "wallpaper.cancel": "Zrušit",
+  "wallpaper.selected": "Vybráno: {n}",
+  "wallpaper.deleteSelected": "Smazat ({n})",
+  "wallpaper.photosDeleted": "Fotografie smazány",
+  "wallpaper.photoN": "Fotografie {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Stránka {n} z {count}",
+  "pdf.cantOpen": "Tento PDF zde nelze otevřít.",
+  "pdf.share": "Sdílet",
+  "pdf.zoomIn": "Přiblížit",
+  "pdf.zoomOut": "Oddálit",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley tento typ souboru zobrazit nedokáže. Otevřete ho v jiné aplikaci, nebo ho uložte.",
+  "doc.openElsewhere": "Otevřít v jiné aplikaci",
+  "doc.cantRead": "Tento soubor zde nelze zobrazit.",
+  "doc.cutShort": "Zobrazuje se začátek dlouhého souboru. Uložte ho, abyste viděli celý.",
+  "pinSheet.always": "Dokud ho neodepnu",
+  "pinned.noEnd": "Dokud ho někdo neodepne",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Hlasování skončí",
+  "poll.end.never": "Nikdy",
+  "poll.end.hour": "Za 1 hodinu",
+  "poll.end.day": "Za 24 hodin",
+  "poll.end.threeDays": "Za 3 dny",
+  "poll.end.week": "Za 7 dní",
+  "poll.endsAt": "{choice} · Končí {when}",
+  "poll.closed": "Hlasování skončilo",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Bezpečnostní číslo uživatele {name} se změnilo. Klepnutím ho zkontrolujete.",
 };

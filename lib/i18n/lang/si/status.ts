@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const si: Translation<typeof en> = {
-  privacyButton: "තත්ත්ව රහස්‍යතාව",
-  newText: "නව පෙළ යාවත්කාලීනය",
+  "privacyButton": "තත්ත්ව රහස්‍යතාව",
+  "newText": "නව පෙළ යාවත්කාලීනය",
   "mine.title": "මගේ තත්ත්වය",
   "mine.label_one": "මගේ තත්ත්වය, යාවත්කාලීන {count}",
   "mine.label_other": "මගේ තත්ත්වය, යාවත්කාලීන {count}",
@@ -12,19 +12,19 @@ export const si: Translation<typeof en> = {
   "mine.summary_other": "යාවත්කාලීන {count} · {time}",
   "mine.tapToAdd": "තත්ත්ව යාවත්කාලීනයක් එකතු කිරීමට තට්ටු කරන්න",
   "mine.addMore": "මගේ තත්ත්වයට එකතු කරන්න",
-  recent: "මෑත යාවත්කාලීන",
-  viewed: "බලන ලද යාවත්කාලීන",
-  muted: "නිහඬ කළ යාවත්කාලීන",
+  "recent": "මෑත යාවත්කාලීන",
+  "viewed": "බලන ලද යාවත්කාලීන",
+  "muted": "නිහඬ කළ යාවත්කාලීන",
   "empty.title": "ඔබේ සම්බන්ධතාවලින් තවම යාවත්කාලීන නැත",
   "empty.text": "ආරම්භ කිරීමට අදහසක්, ඡායාරූපයක් හෝ කෙටි වීඩියෝවක් බෙදාගන්න.",
-  mute: "යාවත්කාලීන නිහඬ කරන්න",
-  unmute: "යාවත්කාලීන නිහඬතාව ඉවත් කරන්න",
-  mutedToast: "{name} ගේ යාවත්කාලීන නිහඬ කළා",
-  unmutedToast: "{name} ගේ යාවත්කාලීන නිහඬතාව ඉවත් කළා",
-  newUpdate: "නව යාවත්කාලීනය",
+  "mute": "යාවත්කාලීන නිහඬ කරන්න",
+  "unmute": "යාවත්කාලීන නිහඬතාව ඉවත් කරන්න",
+  "mutedToast": "{name} ගේ යාවත්කාලීන නිහඬ කළා",
+  "unmutedToast": "{name} ගේ යාවත්කාලීන නිහඬතාව ඉවත් කළා",
+  "newUpdate": "නව යාවත්කාලීනය",
   "tile.photo": "ඡායාරූප යාවත්කාලීනය",
   "tile.video": "වීඩියෝ යාවත්කාලීනය",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, යාවත්කාලීන {count}",
   "tile.labelMany_other": "{name}: {what}, යාවත්කාලීන {count}",
   "tile.more": "{name} සඳහා තවත්",
@@ -72,7 +72,7 @@ export const si: Translation<typeof en> = {
   "story.views_other": "බැලීම් {count}",
   "story.reactions_one": "ප්‍රතික්‍රියා {count}",
   "story.reactions_other": "ප්‍රතික්‍රියා {count}",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ඉක්මන් ප්‍රතික්‍රියා",
   "story.reactWith": "{emoji} සමඟ ප්‍රතික්‍රියා කරන්න",
   "story.moreReactions": "තවත් ප්‍රතික්‍රියා",
@@ -123,22 +123,11 @@ export const si: Translation<typeof en> = {
   "mine.retryLabel": "මගේ තත්ත්වය: යාවත්කාලීනයක් නොයැවිණි. නැවත උත්සාහ කරන්න",
   "mine.discard": "නොයැවුණු යාවත්කාලීනය ඉවත් කරන්න",
   "time.justNow": "දැන් මෙන්ම",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "බෙදාගැනීමෙන් තොරව වසන්න",
   "compose.emoji": "ඉමෝජි",
   "compose.font": "අකුරු: {name}",
   "compose.backgrounds": "පසුබිම්",
-  "compose.audience": "මෙය බැලිය හැක්කේ: {audience}",
-  "compose.tooLongTitle": "මෙම වීඩියෝව {length} කි",
-  "compose.tooLongText": "වීඩියෝ යාවත්කාලීන තත්පර {max} දක්වා විය හැක. කෙටි ක්ලිප් එකක් තෝරන්න.",
-  "compose.chooseAnother": "වෙනත් වීඩියෝවක් තෝරන්න",
-  "font.sans": "පැහැදිලි",
-  "font.serif": "සෙරිෆ්",
-  "font.hand": "අතින් ලියූ",
-  "font.condensed": "සම්පීඩිත",
-  "font.mono": "ටයිප්රයිටර්",
-  "story.more": "තවත් විකල්ප",
-  "story.message": "{name} ට පණිවිඩයක්",
   "bg.teal": "නිල් කොළ",
   "bg.green": "කොළ",
   "bg.blue": "නිල්",
@@ -152,98 +141,109 @@ export const si: Translation<typeof en> = {
   "bg.slate": "අළු නිල්",
   "bg.midnight": "මධ්‍යම රාත්‍රිය",
   "bg.cream": "ක්‍රීම්",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "මෙය බැලිය හැක්කේ: {audience}",
+  "compose.tooLongTitle": "මෙම වීඩියෝව {length} කි",
+  "compose.tooLongText": "වීඩියෝ යාවත්කාලීන තත්පර {max} දක්වා විය හැක. කෙටි ක්ලිප් එකක් තෝරන්න.",
+  "compose.chooseAnother": "වෙනත් වීඩියෝවක් තෝරන්න",
+  "font.sans": "පැහැදිලි",
+  "font.serif": "සෙරිෆ්",
+  "font.hand": "අතින් ලියූ",
+  "font.condensed": "සම්පීඩිත",
+  "font.mono": "ටයිප්රයිටර්",
+  "story.more": "තවත් විකල්ප",
+  "story.message": "{name} ට පණිවිඩයක්",
+  "story.collageFrom_one": "{name} ගේ ඡායාරූප {count} ක කොලාජයක්",
+  "story.collageFrom_other": "{name} ගේ ඡායාරූප {count} ක කොලාජයක්",
+  "tile.voice": "හඬ යාවත්කාලීනය",
+  "tile.collage": "කොලාජ් යාවත්කාලීනය",
+  "compose.removeLink": "සබැඳියේ පෙරදසුන ඉවත් කරන්න",
+  "compose.videoSmaller": "කුඩා කළ පසු ආසන්න වශයෙන් {size}",
+  "mention.list": "සඳහන් කළ හැකි පුද්ගලයින්",
+  "mention.add": "යමෙකු සඳහන් කරන්න",
+  "mention.you": "ඔබව සඳහන් කළා",
+  "mention.alert": "{name} ඔවුන්ගේ තත්ත්වයේ ඔබව සඳහන් කළා",
+  "mention.alertBody": "තත්ත්ව යාවත්කාලීනය",
+  "reshare.from": "{name} වෙතින් නැවත බෙදාගත්තා",
+  "reshare.button": "නැවත බෙදාගන්න",
+  "reshare.failed": "එම යාවත්කාලීනය නැවත බෙදාගැනීමට විවෘත කළ නොහැකි විය.",
+  "reshare.gone": "එම යාවත්කාලීනය තවදුරටත් නොමැත.",
+  "sticker.add": "ප්‍රශ්නයක් හෝ ඡන්ද විමසීමක් එකතු කරන්න",
+  "sticker.title": "ස්ටිකරයක් එකතු කරන්න",
+  "sticker.editTitle": "ස්ටිකරය වෙනස් කරන්න",
+  "sticker.remove": "ස්ටිකරය ඉවත් කරන්න",
+  "sticker.kind": "ස්ටිකරය",
+  "sticker.question": "ප්‍රශ්නය",
+  "sticker.poll": "ඡන්ද විමසීම",
+  "sticker.questionDefault": "මගෙන් ඕනෑම දෙයක් අසන්න",
+  "sticker.questionLabel": "ඔබේ ප්‍රශ්නය",
+  "sticker.questionNote": "පිළිතුරු ඔබේ චැට් තුළ පෞද්ගලික පිළිතුරු ලෙස ඔබ වෙත පැමිණේ. වෙන කිසිවෙකුට ඒවා නොපෙනේ.",
+  "sticker.pollQuestion": "ප්‍රශ්නයක් අසන්න",
+  "sticker.pollNote": "ප්‍රතිඵල සහ කවුරුන් කුමකට ඡන්දය දුන්නාද යන්න පෙනෙන්නේ ඔබට පමණි. ඡන්ද අගින් අගටම සංකේතනය කර ඇත.",
+  "sticker.answerPlaceholder": "යමක් ටයිප් කරන්න…",
+  "sticker.answerLabel": "{name} ගේ ප්‍රශ්නයට පිළිතුරු දෙන්න",
+  "sticker.answerSend": "පිළිතුර යවන්න",
+  "sticker.answerSent": "{name} වෙත යැව්වා",
+  "sticker.answersToChats": "පිළිතුරු ඔබේ චැට් වෙත පැමිණේ",
+  "sticker.votes_one": "ඡන්ද {count}",
+  "sticker.votes_other": "ඡන්ද {count}",
+  "sticker.votesFor_one": "ඡන්ද {count}",
+  "sticker.votesFor_other": "ඡන්ද {count}",
+  "sticker.noVotes": "තවම ඡන්ද නැත",
+  "sticker.onlyOwner": "ප්‍රතිඵල පෙනෙන්නේ {name} ට පමණි",
+  "sticker.onlyYou": "ප්‍රතිඵල පෙනෙන්නේ ඔබට පමණි",
+  "sticker.results": "ඡන්ද විමසීමේ ප්‍රතිඵල",
+  "sticker.votersFor": "{option} සඳහා ඡන්දය දුන්නේ කවුද",
+  "sticker.voted": "ඔබ {option} සඳහා ඡන්දය දුන්නා",
+  "voice.title": "නව හඬ යාවත්කාලීනය",
+  "voice.record": "හඬ යාවත්කාලීනයක් පටිගත කරන්න",
+  "voice.prompt": "යමක් කියන්න",
+  "voice.hint": "තත්පර {max} දක්වා",
+  "voice.start": "පටිගත කිරීම අරඹන්න",
+  "voice.stop": "පටිගත කිරීම නවත්වන්න",
+  "voice.recording": "පටිගත කරමින්…",
+  "voice.ready": "ආපසු අසා, ඉන්පසු බෙදාගන්න",
+  "voice.again": "නැවත පටිගත කරන්න",
+  "voice.play": "වාදනය කරන්න",
+  "voice.pause": "විරාම කරන්න",
+  "voice.share": "හඬ යාවත්කාලීනය බෙදාගන්න",
+  "collage.open": "කොලාජයක් සාදන්න",
+  "collage.title": "නව කොලාජය",
+  "collage.layouts": "සැකැස්ම්",
+  "collage.layout.2-cols": "ළඟ ළඟ",
+  "collage.layout.2-rows": "එකක් මත එකක්",
+  "collage.layout.3-top": "එක විශාල, දෙක පහළින්",
+  "collage.layout.3-rows": "පේළි තුනක්",
+  "collage.layout.3-side": "එක උස, දෙක එහි පසින්",
+  "collage.layout.4-grid": "හතරේ ජාලයක්",
+  "collage.layout.4-top": "එක විශාල, තුන පහළින්",
+  "collage.layout.4-rows": "පේළි හතරක්",
+  "collage.layout.5-split": "දෙක ඉහළින්, තුන පහළින්",
+  "collage.layout.5-top": "එක විශාල, හතර පහළින්",
+  "collage.layout.6-grid": "දෙක හරහා, තුන පහළට",
+  "collage.layout.6-tall": "තුන හරහා, දෙක පහළට",
+  "collage.photo": "ඡායාරූපය {n}/{count}",
+  "collage.swap": "ඊළඟ ඡායාරූපය සමඟ මාරු කරන්න",
+  "collage.remove": "මෙම ඡායාරූපය ඉවත් කරන්න",
+  "collage.add": "ඡායාරූප එකතු කරන්න",
+  "collage.share": "කොලාජය බෙදාගන්න",
+  "collage.tooMany": "කොලාජයකට උපරිම ඡායාරූප {max} ක් තිබිය හැක.",
+  "collage.needTwo": "කොලාජයක් සඳහා ඡායාරූප {min} ත් {max} ත් අතර ප්‍රමාණයක් තෝරන්න.",
   "strip.yourStory": "ඔබේ කතාව",
   "empty.addStory": "කතාවක් එක් කරන්න",
   "story.replyPill": "පණිවිඩයක් යවන්න",
   "story.seenBy": "බැලූ අය",
   "compose.tools": "කතා මෙවලම්",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "සංගීතය",
+  "music.add": "සංගීතය එකතු කරන්න",
+  "music.change": "සංගීතය: {title}. එය වෙනස් කරන්න",
+  "music.remove": "සංගීතය ඉවත් කරන්න",
+  "music.choose": "ගීතයක් තෝරන්න",
+  "music.chooseNote": "ඔබේ දුරකථනයේ හෝ පරිගණකයේ ඇති සංගීතයෙන්. ඔබ තෝරන තත්පර 15 ඔබේ යාවත්කාලීනය සමඟ වාදනය වේ.",
+  "music.tooBig": "එම ගොනුව ඉතා විශාලයි. MB 60 ට අඩු ගීතයක් තෝරන්න.",
+  "music.unreadable": "එම ගොනුව වාදනය කළ නොහැක. වෙනත් ගීතයක් තෝරන්න.",
+  "music.listen": "අසන්න",
+  "music.stop": "නවත්වන්න",
+  "music.part": "වාදනය වන ගීතයේ කොටස",
+  "music.dragNote": "වාදනය වන තත්පර 15 තෝරා ගැනීමට ගීතය දිගේ අදින්න.",
+  "music.another": "වෙනත් එකක් තෝරන්න",
 };

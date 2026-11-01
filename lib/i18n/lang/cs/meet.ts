@@ -3,8 +3,8 @@ import type { en } from "../../ns/meet";
 
 export const cs: Translation<typeof en> = {
   "badge_one": "{label}, čeká {count} žádost",
-  "badge_few": "{label}, čekají {count} žádosti",
   "badge_other": "{label}, čeká {count} žádostí",
+  "badge_few": "{label}, čekají {count} žádosti",
   "interest.music": "Hudba",
   "interest.cricket": "Kriket",
   "interest.football": "Fotbal",
@@ -21,18 +21,18 @@ export const cs: Translation<typeof en> = {
   "interest.faith": "Víra",
   "interest.parenting": "Rodičovství",
   "interest.food": "Jídlo",
-  "interest.fitness": "Fitness",
+  "interest.fitness": "Fitness", // en
   "interest.gardening": "Zahradničení",
   "interest.pets": "Mazlíčci",
   "interest.volunteering": "Dobrovolnictví",
   "interest.yoga": "Jóga",
   "interest.hiking": "Turistika",
   "interest.cycling": "Cyklistika",
-  "interest.badminton": "Badminton",
+  "interest.badminton": "Badminton", // en
   "interest.dance": "Tanec",
   "interest.singing": "Zpěv",
   "interest.tv": "Televizní pořady",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Psaní",
   "interest.fashion": "Móda",
   "interest.science": "Věda",
@@ -46,16 +46,15 @@ export const cs: Translation<typeof en> = {
   "interestGroup.home": "Jídlo, domov a rodina",
   "interestGroup.learn": "Učení a práce",
   "interestGroup.world": "Cestování a komunita",
-  within: "V okruhu {km} km",
-  kmUnder: "Méně než 1 km",
-  "range.km": "{km} km",
+  "within": "V okruhu {km} km",
+  "kmUnder": "Méně než 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Vaše čtvrť",
   "range.10": "Vaše část města",
   "range.25": "Vaše město",
   "range.50": "Vaše město a okolní obce",
   "range.any": "Kdekoli",
   "range.anyText": "Vzdálenost nehraje roli",
-
   "speak.search": "Hledat jazyky",
   "speak.suggested": "Rychlý výběr",
   "speak.yours": "Vaše jazyky",
@@ -66,7 +65,6 @@ export const cs: Translation<typeof en> = {
   "speak.interests.text": "Vyberte pár věcí, které rádi děláte. S lidmi, kteří je sdílejí, se snáz začíná konverzace.",
   "speak.interests.count": "Vybráno {count} z {max}",
   "speak.interests.upTo": "Vyberte až {max}.",
-
   "nearby.useLocation": "Použít mou polohu",
   "nearby.locating": "Zjišťování vaší polohy…",
   "nearby.denied": "Váš prohlížeč nesdílí vaši polohu. Vyhledejte místo, kde žijete.",
@@ -86,7 +84,6 @@ export const cs: Translation<typeof en> = {
   "visibility.everyoneText": "Kdokoli, kdo má s vámi společný jazyk, zájem nebo oblast.",
   "visibility.contactsText": "Jen lidé, kteří mají s vámi společného přítele.",
   "visibility.nobodyText": "Nikdo vás v Lidech nenajde. Vaše chaty tím nejsou nijak dotčeny.",
-
   "transparency.title": "Co ostatní vidí a co Parley uchovává",
   "transparency.shows": "Ostatní vidí",
   "transparency.showsText": "Vaše jméno, uživatelské jméno, fotografii a řádek o sobě (pokud to mohou vidět), vaši čtvrť, vaše jazyky a zájmy.",
@@ -95,14 +92,12 @@ export const cs: Translation<typeof en> = {
   "transparency.why": "Proč je někdo navrhován",
   "transparency.whyText": "Používá se jen to, co je na této stránce: blízkost, společné jazyky, společné zájmy a společní přátelé. Každý návrh říká, podle čeho byl vybrán.",
   "transparency.export": "Stáhnout moje data z Meet",
-
   "section.title": "Poznávání lidí",
   "section.sub": "Najděte lidi podle jazyka, oblasti a zájmů",
   "section.languages": "Jazyky",
   "section.interests": "Zájmy",
   "section.area": "Vaše oblast",
   "section.none": "Nenastaveno",
-
   "people.title": "Lidé",
   "people.forYou": "Pro vás",
   "people.requests": "Žádosti",
@@ -122,7 +117,6 @@ export const cs: Translation<typeof en> = {
   "people.loading": "Hledání lidí…",
   "people.loadFailed": "Lidi nešlo načíst. Zkontrolujte připojení a zkuste to znovu.",
   "people.retry": "Zkusit znovu",
-
   "card.away": "{km} km daleko",
   "card.nearAway": "Méně než 1 km daleko",
   "card.sayHi": "Pozdravit",
@@ -130,19 +124,17 @@ export const cs: Translation<typeof en> = {
   "card.requested": "Žádost odeslána",
   "card.takeBack": "Vzít zpět",
   "card.why": "Proč vidíte: {name}",
-
   "reason.nearby": "{km} km od vás",
   "reason.nearbyUnder": "Méně než 1 km od vás",
   "reason.language": "Mluví: {languages}",
   "reason.interest": "Zájmy: {interests}",
   "reason.mutual_one": "1 společný přítel",
-  "reason.mutual_few": "{count} společní přátelé",
   "reason.mutual_other": "{count} společných přátel",
-
+  "reason.mutual_few": "{count} společní přátelé",
   "sayHi.title": "Pozdrav: {name}",
   "sayHi.text": "Přidejte krátkou zprávu, pokud chcete. {name} může přijmout nebo odmítnout. Pokud odmítne, nikdo jiný se to nedozví a znovu se můžete zeptat po {days} dnech.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Mohou žádost přijmout, nebo odmítnout. Odmítnutí zůstane jen mezi vámi a po {days} dnech se můžete zeptat znovu.",
+  "sayHi.noteLabel": "Chcete-li, přidejte krátkou zprávu",
   "sayHi.note": "Vaše zpráva",
   "sayHi.notePlaceholder": "O čem byste si chtěli popovídat?",
   "sayHi.count": "{count} z {max}",
@@ -151,7 +143,6 @@ export const cs: Translation<typeof en> = {
   "sayHi.sent": "Žádost odeslána: {name}.",
   "sayHi.cancel": "Zrušit",
   "sayHi.whyTitle": "Proč vidíte: {name}",
-
   "requests.incoming": "Přijaté žádosti",
   "requests.outgoing": "Odeslané žádosti",
   "requests.waiting": "Čeká na odpověď",
@@ -170,12 +161,9 @@ export const cs: Translation<typeof en> = {
   "requests.emptyText": "Když si někdo bude chtít popovídat, zobrazí se to tady. Zobrazí se tu i žádosti, které odešlete vy.",
   "requests.openChat": "Otevřít chat",
   "requests.more": "Další možnosti",
-
   "hidden": "Uživatel {name} nebude navrhován po dobu {days} dnů.",
-
   "push.title": "Žádost o rozhovor: {name}",
   "push.body": "Otevřete Lidé a odpovězte",
-
   "translate.action": "Přeložit",
   "translate.showOriginal": "Zobrazit originál",
   "translate.showTranslation": "Zobrazit překlad",

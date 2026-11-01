@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const bg: Translation<typeof en> = {
-  gone: "Този чат вече не съществува.",
-  lockedChat: "Заключен чат",
-  groupInfo: "Информация за групата",
-  contactInfo: "Информация за контакта",
-  channelInfo: "Информация за канала",
-  backToChat: "Назад към чата",
-  them: "тях",
-  admin: "Администратор",
-  memberAdmin: "{name}, администратор",
-  members_one: "{count} участник",
-  members_other: "{count} участника",
+  "gone": "Този чат вече не съществува.",
+  "lockedChat": "Заключен чат",
+  "groupInfo": "Информация за групата",
+  "contactInfo": "Информация за контакта",
+  "channelInfo": "Информация за канала",
+  "backToChat": "Назад към чата",
+  "them": "тях",
+  "admin": "Администратор",
+  "memberAdmin": "{name}, администратор",
+  "members_one": "{count} участник",
+  "members_other": "{count} участника",
   "subtitle.group_one": "Група · {count} участник",
   "subtitle.group_other": "Група · {count} участника",
   "subtitle.channel_one": "Канал · {count} участник",
   "subtitle.channel_other": "Канал · {count} участника",
-  partOf: "Част от {name}",
-  editName: "Редактирай името на групата",
-  editDescription: "Редактирай описанието на групата",
+  "partOf": "Част от {name}",
+  "editName": "Редактирай името на групата",
+  "editDescription": "Редактирай описанието на групата",
   "description.add": "Добави описание на групата",
   "description.addHint": "Кажете на хората за какво е групата",
-  groupName: "Име на групата",
-  groupDescription: "Описание на групата",
-  descriptionLabel: "Описание",
-  descriptionHint: "Всеки в групата вижда описанието, както и всеки, който отвори връзката ѝ за покана.",
+  "groupName": "Име на групата",
+  "groupDescription": "Описание на групата",
+  "descriptionLabel": "Описание",
+  "descriptionHint": "Всеки в групата вижда описанието, както и всеки, който отвори връзката ѝ за покана.",
   "photo.updated": "Снимката на групата е обновена",
   "photo.removed": "Снимката на групата е премахната",
   "action.audio": "Аудио",
   "action.video": "Видео",
   "action.schedule": "Насрочи",
   "action.addPeople": "Добави хора",
-  addNoMatch: "Никой в Parley не отговаря на това.",
-  added: "Добавен: {name}",
-  addedSomeone: "Добавихте ги",
-  shortcutAdded: "Прекият път е добавен в Чатове",
-  shortcutHint: "Показва се най-горе в Чатове",
-  disappearingAfter: "След {length}",
-  permissions: "Права в групата",
-  export: "Експортирай чата",
+  "addNoMatch": "Никой в Parley не отговаря на това.",
+  "added": "Добавен: {name}",
+  "addedSomeone": "Добавихте ги",
+  "shortcutAdded": "Прекият път е добавен в Чатове",
+  "shortcutHint": "Показва се най-горе в Чатове",
+  "disappearingAfter": "След {length}",
+  "permissions": "Права в групата",
+  "export": "Експортирай чата",
   "joinApproval.title": "Одобряване на нови членове",
   "joinApproval.onHint": "Хората, които се присъединяват с връзката, чакат администратор да ги одобри.",
   "joinApproval.offHint": "Всеки с връзката за покана може да се присъедини.",
@@ -52,8 +52,8 @@ export const bg: Translation<typeof en> = {
   "privacy.onHint": "Експортирането, препращането и запазването на медия са изключени тук.",
   "privacy.offHint": "Спира експортирането, препращането и запазването на медия от този чат.",
   "privacy.adminsOnly": "Само администраторите могат да променят това.",
-  exported: "Чатът е експортиран",
-  exportFile: "{name} - експорт на чата.txt",
+  "exported": "Чатът е експортиран",
+  "exportFile": "{name} - експорт на чата.txt",
   "media.title": "Медия, връзки и документи",
   "media.none": "Още няма споделени снимки",
   "media.photos_one": "{count} снимка",
@@ -71,6 +71,13 @@ export const bg: Translation<typeof en> = {
   "encryption.explain": "Сверете тези числа с {name} на телефоните си. Ако съвпаднат, само вие двамата можете да четете този чат.",
   "encryption.working": "Изчисляване на номера…",
   "encryption.failed": "Номерът не можа да се изчисли. Опитайте отново след малко.",
+  "encryption.groupTitle": "Съобщенията и обажданията са шифровани от край до край",
+  "encryption.groupExplain": "Само хората в тази група могат да ги четат, слушат или споделят. Дори сървърът на Parley не може.",
+  "encryption.groupSealed": "Шифровано от край до край",
+  "encryption.groupMessages": "Съобщения, снимки, видеа, гласови съобщения и документи",
+  "encryption.groupPolls": "Анкети и споделени местоположения",
+  "encryption.groupCalls": "Гласови и видео обаждания",
+  "encryption.groupName": "Името и описанието на групата",
   "block.title": "Да се блокира ли {name}?",
   "block.body": "Не могат да ви пишат или да ви се обаждат, а актуализациите ви няма да се виждат взаимно.",
   "block.action": "Блокирай",
@@ -178,7 +185,7 @@ export const bg: Translation<typeof en> = {
   "media.emptyDocsText": "Документите, споделени в този чат, се показват тук.",
   "media.emptyLinks": "Още няма връзки",
   "media.emptyLinksText": "Връзките, изпратени в този чат, се показват тук.",
-  starredNone: "Няма",
+  "starredNone": "Няма",
   "bannerView": "Преглед на банера на {name}",
   "section.chat": "Настройки на чата",
   "section.privacy": "Поверителност и сигурност",
@@ -303,55 +310,48 @@ export const bg: Translation<typeof en> = {
   "delete.reportText": "Кажете на Parley какво не е наред, после изтрийте чата.",
   "delete.groupReport": "Докладвай, напусни и изтрий",
   "delete.groupReportText": "Кажете на Parley какво не е наред, преди да си тръгнете.",
-  "encryption.groupTitle": "Съобщенията и обажданията са шифровани от край до край",
-  "encryption.groupExplain": "Само хората в тази група могат да ги четат, слушат или споделят. Дори сървърът на Parley не може.",
-  "encryption.groupSealed": "Шифровано от край до край",
-  "encryption.groupMessages": "Съобщения, снимки, видеа, гласови съобщения и документи",
-  "encryption.groupPolls": "Анкети и споделени местоположения",
-  "encryption.groupCalls": "Гласови и видео обаждания",
-  "encryption.groupName": "Името и описанието на групата",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Известия",
+  "notify.tone": "Тон на съобщенията",
+  "notify.default": "По подразбиране ({name})",
+  "notify.silent": "Безшумно",
+  "notify.silentHint": "Без звук и вибрация; известията пристигат тихо",
+  "notify.play": "Пусни {name}",
+  "notify.vibrate": "Вибрация",
+  "notify.vibrateDefault": "По подразбиране",
+  "notify.vibrateOff": "Изключена",
+  "notify.vibrateShort": "Кратка",
+  "notify.vibrateLong": "Дълга",
+  "notify.vibrateNone": "Това устройство не вибрира за Parley. Изборът все пак важи на телефона ви.",
+  "notify.vibrateHint": "Съобщение в този чат вибрира така, докато Parley е отворен, а известията му — където телефонът позволява.",
+  "notify.summary": "{tone} · вибрация: {vibration}",
+  "notify.note": "Само за този чат, на всичките ви устройства. Когато Parley е затворен, известията използват звука на телефона и пристигат тихо, ако чатът е зададен на „Безшумно“.",
+  "common.title_one": "{count} обща група",
+  "common.title_other": "{count} общи групи",
+  "common.none": "Няма общи групи",
+  "common.create": "Създай група с {name}",
+  "common.all_one": "Виж всички ({count})",
+  "common.all_other": "Виж всички ({count})",
+  "common.less": "Покажи по-малко",
+  "common.justYou": "Вие и {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Реакции",
+  "encryption.groupOpen": "Още не са шифровани от край до край: снимката на групата, кой е в групата и кои са администраторите ѝ, и кои съобщения са закачени (не и какво пише в тях).",
+  "encryption.tabCode": "Код",
+  "encryption.tabScan": "Сканиране",
+  "encryption.qrLabel": "Вашият номер за сигурност с {name} като QR код",
+  "encryption.explainScan": "Сканирайте кода на телефона на {name} или сравнете числата. Ако съвпадат, само двамата можете да четете този чат.",
+  "encryption.verified": "Потвърдено",
+  "encryption.unverify": "Изчисти",
+  "encryption.markVerified": "Маркирай като потвърдено",
+  "encryption.pointCamera": "Насочете към кода на телефона на {name}",
+  "encryption.scanAgain": "Сканирай отново",
+  "encryption.scan.match": "Номерът за сигурност е потвърден",
+  "encryption.scan.matchBody": "Съвпада с този на {name}. Между вас двамата няма никой.",
+  "encryption.scan.mismatch": "Числата не съвпадат",
+  "encryption.scan.mismatchBody": "Уверете се, че това е кодът от чата на {name} с вас. Ако някой от вас току-що е влязъл на ново място, затворете това и го отворете отново на двата телефона.",
+  "encryption.scan.other": "Това не е номер за сигурност",
+  "encryption.scan.otherBody": "Помолете {name} да отвори номера за сигурност на чата ви и да покаже кода.",
+  "encryption.scan.noCamera": "Камерата не е достъпна",
+  "encryption.scan.noCameraBody": "Разрешете камерата за Parley или сравнете числата с {name}.",
 };

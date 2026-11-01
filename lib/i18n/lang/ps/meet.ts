@@ -45,8 +45,8 @@ export const ps: Translation<typeof en> = {
   "interestGroup.home": "خواړه، کور او کورنۍ",
   "interestGroup.learn": "زده کړه او کار",
   "interestGroup.world": "سفر او ټولنه",
-  within: "تر {km} کیلومتره پورې",
-  kmUnder: "له ۱ کیلومتره کم",
+  "within": "تر {km} کیلومتره پورې",
+  "kmUnder": "له ۱ کیلومتره کم",
   "range.km": "{km} کیلومتره",
   "range.2": "ستاسو ګاونډ",
   "range.10": "ستاسو د ښار برخه",
@@ -54,7 +54,6 @@ export const ps: Translation<typeof en> = {
   "range.50": "ستاسو ښار او نږدې ښارونه",
   "range.any": "هرچېرې",
   "range.anyText": "واټن مهم نه دی",
-
   "speak.search": "ژبې ولټوئ",
   "speak.suggested": "ګړندي انتخابونه",
   "speak.yours": "ستاسو ژبې",
@@ -65,7 +64,6 @@ export const ps: Translation<typeof en> = {
   "speak.interests.text": "یو څو هغه شیان وټاکئ چې خوښ یې کړئ. هغه خلک چې دا شریکوي، له هغوی سره خبرې پیلول اسانه دي.",
   "speak.interests.count": "{count} له {max} څخه وټاکل شول",
   "speak.interests.upTo": "تر {max} پورې وټاکئ.",
-
   "nearby.useLocation": "زما موقعیت وکاروئ",
   "nearby.locating": "تاسو موندل کېږي…",
   "nearby.denied": "ستاسو براوزر خپل موقعیت نه شریکوي. پر ځای یې خپله سیمه ولټوئ.",
@@ -85,7 +83,6 @@ export const ps: Translation<typeof en> = {
   "visibility.everyoneText": "هر هغه څوک چې له تاسو سره یوه ژبه، علاقه یا سیمه شریکه کړي.",
   "visibility.contactsText": "یوازې هغه خلک چې له تاسو سره یو ملګری شریک کړي.",
   "visibility.nobodyText": "هیڅوک نشي کولی په خلکو کې تاسو وموني. ستاسو چټونه نه اغېزمنېږي.",
-
   "transparency.title": "نور څه وینی، او Parley څه ساتي",
   "transparency.shows": "نور وینی",
   "transparency.showsText": "ستاسو نوم، کارن نوم، عکس او د ځان په اړه کرښه (که دوی دا لیدلی شي)، ستاسو ګاونډ، ستاسو ژبې او ستاسو علاقې.",
@@ -94,14 +91,12 @@ export const ps: Translation<typeof en> = {
   "transparency.why": "ولې څوک وړاندیز کېږي",
   "transparency.whyText": "یوازې هغه څه کارول کېږي چې پدې پاڼه کې دي: نږدې والی، ګډې ژبې، ګډې علاقې او ګډې اړیکې. هر وړاندیز ښيي چې د کومو یوه سره سمون لري.",
   "transparency.export": "زما د Meet معلومات ډاونلوډ کړئ",
-
   "section.title": "خلک وپیژنئ",
   "section.sub": "له ژبې، سیمې او علاقو له مخې خلک ومومئ",
   "section.languages": "ژبې",
   "section.interests": "علاقې",
   "section.area": "ستاسو سیمه",
   "section.none": "نه ده ټاکل شوی",
-
   "people.title": "خلک",
   "people.forYou": "ستاسو لپاره",
   "people.requests": "غوښتنې",
@@ -121,7 +116,6 @@ export const ps: Translation<typeof en> = {
   "people.loading": "خلک موندل کېږي…",
   "people.loadFailed": "خلک ونشول بار شي. خپل اړیکه وګورئ او بیا هڅه وکړئ.",
   "people.retry": "بیا هڅه وکړئ",
-
   "card.away": "{km} کیلومتره لیرې",
   "card.nearAway": "له ۱ کیلومتره کم لیرې",
   "card.sayHi": "سلام ووایئ",
@@ -129,18 +123,16 @@ export const ps: Translation<typeof en> = {
   "card.requested": "غوښتنه ولېږل شوه",
   "card.takeBack": "بیرته واخلئ",
   "card.why": "ولې تاسو {name} ویني",
-
   "reason.nearby": "له تاسو {km} کیلومتره لیرې",
   "reason.nearbyUnder": "له تاسو له ۱ کیلومتره کم لیرې",
   "reason.language": "{languages} خبرې کوي",
   "reason.interest": "{interests} خوښوي",
   "reason.mutual_one": "۱ ګډ ملګری",
   "reason.mutual_other": "{count} ګډ ملګري",
-
   "sayHi.title": "{name} ته سلام ووایئ",
   "sayHi.text": "که وغواړئ یو لنډ یادښت اضافه کړئ. {name} کولی شي ومني یا رد کړي. که ونه وایي، هیچا ته نه ښودل کېږي، او تاسو کولی شئ د {days} ورځو وروسته بیا وپوښتئ.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "هغوی کولی شي ومني یا رد یې کړي. نه ویل بل چا ته نه ځي، او تاسو کولی شئ د {days} ورځو وروسته بیا وپوښتئ.",
+  "sayHi.noteLabel": "که وغواړئ یو لنډ یادښت اضافه کړئ",
   "sayHi.note": "ستاسو یادښت",
   "sayHi.notePlaceholder": "تاسو غواړئ د څه په اړه خبرې وکړئ؟",
   "sayHi.count": "{count} له {max}",
@@ -149,7 +141,6 @@ export const ps: Translation<typeof en> = {
   "sayHi.sent": "{name} ته غوښتنه ولېږل شوه.",
   "sayHi.cancel": "لغوه کړئ",
   "sayHi.whyTitle": "ولې تاسو {name} ویني",
-
   "requests.incoming": "د خبرو غوښتنه وشوه",
   "requests.outgoing": "تاسو غوښتنه کړې",
   "requests.waiting": "د ځواب انتظار",
@@ -168,12 +159,9 @@ export const ps: Translation<typeof en> = {
   "requests.emptyText": "کله چې یو څوک د خبرو غوښتنه وکړي، دلته ښکاري. هغه غوښتنې چې تاسو لیږئ هم دلته ښکاري.",
   "requests.openChat": "چټ پرانیزئ",
   "requests.more": "نور انتخابونه",
-
   "hidden": "{name} به د {days} ورځو لپاره وړاندیز نه شي.",
-
   "push.title": "{name} غواړي خبرې وکړي",
   "push.body": "د ځواب لپاره خلک پرانیزئ",
-
   "translate.action": "ژباړل",
   "translate.showOriginal": "اصلي وښایئ",
   "translate.showTranslation": "ژباړه وښایئ",

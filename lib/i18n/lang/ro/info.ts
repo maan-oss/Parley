@@ -2,47 +2,47 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ro: Translation<typeof en> = {
-  gone: "Această conversație nu mai există.",
-  lockedChat: "Conversație blocată",
-  groupInfo: "Informații despre grup",
-  contactInfo: "Informații despre contact",
-  channelInfo: "Informații despre canal",
-  backToChat: "Înapoi la conversație",
-  them: "persoana aceasta",
-  admin: "Administrator",
-  memberAdmin: "{name}, administrator",
-  members_one: "{count} membru",
-  members_few: "{count} membri",
-  members_other: "{count} de membri",
+  "gone": "Această conversație nu mai există.",
+  "lockedChat": "Conversație blocată",
+  "groupInfo": "Informații despre grup",
+  "contactInfo": "Informații despre contact",
+  "channelInfo": "Informații despre canal",
+  "backToChat": "Înapoi la conversație",
+  "them": "persoana aceasta",
+  "admin": "Administrator",
+  "memberAdmin": "{name}, administrator",
+  "members_one": "{count} membru",
+  "members_other": "{count} de membri",
+  "members_few": "{count} membri",
   "subtitle.group_one": "Grup · {count} membru",
-  "subtitle.group_few": "Grup · {count} membri",
   "subtitle.group_other": "Grup · {count} de membri",
+  "subtitle.group_few": "Grup · {count} membri",
   "subtitle.channel_one": "Canal · {count} membru",
-  "subtitle.channel_few": "Canal · {count} membri",
   "subtitle.channel_other": "Canal · {count} de membri",
-  partOf: "Parte din {name}",
-  editName: "Editați numele grupului",
-  editDescription: "Editați descrierea grupului",
+  "subtitle.channel_few": "Canal · {count} membri",
+  "partOf": "Parte din {name}",
+  "editName": "Editați numele grupului",
+  "editDescription": "Editați descrierea grupului",
   "description.add": "Adăugați descrierea grupului",
   "description.addHint": "Spuneți oamenilor pentru ce este grupul",
-  groupName: "Numele grupului",
-  groupDescription: "Descrierea grupului",
-  descriptionLabel: "Descriere",
-  descriptionHint: "Toți membrii grupului văd descrierea, iar oricine deschide linkul de invitație o vede de asemenea.",
+  "groupName": "Numele grupului",
+  "groupDescription": "Descrierea grupului",
+  "descriptionLabel": "Descriere",
+  "descriptionHint": "Toți membrii grupului văd descrierea, iar oricine deschide linkul de invitație o vede de asemenea.",
   "photo.updated": "Fotografia grupului a fost actualizată",
   "photo.removed": "Fotografia grupului a fost eliminată",
-  "action.audio": "Audio",
-  "action.video": "Video",
+  "action.audio": "Audio", // en
+  "action.video": "Video", // en
   "action.schedule": "Programați",
   "action.addPeople": "Adăugați persoane",
-  addNoMatch: "Nicio persoană de pe Parley nu se potrivește.",
-  added: "Adăugat: {name}",
-  addedSomeone: "Adăugat",
-  shortcutAdded: "Comandă rapidă adăugată în Conversații",
-  shortcutHint: "Apare în partea de sus a Conversațiilor",
-  disappearingAfter: "După {length}",
-  permissions: "Permisiunile grupului",
-  export: "Exportați conversația",
+  "addNoMatch": "Nicio persoană de pe Parley nu se potrivește.",
+  "added": "Adăugat: {name}",
+  "addedSomeone": "Adăugat",
+  "shortcutAdded": "Comandă rapidă adăugată în Conversații",
+  "shortcutHint": "Apare în partea de sus a Conversațiilor",
+  "disappearingAfter": "După {length}",
+  "permissions": "Permisiunile grupului",
+  "export": "Exportați conversația",
   "joinApproval.title": "Aprobați membrii noi",
   "joinApproval.onHint": "Persoanele care intră prin link așteaptă ca un administrator să le aprobe.",
   "joinApproval.offHint": "Oricine are linkul de invitație se poate alătura.",
@@ -55,16 +55,16 @@ export const ro: Translation<typeof en> = {
   "privacy.onHint": "Exportul, redirecționarea și salvarea fișierelor media sunt dezactivate aici.",
   "privacy.offHint": "Opriți exportul, redirecționarea și salvarea fișierelor media din această conversație.",
   "privacy.adminsOnly": "Doar administratorii pot schimba aceasta.",
-  exported: "Conversația a fost exportată",
-  exportFile: "{name} - export conversație.txt",
+  "exported": "Conversația a fost exportată",
+  "exportFile": "{name} - export conversație.txt",
   "media.title": "Fișiere media, linkuri și documente",
   "media.none": "Încă nu s-au trimis fotografii",
   "media.photos_one": "{count} fotografie",
-  "media.photos_few": "{count} fotografii",
   "media.photos_other": "{count} de fotografii",
-  "media.documents_one": "{count} document",
-  "media.documents_few": "{count} documente",
+  "media.photos_few": "{count} fotografii",
+  "media.documents_one": "{count} document", // en
   "media.documents_other": "{count} de documente",
+  "media.documents_few": "{count} documente",
   "clear.title": "Goliți această conversație?",
   "clear.body": "Mesajele sunt eliminate din copia dumneavoastră a conversației.",
   "clear.action": "Goliți conversația",
@@ -76,6 +76,13 @@ export const ro: Translation<typeof en> = {
   "encryption.explain": "Comparați aceste numere cu cele de pe telefonul lui {name}. Dacă se potrivesc, doar dumneavoastră și {name} puteți citi această conversație.",
   "encryption.working": "Se calculează numărul…",
   "encryption.failed": "Numărul nu a putut fi calculat. Încercați din nou peste puțin timp.",
+  "encryption.groupTitle": "Mesajele și apelurile sunt criptate cap-coadă",
+  "encryption.groupExplain": "Doar persoanele din acest grup le pot citi, asculta sau distribui. Nici măcar serverul Parley nu poate.",
+  "encryption.groupSealed": "Criptat cap-coadă",
+  "encryption.groupMessages": "Mesaje, fotografii, videoclipuri, mesaje vocale și documente",
+  "encryption.groupPolls": "Sondaje și locații distribuite",
+  "encryption.groupCalls": "Apeluri vocale și video",
+  "encryption.groupName": "Numele și descrierea grupului",
   "block.title": "Blocați pe {name}?",
   "block.body": "Nu vă pot scrie și nu vă pot suna, iar nu veți mai vedea stările celuilalt.",
   "block.action": "Blocați",
@@ -171,9 +178,9 @@ export const ro: Translation<typeof en> = {
   "keys.mute": "Dezactivați sau activați sunetul unui videoclip",
   "keys.closeUpdates": "Închideți stările",
   "keys.note": "Comenzile rapide pentru scriere funcționează pe tastatura computerului. Pe telefon, tasta Return adaugă o linie nouă.",
-  "media.tabMedia": "Media",
+  "media.tabMedia": "Media", // en
   "media.tabDocs": "Documente",
-  "media.tabAudio": "Audio",
+  "media.tabAudio": "Audio", // en
   "media.emptyAudio": "Încă nu există mesaje vocale",
   "media.emptyAudioText": "Mesajele vocale trimise în această conversație apar aici.",
   "media.tabLinks": "Linkuri",
@@ -183,7 +190,7 @@ export const ro: Translation<typeof en> = {
   "media.emptyDocsText": "Documentele trimise în această conversație apar aici.",
   "media.emptyLinks": "Încă nu există linkuri",
   "media.emptyLinksText": "Linkurile trimise în această conversație apar aici.",
-  starredNone: "Niciunul",
+  "starredNone": "Niciunul",
   "bannerView": "Vedeți bannerul de la {name}",
   "section.chat": "Setările conversației",
   "section.privacy": "Confidențialitate și securitate",
@@ -221,13 +228,13 @@ export const ro: Translation<typeof en> = {
   "export.hint": "Salvați mesajele ca fișier text",
   "export.intro": "O copie a acestei conversații ca fișier text",
   "export.count_one": "{count} mesaj",
-  "export.count_few": "{count} mesaje",
   "export.count_other": "{count} de mesaje",
+  "export.count_few": "{count} mesaje",
   "export.range": "de la {from} până la {to}",
   "export.preview": "Jurnal al conversației",
   "export.more_one": "{count} linie anterioară nu este afișată",
-  "export.more_few": "{count} linii anterioare nu sunt afișate",
   "export.more_other": "{count} de linii anterioare nu sunt afișate",
+  "export.more_few": "{count} linii anterioare nu sunt afișate",
   "export.emptyTitle": "Nimic de exportat încă",
   "export.emptyText": "Odată ce se trimit mesaje în această conversație, apar aici ca jurnal.",
   "export.incText": "Fiecare mesaj, cu cine l-a trimis și când",
@@ -243,7 +250,7 @@ export const ro: Translation<typeof en> = {
   "report.introContact": "Ce nu este în regulă? Alegeți cel mai apropiat motiv. {name} nu este anunțat că ați raportat.",
   "report.introGroup": "Ce nu este în regulă? Alegeți cel mai apropiat motiv. Grupul nu este anunțat că l-ați raportat.",
   "report.reasonLabel": "Motiv",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Reclame nedorite, linkuri sau același mesaj repetat",
   "report.reason.scam": "Înșelătorie sau fraudă",
   "report.reason.scamText": "Cere bani, coduri sau parole ori se dă drept altcineva",
@@ -310,55 +317,51 @@ export const ro: Translation<typeof en> = {
   "delete.reportText": "Spuneți Parley ce nu este în regulă, apoi ștergeți conversația.",
   "delete.groupReport": "Raportați, părăsiți și ștergeți",
   "delete.groupReportText": "Spuneți Parley ce nu este în regulă înainte să plecați.",
-  "encryption.groupTitle": "Mesajele și apelurile sunt criptate cap-coadă",
-  "encryption.groupExplain": "Doar persoanele din acest grup le pot citi, asculta sau distribui. Nici măcar serverul Parley nu poate.",
-  "encryption.groupSealed": "Criptat cap-coadă",
-  "encryption.groupMessages": "Mesaje, fotografii, videoclipuri, mesaje vocale și documente",
-  "encryption.groupPolls": "Sondaje și locații distribuite",
-  "encryption.groupCalls": "Apeluri vocale și video",
-  "encryption.groupName": "Numele și descrierea grupului",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Notificări",
+  "notify.tone": "Tonul mesajelor",
+  "notify.default": "Implicit ({name})",
+  "notify.silent": "Silențios",
+  "notify.silentHint": "Fără sunet sau vibrație; alertele sosesc discret",
+  "notify.play": "Redați {name}",
+  "notify.vibrate": "Vibrație",
+  "notify.vibrateDefault": "Implicită",
+  "notify.vibrateOff": "Dezactivată",
+  "notify.vibrateShort": "Scurtă",
+  "notify.vibrateLong": "Lungă",
+  "notify.vibrateNone": "Acest dispozitiv nu vibrează pentru Parley. Alegerea se aplică în continuare pe telefonul dumneavoastră.",
+  "notify.vibrateHint": "Un mesaj din această conversație vibrează astfel cât timp Parley este deschis, iar alertele sale fac la fel acolo unde telefonul permite.",
+  "notify.summary": "{tone} · vibrație {vibration}",
+  "notify.note": "Doar pentru această conversație, pe toate dispozitivele dumneavoastră. Alertele primite când Parley este închis folosesc sunetul propriu al telefonului și sosesc discret când conversația este setată pe Silențios.",
+  "common.title_one": "{count} grup în comun",
+  "common.title_other": "{count} de grupuri în comun",
+  "common.title_few": "{count} grupuri în comun",
+  "common.none": "Niciun grup în comun",
+  "common.create": "Creați un grup cu {name}",
+  "common.all_one": "Vedeți {count}",
+  "common.all_other": "Vedeți toate ({count})",
+  "common.all_few": "Vedeți toate ({count})",
+  "common.less": "Afișați mai puține",
+  "common.justYou": "Dumneavoastră și {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "encryption.groupReactions": "Reacții",
+  "encryption.groupOpen": "Încă necriptate cap-coadă: fotografia grupului, cine face parte din grup și cine sunt administratorii, precum și ce mesaje sunt fixate (nu și ce spun acestea).",
+  "encryption.tabCode": "Cod",
+  "encryption.tabScan": "Scanare",
+  "encryption.qrLabel": "Numărul dumneavoastră de siguranță cu {name}, sub formă de cod QR",
+  "encryption.explainScan": "Scanați codul de pe telefonul lui {name} sau comparați numerele. Dacă se potrivesc, numai dumneavoastră doi puteți citi această conversație.",
+  "encryption.verified": "Verificat",
+  "encryption.unverify": "Ștergeți",
+  "encryption.markVerified": "Marcați ca verificat",
+  "encryption.pointCamera": "Îndreptați camera către codul de pe telefonul lui {name}",
+  "encryption.scanAgain": "Scanați din nou",
+  "encryption.scan.match": "Număr de siguranță verificat",
+  "encryption.scan.matchBody": "Se potrivește cu cel al lui {name}. Nimeni nu se află între dumneavoastră.",
+  "encryption.scan.mismatch": "Numerele nu se potrivesc",
+  "encryption.scan.mismatchBody": "Asigurați-vă că este codul din conversația lui {name} cu dumneavoastră. Dacă unul dintre dumneavoastră tocmai s-a conectat de pe un dispozitiv nou, închideți ecranul și deschideți-l din nou pe ambele telefoane.",
+  "encryption.scan.other": "Acesta nu este un număr de siguranță",
+  "encryption.scan.otherBody": "Cereți-i lui {name} să deschidă numărul de siguranță al conversației și să arate codul.",
+  "encryption.scan.noCamera": "Camera nu este disponibilă",
+  "encryption.scan.noCameraBody": "Permiteți accesul camerei pentru Parley sau comparați în schimb numerele cu {name}.",
 };

@@ -1218,10 +1218,11 @@ export async function groupSignal(callId: string, to: string, cipher: string): P
 // ----- Call links (lib/server/call-links.ts and the room in lib/server/calls.ts) -----
 
 // `approval`: "Require approval to join", so people who open the link wait until this person lets them in.
-export async function newCallLink(media: CallMedia, approval = false): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+// `until`: a link for an event lasts until a few hours after it ends instead of a day.
+export async function newCallLink(media: CallMedia, approval = false, until?: number): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await createLink(userId, media, approval === true);
+  return await createLink(userId, media, approval === true, typeof until === "number" ? until : undefined);
 }
 
 // The page behind a link, before joining.

@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const ga: Translation<typeof en> = {
-  privacyButton: "Príobháideacht an stádais",
-  newText: "Nuashonrú nua téacs",
+  "privacyButton": "Príobháideacht an stádais",
+  "newText": "Nuashonrú nua téacs",
   "mine.title": "Mo stádas",
   "mine.label_one": "Mo stádas, {count} nuashonrú",
   "mine.label_other": "Mo stádas, {count} nuashonrú",
@@ -12,33 +12,33 @@ export const ga: Translation<typeof en> = {
   "mine.summary_other": "{count} nuashonrú · {time}",
   "mine.tapToAdd": "Tapáil chun nuashonrú stádais a chur leis",
   "mine.addMore": "Cuir leis mo stádas",
-  recent: "Nuashonruithe le déanaí",
-  viewed: "Nuashonruithe feicthe",
-  muted: "Nuashonruithe ciúnaithe",
+  "recent": "Nuashonruithe le déanaí",
+  "viewed": "Nuashonruithe feicthe",
+  "muted": "Nuashonruithe ciúnaithe",
   "empty.title": "Níl aon nuashonruithe ó do theagmhálacha go fóill",
   "empty.text": "Roinn smaoineamh, grianghraf nó físeán gearr chun tosú.",
-  mute: "Ciúnaigh nuashonruithe",
-  unmute: "Bain an ciúnú de na nuashonruithe",
-  mutedToast: "Ciúnaíodh nuashonruithe {name}",
-  unmutedToast: "Baineadh an ciúnú de nuashonruithe {name}",
-  newUpdate: "Nuashonrú nua",
+  "mute": "Ciúnaigh nuashonruithe",
+  "unmute": "Bain an ciúnú de na nuashonruithe",
+  "mutedToast": "Ciúnaíodh nuashonruithe {name}",
+  "unmutedToast": "Baineadh an ciúnú de nuashonruithe {name}",
+  "newUpdate": "Nuashonrú nua",
   "tile.photo": "nuashonrú grianghraif",
   "tile.video": "nuashonrú físeáin",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} nuashonrú",
   "tile.labelMany_other": "{name}: {what}, {count} nuashonrú",
   "tile.more": "Tuilleadh do {name}",
   "audience.contacts": "Do theagmhálacha",
   "audience.except_one": "Do theagmhálacha ach {count} duine",
+  "audience.except_other": "Do theagmhálacha ach {count} duine",
   "audience.except_two": "Do theagmhálacha ach beirt",
   "audience.except_few": "Do theagmhálacha ach {count} dhuine",
   "audience.except_many": "Do theagmhálacha ach {count} nduine",
-  "audience.except_other": "Do theagmhálacha ach {count} duine",
   "audience.only_one": "Duine amháin",
+  "audience.only_other": "{count} duine amháin",
   "audience.only_two": "Beirt amháin",
   "audience.only_few": "{count} dhuine amháin",
   "audience.only_many": "{count} nduine amháin",
-  "audience.only_other": "{count} duine amháin",
   "audience.noOne": "Gan duine fós",
   "audience.change": "Athraigh",
   "compose.videoType": "Roinn físeán MP4, WebM nó QuickTime.",
@@ -75,16 +75,16 @@ export const ga: Translation<typeof en> = {
   "story.next": "An nuashonrú eile",
   "story.noViews": "Níl aon amharc fós",
   "story.views_one": "{count} amharc",
+  "story.views_other": "{count} amharc",
   "story.views_two": "{count} amharc",
   "story.views_few": "{count} amharc",
   "story.views_many": "{count} n-amharc",
-  "story.views_other": "{count} amharc",
   "story.reactions_one": "{count} freagra",
+  "story.reactions_other": "{count} freagra",
   "story.reactions_two": "{count} fhreagra",
   "story.reactions_few": "{count} fhreagra",
   "story.reactions_many": "{count} bhfreagra",
-  "story.reactions_other": "{count} freagra",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "Freagraí tapa",
   "story.reactWith": "Freagair le {emoji}",
   "story.moreReactions": "Tuilleadh freagraí",
@@ -97,10 +97,10 @@ export const ga: Translation<typeof en> = {
   "story.deleteBody": "Imíonn sé láithreach do gach duine a fheiceann é. Fanann freagraí a seoladh cheana ina gcomhráite.",
   "story.deleted": "Scriosadh an nuashonrú",
   "viewers.title_one": "Feicthe ag {count} duine",
+  "viewers.title_other": "Feicthe ag {count} duine",
   "viewers.title_two": "Feicthe ag beirt",
   "viewers.title_few": "Feicthe ag {count} dhuine",
   "viewers.title_many": "Feicthe ag {count} nduine",
-  "viewers.title_other": "Feicthe ag {count} duine",
   "viewers.views": "Féachtaí",
   "viewers.reactions": "Freagraí",
   "viewers.none": "Níor fhéach duine ar an nuashonrú seo go fóill.",
@@ -115,10 +115,10 @@ export const ga: Translation<typeof en> = {
   "privacy.onlySub": "Roinnte le {who}",
   "privacy.onlyEmpty": "Roghnaigh cé a fheiceann do nuashonruithe",
   "privacy.people_one": "{count} duine",
+  "privacy.people_other": "{count} duine",
   "privacy.people_two": "beirt",
   "privacy.people_few": "{count} dhuine",
   "privacy.people_many": "{count} nduine",
-  "privacy.people_other": "{count} duine",
   "privacy.sharedAll": "Roinntear an stádas le do theagmhálacha go léir",
   "privacy.hiddenFrom": "Stádas folaithe ó {who}",
   "privacy.sharedOnly": "Stádas roinnte le {who} amháin",
@@ -126,16 +126,16 @@ export const ga: Translation<typeof en> = {
   "privacy.note": "Baineann athruithe le nuashonruithe a roinneadh cheana freisin. Stopann duine nach bhfuil san áireamh ag feiceáil iad láithreach.",
   "privacy.exceptAll": "Feicfidh do theagmhálacha go léir do nuashonruithe",
   "privacy.exceptCount_one": "Ní fheicfidh {count} duine do nuashonruithe",
+  "privacy.exceptCount_other": "Ní fheicfidh {count} duine do nuashonruithe",
   "privacy.exceptCount_two": "Ní fheicfidh beirt do nuashonruithe",
   "privacy.exceptCount_few": "Ní fheicfidh {count} dhuine do nuashonruithe",
   "privacy.exceptCount_many": "Ní fheicfidh {count} nduine do nuashonruithe",
-  "privacy.exceptCount_other": "Ní fheicfidh {count} duine do nuashonruithe",
   "privacy.onlyNone": "Ní fheicfidh duine ar bith do nuashonruithe",
   "privacy.onlyCount_one": "Feicfidh {count} duine do nuashonruithe",
+  "privacy.onlyCount_other": "Feicfidh {count} duine do nuashonruithe",
   "privacy.onlyCount_two": "Feicfidh beirt do nuashonruithe",
   "privacy.onlyCount_few": "Feicfidh {count} dhuine do nuashonruithe",
   "privacy.onlyCount_many": "Feicfidh {count} nduine do nuashonruithe",
-  "privacy.onlyCount_other": "Feicfidh {count} duine do nuashonruithe",
   "privacy.hideFrom": "Folaigh an stádas ó…",
   "privacy.shareWith": "Roinn an stádas le…",
   "privacy.search": "Cuardaigh do theagmhálacha",
@@ -147,22 +147,11 @@ export const ga: Translation<typeof en> = {
   "mine.retryLabel": "Mo stádas: níor seoladh nuashonrú. Bain triail eile as",
   "mine.discard": "Caith an nuashonrú nár seoladh",
   "time.justNow": "Díreach anois",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "Dún gan roinnt",
-  "compose.emoji": "Emoji",
+  "compose.emoji": "Emoji", // en
   "compose.font": "Clófhoirm: {name}",
   "compose.backgrounds": "Cúlrianta",
-  "compose.audience": "Cé a fheiceann seo: {audience}",
-  "compose.tooLongTitle": "Tá an físeán seo {length}",
-  "compose.tooLongText": "Is féidir nuashonruithe físe a bheith suas le {max} soicind. Roghnaigh gearrthóg níos giorra.",
-  "compose.chooseAnother": "Roghnaigh físeán eile",
-  "font.sans": "Glan",
-  "font.serif": "Serif",
-  "font.hand": "Lámhscríbhneoireacht",
-  "font.condensed": "Comhdhlúite",
-  "font.mono": "Clóscríbhneoireacht",
-  "story.more": "Roghanna eile",
-  "story.message": "Seol teachtaireacht chuig {name}",
   "bg.teal": "Glasghorm",
   "bg.green": "Glas",
   "bg.blue": "Gorm",
@@ -176,98 +165,118 @@ export const ga: Translation<typeof en> = {
   "bg.slate": "Slinn",
   "bg.midnight": "Meán oíche",
   "bg.cream": "Uachtar",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "Cé a fheiceann seo: {audience}",
+  "compose.tooLongTitle": "Tá an físeán seo {length}",
+  "compose.tooLongText": "Is féidir nuashonruithe físe a bheith suas le {max} soicind. Roghnaigh gearrthóg níos giorra.",
+  "compose.chooseAnother": "Roghnaigh físeán eile",
+  "font.sans": "Glan",
+  "font.serif": "Serif", // en
+  "font.hand": "Lámhscríbhneoireacht",
+  "font.condensed": "Comhdhlúite",
+  "font.mono": "Clóscríbhneoireacht",
+  "story.more": "Roghanna eile",
+  "story.message": "Seol teachtaireacht chuig {name}",
+  "story.collageFrom_one": "Collage de {count} grianghraf ó {name}",
+  "story.collageFrom_other": "Collage de {count} grianghraf ó {name}",
+  "story.collageFrom_two": "Collage de {count} ghrianghraf ó {name}",
+  "story.collageFrom_few": "Collage de {count} ghrianghraf ó {name}",
+  "story.collageFrom_many": "Collage de {count} ngrianghraf ó {name}",
+  "tile.voice": "nuashonrú gutha",
+  "tile.collage": "nuashonrú collage",
+  "compose.removeLink": "Bain réamhamharc an naisc",
+  "compose.videoSmaller": "Thart ar {size} tar éis é a laghdú",
+  "mention.list": "Daoine le lua",
+  "mention.add": "Luaigh duine éigin",
+  "mention.you": "Luaigh thú",
+  "mention.alert": "Luaigh {name} thú ina stádas",
+  "mention.alertBody": "Nuashonrú stádais",
+  "reshare.from": "Athroinnte ó {name}",
+  "reshare.button": "Athroinn",
+  "reshare.failed": "Níorbh fhéidir an nuashonrú sin a oscailt chun é a athroinnt.",
+  "reshare.gone": "Níl an nuashonrú sin ar fáil a thuilleadh.",
+  "sticker.add": "Cuir ceist nó suirbhé leis",
+  "sticker.title": "Cuir greamán leis",
+  "sticker.editTitle": "Athraigh an greamán",
+  "sticker.remove": "Bain an greamán",
+  "sticker.kind": "Greamán",
+  "sticker.question": "Ceist",
+  "sticker.poll": "Suirbhé",
+  "sticker.questionDefault": "Fiafraigh dom aon rud",
+  "sticker.questionLabel": "Do cheist",
+  "sticker.questionNote": "Tagann freagraí chugat mar fhreagraí príobháideacha i do chomhráite. Ní fheiceann aon duine eile iad.",
+  "sticker.pollQuestion": "Cuir ceist",
+  "sticker.pollNote": "Ní fheiceann ach tusa na torthaí agus cé a vótáil do cad. Tá na vótaí criptithe ó cheann go ceann.",
+  "sticker.answerPlaceholder": "Scríobh rud éigin…",
+  "sticker.answerLabel": "Freagair ceist {name}",
+  "sticker.answerSend": "Seol freagra",
+  "sticker.answerSent": "Seolta chuig {name}",
+  "sticker.answersToChats": "Tagann freagraí chuig do chomhráite",
+  "sticker.votes_one": "{count} vóta",
+  "sticker.votes_other": "{count} vóta",
+  "sticker.votes_two": "{count} vóta",
+  "sticker.votes_few": "{count} vóta",
+  "sticker.votes_many": "{count} vóta",
+  "sticker.votesFor_one": "{count} vóta",
+  "sticker.votesFor_other": "{count} vóta",
+  "sticker.votesFor_two": "{count} vóta",
+  "sticker.votesFor_few": "{count} vóta",
+  "sticker.votesFor_many": "{count} vóta",
+  "sticker.noVotes": "Níl aon vóta ann go fóill",
+  "sticker.onlyOwner": "Ní fheiceann ach {name} na torthaí",
+  "sticker.onlyYou": "Ní fheicfidh ach tusa na torthaí",
+  "sticker.results": "Torthaí an tsuirbhé",
+  "sticker.votersFor": "Cé a vótáil do {option}",
+  "sticker.voted": "Vótáil tú do {option}",
+  "voice.title": "Nuashonrú nua gutha",
+  "voice.record": "Taifead nuashonrú gutha",
+  "voice.prompt": "Abair rud éigin",
+  "voice.hint": "Suas le {max} soicind",
+  "voice.start": "Tosaigh ag taifeadadh",
+  "voice.stop": "Stop ag taifeadadh",
+  "voice.recording": "Ag taifeadadh…",
+  "voice.ready": "Éist leis arís, ansin roinn",
+  "voice.again": "Taifead arís",
+  "voice.play": "Seinn",
+  "voice.pause": "Cuir ar sos",
+  "voice.share": "Roinn an nuashonrú gutha",
+  "collage.open": "Déan collage",
+  "collage.title": "Collage nua",
+  "collage.layouts": "Leaganacha",
+  "collage.layout.2-cols": "Taobh le taobh",
+  "collage.layout.2-rows": "Ceann os cionn an chinn eile",
+  "collage.layout.3-top": "Ceann mór, dhá cheann thíos",
+  "collage.layout.3-rows": "Trí shraith",
+  "collage.layout.3-side": "Ceann ard, dhá cheann lena thaobh",
+  "collage.layout.4-grid": "Eangach de cheithre cinn",
+  "collage.layout.4-top": "Ceann mór, trí cinn thíos",
+  "collage.layout.4-rows": "Ceithre shraith",
+  "collage.layout.5-split": "Dhá cheann thuas, trí cinn thíos",
+  "collage.layout.5-top": "Ceann mór, ceithre cinn thíos",
+  "collage.layout.6-grid": "Dhá cheann trasna, trí cinn síos",
+  "collage.layout.6-tall": "Trí cinn trasna, dhá cheann síos",
+  "collage.photo": "Grianghraf {n} as {count}",
+  "collage.swap": "Malartaigh leis an gcéad ghrianghraf eile",
+  "collage.remove": "Bain an grianghraf seo amach",
+  "collage.add": "Cuir grianghraif leis",
+  "collage.share": "Roinn an collage",
+  "collage.tooMany": "Is féidir suas le {max} grianghraf a bheith i gcollage.",
+  "collage.needTwo": "Roghnaigh {min} go {max} grianghraf do collage.",
   "strip.yourStory": "Do scéal",
   "empty.addStory": "Cuir scéal leis",
   "story.replyPill": "Seol teachtaireacht",
   "story.seenBy": "Feicthe ag",
   "compose.tools": "Uirlisí scéil",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Ceol",
+  "music.add": "Cuir ceol leis",
+  "music.change": "Ceol: {title}. Athraigh é",
+  "music.remove": "Bain an ceol",
+  "music.choose": "Roghnaigh amhrán",
+  "music.chooseNote": "Ón gceol ar do ghuthán nó ar do ríomhaire. Seinntear na 15 soicind a roghnaíonn tú le do nuashonrú.",
+  "music.tooBig": "Tá an comhad sin rómhór. Roghnaigh amhrán faoi bhun 60 MB.",
+  "music.unreadable": "Ní féidir an comhad sin a sheinm. Roghnaigh amhrán eile.",
+  "music.listen": "Éist",
+  "music.stop": "Stad",
+  "music.part": "An chuid den amhrán a sheinntear",
+  "music.dragNote": "Tarraing feadh an amhráin chun na 15 soicind a sheinntear a roghnú.",
+  "music.another": "Roghnaigh ceann eile",
 };

@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const ptPT: Translation<typeof en> = {
-  gone: "Esta conversa já não existe.",
-  lockedChat: "Conversa bloqueada",
-  groupInfo: "Informações do grupo",
-  contactInfo: "Informações do contacto",
-  channelInfo: "Informações do canal",
-  backToChat: "Voltar à conversa",
-  them: "eles",
-  admin: "Administrador",
-  memberAdmin: "{name}, administrador",
-  members_one: "{count} membro",
-  members_other: "{count} membros",
+  "gone": "Esta conversa já não existe.",
+  "lockedChat": "Conversa bloqueada",
+  "groupInfo": "Informações do grupo",
+  "contactInfo": "Informações do contacto",
+  "channelInfo": "Informações do canal",
+  "backToChat": "Voltar à conversa",
+  "them": "eles",
+  "admin": "Administrador",
+  "memberAdmin": "{name}, administrador",
+  "members_one": "{count} membro",
+  "members_other": "{count} membros",
   "subtitle.group_one": "Grupo · {count} membro",
   "subtitle.group_other": "Grupo · {count} membros",
   "subtitle.channel_one": "Canal · {count} membro",
   "subtitle.channel_other": "Canal · {count} membros",
-  partOf: "Parte de {name}",
-  editName: "Editar nome do grupo",
-  editDescription: "Editar descrição do grupo",
+  "partOf": "Parte de {name}",
+  "editName": "Editar nome do grupo",
+  "editDescription": "Editar descrição do grupo",
   "description.add": "Adicionar descrição do grupo",
   "description.addHint": "Diga às pessoas para que serve o grupo",
-  groupName: "Nome do grupo",
-  groupDescription: "Descrição do grupo",
-  descriptionLabel: "Descrição",
-  descriptionHint: "Todos os membros do grupo veem a descrição, bem como quem abrir a respetiva ligação de convite.",
+  "groupName": "Nome do grupo",
+  "groupDescription": "Descrição do grupo",
+  "descriptionLabel": "Descrição",
+  "descriptionHint": "Todos os membros do grupo veem a descrição, bem como quem abrir a respetiva ligação de convite.",
   "photo.updated": "Foto do grupo atualizada",
   "photo.removed": "Foto do grupo removida",
   "action.audio": "Áudio",
   "action.video": "Vídeo",
   "action.schedule": "Agendar",
   "action.addPeople": "Adicionar pessoas",
-  addNoMatch: "Ninguém no Parley corresponde à pesquisa.",
-  added: "{name} adicionado",
-  addedSomeone: "Adicionado",
-  shortcutAdded: "Atalho adicionado às Conversas",
-  shortcutHint: "Aparece no topo das Conversas",
-  disappearingAfter: "Após {length}",
-  permissions: "Permissões do grupo",
-  export: "Exportar conversa",
+  "addNoMatch": "Ninguém no Parley corresponde à pesquisa.",
+  "added": "{name} adicionado",
+  "addedSomeone": "Adicionado",
+  "shortcutAdded": "Atalho adicionado às Conversas",
+  "shortcutHint": "Aparece no topo das Conversas",
+  "disappearingAfter": "Após {length}",
+  "permissions": "Permissões do grupo",
+  "export": "Exportar conversa",
   "joinApproval.title": "Aprovar novos membros",
   "joinApproval.onHint": "As pessoas que entram com a ligação aguardam que um administrador as aprove.",
   "joinApproval.offHint": "Qualquer pessoa com a ligação de convite pode entrar.",
@@ -52,8 +52,8 @@ export const ptPT: Translation<typeof en> = {
   "privacy.onHint": "A exportação, o reencaminhamento e a gravação de multimédia estão desativados aqui.",
   "privacy.offHint": "Impedir a exportação, o reencaminhamento e a gravação de multimédia desta conversa.",
   "privacy.adminsOnly": "Só os administradores podem alterar isto.",
-  exported: "Conversa exportada",
-  exportFile: "{name} - exportação da conversa.txt",
+  "exported": "Conversa exportada",
+  "exportFile": "{name} - exportação da conversa.txt",
   "media.title": "Multimédia, ligações e documentos",
   "media.none": "Ainda não foram partilhadas fotos",
   "media.photos_one": "{count} foto",
@@ -71,6 +71,13 @@ export const ptPT: Translation<typeof en> = {
   "encryption.explain": "Compare estes números com {name} no respetivo telemóvel. Se coincidirem, só vocês os dois podem ler esta conversa.",
   "encryption.working": "A calcular o número…",
   "encryption.failed": "Não foi possível calcular o número. Tente novamente daqui a pouco.",
+  "encryption.groupTitle": "As mensagens e as chamadas são encriptadas de ponta a ponta",
+  "encryption.groupExplain": "Só as pessoas deste grupo as podem ler, ouvir ou partilhar. Nem mesmo o servidor do Parley pode.",
+  "encryption.groupSealed": "Encriptado de ponta a ponta",
+  "encryption.groupMessages": "Mensagens, fotos, vídeos, mensagens de voz e documentos",
+  "encryption.groupPolls": "Sondagens e localizações partilhadas",
+  "encryption.groupCalls": "Chamadas de voz e vídeo",
+  "encryption.groupName": "O nome e a descrição do grupo",
   "block.title": "Bloquear {name}?",
   "block.body": "Não poderão enviar-se mensagens nem ligar-se, e não verão as atualizações um do outro.",
   "block.action": "Bloquear",
@@ -178,7 +185,7 @@ export const ptPT: Translation<typeof en> = {
   "media.emptyDocsText": "Os documentos partilhados nesta conversa aparecem aqui.",
   "media.emptyLinks": "Ainda não há ligações",
   "media.emptyLinksText": "As ligações enviadas nesta conversa aparecem aqui.",
-  starredNone: "Nenhuma",
+  "starredNone": "Nenhuma",
   "bannerView": "Ver o banner de {name}",
   "section.chat": "Definições da conversa",
   "section.privacy": "Privacidade e segurança",
@@ -236,7 +243,7 @@ export const ptPT: Translation<typeof en> = {
   "report.introContact": "O que está errado? Escolha o motivo mais próximo. {name} não é informado de que o denunciou.",
   "report.introGroup": "O que está errado? Escolha o motivo mais próximo. O grupo não é informado de que o denunciou.",
   "report.reasonLabel": "Motivo",
-  "report.reason.spam": "Spam",
+  "report.reason.spam": "Spam", // en
   "report.reason.spamText": "Anúncios ou ligações indesejados, ou a mesma mensagem repetida várias vezes",
   "report.reason.scam": "Burla ou fraude",
   "report.reason.scamText": "Pede dinheiro, códigos ou palavras-passe, ou finge ser outra pessoa",
@@ -303,55 +310,51 @@ export const ptPT: Translation<typeof en> = {
   "delete.reportText": "Diga ao Parley o que está errado e, depois, elimine a conversa.",
   "delete.groupReport": "Denunciar, sair e eliminar",
   "delete.groupReportText": "Diga ao Parley o que está errado antes de sair.",
-  "encryption.groupTitle": "As mensagens e as chamadas são encriptadas de ponta a ponta",
-  "encryption.groupExplain": "Só as pessoas deste grupo as podem ler, ouvir ou partilhar. Nem mesmo o servidor do Parley pode.",
-  "encryption.groupSealed": "Encriptado de ponta a ponta",
-  "encryption.groupMessages": "Mensagens, fotos, vídeos, mensagens de voz e documentos",
-  "encryption.groupPolls": "Sondagens e localizações partilhadas",
-  "encryption.groupCalls": "Chamadas de voz e vídeo",
-  "encryption.groupName": "O nome e a descrição do grupo",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Notificações",
+  "notify.tone": "Toque de mensagem",
+  "notify.default": "Predefinido ({name})",
+  "notify.silent": "Silencioso",
+  "notify.silentHint": "Sem som nem vibração; os alertas chegam em silêncio",
+  "notify.play": "Reproduzir {name}",
+  "notify.vibrate": "Vibração",
+  "notify.vibrateDefault": "Predefinida",
+  "notify.vibrateOff": "Desativada",
+  "notify.vibrateShort": "Curta",
+  "notify.vibrateLong": "Longa",
+  "notify.vibrateNone": "Este dispositivo não vibra para o Parley. A escolha continua a aplicar-se no seu telemóvel.",
+  "notify.vibrateHint": "Uma mensagem nesta conversa vibra assim enquanto o Parley estiver aberto, e os respetivos alertas também, quando o telemóvel o permitir.",
+  "notify.summary": "{tone} · vibração {vibration}",
+  "notify.note": "Apenas para esta conversa, em todos os seus dispositivos. Os alertas com o Parley fechado usam o som do próprio telemóvel e chegam em silêncio quando a conversa está definida como Silencioso.",
+  "common.title_one": "{count} grupo em comum",
+  "common.title_other": "{count} grupos em comum",
+  "common.title_many": "{count} de grupos em comum",
+  "common.none": "Nenhum grupo em comum",
+  "common.create": "Criar grupo com {name}",
+  "common.all_one": "Ver {count}",
+  "common.all_other": "Ver todos ({count})",
+  "common.all_many": "Ver todos ({count})",
+  "common.less": "Mostrar menos",
+  "common.justYou": "Você e {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Reações",
+  "encryption.groupOpen": "Ainda não encriptados de ponta a ponta: a foto do grupo, quem está no grupo e quem são os administradores, e que mensagens estão afixadas (não o que dizem).",
+  "encryption.tabCode": "Código",
+  "encryption.tabScan": "Digitalizar",
+  "encryption.qrLabel": "O seu número de segurança com {name}, como código QR",
+  "encryption.explainScan": "Digitalize o código no telemóvel de {name} ou compare os números. Se coincidirem, só vocês os dois podem ler esta conversa.",
+  "encryption.verified": "Verificado",
+  "encryption.unverify": "Limpar",
+  "encryption.markVerified": "Marcar como verificado",
+  "encryption.pointCamera": "Aponte para o código no telemóvel de {name}",
+  "encryption.scanAgain": "Digitalizar novamente",
+  "encryption.scan.match": "Número de segurança verificado",
+  "encryption.scan.matchBody": "Coincide com o de {name}. Ninguém está entre vocês os dois.",
+  "encryption.scan.mismatch": "Os números não coincidem",
+  "encryption.scan.mismatchBody": "Confirme que é o código da conversa de {name} consigo. Se um de vocês acabou de iniciar sessão num dispositivo novo, feche isto e volte a abri-lo nos dois telemóveis.",
+  "encryption.scan.other": "Isso não é um número de segurança",
+  "encryption.scan.otherBody": "Peça a {name} que abra o número de segurança da conversa e mostre o código.",
+  "encryption.scan.noCamera": "A câmara não está disponível",
+  "encryption.scan.noCameraBody": "Permita a câmara para o Parley ou compare antes os números com {name}.",
 };

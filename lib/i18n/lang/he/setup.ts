@@ -14,12 +14,12 @@ export const he: Translation<typeof en> = {
   "alerts.title": "לקבל התראות?",
   "alerts.text": "כדי שלא תפספס הודעה או שיחה.",
   "step.alerts": "התראות",
-  label: "הגדרת Parley",
-  labelAgain: "הגדר את Parley שוב",
-  close: "סגור הגדרה",
-  skipSetup: "דלג על ההגדרה",
-  finish: "סיום",
-  progress: "שלב {step} מתוך {total}",
+  "label": "הגדרת Parley",
+  "labelAgain": "הגדר את Parley שוב",
+  "close": "סגור הגדרה",
+  "skipSetup": "דלג על ההגדרה",
+  "finish": "סיום",
+  "progress": "שלב {step} מתוך {total}",
   "stepper.done": "{step}: הושלם. חזור אליו",
   "stepper.current": "{step}: השלב הנוכחי",
   "stepper.next": "{step}: עדיין לא",
@@ -27,7 +27,7 @@ export const he: Translation<typeof en> = {
   "alerts.list": "יישלחו אליך התראות על:",
   "alerts.messages": "הודעות חדשות, בצ'אט אישי ובקבוצות",
   "alerts.calls": "שיחות נכנסות ושיחות שלא נענו",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "תזכורות שהגדרת להודעות ולשיחות",
   "alerts.turningOn": "מפעיל…",
   "alerts.turnOn": "הפעל התראות",
   "alerts.notNow": "לא עכשיו",
@@ -47,6 +47,6 @@ export const he: Translation<typeof en> = {
   "alerts.deniedText": "כדי לקבל התראות, אפשר התראות לאתר הזה בהגדרות הדפדפן, ואז הפעל אותן בהגדרות ← התראות. Parley עובד גם בלעדיהן.",
   "alerts.unsupportedTitle": "הדפדפן הזה לא יכול להציג התראות",
   "alerts.unsupportedText": "Parley עובד בלעדיהן. ב-iPhone ו-iPad, הוסף את Parley למסך הבית, פתח אותו משם, והפעל התראות בהגדרות ← התראות.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "מייבא את הצ'אטים שלך…",
+  "alerts.noneOn": "שלושתן כבויות, ולכן Parley לא יבקש התראות במכשיר הזה.",
 };

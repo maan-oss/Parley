@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const lo: Translation<typeof en> = {
-  privacyButton: "ຄວາມເປັນສ່ວນຕົວຂອງສະຖານະ",
-  newText: "ອັບເດດຂໍ້ຄວາມໃໝ່",
+  "privacyButton": "ຄວາມເປັນສ່ວນຕົວຂອງສະຖານະ",
+  "newText": "ອັບເດດຂໍ້ຄວາມໃໝ່",
   "mine.title": "ສະຖານະຂອງຂ້ອຍ",
   "mine.label_one": "ສະຖານະຂອງຂ້ອຍ, {count} ອັບເດດ",
   "mine.label_other": "ສະຖານະຂອງຂ້ອຍ, {count} ອັບເດດ",
@@ -12,19 +12,19 @@ export const lo: Translation<typeof en> = {
   "mine.summary_other": "{count} ອັບເດດ · {time}",
   "mine.tapToAdd": "ແຕະເພື່ອເພີ່ມອັບເດດສະຖານະ",
   "mine.addMore": "ເພີ່ມໃສ່ສະຖານະຂອງຂ້ອຍ",
-  recent: "ອັບເດດລ່າສຸດ",
-  viewed: "ອັບເດດທີ່ເບິ່ງແລ້ວ",
-  muted: "ອັບເດດທີ່ປິດສຽງ",
+  "recent": "ອັບເດດລ່າສຸດ",
+  "viewed": "ອັບເດດທີ່ເບິ່ງແລ້ວ",
+  "muted": "ອັບເດດທີ່ປິດສຽງ",
   "empty.title": "ຍັງບໍ່ມີອັບເດດຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
   "empty.text": "ແບ່ງປັນຄວາມຄິດ, ຮູບ ຫຼື ວິດີໂອສັ້ນເພື່ອເລີ່ມຕົ້ນ.",
-  mute: "ປິດສຽງອັບເດດ",
-  unmute: "ເປີດສຽງອັບເດດ",
-  mutedToast: "ປິດອັບເດດຂອງ {name} ແລ້ວ",
-  unmutedToast: "ເປີດອັບເດດຂອງ {name} ແລ້ວ",
-  newUpdate: "ອັບເດດໃໝ່",
+  "mute": "ປິດສຽງອັບເດດ",
+  "unmute": "ເປີດສຽງອັບເດດ",
+  "mutedToast": "ປິດອັບເດດຂອງ {name} ແລ້ວ",
+  "unmutedToast": "ເປີດອັບເດດຂອງ {name} ແລ້ວ",
+  "newUpdate": "ອັບເດດໃໝ່",
   "tile.photo": "ອັບເດດຮູບ",
   "tile.video": "ອັບເດດວິດີໂອ",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}, {count} ອັບເດດ",
   "tile.labelMany_other": "{name}: {what}, {count} ອັບເດດ",
   "tile.more": "ເພີ່ມເຕີມຂອງ {name}",
@@ -72,7 +72,7 @@ export const lo: Translation<typeof en> = {
   "story.views_other": "ການເບິ່ງ {count} ຄັ້ງ",
   "story.reactions_one": "ປະຕິກິລິຍາ {count} ຄັ້ງ",
   "story.reactions_other": "ປະຕິກິລິຍາ {count} ຄັ້ງ",
-  "story.viewsAndReactions": "{views}, {reactions}",
+  "story.viewsAndReactions": "{views}, {reactions}", // en
   "story.quick": "ປະຕິກິລິຍາດ່ວນ",
   "story.reactWith": "ໃຊ້ປະຕິກິລິຍາ {emoji}",
   "story.moreReactions": "ປະຕິກິລິຍາອື່ນໆ",
@@ -123,22 +123,11 @@ export const lo: Translation<typeof en> = {
   "mine.retryLabel": "ສະຖານະຂອງຂ້ອຍ: ອັບເດດສົ່ງບໍ່ສຳເລັດ. ລອງໃໝ່",
   "mine.discard": "ຍົກເລີກອັບເດດທີ່ສົ່ງບໍ່ສຳເລັດ",
   "time.justNow": "ຫາກໍ່ຜ່ານມາ",
-  "time.dayAt": "{day}, {time}",
+  "time.dayAt": "{day}, {time}", // en
   "compose.close": "ປິດໂດຍບໍ່ແບ່ງປັນ",
   "compose.emoji": "ອີໂມຈິ",
   "compose.font": "ຟອນ: {name}",
   "compose.backgrounds": "ພື້ນຫຼັງ",
-  "compose.audience": "ໃຜສາມາດເຫັນອັນນີ້: {audience}",
-  "compose.tooLongTitle": "ວິດີໂອນີ້ຍາວ {length}",
-  "compose.tooLongText": "ອັບເດດວິດີໂອສາມາດຍາວໄດ້ສູງສຸດ {max} ວິນາທີ. ກະລຸນາເລືອກຄລິບທີ່ສັ້ນກວ່າ.",
-  "compose.chooseAnother": "ເລືອກວິດີໂອອື່ນ",
-  "font.sans": "ທຳມະດາ",
-  "font.serif": "Serif",
-  "font.hand": "ລາຍມື",
-  "font.condensed": "ບີບແຄບ",
-  "font.mono": "ພິມດີດ",
-  "story.more": "ຕົວເລືອກເພີ່ມເຕີມ",
-  "story.message": "ສົ່ງຂໍ້ຄວາມຫາ {name}",
   "bg.teal": "ສີຂຽວອົມຟ້າ",
   "bg.green": "ສີຂຽວ",
   "bg.blue": "ສີຟ້າ",
@@ -152,98 +141,109 @@ export const lo: Translation<typeof en> = {
   "bg.slate": "ສີເທົາອົມຟ້າ",
   "bg.midnight": "ສີຟ້າເຂັ້ມ",
   "bg.cream": "ສີຄີມ",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "ໃຜສາມາດເຫັນອັນນີ້: {audience}",
+  "compose.tooLongTitle": "ວິດີໂອນີ້ຍາວ {length}",
+  "compose.tooLongText": "ອັບເດດວິດີໂອສາມາດຍາວໄດ້ສູງສຸດ {max} ວິນາທີ. ກະລຸນາເລືອກຄລິບທີ່ສັ້ນກວ່າ.",
+  "compose.chooseAnother": "ເລືອກວິດີໂອອື່ນ",
+  "font.sans": "ທຳມະດາ",
+  "font.serif": "ເຊີຣິຟ",
+  "font.hand": "ລາຍມື",
+  "font.condensed": "ບີບແຄບ",
+  "font.mono": "ພິມດີດ",
+  "story.more": "ຕົວເລືອກເພີ່ມເຕີມ",
+  "story.message": "ສົ່ງຂໍ້ຄວາມຫາ {name}",
+  "story.collageFrom_one": "ຮູບຕັດຕໍ່ {count} ຮູບຈາກ {name}",
+  "story.collageFrom_other": "ຮູບຕັດຕໍ່ {count} ຮູບຈາກ {name}",
+  "tile.voice": "ອັບເດດສຽງ",
+  "tile.collage": "ອັບເດດຮູບຕັດຕໍ່",
+  "compose.removeLink": "ລຶບຕົວຢ່າງລິ້ງອອກ",
+  "compose.videoSmaller": "ປະມານ {size} ເມື່ອເຮັດໃຫ້ນ້ອຍລົງ",
+  "mention.list": "ຄົນທີ່ຈະກ່າວເຖິງ",
+  "mention.add": "ກ່າວເຖິງບາງຄົນ",
+  "mention.you": "ກ່າວເຖິງທ່ານ",
+  "mention.alert": "{name} ກ່າວເຖິງທ່ານໃນສະຖານະຂອງເຂົາເຈົ້າ",
+  "mention.alertBody": "ອັບເດດສະຖານະ",
+  "reshare.from": "ແບ່ງປັນຕໍ່ຈາກ {name}",
+  "reshare.button": "ແບ່ງປັນຕໍ່",
+  "reshare.failed": "ບໍ່ສາມາດເປີດອັບເດດນັ້ນເພື່ອແບ່ງປັນຕໍ່ໄດ້.",
+  "reshare.gone": "ອັບເດດນັ້ນບໍ່ມີແລ້ວ.",
+  "sticker.add": "ເພີ່ມຄຳຖາມ ຫຼື ແບບສຳຫຼວດ",
+  "sticker.title": "ເພີ່ມສະຕິກເກີ",
+  "sticker.editTitle": "ປ່ຽນສະຕິກເກີ",
+  "sticker.remove": "ລຶບສະຕິກເກີ",
+  "sticker.kind": "ສະຕິກເກີ",
+  "sticker.question": "ຄຳຖາມ",
+  "sticker.poll": "ແບບສຳຫຼວດ",
+  "sticker.questionDefault": "ຖາມຫຍັງກໍໄດ້",
+  "sticker.questionLabel": "ຄຳຖາມຂອງທ່ານ",
+  "sticker.questionNote": "ຄຳຕອບຈະສົ່ງມາຫາທ່ານເປັນການຕອບກັບສ່ວນຕົວໃນແຊັດຂອງທ່ານ. ຄົນອື່ນຈະບໍ່ເຫັນ.",
+  "sticker.pollQuestion": "ຖາມຄຳຖາມ",
+  "sticker.pollNote": "ມີແຕ່ທ່ານທີ່ເຫັນຜົນ ແລະ ເຫັນວ່າໃຜໂຫວດຫຍັງ. ການໂຫວດຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ.",
+  "sticker.answerPlaceholder": "ພິມບາງຢ່າງ…",
+  "sticker.answerLabel": "ຕອບຄຳຖາມຂອງ {name}",
+  "sticker.answerSend": "ສົ່ງຄຳຕອບ",
+  "sticker.answerSent": "ສົ່ງຫາ {name} ແລ້ວ",
+  "sticker.answersToChats": "ຄຳຕອບຈະມາທີ່ແຊັດຂອງທ່ານ",
+  "sticker.votes_one": "{count} ໂຫວດ",
+  "sticker.votes_other": "{count} ໂຫວດ",
+  "sticker.votesFor_one": "{count} ໂຫວດ",
+  "sticker.votesFor_other": "{count} ໂຫວດ",
+  "sticker.noVotes": "ຍັງບໍ່ມີການໂຫວດ",
+  "sticker.onlyOwner": "ມີແຕ່ {name} ທີ່ເຫັນຜົນ",
+  "sticker.onlyYou": "ມີແຕ່ທ່ານທີ່ຈະເຫັນຜົນ",
+  "sticker.results": "ຜົນແບບສຳຫຼວດ",
+  "sticker.votersFor": "ໃຜໂຫວດໃຫ້ {option}",
+  "sticker.voted": "ທ່ານໂຫວດໃຫ້ {option}",
+  "voice.title": "ອັບເດດສຽງໃໝ່",
+  "voice.record": "ບັນທຶກອັບເດດສຽງ",
+  "voice.prompt": "ເວົ້າບາງຢ່າງ",
+  "voice.hint": "ສູງສຸດ {max} ວິນາທີ",
+  "voice.start": "ເລີ່ມບັນທຶກ",
+  "voice.stop": "ຢຸດບັນທຶກ",
+  "voice.recording": "ກຳລັງບັນທຶກ…",
+  "voice.ready": "ຟັງຄືນກ່ອນ ແລ້ວຈຶ່ງແບ່ງປັນ",
+  "voice.again": "ບັນທຶກໃໝ່",
+  "voice.play": "ຫຼິ້ນ",
+  "voice.pause": "ຢຸດຊົ່ວຄາວ",
+  "voice.share": "ແບ່ງປັນອັບເດດສຽງ",
+  "collage.open": "ສ້າງຮູບຕັດຕໍ່",
+  "collage.title": "ຮູບຕັດຕໍ່ໃໝ່",
+  "collage.layouts": "ໂຄງຮ່າງ",
+  "collage.layout.2-cols": "ຂ້າງກັນ",
+  "collage.layout.2-rows": "ເທິງ ແລະ ລຸ່ມ",
+  "collage.layout.3-top": "ໃຫຍ່ໜຶ່ງຮູບ, ນ້ອຍສອງຮູບດ້ານລຸ່ມ",
+  "collage.layout.3-rows": "ສາມແຖວ",
+  "collage.layout.3-side": "ສູງໜຶ່ງຮູບ, ອີກສອງຮູບຢູ່ຂ້າງ",
+  "collage.layout.4-grid": "ຕາຕະລາງສີ່ຊ່ອງ",
+  "collage.layout.4-top": "ໃຫຍ່ໜຶ່ງຮູບ, ນ້ອຍສາມຮູບດ້ານລຸ່ມ",
+  "collage.layout.4-rows": "ສີ່ແຖວ",
+  "collage.layout.5-split": "ສອງຮູບດ້ານເທິງ, ສາມຮູບດ້ານລຸ່ມ",
+  "collage.layout.5-top": "ໃຫຍ່ໜຶ່ງຮູບ, ນ້ອຍສີ່ຮູບດ້ານລຸ່ມ",
+  "collage.layout.6-grid": "ສອງຮູບຕໍ່ແຖວ, ສາມແຖວ",
+  "collage.layout.6-tall": "ສາມຮູບຕໍ່ແຖວ, ສອງແຖວ",
+  "collage.photo": "ຮູບທີ {n} ຈາກ {count}",
+  "collage.swap": "ສະຫຼັບກັບຮູບຖັດໄປ",
+  "collage.remove": "ເອົາຮູບນີ້ອອກ",
+  "collage.add": "ເພີ່ມຮູບ",
+  "collage.share": "ແບ່ງປັນຮູບຕັດຕໍ່",
+  "collage.tooMany": "ຮູບຕັດຕໍ່ມີໄດ້ສູງສຸດ {max} ຮູບ.",
+  "collage.needTwo": "ເລືອກ {min} ຫາ {max} ຮູບສຳລັບຮູບຕັດຕໍ່.",
   "strip.yourStory": "ສະຕໍຣີຂອງທ່ານ",
   "empty.addStory": "ເພີ່ມສະຕໍຣີ",
   "story.replyPill": "ສົ່ງຂໍ້ຄວາມ",
   "story.seenBy": "ເບິ່ງໂດຍ",
   "compose.tools": "ເຄື່ອງມືສະຕໍຣີ",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "ເພງ",
+  "music.add": "ເພີ່ມເພງ",
+  "music.change": "ເພງ: {title}. ປ່ຽນເພງ",
+  "music.remove": "ລຶບເພງ",
+  "music.choose": "ເລືອກເພງ",
+  "music.chooseNote": "ຈາກເພງໃນໂທລະສັບ ຫຼື ຄອມພິວເຕີຂອງທ່ານ. ຊ່ວງ 15 ວິນາທີທີ່ທ່ານເລືອກຈະຫຼິ້ນພ້ອມກັບອັບເດດຂອງທ່ານ.",
+  "music.tooBig": "ໄຟລ໌ນັ້ນໃຫຍ່ເກີນໄປ. ເລືອກເພງທີ່ມີຂະໜາດບໍ່ເກີນ 60 MB.",
+  "music.unreadable": "ຫຼິ້ນໄຟລ໌ນັ້ນບໍ່ໄດ້. ເລືອກເພງອື່ນ.",
+  "music.listen": "ຟັງ",
+  "music.stop": "ຢຸດ",
+  "music.part": "ຊ່ວງຂອງເພງທີ່ຈະຫຼິ້ນ",
+  "music.dragNote": "ລາກຕາມເພງເພື່ອເລືອກຊ່ວງ 15 ວິນາທີທີ່ຈະຫຼິ້ນ.",
+  "music.another": "ເລືອກເພງອື່ນ",
 };

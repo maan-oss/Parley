@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const et: Translation<typeof en> = {
-  "new.chooseContacts": "Vali kontaktid",
-  "new.checkContacts_one": "Kontrolli {count} kontakt",
-  "new.checkContacts_other": "Kontrolli {count} kontakti",
-  "new.noNumbers": "Ühelgi teie kontaktil ei ole numbrit.",
-  "new.contactsDenied": "Parley vajab juurdepääsu teie kontaktidele. Lubage see telefoni seadetes.",
   "imported": "Imporditud vestlused",
+  "new.scanQr": "Skanni QR-kood",
+  "new.scanQrHint": "Saatke kellelegi sõnum, skannides tema koodi",
+  "contactLink.message": "Saada sõnum",
+  "contactLink.opening": "Avamine…",
+  "contactLink.notNow": "Mitte praegu",
+  "contactLink.self": "See on teie enda QR-kood. Inimesed skannivad seda, et teile sõnum saata.",
+  "contactLink.signedOut": "Kontaktile {name} sõnumi saatmiseks logige Parleysse sisse.",
+  "contactLink.invalidTitle": "See QR-kood ei kehti enam",
+  "contactLink.invalidText": "See võib olla lähtestatud. Küsige inimeselt tema praegust koodi või linki.",
+  "contactLink.openParley": "Ava Parley",
   "new.fromContacts": "Telefoni kontaktidest",
   "new.fromContactsHint": "Kontrollige oma kontaktide numbreid",
   "new.importing": "Kontrollimine…",
   "new.importNote": "Parley kontrollib neid numbreid ühe korra ja ei salvesta neist ühtegi.",
   "new.importNone": "Ükski neist numbritest ei ole Parley’is.",
-  title: "Vestlused",
-  backToChats: "Tagasi vestlustesse",
-  archived: "Arhiveeritud",
-  locked: "Lukustatud vestlused",
-  starred: "Tärnitud sõnumid",
-  newChat: "Uus vestlus",
-  messageYourself: "Saada sõnum endale",
-  messageYourselfHint: "Märkmed ja meeldetuletused endale",
-  hideList: "Peida vestlused",
-  showList: "Näita vestlusi",
-  lockAgain: "Lukusta vestlused uuesti",
-  lockedHidden: "Lukustatud vestlused on uuesti peidetud",
-  lockedNote: "Need on vestluste loendist ja otsingust peidetud, kuni avate need oma PIN-koodiga. Nende teavitustes ei kuvata nimesid ega teksti.",
-  lockedNew: "Lukustatud vestlused, uued sõnumid",
-  typing: "kirjutab",
-  typingNames_one: "{names} kirjutab",
-  typingNames_other: "{names} kirjutavad",
-  recording: "salvestab häält",
-  recordingNames_one: "{names} salvestab häält",
-  recordingNames_other: "{names} salvestavad häält",
-  mentionYou: "@teie",
-  mentioned: "Mainis teid",
-  unread_one: "{count} lugemata",
-  unread_other: "{count} lugemata",
-  unreadMuted_one: "{count} lugemata, vaigistatud",
-  unreadMuted_other: "{count} lugemata, vaigistatud",
-  selected_one: "{count} valitud",
-  selected_other: "{count} valitud",
+  "new.chooseContacts": "Vali kontaktid",
+  "new.checkContacts_one": "Kontrolli {count} kontakt",
+  "new.checkContacts_other": "Kontrolli {count} kontakti",
+  "new.noNumbers": "Ühelgi teie kontaktil ei ole numbrit.",
+  "new.contactsDenied": "Parley vajab juurdepääsu teie kontaktidele. Lubage see telefoni seadetes.",
+  "title": "Vestlused",
+  "backToChats": "Tagasi vestlustesse",
+  "archived": "Arhiveeritud",
+  "locked": "Lukustatud vestlused",
+  "starred": "Tärnitud sõnumid",
+  "newChat": "Uus vestlus",
+  "messageYourself": "Saada sõnum endale",
+  "messageYourselfHint": "Märkmed ja meeldetuletused endale",
+  "hideList": "Peida vestlused",
+  "showList": "Näita vestlusi",
+  "lockAgain": "Lukusta vestlused uuesti",
+  "lockedHidden": "Lukustatud vestlused on uuesti peidetud",
+  "lockedNote": "Need on vestluste loendist ja otsingust peidetud, kuni avate need oma PIN-koodiga. Nende teavitustes ei kuvata nimesid ega teksti.",
+  "lockedNew": "Lukustatud vestlused, uued sõnumid",
+  "typing": "kirjutab",
+  "typingNames_one": "{names} kirjutab",
+  "typingNames_other": "{names} kirjutavad",
+  "recording": "salvestab häält",
+  "recordingNames_one": "{names} salvestab häält",
+  "recordingNames_other": "{names} salvestavad häält",
+  "recordingVideo": "salvestab videot",
+  "recordingVideoNames_one": "{names} salvestab videot",
+  "recordingVideoNames_other": "{names} salvestavad videot",
+  "mentionYou": "@teie",
+  "mentioned": "Mainis teid",
+  "unread_one": "{count} lugemata",
+  "unread_other": "{count} lugemata",
+  "unreadMuted_one": "{count} lugemata, vaigistatud",
+  "unreadMuted_other": "{count} lugemata, vaigistatud",
+  "selected_one": "{count} valitud",
+  "selected_other": "{count} valitud",
   "filter.label": "Filtreeri vestlusi",
   "filter.all": "Kõik",
   "filter.unread": "Lugemata",
   "filter.groups": "Grupid",
   "filter.personal": "Isiklikud",
+  "filter.favorites": "Lemmikud",
+  "favorites.title": "Lemmikud",
+  "favorites.add": "Lisa lemmikutesse",
+  "favorites.remove": "Eemalda lemmikutest",
+  "favorites.added": "{name} lisati lemmikutesse",
+  "favorites.removed": "{name} eemaldati lemmikutest",
+  "favorites.full": "Lemmikud on täis ({max}). Eemaldage kõigepealt üks.",
+  "favorites.edit": "Muuda lemmikuid",
+  "favorites.editNote": "Teie valitud inimesed ja grupid teie järjekorras. Need kuvatakse vestluste all jaotises Lemmikud ja kõnede ülaosas. Liigutamiseks lohistage käepidemest.",
+  "favorites.none": "Lemmikuid pole veel",
+  "favorites.noneHint": "Lisage inimesed ja grupid, kellega kõige rohkem räägite, et nendeni ühe puudutusega jõuda.",
+  "favorites.emptyText": "Lisage vestlused, mida avate kõige sagedamini, ja need ootavad siin teie järjekorras.",
+  "favorites.emptyAction": "Lisa lemmikuid",
+  "favorites.addTitle": "Lisa lemmikutesse",
+  "favorites.addMore": "Lisa inimesi või gruppe",
+  "favorites.addOne": "Lisa {name}",
+  "favorites.search": "Otsi vestlusi",
+  "favorites.noMatch": "Rohkem lisatavaid vestlusi pole",
+  "favorites.count": "{shown} / {max}",
+  "favorites.move": "Liiguta: {name}",
+  "favorites.removeOne": "Eemalda {name} lemmikutest",
+  "favorites.group": "Grupp",
+  "favorites.person": "Kontakt",
+  "favorites.rowTitle": "Lemmik",
+  "favorites.rowHint": "Kuvatakse lemmikute all",
   "folders.new": "Uus kaust",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Muuda kausta",
   "folders.name": "Kausta nimi",
   "folders.chats": "Selles kaustas olevad vestlused",
@@ -95,11 +140,11 @@ export const et: Translation<typeof en> = {
   "desktop.title": "Parley töölaual",
   "desktop.hint": "Alustamiseks valige vestlus. Kõigi vestluste ja sõnumite otsimiseks vajutage {keys}.",
   "desktop.signedIn": "Sisse logitud kui {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Tühik",
   "new.search": "Nimi, kasutajanimi või telefoninumber",
   "new.broadcastHint": "Üks sõnum, mis saadetakse igale inimesele eraldi",
@@ -122,7 +167,7 @@ export const et: Translation<typeof en> = {
   "group.created": "Grupp „{name}“ on loodud",
   "starredEmpty.title": "Tärnitud sõnumeid pole",
   "starredEmpty.text": "Vajutage sõnumit ja hoidke, seejärel valige „Lisa tärn“. See ilmub siia.",
-  starredUnstar: "Eemalda tärn",
+  "starredUnstar": "Eemalda tärn",
   "nav.label": "Peamine",
   "nav.chats": "Vestlused",
   "nav.people": "Inimesed",
@@ -131,7 +176,7 @@ export const et: Translation<typeof en> = {
   "nav.calls": "Kõned",
   "nav.settings": "Seaded",
   "nav.updatesNew": "{label}, uusi olekuid",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Teie profiil",
   "nav.search": "Otsi (Ctrl K)",
   "nav.themeLight": "Teema: hele",
@@ -140,6 +185,9 @@ export const et: Translation<typeof en> = {
   "connection.connecting": "Ühendamine…",
   "connection.waiting": "Ootan võrku",
   "connection.back": "Ühendatud",
+  "update.ready": "Värskendus on valmis",
+  "update.restart": "Taaskäivita",
+  "update.later": "Mitte praegu",
   "nav.unread_one": "{label}, {count} lugemata sõnum",
   "nav.unread_other": "{label}, {count} lugemata sõnumit",
   "palette.placeholder": "Otsi vestlusi ja sõnumeid",
@@ -147,7 +195,7 @@ export const et: Translation<typeof en> = {
   "palette.fromYou": "Teie: {text}",
   "palette.contact": "Kontakt",
   "palette.group": "Grupp",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Miski ei vasta päringule „{query}“.",
   "palette.move": "liiguta",
   "palette.open": "ava",
@@ -155,18 +203,20 @@ export const et: Translation<typeof en> = {
   "alert.locked": "Uus sõnum lukustatud vestluses",
   "alert.newMessage": "Uus sõnum",
   "alert.mentioned": "{name} mainis teid vestluses {chat}",
-  "alert.fromSender": "{name}: {text}",
+  "alert.fromSender": "{name}: {text}", // en
   "refreshed": "Kõik on ajakohane",
   "search.archived": "Otsi arhiveeritud vestlustest",
   "search.messages": "Sõnumid",
+  "search.groupsInCommon": "Ühised grupid",
+  "search.withNames": "Koos: {names}",
   "swipe.mute": "Vaigista",
   "swipe.unmute": "Tühista vaigistus",
   "swipe.read": "Loetud",
   "swipe.unread": "Lugemata",
-  archivedKeep: "Need vestlused jäävad arhiivi ka siis, kui tulevad uued sõnumid.",
-  archivedReturn: "Vestlus tuleb uue sõnumi saabudes tagasi vestluste hulka.",
+  "archivedKeep": "Need vestlused jäävad arhiivi ka siis, kui tulevad uued sõnumid.",
+  "archivedReturn": "Vestlus tuleb uue sõnumi saabudes tagasi vestluste hulka.",
   "palette.recent": "Hiljutised vestlused",
-  resizeList: "Muuda vestluste loendi suurust",
+  "resizeList": "Muuda vestluste loendi suurust",
   "empty.showAll": "Näita kõiki vestlusi",
   "feedback.title": "Teata veast",
   "feedback.intro": "Kirjeldage, mis läks valesti",
@@ -196,135 +246,92 @@ export const et: Translation<typeof en> = {
   "nav.theme": "Teema",
   "nav.themeLightShort": "Hele",
   "nav.themeDarkShort": "Tume",
-  "recordingVideo": "salvestab videot",
-  "recordingVideoNames_one": "{names} salvestab videot",
-  "recordingVideoNames_other": "{names} salvestavad videot",
-  "new.scanQr": "Skanni QR-kood",
-  "new.scanQrHint": "Saatke kellelegi sõnum, skannides tema koodi",
-  "contactLink.message": "Saada sõnum",
-  "contactLink.opening": "Avamine…",
-  "contactLink.notNow": "Mitte praegu",
-  "contactLink.self": "See on teie enda QR-kood. Inimesed skannivad seda, et teile sõnum saata.",
-  "contactLink.signedOut": "Kontaktile {name} sõnumi saatmiseks logige Parleysse sisse.",
-  "contactLink.invalidTitle": "See QR-kood ei kehti enam",
-  "contactLink.invalidText": "See võib olla lähtestatud. Küsige inimeselt tema praegust koodi või linki.",
-  "contactLink.openParley": "Ava Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Sõnumitaotlused",
+  "requests.row_one": "Sõnumitaotlused, {count} ootel",
+  "requests.row_other": "Sõnumitaotlused, {count} ootel",
+  "requests.note": "Sõnumid inimestelt, kes ei ole teie kontaktide hulgas. Need ei tee häält ja saatja ei tea, et olete need lugenud, enne kui nõustute.",
+  "requests.search": "Otsi taotlusi",
+  "requests.empty": "Sõnumitaotlusi pole",
+  "requests.accept": "Nõustu",
+  "requests.delete": "Kustuta",
+  "requests.block": "Blokeeri",
+  "requests.report": "Teata",
+  "requests.accepted": "{name} viidi vestlustesse",
+  "requests.deleted": "Taotlus kustutatud",
+  "requests.blocked": "{name} blokeeritud",
+  "requests.blockTitle": "Kas blokeerida {name}?",
+  "requests.blockBody": "Ta ei saa teile enam sõnumeid saata ega helistada ning see taotlus kustutatakse.",
+  "requests.panel": "Sõnumitaotlus",
+  "requests.notContact": "{name} ei ole teie kontaktide hulgas",
+  "requests.noGroups": "Ühiseid gruppe pole",
+  "requests.oneGroup": "Olete mõlemad grupis {name}",
+  "requests.groups_one": "{count} ühine grupp",
+  "requests.groups_other": "{count} ühist gruppi",
+  "requests.explain": "Ta ei tea, et olete tema sõnumid lugenud, enne kui nõustute. Vastamine tähendab samuti nõustumist.",
+  "requests.scam": "Võimalik pettus",
+  "requests.addedBy": "Lisas {name} · Puudutage ülevaatamiseks",
+  "requests.reviewGroup": "Ootab teie ülevaatust",
+  "reminder.alertTitle": "Meeldetuletus",
+  "reminder.alertBody": "Palusite endale sõnumi kohta meelde tuletada",
+  "reminder.menu": "Tuleta meelde",
+  "reminder.menuSet": "Meeldetuletus · {when}",
+  "reminder.title": "Tuleta see sõnum meelde",
+  "reminder.inHour": "1 tunni pärast",
+  "reminder.tonight": "Täna õhtul",
+  "reminder.tomorrow": "Homme hommikul",
+  "reminder.custom": "Vali päev ja kellaaeg",
+  "reminder.setAt": "Tuleta meelde {when}",
+  "reminder.setFor": "Meeldetuletus määratud: {when}",
+  "reminder.tomorrowAt": "Homme, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Eemalda meeldetuletus",
+  "reminder.removed": "Meeldetuletus eemaldatud",
+  "reminder.badTime": "Valige aeg alates ühest minutist kuni aasta kaugusele.",
+  "reminder.note": "Seda meeldetuletust näete ainult teie. See, millega see seotud on, on teie seadmetes krüptitud: Parley server hoiab ainult seda, millal teile meelde tuletada.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} vestluses {chat}: {text}",
+  "reminder.from": "Sõnum kasutajalt {name}",
+  "reminder.fromIn": "Sõnum kasutajalt {name} vestluses {chat}",
+  "reminder.yours": "Teie sõnum",
+  "reminder.yoursIn": "Teie sõnum vestluses {chat}",
+  "reminder.open": "Mine sõnumi juurde",
+  "reminder.dismiss": "Loobu meeldetuletusest",
+  "reminder.gone": "Seda sõnumit ei ole enam vestluses",
+  "reminder.set": "Meeldetuletus määratud",
+  "alerts.off": "Töölauateavitused on väljas",
+  "alerts.dismiss": "Sulge",
+  "select.start": "Vali vestlused",
+  "select.count": "{count} valitud",
+  "select.cancel": "Tühista valik",
+  "select.bar": "Valitud vestluste toimingud",
+  "select.read": "Märgi loetuks",
+  "select.archive": "Arhiveeri",
+  "select.favourite": "Lisa lemmikuks",
+  "select.unfavourite": "Eemalda lemmikutest",
+  "select.mute": "Vaigista",
+  "select.unmute": "Tühista vaigistus",
+  "select.delete": "Kustuta",
+  "select.deleteTitle": "Kas kustutada valitud vestlused?",
+  "select.deleteBody": "Need eemaldatakse teie vestluste loendist koos sõnumitega. Kui nende hulgas on grupp, lahkutakse sellest kõigepealt.",
+  "select.deleteAction": "Kustuta vestlused",
+  "folders.addTo": "Lisa kausta",
+  "folders.addToRow": "Vali sellele vestlusele kaust",
+  "folders.addToHint": "Märkige kaustad, mille all see vestlus peaks kuvatama.",
+  "folders.addToNone": "Teil pole veel ühtegi kausta. Looge kaust ja lisage see vestlus sinna.",
+  "folders.saved": "Kaustad salvestatud",
+  "select.marked_one": "{count} vestlus märgiti loetuks",
+  "select.marked_other": "{count} vestlust märgiti loetuks",
+  "select.archived_one": "{count} vestlus arhiveeriti",
+  "select.archived_other": "{count} vestlust arhiveeriti",
+  "select.deleted_one": "{count} vestlus kustutati",
+  "select.deleted_other": "{count} vestlust kustutati",
+  "select.muted_one": "{count} vestlus vaigistati",
+  "select.muted_other": "{count} vestlust vaigistati",
+  "select.unmuted_one": "{count} vestluse vaigistus tühistati",
+  "select.unmuted_other": "{count} vestluse vaigistust tühistati",
+  "select.favourited_one": "{count} vestlus lisati lemmikutesse",
+  "select.favourited_other": "{count} vestlust lisati lemmikutesse",
+  "select.unfavourited_one": "{count} vestlus eemaldati lemmikutest",
+  "select.unfavourited_other": "{count} vestlust eemaldati lemmikutest",
+  "alert.reacted": "Reageeris teie sõnumile",
 };

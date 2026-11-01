@@ -2,14 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ca: Translation<typeof en> = {
-  "appLock.biometric": "Desbloqueja amb l’empremta digital o la cara",
-  "appLock.useBiometric": "Fes servir l’empremta digital o la cara",
-  "appLock.biometricReason": "Desbloqueja Parley",
-  "import.media.clear": "Esborra el contingut multimèdia",
-  "import.media.clearTitle": "Vols esborrar el contingut multimèdia de tots els teus dispositius?",
-  "import.media.clearText": "Les imatges, els vídeos i els fitxers d'aquest xat se suprimiran de tots els teus dispositius. Els missatges es mantindran.",
-  "import.media.clearConfirm": "Esborra el contingut multimèdia",
-  "import.media.cleared": "Contingut multimèdia esborrat",
   "import.contacts.title": "Contactes d'un fitxer",
   "import.contacts.text": "Utilitza un fitxer de contactes (.vcf) del teu telèfon, d'iCloud o de Google Contacts.",
   "import.contacts.choose": "Tria un fitxer de contactes",
@@ -54,18 +46,8 @@ export const ca: Translation<typeof en> = {
   "import.how.title": "Com exportar",
   "import.how.whatsapp": "A WhatsApp, obre el xat i tria Exporta el xat. Tria Inclou el contingut multimèdia per importar fotos i notes de veu, i després desa el fitxer.",
   "import.how.telegram": "A Telegram Desktop, tria Exporta l'historial del xat i tria JSON. Després tria aquest fitxer aquí.",
-  "chats.showUpdates": "Mostra les actualitzacions",
-  "chats.showUpdatesOn": "Les actualitzacions apareixen a la llista de xats",
-  "chats.showUpdatesOff": "Les actualitzacions estan amagades de la llista de xats",
-  "notify.testAlert": "Envia una alerta de prova",
-  "notify.testAlertSub": "Envia una a cadascun dels teus dispositius",
-  "notify.testAlertOff": "Activa abans les alertes de dalt",
-  "notify.testAlertSend": "Envia",
-  "notify.testSent": "Alerta de prova enviada. Hauria d'arribar en pocs segons.",
-  "notify.testNone": "Encara no hi ha cap dispositiu configurat per a les alertes.",
-  "notify.testBody": "Les alertes funcionen en aquest dispositiu.",
   "privacy.messagesQuestion": "Qui pot enviar-li missatges",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "Si algú no pot enviar-li missatges, se l’avisa quan intenta començar un xat.",
   "privacy.noMessagesSub": "Ningú no pot començar un xat amb vostè",
   "backup.sub": "Guardi els missatges en un fitxer que només obre la seva contrasenya",
   "backup.saveTitle": "Desa una còpia de seguretat",
@@ -83,14 +65,135 @@ export const ca: Translation<typeof en> = {
   "backup.restoring": "Restaurant…",
   "backup.restored_one": "S’ha restaurat {count} missatge. S’està tornant a carregar…",
   "backup.restored_other": "S’han restaurat {count} missatges. S’està tornant a carregar…",
-  back: "Torna a la configuració",
-  title: "Configuració",
+  "section.chatBackup": "Còpia de seguretat dels xats",
+  "chatBackup.row": "Còpia de seguretat dels xats",
+  "chatBackup.rowOff": "Desactivada",
+  "chatBackup.rowLast": "Última còpia: {when}",
+  "chatBackup.rowNone": "Activada; la primera còpia encara no ha acabat",
+  "chatBackup.offTitle": "Faci una còpia de seguretat dels xats",
+  "chatBackup.offBody": "Recuperi els seus missatges si perd o canvia de telèfon, sense necessitat de cap altre dispositiu. Només la seva clau de recuperació o clau d’accés pot obrir la còpia de seguretat. Parley no pot.",
+  "chatBackup.turnOn": "Activa la còpia de seguretat",
+  "chatBackup.onTitle": "Els seus xats tenen còpia de seguretat",
+  "chatBackup.noneYetTitle": "La còpia de seguretat està activada",
+  "chatBackup.noneYet": "La primera còpia de seguretat encara no ha acabat.",
+  "chatBackup.lastBackup": "Última còpia de seguretat",
+  "chatBackup.size": "Mida",
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Feta en aquest dispositiu",
+  "chatBackup.madeOn": "Feta a {device}",
+  "chatBackup.otherDevice": "{device} fa les seves còpies de seguretat. Faci una còpia ara perquè es facin en aquest dispositiu.",
+  "chatBackup.deviceGone": "El dispositiu que feia les còpies de seguretat ha tancat la sessió. Faci una còpia ara per continuar des d’aquest dispositiu.",
+  "chatBackup.olderOnServer": "El servidor de Parley mostra una còpia més antiga que l’última feta per aquest dispositiu, de manera que ara toca fer-ne una de nova.",
+  "chatBackup.backUpNow": "Fes una còpia ara",
+  "chatBackup.preparing": "Xifrant els seus missatges…",
+  "chatBackup.backingUp": "Fent la còpia de seguretat… {percent}",
+  "chatBackup.sent": "{size} enviats, xifrats d’extrem a extrem",
+  "chatBackup.finishing": "Acabant…",
+  "chatBackup.doneToast": "S’ha fet la còpia de seguretat dels seus xats.",
+  "chatBackup.settings": "Còpia de seguretat",
+  "chatBackup.frequency": "Fes còpies automàticament",
+  "chatBackup.daily": "Cada dia",
+  "chatBackup.dailySub": "Un cop al dia, mentre Parley és obert",
+  "chatBackup.weekly": "Cada setmana",
+  "chatBackup.weeklySub": "Un cop a la setmana, mentre Parley és obert",
+  "chatBackup.monthly": "Cada mes",
+  "chatBackup.monthlySub": "Un cop al mes, mentre Parley és obert",
+  "chatBackup.off": "Desactivada",
+  "chatBackup.offSub": "Només quan toca Fes una còpia ara",
+  "chatBackup.videos": "Inclou els vídeos",
+  "chatBackup.videosOn": "Els vídeos es reprodueixen en un telèfon nou",
+  "chatBackup.videosOff": "Els vídeos queden bloquejats en un telèfon nou",
+  "chatBackup.wifi": "Fes còpies només amb Wi-Fi",
+  "chatBackup.wifiOn": "Les còpies automàtiques esperen una xarxa Wi-Fi",
+  "chatBackup.wifiOff": "Les còpies automàtiques també fan servir dades mòbils",
+  "chatBackup.settingsNote": "Una còpia de seguretat conté el text dels missatges i les claus de les fotos, els vídeos i els documents. Els fitxers en si es queden xifrats al servidor de Parley, de manera que la còpia es manté petita.",
+  "chatBackup.protection": "Xifratge d’extrem a extrem",
+  "chatBackup.byKey": "Protegida amb una clau de recuperació",
+  "chatBackup.byKeySub": "S’obre amb la seva clau de 64 dígits",
+  "chatBackup.byPasskey": "Protegida amb una clau d’accés",
+  "chatBackup.byPasskeySub": "S’obre amb l’empremta, la cara o el bloqueig de pantalla",
+  "chatBackup.protectionNote": "Parley no pot obrir la còpia de seguretat ni restablir-ne la clau. Sense la clau o la clau d’accés, la còpia no es pot restaurar.",
+  "chatBackup.changeTitle": "Canvia la protecció",
+  "chatBackup.changeKey": "Canvia la clau de recuperació",
+  "chatBackup.changeKeySub": "Obtingui una clau nova. L’antiga deixa de funcionar.",
+  "chatBackup.usePasskey": "Utilitza una clau d’accés",
+  "chatBackup.usePasskeySub": "Desbloquegi-la amb l’empremta, la cara o el bloqueig de pantalla",
+  "chatBackup.useKey": "Utilitza una clau de recuperació",
+  "chatBackup.useKeySub": "Una clau de 64 dígits que funciona en qualsevol telèfon",
+  "chatBackup.changeNote": "La còpia de seguretat es torna a xifrar de seguida. La protecció antiga deixa de funcionar quan s’ha acabat.",
+  "chatBackup.restoreRow": "Restaura des d’una còpia de seguretat",
+  "chatBackup.restoreRowSub": "Recuperi en aquest dispositiu els missatges de la còpia de seguretat",
+  "chatBackup.fileGroup": "Fitxer de còpia de seguretat",
+  "chatBackup.fileRow": "Fitxer de còpia de seguretat",
+  "chatBackup.turnOff": "Desactiva la còpia de seguretat",
+  "chatBackup.turnOffSub": "Elimina la còpia de seguretat del servidor de Parley",
+  "chatBackup.turnOffTitle": "Vol desactivar la còpia de seguretat dels xats?",
+  "chatBackup.turnOffBody": "La còpia de seguretat s’elimina ara del servidor de Parley. Els missatges dels seus dispositius es mantenen.",
+  "chatBackup.turnOffAction": "Desactiva",
+  "chatBackup.turnedOff": "La còpia de seguretat dels xats està desactivada. S’ha eliminat la còpia.",
+  "chatBackup.protectTitle": "Protegeixi la còpia de seguretat",
+  "chatBackup.protectBody": "Triï què obre la còpia de seguretat. Parley no pot obrir-la ni restablir-la per vostè.",
+  "chatBackup.passkeyOption": "Clau d’accés",
+  "chatBackup.passkeyOptionSub": "L’empremta, la cara o el bloqueig de pantalla. Ideal si les seves claus d’accés passen amb vostè a un telèfon nou.",
+  "chatBackup.passkeyNo": "Aquest navegador no pot bloquejar una còpia de seguretat amb una clau d’accés.",
+  "chatBackup.keyOption": "Clau de recuperació de 64 dígits",
+  "chatBackup.keyOptionSub": "Anoti-la o desi-la en un gestor de contrasenyes. Funciona en qualsevol telèfon.",
+  "chatBackup.recommended": "Recomanat",
+  "chatBackup.continue": "Continua",
+  "chatBackup.keyTitle": "La seva clau de recuperació",
+  "chatBackup.keyBody": "Anoti-la o desi-la en un lloc segur, lluny d’aquest telèfon. La necessitarà per restaurar els xats, i Parley no pot tornar-la a mostrar.",
+  "chatBackup.keyAria": "Clau de recuperació, 16 grups de 4 dígits",
+  "chatBackup.copy": "Copia",
+  "chatBackup.copied": "Clau copiada. Enganxi-la en un lloc segur.",
+  "chatBackup.download": "Desa com a fitxer",
+  "chatBackup.saved": "Ja l’he desada",
+  "chatBackup.group": "Grup {n}",
+  "chatBackup.groupDigits": "Grup {n}: {digits}",
+  "chatBackup.confirmTitle": "Confirmi la clau",
+  "chatBackup.confirmBody": "Escrigui els grups {a} i {b} de la clau de recuperació, per assegurar-se que la té.",
+  "chatBackup.confirmWrong": "No coincideix amb la clau. Comprovi aquests dos grups i torni-ho a provar.",
+  "chatBackup.showAgain": "Mostra la clau",
+  "chatBackup.confirm": "Activa la còpia de seguretat",
+  "chatBackup.confirmChange": "Utilitza la clau nova",
+  "chatBackup.passkeyWaiting": "Utilitzi la clau d’accés per bloquejar la còpia de seguretat…",
+  "chatBackup.passkeyName": "Còpia de seguretat dels xats",
+  "chatBackup.keyFileTitle": "Còpia de seguretat dels xats de Parley: clau de recuperació de @{handle}",
+  "chatBackup.keyFileNote": "Guardi-ho en un lloc segur, lluny del telèfon. Obre la còpia de seguretat dels xats, i Parley no la pot restablir.",
+  "chatBackup.restoreTitle": "Restauri els seus xats",
+  "chatBackup.restoreFrom": "Còpia de seguretat de {when}",
+  "chatBackup.restoreSize": "{size}, feta a {device}",
+  "chatBackup.restoreBody": "Introdueixi la clau de recuperació que va desar en activar la còpia de seguretat.",
+  "chatBackup.restorePasskeyBody": "Aquesta còpia de seguretat està bloquejada amb una clau d’accés. Utilitzi-la per restaurar els xats.",
+  "chatBackup.keyLabel": "Clau de recuperació",
+  "chatBackup.keyPlaceholder": "64 dígits",
+  "chatBackup.keyCount": "{count} de 64 dígits",
+  "chatBackup.restore": "Restaura",
+  "chatBackup.restorePasskey": "Restaura amb clau d’accés",
+  "chatBackup.notNow": "Ara no",
+  "chatBackup.checking": "Comprovant la clau…",
+  "chatBackup.downloading": "{got} de {total}",
+  "chatBackup.restoring": "Restaurant… {percent}",
+  "chatBackup.restoredTitle": "Xats restaurats",
+  "chatBackup.restored_one": "S’ha recuperat {count} missatge de la còpia de seguretat.",
+  "chatBackup.restored_other": "S’han recuperat {count} missatges de la còpia de seguretat.",
+  "chatBackup.restored_many": "S’han recuperat {count} de missatges de la còpia de seguretat.",
+  "chatBackup.restoredNone": "Tot el que hi havia a la còpia de seguretat ja era en aquest dispositiu.",
+  "chatBackup.restoredNote": "Un missatge que hagi arribat després de {when} mostra «S’espera aquest missatge» fins que toqui Torna a demanar, de manera que el telèfon del remitent el torni a enviar.",
+  "chatBackup.close": "Fet",
+  "chatBackup.unlockTitle": "Fes la còpia des d’aquest dispositiu",
+  "chatBackup.unlockBody": "Introdueixi la clau de recuperació una vegada perquè aquest dispositiu pugui fer les còpies de seguretat.",
+  "chatBackup.unlockPasskeyBody": "Utilitzi la clau d’accés una vegada perquè aquest dispositiu pugui fer les còpies de seguretat.",
+  "chatBackup.unlock": "Continua",
+  "chatBackup.unlockPasskey": "Utilitza la clau d’accés",
+  "chatBackup.offerOther": "També pot aprovar aquest dispositiu des d’un telèfon o ordinador que tingui la sessió iniciada.",
+  "back": "Torna a la configuració",
+  "title": "Configuració",
   "section.account": "Compte",
   "section.privacy": "Privadesa",
   "section.devices": "Dispositius enllaçats",
   "section.chats": "Xats",
   "section.notifications": "Notificacions",
-  "section.appearance": "Appearance preferences", // en
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Accessibilitat",
   "section.storage": "Les seves dades",
   "section.help": "Ajuda i informació",
@@ -127,6 +230,26 @@ export const ca: Translation<typeof en> = {
   "profile.hint": "Toqui el seu nom, la seva línia o la seva imatge de capçalera per canviar-los.",
   "profile.bannerUpdated": "Imatge de capçalera actualitzada",
   "profile.bannerRemoved": "Imatge de capçalera eliminada",
+  "qr.open": "Codi QR",
+  "qr.title": "Codi QR",
+  "qr.mine": "El meu codi",
+  "qr.scan": "Escaneja un codi",
+  "qr.contact": "Contacte de Parley",
+  "qr.codeLabel": "Codi QR per enviar un missatge a {name} a Parley",
+  "qr.private": "El seu codi QR és privat. Qualsevol persona amb qui el comparteixi el pot escanejar per enviar-li missatges, encara que només els seus contactes li’n puguin enviar.",
+  "qr.copyLink": "Copia l’enllaç",
+  "qr.copied": "Enllaç copiat",
+  "qr.shareText": "Envia un missatge a {name} a Parley",
+  "qr.reset": "Restableix el codi QR",
+  "qr.resetTitle": "Vol restablir el codi QR?",
+  "qr.resetBody": "El seu codi QR i el seu enllaç actuals deixaran de funcionar. Qui els tingui necessitarà el seu codi nou.",
+  "qr.resetAction": "Restableix",
+  "qr.resetDone": "Codi QR restablert",
+  "qr.pointCamera": "Apunti la càmera a un codi QR de Parley",
+  "qr.scanHint": "Escanegi el codi QR de Parley d’algú per veure qui és i enviar-li un missatge.",
+  "qr.fromPhoto": "Escaneja des d’una foto",
+  "qr.scanAgain": "Torna a escanejar",
+  "qr.reading": "Llegint la foto…",
   "bump.open": "Toca per compartir",
   "bump.title": "Toca per compartir",
   "bump.listenTitle": "Toqui els telèfons junts",
@@ -183,7 +306,7 @@ export const ca: Translation<typeof en> = {
   "twoStep.passwordLabel": "Contrasenya per desactivar la verificació en dos passos",
   "twoStep.turnOff": "Desactiva",
   "twoStep.turnOffButton": "Desactiva la verificació en dos passos",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "Afegeixi aquesta clau a una aplicació d’autenticació i introdueixi el codi de sis dígits que mostra.",
   "twoStep.copyKey": "Copia la clau de configuració",
   "twoStep.keyCopied": "Clau de configuració copiada",
   "twoStep.codePlaceholder": "Codi de 6 dígits",
@@ -215,17 +338,27 @@ export const ca: Translation<typeof en> = {
   "visibility.nobody": "Ningú",
   "privacy.lastSeen": "Última connexió",
   "privacy.lastSeenQuestion": "Qui pot veure quan va estar en línia per última vegada",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "Si tria Ningú, tampoc podrà veure l’última connexió dels altres.",
   "privacy.photo": "Foto de perfil",
   "privacy.photoQuestion": "Qui pot veure la seva foto de perfil",
   "privacy.about": "Informació",
   "privacy.aboutQuestion": "Qui pot veure la seva línia d’informació",
   "privacy.groups": "Grups",
   "privacy.groupsQuestion": "Qui pot afegir-lo a grups",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "Qui no pugui afegir-lo li pot enviar un enllaç per unir-se al grup.",
   "privacy.calls": "Trucades",
+  "privacy.callFiltering": "Trucades de persones desconegudes",
+  "privacy.callFilteringNote": "Les trucades dels seus contactes sempre sonen.",
+  "privacy.filterNever": "Sona com sempre",
+  "privacy.filterNeverSub": "Les trucades de qualsevol persona que pugui trucar-lo sonen normalment.",
+  "privacy.filterAsk": "Pregunta per què truquen",
+  "privacy.filterAskSub": "Diuen qui són i per què truquen abans que soni.",
   "privacy.silenceCalls": "Silencia les trucades de desconeguts",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "No sonen i apareixen com a trucades perdudes.",
+  "privacy.protectIp": "Protegeix l’adreça IP a les trucades",
+  "privacy.protectIpSub": "Les trucades passen pel relé de Parley, de manera que la seva adreça IP queda amagada.",
+  "privacy.cameraEffects": "Permet els efectes de càmera",
+  "privacy.cameraEffectsSub": "Filtres i fons a les videotrucades.",
   "privacy.messages": "Missatges",
   "privacy.readReceipts": "Confirmacions de lectura",
   "privacy.readReceiptsSub": "Marques blaves quan ha llegit un missatge",
@@ -268,11 +401,14 @@ export const ca: Translation<typeof en> = {
   "chats.timerOffSub": "Desactivat. Els xats nous conserven els seus missatges",
   "chats.timerOn": "Els xats nous comencen amb {length}",
   "chats.timerOff": "Els xats nous conserven els seus missatges",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "Cada xat pot tenir el seu propi temporitzador a la pantalla d’informació.",
   "chats.archive": "Arxiu",
   "chats.keepArchived": "Mantén els xats arxivats",
   "chats.keepArchivedOn": "Els missatges nous no els desarxiven",
   "chats.keepArchivedOff": "Els missatges nous els tornen a la llista",
+  "chats.showUpdates": "Mostra les actualitzacions",
+  "chats.showUpdatesOn": "Les actualitzacions apareixen a la llista de xats",
+  "chats.showUpdatesOff": "Les actualitzacions estan amagades de la llista de xats",
   "chats.links": "Enllaços",
   "chats.linkPreviews": "Vistes prèvies d’enllaços",
   "chats.linkPreviewsOn": "Targetes per als enllaços web dels xats",
@@ -280,8 +416,8 @@ export const ca: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcripcions de missatges de veu",
   "chats.voiceTranscriptsOn": "Els missatges de veu tenen una versió escrita, que s’envia amb ells.",
   "chats.voiceTranscriptsOff": "Els missatges de veu s’envien sense versió escrita.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome i Edge envien l’àudio al seu servei de veu. Els altres navegadors no envien cap text.",
+  "chats.linkPreviewsNote": "El servidor de Parley recupera cada enllaç una vegada per crear-ne la targeta.",
   "chats.history": "Historial",
   "chats.clearAll": "Buida tots els xats",
   "chats.clearAllSub": "Buida tots els xats. Els xats es queden a la seva llista.",
@@ -301,6 +437,7 @@ export const ca: Translation<typeof en> = {
   "locked.changePinSub": "El PIN que obre tots els xats bloquejats",
   "locked.turnOff": "Desactiva el bloqueig de xats",
   "locked.turnOffSub": "Desbloqueja tots els xats i oblida el PIN",
+  "locked.note": "El bloqueig de xat manté els xats fora de la vista a les seves pantalles, i els seus avisos no mostren noms ni text. Els xats bloquejats estan xifrats d’extrem a extrem com qualsevol altre xat; el PIN només els amaga en aquest dispositiu.",
   "locked.currentPin": "Introdueixi el seu PIN actual",
   "locked.currentPinHint": "El que utilitza per obrir els xats bloquejats.",
   "locked.newPin": "Triï un PIN nou",
@@ -315,6 +452,13 @@ export const ca: Translation<typeof en> = {
   "notify.pushOff": "Les alertes estan desactivades en aquest navegador",
   "notify.closedOn": "Activat en aquest navegador, fins i tot quan Parley està tancat",
   "notify.closedOff": "Rep missatges i trucades en aquest navegador quan Parley està tancat",
+  "notify.testAlert": "Envia una alerta de prova",
+  "notify.testAlertSub": "Envia una a cadascun dels teus dispositius",
+  "notify.testAlertOff": "Activa abans les alertes de dalt",
+  "notify.testAlertSend": "Envia",
+  "notify.testSent": "Alerta de prova enviada. Hauria d'arribar en pocs segons.",
+  "notify.testNone": "Encara no hi ha cap dispositiu configurat per a les alertes.",
+  "notify.testBody": "Les alertes funcionen en aquest dispositiu.",
   "notify.blocked": "Bloquejat a la configuració del lloc del navegador",
   "notify.closedUnsupported": "Aquest navegador no pot mostrar alertes quan Parley està tancat",
   "notify.messages": "Missatges",
@@ -323,101 +467,7 @@ export const ca: Translation<typeof en> = {
   "notify.groupsSub": "Missatges nous en grups i anuncis",
   "notify.calls": "Trucades",
   "notify.callsSub": "Trucades de veu i vídeo entrants",
-  "notify.previews": "Mostra les vistes prèvies",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
-  "notify.sounds": "Sons",
-  "notify.soundsSub": "Un so amb cada alerta",
-  "notify.permGranted": "Activat mentre Parley està obert en una altra pestanya",
-  "notify.permUnsupported": "No és compatible amb aquest navegador",
-  "notify.permDefault": "Permeti que les alertes es mostrin quan és en un altre lloc",
-  "notify.desktop": "Alertes d’escriptori",
-  "notify.allow": "Permet",
-  "notify.on": "Activat",
-  "notify.off": "Desactivat",
-  "notify.closed": "Alertes quan Parley està tancat",
-  "notify.sendFor": "Envia’m alertes per a",
-  "notify.tone": "To de missatge",
-  "notify.play": "Reprodueix {tone}",
-  "notify.toneOn": "Sona quan arriba un missatge mentre Parley és obert, tret que aquell xat sigui a la pantalla o silenciat.",
-  "notify.toneOff": "Els sons estan desactivats, així que els missatges arriben en silenci. Activi Sons més amunt per sentir aquest to.",
-  "notify.footer": "Les alertes d’escriptori es mostren mentre Parley és obert en una pestanya en segon pla. Les alertes quan Parley està tancat es configuren per navegador. Al iPhone i a l’iPad, primer afegeixi Parley a la pantalla d’inici i després activi-les allà.",
-  "tone.glass": "Vidre",
-  "tone.glassHint": "Dos tocs brillants",
-  "tone.pop": "Pop",
-  "tone.popHint": "Un petit so ascendent",
-  "tone.chime": "Campana",
-  "tone.chimeHint": "Tres notes ascendents",
-  "tone.drop": "Gota",
-  "tone.dropHint": "Una gota d’aigua que cau",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
-  "storage.saved": "Desat al seu compte",
-  "storage.chats": "Xats",
-  "storage.texts": "Missatges de text",
-  "storage.media": "Fotos, notes de veu i adhesius",
-  "storage.documents": "Documents",
-  "storage.none": "Cap",
-  "storage.documentsValue": "{count} · {size}",
-  "storage.statuses": "Estats",
-  "storage.statusesValue": "{mine} seus · {others} d’altres",
-  "storage.calls": "Entrades del registre de trucades",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
-  "a11y.motion": "Moviment i contrast",
-  "a11y.reduceMotion": "Redueix el moviment",
-  "a11y.reduceMotionSub": "Desactiva la majoria d’animacions",
-  "a11y.highContrast": "Contrast alt",
-  "a11y.highContrastSub": "Vores i text més marcats",
-  "a11y.textSize": "Mida del text",
-  "a11y.sizeDefault": "Per defecte",
-  "a11y.sizeLarger": "Més gran",
-  "a11y.sizeLargest": "La més gran",
-  "a11y.textNote": "El text creix a tota l’aplicació.",
-  "help.shortcutsSub": "Cerca, xat nou, arxivats, enviament",
-  "help.questions": "Preguntes freqüents",
-  "help.q1": "Com trobo algú?",
-  "help.a1": "Toqui el botó de redacció a Xats i cerqui pel nom, el nom d’usuari o el número de telèfon. Algú només apareix si té un compte de Parley.",
-  "help.q2": "Com començo un grup?",
-  "help.a2": "Toqui el botó de redacció, triï Grup nou, triï les persones i després posi-li un nom.",
-  "help.q3": "Què són les comunitats?",
-  "help.a3": "Una comunitat té un canal d’anuncis en què només publiquen els seus administradors, i també els grups que començen els seus membres. Uneixi’s a una des de Comunitats.",
-  "help.q4": "Com funcionen les trucades programades?",
-  "help.q5": "Com funcionen les trucades de grup?",
-  "help.q6": "Com amago un xat?",
-  "help.a6": "Obri la seva pantalla d’informació i activi Bloqueig de xat. Es mou a Xats bloquejats, a la part superior de Xats, que s’obre amb el seu PIN.",
-  "help.version": "Parley {version}",
-  "home.pick": "Triï una secció per veure i canviar-ne la configuració.",
-  // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
-  "chats.theme": "Tema del xat",
-  "wallpaper.plain": "Llis",
-  "wallpaper.photo": "La seva foto",
-  "wallpaper.upload": "Puja una foto",
-  "wallpaper.change": "Canvia la foto",
-  "wallpaper.uploading": "Pujant la foto…",
-  "wallpaper.photoSet": "Foto establerta com a tema del xat",
-  "wallpaper.photoRemoved": "Foto eliminada",
-  "wallpaper.remove": "Elimina la foto",
-  // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
-  "privacy.seen": "Què veuen els altres",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
-  "privacy.everyoneSub": "Qualsevol persona de Parley",
-  "privacy.contactsSub": "Persones amb qui ha xatejat o trucat",
-  "privacy.hiddenSub": "Amagat de tothom",
-  "privacy.noAddSub": "Ningú no pot afegir-lo",
-  "privacy.photoNote": "Les persones que no poden veure la seva foto veuen les seves inicials.",
-  "privacy.blockedTitle": "Bloquejats",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
-  "privacy.howToBlock": "Per bloquejar algú, obri la informació del seu xat.",
-  "privacy.unblock": "Desbloqueja",
-  "privacy.unblockName": "Desbloqueja {name}",
-  "notify.style": "Estil de l’alerta",
-  "notify.reactions": "Reaccions",
-  "notify.reactionsSub": "Quan algú reacciona al vostre missatge",
-  "chats.callLog": "Historial de trucades",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
-  "chats.callLogOff": "L’historial de trucades es conserva fins que se suprimeixi",
-  "chats.callLogOn": "Els registres de trucades se suprimeixen després de {length}",
-  "chats.fullQuality": "Envia les fotos en qualitat completa",
-  "chats.fullQualitySub": "Les fotos mantenen la mida i el detall",
+  "clockOff": "El rellotge del dispositiu està desfasat {minutes} minuts, per la qual cosa les hores dels missatges que envieu poden ser incorrectes. Activi la data i l’hora automàtiques a la configuració del dispositiu.",
   "appLock.title": "Bloqueig de l’aplicació",
   "appLock.note": "Demana un PIN per obrir Parley en aquest dispositiu. No és el bloqueig del telèfon. Es guarda només en aquest dispositiu i bloqueja la pantalla; els xats es queden igual.",
   "appLock.onSub": "Activat. Parley demana el seu PIN després d’haver estat fora",
@@ -445,13 +495,61 @@ export const ca: Translation<typeof en> = {
   "appLock.lockedTitle": "Parley està bloquejat",
   "appLock.lockedSub": "Introdueixi el PIN del bloqueig de l’aplicació per obrir-lo",
   "appLock.unlock": "Desbloqueja",
-  "clockOff": "El rellotge del dispositiu està desfasat {minutes} minuts, per la qual cosa les hores dels missatges que envieu poden ser incorrectes. Activi la data i l’hora automàtiques a la configuració del dispositiu.",
-  "home.invite": "Convida un amic",
-  "home.inviteSub": "Envia a algú l’enllaç de Parley",
-  "home.inviteText": "Uneix-te a mi a Parley",
-  "help.feedbackSub": "Explica a l’equip què funciona i què no",
-  "help.privacy": "Política de privadesa",
-  "help.privacySub": "Com tracta Parley les teves dades",
+  "appLock.biometric": "Desbloqueja amb l’empremta digital o la cara",
+  "appLock.useBiometric": "Fes servir l’empremta digital o la cara",
+  "appLock.biometricReason": "Desbloqueja Parley",
+  "import.media.clear": "Esborra el contingut multimèdia",
+  "import.media.clearTitle": "Vols esborrar el contingut multimèdia de tots els teus dispositius?",
+  "import.media.clearText": "Les imatges, els vídeos i els fitxers d'aquest xat se suprimiran de tots els teus dispositius. Els missatges es mantindran.",
+  "import.media.clearConfirm": "Esborra el contingut multimèdia",
+  "import.media.cleared": "Contingut multimèdia esborrat",
+  "chats.callLog": "Historial de trucades",
+  "chats.fullQuality": "Envia les fotos en qualitat completa",
+  "chats.fullQualitySub": "Les fotos mantenen la mida i el detall",
+  "chats.callLogOff": "L’historial de trucades es conserva fins que se suprimeixi",
+  "chats.callLogOn": "Els registres de trucades se suprimeixen després de {length}",
+  "chats.callLogNote": "Les trucades més antigues se suprimeixen automàticament.",
+  "notify.reactions": "Reaccions",
+  "notify.reactionsSub": "Quan algú reacciona al vostre missatge",
+  "notify.previews": "Mostra les vistes prèvies",
+  "notify.previewsSub": "Mostra el text dels missatges nous a l’alerta",
+  "notify.sounds": "Sons",
+  "notify.soundsSub": "Un so amb cada alerta",
+  "notify.permGranted": "Activat mentre Parley està obert en una altra pestanya",
+  "notify.permUnsupported": "No és compatible amb aquest navegador",
+  "notify.permDefault": "Permeti que les alertes es mostrin quan és en un altre lloc",
+  "notify.desktop": "Alertes d’escriptori",
+  "notify.allow": "Permet",
+  "notify.on": "Activat",
+  "notify.off": "Desactivat",
+  "notify.closed": "Alertes quan Parley està tancat",
+  "notify.sendFor": "Envia’m alertes per a",
+  "notify.tone": "To de missatge",
+  "notify.play": "Reprodueix {tone}",
+  "notify.toneOn": "Sona quan arriba un missatge mentre Parley és obert, tret que aquell xat sigui a la pantalla o silenciat.",
+  "notify.toneOff": "Els sons estan desactivats, així que els missatges arriben en silenci. Activi Sons més amunt per sentir aquest to.",
+  "notify.footer": "Les alertes d’escriptori es mostren mentre Parley és obert en una pestanya en segon pla. Les alertes quan Parley està tancat es configuren per navegador. Al iPhone i a l’iPad, primer afegeixi Parley a la pantalla d’inici i després activi-les allà.",
+  "tone.glass": "Vidre",
+  "tone.glassHint": "Dos tocs brillants",
+  "tone.pop": "Pop", // en
+  "tone.popHint": "Un petit so ascendent",
+  "tone.chime": "Campana",
+  "tone.chimeHint": "Tres notes ascendents",
+  "tone.drop": "Gota",
+  "tone.dropHint": "Una gota d’aigua que cau",
+  "tone.silent": "Silenci",
+  "tone.silentHint": "Sense so",
+  "storage.saved": "Desat al seu compte",
+  "storage.chats": "Xats",
+  "storage.texts": "Missatges de text",
+  "storage.media": "Fotos, notes de veu i adhesius",
+  "storage.documents": "Documents", // en
+  "storage.none": "Cap",
+  "storage.documentsValue": "{count} · {size}", // en
+  "storage.statuses": "Estats",
+  "storage.statusesValue": "{mine} seus · {others} d’altres",
+  "storage.calls": "Entrades del registre de trucades",
+  "storage.note": "Els xats viuen al servidor de Parley, de manera que tots els dispositius on inicia la sessió els mostren.",
   "storage.sent": "Enviat",
   "storage.received": "Rebut",
   "storage.mediaSent": "Fotos, vídeos, notes de veu i fitxers enviats",
@@ -459,313 +557,226 @@ export const ca: Translation<typeof en> = {
   "storage.lessData": "Usa menys dades per a les trucades",
   "storage.lessDataOn": "Qualitat més baixa, menys dades",
   "storage.lessDataOff": "Qualitat completa",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "Baixa la qualitat de les trucades perquè gastin menys dades mòbils.",
   "storage.usage": "Ús de la xarxa",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
-  "privacy.protectIp": "Protegeix l’adreça IP a les trucades",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
-  "privacy.cameraEffects": "Permet els efectes de càmera",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
-  "privacy.callFiltering": "Trucades de persones desconegudes",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
-  "privacy.filterNever": "Sona com sempre",
-  "privacy.filterNeverSub": "Les trucades de qualsevol persona que pugui trucar-lo sonen normalment.",
-  "privacy.filterAsk": "Pregunta per què truquen",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
-  "help.setupSub": "El seu nom i foto, els xats per importar i els avisos",
-  "help.a4": "Obri Trucades i toqui Programa, o toqui Programa a la informació d’algú. Triï qui, un dia i una hora. Parley l’avisa cinc minuts abans, i la trucada comença des de la seva targeta a Pròximes.",
-  "help.a5": "Toqui el botó de trucada en un grup. Una trucada de veu o una videotrucada fa sonar tothom del grup que estigui disponible; un xat de veu no fa sonar ningú i els altres s’hi uneixen quan volen. Qualsevol persona del grup es pot unir a una trucada en curs des del bàner de la part superior del xat. Fins a 16 persones.",
-  "locked.note": "El bloqueig de xat manté els xats fora de la vista a les seves pantalles, i els seus avisos no mostren noms ni text. Els xats bloquejats estan xifrats d’extrem a extrem com qualsevol altre xat; el PIN només els amaga en aquest dispositiu.",
-  "qr.open": "Codi QR",
-  "qr.title": "Codi QR",
-  "qr.mine": "El meu codi",
-  "qr.scan": "Escaneja un codi",
-  "qr.contact": "Contacte de Parley",
-  "qr.codeLabel": "Codi QR per enviar un missatge a {name} a Parley",
-  "qr.private": "El seu codi QR és privat. Qualsevol persona amb qui el comparteixi el pot escanejar per enviar-li missatges, encara que només els seus contactes li’n puguin enviar.",
-  "qr.copyLink": "Copia l’enllaç",
-  "qr.copied": "Enllaç copiat",
-  "qr.shareText": "Envia un missatge a {name} a Parley",
-  "qr.reset": "Restableix el codi QR",
-  "qr.resetTitle": "Vol restablir el codi QR?",
-  "qr.resetBody": "El seu codi QR i el seu enllaç actuals deixaran de funcionar. Qui els tingui necessitarà el seu codi nou.",
-  "qr.resetAction": "Restableix",
-  "qr.resetDone": "Codi QR restablert",
-  "qr.pointCamera": "Apunti la càmera a un codi QR de Parley",
-  "qr.scanHint": "Escanegi el codi QR de Parley d’algú per veure qui és i enviar-li un missatge.",
-  "qr.fromPhoto": "Escaneja des d’una foto",
-  "qr.scanAgain": "Torna a escanejar",
-  "qr.reading": "Llegint la foto…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
+  "storage.usageNote": "Comptat des del {date}. No s’hi inclouen les trucades.",
+  "storage.resetUsage": "Restableix les estadístiques",
+  "storage.power": "Estalvi d’energia",
+  "storage.powerOff": "Desactivat",
   "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "storage.powerAuto": "Automàtic",
+  "storage.powerNote": "Atura la major part del moviment i de les imatges perquè Parley gasti menys bateria.",
+  "storage.powerAutoNote": "S’activa sol mentre la bateria està per sota del {percent} i no es carrega.",
+  "storage.powerAutoNow": "Activat ara: la bateria és al {percent}.",
+  "storage.powerAutoUnknown": "Aquest navegador no indica el nivell de bateria, així que el mode Automàtic queda desactivat aquí.",
+  "a11y.motion": "Moviment i contrast",
+  "a11y.reduceMotion": "Redueix el moviment",
+  "a11y.reduceMotionSub": "Desactiva la majoria d’animacions",
+  "a11y.highContrast": "Contrast alt",
+  "a11y.highContrastSub": "Vores i text més marcats",
+  "a11y.textSize": "Mida del text",
+  "a11y.sizeDefault": "Per defecte",
+  "a11y.sizeLarger": "Més gran",
+  "a11y.sizeLargest": "La més gran",
+  "a11y.textNote": "El text creix a tota l’aplicació.",
+  "help.setupSub": "El seu nom i foto, els xats per importar i els avisos",
+  "help.shortcutsSub": "Cerca, xat nou, arxivats, enviament",
+  "help.questions": "Preguntes freqüents",
+  "help.q1": "Com trobo algú?",
+  "help.a1": "Toqui el botó de redacció a Xats i cerqui pel nom, el nom d’usuari o el número de telèfon. Algú només apareix si té un compte de Parley.",
+  "help.q2": "Com començo un grup?",
+  "help.a2": "Toqui el botó de redacció, triï Grup nou, triï les persones i després posi-li un nom.",
+  "help.q3": "Què són les comunitats?",
+  "help.a3": "Una comunitat té un canal d’anuncis en què només publiquen els seus administradors, i també els grups que començen els seus membres. Uneixi’s a una des de Comunitats.",
+  "help.q4": "Com funcionen les trucades programades?",
+  "help.a4": "Obri Trucades i toqui Programa, o toqui Programa a la informació d’algú. Triï qui, un dia i una hora. Parley l’avisa cinc minuts abans, i la trucada comença des de la seva targeta a Pròximes.",
+  "help.q5": "Com funcionen les trucades de grup?",
+  "help.a5": "Toqui el botó de trucada en un grup. Una trucada de veu o una videotrucada fa sonar tothom del grup que estigui disponible; un xat de veu no fa sonar ningú i els altres s’hi uneixen quan volen. Qualsevol persona del grup es pot unir a una trucada en curs des del bàner de la part superior del xat. Fins a 16 persones.",
+  "help.q6": "Com amago un xat?",
+  "help.a6": "Obri la seva pantalla d’informació i activi Bloqueig de xat. Es mou a Xats bloquejats, a la part superior de Xats, que s’obre amb el seu PIN.",
+  "help.version": "Parley {version}", // en
+  "home.pick": "Triï una secció per veure i canviar-ne la configuració.",
+  "chats.theme": "Tema del xat",
+  "wallpaper.plain": "Llis",
+  "wallpaper.photo": "La seva foto",
+  "wallpaper.upload": "Puja una foto",
+  "wallpaper.change": "Canvia la foto",
+  "wallpaper.uploading": "Pujant la foto…",
+  "wallpaper.photoSet": "Foto establerta com a tema del xat",
+  "wallpaper.photoRemoved": "Foto eliminada",
+  "wallpaper.remove": "Elimina la foto",
+  "privacy.seen": "Què veuen els altres",
+  "privacy.seenNote": "Els meus contactes són les persones amb qui ha xatejat o ha parlat per telèfon.",
+  "privacy.everyoneSub": "Qualsevol persona de Parley",
+  "privacy.contactsSub": "Persones amb qui ha xatejat o trucat",
+  "privacy.hiddenSub": "Amagat de tothom",
+  "privacy.noAddSub": "Ningú no pot afegir-lo",
+  "privacy.photoNote": "Les persones que no poden veure la seva foto veuen les seves inicials.",
+  "privacy.blockedTitle": "Bloquejats",
+  "privacy.blockedNote": "Les persones bloquejades no poden enviar-li missatges, trucar-li ni veure el seu perfil.",
+  "privacy.howToBlock": "Per bloquejar algú, obri la informació del seu xat.",
+  "privacy.unblock": "Desbloqueja",
+  "privacy.unblockName": "Desbloqueja {name}",
+  "notify.style": "Estil de l’alerta",
+  "home.invite": "Convida un amic",
+  "home.inviteSub": "Envia a algú l’enllaç de Parley",
+  "home.inviteText": "Uneix-te a mi a Parley",
+  "help.feedbackSub": "Explica a l’equip què funciona i què no",
+  "help.privacy": "Política de privadesa",
+  "help.privacySub": "Com tracta Parley les teves dades",
+  "section.manageStorage": "Gestiona l’emmagatzematge",
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download",
+  "chats.fullQualityHdNote": "Si està desactivat, les fotos es redueixen abans d’enviar-les.",
+  "storage.device": "En aquest dispositiu",
+  "storage.manage": "Gestiona l’emmagatzematge",
+  "storage.manageSub": "{size} de contingut multimèdia en aquest dispositiu",
+  "storage.manageSubNone": "Encara no hi ha contingut multimèdia desat en aquest dispositiu",
+  "storage.network": "Xarxa",
+  "autoDownload.title": "Descàrrega automàtica de contingut multimèdia",
+  "autoDownload.mobile": "Amb dades mòbils",
+  "autoDownload.wifi": "Quan hi ha connexió Wi-Fi",
+  "autoDownload.none": "Cap contingut multimèdia",
+  "autoDownload.all": "Tot el contingut multimèdia",
+  "autoDownload.photos": "Fotos",
+  "autoDownload.audio": "Àudio",
+  "autoDownload.videos": "Vídeos",
+  "autoDownload.documents": "Documents", // en
+  "autoDownload.audioSub": "Missatges de veu i fitxers d’àudio",
+  "autoDownload.documentsSub": "Es desen en aquest dispositiu, de manera que s’obren a l’instant",
+  "autoDownload.note": "El seu propi contingut multimèdia sempre es mostra. Els ordinadors sempre compten com a Wi-Fi.",
+  "autoDownload.sheetNote": "El que està marcat es descarrega automàticament en aquesta xarxa. La resta espera que el toqui.",
+  "quality.title": "Qualitat de pujada del contingut multimèdia",
+  "quality.row": "Fotos i vídeos",
+  "quality.standard": "Qualitat estàndard",
+  "quality.standardSub": "Més petit i més ràpid d’enviar; ideal amb dades mòbils",
+  "quality.hd": "Qualitat HD",
+  "quality.hdSub": "Més nítid i unes quatre vegades més gran",
+  "quality.note": "Cada foto i vídeo encara es pot enviar de l’altra manera: toqui HD abans d’enviar-lo.",
+  "manage.onDevice": "Contingut multimèdia en aquest dispositiu",
+  "manage.legendMedia": "Multimèdia",
+  "manage.legendOther": "Other Parley data",
+  "manage.legendFree": "Free for Parley",
+  "manage.barLabel": "Emmagatzematge que aquest navegador dona a Parley: {media} de contingut multimèdia, {other} d’altres dades, {free} d’espai lliure",
+  "manage.honest": "Si els suprimeix aquí, només s’allibera espai en aquest dispositiu. Els fitxers es tornen a descarregar quan els obre.",
+  "manage.review": "Revisa i suprimeix elements",
+  "manage.large": "Més grans de 5 MB",
+  "manage.chats": "Xats",
+  "manage.statuses": "Actualitzacions d’estat",
+  "manage.other": "Other media",
+  "manage.otherSub": "De xats que aquest navegador no ha obert últimament",
+  "manage.count_one": "{count} fitxer · {size}",
+  "manage.count_other": "{count} fitxers · {size}",
+  "manage.count_many": "{count} de fitxers · {size}",
+  "manage.files_one": "{count} fitxer",
+  "manage.files_other": "{count} fitxers",
+  "manage.files_many": "{count} de fitxers",
+  "manage.emptyTitle": "Encara no s’ha desat res aquí",
+  "manage.emptyText": "El contingut multimèdia que obre es desa en aquest dispositiu, de manera que mai es descarrega dues vegades.",
+  "manage.sort": "Ordena",
+  "manage.largest": "Més grans",
+  "manage.newest": "Més recents",
+  "manage.selectAll": "Selecciona-ho tot",
+  "manage.selectNone": "No en seleccionis cap",
+  "manage.selected_one": "{count} seleccionat · {size}",
+  "manage.selected_other": "{count} seleccionats · {size}",
+  "manage.selected_many": "{count} seleccionats · {size}",
+  "manage.delete": "Suprimeix d’aquest dispositiu",
+  "manage.deleteTitle_one": "Vol suprimir {count} fitxer d’aquest dispositiu?",
+  "manage.deleteTitle_other": "Vol suprimir {count} fitxers d’aquest dispositiu?",
+  "manage.deleteTitle_many": "Vol suprimir {count} de fitxers d’aquest dispositiu?",
+  "manage.deleteBody": "Es queden al xat. Es tornen a descarregar del servidor de Parley quan els obre.",
+  "manage.freeUp": "Allibera espai",
+  "manage.freeUpTitle": "Vol alliberar {size}?",
+  "manage.freeUpBody": "Els missatges es queden. Les fotos, els vídeos, els missatges de veu i els documents d’aquest xat surten d’aquest dispositiu i es tornen a descarregar quan els obre.",
+  "manage.freed": "S’han alliberat {size}",
+  "manage.pick": "Selecciona {name}",
+  "manage.chatEmpty": "No hi ha res d’aquest xat en aquest dispositiu",
+  "manage.back": "Torna a Gestiona l’emmagatzematge",
+  "manage.file": "Fitxer",
+  "section.payments": "Pagaments",
+  "home.paymentsSub": "El seu ID d’UPI per a les sol·licituds de pagament",
+  "payments.yourId": "El seu ID d’UPI",
+  "payments.idLabel": "ID d’UPI",
+  "payments.idPlaceholder": "elseunom@banc",
+  "payments.idInvalid": "Introdueixi un ID d’UPI com nom@banc.",
+  "payments.nameLabel": "Nom que veuen els qui paguen",
+  "payments.sealedNote": "Xifrat per als seus propis dispositius. Els altres el veuen només a les targetes de pagament que els envia.",
+  "payments.saved": "ID d’UPI desat",
+  "payments.cantSave": "Aquest dispositiu encara no el pot desar. Obri Parley en un dels seus altres dispositius i torni-ho a provar.",
+  "payments.emptyTitle": "Afegeixi el seu ID d’UPI",
+  "payments.emptyBody": "Perquè la gent pugui pagar-li des d’una sol·licitud de pagament, a la seva pròpia aplicació d’UPI. Està xifrat per als seus dispositius; els altres el veuen només a les targetes que els envia.",
+  "payments.add": "Afegeix l’ID d’UPI",
+  "payments.change": "Canvia l’ID d’UPI",
+  "payments.shownAs": "Es mostra com a {name}",
+  "payments.idNote": "Les sol·licituds de pagament que envia porten aquest ID d’UPI, xifrat dins de la targeta.",
+  "payments.showQr": "Mostra el meu QR d’UPI",
+  "payments.showQrSub": "Un codi que qualsevol pot escanejar per pagar-li",
+  "payments.qrLabel": "Codi QR d’UPI per pagar {name}",
+  "payments.qrScan": "Escanegi’l amb qualsevol aplicació d’UPI per pagar",
+  "payments.remove": "Elimina l’ID d’UPI",
+  "payments.removeTitle": "Vol eliminar el seu ID d’UPI?",
+  "payments.removeBody": "S’elimina de tots els seus dispositius. Les targetes que ja ha enviat conserven l’ID d’UPI que porten.",
+  "payments.lockedTitle": "Desat als seus altres dispositius",
+  "payments.lockedSub": "Xifrat perquè només els seus dispositius el puguin llegir",
+  "payments.lockedNote": "Apareixerà aquí quan un dels seus altres dispositius amb Parley obert hagi enviat la clau a aquest.",
+  "payments.lockedForm": "El seu ID d’UPI desat està xifrat per als seus altres dispositius i encara no es pot llegir aquí. Obri Parley en un d’ells o escrigui’l aquí.",
+  "payments.howTitle": "Com funcionen els pagaments",
+  "payments.how1": "Adjunta → Pagament en un xat demana a algú que li pagui, reparteix una factura en un grup o paga algú. Paga amb UPI obre l’aplicació d’UPI de qui paga amb l’import ja escrit; en un ordinador mostra un codi QR d’UPI per escanejar.",
+  "payments.how2": "Parley no mou diners i no pot veure els pagaments. «Ja he pagat» i «Rebut» són el que la gent toca a la targeta, així que comprovi l’aplicació d’UPI o el banc per assegurar-se’n.",
+  "payments.how3": "Les targetes estan xifrades d’extrem a extrem: el servidor no veu mai l’import, la nota ni l’ID d’UPI de ningú.",
+  "import.auto": "Tots els xats del fitxer s’importen alhora. Parley troba el seu nom a cadascun.",
+  "import.source.whatsapp": "Triï el .zip o el .txt que va exportar",
+  "import.source.telegram": "Triï el result.json que va exportar",
+  "chatBackup.downloaded": "Descarregat",
+  "chats.callLogKeep": "Conserva fins que se suprimeixin",
+  "chats.callLogKeepSub": "Les trucades es conserven fins que les suprimeixi.",
+  "chats.callLogDay": "1 dia",
+  "chats.callLogDaySub": "Les trucades se suprimeixen al cap d’un dia.",
+  "chats.callLogWeek": "1 setmana",
+  "chats.callLogWeekSub": "Les trucades se suprimeixen al cap d’una setmana.",
+  "chats.callLogQuarter": "3 mesos",
+  "chats.callLogQuarterSub": "Les trucades se suprimeixen al cap de tres mesos.",
+  "data.downloadAction": "Descarrega",
+  "data.started": "Ha començat la descàrrega",
   "data.preparing": "Preparant la seva descàrrega",
-  "notify.status": "Status", // en
-  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
-  "notify.outgoingSound": "Sound for outgoing messages", // en
-  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
-  "security.title": "Security", // en
-  "security.notify": "Security notifications", // en
-  "appearance.themeAuto": "Automatic", // en
-  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "notify.status": "Estat",
+  "notify.statusSub": "Alertes quan algú el menciona en una actualització d’estat",
+  "notify.outgoingSound": "So per als missatges enviats",
+  "notify.outgoingSoundSub": "Reprodueix el to del xat quan envia un missatge",
+  "security.title": "Seguretat",
+  "security.notify": "Notificacions de seguretat",
+  "appearance.themeAuto": "Automàtic",
+  "appearance.themeNote": "Automàtic segueix el mode clar o fosc del telèfon.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
+  "security.notifyOn": "Rebi una alerta als seus altres dispositius quan el seu compte iniciï la sessió en un lloc nou.",
+  "security.alertTitle": "Nou inici de sessió al seu compte",
+  "security.alertBody": "{device}. Si no ha estat vostè, tanqui’n la sessió a Configuració → Dispositius enllaçats.",
+  "strict.group": "Mode estricte",
+  "strict.title": "Mode estricte",
+  "strict.sub": "The tightest privacy and security, in one switch",
+  "strict.onSub": "On. Only your contacts can reach you.",
+  "strict.offNote": "Per a qualsevol persona que pugui ser objectiu d’atacs: periodistes, activistes, personatges públics o algú que pateix assetjament.",
+  "strict.onNote": "La configuració que ha canviat es manté mentre està activat. En desactivar-lo, torna a ser com era.",
+  "strict.held": "El mode estricte ho estableix. Desactivi’l per canviar-ho.",
+  "strict.heldShort": "Desactivat mentre el mode estricte és actiu",
+  "strict.askTitle": "Vol activar el mode estricte?",
+  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:",
+  "strict.lineMessages": "Only your contacts can start a chat with you",
+  "strict.lineProfile": "Only your contacts see your last seen, photo and about",
+  "strict.lineGroups": "Only your contacts can add you to groups",
+  "strict.lineCalls": "Calls from people not in your contacts don’t ring",
+  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address",
+  "strict.lineLinks": "No link previews, so no page is opened for a link",
+  "strict.lineAlerts": "Les notificacions de seguretat es mantenen activades",
+  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.",
+  "strict.turnOn": "Activa",
+  "strict.turnedOn": "El mode estricte està activat",
+  "strict.turnedOff": "El mode estricte està desactivat. La configuració ha tornat a ser com era.",
 };

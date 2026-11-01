@@ -11,62 +11,77 @@ export const sl: Translation<typeof en> = {
   "scam.block": "Blokirati",
   "scam.report": "Prijaviti",
   "scam.trust": "Zaupati temu klepetu",
-  gone: "Ta klepet ni več tukaj",
+  "gone": "Ta klepet ni več tukaj",
   "goneText": "Morda je bil izbrisan ali pa je povezava napačna. Vaši drugi klepeti so na seznamu.",
-  label: "Klepet z {name}",
-  blocked: "Blokirano",
-  tapForInfo: "Dotaknite se za podatke",
-  channelSubtitle_one: "{count} član · Objave",
-  channelSubtitle_two: "{count} člana · Objave",
-  channelSubtitle_few: "{count} člani · Objave",
-  channelSubtitle_other: "{count} članov · Objave",
-  noLongerIn: "Niste več v tej skupini",
-  justYou: "Samo vi",
-  typingNames_one: "{names} tipka",
-  typingNames_two: "{names} tipkata",
-  typingNames_few: "{names} tipkajo",
-  typingNames_other: "{names} tipkajo",
-  typingNamed: "{name} tipka",
-  typingSomeone: "Nekdo tipka",
-  recordingNames_one: "{names} snema zvok",
-  recordingNames_two: "{names} snemata zvok",
-  recordingNames_few: "{names} snemajo zvok",
-  recordingNames_other: "{names} snemajo zvok",
-  moreOptions: "Več možnosti",
-  youBlocked: "Blokirali ste osebo {name}.",
-  unblock: "Odblokirati",
-  adminsOnlyChannel: "V tem kanalu lahko objavljajo le skrbniki.",
-  adminsOnlySend: "Sporočila lahko pošiljajo le skrbniki",
-  clearBody: "Sporočila bodo odstranjena iz vaše kopije tega klepeta. Klepet ostane na vašem seznamu.",
-  edited: "Urejeno",
-  forwarded: "Posredovano",
-  someone: "Nekdo",
-  statusQuote: "{name} · Stanje",
-  unreadDivider_one: "{count} neprebrano sporočilo",
-  unreadDivider_two: "{count} neprebrani sporočili",
-  unreadDivider_few: "{count} neprebrana sporočila",
-  unreadDivider_other: "{count} neprebranih sporočil",
-  deleteMany_one: "Ali želite izbrisati {count} sporočilo?",
-  deleteMany_two: "Ali želite izbrisati {count} sporočili?",
-  deleteMany_few: "Ali želite izbrisati {count} sporočila?",
-  deleteMany_other: "Ali želite izbrisati {count} sporočil?",
+  "label": "Klepet z {name}",
+  "blocked": "Blokirano",
+  "tapForInfo": "Dotaknite se za podatke",
+  "channelSubtitle_one": "{count} član · Objave",
+  "channelSubtitle_other": "{count} članov · Objave",
+  "channelSubtitle_two": "{count} člana · Objave",
+  "channelSubtitle_few": "{count} člani · Objave",
+  "noLongerIn": "Niste več v tej skupini",
+  "justYou": "Samo vi",
+  "typingNames_one": "{names} tipka",
+  "typingNames_other": "{names} tipkajo",
+  "typingNames_two": "{names} tipkata",
+  "typingNames_few": "{names} tipkajo",
+  "typingNamed": "{name} tipka",
+  "typingSomeone": "Nekdo tipka",
+  "recordingNames_one": "{names} snema zvok",
+  "recordingNames_other": "{names} snemajo zvok",
+  "recordingNames_two": "{names} snemata zvok",
+  "recordingNames_few": "{names} snemajo zvok",
+  "recordingVideoNames_one": "{names} snema video",
+  "recordingVideoNames_other": "{names} snemajo video",
+  "recordingVideoNames_two": "{names} snemata video",
+  "recordingVideoNames_few": "{names} snemajo video",
+  "moreOptions": "Več možnosti",
+  "youBlocked": "Blokirali ste osebo {name}.",
+  "unblock": "Odblokirati",
+  "adminsOnlyChannel": "V tem kanalu lahko objavljajo le skrbniki.",
+  "adminsOnlySend": "Sporočila lahko pošiljajo le skrbniki",
+  "clearBody": "Sporočila bodo odstranjena iz vaše kopije tega klepeta. Klepet ostane na vašem seznamu.",
+  "edited": "Urejeno",
+  "forwarded": "Posredovano",
+  "someone": "Nekdo",
+  "statusQuote": "{name} · Stanje",
+  "statusAnswer": "{name} · Vprašanje",
+  "statusMention.label": "Omemba v stanju",
+  "statusMention.theirs": "{name} vas je omenil/a v svojem stanju",
+  "statusMention.mine": "Omenili ste jih v svojem stanju",
+  "statusMention.view": "Poglej",
+  "statusMention.gone": "Ta posodobitev stanja je potekla.",
+  "unreadDivider_one": "{count} neprebrano sporočilo",
+  "unreadDivider_other": "{count} neprebranih sporočil",
+  "unreadDivider_two": "{count} neprebrani sporočili",
+  "unreadDivider_few": "{count} neprebrana sporočila",
+  "deleteMany_one": "Ali želite izbrisati {count} sporočilo?",
+  "deleteMany_other": "Ali želite izbrisati {count} sporočil?",
+  "deleteMany_two": "Ali želite izbrisati {count} sporočili?",
+  "deleteMany_few": "Ali želite izbrisati {count} sporočila?",
   "call.video": "Videoklic",
   "call.voice": "Glasovni klic",
   "search.inChat": "Iskanje v klepetu",
   "search.placeholder": "Iščite v tem klepetu",
   "search.found_one": "Najdeno: {count}",
+  "search.found_other": "Najdeno: {count}",
   "search.found_two": "Najdeno: {count}",
   "search.found_few": "Najdeno: {count}",
-  "search.found_other": "Najdeno: {count}",
   "search.close": "Zapri iskanje",
   "search.none": "Nobeno sporočilo se ne ujema.",
+  "search.byDate": "Išči po datumu",
+  "search.byDateTitle": "Pojdi na datum",
+  "search.byDateEmpty": "Tukaj še ni sporočil.",
+  "search.byDateNote": "Izberite dan s sporočili, nazaj do {from}, da skočite na njegovo prvo sporočilo.",
+  "search.filters": "Filtri iskanja",
   "select.cancel": "Preklicati izbor",
   "pinned.go": "Pojdi na pripeto sporočilo",
   "pinned.one": "Pripeto sporočilo",
   "pinned.many_one": "Pripeto · {count} sporočilo",
+  "pinned.many_other": "Pripeto · {count} sporočil",
   "pinned.many_two": "Pripeto · {count} sporočili",
   "pinned.many_few": "Pripeto · {count} sporočila",
-  "pinned.many_other": "Pripeto · {count} sporočil",
   "pinSheet.title": "Pripeti sporočilo",
   "pinSheet.day": "Za 24 ur",
   "pinSheet.week": "Za 7 dni",
@@ -79,21 +94,26 @@ export const sl: Translation<typeof en> = {
   "scheduled.on": "Klic v {day} ob {time}",
   "scheduled.video": "Videoklic",
   "scheduled.voice": "Glasovni klic",
+  "intro.encrypted": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tem klepetu.",
+  "intro.learnMore": "Več o tem",
   "intro.channel": "V tem kanalu objavljajo le skrbniki.",
+  "intro.encryptedGroup": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tej skupini.",
+  "intro.sealed": "Sporočila in klici so šifrirani od konca do konca.",
+  "intro.sealedGroup": "Sporočila in klici v tej skupini so šifrirani od konca do konca.",
   "intro.self": "Samo vi lahko berete, kar tukaj napišete.",
   "intro.disappearing": "Izginejo po {length}",
   "export.deleted": "(izbrisano)",
   "forward.title": "Posreduj v",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Pokaži več",
+  "text.less": "Pokaži manj",
   "forward.done_one": "Posredovano",
+  "forward.done_other": "Posredovali ste {count} sporočil.",
   "forward.done_two": "Posredovali ste {count} sporočili.",
   "forward.done_few": "Posredovali ste {count} sporočila.",
-  "forward.done_other": "Posredovali ste {count} sporočil.",
   "forward.partial_one": "Posredovano: {count}. Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
+  "forward.partial_other": "Posredovano: {count}. Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
   "forward.partial_two": "Posredovano: {count}. Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
   "forward.partial_few": "Posredovano: {count}. Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
-  "forward.partial_other": "Posredovano: {count}. Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
   "forward.none": "Sporočil za pogled enkrat in živih lokacij ni mogoče posredovati.",
   "react.bar": "Odzovi se na sporočilo",
   "react.with": "Odzovi se z {emoji}",
@@ -114,13 +134,14 @@ export const sl: Translation<typeof en> = {
   "preview.deleted": "To sporočilo je bilo izbrisano",
   "preview.photo": "Fotografija",
   "preview.photos_one": "{count} fotografija",
+  "preview.photos_other": "{count} fotografij",
   "preview.photos_two": "{count} fotografiji",
   "preview.photos_few": "{count} fotografije",
-  "preview.photos_other": "{count} fotografij",
-  "preview.video": "Video",
+  "preview.video": "Video", // en
   "preview.document": "Dokument",
   "preview.voice": "Glasovno sporočilo",
   "preview.voiceLength": "Glasovno sporočilo · {seconds} s",
+  "preview.videoNote": "Videosporočilo",
   "preview.contact": "Stik",
   "preview.contactNamed": "Stik · {name}",
   "preview.poll": "Anketa",
@@ -132,31 +153,79 @@ export const sl: Translation<typeof en> = {
   "preview.liveEnded": "Živa lokacija je končana",
   "preview.sticker": "Nalepka",
   "preview.message": "Sporočilo",
-  waiting: "Čakam na to sporočilo. To lahko traja nekaj časa.",
-  askAgain: "Ponovno zahtevati",
-  askedAgain: "Ponovno zahtevano. Sporočilo prispe, ko je njihova naprava na spletu.",
-  askAgainFailed: "Tega sporočila odtod ni mogoče ponovno zahtevati.",
+  "preview.statusMention": "Omemba v stanju",
+  "waiting": "Čakam na to sporočilo. To lahko traja nekaj časa.",
+  "askAgain": "Ponovno zahtevati",
+  "askedAgain": "Ponovno zahtevano. Sporočilo prispe, ko je njihova naprava na spletu.",
+  "askAgainFailed": "Tega sporočila odtod ni mogoče ponovno zahtevati.",
   "event.new": "Nov dogodek",
   "event.send": "Poslati dogodek",
   "event.title": "Ime dogodka",
   "event.place": "Kraj (neobvezno)",
+  "event.past": "Izberite čas, ki še ni minil.",
   "event.going": "Pridem",
   "event.maybe": "Morda",
   "event.cantGo": "Ne morem",
   "event.goingNames": "Pridejo: {names}",
+  "event.remind.title": "Opomni me",
+  "event.remind.atTime": "Ob uri dogodka",
+  "event.remind.min15": "15 minut prej",
+  "event.remind.hour1": "1 uro prej",
+  "event.remind.day1": "1 dan prej",
+  "event.remind.none": "Ne opominjaj me",
+  "event.remind.on": "Opomnik · {when}",
+  "event.remind.off": "Opomni me",
+  "event.remind.done": "Opomnili vas bomo {when}",
+  "event.remind.alertTitle": "Opomnik na dogodek",
+  "event.remind.startsNow": "Se začne zdaj · {time}",
+  "event.remind.startsAt": "Začne se ob {time}",
+  "event.remind.startsTomorrow": "Začne se jutri ob {time}",
+  "event.remind.open": "Odpri dogodek",
+  "event.remind.form": "Opomni osebe, ki prihajajo",
+  "event.remind.formHint": "Takrat so opomnjeni vsi, ki odgovorijo Pridem. Vsak lahko spremeni svoj opomnik.",
+  "event.withGuests_one": "{name} +{count}", // en
+  "event.withGuests_other": "{name} +{count}", // en
+  "event.repeat.weekly": "Every week", // en
+  "event.repeat.monthly": "Every month", // en
+  "event.repeat.none": "Doesn’t repeat", // en
+  "event.repeat.label": "Repeats", // en
+  "event.theirTime": "{time} in {place}, {name}’s time", // en
+  "event.yourZoneTime": "{time} in {place}, where you made it", // en
+  "event.guests_one": "Bringing {count} guest", // en
+  "event.guests_other": "Bringing {count} guests", // en
+  "event.guestLess": "One guest fewer", // en
+  "event.guestMore": "One more guest", // en
+  "event.joinCall": "Join call", // en
+  "event.details": "What’s it about? (optional)", // en
+  "event.ends": "Ends", // en
+  "event.endsBefore": "It has to end after it starts.", // en
+  "event.allowGuests": "Guests can bring someone", // en
+  "event.callLink": "Add a call link", // en
+  "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
+  "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "event.calendar.action": "Dodaj v koledar",
+  "event.calendar.title": "Dodaj v koledar",
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Odpre Google Calendar z vnesenim dogodkom",
+  "event.calendar.file": "Datoteka koledarja (.ics)",
+  "event.calendar.fileHint": "Za Apple Calendar, Outlook in večino koledarskih aplikacij",
+  "event.calendar.note": "Ime, čas in kraj dogodka zapustijo Parley in gredo v koledar, ki ga izberete.",
+  "event.calendar.saved": "Datoteka koledarja shranjena",
+  "event.calendar.from": "Iz klepeta v Parleyju",
+  "event.past.card": "Ta dogodek je minil",
   "doc.pages_one": "{count} stran",
+  "doc.pages_other": "{count} strani",
   "doc.pages_two": "{count} strani",
   "doc.pages_few": "{count} strani",
-  "doc.pages_other": "{count} strani",
   "doc.download": "Prenesti",
   "contact.unavailable": "Stik ni na voljo",
   "contact.message": "Sporočilo",
   "poll.single": "Izberite eno",
   "poll.multi": "Izberite eno ali več",
   "poll.votes_one": "{count} glas",
+  "poll.votes_other": "{count} glasov",
   "poll.votes_two": "{count} glasova",
   "poll.votes_few": "{count} glasovi",
-  "poll.votes_other": "{count} glasov",
   "poll.new": "Nova anketa",
   "poll.send": "Poslati anketo",
   "schedule.menu": "Načrtuj sporočilo",
@@ -202,6 +271,24 @@ export const sl: Translation<typeof en> = {
   "voice.locked": "Snemanje. Pošljite ga, ko končate.",
   "voice.cancelled": "Posnetek je izbrisan",
   "voice.level": "Glasnost zvoka",
+  "videoNote.record": "Posneti videosporočilo",
+  "videoNote.holdHint": "Pridržite za snemanje videa, spustite za pošiljanje",
+  "videoNote.switchToVideo": "Preklopiti na videosporočilo",
+  "videoNote.switchToVoice": "Preklopiti na glasovno sporočilo",
+  "videoNote.send": "Poslati videosporočilo",
+  "videoNote.flip": "Preklopiti kamero",
+  "videoNote.camera": "Predogled kamere",
+  "videoNote.time": "Čas snemanja",
+  "videoNote.locked": "Snemanje videosporočila. Pošljite ga, ko končate.",
+  "videoNote.hold": "Snemanje videosporočila. Spustite za pošiljanje.",
+  "videoNote.limitSent": "Videosporočila so lahko dolga največ 1 minuto, zato je bilo vaše poslano.",
+  "videoNote.play": "Predvajati videosporočilo",
+  "videoNote.pause": "Ustaviti videosporočilo",
+  "videoNote.length": "Videosporočilo · {length}",
+  "videoNote.load": "Naložiti videosporočilo",
+  "videoNote.muted": "Predvajanje brez zvoka",
+  "videoNote.yours": "Vaše videosporočilo",
+  "videoNote.theirs": "Videosporočilo",
   "mention.message": "Sporočilo osebi {name}",
   "mention.everyone": "Vsi v tej skupini",
   "mention.list": "Omenite nekoga",
@@ -232,6 +319,21 @@ export const sl: Translation<typeof en> = {
   "location.shareLive": "Deliti živo lokacijo",
   "location.liveHint": "Tukaj se posodablja približno vsakih 15 sekund, medtem ko je Parley odprt na tej napravi.",
   "location.liveFor": "Deliti živo lokacijo za",
+  "location.openGoogle": "Odpri v aplikaciji Google Maps",
+  "location.modes": "Kaj deliti",
+  "location.mode.current": "Trenutna",
+  "location.mode.live": "V živo",
+  "location.mode.search": "Išči",
+  "location.mode.pin": "Označi mesto",
+  "location.searchPlaceholder": "Poiščite kraj",
+  "location.searchTitle": "Poiščite kraj",
+  "location.searchHint": "Vnesite kraj ali naslov. Rezultati se prikažejo med tipkanjem.",
+  "location.searchEmpty": "Nič ne ustreza iskanju „{query}“.",
+  "location.searchFailed": "Iskanje krajev trenutno ni na voljo. Poskusite znova čez trenutek.",
+  "location.sendPlace": "Pošlji ta kraj",
+  "location.pinHint": "Povlecite zemljevid, dokler zatič ni na mestu, ki ga želite poslati.",
+  "location.sendSpot": "Pošlji to točko",
+  "location.pinned": "Označena točka",
   "emoji.smileys": "Obrazi",
   "emoji.gestures": "Geste",
   "emoji.hearts": "Srca",
@@ -265,126 +367,6 @@ export const sl: Translation<typeof en> = {
   "contactSheet.contacts": "Stiki",
   "contactSheet.noMatch": "Nihče se še ne ujema.",
   "contactSheet.empty": "Vaši stiki se prikažejo tukaj, ko se pogovarjate ali pokličete nekoga.",
-  "wallpaper.title": "Tema klepeta",
-  "wallpaper.applied": "Uporabljena je tema: {name}",
-  "wallpaper.chatOnly": "Teme klepeta veljajo samo za ta klepet.",
-  "wallpaper.defaultHint": "Uporablja se za klepete brez lastne teme.",
-  "wallpaper.default": "Privzeta",
-  "wallpaper.paper": "Papir",
-  "wallpaper.dusk": "Mrak",
-  "wallpaper.ocean": "Morje",
-  "wallpaper.ember": "Žerjavica",
-  "wallpaper.moss": "Mah",
-  "background.label": "Ozadje {name}",
-  "disappearing.title": "Izginjajoča sporočila",
-  "disappearing.off": "Izklopljeno",
-  "disappearing.offHint": "Sporočila ostanejo, dokler jih ne izbrišete",
-  "disappearing.dayHint": "Sporočila izginejo po enem dnevu",
-  "disappearing.weekHint": "Sporočila izginejo po enem tednu",
-  "disappearing.monthsHint": "Sporočila izginejo po treh mesecih",
-  "disappearing.note": "Nova sporočila sledijo tej nastavitvi. Obstoječa sporočila se ne spremenijo.",
-  "disappearing.offToast": "Izginjajoča sporočila so izklopljena",
-  "disappearing.onToast": "Sporočila izginejo po {length}",
-  "info.sent": "Poslano",
-  "info.sending": "Pošiljanje",
-  "info.delivered": "Dostavljeno",
-  "info.notDelivered": "Še ni dostavljeno",
-  "info.read": "Prebrano",
-  "info.notRead": "Še ni prebrano",
-  "info.sentToGroup_one": "Poslano {count} drugi osebi v tej skupini.",
-  "info.sentToGroup_two": "Poslano {count} drugima osebama v tej skupini.",
-  "info.sentToGroup_few": "Poslano {count} drugim osebam v tej skupini.",
-  "info.sentToGroup_other": "Poslano {count} drugim osebam v tej skupini.",
-  "info.sentToChannel_one": "Poslano {count} drugi osebi v tem kanalu.",
-  "info.sentToChannel_two": "Poslano {count} drugima osebama v tem kanalu.",
-  "info.sentToChannel_few": "Poslano {count} drugim osebam v tem kanalu.",
-  "info.sentToChannel_other": "Poslano {count} drugim osebam v tem kanalu.",
-  "preview.deletedYou": "Izbrisali ste to sporočilo",
-  deleteOne: "Ali želite izbrisati sporočilo?",
-  scrollDown: "Pojdi na najnovejše sporočilo",
-  "messages": "Sporočila",
-  newBelow_one: "{count} novo sporočilo",
-  newBelow_two: "{count} novi sporočili",
-  newBelow_few: "{count} nova sporočila",
-  newBelow_other: "{count} novih sporočil",
-  "react.more": "Več odzivov",
-  "react.title": "Odzivi",
-  "react.all": "Vsi ({count})",
-  "react.tapToRemove": "Dotaknite se za odstranitev",
-  "react.summary_one": "{count} odziv. Pokaži, kdo se je odzval",
-  "react.summary_two": "{count} odziva. Pokaži, kdo se je odzval",
-  "react.summary_few": "{count} odzivi. Pokaži, kdo se je odzval",
-  "react.summary_other": "{count} odzivov. Pokaži, kdo se je odzval",
-  "voice.speed": "Hitrost predvajanja {speed}",
-  "voice.position": "Položaj glasovnega sporočila",
-  "doc.open": "Odpreti {name}",
-  "poll.viewVotes": "Oglejte si glasove",
-  "poll.noVotes": "Brez glasov",
-  "reply.label": "V odgovor osebi {name}: {text}",
-  "reply.labelYou": "V odgovor na vaše sporočilo: {text}",
-  "contact.saveName": "Shraniti {name} med stike",
-  "pinned.of": "Pripeto sporočilo {index} od {total}",
-  "pinned.all": "Pripeta sporočila",
-  "pinned.until": "Pripeto do {when}",
-  "tray.remove": "Odstraniti to fotografijo",
-  "tray.photo": "Fotografija {index} od {total}",
-  "tray.previous": "Prejšnja fotografija",
-  "tray.next": "Naslednja fotografija",
-  "tray.show": "Prikaz fotografije {index} od {total}",
-  "tray.add": "Dodati fotografije",
-  "tray.caption": "Dodajte napis",
-  "contactSheet.unpick": "Odstraniti {name}",
-  "contactSheet.send_one": "Poslati stik",
-  "contactSheet.send_two": "Poslati {count} stika",
-  "contactSheet.send_few": "Poslati {count} stike",
-  "contactSheet.send_other": "Poslati {count} stikov",
-  "contactSheet.pick": "Izberite, koga želite deliti",
-  "schedule.actionAt": "Načrtuj za {when}",
-  "schedule.prevMonth": "Prejšnji mesec",
-  "schedule.nextMonth": "Naslednji mesec",
-  "schedule.hour": "Ura",
-  "schedule.minute": "Minuta",
-  "schedule.period": "AM ali PM",
-  "info.noTime": "Čas ni zabeležen",
-  "msg.privately": "Pošlji zasebno sporočilo",
-  "recordingVideoNames_one": "{names} snema video",
-  "recordingVideoNames_other": "{names} snemajo video",
-  "recordingVideoNames_few": "{names} snemajo video",
-  "recordingVideoNames_two": "{names} snemata video",
-  "preview.videoNote": "Videosporočilo",
-  "videoNote.record": "Posneti videosporočilo",
-  "videoNote.holdHint": "Pridržite za snemanje videa, spustite za pošiljanje",
-  "videoNote.switchToVideo": "Preklopiti na videosporočilo",
-  "videoNote.switchToVoice": "Preklopiti na glasovno sporočilo",
-  "videoNote.send": "Poslati videosporočilo",
-  "videoNote.flip": "Preklopiti kamero",
-  "videoNote.camera": "Predogled kamere",
-  "videoNote.time": "Čas snemanja",
-  "videoNote.locked": "Snemanje videosporočila. Pošljite ga, ko končate.",
-  "videoNote.hold": "Snemanje videosporočila. Spustite za pošiljanje.",
-  "videoNote.limitSent": "Videosporočila so lahko dolga največ 1 minuto, zato je bilo vaše poslano.",
-  "videoNote.play": "Predvajati videosporočilo",
-  "videoNote.pause": "Ustaviti videosporočilo",
-  "videoNote.length": "Videosporočilo · {length}",
-  "videoNote.load": "Naložiti videosporočilo",
-  "videoNote.muted": "Predvajanje brez zvoka",
-  "videoNote.yours": "Vaše videosporočilo",
-  "videoNote.theirs": "Videosporočilo",
-  "intro.encrypted": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tem klepetu.",
-  "intro.learnMore": "Več o tem",
-  "intro.encryptedGroup": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tej skupini.",
-  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
-  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
-  "event.past": "Izberite čas, ki še ni minil.",
-  "wallpaper.doodles": "Čečkarije",
-  "wallpaper.sage": "Žajbelj",
-  "wallpaper.mint": "Meta",
-  "wallpaper.sky": "Nebo",
-  "wallpaper.iris": "Perunika",
-  "wallpaper.lavender": "Sivka",
-  "wallpaper.blush": "Rdečica",
-  "wallpaper.peach": "Breskev",
-  "wallpaper.butter": "Maslo",
   "sticker.search": "Iščite nalepke",
   "sticker.searchNote": "Išče po imenih nalepk",
   "sticker.noResults": "Nobena nalepka ne ustreza „{query}“",
@@ -395,6 +377,7 @@ export const sl: Translation<typeof en> = {
   "sticker.create": "Ustvariti",
   "sticker.createLabel": "Narediti nalepko iz fotografije",
   "sticker.sendNamed": "Poslati nalepko: {name}",
+  "sticker.sendPicture": "Poslati to nalepko",
   "sticker.addFavourite": "Dodati med priljubljene",
   "sticker.removeFavourite": "Odstraniti iz priljubljenih",
   "sticker.favourited": "Dodano med priljubljene nalepke",
@@ -417,331 +400,397 @@ export const sl: Translation<typeof en> = {
   "stickerMaker.cutFailed": "Izrez v tej napravi ni na voljo, zato ostane zaobljena.",
   "stickerMaker.outline": "Bela obroba",
   "stickerMaker.send": "Poslati nalepko",
-  "sticker.sendPicture": "Poslati to nalepko",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
+  "wallpaper.title": "Tema klepeta",
+  "wallpaper.applied": "Uporabljena je tema: {name}",
+  "wallpaper.chatOnly": "Teme klepeta veljajo samo za ta klepet.",
+  "wallpaper.defaultHint": "Uporablja se za klepete brez lastne teme.",
+  "wallpaper.default": "Privzeta",
+  "wallpaper.doodles": "Čečkarije",
+  "wallpaper.sage": "Žajbelj",
+  "wallpaper.mint": "Meta",
+  "wallpaper.sky": "Nebo",
+  "wallpaper.iris": "Perunika",
+  "wallpaper.lavender": "Sivka",
+  "wallpaper.blush": "Rdečica",
+  "wallpaper.peach": "Breskev",
+  "wallpaper.butter": "Maslo",
+  "wallpaper.paper": "Papir",
+  "wallpaper.dusk": "Mrak",
+  "wallpaper.ocean": "Morje",
+  "wallpaper.ember": "Žerjavica",
+  "wallpaper.moss": "Mah",
+  "background.label": "Ozadje {name}",
+  "disappearing.title": "Izginjajoča sporočila",
+  "disappearing.off": "Izklopljeno",
+  "disappearing.offHint": "Sporočila ostanejo, dokler jih ne izbrišete",
+  "disappearing.dayHint": "Sporočila izginejo po enem dnevu",
+  "disappearing.weekHint": "Sporočila izginejo po enem tednu",
+  "disappearing.monthsHint": "Sporočila izginejo po treh mesecih",
+  "disappearing.note": "Nova sporočila sledijo tej nastavitvi. Obstoječa sporočila se ne spremenijo.",
+  "disappearing.offToast": "Izginjajoča sporočila so izklopljena",
+  "disappearing.onToast": "Sporočila izginejo po {length}",
+  "info.sent": "Poslano",
+  "info.sending": "Pošiljanje",
+  "info.delivered": "Dostavljeno",
+  "info.notDelivered": "Še ni dostavljeno",
+  "info.read": "Prebrano",
+  "info.notRead": "Še ni prebrano",
+  "info.sentToGroup_one": "Poslano {count} drugi osebi v tej skupini.",
+  "info.sentToGroup_other": "Poslano {count} drugim osebam v tej skupini.",
+  "info.sentToGroup_two": "Poslano {count} drugima osebama v tej skupini.",
+  "info.sentToGroup_few": "Poslano {count} drugim osebam v tej skupini.",
+  "info.sentToChannel_one": "Poslano {count} drugi osebi v tem kanalu.",
+  "info.sentToChannel_other": "Poslano {count} drugim osebam v tem kanalu.",
+  "info.sentToChannel_two": "Poslano {count} drugima osebama v tem kanalu.",
+  "info.sentToChannel_few": "Poslano {count} drugim osebam v tem kanalu.",
+  "preview.deletedYou": "Izbrisali ste to sporočilo",
+  "deleteOne": "Ali želite izbrisati sporočilo?",
+  "scrollDown": "Pojdi na najnovejše sporočilo",
+  "messages": "Sporočila",
+  "newBelow_one": "{count} novo sporočilo",
+  "newBelow_other": "{count} novih sporočil",
+  "newBelow_two": "{count} novi sporočili",
+  "newBelow_few": "{count} nova sporočila",
+  "react.more": "Več odzivov",
+  "react.title": "Odzivi",
+  "react.all": "Vsi ({count})",
+  "react.tapToRemove": "Dotaknite se za odstranitev",
+  "react.summary_one": "{count} odziv. Pokaži, kdo se je odzval",
+  "react.summary_other": "{count} odzivov. Pokaži, kdo se je odzval",
+  "react.summary_two": "{count} odziva. Pokaži, kdo se je odzval",
+  "react.summary_few": "{count} odzivi. Pokaži, kdo se je odzval",
+  "voice.speed": "Hitrost predvajanja {speed}",
+  "voice.position": "Položaj glasovnega sporočila",
+  "doc.open": "Odpreti {name}",
+  "poll.viewVotes": "Oglejte si glasove",
+  "poll.noVotes": "Brez glasov",
+  "reply.label": "V odgovor osebi {name}: {text}",
+  "reply.labelYou": "V odgovor na vaše sporočilo: {text}",
+  "contact.saveName": "Shraniti {name} med stike",
+  "pinned.of": "Pripeto sporočilo {index} od {total}",
+  "pinned.all": "Pripeta sporočila",
+  "pinned.until": "Pripeto do {when}",
+  "tray.remove": "Odstraniti to fotografijo",
+  "tray.photo": "Fotografija {index} od {total}",
+  "tray.previous": "Prejšnja fotografija",
+  "tray.next": "Naslednja fotografija",
+  "tray.show": "Prikaz fotografije {index} od {total}",
+  "tray.add": "Dodati fotografije",
+  "tray.caption": "Dodajte napis",
+  "contactSheet.unpick": "Odstraniti {name}",
+  "contactSheet.send_one": "Poslati stik",
+  "contactSheet.send_other": "Poslati {count} stikov",
+  "contactSheet.send_two": "Poslati {count} stika",
+  "contactSheet.send_few": "Poslati {count} stike",
+  "contactSheet.pick": "Izberite, koga želite deliti",
+  "schedule.actionAt": "Načrtuj za {when}",
+  "schedule.prevMonth": "Prejšnji mesec",
+  "schedule.nextMonth": "Naslednji mesec",
+  "schedule.hour": "Ura",
+  "schedule.minute": "Minuta",
+  "schedule.period": "AM ali PM",
+  "info.noTime": "Čas ni zabeležen",
+  "msg.privately": "Pošlji zasebno sporočilo",
+  "forwardedMany": "Večkrat posredovano",
+  "forward.search": "Išči po klepetih",
+  "forward.picked": "Izbrani klepeti",
+  "forward.chats": "Klepeti",
+  "forward.unpick": "Odstrani: {name}",
+  "forward.send": "Pošlji",
+  "forward.count": "{n} od {max}",
+  "forward.pickOne": "Izberite en klepet",
+  "forward.pickUpTo": "Izberite največ {count} klepetov",
+  "forward.forwardedNote": "To je bilo že posredovano, zato ga je mogoče poslati samo eni skupini naenkrat.",
+  "forward.manyNote": "Večkrat posredovano. Da bi upočasnili govorice, ga je mogoče poslati samo enemu klepetu naenkrat.",
+  "forward.limitChats": "Naenkrat lahko posredujete v največ {count} klepetov",
+  "forward.limitGroups": "Posredovano sporočilo lahko gre naenkrat samo v eno skupino",
+  "forward.noMatch": "Noben klepet ne ustreza iskanju „{query}“",
+  "forward.noChats": "Še ni klepetov za posredovanje",
+  "forward.doneChats_one": "Posredovano v {count} klepet",
+  "forward.doneChats_other": "Posredovano v {count} klepetov",
+  "forward.doneChats_two": "Posredovano v {count} klepeta",
+  "forward.doneChats_few": "Posredovano v {count} klepete",
+  "searchWeb.action": "Išči po spletu",
+  "searchWeb.title": "Želite iskati po spletu?",
+  "searchWeb.body": "Besede tega sporočila se v novem zavihku pošljejo Googlu, zunaj Parleyja, da lahko preverite, ali so resnične. Nič drugega iz klepeta ne gre z njimi.",
+  "searchWeb.go": "Išči",
+  "preview.payment": "Plačilo",
+  "preview.paymentRequest": "Zahteva za plačilo",
+  "pay.preview.request": "Zahteva: {amount}",
+  "pay.preview.send": "Plačilo: {amount}",
   "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.attach": "Plačilo",
+  "pay.copyId": "Kopiraj UPI ID",
+  "pay.note.unverified": "Parley ne prenaša denarja in ne vidi plačil. „Plačano“ in „Prejeto“ sta tisto, česar se ljudje tukaj dotaknejo, zato preverite svojo aplikacijo UPI ali banko, preden se zanesete na to.",
+  "pay.note.appRefuses": "Če vaša aplikacija UPI tega plačila ne odpre, plačajte {id} sami v aplikaciji ali skenirajte kodo QR.",
+  "pay.chooser": "Plačaj z",
+  "pay.payShare": "Plačaj {amount}",
+  "pay.payWithUpi": "Plačaj z UPI",
+  "pay.iPaid": "Plačal/a sem",
+  "pay.shareId": "Deli moj UPI ID",
+  "pay.shared": "Vaš UPI ID je na kartici",
+  "pay.received": "Prejeto",
+  "pay.notReceived": "Ni prejeto",
+  "pay.label.send": "Plačilo",
+  "pay.label.split_one": "Delitev računa · {count} oseba",
+  "pay.label.split_other": "Delitev računa · {count} oseb",
+  "pay.label.split_two": "Delitev računa · {count} osebi",
+  "pay.label.split_few": "Delitev računa · {count} osebe",
+  "pay.label.request": "Zahteva za plačilo",
+  "pay.stranger.title": "Oseba {name} ni v vaših stikih.",
+  "pay.stranger.body": "Plačujte samo osebam, ki jih poznate.",
+  "pay.stranger.bodySend": "Za prejem denarja nikoli ne potrebujete PIN-a ali kode.",
+  "pay.details": "Podrobnosti",
+  "pay.detailsTitle": "Podrobnosti plačila",
+  "pay.qr.title": "Plačaj z UPI",
+  "pay.qr.noApp": "V tem telefonu se ni odprla nobena aplikacija UPI. Skenirajte to kodo s telefona, ki jo ima.",
+  "pay.noAppToast": "V tem telefonu ni aplikacije UPI. V podrobnostih kartice je njena koda QR, ki jo skenirate z drugega telefona.",
+  "pay.qr.to": "osebi {name}",
+  "pay.qr.toFor": "osebi {name} · {note}",
+  "pay.qr.label": "Koda UPI QR za plačilo {amount} osebi {name}",
+  "pay.qr.scan": "Skenirajte s katero koli aplikacijo UPI",
+  "pay.qr.scanShare": "Skenirajte za plačilo {amount} z drugega telefona",
   "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
+  "pay.strangerSheet.title": "Želite plačati nekomu, ki ga ne poznate?",
+  "pay.strangerSheet.body": "Oseba {name} ni v vaših stikih. Goljufi pošiljajo zahteve za plačilo, ki so videti pristni: plačajte samo, če veste, kdo je to in čemu je namenjeno.",
+  "pay.strangerSheet.tip1": "Vaša aplikacija UPI prikaže, čigav račun plačujete. Preverite ime, preden vnesete PIN.",
+  "pay.strangerSheet.tip2": "Za prejem denarja nikoli ne vnašate svojega PIN-a UPI.",
+  "pay.strangerSheet.payAnyway": "Vseeno plačaj",
+  "pay.cancel.title": "Želite preklicati to zahtevo?",
+  "pay.cancel.body": "Na kartici bo pisalo, da je preklicana, in nihče je ne bo mogel več plačati iz Parleyja.",
+  "pay.cancel.action": "Prekliči zahtevo",
+  "pay.cancel.sendTitle": "Želite preklicati to plačilo?",
+  "pay.cancel.sendBody": "Na kartici bo pisalo, da je preklicano. Če ste že plačali v svoji aplikaciji UPI, to tega ne razveljavi.",
+  "pay.cancel.sendAction": "Prekliči plačilo",
+  "pay.status.due": "Še ni plačano",
+  "pay.status.dueYou": "Še ni plačano",
+  "pay.status.waiting": "Čakamo, da {name} plača",
+  "pay.status.paid": "Plačano · čakamo na potrditev osebe {name}",
+  "pay.status.paidYou": "Plačano · čakamo na vašo potrditev",
+  "pay.status.received": "Prejeto · potrditev: {name}",
+  "pay.status.receivedYou": "Prejeto · potrdili ste",
+  "pay.status.missing": "{name} pravi, da ni prispelo",
+  "pay.status.missingYou": "Rekli ste, da ni prispelo",
+  "pay.status.declined": "Oseba {name} je zavrnila",
+  "pay.status.declinedYou": "Zavrnili ste",
+  "pay.status.askedId": "Oseba {name} vam želi plačati. Delite svoj UPI ID, da prejmete denar.",
+  "pay.status.waitingId": "Čakamo na UPI ID osebe {name}",
+  "pay.status.cancelled": "Oseba {name} je preklicala to zahtevo",
+  "pay.status.cancelledYou": "To zahtevo ste preklicali",
+  "pay.status.cancelledSend": "Oseba {name} je preklicala to plačilo",
+  "pay.status.cancelledSendYou": "To plačilo ste preklicali",
+  "pay.status.cancelledSplit": "Preklicano",
+  "pay.tally": "Prejeto: {received} od {total}",
+  "pay.confirmShort": "Potrdi",
+  "pay.chip.due": "Ni plačano",
+  "pay.chip.paid": "Plačano",
+  "pay.chip.received": "Prejeto",
+  "pay.chip.missing": "Ni prejeto",
+  "pay.chip.declined": "Zavrnjeno",
+  "pay.paid.title": "Označi kot plačano",
+  "pay.paid.body": "Sporočite osebi {name}, da ste plačali {amount}. Prosili jo bomo, naj potrdi, da je denar prispel.",
+  "pay.paid.utr": "ID transakcije UPI (neobvezno)",
+  "pay.paid.utrHint": "12-mestna številka UTR ali ID transakcije, ki ga vaša aplikacija UPI prikaže po plačilu.",
+  "pay.paid.notYet": "Še ne",
+  "pay.confirm.title": "Plačilo osebe {name}",
+  "pay.confirm.said": "{name} pravi, da vam je plačal/a {amount}. Ali je prispelo na vaš račun?",
+  "pay.confirm.notSaid": "{name} še ni povedal/a, da je plačal/a {amount}. Označite kot prejeto, če je prispelo po drugi poti.",
+  "pay.confirm.check": "Najprej preverite aplikacijo UPI ali banko: Parley ne vidi plačil.",
+  "pay.utr": "ID transakcije",
   "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.plain": "Plain", // en
-  "wallpaper.bubble.original": "Original", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleColours": "Colours", // en
-  "wallpaper.customColour": "Custom colour", // en
-  "wallpaper.hue": "Hue", // en
-  "wallpaper.shade": "Saturation and brightness", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.bubbleDefault": "Default ({name})", // en
-  "wallpaper.uploadTile": "Upload", // en
-  "wallpaper.cat.basic": "Basic", // en
-  "wallpaper.poppy": "Poppy", // en
-  "wallpaper.reeds": "Reeds", // en
-  "wallpaper.wheat": "Wheat", // en
-  "wallpaper.dots": "Dots", // en
-  "wallpaper.grid": "Grid", // en
-  "wallpaper.waves": "Waves", // en
-  "wallpaper.rings": "Rings", // en
-  "wallpaper.circles": "Circles", // en
-  "wallpaper.triangles": "Triangles", // en
-  "wallpaper.diamonds": "Diamonds", // en
-  "wallpaper.cream": "Cream", // en
-  "wallpaper.stone": "Stone", // en
-  "wallpaper.coral": "Coral", // en
-  "wallpaper.teal": "Teal", // en
-  "wallpaper.rose": "Rose", // en
-  "wallpaper.fog": "Fog", // en
-  "wallpaper.sand": "Sand", // en
-  "wallpaper.pearl": "Pearl", // en
-  "wallpaper.cat.shapes": "Shapes", // en
-  "wallpaper.fern": "Fern", // en
-  "wallpaper.olive": "Olive", // en
-  "wallpaper.arches": "Arches", // en
-  "wallpaper.bands": "Bands", // en
-  "wallpaper.blocks": "Blocks", // en
-  "wallpaper.orbit": "Orbit", // en
-  "wallpaper.cat.art": "Artwork", // en
-  "wallpaper.leaves": "Leaves", // en
-  "wallpaper.sleepyOtter": "Sleepy otter", // en
-  "wallpaper.paperBoats": "Paper boats", // en
-  "wallpaper.mossHillside": "Moss hillside", // en
-  "wallpaper.tangerineDunes": "Tangerine dunes", // en
-  "wallpaper.blueTiles": "Blue tiles", // en
-  "wallpaper.cherryBlossom": "Cherry blossom", // en
-  "wallpaper.nightHarbour": "Night harbour", // en
-  "wallpaper.lavenderClouds": "Lavender clouds", // en
-  "wallpaper.mistyPines": "Misty pines", // en
-  "wallpaper.openOcean": "Open ocean", // en
-  "wallpaper.creamMarble": "Cream marble", // en
-  "wallpaper.linenPaper": "Linen paper", // en
-  "wallpaper.rainyNight": "Rainy night", // en
-  "wallpaper.desertDunes": "Desert dunes", // en
-  "wallpaper.inkMountains": "Ink mountains", // en
-  "wallpaper.plumSilk": "Plum silk", // en
-  "wallpaper.watercolourWash": "Watercolour wash", // en
-  "wallpaper.milkyWayLake": "Milky Way lake", // en
-  "wallpaper.northernLights": "Northern lights", // en
-  "wallpaper.autumnBirches": "Autumn birches", // en
-  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
-  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "pay.detail.paid": "Plačano · {time}",
+  "pay.detail.received": "Prejeto · {time}",
+  "pay.detail.missing": "Ni prejeto · {time}",
+  "pay.payTo": "Prejemnik",
+  "pay.noIdYet": "UPI ID še ni deljen",
+  "pay.from": "Od",
+  "pay.who": "Kdo plača",
+  "pay.markReceived": "Označi kot prejeto",
+  "pay.unpaid": "Še nisem plačal/a",
+  "pay.decline": "Zavrni zahtevo",
+  "pay.declineSend": "Zavrni plačilo",
+  "pay.sheetTitle": "Plačilo",
+  "pay.form.request": "Zahtevaj denar",
+  "pay.form.send": "Pošlji denar",
+  "pay.form.payWho": "Koga plačujete?",
+  "pay.form.total": "Skupaj",
+  "pay.form.amount": "Znesek",
+  "pay.form.limit": "Do {max} na plačilo",
+  "pay.form.each_one": "{each} od 1 osebe",
+  "pay.form.each_other": "po {each} od {count} oseb",
+  "pay.form.each_two": "po {each} od {count} oseb",
+  "pay.form.each_few": "po {each} od {count} oseb",
+  "pay.form.eachWithYou_one": "po {each}, razdeljeno na {count} del z vami",
+  "pay.form.eachWithYou_other": "po {each}, razdeljeno na {count} delov z vami",
+  "pay.form.eachWithYou_two": "po {each}, razdeljeno na {count} dela z vami",
+  "pay.form.eachWithYou_few": "po {each}, razdeljeno na {count} dele z vami",
+  "pay.form.notePlaceholder": "Za kaj je? (neobvezno)",
+  "pay.form.note": "Opomba",
+  "pay.form.splitWith": "Razdeli z",
+  "pay.form.all": "Vsi",
+  "pay.form.none": "Nihče",
+  "pay.form.equally": "Enakomerno",
+  "pay.form.custom": "Zneski po meri",
+  "pay.form.withMe": "Vštej moj delež",
+  "pay.form.withMeSub": "Plačali ste račun in obdržite svoj del",
+  "pay.form.shareOf": "Delež osebe {name}",
+  "pay.form.paidTo": "Plačano na vaš UPI ID",
+  "pay.form.change": "Spremeni",
+  "pay.form.savedForNext": "Shranjeno v Nastavitvah → Plačila za naslednjič. Ljudje ga vidijo samo na karticah, ki jim jih pošljete.",
+  "pay.form.idFromCard": "Iz kartice za plačilo, ki jo je poslal/a {name}",
+  "pay.form.noIdKnown": "{name} z vami še ni delil/a ID-ja UPI. Parley ga bo zahteval na kartici, plačati pa boste lahko, ko ga bo delil/a.",
+  "pay.form.footnote": "Plačujete in prejemate v svoji aplikaciji UPI. Parley nikoli ne vidi vaših bančnih podatkov ali PIN-a.",
+  "pay.form.pickSomeone": "Izberite vsaj eno osebo.",
+  "pay.form.pickPayee": "Izberite, komu plačujete.",
+  "pay.form.enterAmount": "Vnesite znesek.",
+  "pay.form.range": "Vnesite znesek med {min} in {max}.",
+  "pay.form.shareRange": "Delež vsake osebe mora biti med {min} in {max}.",
+  "pay.form.requestAmount": "Zahtevaj {amount}",
+  "pay.form.requestAction": "Zahtevaj denar",
+  "pay.form.payAmount": "Plačaj {amount}",
+  "pay.form.payAction": "Plačaj",
+  "pay.form.askId": "Prosi osebo {name} za UPI ID",
+  "wallpaper.tabs": "Razdelki teme",
+  "wallpaper.tabBackground": "Ozadje",
+  "wallpaper.tabChat": "Klepet",
+  "wallpaper.bubble.classic": "Klasično",
+  "wallpaper.bubble.soft": "Mehko",
+  "wallpaper.bubble.outline": "Obris",
+  "wallpaper.bubble.glass": "Steklo",
+  "wallpaper.bubble.sharp": "Ostro",
+  "wallpaper.bubble.pill": "Zaobljeno",
+  "wallpaper.bubble.plain": "Preprosto",
+  "wallpaper.bubble.original": "Izvirno",
+  "wallpaper.bubble.candy": "Bonbon",
+  "wallpaper.bubble.forest": "Gozd",
+  "wallpaper.bubbleApplied": "Uporabljen slog mehurčkov: {name}",
+  "wallpaper.bubbleGroup": "Slogi mehurčkov",
+  "wallpaper.bubbleColours": "Barve",
+  "wallpaper.customColour": "Barva po meri",
+  "wallpaper.hue": "Odtenek",
+  "wallpaper.shade": "Nasičenost in svetlost",
+  "wallpaper.bubbleHint": "Vaša sporočila in tista, ki jih prejmete, dobijo ta slog.",
+  "wallpaper.bubbleDefault": "Privzeto ({name})",
+  "wallpaper.uploadTile": "Naloži",
+  "wallpaper.cat.basic": "Osnovno",
+  "wallpaper.poppy": "Mak",
+  "wallpaper.reeds": "Trstičje",
+  "wallpaper.wheat": "Pšenica",
+  "wallpaper.dots": "Pike",
+  "wallpaper.grid": "Mreža",
+  "wallpaper.waves": "Valovi",
+  "wallpaper.rings": "Obroči",
+  "wallpaper.circles": "Krogi",
+  "wallpaper.triangles": "Trikotniki",
+  "wallpaper.diamonds": "Rombi",
+  "wallpaper.cream": "Krem",
+  "wallpaper.stone": "Kamen",
+  "wallpaper.coral": "Koral",
+  "wallpaper.teal": "Turkiz",
+  "wallpaper.rose": "Roza",
+  "wallpaper.fog": "Megla",
+  "wallpaper.sand": "Pesek",
+  "wallpaper.pearl": "Biser",
+  "wallpaper.cat.shapes": "Oblike",
+  "wallpaper.fern": "Praprot",
+  "wallpaper.olive": "Oliva",
+  "wallpaper.arches": "Loki",
+  "wallpaper.bands": "Pasovi",
+  "wallpaper.blocks": "Bloki",
+  "wallpaper.orbit": "Orbita",
+  "wallpaper.cat.art": "Umetniška dela",
+  "wallpaper.leaves": "Listje",
+  "wallpaper.sleepyOtter": "Zaspana vidra",
+  "wallpaper.paperBoats": "Papirnate ladjice",
+  "wallpaper.mossHillside": "Pobočje z mahom",
+  "wallpaper.tangerineDunes": "Mandarinaste sipine",
+  "wallpaper.blueTiles": "Modre ploščice",
+  "wallpaper.cherryBlossom": "Češnjev cvet",
+  "wallpaper.nightHarbour": "Nočno pristanišče",
+  "wallpaper.lavenderClouds": "Oblaki sivke",
+  "wallpaper.mistyPines": "Borovci v megli",
+  "wallpaper.openOcean": "Odprti ocean",
+  "wallpaper.creamMarble": "Kremni marmor",
+  "wallpaper.linenPaper": "Lanen papir",
+  "wallpaper.rainyNight": "Deževna noč",
+  "wallpaper.desertDunes": "Puščavske sipine",
+  "wallpaper.inkMountains": "Gore v tušu",
+  "wallpaper.plumSilk": "Svila v barvi slive",
+  "wallpaper.watercolourWash": "Akvarelni preliv",
+  "wallpaper.milkyWayLake": "Jezero in Rimska cesta",
+  "wallpaper.northernLights": "Severni sij",
+  "wallpaper.autumnBirches": "Jesenske breze",
+  "wallpaper.pastelTerrazzo": "Pastelni teraco",
+  "wallpaper.monsteraShadow": "Senca monstere",
   "wallpaper.monstera": "Monstera", // en
-  "wallpaper.garden": "Garden", // en
-  "wallpaper.scribbles": "Sketch", // en
-  "wallpaper.bars": "Bars", // en
-  "wallpaper.moon": "Moon", // en
-  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.garden": "Vrt",
+  "wallpaper.scribbles": "Skica",
+  "wallpaper.bars": "Trakovi",
+  "wallpaper.moon": "Luna",
+  "wallpaper.bubble.sticker": "Nalepka",
   "wallpaper.bubble.pop": "Pop", // en
   "wallpaper.bubble.neon": "Neon", // en
-  "wallpaper.bubble.auto": "Match theme", // en
-  "wallpaper.cat.basics": "Basics", // en
-  "wallpaper.cat.colours": "Colours", // en
-  "wallpaper.cat.custom": "Custom colour", // en
-  "wallpaper.cat.live": "Live", // en
-  "wallpaper.cat.photos": "Your photos", // en
-  "wallpaper.custom": "Custom colour", // en
-  "wallpaper.custom.brightness": "Brightness", // en
-  "wallpaper.custom.swatch": "Colour {n}", // en
-  "wallpaper.live": "Live", // en
+  "wallpaper.bubble.auto": "Po temi",
+  "wallpaper.cat.basics": "Osnovno",
+  "wallpaper.cat.colours": "Barve",
+  "wallpaper.cat.custom": "Barva po meri",
+  "wallpaper.cat.live": "Animirano",
+  "wallpaper.cat.photos": "Vaše fotografije",
+  "wallpaper.custom": "Barva po meri",
+  "wallpaper.custom.brightness": "Svetlost",
+  "wallpaper.custom.swatch": "Barva {n}",
+  "wallpaper.live": "Animirano",
   "wallpaper.aurora": "Aurora", // en
-  "wallpaper.tide": "Tide", // en
-  "wallpaper.glow": "Glow", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.tide": "Plima",
+  "wallpaper.glow": "Sijaj",
+  "wallpaper.select": "Izberi",
+  "wallpaper.cancel": "Prekliči",
+  "wallpaper.selected": "Izbrano: {n}",
+  "wallpaper.deleteSelected": "Izbriši ({n})",
+  "wallpaper.photosDeleted": "Fotografije so izbrisane",
+  "wallpaper.photoN": "Fotografija {n}",
   "wallpaper.summary": "{wall} · {bubble}", // en
-  "pdf.pageOf": "Page {n} of {count}", // en
-  "pdf.cantOpen": "This PDF can't be opened here.", // en
-  "pdf.share": "Share", // en
-  "pdf.zoomIn": "Zoom in", // en
-  "pdf.zoomOut": "Zoom out", // en
+  "pdf.pageOf": "Stran {n} od {count}",
+  "pdf.cantOpen": "Tega PDF-ja tukaj ni mogoče odpreti.",
+  "pdf.share": "Deli",
+  "pdf.zoomIn": "Povečaj",
+  "pdf.zoomOut": "Pomanjšaj",
   "pdf.label": "{name}, PDF", // en
   "doc.viewerLabel": "{name}", // en
-  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
-  "doc.openElsewhere": "Open in another app", // en
-  "doc.cantRead": "This file can't be shown here.", // en
-  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
-  "pinSheet.always": "Until I unpin it", // en
-  "pinned.noEnd": "Until someone unpins it", // en
-  "poll.ends": "Voting closes", // en
-  "poll.end.never": "Never", // en
-  "poll.end.hour": "In 1 hour", // en
-  "poll.end.day": "In 24 hours", // en
-  "poll.end.threeDays": "In 3 days", // en
-  "poll.end.week": "In 7 days", // en
-  "poll.endsAt": "{choice} · Closes {when}", // en
-  "poll.closed": "Voting closed", // en
-  "keyChanged": "{name}’s safety number changed. Tap to check it.", // en
+  "doc.noPreview": "Parley ne more prikazati te vrste datoteke. Odprite jo v drugi aplikaciji ali jo shranite.",
+  "doc.openElsewhere": "Odpri v drugi aplikaciji",
+  "doc.cantRead": "Te datoteke tukaj ni mogoče prikazati.",
+  "doc.cutShort": "Prikazan je začetek dolge datoteke. Shranite jo, če si jo želite ogledati v celoti.",
+  "pinSheet.always": "Dokler ga ne odpnem",
+  "pinned.noEnd": "Dokler ga nekdo ne odpne",
+  "pinNotice": "{name} pinned a message", // en
+  "pinNoticeYou": "You pinned a message", // en
+  "poll.ends": "Glasovanje se zaključi",
+  "poll.end.never": "Nikoli",
+  "poll.end.hour": "Čez 1 uro",
+  "poll.end.day": "Čez 24 ur",
+  "poll.end.threeDays": "Čez 3 dni",
+  "poll.end.week": "Čez 7 dni",
+  "poll.endsAt": "{choice} · Zaključi se {when}",
+  "poll.closed": "Glasovanje je zaključeno",
+  "poll.closes": "Closes {when}", // en
+  "poll.quiz": "Quiz", // en
+  "poll.hiddenVoters": "Votes are anonymous", // en
+  "poll.hiddenNote": "This poll doesn’t show who voted, not even to the person who made it.", // en
+  "poll.viewResults": "View results", // en
+  "poll.addedBy": "added by {name}", // en
+  "poll.addYours": "Your option", // en
+  "poll.optionExists": "That option is already in the poll", // en
+  "poll.why": "Why:", // en
+  "poll.answerToSee": "Answer to see the results", // en
+  "poll.rightAnswer": "Right answer", // en
+  "poll.quizMode": "Quiz", // en
+  "poll.quizModeNote": "Pick the right answer. People see it once they’ve answered, and can’t change their answer.", // en
+  "poll.pickRight": "Mark {option} as the right answer", // en
+  "poll.pickRightFirst": "Tap the circle next to the right answer", // en
+  "poll.explain": "Why it’s right (optional)", // en
+  "poll.hideVoters": "Hide who voted", // en
+  "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
+  "poll.letAdd": "Let people add options", // en
+  "keyChanged": "Varnostna številka osebe {name} se je spremenila. Dotaknite se za preverjanje.",
 };

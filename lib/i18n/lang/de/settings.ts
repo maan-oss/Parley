@@ -766,4 +766,12 @@ export const de: Translation<typeof en> = {
   "strict.turnOn": "Aktivieren",
   "strict.turnedOn": "Der strenge Modus ist an",
   "strict.turnedOff": "Der strenge Modus ist aus. Ihre Einstellungen sind wieder wie vorher.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

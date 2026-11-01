@@ -14,12 +14,12 @@ export const ga: Translation<typeof en> = {
   "alerts.title": "Fógraí a fháil?",
   "alerts.text": "Ionas nach gcaillfidh tú teachtaireacht nó glao.",
   "step.alerts": "Fógraí",
-  label: "Socraigh Parley",
-  labelAgain: "Socraigh Parley arís",
-  close: "Dún an socrú",
-  skipSetup: "Scipeáil an socrú",
-  finish: "Críochnaigh",
-  progress: "Céim {step} de {total}",
+  "label": "Socraigh Parley",
+  "labelAgain": "Socraigh Parley arís",
+  "close": "Dún an socrú",
+  "skipSetup": "Scipeáil an socrú",
+  "finish": "Críochnaigh",
+  "progress": "Céim {step} de {total}",
   "stepper.done": "{step}: déanta. Téigh ar ais chuige",
   "stepper.current": "{step}: céim reatha",
   "stepper.next": "{step}: fós gan déanamh",
@@ -27,7 +27,7 @@ export const ga: Translation<typeof en> = {
   "alerts.list": "Cloisfidh tú faoi",
   "alerts.messages": "Teachtaireachtaí nua, duine le duine agus i ngrúpaí",
   "alerts.calls": "Glaonna isteach agus glaonna caillte",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Meabhrúcháin a shocraíonn tú ar theachtaireachtaí agus ar ghlaonna",
   "alerts.turningOn": "Ag cur air…",
   "alerts.turnOn": "Faigh fógraí",
   "alerts.notNow": "Ní anois",
@@ -47,6 +47,6 @@ export const ga: Translation<typeof en> = {
   "alerts.deniedText": "Chun iad a fháil, ceadaigh fógraí don suíomh seo i socruithe do bhrabhsálaí, agus cas air iad sna Socruithe → Fógraí. Oibríonn Parley gan iad.",
   "alerts.unsupportedTitle": "Ní féidir leis an mbrabhsálaí seo fógraí a thaispeáint",
   "alerts.unsupportedText": "Oibríonn Parley gan iad. Ar iPhone agus iPad, cuir Parley le do Scáileán Baile, oscail as sin é, agus cas fógraí air sna Socruithe → Fógraí.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Do chomhráite á dtabhairt isteach…",
+  "alerts.noneOn": "Tá na trí cinn as, mar sin ní iarrfaidh Parley fógraí ar an ngléas seo.",
 };

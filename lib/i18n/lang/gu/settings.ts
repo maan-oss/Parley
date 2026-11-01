@@ -767,4 +767,12 @@ export const gu: Translation<typeof en> = {
   "strict.turnOn": "ચાલુ કરો",
   "strict.turnedOn": "સ્ટ્રિક્ટ મોડ ચાલુ છે",
   "strict.turnedOff": "સ્ટ્રિક્ટ મોડ બંધ છે. તમારા સેટિંગ્સ પહેલાં જેવા થઈ ગયા છે.",
+  "appearance.schedule": "On a schedule", // en
+  "appearance.scheduleSub": "Dark from {from} to {to}", // en
+  "appearance.scheduleOff": "Follows your phone", // en
+  "appearance.darkHours": "Dark between", // en
+  "appearance.darkFrom": "From", // en
+  "appearance.darkTo": "To", // en
+  "appearance.black": "Pure black", // en
+  "appearance.blackSub": "True black at night, easier on OLED screens", // en
 };

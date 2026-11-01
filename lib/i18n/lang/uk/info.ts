@@ -2,50 +2,50 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const uk: Translation<typeof en> = {
-  gone: "Цього чату більше немає.",
-  lockedChat: "Чат під замком",
-  groupInfo: "Інформація про групу",
-  contactInfo: "Інформація про контакт",
-  channelInfo: "Інформація про канал",
-  backToChat: "Назад до чату",
-  them: "ця людина",
-  admin: "Адмін",
-  memberAdmin: "{name}, адмін",
-  members_one: "{count} учасник",
-  members_few: "{count} учасники",
-  members_many: "{count} учасників",
-  members_other: "{count} учасників",
+  "gone": "Цього чату більше немає.",
+  "lockedChat": "Чат під замком",
+  "groupInfo": "Інформація про групу",
+  "contactInfo": "Інформація про контакт",
+  "channelInfo": "Інформація про канал",
+  "backToChat": "Назад до чату",
+  "them": "ця людина",
+  "admin": "Адмін",
+  "memberAdmin": "{name}, адмін",
+  "members_one": "{count} учасник",
+  "members_other": "{count} учасників",
+  "members_few": "{count} учасники",
+  "members_many": "{count} учасників",
   "subtitle.group_one": "Група · {count} учасник",
+  "subtitle.group_other": "Група · {count} учасників",
   "subtitle.group_few": "Група · {count} учасники",
   "subtitle.group_many": "Група · {count} учасників",
-  "subtitle.group_other": "Група · {count} учасників",
   "subtitle.channel_one": "Канал · {count} учасник",
+  "subtitle.channel_other": "Канал · {count} учасників",
   "subtitle.channel_few": "Канал · {count} учасники",
   "subtitle.channel_many": "Канал · {count} учасників",
-  "subtitle.channel_other": "Канал · {count} учасників",
-  partOf: "Спільнота: {name}",
-  editName: "Змінити назву групи",
-  editDescription: "Змінити опис групи",
+  "partOf": "Спільнота: {name}",
+  "editName": "Змінити назву групи",
+  "editDescription": "Змінити опис групи",
   "description.add": "Додати опис групи",
   "description.addHint": "Розкажіть людям, для чого ця група",
-  groupName: "Назва групи",
-  groupDescription: "Опис групи",
-  descriptionLabel: "Опис",
-  descriptionHint: "Опис бачать усі учасники групи, а також кожен, хто відкриває її посилання-запрошення.",
+  "groupName": "Назва групи",
+  "groupDescription": "Опис групи",
+  "descriptionLabel": "Опис",
+  "descriptionHint": "Опис бачать усі учасники групи, а також кожен, хто відкриває її посилання-запрошення.",
   "photo.updated": "Фото групи оновлено",
   "photo.removed": "Фото групи видалено",
   "action.audio": "Аудіо",
   "action.video": "Відео",
   "action.schedule": "Запланувати",
   "action.addPeople": "Додати людей",
-  addNoMatch: "У Parley ніхто не підходить під цей запит.",
-  added: "Додано: {name}",
-  addedSomeone: "Додано",
-  shortcutAdded: "Ярлик додано в чати",
-  shortcutHint: "Показується вгорі списку чатів",
-  disappearingAfter: "Через {length}",
-  permissions: "Дозволи групи",
-  export: "Експорт чату",
+  "addNoMatch": "У Parley ніхто не підходить під цей запит.",
+  "added": "Додано: {name}",
+  "addedSomeone": "Додано",
+  "shortcutAdded": "Ярлик додано в чати",
+  "shortcutHint": "Показується вгорі списку чатів",
+  "disappearingAfter": "Через {length}",
+  "permissions": "Дозволи групи",
+  "export": "Експорт чату",
   "joinApproval.title": "Схвалювати нових учасників",
   "joinApproval.onHint": "Люди, які приєднуються за посиланням, чекають, поки адмін їх схвалить.",
   "joinApproval.offHint": "Будь-хто з посиланням-запрошенням може приєднатися.",
@@ -58,18 +58,18 @@ export const uk: Translation<typeof en> = {
   "privacy.onHint": "Тут вимкнено експорт, пересилання та збереження медіа.",
   "privacy.offHint": "Вимкнути експорт, пересилання та збереження медіа в цьому чаті.",
   "privacy.adminsOnly": "Змінювати це можуть лише адміни.",
-  exported: "Чат експортовано",
-  exportFile: "{name} - експорт чату.txt",
+  "exported": "Чат експортовано",
+  "exportFile": "{name} - експорт чату.txt",
   "media.title": "Медіа, посилання та документи",
   "media.none": "Фото ще не надсилали",
   "media.photos_one": "{count} фото",
+  "media.photos_other": "{count} фото",
   "media.photos_few": "{count} фото",
   "media.photos_many": "{count} фото",
-  "media.photos_other": "{count} фото",
   "media.documents_one": "{count} документ",
+  "media.documents_other": "{count} документів",
   "media.documents_few": "{count} документи",
   "media.documents_many": "{count} документів",
-  "media.documents_other": "{count} документів",
   "clear.title": "Очистити цей чат?",
   "clear.body": "Повідомлення буде видалено з вашої копії цього чату.",
   "clear.action": "Очистити чат",
@@ -81,6 +81,13 @@ export const uk: Translation<typeof en> = {
   "encryption.explain": "Звірте ці цифри з тими, що на телефоні співрозмовника ({name}). Якщо вони збігаються, цей чат можете читати лише ви двоє.",
   "encryption.working": "Обчислюємо код…",
   "encryption.failed": "Не вдалося обчислити код. Спробуйте за мить.",
+  "encryption.groupTitle": "Повідомлення та дзвінки мають наскрізне шифрування",
+  "encryption.groupExplain": "Читати, слухати чи поширювати їх можуть лише учасники цієї групи. Навіть сервер Parley цього не може.",
+  "encryption.groupSealed": "Наскрізне шифрування",
+  "encryption.groupMessages": "Повідомлення, фото, відео, голосові повідомлення й документи",
+  "encryption.groupPolls": "Опитування й надіслані геолокації",
+  "encryption.groupCalls": "Голосові та відеодзвінки",
+  "encryption.groupName": "Назва та опис групи",
   "block.title": "Заблокувати: {name}?",
   "block.body": "Ця людина не зможе писати вам або телефонувати, а ви не бачитимете оновлень одне одного.",
   "block.action": "Заблокувати",
@@ -188,7 +195,7 @@ export const uk: Translation<typeof en> = {
   "media.emptyDocsText": "Документи, якими діляться в цьому чаті, з’являться тут.",
   "media.emptyLinks": "Посилань ще немає",
   "media.emptyLinksText": "Посилання, надіслані в цьому чаті, з’являться тут.",
-  starredNone: "Немає",
+  "starredNone": "Немає",
   "bannerView": "Переглянути банер: {name}",
   "section.chat": "Налаштування чату",
   "section.privacy": "Приватність і безпека",
@@ -226,26 +233,26 @@ export const uk: Translation<typeof en> = {
   "export.hint": "Зберегти повідомлення як текстовий файл",
   "export.intro": "Копія цього чату у вигляді текстового файлу",
   "export.count_one": "{count} повідомлення",
+  "export.count_other": "{count} повідомлень",
   "export.count_few": "{count} повідомлення",
   "export.count_many": "{count} повідомлень",
-  "export.count_other": "{count} повідомлень",
   "export.range": "{from} – {to}",
   "export.preview": "Журнал чату",
   "export.more_one": "Ще {count} рядок не показано",
+  "export.more_other": "Ще {count} рядків не показано",
   "export.more_few": "Ще {count} рядки не показано",
   "export.more_many": "Ще {count} рядків не показано",
-  "export.more_other": "Ще {count} рядків не показано",
   "export.emptyTitle": "Поки що нічого експортувати",
   "export.emptyText": "Щойно в цьому чаті з’являться повідомлення, вони відобразяться тут у вигляді журналу.",
   "export.incText": "Кожне повідомлення з відомостями, хто і коли його надіслав",
   "export.incEvents": "Події групи, наприклад хто приєднався або вийшов",
   "export.incMedia": "Фото, відео та файли лише з назвами",
   "export.incPrivate": "Зберігається на цьому пристрої. Ніхто про це не дізнається.",
-  addedTo: "Додано до групи {group}: {name}",
-  nameHint: "Усі в групі бачитимуть нову назву, а поруч буде напис, що її змінили ви.",
-  nameSaved: "Назву групи оновлено",
-  descriptionSaved: "Опис оновлено",
-  descriptionRemoved: "Опис видалено",
+  "addedTo": "Додано до групи {group}: {name}",
+  "nameHint": "Усі в групі бачитимуть нову назву, а поруч буде напис, що її змінили ви.",
+  "nameSaved": "Назву групи оновлено",
+  "descriptionSaved": "Опис оновлено",
+  "descriptionRemoved": "Опис видалено",
   "report.titleName": "Скарга: {name}",
   "report.introContact": "Що сталося? Виберіть найближчу причину. {name} не дізнається, що ви поскаржилися.",
   "report.introGroup": "Що сталося? Виберіть найближчу причину. Група не дізнається, що ви поскаржилися.",
@@ -317,55 +324,54 @@ export const uk: Translation<typeof en> = {
   "delete.reportText": "Розкажіть Parley, що не так, а потім видаліть чат.",
   "delete.groupReport": "Скарга, вихід і видалення",
   "delete.groupReportText": "Розкажіть Parley, що не так, перш ніж вийти.",
-  "encryption.groupTitle": "Повідомлення та дзвінки мають наскрізне шифрування",
-  "encryption.groupExplain": "Читати, слухати чи поширювати їх можуть лише учасники цієї групи. Навіть сервер Parley цього не може.",
-  "encryption.groupSealed": "Наскрізне шифрування",
-  "encryption.groupMessages": "Повідомлення, фото, відео, голосові повідомлення й документи",
-  "encryption.groupPolls": "Опитування й надіслані геолокації",
-  "encryption.groupCalls": "Голосові та відеодзвінки",
-  "encryption.groupName": "Назва та опис групи",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Сповіщення",
+  "notify.tone": "Мелодія повідомлень",
+  "notify.default": "За замовчуванням ({name})",
+  "notify.silent": "Без звуку",
+  "notify.silentHint": "Без звуку та вібрації; сповіщення надходять тихо",
+  "notify.play": "Відтворити: {name}",
+  "notify.vibrate": "Вібрація",
+  "notify.vibrateDefault": "За замовчуванням",
+  "notify.vibrateOff": "Вимкнена",
+  "notify.vibrateShort": "Коротка",
+  "notify.vibrateLong": "Довга",
+  "notify.vibrateNone": "Цей пристрій не вібрує для Parley. Вибір усе одно діятиме на вашому телефоні.",
+  "notify.vibrateHint": "Повідомлення в цьому чаті вібрує так, поки Parley відкрито, а його сповіщення — там, де це дозволяє телефон.",
+  "notify.summary": "{tone} · вібрація: {vibration}",
+  "notify.note": "Лише для цього чату, на всіх ваших пристроях. Коли Parley закрито, сповіщення звучать мелодією телефона й надходять тихо, якщо для чату вибрано «Без звуку».",
+  "common.title_one": "{count} спільна група",
+  "common.title_other": "{count} спільної групи",
+  "common.title_few": "{count} спільні групи",
+  "common.title_many": "{count} спільних груп",
+  "common.none": "Немає спільних груп",
+  "common.create": "Створити групу з {name}",
+  "common.all_one": "Переглянути всі ({count})",
+  "common.all_other": "Переглянути всі ({count})",
+  "common.all_few": "Переглянути всі ({count})",
+  "common.all_many": "Переглянути всі ({count})",
+  "common.less": "Показати менше",
+  "common.justYou": "Ви та {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_few": "{names} +{count}",
+  "common.withMore_many": "{names} +{count}",
+  "encryption.groupReactions": "Реакції",
+  "encryption.groupOpen": "Поки без наскрізного шифрування: фото групи, хто в групі та хто її адміністратори, а також які повідомлення закріплено (але не їхній зміст).",
+  "encryption.tabCode": "Код",
+  "encryption.tabScan": "Сканування",
+  "encryption.qrLabel": "Ваш код безпеки з {name} у вигляді QR-коду",
+  "encryption.explainScan": "Відскануйте код на телефоні {name} або порівняйте числа. Якщо вони збігаються, цей чат можете читати лише ви двоє.",
+  "encryption.verified": "Підтверджено",
+  "encryption.unverify": "Скинути",
+  "encryption.markVerified": "Позначити як підтверджене",
+  "encryption.pointCamera": "Наведіть камеру на код на телефоні {name}",
+  "encryption.scanAgain": "Сканувати ще раз",
+  "encryption.scan.match": "Код безпеки підтверджено",
+  "encryption.scan.matchBody": "Він збігається з кодом {name}. Між вами двома нікого немає.",
+  "encryption.scan.mismatch": "Числа не збігаються",
+  "encryption.scan.mismatchBody": "Переконайтеся, що це код із чату {name} з вами. Якщо хтось із вас щойно ввійшов на новому пристрої, закрийте це вікно й відкрийте його знову на обох телефонах.",
+  "encryption.scan.other": "Це не код безпеки",
+  "encryption.scan.otherBody": "Попросіть {name} відкрити код безпеки вашого чату й показати код.",
+  "encryption.scan.noCamera": "Камера недоступна",
+  "encryption.scan.noCameraBody": "Дозвольте Parley користуватися камерою або порівняйте числа з {name}.",
 };

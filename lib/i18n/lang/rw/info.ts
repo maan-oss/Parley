@@ -2,44 +2,44 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/info";
 
 export const rw: Translation<typeof en> = {
-  gone: "Iki kiganiro ntikiri hano.",
-  lockedChat: "Ikiganiro gifunze",
-  groupInfo: "Amakuru y’itsinda",
-  contactInfo: "Amakuru y’umuntu",
-  channelInfo: "Amakuru y’umuyoboro",
-  backToChat: "Subira mu kiganiro",
-  them: "bo",
-  admin: "Umuyobozi",
-  memberAdmin: "{name}, umuyobozi",
-  members_one: "Umunyamuryango {count}",
-  members_other: "Abanyamuryango {count}",
+  "gone": "Iki kiganiro ntikiri hano.",
+  "lockedChat": "Ikiganiro gifunze",
+  "groupInfo": "Amakuru y’itsinda",
+  "contactInfo": "Amakuru y’umuntu",
+  "channelInfo": "Amakuru y’umuyoboro",
+  "backToChat": "Subira mu kiganiro",
+  "them": "bo",
+  "admin": "Umuyobozi",
+  "memberAdmin": "{name}, umuyobozi",
+  "members_one": "Umunyamuryango {count}",
+  "members_other": "Abanyamuryango {count}",
   "subtitle.group_one": "Itsinda · umunyamuryango {count}",
   "subtitle.group_other": "Itsinda · abanyamuryango {count}",
   "subtitle.channel_one": "Umuyoboro · umunyamuryango {count}",
   "subtitle.channel_other": "Umuyoboro · abanyamuryango {count}",
-  partOf: "Igice cya {name}",
-  editName: "Hindura izina ry’itsinda",
-  editDescription: "Hindura ibisobanuro by’itsinda",
+  "partOf": "Igice cya {name}",
+  "editName": "Hindura izina ry’itsinda",
+  "editDescription": "Hindura ibisobanuro by’itsinda",
   "description.add": "Ongeraho ibisobanuro by’itsinda",
   "description.addHint": "Bwira abantu icyo itsinda rigamije",
-  groupName: "Izina ry’itsinda",
-  groupDescription: "Ibisobanuro by’itsinda",
-  descriptionLabel: "Ibisobanuro",
-  descriptionHint: "Abari mu itsinda bose babona ibisobanuro, kandi n’uwo ari we wese ufungura umurongo wo kwinjira.",
+  "groupName": "Izina ry’itsinda",
+  "groupDescription": "Ibisobanuro by’itsinda",
+  "descriptionLabel": "Ibisobanuro",
+  "descriptionHint": "Abari mu itsinda bose babona ibisobanuro, kandi n’uwo ari we wese ufungura umurongo wo kwinjira.",
   "photo.updated": "Ifoto y’itsinda yavuguruwe",
   "photo.removed": "Ifoto y’itsinda yakuweho",
   "action.audio": "Amajwi",
-  "action.video": "Video",
+  "action.video": "Video", // en
   "action.schedule": "Tegura",
   "action.addPeople": "Ongeraho abantu",
-  addNoMatch: "Nta muntu uri kuri Parley uhuye n’ibyo.",
-  added: "Yongewe {name}",
-  addedSomeone: "Yongewe",
-  shortcutAdded: "Inzira y’ihuse yongewe kuri Biganiro",
-  shortcutHint: "Igaragara hejuru y’Ibiganiro",
-  disappearingAfter: "Nyuma ya {length}",
-  permissions: "Uburenganzira bw’itsinda",
-  export: "Kohereza ikiganiro hanze",
+  "addNoMatch": "Nta muntu uri kuri Parley uhuye n’ibyo.",
+  "added": "Yongewe {name}",
+  "addedSomeone": "Yongewe",
+  "shortcutAdded": "Inzira y’ihuse yongewe kuri Biganiro",
+  "shortcutHint": "Igaragara hejuru y’Ibiganiro",
+  "disappearingAfter": "Nyuma ya {length}",
+  "permissions": "Uburenganzira bw’itsinda",
+  "export": "Kohereza ikiganiro hanze",
   "joinApproval.title": "Emeza abanyamuryango bashya",
   "joinApproval.onHint": "Abinjira bakoresheje umurongo bategereza ko umuyobozi abemeza.",
   "joinApproval.offHint": "Umuntu wese ufite umurongo w’ubutumire ashobora kwinjira.",
@@ -52,8 +52,8 @@ export const rw: Translation<typeof en> = {
   "privacy.onHint": "Kohereza hanze, gusangiza no kubika amafoto na video biri hano bizimye.",
   "privacy.offHint": "Hagarika kohereza hanze, gusangiza no kubika amafoto na video muri iki kiganiro.",
   "privacy.adminsOnly": "Abayobozi gusa ni bo bashobora kubihindura.",
-  exported: "Ikiganiro cyoherejwe hanze",
-  exportFile: "{name} - kohereza ikiganiro.txt",
+  "exported": "Ikiganiro cyoherejwe hanze",
+  "exportFile": "{name} - kohereza ikiganiro.txt",
   "media.title": "Amafoto, imirongo n’inyandiko",
   "media.none": "Nta mafoto yasangijwe kugeza ubu",
   "media.photos_one": "Ifoto {count}",
@@ -71,6 +71,13 @@ export const rw: Translation<typeof en> = {
   "encryption.explain": "Gereranya iyi mibare na {name} ku gikoresho cye. Nibimara guhura, mwebwe mwembi mwenyine ni mwe mwasoma iki kiganiro.",
   "encryption.working": "Birimo gushakwa umubare…",
   "encryption.failed": "Umubare ntiwashoboye kubarwa. Ongera ugerageze mu kanya.",
+  "encryption.groupTitle": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
+  "encryption.groupExplain": "Abantu bari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza. Na seriveri ya Parley ntibishobora.",
+  "encryption.groupSealed": "Biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
+  "encryption.groupMessages": "Ubutumwa, amafoto, amavideo, ubutumwa bw’ijwi n’inyandiko",
+  "encryption.groupPolls": "Ubushakashatsi n’aho abantu basangije ko baherereye",
+  "encryption.groupCalls": "Amahamagarwa y’amajwi na video",
+  "encryption.groupName": "Izina ry’itsinda n’ibisobanuro byaryo",
   "block.title": "Bloka {name}?",
   "block.body": "Ntibashobora kukwandikira cyangwa kukuhamagara, kandi ntimuzabona amakuru y’ibishya byanyu.",
   "block.action": "Bloka",
@@ -178,7 +185,7 @@ export const rw: Translation<typeof en> = {
   "media.emptyDocsText": "Inyandiko zasangijwe muri iki kiganiro zigaragara hano.",
   "media.emptyLinks": "Nta mirongo irahari",
   "media.emptyLinksText": "Imirongo yoherejwe muri iki kiganiro igaragara hano.",
-  starredNone: "Nta na kimwe",
+  "starredNone": "Nta na kimwe",
   "bannerView": "Reba banner ya {name}",
   "section.chat": "Igenamiterere ry’ikiganiro",
   "section.privacy": "Ibanga n’umutekano",
@@ -303,55 +310,48 @@ export const rw: Translation<typeof en> = {
   "delete.reportText": "Bwira Parley ikibazo, hanyuma usibe ikiganiro.",
   "delete.groupReport": "Tanga raporo, sohoka hanyuma usibe",
   "delete.groupReportText": "Bwira Parley ikibazo mbere yo kugenda.",
-  "encryption.groupTitle": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
-  "encryption.groupExplain": "Abantu bari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza. Na seriveri ya Parley ntibishobora.",
-  "encryption.groupSealed": "Biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
-  "encryption.groupMessages": "Ubutumwa, amafoto, amavideo, ubutumwa bw’ijwi n’inyandiko",
-  "encryption.groupPolls": "Ubushakashatsi n’aho abantu basangije ko baherereye",
-  "encryption.groupCalls": "Amahamagarwa y’amajwi na video",
-  "encryption.groupName": "Izina ry’itsinda n’ibisobanuro byaryo",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
+  "notify.title": "Amatangazo",
+  "notify.tone": "Tone y’ubutumwa",
+  "notify.default": "Isanzwe ({name})",
+  "notify.silent": "Bucece",
+  "notify.silentHint": "Nta jwi cyangwa kunyeganyega; imenyesha rigera bucece",
+  "notify.play": "Tangiza {name}",
+  "notify.vibrate": "Kunyeganyega",
+  "notify.vibrateDefault": "Isanzwe",
+  "notify.vibrateOff": "Zimya",
+  "notify.vibrateShort": "Ngufi",
+  "notify.vibrateLong": "Ndende",
+  "notify.vibrateNone": "Iki gikoresho ntikinyeganyega kuri Parley. Ihitamo ryawe riracyakora kuri telefoni yawe.",
+  "notify.vibrateHint": "Ubutumwa bwo muri iki kiganiro bunyeganyega gutya mu gihe Parley ifunguye, kandi n’imenyesha ryabwo ritera ibi aho telefoni ibyemera.",
+  "notify.summary": "{tone} · kunyeganyega: {vibration}",
+  "notify.note": "Ni iki kiganiro gusa, ku bikoresho byawe byose. Imenyesha rigera igihe Parley ifunze rikoresha ijwi rya telefoni ubwayo, kandi rigera bucece iyo ikiganiro cyashyizwe ku “Bucece”.",
+  "common.title_one": "Itsinda {count} musangiye",
+  "common.title_other": "Amatsinda {count} musangiye",
+  "common.none": "Nta matsinda musangiye",
+  "common.create": "Kora itsinda na {name}",
+  "common.all_one": "Reba byose ({count})",
+  "common.all_other": "Reba byose ({count})",
+  "common.less": "Erekana bike",
+  "common.justYou": "Wowe na {name}",
   "common.withMore_one": "{names} +{count}", // en
   "common.withMore_other": "{names} +{count}", // en
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Ibyiyumvo",
+  "encryption.groupOpen": "Ntibirarindwa kuva ku ruhande rumwe kugeza ku rundi: ifoto y’itsinda, abari mu itsinda n’abayobozi baryo, n’ubutumwa bwashyizwe hejuru (si ibyo buvuga).",
+  "encryption.tabCode": "Kode",
+  "encryption.tabScan": "Sikana",
+  "encryption.qrLabel": "Umubare wawe w’umutekano na {name}, nka QR code",
+  "encryption.explainScan": "Sikana kode iri kuri telefoni ya {name}, cyangwa ugereranye imibare. Nibihura, mwebwe mwembi mwenyine ni mwe mwasoma iki kiganiro.",
+  "encryption.verified": "Byemejwe",
+  "encryption.unverify": "Kuraho",
+  "encryption.markVerified": "Shyiraho ko byemejwe",
+  "encryption.pointCamera": "Erekeza kamera kuri kode iri kuri telefoni ya {name}",
+  "encryption.scanAgain": "Ongera usikane",
+  "encryption.scan.match": "Umubare w’umutekano wemejwe",
+  "encryption.scan.matchBody": "Uhuye n’uwa {name}. Nta wundi uri hagati yanyu mwembi.",
+  "encryption.scan.mismatch": "Imibare ntihuye",
+  "encryption.scan.mismatchBody": "Banza urebe ko ari kode ivuye mu kiganiro cya {name} namwe. Niba umwe muri mwe yinjiye ahantu hashya, funga iyi paji hanyuma uyifungure ku materefoni yombi.",
+  "encryption.scan.other": "Iyo si umubare w’umutekano",
+  "encryption.scan.otherBody": "Saba {name} gufungura umubare w’umutekano w’ikiganiro cyanyu akakwereka kode.",
+  "encryption.scan.noCamera": "Kamera ntiboneka",
+  "encryption.scan.noCameraBody": "Emerera Parley gukoresha kamera, cyangwa ugereranye imibare na {name}.",
 };

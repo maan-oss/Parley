@@ -66,6 +66,37 @@ export const ms: Translation<typeof en> = {
   "admin.everyone": "Semua orang",
   "admin.onlyAdmins": "Hanya admin",
   "admin.note": "Admin sentiasa boleh melakukan semua ini. Perubahan dipaparkan dalam kumpulan untuk semua orang.",
+  "admin.tags": "Tetapkan tag ahli",
+  "admin.viral": "Share messages forwarded many times", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.tagsText": "Semua orang: setiap ahli menetapkan tag mereka sendiri, dan admin boleh menetapkan tag sesiapa sahaja. Admin sahaja: hanya admin menetapkan tag.",
+  "tags.yours": "Tag ahli anda",
+  "tags.addHint": "Label ringkas di sebelah nama anda di sini, seperti “Bendahari”",
+  "tags.label": "Tag ahli",
+  "tags.hint": "Semua orang dalam kumpulan melihatnya di sebelah nama, pada mesej dan dalam senarai ahli. Ia disulitkan dengan kunci kumpulan, sama seperti nama kumpulan. Biarkan kosong untuk mengalih keluarnya.",
+  "tags.forName": "Tag ahli {name}",
+  "tags.set": "Tetapkan tag ahli",
+  "tags.edit": "Edit tag ahli",
+  "tags.clear": "Alih keluar tag ahli",
+  "tags.saved": "Tag ahli disimpan",
+  "tags.cleared": "Tag ahli dialih keluar",
+  "tags.noKey": "Peranti ini belum dapat membaca kunci kumpulan ini, jadi tag tidak boleh ditetapkan dari sini.",
+  "share.title": "Tambah {name}?",
+  "share.lead": "{name} akan ditambah ke {group}.",
+  "share.history": "Kongsi mesej terkini",
+  "share.none": "Jangan kongsi",
+  "share.day": "24 jam lepas",
+  "share.week": "7 hari lepas",
+  "share.hundred": "100 mesej terakhir",
+  "share.messages_one": "{count} mesej",
+  "share.messages_other": "{count} mesej",
+  "share.countNone": "Tiada",
+  "share.note": "Ia dikongsi daripada peranti ini dan disulitkan untuk peranti {name} sahaja: pelayan Parley tidak dapat membacanya. Kumpulan akan melihat bahawa anda telah berkongsi mesej terkini.",
+  "share.add": "Tambah",
+  "share.addShare": "Tambah dan kongsi",
+  "share.done_one": "{name} ditambah dan {count} mesej terkini dikongsi",
+  "share.done_other": "{name} ditambah dan {count} mesej terkini dikongsi",
+  "share.failed": "{name} telah ditambah, tetapi mesej terkini tidak dapat dikongsi.",
   "summary.none": "Semua orang boleh edit maklumat, hantar mesej dan tambah orang",
   "summary.e": "Hanya admin boleh edit maklumat",
   "summary.s": "Hanya admin boleh hantar mesej",
@@ -87,10 +118,10 @@ export const ms: Translation<typeof en> = {
   "refused.sent": "Pautan jemputan dihantar",
   "refused.sentTo_one": "Pautan jemputan dihantar kepada {count} orang",
   "refused.sentTo_other": "Pautan jemputan dihantar kepada {count} orang",
-  "refused.ok": "OK",
+  "refused.ok": "OK", // en
   "broadcast.recipients_one": "{count} penerima",
   "broadcast.recipients_other": "{count} penerima",
-  "broadcast.separator": ", ",
+  "broadcast.separator": ", ", // en
   "broadcast.namesMore": "{names} dan {count} lagi",
   "broadcast.chosen": "Dipilih",
   "broadcast.remove": "Alih keluar {name}",
@@ -125,9 +156,9 @@ export const ms: Translation<typeof en> = {
   "broadcast.readBy": "Dibaca oleh",
   "broadcast.deliveredTo": "Dihantar kepada",
   "broadcast.notDelivered": "Belum dihantar",
-  "broadcast.groupCount": "{title} · {count}",
+  "broadcast.groupCount": "{title} · {count}", // en
   "broadcast.sendingToList": "Sedang menghantar kepada {recipients}…",
-  "broadcast.at": "{day} · {time}",
+  "broadcast.at": "{day} · {time}", // en
   "broadcast.backToList": "Kembali ke senarai",
   "broadcast.subtitle": "Senarai siaran · {recipients}",
   "broadcast.created": "Dicipta {when}",
@@ -138,50 +169,21 @@ export const ms: Translation<typeof en> = {
   "invite.scan": "Imbas dengan kamera telefon untuk menyertai {name}.",
   "invite.sendTitle": "Hantar jemputan kepada…",
   "invite.sent": "Jemputan dihantar kepada {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Seseorang di luar kenalan anda telah menambah anda ke kumpulan ini",
+  "safety.about": "Tentang kumpulan ini",
+  "safety.addedBy": "{name} menambah anda",
+  "safety.notContact": "Bukan dalam kenalan anda",
+  "safety.members_one": "{count} ahli",
+  "safety.members_other": "{count} ahli",
+  "safety.contactsIn_one": "{names} daripada kenalan anda berada di dalamnya",
+  "safety.contactsIn_other": "{count} daripada kenalan anda berada di dalamnya, termasuk {names}",
+  "safety.noContacts": "Tiada kenalan anda dalam kumpulan ini",
+  "safety.made": "Dibuat {when}",
+  "safety.madeOn": "Dibuat pada {date}",
+  "safety.community": "Sebahagian daripada komuniti {name}",
+  "safety.warning": "Penipu menambah orang ke dalam kumpulan untuk berkongsi tawaran kerja palsu, petua pelaburan dan pautan. Jika anda tidak tahu siapa yang menambah anda, keluar tanpa membukanya.",
+  "safety.exit": "Keluar daripada kumpulan",
+  "safety.stay": "Kekal",
+  "safety.quiet": "Mesejnya kekal tersembunyi dan ia tidak berbunyi sehingga anda memilih.",
+  "safety.left": "Anda telah keluar daripada kumpulan",
 };

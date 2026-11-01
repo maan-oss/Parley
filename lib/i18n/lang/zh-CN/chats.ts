@@ -327,4 +327,11 @@ export const zhCN: Translation<typeof en> = {
   "select.unfavourited_one": "已将 {count} 个聊天移出收藏",
   "select.unfavourited_other": "已将 {count} 个聊天移出收藏",
   "alert.reacted": "回应了你的消息",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
 };

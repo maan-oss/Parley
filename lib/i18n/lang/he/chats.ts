@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const he: Translation<typeof en> = {
-  "new.chooseContacts": "בחר אנשי קשר",
-  "new.checkContacts_one": "בדוק {count} איש קשר",
-  "new.checkContacts_other": "בדוק {count} אנשי קשר",
-  "new.noNumbers": "לאף אחד מאנשי הקשר שלך אין מספר.",
-  "new.contactsDenied": "Parley צריך גישה לאנשי הקשר שלך. אשר את הגישה בהגדרות הטלפון שלך.",
   "imported": "צ'אטים שיובאו",
+  "new.scanQr": "סרוק קוד QR",
+  "new.scanQrHint": "שלח הודעה למישהו על ידי סריקת הקוד שלו",
+  "contactLink.message": "הודעה",
+  "contactLink.opening": "פותח…",
+  "contactLink.notNow": "לא עכשיו",
+  "contactLink.self": "זה קוד ה-QR שלך. אנשים סורקים אותו כדי לשלוח לך הודעה.",
+  "contactLink.signedOut": "היכנס ל-Parley כדי לשלוח הודעה ל-{name}.",
+  "contactLink.invalidTitle": "קוד ה-QR הזה כבר לא תקף",
+  "contactLink.invalidText": "ייתכן שהוא אופס. בקש מהאדם את הקוד או הקישור הנוכחיים שלו.",
+  "contactLink.openParley": "פתח את Parley",
   "new.fromContacts": "מאנשי הקשר בטלפון שלך",
   "new.fromContactsHint": "בדוק מספרים מאנשי הקשר שלך",
   "new.importing": "בודק…",
   "new.importNote": "Parley בודק את המספרים האלה פעם אחת, ולא שומר אף אחד מהם.",
   "new.importNone": "אף אחד מהמספרים האלה לא נמצא ב-Parley.",
-  title: "צ'אטים",
-  backToChats: "חזרה לצ'אטים",
-  archived: "בארכיון",
-  locked: "צ'אטים נעולים",
-  starred: "הודעות עם כוכב",
-  newChat: "צ'אט חדש",
-  messageYourself: "שלח הודעה לעצמך",
-  messageYourselfHint: "הערות ותזכורות לעצמך",
-  hideList: "הסתר צ'אטים",
-  showList: "הצג צ'אטים",
-  lockAgain: "נעל צ'אטים שוב",
-  lockedHidden: "הצ'אטים הנעולים מוסתרים שוב",
-  lockedNote: "מוסתרים מהצ'אטים ומהחיפוש עד שתפתח אותם עם ה-PIN שלך. התראות מהם לא מציגות שמות או טקסט.",
-  lockedNew: "צ'אטים נעולים, הודעות חדשות",
-  typing: "מקליד/ה",
-  typingNames_one: "{names} מקליד/ה",
-  typingNames_other: "{names} מקלידים",
-  recording: "מקליט/ה הקלטה",
-  recordingNames_one: "{names} מקליט/ה הקלטה",
-  recordingNames_other: "{names} מקליטים הקלטה",
-  mentionYou: "@אותך",
-  mentioned: "הזכירו אותך",
-  unread_one: "{count} הודעה שלא נקראה",
-  unread_other: "{count} הודעות שלא נקראו",
-  unreadMuted_one: "{count} הודעה שלא נקראה, בהשתקה",
-  unreadMuted_other: "{count} הודעות שלא נקראו, בהשתקה",
-  selected_one: "{count} נבחר",
-  selected_other: "{count} נבחרו",
+  "new.chooseContacts": "בחר אנשי קשר",
+  "new.checkContacts_one": "בדוק {count} איש קשר",
+  "new.checkContacts_other": "בדוק {count} אנשי קשר",
+  "new.noNumbers": "לאף אחד מאנשי הקשר שלך אין מספר.",
+  "new.contactsDenied": "Parley צריך גישה לאנשי הקשר שלך. אשר את הגישה בהגדרות הטלפון שלך.",
+  "title": "צ'אטים",
+  "backToChats": "חזרה לצ'אטים",
+  "archived": "בארכיון",
+  "locked": "צ'אטים נעולים",
+  "starred": "הודעות עם כוכב",
+  "newChat": "צ'אט חדש",
+  "messageYourself": "שלח הודעה לעצמך",
+  "messageYourselfHint": "הערות ותזכורות לעצמך",
+  "hideList": "הסתר צ'אטים",
+  "showList": "הצג צ'אטים",
+  "lockAgain": "נעל צ'אטים שוב",
+  "lockedHidden": "הצ'אטים הנעולים מוסתרים שוב",
+  "lockedNote": "מוסתרים מהצ'אטים ומהחיפוש עד שתפתח אותם עם ה-PIN שלך. התראות מהם לא מציגות שמות או טקסט.",
+  "lockedNew": "צ'אטים נעולים, הודעות חדשות",
+  "typing": "מקליד/ה",
+  "typingNames_one": "{names} מקליד/ה",
+  "typingNames_other": "{names} מקלידים",
+  "recording": "מקליט/ה הקלטה",
+  "recordingNames_one": "{names} מקליט/ה הקלטה",
+  "recordingNames_other": "{names} מקליטים הקלטה",
+  "recordingVideo": "מקליט/ה וידאו",
+  "recordingVideoNames_one": "{names} מקליט/ה וידאו",
+  "recordingVideoNames_other": "{names} מקליטים וידאו",
+  "mentionYou": "@אותך",
+  "mentioned": "הזכירו אותך",
+  "unread_one": "{count} הודעה שלא נקראה",
+  "unread_other": "{count} הודעות שלא נקראו",
+  "unreadMuted_one": "{count} הודעה שלא נקראה, בהשתקה",
+  "unreadMuted_other": "{count} הודעות שלא נקראו, בהשתקה",
+  "selected_one": "{count} נבחר",
+  "selected_other": "{count} נבחרו",
   "filter.label": "סנן צ'אטים",
   "filter.all": "הכול",
   "filter.unread": "לא נקראו",
   "filter.groups": "קבוצות",
   "filter.personal": "אישיים",
+  "filter.favorites": "מועדפים",
+  "favorites.title": "מועדפים",
+  "favorites.add": "הוסף למועדפים",
+  "favorites.remove": "הסר מהמועדפים",
+  "favorites.added": "{name} נוסף/ה למועדפים",
+  "favorites.removed": "{name} הוסר/ה מהמועדפים",
+  "favorites.full": "רשימת המועדפים מלאה ({max}). הסר אחד קודם.",
+  "favorites.edit": "עריכת מועדפים",
+  "favorites.editNote": "האנשים והקבוצות שתבחר, לפי הסדר שלך. הם מופיעים תחת מועדפים בצ'אטים, ובראש רשימת השיחות. גרור אחד בידית שלו כדי להזיז אותו.",
+  "favorites.none": "עדיין אין מועדפים",
+  "favorites.noneHint": "הוסף את האנשים והקבוצות שאתה מדבר איתם הכי הרבה, כדי להגיע אליהם בהקשה אחת.",
+  "favorites.emptyText": "הוסף את הצ'אטים שאתה פותח הכי הרבה, והם יחכו כאן לפי הסדר שלך.",
+  "favorites.emptyAction": "הוסף מועדפים",
+  "favorites.addTitle": "הוספה למועדפים",
+  "favorites.addMore": "הוסף אנשים או קבוצות",
+  "favorites.addOne": "הוסף את {name}",
+  "favorites.search": "חפש צ'אטים",
+  "favorites.noMatch": "אין עוד צ'אטים להוספה",
+  "favorites.count": "{shown} מתוך {max}",
+  "favorites.move": "הזז את {name}",
+  "favorites.removeOne": "הסר את {name} מהמועדפים",
+  "favorites.group": "קבוצה",
+  "favorites.person": "איש קשר",
+  "favorites.rowTitle": "מועדף",
+  "favorites.rowHint": "מוצג במועדפים",
   "folders.new": "תיקייה חדשה",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "ערוך תיקייה",
   "folders.name": "שם התיקייה",
   "folders.chats": "צ'אטים בתיקייה הזו",
@@ -95,11 +140,11 @@ export const he: Translation<typeof en> = {
   "desktop.title": "Parley למחשב",
   "desktop.hint": "בחר צ'אט כדי להתחיל. השתמש ב-{keys} כדי לחפש בכל הצ'אטים וההודעות.",
   "desktop.signedIn": "מחובר בתור {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "רווח",
   "new.search": "שם, שם משתמש או טלפון",
   "new.broadcastHint": "הודעה אחת, נשלחת לכל אחד בצ'אט נפרד",
@@ -122,7 +167,7 @@ export const he: Translation<typeof en> = {
   "group.created": "הקבוצה “{name}” נוצרה",
   "starredEmpty.title": "אין הודעות עם כוכב",
   "starredEmpty.text": "לחץ והחזק על הודעה, ואז בחר ב'סמן בכוכב'. היא תופיע כאן.",
-  starredUnstar: "הסר כוכב מההודעה",
+  "starredUnstar": "הסר כוכב מההודעה",
   "nav.label": "ראשי",
   "nav.chats": "צ'אטים",
   "nav.people": "אנשים",
@@ -131,7 +176,7 @@ export const he: Translation<typeof en> = {
   "nav.calls": "שיחות",
   "nav.settings": "הגדרות",
   "nav.updatesNew": "{label}, עדכונים חדשים",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "הפרופיל שלך",
   "nav.search": "חיפוש (Ctrl K)",
   "nav.themeLight": "ערכת נושא: בהירה",
@@ -140,6 +185,9 @@ export const he: Translation<typeof en> = {
   "connection.connecting": "מתחבר…",
   "connection.waiting": "ממתין לרשת",
   "connection.back": "מחובר",
+  "update.ready": "עדכון מוכן",
+  "update.restart": "הפעל מחדש",
+  "update.later": "לא עכשיו",
   "nav.unread_one": "{label}, הודעה {count} שלא נקראה",
   "nav.unread_other": "{label}, {count} הודעות שלא נקראו",
   "palette.placeholder": "חפש צ'אטים והודעות",
@@ -147,7 +195,7 @@ export const he: Translation<typeof en> = {
   "palette.fromYou": "את/ה: {text}",
   "palette.contact": "איש קשר",
   "palette.group": "קבוצה",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "שום דבר לא תואם ל-“{query}”.",
   "palette.move": "ניווט",
   "palette.open": "פתח",
@@ -155,18 +203,20 @@ export const he: Translation<typeof en> = {
   "alert.locked": "הודעה חדשה בצ'אט נעול",
   "alert.newMessage": "הודעה חדשה",
   "alert.mentioned": "{name} הזכיר/ה אותך ב-{chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "מעודכן",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "מעודכן",
   "search.archived": "חפש בצ'אטים בארכיון",
   "search.messages": "הודעות",
+  "search.groupsInCommon": "קבוצות משותפות",
+  "search.withNames": "עם {names}",
   "swipe.mute": "השתק",
   "swipe.unmute": "בטל השתקה",
   "swipe.read": "קרא",
   "swipe.unread": "לא נקרא",
-  archivedKeep: "הצ'אטים האלה נשארים בארכיון כשמגיעות אליהם הודעות חדשות.",
-  archivedReturn: "צ'אט חוזר לצ'אטים כשמגיעה אליו הודעה חדשה.",
+  "archivedKeep": "הצ'אטים האלה נשארים בארכיון כשמגיעות אליהם הודעות חדשות.",
+  "archivedReturn": "צ'אט חוזר לצ'אטים כשמגיעה אליו הודעה חדשה.",
   "palette.recent": "צ'אטים אחרונים",
-  resizeList: "שנה גודל רשימת הצ'אטים",
+  "resizeList": "שנה גודל רשימת הצ'אטים",
   "empty.showAll": "הצג את כל הצ'אטים",
   "feedback.title": "דווח על תקלה",
   "feedback.intro": "ספר לנו מה השתבש",
@@ -196,135 +246,101 @@ export const he: Translation<typeof en> = {
   "nav.theme": "ערכת נושא",
   "nav.themeLightShort": "בהירה",
   "nav.themeDarkShort": "כהה",
-  "recordingVideo": "מקליט/ה וידאו",
-  "recordingVideoNames_one": "{names} מקליט/ה וידאו",
-  "recordingVideoNames_other": "{names} מקליטים וידאו",
-  "new.scanQr": "סרוק קוד QR",
-  "new.scanQrHint": "שלח הודעה למישהו על ידי סריקת הקוד שלו",
-  "contactLink.message": "הודעה",
-  "contactLink.opening": "פותח…",
-  "contactLink.notNow": "לא עכשיו",
-  "contactLink.self": "זה קוד ה-QR שלך. אנשים סורקים אותו כדי לשלוח לך הודעה.",
-  "contactLink.signedOut": "היכנס ל-Parley כדי לשלוח הודעה ל-{name}.",
-  "contactLink.invalidTitle": "קוד ה-QR הזה כבר לא תקף",
-  "contactLink.invalidText": "ייתכן שהוא אופס. בקש מהאדם את הקוד או הקישור הנוכחיים שלו.",
-  "contactLink.openParley": "פתח את Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "בקשות הודעה",
+  "requests.row_one": "בקשות הודעה, {count} ממתינה",
+  "requests.row_other": "בקשות הודעה, {count} ממתינות",
+  "requests.row_two": "בקשות הודעה, {count} ממתינות",
+  "requests.note": "הודעות מאנשים שאינם באנשי הקשר שלך. הן לא משמיעות צליל, והשולח לא יידע שקראת אותן עד שתאשר.",
+  "requests.search": "חפש בקשות",
+  "requests.empty": "אין בקשות הודעה",
+  "requests.accept": "אשר",
+  "requests.delete": "מחק",
+  "requests.block": "חסום",
+  "requests.report": "דווח",
+  "requests.accepted": "{name} הועבר/ה לצ'אטים",
+  "requests.deleted": "הבקשה נמחקה",
+  "requests.blocked": "{name} נחסם/ה",
+  "requests.blockTitle": "לחסום את {name}?",
+  "requests.blockBody": "הם לא יוכלו לשלוח לך הודעות או להתקשר אליך, והבקשה הזו תימחק.",
+  "requests.panel": "בקשת הודעה",
+  "requests.notContact": "{name} אינו באנשי הקשר שלך",
+  "requests.noGroups": "אין קבוצות משותפות",
+  "requests.oneGroup": "שניכם ב-{name}",
+  "requests.groups_one": "{count} קבוצה משותפת",
+  "requests.groups_other": "{count} קבוצות משותפות",
+  "requests.groups_two": "{count} קבוצות משותפות",
+  "requests.explain": "הם לא יידעו שקראת את ההודעות שלהם עד שתאשר. גם מענה מאשר.",
+  "requests.scam": "ייתכן שמדובר בהונאה",
+  "requests.addedBy": "{name} הוסיף/ה אותך · הקש לבדיקה",
+  "requests.reviewGroup": "ממתין לבדיקה שלך",
+  "reminder.alertTitle": "תזכורת",
+  "reminder.alertBody": "ביקשת תזכורת על הודעה",
+  "reminder.menu": "הזכר לי",
+  "reminder.menuSet": "תזכורת · {when}",
+  "reminder.title": "הזכר לי על ההודעה הזו",
+  "reminder.inHour": "בעוד שעה",
+  "reminder.tonight": "הערב",
+  "reminder.tomorrow": "מחר בבוקר",
+  "reminder.custom": "בחר יום ושעה",
+  "reminder.setAt": "הזכר לי {when}",
+  "reminder.setFor": "התזכורת נקבעה: {when}",
+  "reminder.tomorrowAt": "מחר, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "הסר תזכורת",
+  "reminder.removed": "התזכורת הוסרה",
+  "reminder.badTime": "בחר שעה בין דקה מעכשיו ועד שנה קדימה.",
+  "reminder.note": "רק אתה רואה את התזכורת הזו. הנושא שלה מוצפן במכשירים שלך: השרת של Parley שומר רק מתי להזכיר לך.",
   "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.bodyIn": "{name} ב-{chat}: {text}",
+  "reminder.from": "הודעה מ-{name}",
+  "reminder.fromIn": "הודעה מ-{name} ב-{chat}",
+  "reminder.yours": "ההודעה שלך",
+  "reminder.yoursIn": "ההודעה שלך ב-{chat}",
+  "reminder.open": "עבור להודעה",
+  "reminder.dismiss": "סגור תזכורת",
+  "reminder.gone": "ההודעה הזו כבר לא בצ'אט",
+  "reminder.set": "התזכורת נקבעה",
+  "alerts.off": "התראות במחשב כבויות",
+  "alerts.dismiss": "סגור",
+  "select.start": "בחר צ'אטים",
+  "select.count": "{count} נבחרו",
+  "select.cancel": "בטל בחירה",
+  "select.bar": "פעולות לצ'אטים שנבחרו",
+  "select.read": "סמן כנקרא",
+  "select.archive": "העבר לארכיון",
+  "select.favourite": "הוסף למועדפים",
+  "select.unfavourite": "הסר מהמועדפים",
+  "select.mute": "השתק",
+  "select.unmute": "בטל השתקה",
+  "select.delete": "מחק",
+  "select.deleteTitle": "למחוק את הצ'אטים שנבחרו?",
+  "select.deleteBody": "הם יוסרו מרשימת הצ'אטים שלך יחד עם ההודעות שלהם. אם יש ביניהם קבוצה, תעזוב אותה קודם.",
+  "select.deleteAction": "מחק צ'אטים",
+  "folders.addTo": "הוסף לתיקייה",
+  "folders.addToRow": "בחר תיקייה לצ'אט הזה",
+  "folders.addToHint": "סמן את התיקיות שהצ'אט הזה צריך להופיע בהן.",
+  "folders.addToNone": "אין לך עדיין תיקיות. צור אחת, ואז הוסף אליה את הצ'אט הזה.",
+  "folders.saved": "התיקיות נשמרו",
+  "select.marked_one": "{count} צ'אט סומן כנקרא",
+  "select.marked_other": "{count} צ'אטים סומנו כנקראו",
+  "select.marked_two": "{count} צ'אטים סומנו כנקראו",
+  "select.archived_one": "{count} צ'אט הועבר לארכיון",
+  "select.archived_other": "{count} צ'אטים הועברו לארכיון",
+  "select.archived_two": "{count} צ'אטים הועברו לארכיון",
+  "select.deleted_one": "{count} צ'אט נמחק",
+  "select.deleted_other": "{count} צ'אטים נמחקו",
+  "select.deleted_two": "{count} צ'אטים נמחקו",
+  "select.muted_one": "{count} צ'אט הושתק",
+  "select.muted_other": "{count} צ'אטים הושתקו",
+  "select.muted_two": "{count} צ'אטים הושתקו",
+  "select.unmuted_one": "ההשתקה של {count} צ'אט בוטלה",
+  "select.unmuted_other": "ההשתקה של {count} צ'אטים בוטלה",
+  "select.unmuted_two": "ההשתקה של {count} צ'אטים בוטלה",
+  "select.favourited_one": "{count} צ'אט נוסף למועדפים",
+  "select.favourited_other": "{count} צ'אטים נוספו למועדפים",
+  "select.favourited_two": "{count} צ'אטים נוספו למועדפים",
+  "select.unfavourited_one": "{count} צ'אט הוסר מהמועדפים",
+  "select.unfavourited_other": "{count} צ'אטים הוסרו מהמועדפים",
+  "select.unfavourited_two": "{count} צ'אטים הוסרו מהמועדפים",
+  "alert.reacted": "הגיב/ה להודעה שלך",
 };

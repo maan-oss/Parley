@@ -31,7 +31,7 @@ export const fi: Translation<typeof en> = {
   "interest.dance": "Tanssi",
   "interest.singing": "Laulu",
   "interest.tv": "TV-sarjat",
-  "interest.anime": "Anime",
+  "interest.anime": "Anime", // en
   "interest.writing": "Kirjoittaminen",
   "interest.fashion": "Muoti",
   "interest.science": "Tiede",
@@ -45,9 +45,9 @@ export const fi: Translation<typeof en> = {
   "interestGroup.home": "Ruoka, koti ja perhe",
   "interestGroup.learn": "Oppiminen ja työ",
   "interestGroup.world": "Matkailu ja yhteisöt",
-  within: "{km} km:n säteellä",
-  kmUnder: "Alle 1 km",
-  "range.km": "{km} km",
+  "within": "{km} km:n säteellä",
+  "kmUnder": "Alle 1 km",
+  "range.km": "{km} km", // en
   "range.2": "Oma naapurusto",
   "range.10": "Oma kaupunginosa",
   "range.25": "Oma kaupunki",
@@ -131,8 +131,8 @@ export const fi: Translation<typeof en> = {
   "reason.mutual_other": "{count} yhteistä tuttua",
   "sayHi.title": "Sano hei: {name}",
   "sayHi.text": "Lisää halutessanne lyhyt viesti. {name} voi hyväksyä tai hylätä pyynnön. Jos vastaus on ei, muille ei kerrota mitään, ja voitte pyytää uudelleen {days} päivän kuluttua.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "He voivat hyväksyä tai hylätä pyynnön. Hylkäys ei mene pidemmälle, ja voitte pyytää uudelleen {days} päivän kuluttua.",
+  "sayHi.noteLabel": "Lisää halutessanne lyhyt viesti",
   "sayHi.note": "Viestinne",
   "sayHi.notePlaceholder": "Mistä haluaisitte jutella?",
   "sayHi.count": "{count}/{max}",

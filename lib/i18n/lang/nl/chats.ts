@@ -2,51 +2,96 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const nl: Translation<typeof en> = {
-  "new.chooseContacts": "Kies contacten",
-  "new.checkContacts_one": "Controleer {count} contact",
-  "new.checkContacts_other": "Controleer {count} contacten",
-  "new.noNumbers": "Geen van uw contacten heeft een nummer.",
-  "new.contactsDenied": "Parley heeft toegang tot uw contacten nodig. Sta dit toe in de instellingen van uw telefoon.",
   "imported": "Geïmporteerde chats",
+  "new.scanQr": "QR-code scannen",
+  "new.scanQrHint": "Stuur iemand een bericht door de code te scannen",
+  "contactLink.message": "Bericht",
+  "contactLink.opening": "Openen…",
+  "contactLink.notNow": "Niet nu",
+  "contactLink.self": "Dit is uw eigen QR-code. Mensen scannen hem om u een bericht te sturen.",
+  "contactLink.signedOut": "Log in bij Parley om {name} een bericht te sturen.",
+  "contactLink.invalidTitle": "Deze QR-code is niet meer geldig",
+  "contactLink.invalidText": "Mogelijk is deze opnieuw ingesteld. Vraag de persoon om de huidige code of link.",
+  "contactLink.openParley": "Parley openen",
   "new.fromContacts": "Uit de contacten van uw telefoon",
   "new.fromContactsHint": "Nummers uit uw contacten controleren",
   "new.importing": "Controleren…",
   "new.importNote": "Parley controleert deze nummers één keer en bewaart er geen enkel.",
   "new.importNone": "Geen van deze nummers staat op Parley.",
-  title: "Chats",
-  backToChats: "Terug naar chats",
-  archived: "Gearchiveerd",
-  locked: "Vergrendelde chats",
-  starred: "Met ster gemarkeerde berichten",
-  newChat: "Nieuwe chat",
-  messageYourself: "Bericht aan uzelf",
-  messageYourselfHint: "Notities en herinneringen voor uzelf",
-  hideList: "Chats verbergen",
-  showList: "Chats tonen",
-  lockAgain: "Chats opnieuw vergrendelen",
-  lockedHidden: "Vergrendelde chats zijn weer verborgen",
-  lockedNote: "Verborgen in Chats en zoeken totdat u ze opent met uw pincode. Meldingen van deze chats tonen geen namen of tekst.",
-  lockedNew: "Vergrendelde chats, nieuwe berichten",
-  typing: "typt",
-  typingNames_one: "{names} typt",
-  typingNames_other: "{names} typen",
-  recording: "neemt audio op",
-  recordingNames_one: "{names} neemt audio op",
-  recordingNames_other: "{names} nemen audio op",
-  mentionYou: "@u",
-  mentioned: "Heeft u genoemd",
-  unread_one: "{count} ongelezen",
-  unread_other: "{count} ongelezen",
-  unreadMuted_one: "{count} ongelezen, gedempt",
-  unreadMuted_other: "{count} ongelezen, gedempt",
-  selected_one: "{count} geselecteerd",
-  selected_other: "{count} geselecteerd",
+  "new.chooseContacts": "Kies contacten",
+  "new.checkContacts_one": "Controleer {count} contact",
+  "new.checkContacts_other": "Controleer {count} contacten",
+  "new.noNumbers": "Geen van uw contacten heeft een nummer.",
+  "new.contactsDenied": "Parley heeft toegang tot uw contacten nodig. Sta dit toe in de instellingen van uw telefoon.",
+  "title": "Chats", // en
+  "backToChats": "Terug naar chats",
+  "archived": "Gearchiveerd",
+  "locked": "Vergrendelde chats",
+  "starred": "Met ster gemarkeerde berichten",
+  "newChat": "Nieuwe chat",
+  "messageYourself": "Bericht aan uzelf",
+  "messageYourselfHint": "Notities en herinneringen voor uzelf",
+  "hideList": "Chats verbergen",
+  "showList": "Chats tonen",
+  "lockAgain": "Chats opnieuw vergrendelen",
+  "lockedHidden": "Vergrendelde chats zijn weer verborgen",
+  "lockedNote": "Verborgen in Chats en zoeken totdat u ze opent met uw pincode. Meldingen van deze chats tonen geen namen of tekst.",
+  "lockedNew": "Vergrendelde chats, nieuwe berichten",
+  "typing": "typt",
+  "typingNames_one": "{names} typt",
+  "typingNames_other": "{names} typen",
+  "recording": "neemt audio op",
+  "recordingNames_one": "{names} neemt audio op",
+  "recordingNames_other": "{names} nemen audio op",
+  "recordingVideo": "neemt video op",
+  "recordingVideoNames_one": "{names} neemt video op",
+  "recordingVideoNames_other": "{names} nemen video op",
+  "mentionYou": "@u",
+  "mentioned": "Heeft u genoemd",
+  "unread_one": "{count} ongelezen",
+  "unread_other": "{count} ongelezen",
+  "unreadMuted_one": "{count} ongelezen, gedempt",
+  "unreadMuted_other": "{count} ongelezen, gedempt",
+  "selected_one": "{count} geselecteerd",
+  "selected_other": "{count} geselecteerd",
   "filter.label": "Chats filteren",
   "filter.all": "Alles",
   "filter.unread": "Ongelezen",
   "filter.groups": "Groepen",
   "filter.personal": "Persoonlijk",
+  "filter.favorites": "Favorieten",
+  "favorites.title": "Favorieten",
+  "favorites.add": "Toevoegen aan favorieten",
+  "favorites.remove": "Verwijderen uit favorieten",
+  "favorites.added": "{name} toegevoegd aan favorieten",
+  "favorites.removed": "{name} verwijderd uit favorieten",
+  "favorites.full": "Favorieten zijn vol ({max}). Verwijder er eerst een.",
+  "favorites.edit": "Favorieten bewerken",
+  "favorites.editNote": "De mensen en groepen die u kiest, in uw volgorde. Ze staan onder Favorieten in Chats, en de mensen bovenaan bij Oproepen. Sleep er een aan de greep om hem te verplaatsen.",
+  "favorites.none": "Nog geen favorieten",
+  "favorites.noneHint": "Voeg de mensen en groepen toe met wie u het meest praat, om ze met één tik te bereiken.",
+  "favorites.emptyText": "Voeg de chats toe die u het vaakst opent, dan staan ze hier in uw volgorde klaar.",
+  "favorites.emptyAction": "Favorieten toevoegen",
+  "favorites.addTitle": "Toevoegen aan favorieten",
+  "favorites.addMore": "Mensen of groepen toevoegen",
+  "favorites.addOne": "{name} toevoegen",
+  "favorites.search": "Chats doorzoeken",
+  "favorites.noMatch": "Geen chats meer om toe te voegen",
+  "favorites.count": "{shown} van {max}",
+  "favorites.move": "{name} verplaatsen",
+  "favorites.removeOne": "{name} uit favorieten verwijderen",
+  "favorites.group": "Groep",
+  "favorites.person": "Contact", // en
+  "favorites.rowTitle": "Favoriet",
+  "favorites.rowHint": "Staat bij Favorieten",
   "folders.new": "Nieuwe map",
+  "folders.auto": "Add by itself", // en
+  "folders.leaveOut": "Leave out", // en
+  "folders.rule.groups": "All groups", // en
+  "folders.rule.direct": "All one-to-one chats", // en
+  "folders.rule.unread": "All unread chats", // en
+  "folders.rule.excludeMuted": "Muted chats", // en
+  "folders.rule.excludeRead": "Chats you’ve read", // en
   "folders.edit": "Map bewerken",
   "folders.name": "Naam van de map",
   "folders.chats": "Chats in deze map",
@@ -95,11 +140,11 @@ export const nl: Translation<typeof en> = {
   "desktop.title": "Parley voor desktop",
   "desktop.hint": "Kies een chat om te beginnen. Gebruik {keys} om alle chats en berichten te doorzoeken.",
   "desktop.signedIn": "Ingelogd als {name}",
-  "keys.ctrl": "Ctrl",
-  "keys.alt": "Alt",
-  "keys.shift": "Shift",
-  "keys.enter": "Enter",
-  "keys.esc": "Esc",
+  "keys.ctrl": "Ctrl", // en
+  "keys.alt": "Alt", // en
+  "keys.shift": "Shift", // en
+  "keys.enter": "Enter", // en
+  "keys.esc": "Esc", // en
   "keys.space": "Spatie",
   "new.search": "Naam, gebruikersnaam of telefoonnummer",
   "new.broadcastHint": "Eén bericht, dat iedereen afzonderlijk krijgt",
@@ -122,16 +167,16 @@ export const nl: Translation<typeof en> = {
   "group.created": "Groep “{name}” gemaakt",
   "starredEmpty.title": "Geen berichten met ster",
   "starredEmpty.text": "Houd een bericht ingedrukt en kies daarna Ster. Het verschijnt dan hier.",
-  starredUnstar: "Ster verwijderen",
+  "starredUnstar": "Ster verwijderen",
   "nav.label": "Hoofdnavigatie",
-  "nav.chats": "Chats",
+  "nav.chats": "Chats", // en
   "nav.people": "Mensen",
-  "nav.updates": "Updates",
+  "nav.updates": "Updates", // en
   "nav.groups": "Groepen",
   "nav.calls": "Oproepen",
   "nav.settings": "Instellingen",
   "nav.updatesNew": "{label}, nieuwe updates",
-  "nav.badgeMax": "{count}+",
+  "nav.badgeMax": "{count}+", // en
   "nav.profile": "Uw profiel",
   "nav.search": "Zoeken (Ctrl K)",
   "nav.themeLight": "Thema: licht",
@@ -140,14 +185,17 @@ export const nl: Translation<typeof en> = {
   "connection.connecting": "Verbinden…",
   "connection.waiting": "Wachten op netwerk",
   "connection.back": "Verbonden",
+  "update.ready": "Update gereed",
+  "update.restart": "Herstarten",
+  "update.later": "Niet nu",
   "nav.unread_one": "{label}, {count} ongelezen bericht",
   "nav.unread_other": "{label}, {count} ongelezen berichten",
   "palette.placeholder": "Chats en berichten zoeken",
   "palette.noMessages": "Nog geen berichten",
   "palette.fromYou": "U: {text}",
-  "palette.contact": "Contact",
+  "palette.contact": "Contact", // en
   "palette.group": "Groep",
-  "palette.messageIn": "{chat} · {sender}",
+  "palette.messageIn": "{chat} · {sender}", // en
   "palette.noMatch": "Niets komt overeen met “{query}”.",
   "palette.move": "verplaatsen",
   "palette.open": "openen",
@@ -155,18 +203,20 @@ export const nl: Translation<typeof en> = {
   "alert.locked": "Nieuw bericht in een vergrendelde chat",
   "alert.newMessage": "Nieuw bericht",
   "alert.mentioned": "{name} heeft u genoemd in {chat}",
-  "alert.fromSender": "{name}: {text}",
-  refreshed: "Bijgewerkt",
+  "alert.fromSender": "{name}: {text}", // en
+  "refreshed": "Bijgewerkt",
   "search.archived": "Gearchiveerde chats doorzoeken",
   "search.messages": "Berichten",
+  "search.groupsInCommon": "Gemeenschappelijke groepen",
+  "search.withNames": "Met {names}",
   "swipe.mute": "Dempen",
   "swipe.unmute": "Dempen opheffen",
   "swipe.read": "Gelezen",
   "swipe.unread": "Ongelezen",
-  archivedKeep: "Deze chats blijven gearchiveerd wanneer er nieuwe berichten binnenkomen.",
-  archivedReturn: "Een chat komt terug in Chats wanneer er een nieuw bericht binnenkomt.",
+  "archivedKeep": "Deze chats blijven gearchiveerd wanneer er nieuwe berichten binnenkomen.",
+  "archivedReturn": "Een chat komt terug in Chats wanneer er een nieuw bericht binnenkomt.",
   "palette.recent": "Recente chats",
-  resizeList: "Formaat van chatlijst wijzigen",
+  "resizeList": "Formaat van chatlijst wijzigen",
   "empty.showAll": "Alle chats tonen",
   "feedback.title": "Een fout melden",
   "feedback.intro": "Vertel ons wat er misging",
@@ -188,7 +238,7 @@ export const nl: Translation<typeof en> = {
   "feedback.cat.looks": "Ziet er verkeerd uit",
   "feedback.cat.slow": "Traag of vastgelopen",
   "feedback.cat.other": "Iets anders",
-  "nav.feedback": "Feedback",
+  "nav.feedback": "Feedback", // en
   "nav.themeCurrent": "Huidig",
   "menu.archive": "Gearchiveerde chats",
   "menu.allReadDone": "Alle chats als gelezen gemarkeerd",
@@ -196,135 +246,92 @@ export const nl: Translation<typeof en> = {
   "nav.theme": "Thema",
   "nav.themeLightShort": "Licht",
   "nav.themeDarkShort": "Donker",
-  "recordingVideo": "neemt video op",
-  "recordingVideoNames_one": "{names} neemt video op",
-  "recordingVideoNames_other": "{names} nemen video op",
-  "new.scanQr": "QR-code scannen",
-  "new.scanQrHint": "Stuur iemand een bericht door de code te scannen",
-  "contactLink.message": "Bericht",
-  "contactLink.opening": "Openen…",
-  "contactLink.notNow": "Niet nu",
-  "contactLink.self": "Dit is uw eigen QR-code. Mensen scannen hem om u een bericht te sturen.",
-  "contactLink.signedOut": "Log in bij Parley om {name} een bericht te sturen.",
-  "contactLink.invalidTitle": "Deze QR-code is niet meer geldig",
-  "contactLink.invalidText": "Mogelijk is deze opnieuw ingesteld. Vraag de persoon om de huidige code of link.",
-  "contactLink.openParley": "Parley openen",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shown in Favourites", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "requests.title": "Berichtverzoeken",
+  "requests.row_one": "Berichtverzoeken, {count} in afwachting",
+  "requests.row_other": "Berichtverzoeken, {count} in afwachting",
+  "requests.note": "Berichten van mensen die niet in uw contacten staan. Ze maken geen geluid en de afzender weet pas dat u ze heeft gelezen als u accepteert.",
+  "requests.search": "Verzoeken doorzoeken",
+  "requests.empty": "Geen berichtverzoeken",
+  "requests.accept": "Accepteren",
+  "requests.delete": "Verwijderen",
+  "requests.block": "Blokkeren",
+  "requests.report": "Melden",
+  "requests.accepted": "{name} is verplaatst naar Chats",
+  "requests.deleted": "Verzoek verwijderd",
+  "requests.blocked": "{name} geblokkeerd",
+  "requests.blockTitle": "{name} blokkeren?",
+  "requests.blockBody": "Zij kunnen u geen berichten sturen of bellen, en dit verzoek wordt verwijderd.",
+  "requests.panel": "Berichtverzoek",
+  "requests.notContact": "{name} staat niet in uw contacten",
+  "requests.noGroups": "Geen gemeenschappelijke groepen",
+  "requests.oneGroup": "Jullie zitten allebei in {name}",
+  "requests.groups_one": "{count} gemeenschappelijke groep",
+  "requests.groups_other": "{count} gemeenschappelijke groepen",
+  "requests.explain": "Ze weten pas dat u hun berichten heeft gelezen als u accepteert. Beantwoorden geldt ook als accepteren.",
+  "requests.scam": "Mogelijke oplichting",
+  "requests.addedBy": "Toegevoegd door {name} · Tik om te bekijken",
+  "requests.reviewGroup": "Wacht op uw beoordeling",
+  "reminder.alertTitle": "Herinnering",
+  "reminder.alertBody": "U heeft gevraagd om herinnerd te worden aan een bericht",
+  "reminder.menu": "Herinner mij",
+  "reminder.menuSet": "Herinnering · {when}",
+  "reminder.title": "Herinner mij aan dit bericht",
+  "reminder.inHour": "Over 1 uur",
+  "reminder.tonight": "Vanavond",
+  "reminder.tomorrow": "Morgenochtend",
+  "reminder.custom": "Kies een dag en tijd",
+  "reminder.setAt": "Herinner mij {when}",
+  "reminder.setFor": "Herinnering ingesteld voor {when}",
+  "reminder.tomorrowAt": "Morgen, {time}",
   "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.remove": "Herinnering verwijderen",
+  "reminder.removed": "Herinnering verwijderd",
+  "reminder.badTime": "Kies een tijdstip tussen over een minuut en over een jaar.",
+  "reminder.note": "Alleen u ziet deze herinnering. Waar het over gaat, is versleuteld op uw apparaten: de server van Parley bewaart alleen wanneer u herinnerd moet worden.",
   "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
-  "alerts.off": "Desktop alerts are off", // en
-  "alerts.dismiss": "Dismiss", // en
-  "select.start": "Select chats", // en
-  "select.count": "{count} selected", // en
-  "select.cancel": "Cancel selection", // en
-  "select.bar": "Actions for the selected chats", // en
-  "select.read": "Mark as read", // en
-  "select.archive": "Archive", // en
-  "select.favourite": "Favourite", // en
-  "select.unfavourite": "Unfavourite", // en
-  "select.mute": "Mute", // en
-  "select.unmute": "Unmute", // en
-  "select.delete": "Delete", // en
-  "select.deleteTitle": "Delete the selected chats?", // en
-  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
-  "select.deleteAction": "Delete chats", // en
-  "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Pick a folder for this chat", // en
-  "folders.addToHint": "Tick the folders this chat should show under.", // en
-  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
-  "folders.saved": "Folders saved", // en
-  "select.marked_one": "{count} chat marked as read", // en
-  "select.marked_other": "{count} chats marked as read", // en
-  "select.archived_one": "{count} chat archived", // en
-  "select.archived_other": "{count} chats archived", // en
-  "select.deleted_one": "{count} chat deleted", // en
-  "select.deleted_other": "{count} chats deleted", // en
-  "select.muted_one": "{count} chat muted", // en
-  "select.muted_other": "{count} chats muted", // en
-  "select.unmuted_one": "{count} chat unmuted", // en
-  "select.unmuted_other": "{count} chats unmuted", // en
-  "select.favourited_one": "{count} chat added to favourites", // en
-  "select.favourited_other": "{count} chats added to favourites", // en
-  "select.unfavourited_one": "{count} chat taken out of favourites", // en
-  "select.unfavourited_other": "{count} chats taken out of favourites", // en
-  "alert.reacted": "Reacted to your message", // en
+  "reminder.from": "Een bericht van {name}",
+  "reminder.fromIn": "Een bericht van {name} in {chat}",
+  "reminder.yours": "Uw bericht",
+  "reminder.yoursIn": "Uw bericht in {chat}",
+  "reminder.open": "Naar bericht gaan",
+  "reminder.dismiss": "Herinnering negeren",
+  "reminder.gone": "Dit bericht staat niet meer in de chat",
+  "reminder.set": "Herinnering ingesteld",
+  "alerts.off": "Bureaubladmeldingen staan uit",
+  "alerts.dismiss": "Negeren",
+  "select.start": "Chats selecteren",
+  "select.count": "{count} geselecteerd",
+  "select.cancel": "Selectie annuleren",
+  "select.bar": "Acties voor de geselecteerde chats",
+  "select.read": "Als gelezen markeren",
+  "select.archive": "Archiveren",
+  "select.favourite": "Favoriet",
+  "select.unfavourite": "Uit favorieten",
+  "select.mute": "Dempen",
+  "select.unmute": "Dempen opheffen",
+  "select.delete": "Verwijderen",
+  "select.deleteTitle": "De geselecteerde chats verwijderen?",
+  "select.deleteBody": "Ze verdwijnen uit uw chatlijst, samen met hun berichten. Een groep daartussen wordt eerst verlaten.",
+  "select.deleteAction": "Chats verwijderen",
+  "folders.addTo": "Aan map toevoegen",
+  "folders.addToRow": "Kies een map voor deze chat",
+  "folders.addToHint": "Vink de mappen aan waaronder deze chat moet staan.",
+  "folders.addToNone": "U heeft nog geen mappen. Maak er een en voeg deze chat daarna eraan toe.",
+  "folders.saved": "Mappen opgeslagen",
+  "select.marked_one": "{count} chat als gelezen gemarkeerd",
+  "select.marked_other": "{count} chats als gelezen gemarkeerd",
+  "select.archived_one": "{count} chat gearchiveerd",
+  "select.archived_other": "{count} chats gearchiveerd",
+  "select.deleted_one": "{count} chat verwijderd",
+  "select.deleted_other": "{count} chats verwijderd",
+  "select.muted_one": "{count} chat gedempt",
+  "select.muted_other": "{count} chats gedempt",
+  "select.unmuted_one": "Dempen van {count} chat opgeheven",
+  "select.unmuted_other": "Dempen van {count} chats opgeheven",
+  "select.favourited_one": "{count} chat toegevoegd aan favorieten",
+  "select.favourited_other": "{count} chats toegevoegd aan favorieten",
+  "select.unfavourited_one": "{count} chat uit favorieten gehaald",
+  "select.unfavourited_other": "{count} chats uit favorieten gehaald",
+  "alert.reacted": "Heeft op uw bericht gereageerd",
 };

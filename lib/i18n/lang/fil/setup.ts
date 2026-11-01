@@ -2,7 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const fil: Translation<typeof en> = {
-  "step.chats": "Import",
+  "step.chats": "Pag-import",
   "chats.title": "Dalhin ang mga chat mo?",
   "chats.text": "Mag-import ng chat mula sa WhatsApp o Telegram. Naka-end-to-end encrypt ang mga ito at lumalabas sa lahat ng iyong device.",
   "step.name": "Pangalan",
@@ -14,12 +14,12 @@ export const fil: Translation<typeof en> = {
   "alerts.title": "Kumuha ng alerto?",
   "alerts.text": "Para hindi mo mapalampas ang mensahe o tawag.",
   "step.alerts": "Mga alerto",
-  label: "I-set up ang Parley",
-  labelAgain: "I-set up ulit ang Parley",
-  close: "Isara ang setup",
-  skipSetup: "Laktawan ang setup",
-  finish: "Tapusin",
-  progress: "Hakbang {step} sa {total}",
+  "label": "I-set up ang Parley",
+  "labelAgain": "I-set up ulit ang Parley",
+  "close": "Isara ang setup",
+  "skipSetup": "Laktawan ang setup",
+  "finish": "Tapusin",
+  "progress": "Hakbang {step} sa {total}",
   "stepper.done": "{step}: tapos na. Bumalik dito",
   "stepper.current": "{step}: kasalukuyang hakbang",
   "stepper.next": "{step}: hindi pa",
@@ -27,7 +27,7 @@ export const fil: Translation<typeof en> = {
   "alerts.list": "Makakatanggap ka ng alerto tungkol sa",
   "alerts.messages": "Mga bagong mensahe, sa isa-sa at sa mga grupo",
   "alerts.calls": "Papasok at di-nasagot na tawag",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Mga paalala na itinakda mo sa mga mensahe at tawag",
   "alerts.turningOn": "Ino-on…",
   "alerts.turnOn": "Kumuha ng alerto",
   "alerts.notNow": "Hindi muna",
@@ -47,6 +47,6 @@ export const fil: Translation<typeof en> = {
   "alerts.deniedText": "Para makuha ang mga ito, payagan ang notification para sa site na ito sa settings ng browser, saka i-on ang mga ito sa Settings → Notifications. Gumagana ang Parley kahit wala ang mga ito.",
   "alerts.unsupportedTitle": "Hindi kayang magpakita ng alerto ng browser na ito",
   "alerts.unsupportedText": "Gumagana ang Parley kahit wala ang mga ito. Sa iPhone at iPad, idagdag ang Parley sa Home Screen, buksan ito mula roon, at i-on ang mga alerto sa Settings → Notifications.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Dinadala ang iyong mga chat…",
+  "alerts.noneOn": "Naka-off ang lahat ng tatlo, kaya hindi hihingi ng mga alerto ang Parley sa device na ito.",
 };

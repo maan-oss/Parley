@@ -32,7 +32,7 @@ import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
 import { strictBeforeOk } from "../strict-mode";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
 import { LOCAL_OPS, type Op } from "../ops";
-import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "../folders";
+import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS, cleanRules } from "../folders";
 import {
   BROADCAST_ID,
   BROADCAST_KINDS,
@@ -52,6 +52,7 @@ import { VIBRATE_CHOICES, alertFeel } from "../chat-sound";
 import { MAX_SIGNAL_CHARS, type ServerEvent, type TypingKind } from "../protocol";
 import { storeShare } from "./member-share";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
+import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
@@ -78,6 +79,7 @@ interface ChatRow {
   perm_add: string;
   // Who may set member tags ('all' or 'admins'). Rows from before tags read as 'all'.
   perm_tags?: string | null;
+  perm_viral?: string | null;
   // An encrypted group's name and description, sealed under the group's key (lib/e2e/group.ts). Null for a legacy group. The plain
   // name and description of an encrypted group are left empty.
   name_cipher: string | null;
@@ -178,8 +180,8 @@ export async function adminsOf(chatId: string): Promise<string[]> {
 const who = (v: string | null | undefined): GroupWho => (v === "admins" ? "admins" : "all");
 
 // A group's rules as saved. Rows from before the rules existed read as the defaults.
-export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "perm_add" | "perm_tags">): GroupPermissions {
-  return { editInfo: row.perm_edit === "all" ? "all" : "admins", send: who(row.perm_send), addMembers: who(row.perm_add), tags: who(row.perm_tags) };
+export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "perm_add" | "perm_tags" | "perm_viral">): GroupPermissions {
+  return { editInfo: row.perm_edit === "all" ? "all" : "admins", send: who(row.perm_send), addMembers: who(row.perm_add), tags: who(row.perm_tags), viral: who(row.perm_viral) };
 }
 
 // Whether this person may do this in a chat by its rules: admins always may, other members of a group
@@ -430,7 +432,7 @@ async function settingsOf(userId: string): Promise<Settings | null> {
 
 // ----- Messages -----
 
-const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event", "payment"];
+const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event", "payment", "pin"];
 const RSVP_CHOICES = ["yes", "maybe", "no"];
 const MAX_ALBUM = 100;
 
@@ -498,16 +500,18 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
   ];
   await send(actor, senderOps, clientId);
 
+  // A pin message (lib/pins.ts) changes what is pinned: it is not a new message to read, so it is neither counted unread nor alerted.
+  const quiet = message.kind === "pin";
   let reached = false;
   for (const m of members) {
     if (m === actor) continue;
     const ops: Op[] = [
       ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
       ...(await contactOps(m, sent)),
-      { type: "insert", message: await copyFor(sent, m), bumpUnread: true },
+      { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet },
     ];
     if ((await send(m, ops)) > 0) reached = true;
-    else await alertWhileClosed(m, chatId, sent);
+    else if (!quiet) await alertWhileClosed(m, chatId, sent);
   }
   // "Delivered" means at least one other person's open tab received it.
   if (reached) await setTicks(actor, [message.id], "delivered");
@@ -1049,10 +1053,12 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     if (!ok) return "settings.downloadUnavailable";
   }
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
+  if (patch.theme !== undefined && !isThemeMode(patch.theme)) return "settings.unavailable";
+  if (patch.darkHours !== undefined && !darkHoursOk(patch.darkHours)) return "settings.unavailable";
   if (patch.strictMode !== undefined && typeof patch.strictMode !== "boolean") return "settings.unavailable";
   if (patch.strictBefore !== undefined && !strictBeforeOk(patch.strictBefore)) return "settings.unavailable";
   if (patch.powerSaving !== undefined && !["off", "on", "auto"].includes(patch.powerSaving)) return "settings.unavailable";
@@ -1167,7 +1173,7 @@ async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPe
   if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
   if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
   const current = permissionsOf(row);
-  const columns: Record<GroupAction, string> = { editInfo: "perm_edit", send: "perm_send", addMembers: "perm_add", tags: "perm_tags" };
+  const columns: Record<GroupAction, string> = { editInfo: "perm_edit", send: "perm_send", addMembers: "perm_add", tags: "perm_tags", viral: "perm_viral" };
   // Member tags are for encrypted groups only, where they are sealed under the group's key.
   if (op.patch?.tags !== undefined && !isSealedGroup(row)) return failure("groups.tagsUnavailable");
   const changes: { action: GroupAction; value: GroupWho }[] = [];
@@ -1613,7 +1619,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
         const now = Date.now();
         const duration = op.until === undefined ? null : (Object.values(PIN_DURATIONS).find((d) => Math.abs(op.until! - op.at - d) < 2 * 60_000) ?? 0);
         const active = (doc!.messages[found.chatId] ?? []).filter((m) => m.id !== op.messageId && isPinned(m, now)).length;
-        if (active >= MAX_PINS && !isPinned(found.message, now)) return failure("message.pinLimit");
+        if (active >= MAX_PINS && !isPinned(found.message, now)) return failure("message.pinLimit", { count: MAX_PINS });
         shared = duration === null ? { type: "pin", messageId: op.messageId, value: true, at: now } : { type: "pin", messageId: op.messageId, value: true, at: now, until: now + duration };
       } else {
         shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
@@ -1805,7 +1811,8 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
     ids.add(f.id);
     const chatIds: string[] = [];
     for (const c of new Set(f.chatIds)) if (typeof c === "string" && (await isMember(c, actor))) chatIds.push(c);
-    kept.push({ id: f.id, name, chatIds });
+    const rules = cleanRules(f.rules);
+    kept.push(rules ? { id: f.id, name, chatIds, rules } : { id: f.id, name, chatIds });
   }
   return kept;
 }

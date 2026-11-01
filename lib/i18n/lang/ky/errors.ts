@@ -14,6 +14,23 @@ export const ky: Translation<typeof en> = {
   "backup.mismatch": "Эки сырсөз сөз дал келбейт.",
   "backup.nothing": "Бул браузерде резервдик көчүрүү үчүн билдирүү жок.",
   "backup.failed": "Резервдик көчүрүүдө бир нерсе туура болгон жок. Кайра аракет кылыңыз.",
+  "cloudBackup.keyShort": "Калыбына келтирүү ачкычы 64 цифрадан турат. Баарын тергениңизди текшериңиз.",
+  "cloudBackup.keyLong": "Бул 64 цифрадан көп. Ачкычта ашыкча цифралар жок экенин текшериңиз.",
+  "cloudBackup.keyTypo": "Цифралардын бири туура эмес. Ачкычты топ-топ менен текшериңиз.",
+  "cloudBackup.keyLetters": "Калыбына келтирүү ачкычы цифралардан гана турат. Терген нерсеңизди текшериңиз.",
+  "cloudBackup.wrongKey": "Бул ачкыч ушул резервдик көчүрмөнү ача албайт. Ал өзгөртүлгөнгө чейинки ачкыч болушу мүмкүн.",
+  "cloudBackup.wrongPasskey": "Бул passkey ушул резервдик көчүрмөнү ача албайт. Аны кулпулаган passkey'ди колдонуңуз.",
+  "cloudBackup.damaged": "Бул резервдик көчүрмө бузулган, аны калыбына келтирүү мүмкүн эмес. Чаттарыңыз бар түзмөктөн жаңысын түзүңүз.",
+  "cloudBackup.newer": "Бул резервдик көчүрмө Parley'дин жаңыраак версиясы менен жасалган. Parley'ди жаңыртып, кайра аракет кылыңыз.",
+  "cloudBackup.tooOld": "Бул резервдик көчүрмө өтө эски, Parley'дин бул версиясы аны калыбына келтире албайт.",
+  "cloudBackup.none": "Бул аккаунт үчүн резервдик көчүрмө жок.",
+  "cloudBackup.noKey": "Бул түзмөк резервдик көчүрмөнү азырынча ача албайт. Калыбына келтирүү ачкычын киргизиңиз же passkey колдонуңуз.",
+  "cloudBackup.tooLarge": "Резервдик көчүрмөңүз Parley сактай турган өлчөмдөн чоң.",
+  "cloudBackup.tooMany": "Бул саатта резервдик көчүрмөнү өтө көп жолу түздүңүз. Бир аздан кийин кайра аракет кылыңыз.",
+  "cloudBackup.network": "Parley'ге туташпай калды. Байланышты текшерип, кайра аракет кылыңыз.",
+  "cloudBackup.passkeyCancelled": "Passkey колдонулган жок. Даяр болгондо кайра аракет кылыңыз.",
+  "cloudBackup.passkeyUnsupported": "Бул passkey же браузер резервдик көчүрмөнү кулпулай албайт. Анын ордуна калыбына келтирүү ачкычын колдонуңуз.",
+  "cloudBackup.failed": "Резервдик көчүрмөдө бир нерсе туура болгон жок. Кайра аракет кылыңыз.",
   "meet.invalid": "Сакталган жок. Тилдериңизди, кызыкчылыктарыңызды жана аймагыңызды текшерип, кайра аракет кылыңыз.",
   "meet.lookupLimit": "Бир убакта жайларды өтө көп издедиңиз. Бир мүнөт күтүп, кайра аракет кылыңыз.",
   "meet.placeFailed": "Parley ошол жерди таба алган жок. Жакын шаарчанын же шаардын атын жазып көрүңүз.",
@@ -32,7 +49,7 @@ export const ky: Translation<typeof en> = {
   "meet.translateOff": "Бул Parley серверинде которуу орнотулган эмес.",
   "meet.translateLimit": "Бир убакта өтө көп которуу болду. Бир мүнөт күтүп, кайра аракет кылыңыз.",
   "meet.translateTooLong": "Бул билдирүү которуу үчүн өтө узун.",
-  network: "Бир нерсе туура болгон жок. Интернет байланышыңызды текшерип, кайра аракет кылыңыз.",
+  "network": "Бир нерсе туура болгон жок. Интернет байланышыңызды текшерип, кайра аракет кылыңыз.",
   "auth.nameMissing": "Атыңызды кошуңуз.",
   "auth.handleInvalid": "Колдонуучу аттары 3–24 тамга, сан, чекит же астын сызыктан турат.",
   "auth.passwordShort": "Сырсөзүңүз үчүн кеминде {min} белги колдонуңуз.",
@@ -91,6 +108,16 @@ export const ky: Translation<typeof en> = {
   "calls.mediaFailed": "Parley бул чалууну туташтыра алган жок. Чыгып, кайра кошулуп көрүңүз.",
   "calls.openLink": "Бул чалууга кошулуу үчүн чалуу шилтемесин ачыңыз.",
   "calls.onlyCreator": "Бул шилтемени жокко чыгарууга аны түзгөн адам гана укуктуу.",
+  "calls.onlyCreatorApproves": "Адамдарды бул шилтемени түзгөн адам гана киргизе алат.",
+  "calls.onlyCreatorRemoves": "Адамдарды чалуудан бул шилтемени түзгөн адам гана чыгара алат.",
+  "calls.removedFromCall": "Сиз бул чалуудан чыгарылдыңыз.",
+  "calls.waitApproval": "Уюштуруучу сизди киргизиши күтүлүүдө.",
+  "calls.lobbyFull": "Бул чалууга кошулууну өтө көп адам күтүп жатат. Бир аздан кийин кайра аракет кылыңыз.",
+  "calls.guestSignedIn": "Сиз Parley'ге кирип алгансыз. Анын ордуна аккаунтуңуз менен кошулуңуз.",
+  "calls.guestName": "Кошулуу үчүн атыңызды жазыңыз.",
+  "calls.reasonEmpty": "Адегенде эмне үчүн чалып жатканыңызды айтыңыз же жазыңыз.",
+  "calls.reminderUnavailable": "Бул эскертмени коюуга болбойт.",
+  "calls.reminderTime": "Азыртадан бир мүнөттөн 30 күнгө чейинки убакытты тандаңыз.",
   "calls.signInToJoin": "Бул чалууга кошулуу үчүн кириңиз.",
   "calls.notMember": "Сиз бул топто жоксуз.",
   "device.tooManyWrong_one": "Туура эмес коддор көп жолу киргизилди. {count} мүнөт күтүп, кайра аракет кылыңыз.",
@@ -146,6 +173,11 @@ export const ky: Translation<typeof en> = {
   "chats.notInList": "Бул чат сиздин тизмеңизде жок.",
   "chats.lockFromInfo": "Чатты маалымат экранынан кулпулаңыз же ачыңыз.",
   "chats.muteUnavailable": "Бул үнсүз убакыт жеткиликсиз.",
+  "chats.favoritesUnavailable": "Тандамдууларды сактоо мүмкүн болгон жок.",
+  "chats.reminderUnavailable": "Бул эскертмени коюу мүмкүн болгон жок.",
+  "chats.reminderTime": "Али өтө элек убакытты тандаңыз.",
+  "chats.remindersFull": "Сизде {max} эскертме күтүп турат. Адегенде бирин өчүрүңүз.",
+  "chats.reminderLocked": "Бул түзмөк эскертмелерди азырынча кое албайт. Адегенде башка түзмөгүңүздө Parley'ди ачыңыз, ошондо ал буга ачкычын жөнөтө алат.",
   "message.kindUnsupported": "Билдирүүнүн мындай түрү колдоого алынбайт.",
   "message.tooLong": "Бул билдирүү өтө узун.",
   "message.notSent": "Жөнөтүлгөн жок. Интернет байланышыңызды текшерип, кайра аракет кылыңыз.",
@@ -158,6 +190,9 @@ export const ky: Translation<typeof en> = {
   "e2e.historyGone": "Бул суроо бүттү, ошондуктан мурунку билдирүүлөрдү азыр бул түзмөк менен бөлүшүүгө болбойт.",
   "e2e.historyTaken": "Башка түзмөк мурунку билдирүүлөрдү бул түзмөк менен мурунтан эле бөлүшүп жатат.",
   "e2e.historyFailed": "Мурунку билдирүүлөрдү бөлүшүү мүмкүн болгон жок. Бул түзмөктөн кайра аракет кылыңыз.",
+  "e2e.groupDevices": "Бул топтогу кимдир бирөөнүн жаңы түзмөгү бар, ошондуктан билдирүү жөнөтүлгөн жок. Кайра жөнөтүп көрүңүз.",
+  "e2e.groupRotate": "Билдирүү жолдо баратканда топ өзгөрдү, ошондуктан ал жөнөтүлгөн жок. Кайра жөнөтүп көрүңүз.",
+  "e2e.groupTooMany": "Акыркы бир сааттын ичинде жаңы шифрлөө ачкычтары өтө көп болду. Бир аздан кийин кайра аракет кылыңыз.",
   "message.empty": "Жөнөтүү үчүн бир нерсе жазыңыз.",
   "message.nothingToChange": "Өзгөртүүгө эч нерсе жок.",
   "message.gone": "Бул билдирүү мындан ары бул чатта жок.",
@@ -166,11 +201,13 @@ export const ky: Translation<typeof en> = {
   "message.cantEdit": "Бул билдирүүнү өзгөртүүгө болбойт.",
   "message.notPoll": "Бул сурамжылоо эмес.",
   "message.notEvent": "Бул иш-чара эмес.",
+  "message.notPayment": "Бул төлөм картасы эмес.",
   "passkey.limit": "Сиз {max} passkey'ге чейин сактай аласыз. Башкасын кошуу үчүн бирин алып салыңыз.",
   "passkey.failed": "Бул passkey текшерилген жок. Кайра аракет кылыңыз.",
   "passkey.notFound": "Бул passkey сиздин аккаунтуңузга байланган эмес.",
   "passkey.signInFailed": "Бул passkey иштеген жок. Кайра аракет кылыңыз же сырсөз менен кириңиз.",
   "message.rsvpChoice": "Бул жооп варианттардын бири эмес.",
+  "message.eventChatsOnly": "Иш-чараларды топтордо жана жеке чаттарда түзсө болот.",
   "message.eventTitle": "Иш-чарага ат коюңуз, 120 белгиге чейин.",
   "message.eventTime": "Өтүп кетпеген, кийинки эки жыл ичиндеги убакытты тандаңыз.",
   "message.eventPlace": "Жай өтө узун. 120 белгиден аз кылыңыз.",
@@ -203,6 +240,10 @@ export const ky: Translation<typeof en> = {
   "media.micMissing": "Микрофон табылган жок. Бирин туташтырып, кайра аракет кылыңыз.",
   "media.micUnsupported": "Бул браузер бул жерде үн жаздыра албайт. Үн билдирүүлөрү коопсуз (HTTPS) туташууну талап кылат.",
   "media.voiceLimit": "Жазуу {mb} MB чегине жетти, ошондуктан ал ошол жерде токтотулду.",
+  "media.cameraDenied": "Parley камераңызды же микрофонуңузду колдоно албайт. Браузериңиздин жөндөөлөрүндө бул сайт үчүн уруксат бериңиз, андан кийин кайра аракет кылыңыз.",
+  "media.cameraMissing": "Камера табылган жок. Бирин туташтырып, кайра аракет кылыңыз.",
+  "media.cameraBusy": "Камераңызды башка колдонмо колдонуп жатат. Аны жаап, кайра аракет кылыңыз.",
+  "media.cameraUnsupported": "Бул браузер бул жерде видео жаздыра албайт. Видео билдирүүлөрү коопсуз (HTTPS) туташууну талап кылат.",
   "media.gifInvalid": "Бул GIF колдонулбайт.",
   "media.gifNotLoaded": "Бул GIF жүктөлгөн жок.",
   "media.gifTooBig": "Бул GIF өтө чоң.",
@@ -244,6 +285,11 @@ export const ky: Translation<typeof en> = {
   "groups.pickToAdd": "Кошуу үчүн адамды тандаңыз.",
   "groups.addAdminsOnly": "Бул топко адамдарды болгону админдер кошо алат.",
   "groups.leaveDirect": "Жеке чаттан чыгууга болбойт.",
+  "groups.tagsUnavailable": "Бул топто мүчө белгилери жеткиликсиз.",
+  "groups.tagNotMember": "Бул адам мындан ары бул топто жок.",
+  "groups.tagAdminsOnly": "Бул топто мүчө белгилерин болгону админдер коё алат.",
+  "groups.shareUnavailable": "Ал билдирүүлөрдү бөлүшүү мүмкүн болгон жок.",
+  "groups.shareTooLate": "Акыркы билдирүүлөрдү адамдар кошулуп жатканда гана бөлүшүүгө болот.",
   "invite.groupsOnly": "Чакыруу шилтемелери топтор үчүн.",
   "invite.adminsOnly": "Бул топко адамдарды болгону админдер чакыра алат.",
   "invite.pickSomeone": "Чакыруу үчүн адамды тандаңыз.",
@@ -268,6 +314,12 @@ export const ky: Translation<typeof en> = {
   "contacts.youBlocked": "Сиз бул байланышты бөгөттөдүңүз. Чат баштоо үчүн бөгөттөн чыгарыңыз.",
   "contacts.cantBlock": "Бул адамды бөгөттөөгө болбойт.",
   "bump.gone": "Бул сигналдын мөөнөтү бүттү. Телефондорду кайра бири-бирине тийгизиңиз.",
+  "qr.invalid": "Бул QR код мындан ары жарактуу эмес. Жаңысын сураңыз.",
+  "qr.ownCode": "Бул — өзүңүздүн QR кодуңуз.",
+  "qr.notParley": "Бул QR код Parley коду эмес.",
+  "qr.noCode": "Ал сүрөттөн QR код табылган жок. Коду так көрүнгөн жана сүрөттүн көбүрөөк бөлүгүн ээлеген сүрөттү колдонуп көрүңүз.",
+  "qr.photoUnreadable": "Ал сүрөттү ачуу мүмкүн эмес.",
+  "qr.cameraUnavailable": "Камера жеткиликсиз. Анын ордуна сүрөттөн сканерлеңиз.",
   "settings.toneUnavailable": "Бул үн жеткиликсиз.",
   "settings.timerUnavailable": "Бул таймер жеткиликсиз.",
   "settings.downloadUnavailable": "Жүктөө тандоосу жеткиликсиз.",
@@ -288,10 +340,13 @@ export const ky: Translation<typeof en> = {
   "status.reactOwn": "Өз жаңылыгыңызга реакция билдире албайсыз.",
   "status.replyOwn": "Өз жаңылыгыңызга жооп бере албайсыз.",
   "status.replyInChat": "Жаңылыкка жоопту аны бөлүшкөн адам менен болгон чатыңызда бериңиз.",
+  "status.voteOwn": "Өз сурамжылооңузга добуш бере албайсыз.",
+  "status.videoTooBig": "Бул видео бөлүшүүгө өтө чоң, кичирейтилсе да. Видео жаңылыктары {mb} MB чейин болушу мүмкүн.",
   "status.cantMute": "Муну үнсүз кылууга болбойт.",
   "calls.pickPerson": "Чалуу үчүн адамды тандаңыз.",
   "calls.pickTime": "Убакытты тандаңыз.",
   "calls.scheduledGone": "Бул чалуу мындан ары жок.",
+  "appLock.storage": "Бул браузер колдонмо кулпусунун PIN кодун сактабайт, ошондуктан колдонмо кулпусун бул жерде иштетүү мүмкүн эмес.",
   "pin.notSet": "Адегенде чат кулпусунун PIN кодун орнотуңуз.",
   "pin.digitsPin": "PIN кодуңуз үчүн 4–6 цифра колдонуңуз.",
   "pin.digitsNew": "Жаңы PIN кодуңуз үчүн 4–6 цифра колдонуңуз.",
@@ -300,78 +355,22 @@ export const ky: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN туура эмес. Аракеттер өтө көп болду, ошондуктан кийинкисинен мурун {count} секунда күтүңүз.",
   "pin.wrongWait_other": "PIN туура эмес. Аракеттер өтө көп болду, ошондуктан кийинкисинен мурун {count} секунда күтүңүз.",
   "export.unreadable": "Сиздин маалыматыңызды окуу мүмкүн болгон жок.",
-  "appLock.storage": "Бул браузер колдонмо кулпусунун PIN кодун сактабайт, ошондуктан колдонмо кулпусун бул жерде иштетүү мүмкүн эмес.",
-  "calls.onlyCreatorApproves": "Адамдарды бул шилтемени түзгөн адам гана киргизе алат.",
-  "calls.onlyCreatorRemoves": "Адамдарды чалуудан бул шилтемени түзгөн адам гана чыгара алат.",
-  "calls.removedFromCall": "Сиз бул чалуудан чыгарылдыңыз.",
-  "calls.waitApproval": "Уюштуруучу сизди киргизиши күтүлүүдө.",
-  "calls.lobbyFull": "Бул чалууга кошулууну өтө көп адам күтүп жатат. Бир аздан кийин кайра аракет кылыңыз.",
-  "calls.guestSignedIn": "Сиз Parley'ге кирип алгансыз. Анын ордуна аккаунтуңуз менен кошулуңуз.",
-  "calls.guestName": "Кошулуу үчүн атыңызды жазыңыз.",
-  "calls.reasonEmpty": "Адегенде эмне үчүн чалып жатканыңызды айтыңыз же жазыңыз.",
-  "calls.reminderUnavailable": "Бул эскертмени коюуга болбойт.",
-  "calls.reminderTime": "Азыртадан бир мүнөттөн 30 күнгө чейинки убакытты тандаңыз.",
-  "media.cameraDenied": "Parley камераңызды же микрофонуңузду колдоно албайт. Браузериңиздин жөндөөлөрүндө бул сайт үчүн уруксат бериңиз, андан кийин кайра аракет кылыңыз.",
-  "media.cameraMissing": "Камера табылган жок. Бирин туташтырып, кайра аракет кылыңыз.",
-  "media.cameraBusy": "Камераңызды башка колдонмо колдонуп жатат. Аны жаап, кайра аракет кылыңыз.",
-  "media.cameraUnsupported": "Бул браузер бул жерде видео жаздыра албайт. Видео билдирүүлөрү коопсуз (HTTPS) туташууну талап кылат.",
-  "qr.invalid": "Бул QR код мындан ары жарактуу эмес. Жаңысын сураңыз.",
-  "qr.ownCode": "Бул — өзүңүздүн QR кодуңуз.",
-  "qr.notParley": "Бул QR код Parley коду эмес.",
-  "qr.noCode": "Ал сүрөттөн QR код табылган жок. Коду так көрүнгөн жана сүрөттүн көбүрөөк бөлүгүн ээлеген сүрөттү колдонуп көрүңүз.",
-  "qr.photoUnreadable": "Ал сүрөттү ачуу мүмкүн эмес.",
-  "qr.cameraUnavailable": "Камера жеткиликсиз. Анын ордуна сүрөттөн сканерлеңиз.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
-  // Channels (lib/server/channels.ts, app/channel-actions.ts).
-  "channels.notFound": "That channel isn’t here any more. Check its link.",
-  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
-  "channels.nameRequired": "Give the channel a name.",
-  "channels.nameTooLong": "A channel name can be at most {max} characters.",
-  "channels.descriptionTooLong": "A description can be at most {max} characters.",
-  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
-  "channels.notOwner": "Only the owner can post in this channel.",
-  "channels.followFirst": "Follow this channel to read its posts and react to them.",
-  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
-  "channels.bodyRequired": "Write something, or add a picture, before you post.",
-  "channels.bodyTooLong": "A post can be at most {max} characters.",
-  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
-  "channels.mediaNotImage": "Only pictures can be attached to a post.",
-  "channels.mediaUsed": "That picture has already been posted.",
-  "channels.emojiInvalid": "That isn’t a single emoji.",
-  "channels.postNotFound": "That post isn’t here any more.",
-  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
-  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
+  "channels.notFound": "Бул канал мындан ары жок. Анын шилтемесин текшериңиз.",
+  "channels.invalid": "Сактоо мүмкүн болгон жок. Атын жана сүрөттөмөсүн текшерип, кайра аракет кылыңыз.",
+  "channels.nameRequired": "Каналга ат коюңуз.",
+  "channels.nameTooLong": "Каналдын аты эң көбү {max} белгиден турушу мүмкүн.",
+  "channels.descriptionTooLong": "Сүрөттөмө эң көбү {max} белгиден турушу мүмкүн.",
+  "channels.tooMany": "Муну өтө көп жолу жасадыңыз. Бир аз күтүп, кайра аракет кылыңыз.",
+  "channels.notOwner": "Бул каналга болгону ээси жаза алат.",
+  "channels.followFirst": "Постторун окуу жана аларга реакция берүү үчүн бул каналга жазылыңыз.",
+  "channels.ownerCannotUnfollow": "Ээси өз каналынан жазылуусун токтото албайт.",
+  "channels.bodyRequired": "Жарыялаардан мурун бир нерсе жазыңыз же сүрөт кошуңуз.",
+  "channels.bodyTooLong": "Пост эң көбү {max} белгиден турушу мүмкүн.",
+  "channels.mediaMissing": "Бул сүрөт толук жүктөлгөн жок. Аны кайра тиркеңиз.",
+  "channels.mediaNotImage": "Постко болгону сүрөттөрдү тиркесе болот.",
+  "channels.mediaUsed": "Бул сүрөт мурунтан эле жарыяланган.",
+  "channels.emojiInvalid": "Бул бир эмодзи эмес.",
+  "channels.postNotFound": "Бул пост мындан ары жок.",
+  "e2e.directDevices": "Бул адамдын жаңы түзмөгү бар, ошондуктан билдирүү жөнөтүлгөн жок. Кайра жөнөтүп көрүңүз.",
+  "channels.editWindowClosed": "Постту жарыялангандан кийин 30 күн ичинде түзөтүүгө болот.",
 };

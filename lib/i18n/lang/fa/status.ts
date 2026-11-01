@@ -2,8 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/status";
 
 export const fa: Translation<typeof en> = {
-  privacyButton: "حریم خصوصی وضعیت",
-  newText: "به‌روزرسانی متنی جدید",
+  "privacyButton": "حریم خصوصی وضعیت",
+  "newText": "به‌روزرسانی متنی جدید",
   "mine.title": "وضعیت من",
   "mine.label_one": "وضعیت من، {count} به‌روزرسانی",
   "mine.label_other": "وضعیت من، {count} به‌روزرسانی",
@@ -12,19 +12,19 @@ export const fa: Translation<typeof en> = {
   "mine.summary_other": "{count} به‌روزرسانی · {time}",
   "mine.tapToAdd": "برای افزودن به‌روزرسانی وضعیت ضربه بزنید",
   "mine.addMore": "افزودن به وضعیت من",
-  recent: "به‌روزرسانی‌های اخیر",
-  viewed: "به‌روزرسانی‌های دیده‌شده",
-  muted: "به‌روزرسانی‌های بی‌صدا",
+  "recent": "به‌روزرسانی‌های اخیر",
+  "viewed": "به‌روزرسانی‌های دیده‌شده",
+  "muted": "به‌روزرسانی‌های بی‌صدا",
   "empty.title": "هنوز به‌روزرسانی‌ای از مخاطبین شما نیست",
   "empty.text": "برای شروع، یک فکر، عکس یا ویدیوی کوتاه به اشتراک بگذارید.",
-  mute: "بی‌صدا کردن به‌روزرسانی‌ها",
-  unmute: "صدادار کردن به‌روزرسانی‌ها",
-  mutedToast: "به‌روزرسانی‌های {name} بی‌صدا شد",
-  unmutedToast: "به‌روزرسانی‌های {name} صدادار شد",
-  newUpdate: "به‌روزرسانی جدید",
+  "mute": "بی‌صدا کردن به‌روزرسانی‌ها",
+  "unmute": "صدادار کردن به‌روزرسانی‌ها",
+  "mutedToast": "به‌روزرسانی‌های {name} بی‌صدا شد",
+  "unmutedToast": "به‌روزرسانی‌های {name} صدادار شد",
+  "newUpdate": "به‌روزرسانی جدید",
   "tile.photo": "به‌روزرسانی عکس",
   "tile.video": "به‌روزرسانی ویدیو",
-  "tile.label": "{name}: {what}",
+  "tile.label": "{name}: {what}", // en
   "tile.labelMany_one": "{name}: {what}، {count} به‌روزرسانی",
   "tile.labelMany_other": "{name}: {what}، {count} به‌روزرسانی",
   "tile.more": "بیشتر برای {name}",
@@ -128,17 +128,6 @@ export const fa: Translation<typeof en> = {
   "compose.emoji": "شکلک",
   "compose.font": "قلم: {name}",
   "compose.backgrounds": "پس‌زمینه‌ها",
-  "compose.audience": "چه کسی این را می‌بیند: {audience}",
-  "compose.tooLongTitle": "این ویدیو {length} است",
-  "compose.tooLongText": "ویدیوی وضعیت می‌تواند حداکثر {max} ثانیه باشد. یک کلیپ کوتاه‌تر انتخاب کنید.",
-  "compose.chooseAnother": "انتخاب ویدیوی دیگر",
-  "font.sans": "ساده",
-  "font.serif": "سریف‌دار",
-  "font.hand": "دست‌نویس",
-  "font.condensed": "فشرده",
-  "font.mono": "ماشین‌تحریر",
-  "story.more": "گزینه‌های بیشتر",
-  "story.message": "پیام به {name}",
   "bg.teal": "سبزآبی",
   "bg.green": "سبز",
   "bg.blue": "آبی",
@@ -152,98 +141,109 @@ export const fa: Translation<typeof en> = {
   "bg.slate": "خاکستری آبی",
   "bg.midnight": "سرمه‌ای",
   "bg.cream": "کرم",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "compose.audience": "چه کسی این را می‌بیند: {audience}",
+  "compose.tooLongTitle": "این ویدیو {length} است",
+  "compose.tooLongText": "ویدیوی وضعیت می‌تواند حداکثر {max} ثانیه باشد. یک کلیپ کوتاه‌تر انتخاب کنید.",
+  "compose.chooseAnother": "انتخاب ویدیوی دیگر",
+  "font.sans": "ساده",
+  "font.serif": "سریف‌دار",
+  "font.hand": "دست‌نویس",
+  "font.condensed": "فشرده",
+  "font.mono": "ماشین‌تحریر",
+  "story.more": "گزینه‌های بیشتر",
+  "story.message": "پیام به {name}",
+  "story.collageFrom_one": "کلاژی از {count} عکس از {name}",
+  "story.collageFrom_other": "کلاژی از {count} عکس از {name}",
+  "tile.voice": "به‌روزرسانی صوتی",
+  "tile.collage": "به‌روزرسانی کلاژ",
+  "compose.removeLink": "حذف پیش‌نمایش پیوند",
+  "compose.videoSmaller": "حدود {size} پس از کوچک‌سازی",
+  "mention.list": "افرادی برای منشن",
+  "mention.add": "منشن کردن کسی",
+  "mention.you": "شما را منشن کرد",
+  "mention.alert": "{name} شما را در وضعیت خود منشن کرد",
+  "mention.alertBody": "به‌روزرسانی وضعیت",
+  "reshare.from": "بازنشر از {name}",
+  "reshare.button": "بازنشر",
+  "reshare.failed": "آن به‌روزرسانی برای بازنشر باز نشد.",
+  "reshare.gone": "آن به‌روزرسانی دیگر در دسترس نیست.",
+  "sticker.add": "افزودن پرسش یا نظرسنجی",
+  "sticker.title": "افزودن استیکر",
+  "sticker.editTitle": "تغییر استیکر",
+  "sticker.remove": "حذف استیکر",
+  "sticker.kind": "استیکر",
+  "sticker.question": "پرسش",
+  "sticker.poll": "نظرسنجی",
+  "sticker.questionDefault": "هر چه می‌خواهید بپرسید",
+  "sticker.questionLabel": "پرسش شما",
+  "sticker.questionNote": "پاسخ‌ها به‌صورت پاسخ خصوصی در گفتگوهای شما می‌رسند. هیچ‌کس دیگر آن‌ها را نمی‌بیند.",
+  "sticker.pollQuestion": "یک پرسش بپرسید",
+  "sticker.pollNote": "فقط شما نتایج و اینکه چه کسی به چه گزینه‌ای رأی داده را می‌بینید. رأی‌ها سرتاسری رمزگذاری می‌شوند.",
+  "sticker.answerPlaceholder": "چیزی بنویسید…",
+  "sticker.answerLabel": "پاسخ به پرسش {name}",
+  "sticker.answerSend": "ارسال پاسخ",
+  "sticker.answerSent": "برای {name} ارسال شد",
+  "sticker.answersToChats": "پاسخ‌ها به گفتگوهای شما می‌آیند",
+  "sticker.votes_one": "{count} رأی",
+  "sticker.votes_other": "{count} رأی",
+  "sticker.votesFor_one": "{count} رأی",
+  "sticker.votesFor_other": "{count} رأی",
+  "sticker.noVotes": "هنوز رأیی نیست",
+  "sticker.onlyOwner": "فقط {name} نتایج را می‌بیند",
+  "sticker.onlyYou": "فقط شما نتایج را می‌بینید",
+  "sticker.results": "نتایج نظرسنجی",
+  "sticker.votersFor": "چه کسانی به {option} رأی دادند",
+  "sticker.voted": "شما به {option} رأی دادید",
+  "voice.title": "به‌روزرسانی صوتی جدید",
+  "voice.record": "ضبط به‌روزرسانی صوتی",
+  "voice.prompt": "چیزی بگویید",
+  "voice.hint": "تا {max} ثانیه",
+  "voice.start": "شروع ضبط",
+  "voice.stop": "توقف ضبط",
+  "voice.recording": "در حال ضبط…",
+  "voice.ready": "گوش دهید، سپس به اشتراک بگذارید",
+  "voice.again": "ضبط دوباره",
+  "voice.play": "پخش",
+  "voice.pause": "مکث",
+  "voice.share": "اشتراک‌گذاری به‌روزرسانی صوتی",
+  "collage.open": "ساخت کلاژ",
+  "collage.title": "کلاژ جدید",
+  "collage.layouts": "چیدمان‌ها",
+  "collage.layout.2-cols": "کنار هم",
+  "collage.layout.2-rows": "یکی بالای دیگری",
+  "collage.layout.3-top": "یکی بزرگ، دو تا پایین",
+  "collage.layout.3-rows": "سه ردیف",
+  "collage.layout.3-side": "یکی بلند، دو تا کنارش",
+  "collage.layout.4-grid": "شبکه چهارتایی",
+  "collage.layout.4-top": "یکی بزرگ، سه تا پایین",
+  "collage.layout.4-rows": "چهار ردیف",
+  "collage.layout.5-split": "دو تا بالا، سه تا پایین",
+  "collage.layout.5-top": "یکی بزرگ، چهار تا پایین",
+  "collage.layout.6-grid": "دو ستون، سه ردیف",
+  "collage.layout.6-tall": "سه ستون، دو ردیف",
+  "collage.photo": "عکس {n} از {count}",
+  "collage.swap": "جابه‌جایی با عکس بعدی",
+  "collage.remove": "برداشتن این عکس",
+  "collage.add": "افزودن عکس",
+  "collage.share": "اشتراک‌گذاری کلاژ",
+  "collage.tooMany": "کلاژ حداکثر می‌تواند {max} عکس داشته باشد.",
+  "collage.needTwo": "برای کلاژ {min} تا {max} عکس انتخاب کنید.",
   "strip.yourStory": "استوری شما",
   "empty.addStory": "افزودن استوری",
   "story.replyPill": "ارسال پیام",
   "story.seenBy": "دیده‌شده توسط",
   "compose.tools": "ابزارهای استوری",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "موسیقی",
+  "music.add": "افزودن موسیقی",
+  "music.change": "موسیقی: {title}. تغییر دهید",
+  "music.remove": "حذف موسیقی",
+  "music.choose": "انتخاب آهنگ",
+  "music.chooseNote": "از موسیقی‌های تلفن یا رایانه شما. ۱۵ ثانیه‌ای که انتخاب می‌کنید همراه با به‌روزرسانی شما پخش می‌شود.",
+  "music.tooBig": "این فایل بیش از حد بزرگ است. آهنگی کمتر از ۶۰ MB انتخاب کنید.",
+  "music.unreadable": "این فایل پخش نمی‌شود. آهنگ دیگری انتخاب کنید.",
+  "music.listen": "گوش دادن",
+  "music.stop": "توقف",
+  "music.part": "بخشی از آهنگ که پخش می‌شود",
+  "music.dragNote": "برای انتخاب ۱۵ ثانیه‌ای که پخش می‌شود، روی آهنگ بکشید.",
+  "music.another": "انتخاب آهنگ دیگر",
 };

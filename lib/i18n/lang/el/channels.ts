@@ -2,78 +2,78 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/channels";
 
 export const el: Translation<typeof en> = {
-  "navLabel": "Channels", // en
-  "title": "Channels", // en
-  "create": "Create channel", // en
-  "filter": "Filter channels", // en
-  "following": "Following", // en
-  "discover": "Discover", // en
-  "followingEmpty": "Channels you follow will show up here.", // en
-  "discoverEmpty": "There are no channels to discover yet.", // en
-  "noMatch": "No channels match “{query}”.", // en
-  "noPosts": "No posts yet", // en
-  "picture": "Picture", // en
-  "unread": "New posts", // en
-  "muted": "Muted", // en
-  "followers_one": "{count} follower", // en
-  "followers_other": "{count} followers", // en
-  "follow": "Follow", // en
-  "emptyTitle": "No channel open", // en
-  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.", // en
-  "feed.ownerTag": "Your channel", // en
-  "feed.unfollow": "Unfollow", // en
-  "feed.mute": "Mute channel", // en
-  "feed.unmute": "Unmute channel", // en
-  "feed.more": "More", // en
-  "feed.copyLink": "Copy link", // en
-  "feed.linkCopied": "Link copied", // en
-  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.", // en
-  "feed.report": "Report channel", // en
-  "feed.followHint": "Follow this channel to read its posts.", // en
-  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.", // en
-  "feed.emptyFollower": "Nothing has been posted yet.", // en
-  "feed.missingTitle": "Channel not found", // en
-  "feed.missingText": "Check the link, or pick another channel.", // en
-  "feed.unfollowTitle": "Unfollow {name}?", // en
-  "feed.unfollowText": "You won’t see its posts until you follow it again.", // en
-  "feed.reportTitle": "Report {name}?", // en
-  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.", // en
-  "feed.reportSend": "Report", // en
-  "feed.reported": "Thanks. Your report has been sent.", // en
-  "feed.followed": "Following {name}", // en
-  "feed.unfollowed": "Unfollowed {name}", // en
-  "feed.muted": "Muted {name}", // en
-  "feed.unmuted": "Unmuted {name}", // en
-  "post.picture": "Picture from {name}", // en
-  "post.addReaction": "Add a reaction", // en
-  "post.chooseReaction": "Choose a reaction", // en
-  "composer.placeholder": "Write a post", // en
-  "composer.attach": "Attach a picture", // en
-  "composer.remove": "Remove picture", // en
-  "composer.post": "Post", // en
-  "composer.posting": "Posting…", // en
-  "create.title": "Create channel", // en
-  "create.name": "Channel name", // en
-  "create.description": "Description (optional)", // en
-  "create.visibility": "Who can find it", // en
-  "create.discoverable": "Discoverable", // en
-  "create.discoverableText": "Shows in Discover for everyone on Parley.", // en
-  "create.linkOnly": "Invite link only", // en
-  "create.linkOnlyText": "Only people who have the link can find it.", // en
-  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.", // en
-  "create.submit": "Create", // en
-  "create.creating": "Creating…", // en
-  "create.ready": "{name} is ready", // en
-  "post.menu": "Post options", // en
-  "post.edit": "Edit", // en
-  "post.editTitle": "Edit post", // en
-  "post.editNote": "Followers see that it was edited.", // en
-  "post.edited": "Post updated", // en
-  "post.editedAt": "Edited · {time}", // en
-  "post.deleteTitle": "Delete this post?", // en
-  "post.deleteText": "It’s removed for everyone who follows this channel, with its reactions.", // en
-  "post.deleted": "Post deleted", // en
-  "post.copied": "Copied", // en
-  "post.views_one": "Seen by {count} follower", // en
-  "post.views_other": "Seen by {count} followers", // en
+  "navLabel": "Κανάλια",
+  "title": "Κανάλια",
+  "create": "Δημιουργία καναλιού",
+  "filter": "Φιλτράρισμα καναλιών",
+  "following": "Ακολουθείτε",
+  "discover": "Ανακάλυψη",
+  "followingEmpty": "Τα κανάλια που ακολουθείτε θα εμφανίζονται εδώ.",
+  "discoverEmpty": "Δεν υπάρχουν ακόμη κανάλια για ανακάλυψη.",
+  "noMatch": "Κανένα κανάλι δεν ταιριάζει με «{query}».",
+  "noPosts": "Δεν υπάρχουν αναρτήσεις ακόμη",
+  "picture": "Εικόνα",
+  "unread": "Νέες αναρτήσεις",
+  "muted": "Σε σίγαση",
+  "followers_one": "{count} ακόλουθος",
+  "followers_other": "{count} ακόλουθοι",
+  "follow": "Ακολούθηση",
+  "emptyTitle": "Δεν είναι ανοιχτό κανένα κανάλι",
+  "emptyText": "Ένα κανάλι είναι μια ροή που ακολουθούν οι άνθρωποι για να διαβάζουν όσα δημοσιεύετε. Επιλέξτε ένα στα αριστερά ή δημιουργήστε το δικό σας.",
+  "feed.ownerTag": "Το κανάλι σας",
+  "feed.unfollow": "Κατάργηση ακολούθησης",
+  "feed.mute": "Σίγαση καναλιού",
+  "feed.unmute": "Κατάργηση σίγασης καναλιού",
+  "feed.more": "Περισσότερα",
+  "feed.copyLink": "Αντιγραφή συνδέσμου",
+  "feed.linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+  "feed.linkFailed": "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από τη γραμμή διευθύνσεων.",
+  "feed.report": "Αναφορά καναλιού",
+  "feed.followHint": "Ακολουθήστε αυτό το κανάλι για να διαβάζετε τις αναρτήσεις του.",
+  "feed.emptyOwner": "Δεν έχει δημοσιευτεί τίποτα ακόμη. Όσοι ακολουθούν αυτό το κανάλι θα βλέπουν εδώ όσα δημοσιεύετε.",
+  "feed.emptyFollower": "Δεν έχει δημοσιευτεί τίποτα ακόμη.",
+  "feed.missingTitle": "Το κανάλι δεν βρέθηκε",
+  "feed.missingText": "Ελέγξτε τον σύνδεσμο ή επιλέξτε άλλο κανάλι.",
+  "feed.unfollowTitle": "Να σταματήσετε να ακολουθείτε το {name};",
+  "feed.unfollowText": "Δεν θα βλέπετε τις αναρτήσεις του μέχρι να το ακολουθήσετε ξανά.",
+  "feed.reportTitle": "Να αναφέρετε το κανάλι {name};",
+  "feed.reportText": "Η αναφορά σας πηγαίνει στην ομάδα του Parley για έλεγχο. Ο ιδιοκτήτης του καναλιού δεν ενημερώνεται για το ποιος την έστειλε.",
+  "feed.reportSend": "Αναφορά",
+  "feed.reported": "Ευχαριστούμε. Η αναφορά σας στάλθηκε.",
+  "feed.followed": "Ακολουθείτε το {name}",
+  "feed.unfollowed": "Σταματήσατε να ακολουθείτε το {name}",
+  "feed.muted": "Σε σίγαση: {name}",
+  "feed.unmuted": "Η σίγαση του {name} καταργήθηκε",
+  "post.picture": "Εικόνα από {name}",
+  "post.addReaction": "Προσθήκη αντίδρασης",
+  "post.chooseReaction": "Επιλέξτε αντίδραση",
+  "composer.placeholder": "Γράψτε μια ανάρτηση",
+  "composer.attach": "Επισύναψη εικόνας",
+  "composer.remove": "Αφαίρεση εικόνας",
+  "composer.post": "Δημοσίευση",
+  "composer.posting": "Δημοσίευση…",
+  "create.title": "Δημιουργία καναλιού",
+  "create.name": "Όνομα καναλιού",
+  "create.description": "Περιγραφή (προαιρετικό)",
+  "create.visibility": "Ποιος μπορεί να το βρει",
+  "create.discoverable": "Δημόσιο",
+  "create.discoverableText": "Εμφανίζεται στην Ανακάλυψη για όλους στο Parley.",
+  "create.linkOnly": "Μόνο με σύνδεσμο πρόσκλησης",
+  "create.linkOnlyText": "Μόνο όσοι έχουν τον σύνδεσμο μπορούν να το βρουν.",
+  "create.note": "Όποιος ακολουθεί αυτό το κανάλι μπορεί να διαβάσει τις αναρτήσεις του. Οι αναρτήσεις δεν είναι κρυπτογραφημένες από άκρο σε άκρο όπως οι συνομιλίες.",
+  "create.submit": "Δημιουργία",
+  "create.creating": "Δημιουργία…",
+  "create.ready": "Το {name} είναι έτοιμο",
+  "post.menu": "Επιλογές ανάρτησης",
+  "post.edit": "Επεξεργασία",
+  "post.editTitle": "Επεξεργασία ανάρτησης",
+  "post.editNote": "Οι ακόλουθοι βλέπουν ότι έχει επεξεργαστεί.",
+  "post.edited": "Η ανάρτηση ενημερώθηκε",
+  "post.editedAt": "Επεξεργάστηκε · {time}",
+  "post.deleteTitle": "Διαγραφή αυτής της ανάρτησης;",
+  "post.deleteText": "Αφαιρείται για όλους όσους ακολουθούν αυτό το κανάλι, μαζί με τις αντιδράσεις της.",
+  "post.deleted": "Η ανάρτηση διαγράφηκε",
+  "post.copied": "Αντιγράφηκε",
+  "post.views_one": "Το είδε {count} ακόλουθος",
+  "post.views_other": "Το είδαν {count} ακόλουθοι",
 };

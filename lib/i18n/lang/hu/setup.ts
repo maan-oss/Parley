@@ -14,12 +14,12 @@ export const hu: Translation<typeof en> = {
   "alerts.title": "Engedélyezi az értesítéseket?",
   "alerts.text": "Így nem marad le egyetlen üzenetről vagy hívásról sem.",
   "step.alerts": "Értesítések",
-  label: "A Parley beállítása",
-  labelAgain: "A Parley újbóli beállítása",
-  close: "Beállítás bezárása",
-  skipSetup: "Beállítás kihagyása",
-  finish: "Befejezés",
-  progress: "{step} / {total}. lépés",
+  "label": "A Parley beállítása",
+  "labelAgain": "A Parley újbóli beállítása",
+  "close": "Beállítás bezárása",
+  "skipSetup": "Beállítás kihagyása",
+  "finish": "Befejezés",
+  "progress": "{step} / {total}. lépés",
   "stepper.done": "{step}: kész. Lépjen vissza hozzá",
   "stepper.current": "{step}: jelenlegi lépés",
   "stepper.next": "{step}: még nem",
@@ -27,7 +27,7 @@ export const hu: Translation<typeof en> = {
   "alerts.list": "Ezekről értesül majd",
   "alerts.messages": "Új üzenetek, egy az egyben és csoportokban",
   "alerts.calls": "Bejövő és nem fogadott hívások",
-  "alerts.reminders": "Reminders you set on messages and calls", // en
+  "alerts.reminders": "Az üzenetekhez és hívásokhoz beállított emlékeztetők",
   "alerts.turningOn": "Bekapcsolás…",
   "alerts.turnOn": "Értesítések bekapcsolása",
   "alerts.notNow": "Most nem",
@@ -47,6 +47,6 @@ export const hu: Translation<typeof en> = {
   "alerts.deniedText": "Az értesítések eléréséhez engedélyezze ennek a webhelynek az értesítéseit a böngésző beállításaiban, majd kapcsolja be őket a Beállítások → Értesítések menüpontban. A Parley enélkül is működik.",
   "alerts.unsupportedTitle": "Ez a böngésző nem tud értesítéseket megjeleníteni",
   "alerts.unsupportedText": "A Parley enélkül is működik. iPhone-on és iPaden adja hozzá a Parleyt a kezdőképernyőhöz, nyissa meg onnan, majd kapcsolja be az értesítéseket a Beállítások → Értesítések menüpontban.",
-  "chats.saving": "Bringing in your chats…", // en
-  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
+  "chats.saving": "Csevegések importálása…",
+  "alerts.noneOn": "Mindhárom ki van kapcsolva, ezért a Parley nem kér értesítéseket ezen az eszközön.",
 };
