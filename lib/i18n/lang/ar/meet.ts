@@ -130,7 +130,7 @@ export const ar: Translation<typeof en> = {
   "reason.nearbyUnder": "على بُعد أقل من 1 كم منك",
   "reason.language": "يتحدث {languages}",
   "reason.interest": "يحب {interests}",
-  "reason.mutual_one": "صديق مشترك واحد",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} صديق مشترك",
   "reason.mutual_two": "صديقان مشتركان",
   "reason.mutual_few": "{count} أصدقاء مشتركين",

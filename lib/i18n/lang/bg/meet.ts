@@ -127,7 +127,7 @@ export const bg: Translation<typeof en> = {
   "reason.nearbyUnder": "На под 1 км от вас",
   "reason.language": "Говори {languages}",
   "reason.interest": "Харесва {interests}",
-  "reason.mutual_one": "1 общ приятел",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} общи приятели",
   "sayHi.title": "Поздравете {name}",
   "sayHi.text": "Добавете кратка бележка, ако искате. {name} може да приеме или да откаже. Ако откаже, никой друг не се уведомява и можете да питате отново след {days} дни.",

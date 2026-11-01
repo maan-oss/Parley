@@ -127,7 +127,7 @@ export const nb: Translation<typeof en> = {
   "reason.nearbyUnder": "Under 1 km fra deg",
   "reason.language": "Snakker {languages}",
   "reason.interest": "Liker {interests}",
-  "reason.mutual_one": "1 felles venn",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} felles venner",
   "sayHi.title": "Si hei til {name}",
   "sayHi.text": "Legg til et kort notat hvis du vil. {name} kan godta eller avslå. Hvis de sier nei, får ingen andre vite det, og du kan spørre igjen etter {days} dager.",

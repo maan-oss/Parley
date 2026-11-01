@@ -129,7 +129,7 @@ export const pl: Translation<typeof en> = {
   "reason.nearbyUnder": "Mniej niż 1 km od Ciebie",
   "reason.language": "Mówi: {languages}",
   "reason.interest": "Lubi: {interests}",
-  "reason.mutual_one": "1 wspólny znajomy",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} wspólnych znajomych",
   "reason.mutual_few": "{count} wspólnych znajomych",
   "reason.mutual_many": "{count} wspólnych znajomych",

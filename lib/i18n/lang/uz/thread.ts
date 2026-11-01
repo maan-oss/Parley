@@ -572,7 +572,7 @@ export const uz: Translation<typeof en> = {
   "pay.form.total": "Jami",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Bir to‘lovga {max} gacha",
-  "pay.form.each_one": "1 kishidan {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} kishining har biridan {each}",
   "pay.form.eachWithYou_one": "Har biri {each}, siz bilan {count} qismga bo‘lingan",
   "pay.form.eachWithYou_other": "Har biri {each}, siz bilan {count} qismga bo‘lingan",

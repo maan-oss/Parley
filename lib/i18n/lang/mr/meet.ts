@@ -127,7 +127,7 @@ export const mr: Translation<typeof en> = {
   "reason.nearbyUnder": "तुमच्यापासून 1 किमीपेक्षा कमी",
   "reason.language": "{languages} बोलतात",
   "reason.interest": "{interests} आवडतात",
-  "reason.mutual_one": "1 समान मित्र",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} समान मित्र",
   "sayHi.title": "{name} ला हाय म्हणा",
   "sayHi.text": "हवे असल्यास एक छोटी नोट जोडा. {name} स्वीकारू किंवा नाकारू शकतात. त्यांनी नाही म्हटले तर इतर कोणालाही कळवले जात नाही, आणि {days} दिवसांनी तुम्ही पुन्हा विचारू शकता.",

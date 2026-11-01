@@ -127,7 +127,7 @@ export const rw: Translation<typeof en> = {
   "reason.nearbyUnder": "Munsi ya km 1 uvuye aho uri",
   "reason.language": "Avuga {languages}",
   "reason.interest": "Akunda {interests}",
-  "reason.mutual_one": "Inshuti 1 muhuriyeho",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "Inshuti {count} muhuriyeho",
   "sayHi.title": "Vuga muraho {name}",
   "sayHi.text": "Ongeraho ubutumwa buto niba ubishaka. {name} ashobora kwemera cyangwa kwanga. Niba avuze oya, ntawundi umenya, kandi ushobora kongera gusaba nyuma y’iminsi {days}.",

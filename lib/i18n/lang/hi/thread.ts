@@ -552,7 +552,7 @@ export const hi: Translation<typeof en> = {
   "pay.form.total": "कुल",
   "pay.form.amount": "रकम",
   "pay.form.limit": "एक पेमेंट में ज़्यादा से ज़्यादा {max}",
-  "pay.form.each_one": "1 व्यक्ति से {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} लोगों से हर एक का {each}",
   "pay.form.eachWithYou_one": "हर एक का {each}, आपके साथ {count} हिस्से में बँटा",
   "pay.form.eachWithYou_other": "हर एक का {each}, आपके साथ {count} हिस्सों में बँटा",

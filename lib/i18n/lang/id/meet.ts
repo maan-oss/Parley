@@ -127,7 +127,7 @@ export const id: Translation<typeof en> = {
   "reason.nearbyUnder": "Kurang dari 1 km dari Anda",
   "reason.language": "Bisa berbahasa {languages}",
   "reason.interest": "Suka {interests}",
-  "reason.mutual_one": "1 teman bersama",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} teman bersama",
   "sayHi.title": "Sapa {name}",
   "sayHi.text": "Tambahkan catatan singkat jika mau. {name} bisa menerima atau menolak. Jika mereka menolak, tidak ada yang lain yang diberi tahu, dan Anda bisa bertanya lagi setelah {days} hari.",

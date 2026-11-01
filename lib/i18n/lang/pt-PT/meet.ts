@@ -127,7 +127,7 @@ export const ptPT: Translation<typeof en> = {
   "reason.nearbyUnder": "a menos de 1 km de si",
   "reason.language": "Fala {languages}",
   "reason.interest": "Gosta de {interests}",
-  "reason.mutual_one": "1 amigo em comum",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} amigos em comum",
   "sayHi.title": "Diga olá a {name}",
   "sayHi.text": "Se quiser, acrescente uma nota curta. {name} pode aceitar ou recusar. Se disser que não, ninguém mais é informado, e pode voltar a pedir depois de {days} dias.",

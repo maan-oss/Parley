@@ -572,7 +572,7 @@ export const hu: Translation<typeof en> = {
   "pay.form.total": "Összesen",
   "pay.form.amount": "Összeg",
   "pay.form.limit": "Fizetésenként legfeljebb {max}",
-  "pay.form.each_one": "{each} 1 személytől",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} személyenként, {count} személytől",
   "pay.form.eachWithYou_one": "{each} fejenként, {count} részre osztva Önnel együtt",
   "pay.form.eachWithYou_other": "{each} fejenként, {count} részre osztva Önnel együtt",

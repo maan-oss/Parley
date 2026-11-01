@@ -607,7 +607,7 @@ export const ar: Translation<typeof en> = {
   "pay.form.total": "الإجمالي",
   "pay.form.amount": "المبلغ",
   "pay.form.limit": "حتى {max} لكل دفعة",
-  "pay.form.each_one": "{each} من شخص واحد",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} لكل شخص من {count} أشخاص",
   "pay.form.eachWithYou_one": "{each} لكل شخص، مقسّمًا بينك وبين {count} شخص",
   "pay.form.eachWithYou_other": "{each} لكل شخص، مقسّمًا بينك وبين {count} أشخاص",

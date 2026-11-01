@@ -572,7 +572,7 @@ export const sw: Translation<typeof en> = {
   "pay.form.total": "Jumla",
   "pay.form.amount": "Kiasi",
   "pay.form.limit": "Hadi {max} kwa kila malipo",
-  "pay.form.each_one": "{each} kutoka kwa mtu 1",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} kila mmoja kutoka kwa watu {count}",
   "pay.form.eachWithYou_one": "{each} kila mmoja, imegawanywa kati ya watu {count}, wewe ukiwemo",
   "pay.form.eachWithYou_other": "{each} kila mmoja, imegawanywa kati ya watu {count}, wewe ukiwemo",

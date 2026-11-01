@@ -127,7 +127,7 @@ export const kk: Translation<typeof en> = {
   "reason.nearbyUnder": "Сізден 1 км-ден аз",
   "reason.language": "{languages} тілінде сөйлейді",
   "reason.interest": "{interests} ұнатады",
-  "reason.mutual_one": "1 ортақ дос",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ортақ дос",
   "sayHi.title": "{name} адамына сәлем айту",
   "sayHi.text": "Қаласаңыз, қысқа жазба қосыңыз. {name} қабылдай да, бас тарта да алады. Бас тартса, басқа ешкімге хабар берілмейді, ал {days} күннен кейін қайта сұрай аласыз.",

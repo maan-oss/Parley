@@ -127,7 +127,7 @@ export const ka: Translation<typeof en> = {
   "reason.nearbyUnder": "1 კმ-ზე ნაკლებ მანძილზე თქვენგან",
   "reason.language": "ლაპარაკობს: {languages}",
   "reason.interest": "უყვარს: {interests}",
-  "reason.mutual_one": "1 საერთო მეგობარი",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} საერთო მეგობარი",
   "sayHi.title": "მისალმება: {name}",
   "sayHi.text": "საჭიროების შემთხვევაში დაამატეთ მოკლე შენიშვნა. {name} შეძლებს მიიღოს ან უარი თქვას. თუ უარს იტყვის, სხვას არავის ეტყვიან, და {days} დღის შემდეგ ისევ შეძლებთ მოთხოვნის გაგზავნას.",

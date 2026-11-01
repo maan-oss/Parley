@@ -572,7 +572,7 @@ export const mk: Translation<typeof en> = {
   "pay.form.total": "Вкупно",
   "pay.form.amount": "Износ",
   "pay.form.limit": "До {max} по плаќање",
-  "pay.form.each_one": "{each} од 1 лице",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} од секое од {count} лица",
   "pay.form.eachWithYou_one": "по {each}, поделено меѓу вас и {count} лице",
   "pay.form.eachWithYou_other": "по {each}, поделено меѓу вас и {count} лица",

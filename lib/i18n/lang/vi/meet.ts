@@ -127,7 +127,7 @@ export const vi: Translation<typeof en> = {
   "reason.nearbyUnder": "Cách bạn dưới 1 km",
   "reason.language": "Nói {languages}",
   "reason.interest": "Thích {interests}",
-  "reason.mutual_one": "1 bạn chung",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} bạn chung",
   "sayHi.title": "Gửi lời chào đến {name}",
   "sayHi.text": "Thêm một lời nhắn ngắn nếu bạn muốn. {name} có thể chấp nhận hoặc từ chối. Nếu họ từ chối, không ai khác được thông báo, và bạn có thể hỏi lại sau {days} ngày.",

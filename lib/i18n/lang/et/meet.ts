@@ -127,7 +127,7 @@ export const et: Translation<typeof en> = {
   "reason.nearbyUnder": "Alla 1 km kaugusel teist",
   "reason.language": "Räägib {languages}",
   "reason.interest": "Huvid: {interests}",
-  "reason.mutual_one": "1 ühine sõber",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ühist sõpra",
   "sayHi.title": "Tervita {name}",
   "sayHi.text": "Soovi korral lisage lühike märkus. {name} saab nõustuda või keelduda. Kui ta ütleb ei, siis kellelegi teisele ei teatata ja {days} päeva pärast saate uuesti küsida.",

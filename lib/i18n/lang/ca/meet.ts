@@ -127,7 +127,7 @@ export const ca: Translation<typeof en> = {
   "reason.nearbyUnder": "A menys d’1 km de vostè",
   "reason.language": "Parla {languages}",
   "reason.interest": "Interessat en {interests}",
-  "reason.mutual_one": "1 amic en comú",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} amics en comú",
   "sayHi.title": "Saludar {name}",
   "sayHi.text": "Afegeixi una nota curta si vol. {name} pot acceptar o refusar. Si diu que no, ningú més no ho sabrà, i podrà tornar a demanar-ho d’aquí a {days} dies.",

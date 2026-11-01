@@ -151,7 +151,7 @@ export const en = {
   "reason.nearbyUnder": "Under 1 km from you",
   "reason.language": "Speaks {languages}",
   "reason.interest": "Likes {interests}",
-  "reason.mutual_one": "1 friend in common",
+  "reason.mutual_one": "{count} friend in common",
   "reason.mutual_other": "{count} friends in common",
 
   // Saying hi.

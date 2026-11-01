@@ -592,7 +592,7 @@ export const ro: Translation<typeof en> = {
   "pay.form.total": "Total", // en
   "pay.form.amount": "Sumă",
   "pay.form.limit": "Până la {max} per plată",
-  "pay.form.each_one": "{each} de la o persoană",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} de la fiecare dintre cele {count} de persoane",
   "pay.form.each_few": "{each} de la fiecare dintre cele {count} persoane",
   "pay.form.eachWithYou_one": "{each} fiecare, împărțit în {count} parte cu dumneavoastră",

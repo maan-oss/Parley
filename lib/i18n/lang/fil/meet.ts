@@ -127,7 +127,7 @@ export const fil: Translation<typeof en> = {
   "reason.nearbyUnder": "Wala pang 1 km mula sa iyo",
   "reason.language": "Nagsasalita ng {languages}",
   "reason.interest": "Mahilig sa {interests}",
-  "reason.mutual_one": "1 kaibigang pareho",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} kaibigang pareho",
   "sayHi.title": "Bumati kay {name}",
   "sayHi.text": "Magdagdag ng maikling note kung gusto mo. Maaaring tanggapin o tanggihan ni {name}. Kapag tumanggi sila, walang ibang makakaalam, at maaari kang magtanong muli pagkalipas ng {days} na araw.",

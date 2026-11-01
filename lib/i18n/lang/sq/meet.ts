@@ -127,7 +127,7 @@ export const sq: Translation<typeof en> = {
   "reason.nearbyUnder": "Nën 1 km nga ju",
   "reason.language": "Flet {languages}",
   "reason.interest": "Pëlqen {interests}",
-  "reason.mutual_one": "1 mik i përbashkët",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} miq të përbashkët",
   "sayHi.title": "Thuaj përshëndetje {name}",
   "sayHi.text": "Shtoni një shënim të shkurtër nëse dëshironi. {name} mund ta pranojë ose refuzojë. Nëse thotë jo, askush tjetër nuk njoftohet, dhe mund të pyesni përsëri pas {days} ditësh.",

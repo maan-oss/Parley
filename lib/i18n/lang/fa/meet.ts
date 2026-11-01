@@ -127,7 +127,7 @@ export const fa: Translation<typeof en> = {
   "reason.nearbyUnder": "کمتر از ۱ کیلومتر از شما",
   "reason.language": "به {languages} صحبت می‌کند",
   "reason.interest": "به {interests} علاقه دارد",
-  "reason.mutual_one": "۱ دوست مشترک",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} دوست مشترک",
   "sayHi.title": "به {name} سلام کنید",
   "sayHi.text": "اگر بخواهید یک یادداشت کوتاه اضافه کنید. {name} می‌تواند بپذیرد یا رد کند. اگر نه بگوید، به کسی دیگری گفته نمی‌شود و می‌توانید بعد از {days} روز دوباره درخواست دهید.",

@@ -134,7 +134,7 @@ export const be: Translation<typeof en> = {
   "reason.nearbyUnder": "Менш за 1 км ад вас",
   "reason.language": "Гаворыць: {languages}",
   "reason.interest": "Любіць: {interests}",
-  "reason.mutual_one": "1 агульны сябар",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} агульных сяброў",
   "reason.mutual_few": "{count} агульныя сябры",
   "reason.mutual_many": "{count} агульных сяброў",

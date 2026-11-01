@@ -572,7 +572,7 @@ export const az: Translation<typeof en> = {
   "pay.form.total": "Cəmi",
   "pay.form.amount": "Məbləğ",
   "pay.form.limit": "Hər ödəniş üçün {max} qədər",
-  "pay.form.each_one": "1 nəfərdən {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} nəfərin hər birindən {each}",
   "pay.form.eachWithYou_one": "Hər biri {each}, sizinlə {count} hissəyə bölünüb",
   "pay.form.eachWithYou_other": "Hər biri {each}, sizinlə {count} hissəyə bölünüb",

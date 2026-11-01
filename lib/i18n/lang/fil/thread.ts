@@ -572,7 +572,7 @@ export const fil: Translation<typeof en> = {
   "pay.form.total": "Kabuuan",
   "pay.form.amount": "Halaga",
   "pay.form.limit": "Hanggang {max} bawat bayad",
-  "pay.form.each_one": "{each} mula sa 1 tao",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} bawat isa mula sa {count} tao",
   "pay.form.eachWithYou_one": "{each} bawat isa, hinati sa {count} kasama ka",
   "pay.form.eachWithYou_other": "{each} bawat isa, hinati sa {count} kasama ka",

@@ -127,7 +127,7 @@ export const ha: Translation<typeof en> = {
   "reason.nearbyUnder": "Ƙasa da km 1 daga gare ku",
   "reason.language": "Yana magana da {languages}",
   "reason.interest": "Yana son {interests}",
-  "reason.mutual_one": "Aboki 1 na gama-gari",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "Abokai {count} na gama-gari",
   "sayHi.title": "Ce sannu ga {name}",
   "sayHi.text": "Ƙara ɗan gajeren bayani idan kuna so. {name} na iya karɓa ko ƙi. Idan sun ƙi, babu wanda aka faɗa wa, kuma za ku iya sake tambaya bayan kwanaki {days}.",

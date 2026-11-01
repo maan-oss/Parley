@@ -552,7 +552,7 @@ export const tr: Translation<typeof en> = {
   "pay.form.total": "Toplam",
   "pay.form.amount": "Tutar",
   "pay.form.limit": "Ödeme başına en fazla {max}",
-  "pay.form.each_one": "1 kişiden {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} kişiden kişi başı {each}",
   "pay.form.eachWithYou_one": "Kişi başı {each}, sizinle birlikte {count} kişiye bölündü",
   "pay.form.eachWithYou_other": "Kişi başı {each}, sizinle birlikte {count} kişiye bölündü",

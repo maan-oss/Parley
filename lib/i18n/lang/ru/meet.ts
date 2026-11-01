@@ -129,7 +129,7 @@ export const ru: Translation<typeof en> = {
   "reason.nearbyUnder": "Менее 1 км от вас",
   "reason.language": "Говорит на: {languages}",
   "reason.interest": "Интересуется: {interests}",
-  "reason.mutual_one": "1 общий знакомый",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} общих знакомых",
   "sayHi.title": "Написать: {name}",
   "sayHi.text": "Добавьте короткую записку, если хотите. {name} может принять или отклонить запрос. Если откажет, никто другой об этом не узнает, а повторить запрос можно будет через {days} дн.",

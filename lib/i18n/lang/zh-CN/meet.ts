@@ -127,7 +127,7 @@ export const zhCN: Translation<typeof en> = {
   "reason.nearbyUnder": "距你不到 1 公里",
   "reason.language": "会说{languages}",
   "reason.interest": "喜欢{interests}",
-  "reason.mutual_one": "1 位共同好友",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} 位共同好友",
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果愿意，可以附上一段简短留言。{name} 可以接受或拒绝。如果对方拒绝，不会告知其他人，你可以在 {days} 天后再次发送请求。",

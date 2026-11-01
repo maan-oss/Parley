@@ -127,7 +127,7 @@ export const kn: Translation<typeof en> = {
   "reason.nearbyUnder": "ನಿಮ್ಮಿಂದ 1 ಕಿ.ಮೀ. ಕ್ಕಿಂತ ಕಡಿಮೆ",
   "reason.language": "{languages} ಮಾತನಾಡುತ್ತಾರೆ",
   "reason.interest": "{interests} ಇಷ್ಟಪಡುತ್ತಾರೆ",
-  "reason.mutual_one": "1 ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತ",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತರು",
   "sayHi.title": "{name} ಅವರಿಗೆ ಹಾಯ್ ಹೇಳಿ",
   "sayHi.text": "ಬಯಸಿದರೆ ಒಂದು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ. {name} ಒಪ್ಪಬಹುದು ಅಥವಾ ತಿರಸ್ಕರಿಸಬಹುದು. ಅವರು ಬೇಡ ಎಂದರೆ ಬೇರೆ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು {days} ದಿನಗಳ ನಂತರ ನೀವು ಮತ್ತೆ ಕೇಳಬಹುದು.",

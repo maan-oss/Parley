@@ -130,7 +130,7 @@ export const ga: Translation<typeof en> = {
   "reason.nearbyUnder": "Faoi 1 km uait",
   "reason.language": "Labhraíonn {languages}",
   "reason.interest": "Is maith leo {interests}",
-  "reason.mutual_one": "Cara coiteann amháin",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} cara coiteann",
   "reason.mutual_two": "{count} chara coiteann",
   "reason.mutual_few": "{count} chara coiteann",

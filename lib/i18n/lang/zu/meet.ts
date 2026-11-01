@@ -127,7 +127,7 @@ export const zu: Translation<typeof en> = {
   "reason.nearbyUnder": "Ngaphansi kwe-1 km kusuka kuwe",
   "reason.language": "Ukhuluma {languages}",
   "reason.interest": "Uthanda {interests}",
-  "reason.mutual_one": "Umngane oyedwa ofanayo",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "Abangane aba-{count} abafanayo",
   "sayHi.title": "Sawubona no-{name}",
   "sayHi.text": "Engeza inothi elifushane uma uthanda. U-{name} angavuma noma enqabe. Uma ethi cha, akekho omunye oyoxwayiswa, futhi ungacela futhi ngemva kwezinsuku ezingu-{days}.",

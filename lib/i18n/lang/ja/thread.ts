@@ -552,7 +552,7 @@ export const ja: Translation<typeof en> = {
   "pay.form.total": "合計",
   "pay.form.amount": "金額",
   "pay.form.limit": "1回の支払いにつき最大{max}",
-  "pay.form.each_one": "1人から{each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count}人からそれぞれ{each}",
   "pay.form.eachWithYou_one": "1人あたり{each}（あなたを含め{count}人で割り勘）",
   "pay.form.eachWithYou_other": "1人あたり{each}（あなたを含め{count}人で割り勘）",

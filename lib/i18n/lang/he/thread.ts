@@ -574,7 +574,7 @@ export const he: Translation<typeof en> = {
   "pay.form.total": "סך הכול",
   "pay.form.amount": "סכום",
   "pay.form.limit": "עד {max} לתשלום",
-  "pay.form.each_one": "{each} מאדם אחד",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} מכל אחד מ-{count} אנשים",
   "pay.form.each_two": "{each} מכל אחד מ-{count} אנשים",
   "pay.form.eachWithYou_one": "{each} לכל אחד, חלוקה ל-{count} כולל אותך",

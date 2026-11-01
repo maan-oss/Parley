@@ -127,7 +127,7 @@ export const th: Translation<typeof en> = {
   "reason.nearbyUnder": "ห่างจากคุณน้อยกว่า 1 กม.",
   "reason.language": "พูด {languages}",
   "reason.interest": "ชอบ {interests}",
-  "reason.mutual_one": "มีเพื่อนร่วมกัน 1 คน",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "มีเพื่อนร่วมกัน {count} คน",
   "sayHi.title": "ทักทาย {name}",
   "sayHi.text": "เพิ่มข้อความสั้นๆ ได้หากต้องการ {name} จะตอบรับหรือปฏิเสธก็ได้ หากเขาปฏิเสธ จะไม่มีใครได้รับแจ้ง และคุณขอใหม่ได้หลังจาก {days} วัน",

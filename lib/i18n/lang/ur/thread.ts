@@ -552,7 +552,7 @@ export const ur: Translation<typeof en> = {
   "pay.form.total": "کل رقم",
   "pay.form.amount": "رقم",
   "pay.form.limit": "ہر ادائیگی میں زیادہ سے زیادہ {max}",
-  "pay.form.each_one": "1 شخص سے {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} لوگوں سے فی کس {each}",
   "pay.form.eachWithYou_one": "فی کس {each}، آپ سمیت {count} حصوں میں تقسیم",
   "pay.form.eachWithYou_other": "فی کس {each}، آپ سمیت {count} حصوں میں تقسیم",

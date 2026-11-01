@@ -589,7 +589,7 @@ export const lv: Translation<typeof en> = {
   "pay.form.total": "Kopā",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Līdz {max} par maksājumu",
-  "pay.form.each_one": "{each} no katra cilvēka",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} no katra no {count} cilvēkiem",
   "pay.form.each_zero": "{each} no katra no {count} cilvēkiem",
   "pay.form.eachWithYou_one": "{each} katram, sadalīts kopā ar jums (cilvēku skaits: {count})",

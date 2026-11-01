@@ -128,7 +128,7 @@ export const lt: Translation<typeof en> = {
   "reason.nearbyUnder": "Mažiau nei 1 km nuo jūsų",
   "reason.language": "Kalba: {languages}",
   "reason.interest": "Mėgsta: {interests}",
-  "reason.mutual_one": "1 bendras draugas",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} bendrų draugų",
   "reason.mutual_few": "{count} bendri draugai",
   "sayHi.title": "Pasisveikinkite su {name}",

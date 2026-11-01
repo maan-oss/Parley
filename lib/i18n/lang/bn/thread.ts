@@ -552,7 +552,7 @@ export const bn: Translation<typeof en> = {
   "pay.form.total": "মোট",
   "pay.form.amount": "টাকার অঙ্ক",
   "pay.form.limit": "প্রতি পেমেন্টে সর্বোচ্চ {max}",
-  "pay.form.each_one": "1 জনের থেকে {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} জনের প্রত্যেকের থেকে {each}",
   "pay.form.eachWithYou_one": "প্রত্যেকে {each}, আপনাকে নিয়ে {count} ভাগে",
   "pay.form.eachWithYou_other": "প্রত্যেকে {each}, আপনাকে নিয়ে {count} ভাগে",

@@ -552,7 +552,7 @@ export const ko: Translation<typeof en> = {
   "pay.form.total": "합계",
   "pay.form.amount": "금액",
   "pay.form.limit": "결제 1건당 최대 {max}",
-  "pay.form.each_one": "1명에게서 {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count}명에게서 각각 {each}",
   "pay.form.eachWithYou_one": "나를 포함해 {count}명이 나눠 각자 {each}",
   "pay.form.eachWithYou_other": "나를 포함해 {count}명이 나눠 각자 {each}",

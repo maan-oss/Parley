@@ -572,7 +572,7 @@ export const af: Translation<typeof en> = {
   "pay.form.total": "Totaal",
   "pay.form.amount": "Bedrag",
   "pay.form.limit": "Tot {max} per betaling",
-  "pay.form.each_one": "{each} van 1 persoon",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} elk van {count} mense",
   "pay.form.eachWithYou_one": "{each} elk, verdeel met u in {count} deel",
   "pay.form.eachWithYou_other": "{each} elk, verdeel met u in {count} dele",

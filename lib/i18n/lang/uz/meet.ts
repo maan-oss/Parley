@@ -127,7 +127,7 @@ export const uz: Translation<typeof en> = {
   "reason.nearbyUnder": "Siz tomondan 1 km dan kam",
   "reason.language": "Gaplashadi: {languages}",
   "reason.interest": "Yoqtiradi: {interests}",
-  "reason.mutual_one": "1 ta umumiy do‘st",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ta umumiy do‘st",
   "sayHi.title": "{name} ga salom yuborish",
   "sayHi.text": "Xohlasangiz, qisqa izoh qo‘shing. {name} qabul qilishi yoki rad etishi mumkin. Rad etsa, boshqa hech kimga xabar berilmaydi va {days} kundan keyin yana so‘rashingiz mumkin.",

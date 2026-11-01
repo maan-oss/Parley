@@ -572,7 +572,7 @@ export const fa: Translation<typeof en> = {
   "pay.form.total": "مجموع",
   "pay.form.amount": "مبلغ",
   "pay.form.limit": "تا {max} برای هر پرداخت",
-  "pay.form.each_one": "{each} از ۱ نفر",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} از هر یک از {count} نفر",
   "pay.form.eachWithYou_one": "{each} برای هر نفر، تقسیم {count} نفره با شما",
   "pay.form.eachWithYou_other": "{each} برای هر نفر، تقسیم {count} نفره با شما",

@@ -552,7 +552,7 @@ export const es: Translation<typeof en> = {
   "pay.form.total": "Total",
   "pay.form.amount": "Importe",
   "pay.form.limit": "Hasta {max} por pago",
-  "pay.form.each_one": "{each} de 1 persona",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} por persona, de {count} personas",
   "pay.form.eachWithYou_one": "{each} por persona, dividido entre {count} contándote a ti",
   "pay.form.eachWithYou_other": "{each} por persona, dividido entre {count} contándote a ti",

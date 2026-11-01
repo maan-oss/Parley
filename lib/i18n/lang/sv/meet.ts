@@ -127,7 +127,7 @@ export const sv: Translation<typeof en> = {
   "reason.nearbyUnder": "Under 1 km från er",
   "reason.language": "Talar {languages}",
   "reason.interest": "Gillar {interests}",
-  "reason.mutual_one": "1 gemensam vän",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} gemensamma vänner",
   "sayHi.title": "Säg hej till {name}",
   "sayHi.text": "Lägg gärna till en kort hälsning. {name} kan acceptera eller tacka nej. Om svaret är nej får ingen annan veta det, och ni kan fråga igen efter {days} dagar.",

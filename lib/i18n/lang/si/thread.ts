@@ -572,7 +572,7 @@ export const si: Translation<typeof en> = {
   "pay.form.total": "මුළු මුදල",
   "pay.form.amount": "මුදල",
   "pay.form.limit": "එක් ගෙවීමකට {max} දක්වා",
-  "pay.form.each_one": "පුද්ගලයෙකුගෙන් {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "පුද්ගලයින් {count} දෙනාගෙන් එක් අයෙකුට {each} බැගින්",
   "pay.form.eachWithYou_one": "ඔබ සමඟ {count} කට බෙදා, එක් අයෙකුට {each} බැගින්",
   "pay.form.eachWithYou_other": "ඔබ සමඟ {count} කට බෙදා, එක් අයෙකුට {each} බැගින්",

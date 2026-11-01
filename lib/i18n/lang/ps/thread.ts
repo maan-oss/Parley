@@ -572,7 +572,7 @@ export const ps: Translation<typeof en> = {
   "pay.form.total": "ټول",
   "pay.form.amount": "مقدار",
   "pay.form.limit": "د هرې تادیې لپاره تر {max} پورې",
-  "pay.form.each_one": "{each} له ۱ کس څخه",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} د هر یو لپاره له {count} کسانو څخه",
   "pay.form.eachWithYou_one": "{each} هر یو، له تاسو سره په {count} ویشل شوی",
   "pay.form.eachWithYou_other": "{each} هر یو، له تاسو سره په {count} ویشل شوی",

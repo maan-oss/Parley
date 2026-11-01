@@ -127,7 +127,7 @@ export const el: Translation<typeof en> = {
   "reason.nearbyUnder": "Λιγότερο από 1 km από εσάς",
   "reason.language": "Μιλάει {languages}",
   "reason.interest": "Ενδιαφέρεται για {interests}",
-  "reason.mutual_one": "1 κοινός φίλος",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} κοινοί φίλοι",
   "sayHi.title": "Πείτε γεια στον/στην {name}",
   "sayHi.text": "Προσθέστε μια σύντομη σημείωση, αν θέλετε. {name} μπορεί να δεχτεί ή να απορρίψει. Αν πει όχι, κανείς άλλος δεν ενημερώνεται, και μπορείτε να ξαναρωτήσετε μετά από {days} ημέρες.",

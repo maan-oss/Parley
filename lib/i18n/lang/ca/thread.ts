@@ -574,7 +574,7 @@ export const ca: Translation<typeof en> = {
   "pay.form.total": "Total", // en
   "pay.form.amount": "Import",
   "pay.form.limit": "Fins a {max} per pagament",
-  "pay.form.each_one": "{each} d’una persona",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} de cada una de les {count} persones",
   "pay.form.each_many": "{each} de cada una de les {count} de persones",
   "pay.form.eachWithYou_one": "{each} cadascú, dividit en {count} part amb vostè",

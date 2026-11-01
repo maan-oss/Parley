@@ -572,7 +572,7 @@ export const ha: Translation<typeof en> = {
   "pay.form.total": "Jimla",
   "pay.form.amount": "Adadi",
   "pay.form.limit": "Har {max} a kowane biyan kuɗi",
-  "pay.form.each_one": "{each} daga mutum 1",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} kowannensu daga mutane {count}",
   "pay.form.eachWithYou_one": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",
   "pay.form.eachWithYou_other": "{each} kowannensu, an raba tsakanin mutane {count} har da ku",

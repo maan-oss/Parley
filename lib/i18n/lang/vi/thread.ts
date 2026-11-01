@@ -552,7 +552,7 @@ export const vi: Translation<typeof en> = {
   "pay.form.total": "Tổng cộng",
   "pay.form.amount": "Số tiền",
   "pay.form.limit": "Tối đa {max} mỗi lần thanh toán",
-  "pay.form.each_one": "{each} từ 1 người",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "Mỗi người {each}, từ {count} người",
   "pay.form.eachWithYou_one": "Mỗi người {each}, chia cho {count} người kể cả bạn",
   "pay.form.eachWithYou_other": "Mỗi người {each}, chia cho {count} người kể cả bạn",

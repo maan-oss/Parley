@@ -127,7 +127,7 @@ export const nl: Translation<typeof en> = {
   "reason.nearbyUnder": "Minder dan 1 km bij u vandaan",
   "reason.language": "Spreekt {languages}",
   "reason.interest": "Houdt van {interests}",
-  "reason.mutual_one": "1 gemeenschappelijke vriend",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} gemeenschappelijke vrienden",
   "sayHi.title": "{name} begroeten",
   "sayHi.text": "Voeg desgewenst een korte notitie toe. {name} kan accepteren of weigeren. Bij een nee wordt niemand anders ingelicht, en kunt u na {days} dagen opnieuw vragen.",

@@ -127,7 +127,7 @@ export const hu: Translation<typeof en> = {
   "reason.nearbyUnder": "1 km-nél közelebb van Öntől",
   "reason.language": "Beszéli: {languages}",
   "reason.interest": "Szereti: {interests}",
-  "reason.mutual_one": "1 közös ismerős",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} közös ismerős",
   "sayHi.title": "Köszönjön {name} személynek",
   "sayHi.text": "Ha szeretné, írjon egy rövid üzenetet. {name} elfogadhatja vagy elutasíthatja a kérést. Ha nemet mond, senki más nem értesül róla, és {days} nap múlva ismét kérhet.",

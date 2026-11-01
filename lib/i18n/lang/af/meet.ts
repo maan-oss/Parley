@@ -127,7 +127,7 @@ export const af: Translation<typeof en> = {
   "reason.nearbyUnder": "Minder as 1 km van u af",
   "reason.language": "Praat {languages}",
   "reason.interest": "Hou van {interests}",
-  "reason.mutual_one": "1 vriend in gemeen",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} vriende in gemeen",
   "sayHi.title": "Sê haai vir {name}",
   "sayHi.text": "Voeg ’n kort boodskap by as u wil. {name} kan aanvaar of weier. As hulle nee sê, word niemand anders ingelig nie, en u kan weer vra na {days} dae.",

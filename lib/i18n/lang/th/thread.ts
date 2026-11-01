@@ -572,7 +572,7 @@ export const th: Translation<typeof en> = {
   "pay.form.total": "ยอดรวม",
   "pay.form.amount": "จำนวนเงิน",
   "pay.form.limit": "สูงสุด {max} ต่อการชำระเงินหนึ่งครั้ง",
-  "pay.form.each_one": "{each} จาก 1 คน",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} ต่อคน จาก {count} คน",
   "pay.form.eachWithYou_one": "{each} ต่อคน หาร {count} ส่วนรวมคุณ",
   "pay.form.eachWithYou_other": "{each} ต่อคน หาร {count} ส่วนรวมคุณ",

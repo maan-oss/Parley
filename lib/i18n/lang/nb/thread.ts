@@ -572,7 +572,7 @@ export const nb: Translation<typeof en> = {
   "pay.form.total": "Totalt",
   "pay.form.amount": "Beløp",
   "pay.form.limit": "Opptil {max} per betaling",
-  "pay.form.each_one": "{each} fra 1 person",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} hver fra {count} personer",
   "pay.form.eachWithYou_one": "{each} hver, delt mellom deg og {count} annen",
   "pay.form.eachWithYou_other": "{each} hver, delt mellom deg og {count} andre",

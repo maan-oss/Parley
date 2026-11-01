@@ -612,7 +612,7 @@ export const uk: Translation<typeof en> = {
   "pay.form.total": "Усього",
   "pay.form.amount": "Сума",
   "pay.form.limit": "До {max} за один платіж",
-  "pay.form.each_one": "{each} з кожного",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} з кожного, {count} особи",
   "pay.form.each_few": "{each} з кожного, {count} особи",
   "pay.form.each_many": "{each} з кожного, {count} осіб",

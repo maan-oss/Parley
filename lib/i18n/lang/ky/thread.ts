@@ -572,7 +572,7 @@ export const ky: Translation<typeof en> = {
   "pay.form.total": "Бардыгы",
   "pay.form.amount": "Сумма",
   "pay.form.limit": "Бир төлөмгө {max} чейин",
-  "pay.form.each_one": "1 адамдан {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} адамдын ар биринен {each}",
   "pay.form.eachWithYou_one": "ар бирине {each}, сиз менен кошо {count} бөлүккө бөлүнгөн",
   "pay.form.eachWithYou_other": "ар бирине {each}, сиз менен кошо {count} бөлүккө бөлүнгөн",

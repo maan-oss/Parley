@@ -128,7 +128,7 @@ export const sk: Translation<typeof en> = {
   "reason.nearbyUnder": "Menej ako 1 km od vás",
   "reason.language": "Hovorí: {languages}",
   "reason.interest": "Má rád: {interests}",
-  "reason.mutual_one": "1 spoločný priateľ",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} spoločných priateľov",
   "reason.mutual_few": "{count} spoloční priatelia",
   "sayHi.title": "Pozdraviť {name}",

@@ -127,7 +127,7 @@ export const sw: Translation<typeof en> = {
   "reason.nearbyUnder": "Chini ya kilomita 1 kutoka kwako",
   "reason.language": "Anazungumza {languages}",
   "reason.interest": "Anapenda {interests}",
-  "reason.mutual_one": "Rafiki 1 wa pamoja",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "Marafiki {count} wa pamoja",
   "sayHi.title": "Msalimie {name}",
   "sayHi.text": "Ongeza ujumbe mfupi kama unapenda. {name} anaweza kukubali au kukataa. Akikataa, hakuna mwingine atakayeambiwa, na unaweza kuomba tena baada ya siku {days}.",

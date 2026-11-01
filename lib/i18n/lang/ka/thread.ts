@@ -576,7 +576,7 @@ export const ka: Translation<typeof en> = {
   "pay.form.total": "ჯამი",
   "pay.form.amount": "თანხა",
   "pay.form.limit": "მაქსიმუმ {max} თითო გადახდაზე",
-  "pay.form.each_one": "{each} 1 ადამიანისგან",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} თითოეულისგან, {count} ადამიანისგან",
   "pay.form.eachWithYou_one": "{each} თითოეული, თქვენთან ერთად {count} ნაწილად გაყოფილი",
   "pay.form.eachWithYou_other": "{each} თითოეული, თქვენთან ერთად {count} ნაწილად გაყოფილი",

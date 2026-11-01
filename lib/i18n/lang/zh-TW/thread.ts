@@ -572,7 +572,7 @@ export const zhTW: Translation<typeof en> = {
   "pay.form.total": "總額",
   "pay.form.amount": "金額",
   "pay.form.limit": "每筆付款最高 {max}",
-  "pay.form.each_one": "向 1 人收取 {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "向 {count} 人各收取 {each}",
   "pay.form.eachWithYou_one": "每人 {each}，連同你共分成 {count} 份",
   "pay.form.eachWithYou_other": "每人 {each}，連同你共分成 {count} 份",

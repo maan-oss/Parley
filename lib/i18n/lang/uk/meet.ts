@@ -129,7 +129,7 @@ export const uk: Translation<typeof en> = {
   "reason.nearbyUnder": "Менше 1 км від вас",
   "reason.language": "Говорить: {languages}",
   "reason.interest": "Любить: {interests}",
-  "reason.mutual_one": "1 спільний друг",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} спільного друга",
   "reason.mutual_few": "{count} спільні друзі",
   "reason.mutual_many": "{count} спільних друзів",

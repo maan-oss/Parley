@@ -572,7 +572,7 @@ export const rw: Translation<typeof en> = {
   "pay.form.total": "Yose hamwe",
   "pay.form.amount": "Amafaranga",
   "pay.form.limit": "Kugeza kuri {max} ku kwishyura kumwe",
-  "pay.form.each_one": "{each} kuri umuntu 1",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} kuri buri muntu, abantu {count}",
   "pay.form.eachWithYou_one": "Buri muntu {each}, byagabanyijwe mo ibice {count} hamwe nawe",
   "pay.form.eachWithYou_other": "Buri muntu {each}, byagabanyijwe mo ibice {count} hamwe nawe",

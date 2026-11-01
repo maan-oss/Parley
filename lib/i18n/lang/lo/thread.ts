@@ -572,7 +572,7 @@ export const lo: Translation<typeof en> = {
   "pay.form.total": "ຍອດລວມ",
   "pay.form.amount": "ຈຳນວນເງິນ",
   "pay.form.limit": "ສູງສຸດ {max} ຕໍ່ການຊຳລະເງິນໜຶ່ງຄັ້ງ",
-  "pay.form.each_one": "{each} ຈາກ 1 ຄົນ",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} ຕໍ່ຄົນ ຈາກ {count} ຄົນ",
   "pay.form.eachWithYou_one": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",
   "pay.form.eachWithYou_other": "{each} ຕໍ່ຄົນ, ແບ່ງ {count} ສ່ວນລວມທ່ານ",

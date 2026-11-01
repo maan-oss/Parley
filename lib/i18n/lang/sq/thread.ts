@@ -572,7 +572,7 @@ export const sq: Translation<typeof en> = {
   "pay.form.total": "Gjithsej",
   "pay.form.amount": "Shuma",
   "pay.form.limit": "Deri në {max} për pagesë",
-  "pay.form.each_one": "{each} nga 1 person",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} secili, nga {count} persona",
   "pay.form.eachWithYou_one": "{each} secili, i ndarë në {count} pjesë me ju",
   "pay.form.eachWithYou_other": "{each} secili, i ndarë në {count} pjesë me ju",

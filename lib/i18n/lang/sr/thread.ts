@@ -592,7 +592,7 @@ export const sr: Translation<typeof en> = {
   "pay.form.total": "Ukupno",
   "pay.form.amount": "Iznos",
   "pay.form.limit": "Do {max} po plaćanju",
-  "pay.form.each_one": "{each} od 1 osobe",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "po {each} od {count} osoba",
   "pay.form.each_few": "po {each} od {count} osobe",
   "pay.form.eachWithYou_one": "po {each}, podeljeno na {count} deo sa vama",

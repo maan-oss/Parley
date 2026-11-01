@@ -127,7 +127,7 @@ export const ja: Translation<typeof en> = {
   "reason.nearbyUnder": "あなたから1km未満",
   "reason.language": "{languages}を話します",
   "reason.interest": "{interests}が好き",
-  "reason.mutual_one": "共通の友だち 1人",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "共通の友だち {count}人",
   "sayHi.title": "{name}にあいさつする",
   "sayHi.text": "よければ短いメモを添えてください。{name}は承諾することも断ることもできます。断られた場合、他の人には知らされず、{days}日後に再度送れます。",

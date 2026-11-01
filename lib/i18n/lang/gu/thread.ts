@@ -552,7 +552,7 @@ export const gu: Translation<typeof en> = {
   "pay.form.total": "કુલ",
   "pay.form.amount": "રકમ",
   "pay.form.limit": "એક પેમેન્ટમાં વધુમાં વધુ {max}",
-  "pay.form.each_one": "1 વ્યક્તિ પાસેથી {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} લોકો પાસેથી દરેક {each}",
   "pay.form.eachWithYou_one": "દરેક {each}, તમારી સાથે {count} ભાગમાં વહેંચણી",
   "pay.form.eachWithYou_other": "દરેક {each}, તમારી સાથે {count} ભાગમાં વહેંચણી",

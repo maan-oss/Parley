@@ -572,7 +572,7 @@ export const el: Translation<typeof en> = {
   "pay.form.total": "Σύνολο",
   "pay.form.amount": "Ποσό",
   "pay.form.limit": "Έως {max} ανά πληρωμή",
-  "pay.form.each_one": "{each} από 1 άτομο",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} από τον καθένα, από {count} άτομα",
   "pay.form.eachWithYou_one": "{each} ο καθένας, μοιρασμένο σε {count} μερίδα μαζί σας",
   "pay.form.eachWithYou_other": "{each} ο καθένας, μοιρασμένο σε {count} μερίδες μαζί σας",

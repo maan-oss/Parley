@@ -597,7 +597,7 @@ export const en = {
   "pay.form.total": "Total",
   "pay.form.amount": "Amount",
   "pay.form.limit": "Up to {max} per payment",
-  "pay.form.each_one": "{each} from 1 person",
+  "pay.form.each_one": "{each} from {count} person",
   "pay.form.each_other": "{each} each from {count} people",
   "pay.form.eachWithYou_one": "{each} each, split {count} way with you",
   "pay.form.eachWithYou_other": "{each} each, split {count} ways with you",

@@ -572,7 +572,7 @@ export const kn: Translation<typeof en> = {
   "pay.form.total": "ಒಟ್ಟು",
   "pay.form.amount": "ಮೊತ್ತ",
   "pay.form.limit": "ಪ್ರತಿ ಪಾವತಿಗೆ ಗರಿಷ್ಠ {max}",
-  "pay.form.each_one": "1 ವ್ಯಕ್ತಿಯಿಂದ {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} ಜನರಿಂದ ತಲಾ {each}",
   "pay.form.eachWithYou_one": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗವಾಗಿ ಹಂಚಲಾಗಿದೆ",
   "pay.form.eachWithYou_other": "ತಲಾ {each}, ನಿಮ್ಮೊಂದಿಗೆ {count} ಭಾಗಗಳಾಗಿ ಹಂಚಲಾಗಿದೆ",

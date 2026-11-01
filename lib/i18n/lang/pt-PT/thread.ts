@@ -574,7 +574,7 @@ export const ptPT: Translation<typeof en> = {
   "pay.form.total": "Total", // en
   "pay.form.amount": "Montante",
   "pay.form.limit": "Até {max} por pagamento",
-  "pay.form.each_one": "{each} de 1 pessoa",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} de cada uma das {count} pessoas",
   "pay.form.each_many": "{each} de cada uma das {count} de pessoas",
   "pay.form.eachWithYou_one": "{each} cada, dividido em {count} parte consigo",

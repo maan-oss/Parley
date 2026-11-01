@@ -590,7 +590,7 @@ export const lt: Translation<typeof en> = {
   "pay.form.total": "Iš viso",
   "pay.form.amount": "Suma",
   "pay.form.limit": "Iki {max} už mokėjimą",
-  "pay.form.each_one": "{each} iš kiekvieno žmogaus",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} iš kiekvieno iš {count} žmonių",
   "pay.form.each_few": "{each} iš kiekvieno iš {count} žmonių",
   "pay.form.each_many": "{each} iš kiekvieno iš {count} žmonių",

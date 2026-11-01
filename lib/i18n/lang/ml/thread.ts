@@ -572,7 +572,7 @@ export const ml: Translation<typeof en> = {
   "pay.form.total": "ആകെ",
   "pay.form.amount": "തുക",
   "pay.form.limit": "ഓരോ പേയ്‌മെന്റിനും പരമാവധി {max}",
-  "pay.form.each_one": "1 വ്യക്തിയിൽ നിന്ന് {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} പേരിൽ നിന്ന് ഓരോരുത്തരും {each}",
   "pay.form.eachWithYou_one": "ഓരോരുത്തരും {each}, നിങ്ങളോടൊപ്പം {count} ഭാഗമായി വിഭജിച്ചു",
   "pay.form.eachWithYou_other": "ഓരോരുത്തരും {each}, നിങ്ങളോടൊപ്പം {count} ഭാഗങ്ങളായി വിഭജിച്ചു",

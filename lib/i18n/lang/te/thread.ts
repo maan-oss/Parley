@@ -552,7 +552,7 @@ export const te: Translation<typeof en> = {
   "pay.form.total": "మొత్తం కలిపి",
   "pay.form.amount": "మొత్తం",
   "pay.form.limit": "ఒక్కో పేమెంట్‌కు గరిష్ఠంగా {max}",
-  "pay.form.each_one": "1 వ్యక్తి నుండి {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} మంది నుండి ఒక్కొక్కరికి {each}",
   "pay.form.eachWithYou_one": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగంగా",
   "pay.form.eachWithYou_other": "ఒక్కొక్కరికి {each}, మీతో కలిపి {count} భాగాలుగా",

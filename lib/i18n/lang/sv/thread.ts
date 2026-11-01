@@ -572,7 +572,7 @@ export const sv: Translation<typeof en> = {
   "pay.form.total": "Totalt",
   "pay.form.amount": "Belopp",
   "pay.form.limit": "Upp till {max} per betalning",
-  "pay.form.each_one": "{each} från 1 person",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} vardera från {count} personer",
   "pay.form.eachWithYou_one": "{each} vardera, delat mellan er och {count} annan",
   "pay.form.eachWithYou_other": "{each} vardera, delat mellan er och {count} andra",

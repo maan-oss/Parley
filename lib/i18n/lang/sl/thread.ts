@@ -616,7 +616,7 @@ export const sl: Translation<typeof en> = {
   "pay.form.total": "Skupaj",
   "pay.form.amount": "Znesek",
   "pay.form.limit": "Do {max} na plačilo",
-  "pay.form.each_one": "{each} od 1 osebe",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "po {each} od {count} oseb",
   "pay.form.each_two": "po {each} od {count} oseb",
   "pay.form.each_few": "po {each} od {count} oseb",

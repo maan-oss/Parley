@@ -127,7 +127,7 @@ export const pa: Translation<typeof en> = {
   "reason.nearbyUnder": "ਤੁਹਾਡੇ ਤੋਂ 1 ਕਿਲੋਮੀਟਰ ਤੋਂ ਘੱਟ",
   "reason.language": "{languages} ਬੋਲਦੇ ਹਨ",
   "reason.interest": "{interests} ਪਸੰਦ ਕਰਦੇ ਹਨ",
-  "reason.mutual_one": "1 ਸਾਂਝਾ ਦੋਸਤ",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ਸਾਂਝੇ ਦੋਸਤ",
   "sayHi.title": "{name} ਨੂੰ ਹੈਲੋ ਕਹੋ",
   "sayHi.text": "ਜੇ ਚਾਹੋ ਤਾਂ ਇੱਕ ਛੋਟਾ ਨੋਟ ਜੋੜੋ। {name} ਮਨਜ਼ੂਰ ਜਾਂ ਰੱਦ ਕਰ ਸਕਦਾ ਹੈ। ਜੇ ਉਹ ਨਾਂਹ ਕਹੇ, ਤਾਂ ਕਿਸੇ ਹੋਰ ਨੂੰ ਨਹੀਂ ਦੱਸਿਆ ਜਾਂਦਾ, ਅਤੇ ਤੁਸੀਂ {days} ਦਿਨਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਪੁੱਛ ਸਕਦੇ ਹੋ।",

@@ -127,7 +127,7 @@ export const lo: Translation<typeof en> = {
   "reason.nearbyUnder": "ຫ່າງຈາກທ່ານໜ້ອຍກວ່າ 1 ກມ",
   "reason.language": "ເວົ້າ {languages}",
   "reason.interest": "ມັກ {interests}",
-  "reason.mutual_one": "ມີເພື່ອນຮ່ວມກັນ 1 ຄົນ",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "ມີເພື່ອນຮ່ວມກັນ {count} ຄົນ",
   "sayHi.title": "ທັກທາຍ {name}",
   "sayHi.text": "ເພີ່ມຂໍ້ຄວາມສັ້ນໆໄດ້ຖ້າຕ້ອງການ. {name} ສາມາດຕອບຮັບ ຫຼື ປະຕິເສດໄດ້. ຖ້າເຂົາເຈົ້າປະຕິເສດ ຈະບໍ່ມີໃຜຮູ້, ແລະ ທ່ານສາມາດຂໍອີກຄັ້ງຫຼັງຈາກ {days} ວັນ.",

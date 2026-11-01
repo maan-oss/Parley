@@ -953,6 +953,7 @@ export const SCHEMA = `
     reactions BIGINT NOT NULL DEFAULT 0,
     comments BIGINT NOT NULL DEFAULT 0,
     PRIMARY KEY (channel_id, day)
+  );
 
   -- Family supervision (lib/family.ts, lib/server/family.ts). A parent's one-time code for linking a teen's account: only
   -- its hash is kept, it works once, and it runs out after 15 minutes.

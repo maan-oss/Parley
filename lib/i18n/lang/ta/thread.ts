@@ -552,7 +552,7 @@ export const ta: Translation<typeof en> = {
   "pay.form.total": "மொத்தம்",
   "pay.form.amount": "தொகை",
   "pay.form.limit": "ஒரு பேமெண்டுக்கு {max} வரை",
-  "pay.form.each_one": "1 நபரிடமிருந்து {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} பேரிடமிருந்து தலா {each}",
   "pay.form.eachWithYou_one": "தலா {each}, உங்களையும் சேர்த்து {count} பங்காக",
   "pay.form.eachWithYou_other": "தலா {each}, உங்களையும் சேர்த்து {count} பங்குகளாக",

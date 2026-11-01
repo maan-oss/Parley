@@ -614,7 +614,7 @@ export const ga: Translation<typeof en> = {
   "pay.form.total": "Iomlán",
   "pay.form.amount": "Méid",
   "pay.form.limit": "Suas le {max} in aghaidh na híocaíochta",
-  "pay.form.each_one": "{each} ó 1 duine",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} an duine ó {count} duine",
   "pay.form.each_two": "{each} an duine ó {count} dhuine",
   "pay.form.each_few": "{each} an duine ó {count} dhuine",

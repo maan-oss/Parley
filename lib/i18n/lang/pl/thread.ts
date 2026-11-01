@@ -612,7 +612,7 @@ export const pl: Translation<typeof en> = {
   "pay.form.total": "Razem",
   "pay.form.amount": "Kwota",
   "pay.form.limit": "Maksymalnie {max} za jedną płatność",
-  "pay.form.each_one": "{each} od 1 osoby",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} od każdej z {count} osoby",
   "pay.form.each_few": "{each} od każdej z {count} osób",
   "pay.form.each_many": "{each} od każdej z {count} osób",

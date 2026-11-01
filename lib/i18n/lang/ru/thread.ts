@@ -592,7 +592,7 @@ export const ru: Translation<typeof en> = {
   "pay.form.total": "Итого",
   "pay.form.amount": "Сумма",
   "pay.form.limit": "До {max} за один платёж",
-  "pay.form.each_one": "{each} с 1 человека",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "По {each} с {count} человек",
   "pay.form.each_few": "По {each} с {count} человек",
   "pay.form.each_many": "По {each} с {count} человек",

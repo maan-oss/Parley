@@ -128,7 +128,7 @@ export const ro: Translation<typeof en> = {
   "reason.nearbyUnder": "Sub 1 km de dumneavoastră",
   "reason.language": "Vorbește {languages}",
   "reason.interest": "Îi plac {interests}",
-  "reason.mutual_one": "1 prieten comun",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} de prieteni comuni",
   "reason.mutual_few": "{count} prieteni comuni",
   "sayHi.title": "Trimiteți un salut către {name}",

@@ -127,7 +127,7 @@ export const tr: Translation<typeof en> = {
   "reason.nearbyUnder": "Size 1 km’den yakın",
   "reason.language": "{languages} konuşur",
   "reason.interest": "{interests} seviyor",
-  "reason.mutual_one": "1 ortak arkadaş",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ortak arkadaş",
   "sayHi.title": "{name} kişisine selam verin",
   "sayHi.text": "İsterseniz kısa bir not ekleyin. {name} kabul edebilir ya da reddedebilir. Reddederse kimseye bildirilmez ve {days} gün sonra yeniden isteyebilirsiniz.",

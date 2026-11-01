@@ -127,7 +127,7 @@ export const te: Translation<typeof en> = {
   "reason.nearbyUnder": "మీ నుండి 1 కి.మీ. కంటే తక్కువ",
   "reason.language": "{languages} మాట్లాడతారు",
   "reason.interest": "{interests} ఇష్టపడతారు",
-  "reason.mutual_one": "1 ఉమ్మడి స్నేహితుడు",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ఉమ్మడి స్నేహితులు",
   "sayHi.title": "{name}కి హాయ్ చెప్పండి",
   "sayHi.text": "మీకు ఇష్టమైతే చిన్న నోట్ జోడించండి. {name} అంగీకరించవచ్చు లేదా తిరస్కరించవచ్చు. వారు వద్దంటే ఎవరికీ తెలియదు, మీరు {days} రోజుల తర్వాత మళ్ళీ అడగవచ్చు.",

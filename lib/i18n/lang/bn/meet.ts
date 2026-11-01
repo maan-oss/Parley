@@ -127,7 +127,7 @@ export const bn: Translation<typeof en> = {
   "reason.nearbyUnder": "আপনার থেকে ১ কিমির কম",
   "reason.language": "{languages} বলেন",
   "reason.interest": "{interests} পছন্দ করেন",
-  "reason.mutual_one": "১ জন কমন বন্ধু",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} জন কমন বন্ধু",
   "sayHi.title": "{name}-কে হাই বলুন",
   "sayHi.text": "চাইলে একটি ছোট নোট যোগ করতে পারেন। {name} গ্রহণ বা প্রত্যাখ্যান করতে পারবেন। {name} না বললে অন্য কাউকে জানানো হবে না, এবং {days} দিন পরে আপনি আবার অনুরোধ করতে পারবেন।",

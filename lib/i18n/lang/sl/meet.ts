@@ -129,7 +129,7 @@ export const sl: Translation<typeof en> = {
   "reason.nearbyUnder": "Manj kot 1 km od vas",
   "reason.language": "Govori {languages}",
   "reason.interest": "Zanimanja: {interests}",
-  "reason.mutual_one": "1 skupni prijatelj",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} skupnih prijateljev",
   "reason.mutual_two": "2 skupna prijatelja",
   "reason.mutual_few": "{count} skupni prijatelji",

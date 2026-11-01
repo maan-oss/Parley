@@ -572,7 +572,7 @@ export const et: Translation<typeof en> = {
   "pay.form.total": "Kokku",
   "pay.form.amount": "Summa",
   "pay.form.limit": "Kuni {max} makse kohta",
-  "pay.form.each_one": "{each} 1 inimeselt",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} igalt {count} inimeselt",
   "pay.form.eachWithYou_one": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",
   "pay.form.eachWithYou_other": "{each} inimese kohta, jagatud {count} inimese vahel koos teiega",

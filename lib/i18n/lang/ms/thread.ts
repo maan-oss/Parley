@@ -572,7 +572,7 @@ export const ms: Translation<typeof en> = {
   "pay.form.total": "Jumlah",
   "pay.form.amount": "Jumlah",
   "pay.form.limit": "Sehingga {max} bagi setiap pembayaran",
-  "pay.form.each_one": "{each} daripada 1 orang",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} setiap seorang daripada {count} orang",
   "pay.form.eachWithYou_one": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",
   "pay.form.eachWithYou_other": "{each} setiap seorang, dibahagi {count} bahagian bersama anda",

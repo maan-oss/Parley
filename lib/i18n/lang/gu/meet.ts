@@ -127,7 +127,7 @@ export const gu: Translation<typeof en> = {
   "reason.nearbyUnder": "તમારાથી 1 કિમીથી ઓછું",
   "reason.language": "{languages} બોલે છે",
   "reason.interest": "{interests} ગમે છે",
-  "reason.mutual_one": "1 સામાન્ય મિત્ર",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} સામાન્ય મિત્રો",
   "sayHi.title": "{name}ને હાય કહો",
   "sayHi.text": "ઇચ્છો તો એક ટૂંકી નોટ ઉમેરો. {name} સ્વીકારી કે નકારી શકે છે. જો તેઓ ના કહે, તો બીજા કોઈને જાણ થતી નથી, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",

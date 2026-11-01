@@ -596,7 +596,7 @@ export const be: Translation<typeof en> = {
   "pay.form.total": "Усяго",
   "pay.form.amount": "Сума",
   "pay.form.limit": "Да {max} за адзін плацёж",
-  "pay.form.each_one": "{each} ад 1 чалавека",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "па {each} ад {count} чалавек",
   "pay.form.each_few": "па {each} ад {count} чалавек",
   "pay.form.each_many": "па {each} ад {count} чалавек",

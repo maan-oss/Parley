@@ -127,7 +127,7 @@ export const he: Translation<typeof en> = {
   "reason.nearbyUnder": "במרחק פחות מ-1 ק״מ ממך",
   "reason.language": "מדבר/ת {languages}",
   "reason.interest": "אוהב/ת {interests}",
-  "reason.mutual_one": "חבר משותף אחד",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} חברים משותפים",
   "sayHi.title": "שלח ברכה ל-{name}",
   "sayHi.text": "אפשר להוסיף הערה קצרה אם תרצה. ל-{name} יש אפשרות לאשר או לדחות. אם הבקשה תידחה, איש אחר לא יקבל על כך הודעה, ואפשר לשאול שוב אחרי {days} ימים.",

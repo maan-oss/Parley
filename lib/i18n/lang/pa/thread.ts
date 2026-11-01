@@ -572,7 +572,7 @@ export const pa: Translation<typeof en> = {
   "pay.form.total": "ਕੁੱਲ",
   "pay.form.amount": "ਰਕਮ",
   "pay.form.limit": "ਹਰ ਭੁਗਤਾਨ ਲਈ {max} ਤੱਕ",
-  "pay.form.each_one": "1 ਵਿਅਕਤੀ ਤੋਂ {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} ਲੋਕਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਤੋਂ {each}",
   "pay.form.eachWithYou_one": "ਹਰੇਕ ਦੇ {each}, ਤੁਹਾਡੇ ਨਾਲ {count} ਹਿੱਸੇ ਵਿੱਚ ਵੰਡਿਆ",
   "pay.form.eachWithYou_other": "ਹਰੇਕ ਦੇ {each}, ਤੁਹਾਡੇ ਨਾਲ {count} ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡਿਆ",

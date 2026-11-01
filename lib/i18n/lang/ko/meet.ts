@@ -127,7 +127,7 @@ export const ko: Translation<typeof en> = {
   "reason.nearbyUnder": "나와 1km 미만 거리",
   "reason.language": "{languages} 사용",
   "reason.interest": "{interests} 좋아함",
-  "reason.mutual_one": "공통 친구 1명",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "공통 친구 {count}명",
   "sayHi.title": "{name}님에게 인사하기",
   "sayHi.text": "원하면 짧은 메모를 남겨 주세요. {name}님이 수락하거나 거절할 수 있어요. 거절하면 다른 사람에게는 알려지지 않고, {days}일 뒤에 다시 요청할 수 있어요.",

@@ -572,7 +572,7 @@ export const zu: Translation<typeof en> = {
   "pay.form.total": "Isamba",
   "pay.form.amount": "Inani",
   "pay.form.limit": "Kufika ku-{max} ngenkokhelo ngayinye",
-  "pay.form.each_one": "{each} kumuntu ongu-1",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{each} ngamunye kubantu aba-{count}",
   "pay.form.eachWithYou_one": "{each} ngamunye, kuhlukaniswe ngendlela engu-{count} nawe",
   "pay.form.eachWithYou_other": "{each} ngamunye, kuhlukaniswe ngezindlela ezingu-{count} nawe",

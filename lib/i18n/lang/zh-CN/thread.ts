@@ -552,7 +552,7 @@ export const zhCN: Translation<typeof en> = {
   "pay.form.total": "总计",
   "pay.form.amount": "金额",
   "pay.form.limit": "每笔最多 {max}",
-  "pay.form.each_one": "向 1 人收取 {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "向 {count} 人各收取 {each}",
   "pay.form.eachWithYou_one": "包括你在内 {count} 人平分，每人 {each}",
   "pay.form.eachWithYou_other": "包括你在内 {count} 人平分，每人 {each}",

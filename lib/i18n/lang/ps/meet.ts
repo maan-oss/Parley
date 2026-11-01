@@ -127,7 +127,7 @@ export const ps: Translation<typeof en> = {
   "reason.nearbyUnder": "له تاسو له ۱ کیلومتره کم لیرې",
   "reason.language": "{languages} خبرې کوي",
   "reason.interest": "{interests} خوښوي",
-  "reason.mutual_one": "۱ ګډ ملګری",
+  "reason.mutual_one": "{count} friend in common", // en
   "reason.mutual_other": "{count} ګډ ملګري",
   "sayHi.title": "{name} ته سلام ووایئ",
   "sayHi.text": "که وغواړئ یو لنډ یادښت اضافه کړئ. {name} کولی شي ومني یا رد کړي. که ونه وایي، هیچا ته نه ښودل کېږي، او تاسو کولی شئ د {days} ورځو وروسته بیا وپوښتئ.",

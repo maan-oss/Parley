@@ -552,7 +552,7 @@ export const mr: Translation<typeof en> = {
   "pay.form.total": "एकूण",
   "pay.form.amount": "रक्कम",
   "pay.form.limit": "एका पेमेंटमध्ये जास्तीत जास्त {max}",
-  "pay.form.each_one": "1 व्यक्तीकडून {each}",
+  "pay.form.each_one": "{each} from {count} person", // en
   "pay.form.each_other": "{count} लोकांकडून प्रत्येकी {each}",
   "pay.form.eachWithYou_one": "प्रत्येकी {each}, तुमच्यासह {count} वाटा",
   "pay.form.eachWithYou_other": "प्रत्येकी {each}, तुमच्यासह {count} वाटे",
