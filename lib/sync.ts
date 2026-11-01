@@ -29,6 +29,7 @@ export const SINGLE_KEYS = [
   "callbacks",
   "shortcuts",
   "folders",
+  "labels",
   "communities",
   "favorites",
   "blocked",

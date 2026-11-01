@@ -725,6 +725,46 @@ export const SCHEMA = `
     PRIMARY KEY (channel_id, reporter_id)
   );
 
+  -- Business accounts (lib/server/business.ts, lib/business.ts). The profile is public, like the about line: anyone who can
+  -- see the person sees it. Turning the account off keeps the row (enabled false), so turning it on again brings it all back.
+  -- hours is a week of opening hours as JSON, with the time zone they are in, or NULL for none. The greeting and the away
+  -- note are shown by each customer's own app, never sent as messages, so no sealed chat is written into.
+  CREATE TABLE IF NOT EXISTS business_profiles (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    category TEXT NOT NULL DEFAULT 'other',
+    description TEXT NOT NULL DEFAULT '',
+    address TEXT NOT NULL DEFAULT '',
+    website TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL DEFAULT '',
+    hours TEXT,
+    greeting TEXT NOT NULL DEFAULT '',
+    greeting_on BOOLEAN NOT NULL DEFAULT FALSE,
+    away TEXT NOT NULL DEFAULT '',
+    away_on BOOLEAN NOT NULL DEFAULT FALSE,
+    away_now BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+
+  -- A business's catalogue: up to 100 items. price is in the currency's smallest unit (paise, cents), NULL for none. photos is
+  -- a JSON list of up to three media ids, uploaded as plain pictures (PUT /media/<id>), since the catalogue is public.
+  -- position orders the catalogue: the newest item has the highest and comes first.
+  CREATE TABLE IF NOT EXISTS business_items (
+    id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    price BIGINT,
+    currency TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    photos TEXT NOT NULL DEFAULT '[]',
+    link TEXT NOT NULL DEFAULT '',
+    position BIGINT NOT NULL,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS business_items_owner ON business_items(owner_id, position);
+
 `;
 
 let migrated: Promise<void> | undefined;

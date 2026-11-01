@@ -33,6 +33,7 @@ import { strictBeforeOk } from "../strict-mode";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
 import { LOCAL_OPS, type Op } from "../ops";
 import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS, cleanRules } from "../folders";
+import { MAX_LABELS, cleanLabel, cleanQuickReplies, type ChatLabel } from "../business";
 import {
   BROADCAST_ID,
   BROADCAST_KINDS,
@@ -432,7 +433,7 @@ async function settingsOf(userId: string): Promise<Settings | null> {
 
 // ----- Messages -----
 
-const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event", "payment", "pin"];
+const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event", "payment", "pin", "product"];
 const RSVP_CHOICES = ["yes", "maybe", "no"];
 const MAX_ALBUM = 100;
 
@@ -1073,6 +1074,13 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.payCipher !== undefined && (typeof patch.payCipher !== "string" || patch.payCipher.length > 2_000 || (patch.payCipher !== "" && !SEALED_VALUE.test(patch.payCipher)))) {
     return "settings.unavailable";
   }
+  // A business's quick replies (lib/business.ts): the whole list each time, each with its own shortcut and some words. The
+  // list is kept as it was checked, so the stored copy is the cleaned one.
+  if (patch.quickReplies !== undefined) {
+    const replies = cleanQuickReplies(patch.quickReplies);
+    if (!replies) return "business.quickRepliesInvalid";
+    patch.quickReplies = replies;
+  }
   return null;
 }
 // The browser crops a photo to a square JPEG of at most 512 pixels, which comes to well under this.
@@ -1693,6 +1701,13 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       return { ok: true };
     }
 
+    case "labels": {
+      const labels = await checkedLabels(actor, op.labels);
+      if (typeof labels === "string") return failure(labels, { max: MAX_LABELS });
+      await send(actor, [{ type: "labels", labels }], clientId);
+      return { ok: true };
+    }
+
     case "remindCall": {
       // On a call in this person's log, with someone they know of, for a time between now and a month from now.
       const r = op.reminder;
@@ -1815,6 +1830,35 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
     kept.push(rules ? { id: f.id, name, chatIds, rules } : { id: f.id, name, chatIds });
   }
   return kept;
+}
+
+// A business's chat labels (lib/business.ts), checked as folders are: at most MAX_LABELS, each with an id of its own, a name and
+// one of the label colours, and only chats the person is in. Returns the error to show, or the list as it is kept.
+async function checkedLabels(actor: string, labels: unknown): Promise<ChatLabel[] | ErrorCode> {
+  if (!Array.isArray(labels)) return "business.labelUnavailable";
+  if (labels.length > MAX_LABELS) return "business.labelsTooMany";
+  const ids = new Set<string>();
+  const kept: ChatLabel[] = [];
+  const chats = new Map<string, boolean>();
+  for (const raw of labels) {
+    const label = cleanLabel(raw);
+    if (!label || ids.has(label.id)) return "business.labelUnavailable";
+    ids.add(label.id);
+    const chatIds: string[] = [];
+    for (const c of label.chatIds) {
+      if (!chats.has(c)) chats.set(c, await isMember(c, actor));
+      if (chats.get(c)) chatIds.push(c);
+    }
+    kept.push({ ...label, chatIds });
+  }
+  return kept;
+}
+
+// Everyone who may have this person on screen gets their card again, the person included: after a change to their business
+// profile or catalogue (app/business-actions.ts), which every card carries (User.business).
+export async function profileChanged(actor: string): Promise<void> {
+  await send(actor, await usersOp(actor, [actor]));
+  for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
 }
 
 // ----- Creating chats, groups and communities -----

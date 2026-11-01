@@ -7,7 +7,7 @@ import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
@@ -41,6 +41,8 @@ import { Tail } from "./bubble-tail";
 import { mapsEnabled, mapsLink } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { PaymentCard } from "./payments";
+import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
+import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
 import { useStillSrc } from "./still-frame";
 import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
@@ -86,6 +88,8 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
       return t("thread.preview.eventNamed", { title: m.meta.title ?? "" });
     case "payment":
       return m.meta.pay?.type === "request" ? t("thread.preview.paymentRequest") : t("thread.preview.payment");
+    case "product":
+      return m.meta.product?.name ? t("thread.preview.productNamed", { name: m.meta.product.name }) : t("thread.preview.product");
     case "location":
       return t("thread.preview.location");
     case "sticker":
@@ -282,6 +286,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
     launchFlight();
   }, []);
   const reactions = Object.entries(m.reactions).filter(([, users]) => users.length);
+  // A customer's words about a catalogue item carry the item, shown over them as a reply's quote is.
+  const asked = m.kind === "text" ? readProductCard(m.meta.product) : null;
   const emoji = emojiCount(m);
   const jumbo = emoji > 0 && emoji <= 3 ? emoji : 0;
   const bare = m.kind === "sticker" || jumbo > 0;
@@ -465,6 +471,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           </motion.span>
         )}
         {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
+        {!quoted && !m.deleted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
             {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
@@ -1112,9 +1119,134 @@ function Content({
     case "sticker":
       return <StickerMessage m={m} mine={mine} header={hasHeader ? header : null} />;
 
+    case "product":
+      return <ProductMessage m={m} mine={mine} tail={tail} header={hasHeader ? header : null} />;
+
     default:
       return null;
   }
+}
+
+// A catalogue item a business sent (meta.product, lib/business.ts): its picture, name, price and a line of its description,
+// the time under it, then View, and for the customer Ask about this, which puts the item over the box as a reply's quote is.
+// The card is read from the sealed message, so it stays as it was sent however the catalogue changes.
+function ProductMessage({ m, mine, tail, header }: { m: Message; mine: boolean; tail: boolean; header: ReactNode }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const card = readProductCard(m.meta.product);
+  if (!card) {
+    return (
+      <Bubble mine={mine} tail={tail} className="px-3 pt-2 pb-1.5">
+        {header}
+        <p className="flex items-center gap-2 py-1 text-[14px] opacity-75">
+          <ShoppingBag size={16} aria-hidden /> {t("thread.preview.product")}
+        </p>
+        <div className="flex justify-end"><Stamp m={m} mine={mine} /></div>
+      </Bubble>
+    );
+  }
+  const shown = shownFromCard(card);
+  const action = cn(
+    "flex h-11 items-center justify-center gap-1.5 text-[14px] font-semibold transition-colors",
+    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+  );
+  return (
+    <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full overflow-hidden p-[3px] pb-0">
+      {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+      <button
+        type="button"
+        data-product-card={card.name}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(true);
+        }}
+        className={cn("block w-full overflow-hidden rounded-(--bubble-inner-radius) text-start", mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}
+      >
+        {card.photo && <ItemPicture src={card.photo} className="aspect-[4/3] w-full" iconSize={34} />}
+        <span className="flex items-start gap-3 px-3 pt-2.5 pb-3">
+          {!card.photo && <ItemPicture className="size-12 shrink-0 rounded-[12px]" iconSize={20} />}
+          <span className="min-w-0 flex-1">
+            <span dir="auto" className="line-clamp-2 text-[15px] leading-snug font-semibold">{card.name}</span>
+            <PriceText price={card.price} currency={card.currency} className="mt-0.5 block text-[14px] font-semibold tabular-nums opacity-90" />
+            {card.description && <span dir="auto" className="mt-1 line-clamp-2 text-[12.5px] leading-snug opacity-75">{card.description}</span>}
+          </span>
+        </span>
+      </button>
+      <div className="flex justify-end px-2 pt-[5px] pb-1.5"><Stamp m={m} mine={mine} /></div>
+      <div className={cn("-mx-[3px] grid border-t border-current/[0.12]", mine ? "grid-cols-1" : "grid-cols-2")}>
+        <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(true); }} className={action}>
+          {t("thread.business.product.view")}
+        </button>
+        {!mine && (
+          <button type="button" data-ask-about onClick={(e) => { e.stopPropagation(); setAsk(m.chatId, card); }} className={cn(action, "border-s border-current/[0.12]")}>
+            <MessageCircle size={16} strokeWidth={1.9} aria-hidden />
+            {t("info.business.item.ask")}
+          </button>
+        )}
+      </div>
+      {/* The sheet is drawn elsewhere on the page, but its taps still reach this bubble's handlers through React: kept here. */}
+      <div onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
+        <ItemSheet
+          item={open ? shown : null}
+          onClose={() => setOpen(false)}
+          onAsk={
+            mine
+              ? undefined
+              : () => {
+                  setOpen(false);
+                  setAsk(m.chatId, card);
+                }
+          }
+        />
+      </div>
+    </Bubble>
+  );
+}
+
+// The item a customer asked about, above their words, drawn as a reply's quote is (ReplyQuote): its picture, name and
+// price in a small bubble, with the thread line into the message. A tap opens the item.
+function ProductQuote({ card, mine, own }: { card: ProductCard; mine: boolean; own: boolean }) {
+  const { t, locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const price = card.price === null ? t("info.business.item.noPrice") : formatPrice(card.price, card.currency, locale);
+  return (
+    <div data-reply data-product-quote={card.name} className={cn("relative flex w-full min-w-0 pb-[5px]", mine ? "justify-end pe-[22px]" : "justify-start ps-[22px]")}>
+      <button
+        type="button"
+        data-quote
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(true);
+        }}
+        aria-label={t("info.business.item.open", { name: card.name })}
+        className={cn(
+          "relative flex max-w-[260px] min-w-0 items-center gap-2.5 rounded-[16px] py-[7px] ps-3 text-start opacity-[0.86] shadow-[0_1px_1px_rgb(31_29_26/0.07)] transition-[opacity,transform] duration-150 hover:opacity-100 active:scale-[0.98] dark:shadow-[0_1px_1px_rgb(0_0_0/0.25)]",
+          own ? "bg-(--bubble-out) text-(--bubble-out-text)" : "bg-(--bubble-in) text-foreground ring-1 ring-foreground/[0.05] ring-inset",
+          card.photo ? "pe-[7px]" : "pe-3",
+        )}
+      >
+        <span className="min-w-0 flex-1" aria-hidden>
+          <span className={cn("flex items-center gap-1 truncate text-[12px] leading-4 font-semibold", own ? "opacity-75" : "text-muted-foreground")}>
+            <ShoppingBag size={11} className="shrink-0" /> <span className="truncate">{t("thread.business.asking")}</span>
+          </span>
+          <span dir="auto" className={cn("block truncate text-[13px] leading-[18px] font-medium", own ? "opacity-90" : "text-foreground/85")}>{card.name}</span>
+          <span className={cn("block truncate text-[12px] leading-4 tabular-nums", own ? "opacity-75" : "text-muted-foreground")}>{price}</span>
+        </span>
+        {card.photo && <ItemPicture src={card.photo} className="size-11 shrink-0 rounded-[10px]" iconSize={16} />}
+      </button>
+      <span
+        aria-hidden
+        data-reply-line
+        className={cn(
+          "pointer-events-none absolute top-[calc(50%-2.5px)] -bottom-1 w-3 border-t-[1.5px] border-foreground/25",
+          mine ? "end-[10px] rounded-se-[11px] border-e-[1.5px]" : "start-[10px] rounded-ss-[11px] border-s-[1.5px]",
+        )}
+      />
+      <div onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
+        <ItemSheet item={open ? shownFromCard(card) : null} onClose={() => setOpen(false)} />
+      </div>
+    </div>
+  );
 }
 
 // A sticker stands on its own, as in WhatsApp and Telegram: no bubble and no tile, about 140 pixels on a phone, with its
@@ -1607,6 +1739,7 @@ export function quoteThumb(m: Message): string | null {
   if (m.kind === "album") return m.meta.items?.[0]?.src ?? null;
   if (m.kind === "video") return m.meta.poster ?? null;
   if (m.kind === "sticker") return stickerThumb(m);
+  if (m.kind === "product") return m.meta.product?.photo ?? null;
   return null;
 }
 

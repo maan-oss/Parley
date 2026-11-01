@@ -258,6 +258,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "liveLocation",
   "liveStop",
   "folders",
+  "labels",
   "chatPrivacy",
   "joinApproval",
   "memberTag",

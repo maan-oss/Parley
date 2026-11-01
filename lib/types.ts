@@ -1,6 +1,7 @@
 import type { Lang } from "./i18n/languages";
 import type { MeetProfile } from "./meet";
 import type { PayCard } from "./pay";
+import type { BusinessCard, ChatLabel, ProductCard, QuickReply } from "./business";
 
 export type Id = string;
 
@@ -20,6 +21,8 @@ export type MessageKind =
   // A pin or unpin of another message in the chat (lib/pins.ts). Sealed like any message, so the server never learns which
   // message is pinned. Shown as "Ada pinned a message", or not at all for an unpin.
   | "pin"
+  // A catalogue item a business sent into the chat, as a card (meta.product, lib/business.ts). Sealed like any message.
+  | "product"
   | "system";
 
 export type Ticks = "sending" | "sent" | "delivered" | "read";
@@ -66,6 +69,9 @@ export interface User {
   isMe: boolean;
   // Someone without an account who joined a call through a call link (lib/server/guests.ts). Shown as "Name (Guest)".
   guest?: boolean;
+  // A business account's public profile (lib/business.ts): category, hours, greeting and away notes, and how many catalogue
+  // items it has. Missing for everyone else, and when the business has blocked this viewer.
+  business?: BusinessCard;
 }
 
 // One photo inside an album message. Every src is an uploaded file on the server.
@@ -228,6 +234,9 @@ export interface Meta {
   pin?: PinChange;
   // A line the thread makes in the browser for a pin message, pointing at the pinned message. Never sent.
   pinNotice?: Id;
+  // A catalogue item (lib/business.ts): the card of a "product" message a business sent, or, on a text message, the item a
+  // customer asked about, shown above their words as a reply's quote is. Inside the sealed payload only.
+  product?: ProductCard;
 }
 
 export interface PinChange {
@@ -676,6 +685,9 @@ export interface Settings {
   // Settings → Privacy → Strict mode (lib/strict-mode.ts), and what the settings it changes were before it was turned on.
   strictMode?: boolean;
   strictBefore?: import("./strict-mode").StrictBefore;
+  // Settings → Business tools → Quick replies: the business's saved replies, picked by typing "/" in the message box
+  // (lib/business.ts, quickMatches). Missing or empty for anyone without any.
+  quickReplies?: QuickReply[];
 }
 
 export type PowerSaving = "off" | "on" | "auto";
@@ -725,6 +737,8 @@ export interface State {
   reminders?: Reminder[];
   shortcuts: Id[];
   folders: ChatFolder[];
+  // A business's labels on its chats (New customer, Paid…), kept and checked as folders are. Missing on copies saved before them.
+  labels?: ChatLabel[];
   communities: Community[];
   // Favourites, in the person's own order: people (their user id, which also stands for your one-to-one chat with them) and
   // groups (the chat's id). The Calls tab shows the people; the Favourites filter in Chats shows the chats.

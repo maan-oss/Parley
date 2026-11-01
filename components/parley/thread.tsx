@@ -64,6 +64,7 @@ import { useChatDecisions, useMuteToggle } from "./chat-controls";
 import { LockGate } from "./chat-sheets";
 import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
 import { ScamWarning } from "./scam-warning";
+import { BusinessMark, GreetingCard, categoryName } from "./business-view";
 import { strangerWarning } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
@@ -986,13 +987,19 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   };
 
   const seenLine = format.lastSeenText(partner?.online ?? false, partner?.lastSeen ?? null);
+  // A business's category leads its line, with its online or last seen after it (lib/business.ts).
+  const partnerBusiness = !selfChat && partner?.business ? categoryName(t, partner.business.category) : null;
   const subtitle =
     chat.kind === "direct"
       ? blocked
         ? t("thread.blocked")
-        : seenLine
+        : partnerBusiness
           ? seenLine
-          : t("thread.tapForInfo")
+            ? t("thread.business.headerLine", { category: partnerBusiness, seen: seenLine })
+            : partnerBusiness
+          : seenLine
+            ? seenLine
+            : t("thread.tapForInfo")
       : chat.kind === "announcement"
         ? t("thread.channelSubtitle", { count: chat.memberIds.length })
         : groupSubtitle(chat, state, t, locale);
@@ -1058,6 +1065,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{chat.name}</span>
                       {chat.kind === "announcement" && <Megaphone size={14} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />}
+                      {partnerBusiness && <BusinessMark />}
                     </span>
                     {/* "online", "last seen…" or the group's members, and "typing…" sliding in over it. */}
                     <span className="relative mt-px block h-[17px] overflow-hidden text-[12.5px] leading-[17px]">
@@ -1283,6 +1291,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 );
               })()}
             </div>
+            {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
+                business's public profile (business-view.tsx), so nothing is added to the sealed chat. */}
+            {partnerBusiness && partner && !blocked && search === null && !messages.some((m) => m.senderId === partner.id && m.kind !== "system" && !m.meta.callLog) && <GreetingCard user={partner} />}
 
             {days.map((day) => (
               // One section a day, so the day's label floats at the top while you scroll through that day.
@@ -1632,6 +1643,9 @@ function forwardInput(m: Message): SendInput & { forwarded: true } {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));
+  // The item a customer asked about belongs to their chat with the business; the words go on without it. A catalogue card
+  // (a "product" message) is the item itself, and goes on whole.
+  if (m.kind === "text") delete meta.product;
   if (encryptsKind(m.kind, meta)) meta.forwards = nextForwards(m);
   // An edited caption is the message's body; it goes on as the caption.
   const caption = captionOf(m);

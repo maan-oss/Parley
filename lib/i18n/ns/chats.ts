@@ -344,4 +344,12 @@ export const en = {
   "select.unfavourited_one": "{count} chat taken out of favourites",
   "select.unfavourited_other": "{count} chats taken out of favourites",
   "alert.reacted": "Reacted to your message",
+  // A business's labels on its chats (components/parley/labels.tsx).
+  "labels.on": "Labels: {names}",
+  "labels.menu": "Label chat",
+  "labels.sheetTitle": "Label chat",
+  "labels.sheetHint": "Tick the labels this chat should have.",
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.",
+  "labels.new": "New label",
+  "labels.saved": "Labels saved",
 } satisfies Messages;

@@ -10,7 +10,7 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { memo, startTransition, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -21,6 +21,7 @@ import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
 import { folderFilter, folderOf, inFolder } from "@/lib/folders";
+import { labelColor, labelFilter, labelOfFilter, type ChatLabel } from "@/lib/business";
 import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
 import { groupsInCommon } from "@/lib/groups";
 import { useToggleFavorite } from "./favorite-toggle";
@@ -38,6 +39,7 @@ import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type M
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { BroadcastSection } from "./broadcast-list";
 import { AddToFolderSheet, FolderSheet } from "./folders";
+import { LabelChatSheet, LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { SelectBar, SelectHeaderActions } from "./chat-select";
 import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
@@ -68,6 +70,7 @@ const MENU = {
   unarchive: menuIcon(ArchiveRestore),
   delete: menuIcon(Trash2),
   folder: menuIcon(FolderInput),
+  labels: menuIcon(Tags),
 };
 
 const ENGLISH = translator("en");
@@ -108,6 +111,8 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
       return { icon: CalendarDays, text: t("thread.preview.eventNamed", { title: m.meta.title ?? "" }) };
     case "payment":
       return { icon: IndianRupee, text: paymentLine(m, lang) };
+    case "product":
+      return { icon: ShoppingBag, text: m.meta.product?.name ?? t("thread.preview.product") };
     case "location":
       if (m.meta.live) return { icon: MapPin, text: now !== null && liveState(m.meta, now) === "ended" ? t("thread.preview.liveEnded") : t("thread.preview.live") };
       return { icon: MapPin, text: placeLabel(m.meta.place, t) };
@@ -201,6 +206,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // The picks are kept with the view they were made in, so changing the view or filter or searching ends select mode.
   const [selection, setSelection] = useState<{ key: string; picked: Set<string> } | null>(null);
   const [folderFor, setFolderFor] = useState<string | null>(null);
+  // The chat whose labels are being set (a business's own labels, lib/business.ts).
+  const [labelFor, setLabelFor] = useState<string | null>(null);
   const toggleFavorite = useToggleFavorite();
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
@@ -242,7 +249,12 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // Filters belong to Chats; Archived and Locked chats show everything in them.
   // A folder that was deleted, or a filter that doesn't exist, falls back to All.
   const folder = folderOf(filter, state.folders);
-  const liveFilter = folder || FILTERS.some((f) => f.value === filter) ? filter : "all";
+  // A business's labels are filters too, after its folders. They show only while Business tools are on.
+  const business = !!state.me.business;
+  const labels = business ? (state.labels ?? NO_CHAT_LABELS) : NO_CHAT_LABELS;
+  const byChat = useMemo(() => labelsByChat(labels), [labels]);
+  const labelPicked = labelOfFilter(filter, labels);
+  const liveFilter = folder || labelPicked || FILTERS.some((f) => f.value === filter) ? filter : "all";
   const activeFilter = view === "chats" ? liveFilter : "all";
   // Leaving the view, the filter or search ends select mode: the picks are dropped in the same render the key changes,
   // so coming back to the same view later doesn't bring them back.
@@ -258,7 +270,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const showRequestsRow = requests.length > 0 && view === "chats" && !searching && activeFilter === "all";
   const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
   // The filter tabs: the built-in filters, then the person's folders, each with how many of its chats are unread.
-  const tabs = useMemo(() => {
+  const tabs = useMemo((): { value: string; label: string; unread: number; color?: number }[] => {
     const listed = state.chats.filter((c) => !c.archived && !c.locked && !c.screen && !isRequest(c));
     const at = now ?? 0;
     const unreadIn = (match: (c: Chat) => boolean) => listed.filter((c) => c.unread > 0 && match(c)).length;
@@ -272,8 +284,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
             : unreadIn((c) => (f.value === "unread" ? true : f.value === "favorites" ? isFavorite({ me: state.me, favorites: state.favorites }, c) : f.value === "groups" ? c.kind !== "direct" : c.kind === "direct")),
       })),
       ...state.folders.map((f) => ({ value: folderFilter(f.id), label: f.name, unread: unreadIn((c) => inFolder(f, c, at)) })),
+      ...labels.map((l) => ({ value: labelFilter(l.id), label: l.name, unread: unreadIn((c) => l.chatIds.includes(c.id)), color: l.color })),
     ];
-  }, [state.chats, state.folders, state.favorites, state.me, t, now]);
+  }, [state.chats, state.folders, state.favorites, state.me, t, now, labels]);
 
   // The chats this view searches and lists. Searching Chats also finds archived chats, as in WhatsApp;
   // locked chats stay out of Chats, Archived and search, and are only listed inside Locked chats.
@@ -289,10 +302,12 @@ export function ChatList({ className, selectedId }: { className?: string; select
           if (activeFilter === "favorites") return isFavorite({ me: state.me, favorites: state.favorites }, c);
           if (activeFilter === "groups") return c.kind !== "direct";
           if (activeFilter === "personal") return c.kind === "direct";
+          const l = labelOfFilter(activeFilter, labels);
+          if (l) return l.chatIds.includes(c.id);
           const f = folderOf(activeFilter, state.folders);
           return f ? inFolder(f, c, now ?? 0) : false;
         }),
-    [state.chats, state.folders, state.favorites, state.me, view, searching, activeFilter, requests, now],
+    [state.chats, state.folders, state.favorites, state.me, view, searching, activeFilter, requests, now, labels],
   );
   // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent. Favourites keep
   // the person's own order (Edit favourites), as WhatsApp's Favourites list does.
@@ -454,6 +469,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? MENU.unmute : MENU.mute, onSelect: a.mute },
       { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? MENU.read : MENU.unread, onSelect: a.read },
       ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: MENU.folder, onSelect: () => setFolderFor(chat.id) }]),
+      ...(business && !chat.locked && !chat.exited ? [{ key: "labels", label: t("chats.labels.menu"), icon: MENU.labels, onSelect: () => setLabelFor(chat.id) }] : []),
       ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? MENU.unarchive : MENU.archive, divider: true, onSelect: a.archive }]),
       { key: "delete", label: t("chats.row.delete"), icon: MENU.delete, danger: true, onSelect: a.remove },
     ];
@@ -543,6 +559,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     return {
       chat,
       messages: state.messages[chat.id] ?? NO_MESSAGES,
+      labels: byChat.get(chat.id) ?? NO_CHAT_LABELS,
       pending: pendingByChat.get(chat.id),
       me: state.me,
       users: state.users,
@@ -793,6 +810,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
                 >
                   {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
                   <span className="relative">
+                    {/* A label's chip carries its colour as a dot before its name. */}
+                    {f.color !== undefined && <span aria-hidden className="me-1.5 inline-block size-2 rounded-full align-[1px]" style={{ background: labelColor(f.color) }} />}
                     {f.label}
                     {f.unread > 0 && (
                       <span data-filter-unread className={cn("ms-1.5 inline-block min-w-[1.1rem] rounded-full px-1 text-center text-[11px] leading-[1.05rem] font-semibold tabular-nums", active ? "bg-(--metal-text)/15" : "bg-(--fresh) text-white")}>
@@ -937,6 +956,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
       <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
+      <LabelChatSheet chatId={labelFor} onClose={() => setLabelFor(null)} />
       <AnimatePresence>{selecting && !desktop && <SelectBar key="select" chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}</AnimatePresence>
       <EditFavoritesSheet open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
@@ -1230,6 +1250,7 @@ function SwipeButton({ tone, icon: Icon, label, onClick }: { tone: SwipeTone; ic
 const ChatRow = memo(ChatRowView, (a, b) =>
   a.chat === b.chat &&
   a.messages === b.messages &&
+  a.labels === b.labels &&
   a.pending === b.pending &&
   a.me === b.me &&
   a.users === b.users &&
@@ -1248,6 +1269,7 @@ const ChatRow = memo(ChatRowView, (a, b) =>
 function ChatRowView({
   chat,
   messages,
+  labels,
   pending,
   me,
   users,
@@ -1267,6 +1289,8 @@ function ChatRowView({
   chat: Chat;
   // This chat's messages, and the newest thing this screen is still sending in it (a photo going up, or one that failed).
   messages: Message[];
+  // A business's labels on this chat (labels.tsx), shown as dots by its name.
+  labels: ChatLabel[];
   pending: Outgoing | undefined;
   me: User;
   users: State["users"];
@@ -1505,6 +1529,7 @@ function ChatRowView({
                   <Highlight text={chat.name} query={query} />
                 </span>
                 {selfChat && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[10.5px] leading-[16px] font-semibold text-muted-foreground">{t("common.you")}</span>}
+                <LabelDots labels={labels} named={desktop} />
                 {safety ? <ShieldQuestion size={14} strokeWidth={1.9} aria-label={t("chats.requests.reviewGroup")} className="shrink-0 text-muted-foreground" /> : muted && <MuteMark chat={chat} left={muteLeft} />}
               </span>
               {lastAt > 0 && (

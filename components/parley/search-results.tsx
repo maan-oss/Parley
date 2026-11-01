@@ -41,6 +41,8 @@ export function messageText(m: Message): string {
       return [m.meta.title, m.meta.place].filter(Boolean).join(" · ");
     case "poll":
       return [m.meta.question, ...(m.meta.options ?? []).map((o) => o.text)].filter(Boolean).join(" · ");
+    case "product":
+      return [m.meta.product?.name, m.meta.product?.description].filter(Boolean).join(" · ");
     default:
       return m.meta.caption ?? "";
   }
