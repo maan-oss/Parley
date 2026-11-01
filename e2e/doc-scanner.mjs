@@ -1,6 +1,8 @@
 // The document scanner, on a phone-sized screen with a camera that films a page lying on a table. Scan, from the attach menu,
-// finds the page live; the shutter takes two pages into the stack; review shows them squared up and cleaned; Send makes one
-// PDF that the other person gets and opens (pdf.js reads two pages). A photo of a page opens with its corners placed, to keep.
+// finds the page live; the shutter takes two pages into the stack; review shows them squared up and cleaned; Send reads the
+// words on them on the phone ("Reading the text…") and makes one PDF that the other person gets and opens (pdf.js reads two
+// pages). The PDF holds the words read, as text a reader finds (the page says "Rental agreement"), and the viewer's Copy text
+// copies them. A photo of a page opens with its corners placed, to keep; sent with the reading skipped, it still arrives.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -37,6 +39,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const desk = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 const ctxA = await browser.newContext(desk);
 const ctxB = await browser.newContext(desk);
+// Ben's Copy text is read back off the clipboard.
+await ctxB.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
 const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const errors = [];
@@ -118,6 +122,24 @@ async function waitForDevice(who, page) {
 
 
 
+// The text a PDF holds, page by page, as pdf.js reads it. The PDF is fetched in the page (it is opened on the device, through
+// the app's media path) and read here.
+async function pdfTextOf(page, href) {
+  const b64 = await page.evaluate(async (u) => {
+    const buf = new Uint8Array(await (await fetch(u)).arrayBuffer());
+    let s = "";
+    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return btoa(s);
+  }, href);
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(Buffer.from(b64, "base64")), verbosity: 0 }).promise;
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) pages.push((await (await doc.getPage(i)).getTextContent()).items.map((it) => it.str ?? "").join(" "));
+  return pages;
+}
+// Words of the page in the fixture, below its title: a page read well has several of them.
+const BODY_WORDS = ["lease", "rent", "notice", "tenant", "landlord", "weekly", "premises", "bond", "agreed"];
+
 const scanner = (page) => page.getByRole("dialog", { name: "Scan document" });
 async function openScanner(page) {
   const item = page.getByRole("button", { name: "Scan", exact: true });
@@ -166,15 +188,42 @@ try {
     await A.waitForTimeout(600);
     await scanner(A).getByRole("radio", { name: "Document", exact: true }).click();
   })());
-  await check("Send makes a two-page PDF that Ben gets and can open", (async () => {
+  await check("Send reads the text on the pages first, with its progress and a Skip", (async () => {
     await scanner(A).locator("[data-scan-send]").click();
-    await scanner(A).waitFor({ state: "detached", timeout: T });
+    await scanner(A).getByRole("progressbar", { name: "Reading the text…" }).waitFor({ timeout: T });
+    await scanner(A).getByRole("button", { name: "Skip reading the text", exact: true }).waitFor({ timeout: T });
+    await shot(A, "scan-reading.png");
+  })());
+  let pdfHref = null;
+  await check("then sends a two-page PDF that Ben gets and can open", (async () => {
+    // The first time, the reader and the English data load from Parley's own address before the pages are read.
+    await scanner(A).waitFor({ state: "detached", timeout: 90_000 });
     const card = B.locator("[data-bubble]").filter({ hasText: /Scan .*\.pdf/ }).last();
     await card.waitFor({ timeout: 60_000 });
+    pdfHref = await card.getByRole("link", { name: /Open/ }).getAttribute("href");
     await card.getByRole("link", { name: /Open/ }).click();
     await B.getByText("Page 1 of 2", { exact: true }).first().waitFor({ timeout: 30_000 });
   })());
   await shot(B, "scan-ben-pdf.png");
+  await check("the PDF holds the words read off both pages, as text", (async () => {
+    if (!pdfHref) throw new Error("no link to the PDF");
+    const pages = await pdfTextOf(B, pdfHref);
+    if (pages.length !== 2) throw new Error(`${pages.length} pages`);
+    for (const [i, text] of pages.entries()) {
+      const low = text.toLowerCase();
+      const body = BODY_WORDS.filter((w) => low.includes(w));
+      if (!low.includes("rental") || !low.includes("agreement") || body.length < 3) throw new Error(`page ${i + 1} reads: ${JSON.stringify(text.slice(0, 160))}`);
+    }
+  })());
+  await check("Copy text in Ben's viewer copies the scan's words", (async () => {
+    const copy = B.locator("[data-copy-text]");
+    await copy.waitFor({ timeout: T });
+    await copy.click();
+    await copy.getByText("Text copied", { exact: true }).waitFor({ timeout: T });
+    const copied = await B.evaluate(() => navigator.clipboard.readText());
+    if (!/rental agreement/i.test(copied)) throw new Error(`the clipboard has ${JSON.stringify(copied.slice(0, 120))}`);
+  })());
+  await shot(B, "scan-ben-copied.png");
   await B.keyboard.press("Escape");
 
   // ===== A page from a photo, with its corners placed =====
@@ -188,6 +237,25 @@ try {
     await scanner(A).getByRole("button", { name: "1 page scanned. Review it", exact: true }).waitFor({ timeout: T });
     await scanner(A).getByRole("button", { name: "Close", exact: true }).click();
     await scanner(A).waitFor({ state: "detached", timeout: T });
+  })());
+
+  // ===== Skipping the reading =====
+  await check("Skip sends the scan straight away, and Ben gets it", (async () => {
+    const scans = B.locator("[data-bubble]").filter({ hasText: /Scan .*\.pdf/ });
+    const before = await scans.count();
+    await openScanner(A);
+    await scanner(A).locator("input[type=file]").setInputFiles(PAGE_PHOTO);
+    await scanner(A).getByRole("button", { name: "Corner 1", exact: true }).waitFor({ timeout: T });
+    await scanner(A).getByRole("button", { name: "Keep", exact: true }).click();
+    await scanner(A).getByRole("button", { name: "Next", exact: true }).click();
+    await scanner(A).getByText("Page 1 of 1", { exact: true }).waitFor({ timeout: T });
+    await scanner(A).locator("[data-scan-send]").click();
+    await scanner(A).locator("[data-scan-skip]").click({ timeout: T });
+    await scanner(A).waitFor({ state: "detached", timeout: T });
+    for (let i = 0; (await scans.count()) <= before; i++) {
+      if (i > 120) throw new Error("the scan didn't arrive");
+      await B.waitForTimeout(500);
+    }
   })());
 
   log(errors.length === 0, "no uncaught errors on either page", errors.slice(0, 3).join(" | "));

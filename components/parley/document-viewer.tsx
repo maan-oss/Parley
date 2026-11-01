@@ -5,7 +5,8 @@
 // bubble (its place, size and roundness), with a copy of the bubble over it that fades as the page takes its place, and
 // closing runs exactly back into the bubble at the same speed. What's shown depends on the file:
 //   - a PDF: its pages as white sheets, each drawn only as it comes near the screen, sharp at the phone's pixel density;
-//     pinch or double-tap to zoom with the point under the fingers held still, and a page count while scrolling;
+//     pinch or double-tap to zoom with the point under the fingers held still, and a page count while scrolling; a PDF
+//     with words in it (a scan from Parley's scanner has its words read on the phone that made it) has Copy text;
 //   - words (a .txt, a .csv, code, JSON): the text on a sheet, a table for a spreadsheet's rows;
 //   - a picture sent as a file: the picture;
 //   - anything else (a Word file, a zip): its card, large, with Open in another app and Save.
@@ -16,11 +17,12 @@ import { AnimatePresence, type TargetAndTransition, type Variants } from "motion
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Download, ExternalLink, FileText, Minus, Plus, Share, X } from "lucide-react";
-import type { PDFDocumentProxy } from "pdfjs-dist";
+import { Check, Copy, Download, ExternalLink, FileText, Minus, Plus, Share, X } from "lucide-react";
+import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { useMounted } from "./ui";
+import { popSpring, spring, useMounted, useReduceMotion } from "./ui";
 
 type Size = { w: number; h: number };
 export type DocShow = "pdf" | "text" | "table" | "image" | "card";
@@ -112,10 +114,22 @@ type ViewerProps = {
 
 function Viewer({ src, name, ext, color, details, onClose, origin }: ViewerProps) {
   const { t } = useI18n();
+  const reduce = useReduceMotion();
   const show = docShowOf(ext);
   const [file, setFile] = useState<Blob | null>(null);
   const [failed, setFailed] = useState(false);
   const [page, setPage] = useState<{ n: number; count: number } | null>(null);
+  // A PDF's words, once read (PdfBody), and whether the last Copy text worked, said for a moment (1.6 s) as ActionButton does.
+  const [text, setText] = useState<string | null>(null);
+  const [copied, setCopied] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (copied === null) return;
+    const id = window.setTimeout(() => setCopied(null), 1600);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+  const copyText = () => {
+    if (text) void copyToClipboard(text).then(setCopied);
+  };
 
   // The file, opened by the service worker on this device. A file Parley can't show isn't read at all (it may be large).
   useEffect(() => {
@@ -225,7 +239,7 @@ function Viewer({ src, name, ext, color, details, onClose, origin }: ViewerProps
       {failed ? (
         <Trouble src={src} name={name} text={show === "pdf" ? t("thread.pdf.cantOpen") : t("thread.doc.cantRead")} />
       ) : show === "pdf" ? (
-        <PdfBody file={file} onPage={setPage} onFail={() => setFailed(true)} />
+        <PdfBody file={file} onPage={setPage} onFail={() => setFailed(true)} onText={setText} />
       ) : show === "text" || show === "table" ? (
         <TextBody file={file} table={show === "table" ? (ext === "TSV" ? "\t" : ",") : null} json={ext === "JSON"} />
       ) : show === "image" ? (
@@ -233,6 +247,39 @@ function Viewer({ src, name, ext, color, details, onClose, origin }: ViewerProps
       ) : (
         <CardBody src={src} name={name} ext={ext} color={color} details={details} />
       )}
+
+      {/* Copy text, once a PDF's words are read: in the foot's start corner, clear of the page count in the middle and of
+          the zoom buttons at the end. Its icon pops to a tick and its words change for a moment when it has copied. */}
+      <AnimatePresence>
+        {show === "pdf" && text && !failed && (
+          <motion.button
+            key="copy-text"
+            type="button"
+            onClick={copyText}
+            data-copy-text
+            className="glass-strong absolute start-4 bottom-[calc(env(safe-area-inset-bottom)+16px)] z-10 inline-flex h-10 items-center gap-2 rounded-full ps-3.5 pe-4 text-[13.5px] font-semibold transition-transform active:scale-[0.96]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            transition={spring}
+          >
+            <motion.span
+              key={copied ? "done" : "idle"}
+              aria-hidden
+              initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={reduce ? { duration: 0 } : popSpring}
+              className="inline-flex"
+            >
+              {copied ? <Check size={16} strokeWidth={2.4} /> : <Copy size={16} strokeWidth={1.9} />}
+            </motion.span>
+            <span>{copied ? t("thread.pdf.textCopied") : copied === false ? t("thread.pdf.copyFailed") : t("thread.pdf.copyText")}</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+      <span role="status" className="sr-only">
+        {copied === true ? t("thread.pdf.textCopied") : copied === false ? t("thread.pdf.copyFailed") : ""}
+      </span>
 
       <motion.div ref={ghostRef} variants={ghost} aria-hidden className="pointer-events-none absolute top-0 left-0 z-30" />
     </motion.div>
@@ -407,7 +454,7 @@ function CardBody({ src, name, ext, color, details }: { src: string; name: strin
 
 // ----- A PDF -----
 
-function PdfBody({ file, onPage, onFail }: { file: Blob | null; onPage: (p: { n: number; count: number }) => void; onFail: () => void }) {
+function PdfBody({ file, onPage, onFail, onText }: { file: Blob | null; onPage: (p: { n: number; count: number }) => void; onFail: () => void; onText: (text: string) => void }) {
   const { t } = useI18n();
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -449,6 +496,31 @@ function PdfBody({ file, onPage, onFail }: { file: Blob | null; onPage: (p: { n:
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file]);
+
+  // The PDF's words, read once the first pages are drawn, so Copy text has them at hand when tapped: some phones only let
+  // the clipboard be written within the tap itself, with no reading in between.
+  useEffect(() => {
+    if (!doc) return;
+    let live = true;
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        const pages: string[] = [];
+        for (let i = 1; i <= doc.numPages; i++) {
+          if (!live) return;
+          pages.push(pageText((await (await doc.getPage(i)).getTextContent()).items));
+        }
+        const text = pages.filter(Boolean).join("\n\n");
+        if (live && text) onText(text);
+      })().catch(() => {
+        // Closed while reading, or a page pdf.js can't read: no Copy text.
+      });
+    }, 400);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doc]);
 
   // The column's width: the screen's, less the margins, up to a comfortable reading width on a computer.
   useLayoutEffect(() => {
@@ -632,6 +704,26 @@ function PdfBody({ file, onPage, onFail }: { file: Blob | null; onPage: (p: { n:
 
 function pageHeight(s: Size, width: number) {
   return (s.h / s.w) * width;
+}
+
+// A page's words as plain text: its lines one under another, each in reading order. pdf.js gives a right-to-left line's
+// pieces in the order they stand on the page, left first, so a line mostly in a right-to-left script is turned around.
+function pageText(items: Awaited<ReturnType<PDFPageProxy["getTextContent"]>>["items"]): string {
+  const lines: string[] = [];
+  let line: { str: string; rtl: boolean }[] = [];
+  const end = () => {
+    const weight = (rtl: boolean) => line.reduce((n, p) => n + (p.rtl === rtl ? p.str.trim().length : 0), 0);
+    const ordered = weight(true) > weight(false) ? [...line].reverse() : line;
+    lines.push(ordered.map((p) => p.str).join("").trim());
+    line = [];
+  };
+  for (const item of items) {
+    if (!("str" in item)) continue;
+    line.push({ str: item.str, rtl: item.dir === "rtl" });
+    if (item.hasEOL) end();
+  }
+  if (line.length) end();
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 // One page: a white sheet the shape of the page, drawn when it comes within a screen or so of view, at the screen's own

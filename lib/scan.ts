@@ -269,9 +269,28 @@ export function cleanUp(page: HTMLCanvasElement, filter: ScanFilter): HTMLCanvas
 
 // ----- PDF -----
 
-// Pages as one PDF, each an A4-wide page shaped like its picture, the picture a JPEG inside it. Written by hand: a PDF of
+// A box on a page picture, in its pixels, from the top left.
+export type Box = { x0: number; y0: number; x1: number; y1: number };
+// A line of words read off a page (lib/ocr.ts): its box, which way it reads, and each word with its own box.
+export type ScanLine = { box: Box; rtl: boolean; words: { text: string; box: Box }[] };
+// A page as it goes into the PDF: its picture as a JPEG, the picture's size, and the words read off it (null: none).
+export type PdfPage = { jpeg: Uint8Array; width: number; height: number; lines: ScanLine[] | null };
+
+// Pages as one PDF, each an A4-wide page shaped like its picture, the picture a JPEG inside it, with the words read off
+// each page (`text`, in the same order; a missing one has none) laid invisibly over the picture. Written by hand: a PDF of
 // pictures is a short list of objects, and no library has to be loaded for it.
-export async function pagesToPdf(pages: HTMLCanvasElement[], quality = 0.82): Promise<Blob> {
+export async function pagesToPdf(pages: HTMLCanvasElement[], text: readonly (ScanLine[] | null)[] = [], quality = 0.82): Promise<Blob> {
+  const out: PdfPage[] = [];
+  for (const [i, p] of pages.entries()) {
+    const blob = await new Promise<Blob>((resolve, reject) => p.toBlob((b) => (b ? resolve(b) : reject(new Error("jpeg"))), "image/jpeg", quality));
+    out.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), width: p.width, height: p.height, lines: text[i] ?? null });
+  }
+  return writePdf(out);
+}
+
+// The PDF itself, from pages already made into JPEGs. Kept apart from the canvases so it can be checked without a browser
+// (e2e/scan-pdf.mjs).
+export async function writePdf(pages: PdfPage[]): Promise<Blob> {
   const enc = new TextEncoder();
   const parts: Uint8Array[] = [];
   const offsets: number[] = [];
@@ -287,36 +306,171 @@ export async function pagesToPdf(pages: HTMLCanvasElement[], quality = 0.82): Pr
     body();
     push("\nendobj\n");
   };
+  const stream = (dict: string, data: Uint8Array) => {
+    push(`<< ${dict}${dict ? " " : ""}/Length ${data.length} >>\nstream\n`);
+    push(data);
+    push("\nendstream");
+  };
   push("%PDF-1.4\n%âãÏÓ\n");
-  const jpegs: Uint8Array[] = [];
-  for (const p of pages) {
-    const blob = await new Promise<Blob>((resolve, reject) => p.toBlob((b) => (b ? resolve(b) : reject(new Error("jpeg"))), "image/jpeg", quality));
-    jpegs.push(new Uint8Array(await blob.arrayBuffer()));
-  }
   const n = pages.length;
-  // 1 catalog, 2 pages, then for each page: page, content, image.
+  // 1 catalog, 2 pages, then for each page: page, content, image; then, when any page has words, the font they are set in.
+  const font = 3 + n * 3;
+  const W = 595.28;
+  const contents: { data: Uint8Array; packed: boolean; text: boolean }[] = [];
+  for (const p of pages) {
+    const H = Math.round((p.height / p.width) * W * 100) / 100;
+    const layer = p.lines?.length ? textLayer(p.lines, W / p.width, H / p.height, H) : "";
+    const raw = enc.encode(`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q${layer ? `\n${layer}` : ""}`);
+    // A page of words is a few thousand small numbers: packed, it is a fraction of the size.
+    const packed = layer ? await deflate(raw) : null;
+    contents.push({ data: packed ?? raw, packed: !!packed, text: !!layer });
+  }
+  const anyText = contents.some((c) => c.text);
   const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
   object(1, () => push("<< /Type /Catalog /Pages 2 0 R >>"));
   object(2, () => push(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
   pages.forEach((p, i) => {
     const pageNo = 3 + i * 3;
-    const W = 595.28;
     const H = Math.round((p.height / p.width) * W * 100) / 100;
-    const draw = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
-    object(pageNo, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${pageNo + 2} 0 R >> >> /Contents ${pageNo + 1} 0 R >>`));
-    object(pageNo + 1, () => {
-      push(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
-    });
-    object(pageNo + 2, () => {
-      push(`<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegs[i].length} >>\nstream\n`);
-      push(jpegs[i]);
-      push("\nendstream");
-    });
+    const fonts = contents[i].text ? ` /Font << /F1 ${font} 0 R >>` : "";
+    object(pageNo, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${pageNo + 2} 0 R >>${fonts} >> /Contents ${pageNo + 1} 0 R >>`));
+    object(pageNo + 1, () => stream(contents[i].packed ? "/Filter /FlateDecode" : "", contents[i].data));
+    object(pageNo + 2, () => stream(`/Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`, p.jpeg));
   });
+  let count = font;
+  if (anyText) {
+    const ttf = Uint8Array.from(atob(GLYPHLESS_TTF), (c) => c.charCodeAt(0));
+    const cmap = enc.encode(toUnicode());
+    const packedCmap = await deflate(cmap);
+    // Every code is drawn with the font's one glyph (glyph 1): 65536 two-byte entries, packed to a few hundred bytes.
+    const gids = new Uint8Array(65536 * 2);
+    for (let i = 1; i < gids.length; i += 2) gids[i] = 1;
+    const packedGids = await deflate(gids);
+    object(font, () => push(`<< /Type /Font /Subtype /Type0 /BaseFont /GlyphLessFont /Encoding /Identity-H /DescendantFonts [${font + 1} 0 R] /ToUnicode ${font + 4} 0 R >>`));
+    object(font + 1, () => push(`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /GlyphLessFont /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${font + 2} 0 R /DW ${GLYPH_WIDTH} /CIDToGIDMap ${font + 5} 0 R >>`));
+    object(font + 2, () => push(`<< /Type /FontDescriptor /FontName /GlyphLessFont /Flags 5 /FontBBox [0 0 ${GLYPH_WIDTH} 1000] /ItalicAngle 0 /Ascent 1000 /Descent 0 /CapHeight 1000 /StemV 80 /FontFile2 ${font + 3} 0 R >>`));
+    object(font + 3, () => stream(`/Length1 ${ttf.length}`, ttf));
+    object(font + 4, () => stream(packedCmap ? "/Filter /FlateDecode" : "", packedCmap ?? cmap));
+    object(font + 5, () => stream(packedGids ? "/Filter /FlateDecode" : "", packedGids ?? gids));
+    count = font + 6;
+  }
   const xref = length;
-  const count = 3 + n * 3;
   push(`xref\n0 ${count}\n0000000000 65535 f \n`);
   for (let i = 1; i < count; i++) push(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
   push(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(parts as BlobPart[], { type: "application/pdf" });
+}
+
+// ----- The words over the picture -----
+//
+// Each word is set in invisible text (render mode 3) exactly over the place it was read from, so a viewer finds it when
+// searching and selects it where it is seen, and copying gives the words, in any PDF viewer. The font is a TrueType font of
+// one glyph that draws nothing, half an em wide, as in Tesseract's own PDFs: never painted, it only has to be readable. Each
+// code is one UTF-16 unit of the word (Identity-H), and the font's ToUnicode table maps each code straight back to that
+// unit, so Hindi, Gujarati or Arabic copy out as written. (The standard PDF fonts only have Latin letters.)
+
+// The font (612 bytes): glyphs .notdef and one blank glyph, each 500 units of a 1000-unit em.
+const GLYPHLESS_TTF =
+  "AAEAAAAKAIAAAwAgT1MvMkjnRzQAAAEoAAAAYGNtYXAADABzAAABkAAAADRnbHlmAAAAAAAAAcwAAAABaGVhZCKFouAAAACsAAAANmhoZWED6QH2AAAA5AAAACRobXR4AfQAAAAAAYgAAAAGbG9jYQAAAAAAAAHEAAAABm1heHAAAwACAAABCAAAACBuYW1lGZ8ZNAAAAdAAAABycG9zdAADAAAAAAJEAAAAIAABAAAAAQAAj6KRnF8PPPUAAwPoAAAAAOG3sQAAAAAA4bexAAAAAAAAAAAAAAAAAwACAAAAAAAAAAEAAAPoAAAAAAH0AAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAEAAAACAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwH0AZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAIAPoAAAAAAPoAAAAAAAAAAAAAAH0A+gAAAAgAAAB9AAAAAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAAIP//AAAAIP///+EAAQAAAAAAAAAAAAAAAAAAAAAAAAAEADYAAQAAAAAAAQANAAAAAQAAAAAAAgAHAA0AAwABBAkAAQAaABQAAwABBAkAAgAOAC5HbHlwaExlc3NGb250UmVndWxhcgBHAGwAeQBwAGgATABlAHMAcwBGAG8AbgB0AFIAZQBnAHUAbABhAHIAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+// Each glyph's width, in thousandths of the font size.
+const GLYPH_WIDTH = 500;
+
+const hex4 = (n: number) => n.toString(16).toUpperCase().padStart(4, "0");
+// A number as PDF writes it: at most two decimals, never in exponent form.
+const num = (v: number) => String(Math.round(v * 100) / 100);
+
+// The page's words as text drawing operators, in PDF points (`kx`, `ky`: points per pixel; `H`: the page's height, since PDF
+// measures up from the bottom). A line's words share its height and its foot, so a selection runs evenly along the line.
+// Each run of text is squeezed or stretched (Tz) to the width it covers on the page.
+function textLayer(lines: ScanLine[], kx: number, ky: number, H: number): string {
+  const ops: string[] = [];
+  for (const line of lines) {
+    const size = (line.box.y1 - line.box.y0) * ky;
+    if (!(size > 0.5)) continue;
+    const foot = H - line.box.y1 * ky;
+    // Left to right across the page, as a PDF holds its text, whichever way the line reads: a right-to-left line's words come
+    // last word first, each with its letters in the order they stand on the page (onPage), and viewers turn it back into
+    // reading order when they copy.
+    const words = line.words.filter((w) => w.text.trim() && w.box.x1 > w.box.x0);
+    if (line.rtl) words.sort((a, b) => a.box.x0 - b.box.x0);
+    const set: string[] = [];
+    words.forEach((w, i) => {
+      // Each word but the last carries the space after it, stretched to the next word, so copied text has its spaces.
+      const next = words[i + 1];
+      const spaced = !!next && next.box.x0 > w.box.x1;
+      const text = `${line.rtl ? onPage(w.text.normalize("NFC")) : w.text.normalize("NFC")}${spaced ? " " : ""}`;
+      const codes: number[] = [];
+      for (let k = 0; k < text.length; k++) if (text.charCodeAt(k) >= 0x20) codes.push(text.charCodeAt(k));
+      if (!codes.length) return;
+      const width = ((spaced ? next.box.x0 : w.box.x1) - w.box.x0) * kx;
+      const stretch = (width / (codes.length * (GLYPH_WIDTH / 1000) * size)) * 100;
+      set.push(`${num(stretch)} Tz 1 0 0 1 ${num(w.box.x0 * kx)} ${num(foot)} Tm <${codes.map(hex4).join("")}> Tj`);
+    });
+    if (set.length) ops.push(`/F1 ${num(size)} Tf`, ...set);
+  }
+  return ops.length ? ["BT", "3 Tr", ...ops, "ET"].join("\n") : "";
+}
+
+// Letters of a right-to-left script (Hebrew, Arabic and its relatives).
+const RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+// Inside right-to-left writing, numbers and Latin words still read left to right (with the dots, commas and dashes in them).
+const LEFT_TO_RIGHT = /[0-9A-Za-zÀ-ɏ٠-٩۰-۹]+(?:[.,:/-][0-9A-Za-zÀ-ɏ٠-٩۰-۹]+)*/g;
+
+// A word as it stands on the page, read left to right: a right-to-left word's letters reversed, with any number or Latin
+// word inside it kept in its own order. A word with no right-to-left letters (a date in an Arabic line) is as it is.
+function onPage(word: string): string {
+  if (!RTL.test(word)) return word;
+  const parts: string[] = [];
+  const flip = (s: string) => [...s].reverse().join("");
+  let at = 0;
+  for (const m of word.matchAll(LEFT_TO_RIGHT)) {
+    if (m.index > at) parts.push(flip(word.slice(at, m.index)));
+    parts.push(m[0]);
+    at = m.index + m[0].length;
+  }
+  if (at < word.length) parts.push(flip(word.slice(at)));
+  return parts.reverse().join("");
+}
+
+// The font's ToUnicode table: every two-byte code is the UTF-16 unit it names. Written as 256 ranges of 256 codes (a range
+// may only run through its last byte), at most 100 to a block.
+function toUnicode(): string {
+  const ranges: string[] = [];
+  for (let hi = 0; hi < 256; hi++) {
+    const at = hex4(hi << 8);
+    ranges.push(`<${at}> <${hex4((hi << 8) | 0xff)}> <${at}>`);
+  }
+  const blocks: string[] = [];
+  for (let i = 0; i < ranges.length; i += 100) {
+    const some = ranges.slice(i, i + 100);
+    blocks.push(`${some.length} beginbfrange\n${some.join("\n")}\nendbfrange`);
+  }
+  return [
+    "/CIDInit /ProcSet findresource begin",
+    "12 dict begin",
+    "begincmap",
+    "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
+    "/CMapName /Adobe-Identity-UCS def",
+    "/CMapType 2 def",
+    "1 begincodespacerange",
+    "<0000> <FFFF>",
+    "endcodespacerange",
+    ...blocks,
+    "endcmap",
+    "CMapName currentdict /CMapResource defineresource pop",
+    "end",
+    "end",
+  ].join("\n");
+}
+
+// Bytes packed for a FlateDecode stream (zlib's format, which is what "deflate" makes), or null where the browser can't
+// pack them, and the stream is written as it is.
+async function deflate(data: Uint8Array): Promise<Uint8Array | null> {
+  if (typeof CompressionStream !== "function") return null;
+  try {
+    const packed = new Blob([data as BlobPart]).stream().pipeThrough(new CompressionStream("deflate"));
+    return new Uint8Array(await new Response(packed).arrayBuffer());
+  } catch {
+    return null;
+  }
 }
