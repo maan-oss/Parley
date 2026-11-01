@@ -9,7 +9,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -73,6 +74,9 @@ interface AttachItem {
   run: () => void;
 }
 
+// The document scanner, loaded only when it is opened (components/parley/doc-scanner.tsx).
+const DocScanner = dynamic(() => import("./doc-scanner").then((m) => m.DocScanner), { ssr: false });
+
 // Each attach item's colour. Its tile is a soft round tint of it with the icon drawn in it, as in WhatsApp's attach sheet:
 // one calm shape for all of them, told apart by colour and icon.
 const ATTACH_TONES: Record<string, string> = {
@@ -81,6 +85,7 @@ const ATTACH_TONES: Record<string, string> = {
   location: "#1d9a57",
   contact: "#0a8fc2",
   document: "#6e52e0",
+  scan: "#3f5bd8",
   audio: "#e5602a",
   poll: "#b98300",
   event: "#e0434a",
@@ -233,6 +238,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment">(null);
+  // The document scanner, open (Scan in the attach menu).
+  const [scanning, setScanning] = useState(false);
   // Bumped when a message is booked or changed from the bar, so the bar reloads its list.
   const [bookings, setBookings] = useState(0);
   // The photo editor, for one chosen photo. `seed` is the composer's words, carried in as the caption.
@@ -988,7 +995,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
-  const onDocs = (files: FileList) => {
+  const onDocs = (files: ArrayLike<File>) => {
     const f = files[0];
     if (!f) return;
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
@@ -1081,7 +1088,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     onCancelReply();
   };
 
-  // WhatsApp's set and order: the gallery (photos and videos) and the camera, then location, contact, document and audio,
+  // WhatsApp's set and order: the gallery (photos and videos) and the camera, then location, contact, document (with Scan, the
+  // document scanner, beside it) and audio,
   // then a poll and (in a group) an event; scheduling the words in the box comes last. View once is the "1" on a photo or
   // video before it goes, and a code block is Ctrl+Shift+M (⌘ on a Mac) on the lines picked, so neither is listed here.
   // Each item's colour tints its round tile and colours its icon (ATTACH_TONES).
@@ -1091,6 +1099,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
     { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
     { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => docs.open() },
+    { key: "scan", label: t("media.attach.scan"), icon: ScanLine, run: () => setScanning(true) },
     { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
     { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
@@ -1103,8 +1112,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
     : allItems.filter((i) => (i.key !== "event" || payable) && (i.key !== "payment" || payable));
-  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group or a
-  // one-to-one chat), else three (nine).
+  // On a phone the grid has four across when that fills its rows or leaves fewer gaps (eleven, in a group or a one-to-one
+  // chat), else three (nine, in Message yourself).
   const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
   const runAttach = (item: AttachItem) => {
     setPanel(null);
@@ -1680,6 +1689,18 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             onSend={(caption, quality) => {
               sendPhotos(tray, caption, quality);
               setTray(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {scanning && (
+          <DocScanner
+            key="scanner"
+            onClose={() => setScanning(false)}
+            onSend={(file) => {
+              setScanning(false);
+              onDocs([file]);
             }}
           />
         )}

@@ -177,6 +177,8 @@ try {
     await line.waitFor({ timeout: T });
     const text = (await line.innerText()).trim();
     if (!text.includes("Ben’s safety number changed")) throw new Error(text);
+    await A.waitForTimeout(600);
+    await shot(A, "safety-line.png");
     await line.click();
     await sheet(A).getByRole("button", { name: "Mark as verified", exact: true }).waitFor({ timeout: T });
   })());

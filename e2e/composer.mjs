@@ -230,18 +230,18 @@ try {
   log((await box.inputValue()) === "```\nlet a = 1\nlet b = 2\n```", "on two lines it makes a code block", JSON.stringify(await box.inputValue()));
   await box.fill("");
 
-  // ----- 5c. The attach menu on a phone: soft round tiles, four across for a one-to-one chat's ten items -----
+  // ----- 5c. The attach menu on a phone: soft round tiles, four across for a one-to-one chat's eleven items -----
   await B.getByRole("button", { name: "Attach", exact: true }).click();
   const grid = B.getByRole("group", { name: "Attach" });
   await check(
-    "Ben's attach menu: Gallery, Camera, Location, Contact, Document, Audio, Poll, Event, Payment and Schedule message, in three rows",
+    "Ben's attach menu: Gallery, Camera, Location, Contact, Document, Scan, Audio, Poll, Event, Payment and Schedule message, in three rows",
     (async () => {
       await grid.waitFor({ timeout: 3000 });
       await B.waitForTimeout(500);
       // Rows by layout (offsetTop), not by where each tile is drawn: the tiles spring in one after another.
       const items = await grid.locator("[data-attach]").evaluateAll((els) => els.map((e) => ({ key: e.getAttribute("data-attach"), y: e.offsetTop, round: getComputedStyle(e.querySelector("span")).borderRadius })));
       const keys = items.map((i) => i.key).join();
-      if (keys !== "gallery,camera,location,contact,document,audio,poll,event,payment,schedule") throw new Error(keys);
+      if (keys !== "gallery,camera,location,contact,document,scan,audio,poll,event,payment,schedule") throw new Error(keys);
       const rows = new Set(items.map((i) => i.y));
       if (rows.size !== 3) throw new Error(`${rows.size} rows`);
       if (!items.every((i) => i.round === "9999px" || i.round === "50%" || parseFloat(i.round) >= 27)) throw new Error(items.map((i) => i.round).join());
