@@ -329,4 +329,6 @@ export const et: Translation<typeof en> = {
   "scan.filter.gray": "Hallskaala",
   "scan.send": "Saada",
   "viewer.playMotion": "Esita liikumine",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

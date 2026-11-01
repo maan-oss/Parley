@@ -329,4 +329,6 @@ export const sv: Translation<typeof en> = {
   "scan.filter.gray": "Gråskala",
   "scan.send": "Skicka",
   "viewer.playMotion": "Spela upp rörelse",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

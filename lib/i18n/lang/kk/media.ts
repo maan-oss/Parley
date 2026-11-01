@@ -329,4 +329,6 @@ export const kk: Translation<typeof en> = {
   "scan.filter.gray": "Сұр реңк",
   "scan.send": "Жіберу",
   "viewer.playMotion": "Қозғалысты ойнату",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

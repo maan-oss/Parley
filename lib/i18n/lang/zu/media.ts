@@ -329,4 +329,6 @@ export const zu: Translation<typeof en> = {
   "scan.filter.gray": "Okumpunga",
   "scan.send": "Thumela",
   "viewer.playMotion": "Dlala ukunyakaza",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

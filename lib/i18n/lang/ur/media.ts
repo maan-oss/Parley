@@ -329,4 +329,6 @@ export const ur: Translation<typeof en> = {
   "scan.filter.gray": "گرے اسکیل",
   "scan.send": "بھیجیں",
   "viewer.playMotion": "موشن چلائیں",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

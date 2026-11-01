@@ -341,4 +341,6 @@ export const uk: Translation<typeof en> = {
   "scan.filter.gray": "Відтінки сірого",
   "scan.send": "Надіслати",
   "viewer.playMotion": "Відтворити рух",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

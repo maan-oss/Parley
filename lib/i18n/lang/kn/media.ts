@@ -329,4 +329,6 @@ export const kn: Translation<typeof en> = {
   "scan.filter.gray": "ಬೂದು ಛಾಯೆ",
   "scan.send": "ಕಳುಹಿಸಿ",
   "viewer.playMotion": "ಚಲನೆ ಪ್ಲೇ ಮಾಡಿ",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

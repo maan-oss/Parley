@@ -329,4 +329,6 @@ export const zhCN: Translation<typeof en> = {
   "scan.filter.gray": "灰度",
   "scan.send": "发送",
   "viewer.playMotion": "播放动态照片",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

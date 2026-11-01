@@ -329,4 +329,6 @@ export const sq: Translation<typeof en> = {
   "scan.filter.gray": "Gri",
   "scan.send": "Dërgo",
   "viewer.playMotion": "Luaj lëvizjen",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

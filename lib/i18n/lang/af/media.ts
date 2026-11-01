@@ -329,4 +329,6 @@ export const af: Translation<typeof en> = {
   "scan.filter.gray": "Grysskaal",
   "scan.send": "Stuur",
   "viewer.playMotion": "Speel beweging",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

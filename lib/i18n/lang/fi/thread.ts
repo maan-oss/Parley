@@ -745,4 +745,7 @@ export const fi: Translation<typeof en> = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
   "poll.letAdd": "Let people add options", // en
   "keyChanged": "Henkilön {name} turvanumero on vaihtunut. Tarkista se napauttamalla.",
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

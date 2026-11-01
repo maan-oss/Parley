@@ -329,4 +329,6 @@ export const id: Translation<typeof en> = {
   "scan.filter.gray": "Skala abu-abu",
   "scan.send": "Kirim",
   "viewer.playMotion": "Putar gerakan",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

@@ -329,4 +329,6 @@ export const ta: Translation<typeof en> = {
   "scan.filter.gray": "சாம்பல் நிறம்",
   "scan.send": "அனுப்பு",
   "viewer.playMotion": "அசைவை இயக்கு",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

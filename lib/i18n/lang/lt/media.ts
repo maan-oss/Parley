@@ -336,4 +336,6 @@ export const lt: Translation<typeof en> = {
   "scan.filter.gray": "Pilkos spalvos atspalviai",
   "scan.send": "Siųsti",
   "viewer.playMotion": "Paleisti judesį",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

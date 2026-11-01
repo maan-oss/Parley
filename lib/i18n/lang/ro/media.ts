@@ -335,4 +335,6 @@ export const ro: Translation<typeof en> = {
   "scan.filter.gray": "Tonuri de gri",
   "scan.send": "Trimiteți",
   "viewer.playMotion": "Redați mișcarea",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

@@ -329,4 +329,6 @@ export const th: Translation<typeof en> = {
   "scan.filter.gray": "โทนสีเทา",
   "scan.send": "ส่ง",
   "viewer.playMotion": "เล่นภาพเคลื่อนไหว",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

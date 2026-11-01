@@ -745,4 +745,7 @@ export const af: Translation<typeof en> = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
   "poll.letAdd": "Let people add options", // en
   "keyChanged": "{name} se veiligheidsnommer het verander. Tik om dit na te gaan.",
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

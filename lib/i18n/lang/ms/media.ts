@@ -329,4 +329,6 @@ export const ms: Translation<typeof en> = {
   "scan.filter.gray": "Skala kelabu",
   "scan.send": "Hantar",
   "viewer.playMotion": "Mainkan gerakan",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

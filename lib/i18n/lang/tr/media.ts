@@ -329,4 +329,6 @@ export const tr: Translation<typeof en> = {
   "scan.filter.gray": "Gri tonlamalı",
   "scan.send": "Gönder",
   "viewer.playMotion": "Hareketi oynat",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

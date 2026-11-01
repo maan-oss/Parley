@@ -329,4 +329,6 @@ export const sw: Translation<typeof en> = {
   "scan.filter.gray": "Kijivu",
   "scan.send": "Tuma",
   "viewer.playMotion": "Cheza mwendo",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

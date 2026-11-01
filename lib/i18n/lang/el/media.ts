@@ -329,4 +329,6 @@ export const el: Translation<typeof en> = {
   "scan.filter.gray": "Αποχρώσεις του γκρι",
   "scan.send": "Αποστολή",
   "viewer.playMotion": "Αναπαραγωγή κίνησης",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

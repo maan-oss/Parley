@@ -789,4 +789,7 @@ export const uk: Translation<typeof en> = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
   "poll.letAdd": "Let people add options", // en
   "keyChanged": "Код безпеки {name} змінився. Торкніться, щоб перевірити.",
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

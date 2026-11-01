@@ -745,4 +745,7 @@ export const ml: Translation<typeof en> = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
   "poll.letAdd": "Let people add options", // en
   "keyChanged": "{name} ന്റെ സുരക്ഷാ നമ്പർ മാറി. പരിശോധിക്കാൻ ടാപ്പ് ചെയ്യുക.",
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

@@ -745,4 +745,7 @@ export const ps: Translation<typeof en> = {
   "poll.hideVotersNote": "Everyone sees how many voted for each option, but not who.", // en
   "poll.letAdd": "Let people add options", // en
   "keyChanged": "د {name} د خوندیتوب شمېره بدله شوه. د کتلو لپاره ټک وکړئ.",
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

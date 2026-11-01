@@ -329,4 +329,6 @@ export const bg: Translation<typeof en> = {
   "scan.filter.gray": "Сиви нюанси",
   "scan.send": "Изпрати",
   "viewer.playMotion": "Пусни движението",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

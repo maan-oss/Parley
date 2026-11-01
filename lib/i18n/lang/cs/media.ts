@@ -337,4 +337,6 @@ export const cs: Translation<typeof en> = {
   "scan.filter.gray": "Odstíny šedi",
   "scan.send": "Odeslat",
   "viewer.playMotion": "Přehrát pohyb",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

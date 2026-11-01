@@ -335,4 +335,6 @@ export const hr: Translation<typeof en> = {
   "scan.filter.gray": "Sivi tonovi",
   "scan.send": "Pošalji",
   "viewer.playMotion": "Reproduciraj pokret",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

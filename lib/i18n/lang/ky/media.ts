@@ -329,4 +329,6 @@ export const ky: Translation<typeof en> = {
   "scan.filter.gray": "Боз түс",
   "scan.send": "Жөнөтүү",
   "viewer.playMotion": "Кыймылды ойнотуу",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

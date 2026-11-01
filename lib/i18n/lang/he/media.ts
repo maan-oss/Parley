@@ -331,4 +331,6 @@ export const he: Translation<typeof en> = {
   "scan.filter.gray": "גווני אפור",
   "scan.send": "שלח",
   "viewer.playMotion": "הפעל תנועה",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

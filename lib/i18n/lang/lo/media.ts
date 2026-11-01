@@ -329,4 +329,6 @@ export const lo: Translation<typeof en> = {
   "scan.filter.gray": "ໂທນສີເທົາ",
   "scan.send": "ສົ່ງ",
   "viewer.playMotion": "ຫຼິ້ນພາບເຄື່ອນໄຫວ",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

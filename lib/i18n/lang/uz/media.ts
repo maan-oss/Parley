@@ -329,4 +329,6 @@ export const uz: Translation<typeof en> = {
   "scan.filter.gray": "Kulrang",
   "scan.send": "Yuborish",
   "viewer.playMotion": "Harakatni ijro etish",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

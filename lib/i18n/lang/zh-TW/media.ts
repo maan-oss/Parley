@@ -329,4 +329,6 @@ export const zhTW: Translation<typeof en> = {
   "scan.filter.gray": "灰階",
   "scan.send": "傳送",
   "viewer.playMotion": "播放動態",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

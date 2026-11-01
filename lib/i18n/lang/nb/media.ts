@@ -329,4 +329,6 @@ export const nb: Translation<typeof en> = {
   "scan.filter.gray": "Gråtoner",
   "scan.send": "Send", // en
   "viewer.playMotion": "Spill av bevegelse",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

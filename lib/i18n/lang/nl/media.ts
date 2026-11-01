@@ -329,4 +329,6 @@ export const nl: Translation<typeof en> = {
   "scan.filter.gray": "Grijstinten",
   "scan.send": "Versturen",
   "viewer.playMotion": "Beweging afspelen",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

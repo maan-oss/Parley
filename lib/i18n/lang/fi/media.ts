@@ -329,4 +329,6 @@ export const fi: Translation<typeof en> = {
   "scan.filter.gray": "Harmaasävy",
   "scan.send": "Lähetä",
   "viewer.playMotion": "Toista liike",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

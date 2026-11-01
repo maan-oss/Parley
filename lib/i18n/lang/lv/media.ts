@@ -335,4 +335,6 @@ export const lv: Translation<typeof en> = {
   "scan.filter.gray": "Pelēktoņi",
   "scan.send": "Sūtīt",
   "viewer.playMotion": "Atskaņot kustību",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

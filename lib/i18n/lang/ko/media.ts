@@ -329,4 +329,6 @@ export const ko: Translation<typeof en> = {
   "scan.filter.gray": "흑백",
   "scan.send": "보내기",
   "viewer.playMotion": "모션 재생",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

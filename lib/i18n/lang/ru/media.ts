@@ -335,4 +335,6 @@ export const ru: Translation<typeof en> = {
   "scan.filter.gray": "Оттенки серого",
   "scan.send": "Отправить",
   "viewer.playMotion": "Показать движение",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

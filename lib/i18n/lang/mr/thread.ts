@@ -745,4 +745,7 @@ export const mr: Translation<typeof en> = {
   "event.callLink": "Add a call link", // en
   "event.callLinkNote": "People can join a Parley video call for it, from the event.", // en
   "event.callLinkFailed": "The call link couldn’t be made. The event wasn’t sent.", // en
+  "pdf.copyText": "Copy text", // en
+  "pdf.textCopied": "Text copied", // en
+  "pdf.copyFailed": "Couldn’t copy the text", // en
 };

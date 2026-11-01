@@ -329,4 +329,6 @@ export const te: Translation<typeof en> = {
   "scan.filter.gray": "గ్రేస్కేల్",
   "scan.send": "పంపండి",
   "viewer.playMotion": "మోషన్ ప్లే చేయండి",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

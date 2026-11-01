@@ -341,4 +341,6 @@ export const sl: Translation<typeof en> = {
   "scan.filter.gray": "Sivine",
   "scan.send": "Pošlji",
   "viewer.playMotion": "Predvajaj gibanje",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

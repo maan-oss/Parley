@@ -344,4 +344,6 @@ export const be: Translation<typeof en> = {
   "scan.filter.gray": "Адценні шэрага",
   "scan.send": "Адправіць",
   "viewer.playMotion": "Прайграць рух",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

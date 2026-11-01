@@ -329,4 +329,6 @@ export const ja: Translation<typeof en> = {
   "scan.filter.gray": "グレースケール",
   "scan.send": "送信",
   "viewer.playMotion": "モーションを再生",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

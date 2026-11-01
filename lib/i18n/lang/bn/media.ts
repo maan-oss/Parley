@@ -329,4 +329,6 @@ export const bn: Translation<typeof en> = {
   "scan.filter.gray": "ধূসর",
   "scan.send": "পাঠান",
   "viewer.playMotion": "মোশন চালান",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

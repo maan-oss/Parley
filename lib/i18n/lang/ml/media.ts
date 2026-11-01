@@ -329,4 +329,6 @@ export const ml: Translation<typeof en> = {
   "scan.filter.gray": "ഗ്രേസ്കെയിൽ",
   "scan.send": "അയയ്ക്കുക",
   "viewer.playMotion": "മോഷൻ പ്ലേ ചെയ്യുക",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

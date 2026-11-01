@@ -336,4 +336,6 @@ export const it: Translation<typeof en> = {
   "scan.filter.gray": "Scala di grigi",
   "scan.send": "Invia",
   "viewer.playMotion": "Riproduci movimento",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

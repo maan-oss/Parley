@@ -347,4 +347,6 @@ export const ga: Translation<typeof en> = {
   "scan.filter.gray": "Liathscála",
   "scan.send": "Seol",
   "viewer.playMotion": "Seinn an ghluaiseacht",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };

@@ -329,4 +329,6 @@ export const ha: Translation<typeof en> = {
   "scan.filter.gray": "Launin toka",
   "scan.send": "Aika",
   "viewer.playMotion": "Kunna motsi",
+  "scan.reading": "Reading the text…", // en
+  "scan.skipReading": "Skip reading the text", // en
 };
