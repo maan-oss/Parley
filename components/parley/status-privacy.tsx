@@ -2,19 +2,22 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useState } from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
+import { Archive, Check, ChevronRight, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
+import { ARCHIVE_MAX_KEPT, archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Avatar, Button, SectionLabel, spring, Loading, Tick } from "./ui";
+import { Avatar, Button, Row, SectionLabel, Sheet, spring, Loading, Switch, Tick } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
+import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 
-// Settings → Privacy → Status: who sees your status updates. The server applies the choice to updates
-// already shared as well as new ones (lib/server/statuses.ts).
+// Settings → Privacy → Status: who sees your status updates, your close friends, and (in Settings) the archive on this device.
+// The server applies the privacy choice and the close friends list to updates already shared as well as new ones
+// (lib/server/statuses.ts): each update follows the one it was shared to.
 
 const firstNames = (ids: Id[], users: Record<Id, User>) => ids.map((id) => users[id]?.name.split(" ")[0]).filter((n): n is string => !!n);
 
@@ -34,15 +37,23 @@ export function statusAudienceLabel(s: Settings, users: Record<Id, User>, t: Tra
   return t("settings.visibility.contacts");
 }
 
+// The close friends list in a few words, for the rows that open it: "Cy", "Cy and Dee", "3 people", or a nudge to pick some.
+export function closeFriendsLabel(s: Settings, users: Record<Id, User>, t: Translate, locale: string): string {
+  return s.statusClose.length ? who(s.statusClose, users, t, locale) : t("status.close.empty");
+}
+
 // `inSheet`: shown in a sheet (Settings → Privacy → Status, or over the status composer), which has its own title, so the heading is left out
-// and the people picker opens above the sheet (`layer`).
-export function StatusPrivacy({ inSheet = false, layer }: { inSheet?: boolean; layer?: string } = {}) {
+// and the people picker opens above the sheet (`layer`). `archive`: also the switch for the archive on this device (Settings only).
+export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inSheet?: boolean; layer?: string; archive?: boolean } = {}) {
   const { state, act, toast } = useApp();
   const { t, locale } = useI18n();
   const s = state.settings;
   const [picking, setPicking] = useState<null | "except" | "only">(null);
+  const [closeOpen, setCloseOpen] = useState(false);
   const idBase = useId();
   const named = (ids: Id[]) => who(ids, state.users, t, locale);
+  const card = inSheet ? "rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" : "glass rounded-[22px]";
+  const note = cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", inSheet ? "px-1 pt-3" : "px-4");
 
   const options: { value: StatusAudience; label: string; sub: string; picks: boolean }[] = [
     { value: "contacts", label: t("settings.visibility.contacts"), sub: t("status.privacy.contactsSub"), picks: false },
@@ -108,7 +119,34 @@ export function StatusPrivacy({ inSheet = false, layer }: { inSheet?: boolean; l
           );
         })}
       </div>
-      <p className={cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", inSheet ? "px-1 pt-3" : "px-4")}>{t("status.privacy.note")}</p>
+      <p className={note}>{t("status.privacy.note")}</p>
+
+      {/* Close friends: the list a close friends update goes to, picked update by update in the composer. */}
+      <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.close.title")}</SectionLabel>
+      <div className={cn("overflow-hidden", card)}>
+        <button
+          type="button"
+          onClick={() => setCloseOpen(true)}
+          aria-label={t("status.close.edit")}
+          aria-describedby={`${idBase}-close`}
+          data-close-friends-row
+          className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+        >
+          <CloseMark size={22} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15.5px] font-medium">{t("status.close.title")}</span>
+            <span id={`${idBase}-close`} className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">
+              {closeFriendsLabel(s, state.users, t, locale)}
+            </span>
+          </span>
+          <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
+        </button>
+      </div>
+      <p className={note}>{t("status.close.note")}</p>
+      <CloseFriendsSheet open={closeOpen} layer={layer} onClose={() => setCloseOpen(false)} onDone={() => setCloseOpen(false)} />
+
+      {archive && <ArchiveSetting card={card} note={note} inSheet={inSheet} />}
+
       <StatusPeopleSheet
         layer={layer}
         mode={picking}
@@ -132,7 +170,71 @@ export function StatusPrivacy({ inSheet = false, layer }: { inSheet?: boolean; l
   );
 }
 
-// Pick people from your contacts. For "except" the picked people won't see your updates; for "only", only they will.
+// The close friends list, to pick from your contacts: from Settings → Privacy → Status and from the composer's audience sheet.
+// Saved as it is done (Settings.statusClose); the server takes close friends updates already shared from anyone taken off it,
+// and gives them to anyone put on it (lib/server/statuses.ts). `onDone` hears the new list.
+export function CloseFriendsSheet({ open, onClose, onDone, layer }: { open: boolean; onClose: () => void; onDone: (ids: Id[]) => void; layer?: string }) {
+  const { state, act, toast } = useApp();
+  const { t, locale } = useI18n();
+  return (
+    <StatusPeopleSheet
+      layer={layer}
+      mode={open ? "close" : null}
+      initial={state.settings.statusClose}
+      onClose={onClose}
+      onDone={(_, ids) => {
+        act({ type: "settings", patch: { statusClose: ids } });
+        toast(ids.length ? t("status.close.saved", { who: who(ids, state.users, t, locale) }) : t("status.close.cleared"));
+        onDone(ids);
+      }}
+    />
+  );
+}
+
+// "Keep my updates in the archive on this device", and a way to clear what is kept. The switch is this device's own
+// (lib/status-archive.ts), so it is read from there, not from the account's settings.
+function ArchiveSetting({ card, note, inSheet }: { card: string; note: string; inSheet: boolean }) {
+  const { state, toast } = useApp();
+  const { t } = useI18n();
+  const me = state.me.id;
+  const on = useSyncExternalStore(subscribeArchiveSwitch, archiveSwitchSnapshot, () => true);
+  const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
+  const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items.length;
+  const [asking, setAsking] = useState(false);
+  return (
+    <>
+      <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.archive.title")}</SectionLabel>
+      <div className={cn("divide-y divide-foreground/[0.07] overflow-hidden", card)}>
+        <Row icon={Archive} title={t("status.archive.setting")} chevron={false} trailing={<Switch checked={on} onChange={setArchiveOn} label={t("status.archive.setting")} />} />
+        {kept > 0 && <Row icon={Trash2} danger title={t("status.archive.clear")} value={kept} chevron={false} onClick={() => setAsking(true)} />}
+      </div>
+      <p className={note}>{t("status.archive.settingNote", { max: ARCHIVE_MAX_KEPT })}</p>
+      <Sheet open={asking} onClose={() => setAsking(false)} title={t("status.archive.clearTitle")} layer="z-[60]">
+        <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="glass" onClick={() => setAsking(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                setAsking(false);
+                void clearAccountArchive(me).then(() => toast(t("status.archive.cleared")));
+              }}
+            >
+              <Trash2 size={16} /> {t("status.archive.clearConfirm")}
+            </Button>
+          </div>
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
+// Pick people from your contacts. For "except" the picked people won't see your updates; for "only", only they will; for
+// "close", they are your close friends.
+type PeopleMode = "except" | "only" | "close";
 function StatusPeopleSheet({
   mode,
   initial,
@@ -141,10 +243,10 @@ function StatusPeopleSheet({
   layer,
 }: {
   layer?: string;
-  mode: null | "except" | "only";
+  mode: null | PeopleMode;
   initial: Id[];
   onClose: () => void;
-  onDone: (mode: "except" | "only", ids: Id[]) => void;
+  onDone: (mode: PeopleMode, ids: Id[]) => void;
 }) {
   const { t } = useI18n();
   const [people, setPeople] = useState<User[] | null>(null);
@@ -188,16 +290,20 @@ function StatusPeopleSheet({
       ? count === 0
         ? t("status.privacy.exceptAll")
         : t("status.privacy.exceptCount", { count })
-      : count === 0
-        ? t("status.privacy.onlyNone")
-        : t("status.privacy.onlyCount", { count });
+      : shown === "close"
+        ? count === 0
+          ? t("status.close.none")
+          : t("status.close.count", { count })
+        : count === 0
+          ? t("status.privacy.onlyNone")
+          : t("status.privacy.onlyCount", { count });
 
   return (
     <PickerSheet
       layer={layer}
       open={!!mode}
       onClose={onClose}
-      title={shown === "except" ? t("status.privacy.hideFrom") : t("status.privacy.shareWith")}
+      title={shown === "except" ? t("status.privacy.hideFrom") : shown === "close" ? t("status.close.title") : t("status.privacy.shareWith")}
       footer={
         <div className="flex items-center gap-3">
           <p className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">{summary}</p>
@@ -232,7 +338,13 @@ function StatusPeopleSheet({
                 <span
                   className={cn(
                     "grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200",
-                    on ? (shown === "except" ? "danger-metal border-transparent" : "metal border-transparent") : "border-foreground/25",
+                    on
+                      ? shown === "except"
+                        ? "danger-metal border-transparent"
+                        : shown === "close"
+                          ? "border-transparent bg-(--close) text-(--close-ink)"
+                          : "metal border-transparent"
+                      : "border-foreground/25",
                   )}
                 >
                   <AnimatePresence initial={false}>

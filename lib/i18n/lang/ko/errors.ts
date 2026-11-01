@@ -430,4 +430,7 @@ export const ko: Translation<typeof en> = {
   "business.labelsTooMany": "You can have up to {max} labels.", // en
   "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
   "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
+  "schedule.statusBadTime": "Pick a time at least a minute from now, and within 30 days.", // en
+  "schedule.statusTooMany": "You have too many scheduled updates. Share or cancel some first.", // en
+  "schedule.statusGone": "That scheduled update has already been shared or cancelled.", // en
 };

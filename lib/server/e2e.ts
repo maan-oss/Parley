@@ -1,7 +1,7 @@
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import type { ServerEvent } from "../protocol";
-import { audienceOf, statusReaches } from "./status-audience";
+import { audienceOf, statusReaches, type UpdateCircle } from "./status-audience";
 import { sharesCall } from "./calls";
 import { mayAddToGroups } from "./contacts";
 import { MAX_ENVELOPE_CHARS, parseEnvelope, type Envelope } from "../e2e/envelope";
@@ -138,9 +138,10 @@ async function mayClaimForGroup(viewer: string, owner: string, chatId: string | 
   return known || (await mayAddToGroups(owner, viewer));
 }
 
-// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now.
-export async function audienceDevicesOf(owner: string): Promise<DeviceInfo[]> {
-  return devicesOf(owner, [owner, ...(await audienceOf(owner))]);
+// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates of that circle
+// now (their status privacy, or their close friends list).
+export async function audienceDevicesOf(owner: string, circle: UpdateCircle = "rule"): Promise<DeviceInfo[]> {
+  return devicesOf(owner, [owner, ...(await audienceOf(owner, circle))]);
 }
 
 // The devices of the given people, for those the viewer may reach.

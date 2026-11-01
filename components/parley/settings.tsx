@@ -1249,7 +1249,7 @@ function PrivacySection() {
         <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("settings.privacy.callFilteringNote")}</p>
       </PickerSheet>
       <PickerSheet open={open === "status"} onClose={close} title={t("status.privacy.title")}>
-        <StatusPrivacy inSheet />
+        <StatusPrivacy inSheet archive />
       </PickerSheet>
     </Pad>
   );

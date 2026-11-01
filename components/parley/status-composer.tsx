@@ -3,7 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, CalendarClock, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -18,11 +18,14 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusMeta } from "@/lib/types";
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
-import { fadeFast, fade, Sheet, spring, useLayer } from "./ui";
+import { fadeFast, fade, Sheet, spring, Tick, useLayer } from "./ui";
 import { StatusPicker } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
-import { StatusPrivacy } from "./status-privacy";
+import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
+import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
+import { ScheduleStatusSheet, bookStatus } from "./status-schedule";
+import { CloseMark } from "./status-bits";
 import { videoPoster } from "./composer";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { MentionButton, mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
@@ -43,12 +46,31 @@ const CAPTION_MAX = 700;
 export { discardStatus, retryStatus, usePendingStatuses, shareInBackground } from "./status-pending";
 export type { PendingStatus } from "./status-pending";
 
-// Shares an update and sends each person it mentions their note (status-mentions.tsx), in that order.
+// Shares an update and sends each person it mentions their note (status-mentions.tsx), in that order. The composer's choices
+// (status-share.tsx) go with it: a close friends update is marked for close friends, and one with a time picked is sealed and
+// booked for then (status-schedule.tsx) instead of going now. Says which it was: "later" means it isn't on the status yet.
+// The choices are read as the composer last drew, so an upload that finishes after the composer has closed keeps them.
 export function useShareStatus() {
   const app = useApp();
-  return (status: Status) => {
-    app.act({ type: "addStatus", status });
-    if (status.meta?.mentions?.length) void sendMentionNotes(app, status);
+  const { choice } = useShareChoice();
+  const { t, errorText } = useI18n();
+  const when = useScheduleWhen();
+  return (status: Status): "now" | "later" => {
+    const s: Status = choice.circle === "close" ? { ...status, audience: "close" } : status;
+    const at = choice.at;
+    if (at !== null) {
+      void bookStatus(app, s, at)
+        .catch(() => failure("sync.offline"))
+        .then((res) => {
+          if (!res.ok) return app.toast(errorText(res));
+          app.toast(t("status.schedule.booked", { when: when(at) }));
+          window.dispatchEvent(new Event(SCHEDULED_EVENT));
+        });
+      return "later";
+    }
+    app.act({ type: "addStatus", status: s });
+    if (s.meta?.mentions?.length) void sendMentionNotes(app, s);
+    return "now";
   };
 }
 
@@ -141,33 +163,154 @@ function audienceText(s: Settings, t: Translate) {
   return t("status.audience.contacts");
 }
 
-// The audience chip at the foot of every composer. It opens the status privacy choice in a sheet over the
-// composer, so what's been written stays.
+// The chips at the foot of every composer: who gets the update, and when it goes. Who opens a sheet with the two choices (the
+// status privacy, or close friends), each with a way to change its people; when opens the date and time (status-schedule.tsx).
+// Both sheets open over the composer, so what's been written stays, and both only set the composer's choice (status-share.tsx)
+// until the update is shared.
 export function AudienceChip({ light = false }: { light?: boolean }) {
   const { state } = useApp();
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const who = audienceText(state.settings, t);
+  const when = useScheduleWhen();
+  const { choice, setChoice } = useShareChoice();
+  const [open, setOpen] = useState<"who" | "when" | null>(null);
+  const close = choice.circle === "close";
+  const who = close ? t("status.close.title") : audienceText(state.settings, t);
+  const chip = cn(
+    "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] hit-area relative",
+    light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
+  );
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={t("status.compose.audience", { audience: who })}
-        className={cn(
-          "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full ps-3 pe-2.5 text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97]",
-          light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
-        )}
-      >
-        <Lock size={13} strokeWidth={2} className="shrink-0 opacity-80" />
+      <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span key={choice.circle} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid shrink-0 place-items-center">
+            {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
+          </motion.span>
+        </AnimatePresence>
         <span className="truncate">{who}</span>
         <ChevronDown size={14} strokeWidth={2} className="shrink-0 opacity-70" />
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={t("status.privacyButton")} layer="z-[80]">
-        <div className="px-4 pt-1 pb-5">
-          <StatusPrivacy inSheet layer="z-[90]" />
+      {/* When: a round button until a time is picked, then the time, with a way to go back to sharing now. */}
+      <AnimatePresence initial={false} mode="popLayout">
+        {choice.at === null ? (
+          <motion.button
+            key="now"
+            type="button"
+            onClick={() => setOpen("when")}
+            aria-label={t("status.schedule.button")}
+            title={t("status.schedule.button")}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={spring}
+            className={cn(chip, "w-9 shrink-0 justify-center")}
+            data-schedule-button
+          >
+            <CalendarClock size={16} strokeWidth={1.9} />
+          </motion.button>
+        ) : (
+          <motion.span key="later" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
+            <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-9 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
+              <CalendarClock size={14} strokeWidth={2} className="shrink-0" />
+              <span suppressHydrationWarning className="truncate tabular-nums">
+                {when(choice.at, undefined, true)}
+              </span>
+            </button>
+            <button type="button" onClick={() => setChoice({ at: null })} aria-label={t("status.schedule.clear")} title={t("status.schedule.clear")} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
+              <X size={14} strokeWidth={2.2} />
+            </button>
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <AudienceSheet open={open === "who"} onClose={() => setOpen(null)} />
+      <ScheduleStatusSheet open={open === "when"} onClose={() => setOpen(null)} />
+    </>
+  );
+}
+
+// Who gets this update: the person's status privacy as it stands (with a way to change it), or their close friends (with a way to
+// change the list). Picking one closes the sheet; picking close friends with nobody on the list opens the list first.
+function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { state } = useApp();
+  const { t, locale } = useI18n();
+  const { choice, setChoice } = useShareChoice();
+  const [inner, setInner] = useState<"privacy" | "close" | null>(null);
+  // Set when the list was opened by picking close friends with nobody on it: once it has people, the update goes to them.
+  const [toClose, setToClose] = useState(false);
+  const s = state.settings;
+  const options = [
+    { value: "rule" as const, label: t("status.share.rule"), sub: audienceText(s, t), edit: t("status.audience.change"), onEdit: () => setInner("privacy") },
+    { value: "close" as const, label: t("status.close.title"), sub: closeFriendsLabel(s, state.users, t, locale), edit: t("status.close.editShort"), onEdit: () => setInner("close") },
+  ];
+  const pick = (value: "rule" | "close") => {
+    if (value === "close" && s.statusClose.length === 0) {
+      setToClose(true);
+      setInner("close");
+      return;
+    }
+    setChoice({ circle: value });
+    onClose();
+  };
+  return (
+    <>
+      <Sheet open={open} onClose={onClose} title={t("status.share.whoTitle")} layer="z-[80]">
+        <div className="flex flex-col px-4 pt-1 pb-5">
+          <div role="radiogroup" aria-label={t("status.share.whoTitle")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+            {options.map((o) => {
+              const on = choice.circle === o.value;
+              return (
+                <div key={o.value} className="flex items-center transition-colors hover:bg-foreground/[0.04]">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    aria-label={o.label}
+                    data-circle={o.value}
+                    onClick={() => pick(o.value)}
+                    className="focus-inset flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start active:bg-foreground/[0.07]"
+                  >
+                    <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? (o.value === "close" ? "border-transparent bg-(--close) text-(--close-ink)" : "metal border-transparent") : "border-foreground/30")}>
+                      <Tick on={on} size={13} strokeWidth={2.6} />
+                    </span>
+                    {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15.5px] font-medium">{o.label}</span>
+                      <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+                    </span>
+                  </button>
+                  <button type="button" onClick={o.onEdit} className="hit-area relative me-2 h-9 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07]">
+                    {o.edit}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("status.share.note")}</p>
         </div>
       </Sheet>
+      <Sheet open={inner === "privacy"} onClose={() => setInner(null)} title={t("status.privacyButton")} layer="z-[90]">
+        <div className="px-4 pt-1 pb-5">
+          <StatusPrivacy inSheet layer="z-[95]" />
+        </div>
+      </Sheet>
+      <CloseFriendsSheet
+        open={inner === "close"}
+        layer="z-[90]"
+        onClose={() => {
+          setInner(null);
+          setToClose(false);
+        }}
+        onDone={(ids) => {
+          setInner(null);
+          if (toClose && ids.length) {
+            setChoice({ circle: "close" });
+            onClose();
+          }
+          // An emptied list can't take an update: it goes to the status privacy instead.
+          if (!ids.length && choice.circle === "close") setChoice({ circle: "rule" });
+          setToClose(false);
+        }}
+      />
     </>
   );
 }
@@ -246,13 +389,20 @@ export function StageButton({ label, onClick, pressed, light = false, children, 
   );
 }
 
-// The round share button at the foot of a composer. With `icon` it does something else first (records a voice update).
+// The round share button at the foot of a composer. With `icon` it does something else first (records a voice update). With a
+// time picked (status-share.tsx) it books the update instead, and says so: a calendar in place of the arrow.
 export function ShareButton({ label, disabled, onClick, light = false, icon }: { label: string; disabled?: boolean; onClick: () => void; light?: boolean; icon?: ReactNode }) {
+  const { t } = useI18n();
+  const { choice } = useShareChoice();
+  const later = !icon && choice.at !== null;
+  const name = later ? t("status.schedule.shareLater") : label;
+  const mark = later ? <CalendarClock size={22} strokeWidth={2} /> : icon;
   return (
     <motion.button
       type="button"
-      aria-label={label}
-      title={label}
+      aria-label={name}
+      title={name}
+      data-share-later={later ? "" : undefined}
       disabled={disabled}
       onClick={onClick}
       whileTap={{ scale: 0.92 }}
@@ -261,8 +411,8 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
       className={cn("grid size-14 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
     >
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={icon ? "icon" : "send"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid place-items-center">
-          {icon ?? <Send size={21} strokeWidth={2} className="translate-x-[-1px] rtl:translate-x-[1px] rtl:-scale-x-100" />}
+        <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid place-items-center">
+          {mark ?? <Send size={21} strokeWidth={2} className="translate-x-[-1px] rtl:translate-x-[1px] rtl:-scale-x-100" />}
         </motion.span>
       </AnimatePresence>
     </motion.button>
@@ -362,6 +512,7 @@ export interface TextStart {
 export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: () => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
+  const later = useShareChoice().choice.at !== null;
   const { t } = useI18n();
   const [body, setBody] = useState(start?.body ?? "");
   const [bg, setBg] = useState<string>(start?.bg ?? DEFAULT_STATUS_BACKGROUND);
@@ -489,14 +640,14 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           return { ok: true, status: { ...status, meta: { ...meta, music: up.music } } };
         },
         (s) => {
-          share(s);
-          onPosted?.(s.id);
+          if (share(s) === "now") onPosted?.(s.id);
         },
       );
       return;
     }
     onClose();
-    onPosted?.(id);
+    // One booked for later isn't on the status yet, so there is nothing to open.
+    if (!later) onPosted?.(id);
     // A link whose card is still being looked up waits for it, a few seconds at most (statusLinkCard).
     const cardLink = firstLink(text);
     const known = cardLink && card?.url === cardLink ? card : null;
@@ -784,10 +935,10 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "photo", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
       (status) => {
-        share(status);
+        const went = share(status);
         if (alive.current) {
           onClose();
-          onPosted?.(status.id);
+          if (went === "now") onPosted?.(status.id);
         }
       },
       () => URL.revokeObjectURL(preview),
@@ -912,10 +1063,10 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "video", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
       (status) => {
-        share(status);
+        const went = share(status);
         if (alive.current) {
           onClose();
-          onPosted?.(status.id);
+          if (went === "now") onPosted?.(status.id);
         }
       },
     );

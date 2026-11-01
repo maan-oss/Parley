@@ -7,6 +7,7 @@ import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
 import { deliverDueChannelPosts } from "./channel-schedule";
 import { sweepWatchers } from "./channel-comments";
+import { deliverDueStatuses } from "./scheduled-statuses";
 import { sweepStaleUploads } from "./uploads";
 import { sweepStaleBackups } from "./cloud-backup";
 import { sweepAttempts } from "./security";
@@ -22,8 +23,8 @@ import type { State } from "../types";
 // The alert is written in the language saved in the person's own settings (the one their app shows), so the
 // service worker can show it as it comes.
 // The same tick clears out status updates once they are a day old, abandoned uploads, and expired sign-in attempt counts.
-// Scheduled messages and channel posts are sent on their own tick, every five seconds, so one goes within about that of its
-// time. The 30-second tick also drops the channel comment sheets that have stopped saying they are open.
+// Scheduled messages, channel posts and status updates booked for later go on their own tick, every five seconds, so each goes
+// within about that of its time. The 30-second tick also drops the channel comment sheets that have stopped saying they are open.
 
 type Globals = typeof globalThis & { __parleyScheduler?: ReturnType<typeof setInterval>; __parleyDue?: ReturnType<typeof setInterval> };
 const g = globalThis as Globals;
@@ -181,6 +182,12 @@ export function startScheduler() {
   );
   g.__parleyDue = setInterval(
     once(async () => {
+      // Booked status updates go first, so the notes to the people one mentions (scheduled messages, due just after it) find it there.
+      try {
+        await deliverDueStatuses();
+      } catch (err) {
+        console.error("scheduled status updates", err);
+      }
       try {
         await deliverDue();
       } catch (err) {

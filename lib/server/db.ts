@@ -323,6 +323,34 @@ export const SCHEMA = `
     PRIMARY KEY (status_id, user_id)
   );
 
+  -- Who an update is for: 'rule' (the owner's status privacy, as it is at any moment) or 'close' (their close friends list).
+  -- Updates from before close friends are all 'rule'.
+  ALTER TABLE statuses ADD COLUMN IF NOT EXISTS audience TEXT NOT NULL DEFAULT 'rule';
+
+  -- Status updates booked to be shared later (lib/server/scheduled-statuses.ts). The update is sealed by the browser when it is
+  -- booked: status holds its sealed content and the envelope of its key, never its words. own_envelope is the owner's own
+  -- copy of that key, so their other devices can show what is waiting. notes lists the scheduled messages (in
+  -- scheduled_messages) that tell the people it mentions, which move and go with it. The update's files are media and
+  -- poster, kept for the owner alone until it is shared.
+  CREATE TABLE IF NOT EXISTS scheduled_statuses (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    status_id TEXT NOT NULL UNIQUE,
+    send_at BIGINT NOT NULL,
+    audience TEXT NOT NULL DEFAULT 'rule',
+    status TEXT NOT NULL,
+    own_envelope TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT '[]',
+    media TEXT,
+    poster TEXT,
+    failed TEXT,
+    claimed_until BIGINT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS scheduled_statuses_due ON scheduled_statuses(send_at);
+  CREATE INDEX IF NOT EXISTS scheduled_statuses_user ON scheduled_statuses(user_id, send_at);
+  CREATE INDEX IF NOT EXISTS scheduled_statuses_media ON scheduled_statuses(media) WHERE media IS NOT NULL;
+
   -- View once photos and videos (lib/server/view-once.ts): which file belongs to which message, and who has opened it.
   CREATE TABLE IF NOT EXISTS view_once (
     media_id TEXT PRIMARY KEY,

@@ -117,6 +117,7 @@ import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from
 import type { EnvelopeEntry } from "@/lib/e2e/envelope";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
+import { cancelScheduledStatus, rescheduleStatus, scheduleStatus, scheduledStatusesOf, shareScheduledNow, type ScheduledStatus } from "@/lib/server/scheduled-statuses";
 import { dropSessions } from "@/lib/server/bus";
 import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
 import { purgeVault } from "@/lib/server/vault";
@@ -124,7 +125,7 @@ import { purgeBackups } from "@/lib/server/cloud-backup";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
-import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
+import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
 
@@ -1479,11 +1480,12 @@ export async function e2eDevices(userIds: string[]): Promise<Result<{ devices: D
   return { ok: true, devices: await devicesOf(userId, userIds.filter((x) => typeof x === "string")) };
 }
 
-// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now. Read-only.
-export async function statusAudienceDevices(): Promise<Result<{ devices: DeviceInfo[] }>> {
+// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now, by the
+// update's circle (their status privacy, or "close": their close friends list). Read-only.
+export async function statusAudienceDevices(circle: "rule" | "close" = "rule"): Promise<Result<{ devices: DeviceInfo[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return { ok: true, devices: await audienceDevicesOf(userId) };
+  return { ok: true, devices: await audienceDevicesOf(userId, circle === "close" ? "close" : "rule") };
 }
 
 // One key per device, to start a session with it.
@@ -1600,6 +1602,38 @@ export async function sendScheduledMessageNow(id: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await sendScheduledNow(userId, id);
+}
+
+// Status updates booked for later (lib/server/scheduled-statuses.ts). The browser seals the update as it books it; the server
+// shares it at the set time. `notes`: the scheduled messages to the people it mentions, which go with it.
+export async function scheduleStatusUpdate(status: Status, sendAt: number, notes: string[] = []): Promise<Result<{ id?: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await scheduleStatus(userId, status, sendAt, notes);
+}
+
+export async function listScheduledStatuses(): Promise<Result<{ scheduled: ScheduledStatus[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, scheduled: await scheduledStatusesOf(userId) };
+}
+
+export async function rescheduleStatusUpdate(id: string, sendAt: number): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await rescheduleStatus(userId, id, sendAt);
+}
+
+export async function cancelScheduledStatusUpdate(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await cancelScheduledStatus(userId, id);
+}
+
+export async function shareScheduledStatusNow(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await shareScheduledNow(userId, id);
 }
 
 // "Share recent messages" when adding people to a group: the sealed share from the browser of whoever added them

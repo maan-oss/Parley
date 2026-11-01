@@ -13,6 +13,8 @@ import { EASE } from "./motion";
 
 const GREY = "color-mix(in oklab, var(--foreground) 22%, transparent)";
 const LIVE = "linear-gradient(135deg, var(--fresh) 0%, var(--fresh-ink) 100%)";
+// The ring of a close friends update: green, as its mark is (app/globals.css, --close).
+const CLOSE = "linear-gradient(135deg, var(--close-ring-a) 0%, var(--close-ring-b) 100%)";
 
 // What an update is, in a word or a few: the text, or the kind of picture or sound it is. Used for labels.
 export function describeStatus(s: Status, t: Translate): string {
@@ -29,15 +31,18 @@ export type RingTone = "live" | "seen" | "none" | "sending" | "failed";
 // A comet that runs once round a live ring, just outside it: a tail of the ring's own colour, a bright head, and nothing
 // else. The mask keeps it to a thin band beside the ring, so it never crosses the picture.
 const COMET = "conic-gradient(from 0deg, transparent 0deg 215deg, var(--fresh) 318deg, var(--fresh-ink) 346deg, transparent 360deg)";
+const CLOSE_COMET = "conic-gradient(from 0deg, transparent 0deg 215deg, var(--close-ring-b) 318deg, var(--close-ring-a) 346deg, transparent 360deg)";
 const COMET_BAND = "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 1px))";
 
 // A picture in its ring. The rings are layers that fade into each other, so a person's ring turns grey as it is seen.
 // With `orbit`, a live ring has its comet run round once as it appears (the caller leaves it off for reduced motion).
-export function StoryRing({ tone, progress = 0, orbit = false, children }: { tone: RingTone; progress?: number; orbit?: boolean; children: ReactNode }) {
+// `close`: the newest update is for close friends, so a live ring is green.
+export function StoryRing({ tone, progress = 0, orbit = false, close = false, children }: { tone: RingTone; progress?: number; orbit?: boolean; close?: boolean; children: ReactNode }) {
   const layer = (on: boolean, background: string) => <span aria-hidden className="absolute inset-0 rounded-full transition-opacity duration-500" style={{ background, opacity: on ? 1 : 0 }} />;
   return (
-    <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]">
-      {layer(tone === "live", LIVE)}
+    <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]" data-ring-close={close && tone === "live" ? "" : undefined}>
+      {layer(tone === "live" && !close, LIVE)}
+      {layer(tone === "live" && close, CLOSE)}
       {layer(tone === "seen", GREY)}
       {layer(tone === "failed", "var(--danger)")}
       {layer(tone === "sending", `conic-gradient(var(--fresh) ${Math.max(0.04, progress) * 360}deg, ${GREY} 0)`)}
@@ -45,7 +50,7 @@ export function StoryRing({ tone, progress = 0, orbit = false, children }: { ton
         <motion.span
           aria-hidden
           className="absolute -inset-[4px] rounded-full"
-          style={{ background: COMET, WebkitMaskImage: COMET_BAND, maskImage: COMET_BAND }}
+          style={{ background: close ? CLOSE_COMET : COMET, WebkitMaskImage: COMET_BAND, maskImage: COMET_BAND }}
           initial={{ rotate: 0, opacity: 1 }}
           animate={{ rotate: 360, opacity: 0 }}
           transition={{ rotate: { duration: 1.1, ease: EASE }, opacity: { duration: 1.1, times: [0, 0.6, 1], ease: "linear" } }}

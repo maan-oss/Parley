@@ -31,6 +31,14 @@ export const POLL_OPTION_MAX = 40;
 export const POLL_OPTIONS_MIN = 2;
 export const POLL_OPTIONS_MAX = 4;
 
+// An update booked for later (lib/server/scheduled-statuses.ts) goes at least a minute on (the server allows a little less, for
+// the time a booking takes to arrive) and at most this far ahead: its files wait on the server, for the owner alone, until then.
+export const STATUS_SCHEDULE_MIN_MS = 60_000;
+export const STATUS_SCHEDULE_MAX_MS = 30 * DAY;
+// The notes to the people a booked update mentions are booked to go this long after it, so the update is there when they open
+// the note. The scheduler shares due updates before it sends due messages, so they go in that order.
+export const STATUS_NOTE_GAP_MS = 2_000;
+
 // The six reactions offered under someone's update. Any other emoji is one tap further away.
 export const STATUS_REACTIONS = ["❤️", "😂", "😮", "😢", "👏", "🔥"];
 

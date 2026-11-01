@@ -6,7 +6,7 @@ import { removeMedia, mediaUnusable } from "./uploads";
 import { listedBy, contactListOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
-import { audienceOf, statusOwnersVisibleTo, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
+import { audienceOf, circleOf, statusOwnersVisibleTo, statusReach, statusRule, statusVisibleTo, type Reach, type StatusRule, type UpdateCircle } from "./status-audience";
 import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
 import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -16,7 +16,10 @@ import type { SettingsPatch, Status, StatusMeta, User } from "../types";
 // Status updates. The statuses table is the one true list; each person's saved copy gets the updates they
 // may see as ops, like everything else. Who may see an update is decided in lib/server/status-audience.ts, and
 // asked for here: posting, privacy changes, blocking, the projection a reload gets, and the media route all ask it.
-// Someone who may not see an update never receives it, not even its id.
+// Someone who may not see an update never receives it, not even its id. An update is for one of two circles, picked as it is
+// shared and kept in its audience column: the owner's status privacy ('rule'), or their close friends list ('close'). Every
+// check below asks for the update's own circle, so a close friends update never reaches anyone off the list, whatever the
+// privacy choice is or becomes.
 //
 // An update is sent sealed (lib/e2e/flow.ts): its words, look and picture are one ciphertext under the update's own key,
 // and that key comes in an envelope for each person who may see it. The server keeps that envelope trimmed to the
@@ -39,6 +42,8 @@ interface StatusRow {
   created_at: number;
   // The sealed content of an encrypted update (null for one sent in the clear).
   cipher: string | null;
+  // 'rule' or 'close' (circleOf).
+  audience: string;
 }
 
 // Writes ops into one person's saved copy and pushes them to their open tabs.
@@ -64,6 +69,7 @@ async function liveRowsOf(owner: string, now = Date.now()): Promise<StatusRow[]>
 }
 
 const rowLive = (row: StatusRow, now = Date.now()) => isLive({ createdAt: row.created_at }, now);
+const circle = (row: Pick<StatusRow, "audience">): UpdateCircle => circleOf(row.audience);
 
 function parseMeta(raw: string): StatusMeta | undefined {
   try {
@@ -138,6 +144,7 @@ async function extrasFor(viewer: string, rows: StatusRow[]): Promise<Extras> {
 async function toStatus(viewer: string, row: StatusRow, known?: Extras): Promise<Status> {
   const x = known ?? (await extrasFor(viewer, [row]));
   const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
+  if (circle(row) === "close") s.audience = "close";
   if (row.cipher !== null) {
     s.body = "";
     s.bg = "";
@@ -183,9 +190,10 @@ export async function statusesFor(viewer: string): Promise<Status[]> {
   const byOwner = new Map<string, StatusRow[]>();
   for (const row of rows) byOwner.set(row.user_id, [...(byOwner.get(row.user_id) ?? []), row]);
   const posting = owners.filter((o) => byOwner.has(o));
-  // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo.
+  // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo. Each update is then kept
+  // by its own circle: a close friends update only where the viewer is on the owner's list.
   const allowed = await statusOwnersVisibleTo(posting, viewer);
-  const kept = posting.filter((o) => allowed.has(o)).flatMap((o) => byOwner.get(o)!);
+  const kept = posting.flatMap((o) => byOwner.get(o)!.filter((row) => allowed[circle(row)].has(o)));
   const extras = await extrasFor(viewer, kept);
   const out: Status[] = [];
   for (const row of kept) {
@@ -227,14 +235,17 @@ async function storeKey(statusId: string, userId: string, envelope: string) {
   await run("INSERT INTO status_envelopes (status_id, user_id, envelope) VALUES (?, ?, ?)", [statusId, userId, envelope]);
 }
 
-// Posts an update, sealed by the browser. Its envelope is checked as a message's is (it comes from one of the poster's devices),
-// its files must be the poster's and finished, and each person who may see the update keeps their own trimmed copy of the key.
-// A plain update is refused: nothing the server could read is kept for a new one.
-export async function postStatus(actor: string, s: Status, clientId: string): Promise<Result> {
+type CheckedEnvelope = Extract<Awaited<ReturnType<typeof checkEnvelope>>, { ok: true }>;
+
+// What a sealed update sent by a browser must be before it is shared or booked for later (lib/server/scheduled-statuses.ts):
+// an id of the right shape, a kind the app shows, sealed content of a sensible size, an envelope from one of the poster's
+// devices, and its files the poster's own and finished. Gives back the checked envelope and the files' ids.
+export async function checkSealedStatus(actor: string, s: Status): Promise<{ ok: true; sent: CheckedEnvelope; cipher: string; media: string | null; poster: string | null } | Failure> {
   if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(s.id)) return failure("status.cantShare");
   if (s.kind !== "text" && s.kind !== "photo" && s.kind !== "video" && s.kind !== "voice") return failure("status.kindUnsupported");
   if (typeof s.cipher !== "string" || s.cipher.length === 0 || s.cipher.length > MAX_STATUS_CIPHER_CHARS) return failure("e2e.badEnvelope");
   if (typeof s.envelope !== "string") return failure("e2e.badEnvelope");
+  if (s.audience !== undefined && s.audience !== "close") return failure("status.cantShare");
   // Empty is allowed: an update with nobody else to see it still keeps the poster's own copy.
   const sent = await checkEnvelope(actor, s.envelope, MAX_ENVELOPE_CHARS, true);
   if (!sent.ok) return failure(sent.code);
@@ -248,19 +259,53 @@ export async function postStatus(actor: string, s: Status, clientId: string): Pr
     poster = await ownedFile(actor, s.meta?.poster);
     if (!poster) return failure("media.posterNotUploaded");
   }
+  return { ok: true, sent, cipher: s.cipher, media, poster };
+}
+
+async function hasDevice(userId: string): Promise<boolean> {
+  return (await one("SELECT 1 FROM e2e_devices WHERE user_id = ? LIMIT 1", [userId])) !== undefined;
+}
+
+// Posts an update, sealed by the browser. Its envelope is checked as a message's is (it comes from one of the poster's devices),
+// its files must be the poster's and finished, and each person who may see the update keeps their own trimmed copy of the key.
+// Who that is follows the update's circle (s.audience): a close friends update goes to the close friends list alone.
+// A plain update is refused: nothing the server could read is kept for a new one.
+// `late`: a booked update going out at its time (lib/server/scheduled-statuses.ts). Its key was sealed when it was booked, so
+// someone who has joined its audience since has no entry for it: the owner's browser is asked for their copy (keyless), as
+// for someone let in after an update was shared.
+export async function postStatus(actor: string, s: Status, clientId: string, late = false): Promise<Result> {
+  const checked = await checkSealedStatus(actor, s);
+  if (!checked.ok) return checked;
+  const { sent, cipher, media, poster } = checked;
+  const to = circleOf(s.audience);
   // The check for an update with this id, and the insert, are one write, so a repeated post can't insert twice.
   return tx<Result>(async () => {
     const existing = await statusRow(s.id);
     if (existing) return existing.user_id === actor ? ok : failure("status.cantShare");
-    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?)", [s.id, actor, s.kind, media, poster, Date.now(), s.cipher]);
+    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher, audience) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?, ?)", [
+      s.id,
+      actor,
+      s.kind,
+      media,
+      poster,
+      Date.now(),
+      cipher,
+      to,
+    ]);
     const row = (await statusRow(s.id))!;
     await storeKey(s.id, actor, envelopeFor(sent.envelope, sent.owners, actor));
-    await deliver(actor, [{ type: "addStatus", status: await toStatus(actor, row) }], clientId);
-    for (const c of await audienceOf(actor)) {
+    const copies: { userId: string; copy: string }[] = [];
+    const keyless: string[] = [];
+    for (const c of await audienceOf(actor, to)) {
       const copy = envelopeFor(sent.envelope, sent.owners, c);
-      if (!hasEntries(copy)) continue;
-      await storeKey(s.id, c, copy);
-      await deliver(c, [...(await profileOps(c, actor)), { type: "addStatus", status: await toStatus(c, row) }]);
+      if (hasEntries(copy)) copies.push({ userId: c, copy });
+      else if (late && (await hasDevice(c))) keyless.push(c);
+    }
+    const own = await toStatus(actor, row);
+    await deliver(actor, [{ type: "addStatus", status: keyless.length ? { ...own, keyless } : own }], clientId);
+    for (const { userId, copy } of copies) {
+      await storeKey(s.id, userId, copy);
+      await deliver(userId, [...(await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
     }
     return ok;
   });
@@ -274,7 +319,7 @@ export async function grantStatusKey(actor: string, statusId: string, userId: st
     const row = await statusRow(statusId);
     if (!row || row.user_id !== actor || row.cipher === null || !rowLive(row)) return failure("status.cantShare");
     if (userId === actor) return ok;
-    if (!(await statusVisibleTo(actor, userId))) return failure("e2e.notAllowed");
+    if (!(await statusVisibleTo(actor, userId, undefined, circle(row)))) return failure("e2e.notAllowed");
     if (await one("SELECT 1 FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, userId])) return ok;
     const sent = await checkEnvelope(actor, envelope, MAX_ENVELOPE_CHARS, true);
     if (!sent.ok) return failure(sent.code);
@@ -290,11 +335,15 @@ export async function grantStatusKey(actor: string, statusId: string, userId: st
 
 // ----- Deleting and expiry -----
 
-// A gone update's photo, clip and still frame go too, unless something else still shows them.
-async function dropMedia(row: Pick<StatusRow, "media" | "poster">) {
+// A gone update's photo, clip and still frame go too, unless something else still shows them (an update booked for later
+// among them). Also used for a booked update that is cancelled (lib/server/scheduled-statuses.ts), once its row is gone.
+export async function dropMedia(row: { media: string | null; poster: string | null }) {
   for (const id of [row.media, row.poster]) {
     if (!id) continue;
-    const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? LIMIT 1", [id, id, id, id, id]);
+    const used = await one(
+      "SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? UNION ALL SELECT 1 FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1",
+      [id, id, id, id, id, id, id],
+    );
     if (!used) await removeMedia(id);
   }
 }
@@ -311,7 +360,7 @@ export async function deleteStatus(actor: string, id: string, clientId: string):
     }
     if (row.user_id !== actor) return failure("status.deleteOwnOnly");
     const viewers = (await all<{ viewer_id: string }>("SELECT viewer_id FROM status_views WHERE status_id = ?", [row.id])).map((v) => v.viewer_id);
-    const reach = new Set([...(await audienceOf(actor)), ...viewers]);
+    const reach = new Set([...(await audienceOf(actor, circle(row))), ...viewers]);
     await run("DELETE FROM statuses WHERE id = ?", [row.id]);
     await dropMedia(row);
     await deliver(actor, [{ type: "removeStatus", id: row.id }], clientId);
@@ -348,7 +397,7 @@ export async function viewStatus(actor: string, id: string, clientId: string): P
   return tx<Result>(async () => {
     await deliver(actor, [{ type: "viewStatus", id }], clientId);
     const row = typeof id === "string" ? await statusRow(id) : undefined;
-    if (!row || row.user_id === actor || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor))) return ok;
+    if (!row || row.user_id === actor || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor, undefined, circle(row)))) return ok;
     await deliver(row.user_id, await recordView(actor, row));
     return ok;
   });
@@ -360,7 +409,7 @@ export async function reactToStatus(actor: string, statusId: string, emoji: stri
   // Checking that the update is still there and may be reacted to, and recording the reaction, are one write.
   return tx<Result>(async () => {
     const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
-    if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor))) return failure("status.gone");
+    if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor, undefined, circle(row)))) return failure("status.gone");
     if (row.user_id === actor) return failure("status.reactOwn");
     const at = Date.now();
     await run("INSERT INTO status_reactions (status_id, user_id, emoji, at) VALUES (?, ?, ?, ?) ON CONFLICT(status_id, user_id) DO UPDATE SET emoji = excluded.emoji, at = excluded.at", [row.id, actor, emoji, at]);
@@ -385,7 +434,7 @@ export async function voteOnStatus(actor: string, statusId: string, cipher: stri
   if (typeof cipher !== "string" || !SEALED_VOTE.test(cipher) || typeof self !== "string" || !SEALED_SELF.test(self)) return failure("e2e.badEnvelope");
   return tx<Result>(async () => {
     const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
-    if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor))) return failure("status.gone");
+    if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor, undefined, circle(row)))) return failure("status.gone");
     if (row.user_id === actor || row.cipher === null) return failure("status.voteOwn");
     const at = Date.now();
     await run(
@@ -409,7 +458,7 @@ const AUDIENCES: StatusRule["audience"][] = ["contacts", "except", "only"];
 
 export function statusSettingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.statusAudience !== undefined && !AUDIENCES.includes(patch.statusAudience)) return "settings.statusAudienceUnavailable";
-  for (const key of ["statusExcept", "statusOnly"] as const) {
+  for (const key of ["statusExcept", "statusOnly", "statusClose"] as const) {
     const list = patch[key];
     if (list === undefined) continue;
     if (!Array.isArray(list) || list.length > 2000 || list.some((id) => typeof id !== "string" || id.length > 80)) return "settings.statusListInvalid";
@@ -417,57 +466,64 @@ export function statusSettingsProblem(patch: SettingsPatch): ErrorCode | null {
   return null;
 }
 
-export const STATUS_SETTING_KEYS = ["statusAudience", "statusExcept", "statusOnly"] as const;
+export const STATUS_SETTING_KEYS = ["statusAudience", "statusExcept", "statusOnly", "statusClose"] as const;
 
-// Gives or takes away the owner's live updates for one viewer, when whether they may see them has changed.
-async function resync(owner: string, viewer: string, was: boolean, now: boolean) {
-  if (was === now) return;
+// Gives or takes away the owner's live updates for one viewer, when whether they may see them has changed. Each update follows
+// its own circle: someone taken off the close friends list loses the close friends updates and keeps the others, and a change
+// to the privacy choice leaves close friends updates where they are.
+async function resync(owner: string, viewer: string, was: Reach, now: Reach) {
+  if (was.rule === now.rule && was.close === now.close) return;
   const live = await liveRowsOf(owner);
-  if (live.length === 0) return;
-  if (now) {
+  const gained = live.filter((row) => !was[circle(row)] && now[circle(row)]);
+  const lost = live.filter((row) => was[circle(row)] && !now[circle(row)]);
+  if (gained.length) {
     const ops: Op[] = await profileOps(viewer, owner);
     // An encrypted update this person has no key for (they were added after it was posted): the owner's browser is asked for one.
     const keyless: Op[] = [];
-    for (const row of live) {
+    for (const row of gained) {
       const s = await deliverable(viewer, row);
       if (s) ops.push({ type: "addStatus", status: s });
       else keyless.push({ type: "addStatus", status: { ...(await toStatus(owner, row)), keyless: [viewer] } });
     }
     await deliver(viewer, ops);
     await deliver(owner, keyless);
-  } else {
-    await deliver(viewer, live.map((row): Op => ({ type: "removeStatus", id: row.id })));
   }
+  if (lost.length) await deliver(viewer, lost.map((row): Op => ({ type: "removeStatus", id: row.id })));
 }
 
-// After the owner changes who sees their status, updates already shared follow the new choice too.
+// After the owner changes who sees their status, or who is on their close friends list, updates already shared follow the new
+// choice too.
 export async function statusAudienceChanged(owner: string, before: StatusRule) {
   if ((await liveRowsOf(owner)).length === 0) return;
   const after = await statusRule(owner);
   for (const c of await contactListOf(owner)) {
-    const was = await statusVisibleTo(owner, c, before);
-    await resync(owner, c, was, await statusVisibleTo(owner, c, after));
+    const was = await statusReach(owner, c, before);
+    await resync(owner, c, was, await statusReach(owner, c, after));
   }
 }
 
 // Before a change that can make two people contacts or not (a block, a new chat), note who could see
 // whose updates; statusPairChanged then brings both sides' screens in line.
-export async function statusPairBefore(a: string, b: string) {
-  return { ab: await statusVisibleTo(a, b), ba: await statusVisibleTo(b, a) };
+export async function statusPairBefore(a: string, b: string): Promise<{ ab: Reach; ba: Reach }> {
+  return { ab: await statusReach(a, b), ba: await statusReach(b, a) };
 }
 
-export async function statusPairChanged(a: string, b: string, before: { ab: boolean; ba: boolean }) {
-  await resync(a, b, before.ab, await statusVisibleTo(a, b));
-  await resync(b, a, before.ba, await statusVisibleTo(b, a));
+export async function statusPairChanged(a: string, b: string, before: { ab: Reach; ba: Reach }) {
+  await resync(a, b, before.ab, await statusReach(a, b));
+  await resync(b, a, before.ba, await statusReach(b, a));
 }
 
 // ----- Files -----
 
-// Null when the file isn't part of a status update. Otherwise whether this viewer may have it: the owner
-// always, anyone else only while the update is live and they may see it.
+// Null when the file isn't part of a status update. Otherwise whether this viewer may have it: the owner always, anyone else
+// only while the update is live and they may see it (by the update's own circle). A file of an update booked for later is the
+// owner's alone until it is shared.
 export async function statusMediaAllowed(viewer: string, mediaId: string): Promise<boolean | null> {
-  const row = await one<{ user_id: string; created_at: number }>("SELECT user_id, created_at FROM statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
-  if (!row) return null;
+  const row = await one<{ user_id: string; created_at: number; audience: string }>("SELECT user_id, created_at, audience FROM statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
+  if (!row) {
+    const booked = await one<{ user_id: string }>("SELECT user_id FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
+    return booked ? booked.user_id === viewer : null;
+  }
   if (row.user_id === viewer) return true;
-  return isLive({ createdAt: row.created_at }) && (await statusVisibleTo(row.user_id, viewer));
+  return isLive({ createdAt: row.created_at }) && (await statusVisibleTo(row.user_id, viewer, undefined, circle(row)));
 }

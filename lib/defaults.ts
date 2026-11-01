@@ -48,6 +48,7 @@ export function defaultSettings(): Settings {
     statusAudience: "contacts",
     statusExcept: [],
     statusOnly: [],
+    statusClose: [],
     groupsAdd: "everyone",
     messagesFrom: "everyone",
     silenceUnknownCalls: false,

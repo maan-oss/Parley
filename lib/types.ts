@@ -456,6 +456,9 @@ export interface Status {
   bg: string;
   createdAt: number;
   viewed: boolean;
+  // "close": shared with the owner's close friends only (Settings.statusClose), picked as it was shared. Missing: it goes to
+  // whoever the owner's status privacy lets see their updates. The server keeps it in the clear, since it decides who gets it.
+  audience?: "close";
   // Photos and videos: the size, a caption, a tiny preview for replies, and for a video its still frame and length.
   meta?: StatusMeta;
   // Who has looked at your update, and when. Only filled in on your own copy.
@@ -676,6 +679,9 @@ export interface Settings {
   statusAudience: StatusAudience;
   statusExcept: Id[];
   statusOnly: Id[];
+  // Close friends: the people a close friends update goes to, whatever statusAudience says. Each update is shared either
+  // with the choice above or with these people, picked in the composer as it is shared (Status.audience).
+  statusClose: Id[];
   // Who can add you to a group. Anyone else is refused by the server, by name, when they try.
   groupsAdd: Visibility;
   // Who can open a new one-to-one chat with you. Someone who may not is refused when they try, by name. A chat you
