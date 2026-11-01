@@ -30,3 +30,4 @@ npm-debug.log*
 
 # written by capacitor.config.ts on each sync (the server address the offline page goes back to)
 /native-www/app-url.js
+/public/i18n/

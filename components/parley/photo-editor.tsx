@@ -1,5 +1,6 @@
 "use client";
 
+import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -1514,7 +1515,9 @@ export function PhotoEditor({
     if (original) {
       if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
-      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false });
+      // The picture goes exactly as it is, without where it was taken or what took it (lib/media/strip-metadata.ts).
+      const clean = (await stripPhotoMetadata(file).catch(() => null))?.blob ?? file;
+      onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false });
       return;
     }
     const cw = crop.w * w;

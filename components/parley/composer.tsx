@@ -40,6 +40,7 @@ import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, upload
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
+import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
 import { compressVideo } from "@/lib/media/video-compress";
 
 // Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
@@ -55,12 +56,20 @@ import { armNext, armText, placeOrigin, textOrigin } from "@/lib/send-flight";
 import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef } from "@/lib/sticker-store";
 
 // A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
-// (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken.
+// (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken, less its
+// location and camera details.
 async function imageToBlob(file: File, fullQuality: boolean, quality: MediaQuality, withThumb: boolean): Promise<{ blob: Blob; w: number; h: number; thumb?: string }> {
   const bmp = await createImageBitmap(file);
   try {
     const thumb = withThumb ? tinyThumb(bmp, bmp.width, bmp.height) : undefined;
-    if (fullQuality) return { blob: file, w: bmp.width, h: bmp.height, thumb };
+    if (fullQuality) {
+      // Full quality is the picture pixel for pixel, but never where it was taken or what took it (lib/media/strip-metadata.ts).
+      // A kind of file whose side-blocks can't be cut out here is drawn again at its full size instead.
+      const clean = await stripPhotoMetadata(file).catch(() => null);
+      if (clean) return { blob: clean.blob, w: bmp.width, h: bmp.height, thumb };
+      const { canvas, w, h } = drawScaled(bmp, Math.max(bmp.width, bmp.height));
+      return { blob: await encodePhoto(canvas, "hd"), w, h, thumb };
+    }
     const { canvas, w, h } = drawScaled(bmp, PHOTO_SIDE[quality]);
     return { blob: await encodePhoto(canvas, quality), w, h, thumb };
   } finally {

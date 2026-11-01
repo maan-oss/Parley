@@ -5,11 +5,13 @@
 //
 // In components use the hook instead: const t = useT(); t("common.save").
 //
-// English is always loaded. Every other language is its own module, lib/i18n/lang/<code>, and loads when it is
-// needed: the server loads them all when it starts (instrumentation.ts), and a browser gets the language its page
-// is drawn in from the server, then loads any other one it switches to.
+// English is always loaded. Every other language is written in lib/i18n/lang/<code> (checked against English by tsc) and
+// shipped as one file in public/i18n (scripts/i18n-json.mjs), loaded when it is needed: the server loads them all when it
+// starts (instrumentation.ts), and a browser gets the language its page is drawn in from the server, then loads any other
+// one it switches to.
 
 import { DEFAULT_LANG, LANGUAGES, languageInfo, type Lang } from "./languages";
+import { LANGUAGE_FILES } from "./files";
 import type { BaseKey, Dictionary, Vars } from "./types";
 import * as common from "./ns/common";
 import * as auth from "./ns/auth";
@@ -76,76 +78,20 @@ export type Strings = Readonly<Record<string, Table>>;
 const shared = globalThis as typeof globalThis & { __parleyStrings?: Map<Lang, Strings> };
 const loaded: Map<Lang, Strings> = (shared.__parleyStrings ??= new Map<Lang, Strings>([[DEFAULT_LANG, ENGLISH]]));
 
-// Each language other than English, as a module of its own (a chunk of its own in the browser).
-const SOURCES: Record<Exclude<Lang, "en">, () => Promise<{ default: Dict }>> = {
-  "hi": () => import("./lang/hi"),
-  "gu": () => import("./lang/gu"),
-  "fr": () => import("./lang/fr"),
-  "ar": () => import("./lang/ar"),
-  "bn": () => import("./lang/bn"),
-  "mr": () => import("./lang/mr"),
-  "te": () => import("./lang/te"),
-  "ta": () => import("./lang/ta"),
-  "ur": () => import("./lang/ur"),
-  "es": () => import("./lang/es"),
-  "pt": () => import("./lang/pt"),
-  "de": () => import("./lang/de"),
-  "it": () => import("./lang/it"),
-  "id": () => import("./lang/id"),
-  "ru": () => import("./lang/ru"),
-  "tr": () => import("./lang/tr"),
-  "vi": () => import("./lang/vi"),
-  "zh-CN": () => import("./lang/zh-CN"),
-  "ja": () => import("./lang/ja"),
-  "ko": () => import("./lang/ko"),
-  "af": () => import("./lang/af"),
-  "az": () => import("./lang/az"),
-  "be": () => import("./lang/be"),
-  "bg": () => import("./lang/bg"),
-  "ca": () => import("./lang/ca"),
-  "cs": () => import("./lang/cs"),
-  "da": () => import("./lang/da"),
-  "el": () => import("./lang/el"),
-  "et": () => import("./lang/et"),
-  "fa": () => import("./lang/fa"),
-  "fi": () => import("./lang/fi"),
-  "fil": () => import("./lang/fil"),
-  "ga": () => import("./lang/ga"),
-  "ha": () => import("./lang/ha"),
-  "he": () => import("./lang/he"),
-  "hr": () => import("./lang/hr"),
-  "hu": () => import("./lang/hu"),
-  "ka": () => import("./lang/ka"),
-  "kk": () => import("./lang/kk"),
-  "kn": () => import("./lang/kn"),
-  "ky": () => import("./lang/ky"),
-  "lo": () => import("./lang/lo"),
-  "lt": () => import("./lang/lt"),
-  "lv": () => import("./lang/lv"),
-  "mk": () => import("./lang/mk"),
-  "ml": () => import("./lang/ml"),
-  "ms": () => import("./lang/ms"),
-  "nb": () => import("./lang/nb"),
-  "nl": () => import("./lang/nl"),
-  "pa": () => import("./lang/pa"),
-  "pl": () => import("./lang/pl"),
-  "ps": () => import("./lang/ps"),
-  "pt-PT": () => import("./lang/pt-PT"),
-  "ro": () => import("./lang/ro"),
-  "rw": () => import("./lang/rw"),
-  "si": () => import("./lang/si"),
-  "sk": () => import("./lang/sk"),
-  "sl": () => import("./lang/sl"),
-  "sq": () => import("./lang/sq"),
-  "sr": () => import("./lang/sr"),
-  "sv": () => import("./lang/sv"),
-  "sw": () => import("./lang/sw"),
-  "th": () => import("./lang/th"),
-  "uk": () => import("./lang/uk"),
-  "uz": () => import("./lang/uz"),
-  "zh-TW": () => import("./lang/zh-TW"),
-  "zu": () => import("./lang/zu"),
-};
+// Each language other than English is a file of its own in public/i18n (scripts/i18n-json.mjs writes them from lib/i18n/lang),
+// named by its contents so a browser keeps it for good. The server reads them from disk; a browser fetches the one it
+// switches to (the page's own language comes with the page).
+async function readLanguage(lang: Exclude<Lang, "en">): Promise<Dict> {
+  const name = LANGUAGE_FILES[lang];
+  if (!name) throw new Error(`no strings for ${lang}`);
+  if (typeof window === "undefined") {
+    const { readLanguageFile } = await import("./read-file");
+    return readLanguageFile(name) as Dict;
+  }
+  const res = await fetch(`/i18n/${name}`);
+  if (!res.ok) throw new Error(`the ${lang} strings didn't load (${res.status})`);
+  return (await res.json()) as Dict;
+}
 
 const pending = new Map<Lang, Promise<void>>();
 
@@ -159,9 +105,9 @@ export function loadLanguage(lang: Lang): Promise<void> {
   if (loaded.has(lang)) return Promise.resolve();
   let load = pending.get(lang);
   if (!load) {
-    load = SOURCES[lang as Exclude<Lang, "en">]()
-      .then((m) => {
-        loaded.set(lang, m.default);
+    load = readLanguage(lang as Exclude<Lang, "en">)
+      .then((dict) => {
+        loaded.set(lang, dict);
       })
       .finally(() => pending.delete(lang));
     pending.set(lang, load);

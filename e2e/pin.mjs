@@ -1,5 +1,7 @@
 // Pinned messages: pin from the message menu, the banner shows the newest pin and stacks a count,
-// the other person sees the same pins live and after a reload, and unpinning clears the banner.
+// the other person sees the same pins live and after a reload, and unpinning clears the banner. A pin travels as a sealed pin
+// message (lib/pins.ts): the chat shows "You pinned a message" where it happened (Ben reads "Ada pinned a message"), the line
+// takes you to the message, and the chat list's preview stays on the last real message.
 // Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -92,6 +94,10 @@ try {
   await banner(A).getByText("Pin me", { exact: true }).waitFor({ timeout: T });
   await banner(A).getByText("Pinned message", { exact: true }).waitFor({ timeout: T });
   log(true, "pinning a message puts it in a banner at the top of the chat");
+  await A.locator("[data-pin-line]").filter({ hasText: "You pinned a message" }).first().waitFor({ timeout: T }).then(
+    () => log(true, "the chat shows “You pinned a message” where it happened"),
+    () => log(false, "the chat shows “You pinned a message” where it happened"),
+  );
 
   // 2. A second pin stacks: the banner shows the newest pin and a count.
   await pinFor(A, "Pin second");
@@ -105,6 +111,13 @@ try {
   await B.goto(benChat);
   await banner(B).getByText(/^Pinned message \d+ of 2\b/).waitFor({ timeout: T });
   log(true, "the other person sees the same pins after opening the chat");
+  await B.locator("[data-pin-line]").filter({ hasText: "Ada pinned a message" }).first().waitFor({ timeout: T }).then(
+    () => log(true, "Ben reads “Ada pinned a message”"),
+    () => log(false, "Ben reads “Ada pinned a message”"),
+  );
+  // The chat list keeps showing the last real message, not the pin.
+  const preview = await B.locator("a[href*='/chats/']").filter({ hasText: "Ada Pin" }).first().innerText().catch(() => "");
+  log(!/pinned a message/.test(preview) && preview.includes("Not pinned"), "the chat list's preview is the last message, not the pin", preview.replace(/\s+/g, " ").slice(0, 80));
   await B.waitForTimeout(700);
   await B.screenshot({ path: path.join(OUT, "2-b-pinned.png") });
 

@@ -510,7 +510,7 @@ export const en = {
   "import.media.cleared": "Media cleared",
   "chats.callLog": "Call history",
   "chats.fullQuality": "Send photos in full quality",
-  "chats.fullQualitySub": "Photos keep their size and detail",
+  "chats.fullQualitySub": "Every pixel kept, with the location taken out",
   "chats.callLogOff": "Call history is kept until it is deleted",
   "chats.callLogOn": "Call logs are deleted after {length}",
   "chats.callLogNote": "Older calls are deleted automatically.",

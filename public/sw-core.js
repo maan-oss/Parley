@@ -835,5 +835,6 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(staticFile(request));
     return;
   }
-  if (url.pathname.startsWith("/stickers/")) event.respondWith(publicFile(request));
+  // A language's words (public/i18n, named by their contents): kept once fetched, so switching language works offline after.
+  if (url.pathname.startsWith("/stickers/") || url.pathname.startsWith("/i18n/")) event.respondWith(publicFile(request));
 });
