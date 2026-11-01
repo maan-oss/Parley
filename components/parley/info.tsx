@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, Server, type LucideIcon,
 } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
@@ -37,7 +37,7 @@ import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
-import { translationTarget } from "./translation";
+import { rememberServerAnswer, translationTarget } from "./translation";
 import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditablePhoto, bannerTone } from "./profile-photo";
@@ -859,17 +859,23 @@ function DisappearingSheet({ open, onClose, chat }: { open: boolean; onClose: ()
 
 // ----- Translation -----
 
-// Translating this chat: the switch for new messages, the language they come out in (from Meet people), and how
-// translating works, so nothing about it is a surprise.
+// Translating this chat: the switch for new messages, the language they come out in (from Meet people), whether Parley's
+// server may translate what this device can't, and how translating works, so nothing about it is a surprise.
 function TranslateSheet({ open, onClose, chat, language }: { open: boolean; onClose: () => void; chat: Chat; language: string }) {
   const { act } = useApp();
   const { t } = useI18n();
   const on = !!chat.autoTranslate;
   const toggle = (v: boolean) => act({ type: "chat", chatId: chat.id, patch: { autoTranslate: v } });
+  // The answer to "Translate with Parley's server?", given here or when it was asked (translation.tsx).
+  const server = chat.serverTranslate;
+  const toggleServer = (v: boolean) => {
+    rememberServerAnswer(chat.id, v);
+    act({ type: "chat", chatId: chat.id, patch: { serverTranslate: v } });
+  };
   const tips: { icon: LucideIcon; text: string }[] = [
     { icon: Hand, text: t("info.translate.tipOne") },
     { icon: Eye, text: t("info.translate.tipOriginal") },
-    { icon: ShieldCheck, text: t("info.translate.tipPrivacy") },
+    { icon: ShieldCheck, text: t("info.translate.tipDevice") },
   ];
   return (
     <Sheet open={open} onClose={onClose} title={t("info.translate.title")}>
@@ -883,6 +889,14 @@ function TranslateSheet({ open, onClose, chat, language }: { open: boolean; onCl
         <Group className="mb-0">
           <Row icon={Languages} title={t("meet.translate.autoTitle")} subtitle={<OneLine>{on ? t("info.translate.onHint", { language }) : t("info.translate.offHint")}</OneLine>} trailing={<Switch checked={on} onChange={toggle} label={t("meet.translate.autoTitle")} />} chevron={false} onClick={() => toggle(!on)} />
           <Row icon={Globe} title={t("info.translate.into")} subtitle={<OneLine>{t("info.translate.intoHint")}</OneLine>} value={language} href="/settings/meet" />
+          <Row
+            icon={Server}
+            title={t("info.translate.server")}
+            subtitle={server === true ? t("info.translate.serverOn") : server === false ? t("info.translate.serverOff") : t("info.translate.serverAsk")}
+            trailing={<Switch checked={server === true} onChange={toggleServer} label={t("info.translate.server")} />}
+            chevron={false}
+            onClick={() => toggleServer(server !== true)}
+          />
         </Group>
         <section aria-labelledby="translate-tips">
           <SectionLabel id="translate-tips" className="px-1">{t("info.translate.tipsTitle")}</SectionLabel>

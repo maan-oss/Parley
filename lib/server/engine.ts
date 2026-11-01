@@ -196,7 +196,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
-const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "tone", "vibrate"]);
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -1732,6 +1732,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       for (const key of Object.keys(patch)) if (!CHAT_PATCH_KEYS.has(key)) delete (patch as Record<string, unknown>)[key];
       // A bubble style is one of the presets (lib/bubbles.ts), or "default" for the one in Settings.
       if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleChoice(patch.bubble)) delete patch.bubble;
+      // The answer about translating on Parley's server is a plain yes or no.
+      if (patch.serverTranslate !== undefined && typeof patch.serverTranslate !== "boolean") delete patch.serverTranslate;
       await send(actor, [{ ...op, patch }], clientId);
       return { ok: true };
     }

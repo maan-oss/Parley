@@ -204,4 +204,19 @@ export const en = {
   "translate.same": "This message is already in {language}.",
   "translate.autoTitle": "Translate new messages",
   "translate.autoText": "Messages from others in this chat appear in {language} as they arrive. Only you see the translation.",
+  // Where a translation was made, in the line over it.
+  "translate.labelPhone": "Translated to {language} on this phone",
+  "translate.labelDevice": "Translated to {language} on this device",
+  "translate.labelServer": "Translated to {language} by Parley’s server",
+  // A language's model downloading for translating on the device.
+  "translate.downloading": "Getting {language} ready on this device…",
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}",
+  "translate.downloadingPhone": "Getting {language} ready on this phone…",
+  // The browser gets a language ready only after a tap.
+  "translate.tapToStart": "Translate to {language} on this device",
+  // Asked once per chat, before a message's words go to Parley's server for translating.
+  "translate.serverTitle": "Translate with Parley’s server?",
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.",
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.",
+  "translate.notNow": "Not now",
 } satisfies Messages;

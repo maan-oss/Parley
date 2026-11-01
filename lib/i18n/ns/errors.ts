@@ -54,6 +54,8 @@ export const en = {
   "meet.translateOff": "Translation isn’t set up on this Parley server.",
   "meet.translateLimit": "Too many translations at once. Wait a minute and try again.",
   "meet.translateTooLong": "This message is too long to translate.",
+  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.",
+  "meet.translateNotHere": "This device can’t translate this message’s language yet.",
   network: "Something went wrong. Check your connection and try again.",
   "auth.nameMissing": "Add your name.",
   "auth.handleInvalid": "Usernames use 3–24 letters, numbers, dots or underscores.",

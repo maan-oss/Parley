@@ -43,7 +43,7 @@ export type Op =
   | { type: "liveStop"; messageId: Id; at: number }
   // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
   | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
-  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "bubble" | "disappearing" | "unread" | "autoTranslate" | "tone" | "vibrate">> }
+  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "bubble" | "disappearing" | "unread" | "autoTranslate" | "serverTranslate" | "tone" | "vibrate">> }
   | { type: "read"; chatId: Id }
   | { type: "clear"; chatId: Id }
   | { type: "newChat"; chat: Chat; messages: Message[] }
