@@ -6,7 +6,7 @@ import * as motion from "motion/react-m";
 import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity } from "@/app/actions";
-import { hueFor, hueGradient } from "@/lib/look";
+import { hueFor, hueGradient } from "@/lib/hues";
 import type { Community } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
 import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion } from "./ui";

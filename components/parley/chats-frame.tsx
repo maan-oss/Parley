@@ -8,6 +8,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { isBroadcastId } from "@/lib/groups";
+import { setPageTheme } from "@/lib/theme";
 import { ChatList } from "./chat-list";
 import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
@@ -144,8 +145,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         animate={{ width: collapsed ? 0 : width }}
         transition={dragging ? { duration: 0 } : paneSpring}
         className={cn(
-          // Beside the chat pane the list is plain white, so it reads as its own panel rather than more cream.
-          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:bg-white",
+          // Beside the chat pane the list is plain white (the surface colour), so it reads as its own panel rather than more cream.
+          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:bg-surface",
           // The list's edge is on its end side: right in English, left in Arabic. (e2e/chat-list.mjs finds this
           // column by its md:border-r class, so the physical class stays, right-to-left swaps it, and a window
           // too narrow for two panes drops it.)
@@ -196,7 +197,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               box, mirrored for right-to-left, so the pocket always opens into the chat. */}
           <div className="pointer-events-none absolute start-[2px] bottom-[72px] h-[90px] w-[45px] rtl:-scale-x-100" style={{ transformOrigin: "4px 50%" }}>
             <svg aria-hidden width="45" height="90" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible text-foreground/[0.07]">
-              <path d={PULL_FILL} className="fill-white" />
+              <path d={PULL_FILL} className="fill-surface" />
               <path d={PULL_LINE} fill="none" stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
             </svg>
             <button
@@ -245,17 +246,17 @@ function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolea
   const showInfo = info || push.both;
   // The info's code comes once the chat has settled, so it slides in drawn rather than filling in after.
   useEffect(() => whenIdle(loadInfo, 1500), []);
-  // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the chat header's white while
-  // the conversation is the screen, so the two read as one; with the info open, or the chat closed, it has the page's
-  // colour again.
+  // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the chat header's colour (white,
+  // or the raised grey at night) while the conversation is the screen, so the two read as one; with the info open, or the
+  // chat closed, it has the page's colour again. The head script paints a held bar, and again if the theme changes.
   useEffect(() => {
     if (split || info) return;
     const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
     metas.forEach((m) => {
       m.setAttribute("data-restore", m.content);
       m.setAttribute("data-held", "chat");
-      m.setAttribute("content", "#ffffff");
     });
+    setPageTheme();
     return () =>
       metas.forEach((m) => {
         m.setAttribute("content", m.getAttribute("data-restore") ?? m.content);

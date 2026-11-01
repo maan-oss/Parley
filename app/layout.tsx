@@ -47,7 +47,8 @@ import {
   Sora,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
-import { requestLanguage } from "@/lib/server/language";
+import { requestLanguage, requestTheme } from "@/lib/server/language";
+import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
 import { EARLY_TAP_SCRIPT } from "@/lib/early-taps";
 import { cookies, headers } from "next/headers";
@@ -176,16 +177,26 @@ const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  // On Android the keyboard makes the page shorter rather than sliding over it, as an app's does: the chat header stays on
-  // screen and the message box sits just above the keys (Chrome's default only shrinks the visible part and slides the
-  // whole page up under the status bar). Safari keeps its own way.
-  interactiveWidget: "resizes-content",
-  themeColor: "#f5f1e8",
-};
+// The browser's bar takes the page's colour in the theme the page is drawn in; for Automatic, the one that matches the phone.
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await requestTheme();
+  return {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    // On Android the keyboard makes the page shorter rather than sliding over it, as an app's does: the chat header stays on
+    // screen and the message box sits just above the keys (Chrome's default only shrinks the visible part and slides the
+    // whole page up under the status bar). Safari keeps its own way.
+    interactiveWidget: "resizes-content",
+    themeColor:
+      theme === "auto"
+        ? [
+            { media: "(prefers-color-scheme: light)", color: THEME_BAR.light },
+            { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark },
+          ]
+        : THEME_BAR[theme],
+  };
+}
 
 // The root reads the request (the session or the language cookie) so the very first paint is in the person's
 // language and direction. With Cache Components that blocks every route beneath it, which costs nothing here:
@@ -195,6 +206,9 @@ export const instant = false;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await requestLanguage();
+  // Dark is drawn from the server when the choice is known to be dark. Automatic is settled by THEME_SCRIPT before the
+  // first paint, since only the browser knows the phone's setting (lib/theme.ts).
+  const theme = await requestTheme();
   await loadLanguage(lang);
   // English is already in the browser's bundle. Any other language's words come with the page, so it's drawn in that
   // language at once.
@@ -209,11 +223,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       dir={dir}
-      className={`${sora.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased`}
-      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: "light" } as CSSProperties}
+      className={`${sora.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
+      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light" } as CSSProperties}
+      data-theme={theme}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
       </head>

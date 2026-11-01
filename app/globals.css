@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* One theme: light, a warm cream like Claude's. Nothing adds the .dark class, so the dark: variants never apply,
-   and the device's own dark setting can't reach the app. */
+/* Two themes: light, a warm cream like Claude's, and dark, the same app at night: a warm near-black, never a blue-grey,
+   with the ink accent turned to ivory. Settings → Appearance picks Light, Dark or Automatic (lib/theme.ts), which puts the
+   `dark` class on <html>; the dark: variants and the :root.dark tokens below follow it. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -48,6 +49,9 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-destructive-foreground: var(--destructive-foreground);
+  /* A surface that is white in the light theme (the message box, a chip, a card on the chat's background) and a raised warm
+     grey in the dark one. */
+  --color-surface: var(--surface);
 
   /* Layout. Below `split` (900px) the chat list and the conversation are one screen each, as on a phone,
      with the rail still at the side from md (768px). From `trio` (1260px) a chat's info sits beside the
@@ -131,6 +135,65 @@
   --metal-text: #f5f1e8;
   --chrome-fill: #fbf8f2;
   --logo: #000000;
+  --surface: #ffffff;
+}
+
+/* Dark: the same app at night. A warm near-black page, surfaces a step lighter each, warm ivory words. The accent is still
+   the ink, turned over: the primary controls are a light metal (ivory with ink words), as the sent bubbles are ivory. Glass is
+   a dark warm tint with a faint light top edge. */
+:root.dark {
+  --background: #141311;
+  --foreground: #f2ede3;
+  --card: #1c1a17;
+  --card-foreground: #f2ede3;
+  --popover: #23211d;
+  --popover-foreground: #f2ede3;
+  --primary: #f2ede3;
+  --primary-foreground: #1a1916;
+  --secondary: #2a2723;
+  --secondary-foreground: #f2ede3;
+  --muted: #262420;
+  --muted-foreground: #a59e91;
+  --accent: #2a2723;
+  --accent-foreground: #f2ede3;
+  --destructive: #f2836f;
+  --destructive-foreground: #1a1916;
+  --border: #34312b;
+  --input: #3d3932;
+  --ring: #958e80;
+  --dusk: #f2ede3;
+  --chart-1: #f2ede3;
+  --chart-2: #a59e91;
+  --chart-3: #7a7468;
+  --chart-4: #4d4840;
+  --chart-5: #2e2b26;
+  --sidebar: #1a1815;
+  --sidebar-foreground: #f2ede3;
+  --sidebar-primary: #f2ede3;
+  --sidebar-primary-foreground: #1a1916;
+  --sidebar-accent: #2a2723;
+  --sidebar-accent-foreground: #f2ede3;
+  --sidebar-border: #2e2b26;
+  --sidebar-ring: #958e80;
+  --sheen: #1d1b17;
+  --glass: rgb(38 36 32 / 0.72);
+  --glass-edge: rgb(255 248 235 / 0.07);
+  --glass-line: rgb(242 237 227 / 0.09);
+  --glass-shadow: rgb(0 0 0 / 0.65);
+  --metal-top: #fffcf5;
+  --metal-mid: #ece6da;
+  --metal-bottom: #cdc6b7;
+  --metal-text: #1f1d1a;
+  --chrome-fill: #1f1d1a;
+  --logo: #f2ede3;
+  --surface: #23211d;
+}
+
+/* While the theme changes, every colour changes at once: nothing fades through the other theme's colours (lib/theme.ts). */
+html[data-theme-switch] *,
+html[data-theme-switch] *::before,
+html[data-theme-switch] *::after {
+  transition: none !important;
 }
 
 /* Message bubbles, flat like TikTok's direct messages: a white card received, a bright sent colour, big round corners. The colours and the
@@ -273,6 +336,102 @@
   --bubble-out-shadow: 0 2px 6px rgb(47 107 82 / 0.22);
 }
 
+/* The sent colour "Default" picks (DEFAULT_BUBBLE_COLOUR, lib/bubbles.ts) is the ink, the app's accent: ivory in the dark. */
+:root {
+  --ink-bubble: #1f1d1a;
+  --ink-bubble-text: #ffffff;
+  --ink-bubble-read: #cfe9ff;
+  /* What a card or a button inside one of your own bubbles is washed in: the bubble's own words' colour, so it shows on the
+     ink (white) and on the ivory (ink) alike. */
+  --bubble-out-wash: #ffffff;
+}
+:root.dark {
+  --ink-bubble: #f2ede3;
+  --ink-bubble-text: #1f1d1a;
+  --ink-bubble-read: #2f5fb3;
+}
+
+/* Bubbles at night: the received ones a raised warm grey with a faint light edge, the sent ones as their style draws them,
+   with the ink turned to ivory. Every style keeps its words at 4.5:1 or better. */
+.dark,
+.dark [data-chat-bubble] {
+  --bubble-in: #262420;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.05);
+  --bubble-out-wash: var(--bubble-out-text);
+}
+.dark [data-chat-bubble="soft"] {
+  --bubble-in-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+  --bubble-out-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+}
+.dark [data-chat-bubble="outline"] {
+  --bubble-in: var(--background);
+  --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.3);
+  --read-on-out: #8fb0ff;
+}
+.dark [data-chat-bubble="glass"] {
+  --bubble-in: rgb(255 248 235 / 0.08);
+  --bubble-out: rgb(242 237 227 / 0.86);
+  --bubble-out-text: #1f1d1a;
+  --read-on-out: #2f5fb3;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.1), 0 6px 18px rgb(0 0 0 / 0.2);
+  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
+}
+.dark [data-chat-bubble="sharp"] {
+  --bubble-out: #ebe5d8;
+  --bubble-out-text: #1f1d1a;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.14);
+}
+.dark [data-chat-bubble="pill"] {
+  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.dark [data-chat-bubble="plain"] {
+  --bubble-out: #f2ede3;
+  --bubble-out-text: #1f1d1a;
+  --read-on-out: #2f5fb3;
+  --bubble-out-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+.dark [data-chat-bubble="sticker"] {
+  --bubble-out-text: #1f1d1a;
+  --bubble-in-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.75), 2px 2px 0 rgb(242 237 227 / 0.75);
+  --bubble-out-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.75), 2px 2px 0 rgb(242 237 227 / 0.75);
+}
+.dark [data-chat-bubble="pop"] {
+  --bubble-in-shadow: 0 3px 0 #0b0a09;
+}
+.dark [data-chat-bubble="neon"] {
+  --bubble-in-shadow: inset 0 0 0 1.5px #7b5cff, 0 0 12px rgb(123 92 255 / 0.35);
+}
+.dark [data-chat-bubble="candy"] {
+  --bubble-in-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.dark [data-chat-bubble="forest"] {
+  --bubble-in: #1d2a22;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(155 227 191 / 0.12);
+}
+
+/* The colours of a payment's state, in a sent bubble and in a received one: the light ones on the ink, the deep ones on the
+   white, and the other way round at night. */
+:root {
+  --tone-good-out: #8ee3ae;
+  --tone-good-in: #13804b;
+  --tone-wait-out: #f5cf86;
+  --tone-wait-in: #9a6200;
+  --tone-bad-out: #ffb59f;
+  --tone-bad-in: var(--danger);
+  --tone-bar-out: #8ee3ae;
+  --tone-bar-in: #1d9a57;
+}
+:root.dark {
+  --tone-good-out: #13804b;
+  --tone-good-in: #8ee3ae;
+  --tone-wait-out: #8a5800;
+  --tone-wait-in: #f5cf86;
+  --tone-bad-out: #b4401f;
+  --tone-bad-in: var(--danger);
+  --tone-bar-out: #1d9a57;
+  --tone-bar-in: #8ee3ae;
+}
+
 /* A picked colour for the sent bubbles fades into the new one: lib/bubbles.ts sets these on the chat's stage. They are
    registered as colours, so the browser can blend them (a plain variable would jump). */
 @property --bubble-out {
@@ -328,6 +487,15 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-sand: #efdfc0;
   --wp-pearl: #e9e9f2;
   --wp-photo-dim: transparent;
+  /* A theme's tint for the sent bubbles that match it (lib/look.ts tint), and the words and read ticks on it. */
+  --tint-l: 0.9;
+  --tint-c: 0.06;
+  --tint-text: var(--foreground);
+  --tint-read: #2f5fb3;
+  /* A custom colour's wash (lib/look.ts customWallpaper): its lightness times k, plus b, at chroma c. */
+  --wash-k: 1;
+  --wash-b: 0%;
+  --wash-c: 0.045;
 }
 :root.dark {
   --wp-sage: #1c241c;
@@ -347,6 +515,13 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-sand: #2b2412;
   --wp-pearl: #1c1d2a;
   --wp-photo-dim: rgb(0 0 0 / 0.38);
+  --tint-l: 0.4;
+  --tint-c: 0.05;
+  --tint-text: #f2ede3;
+  --tint-read: #9bb8ff;
+  --wash-k: 0.8;
+  --wash-b: -56%;
+  --wash-c: 0.03;
 }
 
 @layer base {
@@ -517,9 +692,9 @@ textarea:-webkit-autofill {
 :root.dark {
   --read: #7ea2ff;
   --read-text: #10131a;
-  --glass-strong: rgb(40 40 40 / 0.86);
-  --swipe-pin: #5b5b5b;
-  --swipe-mute: #474747;
+  --glass-strong: rgb(36 34 30 / 0.9);
+  --swipe-pin: #5f5950;
+  --swipe-mute: #48433c;
 }
 
 /* The text size setting. Message text, the chat list and the composer are set in rem so they follow it. */
@@ -542,6 +717,10 @@ html[data-reduce-motion="true"] *::after {
 html[data-power-save="true"] {
   --glass: rgb(249 246 239);
   --glass-strong: #fbf8f2;
+}
+html[data-power-save="true"].dark {
+  --glass: rgb(33 31 28);
+  --glass-strong: #24221e;
 }
 html[data-power-save="true"] *,
 html[data-power-save="true"] *::before,

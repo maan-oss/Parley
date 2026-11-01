@@ -741,4 +741,6 @@ export const af: Translation<typeof en> = {
   "security.title": "Security", // en
   "security.notify": "Security notifications", // en
   "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.", // en
+  "appearance.themeAuto": "Automatic", // en
+  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.", // en
 };

@@ -5,6 +5,8 @@
 // printed. Every colour but the last carries white words at 4.5:1 or better (the lightest point of its wash
 // included); the last is light, for dark words. The order is the row of swatches in the composer.
 import type { CSSProperties } from "react";
+// A chat's colour (CHAT_HUES, hueFor, hueGradient) is in lib/hues.ts, apart from everything here, so the app's first load
+// doesn't carry the wallpapers and the status looks. This file imports nothing at run time: e2e/looks.mjs reads it in Node.
 
 const STATUS_COLORS = {
   teal: "#0b7a70",
@@ -311,7 +313,8 @@ const COLOUR_HUE: Record<(typeof WALLPAPER_COLOR_IDS)[number], number> = {
 };
 const solid = (id: string) => `linear-gradient(var(--wp-${id}), var(--wp-${id}))`;
 // A light tint of a hue, with dark text on it: the outgoing bubble that matches a pale theme, as WhatsApp's pale green does.
-const tint = (hue: number) => `oklch(0.9 0.06 ${hue})`;
+// At night it is a deep shade of the hue with ivory words instead (--tint-*, app/globals.css), as WhatsApp's deep green is.
+const tint = (hue: number) => `oklch(var(--tint-l) var(--tint-c) ${hue})`;
 
 // ----- Artwork -----
 // Real illustrations and pictures, shipped in public/wallpapers, drawn as they are so their colours show. No veil: the bars and
@@ -319,8 +322,9 @@ const tint = (hue: number) => `oklch(0.9 0.06 ${hue})`;
 // Each picture is a WebP at most 1440 px wide (enough for a phone's screen at full sharpness), and has a 240 px copy in
 // public/wallpapers/thumbs for the theme sheet's small tiles, so opening the sheet fetches a few kilobytes a tile rather
 // than every full picture. The full-size originals are in design/wallpapers.
-const artwork = (file: string) => `url("/wallpapers/${file}.webp") center / cover no-repeat`;
-const PICTURE = /^url\("\/wallpapers\/([a-z0-9-]+)\.webp"\)/;
+// At night a picture takes the same dimming as a photo of the person's own (--wp-photo-dim, transparent in the light theme).
+const artwork = (file: string) => `linear-gradient(var(--wp-photo-dim), var(--wp-photo-dim)), url("/wallpapers/${file}.webp") center / cover no-repeat`;
+const PICTURE = /url\("\/wallpapers\/([a-z0-9-]+)\.webp"\)/;
 
 // How a theme draws in a small tile: its own preview, the small copy of its picture, or else the theme itself.
 export function wallpaperTile(w: Wallpaper): string {
@@ -408,8 +412,10 @@ export function customParts(id: string | undefined): { hue: number; light: numbe
   return { hue, light };
 }
 
+// At night the wash keeps its hue and its order of brightness, deep enough to sit under the dark theme's bubbles
+// (--wash-*, app/globals.css: the light theme's values leave it as it is).
 function customWallpaper(id: string, hue: number, light: number): Wallpaper {
-  const wash = `oklch(${light}% 0.045 ${hue})`;
+  const wash = `oklch(calc(${light}% * var(--wash-k) + var(--wash-b)) var(--wash-c) ${hue})`;
   return { id, label: "Custom", css: `linear-gradient(${wash}, ${wash})`, accent: tint(hue) };
 }
 
@@ -496,8 +502,13 @@ const LEGACY_WALLPAPERS: Wallpaper[] = [
   },
 ];
 
-// A photo of the person's own as a chat theme is saved as "photo:<media id>" (an upload from components/parley/upload.ts).
+// A photo of the person's own as a chat theme is saved as "photo:<media id>" (an upload from components/parley/upload.ts). The
+// same check is in lib/hues.ts for the first load (lib/defaults.ts); this one is for the wallpapers here and the server.
 const PHOTO_WALLPAPER = /^photo:([A-Za-z0-9_-]{8,64})$/;
+
+export function isPhotoWallpaper(id: unknown): id is string {
+  return typeof id === "string" && PHOTO_WALLPAPER.test(id);
+}
 
 export function photoWallpaperId(mediaId: string): string {
   return `photo:${mediaId}`;
@@ -509,9 +520,6 @@ export function wallpaperPhoto(id: string | undefined): string | null {
   return m ? `/media/${m[1]}` : null;
 }
 
-export function isPhotoWallpaper(id: unknown): id is string {
-  return typeof id === "string" && PHOTO_WALLPAPER.test(id);
-}
 
 // The person's photos as chat themes, in the order they were added: the saved list, then any photo a chat or Settings
 // already uses (a photo from before the list existed), so none is lost.
@@ -540,20 +548,7 @@ export function findWallpaper(id: string | undefined): Wallpaper | undefined {
 export function bubbleAccentStyle(wall: Wallpaper | undefined): CSSProperties | undefined {
   if (!wall?.accent) return undefined;
   // Read ticks are drawn in a deep blue on the pale tint (the soft and outline styles do the same).
-  return { "--bubble-out": wall.accent, "--bubble-out-text": "var(--foreground)", "--read-on-out": "#2f5fb3" } as CSSProperties;
+  return { "--bubble-out": wall.accent, "--bubble-out-text": "var(--tint-text)", "--read-on-out": "var(--tint-read)" } as CSSProperties;
 }
 
 export const EMOJI_QUICK = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
-
-export const CHAT_HUES = [24, 200, 330, 150, 280, 15, 230, 60, 120, 300, 170];
-
-export function hueGradient(hue: number) {
-  return `linear-gradient(135deg, hsl(${hue} 70% 62%), hsl(${(hue + 40) % 360} 65% 42%))`;
-}
-
-// A stable colour for a new group or community, picked from its name (so nothing random happens during render).
-export function hueFor(name: string): number {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return CHAT_HUES[h % CHAT_HUES.length];
-}

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/look";
+import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { linkPieces } from "@/lib/channel-text";
 

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
+import { setPageTheme } from "@/lib/theme";
 import { useOffline } from "next/offline";
 import { keepUnsent, reduce, type Op } from "@/lib/ops";
 import { mergeSettings } from "@/lib/settings-merge";
@@ -1466,18 +1467,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     [act],
   );
 
-  // The app is white only. An account still saved on the old dark choice moves to light, once, when Parley opens.
-  // The device's own setting is never read.
-  const themeSettled = useRef(false);
+  // The theme (Settings → Appearance): Light, Dark, or Automatic, which follows the phone while Parley is open. The head
+  // script drew the first paint in it already and follows the phone (lib/theme.ts); this keeps the page in step when the
+  // choice changes, here or on another device.
+  const theme = state.settings.theme;
   useEffect(() => {
-    if (themeSettled.current) return;
-    themeSettled.current = true;
-    if (stateRef.current.settings.theme !== "light") act({ type: "settings", patch: { theme: "light" } });
-  }, [act]);
-
-  useEffect(() => {
-    paintTheme();
-  }, []);
+    setPageTheme(theme);
+  }, [theme]);
 
   // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
   // Power saving also draws the glass solid (app/globals.css, data-power-save).
@@ -1723,34 +1719,6 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       </PrefsCtx.Provider>
     </Ctx.Provider>
   );
-}
-
-// Paints the page light, the only theme, and the browser's own bar (a phone's address bar, an installed app's title
-// bar) to match. A dark choice saved on this device before is cleared, so nothing reads it again.
-function paintTheme() {
-  const root = document.documentElement;
-  // Changed only when it isn't so already (the page comes light): a change here restyles the whole page.
-  if (root.classList.contains("dark")) root.classList.remove("dark");
-  if (root.style.colorScheme !== "light") root.style.colorScheme = "light";
-  try {
-    localStorage.removeItem("parley.theme");
-  } catch {
-    // Private windows have no storage to clear.
-  }
-  // Read once the first screen is up: a computed style read as the app starts makes the browser style the whole page
-  // before it can show any of it.
-  // A screen holding the bar in its own colour (an open chat on a phone, thread.tsx) keeps it: the page's colour is noted
-  // for when it lets go.
-  const paintBar = () => {
-    const bar = getComputedStyle(root).getPropertyValue("--background").trim();
-    if (!bar) return;
-    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-      if (meta.dataset.held) meta.dataset.restore = bar;
-      else meta.content = bar;
-    }
-  };
-  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(paintBar, { timeout: 3000 });
-  else window.setTimeout(paintBar, 500);
 }
 
 // A toast stays about four seconds (longer for a long one), at most three at a time, the newest at the foot.

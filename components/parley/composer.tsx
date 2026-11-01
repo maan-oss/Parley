@@ -10,7 +10,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
 import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/look";
+import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
 import type { AlbumItem, Chat, Id, MediaQuality, Message, Meta, User } from "@/lib/types";
@@ -1407,7 +1407,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={spring}
-                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-white text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-90"
+                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-90"
               >
                 <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-150 ease-out", panel === "attach" && "rotate-45")} />
               </motion.button>
@@ -1417,7 +1417,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
           <div
             data-composer-pill
-            className={cn("relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] bg-white p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]", voiceBusy ? "items-center" : "items-end")}
+            className={cn("relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]", voiceBusy ? "items-center" : "items-end")}
           >
             {holding ? (
               <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />

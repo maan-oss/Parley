@@ -741,4 +741,6 @@ export const fr: Translation<typeof en> = {
   "security.title": "Sécurité",
   "security.notify": "Notifications de sécurité",
   "security.notifySub": "Les alertes de nouvelle connexion ne sont pas encore envoyées. Votre choix est enregistré pour quand elles le seront.",
+  "appearance.themeAuto": "Automatique",
+  "appearance.themeNote": "Automatique suit le réglage clair ou sombre de votre téléphone.",
 };

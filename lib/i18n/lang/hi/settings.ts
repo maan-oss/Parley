@@ -741,4 +741,6 @@ export const hi: Translation<typeof en> = {
   "security.title": "सुरक्षा",
   "security.notify": "सुरक्षा सूचनाएँ",
   "security.notifySub": "नए साइन-इन की सूचनाएँ अभी नहीं भेजी जातीं। आपकी पसंद सहेज ली गई है, ताकि वे भेजी जाने पर लागू हो।",
+  "appearance.themeAuto": "अपने-आप",
+  "appearance.themeNote": "अपने-आप चुनने पर Parley आपके फ़ोन की लाइट या डार्क सेटिंग के साथ चलता है।",
 };

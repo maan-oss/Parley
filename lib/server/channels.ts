@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { takeTurn } from "./security";
 import { failure, type Failure } from "../i18n/errors";
-import { hueFor } from "../look";
+import { hueFor } from "../hues";
 import {
   CHANNEL_DESCRIPTION_MAX,
   CHANNEL_FEED_LIMIT,

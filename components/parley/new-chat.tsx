@@ -6,7 +6,7 @@ import * as motion from "motion/react-m";
 import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
-import { hueFor } from "@/lib/look";
+import { hueFor } from "@/lib/hues";
 import type { User } from "@/lib/types";
 import { findByNumbers, newGroup, openDirect } from "@/app/actions";
 import { isNativeShell } from "@/lib/native/files";

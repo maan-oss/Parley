@@ -88,7 +88,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
       >
         <Tail mine={mine} />
         <button type="button" onClick={callBack} aria-label={`${title}. ${sub}`} className="flex w-full items-center gap-3 rounded-[inherit] px-3 py-2.5 text-start">
-          <span className={cn("relative grid size-10 shrink-0 place-items-center rounded-full", missed ? "bg-(--danger)/12 text-(--danger)" : mine ? "bg-white/15" : "bg-foreground/[0.06] text-muted-foreground")}>
+          <span className={cn("relative grid size-10 shrink-0 place-items-center rounded-full", missed ? "bg-(--danger)/12 text-(--danger)" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.06] text-muted-foreground")}>
             <Icon size={19} strokeWidth={2} aria-hidden />
             {!missed && <Arrow size={12} strokeWidth={2.6} className={cn("absolute -end-0.5 -bottom-0.5 rounded-full p-[1px]", mine ? "bg-(--bubble-out)" : "bg-(--bubble-in)", call.result === "answered" ? "text-(--fresh-ink)" : "text-(--danger)")} aria-hidden />}
           </span>
@@ -101,7 +101,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
           </span>
         </button>
         {unanswered && call.result !== "declined" && (
-          <button type="button" onClick={() => onRecord(video ? "video" : "voice")} className={cn("block w-full border-t px-3 py-2.5 text-center text-[14.5px] font-semibold", mine ? "border-white/15 text-(--bubble-out-text)" : "border-foreground/[0.08] text-(--fresh-ink)")}>
+          <button type="button" onClick={() => onRecord(video ? "video" : "voice")} className={cn("block w-full border-t px-3 py-2.5 text-center text-[14.5px] font-semibold", mine ? "border-(--bubble-out-wash)/15 text-(--bubble-out-text)" : "border-foreground/[0.08] text-(--fresh-ink)")}>
             {video ? t("calls.end.recordVideo") : t("calls.end.recordVoice")}
           </button>
         )}

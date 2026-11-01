@@ -744,4 +744,6 @@ export const gu: Translation<typeof en> = {
   "security.title": "સુરક્ષા",
   "security.notify": "સુરક્ષા સૂચનાઓ",
   "security.notifySub": "નવા સાઇન-ઇનની ઍલર્ટ હજી મોકલાતી નથી. તમારી પસંદ સાચવેલી છે, જેથી તે મોકલાય ત્યારે લાગુ થાય.",
+  "appearance.themeAuto": "આપમેળે",
+  "appearance.themeNote": "આપમેળે પસંદ કરવાથી Parley તમારા ફોનના લાઇટ કે ડાર્ક સેટિંગ પ્રમાણે ચાલે છે.",
 };

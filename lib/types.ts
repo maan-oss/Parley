@@ -23,8 +23,8 @@ export type Ticks = "sending" | "sent" | "delivered" | "read";
 export type ChatKind = "direct" | "group" | "announcement";
 export type CallMedia = "voice" | "video";
 export type CallResult = "answered" | "missed" | "declined";
-// The app is white only, so light is the one theme.
-export type ThemeMode = "light";
+// Light, Dark, or Automatic, which follows the phone's own setting (lib/theme.ts). Light is the default.
+export type ThemeMode = "light" | "dark" | "auto";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
 export type ToneName = "glass" | "pop" | "chime" | "drop" | "silent";

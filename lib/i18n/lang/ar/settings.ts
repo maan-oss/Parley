@@ -763,4 +763,6 @@ export const ar: Translation<typeof en> = {
   "security.title": "الأمان",
   "security.notify": "إشعارات الأمان",
   "security.notifySub": "لا تُرسَل تنبيهات تسجيل الدخول الجديد بعد. يُحفظ اختيارك ليُطبَّق عند إرسالها.",
+  "appearance.themeAuto": "تلقائي",
+  "appearance.themeNote": "مع «تلقائي» يتبع Parley الوضع الفاتح أو الداكن في هاتفك.",
 };

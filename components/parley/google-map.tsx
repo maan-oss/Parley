@@ -102,7 +102,7 @@ export function GoogleMap({
     <div
       aria-hidden
       className={cn(
-        "relative isolate h-[132px] overflow-hidden rounded-[14px] bg-[#f1eee8] transition-[filter] duration-500",
+        "relative isolate h-[132px] overflow-hidden rounded-[14px] bg-[#f1eee8] transition-[filter] dark:bg-[#24221e] duration-500",
         !interactive && "pointer-events-none",
         dim && "grayscale-[0.85]",
         className,

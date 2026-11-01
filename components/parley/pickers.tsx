@@ -494,7 +494,7 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
     >
       <span
         style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${hex}`)}
-        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.94]"
+        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.94] dark:shadow-[inset_0_0_0_1px_rgb(255_248_235/0.1)]"
       >
         {on && (
           <>

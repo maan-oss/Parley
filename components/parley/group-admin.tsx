@@ -4,7 +4,7 @@ import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Link2, MessageSquare, Pencil, Tag, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { hueFor } from "@/lib/look";
+import { hueFor } from "@/lib/hues";
 import { groupPermissions, type GroupAction } from "@/lib/groups";
 import type { Chat, GroupWho } from "@/lib/types";
 import { inviteRefused } from "@/app/actions";

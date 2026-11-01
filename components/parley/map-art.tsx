@@ -102,7 +102,7 @@ export function MapArt({ id, seed, dim = false, className, children }: { id: str
   return (
     <div
       className={cn(
-        "relative isolate h-[132px] overflow-hidden rounded-[14px] bg-[#f1eee8] transition-[filter] duration-500 dark:bg-[#262b2f]",
+        "relative isolate h-[132px] overflow-hidden rounded-[14px] bg-[#f1eee8] transition-[filter] duration-500 dark:bg-[#252320]",
         dim && "grayscale-[0.85]",
         className,
       )}
@@ -120,7 +120,7 @@ export function MapArt({ id, seed, dim = false, className, children }: { id: str
       >
         {/* Land first: the blocks between the streets, a shade deeper than the pavement around them, and the parks. */}
         <g transform={turn}>
-          <g className="fill-[#e5e0d5] dark:fill-[#2d3338]">
+          <g className="fill-[#e5e0d5] dark:fill-[#2c2925]">
             {plan.xs.slice(0, -1).flatMap((x, i) =>
               plan.ys.slice(0, -1).map((y, j) => <rect key={`b${i}-${j}`} x={x + 5} y={y + 5} width={plan.xs[i + 1] - x - 10} height={plan.ys[j + 1] - y - 10} rx={3} />),
             )}
@@ -137,7 +137,7 @@ export function MapArt({ id, seed, dim = false, className, children }: { id: str
           </>
         )}
         <g transform={turn}>
-          <g strokeLinecap="butt" className="stroke-white dark:stroke-[#3b434a]" strokeWidth={6}>
+          <g strokeLinecap="butt" className="stroke-white dark:stroke-[#3a3631]" strokeWidth={6}>
             {plan.xs.map((x) => (
               <line key={`x${x}`} x1={x} y1={cy - far} x2={x} y2={cy + far} />
             ))}
@@ -156,8 +156,8 @@ export function MapArt({ id, seed, dim = false, className, children }: { id: str
         {plan.water.kind === "lake" && (
           <ellipse cx={plan.water.cx} cy={plan.water.cy} rx={plan.water.rx} ry={plan.water.ry} transform={`rotate(${plan.water.turn} ${plan.water.cx} ${plan.water.cy})`} className="fill-[#a9cde2] stroke-[#d3e3ea] dark:fill-[#1c3a4f] dark:stroke-[#22343f]" strokeWidth={5} />
         )}
-        <path d={plan.road} fill="none" strokeWidth={11} strokeLinecap="round" className="stroke-[#d9d3c6] dark:stroke-[#2c3237]" />
-        <path d={plan.road} fill="none" strokeWidth={8} strokeLinecap="round" className="stroke-white dark:stroke-[#434c54]" />
+        <path d={plan.road} fill="none" strokeWidth={11} strokeLinecap="round" className="stroke-[#d9d3c6] dark:stroke-[#2b2824]" />
+        <path d={plan.road} fill="none" strokeWidth={8} strokeLinecap="round" className="stroke-white dark:stroke-[#45403a]" />
       </motion.svg>
       {/* A soft light over the drawing, so it reads as a surface rather than flat paper. */}
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgb(255_255_255/0.18),transparent_60%)] dark:bg-[radial-gradient(120%_90%_at_50%_0%,rgb(255_255_255/0.04),transparent_60%)]" />

@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, Copy, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/look";
+import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { copyToClipboard } from "@/lib/clipboard";
 import { useApp, useToastList } from "./provider";
@@ -585,7 +585,8 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
     >
       <motion.span
         aria-hidden
-        className="absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]"
+        // At night the switch turns over as the accent does: on, an ivory track with an ink knob.
+        className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", checked && "dark:bg-(--metal-text)")}
         initial={false}
         animate={{ x: dir === "rtl" ? -travel : travel, width }}
         transition={reduce ? { duration: 0 } : spring}

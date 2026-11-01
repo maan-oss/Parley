@@ -63,10 +63,14 @@ function textOn(hex: string): string {
   return lum > 0.4 ? "#1d1b18" : "#ffffff";
 }
 
-// The variables a picked colour sets on the stage: the sent bubble, its text, and the read ticks.
+// The variables a picked colour sets on the stage: the sent bubble, its text, and the read ticks. The ink is the app's accent,
+// so it follows the theme as the accent does (ivory with ink words in the dark, app/globals.css --ink-bubble).
 export function bubbleColourStyle(choice: BubbleChoice | string): CSSProperties | undefined {
   const colour = bubbleColour(choice);
   if (!colour) return undefined;
+  if (colour === DEFAULT_BUBBLE_COLOUR) {
+    return { "--bubble-out": "var(--ink-bubble)", "--bubble-out-text": "var(--ink-bubble-text)", "--read-on-out": "var(--ink-bubble-read)" } as CSSProperties;
+  }
   const text = textOn(colour);
   return {
     "--bubble-out": colour,

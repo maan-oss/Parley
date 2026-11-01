@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Trash2 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/look";
+import { hueGradient } from "@/lib/hues";
 import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";

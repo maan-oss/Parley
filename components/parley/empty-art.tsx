@@ -14,7 +14,8 @@ const FOCUS_TO = { opacity: 1, scale: 1, filter: "blur(0px)" };
 const FOCUS_IN = { duration: 0.7, ease: EASE };
 
 // Every empty screen has one hand-inked picture, in public/empty. Each is black ink on a transparent ground, so it sits
-// on the page as it is. There is no accent colour: the art is ink only, like the rest of the app.
+// on the page as it is. There is no accent colour: the art is ink only, like the rest of the app. At night the ink turns
+// over with the accent, to light warm strokes on the dark page.
 export type EmptyArtVariant =
   | "chats"
   | "calls"
@@ -86,7 +87,7 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
           draggable={false}
           onLoad={() => setLoaded(true)}
           onError={() => setBroken(true)}
-          className="block aspect-square h-auto w-full select-none"
+          className="block aspect-square h-auto w-full select-none dark:[filter:invert(0.93)_sepia(0.12)]"
         />
       )}
     </motion.span>

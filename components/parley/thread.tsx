@@ -939,7 +939,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-white! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
                 <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
                 <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tabular-nums" aria-live="polite">
@@ -953,7 +953,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-white! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
                 <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={23} className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
@@ -1176,7 +1176,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 );
                 // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "block w-fit max-w-[min(300px,100%)] rounded-[16px] bg-white px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
+                const look = "block w-fit max-w-[min(300px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
                 return sealed ? (
                   <button
                     type="button"
@@ -1198,7 +1198,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               // One section a day, so the day's label floats at the top while you scroll through that day.
               <div key={day.key} className="flex flex-col">
                 <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center" data-day>
-                  <span suppressHydrationWarning className="rounded-full bg-white px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
+                  <span suppressHydrationWarning className="rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
                     {format.dayLabel(day.at)}
                   </span>
                 </div>
@@ -1289,7 +1289,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.6, y: 12 }}
               transition={spring}
-              className="absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-white text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
+              className="absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}

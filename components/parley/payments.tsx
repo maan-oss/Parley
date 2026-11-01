@@ -198,7 +198,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
   if (!card) {
     return (
       <div className={cn("flex w-[288px] max-w-full flex-col")}>
-        <div className={cn("flex items-center gap-2 rounded-(--bubble-inner-radius) px-3.5 py-3",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", panelClassName)}>
+        <div className={cn("flex items-center gap-2 rounded-(--bubble-inner-radius) px-3.5 py-3",mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", panelClassName)}>
           <IndianRupee size={16} aria-hidden className="opacity-60" />
           <span className="text-[14px] opacity-75">{t("thread.preview.payment")}</span>
         </div>
@@ -273,14 +273,14 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
     launch(e);
   };
 
-  const panel = mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]";
+  const panel = mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]";
   const primary = cn(
     "hit-area relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[14px] font-semibold whitespace-nowrap transition-[transform,filter,background-color,opacity] duration-150 active:scale-[0.97] aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:pointer-events-none disabled:opacity-40",
     mine ? "metal-bright" : "metal-sheen",
   );
   const secondary = cn(
     "hit-area relative inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-full px-3 text-[14px] font-semibold whitespace-nowrap transition-[transform,background-color,opacity] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40",
-    mine ? "bg-white/[0.11] hover:bg-white/[0.16]" : "bg-foreground/[0.065] hover:bg-foreground/[0.1]",
+    mine ? "bg-(--bubble-out-wash)/[0.11] hover:bg-(--bubble-out-wash)/[0.16]" : "bg-foreground/[0.065] hover:bg-foreground/[0.1]",
   );
 
   // What this person can do here, as buttons under the card.
@@ -354,7 +354,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
       )}
       <div className={cn("rounded-(--bubble-inner-radius) px-3.5 pt-3 pb-3.5", panel,!stranger && panelClassName)}>
         <div className="flex items-center gap-2">
-          <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full", mine ? "bg-white/[0.14]" : "bg-foreground/[0.08]")}>
+          <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full", mine ? "bg-(--bubble-out-wash)/[0.14]" : "bg-foreground/[0.08]")}>
             <IndianRupee size={12.5} strokeWidth={2.4} />
           </span>
           <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold tracking-[0.01em] opacity-75">{label}</span>
@@ -382,7 +382,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
         <button
           type="button"
           onClick={() => setSheet("details")}
-          className={cn("hit-area relative -ms-0.5 rounded-full px-2 py-1 text-[12.5px] font-semibold transition-colors", mine ? "opacity-75 hover:bg-white/[0.08] hover:opacity-100" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground")}
+          className={cn("hit-area relative -ms-0.5 rounded-full px-2 py-1 text-[12.5px] font-semibold transition-colors", mine ? "opacity-75 hover:bg-(--bubble-out-wash)/[0.08] hover:opacity-100" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground")}
         >
           {t("thread.pay.details")}
         </button>
@@ -555,9 +555,9 @@ function StatusLine({ card, view, mine, state }: { card: PayCard; view: PayView;
       className={cn(
         "mt-3 flex items-start gap-1.5 text-[13px] leading-snug font-medium",
         tone === "muted" && "opacity-75",
-        tone === "good" && (mine ? "text-[#8ee3ae]" : "text-[#13804b]"),
-        tone === "wait" && (mine ? "text-[#f5cf86]" : "text-[#9a6200]"),
-        tone === "bad" && (mine ? "text-[#ffb59f]" : "text-(--danger)"),
+        tone === "good" && (mine ? "text-(--tone-good-out)" : "text-(--tone-good-in)"),
+        tone === "wait" && (mine ? "text-(--tone-wait-out)" : "text-(--tone-wait-in)"),
+        tone === "bad" && (mine ? "text-(--tone-bad-out)" : "text-(--tone-bad-in)"),
       )}
     >
       <Icon size={14} strokeWidth={2.2} className="mt-px shrink-0" aria-hidden />
@@ -578,7 +578,7 @@ function SplitRows({ view, state, mine, iAmPayee, live, onConfirm }: { view: Pay
         {view.cancelled ? t("thread.pay.status.cancelledSplit") : t("thread.pay.tally", { received: money(view.received), total: money(view.total) })}
       </p>
       <span className="mt-1.5 block h-[5px] overflow-hidden rounded-full bg-current/15">
-        <motion.span className={cn("block h-full rounded-full", mine ? "bg-[#8ee3ae]" : "bg-[#1d9a57]")} initial={false} animate={{ width: `${share * 100}%` }} transition={progressSpring} />
+        <motion.span className={cn("block h-full rounded-full", mine ? "bg-(--tone-bar-out)" : "bg-(--tone-bar-in)")} initial={false} animate={{ width: `${share * 100}%` }} transition={progressSpring} />
       </span>
       <ul role="list" className="mt-3 flex flex-col gap-2">
         {view.rows.map((r) => {
@@ -622,9 +622,9 @@ function RowChip({ state, mine }: { state: PayerRow["state"]; mine: boolean }) {
         "inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold",
         state === "due" && "opacity-55",
         state === "declined" && "opacity-55",
-        state === "received" && (mine ? "text-[#8ee3ae]" : "text-[#13804b]"),
-        state === "paid" && (mine ? "text-[#f5cf86]" : "text-[#9a6200]"),
-        state === "missing" && (mine ? "text-[#ffb59f]" : "text-(--danger)"),
+        state === "received" && (mine ? "text-(--tone-good-out)" : "text-(--tone-good-in)"),
+        state === "paid" && (mine ? "text-(--tone-wait-out)" : "text-(--tone-wait-in)"),
+        state === "missing" && (mine ? "text-(--tone-bad-out)" : "text-(--tone-bad-in)"),
       )}
     >
       {state === "received" && <CircleCheck size={12} strokeWidth={2.4} aria-hidden />}

@@ -749,4 +749,6 @@ export const en = {
   "security.title": "Security",
   "security.notify": "Security notifications",
   "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.",
+  "appearance.themeAuto": "Automatic",
+  "appearance.themeNote": "Automatic follows your phone’s light or dark setting.",
 } satisfies Messages;

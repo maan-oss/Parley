@@ -1875,14 +1875,28 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
 
 // ----- Appearance preferences -----
 
-// Everything about how the app looks and reads, in one place: the chat theme (its background and its bubble style), the text
-// size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that still name it.
+// Everything about how the app looks and reads, in one place: light or dark, the chat theme (its background and its bubble
+// style), the text size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that
+// still name it.
 function AppearanceSection() {
   const { s, set } = useSettings();
   const t = useT();
   const [wall, setWall] = useState(false);
   return (
     <Pad>
+      <Group title={t("settings.appearance.theme")} note={t("settings.appearance.themeNote")} plain>
+        <Segmented
+          id="app-theme"
+          label={t("settings.appearance.theme")}
+          options={[
+            { value: "light", label: t("settings.appearance.themeLight") },
+            { value: "dark", label: t("settings.appearance.themeDark") },
+            { value: "auto", label: t("settings.appearance.themeAuto") },
+          ]}
+          value={s.theme}
+          onChange={(v) => set({ theme: v })}
+        />
+      </Group>
       <Group>
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
       </Group>

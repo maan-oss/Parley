@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { one } from "./pg";
 import { cookieSecure, currentUserId } from "./accounts";
 import { DEFAULT_LANG, LANG_COOKIE, LANG_COOKIE_MAX_AGE, isLang, parseLang, type Lang } from "../i18n/languages";
+import { THEME_COOKIE, isThemeMode, parseTheme } from "../theme";
+import type { ThemeMode } from "../types";
 
 // The language an account has chosen. Accounts saved before languages existed read as English,
 // as they do in the browser (normaliseState in lib/defaults.ts).
@@ -12,15 +14,28 @@ export async function accountLanguage(userId: string): Promise<Lang> {
   return isLang(lang) ? lang : DEFAULT_LANG;
 }
 
-// The language this request is drawn in: the signed-in account's setting, else the choice made on the
-// welcome screen (the cookie), else English. The root layout uses it for <html lang dir> and the first paint,
-// so nothing flashes in English or left to right first.
-// Worked out once per request, however many places ask (the layout and its metadata both do).
-export const requestLanguage = cache(async (): Promise<Lang> => {
+// The language and theme this request is drawn in: the signed-in account's settings, else the choices this browser made
+// before (the cookies: the language picked on the welcome screen, the theme the app last drew in), else English and light.
+// The root layout uses them for <html lang dir class> and the first paint, so nothing flashes in English, left to right, or
+// in the other theme first. Worked out once per request, however many places ask (the layout, its metadata and its
+// viewport all do), from one read of the account.
+const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode }> => {
   const userId = await currentUserId();
-  if (userId) return await accountLanguage(userId);
-  return parseLang((await cookies()).get(LANG_COOKIE)?.value);
+  const jar = await cookies();
+  const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
+  if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme };
+  const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
+  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown } | null }).settings : undefined;
+  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme };
 });
+
+export async function requestLanguage(): Promise<Lang> {
+  return (await requestLook()).lang;
+}
+
+export async function requestTheme(): Promise<ThemeMode> {
+  return (await requestLook()).theme;
+}
 
 // Keeps the cookie in step with the account, so signing out leaves the welcome screen in the same language.
 // Server actions only: a cookie can't be set while a page renders. The browser writes the same cookie

@@ -18,7 +18,8 @@ import { EventReminderSheet, useEventReminder, useReminderFor } from "./reminder
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
-import { hueGradient, isLightStatus, statusBackground } from "@/lib/look";
+import { isLightStatus, statusBackground } from "@/lib/look";
+import { hueGradient } from "@/lib/hues";
 import { StickerArt, stickerName } from "./sticker-art";
 import { stickerLook, stickerSrc } from "@/lib/stickers";
 import { clock } from "@/lib/format";
@@ -817,7 +818,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
           {format.clock(m.createdAt)}
         </time>
-        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />)}
+        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b] dark:text-[#c2410c]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />)}
       </span>
     </span>
   );
@@ -1515,7 +1516,7 @@ function StatusQuoteCard({ quote, mine, state }: { quote: StatusQuote; mine: boo
   const Icon = quote.kind === "video" ? Video : quote.kind === "photo" ? Camera : quote.kind === "voice" ? Mic : null;
   const line = quote.question || quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : quote.kind === "voice" ? t("status.tile.voice") : "");
   return (
-    <div data-status-quote className={cn("mb-1.5 flex min-h-[54px] w-full min-w-[200px] items-stretch overflow-hidden rounded-[10px]", mine ? "bg-white/12" : "bg-foreground/[0.06]")}>
+    <div data-status-quote className={cn("mb-1.5 flex min-h-[54px] w-full min-w-[200px] items-stretch overflow-hidden rounded-[10px]", mine ? "bg-(--bubble-out-wash)/12" : "bg-foreground/[0.06]")}>
       <span className="w-[3px] shrink-0 rounded-full" style={{ background: hueGradient(state.users[quote.ownerId]?.hue ?? state.me.hue) }} />
       <span className="flex min-w-0 flex-1 flex-col justify-center px-2.5 py-1.5">
         <span className="block truncate text-[12.5px] font-semibold">{quote.question ? t("thread.statusAnswer", { name: owner }) : t("thread.statusQuote", { name: owner })}</span>
@@ -1538,7 +1539,7 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
   const owner = state.users[quote.ownerId]?.name.split(" ")[0] ?? t("thread.someone");
   const line = quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : quote.kind === "voice" ? t("status.tile.voice") : "");
   return (
-    <div data-status-mention-card className={cn("overflow-hidden rounded-(--bubble-inner-radius)",mine ? "bg-white/[0.09]" : "bg-foreground/[0.05]")}>
+    <div data-status-mention-card className={cn("overflow-hidden rounded-(--bubble-inner-radius)",mine ? "bg-(--bubble-out-wash)/[0.09]" : "bg-foreground/[0.05]")}>
       <div className="flex items-center gap-3 p-2">
         <StatusQuoteThumb quote={quote} className="h-[64px] w-[44px] rounded-[10px]" />
         <span className="min-w-0 flex-1">
@@ -1555,7 +1556,7 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
       </div>
       {!mine &&
         (live ? (
-          <div className={cn("grid grid-cols-2 border-t", mine ? "border-white/12" : "border-foreground/[0.08]")}>
+          <div className={cn("grid grid-cols-2 border-t", mine ? "border-(--bubble-out-wash)/12" : "border-foreground/[0.08]")}>
             <button type="button" onClick={() => router.push(`/updates?view=${encodeURIComponent(quote.id)}`)} className="flex h-10 items-center justify-center gap-1.5 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.05]">
               <Eye size={15} aria-hidden /> {t("thread.statusMention.view")}
             </button>
@@ -1667,7 +1668,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
     return (
       <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full p-[3px]">
         {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-        <div aria-busy className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
+        <div aria-busy className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
           <span className="size-12 shrink-0 animate-pulse rounded-full bg-current/10" />
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="h-3 w-3/5 animate-pulse rounded-full bg-current/10" />
@@ -1683,7 +1684,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
       <Bubble mine={mine} tail={tail} className="px-3 pt-2 pb-1.5">
         {header}
         <p className="flex items-center gap-3 py-1">
-          <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", mine ? "bg-white/12" : "bg-foreground/[0.06] text-muted-foreground")}>
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", mine ? "bg-(--bubble-out-wash)/12" : "bg-foreground/[0.06] text-muted-foreground")}>
             <UserPlus size={18} strokeWidth={1.8} aria-hidden />
           </span>
           <span className="text-[14px] opacity-75">{t("thread.contact.unavailable")}</span>
@@ -1695,13 +1696,13 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
   const self = c.id === state.me.id;
   const action = cn(
     "flex h-11 items-center justify-center gap-1.5 text-[14px] font-semibold transition-colors",
-    mine ? "hover:bg-white/[0.06] active:bg-white/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
   );
   return (
     // The action row runs to the bubble's bottom edge, so the bubble clips its corners rather than the row having its own.
     <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full overflow-hidden p-[3px] pb-0">
       {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-      <div data-contact-card className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
+      <div data-contact-card className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
         <Avatar name={c.name} hue={c.hue} photo={c.photo} size={48} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] leading-tight font-semibold">{c.name}</span>
@@ -2057,7 +2058,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
             onClick={() => setResults(true)}
             className={cn(
               "-mx-3 -mb-1.5 rounded-b-[18px] py-2.5 text-center text-[14px] font-semibold transition-colors",
-              mine ? "hover:bg-white/[0.06] active:bg-white/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+              mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
             )}
           >
             {t("thread.poll.viewVotes")}
@@ -2143,7 +2144,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const face = (
     <>
       <span
-        className={cn("group-hover/doc:-translate-y-0.5 relative grid h-[46px] w-[38px] shrink-0 place-items-center rounded-[9px] transition-transform duration-base", !kind && (mine ? "bg-white/15" : "metal"))}
+        className={cn("group-hover/doc:-translate-y-0.5 relative grid h-[46px] w-[38px] shrink-0 place-items-center rounded-[9px] transition-transform duration-base", !kind && (mine ? "bg-(--bubble-out-wash)/15" : "metal"))}
         style={kind ? { background: kind.color, color: "#fff" } : undefined}
       >
         <FileText size={19} strokeWidth={1.7} className={ext ? "-mt-3" : undefined} />
@@ -2154,7 +2155,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   );
   return (
     <div ref={nearRef} className="group/doc flex w-full max-w-[272px] min-w-0 flex-col">
-      <div className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", className)}>
+      <div className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1",mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a
             href={m.meta.src}
@@ -2166,7 +2167,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
               e.preventDefault();
               setViewing(true);
             }}
-            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-white/[0.06]" : "hover:bg-foreground/[0.04]")}
+            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-(--bubble-out-wash)/[0.06]" : "hover:bg-foreground/[0.04]")}
           >
             {face}
           </a>
@@ -2177,7 +2178,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
           <span className="me-1"><UploadRing value={out.progress} size={36} tone="bubble" onCancel={out.onCancel} /></span>
         ) : fetching && fetching.total > 0 ? (
           <span className="me-1">
-            <DownloadRing value={fetching.loaded / fetching.total} size={36} className={mine ? "bg-white/15 text-current ring-0 backdrop-blur-none" : "bg-foreground/[0.07] text-foreground ring-0 backdrop-blur-none"} onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
+            <DownloadRing value={fetching.loaded / fetching.total} size={36} className={mine ? "bg-(--bubble-out-wash)/15 text-current ring-0 backdrop-blur-none" : "bg-foreground/[0.07] text-foreground ring-0 backdrop-blur-none"} onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
           </span>
         ) : out?.error && retryable(out.error) ? (
           <span className="me-1"><RetryDisc size={36} tone="bubble" onRetry={out.onRetry} /></span>
@@ -2186,7 +2187,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
             href={m.meta.src}
             download={m.meta.name}
             aria-label={t("thread.doc.download")}
-            className={cn("me-1 grid size-9 shrink-0 place-items-center rounded-full transition-colors", mine ? "bg-white/15 hover:bg-white/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
+            className={cn("me-1 grid size-9 shrink-0 place-items-center rounded-full transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
           >
             <Download size={16} />
           </a>
@@ -2384,7 +2385,7 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
           type="button"
           onClick={toggle}
           aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")}
-          className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90", mine ? "bg-white/18 hover:bg-white/25" : "metal")}
+          className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90", mine ? "bg-(--bubble-out-wash)/18 hover:bg-(--bubble-out-wash)/25" : "metal")}
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span key={playing ? "pause" : "play"} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring} className="grid place-items-center">
@@ -2441,7 +2442,7 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.6, opacity: 0 }}
                 transition={spring}
-                className={cn("h-[26px] min-w-[40px] rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors", mine ? "bg-white/15 hover:bg-white/22" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]")}
+                className={cn("h-[26px] min-w-[40px] rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/22" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]")}
               >
                 <bdi dir="ltr">{format.number(speed)}×</bdi>
               </motion.button>
@@ -2762,7 +2763,7 @@ function Mention({ id, label, state, mine, onOpen }: { id: Id; label: string; st
   const everyone = id === EVERYONE;
   const hue = everyone ? state.users[state.me.id]?.hue ?? 0 : (state.users[id]?.hue ?? 0);
   const tone = mine ? "name-ink-bright" : "name-ink";
-  const lift = you || everyone ? (mine ? "bg-white/14" : "bg-[hsl(var(--nh)_70%_50%/0.13)] dark:bg-[hsl(var(--nh)_70%_60%/0.18)]") : "";
+  const lift = you || everyone ? (mine ? "bg-(--bubble-out-wash)/14" : "bg-[hsl(var(--nh)_70%_50%/0.13)] dark:bg-[hsl(var(--nh)_70%_60%/0.18)]") : "";
   const style = { "--nh": hue } as CSSProperties;
   if (you || everyone) {
     return (
@@ -2801,7 +2802,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       data-link-preview
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-colors",
-        mine ? "bg-white/[0.09] hover:bg-white/[0.14]" : "bg-foreground/[0.05] hover:bg-foreground/[0.08]",
+        mine ? "bg-(--bubble-out-wash)/[0.09] hover:bg-(--bubble-out-wash)/[0.14]" : "bg-foreground/[0.05] hover:bg-foreground/[0.08]",
         className,
       )}
     >
@@ -2888,9 +2889,9 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
     <>
       {/* Photos not opened yet lie in a stack; opening one spreads it flat, so it reads as a single photo. */}
       <span className="relative grid h-11 w-11 shrink-0 place-items-center transition-transform duration-200 group-hover/once:scale-105 group-active/once:scale-95">
-        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-white/10" : "bg-foreground/[0.06]", opened ? "translate-x-0 rotate-0" : "-translate-x-1.5 -rotate-[9deg]")} />
-        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-white/15" : "bg-foreground/[0.09]", opened ? "translate-x-0 rotate-0" : "translate-x-1.5 rotate-[7deg]")} />
-        <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-colors duration-300", live ? "metal" : mine ? "bg-white/20" : "bg-background shadow-sm text-muted-foreground")}>
+        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/10" : "bg-foreground/[0.06]", opened ? "translate-x-0 rotate-0" : "-translate-x-1.5 -rotate-[9deg]")} />
+        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.09]", opened ? "translate-x-0 rotate-0" : "translate-x-1.5 rotate-[7deg]")} />
+        <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-colors duration-300", live ? "metal" : mine ? "bg-(--bubble-out-wash)/20" : "bg-background shadow-sm text-muted-foreground")}>
           {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened && !mine} />}
         </span>
       </span>
