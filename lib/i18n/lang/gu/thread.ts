@@ -682,4 +682,10 @@ export const gu: Translation<typeof en> = {
   "wallpaper.photosDeleted": "ફોટા ડિલીટ થયા",
   "wallpaper.photoN": "ફોટો {n}",
   "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "પેજ {n} / {count}",
+  "pdf.cantOpen": "આ PDF અહીં ખૂલી શકતી નથી.",
+  "pdf.share": "શેર કરો",
+  "pdf.zoomIn": "ઝૂમ ઇન",
+  "pdf.zoomOut": "ઝૂમ આઉટ",
+  "pdf.label": "{name}, PDF",
 };

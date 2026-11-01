@@ -682,4 +682,10 @@ export const hi: Translation<typeof en> = {
   "wallpaper.photosDeleted": "फ़ोटो डिलीट की गईं",
   "wallpaper.photoN": "फ़ोटो {n}",
   "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "पेज {n} / {count}",
+  "pdf.cantOpen": "यह PDF यहाँ नहीं खुल सकती।",
+  "pdf.share": "शेयर करें",
+  "pdf.zoomIn": "ज़ूम इन",
+  "pdf.zoomOut": "ज़ूम आउट",
+  "pdf.label": "{name}, PDF",
 };

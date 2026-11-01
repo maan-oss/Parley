@@ -682,4 +682,10 @@ export const fr: Translation<typeof en> = {
   "wallpaper.photosDeleted": "Photos supprimées",
   "wallpaper.photoN": "Photo {n}",
   "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "Page {n} sur {count}",
+  "pdf.cantOpen": "Ce PDF ne peut pas s'ouvrir ici.",
+  "pdf.share": "Partager",
+  "pdf.zoomIn": "Zoom avant",
+  "pdf.zoomOut": "Zoom arrière",
+  "pdf.label": "{name}, PDF",
 };

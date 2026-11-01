@@ -6,7 +6,7 @@ import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
-import { Fragment, createContext, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
@@ -2120,6 +2120,9 @@ export const DOC_KINDS: Record<string, { color: string }> = {
 };
 
 // A document: its type and name in a panel that opens it, a button to save it, then the size and the time.
+// The PDF viewer, loaded the first time a PDF is opened.
+const PdfViewer = lazy(() => import("./pdf-viewer").then((mod) => ({ default: mod.PdfViewer })));
+
 function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: boolean; className?: string; restricted: boolean }) {
   const { t, format } = useI18n();
   const out = useOutgoing();
@@ -2134,6 +2137,9 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
   // Each kind of file has its own colour, so a PDF, a sheet and a text file read apart at a glance.
   const kind = DOC_KINDS[ext];
+  // A PDF opens in Parley's own viewer (components/parley/pdf-viewer.tsx); other files open as the browser does.
+  const pdf = ext === "PDF";
+  const [viewing, setViewing] = useState(false);
   const face = (
     <>
       <span
@@ -2155,7 +2161,12 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
             target="_blank"
             rel="noreferrer"
             aria-label={t("thread.doc.open", { name })}
-            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-colors", mine ? "hover:bg-white/[0.06]" : "hover:bg-foreground/[0.04]")}
+            onClick={(e) => {
+              if (!pdf || e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              setViewing(true);
+            }}
+            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-white/[0.06]" : "hover:bg-foreground/[0.04]")}
           >
             {face}
           </a>
@@ -2185,6 +2196,11 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
         <span className="min-w-0 truncate text-[11.5px] opacity-70">{details}</span>
         <Stamp m={m} mine={mine} />
       </div>
+      {pdf && m.meta.src && viewing && (
+        <Suspense fallback={null}>
+          <PdfViewer open={viewing} src={m.meta.src} name={name} onClose={() => setViewing(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -411,6 +411,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     controller.setRelayOnly(protectCallIp);
     groupController.setRelayOnly(protectCallIp);
   }, [controller, groupController, protectCallIp]);
+  // In the Android app, links open in a browser sheet inside Parley (lib/native/browser.ts). Loaded only there.
+  useEffect(() => {
+    const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+    if (cap?.isNativePlatform?.()) void import("@/lib/native/browser").then((m) => m.installLinkSheet());
+  }, []);
   // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off. The switch lives
   // with the camera effects, whose code loads with a call, so it is only sent there once it is off or has changed.
   const cameraEffects = state.settings.allowCameraEffects !== false;

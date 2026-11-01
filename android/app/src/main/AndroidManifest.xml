@@ -103,6 +103,10 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="upi" android:host="pay" />
         </intent>
+        <!-- Browsers that can show a link inside Parley (ParleyBrowserPlugin.java). -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
     </queries>
 
     <!-- Permissions -->

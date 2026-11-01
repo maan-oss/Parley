@@ -737,4 +737,10 @@ export const ar: Translation<typeof en> = {
   "wallpaper.photosDeleted": "تم حذف الصور",
   "wallpaper.photoN": "الصورة {n}",
   "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "الصفحة {n} من {count}",
+  "pdf.cantOpen": "لا يمكن فتح ملف PDF هذا هنا.",
+  "pdf.share": "مشاركة",
+  "pdf.zoomIn": "تكبير",
+  "pdf.zoomOut": "تصغير",
+  "pdf.label": "{name}، PDF",
 };

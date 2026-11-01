@@ -682,4 +682,10 @@ export const ps: Translation<typeof en> = {
   "wallpaper.photosDeleted": "Photos deleted", // en
   "wallpaper.photoN": "Photo {n}", // en
   "wallpaper.summary": "{wall} · {bubble}", // en
+  "pdf.pageOf": "Page {n} of {count}", // en
+  "pdf.cantOpen": "This PDF can't be opened here.", // en
+  "pdf.share": "Share", // en
+  "pdf.zoomIn": "Zoom in", // en
+  "pdf.zoomOut": "Zoom out", // en
+  "pdf.label": "{name}, PDF", // en
 };

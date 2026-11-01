@@ -687,4 +687,10 @@ export const en = {
   "wallpaper.photosDeleted": "Photos deleted",
   "wallpaper.photoN": "Photo {n}",
   "wallpaper.summary": "{wall} · {bubble}",
+  "pdf.pageOf": "Page {n} of {count}",
+  "pdf.cantOpen": "This PDF can't be opened here.",
+  "pdf.share": "Share",
+  "pdf.zoomIn": "Zoom in",
+  "pdf.zoomOut": "Zoom out",
+  "pdf.label": "{name}, PDF",
 } satisfies Messages;
