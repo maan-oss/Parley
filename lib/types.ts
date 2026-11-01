@@ -348,6 +348,9 @@ export interface Chat {
   disappearing: Disappearing;
   // Translate incoming messages into this person's reading language, as they arrive. Their choice, for this chat only.
   autoTranslate?: boolean;
+  // Whether this person lets Parley's server translate this chat's messages when their device can't: their answer to the
+  // question asked the first time (components/parley/translation.tsx). Missing until they have answered.
+  serverTranslate?: boolean;
   // Advanced chat privacy: export, forwarding and saving media are off in this chat, for everyone in it.
   advancedPrivacy?: boolean;
   // A group that approves new members: people who join with the invite link wait for an admin.

@@ -1,6 +1,11 @@
-// Written words for a voice message, made while it is recorded with the browser's speech recognition. Chrome and Edge do
-// the recognition with their speech service (they send the audio there); other browsers don't offer it, and then no text
-// is made. The text travels with the message, encrypted like the rest of it.
+// Written words for a voice message, with the browser's speech recognition.
+// - Made by the sender while the note is recorded (startTranscript). Where the browser can recognize speech on the
+//   device (Chrome's on-device recognition, with the language downloaded), it does, and the recording stays here.
+//   Otherwise it uses its speech service, which hears the recording (Chrome sends it to Google, Edge to Microsoft);
+//   other browsers make no text. The text travels with the message, encrypted like the rest of it.
+// - Made by someone who received a note without words (hearInBrowser, for voice-transcribe.tsx): only on the device,
+//   never with a speech service, since the note is end-to-end encrypted. The note is played silently into the
+//   recognizer, so it takes as long as the note.
 import type { Lang } from "@/lib/i18n";
 
 // The language the recognizer listens for, from the account's language.
@@ -89,70 +94,250 @@ interface Recognizer {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  // Chrome's on-device recognition: true keeps the audio on the device (and fails rather than fall back to the service).
+  processLocally?: boolean;
   onresult: ((e: { resultIndex: number; results: ArrayLike<Result> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
-  start: () => void;
+  // With a track, it listens to that instead of the microphone.
+  start: (track?: MediaStreamTrack) => void;
   stop: () => void;
   abort: () => void;
 }
-type RecognizerCtor = new () => Recognizer;
+type LocalState = "unavailable" | "downloadable" | "downloading" | "available";
+type LocalOptions = { langs: string[]; processLocally: boolean };
+type RecognizerCtor = (new () => Recognizer) & {
+  available?: (options: LocalOptions) => Promise<LocalState>;
+  install?: (options: LocalOptions) => Promise<boolean>;
+};
 
 // How long to wait for the last words once listening has been stopped.
 const LAST_WORDS_MS = 1500;
 const MAX_CHARS = 1000;
 
-export function startTranscript(lang: string): Transcript | null {
+function recognizerCtor(): RecognizerCtor | null {
+  if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: RecognizerCtor; webkitSpeechRecognition?: RecognizerCtor };
-  const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+// Chrome's on-device recognition: the static available() and install(), and processLocally on each recognizer. A browser
+// that has these also takes a MediaStreamTrack in start(), which writing down a received note needs.
+function localCtor(): (RecognizerCtor & Required<Pick<RecognizerCtor, "available" | "install">>) | null {
+  const Ctor = recognizerCtor();
+  if (!Ctor || typeof Ctor.available !== "function" || typeof Ctor.install !== "function" || !("processLocally" in Ctor.prototype)) return null;
+  return Ctor as RecognizerCtor & Required<Pick<RecognizerCtor, "available" | "install">>;
+}
+
+// What this browser can do with `lang`: write it down on the device ("local"), after a download ("soon"), only with its
+// speech service ("service"), or not at all ("none"). Settings says which, in plain words.
+export async function speechHere(lang: string): Promise<"local" | "soon" | "service" | "none"> {
+  const Ctor = recognizerCtor();
+  if (!Ctor) return "none";
+  const local = localCtor();
+  if (!local) return "service";
+  const state = await local.available({ langs: [lang], processLocally: true }).catch((): LocalState => "unavailable");
+  return state === "available" ? "local" : state === "unavailable" ? "service" : "soon";
+}
+
+// Languages asked for in this visit, so a download is started once.
+const installing = new Set<string>();
+
+// Whether this note can be written down on the device. When the language could be but isn't downloaded yet, the download
+// starts now, for the next note; this one goes as before.
+async function localNow(lang: string): Promise<boolean> {
+  const Ctor = localCtor();
+  if (!Ctor) return false;
+  const state = await Ctor.available({ langs: [lang], processLocally: true }).catch((): LocalState => "unavailable");
+  if (state === "available") return true;
+  if (state === "downloadable" && !installing.has(lang)) {
+    installing.add(lang);
+    void Ctor.install({ langs: [lang], processLocally: true }).catch(() => installing.delete(lang));
+  }
+  return false;
+}
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export function startTranscript(lang: string): Transcript | null {
+  const Ctor = recognizerCtor();
   if (!Ctor) return null;
   let text = "";
   let over = false;
+  // Set once the recording has ended or been thrown away, so a recognizer that was still being set up never starts.
+  let stopped = false;
+  let rec: Recognizer | null = null;
   let markOver: () => void = () => {};
   const ended = new Promise<void>((resolve) => {
     markOver = resolve;
   });
-  const rec = new Ctor();
-  rec.lang = lang;
-  rec.continuous = true;
-  rec.interimResults = false;
-  rec.onresult = (e) => {
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i];
-      if (r.isFinal) text += `${r[0].transcript} `;
+  const begin = (local: boolean) => {
+    if (stopped) {
+      over = true;
+      markOver();
+      return;
+    }
+    const r = new Ctor();
+    rec = r;
+    r.lang = lang;
+    r.continuous = true;
+    r.interimResults = false;
+    if (local) r.processLocally = true;
+    r.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const piece = e.results[i];
+        if (piece.isFinal) text += `${piece[0].transcript} `;
+      }
+    };
+    // No speech, or no service: no text, and the message is sent without one.
+    r.onerror = () => {};
+    r.onend = () => {
+      over = true;
+      markOver();
+    };
+    try {
+      r.start();
+    } catch {
+      over = true;
+      markOver();
     }
   };
-  // No speech, or no service: no text, and the message is sent without one.
-  rec.onerror = () => {};
-  rec.onend = () => {
-    over = true;
-    markOver();
-  };
-  try {
-    rec.start();
-  } catch {
-    return null;
-  }
+  // The browser says first whether it can do this on the device, which takes a moment; listening starts once it has.
+  const ready = localNow(lang).then(begin, () => begin(false));
   return {
     finish: async () => {
-      if (!over) {
+      stopped = true;
+      await Promise.race([ready, wait(LAST_WORDS_MS)]);
+      if (!over && rec) {
         try {
           rec.stop();
         } catch {
           // Already stopped.
         }
-        await Promise.race([ended, new Promise((resolve) => setTimeout(resolve, LAST_WORDS_MS))]);
+        await Promise.race([ended, wait(LAST_WORDS_MS)]);
       }
       return text.trim().slice(0, MAX_CHARS);
     },
     cancel: () => {
+      stopped = true;
       over = true;
       try {
-        rec.abort();
+        rec?.abort();
       } catch {
         // Already stopped.
       }
       markOver();
     },
   };
+}
+
+// ----- Writing down a note that arrived without words -----
+
+// A received note's words stay on this device, so they aren't held to a message's size; this only stops a runaway.
+export const HEARD_MAX_CHARS = 20_000;
+
+export type HeardFail ="phone" | "browser" | "language" | "later" | "noWords" | "tooLong" | "microphone" | "failed";
+export type HeardOutcome = { ok: true; text: string } | { ok: false; reason: HeardFail };
+// Getting the language ready, then listening (progress 0 to 1 through the note, or null when it isn't known).
+export type HearStage = { kind: "preparing" } | { kind: "listening"; progress: number | null };
+
+// Whether this browser can write a received note down on the device.
+export function canHearHere(): boolean {
+  return localCtor() !== null;
+}
+
+// The words in a note, heard on the device only: the note plays through `ctx` into the recognizer, never to the
+// speakers. `ctx` is made inside the reader's tap, so the browser lets it run.
+export async function hearInBrowser(bytes: () => Promise<ArrayBuffer>, lang: string, ctx: AudioContext, stage: (s: HearStage) => void): Promise<HeardOutcome> {
+  const Ctor = localCtor();
+  if (!Ctor) return { ok: false, reason: "browser" };
+  const state = await Ctor.available({ langs: [lang], processLocally: true }).catch((): LocalState => "unavailable");
+  if (state === "unavailable") return { ok: false, reason: "language" };
+  if (state !== "available") {
+    stage({ kind: "preparing" });
+    const installed = await Ctor.install({ langs: [lang], processLocally: true }).catch(() => false);
+    if (!installed) return { ok: false, reason: "language" };
+  }
+  const audio = await ctx.decodeAudioData(await bytes());
+  await ctx.resume().catch(() => {});
+  const source = ctx.createBufferSource();
+  source.buffer = audio;
+  const out = ctx.createMediaStreamDestination();
+  source.connect(out);
+  const track = out.stream.getAudioTracks()[0];
+  if (!track) return { ok: false, reason: "failed" };
+
+  // Set from the recognizer's callbacks, so typed in full here: the checks below read them after each await.
+  let text = "";
+  let error = null as string | null;
+  let playing = true as boolean;
+  let listening: Recognizer | null = null;
+  const listenOnce = () =>
+    new Promise<void>((resolve) => {
+      const r = new Ctor();
+      listening = r;
+      r.lang = lang;
+      r.processLocally = true;
+      r.continuous = true;
+      r.interimResults = false;
+      r.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i];
+          if (piece.isFinal) text += `${piece[0].transcript} `;
+        }
+      };
+      r.onerror = (e) => {
+        error = e.error ?? "failed";
+      };
+      r.onend = () => resolve();
+      try {
+        r.start(track);
+      } catch {
+        error = "failed";
+        resolve();
+      }
+    });
+  const stopListening = () => {
+    try {
+      listening?.stop();
+    } catch {
+      // Already stopped.
+    }
+  };
+  // A moment after the note ends, for its last words. And a recognizer that never ends is stopped after twice the note.
+  source.onended = () => {
+    playing = false;
+    setTimeout(stopListening, 800);
+  };
+  const giveUp = setTimeout(() => {
+    playing = false;
+    stopListening();
+  }, audio.duration * 2000 + 20_000);
+  const started = ctx.currentTime;
+  const tick = setInterval(() => stage({ kind: "listening", progress: Math.min(1, (ctx.currentTime - started) / Math.max(0.1, audio.duration)) }), 250);
+  stage({ kind: "listening", progress: 0 });
+  source.start();
+  try {
+    // The recognizer can end by itself after a long silence: while the note is still playing, it listens again.
+    for (;;) {
+      await listenOnce();
+      if (!playing || (error !== null && error !== "no-speech")) break;
+      error = null;
+    }
+  } finally {
+    clearTimeout(giveUp);
+    clearInterval(tick);
+    try {
+      source.stop();
+    } catch {
+      // Already over.
+    }
+    source.disconnect();
+    track.stop();
+  }
+  const words = text.trim().slice(0, HEARD_MAX_CHARS);
+  if (words) return { ok: true, text: words };
+  if (error === "language-not-supported") return { ok: false, reason: "language" };
+  if (error && error !== "no-speech" && error !== "aborted") return { ok: false, reason: "failed" };
+  return { ok: false, reason: "noWords" };
 }

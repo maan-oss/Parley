@@ -208,6 +208,12 @@ export const en = {
   "translate.tipOne": "To translate just one message, press and hold it, then choose Translate.",
   "translate.tipOriginal": "Under a translation, tap Show original to see the words as they were sent.",
   "translate.tipPrivacy": "Parley’s translation service does the translating. Only you see the result, and your own messages go as you wrote them.",
+  "translate.tipDevice": "This device does the translating when it can, so the words stay on it. Only you see the result, and your own messages go as you wrote them.",
+  // Whether Parley's server may translate this chat's messages when the device can't.
+  "translate.server": "Use Parley’s server",
+  "translate.serverOn": "When this device can’t, the words go to Parley’s server, which keeps nothing.",
+  "translate.serverOff": "Only this device translates. Messages it can’t do stay as they are.",
+  "translate.serverAsk": "Parley asks the first time this device can’t translate a message.",
   "privacy.name": "Chat privacy",
   "privacy.onShort": "No exporting, forwarding or saving media",
   "privacy.offShort": "Stop exporting, forwarding and saving media",

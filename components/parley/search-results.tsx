@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Chat, Message, State } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { localTranscript } from "./voice-words";
 
 // Search shared by the chat list and the Ctrl+K palette: which chats and which messages match, and how a
 // match is drawn. Messages people write are matched as typed; the query is matched without regard to case.
@@ -27,14 +28,15 @@ export function searchMessages(state: State, chats: Chat[], query: string, limit
   return hits.sort((a, b) => b.message.createdAt - a.message.createdAt).slice(0, limit);
 }
 
-// The words a message can be found by: its text, a photo's or video's caption, a document's name, a voice message's transcript,
-// an event's name and place, or a poll's question and options.
+// The words a message can be found by: its text, a photo's or video's caption, a document's name, a voice message's transcript
+// (the sender's, or one written down on this device), an event's name and place, or a poll's question and options.
 export function messageText(m: Message): string {
   switch (m.kind) {
     case "text":
       return m.body;
     case "voice":
-      return m.meta.transcript ?? "";
+      // The sender's words, or those written down on this device (voice-words.ts).
+      return m.meta.transcript ?? localTranscript(m.id) ?? "";
     case "document":
       return [m.meta.name, m.meta.caption].filter(Boolean).join(" · ");
     case "event":

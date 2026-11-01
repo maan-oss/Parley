@@ -1,8 +1,11 @@
-// Translating a message for one reader. The text comes from the reader's own copy of the chat, so only people in
-// the chat can ask for it. Results are cached per message and language, so the second person to ask pays nothing.
+// Translating a message for one reader, when their device can't do it itself. Browsers and the Android app translate on
+// the device first (components/parley/translate-device.ts); this is only used after the reader has said yes for the chat,
+// since an encrypted message's words have to leave their device to get here. The text comes from the reader's own copy
+// of the chat, so only people in the chat can ask for it. Results for messages the server already holds in the clear are
+// cached per message and language, so the second person to ask pays nothing.
 //
 // The service is any LibreTranslate-compatible API set by PARLEY_TRANSLATE_URL (and PARLEY_TRANSLATE_KEY if it
-// needs one). Without it, translation is off and the screens say so.
+// needs one). Without it, server translation is off and the screens say so.
 import { one, run } from "./pg";
 import { readDoc } from "./docs";
 import { isMember } from "./engine";
@@ -20,6 +23,10 @@ export interface Translated {
   source: string;
   // True when the message is already in the reader's language, so there is nothing to translate.
   same: boolean;
+}
+
+export function translationOffered(): boolean {
+  return !!process.env.PARLEY_TRANSLATE_URL;
 }
 
 async function cached(messageId: string, target: string): Promise<{ text: string; source: string } | undefined> {

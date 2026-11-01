@@ -14,7 +14,7 @@ import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight,
+  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions,
 } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
@@ -52,7 +52,9 @@ import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
 import { GroupSafetyCard, RequestPanel, useRequestActions } from "./requests";
 import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
 import { ActivityMark, activityLine, nameList } from "./activity";
-import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
+import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
+import { transcribeNote } from "./voice-transcribe";
+import { localTranscript, useLocalTranscripts } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
 import { VoiceChatDock, useVoiceChat } from "./voice-chat";
@@ -322,12 +324,15 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // a poll), within one kind when a filter is picked (photos and videos, links, documents, voice and audio).
   const [searchKind, setSearchKind] = useState<SearchKind>("all");
   const [dateOpen, setDateOpen] = useState(false);
+  // Voice notes written down on this device are read in once a search opens; `heardWords` changes when they arrive (or a
+  // note is written down), so the search runs again.
+  const heardWords = useLocalTranscripts(search !== null);
   const visible = useMemo(() => {
-    if (search === null) return messages;
+    if (search === null || heardWords < 0) return messages;
     const q = search.trim().toLowerCase();
     if (!q && searchKind === "all") return messages;
     return messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog && !m.meta.undecryptable && kindMatches(m, searchKind) && (!q || searchableWords(m).toLowerCase().includes(q)));
-  }, [messages, search, searchKind]);
+  }, [messages, search, searchKind, heardWords]);
   // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
   // jumping finds a message in the list as it is now.
   const visibleRef = useRef(visible);
@@ -930,9 +935,14 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         icon: Languages,
         onSelect: () => {
           if (open) setTranslationOpen(m.id, false);
-          else void requestTranslation(chat.id, m.id, target, true, m.body);
+          else void requestTranslation({ chatId: chat.id, messageId: m.id, target, manual: true, text: m.body, server: chat.serverTranslate });
         },
       });
+    }
+    // A voice message that came without words can be written down here, on this device only (voice-transcribe.tsx).
+    if (m.kind === "voice" && m.meta.src && !m.meta.transcript && !m.meta.undecryptable && !localTranscript(m.id)) {
+      const src = m.meta.src;
+      items.push({ key: "transcribe", label: t("thread.voice.transcribe"), icon: Captions, onSelect: () => transcribeNote(m.id, src, state.settings.language) });
     }
     // A message forwarded many times can be looked up on the web, after a word that its text then leaves Parley.
     const lookUp = forwardedManyTimes(m) ? searchableText(m) : "";
@@ -1499,6 +1509,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         }}
       />
       <ConfirmSheet state={searching ? { title: t("thread.searchWeb.title"), body: t("thread.searchWeb.body"), label: t("thread.searchWeb.go"), run: () => window.open(webSearchUrl(searching), "_blank", "noopener,noreferrer") } : null} onClose={() => setSearching(null)} />
+      {/* Asked once for this chat, when this device can't translate a message and Parley's server could. */}
+      <ServerTranslateQuestion chatId={chat.id} />
       <MessageInfoSheet
         message={infoMsg}
         state={state}

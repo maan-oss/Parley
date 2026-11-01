@@ -13,6 +13,7 @@ import { useI18n } from "./i18n";
 import { useAppRouter } from "./app-nav";
 import { Avatar, Button, Empty, Kbd, Ticks, fade, fadeFast, spring, useIsDesktop, useLayer, useModKey } from "./ui";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet } from "./search-results";
+import { useLocalTranscripts } from "./voice-words";
 
 // The search palette (Ctrl+K or ⌘K, and Search on the rail): every chat and message in one list. Its code loads once the
 // app has settled, or on first opening (AppShell), so the first load of Parley doesn't carry it.
@@ -54,9 +55,12 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   }, [open]);
 
   const q = query.trim();
+  // Voice notes written down on this device are found by their words, read in once the palette opens. `heardWords`
+  // changes when they arrive, so the search runs again.
+  const heardWords = useLocalTranscripts(shown);
   const groups = useMemo(() => {
     // Closed, it has nothing to list (and so nothing to work out on every change in the app).
-    if (!shown) return [];
+    if (!shown || heardWords < 0) return [];
     // Locked chats only turn up here once they've been opened with the PIN.
     // Message requests stay in their own list, out of search (lib/requests.ts).
     const chats = state.chats.filter((c) => (!c.locked || lockedOpen) && !isRequest(c)).sort((a, b) => b.lastAt - a.lastAt);
@@ -70,7 +74,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: "chats", title: t("chats.title"), hits: chats.filter((c) => c.name.toLowerCase().includes(lower)).map((c): PaletteHit => ({ key: `c-${c.id}`, chat: c })) },
       { id: "messages", title: t("chats.search.messages"), hits: searchMessages(state, chats, q, 20).map((h): PaletteHit => ({ key: `m-${h.message.id}`, chat: h.chat, message: h.message })) },
     ].filter((g) => g.hits.length > 0);
-  }, [shown, q, state, lockedOpen, t]);
+  }, [shown, q, state, lockedOpen, t, heardWords]);
   const hits = groups.flatMap((g) => g.hits);
 
   // The chosen row stays in view as the arrow keys move through a long list.

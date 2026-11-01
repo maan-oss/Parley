@@ -68,7 +68,8 @@ import { useI18n, useT } from "./i18n";
 import { LanguageList } from "./language-picker";
 import type { MeetProfile } from "@/lib/meet";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
-import { type Key, type Translate } from "@/lib/i18n";
+import { languageInfo, type Key, type Translate } from "@/lib/i18n";
+import { SPEECH_LANG, speechHere } from "./transcript";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import type { PasskeyInfo } from "@/lib/server/passkeys";
@@ -1394,10 +1395,35 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
   );
 }
 
+// What this browser does with a recording to write it down (transcript.ts), so the note under the switch says it plainly.
+// Unknown at first, which reads as the speech service: the more careful thing to say.
+function useSpeechHere(lang: Settings["language"]) {
+  const [here, setHere] = useState<Awaited<ReturnType<typeof speechHere>> | null>(null);
+  useEffect(() => {
+    let live = true;
+    void speechHere(SPEECH_LANG[lang]).then((v) => {
+      if (live) setHere(v);
+    });
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+  return here;
+}
+
 function ChatsSection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
   const { t, locale } = useI18n();
+  const speech = useSpeechHere(s.language);
+  const speechNote =
+    speech === "local"
+      ? t("settings.chats.voiceTranscriptsNoteLocal")
+      : speech === "soon"
+        ? t("settings.chats.voiceTranscriptsNoteSoon", { language: languageInfo(s.language).native })
+        : speech === "none"
+          ? t("settings.chats.voiceTranscriptsNoteNone")
+          : t("settings.chats.voiceTranscriptsNoteService");
   // Enter sending is a choice for a computer's keyboard; on a phone the keyboard's own key adds a line.
   const desktop = useIsDesktop();
   const [timer, setTimer] = useState(false);
@@ -1469,7 +1495,7 @@ function ChatsSection() {
           trailing={<Switch checked={s.showUpdates} onChange={(v) => set({ showUpdates: v })} label={t("settings.chats.showUpdates")} />}
         />
       </Group>
-      <Group note={t("settings.chats.voiceTranscriptsNote")}>
+      <Group note={speechNote}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
       <Group title={t("settings.chats.links")} note={t("settings.chats.linkPreviewsNote")}>

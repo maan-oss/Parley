@@ -103,7 +103,7 @@ import { emptyState, defaultSettings } from "@/lib/defaults";
 import { lookupAllowed, placeAt, searchPlaces, type Place } from "@/lib/server/geo";
 import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
-import { translateFor, type Translated } from "@/lib/server/translate";
+import { translateFor, translationOffered, type Translated } from "@/lib/server/translate";
 import { requestLanguage } from "@/lib/server/language";
 import { roundCoord, type PersonCard } from "@/lib/meet";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -1438,6 +1438,13 @@ export async function translateMessage(chatId: string, messageId: string, target
   const out = await translateFor(userId, chatId, messageId, target, typeof text === "string" ? text : undefined);
   if (!out.ok) return out;
   return { ok: true, translated: out.translated };
+}
+
+// Whether this server can translate at all, so a reader whose device can't is not asked about sending words to a server
+// that would only refuse them.
+export async function serverTranslationOn(): Promise<boolean> {
+  const userId = await requireUser();
+  return !!userId && translationOffered();
 }
 
 // ----- End-to-end encryption (lib/server/e2e.ts; the browser side is lib/e2e/client.ts) -----

@@ -49,6 +49,7 @@ import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
 import { forgetLiveShare } from "./live-location";
 import { ViewOnceViewer, type ViewerItem } from "./viewer";
 import { TranslatedText } from "./translation";
+import { HeardWords } from "./voice-transcribe";
 import { useI18n } from "./i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
 
@@ -204,7 +205,7 @@ export const MessageRow = memo(MessageRowView, (a, b) => {
 // handles, colours and photos (not whether they're online), this chat's own settings that a bubble reads, your own
 // profile and the settings. MessageRow compares it by identity.
 const SHOWN: (keyof User)[] = ["name", "handle", "hue", "photo", "isMe", "guest"];
-const CHAT_SHOWN: (keyof Chat)[] = ["id", "kind", "name", "advancedPrivacy", "autoTranslate"];
+const CHAT_SHOWN: (keyof Chat)[] = ["id", "kind", "name", "advancedPrivacy", "autoTranslate", "serverTranslate"];
 const sameShownUsers = (a: State["users"], b: State["users"]) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.entries(b).every(([id, u]) => {
@@ -2745,11 +2746,14 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
           </AnimatePresence>
         </span>
       </div>
-      {m.meta.transcript && (
+      {m.meta.transcript ? (
         <p dir="auto" className="mt-1 ps-[50px] text-[13.5px] leading-snug opacity-85">
           <span className="sr-only">{t("thread.voice.transcript")}: </span>
           {m.meta.transcript}
         </p>
+      ) : (
+        // Words written down on this device, from the note's menu (voice-transcribe.tsx).
+        <HeardWords messageId={m.id} lang={state.settings.language} />
       )}
       <div className="mt-0.5 flex items-center justify-between gap-2 ps-[50px]">
         <span className="text-[11.5px] tabular-nums opacity-75" dir="ltr">{clockText(shown)}</span>

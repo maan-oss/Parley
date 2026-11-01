@@ -422,6 +422,11 @@ export const en = {
   "chats.voiceTranscriptsOn": "Voice messages get a written version, sent with them.",
   "chats.voiceTranscriptsOff": "Voice messages are sent without a written version.",
   "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.",
+  // The note under the switch says plainly who hears a recording to write it down (transcript.ts).
+  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.",
+  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.",
+  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.",
+  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.",
   "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.",
   "chats.history": "History",
   "chats.clearAll": "Clear all chats",

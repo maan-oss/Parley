@@ -35,6 +35,7 @@ import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tic
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
+import { useLocalTranscripts } from "./voice-words";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { BroadcastSection } from "./broadcast-list";
 import { AddToFolderSheet, FolderSheet } from "./folders";
@@ -324,8 +325,11 @@ export function ChatList({ className, selectedId }: { className?: string; select
     }
     return out.slice(0, 12);
   }, [searching, q, view, state.users, state.chats, state.me, chats]);
-  // What was said in a group still on its safety card stays unseen, in search too.
-  const messageHits = useMemo(() => (searching ? searchMessages(state, scoped.filter((c) => !c.screen), q) : []), [searching, state, scoped, q]);
+  // What was said in a group still on its safety card stays unseen, in search too. Voice notes written down on this
+  // device are found by their words, which are read in once a search opens; `heardWords` changes when they arrive, so
+  // the search runs again.
+  const heardWords = useLocalTranscripts(searching);
+  const messageHits = useMemo(() => (searching && heardWords >= 0 ? searchMessages(state, scoped.filter((c) => !c.screen), q) : []), [searching, state, scoped, q, heardWords]);
 
   const enterSelect = () => {
     setSwiped(null);

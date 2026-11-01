@@ -54,6 +54,11 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // Links open in a sheet of the phone's own browser (ParleyBrowserPlugin.java).
     implementation "androidx.browser:browser:1.8.0"
+    // Messages translated on the phone (ParleyTranslatePlugin.java): ML Kit's translator, whose language models are
+    // downloaded when first needed rather than shipped in the app, and its language identifier, which ships its small
+    // model inside the app.
+    implementation "com.google.mlkit:translate:17.0.3"
+    implementation "com.google.mlkit:language-id:17.0.6"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
