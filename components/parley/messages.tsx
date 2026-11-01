@@ -40,6 +40,7 @@ import { MapArt, PinMark, mapSeed } from "./map-art";
 import { Tail } from "./bubble-tail";
 import { mapsEnabled, mapsLink } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
+import { guardLink } from "./link-warning";
 import { PaymentCard } from "./payments";
 import { useApp, usePrefs } from "./provider";
 import { useStillSrc } from "./still-frame";
@@ -2840,7 +2841,7 @@ function linkify(text: string): ReactNode[] {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
   return parts.map((p, i) =>
     /^https?:\/\//.test(p) ? (
-      <a key={i} href={p} target="_blank" rel="noreferrer" className="break-words underline underline-offset-2 decoration-current/50">
+      <a key={i} href={p} target="_blank" rel="noreferrer" onClick={(e) => guardLink(e, p)} className="break-words underline underline-offset-2 decoration-current/50">
         {p}
       </a>
     ) : (
@@ -3096,6 +3097,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       href={preview.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={(e) => guardLink(e, preview.url)}
       data-link-preview
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-colors",

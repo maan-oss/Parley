@@ -57,7 +57,10 @@ export async function readPages(pages: HTMLCanvasElement[], { lang, signal, onPr
   let page = -1;
   let loaded = 0;
   try {
-    const { default: T } = await import("tesseract.js/dist/tesseract.esm.min.js");
+    // The package's own entry, which the bundler points at its browser parts (its "browser" field). It is CommonJS, so the
+    // module's exports arrive as `default`, or as the namespace itself.
+    const mod = (await import("tesseract.js")) as unknown as { default?: typeof Tesseract } & typeof Tesseract;
+    const T = mod.default ?? mod;
     if (signal.aborted) return out;
     const ready = start(T, caught, ocrLangsFor(lang), {
       workerPath: `${OCR_BASE}/worker.min.js`,

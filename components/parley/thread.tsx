@@ -34,6 +34,7 @@ import { buzz } from "@/lib/buzz";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
+import { LinkWarningHost } from "./link-warning";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
@@ -1562,6 +1563,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onUnpin={(id) => sendPin(id, false)}
       />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      <LinkWarningHost />
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
       )}

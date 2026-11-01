@@ -762,4 +762,13 @@ export const nb: Translation<typeof en> = {
   "pdf.pages.page": "Page {n}", // en
   "pdf.pages.hits_one": "Page {n}, {count} match", // en
   "pdf.pages.hits_other": "Page {n}, {count} matches", // en
+  "linkCheck.title": "Check this link first", // en
+  "linkCheck.lookalike": "It uses {brand}’s name, but it goes to {host}, which isn’t a {brand} website. Scam links often borrow a bank’s or an app’s name.", // en
+  "linkCheck.letters": "Its address uses letters from another alphabet that look like ours. It’s a common trick to pass for a website you know.", // en
+  "linkCheck.number": "It goes to a bare number instead of a website’s name, which real banks and shops don’t use.", // en
+  "linkCheck.short": "It’s a shortened link, so you can’t see where it goes until it opens.", // en
+  "linkCheck.app": "It downloads an app file. An app from a message can take over your phone.", // en
+  "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
+  "linkCheck.open": "Open anyway", // en
+  "linkCheck.cancel": "Don’t open", // en
 };
