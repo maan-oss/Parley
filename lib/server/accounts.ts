@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { all, one, run } from "./pg";
 import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
-import { listedBy, visibleTo } from "./contacts";
+import { listedBy, listedByAmong, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
 import { dropSessions, isOnline } from "./bus";
 import { businessCards } from "./business";
@@ -89,7 +89,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
-    others.length ? listedBy(viewerId) : [],
+    others.length === 0 ? [] : others.length <= 64 ? listedByAmong(viewerId, others) : listedBy(viewerId),
     businessCards(ids),
   ]);
   const byId = new Map(rows.map((r) => [r.id, r]));

@@ -3,7 +3,7 @@ import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
 import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
-import { emit } from "./bus";
+import { emit, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
 import { applyOps, applyOpsAt, readDoc } from "./docs";
 import { userFor, userRow, usersFor } from "./accounts";
@@ -1120,8 +1120,13 @@ export function markDeliveredFor(userId: string): Promise<void> {
 }
 
 // Tells a person's contacts when they come online or go offline (their own last-seen rules still apply).
+// Only contacts with Parley open hear it now: anyone else reads it when they next open the app. Someone in big groups has
+// thousands of contacts, almost all of them away at any moment.
 export async function broadcastPresence(userId: string) {
-  for (const contact of await contactsOf(userId)) {
+  const contacts = await contactsOf(userId);
+  const here = await Promise.all(contacts.map(async (c) => ((await isOnline(c)) ? c : null)));
+  for (const contact of here) {
+    if (!contact) continue;
     const u = await userFor(contact, userId);
     if (!u) continue;
     emit(contact, {

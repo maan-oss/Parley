@@ -76,6 +76,22 @@ export async function listedBy(person: string): Promise<string[]> {
   return rows.map((r) => r.id);
 }
 
+// listedBy, asked only about these people: which of them have the person on their contact list. Someone in a group of
+// thousands is listed by thousands, so a question about one or two of them shouldn't read every one.
+export async function listedByAmong(person: string, among: string[]): Promise<string[]> {
+  if (among.length === 0) return [];
+  const rows = await all<{ id: string }>(
+    `SELECT a.user_id AS id FROM chat_members a
+       JOIN chat_members b ON b.chat_id = a.chat_id
+       JOIN chats c ON c.id = a.chat_id
+       WHERE b.user_id = ? AND a.user_id = ANY(?::text[]) AND a.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
+       UNION
+       SELECT user_id AS id FROM contacts WHERE contact_id = ? AND user_id = ANY(?::text[])`,
+    [person, among, person, person, among],
+  );
+  return rows.map((r) => r.id);
+}
+
 // `via` says how: "call" when a call made them contacts (lib/server/calls.ts). A contact who was already there keeps how
 // they were first made.
 export async function addToContacts(owner: string, other: string, via: "call" | null = null) {

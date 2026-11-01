@@ -311,11 +311,10 @@ interface Privacy {
 }
 
 // A person's privacy choices, from their saved settings. Accounts made before a choice existed get "everyone".
+// Read by Postgres out of the saved copy (docPrivacies), so the copy itself, which for someone in big groups holds thousands of
+// people, never crosses to the server to be parsed for three words.
 export async function docPrivacy(userId: string): Promise<Privacy> {
-  const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
-  const settings = row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings : null;
-  const s: Partial<Settings> = settings ?? {};
-  return { lastSeen: s.lastSeen ?? "everyone", photo: s.photoVisibility ?? "everyone", about: s.aboutVisibility ?? "everyone" };
+  return (await docPrivacies([userId])).get(userId) ?? PRIVACY_DEFAULTS;
 }
 
 export const PRIVACY_DEFAULTS: Privacy = { lastSeen: "everyone", photo: "everyone", about: "everyone" };
