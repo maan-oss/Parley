@@ -206,5 +206,5 @@ export const ar: Translation<typeof en> = {
   "safety.quiet": "تبقى رسائلها مخفية ولا تُصدر أي صوت حتى تختار غير ذلك.",
   "safety.left": "غادرت المجموعة",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

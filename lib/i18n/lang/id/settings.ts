@@ -590,7 +590,7 @@ export const id: Translation<typeof en> = {
   "help.q4": "Bagaimana cara kerja panggilan terjadwal?",
   "help.a4": "Buka Panggilan lalu ketuk Jadwalkan, atau ketuk Jadwalkan di info seseorang. Pilih siapa, hari, dan jamnya. Parley mengingatkan Anda lima menit sebelumnya, dan panggilan dimulai dari kartunya di bagian Mendatang.",
   "help.q5": "Bagaimana cara kerja panggilan grup?",
-  "help.a5": "Ketuk tombol panggilan di grup. Panggilan suara atau video akan berdering untuk semua anggota yang sedang senggang; obrolan suara tidak berdering untuk siapa pun dan anggota lain bisa bergabung kapan saja. Siapa pun di grup bisa bergabung ke panggilan yang sedang berlangsung dari banner di bagian atas chat. Maksimal 16 orang.",
+  "help.a5": "Ketuk tombol panggilan di grup. Panggilan suara atau video akan berdering untuk semua anggota yang sedang senggang; obrolan suara tidak berdering untuk siapa pun dan anggota lain bisa bergabung kapan saja. Siapa pun di grup bisa bergabung ke panggilan yang sedang berlangsung dari banner di bagian atas chat. Maksimal 64 orang.",
   "help.q6": "Bagaimana cara menyembunyikan chat?",
   "help.a6": "Buka layar info-nya dan aktifkan Kunci chat. Chat itu pindah ke Chat terkunci di bagian atas Chat, yang dibuka dengan PIN Anda.",
   "help.version": "Parley {version}",

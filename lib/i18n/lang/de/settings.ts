@@ -590,7 +590,7 @@ export const de: Translation<typeof en> = {
   "help.q4": "Wie funktionieren geplante Anrufe?",
   "help.a4": "Öffnen Sie Anrufe und tippen Sie auf Planen oder tippen Sie in den Infos einer Person auf Planen. Wählen Sie die Person, einen Tag und eine Uhrzeit. Parley erinnert Sie fünf Minuten vorher, und der Anruf startet über seine Karte unter Anstehend.",
   "help.q5": "Wie funktionieren Gruppenanrufe?",
-  "help.a5": "Tippen Sie in einer Gruppe auf die Anruftaste. Ein Sprach- oder Videoanruf klingelt bei allen in der Gruppe, die gerade Zeit haben; ein Sprachchat klingelt bei niemandem, und andere treten bei, wann sie möchten. Jede Person in der Gruppe kann einem laufenden Anruf über das Banner oben im Chat beitreten. Bis zu 16 Personen.",
+  "help.a5": "Tippen Sie in einer Gruppe auf die Anruftaste. Ein Sprach- oder Videoanruf klingelt bei allen in der Gruppe, die gerade Zeit haben; ein Sprachchat klingelt bei niemandem, und andere treten bei, wann sie möchten. Jede Person in der Gruppe kann einem laufenden Anruf über das Banner oben im Chat beitreten. Bis zu 64 Personen.",
   "help.q6": "Wie blende ich einen Chat aus?",
   "help.a6": "Öffnen Sie seinen Info-Bildschirm und schalten Sie Chat-Sperre ein. Er wird oben in Chats zu „Gesperrte Chats“ verschoben, die sich mit Ihrer PIN öffnen.",
   "help.version": "Parley {version}",

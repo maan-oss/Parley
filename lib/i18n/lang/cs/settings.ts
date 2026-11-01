@@ -600,7 +600,7 @@ export const cs: Translation<typeof en> = {
   "help.q4": "Jak fungují naplánované hovory?",
   "help.a4": "Otevřete Hovory a klepněte na Naplánovat, nebo klepněte na Naplánovat v informacích o kontaktu. Vyberte, s kým, den a čas. Parley vám to pět minut předem připomene a hovor se spustí z jeho karty v sekci Nadcházející.",
   "help.q5": "Jak fungují skupinové hovory?",
-  "help.a5": "Klepněte na tlačítko hovoru ve skupině. Hlasový hovor nebo videohovor zazvoní všem ve skupině, kdo jsou volní; hlasový chat nezvoní nikomu a ostatní se připojí, kdy chtějí. Kdokoli ve skupině se může k probíhajícímu hovoru připojit z pruhu nahoře v chatu. Až 16 lidí.",
+  "help.a5": "Klepněte na tlačítko hovoru ve skupině. Hlasový hovor nebo videohovor zazvoní všem ve skupině, kdo jsou volní; hlasový chat nezvoní nikomu a ostatní se připojí, kdy chtějí. Kdokoli ve skupině se může k probíhajícímu hovoru připojit z pruhu nahoře v chatu. Až 64 lidí.",
   "help.q6": "Jak skryju chat?",
   "help.a6": "Otevřete jeho informační obrazovku a zapněte Zámek chatu. Přesune se do Zamčených chatů nahoře v Chatech, které se otevírají vaším PINem.",
   "help.version": "Parley {version}", // en

@@ -68,7 +68,7 @@ export const fi: Translation<typeof en> = {
   "admin.note": "Ylläpitäjät voivat aina tehdä kaikkea tätä. Muutokset näkyvät ryhmässä kaikille.",
   "admin.tags": "Aseta jäsennimikkeet",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Kaikki: jokainen jäsen asettaa oman nimikkeensä, ja ylläpitäjät voivat asettaa kenen tahansa nimikkeen. Vain ylläpitäjät: vain ylläpitäjät asettavat nimikkeet.",
   "tags.yours": "Jäsennimikkeenne",
   "tags.addHint": "Lyhyt nimike nimenne vieressä tässä ryhmässä, esimerkiksi ”Rahastonhoitaja”",

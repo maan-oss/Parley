@@ -185,5 +185,5 @@ export const zhCN: Translation<typeof en> = {
   "safety.quiet": "在你做出选择之前，此群组的消息会保持隐藏，也不会发出提示音。",
   "safety.left": "你已退出群组",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

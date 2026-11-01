@@ -605,7 +605,7 @@ export const hr: Translation<typeof en> = {
   "help.q4": "Kako rade zakazani pozivi?",
   "help.a4": "Otvorite Pozive i dodirnite Zakaži ili dodirnite Zakaži u nečijim podacima. Odaberite s kim, dan i vrijeme. Parley vas podsjeća pet minuta prije, a poziv počinje s njegove kartice pod Predstojeći.",
   "help.q5": "Kako rade grupni pozivi?",
-  "help.a5": "Dodirnite gumb za poziv u grupi. Glasovni ili video poziv zvoni svima u grupi koji su slobodni; glasovni chat ne zvoni nikome, a drugi se pridružuju kad žele. Svatko u grupi može se pridružiti pozivu u tijeku putem natpisa na vrhu razgovora. Do 16 osoba.",
+  "help.a5": "Dodirnite gumb za poziv u grupi. Glasovni ili video poziv zvoni svima u grupi koji su slobodni; glasovni chat ne zvoni nikome, a drugi se pridružuju kad žele. Svatko u grupi može se pridružiti pozivu u tijeku putem natpisa na vrhu razgovora. Do 64 osoba.",
   "help.q6": "Kako sakriti razgovor?",
   "help.a6": "Otvorite njegov zaslon s informacijama i uključite Zaključavanje razgovora. Prebacuje se u Zaključane razgovore na vrhu Razgovora, koji se otvaraju vašim PIN-om.",
   "help.version": "Parley {version}", // en

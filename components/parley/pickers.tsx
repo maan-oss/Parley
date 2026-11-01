@@ -465,6 +465,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
   };
   const toggle = (c: Chat) => {
     if (picked.includes(c.id)) return setPicked((p) => p.filter((id) => id !== c.id));
+    if (shut(c)) return toast(t("thread.forward.viralOff"));
     // One chat at a time: the tick moves.
     if (limit.chats === 1) return setPicked([c.id]);
     if (canAdd(pickedChats, c, limit)) return setPicked((p) => [...p, c.id]);
@@ -477,7 +478,9 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
     setPicked([]);
     setQ("");
   };
-  const full = (c: Chat) => limit.chats > 1 && !picked.includes(c.id) && !canAdd(pickedChats, c, limit);
+  // A group whose admins keep "Forwarded many times" messages to themselves (group-admin.tsx, the viral rule).
+  const shut = (c: Chat) => limit.reason === "many" && c.kind === "group" && !mayInGroup(c, state.me.id, "viral");
+  const full = (c: Chat) => shut(c) || (limit.chats > 1 && !picked.includes(c.id) && !canAdd(pickedChats, c, limit));
   const names = nameList(pickedChats.map((c) => c.name), locale);
 
   return (
@@ -562,7 +565,11 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                   <Avatar name={c.name} hue={c.hue} photo={c.photo} size={44} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15.5px] font-medium" dir="auto">{c.name}</span>
-                    {c.kind !== "direct" && <span className="block truncate text-[12.5px] text-muted-foreground">{t("chats.palette.group")}</span>}
+                    {c.kind !== "direct" && (
+                      <span data-forward-shut={shut(c) || undefined} className="block truncate text-[12.5px] text-muted-foreground">
+                        {shut(c) ? t("thread.forward.viralOffShort") : t("chats.palette.group")}
+                      </span>
+                    )}
                   </span>
                   <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
                     <Tick on={on} size={13} strokeWidth={3} />

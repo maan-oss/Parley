@@ -590,7 +590,7 @@ export const fi: Translation<typeof en> = {
   "help.q4": "Miten ajastetut puhelut toimivat?",
   "help.a4": "Avaa Puhelut ja napauta Ajasta tai napauta Ajasta jonkun tiedoissa. Valitse kenen kanssa, päivä ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa sen kortista kohdassa Tulevat.",
   "help.q5": "Miten ryhmäpuhelut toimivat?",
-  "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 16 henkilöä.",
+  "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 64 henkilöä.",
   "help.q6": "Miten piilotan keskustelun?",
   "help.a6": "Avaa sen tietonäkymä ja kytke päälle Keskustelun lukitus. Keskustelu siirtyy Keskustelujen yläosassa oleviin lukittuihin keskusteluihin, jotka avautuvat PIN-koodillanne.",
   "help.version": "Parley {version}", // en

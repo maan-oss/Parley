@@ -76,7 +76,7 @@ export const uk: Translation<typeof en> = {
   "admin.note": "Адміністратори завжди можуть усе це робити. Зміни для всіх видно в групі.",
   "admin.tags": "Встановлення міток учасників",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Усі: кожен учасник встановлює собі мітку, а адміністратори можуть встановлювати її будь-кому. Лише адміністратори: мітки встановлюють тільки вони.",
   "tags.yours": "Ваша мітка в групі",
   "tags.addHint": "Коротка мітка поруч із вашим іменем, наприклад «Скарбник»",

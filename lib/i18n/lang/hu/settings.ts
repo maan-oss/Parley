@@ -590,7 +590,7 @@ export const hu: Translation<typeof en> = {
   "help.q4": "Hogyan működnek az ütemezett hívások?",
   "help.a4": "Nyissa meg a Hívások lapot, és koppintson az Ütemezés gombra, vagy koppintson az Ütemezés gombra valakinek az adatainál. Válassza ki, kivel, melyik napon és hánykor. A Parley öt perccel előtte emlékezteti, és a hívás a Közelgő alatt lévő kártyájáról indul.",
   "help.q5": "Hogyan működnek a csoporthívások?",
-  "help.a5": "Koppintson a hívás gombra egy csoportban. A hang- vagy videóhívás a csoport minden ráérő tagját kicsengeti; a hangcsevegés senkit sem csenget ki, a többiek akkor csatlakoznak, amikor szeretnének. A csoport bármely tagja csatlakozhat egy folyamatban lévő híváshoz a csevegés tetején lévő sávról. Legfeljebb 16 fő.",
+  "help.a5": "Koppintson a hívás gombra egy csoportban. A hang- vagy videóhívás a csoport minden ráérő tagját kicsengeti; a hangcsevegés senkit sem csenget ki, a többiek akkor csatlakoznak, amikor szeretnének. A csoport bármely tagja csatlakozhat egy folyamatban lévő híváshoz a csevegés tetején lévő sávról. Legfeljebb 64 fő.",
   "help.q6": "Hogyan rejthetek el egy csevegést?",
   "help.a6": "Nyissa meg az adatai képernyőjét, és kapcsolja be a Csevegés zárolása lehetőséget. A csevegés a Csevegések tetején lévő Zárolt csevegésekbe kerül, amelyek a PIN-kódjával nyithatók meg.",
   "help.version": "Parley {version}", // en

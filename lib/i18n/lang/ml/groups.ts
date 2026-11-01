@@ -68,7 +68,7 @@ export const ml: Translation<typeof en> = {
   "admin.note": "അഡ്മിൻമാർക്ക് ഇതെല്ലാം എപ്പോഴും ചെയ്യാം. മാറ്റങ്ങൾ എല്ലാവർക്കും ഗ്രൂപ്പിൽ കാണാം.",
   "admin.tags": "അംഗ ടാഗുകൾ സെറ്റ് ചെയ്യുക",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "എല്ലാവരും: ഓരോ അംഗവും സ്വന്തം ടാഗ് സെറ്റ് ചെയ്യും, ആരുടെ ടാഗും അഡ്മിൻമാർക്ക് സെറ്റ് ചെയ്യാം. അഡ്മിൻമാർ മാത്രം: അഡ്മിൻമാർ മാത്രം ടാഗുകൾ സെറ്റ് ചെയ്യും.",
   "tags.yours": "നിങ്ങളുടെ അംഗ ടാഗ്",
   "tags.addHint": "ഇവിടെ നിങ്ങളുടെ പേരിനടുത്ത് കാണിക്കുന്ന ഒരു ചെറിയ ലേബൽ, ഉദാഹരണത്തിന് “ഖജാൻജി”",

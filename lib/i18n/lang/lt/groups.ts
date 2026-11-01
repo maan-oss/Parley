@@ -72,7 +72,7 @@ export const lt: Translation<typeof en> = {
   "admin.note": "Administratoriai visa tai gali daryti visada. Pakeitimai grupėje matomi visiems.",
   "admin.tags": "Nustatyti narių žymas",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Visi: kiekvienas narys nustato savo žymą, o administratoriai gali nustatyti bet kieno žymą. Tik administratoriai: žymas nustato tik administratoriai.",
   "tags.yours": "Jūsų nario žyma",
   "tags.addHint": "Trumpa žyma šalia jūsų vardo čia, pavyzdžiui, „Iždininkas“",

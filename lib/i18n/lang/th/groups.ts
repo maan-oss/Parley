@@ -68,7 +68,7 @@ export const th: Translation<typeof en> = {
   "admin.note": "ผู้ดูแลทำทุกอย่างเหล่านี้ได้เสมอ การเปลี่ยนแปลงจะแสดงในกลุ่มให้ทุกคนเห็น",
   "admin.tags": "ตั้งแท็กสมาชิก",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "ทุกคน: สมาชิกแต่ละคนตั้งแท็กของตัวเอง และผู้ดูแลตั้งแท็กให้ใครก็ได้ เฉพาะผู้ดูแล: มีเพียงผู้ดูแลที่ตั้งแท็กได้",
   "tags.yours": "แท็กสมาชิกของคุณ",
   "tags.addHint": "ป้ายสั้นๆ ข้างชื่อคุณในกลุ่มนี้ เช่น “เหรัญญิก”",

@@ -605,7 +605,7 @@ export const ga: Translation<typeof en> = {
   "help.q4": "Conas a oibríonn glaonna sceidealaithe?",
   "help.a4": "Oscail Glaonna agus tapáil Sceidealaigh, nó tapáil Sceidealaigh in eolas duine. Roghnaigh cé, lá agus am. Cuireann Parley i gcuimhne duit cúig nóiméad roimh ré, agus tosaíonn an glao óna chárta faoi Le teacht.",
   "help.q5": "Conas a oibríonn glaonna grúpa?",
-  "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 16 duine.",
+  "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 64 duine.",
   "help.q6": "Conas a fholaím comhrá?",
   "help.a6": "Oscail a scáileán eolais agus cas glas an chomhrá air. Bogann sé go Comhráite faoi ghlas ag barr Chomhráite, a oscalann le do PIN.",
   "help.version": "Parley {version}", // en

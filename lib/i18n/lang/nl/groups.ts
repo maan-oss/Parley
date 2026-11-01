@@ -68,7 +68,7 @@ export const nl: Translation<typeof en> = {
   "admin.note": "Beheerders kunnen dit altijd allemaal doen. Wijzigingen zijn voor iedereen in de groep zichtbaar.",
   "admin.tags": "Ledenlabels instellen",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Iedereen: elk lid stelt zijn eigen label in en beheerders kunnen die van iedereen instellen. Alleen beheerders: alleen beheerders stellen labels in.",
   "tags.yours": "Uw ledenlabel",
   "tags.addHint": "Een kort label naast uw naam hier, zoals “Penningmeester”",

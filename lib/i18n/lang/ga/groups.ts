@@ -80,7 +80,7 @@ export const ga: Translation<typeof en> = {
   "admin.note": "Is féidir le riarthóirí gach ceann de na rudaí seo a dhéanamh i gcónaí. Feicfidh gach duine sa ghrúpa na hathruithe.",
   "admin.tags": "Socraigh clibeanna baill",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Gach duine: socraíonn gach ball a chlib féin, agus is féidir le riarthóirí clib duine ar bith a shocrú. Riarthóirí amháin: ní shocraíonn clibeanna ach riarthóirí.",
   "tags.yours": "Do chlib baill",
   "tags.addHint": "Lipéad gearr in aice le d’ainm anseo, mar “Cisteoir”",

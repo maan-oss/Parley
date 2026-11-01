@@ -185,5 +185,5 @@ export const ko: Translation<typeof en> = {
   "safety.quiet": "내가 선택하기 전까지 메시지는 숨겨지고 알림음도 울리지 않아요.",
   "safety.left": "그룹에서 나갔어요",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

@@ -68,7 +68,7 @@ export const ptPT: Translation<typeof en> = {
   "admin.note": "Os administradores podem sempre fazer tudo isto. As alterações aparecem no grupo para todos.",
   "admin.tags": "Definir etiquetas de membro",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Todos: cada membro define a sua própria etiqueta e os administradores podem definir a de qualquer pessoa. Só administradores: só estes definem as etiquetas.",
   "tags.yours": "A sua etiqueta de membro",
   "tags.addHint": "Uma etiqueta curta junto ao seu nome aqui, como “Tesoureiro”",

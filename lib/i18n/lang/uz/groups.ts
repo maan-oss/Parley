@@ -68,7 +68,7 @@ export const uz: Translation<typeof en> = {
   "admin.note": "Administratorlar bularning hammasini doim bajara oladi. O‘zgarishlar guruhda hamma uchun ko‘rinadi.",
   "admin.tags": "A’zo yorliqlarini belgilash",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Hamma: har bir a’zo o‘z yorlig‘ini belgilaydi, administratorlar esa istalgan kishiniki belgilay oladi. Faqat administratorlar: yorliqlarni faqat administratorlar belgilaydi.",
   "tags.yours": "A’zo yorlig‘ingiz",
   "tags.addHint": "Bu yerda ismingiz yonidagi qisqa yorliq, masalan, “G‘aznachi”",

@@ -72,7 +72,7 @@ export const cs: Translation<typeof en> = {
   "admin.note": "Správci mohou dělat všechny tyto věci vždy. Změny se ve skupině ukážou všem.",
   "admin.tags": "Nastavení štítků členů",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Všichni: každý člen si nastaví vlastní štítek a správci mohou nastavit štítek komukoli. Jen správci: štítky nastavují jen správci.",
   "tags.yours": "Váš štítek člena",
   "tags.addHint": "Krátký popisek vedle vašeho jména, například „Pokladník“",

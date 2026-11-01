@@ -72,7 +72,7 @@ export const ro: Translation<typeof en> = {
   "admin.note": "Administratorii pot face întotdeauna toate acestea. Modificările apar în grup pentru toată lumea.",
   "admin.tags": "Setați etichetele membrilor",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Toți: fiecare membru își setează propria etichetă, iar administratorii pot seta eticheta oricui. Doar administratorii: doar ei setează etichetele.",
   "tags.yours": "Eticheta dumneavoastră de membru",
   "tags.addHint": "O etichetă scurtă lângă numele dumneavoastră aici, de exemplu „Trezorier”",

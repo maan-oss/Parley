@@ -599,7 +599,7 @@ export const ro: Translation<typeof en> = {
   "help.q4": "Cum funcționează apelurile programate?",
   "help.a4": "Deschideți Apeluri și atingeți Programați sau atingeți Programați în informațiile unei persoane. Alegeți cu cine, ziua și ora. Parley vă amintește cu cinci minute înainte, iar apelul începe de pe cardul lui din secțiunea Programate.",
   "help.q5": "Cum funcționează apelurile de grup?",
-  "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 16 persoane.",
+  "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 64 persoane.",
   "help.q6": "Cum ascund o conversație?",
   "help.a6": "Deschideți ecranul ei de informații și activați Blocarea conversației. Conversația trece în Conversații blocate, din partea de sus a Conversațiilor, care se deschide cu PIN-ul dumneavoastră.",
   "help.version": "Parley {version}", // en

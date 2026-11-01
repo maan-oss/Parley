@@ -76,7 +76,7 @@ export const sl: Translation<typeof en> = {
   "admin.note": "Skrbniki lahko vedno opravijo vsa ta dejanja. Spremembe se vidijo v skupini za vse.",
   "admin.tags": "Nastavljanje oznak članov",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Vsi: vsak član nastavi svojo oznako, skrbniki pa lahko nastavijo oznako komurkoli. Samo skrbniki: oznake nastavljajo samo skrbniki.",
   "tags.yours": "Vaša oznaka člana",
   "tags.addHint": "Kratka oznaka ob vašem imenu v tej skupini, na primer „Blagajnik“",

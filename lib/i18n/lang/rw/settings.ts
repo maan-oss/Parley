@@ -590,7 +590,7 @@ export const rw: Translation<typeof en> = {
   "help.q4": "Amahamagarwa yateganyijwe akora gute?",
   "help.a4": "Fungura Amahamagarwa maze ukande Tegura, cyangwa ukande Tegura mu makuru y’umuntu. Hitamo uwo, umunsi n’igihe. Parley ikwibutsa iminota itanu mbere, kandi ihamagarwa ritangirira ku ikarita yaryo munsi ya Ateganyijwe.",
   "help.q5": "Amahamagarwa y’amatsinda akora gute?",
-  "help.a5": "Kanda buto yo guhamagara mu itsinda. Ihamagarwa ry’amajwi cyangwa rya video rihamagara buri muntu wo muri iryo tsinda udahuze; ikiganiro cy’amajwi nta we gihamagara, kandi abandi binjira igihe bashakiye. Umuntu wese wo mu itsinda ashobora kwinjira mu ihamagarwa rikomeje akoresheje banneri iri hejuru y’ikiganiro. Abantu bagera kuri 16.",
+  "help.a5": "Kanda buto yo guhamagara mu itsinda. Ihamagarwa ry’amajwi cyangwa rya video rihamagara buri muntu wo muri iryo tsinda udahuze; ikiganiro cy’amajwi nta we gihamagara, kandi abandi binjira igihe bashakiye. Umuntu wese wo mu itsinda ashobora kwinjira mu ihamagarwa rikomeje akoresheje banneri iri hejuru y’ikiganiro. Abantu bagera kuri 64.",
   "help.q6": "Nahisha nte ikiganiro?",
   "help.a6": "Fungura urupapuro rw’amakuru yacyo, hanyuma ufungure Gufunga ikiganiro. Kizimukira mu Biganiro bifunze hejuru y’Ibiganiro, kandi gifungurwa na PIN yawe.",
   "help.version": "Parley {version}", // en

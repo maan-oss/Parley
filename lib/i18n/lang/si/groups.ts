@@ -68,7 +68,7 @@ export const si: Translation<typeof en> = {
   "admin.note": "පරිපාලකයින්ට මේ සියල්ල සැමවිටම කළ හැක. වෙනස්කම් සියලු දෙනාට ග්‍රූප් එකේ පෙනේ.",
   "admin.tags": "සාමාජික ටැග් සකසන්න",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "සියලු දෙනා: සෑම සාමාජිකයෙකුම තමන්ගේම ටැගය සකසයි, පරිපාලකයින්ට ඕනෑම කෙනෙකුගේ එකක් සැකසිය හැක. පරිපාලකයින් පමණි: ටැග් සකසන්නේ පරිපාලකයින් පමණි.",
   "tags.yours": "ඔබේ සාමාජික ටැගය",
   "tags.addHint": "මෙහි ඔබේ නම අසල කෙටි ලේබලයක්, උදා: “භාණ්ඩාගාරික”",

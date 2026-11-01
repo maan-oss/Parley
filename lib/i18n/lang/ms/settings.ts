@@ -590,7 +590,7 @@ export const ms: Translation<typeof en> = {
   "help.q4": "Bagaimana panggilan yang dijadualkan berfungsi?",
   "help.a4": "Buka Panggilan dan ketik Jadualkan, atau ketik Jadualkan dalam maklumat seseorang. Pilih siapa, hari dan masa. Parley mengingatkan anda lima minit sebelumnya, dan panggilan bermula daripada kadnya di bawah Akan datang.",
   "help.q5": "Bagaimana panggilan kumpulan berfungsi?",
-  "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 16 orang.",
+  "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 64 orang.",
   "help.q6": "Bagaimana saya menyembunyikan sembang?",
   "help.a6": "Buka skrin maklumatnya dan hidupkan Kunci sembang. Ia berpindah ke Sembang berkunci di bahagian atas Sembang, yang dibuka dengan PIN anda.",
   "help.version": "Parley {version}", // en

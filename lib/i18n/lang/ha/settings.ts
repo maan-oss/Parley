@@ -590,7 +590,7 @@ export const ha: Translation<typeof en> = {
   "help.q4": "Ta yaya kiran da aka tsara yake aiki?",
   "help.a4": "Ku buɗe Kira ku taɓa Tsara, ko ku taɓa Tsara a bayanin wani. Ku zaɓi wa, rana da lokaci. Parley zai tunatar da ku minti biyar kafin lokaci, kuma kiran yana farawa daga katinsa a ƙarƙashin Masu zuwa.",
   "help.q5": "Ta yaya kiran rukuni yake aiki?",
-  "help.a5": "Ku taɓa maɓallin kira a cikin rukuni. Kiran murya ko na bidiyo yana kiran duk wanda ke cikinsa kuma ba shi da aiki; hirar murya ba ta kiran kowa, wasu kuma suna shiga lokacin da suka so. Kowa a rukunin zai iya shiga kiran da ke gudana daga tutar da ke saman hirar. Har zuwa mutum 16.",
+  "help.a5": "Ku taɓa maɓallin kira a cikin rukuni. Kiran murya ko na bidiyo yana kiran duk wanda ke cikinsa kuma ba shi da aiki; hirar murya ba ta kiran kowa, wasu kuma suna shiga lokacin da suka so. Kowa a rukunin zai iya shiga kiran da ke gudana daga tutar da ke saman hirar. Har zuwa mutum 64.",
   "help.q6": "Ta yaya zan ɓoye hira?",
   "help.a6": "Ku buɗe allon bayaninta, ku kunna Kullen hira. Za ta koma Hirarrakin da aka kulle a saman Hirarraki, wadda ake buɗewa da PIN ɗinku.",
   "help.version": "Parley {version}", // en

@@ -590,7 +590,7 @@ export const uz: Translation<typeof en> = {
   "help.q4": "Rejalashtirilgan qo‘ng‘iroqlar qanday ishlaydi?",
   "help.a4": "Qo‘ng‘iroqlarni oching va Rejalashtirish tugmasini bosing yoki kimningdir ma’lumotlarida Rejalashtirish tugmasini bosing. Kimni, kun va vaqtni tanlang. Parley sizga besh daqiqa oldin eslatadi, qo‘ng‘iroq esa Kelgusi bo‘limidagi kartasidan boshlanadi.",
   "help.q5": "Guruh qo‘ng‘iroqlari qanday ishlaydi?",
-  "help.a5": "Guruhdagi qo‘ng‘iroq tugmasini bosing. Ovozli yoki video qo‘ng‘iroq guruhdagi bo‘sh bo‘lgan har bir kishiga jiringlaydi; ovozli chat hech kimga jiringlamaydi, boshqalar xohlagan paytda qo‘shiladi. Guruhdagi istalgan kishi davom etayotgan qo‘ng‘iroqqa suhbat yuqorisidagi bannerdan qo‘shilishi mumkin. 16 kishigacha.",
+  "help.a5": "Guruhdagi qo‘ng‘iroq tugmasini bosing. Ovozli yoki video qo‘ng‘iroq guruhdagi bo‘sh bo‘lgan har bir kishiga jiringlaydi; ovozli chat hech kimga jiringlamaydi, boshqalar xohlagan paytda qo‘shiladi. Guruhdagi istalgan kishi davom etayotgan qo‘ng‘iroqqa suhbat yuqorisidagi bannerdan qo‘shilishi mumkin. 64 kishigacha.",
   "help.q6": "Suhbatni qanday yashiraman?",
   "help.a6": "Uning ma’lumot ekranini oching va Suhbat qulfi ni yoqing. U Suhbatlarning yuqorisidagi Qulflangan suhbatlarga o‘tadi, u esa PIN bilan ochiladi.",
   "help.version": "Parley {version}", // en

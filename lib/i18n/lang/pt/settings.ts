@@ -590,7 +590,7 @@ export const pt: Translation<typeof en> = {
   "help.q4": "Como funcionam as ligações agendadas?",
   "help.a4": "Abra Ligações e toque em Agendar, ou toque em Agendar nos dados de alguém. Escolha quem, o dia e o horário. O Parley lembra você cinco minutos antes, e a ligação começa pelo cartão dela em Próximas.",
   "help.q5": "Como funcionam as ligações em grupo?",
-  "help.a5": "Toque no botão de ligação em um grupo. Uma ligação de voz ou vídeo chama todo mundo do grupo que estiver livre; uma conversa por voz não chama ninguém, e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar em uma ligação em andamento pelo banner no topo da conversa. Até 16 pessoas.",
+  "help.a5": "Toque no botão de ligação em um grupo. Uma ligação de voz ou vídeo chama todo mundo do grupo que estiver livre; uma conversa por voz não chama ninguém, e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar em uma ligação em andamento pelo banner no topo da conversa. Até 64 pessoas.",
   "help.q6": "Como escondo uma conversa?",
   "help.a6": "Abra a tela de dados dela e ative Trancar conversa. Ela vai para Conversas trancadas, no topo de Conversas, que abre com seu PIN.",
   "help.version": "Parley {version}",

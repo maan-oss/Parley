@@ -68,7 +68,7 @@ export const ka: Translation<typeof en> = {
   "admin.note": "ადმინებს ეს ყველაფერი შეუძლიათ. ცვლილებები ყველასთვის ჩანს ჯგუფში.",
   "admin.tags": "წევრის ტეგების დაყენება",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "ყველა: თითოეული წევრი საკუთარ ტეგს აყენებს, ადმინები კი — ნებისმიერისას. მხოლოდ ადმინები: ტეგებს მხოლოდ ადმინები აყენებენ.",
   "tags.yours": "თქვენი წევრის ტეგი",
   "tags.addHint": "მოკლე წარწერა თქვენი სახელის გვერდით, მაგალითად, „ხაზინადარი“",

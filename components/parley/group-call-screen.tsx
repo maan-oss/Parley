@@ -264,6 +264,9 @@ function useTileReport(ref: RefObject<HTMLDivElement | null>, peerId: Id | null,
 // Where each tile goes for two to six people. A phone is tall, so tiles stack, with the first person across
 // the top when the count is odd. A computer is wide, so tiles sit side by side, and an odd last row is
 // centred under the one above.
+// On a computer, more than this many people (six by six) scroll, so no tile gets too small to see a face in.
+const DESKTOP_SCROLL_AT = 36;
+
 function gridPlan(count: number, wide: boolean): { cols: number; place: (i: number) => CSSProperties } {
   const span = (n: number, start?: number): CSSProperties => ({ gridColumn: start ? `${start} / span ${n}` : `span ${n} / span ${n}` });
   if (count <= 1) return { cols: 1, place: () => ({}) };
@@ -275,7 +278,8 @@ function gridPlan(count: number, wide: boolean): { cols: number; place: (i: numb
   if (count === 2 || count === 4) return { cols: 2, place: () => ({}) };
   if (count === 3) return { cols: 4, place: (i) => (i < 2 ? span(2) : span(2, 2)) };
   if (count === 5) return { cols: 6, place: (i) => (i < 3 ? span(2) : span(2, i === 3 ? 2 : 4)) };
-  // Seven or more: as square as the count allows (nine people is three by three).
+  // Seven or more: as square as the count allows (nine people is three by three), and seven across once the grid scrolls.
+  if (count > DESKTOP_SCROLL_AT) return { cols: 7, place: () => ({}) };
   return { cols: Math.ceil(Math.sqrt(count)), place: () => ({}) };
 }
 
@@ -339,7 +343,7 @@ export function CallGrid({
   // On a phone, nine people or more would make every tile too small to see: the grid keeps about the size it has for eight
   // (two across, four down) and scrolls, with the top of the next row showing so it's plain there are more. It scrolls below
   // the call's title, never under it. A tile scrolled out of view receives no video until it's back (useTileReport).
-  const scroll = !desktop && tiles.length > 8;
+  const scroll = desktop ? tiles.length > DESKTOP_SCROLL_AT : tiles.length > 8;
   // In a call that scrolls, whoever is talking moves to the top (WhatsApp's speaker spotlight), so they're never out of sight.
   const lead = scroll ? tiles.find((x) => x.key === speaker && !x.mine) : undefined;
   const ordered = lead ? [lead, ...tiles.filter((x) => x !== lead)] : tiles;
@@ -350,7 +354,7 @@ export function CallGrid({
         "relative z-10 grid min-h-0 flex-1 gap-2 px-2 pb-1 md:gap-2.5 md:px-4",
         scroll ? "no-scrollbar mt-[calc(env(safe-area-inset-top)+60px)] overflow-y-auto overscroll-contain" : "auto-rows-fr pt-[calc(env(safe-area-inset-top)+60px)]",
       )}
-      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? "calc((100% - 4 * 0.5rem) / 4.4)" : undefined }}
+      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? (desktop ? "calc((100% - 5 * 0.625rem) / 6.4)" : "calc((100% - 4 * 0.5rem) / 4.4)") : undefined }}
     >
       {ordered.map((x, i) => (
         <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="min-h-[96px]" />

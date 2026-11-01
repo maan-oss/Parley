@@ -68,7 +68,7 @@ export const fa: Translation<typeof en> = {
   "admin.note": "مدیران همیشه همه این کارها را می‌توانند انجام دهند. تغییرات برای همه در گروه نشان داده می‌شود.",
   "admin.tags": "تعیین برچسب عضو",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "همه: هر عضو برچسب خودش را تعیین می‌کند و مدیران می‌توانند برای هر کسی تعیین کنند. فقط مدیران: فقط مدیران برچسب تعیین می‌کنند.",
   "tags.yours": "برچسب عضو شما",
   "tags.addHint": "برچسب کوتاهی کنار نام شما در اینجا، مثل «خزانه‌دار»",

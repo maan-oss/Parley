@@ -600,7 +600,7 @@ export const lt: Translation<typeof en> = {
   "help.q4": "Kaip veikia suplanuoti skambučiai?",
   "help.a4": "Atidarykite Skambučius ir palieskite „Suplanuoti“ arba palieskite „Suplanuoti“ kieno nors informacijoje. Pasirinkite, su kuo, dieną ir laiką. Parley jums primins likus penkioms minutėms, o skambutis pradedamas iš jo kortelės skiltyje „Artėjantys“.",
   "help.q5": "Kaip veikia grupiniai skambučiai?",
-  "help.a5": "Grupėje palieskite skambučio mygtuką. Balso ar vaizdo skambutis skambina visiems laisviems grupės nariams; balso pokalbis neskambina niekam, o kiti prisijungia, kada nori. Bet kuris grupės narys gali prisijungti prie vykstančio skambučio iš juostos pokalbio viršuje. Iki 16 žmonių.",
+  "help.a5": "Grupėje palieskite skambučio mygtuką. Balso ar vaizdo skambutis skambina visiems laisviems grupės nariams; balso pokalbis neskambina niekam, o kiti prisijungia, kada nori. Bet kuris grupės narys gali prisijungti prie vykstančio skambučio iš juostos pokalbio viršuje. Iki 64 žmonių.",
   "help.q6": "Kaip paslėpti pokalbį?",
   "help.a6": "Atidarykite jo informacijos ekraną ir įjunkite Pokalbio užraktą. Jis perkeliamas į Užrakintus pokalbius pokalbių viršuje, kurie atidaromi su jūsų PIN kodu.",
   "help.version": "Parley {version}", // en

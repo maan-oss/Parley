@@ -591,7 +591,7 @@ export const ptPT: Translation<typeof en> = {
   "help.q4": "Como funcionam as chamadas agendadas?",
   "help.a4": "Abra as Chamadas e toque em Agendar, ou toque em Agendar nas informações de alguém. Escolha quem, o dia e a hora. O Parley lembra-o cinco minutos antes, e a chamada começa a partir do respetivo cartão em Próximas.",
   "help.q5": "Como funcionam as chamadas de grupo?",
-  "help.a5": "Toque no botão de chamada num grupo. Uma chamada de voz ou de vídeo toca para todas as pessoas do grupo que estiverem livres; uma conversa de voz não toca para ninguém e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar numa chamada em curso a partir da faixa no topo da conversa. Até 16 pessoas.",
+  "help.a5": "Toque no botão de chamada num grupo. Uma chamada de voz ou de vídeo toca para todas as pessoas do grupo que estiverem livres; uma conversa de voz não toca para ninguém e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar numa chamada em curso a partir da faixa no topo da conversa. Até 64 pessoas.",
   "help.q6": "Como oculto uma conversa?",
   "help.a6": "Abra o respetivo ecrã de informações e ative o Bloqueio da conversa. Ela passa para as Conversas bloqueadas, no topo das Conversas, que se abrem com o seu PIN.",
   "help.version": "Parley {version}", // en

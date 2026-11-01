@@ -590,7 +590,7 @@ export const vi: Translation<typeof en> = {
   "help.q4": "Cuộc gọi đã lên lịch hoạt động thế nào?",
   "help.a4": "Mở Cuộc gọi và chạm vào Lên lịch, hoặc chạm vào Lên lịch trong thông tin của một người. Chọn người, ngày và giờ. Parley sẽ nhắc bạn trước năm phút, và cuộc gọi bắt đầu từ thẻ của nó trong mục Sắp tới.",
   "help.q5": "Cuộc gọi nhóm hoạt động thế nào?",
-  "help.a5": "Chạm vào nút gọi trong một nhóm. Cuộc gọi thoại hoặc video sẽ đổ chuông cho mọi người đang rảnh trong nhóm; trò chuyện thoại không đổ chuông cho ai và mọi người tham gia khi muốn. Bất kỳ ai trong nhóm đều có thể tham gia cuộc gọi đang diễn ra từ biểu ngữ ở đầu trò chuyện. Tối đa 16 người.",
+  "help.a5": "Chạm vào nút gọi trong một nhóm. Cuộc gọi thoại hoặc video sẽ đổ chuông cho mọi người đang rảnh trong nhóm; trò chuyện thoại không đổ chuông cho ai và mọi người tham gia khi muốn. Bất kỳ ai trong nhóm đều có thể tham gia cuộc gọi đang diễn ra từ biểu ngữ ở đầu trò chuyện. Tối đa 64 người.",
   "help.q6": "Làm sao để ẩn một trò chuyện?",
   "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
   "help.version": "Parley {version}",

@@ -590,7 +590,7 @@ export const nb: Translation<typeof en> = {
   "help.q4": "Hvordan fungerer planlagte samtaler?",
   "help.a4": "Åpne Samtaler og trykk på Planlegg, eller trykk på Planlegg i infoen til noen. Velg hvem, en dag og et klokkeslett. Parley minner deg på det fem minutter før, og samtalen starter fra kortet under Kommende.",
   "help.q5": "Hvordan fungerer gruppesamtaler?",
-  "help.a5": "Trykk på ringeknappen i en gruppe. En stemme- eller videosamtale ringer alle i gruppen som er ledige; en talechat ringer ingen, og andre blir med når de vil. Alle i gruppen kan bli med i en pågående samtale fra banneret øverst i chatten. Opptil 16 personer.",
+  "help.a5": "Trykk på ringeknappen i en gruppe. En stemme- eller videosamtale ringer alle i gruppen som er ledige; en talechat ringer ingen, og andre blir med når de vil. Alle i gruppen kan bli med i en pågående samtale fra banneret øverst i chatten. Opptil 64 personer.",
   "help.q6": "Hvordan skjuler jeg en chat?",
   "help.a6": "Åpne infoskjermen og slå på Chatlås. Den flyttes til Låste chatter øverst i Chatter, som åpnes med PIN-koden din.",
   "help.version": "Parley {version}", // en

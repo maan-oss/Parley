@@ -68,7 +68,7 @@ export const pa: Translation<typeof en> = {
   "admin.note": "ਐਡਮਿਨ ਇਹ ਸਾਰੇ ਕੰਮ ਹਮੇਸ਼ਾ ਕਰ ਸਕਦੇ ਹਨ। ਬਦਲਾਅ ਸਾਰਿਆਂ ਨੂੰ ਗਰੁੱਪ ਵਿੱਚ ਦਿਖਦੇ ਹਨ।",
   "admin.tags": "ਮੈਂਬਰ ਟੈਗ ਸੈੱਟ ਕਰੋ",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "ਸਾਰੇ: ਹਰ ਮੈਂਬਰ ਆਪਣਾ ਟੈਗ ਸੈੱਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਐਡਮਿਨ ਕਿਸੇ ਦਾ ਵੀ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹਨ। ਸਿਰਫ਼ ਐਡਮਿਨ: ਸਿਰਫ਼ ਐਡਮਿਨ ਟੈਗ ਸੈੱਟ ਕਰਦੇ ਹਨ।",
   "tags.yours": "ਤੁਹਾਡਾ ਮੈਂਬਰ ਟੈਗ",
   "tags.addHint": "ਇੱਥੇ ਤੁਹਾਡੇ ਨਾਮ ਦੇ ਨਾਲ ਇੱਕ ਛੋਟਾ ਲੇਬਲ, ਜਿਵੇਂ “ਖਜ਼ਾਨਚੀ”",

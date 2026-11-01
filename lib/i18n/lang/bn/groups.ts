@@ -185,5 +185,5 @@ export const bn: Translation<typeof en> = {
   "safety.quiet": "আপনি সিদ্ধান্ত না নেওয়া পর্যন্ত এর মেসেজ লুকানো থাকবে আর কোনো শব্দ হবে না।",
   "safety.left": "আপনি গ্রুপটি ছেড়ে দিয়েছেন",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

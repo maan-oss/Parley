@@ -590,7 +590,7 @@ export const es: Translation<typeof en> = {
   "help.q4": "¿Cómo funcionan las llamadas programadas?",
   "help.a4": "Abre Llamadas y toca Programar, o toca Programar en la info de alguien. Elige con quién, un día y una hora. Parley te avisa cinco minutos antes, y la llamada empieza desde su tarjeta en Próximas.",
   "help.q5": "¿Cómo funcionan las llamadas grupales?",
-  "help.a5": "Toca el botón de llamada en un grupo. Una llamada de voz o videollamada suena para todos los del grupo que estén disponibles; un chat de voz no le suena a nadie y los demás se unen cuando quieren. Cualquiera del grupo puede unirse a una llamada en curso desde el banner de la parte superior del chat. Hasta 16 personas.",
+  "help.a5": "Toca el botón de llamada en un grupo. Una llamada de voz o videollamada suena para todos los del grupo que estén disponibles; un chat de voz no le suena a nadie y los demás se unen cuando quieren. Cualquiera del grupo puede unirse a una llamada en curso desde el banner de la parte superior del chat. Hasta 64 personas.",
   "help.q6": "¿Cómo oculto un chat?",
   "help.a6": "Abre su pantalla de info y activa el bloqueo de chat. Pasa a Chats bloqueados, arriba de todo en Chats, que se abre con tu PIN.",
   "help.version": "Parley {version}",

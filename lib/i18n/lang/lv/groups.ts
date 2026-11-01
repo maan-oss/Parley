@@ -72,7 +72,7 @@ export const lv: Translation<typeof en> = {
   "admin.note": "Administratori vienmēr var visu to darīt. Izmaiņas grupā redz visi.",
   "admin.tags": "Iestatīt dalībnieku birkas",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Visi: katrs dalībnieks iestata savu birku, un administratori var iestatīt jebkura dalībnieka birku. Tikai administratori: birkas iestata tikai administratori.",
   "tags.yours": "Jūsu dalībnieka birka",
   "tags.addHint": "Īsa birka blakus jūsu vārdam šeit, piemēram, „Kasieris“",

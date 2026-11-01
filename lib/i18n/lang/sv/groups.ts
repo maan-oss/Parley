@@ -68,7 +68,7 @@ export const sv: Translation<typeof en> = {
   "admin.note": "Admins kan alltid göra allt det här. Ändringar syns i gruppen för alla.",
   "admin.tags": "Ange medlemsetiketter",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Alla: varje medlem anger sin egen etikett, och admins kan ange alla andras. Bara admins: bara admins anger etiketter.",
   "tags.yours": "Er medlemsetikett",
   "tags.addHint": "En kort etikett vid ert namn här, till exempel ”Kassör”",

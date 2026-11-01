@@ -590,7 +590,7 @@ export const da: Translation<typeof en> = {
   "help.q4": "Hvordan virker planlagte opkald?",
   "help.a4": "Åbn Opkald, og tryk på Planlæg, eller tryk på Planlæg i en persons info. Vælg hvem, en dag og et tidspunkt. Parley minder dig om det fem minutter før, og opkaldet starter fra dets kort under Kommende.",
   "help.q5": "Hvordan virker gruppeopkald?",
-  "help.a5": "Tryk på opkaldsknappen i en gruppe. Et tale- eller videoopkald ringer til alle i gruppen, der har tid; en talechat ringer ikke til nogen, og andre deltager, når de har lyst. Alle i gruppen kan deltage i et igangværende opkald fra banneret øverst i chatten. Op til 16 personer.",
+  "help.a5": "Tryk på opkaldsknappen i en gruppe. Et tale- eller videoopkald ringer til alle i gruppen, der har tid; en talechat ringer ikke til nogen, og andre deltager, når de har lyst. Alle i gruppen kan deltage i et igangværende opkald fra banneret øverst i chatten. Op til 64 personer.",
   "help.q6": "Hvordan skjuler jeg en chat?",
   "help.a6": "Åbn dens infoskærm, og slå Chatlås til. Den flytter til Låste chats øverst i Chats, som åbnes med din pinkode.",
   "help.version": "Parley {version}", // en

@@ -590,7 +590,7 @@ export const sw: Translation<typeof en> = {
   "help.q4": "Simu zilizopangwa zinafanyaje kazi?",
   "help.a4": "Fungua Simu kisha uguse Panga, au uguse Panga kwenye taarifa za mtu. Chagua nani, siku na saa. Parley inakukumbusha dakika tano kabla, na simu inaanza kutoka kwenye kadi yake chini ya Zijazo.",
   "help.q5": "Simu za kikundi zinafanyaje kazi?",
-  "help.a5": "Gusa kitufe cha simu kwenye kikundi. Simu ya sauti au video inampigia kila mtu kwenye kikundi aliye huru; gumzo la sauti halimpigii mtu yeyote na wengine hujiunga wanapotaka. Mtu yeyote kwenye kikundi anaweza kujiunga na simu inayoendelea kupitia bango lililo juu ya mazungumzo. Hadi watu 16.",
+  "help.a5": "Gusa kitufe cha simu kwenye kikundi. Simu ya sauti au video inampigia kila mtu kwenye kikundi aliye huru; gumzo la sauti halimpigii mtu yeyote na wengine hujiunga wanapotaka. Mtu yeyote kwenye kikundi anaweza kujiunga na simu inayoendelea kupitia bango lililo juu ya mazungumzo. Hadi watu 64.",
   "help.q6": "Ninafichaje mazungumzo?",
   "help.a6": "Fungua skrini yake ya taarifa, kisha uwashe Kufunga mazungumzo. Yanahamia kwenye Mazungumzo yaliyofungwa juu ya Mazungumzo, ambayo hufunguka kwa PIN yako.",
   "help.version": "Parley {version}", // en

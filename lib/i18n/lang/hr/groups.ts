@@ -72,7 +72,7 @@ export const hr: Translation<typeof en> = {
   "admin.note": "Administratori uvijek mogu sve ovo. Promjene se prikazuju u grupi svima.",
   "admin.tags": "Postavljanje oznaka članova",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Svi: svaki član postavlja vlastitu oznaku, a administratori mogu postaviti oznaku bilo kome. Samo administratori: oznake postavljaju samo administratori.",
   "tags.yours": "Vaša oznaka člana",
   "tags.addHint": "Kratka oznaka uz vaše ime u ovoj grupi, npr. „Blagajnik“",

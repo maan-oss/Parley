@@ -68,7 +68,7 @@ export const ps: Translation<typeof en> = {
   "admin.note": "ادمینان تل دا ټول کولی شي. بدلونونه د ټولو لپاره په ډله کې ښکاري.",
   "admin.tags": "د غړو لیبلونه وټاکئ",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "ټول: هر غړی خپل لیبل ټاکي، او ادمینان د هر چا لیبل ټاکلی شي. یوازې ادمینان: یوازې ادمینان لیبلونه ټاکي.",
   "tags.yours": "ستاسو د غړي لیبل",
   "tags.addHint": "دلته ستاسو د نوم تر څنګ یو لنډ لیبل، لکه “خزانه‌دار”",

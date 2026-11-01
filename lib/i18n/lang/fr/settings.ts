@@ -590,7 +590,7 @@ export const fr: Translation<typeof en> = {
   "help.q4": "Comment fonctionnent les appels programmés ?",
   "help.a4": "Ouvrez Appels et touchez Programmer, ou touchez Programmer dans les infos d’une personne. Choisissez qui, un jour et une heure. Parley vous le rappelle cinq minutes avant, et l’appel démarre depuis sa carte dans À venir.",
   "help.q5": "Comment fonctionnent les appels de groupe ?",
-  "help.a5": "Touchez le bouton d’appel dans un groupe. Un appel vocal ou vidéo fait sonner tous les membres disponibles ; une discussion vocale ne fait sonner personne, et les autres la rejoignent quand ils veulent. Tout membre du groupe peut rejoindre un appel en cours depuis la bannière en haut de la discussion. Jusqu’à 16 personnes.",
+  "help.a5": "Touchez le bouton d’appel dans un groupe. Un appel vocal ou vidéo fait sonner tous les membres disponibles ; une discussion vocale ne fait sonner personne, et les autres la rejoignent quand ils veulent. Tout membre du groupe peut rejoindre un appel en cours depuis la bannière en haut de la discussion. Jusqu’à 64 personnes.",
   "help.q6": "Comment masquer une discussion ?",
   "help.a6": "Ouvrez son écran d’infos et activez le verrouillage. Elle passe dans Discussions verrouillées, en haut de Discussions, qui s’ouvre avec votre code PIN.",
   "help.version": "Parley {version}",

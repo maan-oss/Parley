@@ -38,10 +38,10 @@ function intEnv(name: string, fallback: number, min: number, max: number): numbe
   return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
 }
 
-// The most people in one group call or call-link room (PARLEY_CALL_MAX, 1 to 32). Read when it is asked, so the
+// The most people in one group call or call-link room (PARLEY_CALL_MAX, 1 to 128, 64 by default). Read when it is asked, so the
 // count the screens show and the count the server enforces are the same.
 export function callMax(): number {
-  return intEnv("PARLEY_CALL_MAX", 16, 1, 32);
+  return intEnv("PARLEY_CALL_MAX", 64, 1, 128);
 }
 
 export interface TransportParams {
@@ -109,7 +109,7 @@ const sfu: Sfu = ((globalThis as Globals).__parleySfu ??= { pool: null, starting
 async function startWorkers(): Promise<Worker[]> {
   const count = intEnv("PARLEY_SFU_WORKERS", Math.max(1, Math.min(2, os.cpus().length)), 1, 64);
   const rtcMinPort = intEnv("PARLEY_SFU_MIN_PORT", 40000, 1024, 65535);
-  const rtcMaxPort = Math.max(rtcMinPort, intEnv("PARLEY_SFU_MAX_PORT", 40100, 1024, 65535));
+  const rtcMaxPort = Math.max(rtcMinPort, intEnv("PARLEY_SFU_MAX_PORT", 40999, 1024, 65535));
   // Every worker is started, even if one fails, so a worker that did start is kept rather than left running unused.
   const results = await Promise.allSettled(Array.from({ length: count }, () => mediasoup.createWorker({ logLevel: "warn", rtcMinPort, rtcMaxPort })));
   const started: Worker[] = [];

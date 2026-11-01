@@ -81,7 +81,7 @@ export const be: Translation<typeof en> = {
   "admin.note": "Адміністратары заўсёды могуць рабіць усё гэта. Змены бачаць усе ўдзельнікі групы.",
   "admin.tags": "Задаваць меткі ўдзельнікаў",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Усе: кожны ўдзельнік задае сваю метку, а адміністратары могуць задаваць метку любому. Толькі адміністратары: меткі задаюць толькі адміністратары.",
   "tags.yours": "Ваша метка ўдзельніка",
   "tags.addHint": "Кароткая метка побач з вашым імем тут, напрыклад «Скарбнік»",

@@ -144,7 +144,7 @@ cat > /etc/cron.d/parley-backup <<'EOF'
 EOF
 chmod 0644 /etc/cron.d/parley-backup
 
-step "Firewall: web (TCP 80 and 443), HTTP/3 (UDP 443), and call media (TCP and UDP 40000-40100)"
+step "Firewall: web (TCP 80 and 443), HTTP/3 (UDP 443), and call media (TCP and UDP 40000-40999)"
 # Ubuntu's image ends the INPUT chain with a REJECT rule, so each port is inserted above it.
 open_port() {
   local proto="$1" port="$2"
@@ -160,8 +160,8 @@ open_port() {
 open_port tcp 80
 open_port tcp 443
 open_port udp 443
-open_port tcp 40000:40100
-open_port udp 40000:40100
+open_port tcp 40000:40999
+open_port udp 40000:40999
 netfilter-persistent save
 
 step "Done"

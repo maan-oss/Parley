@@ -590,7 +590,7 @@ export const zu: Translation<typeof en> = {
   "help.q4": "Amakholi ahlelwe asebenza kanjani?",
   "help.a4": "Vula Amakholi bese uthepha Hlela, noma uthephe Hlela olwazini lomuntu. Khetha ubani, usuku nesikhathi. I-Parley izokukhumbuza imizuzu emihlanu ngaphambili, futhi ikholi iqala ekhadini layo ngaphansi kokuthi Azayo.",
   "help.q5": "Amakholi eqembu asebenza kanjani?",
-  "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-16.",
+  "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-64.",
   "help.q6": "Ngifihla kanjani ingxoxo?",
   "help.a6": "Vula iskrini solwazi lwayo bese uvula Ukukhiya kwengxoxo. Iya ku-Izingxoxo ezikhiyiwe phezulu kohlu lwezingxoxo, ivulwa nge-PIN yakho.",
   "help.version": "I-Parley {version}",

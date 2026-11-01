@@ -68,7 +68,7 @@ export const ca: Translation<typeof en> = {
   "admin.note": "Els administradors sempre poden fer tot això. Els canvis es mostren al grup per a tothom.",
   "admin.tags": "Definir etiquetes de membre",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Tothom: cada membre defineix la seva etiqueta, i els administradors poden definir la de qualsevol. Només els administradors: només ells defineixen les etiquetes.",
   "tags.yours": "La seva etiqueta de membre",
   "tags.addHint": "Una etiqueta curta al costat del seu nom aquí, com ara «Tresorer»",

@@ -185,5 +185,5 @@ export const ja: Translation<typeof en> = {
   "safety.quiet": "あなたが選ぶまで、メッセージは非表示のままで、通知音も鳴りません。",
   "safety.left": "グループを退出しました",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

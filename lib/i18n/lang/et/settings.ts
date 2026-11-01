@@ -590,7 +590,7 @@ export const et: Translation<typeof en> = {
   "help.q4": "Kuidas plaanitud kõned toimivad?",
   "help.a4": "Avage Kõned ja puudutage nuppu Plaani või puudutage kellegi teabes nuppu Plaani. Valige, kellega, päev ja kellaaeg. Parley tuletab teile viis minutit varem meelde ja kõne algab selle kaardilt jaotises Tulevased.",
   "help.q5": "Kuidas grupikõned toimivad?",
-  "help.a5": "Puudutage grupis kõnenuppu. Hääl- või videokõne heliseb kõigil grupiliikmetel, kes on vabad; häälvestlus ei helise kellelgi ja teised liituvad, millal soovivad. Iga grupiliige saab käimasoleva kõnega liituda vestluse ülaosas olevalt ribalt. Kuni 16 inimest.",
+  "help.a5": "Puudutage grupis kõnenuppu. Hääl- või videokõne heliseb kõigil grupiliikmetel, kes on vabad; häälvestlus ei helise kellelgi ja teised liituvad, millal soovivad. Iga grupiliige saab käimasoleva kõnega liituda vestluse ülaosas olevalt ribalt. Kuni 64 inimest.",
   "help.q6": "Kuidas vestlust peita?",
   "help.a6": "Avage selle teabeekraan ja lülitage sisse Vestluse lukk. Vestlus liigub vestluste ülaosas olevasse jaotisse Lukustatud vestlused, mis avaneb teie PIN-koodiga.",
   "help.version": "Parley {version}", // en

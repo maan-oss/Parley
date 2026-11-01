@@ -595,7 +595,7 @@ export const lv: Translation<typeof en> = {
   "help.q4": "Kā darbojas ieplānotie zvani?",
   "help.a4": "Atveriet sadaļu Zvani un pieskarieties „Ieplānot“ vai pieskarieties „Ieplānot“ kādas personas informācijā. Izvēlieties, kam zvanīt, dienu un laiku. Parley jums atgādinās piecas minūtes iepriekš, un zvans sākas no tā kartītes sadaļā „Gaidāmie“.",
   "help.q5": "Kā darbojas grupu zvani?",
-  "help.a5": "Grupā pieskarieties zvana pogai. Balss vai video zvans zvana visiem grupas dalībniekiem, kuri ir brīvi; balss tērzēšana nezvana nevienam, un citi pievienojas, kad vēlas. Ikviens grupas dalībnieks var pievienoties notiekošam zvanam no banera tērzēšanas augšdaļā. Līdz 16 cilvēkiem.",
+  "help.a5": "Grupā pieskarieties zvana pogai. Balss vai video zvans zvana visiem grupas dalībniekiem, kuri ir brīvi; balss tērzēšana nezvana nevienam, un citi pievienojas, kad vēlas. Ikviens grupas dalībnieks var pievienoties notiekošam zvanam no banera tērzēšanas augšdaļā. Līdz 64 cilvēkiem.",
   "help.q6": "Kā paslēpt tērzēšanu?",
   "help.a6": "Atveriet tās informācijas ekrānu un ieslēdziet Tērzēšanas slēgšanu. Tā pārvietojas uz Slēgtajām tērzēšanām tērzēšanu sarakstā augšdaļā, un to atver ar jūsu PIN kodu.",
   "help.version": "Parley {version}", // en

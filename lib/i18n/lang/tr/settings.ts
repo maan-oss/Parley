@@ -590,7 +590,7 @@ export const tr: Translation<typeof en> = {
   "help.q4": "Planlanmış aramalar nasıl çalışır?",
   "help.a4": "Aramalar’ı açıp Planla’ya dokunun ya da birinin bilgi ekranında Planla’ya dokunun. Kimi, hangi günü ve saati seçin. Parley size beş dakika önce hatırlatır ve arama, Yaklaşan bölümündeki kartından başlar.",
   "help.q5": "Grup aramaları nasıl çalışır?",
-  "help.a5": "Bir grupta arama düğmesine dokunun. Sesli veya görüntülü arama gruptaki müsait herkesi çaldırır; sesli sohbet kimseyi çaldırmaz, diğerleri istediklerinde katılır. Gruptaki herkes devam eden bir aramaya sohbetin üstündeki banttan katılabilir. En fazla 16 kişi.",
+  "help.a5": "Bir grupta arama düğmesine dokunun. Sesli veya görüntülü arama gruptaki müsait herkesi çaldırır; sesli sohbet kimseyi çaldırmaz, diğerleri istediklerinde katılır. Gruptaki herkes devam eden bir aramaya sohbetin üstündeki banttan katılabilir. En fazla 64 kişi.",
   "help.q6": "Bir sohbeti nasıl gizlerim?",
   "help.a6": "Bilgi ekranını açın ve Sohbet kilidi’ni açın. Sohbet, Sohbetler’in üstündeki Kilitli sohbetler’e taşınır ve PIN’inizle açılır.",
   "help.version": "Parley {version}",

@@ -591,7 +591,7 @@ export const ca: Translation<typeof en> = {
   "help.q4": "Com funcionen les trucades programades?",
   "help.a4": "Obri Trucades i toqui Programa, o toqui Programa a la informació d’algú. Triï qui, un dia i una hora. Parley l’avisa cinc minuts abans, i la trucada comença des de la seva targeta a Pròximes.",
   "help.q5": "Com funcionen les trucades de grup?",
-  "help.a5": "Toqui el botó de trucada en un grup. Una trucada de veu o una videotrucada fa sonar tothom del grup que estigui disponible; un xat de veu no fa sonar ningú i els altres s’hi uneixen quan volen. Qualsevol persona del grup es pot unir a una trucada en curs des del bàner de la part superior del xat. Fins a 16 persones.",
+  "help.a5": "Toqui el botó de trucada en un grup. Una trucada de veu o una videotrucada fa sonar tothom del grup que estigui disponible; un xat de veu no fa sonar ningú i els altres s’hi uneixen quan volen. Qualsevol persona del grup es pot unir a una trucada en curs des del bàner de la part superior del xat. Fins a 64 persones.",
   "help.q6": "Com amago un xat?",
   "help.a6": "Obri la seva pantalla d’informació i activi Bloqueig de xat. Es mou a Xats bloquejats, a la part superior de Xats, que s’obre amb el seu PIN.",
   "help.version": "Parley {version}", // en

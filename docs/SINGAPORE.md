@@ -15,7 +15,7 @@ setup. Nothing here is created or deployed until someone runs the commands; the 
 
 ## Why the call node is not on Fly
 
-Calls send their media over UDP on ports 40000 to 40100 (mediasoup). Fly's public UDP port ranges aren't confirmed to
+Calls send their media over UDP on ports 40000 to 40999 (mediasoup). Fly's public UDP port ranges aren't confirmed to
 work for that: the community thread about a WebRTC port range never shows it working. A plain VM with a public IPv4 and
 those ports open has no such uncertainty, so the call node runs there. The web servers reach it over HTTPS with a shared
 secret (`PARLEY_LIVE_URL`, `PARLEY_LIVE_SECRET`).
@@ -71,7 +71,7 @@ Build and run the image from the repository root:
 docker build -t parley .
 docker run -d --name parley --restart unless-stopped --env-file /etc/parley.env \
   -p 127.0.0.1:8080:8080 \
-  -p 40000-40100:40000-40100/udp -p 40000-40100:40000-40100/tcp \
+  -p 40000-40999:40000-40999/udp -p 40000-40999:40000-40999/tcp \
   parley
 ```
 
@@ -83,7 +83,7 @@ live.example.com {
 }
 ```
 
-Open on the host firewall: TCP 443 (HTTPS to the web servers and to browsers), TCP and UDP 40000 to 40100 (media).
+Open on the host firewall: TCP 443 (HTTPS to the web servers and to browsers), TCP and UDP 40000 to 40999 (media).
 
 ## 5. Web servers (Fly, Singapore)
 

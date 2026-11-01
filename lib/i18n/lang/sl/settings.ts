@@ -615,7 +615,7 @@ export const sl: Translation<typeof en> = {
   "help.q4": "Kako delujejo načrtovani klici?",
   "help.a4": "Odprite Klice in se dotaknite možnosti Načrtovati ali pa se dotaknite možnosti Načrtovati v podatkih o osebi. Izberite koga, dan in uro. Parley vas opomni pet minut prej, klic pa se začne z njegove kartice v razdelku Prihajajoči.",
   "help.q5": "Kako delujejo skupinski klici?",
-  "help.a5": "Dotaknite se gumba za klic v skupini. Glasovni klic ali videoklic pozvoni vsem v skupini, ki so prosti; glasovni klepet ne pozvoni nikomur, drugi pa se pridružijo, ko želijo. Vsak v skupini se lahko klicu, ki poteka, pridruži prek pasice na vrhu klepeta. Do 16 oseb.",
+  "help.a5": "Dotaknite se gumba za klic v skupini. Glasovni klic ali videoklic pozvoni vsem v skupini, ki so prosti; glasovni klepet ne pozvoni nikomur, drugi pa se pridružijo, ko želijo. Vsak v skupini se lahko klicu, ki poteka, pridruži prek pasice na vrhu klepeta. Do 64 oseb.",
   "help.q6": "Kako skrijem klepet?",
   "help.a6": "Odprite njegov zaslon z informacijami in vklopite Zaklep klepeta. Premakne se med Zaklenjene klepete na vrhu Klepetov, ki se odprejo s PIN-om.",
   "help.version": "Parley {version}", // en

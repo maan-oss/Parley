@@ -68,7 +68,7 @@ export const kk: Translation<typeof en> = {
   "admin.note": "Әкімшілер мұның бәрін әрқашан істей алады. Өзгерістер топта барлығына көрінеді.",
   "admin.tags": "Мүше белгілерін орнату",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Барлығы: әр мүше өз белгісін орнатады, ал әкімшілер кез келген адамдікін орната алады. Тек әкімшілер: белгілерді тек әкімшілер орнатады.",
   "tags.yours": "Сіздің мүше белгіңіз",
   "tags.addHint": "Осы жерде атыңыздың жанындағы қысқа белгі, мысалы, “Қазынашы”",

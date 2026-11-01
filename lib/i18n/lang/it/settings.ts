@@ -590,7 +590,7 @@ export const it: Translation<typeof en> = {
   "help.q4": "Come funzionano le chiamate programmate?",
   "help.a4": "Apra Chiamate e tocchi Programma, oppure tocchi Programma nelle info di un contatto. Scelga chi, il giorno e l’ora. Parley glielo ricorda cinque minuti prima e la chiamata parte dalla sua scheda in Prossime.",
   "help.q5": "Come funzionano le chiamate di gruppo?",
-  "help.a5": "Tocchi il pulsante di chiamata in un gruppo. Una chiamata vocale o una videochiamata fa squillare tutti i membri disponibili; una chat vocale non fa squillare nessuno e gli altri partecipano quando vogliono. Chiunque nel gruppo può partecipare a una chiamata in corso dal banner in cima alla chat. Fino a 16 persone.",
+  "help.a5": "Tocchi il pulsante di chiamata in un gruppo. Una chiamata vocale o una videochiamata fa squillare tutti i membri disponibili; una chat vocale non fa squillare nessuno e gli altri partecipano quando vogliono. Chiunque nel gruppo può partecipare a una chiamata in corso dal banner in cima alla chat. Fino a 64 persone.",
   "help.q6": "Come nascondo una chat?",
   "help.a6": "Apra la Sua schermata Info e attivi Blocco chat. La chat passa tra le chat bloccate in cima all’elenco, che si apre con il Suo PIN.",
   "help.version": "Parley {version}",

@@ -601,7 +601,7 @@ export const en = {
   "help.q4": "How do scheduled calls work?",
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.",
   "help.q5": "How do group calls work?",
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.",
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 64 people.",
   "help.q6": "How do I hide a chat?",
   "help.a6": "Open its info screen and turn on Chat lock. It moves to Locked chats at the top of Chats, which opens with your PIN.",
   "help.version": "Parley {version}",

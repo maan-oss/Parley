@@ -590,7 +590,7 @@ export const af: Translation<typeof en> = {
   "help.q4": "Hoe werk geskeduleerde oproepe?",
   "help.a4": "Maak Oproepe oop en tik op Skeduleer, of tik op Skeduleer in iemand se inligting. Kies wie, ’n dag en ’n tyd. Parley herinner u vyf minute vooraf, en die oproep begin vanaf sy kaart onder Komend.",
   "help.q5": "Hoe werk groepoproepe?",
-  "help.a5": "Tik op die oproepknoppie in ’n groep. ’n Stem- of video-oproep bel almal daarin wat beskikbaar is; ’n stemklets bel niemand nie, en ander sluit aan wanneer hulle wil. Enigiemand in die groep kan by ’n oproep wat aan die gang is aansluit vanaf die banier bo-aan die klets. Tot 16 mense.",
+  "help.a5": "Tik op die oproepknoppie in ’n groep. ’n Stem- of video-oproep bel almal daarin wat beskikbaar is; ’n stemklets bel niemand nie, en ander sluit aan wanneer hulle wil. Enigiemand in die groep kan by ’n oproep wat aan die gang is aansluit vanaf die banier bo-aan die klets. Tot 64 mense.",
   "help.q6": "Hoe verberg ek ’n klets?",
   "help.a6": "Maak sy inligtingskerm oop en skakel Kletsslot aan. Dit skuif na Gesluite kletse bo-aan Kletse, wat met u PIN oopgaan.",
   "help.version": "Parley {version}", // en

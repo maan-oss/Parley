@@ -508,6 +508,28 @@ async function reachable(chatId: string): Promise<string[]> {
   return held.size ? members.filter((id) => !held.has(id)) : members;
 }
 
+// How many members' copies of one message are written at the same time.
+const FAN_OUT = Math.max(1, Math.min(8, Number(process.env.PARLEY_DB_POOL ?? 10) - 2));
+
+// Runs `work` on every item, at most `limit` at a time, and waits for all of them. One that fails doesn't stop the others;
+// the first failure is thrown once all have finished.
+async function eachAtOnce<T>(items: T[], limit: number, work: (item: T) => Promise<void>): Promise<void> {
+  let next = 0;
+  let failed: unknown = null;
+  const lane = async () => {
+    while (next < items.length) {
+      const item = items[next++];
+      try {
+        await work(item);
+      } catch (e) {
+        failed ??= e;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, lane));
+  if (failed) throw failed;
+}
+
 async function deliverMessage(actor: string, chatId: string, message: Message, clientId: string, known?: Map<string, "held" | "declined">) {
   const members = await memberIds(chatId);
   const held = known ?? (await heldIn(chatId));
@@ -524,23 +546,28 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
   // A pin message (lib/pins.ts) changes what is pinned: it is not a new message to read, so it is neither counted unread nor alerted.
   const quiet = message.kind === "pin";
   let reached = false;
-  for (const m of members) {
-    if (m === actor) continue;
-    // A supervised teen's chat waiting for their parent's yes: their copy is kept aside until the parent decides, and nothing
-    // goes to their devices. One the parent said no to keeps nothing.
-    const hold = held.get(m);
-    if (hold) {
-      if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
-      continue;
-    }
-    const ops: Op[] = [
-      ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
-      ...(await contactOps(m, sent)),
-      { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet },
-    ];
-    if ((await send(m, ops)) > 0) reached = true;
-    else if (!quiet) await alertWhileClosed(m, chatId, sent);
-  }
+  // Each member's copy is written to their own store, so several go at once: a big group's message reaches its last member in
+  // about the time a small group's does, not one member after another. FAN_OUT stays under the database pool (lib/server/pg.ts).
+  await eachAtOnce(
+    members.filter((m) => m !== actor),
+    FAN_OUT,
+    async (m) => {
+      // A supervised teen's chat waiting for their parent's yes: their copy is kept aside until the parent decides, and nothing
+      // goes to their devices. One the parent said no to keeps nothing.
+      const hold = held.get(m);
+      if (hold) {
+        if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
+        return;
+      }
+      const ops: Op[] = [
+        ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
+        ...(await contactOps(m, sent)),
+        { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet },
+      ];
+      if ((await send(m, ops)) > 0) reached = true;
+      else if (!quiet) await alertWhileClosed(m, chatId, sent);
+    },
+  );
   // "Delivered" means at least one other person's open tab received it.
   if (reached) await setTicks(actor, [message.id], "delivered");
 }
@@ -905,7 +932,9 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return checked;
     if (!(await keepGroupMessage({ ...found.message, chatId: found.chatId }, checked.envelope, true))) return failure("sync.failed");
     const copy: Op = { type: "edit", messageId: op.messageId, body: "", cipher: groupCipherOf(checked.envelope) };
-    for (const m of await reachable(found.chatId)) await send(m, [copy], m === actor ? clientId : undefined);
+    await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
+      await send(m, [copy], m === actor ? clientId : undefined);
+    });
     return { ok: true };
   }
   if (op.type === "edit" && op.cipher !== undefined) {
@@ -984,7 +1013,9 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
     if (now - live.at < LIVE_MIN_GAP_MS) return { ok: true };
     shared = { type: "liveLocation", messageId: op.messageId, lat, lng, at: now };
   }
-  for (const m of await reachable(found.chatId)) await send(m, [shared], m === actor ? clientId : undefined);
+  await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
+    await send(m, [shared], m === actor ? clientId : undefined);
+  });
   return { ok: true };
 }
 
@@ -1149,7 +1180,9 @@ async function commitChatPhoto(actor: string, op: Extract<Op, { type: "chatPhoto
   const line = (you: boolean): Line => (you ? { key: `${key}You` } : { key, vars: { who: actorName } });
   const base = systemMessage(row.id, actor, line(false));
   const src = media.id ? `/media/${media.id}` : "";
-  for (const m of await memberIds(row.id)) await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line) }]);
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line) }]);
+  });
   await dropPhotoMedia(row.photo);
   return { ok: true };
 }
@@ -1269,7 +1302,9 @@ async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): P
   await run("UPDATE chat_members SET role = ? WHERE chat_id = ? AND user_id = ?", [value ? "admin" : "member", row.id, op.userId]);
   const who = await nameOf(actor);
   const line = systemMessage(row.id, actor, op.userId === actor ? { key: "noLongerAdmin" } : { key: value ? "madeYouAdmin" : "dismissedYouAdmin", vars: { who } });
-  for (const m of await memberIds(row.id)) await send(m, [{ type: "admin", chatId: row.id, userId: op.userId, value, message: m === op.userId ? line : null }]);
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [{ type: "admin", chatId: row.id, userId: op.userId, value, message: m === op.userId ? line : null }]);
+  });
   return { ok: true };
 }
 
@@ -1680,7 +1715,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       } else {
         shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
       }
-      for (const m of await reachable(found.chatId)) await send(m, [shared]);
+      await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
+        await send(m, [shared]);
+      });
       return { ok: true };
     }
 
@@ -1844,7 +1881,9 @@ async function commitMemberTag(actor: string, op: Extract<Op, { type: "memberTag
   if (cipher === null || (cipher !== "" && (cipher.length > MEMBER_TAG_SEALED_MAX || !SEALED_VALUE.test(cipher)))) return failure("e2e.badEnvelope");
   await run("UPDATE chat_members SET tag = ? WHERE chat_id = ? AND user_id = ?", [cipher || null, row.id, op.userId]);
   const shared: Op = { type: "memberTag", chatId: row.id, userId: op.userId, cipher };
-  for (const m of await memberIds(row.id)) await send(m, [shared], m === actor ? clientId : undefined);
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
+    await send(m, [shared], m === actor ? clientId : undefined);
+  });
   return { ok: true };
 }
 

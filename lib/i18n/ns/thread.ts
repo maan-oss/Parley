@@ -487,6 +487,8 @@ export const en = {
   "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.",
   "forward.limitChats": "You can forward to up to {count} chats at a time",
   "forward.limitGroups": "A forwarded message can go to one group at a time",
+  "forward.viralOff": "In this group, only admins can share messages forwarded many times",
+  "forward.viralOffShort": "Only admins can share this here",
   "forward.noMatch": "No chats match “{query}”",
   "forward.noChats": "No chats to forward to yet",
   "forward.doneChats_one": "Forwarded to {count} chat",

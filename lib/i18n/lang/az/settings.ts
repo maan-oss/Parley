@@ -590,7 +590,7 @@ export const az: Translation<typeof en> = {
   "help.q4": "Planlaşdırılmış zənglər necə işləyir?",
   "help.a4": "Zənglər bölməsini açıb Planla düyməsinə toxunun və ya kiminsə məlumatında Planla düyməsinə toxunun. Kimi, günü və vaxtı seçin. Parley beş dəqiqə əvvəl sizə xatırladır və zəng Yaxınlaşan bölməsindəki kartından başlayır.",
   "help.q5": "Qrup zəngləri necə işləyir?",
-  "help.a5": "Qrupda zəng düyməsinə toxunun. Səsli və ya video zəng qrupda boş olan hər kəsə zəng çalır; səsli söhbət heç kimə zəng çalmır və digərləri istədikləri vaxt qoşulur. Qrupdakı hər kəs davam edən zəngə söhbətin yuxarısındakı bannerdən qoşula bilər. 16 nəfərə qədər.",
+  "help.a5": "Qrupda zəng düyməsinə toxunun. Səsli və ya video zəng qrupda boş olan hər kəsə zəng çalır; səsli söhbət heç kimə zəng çalmır və digərləri istədikləri vaxt qoşulur. Qrupdakı hər kəs davam edən zəngə söhbətin yuxarısındakı bannerdən qoşula bilər. 64 nəfərə qədər.",
   "help.q6": "Söhbəti necə gizlədim?",
   "help.a6": "Məlumat ekranını açın və Söhbət kilidini aktivləşdirin. O, Söhbətlərin yuxarısındakı Kilidli söhbətlərə keçir və PIN-inizlə açılır.",
   "help.version": "Parley {version}", // en

@@ -590,7 +590,7 @@ export const nl: Translation<typeof en> = {
   "help.q4": "Hoe werken geplande oproepen?",
   "help.a4": "Open Oproepen en tik op Inplannen, of tik op Inplannen in iemands info. Kies wie, een dag en een tijd. Parley herinnert u er vijf minuten van tevoren aan, en de oproep start vanaf de kaart onder Aankomend.",
   "help.q5": "Hoe werken groepsoproepen?",
-  "help.a5": "Tik in een groep op de belknop. Een spraak- of video-oproep belt iedereen in de groep die beschikbaar is; een spraakchat belt niemand en anderen doen mee wanneer ze willen. Iedereen in de groep kan via de banner boven in de chat deelnemen aan een lopende oproep. Maximaal 16 mensen.",
+  "help.a5": "Tik in een groep op de belknop. Een spraak- of video-oproep belt iedereen in de groep die beschikbaar is; een spraakchat belt niemand en anderen doen mee wanneer ze willen. Iedereen in de groep kan via de banner boven in de chat deelnemen aan een lopende oproep. Maximaal 64 mensen.",
   "help.q6": "Hoe verberg ik een chat?",
   "help.a6": "Open het infoscherm en zet Chatvergrendeling aan. De chat gaat naar Vergrendelde chats bovenaan in Chats, die u met uw pincode opent.",
   "help.version": "Parley {version}", // en

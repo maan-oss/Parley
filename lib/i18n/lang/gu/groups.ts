@@ -185,5 +185,5 @@ export const gu: Translation<typeof en> = {
   "safety.quiet": "તમે પસંદ ન કરો ત્યાં સુધી તેના મેસેજ છુપાયેલા રહે છે અને તેમાંથી કોઈ અવાજ નથી થતો.",
   "safety.left": "તમે ગ્રુપ છોડ્યું",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
 };

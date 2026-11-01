@@ -68,7 +68,7 @@ export const mk: Translation<typeof en> = {
   "admin.note": "Администраторите секогаш можат да ги прават сите овие. Промените се прикажуваат во групата за сите.",
   "admin.tags": "Поставување ознаки на членови",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Сите: секој член си поставува своја ознака, а администраторите можат да поставуваат ознака на секого. Само администраторите: ознаки поставуваат само администраторите.",
   "tags.yours": "Вашата ознака во групата",
   "tags.addHint": "Кратка ознака до вашето име овде, на пример „Благајник“",

@@ -68,7 +68,7 @@ export const bg: Translation<typeof en> = {
   "admin.note": "Администраторите винаги могат да правят всичко това. Промените се виждат в групата за всички.",
   "admin.tags": "Задаване на етикети на членове",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Всеки: всеки член задава собствен етикет, а администраторите могат да задават етикет на всеки. Само администраторите: етикети задават само администраторите.",
   "tags.yours": "Вашият етикет в групата",
   "tags.addHint": "Кратък етикет до името ви тук, например „Касиер“",

@@ -608,7 +608,7 @@ export const pl: Translation<typeof en> = {
   "help.q4": "Jak działają zaplanowane połączenia?",
   "help.a4": "Otwórz Połączenia i stuknij Zaplanuj albo stuknij Zaplanuj w informacjach o kimś. Wybierz osobę, dzień i godzinę. Parley przypomni Ci o tym pięć minut wcześniej, a połączenie rozpoczniesz z jego karty w sekcji Nadchodzące.",
   "help.q5": "Jak działają połączenia grupowe?",
-  "help.a5": "Stuknij przycisk połączenia w grupie. Połączenie głosowe lub wideo dzwoni do wszystkich w grupie, którzy są dostępni; czat głosowy do nikogo nie dzwoni, a inni dołączają, kiedy chcą. Każdy w grupie może dołączyć do trwającego połączenia z banera u góry czatu. Do 16 osób.",
+  "help.a5": "Stuknij przycisk połączenia w grupie. Połączenie głosowe lub wideo dzwoni do wszystkich w grupie, którzy są dostępni; czat głosowy do nikogo nie dzwoni, a inni dołączają, kiedy chcą. Każdy w grupie może dołączyć do trwającego połączenia z banera u góry czatu. Do 64 osób.",
   "help.q6": "Jak ukryć czat?",
   "help.a6": "Otwórz jego ekran informacji i włącz Blokadę czatu. Czat trafi do Zablokowanych czatów na górze listy Czatów, które otwiera się PIN-em.",
   "help.version": "Parley {version}", // en

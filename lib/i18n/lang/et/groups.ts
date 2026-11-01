@@ -68,7 +68,7 @@ export const et: Translation<typeof en> = {
   "admin.note": "Haldajad saavad neid kõiki alati teha. Muudatused kuvatakse kõigile grupis.",
   "admin.tags": "Määra liikmesildid",
   "admin.viral": "Share messages forwarded many times", // en
-  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward or paste them into this group.", // en
+  "admin.viralText": "Chain messages and rumours often arrive as “Forwarded many times”. With Only admins, other members can’t forward them into this group.", // en
   "admin.tagsText": "Kõik: iga liige määrab oma sildi ja haldajad saavad määrata igaühe oma. Ainult haldajad: silte määravad ainult haldajad.",
   "tags.yours": "Teie liikmesilt",
   "tags.addHint": "Lühike silt teie nime kõrval siin, näiteks „Laekur“",
