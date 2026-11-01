@@ -4,7 +4,7 @@
 // as it always has, so strict mode is enforced wherever the setting is.
 import type { Settings, SettingsPatch, Visibility } from "./types";
 
-export const STRICT_KEYS = ["lastSeen", "photoVisibility", "aboutVisibility", "groupsAdd", "messagesFrom", "callScreening", "silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts"] as const;
+export const STRICT_KEYS = ["lastSeen", "photoVisibility", "aboutVisibility", "groupsAdd", "messagesFrom", "callScreening", "silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts", "mediaStrangersTap"] as const;
 export type StrictKey = (typeof STRICT_KEYS)[number];
 export type StrictBefore = Partial<Pick<Settings, StrictKey>>;
 
@@ -31,6 +31,8 @@ export function strictOn(s: Settings, relay: boolean): SettingsPatch {
     ...(relay ? { protectCallIp: true } : {}),
     linkPreviews: false,
     securityAlerts: true,
+    // Media from people who aren't your contacts waits for a tap (lib/auto-download.ts).
+    mediaStrangersTap: true,
   };
 }
 
@@ -49,7 +51,7 @@ export function strictBeforeOk(value: unknown): boolean {
     if (!(STRICT_KEYS as readonly string[]).includes(k)) return false;
     if (["lastSeen", "photoVisibility", "aboutVisibility", "groupsAdd", "messagesFrom"].includes(k) && !ORDER.includes(v as Visibility)) return false;
     if (k === "callScreening" && v !== undefined && !["never", "ask", "silence"].includes(v as string)) return false;
-    if (["silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts"].includes(k) && v !== undefined && typeof v !== "boolean") return false;
+    if (["silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts", "mediaStrangersTap"].includes(k) && v !== undefined && typeof v !== "boolean") return false;
   }
   return true;
 }

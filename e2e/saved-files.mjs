@@ -1,9 +1,12 @@
 // Files in Message yourself. Ann keeps a photo and a document from her chat with Ben in her Files view (Save to my files
 // from the message menu), then adds a file of her own from the Files view, and deletes it again. Her second device, a phone,
 // lists the same files live and after a reload, and its delete reaches the first device. Ben has no Message yourself yet:
-// saving Ben's photo creates it. Every list counts its files, and the sizes add up to the total on each screen. The
-// server's storage holds no file name, no words and no bytes of a file in clear. Needs PARLEY_URL (default port 3100)
-// and DATABASE_URL, the test server's database.
+// saving Ben's photo creates it. Every list counts its files, and the sizes add up to the total on each screen. Ann isn't
+// Ben's contact, so in his message request her photo waits for a tap and says why. Then Manage storage on Ann's first
+// device: the bar splits what it keeps by kind, Duplicates finds the document she sent twice and keeps one copy, Biggest
+// files lists everything largest first with its chat and date, and Remove old media takes off a file that is old (made
+// to look a year and more) while her saved files stay. The server's storage holds no file name, no words and no bytes of
+// a file in clear. Needs PARLEY_URL (default port 3100) and DATABASE_URL, the test server's database.
 import { chromium } from "playwright-core";
 import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import fs from "node:fs";
@@ -249,6 +252,18 @@ try {
     await C.goto(directUrl);
     await composer(C).waitFor({ timeout: T });
     await thread(C).getByText(DOC_NAME, { exact: false }).first().waitFor({ timeout: T });
+  })());
+  // Ann isn't Ben's contact (the chat is his message request), so her photo doesn't load by itself: it waits, blurred,
+  // and says why. A tap loads it.
+  await check("in Ben's message request, Ann's photo waits for a tap and says she isn't one of his contacts", (async () => {
+    const wait = C.locator('[data-media-placeholder][aria-label="Load photo"]').last();
+    await wait.waitFor({ timeout: T });
+    await C.waitForTimeout(1500);
+    if (await thread(C).locator("img[src^='/media/']").count()) throw new Error("a photo loaded by itself");
+    const why = (await wait.locator("[data-media-why]").innerText()).trim();
+    if (why !== "Not one of your contacts") throw new Error(`the placeholder says "${why}"`);
+    await shot(C, "0-request-photo-waits.png");
+    await wait.click();
     await C.locator("img[src^='/media/']").last().waitFor({ state: "visible", timeout: T });
   })());
 
@@ -335,7 +350,116 @@ try {
   })());
   await shot(C, "3-files-ben.png");
 
-  // ===== 10. What the server stores: no file name, no words and no bytes of a file in clear =====
+  // ===== 10. Manage storage on Ann's first device =====
+  // Ann sends the same document to Ben a second time: a new upload of the same bytes, so this device keeps two copies,
+  // each sealed under its own key.
+  await check("Ann sends the same document to Ben again", (async () => {
+    await A.goto(directUrl);
+    await composer(A).waitFor({ timeout: T });
+    const before = await thread(A).getByText(DOC_NAME, { exact: false }).count();
+    await A.locator('input[type=file][accept=".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip"]').first().setInputFiles(docPath);
+    await until("the second copy is in the chat", async () => (await thread(A).getByText(DOC_NAME, { exact: false }).count()) > before);
+    await until("both copies are uploaded", async () => (await thread(A).locator(`a[download="${DOC_NAME}"][href^="/media/"]`).count()) >= 2);
+  })());
+  await check("the storage bar splits what this device keeps by kind: photos and documents", (async () => {
+    await A.goto(`${BASE}/settings/manage-storage`);
+    const bar = A.locator("[data-storage-bar]");
+    await bar.waitFor({ timeout: T });
+    const kinds = await bar.locator("[data-bar-kind]").evaluateAll((els) => els.map((e) => e.getAttribute("data-bar-kind")));
+    if (!kinds.includes("photo") || !kinds.includes("document")) throw new Error(`parts: ${JSON.stringify(kinds)}`);
+    const label = (await bar.getAttribute("aria-label")) ?? "";
+    if (!/Photos/.test(label) || !/Documents/.test(label)) throw new Error(label);
+  })());
+  await shot(A, "4-storage-overview.png");
+  await check("Duplicates finds the document kept twice, and the space one copy would free", (async () => {
+    const row = A.locator("[data-dupes-summary]");
+    await until("the copies are compared", async () => (await row.getAttribute("data-dupes-summary")) === "1", 60_000);
+    const text = await row.innerText();
+    if (!/1 extra copy · .+ to free/.test(text)) throw new Error(text);
+  })());
+  await check("the Duplicates page shows the two copies with one picked to keep, and Keep one, delete the rest frees the other", (async () => {
+    await A.getByRole("link", { name: /^Duplicates/ }).click();
+    await A.waitForURL(/view=dupes/, { timeout: T });
+    const group = A.locator('[data-dupe-group="2"]');
+    await group.waitFor({ timeout: T });
+    const keep = await group.locator('[role=radio][aria-checked="true"]').count();
+    if (keep !== 1) throw new Error(`${keep} copies picked to keep`);
+    const places = await group.innerText();
+    if (!/20\d\d/.test(places)) throw new Error(`no dates under the copies: ${places.replace(/\s+/g, " ")}`);
+    await shot(A, "5-duplicates.png");
+    await group.getByRole("button", { name: "Keep one, delete the rest", exact: true }).click();
+    await A.getByText(/^Freed /).first().waitFor({ timeout: T });
+    await A.getByText("No duplicates on this device", { exact: true }).waitFor({ timeout: T });
+  })());
+  await check("back on Manage storage, Duplicates finds none", (async () => {
+    await A.goto(`${BASE}/settings/manage-storage`);
+    await until("no duplicates left", async () => (await A.locator("[data-dupes-summary]").getAttribute("data-dupes-summary")) === "0");
+  })());
+  await check("Biggest files lists every file on this device largest first, each with its chat and date", (async () => {
+    await A.goto(`${BASE}/settings/manage-storage?view=biggest`);
+    const rows = A.locator("[data-biggest-files] [data-storage-item]");
+    await rows.first().waitFor({ timeout: T });
+    const list = await rows.evaluateAll((els) => els.map((e) => ({ size: Number(e.getAttribute("data-size-bytes")), text: e.innerText })));
+    if (list.length < 2) throw new Error(`${list.length} rows`);
+    if (!list.every((r, i) => i === 0 || list[i - 1].size >= r.size)) throw new Error(`not largest first: ${list.map((r) => r.size).join(", ")}`);
+    if (!list.every((r) => /·/.test(r.text) && /20\d\d/.test(r.text))) throw new Error(`a row without its chat and date: ${JSON.stringify(list.map((r) => r.text))}`);
+    if (!list.some((r) => r.text.includes(DOC_NAME))) throw new Error("the document isn't listed");
+  })());
+  await shot(A, "6-biggest-files.png");
+
+  // Remove old media from this device. A new document to Ben, never saved, is the file that can go; the photo and the
+  // document saved in Message yourself stay. Every kept part is made to look 400 days old, then "After 1 year" is picked.
+  const OLD_NAME = `files-old-marker-${R}.txt`;
+  const oldPath = path.join(OUT, OLD_NAME);
+  fs.writeFileSync(oldPath, `old-${R}\n`.repeat(80));
+  let oldId = null;
+  await check("Ann sends Ben a document she doesn't save", (async () => {
+    await A.goto(directUrl);
+    await composer(A).waitFor({ timeout: T });
+    await A.locator('input[type=file][accept=".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip"]').first().setInputFiles(oldPath);
+    const link = thread(A).locator(`a[download="${OLD_NAME}"][href^="/media/"]`);
+    await link.waitFor({ state: "attached", timeout: T });
+    oldId = ((await link.getAttribute("href")) ?? "").split("/media/")[1]?.split(/[?#]/)[0] ?? null;
+    if (!oldId) throw new Error("no media id for the document");
+  })());
+  const keptIds = () => A.evaluate(async () => (await (await caches.open("parley-media-v1")).keys()).map((r) => decodeURIComponent(new URL(r.url).pathname.split("/")[2] ?? "")));
+  await check("Remove old media from this device, After 1 year: the old document leaves this device, and it says how much went", (async () => {
+    await until("the document is kept on this device", async () => (await keptIds()).includes(oldId));
+    await A.evaluate(async (days) => {
+      const cache = await caches.open("parley-media-v1");
+      const then = Date.now() - days * 86_400_000;
+      for (const req of await cache.keys()) {
+        const url = new URL(req.url);
+        if (!url.searchParams.has("t")) continue;
+        const res = await cache.match(req);
+        url.searchParams.set("t", String(then));
+        await cache.delete(req);
+        if (res) await cache.put(url.href, res);
+      }
+    }, 400);
+    await A.goto(`${BASE}/settings/storage`);
+    await A.getByRole("button", { name: /^Remove old media from this device/ }).click({ timeout: T });
+    const sheet = A.getByRole("dialog", { name: "Remove old media from this device" });
+    await sheet.waitFor({ timeout: T });
+    await shot(A, "7-cleanup-choices.png");
+    await Promise.all([
+      A.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaCleanup"), { timeout: T }),
+      sheet.getByRole("radio", { name: /^After 1 year/ }).click(),
+    ]);
+    await A.getByText(/^Removed \d+ old files? from this device, freeing /).first().waitFor({ timeout: T });
+    const ids = await keptIds();
+    if (ids.includes(oldId)) throw new Error("the old document is still on this device");
+    if (photoId && !ids.includes(photoId)) throw new Error("the saved photo was removed too");
+    const note = await A.locator("[data-cleanup-last]").innerText();
+    if (!/removed \d+ files?, freeing/.test(note)) throw new Error(`the note says "${note}"`);
+  })());
+  await shot(A, "8-cleanup-done.png");
+  await check("the old document's message stays in the chat", (async () => {
+    await A.goto(directUrl);
+    await thread(A).getByText(OLD_NAME, { exact: false }).first().waitFor({ timeout: T });
+  })());
+
+  // ===== 11. What the server stores: no file name, no words and no bytes of a file in clear =====
   if (!DB_URL) {
     log(false, "DATABASE_URL is set so the stored data can be checked", "DATABASE_URL is not set");
   } else {
@@ -358,7 +482,7 @@ try {
     }
   }
 
-  // ===== 11. Errors on the page =====
+  // ===== 12. Errors on the page =====
   log(pageErrors.length === 0, "no uncaught errors on any page", pageErrors.slice(0, 3).join(" | ").slice(0, 300));
 } catch (err) {
   log(false, "stopped", String(err.message).split("\n")[0].slice(0, 300));

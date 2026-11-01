@@ -4,10 +4,11 @@
 // upload.ts), so a sender never downloads their own photo either. This module is the page's side of it: what is on this
 // device and how big it is (Settings → Your data → Manage storage), taking files off this device, which chat each file is
 // from, which messages wait for a tap (auto-download, components/parley/media-gate.ts), and the download progress the
-// service worker reports. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
+// service worker reports. Finding duplicates (lib/media-dupes.ts) and removing old media (lib/media-cleanup.ts) build on it. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
 // unreadable, and signing out removes both.
 import { getItem, setItem } from "@/lib/e2e/store";
 import { countReceived } from "@/lib/usage";
+import type { Message } from "@/lib/types";
 
 export const MEDIA_CACHE = "parley-media-v1";
 // The made-up address each kept part is filed under. It is never fetched from the network; public/sw-core.js builds the same one.
@@ -34,6 +35,19 @@ function parsePart(url: string): { id: string; part: string; bytes: number; at: 
 }
 
 const hasCaches = () => typeof caches !== "undefined";
+
+const MEDIA_PATH = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
+
+// The files a message points to: its own file, its still frame, and each photo of an album.
+export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
+  const srcs = [m.meta.src, m.meta.poster, ...(m.meta.items ?? []).map((i) => i.src)];
+  const ids: string[] = [];
+  for (const s of srcs) {
+    const id = MEDIA_PATH.exec(s ?? "")?.[1];
+    if (id && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
+}
 
 async function openCache(): Promise<Cache | null> {
   if (!hasCaches()) return null;
@@ -144,6 +158,19 @@ export async function keepSealedPart(id: string, part: PartName, sealed: Uint8Ar
   }
 }
 
+// One kept part's sealed bytes, exactly as the server stores them, or null when it isn't here. Read by the duplicate finder
+// (lib/media-dupes.ts), which opens them with the file's key; nothing is fetched.
+export async function readKeptPart(id: string, part: PartName): Promise<Uint8Array<ArrayBuffer> | null> {
+  const cache = await openCache();
+  if (!cache) return null;
+  try {
+    const hit = await cache.match(partUrl(id, part), { ignoreSearch: true });
+    return hit ? new Uint8Array(await hit.arrayBuffer()) : null;
+  } catch {
+    return null;
+  }
+}
+
 // Takes files off this device. Their messages stay, and they download again from the server when they are next opened.
 // Returns the bytes freed.
 export async function dropFromDevice(ids: Iterable<string>): Promise<number> {
@@ -172,7 +199,7 @@ export async function clearMediaCache(): Promise<void> {
   index = {};
   loaded = [];
   freed = [];
-  for (const key of [LOADED_KEY, FREED_KEY]) {
+  for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY]) {
     try {
       localStorage.removeItem(key);
     } catch {
@@ -203,6 +230,9 @@ export interface MediaOwner {
   c: string;
   m: string;
   k: string;
+  // Set while the message is starred, so removing old media (lib/media-cleanup.ts) keeps it even when the message isn't
+  // among the ones this screen has loaded.
+  s?: 1;
 }
 const INDEX_KEY = "mediaIndex";
 const INDEX_MAX = 20_000;
@@ -242,16 +272,19 @@ function saveIndexSoon() {
   }, 800);
 }
 
-const noted = new Set<string>();
+// What each file was last noted with in this page, so a bubble drawn again notes nothing new.
+const noted = new Map<string, string>();
+const ownerKey = (o: MediaOwner) => `${o.c}|${o.m}|${o.s ? 1 : 0}`;
 export function noteMedia(ids: string[], owner: MediaOwner): void {
   if (typeof window === "undefined") return;
-  const fresh = ids.filter((id) => !noted.has(id));
+  const key = ownerKey(owner);
+  const fresh = ids.filter((id) => noted.get(id) !== key);
   if (!fresh.length) return;
   void loadIndex().then((idx) => {
     for (const id of fresh) {
-      noted.add(id);
+      noted.set(id, key);
       const was = idx[id];
-      if (was && was.c === owner.c && was.m === owner.m) continue;
+      if (was && ownerKey(was) === key) continue;
       idx[id] = owner;
       indexDirty.add(id);
     }
@@ -269,6 +302,8 @@ export function mediaOwners(): Promise<Record<string, MediaOwner>> {
 // file taken off doesn't download again by itself, as on WhatsApp, until it is tapped. Both stay in this browser.
 const LOADED_KEY = "parley.loadedMedia";
 const FREED_KEY = "parley.freedMedia";
+// When old media was last removed from this device, and how much went (lib/media-cleanup.ts).
+export const CLEANUP_KEY = "parley.mediaCleanup";
 const LOADED_MAX = 600;
 const FREED_MAX = 5000;
 let loaded: string[] | null = null;

@@ -1,5 +1,5 @@
 import { isLang } from "./i18n/languages";
-import type { AutoDownload, Chat, MediaAutoDownload, Settings, State, User } from "./types";
+import type { AutoDownload, AutoMediaKind, Chat, MediaAutoDownload, Settings, State, User } from "./types";
 import { EMPTY_MEET } from "./meet";
 import { readMediaAutoDownload } from "./settings-merge";
 import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
@@ -7,6 +7,8 @@ import { isPhotoWallpaper } from "./hues";
 import { isThemeMode } from "./theme";
 
 const MIN = 60_000;
+const ROAMING_KINDS: unknown[] = ["photos", "videos", "audio", "documents"];
+const CLEANUPS: unknown[] = ["off", "30d", "90d", "1y"];
 export const DAY = 24 * 60 * MIN;
 
 export function defaultSettings(): Settings {
@@ -35,6 +37,9 @@ export function defaultSettings(): Settings {
     keepArchived: true,
     showUpdates: true,
     mediaAutoDownload: { photos: "cellular", videos: "wifi", audio: "cellular", documents: "wifi" },
+    mediaRoaming: [],
+    mediaStrangersTap: true,
+    mediaCleanup: "off",
     mediaQuality: "standard",
     lessDataCalls: false,
     linkPreviews: true,
@@ -67,6 +72,11 @@ export function normaliseState(s: State): State {
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;
   const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
   settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);
+  // The roaming list, the strangers' switch and the clean-up came later: anything this build doesn't know takes the default.
+  const kinds = settings.mediaRoaming as unknown;
+  settings.mediaRoaming = Array.isArray(kinds) ? [...new Set(kinds.filter((k): k is AutoMediaKind => ROAMING_KINDS.includes(k)))] : base.mediaRoaming;
+  if (typeof settings.mediaStrangersTap !== "boolean") settings.mediaStrangersTap = base.mediaStrangersTap;
+  if (!CLEANUPS.includes(settings.mediaCleanup)) settings.mediaCleanup = base.mediaCleanup;
   const chats = s.chats.map((c) => {
     const legacy = c as Chat & { muted?: boolean };
     if (legacy.mutedUntil !== undefined && legacy.locked !== undefined && legacy.muted === undefined) return c;
