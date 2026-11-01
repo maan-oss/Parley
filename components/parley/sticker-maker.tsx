@@ -378,7 +378,8 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
             "repeating-conic-gradient(color-mix(in oklab, var(--foreground) 5%, var(--background)) 0% 25%, var(--background) 0% 50%) 0 0 / 22px 22px",
         }}
       >
-        <canvas ref={out} width={STICKER_SIDE} height={STICKER_SIDE} className={cn("absolute inset-0 size-full transition-opacity duration-200", (!source || cutting) && "opacity-40")} />
+        {/* Sending, the new sticker flies from here to its place in the chat (lib/send-flight.ts). */}
+        <canvas ref={out} data-flight-source="" width={STICKER_SIDE} height={STICKER_SIDE} className={cn("absolute inset-0 size-full transition-opacity duration-200", (!source || cutting) && "opacity-40")} />
         {(!source || cutting) && (
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-2.5" aria-live="polite">
             <span className="glass-strong grid size-12 place-items-center rounded-full shadow-[0_8px_20px_-10px_rgb(0_0_0/0.4)]">

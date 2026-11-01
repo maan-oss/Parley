@@ -688,4 +688,9 @@ export const gu: Translation<typeof en> = {
   "pdf.zoomIn": "ઝૂમ ઇન",
   "pdf.zoomOut": "ઝૂમ આઉટ",
   "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley આ પ્રકારની ફાઇલ બતાવી શકતું નથી. તેને બીજી ઍપમાં ખોલો, અથવા સેવ કરો.",
+  "doc.openElsewhere": "બીજી ઍપમાં ખોલો",
+  "doc.cantRead": "આ ફાઇલ અહીં બતાવી શકાતી નથી.",
+  "doc.cutShort": "લાંબી ફાઇલની શરૂઆત દેખાય છે. આખી જોવા માટે તેને સેવ કરો.",
 };

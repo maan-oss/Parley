@@ -164,7 +164,7 @@ try {
   const playingInPanel = await A.locator("[data-section=reactions] img[data-playing]").count();
   log(playingInPanel > 0, "stickers in view play in the panel", `${playingInPanel} playing`);
   await A.getByRole("button", { name: "Send sticker: Laughing", exact: true }).click();
-  await check("the panel closes once a sticker is sent", A.locator("[data-emoji-panel]").waitFor({ state: "detached", timeout: 3000 }));
+  await check("the panel closes once a sticker is sent", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
   const bSticker = B.locator('[data-sticker-message=pack] img[data-sticker-id="1f602"]').last();
   await check("Ben gets the sticker", bSticker.waitFor({ timeout: T }));
   await bSticker.scrollIntoViewIfNeeded();
@@ -182,7 +182,7 @@ try {
   // ----- 3. Recent -----
   await openStickers(A);
   await check("Recent is the top row and starts with the sticker just sent", A.locator('[data-section=recent] [data-sticker="1f602"]').first().waitFor({ timeout: 3000 }));
-  log((await A.locator("[data-section]").first().getAttribute("data-section")) === "recent", "Recent comes first");
+  log((await A.locator("[data-picker-page=stickers] [data-section]").first().getAttribute("data-section")) === "recent", "Recent comes first");
   await A.getByRole("button", { name: "Send sticker: Party face", exact: true }).click();
   await B.locator('[data-sticker-message=pack] img[data-sticker-id="1f973"]').waitFor({ timeout: T });
   await openStickers(A);
@@ -209,7 +209,7 @@ try {
   await check("a right click adds a sticker to the favourites", A.locator('[data-section=favourites] [data-sticker="2764_fe0f"]').waitFor({ timeout: 3000 }));
   await check("and its menu closes", A.locator("[data-sticker-menu]").waitFor({ state: "detached", timeout: 3000 }));
   await A.keyboard.press("Escape");
-  await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "detached", timeout: 3000 }));
+  await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
 
   await longPress(B, bSticker);
   const msgMenu = B.getByRole("menu");

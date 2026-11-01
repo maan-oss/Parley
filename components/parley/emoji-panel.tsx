@@ -94,13 +94,16 @@ export function EmojiPanel({
   onGif,
   onSticker,
   onCreateSticker,
+  surface = true,
 }: {
   onPick: (emoji: string) => void;
   onGif?: (gif: GifPick) => void;
   onSticker?: (pick: StickerPick) => void;
   onCreateSticker?: () => void;
+  // Off where the panel sits on a card of its own (the composer's, which grows out of the emoji button).
+  surface?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const tabs: PickerTab[] = ["emoji", ...(onGif ? (["gif"] as const) : []), ...(onSticker ? (["stickers"] as const) : [])];
   const [tab, setTabState] = useState<PickerTab>(() => {
     const saved = (memory.tab ?? readStore(PICKER_TAB)) as PickerTab | null;
@@ -109,15 +112,34 @@ export function EmojiPanel({
   // The tabs opened so far. Each stays mounted once opened, and is only hidden while another shows, so switching is at once:
   // the emoji grid is not laid out again, and a sticker pack or a GIF search keeps what it had.
   const [opened, setOpened] = useState<ReadonlySet<PickerTab>>(() => new Set([tab]));
+  // The tabs sit side by side and slide like pages, the old one out as the new one comes in. Only the one shown (and,
+  // while sliding, the one leaving) is visible; the rest are out of sight and out of the tab order.
+  const [showing, setShowing] = useState<ReadonlySet<PickerTab>>(() => new Set([tab]));
   const setTab = (next: PickerTab) => {
+    if (next === tab) return;
     rememberTab(next);
     setTabState(next);
+    setShowing(new Set([tab, next]));
     setOpened((o) => (o.has(next) ? o : new Set(o).add(next)));
   };
+  // Stickers are built a moment after the panel opens, so the first slide over to them doesn't wait on building them.
+  const hasStickers = !!onSticker;
+  useEffect(() => {
+    if (!hasStickers) return;
+    const id = window.setTimeout(() => startTransition(() => setOpened((o) => (o.has("stickers") ? o : new Set(o).add("stickers")))), 700);
+    return () => window.clearTimeout(id);
+  }, [hasStickers]);
+  const index = Math.max(0, tabs.indexOf(tab));
   return (
     // Nearly solid, so a bright photo behind it doesn't tint the emoji.
     // The blur is off: the surface is nearly solid already, and a blurred panel is what made it slow to open.
-    <div className="glass-strong flex flex-col overflow-hidden rounded-[22px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]" data-emoji-panel>
+    <div
+      className={cn(
+        "flex flex-col overflow-hidden rounded-[22px]",
+        surface && "glass-strong bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]",
+      )}
+      data-emoji-panel
+    >
       {tabs.length > 1 && (
         <div role="tablist" aria-label={t("thread.composer.emoji")} className="flex gap-1 border-b border-foreground/[0.07] p-1.5">
           {tabs.map((k) => (
@@ -137,24 +159,38 @@ export function EmojiPanel({
         </div>
       )}
       {/* A little taller where stickers can be picked, so a pack shows more than two rows. */}
-      <div className={onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]"}>
-        {opened.has("emoji") && <div hidden={tab !== "emoji"} className="h-full"><EmojiGrid onPick={onPick} /></div>}
-        {onGif && opened.has("gif") && (
-          <div hidden={tab !== "gif"} className="h-full">
-            <GifPanel onPick={onGif} />
-          </div>
-        )}
-        {onSticker && opened.has("stickers") && (
-          <div hidden={tab !== "stickers"} className="h-full">
-            <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
-          </div>
-        )}
+      <div className={cn("overflow-hidden", onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]")}>
+        <motion.div
+          className="flex h-full"
+          initial={false}
+          animate={{ x: `${index * (dir === "rtl" ? 100 : -100)}%` }}
+          transition={PAGE}
+          onAnimationComplete={() => setShowing(new Set([tab]))}
+        >
+          {tabs.map((k) => {
+            const on = showing.has(k);
+            return (
+              <div key={k} data-picker-page={k} aria-hidden={k !== tab || undefined} inert={k !== tab || undefined} className={cn("h-full w-full shrink-0", !on && "invisible")}>
+                {opened.has(k) &&
+                  (k === "emoji" ? (
+                    <EmojiGrid onPick={onPick} />
+                  ) : k === "gif" && onGif ? (
+                    <GifPanel onPick={onGif} />
+                  ) : k === "stickers" && onSticker ? (
+                    <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
+                  ) : null)}
+              </div>
+            );
+          })}
+        </motion.div>
       </div>
     </div>
   );
 }
 
 const keep = (e: { preventDefault: () => void }) => e.preventDefault();
+// The tabs slide as pages do: quick, with no give.
+const PAGE = { type: "spring", visualDuration: 0.36, bounce: 0 } as const;
 
 function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const { t, dir } = useI18n();
@@ -179,16 +215,17 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const listRef = useRef<HTMLDivElement>(null);
   const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
   // The panel opens with the sections it shows first: up to the one it was last on, and the one after. The rest are drawn
-  // a frame later, in a transition that yields to taps and scrolling, so opening the panel doesn't wait for every emoji.
+  // once the panel is open, in a transition that yields to taps and scrolling, so opening the panel doesn't wait for every emoji.
   // Until then each is a placeholder of about its height, so the list scrolls the same and the bar can jump to it.
   const [filled, setFilled] = useState(false);
   const firstCount = useMemo(() => {
     const at = memory.category ? sections.indexOf(memory.category) : -1;
     return Math.max(2, at + 2);
   }, [sections]);
+  // After the panel has finished opening, so drawing them doesn't hold up its frames.
   useEffect(() => {
-    const id = requestAnimationFrame(() => startTransition(() => setFilled(true)));
-    return () => cancelAnimationFrame(id);
+    const id = window.setTimeout(() => startTransition(() => setFilled(true)), 420);
+    return () => window.clearTimeout(id);
   }, []);
 
   // Back where it was last time: the section the bar shows as current.

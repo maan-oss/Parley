@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
-import { fade, ActionMenu, Avatar, Button, IconButton, spring, useIsDesktop, useLayer, useMounted, type MenuItem, ConfirmSheet } from "./ui";
+import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted, type MenuItem, ConfirmSheet } from "./ui";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { whenIdle } from "./lazy";
 
@@ -584,8 +584,8 @@ function PhotoCropper({
             className="app-canvas relative flex h-dvh w-full flex-col pt-[env(safe-area-inset-top)] outline-none pb-[max(16px,env(safe-area-inset-bottom))] md:glass-strong md:h-auto md:max-w-[440px] md:rounded-[30px] md:bg-none md:p-5"
             initial={desktop ? { opacity: 0, scale: 0.96, y: 8 } : { y: "100%" }}
             animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
-            exit={desktop ? { opacity: 0, scale: 0.97 } : { y: "100%" }}
-            transition={spring}
+            exit={desktop ? { opacity: 0, scale: 0.97 } : { y: "100%", transition: settleSpring }}
+            transition={desktop ? spring : sheetSpring}
           >
             <header className="flex items-center gap-2 px-3 py-2.5 md:px-0 md:pt-0 md:pb-4">
               <IconButton label={t("common.cancel")} icon={X} tone="ghost" onClick={onCancel} disabled={busy} />

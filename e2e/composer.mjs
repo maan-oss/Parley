@@ -204,11 +204,11 @@ try {
   log((await A.getByLabel("Search emoji").inputValue()) === "" && (await panel.count()) === 1, "Escape clears the search first");
   await A.getByRole("tab", { name: "Stickers", exact: true }).click();
   await A.keyboard.press("Escape");
-  await check("Escape closes the panel", panel.waitFor({ state: "detached", timeout: 3000 }));
+  await check("Escape closes the panel", panel.waitFor({ state: "hidden", timeout: 3000 }));
   await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
   log((await A.getByRole("tab", { name: "Stickers", exact: true }).getAttribute("aria-selected")) === "true", "it opens again on the tab it was left on");
   await A.mouse.click(700, 250);
-  await check("a click outside closes it", panel.waitFor({ state: "detached", timeout: 3000 }));
+  await check("a click outside closes it", panel.waitFor({ state: "hidden", timeout: 3000 }));
   await A.getByLabel("Message", { exact: true }).fill("");
   await A.getByRole("button", { name: "Attach", exact: true }).click();
   await A.getByRole("group", { name: "Attach" }).waitFor({ timeout: 3000 });
@@ -238,7 +238,8 @@ try {
     (async () => {
       await grid.waitFor({ timeout: 3000 });
       await B.waitForTimeout(500);
-      const items = await grid.locator("[data-attach]").evaluateAll((els) => els.map((e) => ({ key: e.getAttribute("data-attach"), y: Math.round(e.getBoundingClientRect().top), round: getComputedStyle(e.querySelector("span")).borderRadius })));
+      // Rows by layout (offsetTop), not by where each tile is drawn: the tiles spring in one after another.
+      const items = await grid.locator("[data-attach]").evaluateAll((els) => els.map((e) => ({ key: e.getAttribute("data-attach"), y: e.offsetTop, round: getComputedStyle(e.querySelector("span")).borderRadius })));
       const keys = items.map((i) => i.key).join();
       if (keys !== "gallery,camera,location,contact,document,audio,poll,event,payment,schedule") throw new Error(keys);
       const rows = new Set(items.map((i) => i.y));

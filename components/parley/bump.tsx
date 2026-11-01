@@ -19,7 +19,7 @@ import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { cancelBump, notNow, saveMatch, set, startBump, usePhase } from "./bump-store";
-import { Avatar, Button, EASE, spring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { Avatar, Button, EASE, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
 import { PosterReveal } from "./bump-poster";
 
 // The size of a card in the match, and the moments of the bump in milliseconds from the match: the contact, the
@@ -99,8 +99,8 @@ export function BumpSheet() {
             className="app-canvas relative flex h-dvh w-full flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] outline-none md:h-[min(780px,calc(100dvh-48px))] md:max-w-[420px] md:rounded-[30px] md:pt-0 md:pb-0"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={spring}
+            exit={{ y: "100%", transition: settleSpring }}
+            transition={sheetSpring}
           >
             {/* The screens cross-fade on top of each other, so a match starts the moment the phones meet, with nothing blank. */}
             <AnimatePresence>

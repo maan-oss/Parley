@@ -3,7 +3,7 @@
 import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
-import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id } from "@/lib/types";
@@ -39,6 +39,39 @@ const SLOP = 7;
 type Size = { w: number; h: number };
 type Box = { width: number; height: number };
 type How = "now" | "ease";
+// How fast the finger was going as it let go, in pixels a second, so a photo flicked away carries on from it.
+type Fling = { x: number; y: number };
+
+// A photo's flight between its tile in the chat and the viewer. One spring for its place, with a little give, so it
+// lands the way a thrown thing does; one with none for its size and crop, so the edges arrive without wobbling.
+const FLY_MOVE = { type: "spring", visualDuration: 0.42, bounce: 0.12 } as const;
+const FLY_SIZE = { type: "spring", visualDuration: 0.42, bounce: 0 } as const;
+// Opening, the photo grows a hair past full size and settles back, as a thing set down does.
+const FLY_GROW = { type: "spring", visualDuration: 0.44, bounce: 0.1 } as const;
+// Going back, a flick carries into the flight, but only so far: a hard throw would sail well past the tile.
+const FLY_BACK = { type: "spring", visualDuration: 0.42, bounce: 0.08 } as const;
+const carry = (v: number) => Math.max(-1800, Math.min(1800, v * 0.7));
+// The viewer's own rounding of a photo at rest.
+const REST_RADIUS = 6;
+
+// The tile a photo opened from, when it's on screen.
+function tileOf(key: string) {
+  const el = document.querySelector<HTMLElement>(`[data-photo="${CSS.escape(key)}"]`);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight ? el : null;
+}
+
+// How round the tile's corners are: its own, or those of the bubble that clips it (a round profile photo counts).
+function radiusOf(el: HTMLElement, r: DOMRect) {
+  const most = Math.min(r.width, r.height) / 2;
+  for (let n: HTMLElement | null = el, i = 0; n && i < 3; n = n.parentElement, i++) {
+    const v = getComputedStyle(n).borderTopLeftRadius;
+    const px = v.endsWith("%") ? (parseFloat(v) / 100) * Math.min(r.width, r.height) : parseFloat(v);
+    if (px > 0) return Math.min(px, most);
+  }
+  return REST_RADIUS;
+}
 
 // The largest box a photo or video takes at rest, leaving room for the bars above and below it (and, on a
 // computer, for the arrows either side). Zoomed in, it reaches under them.
@@ -215,7 +248,7 @@ interface Gestures {
   // Sideways to the next or previous item, when there is one that way (1 is the next, in reading order).
   swipe?: { x: MotionValue<number>; sign: number; can: (step: 1 | -1) => boolean; go: (step: 1 | -1) => void };
   // Down to close. Left out where closing is final (a view once photo), so a stray drag can't end it.
-  dismiss?: { y: MotionValue<number>; close: () => void };
+  dismiss?: { y: MotionValue<number>; close: (fling: Fling) => void };
   onTap: (onMedia: boolean, pointer: string) => void;
 }
 
@@ -389,7 +422,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       return;
     }
     if (s.kind === "dismiss" && dismiss) {
-      if (dy > 110 || s.vy > 0.6) dismiss.close();
+      if (dy > 110 || s.vy > 0.6) dismiss.close({ x: s.vx * 1000, y: s.vy * 1000 });
       else animate(dismiss.y, 0, spring);
       return;
     }
@@ -625,14 +658,17 @@ function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; on
   );
 }
 
-// The bars fade away with a tap on the picture (on a touch screen), and while the viewer is pulled down to close.
+// The bars fade away with a tap on the picture (on a touch screen), and while the viewer is pulled down to close. They
+// slide a little way in from their own edge as they come, and back out to it as they go.
 function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: MotionValue<number>; edge: "top" | "bottom"; children: ReactNode }) {
+  const away = edge === "top" ? -14 : 14;
+  const y = useTransform(fadeOut, (v) => (1 - v) * away);
   return (
-    <motion.div style={{ opacity: fadeOut }} className={cn("pointer-events-none absolute inset-x-0 z-20", edge === "top" ? "top-0" : "bottom-0")}>
+    <motion.div style={{ opacity: fadeOut, y }} className={cn("pointer-events-none absolute inset-x-0 z-20", edge === "top" ? "top-0" : "bottom-0")}>
       <motion.div
         initial={false}
-        animate={shown ? { opacity: 1, visibility: "visible" } : { opacity: 0, transitionEnd: { visibility: "hidden" } }}
-        transition={fade}
+        animate={shown ? { opacity: 1, y: 0, visibility: "visible" } : { opacity: 0, y: away, transitionEnd: { visibility: "hidden" } }}
+        transition={{ ...fade, y: { type: "spring", visualDuration: 0.3, bounce: 0 } }}
         // A soft shade behind the bars, so they read over a bright or zoomed-in picture.
         className={edge === "top" ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent pb-6" : "bg-gradient-to-t from-black/65 via-black/30 to-transparent pt-8"}
       >
@@ -685,21 +721,75 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     if (v) v.muted = !v.muted;
   };
 
-  // The photo's own size and place, driven by hand when it flies back to its tile.
+  // The photo's own place, size and crop, driven by hand as it flies out of its tile and back into it. It keeps its
+  // shape all the way: it grows evenly while the crop the tile showed opens out to the whole picture, so a square tile
+  // never stretches into a tall photo, and its corners round off to the tile's as it lands.
+  const reduce = useReduceMotion();
+  const [flight] = useState(() => !reduce && start === index && item.kind !== "video" && typeof document !== "undefined" && !!tileOf(item.key));
   const [flying, setFlying] = useState(false);
   const fx = useMotionValue(0);
   const fy = useMotionValue(0);
-  const fsx = useMotionValue(1);
-  const fsy = useMotionValue(1);
-  // Sideways while swiping, down while pulling to close; the black thins as it's pulled.
+  const fk = useMotionValue(1);
+  const cx = useMotionValue(0);
+  const cy = useMotionValue(0);
+  const cr = useMotionValue(REST_RADIUS);
+  // Sideways while swiping, down while pulling to close; the black thins as it's pulled, and the photo's corners round
+  // off as it comes away, like a card lifted out of the screen.
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
+  const clip = useTransform([cx, cy, cr, dragY, fk], ([x, y, r, d, k]: number[]) => {
+    const lift = Math.min(18, Math.max(0, d) / 8) / Math.max(0.2, k);
+    return `inset(${Math.max(0, y)}px ${Math.max(0, x)}px round ${Math.max(0, r + lift)}px)`;
+  });
   const ground = useTransform(dragY, [0, 320], [1, 0.25]);
-  // The black behind the photo also clears while the photo flies back to its tile, so the chat shows through at once.
-  const dim = useMotionValue(1);
+  // The black behind the photo comes up as the photo leaves its tile, and clears as it flies back, so the chat shows
+  // through at once. The bars come in as it lands.
+  const dim = useMotionValue(flight ? 0 : 1);
+  const intro = useMotionValue(flight ? 0 : 1);
   const backdrop = useTransform([ground, dim], ([g, d]: number[]) => g * d);
-  const barsFade = useTransform(dragY, [0, 140], [1, 0]);
+  const barsFade = useTransform([dragY, intro], ([d, i]: number[]) => Math.min(1, Math.max(0, 1 - d / 140)) * i);
   const shrink = useTransform(dragY, [0, 600], [1, 0.82]);
+  // The tile under a flight, hidden so the photo isn't seen twice; shown again as the photo lands back on it.
+  const covered = useRef<{ el: HTMLElement; was: string } | null>(null);
+  const cover = (el: HTMLElement) => {
+    if (covered.current?.el === el) return;
+    uncover();
+    covered.current = { el, was: el.style.visibility };
+    el.style.visibility = "hidden";
+  };
+  const uncover = () => {
+    const c = covered.current;
+    if (c) c.el.style.visibility = c.was;
+    covered.current = null;
+  };
+  useEffect(() => uncover, []);
+
+  // Opening: the photo leaves its tile, cropped as the tile showed it, and grows to fill the screen.
+  useLayoutEffect(() => {
+    const img = mediaRef.current;
+    const tile = flight ? tileOf(item.key) : null;
+    if (!img || !tile) return;
+    const from = tile.getBoundingClientRect();
+    const to = img.getBoundingClientRect();
+    const k = Math.max(from.width / box.width, from.height / box.height);
+    fx.set(from.left + from.width / 2 - (to.left + to.width / 2));
+    fy.set(from.top + from.height / 2 - (to.top + to.height / 2));
+    fk.set(k);
+    cx.set((box.width - from.width / k) / 2);
+    cy.set((box.height - from.height / k) / 2);
+    cr.set(radiusOf(tile, from) / k);
+    cover(tile);
+    animate(fx, 0, FLY_MOVE);
+    animate(fy, 0, FLY_MOVE);
+    animate(fk, 1, FLY_GROW);
+    animate(cx, 0, FLY_SIZE);
+    animate(cy, 0, FLY_SIZE);
+    animate(cr, REST_RADIUS, FLY_SIZE);
+    animate(dim, 1, { duration: 0.3, ease: "easeOut" });
+    animate(intro, 1, { duration: 0.26, ease: "easeOut", delay: 0.18 });
+    // Once, as the viewer opens; the photo's size is fixed by then.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const go = useCallback(
     (step: number) => {
@@ -715,24 +805,38 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
 
   // Closing. The photo the viewer opened on flies back into its tile, so the thumbnail is the last thing seen.
   // Any other photo, a video, a zoomed photo, or a tile that has scrolled away, just fades out.
-  const close = useCallback(() => {
-    if (flying) return;
-    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-    const img = mediaRef.current;
-    const tile = document.querySelector<HTMLElement>(`[data-photo="${CSS.escape(item.key)}"]`);
-    if (!img || !tile || index !== start || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
-    const to = tile.getBoundingClientRect();
-    const onScreen = to.width > 0 && to.bottom > 0 && to.top < window.innerHeight;
-    if (!onScreen) return onClose();
-    const from = img.getBoundingClientRect();
-    setFlying(true);
-    const opts = { duration: 0.34, ease: [0.32, 0.72, 0, 1] as const };
-    void animate(dim, 0, { duration: 0.22, ease: "easeOut" });
-    animate(fx, to.left + to.width / 2 - (from.left + from.width / 2), opts);
-    animate(fy, to.top + to.height / 2 - (from.top + from.height / 2), opts);
-    animate(fsx, to.width / from.width, opts);
-    void animate(fsy, to.height / from.height, opts).then(onClose);
-  }, [flying, index, start, item.key, video, onClose, fx, fy, fsx, fsy, zoom.s, dim]);
+  // A flick sends it on its way at the finger's speed, and it curves round into the tile from there.
+  const fly = useCallback(
+    (fling: Fling) => {
+      if (flying) return;
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      const img = mediaRef.current;
+      const tile = tileOf(item.key);
+      if (reduce || !img || !tile || index !== start || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
+      const to = tile.getBoundingClientRect();
+      const now = img.getBoundingClientRect();
+      // How much everything around the photo is scaled (the pull-down shrinks it), so its own moves are in its own terms.
+      const around = now.width / box.width / fk.get() || 1;
+      const k = Math.max(to.width / box.width, to.height / box.height);
+      cover(tile);
+      setFlying(true);
+      void animate(dim, 0, { duration: 0.24, ease: "easeOut" });
+      animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around });
+      animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around });
+      animate(fk, k / around, FLY_SIZE);
+      animate(cx, (box.width - to.width / k) / 2, FLY_SIZE);
+      animate(cy, (box.height - to.height / k) / 2, FLY_SIZE);
+      animate(cr, radiusOf(tile, to) / k, FLY_SIZE);
+      // Landed: the tile shows again under the photo, which then fades off it.
+      window.setTimeout(() => {
+        uncover();
+        onClose();
+      }, FLY_SIZE.visualDuration * 1000);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [flying, index, start, item.key, video, onClose, reduce, box.width, box.height],
+  );
+  const close = useCallback(() => fly({ x: 0, y: 0 }), [fly]);
 
   // Escape closes the viewer (and only the viewer, when it was opened over a sheet). Tab stays inside it.
   useLayer(true, close, rootRef);
@@ -772,7 +876,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     mediaRef,
     stageRef,
     swipe: count > 1 ? { x: dragX, sign, can: (step) => index + step >= 0 && index + step < count, go } : undefined,
-    dismiss: { y: dragY, close },
+    dismiss: { y: dragY, close: fly },
     onTap: (onMedia, pointer) => {
       if (!onMedia) return close();
       if (pointer !== "mouse") return setChrome((c) => !c);
@@ -792,13 +896,16 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       role="dialog"
       aria-modal="true"
       aria-label={t("media.viewer.label", { index: index + 1, count })}
-      className="focus-light fixed inset-0 z-[70] overflow-hidden text-white outline-none"
-      initial={{ opacity: 0 }}
+      // While the photo flies back, the chat under it already takes taps.
+      className={cn("focus-light fixed inset-0 z-[70] overflow-hidden text-white outline-none", flying && "pointer-events-none")}
+      initial={flight ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: backdrop }} />
+      {/* The page's own ink, not a flat black, with the chat blurred through it: seen as it comes up, and again as the
+          photo is pulled down to close. */}
+      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10/0.94)] backdrop-blur-xl" style={{ opacity: backdrop }} />
 
       <div
         ref={stageRef}
@@ -844,7 +951,6 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                     ref={(el) => {
                       mediaRef.current = el;
                     }}
-                    layoutId={shared && !flying ? item.key : undefined}
                     src={item.src}
                     alt={item.caption ?? label}
                     width={box.width}
@@ -852,7 +958,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                     draggable={false}
                     onError={retrySealedImage}
                     className="block max-w-none rounded-[6px] select-none"
-                    style={{ width: box.width, height: box.height, x: fx, y: fy, scaleX: fsx, scaleY: fsy }}
+                    style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
                   />
                 )}
               </motion.div>
@@ -861,7 +967,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         </motion.div>
       </div>
 
-      <Chrome shown={chrome} fadeOut={barsFade} edge="top">
+      <Chrome shown={chrome && !flying} fadeOut={barsFade} edge="top">
         <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
           {onShowInChat && item.messageId && (
             <ViewerButton label={t("chats.reminder.open")} onClick={() => onShowInChat(item.messageId!, index)}>
@@ -914,7 +1020,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
 
       {video && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
 
-      <Chrome shown={chrome} fadeOut={barsFade} edge="bottom">
+      <Chrome shown={chrome && !flying} fadeOut={barsFade} edge="bottom">
         <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
           {by && count > 1 && (
             <span className="rounded-full bg-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>

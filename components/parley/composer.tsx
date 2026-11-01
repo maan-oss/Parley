@@ -3,6 +3,7 @@
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
+import { MorphPanel } from "./morph-panel";
 import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
@@ -28,7 +29,7 @@ import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { EASE, fade, fadeFast, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { EASE, fade, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
@@ -181,8 +182,12 @@ const CANCEL_AT = 110;
 const LOCK_AT = 80;
 // How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
 const NOTE_HOLD_DELAY = 180;
-// The emoji panel: a quick scale and fade from its corner, not a spring (which reads as slow over a panel this size).
-const PANEL_FADE = { duration: 0.14, ease: [0.22, 1, 0.36, 1] } as const;
+// The look of the + menu's card and the emoji panel's: nearly solid, so a bright photo behind doesn't tint them.
+const PANEL_CARD = "glass-strong bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]";
+// The + turns into a × as its menu opens, on a spring with a little life.
+const TURN = { type: "spring", visualDuration: 0.3, bounce: 0.32 } as const;
+// The emoji panel, once opened in this visit, is built ahead in every chat after (on a quiet moment), so it opens at once.
+let emojiUsed = false;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
@@ -248,7 +253,21 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const [hint, setHint] = useState<string | null>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  // The emoji panel stays built once it has been opened (it is heavy to build), and shows and hides in place.
+  const emojiRef = useRef<HTMLDivElement | null>(null);
+  const attachRef = useRef<HTMLDivElement | null>(null);
+  const [emojiBuilt, setEmojiBuilt] = useState(false);
+  if (panel === "emoji" && !emojiBuilt) setEmojiBuilt(true);
+  useEffect(() => {
+    if (!emojiUsed || emojiBuilt) return;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setEmojiBuilt(true));
+    return () => cancel(id);
+  }, [emojiBuilt]);
+  useEffect(() => {
+    if (panel === "emoji") emojiUsed = true;
+  }, [panel]);
   const draftTimer = useRef<number | undefined>(undefined);
   const hintTimer = useRef<number | undefined>(undefined);
   const noticeTimer = useRef<number | undefined>(undefined);
@@ -314,9 +333,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       const el = e.target as HTMLElement | null;
-      if (el instanceof HTMLInputElement && el.value && panelRef.current?.contains(el)) return;
+      if (el instanceof HTMLInputElement && el.value && (panel === "emoji" ? emojiRef : attachRef).current?.contains(el)) return;
       // A sticker's menu inside the panel closes first (sticker-panel.tsx).
-      if (panelRef.current?.querySelector("[data-sticker-menu-open]")) return;
+      if ((panel === "emoji" ? emojiRef : attachRef).current?.querySelector("[data-sticker-menu-open]")) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       setPanel(null);
@@ -1273,27 +1292,103 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               </ul>
             </motion.div>
           )}
-          {emojiOpen && (
+          {/* On a phone the chat dims a little under an open panel, and a tap on it closes the panel. Lighter under the
+              emoji panel, which is open while writing. */}
+          {(panel === "attach" || emojiOpen) && !desktop && (
             <motion.div
-              key="emoji"
-              ref={panelRef}
-              data-keyboard-panel={desktop ? undefined : ""}
-              // On a phone the panel stands where the keyboard would, so the chat doesn't show through between it and the
-              // message box: a surface of the page's own colour fills in behind both, down to the foot of the screen
-              // (under the box, which sits a layer above), as the keyboard's own tray would.
-              // It opens from the emoji button, to its right: its start edge sits where the button's does (past the + and its gap),
-              // and it grows from that corner in a quick scale and fade.
-              className="absolute start-14 end-0 bottom-full z-10 mb-2 origin-bottom-left rtl:origin-bottom-right md:end-auto md:z-30 md:w-[420px]"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96, transition: PANEL_FADE }}
-              transition={PANEL_FADE}
+              key="panel-scrim"
+              aria-hidden
+              className={cn("fixed inset-0 z-10 transition-[background-color,backdrop-filter] duration-200", panel === "attach" ? "bg-black/20 backdrop-blur-[1.5px]" : "bg-black/[0.08]")}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setPanel(null)}
+            />
+          )}
+          {panel === "attach" && (
+            // Out of the +: the card grows from the button and the tiles fly out of it to their places; closing sends
+            // them all back in.
+            <MorphPanel
+              key="attach"
+              ref={attachRef}
+              from="[data-attach-button]"
+              radius={desktop ? 20 : 26}
+              card={PANEL_CARD}
+              role="group"
+              aria-label={t("thread.composer.attach")}
+              className={cn("absolute bottom-full z-[15] mb-2", desktop ? "start-0 w-[236px]" : "inset-x-0")}
             >
-              {/* The tray runs the screen's full width, as the keyboard it stands in for does, so the chat ends above the panel
-                  instead of showing beside it and in the gap over the message box. Its top fades in over 18 px, so it has no
-                  hard edge over a chat's own colour. */}
-              {!desktop && <span aria-hidden data-panel-tray className="absolute -start-14 end-0 -top-5 -bottom-[480px] -z-10 bg-[linear-gradient(to_bottom,transparent,var(--background)_18px)]" />}
+              {desktop ? (
+                <div className="relative flex flex-col p-1.5">
+                  {attachItems.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      data-morph-item
+                      onClick={() => runAttach(item)}
+                      onKeyDown={(e) => {
+                        const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+                        if (!step) return;
+                        e.preventDefault();
+                        const list = [...(attachRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
+                        list[(list.indexOf(e.currentTarget) + step + list.length) % list.length]?.focus();
+                      }}
+                      data-attach={item.key}
+                      className="focus-inset group flex items-center gap-3 rounded-[14px] px-2 py-1.5 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]"
+                    >
+                      <AttachIcon item={item} large={false} />
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="relative grid gap-x-1 gap-y-4 px-2 pt-5 pb-4" style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}>
+                  {attachItems.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      data-morph-item
+                      onClick={() => runAttach(item)}
+                      data-attach={item.key}
+                      className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.94]"
+                    >
+                      <AttachIcon item={item} large />
+                      <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </MorphPanel>
+          )}
+          {hint && (
+            <motion.div
+              key="hint"
+              role="status"
+              className="glass-strong pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)]"
+              initial={{ opacity: 0, y: 8, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.97 }}
+              transition={spring}
+            >
+              {hint}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {emojiBuilt && (
+          // Out of the emoji button, the same way the + menu comes out of the +, floating over the chat (which stays
+          // where it is). It stays built once opened, so opening it again is only the move.
+          <MorphPanel
+            ref={emojiRef}
+            open={emojiOpen}
+            from="[data-emoji-button]"
+            radius={22}
+            card={PANEL_CARD}
+            className="absolute start-14 end-0 bottom-full z-[15] mb-2 md:end-auto md:w-[420px]"
+          >
+            <div data-morph-body className="relative">
               <EmojiPanel
+                surface={false}
                 onPick={insertEmoji}
                 onSticker={broadcast ? undefined : sendSticker}
                 onCreateSticker={() => {
@@ -1310,86 +1405,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                     : undefined
                 }
               />
-            </motion.div>
-          )}
-          {panel === "attach" && !desktop && (
-            <motion.div key="attach-scrim" aria-hidden className="fixed inset-0 z-10 bg-black/20 backdrop-blur-[1.5px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} onClick={() => setPanel(null)} />
-          )}
-          {panel === "attach" && (
-            <motion.div
-              key="attach"
-              ref={panelRef}
-              role="group"
-              aria-label={t("thread.composer.attach")}
-              className={cn("absolute bottom-full z-30 mb-2", desktop ? "start-0 w-[236px] origin-bottom-left rtl:origin-bottom-right" : "inset-x-0 origin-bottom-left rtl:origin-bottom-right")}
-              initial={{ opacity: 0, y: 14, scale: desktop ? 0.92 : 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.96, transition: fadeFast }}
-              transition={spring}
-            >
-              {desktop ? (
-                <div className="glass-strong flex flex-col rounded-[20px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! p-1.5 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]">
-                  {attachItems.map((item, i) => (
-                    <motion.button
-                      key={item.key}
-                      type="button"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ ...spring, delay: 0.015 * (attachItems.length - i) }}
-                      onClick={() => runAttach(item)}
-                      onKeyDown={(e) => {
-                        const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-                        if (!step) return;
-                        e.preventDefault();
-                        const list = [...(panelRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
-                        list[(list.indexOf(e.currentTarget) + step + list.length) % list.length]?.focus();
-                      }}
-                      data-attach={item.key}
-                      className="focus-inset group flex items-center gap-3 rounded-[14px] px-2 py-1.5 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]"
-                    >
-                      <AttachIcon item={item} large={false} />
-                      {item.label}
-                    </motion.button>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  className="glass-strong grid gap-x-1 gap-y-4 rounded-[26px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! px-2 pt-5 pb-4 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]"
-                  style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}
-                >
-                  {attachItems.map((item, i) => (
-                    <motion.button
-                      key={item.key}
-                      type="button"
-                      initial={{ opacity: 0, scale: 0.6, y: 10 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={{ ...spring, delay: 0.025 * i }}
-                      onClick={() => runAttach(item)}
-                      data-attach={item.key}
-                      className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5"
-                    >
-                      <AttachIcon item={item} large />
-                      <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
-                    </motion.button>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-          {hint && (
-            <motion.div
-              key="hint"
-              role="status"
-              className="glass-strong pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)]"
-              initial={{ opacity: 0, y: 8, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 4, scale: 0.97 }}
-              transition={spring}
-            >
-              {hint}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </MorphPanel>
+        )}
 
         <div className="relative z-20 flex items-end gap-2">
           {/* Attach: its own round button at the start of the dock, the same height as the pill beside it. */}
@@ -1409,7 +1427,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 transition={spring}
                 className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-90"
               >
-                <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-150 ease-out", panel === "attach" && "rotate-45")} />
+                {/* The + turns into a × as the panel opens, on a spring. */}
+                <motion.span className="grid" initial={false} animate={{ rotate: panel === "attach" ? 135 : 0 }} transition={TURN}>
+                  <Plus size={24} strokeWidth={1.9} />
+                </motion.span>
               </motion.button>
             )}
           </AnimatePresence>

@@ -128,7 +128,11 @@ try {
     const step = () => {
       const rects = [...document.querySelectorAll(`img[src="${photo}"]`)].map((img) => {
         const r = img.getBoundingClientRect();
-        return { w: Math.round(r.width), x: Math.round(r.x), viewer: !!img.closest("[role=dialog]") };
+        // The flight crops the photo to the tile's shape as it goes (a clip-path inset): the width seen is the box's
+        // less the inset each side, scaled as the photo is.
+        const inset = /inset\(\s*[\d.]+px\s+([\d.]+)px/.exec(getComputedStyle(img).clipPath);
+        const side = inset ? parseFloat(inset[1]) * (r.width / (img.offsetWidth || r.width)) : 0;
+        return { w: Math.round(r.width - 2 * side), x: Math.round(r.x + side), viewer: !!img.closest("[role=dialog]") };
       });
       out.push({ t: Math.round(performance.now() - t0), rects });
       if (performance.now() - t0 < 700) requestAnimationFrame(step);

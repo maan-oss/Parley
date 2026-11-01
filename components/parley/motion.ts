@@ -3,20 +3,33 @@ import type { Transition } from "motion/react";
 // The one set of springs, durations and curve the whole app moves with. The CSS side of the same tokens is in
 // app/globals.css (--ease-out, --dur-fast/base/slow). ui.tsx passes these on, so screens import them from there.
 
-// Seconds, to match --dur-fast, --dur-base and --dur-slow. WhatsApp moves in 0.08 to 0.3 s with no bounce, so the
-// whole app does too: short eased moves that land flat.
+// Seconds, to match --dur-fast, --dur-base and --dur-slow: the timed fades and colour changes.
 export const DUR = { fast: 0.12, base: 0.18, slow: 0.26 } as const;
 // The curve behind every timed transition: quick out of the gate, a long soft landing.
 export const EASE = [0.22, 1, 0.36, 1] as const;
 export const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-// Everything that moves into place: sheets, menus, banners, pickers, list rows, pills, the tab bar. A short eased slide
-// with no overshoot, as WhatsApp's panels and menus move.
-export const spring: Transition = { duration: DUR.base + 0.04, ease: EASE };
-// Small things that pop: a reaction, a tick, a count appearing. Quicker still, and no overshoot.
-export const popSpring: Transition = { duration: DUR.fast + 0.02, ease: EASE };
-// A pane changing width (the chat list folding away or being dragged).
-export const paneSpring: Transition = { duration: DUR.slow, ease: EASE };
+// Movement is physical, as on an iPhone: springs, so a thing keeps the speed it was given (a flick, a drag let go) and
+// settles rather than stopping on a curve. visualDuration is how long it looks to take; bounce is how much it gives as it
+// lands (0 none, Apple's "snappy" is about 0.15).
+//
+// Everything that moves into place: sheets, menus, banners, pickers, list rows, pills, the tab bar. Quick, with the
+// faintest give.
+// A height or width opening up has no give, so what's under it doesn't wobble.
+export const spring: Transition = {
+  type: "spring",
+  visualDuration: 0.34,
+  bounce: 0.14,
+  height: { type: "spring", visualDuration: 0.32, bounce: 0 },
+  width: { type: "spring", visualDuration: 0.32, bounce: 0 },
+};
+// Small things that pop: a reaction, a tick, a count appearing, a tile in a menu. Quicker, with a little more life.
+export const popSpring: Transition = { type: "spring", visualDuration: 0.26, bounce: 0.3 };
+// A pane changing width (the chat list folding away or being dragged), and a sheet going away: smooth, no bounce.
+export const paneSpring: Transition = { type: "spring", visualDuration: 0.4, bounce: 0 };
+export const settleSpring: Transition = { type: "spring", visualDuration: 0.3, bounce: 0 };
+// A sheet rising from the foot of the screen: no give, or it would lift clear of the edge and show a gap under it.
+export const sheetSpring: Transition = { type: "spring", visualDuration: 0.38, bounce: 0 };
 // Fades and colour changes, and the quicker exit that goes with them.
 export const fade: Transition = { duration: DUR.base, ease: EASE };
 export const fadeFast: Transition = { duration: DUR.fast, ease: EASE };

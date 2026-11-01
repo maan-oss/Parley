@@ -688,4 +688,9 @@ export const da: Translation<typeof en> = {
   "pdf.zoomIn": "Zoom in", // en
   "pdf.zoomOut": "Zoom out", // en
   "pdf.label": "{name}, PDF", // en
+  "doc.viewerLabel": "{name}", // en
+  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.", // en
+  "doc.openElsewhere": "Open in another app", // en
+  "doc.cantRead": "This file can't be shown here.", // en
+  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.", // en
 };

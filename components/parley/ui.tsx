@@ -33,8 +33,8 @@ export function useNow(every = 30_000): number | null {
 }
 
 // ----- Motion: the one set of springs, durations and curve the whole app moves with (./motion.ts) -----
-export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
-import { DUR, EASE, EASE_CSS, spring, popSpring, fade, fadeFast } from "./motion";
+export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
+import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
 import { MARK } from "./mark";
 import { buzz } from "@/lib/buzz";
 import { matchesAtWidth } from "@/lib/viewport";
@@ -867,8 +867,9 @@ function SheetPanel({
         )}
         initial={desktop ? { opacity: 0, scale: 0.96, y: 10 } : { y: "100%" }}
         animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
-        exit={desktop ? { opacity: 0, scale: 0.97, y: 6, transition: fadeFast } : { y: "100%" }}
-        transition={spring}
+        // Away on a spring with no bounce, keeping the speed of a flick that sent it.
+        exit={desktop ? { opacity: 0, scale: 0.97, y: 6, transition: fadeFast } : { y: "100%", transition: settleSpring }}
+        transition={desktop ? spring : sheetSpring}
         drag={desktop ? false : "y"}
         dragControls={drag}
         dragListener={false}
@@ -1002,8 +1003,8 @@ function ActionMenuView({
             // On a computer it opens where it was asked for in a quick fade and scale, not a spring.
             initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
             animate={desktop ? { opacity: 1, scale: 1 } : { y: 0 }}
-            exit={desktop ? { opacity: 0, scale: 0.97, transition: fadeFast } : { y: "100%" }}
-            transition={desktop ? { duration: 0.14, ease: EASE } : spring}
+            exit={desktop ? { opacity: 0, scale: 0.97, transition: fadeFast } : { y: "100%", transition: settleSpring }}
+            transition={desktop ? { duration: 0.14, ease: EASE } : sheetSpring}
           >
             {!desktop && (
               <div className="flex justify-center pt-2.5 pb-1">

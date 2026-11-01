@@ -456,7 +456,6 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
-           <JoinNextCtx.Provider value={groupNext && reactions.length === 0}>
             {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
                 tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
             <div className="relative max-w-full">
@@ -467,7 +466,6 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
               )}
               {body}
             </div>
-           </JoinNextCtx.Provider>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
         </OutgoingCtx.Provider>
@@ -564,10 +562,6 @@ const OutgoingCtx = createContext<OutgoingView | null>(null);
 const useOutgoing = () => useContext(OutgoingCtx);
 // Whether the message is pinned in its chat right now, for the pin beside its time.
 const PinnedCtx = createContext(false);
-// Whether the bubble meets another from the same person just below it (no reactions hanging between them). A run of
-// bubbles then reads as one column: the corners on the sender's side are small where two meet, round only at the
-// bottom of the run.
-const JoinNextCtx = createContext(false);
 
 // Errors a second try can fix. Anything else (too big, a kind of file the server won't take, a chat that
 // can't take messages) offers only Delete.
@@ -747,7 +741,6 @@ function AskAgain({ id, mine }: { id: Id; mine: boolean }) {
 }
 
 function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail: boolean; bare?: boolean; className?: string; children: ReactNode }) {
-  const joinNext = useContext(JoinNextCtx);
   if (bare) return <div className={cn("relative min-w-0", className)}>{children}</div>;
   return (
     <div
@@ -759,12 +752,18 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
         mine
           ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]"
           : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
-        // The tail's corner is square (--bubble-corner), so the tail runs straight out of it. Logical, so it mirrors in Arabic.
-        // Further down a run the top corner on the sender's side stays small, where the bubble meets the one above.
-        mine ? "rounded-se-(--bubble-corner)" : "rounded-ss-(--bubble-corner)",
-        joinNext && (mine ? "rounded-ee-(--bubble-corner)" : "rounded-es-(--bubble-corner)"),
+        // One shape for every bubble: round all the way round. Only the first of a run, which carries the tail, has its
+        // top corner on the sender's side square (--bubble-corner), so the tail runs straight out of it. Logical, so it
+        // mirrors in Arabic. Something that fills the bubble's top edge (a photo, a document) follows through --tail-corner.
+        mine ? "rounded-se-(--tail-corner)" : "rounded-ss-(--tail-corner)",
         className,
       )}
+      style={
+        {
+          "--tail-corner": tail ? "var(--bubble-corner)" : "var(--bubble-radius)",
+          "--tail-inner-corner": tail ? "var(--bubble-inner-corner)" : "var(--bubble-inner-radius)",
+        } as CSSProperties
+      }
     >
       {tail && <Tail mine={mine} />}
       {children}
@@ -772,10 +771,10 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   );
 }
 
-// The corner of something that fills a bubble's top edge (a photo, a document panel), matching the bubble's small top
-// corner on the sender's side (every bubble has it: the tail's on the first of a run, the join on the rest).
+// The corner of something that fills a bubble's top edge (a photo, a document panel), matching the bubble's top corner on
+// the sender's side: square under a tail, round otherwise.
 function tailCorner(mine: boolean) {
-  return mine ? "rounded-se-(--bubble-inner-corner)" : "rounded-ss-(--bubble-inner-corner)";
+  return mine ? "rounded-se-(--tail-inner-corner)" : "rounded-ss-(--tail-inner-corner)";
 }
 
 export { Tail } from "./bubble-tail";
@@ -799,7 +798,8 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         inline ? "relative top-[3px] float-end ms-2.5 mt-[6px] flex h-[14px] items-center" : "flex h-[14px] items-center",
         !inline && !dark && "justify-end",
         dark && "pointer-events-none h-6 rounded-full bg-black/45 px-2 text-white backdrop-blur-sm",
-        onMedia && "absolute end-1.5 bottom-1.5",
+        // Over the picture (which sits a layer up in its frame), so it shows once the photo has come in.
+        onMedia && "absolute end-1.5 bottom-1.5 z-[3]",
         soft &&
           "pointer-events-none h-[22px] rounded-full bg-[color-mix(in_oklab,var(--bubble-in)_88%,transparent)] px-2 shadow-[inset_0_0_0_1px_rgb(31_29_26/0.06),0_1px_3px_rgb(31_29_26/0.1)] backdrop-blur-sm",
         !dark && (mine && !onPage && !soft ? "text-current opacity-70" : "text-muted-foreground"),
@@ -840,16 +840,19 @@ function reactionsAtEnd(m: Message, dir: "ltr" | "rtl"): boolean {
   return !!td && td !== dir;
 }
 
-// The ticks change in place: the clock gives way to one tick with a little pop, then two; read turns them blue.
+// The ticks change in place: the clock gives way to one tick, drawn on with a little pop, then the second is drawn
+// beside it; read turns them blue. A message already sent when the chat opens shows its ticks as they are.
 function TickMark({ ticks, tone }: { ticks: Message["ticks"]; tone: "bubble" | "media" | "page" }) {
   const shape = ticks === "read" ? "delivered" : ticks;
+  const [first] = useState(shape);
   return (
     <span className={cn("relative inline-grid size-[14px] place-items-center", tone === "bubble" && "[--read:var(--read-on-out)]", tone === "media" && "[--read:#9bb8ff]")}>
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={shape}
-          className="grid place-items-center"
-          initial={{ scale: 0.3, opacity: 0 }}
+          data-shape={shape}
+          className={cn("grid place-items-center", shape !== first && shape !== "sending" && "tick-draw")}
+          initial={{ scale: 0.55, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.3, opacity: 0, transition: fadeFast }}
           transition={popSpring}
@@ -1306,9 +1309,10 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
       style={size}
     >
       {shown && (
-        <motion.img
+        // The viewer flies the photo out of this tile itself (viewer.tsx), so the tile is a plain picture.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           ref={upAttach}
-          layoutId={layoutKey}
           src={shown}
           alt=""
           loading="lazy"
@@ -1329,16 +1333,16 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
   );
 }
 
-function AlbumTile({ it, thumb, layoutId }: { it: AlbumItem; thumb?: string; layoutId: string }) {
+function AlbumTile({ it, thumb }: { it: AlbumItem; thumb?: string }) {
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
   const { powerSave } = usePrefs();
   const shown = useStillSrc(it.src, powerSave);
   return (
     <>
       {shown && (
-        <motion.img
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           ref={upAttach}
-          layoutId={layoutId}
           src={shown}
           alt=""
           loading="lazy"
@@ -1372,7 +1376,7 @@ function Album({ items, thumbs, layoutKey, mine, onOpen }: { items: AlbumItem[];
           aria-label={t("media.openPhotoOf", { index: i + 1, count: n })}
           className={cn("relative min-h-0 overflow-hidden bg-foreground/[0.08]", n === 3 && i === 0 && "row-span-2")}
         >
-          <AlbumTile it={it} thumb={thumbs?.[i]} layoutId={`${layoutKey}-${i}`} />
+          <AlbumTile it={it} thumb={thumbs?.[i]} />
           {i === 3 && more > 0 && (
             <span className="absolute inset-0 z-[2] grid place-items-center bg-black/50 text-[24px] font-semibold text-white" dir="ltr">+{format.number(more)}</span>
           )}
@@ -2121,8 +2125,8 @@ export const DOC_KINDS: Record<string, { color: string }> = {
 };
 
 // A document: its type and name in a panel that opens it, a button to save it, then the size and the time.
-// The PDF viewer, loaded the first time a PDF is opened.
-const PdfViewer = lazy(() => import("./pdf-viewer").then((mod) => ({ default: mod.PdfViewer })));
+// The document viewer, loaded the first time a document is opened.
+const DocumentViewer = lazy(() => import("./document-viewer").then((mod) => ({ default: mod.DocumentViewer })));
 
 function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: boolean; className?: string; restricted: boolean }) {
   const { t, format } = useI18n();
@@ -2138,9 +2142,11 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
   // Each kind of file has its own colour, so a PDF, a sheet and a text file read apart at a glance.
   const kind = DOC_KINDS[ext];
-  // A PDF opens in Parley's own viewer (components/parley/pdf-viewer.tsx); other files open as the browser does.
-  const pdf = ext === "PDF";
+  // Every document opens in Parley's own viewer (components/parley/document-viewer.tsx), growing out of this message.
   const [viewing, setViewing] = useState(false);
+  // Kept once opened, so closing plays out (the viewer shrinks back into this card) rather than vanishing.
+  const [opened, setOpened] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
   const face = (
     <>
       <span
@@ -2155,7 +2161,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   );
   return (
     <div ref={nearRef} className="group/doc flex w-full max-w-[272px] min-w-0 flex-col">
-      <div className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1",mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", className)}>
+      <div ref={cardRef} className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1", mine ? "bg-(--bubble-out-wash)/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a
             href={m.meta.src}
@@ -2163,8 +2169,9 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
             rel="noreferrer"
             aria-label={t("thread.doc.open", { name })}
             onClick={(e) => {
-              if (!pdf || e.metaKey || e.ctrlKey || e.shiftKey) return;
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
               e.preventDefault();
+              setOpened(true);
               setViewing(true);
             }}
             className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-(--bubble-out-wash)/[0.06]" : "hover:bg-foreground/[0.04]")}
@@ -2197,9 +2204,18 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
         <span className="min-w-0 truncate text-[11.5px] opacity-70">{details}</span>
         <Stamp m={m} mine={mine} />
       </div>
-      {pdf && m.meta.src && viewing && (
+      {m.meta.src && opened && (
         <Suspense fallback={null}>
-          <PdfViewer open={viewing} src={m.meta.src} name={name} onClose={() => setViewing(false)} />
+          <DocumentViewer
+            open={viewing}
+            src={m.meta.src}
+            name={name}
+            ext={ext}
+            color={kind?.color}
+            details={details}
+            onClose={() => setViewing(false)}
+            origin={() => cardRef.current?.closest<HTMLElement>("[data-bubble]") ?? cardRef.current}
+          />
         </Suspense>
       )}
     </div>

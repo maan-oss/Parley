@@ -693,4 +693,9 @@ export const en = {
   "pdf.zoomIn": "Zoom in",
   "pdf.zoomOut": "Zoom out",
   "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley can't show this kind of file. Open it in another app, or save it.",
+  "doc.openElsewhere": "Open in another app",
+  "doc.cantRead": "This file can't be shown here.",
+  "doc.cutShort": "Showing the start of a long file. Save it to see all of it.",
 } satisfies Messages;

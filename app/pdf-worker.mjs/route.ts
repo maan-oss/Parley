@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-// pdf.js's worker for the PDF viewer (components/parley/pdf-viewer.tsx), served from the installed package rather than
+// pdf.js's worker for the document viewer (components/parley/document-viewer.tsx), served from the installed package rather than
 // bundled: the bundler's worker wrapper can't start pdf.js's module worker. The viewer asks for it with the package's
 // version in the address, so it is cached for good and a new version is a new address.
 let script: Promise<string> | null = null;

@@ -743,4 +743,9 @@ export const ar: Translation<typeof en> = {
   "pdf.zoomIn": "تكبير",
   "pdf.zoomOut": "تصغير",
   "pdf.label": "{name}، PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "لا يستطيع Parley عرض هذا النوع من الملفات. افتحه في تطبيق آخر، أو احفظه.",
+  "doc.openElsewhere": "فتح في تطبيق آخر",
+  "doc.cantRead": "لا يمكن عرض هذا الملف هنا.",
+  "doc.cutShort": "يظهر بداية ملف طويل. احفظه لرؤيته كاملاً.",
 };

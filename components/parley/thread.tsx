@@ -37,7 +37,7 @@ import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
-import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
+import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -224,6 +224,15 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const stage = el?.parentElement;
     if (!el || !stage) return;
     let last = -1;
+    let shown = -1;
+    let hadPanel = false;
+    let glide = 0;
+    const apply = (h: number) => {
+      shown = h;
+      stage.style.setProperty("--dock-h", `${h}px`);
+      const scroller = scrollRef.current;
+      if (scroller && atBottom.current) scroller.scrollTop = scroller.scrollHeight;
+    };
     const set = () => {
       // On a phone the emoji panel takes the keyboard's place (composer.tsx, data-keyboard-panel), so its room is left
       // under the newest message too, as the keyboard's is: the chat moves up above it rather than going on under it.
@@ -231,9 +240,23 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       const h = el.offsetHeight + (panel ? panel.offsetHeight + PANEL_GAP : 0);
       if (h === last) return;
       last = h;
-      stage.style.setProperty("--dock-h", `${h}px`);
-      const scroller = scrollRef.current;
-      if (scroller && atBottom.current) scroller.scrollTop = scroller.scrollHeight;
+      cancelAnimationFrame(glide);
+      // The panel coming or going: the messages glide up out of its way, or back down, as they do with a keyboard,
+      // held to the newest message all the way. Anything else (the box growing a line) follows at once.
+      const from = shown;
+      const panelChanged = !!panel !== hadPanel;
+      hadPanel = !!panel;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true";
+      if (!panelChanged || from < 0 || still) return apply(h);
+      // Timed from the first frame it draws, so a busy moment before it doesn't make it jump.
+      let t0 = -1;
+      const step = (now: number) => {
+        if (t0 < 0) t0 = now;
+        const p = Math.min(1, (now - t0) / 340);
+        apply(from + (h - from) * (1 - (1 - p) ** 4));
+        if (p < 1) glide = requestAnimationFrame(step);
+      };
+      glide = requestAnimationFrame(step);
     };
     set();
     const ro = new ResizeObserver(set);
@@ -248,8 +271,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       watched = panel;
       set();
     });
-    mo.observe(el, { childList: true, subtree: true });
+    mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-keyboard-panel"] });
     return () => {
+      cancelAnimationFrame(glide);
       ro.disconnect();
       mo.disconnect();
       stage.style.setProperty("--dock-h", "0px");
@@ -1645,6 +1669,8 @@ function FocusLayer({
     // copy fell back to the app's default bubble colour (cyan) while the chat's own bubble was ink.
     const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
     host.setAttribute("style", stage?.getAttribute("style") ?? "");
+    // At once, not eased in from the default colour as a stage's colour change is.
+    host.style.transition = "none";
     host.setAttribute("data-chat-bubble", stage?.getAttribute("data-chat-bubble") ?? "");
     host.replaceChildren(copy);
   }, [focus, live, lifted, place?.r.width]);
@@ -1681,10 +1707,11 @@ function FocusLayer({
                   maskImage: place.room !== null && place.r.height > place.room ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
                   paddingBottom: 18,
                 }}
+                // Lifted on a spring with a little give, and set back down into its place before it goes.
                 initial={{ y: 0, scale: 1 }}
-                animate={{ y: place.shift, scale: 1.015 }}
-                exit={{ y: 0, scale: 1, opacity: 0, transition: fadeFast }}
-                transition={spring}
+                animate={{ y: place.shift, scale: 1.03 }}
+                exit={{ y: 0, scale: 1, opacity: 0, transition: { default: settleSpring, opacity: { duration: 0.1, delay: 0.18 } } }}
+                transition={{ type: "spring", visualDuration: 0.34, bounce: 0.22 }}
               >
                 <div ref={copyRef} className="flex w-full flex-col items-stretch" />
               </motion.div>

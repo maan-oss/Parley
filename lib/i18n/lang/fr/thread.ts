@@ -688,4 +688,9 @@ export const fr: Translation<typeof en> = {
   "pdf.zoomIn": "Zoom avant",
   "pdf.zoomOut": "Zoom arrière",
   "pdf.label": "{name}, PDF",
+  "doc.viewerLabel": "{name}",
+  "doc.noPreview": "Parley ne peut pas afficher ce type de fichier. Ouvrez-le dans une autre app, ou enregistrez-le.",
+  "doc.openElsewhere": "Ouvrir dans une autre app",
+  "doc.cantRead": "Ce fichier ne peut pas être affiché ici.",
+  "doc.cutShort": "Début d’un long fichier. Enregistrez-le pour tout voir.",
 };

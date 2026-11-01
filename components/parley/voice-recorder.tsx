@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, type MotionValue, useTransform } from "motion/react";
+import { AnimatePresence, type MotionValue, useIsPresent, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
 import { ChevronLeft, ChevronUp, Lock, Pause, Play, Send, Square, Trash2 } from "lucide-react";
@@ -465,9 +465,24 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
 export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: () => void; ref?: Ref<HTMLButtonElement>; label?: string; autoFocus?: boolean }) {
   const { t } = useI18n();
   const name = label ?? t("thread.voice.send");
+  // Called back while it was still leaving (a new recording straight after one was cancelled), it's the same button
+  // coming back, which autoFocus doesn't act on: it takes the focus here instead.
+  const own = useRef<HTMLButtonElement | null>(null);
+  const present = useIsPresent();
+  useEffect(() => {
+    if (autoFocus && present && own.current && document.activeElement !== own.current) own.current.focus({ preventScroll: true });
+  }, [autoFocus, present]);
+  const setRef = useCallback(
+    (el: HTMLButtonElement | null) => {
+      own.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) (ref as { current: HTMLButtonElement | null }).current = el;
+    },
+    [ref],
+  );
   return (
     <motion.button
-      ref={ref}
+      ref={setRef}
       type="button"
       aria-label={name}
       title={name}
@@ -475,7 +490,7 @@ export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: (
       onClick={onClick}
       initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
       animate={{ scale: 1, opacity: 1, rotate: 0 }}
-      exit={{ scale: 0.6, opacity: 0 }}
+      exit={{ scale: 0.6, opacity: 0, transition: fadeFast }}
       transition={spring}
       className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
     >
