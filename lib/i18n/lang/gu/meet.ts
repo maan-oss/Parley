@@ -2,10 +2,8 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const gu: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} વિનંતી બાકી",
   "badge_other": "{label}, {count} વિનંતીઓ બાકી",
-  // Interests people can pick (lib/meet.ts INTERESTS).
   "interest.music": "સંગીત",
   "interest.cricket": "ક્રિકેટ",
   "interest.football": "ફૂટબૉલ",
@@ -26,8 +24,6 @@ export const gu: Translation<typeof en> = {
   "interest.gardening": "બાગકામ",
   "interest.pets": "પાળતુ પ્રાણી",
   "interest.volunteering": "સ્વયંસેવા",
-  // More interests the editor is ready to show (meet-editors.tsx INTEREST_THEMES). Each appears once its key is in
-  // lib/meet.ts INTERESTS, the list the server accepts.
   "interest.yoga": "યોગ",
   "interest.hiking": "ટ્રેકિંગ",
   "interest.cycling": "સાઇકલિંગ",
@@ -43,16 +39,14 @@ export const gu: Translation<typeof en> = {
   "interest.cars": "કાર",
   "interest.chess": "ચેસ",
   "interest.learnLanguages": "ભાષાઓ શીખવી",
-  // The themes the interests are grouped under.
   "interestGroup.sport": "રમત અને ફિટનેસ",
   "interestGroup.screen": "સંગીત, ફિલ્મ અને ગેમ",
   "interestGroup.create": "કલા, પુસ્તકો અને સ્ટાઇલ",
   "interestGroup.home": "ખોરાક, ઘર અને પરિવાર",
   "interestGroup.learn": "શિક્ષણ અને કામ",
   "interestGroup.world": "મુસાફરી અને સમુદાય",
-  within: "{km} કિમીની અંદર",
-  kmUnder: "1 કિમીથી ઓછું",
-  // How far to look, each distance in plain words (lib/meet.ts AREA_RANGES). "Anywhere" keeps no area at all.
+  "within": "{km} કિમીની અંદર",
+  "kmUnder": "1 કિમીથી ઓછું",
   "range.km": "{km} કિમી",
   "range.2": "તમારો પડોશ",
   "range.10": "તમારા શહેરનો ભાગ",
@@ -60,8 +54,6 @@ export const gu: Translation<typeof en> = {
   "range.50": "તમારું શહેર અને નજીકના નગરો",
   "range.any": "ગમે ત્યાં",
   "range.anyText": "અંતર મહત્ત્વનું નથી",
-
-  // Setup: languages and interests.
   "speak.search": "ભાષાઓ શોધો",
   "speak.suggested": "ઝડપી પસંદગી",
   "speak.yours": "તમારી ભાષાઓ",
@@ -72,8 +64,6 @@ export const gu: Translation<typeof en> = {
   "speak.interests.text": "તમને ગમતી થોડી વસ્તુઓ પસંદ કરો. જેમને એ જ ગમે છે તેમની સાથે વાત શરૂ કરવી સરળ છે.",
   "speak.interests.count": "{max}માંથી {count} પસંદ",
   "speak.interests.upTo": "{max} સુધી પસંદ કરો.",
-
-  // Setup: area, range and who can find you.
   "nearby.useLocation": "મારું લોકેશન વાપરો",
   "nearby.locating": "તમને શોધી રહ્યા છીએ…",
   "nearby.denied": "તમારું બ્રાઉઝર તમારું લોકેશન શેર કરતું નથી. તેના બદલે તમારો વિસ્તાર શોધો.",
@@ -93,8 +83,6 @@ export const gu: Translation<typeof en> = {
   "visibility.everyoneText": "જેની સાથે તમે કોઈ ભાષા, રસ કે વિસ્તાર શેર કરો છો તે કોઈ પણ.",
   "visibility.contactsText": "ફક્ત એવા લોકો જેમના તમારી સાથે કોઈ મિત્ર સામાન્ય છે.",
   "visibility.nobodyText": "કોઈ પણ વ્યક્તિ લોકો વિભાગમાં તમને શોધી શકશે નહીં. તમારી ચૅટ પર કોઈ અસર નથી.",
-
-  // What others see, and what Parley keeps. Shown in setup and in Settings.
   "transparency.title": "બીજાઓ શું જુએ છે, અને Parley શું રાખે છે",
   "transparency.shows": "બીજાઓ જુએ છે",
   "transparency.showsText": "તમારું નામ, યુઝરનેમ, ફોટો અને વિશે લાઇન (જો તેઓ તે જોઈ શકે), તમારો પડોશ, તમારી ભાષાઓ અને તમારા રસ.",
@@ -103,16 +91,12 @@ export const gu: Translation<typeof en> = {
   "transparency.why": "કોઈને કેમ સૂચવવામાં આવે છે",
   "transparency.whyText": "આ પેજ પરની માહિતી જ વપરાય છે: નજીકનું, સામાન્ય ભાષાઓ, સામાન્ય રસ અને સામાન્ય મિત્રો. દરેક સૂચન કહે છે કે તે કયા આધારે મેળ ખાય છે.",
   "transparency.export": "મારો લોકોને મળો ડેટા ડાઉનલોડ કરો",
-
-  // Settings → Meet people.
   "section.title": "લોકોને મળો",
   "section.sub": "ભાષા, વિસ્તાર અને રસ પ્રમાણે લોકોને શોધો",
   "section.languages": "ભાષાઓ",
   "section.interests": "રસ",
   "section.area": "તમારો વિસ્તાર",
   "section.none": "સેટ નથી",
-
-  // The People screen.
   "people.title": "લોકો",
   "people.forYou": "તમારા માટે",
   "people.requests": "વિનંતીઓ",
@@ -132,8 +116,6 @@ export const gu: Translation<typeof en> = {
   "people.loading": "લોકો શોધી રહ્યા છીએ…",
   "people.loadFailed": "લોકો લોડ થઈ શક્યા નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
   "people.retry": "ફરી પ્રયાસ કરો",
-
-  // A person's card.
   "card.away": "{km} કિમી દૂર",
   "card.nearAway": "1 કિમીથી ઓછા અંતરે",
   "card.sayHi": "હાય કહો",
@@ -141,16 +123,12 @@ export const gu: Translation<typeof en> = {
   "card.requested": "વિનંતી મોકલાઈ",
   "card.takeBack": "પાછી ખેંચો",
   "card.why": "તમને {name} કેમ દેખાય છે",
-
-  // Reasons a suggestion gives, in the reader's language.
   "reason.nearby": "તમારાથી {km} કિમી",
   "reason.nearbyUnder": "તમારાથી 1 કિમીથી ઓછું",
   "reason.language": "{languages} બોલે છે",
   "reason.interest": "{interests} ગમે છે",
   "reason.mutual_one": "1 સામાન્ય મિત્ર",
   "reason.mutual_other": "{count} સામાન્ય મિત્રો",
-
-  // Saying hi.
   "sayHi.title": "{name}ને હાય કહો",
   "sayHi.text": "ઇચ્છો તો એક ટૂંકી નોટ ઉમેરો. {name} સ્વીકારી કે નકારી શકે છે. જો તેઓ ના કહે, તો બીજા કોઈને જાણ થતી નથી, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",
   "sayHi.explain": "તેઓ સ્વીકારી કે નકારી શકે છે. ના કહેવાય તો વાત ત્યાં જ અટકી જાય છે, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",
@@ -163,8 +141,6 @@ export const gu: Translation<typeof en> = {
   "sayHi.sent": "{name}ને વિનંતી મોકલાઈ.",
   "sayHi.cancel": "રદ કરો",
   "sayHi.whyTitle": "તમને {name} કેમ દેખાય છે",
-
-  // Requests.
   "requests.incoming": "તમને વાત કરવાની વિનંતી",
   "requests.outgoing": "તમે વિનંતી મોકલી",
   "requests.waiting": "જવાબની રાહ જોવાઈ રહી છે",
@@ -183,15 +159,9 @@ export const gu: Translation<typeof en> = {
   "requests.emptyText": "કોઈ વાત કરવા માંગે ત્યારે તે અહીં દેખાશે. તમે મોકલેલી વિનંતીઓ પણ અહીં દેખાશે.",
   "requests.openChat": "ચૅટ ખોલો",
   "requests.more": "વધુ વિકલ્પો",
-
-  // Hiding someone for a while.
   "hidden": "{name}ને {days} દિવસ સુધી સૂચવવામાં નહીં આવે.",
-
-  // The push that announces a request.
   "push.title": "{name} વાત કરવા માંગે છે",
   "push.body": "જવાબ આપવા લોકો ખોલો",
-
-  // Translating messages.
   "translate.action": "અનુવાદ કરો",
   "translate.showOriginal": "મૂળ બતાવો",
   "translate.showTranslation": "અનુવાદ બતાવો",

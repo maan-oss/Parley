@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { BarChart3, Check, MessageCircleQuestion, Minus, Plus, Send, Trash2, Users } from "lucide-react";
+import { BarChart3, Check, MessageCircleQuestion, Minus, Plus, Trash2, Users } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { POLL_OPTION_MAX, POLL_OPTIONS_MAX, POLL_OPTIONS_MIN, STICKER_PROMPT_MAX } from "@/lib/status";
 import type { Id, Status, StatusSticker, User } from "@/lib/types";

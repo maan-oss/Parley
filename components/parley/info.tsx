@@ -7,8 +7,9 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Send, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, type LucideIcon,
 } from "lucide-react";
+import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { AddPersonSheet } from "./add-person";
@@ -52,8 +53,9 @@ const SHORTCUT_LIMIT = 6;
 type MediaTab = "media" | "docs" | "links" | "audio";
 
 // One line of explanation under a row's name: the rows of a group read alike, a name, a switch and one line.
+// A row's line under its title: one line when it fits, wrapping rather than cut off when it doesn't (a long language).
 function OneLine({ children }: { children: ReactNode }) {
-  return <span className="block truncate">{children}</span>;
+  return <span className="block">{children}</span>;
 }
 
 export function InfoScreen({ chatId, className }: { chatId: Id; className?: string }) {
@@ -323,14 +325,15 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   return (
     <section
       onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 6)}
-      className={cn("flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-background/60 pb-[calc(env(safe-area-inset-bottom)+40px)] md:bg-transparent md:pb-10 [&_.group:active]:scale-100", className)}
+      className={cn("flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-background pb-[calc(env(safe-area-inset-bottom)+40px)] md:bg-transparent md:pb-10 [&_.group:active]:scale-100", className)}
       aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}
     >
-      {/* Stays at the top while the page scrolls under it, frosting once something is beneath it. */}
+      {/* Stays at the top while the page scrolls under it: clear over the top of the page, solid white with a hairline once
+          something is beneath it (no frosted glass: nothing shows through it, and nothing is blurred on every frame). */}
       <header
         className={cn(
-          "sticky top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow,backdrop-filter] duration-200 md:px-5 md:pt-4",
-          scrolled ? "bg-[color-mix(in_oklab,var(--background)_92%,transparent)] shadow-[0_1px_0_var(--glass-line)] backdrop-blur-xl" : "bg-transparent",
+          "sticky top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:px-5 md:pt-4",
+          scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent",
         )}
       >
         {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}

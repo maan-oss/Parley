@@ -17,7 +17,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { buzz } from "@/lib/buzz";
 import { failure, type Failure } from "@/lib/i18n/errors";

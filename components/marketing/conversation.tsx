@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CheckCheck, Eye, Lock, Phone, Search, Send, Video } from "lucide-react";
+import { CheckCheck, Eye, Lock, Phone, Search, Video } from "lucide-react";
+import { Send } from "@/components/parley/glyphs";
 import { cn } from "@/lib/cn";
 
 // A made-up conversation. Every name, message and reply here is invented. It shows what the app does, and it is not a

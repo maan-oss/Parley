@@ -3,7 +3,8 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Send, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusFontsFor, statusTextStyle, type StatusBackground, type StatusFont } from "@/lib/look";

@@ -2,7 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const fr: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} demande en attente",
   "badge_other": "{label}, {count} demandes en attente",
   "interest.music": "Musique",
@@ -46,8 +45,8 @@ export const fr: Translation<typeof en> = {
   "interestGroup.home": "Cuisine, maison et famille",
   "interestGroup.learn": "Apprendre et travailler",
   "interestGroup.world": "Voyages et communauté",
-  within: "À moins de {km} km",
-  kmUnder: "Moins de 1 km",
+  "within": "À moins de {km} km",
+  "kmUnder": "Moins de 1 km",
   "range.km": "{km} km",
   "range.2": "Ton quartier",
   "range.10": "Ton coin de la ville",
@@ -55,7 +54,6 @@ export const fr: Translation<typeof en> = {
   "range.50": "Ta ville et les villes voisines",
   "range.any": "Partout",
   "range.anyText": "La distance ne compte pas",
-
   "speak.search": "Rechercher une langue",
   "speak.suggested": "Suggestions",
   "speak.yours": "Tes langues",
@@ -66,7 +64,6 @@ export const fr: Translation<typeof en> = {
   "speak.interests.text": "Choisis quelques activités que tu aimes. Il est plus facile de se lancer avec des personnes qui partagent tes goûts.",
   "speak.interests.count": "{count} sur {max} choisis",
   "speak.interests.upTo": "Choisis-en jusqu’à {max}.",
-
   "nearby.useLocation": "Utiliser ma position",
   "nearby.locating": "Recherche de ta position…",
   "nearby.denied": "Ton navigateur ne partage pas ta position. Recherche plutôt ta zone.",
@@ -86,7 +83,6 @@ export const fr: Translation<typeof en> = {
   "visibility.everyoneText": "Toute personne qui partage avec toi une langue, un intérêt ou une zone.",
   "visibility.contactsText": "Seulement les personnes avec qui tu as un ami en commun.",
   "visibility.nobodyText": "Personne ne peut te trouver dans Personnes. Tes discussions ne changent pas.",
-
   "transparency.title": "Ce que voient les autres, et ce que Parley garde",
   "transparency.shows": "Ce que voient les autres",
   "transparency.showsText": "Ton nom, ton identifiant, ta photo et ta description (s’ils peuvent les voir), ton quartier, tes langues et tes intérêts.",
@@ -95,14 +91,12 @@ export const fr: Translation<typeof en> = {
   "transparency.why": "Pourquoi quelqu’un est suggéré",
   "transparency.whyText": "Seules les informations de cette page sont utilisées : proximité, langues communes, intérêts communs et amis en commun. Chaque suggestion indique sur quoi elle se base.",
   "transparency.export": "Télécharger mes données Personnes",
-
   "section.title": "Rencontrer des personnes",
   "section.sub": "Trouver des personnes par langue, zone et intérêts",
   "section.languages": "Langues",
   "section.interests": "Intérêts",
   "section.area": "Ta zone",
   "section.none": "Non défini",
-
   "people.title": "Personnes",
   "people.forYou": "Pour toi",
   "people.requests": "Demandes",
@@ -122,7 +116,6 @@ export const fr: Translation<typeof en> = {
   "people.loading": "Recherche de personnes…",
   "people.loadFailed": "Impossible de charger les personnes. Vérifie ta connexion et réessaie.",
   "people.retry": "Réessayer",
-
   "card.away": "À {km} km",
   "card.nearAway": "À moins de 1 km",
   "card.sayHi": "Dire bonjour",
@@ -130,14 +123,12 @@ export const fr: Translation<typeof en> = {
   "card.requested": "Demande envoyée",
   "card.takeBack": "Retirer",
   "card.why": "Pourquoi tu vois {name}",
-
   "reason.nearby": "À {km} km de toi",
   "reason.nearbyUnder": "À moins de 1 km de toi",
   "reason.language": "Parle {languages}",
   "reason.interest": "Aime {interests}",
   "reason.mutual_one": "1 ami en commun",
   "reason.mutual_other": "{count} amis en commun",
-
   "sayHi.title": "Dire bonjour à {name}",
   "sayHi.text": "Ajoute un petit mot si tu veux. {name} peut accepter ou refuser. En cas de refus, personne d’autre n’est prévenu, et tu peux redemander dans {days} jours.",
   "sayHi.explain": "Cette personne peut accepter ou refuser. Un refus s’arrête là, et tu peux redemander dans {days} jours.",
@@ -150,7 +141,6 @@ export const fr: Translation<typeof en> = {
   "sayHi.sent": "Demande envoyée à {name}.",
   "sayHi.cancel": "Annuler",
   "sayHi.whyTitle": "Pourquoi tu vois {name}",
-
   "requests.incoming": "Ils veulent discuter",
   "requests.outgoing": "Tu leur as demandé",
   "requests.waiting": "En attente de réponse",
@@ -169,12 +159,9 @@ export const fr: Translation<typeof en> = {
   "requests.emptyText": "Quand quelqu’un voudra discuter avec toi, cela apparaîtra ici. Tes demandes envoyées s’affichent aussi ici.",
   "requests.openChat": "Ouvrir la discussion",
   "requests.more": "Plus d’options",
-
   "hidden": "{name} ne sera plus suggéré pendant {days} jours.",
-
   "push.title": "{name} veut discuter",
   "push.body": "Ouvre Personnes pour répondre",
-
   "translate.action": "Traduire",
   "translate.showOriginal": "Afficher l’original",
   "translate.showTranslation": "Afficher la traduction",

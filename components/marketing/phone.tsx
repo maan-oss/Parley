@@ -1,4 +1,5 @@
-import { Clock, Lock, Mic, Phone, Plus, Send, Video } from "lucide-react";
+import { Clock, Lock, Mic, Phone, Plus, Video } from "lucide-react";
+import { Send } from "@/components/parley/glyphs";
 import { cn } from "@/lib/cn";
 
 // A phone showing one conversation, drawn with the app's own tokens. Every name and message here is made up.

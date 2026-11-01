@@ -20,11 +20,11 @@ import {
   Lock,
   MessageSquareWarning,
   MoreHorizontal,
-  Send,
   ShieldAlert,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { MUTE_CHOICES, muteChoiceLabel, muteUntil } from "@/lib/mute";
 import { systemText } from "@/lib/notices";

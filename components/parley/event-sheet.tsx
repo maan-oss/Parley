@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Send } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import type { Meta } from "@/lib/types";
 import { Button, Sheet } from "./ui";
@@ -104,7 +105,15 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             {t("thread.event.past")}
           </p>
         )}
-        <Button className="w-full" disabled={!valid} onClick={send}>
+        <Button
+          className="w-full"
+          disabled={!valid}
+          onClick={(e) => {
+            // The sheet turns into the event card in the chat (lib/send-flight.ts).
+            e.currentTarget.closest("[role=dialog]")?.setAttribute("data-flight-morph", "");
+            send();
+          }}
+        >
           <Send size={16} className="rtl:-scale-x-100" /> {t("thread.event.send")}
         </Button>
       </div>

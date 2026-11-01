@@ -555,6 +555,20 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
 @utility focus-inset {
   --focus-offset: -2px;
 }
+/* A search field shows it is being typed in by its own shape: it turns white with a soft halo that follows its corners,
+   not the ink ring (which read as a black outline, and as a pill on a squarer field). A field drawn by a label around
+   the input (`data-search-field` on the label) shows it on the label. */
+[data-search-field]:focus-visible,
+[data-search-field]:has(input:focus-visible) {
+  outline: none;
+  background-color: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent),
+    0 0 0 5px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+[data-search-field] input:focus-visible {
+  outline: none;
+}
 /* The chat list's resize edge lights its own bar when focused, instead of a ring round a 12px strip. */
 [role="separator"]:focus-visible {
   outline: none;

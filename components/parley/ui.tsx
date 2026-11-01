@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, useDragControls, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, LayoutGroup, useDragControls, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, Copy, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -618,12 +618,12 @@ export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: bool
 }
 
 export function Segmented<T extends string>({
-  id,
   options,
   value,
   onChange,
   label,
 }: {
+  // Kept for callers; the thumb no longer needs a shared name (it used to fly in from where the last one was).
   id: string;
   options: { value: T; label: string }[];
   value: T;
@@ -631,18 +631,28 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   const { dir } = useI18n();
+  const at = Math.max(0, options.findIndex((o) => o.value === value));
   // Arrow keys move between the options, as in any tab list, following the reading direction.
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const at = options.findIndex((o) => o.value === value);
     const to = (at + (dir === "rtl" ? -step : step) + options.length) % options.length;
     onChange(options[to].value);
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="glass flex w-full rounded-full p-1" onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label={label} className="glass relative isolate flex w-full rounded-full p-1" onKeyDown={onKeyDown}>
+      {/* One thumb that slides between the options. It starts where the choice is (no flight in when the control first
+          shows, as a shared-layout thumb had: it came in from where the last one was, across whatever was below). */}
+      <motion.span
+        aria-hidden
+        className="metal absolute top-1 bottom-1 -z-10 rounded-full"
+        style={{ width: `calc((100% - 8px) / ${options.length})`, insetInlineStart: 4 }}
+        initial={false}
+        animate={{ x: `${(dir === "rtl" ? -at : at) * 100}%` }}
+        transition={spring}
+      />
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -658,8 +668,7 @@ export function Segmented<T extends string>({
               active ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {active && <motion.span layoutId={id} className="metal absolute inset-0 -z-0 rounded-full" transition={spring} />}
-            <span className="relative">{o.label}</span>
+            {o.label}
           </button>
         );
       })}
@@ -862,7 +871,7 @@ function SheetPanel({
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] pb-[env(safe-area-inset-bottom)] outline-none md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
+          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
         initial={desktop ? { opacity: 0, scale: 0.96, y: 10 } : { y: "100%" }}
@@ -892,7 +901,11 @@ function SheetPanel({
             </div>
           )}
         </div>
-        <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>{children}</div>
+        {/* Its own layout group for each opening: a sliding highlight inside (a chosen tab, a picked colour) starts where
+            it is, rather than flying in from where it was when this sheet last closed. */}
+        <LayoutGroup id={titleId}>
+          <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>{children}</div>
+        </LayoutGroup>
       </motion.div>
     </div>
   );
@@ -1246,13 +1259,35 @@ export function Toasts() {
   const { dismissToast } = useApp();
   const toasts = useToastList();
   const { t } = useI18n();
+  const box = useRef<HTMLDivElement>(null);
+  // On a phone a notice sits low, just above whatever is along the foot of the screen (the tab bar, the message box, the
+  // selection bar), or near the bottom edge when nothing is: read when a notice shows and when the window changes size.
+  const count = toasts.length;
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || !count) return;
+    const measure = () => {
+      const vh = window.innerHeight;
+      let top = vh;
+      // A bar along the foot: it reaches to within a few pixels of the bottom edge (the message box floats a little above it).
+      for (const bar of document.querySelectorAll<HTMLElement>("[data-tab-bar], [data-composer-dock], [data-selection-bar]")) {
+        const r = bar.getBoundingClientRect();
+        if (r.height > 0 && r.bottom >= vh - 40 && r.top < top) top = r.top;
+      }
+      el.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [count]);
   return (
     <div
+      ref={box}
       data-toasts
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[60] flex flex-col items-center gap-2 px-4 md:end-auto md:start-[92px] md:bottom-6 md:items-start md:px-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 md:end-auto md:start-[92px] md:bottom-6 md:items-start md:px-0"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
@@ -1286,7 +1321,9 @@ function ToastPill({ id, text, ms, closeLabel, onDismiss }: { id: string; text: 
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="glass-strong pointer-events-auto flex max-w-[min(420px,calc(100vw-32px))] items-center gap-1 rounded-full py-1.5 ps-4 pe-1.5 text-[14px] font-medium shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]"
+      // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
+      // it doesn't, never cut off.
+      className="menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-32px))] items-center gap-1 rounded-[20px] py-1.5 ps-4 pe-1.5 text-[14px] font-medium"
     >
       <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
       <button

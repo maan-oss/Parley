@@ -3,7 +3,8 @@
 import { AnimatePresence, type MotionValue, useIsPresent, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
-import { ChevronLeft, ChevronUp, Lock, Pause, Play, Send, Square, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronUp, Lock, Pause, Play, Square, Trash2 } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { fadeFast, spring } from "./ui";

@@ -4,7 +4,8 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
-import { Check, Forward, Search, Plus, Minus, Send, Timer, X } from "lucide-react";
+import { Check, Forward, Search, Plus, Minus, Timer, X } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { ARTWORK_WALLPAPERS, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
@@ -233,7 +234,7 @@ function PersonButton({ u, onClick }: { u: User; onClick: () => void }) {
 
 export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
-    <label className="glass flex h-11 items-center gap-2.5 rounded-full px-4">
+    <label data-search-field className="glass flex h-11 items-center gap-2.5 rounded-full px-4 transition-[background-color,box-shadow] duration-150">
       <Search size={17} className="text-muted-foreground" />
       <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
     </label>
@@ -269,7 +270,9 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
       }}
       title={t("thread.poll.new")}
       footer={
-        <Button className="w-full" disabled={!valid} onClick={() => {
+        <Button className="w-full" disabled={!valid} onClick={(e) => {
+          // The sheet turns into the poll in the chat (lib/send-flight.ts).
+          e.currentTarget.closest("[role=dialog]")?.setAttribute("data-flight-morph", "");
           onCreate({
             question: question.trim(),
             multi,

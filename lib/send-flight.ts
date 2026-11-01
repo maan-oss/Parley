@@ -11,7 +11,10 @@ export type FlightOrigin =
   // The words in the box: where their first line starts, the box's text size and line height.
   | { kind: "text"; x: number; y: number; fontSize: number; lineHeight: number }
   // Anything else: the rectangle it leaves from, and whether it already looks like what lands (a photo preview does).
-  | { kind: "rect"; rect: { left: number; top: number; width: number; height: number }; solid: boolean };
+  | { kind: "rect"; rect: { left: number; top: number; width: number; height: number }; solid: boolean }
+  // A sheet that made the message (a poll, an event): the sheet itself shrinks and turns into the bubble. `source` is the
+  // sheet's panel, hidden the moment its copy takes over.
+  | { kind: "morph"; rect: { left: number; top: number; width: number; height: number }; radius: number; source: HTMLElement };
 
 interface Armed {
   origin: FlightOrigin;
@@ -78,6 +81,12 @@ export function textOrigin(ta: HTMLTextAreaElement): FlightOrigin | null {
 // else the tile just pressed in a panel (a sticker, a GIF), else the message box.
 export function placeOrigin(scope?: Element | null): FlightOrigin | null {
   if (motionOff()) return null;
+  // A sheet marked as the thing being sent (its Send button marks it): the sheet morphs into the bubble.
+  const sheet = document.querySelector<HTMLElement>("[data-flight-morph]");
+  if (sheet && visible(sheet)) {
+    sheet.removeAttribute("data-flight-morph");
+    return { kind: "morph", rect: rectOf(sheet), radius: parseFloat(getComputedStyle(sheet).borderTopLeftRadius) || 24, source: sheet };
+  }
   const sources = [...document.querySelectorAll("[data-flight-source]")].filter(visible);
   if (sources.length) {
     const big = sources.reduce((a, b) => (rectOf(a).width * rectOf(a).height >= rectOf(b).width * rectOf(b).height ? a : b));
@@ -176,6 +185,7 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   if (!origin) return false;
   const start = bubble.getBoundingClientRect();
   if (!start.width || !start.height) return false;
+  if (origin.kind === "morph") return morph(bubble, id, origin, start);
 
   // The flight takes the chat's bubble colour and shape with it: it flies outside the chat's stage, where they are set.
   const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
@@ -300,6 +310,89 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   };
   // Placed at the origin before the first paint, so the copy never shows at the bubble's own place first.
   ghost.style.transform = `translate3d(${x0}px, ${y0}px, 0) scale(${scale0})`;
+  raf = requestAnimationFrame(frame);
+  return true;
+}
+
+// The corner of a bubble as drawn: on the bubble itself, or on the first thing inside it that has one.
+// A pill-shaped part (a vote's ring, a chip) is not the bubble's corner: only a card-like radius counts.
+function radiusOf(bubble: HTMLElement) {
+  for (const el of [bubble, ...bubble.querySelectorAll<HTMLElement>(":scope > *")]) {
+    const r = parseFloat(getComputedStyle(el).borderTopLeftRadius);
+    if (r > 4 && r <= 32) return r;
+  }
+  return 18;
+}
+
+// A sheet turning into the bubble it made: one shape that shrinks from the sheet to the bubble, its corners rounding to
+// the bubble's, while what was in the sheet fades out of it and the bubble fades in, both scaled to the shape's width.
+function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { kind: "morph" }>, start: DOMRect): boolean {
+  const o = origin.rect;
+  const r1 = radiusOf(bubble);
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.setAttribute("data-flight", "");
+  const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
+  if (stage) {
+    ghost.setAttribute("style", stage.getAttribute("style") ?? "");
+    ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
+  }
+  Object.assign(ghost.style, { position: "fixed", left: "0px", top: "0px", overflow: "hidden", pointerEvents: "none", zIndex: "60", transformOrigin: "0 0", willChange: "transform, width, height" });
+  // The sheet as it was, at its own size, kept from moving (it was sliding away as Send was pressed).
+  const sheet = origin.source.cloneNode(true) as HTMLElement;
+  sheet.setAttribute("inert", "");
+  for (const el of [sheet, ...sheet.querySelectorAll<HTMLElement>("*")]) if (el.id) el.removeAttribute("id");
+  sheet.style.cssText += `;position:absolute;left:0;top:0;width:${o.width}px;height:${o.height}px;max-height:none;margin:0;transform-origin:0 0;transform:none;border-radius:0`;
+  const look = copyOf(bubble, start.width);
+  look.style.transformOrigin = "0 0";
+  look.style.opacity = "0";
+  ghost.append(sheet, look);
+  origin.source.style.visibility = "hidden";
+  bubble.style.visibility = "hidden";
+  document.body.appendChild(ghost);
+  flying.add(id);
+
+  const sy = spring(224, 24.5);
+  const sx = spring(158, 22.6);
+  const ss = spring(200, 27);
+  const scroller = scrollerOf(bubble);
+  let fromFoot = scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : 0;
+  if (scroller && fromFoot > scroller.clientHeight) fromFoot = 160;
+  const t0 = performance.now();
+  let last = t0;
+  let raf = 0;
+  const finish = () => {
+    cancelAnimationFrame(raf);
+    flying.delete(id);
+    bubble.style.visibility = "";
+    ghost.remove();
+  };
+  const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
+  const place = (x: number, y: number, w: number, h: number, radius: number, t: number) => {
+    ghost.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    ghost.style.width = `${w}px`;
+    ghost.style.height = `${h}px`;
+    ghost.style.borderRadius = `${radius}px`;
+    sheet.style.transform = `scale(${w / o.width})`;
+    look.style.transform = `scale(${w / start.width})`;
+    // The sheet's own look goes first; the bubble comes in just behind it, so the shape is never empty.
+    sheet.style.opacity = String(1 - easeOut(clamp01(t / 200)));
+    look.style.opacity = String(easeOut(clamp01((t - 50) / 190)));
+  };
+  const frame = (now: number) => {
+    if (!bubble.isConnected) return finish();
+    const dt = Math.min(0.034, (now - last) / 1000) / slow;
+    last = now;
+    const py = sy.step(dt);
+    const px = sx.step(dt);
+    const ps = ss.step(dt);
+    if (scroller) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromFoot * (1 - clamp01(py));
+    const d = bubble.getBoundingClientRect();
+    place(o.left + (d.left - o.left) * px, o.top + (d.top - o.top) * py, o.width + (d.width - o.width) * ps, o.height + (d.height - o.height) * ps, origin.radius + (r1 - origin.radius) * clamp01(ps), (now - t0) / slow);
+    if ((sy.done && sx.done && ss.done) || (now - t0) / slow > 1400) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  place(o.left, o.top, o.width, o.height, origin.radius, 0);
   raf = requestAnimationFrame(frame);
   return true;
 }

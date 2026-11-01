@@ -2,7 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const hi: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}, {count} अनुरोध इंतज़ार में",
   "badge_other": "{label}, {count} अनुरोध इंतज़ार में",
   "interest.music": "संगीत",
@@ -46,8 +45,8 @@ export const hi: Translation<typeof en> = {
   "interestGroup.home": "खाना, घर और परिवार",
   "interestGroup.learn": "सीखना और काम",
   "interestGroup.world": "घूमना और समाज",
-  within: "{km} किमी के भीतर",
-  kmUnder: "1 किमी से कम",
+  "within": "{km} किमी के भीतर",
+  "kmUnder": "1 किमी से कम",
   "range.km": "{km} किमी",
   "range.2": "आपका मोहल्ला",
   "range.10": "शहर का आपका हिस्सा",
@@ -55,7 +54,6 @@ export const hi: Translation<typeof en> = {
   "range.50": "आपका शहर और आसपास के कस्बे",
   "range.any": "कहीं भी",
   "range.anyText": "दूरी से फ़र्क नहीं पड़ता",
-
   "speak.search": "भाषा खोजें",
   "speak.suggested": "सुझाई गई भाषाएँ",
   "speak.yours": "आपकी भाषाएँ",
@@ -66,7 +64,6 @@ export const hi: Translation<typeof en> = {
   "speak.interests.text": "अपनी पसंद की कुछ चीज़ें चुनें। जिन लोगों की पसंद आपसे मिलती है, उनसे बात शुरू करना आसान होता है।",
   "speak.interests.count": "{count} / {max} चुनी गईं",
   "speak.interests.upTo": "ज़्यादा से ज़्यादा {max} चुनें।",
-
   "nearby.useLocation": "मेरी लोकेशन इस्तेमाल करें",
   "nearby.locating": "आपकी जगह ढूँढी जा रही है…",
   "nearby.denied": "आपका ब्राउज़र लोकेशन साझा नहीं कर रहा। इसकी जगह अपना इलाका खोजें।",
@@ -86,7 +83,6 @@ export const hi: Translation<typeof en> = {
   "visibility.everyoneText": "कोई भी, जिसकी भाषा, दिलचस्पी या इलाका आपसे मिलता है।",
   "visibility.contactsText": "सिर्फ़ वे लोग जिनका कोई दोस्त आपसे साझा है।",
   "visibility.nobodyText": "People में आपको कोई नहीं ढूँढ सकता। आपकी चैट पर इसका कोई असर नहीं पड़ता।",
-
   "transparency.title": "दूसरे क्या देखते हैं, और Parley क्या रखता है",
   "transparency.shows": "दूसरे देखते हैं",
   "transparency.showsText": "आपका नाम, यूज़रनेम, फ़ोटो और अबाउट लाइन (अगर वे इन्हें देख सकते हैं), आपका मोहल्ला, आपकी भाषाएँ और दिलचस्पियाँ।",
@@ -95,14 +91,12 @@ export const hi: Translation<typeof en> = {
   "transparency.why": "किसी को सुझाया क्यों जाता है",
   "transparency.whyText": "सिर्फ़ इसी पेज पर दी गई जानकारी इस्तेमाल होती है: पास का इलाका, मिलती भाषाएँ, मिलती दिलचस्पियाँ और साझा दोस्त। हर सुझाव बताता है कि वह किस आधार पर दिखाया गया है।",
   "transparency.export": "मेरा Meet डेटा डाउनलोड करें",
-
   "section.title": "लोगों से मिलें",
   "section.sub": "भाषा, इलाके और दिलचस्पी से लोग ढूँढें",
   "section.languages": "भाषाएँ",
   "section.interests": "दिलचस्पियाँ",
   "section.area": "आपका इलाका",
   "section.none": "सेट नहीं है",
-
   "people.title": "लोग",
   "people.forYou": "आपके लिए",
   "people.requests": "अनुरोध",
@@ -122,7 +116,6 @@ export const hi: Translation<typeof en> = {
   "people.loading": "लोग ढूँढे जा रहे हैं…",
   "people.loadFailed": "लोग लोड नहीं हो सके। अपना कनेक्शन देखें और फिर से कोशिश करें।",
   "people.retry": "फिर से कोशिश करें",
-
   "card.away": "{km} किमी दूर",
   "card.nearAway": "1 किमी से कम दूर",
   "card.sayHi": "हाय कहें",
@@ -130,14 +123,12 @@ export const hi: Translation<typeof en> = {
   "card.requested": "अनुरोध भेजा गया",
   "card.takeBack": "वापस लें",
   "card.why": "{name} आपको क्यों दिख रहे हैं",
-
   "reason.nearby": "आपसे {km} किमी दूर",
   "reason.nearbyUnder": "आपसे 1 किमी से कम दूर",
   "reason.language": "{languages} बोलते हैं",
   "reason.interest": "{interests} पसंद करते हैं",
   "reason.mutual_one": "1 साझा दोस्त",
   "reason.mutual_other": "{count} साझा दोस्त",
-
   "sayHi.title": "{name} को हाय कहें",
   "sayHi.text": "चाहें तो एक छोटा नोट जोड़ें। {name} स्वीकार या अस्वीकार कर सकते हैं। अगर वे मना करें, तो किसी और को पता नहीं चलता, और {days} दिन बाद आप फिर पूछ सकते हैं।",
   "sayHi.explain": "वे स्वीकार या अस्वीकार कर सकते हैं। मना करने पर बात आगे नहीं बढ़ती, और {days} दिन बाद आप फिर पूछ सकते हैं।",
@@ -150,7 +141,6 @@ export const hi: Translation<typeof en> = {
   "sayHi.sent": "{name} को अनुरोध भेज दिया गया।",
   "sayHi.cancel": "रद्द करें",
   "sayHi.whyTitle": "{name} आपको क्यों दिख रहे हैं",
-
   "requests.incoming": "जिन्होंने बात करने को कहा",
   "requests.outgoing": "आपने जिनसे कहा",
   "requests.waiting": "जवाब का इंतज़ार है",
@@ -169,12 +159,9 @@ export const hi: Translation<typeof en> = {
   "requests.emptyText": "जब कोई बात करने को कहेगा, तो यह यहाँ दिखेगा। आपके भेजे अनुरोध भी यहीं दिखेंगे।",
   "requests.openChat": "चैट खोलें",
   "requests.more": "और विकल्प",
-
   "hidden": "{name} को {days} दिन तक सुझाया नहीं जाएगा।",
-
   "push.title": "{name} बात करना चाहते हैं",
   "push.body": "जवाब देने के लिए People खोलें",
-
   "translate.action": "अनुवाद करें",
   "translate.showOriginal": "मूल संदेश दिखाएँ",
   "translate.showTranslation": "अनुवाद दिखाएँ",

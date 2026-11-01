@@ -9,7 +9,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import { Send } from "./glyphs";
 import dynamic from "next/dynamic";
 import { motionClipOf } from "@/lib/media/motion-photo";
 import { cn } from "@/lib/cn";

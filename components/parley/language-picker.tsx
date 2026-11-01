@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { ChevronDown, Globe, Search } from "lucide-react";
+import { ChevronDown, Globe, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
@@ -123,12 +123,13 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
 }
 
 // The search field and the list. Used in Settings and in the sheet on the sign-in screen.
-function LanguagePicker({ value, onPick }: { value: Lang; onPick: (lang: Lang) => void }) {
+// `fit`: the picker sits inside a card, so the field fills the card's width with corners that follow the card's.
+function LanguagePicker({ value, onPick, fit = false }: { value: Lang; onPick: (lang: Lang) => void; fit?: boolean }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   return (
     <div>
-      <div className="px-4 pb-2 pt-1">
+      <div className={fit ? "px-1.5 pt-1.5 pb-1" : "px-4 pb-2 pt-1"}>
         <div className="relative">
           <Search aria-hidden size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -139,8 +140,24 @@ function LanguagePicker({ value, onPick }: { value: Lang; onPick: (lang: Lang) =
             aria-label={t("common.languageSearch")}
             autoComplete="off"
             spellCheck={false}
-            className="focus-inset h-10 w-full rounded-full bg-foreground/[0.06] ps-10 pe-4 text-[15px] outline-none placeholder:text-muted-foreground"
+            data-search-field
+            className={cn(
+              "w-full bg-foreground/[0.06] ps-10 pe-4 text-[15px] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground",
+              fit ? "h-12 rounded-[16px]" : "h-10 rounded-full",
+              // The browser's own clear button is replaced by one drawn like the app's.
+              "pe-11 [&::-webkit-search-cancel-button]:appearance-none",
+            )}
           />
+          {query && (
+            <button
+              type="button"
+              aria-label={t("chats.search.clear")}
+              onClick={() => setQuery("")}
+              className="hit-area absolute end-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors hover:bg-foreground/[0.12] hover:text-foreground"
+            >
+              <X size={14} strokeWidth={2.2} />
+            </button>
+          )}
         </div>
       </div>
       <LanguageOptions value={value} query={query} onPick={onPick} />
@@ -153,6 +170,7 @@ export function LanguageList() {
   const { lang, setLang } = useI18n();
   return (
     <LanguagePicker
+      fit
       value={lang}
       onPick={(code) => {
         if (code !== lang) setLang(code);

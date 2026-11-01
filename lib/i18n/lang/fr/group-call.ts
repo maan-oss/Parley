@@ -2,12 +2,15 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/group-call";
 
 export const fr: Translation<typeof en> = {
-  gone: "Ce groupe ne fait plus partie de vos discussions.",
-  nothingHere: "Aucun appel en cours dans ce groupe",
+  "gone": "Ce groupe ne fait plus partie de vos discussions.",
+  "nothingHere": "Aucun appel en cours dans ce groupe",
   "end.timeout": "Pas de réponse",
   "end.permission": "Autorisez le micro et la caméra pour rejoindre l’appel",
   "end.revoked": "Le lien d’appel a été révoqué",
   "end.expired": "Le lien d’appel a expiré",
+  "end.lobbyClosed": "L’appel s’est terminé avant votre admission",
+  "end.removed": "{name} a mis fin à votre participation à l’appel",
+  "end.transferred": "Vous avez rejoint cet appel sur un autre appareil",
   "banner.label": "Rejoindre l’appel de groupe",
   "banner.title": "Appel de groupe en cours",
   "banner.count_one": "{count} personne dans l’appel",
@@ -19,9 +22,6 @@ export const fr: Translation<typeof en> = {
   "incoming.voice": "Appel vocal de groupe entrant",
   "incoming.video": "Appel vidéo de groupe entrant",
   "incoming.from": "{name} a lancé l’appel",
-  "end.lobbyClosed": "L’appel s’est terminé avant votre admission",
-  "end.removed": "{name} a mis fin à votre participation à l’appel",
-  "end.transferred": "Vous avez rejoint cet appel sur un autre appareil",
   "voiceChat.start": "Discussion vocale",
   "voiceChat.title": "Discussion vocale",
   "voiceChat.label": "Discussion vocale de ce groupe",

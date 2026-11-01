@@ -106,7 +106,8 @@ const START = "\u0000start";
 
 // A message someone pressed (phone), right-clicked or opened the chevron of (computer): where, and the bubble
 // itself, so the reaction row and the menu can be placed around it.
-type Focus = { message: Message; x: number; y: number; showMenu: boolean; bubble: HTMLElement | null; rect: DOMRect | null; at: number };
+// `held`: a sheet chosen from the menu (pin, remind, delete) is open, and the lifted message stays up over it until it closes.
+type Focus = { message: Message; x: number; y: number; showMenu: boolean; bubble: HTMLElement | null; rect: DOMRect | null; at: number; held?: boolean };
 type Deleting = { messages: Message[]; everyone: boolean; fromPick: boolean };
 
 // The other person in a one-to-one chat; "" for a chat with yourself, so no call or block is offered against yourself.
@@ -834,7 +835,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // Delete for everyone: the sender's own message within the window, or anyone's for an admin of this chat.
   const isAdminHere = chat.admins.includes(state.me.id);
   const everyoneOk = (m: Message, at: number) => !m.deleted && (m.senderId === state.me.id ? at - m.createdAt < UNSEND_WINDOW_MS : isAdminHere);
+  // A sheet that was opened from a lifted message has closed: the message goes back down (or away, once deleted).
+  const release = () => setFocus((f) => (f?.held ? null : f));
   const deleteNow = (forEveryone: boolean) => {
+    release();
     if (!deleting) return;
     for (const m of deleting.messages) act({ type: "delete", messageId: m.id, forEveryone: forEveryone && (m.senderId === state.me.id || isAdminHere) });
     if (deleting.fromPick) endPick();
@@ -861,7 +865,15 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => discardSend(m.id) });
       return items;
     }
-    const askDelete = () => setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
+    // On a phone the menu goes down and the chosen sheet comes up under the same lifted message (the menu's own close runs
+    // first, so this keeps the focus it would have cleared).
+    const hold = () => {
+      if (!desktop) setFocus({ ...f, held: true });
+    };
+    const askDelete = () => {
+      hold();
+      setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
+    };
     // "You deleted this message" is already gone: there is nothing left to do with it, so no menu at all.
     if (m.deleted) return [];
     const items: MenuItem[] = [];
@@ -900,7 +912,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
     if (m.kind !== "event" && !m.meta.undecryptable) {
       const set = reminderOf(m.id);
-      items.push({ key: "remind", label: set ? t("chats.reminder.menuSet", { when: reminderWhen(set.at, at, t, format) }) : t("chats.reminder.menu"), icon: AlarmClock, onSelect: () => setReminding(m) });
+      items.push({ key: "remind", label: set ? t("chats.reminder.menuSet", { when: reminderWhen(set.at, at, t, format) }) : t("chats.reminder.menu"), icon: AlarmClock, onSelect: () => { hold(); setReminding(m); } });
     }
     // A sticker can go in the favourites row of the Stickers tab, kept on this device (lib/sticker-store.ts).
     const stickerRef = m.kind === "sticker" && !outbox[m.id] ? stickerRefOf(m.meta) : null;
@@ -919,7 +931,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (!chat.exited) {
       // Unpinning is at once; pinning asks for how long it should stay at the top.
       const pinned = isPinned(m, now ?? nowAtMount);
-      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? act({ type: "pin", messageId: m.id, value: false, at: Date.now() }) : setPinning(m)) });
+      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? act({ type: "pin", messageId: m.id, value: false, at: Date.now() }) : (hold(), setPinning(m))) });
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
@@ -1440,7 +1452,13 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onClose={() => setInfoMsg(null)}
         scope={{ shape: bubbleShape(bubbleChoice), style: bubbleChoice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(bubbleChoice) }}
       />
-      <RemindMessageSheet message={reminding} onClose={() => setReminding(null)} />
+      <RemindMessageSheet
+        message={reminding}
+        onClose={() => {
+          release();
+          setReminding(null);
+        }}
+      />
       <DateJumpSheet
         open={dateOpen}
         onClose={() => setDateOpen(false)}
@@ -1461,12 +1479,21 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           />
         </div>
       </Sheet>
-      <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone} onClose={() => setDeleting(null)} onDelete={deleteNow} />
+      <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone} onClose={() => {
+          release();
+          setDeleting(null);
+        }}
+        onDelete={deleteNow}
+      />
       <PinSheet
         open={!!pinning}
         full={pinnedList.length >= MAX_PINS}
-        onClose={() => setPinning(null)}
+        onClose={() => {
+          release();
+          setPinning(null);
+        }}
         onPin={(span: PinFor) => {
+          release();
           const at = Date.now();
           if (pinning) act({ type: "pin", messageId: pinning.id, value: true, at, ...(span === "always" ? {} : { until: at + PIN_DURATIONS[span] }) });
           setPinning(null);
@@ -1626,6 +1653,17 @@ function dissolveMessages(root: HTMLElement | null, done: () => void) {
   }, 620);
 }
 
+// A message in the chat hidden while its lifted copy stands in for it, and shown again when the copy lands.
+function showInPlace(el: HTMLElement | null, shown: boolean) {
+  if (el) el.style.visibility = shown ? "" : "hidden";
+}
+
+// The lifted copy's way back: onto its place, or (deleted) a fade where it is.
+const LIFT = {
+  rest: { y: 0, scale: 1 },
+  leave: (gone: boolean) => (gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: 0, scale: 1, transition: settleSpring }),
+};
+
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
 const BAR_W = 7 * 40 + 6 * 2 + 12;
 const BAR_H = 52;
@@ -1643,8 +1681,10 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
   const lifted = !desktop && focus.showMenu;
   if (lifted) {
     const limit = vh - menuH - 12;
+    // Over a held sheet the reaction row has gone, so the message may sit higher.
+    const ceiling = top + (focus.held ? 0 : BAR_H) + 8;
     if (r.bottom > limit) shift = limit - r.bottom;
-    if (r.top + shift < top + BAR_H + 8) shift = top + BAR_H + 8 - r.top;
+    if (r.top + shift < ceiling) shift = ceiling - r.top;
   }
   // The row lines up with the bubble's outer edge: the right for your messages in English, the left in Arabic.
   const atRight = mine !== rtl;
@@ -1675,12 +1715,24 @@ function FocusLayer({
   const { state } = useApp();
   const { t, dir } = useI18n();
   const copyRef = useRef<HTMLDivElement>(null);
+  // The message in the chat while its lifted copy is up: hidden, so there is only ever one of it on screen. It shows
+  // again once the copy has landed back on it.
+  const hiddenRef = useRef<HTMLElement | null>(null);
+  // The height of a sheet held under the lifted message (pin, remind, delete), measured once it is up.
+  const [heldH, setHeldH] = useState<number | null>(null);
+  // The last message that was lifted, kept through the copy's way out: a deleted one fades where it is instead of going back.
+  const [last, setLast] = useState<Focus | null>(focus);
+  if (focus && focus !== last) setLast(focus);
+  const lastLive = last ? (state.messages[last.message.chatId] ?? []).find((m) => m.id === last.message.id) : undefined;
+  const gone = !!last && (!lastLive || lastLive.deleted);
   const mine = focus?.message.senderId === state.me.id;
   // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
   const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
   const mineReaction = live ? Object.entries(live.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
-  const menuH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
+  // Under a held sheet the message stays where the menu put it, and only goes higher if the sheet is taller.
+  const listH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
+  const menuH = focus?.held && heldH ? Math.max(heldH, listH) : listH;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
 
@@ -1693,6 +1745,7 @@ function FocusLayer({
     for (const el of [copy, ...copy.querySelectorAll<HTMLElement>("*")]) {
       for (const a of [...el.attributes]) if (a.name === "id" || a.name.startsWith("data-")) el.removeAttribute(a.name);
     }
+    copy.style.visibility = "";
     copy.style.transform = "none";
     copy.style.maxWidth = "none";
     copy.style.width = `${place?.r.width ?? bubble.offsetWidth}px`;
@@ -1704,7 +1757,30 @@ function FocusLayer({
     host.style.transition = "none";
     host.setAttribute("data-chat-bubble", stage?.getAttribute("data-chat-bubble") ?? "");
     host.replaceChildren(copy);
+    if (hiddenRef.current !== bubble) showInPlace(hiddenRef.current, true);
+    showInPlace(bubble, false);
+    hiddenRef.current = bubble;
   }, [focus, live, lifted, place?.r.width]);
+
+  // The original comes back if the layer goes away mid-flight (the chat closed).
+  useEffect(
+    () => () => {
+      showInPlace(hiddenRef.current, true);
+    },
+    [],
+  );
+
+  // A held sheet's height, read once it has mounted (a frame later, so its content has laid out).
+  const held = !!focus?.held;
+  useEffect(() => {
+    if (!held) return;
+    const id = requestAnimationFrame(() => {
+      const dialogs = document.querySelectorAll<HTMLElement>("[role=dialog]");
+      const sheet = dialogs[dialogs.length - 1];
+      setHeldH(sheet ? sheet.offsetHeight + 8 : null);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [held]);
 
   // Escape closes the reaction row on its own too (the menu handles its own).
   useEffect(() => {
@@ -1716,13 +1792,14 @@ function FocusLayer({
 
   return (
     <>
-      <AnimatePresence>
-        {focus && place && (
-          <>
-            {!focus.showMenu && (
-              <motion.div key="catch" className="fixed inset-0 z-[57]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
-            )}
-            {lifted && (
+      <AnimatePresence
+        custom={gone}
+        onExitComplete={() => {
+          showInPlace(hiddenRef.current, true);
+          hiddenRef.current = null;
+        }}
+      >
+        {lifted && place && (
               <motion.div
                 key="lifted"
                 aria-hidden
@@ -1738,16 +1815,26 @@ function FocusLayer({
                   maskImage: place.room !== null && place.r.height > place.room ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
                   paddingBottom: 18,
                 }}
-                // Lifted on a spring with a little give, and set back down into its place before it goes.
-                initial={{ y: 0, scale: 1 }}
+                // Lifted on a spring with a little give, and set back down exactly on its place, where the message itself
+                // takes over (no fade, so there is never a second copy). A deleted one fades out where it is instead.
+                variants={LIFT}
+                custom={gone}
+                initial="rest"
                 animate={{ y: place.shift, scale: 1.03 }}
-                exit={{ y: 0, scale: 1, opacity: 0, transition: { default: settleSpring, opacity: { duration: 0.1, delay: 0.18 } } }}
+                exit="leave"
                 transition={{ type: "spring", visualDuration: 0.34, bounce: 0.22 }}
               >
                 <div ref={copyRef} className="flex w-full flex-col items-stretch" />
               </motion.div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {focus && place && (
+          <>
+            {!focus.showMenu && (
+              <motion.div key="catch" className="fixed inset-0 z-[57]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
             )}
-            {canReact && !(desktop && focus.showMenu) && (
+            {canReact && !(desktop && focus.showMenu) && !focus.held && (
               <motion.div
                 key="bar"
                 role="toolbar"
@@ -1798,7 +1885,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu} onClose={onClose} items={items} anchor={focus ? { x: focus.x, y: focus.y } : null} />
+      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={focus ? { x: focus.x, y: focus.y } : null} />
     </>
   );
 }
@@ -1900,6 +1987,7 @@ function SelectionBar({
   ];
   return (
     <motion.div
+      data-selection-bar
       initial={{ y: 24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={spring}
@@ -2007,9 +2095,9 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
   );
 }
 
-// The pinned messages at the top of the chat, the newest pin first. One shows at a time, with a segment for each pin
-// down its side marking which. Tapping it goes to that message and moves the bar on to the next pin, so every pin is a
-// tap or two away; with more than one, the list button shows them all at once.
+// The pinned messages at the top of the chat, the newest pin first: a small white card floating just under the header,
+// over the chat, rather than a band across it. One pin shows at a time; with more than one, a segment for each down its
+// side marks which, a tap goes to that message and moves the card on to the next pin, and the list button shows them all.
 function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void }) {
   const { t } = useI18n();
   const [shownId, setShownId] = useState<Id | null>(null);
@@ -2020,16 +2108,17 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
   const own = current.senderId === state.me.id;
   const line = current.kind === "text" ? previewBody(current, t) : captionOf(current) || previewBody(current, t);
   const label = many ? t("thread.pinned.of", { index: index + 1, total: pins.length }) : t("thread.pinned.one");
+  const who = own ? t("common.you") : (state.users[current.senderId]?.name.split(" ")[0] ?? "");
   return (
     <motion.div
       data-pinned-bar
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
+      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -8, scale: 0.98 }}
       transition={spring}
-      className="banner-band w-full"
+      className="w-full px-3 pt-1 pb-1.5 md:px-[6%]"
     >
-      <div className="mx-auto flex w-full max-w-[860px] items-center gap-1 px-2 pt-2 pb-2.5 md:px-3">
+      <div className="menu-surface mx-auto flex h-[50px] w-full max-w-[860px] items-center gap-1 rounded-[16px] ps-1.5 pe-1">
         <button
           type="button"
           onClick={() => {
@@ -2037,45 +2126,43 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
             if (many) setShownId(pins[(index + 1) % pins.length].id);
           }}
           aria-label={`${label}. ${t("thread.pinned.go")}`}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-1 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+          className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
         >
-          {many && (
-            <span aria-hidden className="flex h-9 w-[3px] shrink-0 flex-col gap-[3px]">
+          {many ? (
+            <span aria-hidden className="flex h-[30px] w-[3px] shrink-0 flex-col gap-[3px]">
               {pins.map((p, i) => (
-                <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/20")} />
+                <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/15")} />
               ))}
             </span>
+          ) : (
+            <Pin aria-hidden size={15} strokeWidth={2} className="shrink-0 rotate-45 text-muted-foreground" />
           )}
-          <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
-            <Pin size={14} strokeWidth={2} className="rotate-45" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[12px] font-semibold text-muted-foreground">
-              {label}
-              {!own && state.users[current.senderId] ? ` · ${state.users[current.senderId].name.split(" ")[0]}` : ""}
-            </span>
-            <span className="relative block h-5 overflow-hidden">
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.span
-                  key={current.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={spring}
-                  dir="auto"
-                  className="block truncate text-start text-[14px] leading-5"
-                >
+          <span className="relative block h-[34px] min-w-0 flex-1 overflow-hidden">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                key={current.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={spring}
+                className="block"
+              >
+                <span className="block truncate text-[11.5px] leading-[15px] font-semibold text-muted-foreground">
+                  <span>{label}</span>
+                  {who && <span> · {who}</span>}
+                </span>
+                <span dir="auto" className="block truncate text-start text-[14px] leading-[19px]">
                   {line}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+                </span>
+              </motion.span>
+            </AnimatePresence>
           </span>
           {thumb && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={thumb} alt="" className="size-9 shrink-0 rounded-[9px] object-cover" />
+            <img src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
           )}
         </button>
-        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" onClick={onList} />}
+        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
       </div>
     </motion.div>
   );

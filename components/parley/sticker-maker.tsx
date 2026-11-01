@@ -7,7 +7,8 @@
 // WebP (a PNG where the browser can't write WebP), kept under Your stickers (lib/sticker-store.ts) and sent.
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
-import { Send, ZoomIn, ZoomOut } from "lucide-react";
+import { ZoomIn, ZoomOut } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";

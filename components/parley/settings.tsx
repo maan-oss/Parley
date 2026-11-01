@@ -11,8 +11,9 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, ShieldHalf, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, Send, type LucideIcon,
+  Settings as SettingsIcon, Mic, EyeOff, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
 } from "lucide-react";
+import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -976,44 +977,63 @@ function subscribeHash(cb: () => void) {
 }
 const readHash = () => window.location.hash;
 
-// What turning on strict mode changes, said plainly before it happens, as one list to agree to.
+// What turning on strict mode changes, said before it happens, as one short list to agree to: each change on one line
+// with its own icon, sized so the whole sheet fits a phone screen without scrolling.
 function StrictSheet({ open, relay, onClose, onTurnOn }: { open: boolean; relay: boolean; onClose: () => void; onTurnOn: () => void }) {
   const t = useT();
-  const lines = [
-    t("settings.strict.lineMessages"),
-    t("settings.strict.lineProfile"),
-    t("settings.strict.lineGroups"),
-    t("settings.strict.lineCalls"),
-    ...(relay ? [t("settings.strict.lineIp")] : []),
-    t("settings.strict.lineLinks"),
-    t("settings.strict.lineAlerts"),
+  const lines: { icon: LucideIcon; text: string }[] = [
+    { icon: MessageCircle, text: t("settings.strict.lineMessages") },
+    { icon: EyeOff, text: t("settings.strict.lineProfile") },
+    { icon: Users, text: t("settings.strict.lineGroups") },
+    { icon: PhoneOff, text: t("settings.strict.lineCalls") },
+    ...(relay ? [{ icon: ShieldCheck, text: t("settings.strict.lineIp") }] : []),
+    { icon: Link2Off, text: t("settings.strict.lineLinks") },
+    { icon: BellRing, text: t("settings.strict.lineAlerts") },
   ];
   return (
     <PickerSheet open={open} onClose={onClose} title={t("settings.strict.askTitle")}>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col items-center gap-2.5 pt-1 text-center">
-          <span aria-hidden className="metal grid size-14 place-items-center rounded-full">
-            <ShieldHalf size={24} strokeWidth={1.8} />
+      <div className="flex flex-col gap-3.5">
+        <div className="flex items-center gap-3 px-1">
+          <span aria-hidden className="metal grid size-11 shrink-0 place-items-center rounded-[14px]">
+            <StrictShield size={22} strokeWidth={1.9} />
           </span>
-          <p className="max-w-[340px] text-[14px] leading-[1.45] text-muted-foreground">{t("settings.strict.askBody")}</p>
+          <p className="min-w-0 text-[14px] leading-[1.4] text-muted-foreground">{t("settings.strict.askBody")}</p>
         </div>
-        <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-          {lines.map((line) => (
-            <li key={line} className="flex items-start gap-3 px-4 py-3 text-[14.5px] leading-snug">
-              <span aria-hidden className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-foreground/[0.07] text-foreground/80">
-                <Check size={12} strokeWidth={2.6} />
-              </span>
-              <span className="min-w-0">{line}</span>
+        <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px]">
+          {lines.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-3 px-4 py-2.5 text-[14.5px] leading-snug">
+              <Icon aria-hidden size={18} strokeWidth={1.8} className="shrink-0 text-foreground/70" />
+              <span className="min-w-0">{text}</span>
             </li>
           ))}
         </ul>
-        <p className="px-1 text-[12.5px] leading-[1.5] text-muted-foreground">{t("settings.strict.askNote")}</p>
+        <p className="px-1 text-[12.5px] leading-[1.45] text-muted-foreground">{t("settings.strict.askNote")}</p>
         <div className="grid grid-cols-2 gap-2.5">
           <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
           <Button onClick={onTurnOn}>{t("settings.strict.turnOn")}</Button>
         </div>
       </div>
     </PickerSheet>
+  );
+}
+
+// Strict mode's own card at the top of Privacy: its shield, its name and one line, and the switch. The words start
+// close to the edge, so the line fits on one line on a phone.
+function StrictCard({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  const t = useT();
+  return (
+    <section className="mb-6">
+      <div className="glass flex min-h-[64px] items-center gap-2.5 rounded-[22px] ps-2.5 pe-3.5 py-3">
+        <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-colors duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
+          <StrictShield size={20} strokeWidth={1.9} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15.5px] leading-snug font-medium">{t("settings.strict.title")}</span>
+          <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{on ? t("settings.strict.onSub") : t("settings.strict.sub")}</span>
+        </span>
+        <Switch checked={on} onChange={onChange} label={t("settings.strict.title")} />
+      </div>
+    </section>
   );
 }
 
@@ -1066,25 +1086,14 @@ function PrivacySection() {
   // then the people you've blocked. Strict mode, the one switch over several of them, comes first.
   return (
     <Pad>
-      <Group title={t("settings.strict.group")} note={strict ? t("settings.strict.onNote") : t("settings.strict.offNote")}>
-        <Row
-          icon={ShieldHalf}
-          title={t("settings.strict.title")}
-          subtitle={strict ? t("settings.strict.onSub") : t("settings.strict.sub")}
-          chevron={false}
-          trailing={
-            <Switch
-              checked={strict}
-              onChange={(v) => {
-                if (v) return setStrictAsk(true);
-                set(strictOff(s));
-                toast(t("settings.strict.turnedOff"));
-              }}
-              label={t("settings.strict.title")}
-            />
-          }
-        />
-      </Group>
+      <StrictCard
+        on={strict}
+        onChange={(v) => {
+          if (v) return setStrictAsk(true);
+          set(strictOff(s));
+          toast(t("settings.strict.turnedOff"));
+        }}
+      />
       <StrictSheet
         open={strictAsk}
         relay={!!state.callRelay}
@@ -1959,7 +1968,7 @@ function AppearanceSection() {
   const [wall, setWall] = useState(false);
   return (
     <Pad>
-      <Group title={t("settings.appearance.theme")} note={t("settings.appearance.themeNote")} plain>
+      <Group title={t("settings.appearance.theme")} plain>
         <Segmented
           id="app-theme"
           label={t("settings.appearance.theme")}
@@ -1976,7 +1985,7 @@ function AppearanceSection() {
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
       </Group>
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
-      <Group title={t("settings.a11y.textSize")} note={t("settings.a11y.textNote")} plain>
+      <Group title={t("settings.a11y.textSize")} plain>
         <Segmented
           id="text-scale"
           label={t("settings.a11y.textSize")}
@@ -1989,11 +1998,8 @@ function AppearanceSection() {
         <Row icon={Zap} title={t("settings.a11y.reduceMotion")} subtitle={t("settings.a11y.reduceMotionSub")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
         <Row icon={Contrast} title={t("settings.a11y.highContrast")} subtitle={t("settings.a11y.highContrastSub")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
       </Group>
-      <Group title={t("common.language")} note={t("settings.appearance.languageHint")} className="mb-0">
-        {/* The search field fills the group's width, as the list under it does. */}
-        <div className="[&_input[type=search]]:h-12 [&_input[type=search]]:rounded-2xl [&_input[type=search]]:w-full">
-          <LanguageList />
-        </div>
+      <Group title={t("common.language")} className="mb-0">
+        <LanguageList />
       </Group>
     </Pad>
   );

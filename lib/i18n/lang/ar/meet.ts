@@ -2,7 +2,6 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/meet";
 
 export const ar: Translation<typeof en> = {
-  // The People tab's badge, read out (shell.tsx).
   "badge_one": "{label}، طلب واحد بانتظار الرد",
   "badge_other": "{label}، {count} طلب بانتظار الرد",
   "badge_two": "{label}، طلبان بانتظار الرد",
@@ -49,8 +48,8 @@ export const ar: Translation<typeof en> = {
   "interestGroup.home": "الطعام والبيت والعائلة",
   "interestGroup.learn": "التعلّم والعمل",
   "interestGroup.world": "السفر والمجتمع",
-  within: "ضمن {km} كم",
-  kmUnder: "أقل من 1 كم",
+  "within": "ضمن {km} كم",
+  "kmUnder": "أقل من 1 كم",
   "range.km": "{km} كم",
   "range.2": "حيّك",
   "range.10": "جزؤك من المدينة",
@@ -58,7 +57,6 @@ export const ar: Translation<typeof en> = {
   "range.50": "مدينتك والبلدات القريبة",
   "range.any": "في أي مكان",
   "range.anyText": "المسافة لا تهم",
-
   "speak.search": "ابحث عن لغة",
   "speak.suggested": "اقتراحات",
   "speak.yours": "لغاتك",
@@ -69,7 +67,6 @@ export const ar: Translation<typeof en> = {
   "speak.interests.text": "اختر بعض الأشياء التي تستمتع بها. من الأسهل أن تبدأ الحديث مع من يشاركونك اهتماماتك.",
   "speak.interests.count": "{count} من {max} مختارة",
   "speak.interests.upTo": "اختر حتى {max}.",
-
   "nearby.useLocation": "استخدم موقعي",
   "nearby.locating": "جارٍ تحديد موقعك…",
   "nearby.denied": "متصفحك لا يشارك موقعك. ابحث عن منطقتك بدلًا من ذلك.",
@@ -89,7 +86,6 @@ export const ar: Translation<typeof en> = {
   "visibility.everyoneText": "أي شخص يشاركك لغة أو اهتمامًا أو منطقة.",
   "visibility.contactsText": "فقط من لديهم صديق مشترك معك.",
   "visibility.nobodyText": "لا يمكن لأحد العثور عليك في الأشخاص. لا تتأثر دردشاتك.",
-
   "transparency.title": "ما يراه الآخرون وما يحتفظ به Parley",
   "transparency.shows": "ما يراه الآخرون",
   "transparency.showsText": "اسمك واسم المستخدم وصورتك ونبذتك (إن كانوا يستطيعون رؤيتها)، وحيّك ولغاتك واهتماماتك.",
@@ -98,14 +94,12 @@ export const ar: Translation<typeof en> = {
   "transparency.why": "لماذا يُقترح شخص ما",
   "transparency.whyText": "يُستخدم فقط ما في هذه الصفحة: القرب، واللغات المشتركة، والاهتمامات المشتركة، والأصدقاء المشتركون. يذكر كل اقتراح ما بُني عليه.",
   "transparency.export": "تنزيل بياناتي من الأشخاص",
-
   "section.title": "التعرّف على أشخاص",
   "section.sub": "ابحث عن أشخاص حسب اللغة والمنطقة والاهتمامات",
   "section.languages": "اللغات",
   "section.interests": "الاهتمامات",
   "section.area": "منطقتك",
   "section.none": "غير مُحدد",
-
   "people.title": "الأشخاص",
   "people.forYou": "لك",
   "people.requests": "الطلبات",
@@ -125,7 +119,6 @@ export const ar: Translation<typeof en> = {
   "people.loading": "جارٍ البحث عن أشخاص…",
   "people.loadFailed": "تعذّر تحميل الأشخاص. تحقّق من اتصالك وحاول مرة أخرى.",
   "people.retry": "حاول مرة أخرى",
-
   "card.away": "على بُعد {km} كم",
   "card.nearAway": "على بُعد أقل من 1 كم",
   "card.sayHi": "أرسل تحية",
@@ -133,17 +126,15 @@ export const ar: Translation<typeof en> = {
   "card.requested": "تم إرسال الطلب",
   "card.takeBack": "سحب",
   "card.why": "لماذا تظهر لك {name}",
-
   "reason.nearby": "على بُعد {km} كم منك",
   "reason.nearbyUnder": "على بُعد أقل من 1 كم منك",
   "reason.language": "يتحدث {languages}",
   "reason.interest": "يحب {interests}",
   "reason.mutual_one": "صديق مشترك واحد",
+  "reason.mutual_other": "{count} صديق مشترك",
   "reason.mutual_two": "صديقان مشتركان",
   "reason.mutual_few": "{count} أصدقاء مشتركين",
   "reason.mutual_many": "{count} صديقًا مشتركًا",
-  "reason.mutual_other": "{count} صديق مشترك",
-
   "sayHi.title": "أرسل تحية إلى {name}",
   "sayHi.text": "أضف ملاحظة قصيرة إن أردت. يمكن لـ{name} أن يقبل أو يرفض. إن رفض، فلن يعلم أحد غيره، ويمكنك أن تطلب مرة أخرى بعد {days} يومًا.",
   "sayHi.explain": "يمكنه القبول أو الرفض. الرفض يوقف الطلب عند هذا الحد، ويمكنك أن تطلب مرة أخرى بعد {days} يومًا.",
@@ -156,7 +147,6 @@ export const ar: Translation<typeof en> = {
   "sayHi.sent": "تم إرسال الطلب إلى {name}.",
   "sayHi.cancel": "إلغاء",
   "sayHi.whyTitle": "لماذا تظهر لك {name}",
-
   "requests.incoming": "يريدون التحدث معك",
   "requests.outgoing": "طلبت التحدث معهم",
   "requests.waiting": "بانتظار الرد",
@@ -175,12 +165,9 @@ export const ar: Translation<typeof en> = {
   "requests.emptyText": "عندما يطلب شخص التحدث معك، سيظهر هنا. وتظهر هنا الطلبات التي أرسلتها أيضًا.",
   "requests.openChat": "فتح المحادثة",
   "requests.more": "خيارات أخرى",
-
   "hidden": "لن يُقترح {name} مرة أخرى لمدة {days} يومًا.",
-
   "push.title": "{name} يريد التحدث",
   "push.body": "افتح الأشخاص للرد",
-
   "translate.action": "ترجمة",
   "translate.showOriginal": "عرض الأصل",
   "translate.showTranslation": "عرض الترجمة",

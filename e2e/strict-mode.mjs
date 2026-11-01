@@ -77,7 +77,7 @@ try {
     await strictSwitch().click();
     const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true });
     await ask.waitFor({ timeout: T });
-    await ask.getByText("Only your contacts can start a chat with you", { exact: true }).waitFor({ timeout: T });
+    await ask.getByText("Only contacts can message you", { exact: true }).waitFor({ timeout: T });
     await shot(A, "strict-ask.png");
     await ask.getByRole("button", { name: "Turn on", exact: true }).click();
     await ask.waitFor({ state: "hidden", timeout: T });
