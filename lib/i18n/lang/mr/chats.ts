@@ -138,7 +138,7 @@ export const mr: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "स्पेस",
   "new.search": "नाव, यूजरनेम किंवा फोन नंबर",
   "new.broadcastHint": "एक संदेश, जो प्रत्येक व्यक्तीला वेगळा पाठवला जातो",
   "new.contacts": "तुमचे संपर्क",
@@ -326,5 +326,5 @@ export const mr: Translation<typeof en> = {
   "select.favourited_other": "{count} चॅट आवडत्यांमध्ये जोडल्या",
   "select.unfavourited_one": "{count} चॅट आवडत्यांमधून काढली",
   "select.unfavourited_other": "{count} चॅट आवडत्यांमधून काढल्या",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "तुमच्या संदेशावर प्रतिक्रिया दिली",
 };

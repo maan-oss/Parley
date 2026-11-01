@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Bell, BellOff, Check, EllipsisVertical, Flag, ImagePlus, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
-import { channelView, followChannelAction, markChannelSeen, postToChannel, reactToPost, reportChannelAction, setChannelMuted } from "@/app/channel-actions";
+import { channelView, deleteChannelPost, editChannelPost, followChannelAction, markChannelSeen, postToChannel, reactToPost, reportChannelAction, setChannelMuted } from "@/app/channel-actions";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, reactionsWith, type ChannelPost, type ChannelView } from "@/lib/channel";
@@ -22,7 +22,7 @@ const FEED_POLL_MS = 30_000;
 // Pictures the browser sends as they are (the types the server keeps, lib/server/uploads.ts).
 const PICTURE_TYPES = "image/png,image/jpeg,image/gif,image/webp,image/heic";
 
-type Confirm = "unfollow" | "report" | null;
+type Confirm = "unfollow" | "report" | { remove: ChannelPost } | null;
 
 // One channel's page: its header, its posts (or a note that only followers read them), and for its owner a composer.
 export function ChannelFeed({ id }: { id: string }) {
@@ -36,6 +36,9 @@ export function ChannelFeed({ id }: { id: string }) {
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [picker, setPicker] = useState<string | null>(null);
+  // The owner's post being changed, and its words as they are being written.
+  const [editing, setEditing] = useState<{ post: ChannelPost; text: string } | null>(null);
+  const [saving, setSaving] = useState(false);
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -88,6 +91,8 @@ export function ChannelFeed({ id }: { id: string }) {
     if (!res.ok) return toast(errorText(res));
     toast(on ? t("channels.feed.followed", { name: channel.name }) : t("channels.feed.unfollowed", { name: channel.name }));
     await load();
+    // Following shows the posts, so they are read now (and count as seen for the owner).
+    if (on) void markChannelSeen(id).catch(() => {});
   };
 
   const toggleMute = async () => {
@@ -130,6 +135,29 @@ export function ChannelFeed({ id }: { id: string }) {
     const target = posts?.find((p) => p.id === picker);
     setPicker(null);
     if (target) react(target, emoji);
+  };
+
+  // The owner changes a post's words: the feed shows the server's copy once it has it.
+  const saveEdit = async () => {
+    if (!editing || saving) return;
+    setSaving(true);
+    const res = await answered(() => editChannelPost(editing.post.id, editing.text));
+    setSaving(false);
+    if (!res.ok) return toast(errorText(res));
+    patchPosts((list) => list.map((p) => (p.id === res.post.id ? res.post : p)));
+    setEditing(null);
+    toast(t("channels.post.edited"));
+  };
+  // The owner deletes a post: it goes from the feed at once, and comes back if the server refuses.
+  const removePost = async (target: ChannelPost) => {
+    patchPosts((list) => list.filter((p) => p.id !== target.id));
+    const res = await answered(() => deleteChannelPost(target.id));
+    if (!res.ok) {
+      toast(errorText(res));
+      void load();
+      return;
+    }
+    toast(t("channels.post.deleted"));
   };
 
   // The owner's post: the picture first (it has to be in before the post names it), then the words.
@@ -203,7 +231,9 @@ export function ChannelFeed({ id }: { id: string }) {
       ? { title: t("channels.feed.unfollowTitle", { name: channel.name }), body: t("channels.feed.unfollowText"), label: t("channels.feed.unfollow"), danger: true, run: () => void follow(false) }
       : confirm === "report"
         ? { title: t("channels.feed.reportTitle", { name: channel.name }), body: t("channels.feed.reportText"), label: t("channels.feed.reportSend"), danger: true, run: () => void report() }
-        : null;
+        : confirm && typeof confirm === "object"
+          ? { title: t("channels.post.deleteTitle"), body: t("channels.post.deleteText"), label: t("common.delete"), danger: true, run: () => void removePost(confirm.remove) }
+          : null;
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
@@ -261,7 +291,19 @@ export function ChannelFeed({ id }: { id: string }) {
             <p className="px-2 py-10 text-center text-[15px] text-muted-foreground">{channel.owner ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")}</p>
           ) : (
             posts.map((p) => (
-              <PostCard key={p.id} post={p} name={channel.name} hue={channel.hue} fresh={fresh(p)} onReact={(emoji) => react(p, emoji)} onAdd={() => setPicker(p.id)} />
+              <PostCard
+                key={p.id}
+                post={p}
+                name={channel.name}
+                hue={channel.hue}
+                fresh={fresh(p)}
+                owner={channel.owner}
+                onReact={(emoji) => react(p, emoji)}
+                onAdd={() => setPicker(p.id)}
+                onEdit={() => setEditing({ post: p, text: p.body })}
+                onDelete={() => setConfirm({ remove: p })}
+                onCopied={() => toast(t("channels.post.copied"))}
+              />
             ))
           )}
         </div>
@@ -322,6 +364,25 @@ export function ChannelFeed({ id }: { id: string }) {
         <EmojiPanel onPick={pickReaction} />
       </PickerSheet>
       <ConfirmSheet state={confirmState} onClose={() => setConfirm(null)} />
+      <PickerSheet open={!!editing} onClose={() => setEditing(null)} title={t("channels.post.editTitle")}>
+        <div className="flex flex-col gap-3">
+          <textarea
+            value={editing?.text ?? ""}
+            onChange={(e) => setEditing((d) => (d ? { ...d, text: e.target.value.slice(0, CHANNEL_POST_MAX) } : d))}
+            aria-label={t("channels.post.editTitle")}
+            dir="auto"
+            rows={5}
+            className="glass min-h-[120px] w-full resize-none rounded-[18px] px-4 py-3 text-[15px] leading-relaxed outline-none"
+          />
+          <p className="px-1 text-[12.5px] text-muted-foreground">{t("channels.post.editNote")}</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="glass" onClick={() => setEditing(null)}>{t("common.cancel")}</Button>
+            <Button disabled={saving || !editing || (!editing.text.trim() && !editing.post.media) || editing.text === editing.post.body} onClick={() => void saveEdit()}>
+              {t("common.save")}
+            </Button>
+          </div>
+        </div>
+      </PickerSheet>
     </section>
   );
 }

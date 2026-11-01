@@ -5,7 +5,7 @@
 
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
-import { createChannel, createPost, markSeen, overviewFor, reportChannel, setFollow, setMuted, setReaction, viewFor, type Result } from "@/lib/server/channels";
+import { createChannel, createPost, deletePost, editPost, markSeen, overviewFor, reportChannel, setFollow, setMuted, setReaction, viewFor, type Result } from "@/lib/server/channels";
 import { failure } from "@/lib/i18n/errors";
 import { CHANNEL_ID, type ChannelOverview, type ChannelPost, type ChannelView, type Reaction } from "@/lib/channel";
 
@@ -76,4 +76,18 @@ export async function reactToPost(postId: string, emoji: string, on: boolean): P
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   return setReaction(me, String(postId), String(emoji), on === true);
+}
+
+// Changes the words of a post on a channel I own (within 30 days of posting it).
+export async function editChannelPost(postId: string, body: string): Promise<Result<{ post: ChannelPost }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return editPost(me, String(postId), { body: typeof body === "string" ? body : "" });
+}
+
+// Deletes a post on a channel I own.
+export async function deleteChannelPost(postId: string): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return deletePost(me, String(postId));
 }

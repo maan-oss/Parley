@@ -372,4 +372,5 @@ export const es: Translation<typeof en> = {
   "channels.emojiInvalid": "Eso no es un solo emoji.",
   "channels.postNotFound": "Esa publicación ya no existe.",
   "e2e.directDevices": "Esta persona tiene un dispositivo nuevo, así que el mensaje no se envió. Vuelve a enviarlo.",
+  "channels.editWindowClosed": "Una publicación se puede editar durante los 30 días siguientes a su publicación.",
 };

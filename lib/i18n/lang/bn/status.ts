@@ -233,17 +233,17 @@ export const bn: Translation<typeof en> = {
   "story.replyPill": "বার্তা পাঠান",
   "story.seenBy": "দেখেছেন",
   "compose.tools": "স্টোরির টুল",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "গান",
+  "music.add": "গান যোগ করুন",
+  "music.change": "গান: {title}। বদলান",
+  "music.remove": "গান সরান",
+  "music.choose": "একটি গান বেছে নিন",
+  "music.chooseNote": "আপনার ফোন বা কম্পিউটারের গান থেকে। আপনার বেছে নেওয়া 15 সেকেন্ড আপনার আপডেটের সঙ্গে বাজবে।",
+  "music.tooBig": "ফাইলটি খুব বড়। 60 MB-এর কম একটি গান বেছে নিন।",
+  "music.unreadable": "ফাইলটি চালানো যাচ্ছে না। অন্য একটি গান বেছে নিন।",
+  "music.listen": "শুনুন",
+  "music.stop": "থামান",
+  "music.part": "গানের যে অংশটি বাজবে",
+  "music.dragNote": "যে 15 সেকেন্ড বাজবে তা বেছে নিতে গানের ওপর টেনে সরান।",
+  "music.another": "অন্য গান বেছে নিন",
 };

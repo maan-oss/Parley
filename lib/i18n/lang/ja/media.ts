@@ -303,30 +303,30 @@ export const ja: Translation<typeof en> = {
   "videoSend.about": "約{size}",
   "downloading": "ダウンロード中、{percent}",
   "stopDownload": "ダウンロードを停止",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "スキャン",
+  "scan.title": "ドキュメントをスキャン",
+  "scan.fileName": "スキャン {date}",
+  "scan.fromPhotos": "写真を選択",
+  "scan.noCamera": "カメラを使用できません",
+  "scan.noCameraBody": "Parley にカメラへのアクセスを許可するか、撮影済みの写真からページをスキャンしてください。",
+  "scan.looking": "ページにカメラをかざしてください",
+  "scan.found": "ページが見つかりました。ボタンをタップしてスキャンしてください。",
+  "scan.shutter": "ページをスキャン",
+  "scan.review_one": "{count} ページをスキャンしました。確認してください",
+  "scan.review_other": "{count} ページをスキャンしました。確認してください",
+  "scan.next": "次へ",
+  "scan.adjust": "四隅をドラッグしてページに合わせてください",
+  "scan.corner": "角 {n}",
+  "scan.retake": "撮り直す",
+  "scan.wholePhoto": "写真全体",
+  "scan.keep": "これを使う",
+  "scan.pageOf": "ページ {n} / {count}",
+  "scan.deletePage": "ページを削除",
+  "scan.addPage": "別のページをスキャン",
+  "scan.look": "仕上がり",
+  "scan.filter.document": "ドキュメント",
+  "scan.filter.color": "カラー",
+  "scan.filter.gray": "グレースケール",
+  "scan.send": "送信",
+  "viewer.playMotion": "モーションを再生",
 };

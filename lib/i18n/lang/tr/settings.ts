@@ -742,28 +742,28 @@ export const tr: Translation<typeof en> = {
   "security.notify": "Güvenlik bildirimleri",
   "appearance.themeAuto": "Otomatik",
   "appearance.themeNote": "Otomatik, telefonunuzun açık veya koyu tema ayarını izler.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Hesabınızda yeni bir yerden oturum açıldığında diğer cihazlarınızda uyarı alın.",
+  "security.alertTitle": "Hesabınızda yeni oturum açıldı",
+  "security.alertBody": "{device}. Bu siz değilseniz Ayarlar → Bağlı cihazlar bölümünden oturumunu kapatın.",
+  "strict.group": "Katı mod",
+  "strict.title": "Katı mod",
+  "strict.sub": "Tek düğmeyle en sıkı gizlilik ve güvenlik",
+  "strict.onSub": "Açık. Size yalnızca kişileriniz ulaşabilir.",
+  "strict.offNote": "Hedef alınabilecek herkes için: gazeteciler, aktivistler, tanınmış kişiler veya tacize uğrayanlar.",
+  "strict.onNote": "Değiştirdiği ayarlar, katı mod açıkken sabit kalır. Kapattığınızda eski hâllerine döner.",
+  "strict.held": "Bunu katı mod belirliyor. Değiştirmek için katı modu kapatın.",
+  "strict.heldShort": "Katı mod açıkken kapalı",
+  "strict.askTitle": "Katı mod açılsın mı?",
+  "strict.askBody": "Katı mod, yabancıların dolandırıcılık ve casus yazılımlarla insanlara genellikle ulaştığı yolları kapatır. Değişenler şunlar:",
+  "strict.lineMessages": "Sizinle yalnızca kişileriniz sohbet başlatabilir",
+  "strict.lineProfile": "Son görülmenizi, fotoğrafınızı ve hakkınızdaki bilgiyi yalnızca kişileriniz görür",
+  "strict.lineGroups": "Sizi gruplara yalnızca kişileriniz ekleyebilir",
+  "strict.lineCalls": "Kişilerinizde olmayanlardan gelen aramalar çalmaz",
+  "strict.lineIp": "Aramalar Parley’in aktarma sunucusundan geçer, böylece kimse IP adresinizi öğrenemez",
+  "strict.lineLinks": "Bağlantı önizlemesi olmaz, böylece bir bağlantı için hiçbir sayfa açılmaz",
+  "strict.lineAlerts": "Güvenlik bildirimleri açık kalır",
+  "strict.askNote": "Zaten daha sıkı olan ayarlar olduğu gibi kalır. Her şeyi eski hâline getirmek için katı modu istediğiniz zaman kapatabilirsiniz.",
+  "strict.turnOn": "Aç",
+  "strict.turnedOn": "Katı mod açık",
+  "strict.turnedOff": "Katı mod kapalı. Ayarlarınız eski hâline döndü.",
 };

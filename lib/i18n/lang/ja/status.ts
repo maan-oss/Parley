@@ -233,17 +233,17 @@ export const ja: Translation<typeof en> = {
   "story.replyPill": "メッセージを送信",
   "story.seenBy": "閲覧者",
   "compose.tools": "ストーリーのツール",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "音楽",
+  "music.add": "音楽を追加",
+  "music.change": "音楽：{title}。変更する",
+  "music.remove": "音楽を削除",
+  "music.choose": "曲を選択",
+  "music.chooseNote": "スマートフォンやパソコンにある音楽から選べます。選んだ 15 秒がアップデートと一緒に再生されます。",
+  "music.tooBig": "ファイルが大きすぎます。60 MB 未満の曲を選んでください。",
+  "music.unreadable": "このファイルは再生できません。別の曲を選んでください。",
+  "music.listen": "試聴",
+  "music.stop": "停止",
+  "music.part": "再生される部分",
+  "music.dragNote": "曲に沿ってドラッグして、再生する 15 秒を選んでください。",
+  "music.another": "別の曲を選ぶ",
 };

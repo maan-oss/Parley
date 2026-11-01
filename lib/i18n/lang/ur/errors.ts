@@ -372,4 +372,5 @@ export const ur: Translation<typeof en> = {
   "channels.emojiInvalid": "یہ ایک ایموجی نہیں ہے۔",
   "channels.postNotFound": "وہ پوسٹ اب موجود نہیں۔",
   "e2e.directDevices": "اس شخص کی نئی ڈیوائس ہے، اس لیے پیغام نہیں بھیجا گیا۔ اسے دوبارہ بھیجنے کی کوشش کریں۔",
+  "channels.editWindowClosed": "پوسٹ کرنے کے بعد 30 دن تک اس میں ترمیم کی جا سکتی ہے۔",
 };

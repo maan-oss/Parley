@@ -234,7 +234,7 @@ try {
     await B.locator("[data-chat-intro]").click();
     const sheet = B.getByRole("dialog", { name: "Encryption" });
     await sheet.getByText("Messages, photos, videos, voice messages and documents", { exact: true }).waitFor({ timeout: T });
-    await sheet.getByText(/^Not encrypted yet: the group photo/).waitFor({ timeout: T });
+    await sheet.getByText(/^Not end-to-end encrypted yet: the group photo/).waitFor({ timeout: T });
     await B.waitForTimeout(400);
     await B.screenshot({ path: path.join(OUT, "group-encryption-sheet.png") }).catch(() => {});
     await B.keyboard.press("Escape");

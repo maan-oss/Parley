@@ -93,7 +93,14 @@ export interface ChannelPost {
   media: string | null;
   at: number;
   reactions: Reaction[];
+  // When the owner last changed its words, if they have.
+  editedAt?: number;
+  // For the owner only: how many followers have seen it.
+  views?: number;
 }
+
+// The owner can change a post's words for this long after posting it, as WhatsApp's channels allow.
+export const CHANNEL_EDIT_WINDOW_MS = 30 * 24 * 60 * 60_000;
 
 export interface ChannelView {
   channel: ChannelInfo & { owner: boolean; following: boolean; muted: boolean };

@@ -303,30 +303,30 @@ export const te: Translation<typeof en> = {
   "videoSend.about": "సుమారు {size}",
   "downloading": "డౌన్‌లోడ్ అవుతోంది, {percent}",
   "stopDownload": "డౌన్‌లోడ్ ఆపండి",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "స్కాన్",
+  "scan.title": "డాక్యుమెంట్ స్కాన్ చేయండి",
+  "scan.fileName": "స్కాన్ {date}",
+  "scan.fromPhotos": "ఫోటోలు ఎంచుకోండి",
+  "scan.noCamera": "కెమెరా అందుబాటులో లేదు",
+  "scan.noCameraBody": "Parleyకి కెమెరాను అనుమతించండి, లేదా మీరు తీసిన ఫోటోల నుండి పేజీలను స్కాన్ చేయండి.",
+  "scan.looking": "కెమెరాను ఒక పేజీ మీద పట్టుకోండి",
+  "scan.found": "పేజీ కనిపించింది. స్కాన్ చేయడానికి బటన్‌ను నొక్కండి.",
+  "scan.shutter": "పేజీని స్కాన్ చేయండి",
+  "scan.review_one": "{count} పేజీ స్కాన్ అయింది. ఒకసారి చూడండి",
+  "scan.review_other": "{count} పేజీలు స్కాన్ అయ్యాయి. ఒకసారి చూడండి",
+  "scan.next": "తదుపరి",
+  "scan.adjust": "మూలలను పేజీ మీదకు లాగండి",
+  "scan.corner": "మూల {n}",
+  "scan.retake": "మళ్లీ తీయండి",
+  "scan.wholePhoto": "మొత్తం ఫోటో",
+  "scan.keep": "ఉంచండి",
+  "scan.pageOf": "పేజీ {n} / {count}",
+  "scan.deletePage": "పేజీని తొలగించండి",
+  "scan.addPage": "మరో పేజీని స్కాన్ చేయండి",
+  "scan.look": "లుక్",
+  "scan.filter.document": "డాక్యుమెంట్",
+  "scan.filter.color": "రంగు",
+  "scan.filter.gray": "గ్రేస్కేల్",
+  "scan.send": "పంపండి",
+  "viewer.playMotion": "మోషన్ ప్లే చేయండి",
 };

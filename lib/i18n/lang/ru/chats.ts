@@ -352,5 +352,5 @@ export const ru: Translation<typeof en> = {
   "select.unfavourited_other": "{count} чата убрано из избранного",
   "select.unfavourited_few": "{count} чата убраны из избранного",
   "select.unfavourited_many": "{count} чатов убрано из избранного",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "Новая реакция на ваше сообщение",
 };

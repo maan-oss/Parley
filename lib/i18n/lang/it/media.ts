@@ -310,30 +310,30 @@ export const it: Translation<typeof en> = {
   "videoSend.about": "circa {size}",
   "downloading": "Download in corso, {percent}",
   "stopDownload": "Interrompi download",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Scansiona",
+  "scan.title": "Scansiona documento",
+  "scan.fileName": "Scansione {date}",
+  "scan.fromPhotos": "Scegli foto",
+  "scan.noCamera": "La fotocamera non è disponibile",
+  "scan.noCameraBody": "Consenta a Parley di usare la fotocamera, oppure scansioni le pagine dalle foto che ha già scattato.",
+  "scan.looking": "Tenga la fotocamera sopra una pagina",
+  "scan.found": "Pagina trovata. Tocchi il pulsante per scansionarla.",
+  "scan.shutter": "Scansiona pagina",
+  "scan.review_one": "{count} pagina scansionata. La controlli",
+  "scan.review_other": "{count} pagine scansionate. Le controlli",
+  "scan.next": "Avanti",
+  "scan.adjust": "Trascini gli angoli sui bordi della pagina",
+  "scan.corner": "Angolo {n}",
+  "scan.retake": "Ripeti",
+  "scan.wholePhoto": "Foto intera",
+  "scan.keep": "Mantieni",
+  "scan.pageOf": "Pagina {n} di {count}",
+  "scan.deletePage": "Elimina pagina",
+  "scan.addPage": "Scansiona un’altra pagina",
+  "scan.look": "Stile",
+  "scan.filter.document": "Documento",
+  "scan.filter.color": "Colore",
+  "scan.filter.gray": "Scala di grigi",
+  "scan.send": "Invia",
+  "viewer.playMotion": "Riproduci movimento",
 };

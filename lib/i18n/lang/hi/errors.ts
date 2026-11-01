@@ -374,4 +374,5 @@ export const hi: Translation<typeof en> = {
   "channels.emojiInvalid": "यह एक इमोजी नहीं है।",
   "channels.postNotFound": "यह पोस्ट अब यहाँ नहीं है।",
   "e2e.directDevices": "इस व्यक्ति के पास नया डिवाइस है, इसलिए मैसेज नहीं भेजा गया। इसे फिर से भेजने की कोशिश करें।",
+  "channels.editWindowClosed": "पोस्ट करने के बाद 30 दिन तक ही उसे बदला जा सकता है।",
 };

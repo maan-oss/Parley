@@ -303,30 +303,30 @@ export const mr: Translation<typeof en> = {
   "videoSend.about": "साधारण {size}",
   "downloading": "डाउनलोड होत आहे, {percent}",
   "stopDownload": "डाउनलोड थांबवा",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "स्कॅन",
+  "scan.title": "दस्तऐवज स्कॅन करा",
+  "scan.fileName": "स्कॅन {date}",
+  "scan.fromPhotos": "फोटो निवडा",
+  "scan.noCamera": "कॅमेरा उपलब्ध नाही",
+  "scan.noCameraBody": "Parley ला कॅमेऱ्याची परवानगी द्या, किंवा तुम्ही काढलेल्या फोटोंमधून पाने स्कॅन करा.",
+  "scan.looking": "कॅमेरा एखाद्या पानावर धरा",
+  "scan.found": "पान सापडले. स्कॅन करण्यासाठी बटणावर टॅप करा.",
+  "scan.shutter": "पान स्कॅन करा",
+  "scan.review_one": "{count} पान स्कॅन झाले. तपासून पहा",
+  "scan.review_other": "{count} पाने स्कॅन झाली. तपासून पहा",
+  "scan.next": "पुढे",
+  "scan.adjust": "कोपरे ओढून पानावर आणा",
+  "scan.corner": "कोपरा {n}",
+  "scan.retake": "पुन्हा काढा",
+  "scan.wholePhoto": "संपूर्ण फोटो",
+  "scan.keep": "ठेवा",
+  "scan.pageOf": "पान {n} / {count}",
+  "scan.deletePage": "पान हटवा",
+  "scan.addPage": "आणखी एक पान स्कॅन करा",
+  "scan.look": "रूप",
+  "scan.filter.document": "दस्तऐवज",
+  "scan.filter.color": "रंगीत",
+  "scan.filter.gray": "ग्रेस्केल",
+  "scan.send": "पाठवा",
+  "viewer.playMotion": "मोशन प्ले करा",
 };

@@ -326,5 +326,5 @@ export const tr: Translation<typeof en> = {
   "select.favourited_other": "{count} sohbet sık kullanılanlara eklendi",
   "select.unfavourited_one": "{count} sohbet sık kullanılanlardan çıkarıldı",
   "select.unfavourited_other": "{count} sohbet sık kullanılanlardan çıkarıldı",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "Mesajınıza tepki verdi",
 };

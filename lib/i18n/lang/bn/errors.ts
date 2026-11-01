@@ -372,4 +372,5 @@ export const bn: Translation<typeof en> = {
   "channels.emojiInvalid": "এটা একটা মাত্র ইমোজি নয়।",
   "channels.postNotFound": "এই পোস্টটি আর নেই।",
   "e2e.directDevices": "এই ব্যক্তি নতুন ডিভাইস নিয়েছেন, তাই মেসেজটি পাঠানো হয়নি। আবার পাঠিয়ে দেখুন।",
+  "channels.editWindowClosed": "পোস্ট করার পর ৩০ দিন পর্যন্ত সম্পাদনা করা যায়।",
 };

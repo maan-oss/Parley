@@ -742,28 +742,28 @@ export const ur: Translation<typeof en> = {
   "security.notify": "سیکیورٹی اطلاعات",
   "appearance.themeAuto": "خودکار",
   "appearance.themeNote": "خودکار آپ کے فون کی لائٹ یا ڈارک سیٹنگ کے مطابق چلتا ہے۔",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "جب آپ کا اکاؤنٹ کسی نئی جگہ سائن ان ہو تو اپنے دوسرے ڈیوائسز پر الرٹ حاصل کریں۔",
+  "security.alertTitle": "آپ کے اکاؤنٹ میں نیا سائن ان",
+  "security.alertBody": "{device}۔ اگر یہ آپ نہیں تھے تو ترتیبات → منسلک ڈیوائسز میں جا کر اسے سائن آؤٹ کریں۔",
+  "strict.group": "سخت موڈ",
+  "strict.title": "سخت موڈ",
+  "strict.sub": "سب سے سخت پرائیویسی اور سیکیورٹی، ایک ہی سوئچ میں",
+  "strict.onSub": "آن ہے۔ صرف آپ کے رابطے آپ سے رابطہ کر سکتے ہیں۔",
+  "strict.offNote": "ان لوگوں کے لیے جنہیں نشانہ بنایا جا سکتا ہے: صحافی، سماجی کارکن، معروف شخصیات، یا وہ جنہیں ہراساں کیا جا رہا ہو۔",
+  "strict.onNote": "جب تک یہ آن ہے، اس کی بدلی ہوئی ترتیبات ایسی ہی رہتی ہیں۔ اسے بند کرنے پر وہ پہلے جیسی ہو جاتی ہیں۔",
+  "strict.held": "یہ سخت موڈ نے سیٹ کیا ہے۔ اسے بدلنے کے لیے سخت موڈ بند کریں۔",
+  "strict.heldShort": "سخت موڈ آن ہونے کی وجہ سے بند",
+  "strict.askTitle": "سخت موڈ آن کریں؟",
+  "strict.askBody": "سخت موڈ وہ راستے بند کر دیتا ہے جن سے اجنبی عموماً دھوکا دہی اور اسپائی ویئر لے کر لوگوں تک پہنچتے ہیں۔ یہ بدلے گا:",
+  "strict.lineMessages": "صرف آپ کے رابطے آپ کے ساتھ چیٹ شروع کر سکتے ہیں",
+  "strict.lineProfile": "آپ کا آخری بار آن لائن، تصویر اور تعارف صرف آپ کے رابطے دیکھ سکتے ہیں",
+  "strict.lineGroups": "صرف آپ کے رابطے آپ کو گروپس میں شامل کر سکتے ہیں",
+  "strict.lineCalls": "جو لوگ آپ کے رابطوں میں نہیں، ان کی کالز نہیں بجتیں",
+  "strict.lineIp": "کالز Parley کے ریلے سے گزرتی ہیں، اس لیے کسی کو آپ کا IP ایڈریس پتا نہیں چلتا",
+  "strict.lineLinks": "لنک کی جھلکیاں نہیں، اس لیے کسی لنک کے لیے کوئی صفحہ نہیں کھلتا",
+  "strict.lineAlerts": "سیکیورٹی اطلاعات آن رہتی ہیں",
+  "strict.askNote": "جو ترتیبات پہلے سے زیادہ سخت ہیں وہ ویسی ہی رہیں گی۔ سب کچھ پہلے جیسا کرنے کے لیے کسی بھی وقت سخت موڈ بند کریں۔",
+  "strict.turnOn": "آن کریں",
+  "strict.turnedOn": "سخت موڈ آن ہے",
+  "strict.turnedOff": "سخت موڈ بند ہے۔ آپ کی ترتیبات پہلے جیسی ہو گئی ہیں۔",
 };

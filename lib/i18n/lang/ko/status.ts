@@ -233,17 +233,17 @@ export const ko: Translation<typeof en> = {
   "story.replyPill": "메시지 보내기",
   "story.seenBy": "조회한 사람",
   "compose.tools": "스토리 도구",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "음악",
+  "music.add": "음악 추가",
+  "music.change": "음악: {title}. 변경하기",
+  "music.remove": "음악 삭제",
+  "music.choose": "노래 선택",
+  "music.chooseNote": "휴대폰이나 컴퓨터에 있는 음악에서 골라요. 선택한 15초가 업데이트와 함께 재생돼요.",
+  "music.tooBig": "파일이 너무 커요. 60MB 미만의 노래를 선택하세요.",
+  "music.unreadable": "이 파일은 재생할 수 없어요. 다른 노래를 선택하세요.",
+  "music.listen": "듣기",
+  "music.stop": "정지",
+  "music.part": "재생되는 노래 구간",
+  "music.dragNote": "노래를 따라 드래그해서 재생할 15초를 고르세요.",
+  "music.another": "다른 노래 선택",
 };

@@ -372,4 +372,5 @@ export const ko: Translation<typeof en> = {
   "channels.emojiInvalid": "이모지 하나가 아니에요.",
   "channels.postNotFound": "이 게시물은 더 이상 없어요.",
   "e2e.directDevices": "상대방이 새 기기를 사용하고 있어서 메시지가 전송되지 않았어요. 다시 보내 보세요.",
+  "channels.editWindowClosed": "게시물은 올린 후 30일 동안 수정할 수 있습니다.",
 };

@@ -390,4 +390,5 @@ export const ru: Translation<typeof en> = {
   "channels.emojiInvalid": "Это не один эмодзи.",
   "channels.postNotFound": "Этой публикации больше нет.",
   "e2e.directDevices": "У этого человека новое устройство, поэтому сообщение не отправлено. Попробуйте отправить его снова.",
+  "channels.editWindowClosed": "Публикацию можно изменить в течение 30 дней после отправки.",
 };

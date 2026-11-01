@@ -372,4 +372,5 @@ export const de: Translation<typeof en> = {
   "channels.emojiInvalid": "Das ist kein einzelnes Emoji.",
   "channels.postNotFound": "Diesen Beitrag gibt es nicht mehr.",
   "e2e.directDevices": "Diese Person hat ein neues Gerät, daher wurde die Nachricht nicht gesendet. Senden Sie sie erneut.",
+  "channels.editWindowClosed": "Ein Beitrag kann bis 30 Tage nach dem Posten bearbeitet werden.",
 };

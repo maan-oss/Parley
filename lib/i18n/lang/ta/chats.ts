@@ -138,7 +138,7 @@ export const ta: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "ஸ்பேஸ்",
   "new.search": "பெயர், பயனர் பெயர் அல்லது தொலைபேசி எண்",
   "new.broadcastHint": "ஒரே செய்தி, ஒவ்வொருவருக்கும் தனியாக அனுப்பப்படும்",
   "new.contacts": "உங்கள் தொடர்புகள்",
@@ -326,5 +326,5 @@ export const ta: Translation<typeof en> = {
   "select.favourited_other": "{count} உரையாடல்கள் பிடித்தவையில் சேர்க்கப்பட்டன",
   "select.unfavourited_one": "{count} உரையாடல் பிடித்தவையிலிருந்து நீக்கப்பட்டது",
   "select.unfavourited_other": "{count} உரையாடல்கள் பிடித்தவையிலிருந்து நீக்கப்பட்டன",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "உங்கள் செய்திக்கு எதிர்வினையளித்தார்",
 };

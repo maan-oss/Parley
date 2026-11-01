@@ -326,5 +326,5 @@ export const zhCN: Translation<typeof en> = {
   "select.favourited_other": "已将 {count} 个聊天添加到收藏",
   "select.unfavourited_one": "已将 {count} 个聊天移出收藏",
   "select.unfavourited_other": "已将 {count} 个聊天移出收藏",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "回应了你的消息",
 };

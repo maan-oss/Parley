@@ -138,7 +138,7 @@ export const te: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "స్పేస్",
   "new.search": "పేరు, యూజర్‌నేమ్ లేదా ఫోన్",
   "new.broadcastHint": "ఒక మెసేజ్, ప్రతి ఒక్కరికీ విడివిడిగా పంపబడుతుంది",
   "new.contacts": "మీ కాంటాక్ట్‌లు",
@@ -326,5 +326,5 @@ export const te: Translation<typeof en> = {
   "select.favourited_other": "{count} చాట్‌లు ఇష్టాలకు జోడించబడ్డాయి",
   "select.unfavourited_one": "{count} చాట్ ఇష్టాల నుండి తీసేయబడింది",
   "select.unfavourited_other": "{count} చాట్‌లు ఇష్టాల నుండి తీసేయబడ్డాయి",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "మీ మెసేజ్‌కి రియాక్ట్ చేశారు",
 };

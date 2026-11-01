@@ -303,30 +303,30 @@ export const ko: Translation<typeof en> = {
   "videoSend.about": "약 {size}",
   "downloading": "다운로드 중, {percent}",
   "stopDownload": "다운로드 중지",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "스캔",
+  "scan.title": "문서 스캔",
+  "scan.fileName": "스캔 {date}",
+  "scan.fromPhotos": "사진 선택",
+  "scan.noCamera": "카메라를 사용할 수 없어요",
+  "scan.noCameraBody": "Parley에 카메라 권한을 허용하거나, 찍어 둔 사진에서 페이지를 스캔하세요.",
+  "scan.looking": "카메라를 페이지 위에 대세요",
+  "scan.found": "페이지를 찾았어요. 버튼을 눌러 스캔하세요.",
+  "scan.shutter": "페이지 스캔",
+  "scan.review_one": "{count}페이지를 스캔했어요. 확인해 보세요",
+  "scan.review_other": "{count}페이지를 스캔했어요. 확인해 보세요",
+  "scan.next": "다음",
+  "scan.adjust": "모서리를 끌어 페이지에 맞추세요",
+  "scan.corner": "모서리 {n}",
+  "scan.retake": "다시 찍기",
+  "scan.wholePhoto": "사진 전체",
+  "scan.keep": "이대로 사용",
+  "scan.pageOf": "{count}페이지 중 {n}페이지",
+  "scan.deletePage": "페이지 삭제",
+  "scan.addPage": "다른 페이지 스캔",
+  "scan.look": "스타일",
+  "scan.filter.document": "문서",
+  "scan.filter.color": "컬러",
+  "scan.filter.gray": "흑백",
+  "scan.send": "보내기",
+  "viewer.playMotion": "모션 재생",
 };

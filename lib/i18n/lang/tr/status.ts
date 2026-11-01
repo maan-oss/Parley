@@ -233,17 +233,17 @@ export const tr: Translation<typeof en> = {
   "story.replyPill": "Mesaj gönder",
   "story.seenBy": "Görenler",
   "compose.tools": "Hikaye araçları",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Müzik",
+  "music.add": "Müzik ekle",
+  "music.change": "Müzik: {title}. Değiştir",
+  "music.remove": "Müziği kaldır",
+  "music.choose": "Bir şarkı seçin",
+  "music.chooseNote": "Telefonunuzdaki veya bilgisayarınızdaki müziklerden. Seçtiğiniz 15 saniye güncellemenizle birlikte çalar.",
+  "music.tooBig": "Bu dosya çok büyük. 60 MB’tan küçük bir şarkı seçin.",
+  "music.unreadable": "Bu dosya oynatılamıyor. Başka bir şarkı seçin.",
+  "music.listen": "Dinle",
+  "music.stop": "Durdur",
+  "music.part": "Şarkının çalacak kısmı",
+  "music.dragNote": "Çalacak 15 saniyeyi seçmek için şarkı boyunca sürükleyin.",
+  "music.another": "Başka birini seç",
 };

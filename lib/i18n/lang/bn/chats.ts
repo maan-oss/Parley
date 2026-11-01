@@ -138,7 +138,7 @@ export const bn: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "স্পেস",
   "new.search": "নাম, ইউজারনেম বা ফোন নম্বর",
   "new.broadcastHint": "একটি মেসেজ, প্রত্যেককে আলাদাভাবে পাঠানো হবে",
   "new.contacts": "আপনার পরিচিতি",
@@ -326,5 +326,5 @@ export const bn: Translation<typeof en> = {
   "select.favourited_other": "{count}টি চ্যাট পছন্দের তালিকায় যোগ হয়েছে",
   "select.unfavourited_one": "{count}টি চ্যাট পছন্দের তালিকা থেকে সরানো হয়েছে",
   "select.unfavourited_other": "{count}টি চ্যাট পছন্দের তালিকা থেকে সরানো হয়েছে",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "আপনার মেসেজে প্রতিক্রিয়া দিয়েছেন",
 };

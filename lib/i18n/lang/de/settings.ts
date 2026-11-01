@@ -742,28 +742,28 @@ export const de: Translation<typeof en> = {
   "security.notify": "Sicherheitsbenachrichtigungen",
   "appearance.themeAuto": "Automatisch",
   "appearance.themeNote": "„Automatisch“ folgt der hellen oder dunklen Einstellung Ihres Telefons.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.",
-  "security.alertTitle": "New sign-in to your account",
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.",
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Erhalten Sie eine Benachrichtigung auf Ihren anderen Geräten, wenn Ihr Konto irgendwo neu angemeldet wird.",
+  "security.alertTitle": "Neue Anmeldung bei Ihrem Konto",
+  "security.alertBody": "{device}. Wenn Sie das nicht waren, melden Sie das Gerät unter Einstellungen → Verknüpfte Geräte ab.",
+  "strict.group": "Strenger Modus",
+  "strict.title": "Strenger Modus",
+  "strict.sub": "Höchster Datenschutz und höchste Sicherheit mit nur einem Schalter",
+  "strict.onSub": "An. Nur Ihre Kontakte können Sie erreichen.",
+  "strict.offNote": "Für alle, die zur Zielscheibe werden könnten: Journalisten, Aktivisten, Personen des öffentlichen Lebens oder Menschen, die belästigt werden.",
+  "strict.onNote": "Die geänderten Einstellungen bleiben gesperrt, solange er aktiv ist. Wenn Sie ihn ausschalten, werden sie wiederhergestellt.",
+  "strict.held": "Vom strengen Modus festgelegt. Schalten Sie ihn aus, um dies zu ändern.",
+  "strict.heldShort": "Aus, solange der strenge Modus aktiv ist",
+  "strict.askTitle": "Strengen Modus aktivieren?",
+  "strict.askBody": "Der strenge Modus schließt die Wege, über die Fremde Menschen meist mit Betrug und Spyware erreichen. Das ändert sich:",
+  "strict.lineMessages": "Nur Ihre Kontakte können einen Chat mit Ihnen beginnen",
+  "strict.lineProfile": "Nur Ihre Kontakte sehen „Zuletzt online“, Ihr Foto und Ihre Info",
+  "strict.lineGroups": "Nur Ihre Kontakte können Sie zu Gruppen hinzufügen",
+  "strict.lineCalls": "Anrufe von Personen, die nicht in Ihren Kontakten sind, klingeln nicht",
+  "strict.lineIp": "Anrufe laufen über den Relay-Server von Parley, sodass niemand Ihre IP-Adresse erfährt",
+  "strict.lineLinks": "Keine Link-Vorschauen, sodass für einen Link keine Seite aufgerufen wird",
+  "strict.lineAlerts": "Sicherheitsbenachrichtigungen bleiben aktiv",
+  "strict.askNote": "Einstellungen, die bereits strenger sind, bleiben unverändert. Schalten Sie den strengen Modus jederzeit aus, um alles wiederherzustellen.",
+  "strict.turnOn": "Aktivieren",
+  "strict.turnedOn": "Der strenge Modus ist an",
+  "strict.turnedOff": "Der strenge Modus ist aus. Ihre Einstellungen sind wieder wie vorher.",
 };

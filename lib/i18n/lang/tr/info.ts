@@ -335,23 +335,23 @@ export const tr: Translation<typeof en> = {
   "common.justYou": "Siz ve {name}",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Tepkiler",
+  "encryption.groupOpen": "Henüz uçtan uca şifreli değil: grup fotoğrafı, grupta kimlerin olduğu ve yöneticilerin kim olduğu, hangi mesajların sabitlendiği (içerikleri değil).",
+  "encryption.tabCode": "Kod",
+  "encryption.tabScan": "Tara",
+  "encryption.qrLabel": "{name} ile güvenlik numaranız, QR kodu olarak",
+  "encryption.explainScan": "{name} kişisinin telefonundaki kodu tarayın ya da numaraları karşılaştırın. Eşleşirlerse bu sohbeti yalnızca ikiniz okuyabilirsiniz.",
+  "encryption.verified": "Doğrulandı",
+  "encryption.unverify": "Kaldır",
+  "encryption.markVerified": "Doğrulandı olarak işaretle",
+  "encryption.pointCamera": "Kamerayı {name} kişisinin telefonundaki koda doğrultun",
+  "encryption.scanAgain": "Tekrar tara",
+  "encryption.scan.match": "Güvenlik numarası doğrulandı",
+  "encryption.scan.matchBody": "{name} kişisininkiyle eşleşiyor. Aranızda başka kimse yok.",
+  "encryption.scan.mismatch": "Numaralar eşleşmiyor",
+  "encryption.scan.mismatchBody": "Bunun {name} kişisinin sizinle olan sohbetindeki kod olduğundan emin olun. Biriniz az önce yeni bir yerde oturum açtıysa bunu kapatıp iki telefonda da yeniden açın.",
+  "encryption.scan.other": "Bu bir güvenlik numarası değil",
+  "encryption.scan.otherBody": "{name} kişisinden sohbetinizin güvenlik numarasını açıp kodu göstermesini isteyin.",
+  "encryption.scan.noCamera": "Kamera kullanılamıyor",
+  "encryption.scan.noCameraBody": "Parley’in kamerayı kullanmasına izin verin ya da numaraları {name} ile karşılaştırın.",
 };

@@ -233,17 +233,17 @@ export const ur: Translation<typeof en> = {
   "story.replyPill": "پیغام بھیجیں",
   "story.seenBy": "دیکھنے والے",
   "compose.tools": "اسٹوری کے ٹولز",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "موسیقی",
+  "music.add": "موسیقی شامل کریں",
+  "music.change": "موسیقی: {title}۔ بدلیں",
+  "music.remove": "موسیقی ہٹائیں",
+  "music.choose": "گانا منتخب کریں",
+  "music.chooseNote": "آپ کے فون یا کمپیوٹر کی موسیقی سے۔ آپ کے منتخب کردہ 15 سیکنڈ آپ کی اپ ڈیٹ کے ساتھ چلیں گے۔",
+  "music.tooBig": "یہ فائل بہت بڑی ہے۔ 60 MB سے چھوٹا گانا منتخب کریں۔",
+  "music.unreadable": "یہ فائل چلائی نہیں جا سکتی۔ کوئی اور گانا منتخب کریں۔",
+  "music.listen": "سنیں",
+  "music.stop": "روکیں",
+  "music.part": "گانے کا وہ حصہ جو چلے گا",
+  "music.dragNote": "چلنے والے 15 سیکنڈ منتخب کرنے کے لیے گانے پر کھینچیں۔",
+  "music.another": "کوئی اور منتخب کریں",
 };

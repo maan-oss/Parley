@@ -372,4 +372,5 @@ export const mr: Translation<typeof en> = {
   "channels.emojiInvalid": "तो एकच इमोजी नाही.",
   "channels.postNotFound": "ती पोस्ट आता इथे नाही.",
   "e2e.directDevices": "या व्यक्तीकडे नवीन डिव्हाइस आहे, त्यामुळे संदेश पाठवला गेला नाही. तो पुन्हा पाठवून पाहा.",
+  "channels.editWindowClosed": "पोस्ट केल्यानंतर ३० दिवसांपर्यंत ती संपादित करता येते.",
 };

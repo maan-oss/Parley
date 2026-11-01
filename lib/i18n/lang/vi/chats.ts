@@ -326,5 +326,5 @@ export const vi: Translation<typeof en> = {
   "select.favourited_other": "Đã thêm {count} trò chuyện vào Yêu thích",
   "select.unfavourited_one": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
   "select.unfavourited_other": "Đã bỏ {count} trò chuyện khỏi Yêu thích",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "Đã bày tỏ cảm xúc về tin nhắn của bạn",
 };

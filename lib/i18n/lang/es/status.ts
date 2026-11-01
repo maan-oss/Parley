@@ -233,17 +233,17 @@ export const es: Translation<typeof en> = {
   "story.replyPill": "Enviar mensaje",
   "story.seenBy": "Visto por",
   "compose.tools": "Herramientas de historia",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Música",
+  "music.add": "Añadir música",
+  "music.change": "Música: {title}. Cambiarla",
+  "music.remove": "Quitar música",
+  "music.choose": "Elige una canción",
+  "music.chooseNote": "De la música de tu teléfono u ordenador. Los 15 segundos que elijas suenan con tu estado.",
+  "music.tooBig": "Ese archivo es demasiado grande. Elige una canción de menos de 60 MB.",
+  "music.unreadable": "Ese archivo no se puede reproducir. Elige otra canción.",
+  "music.listen": "Escuchar",
+  "music.stop": "Detener",
+  "music.part": "La parte de la canción que suena",
+  "music.dragNote": "Desliza por la canción para elegir los 15 segundos que suenan.",
+  "music.another": "Elegir otra",
 };

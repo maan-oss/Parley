@@ -375,4 +375,5 @@ export const ptPT: Translation<typeof en> = {
   "channels.emojiInvalid": "That isn’t a single emoji.",
   "channels.postNotFound": "That post isn’t here any more.",
   "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
+  "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.", // en
 };

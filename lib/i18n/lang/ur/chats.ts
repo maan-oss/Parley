@@ -138,7 +138,7 @@ export const ur: Translation<typeof en> = {
   "keys.shift": "Shift",
   "keys.enter": "Enter",
   "keys.esc": "Esc",
-  "keys.space": "Space",
+  "keys.space": "اسپیس",
   "new.search": "نام، صارف نام یا فون نمبر",
   "new.broadcastHint": "ایک پیغام، جو ہر شخص کو الگ الگ بھیجا جائے",
   "new.contacts": "آپ کے رابطے",
@@ -326,5 +326,5 @@ export const ur: Translation<typeof en> = {
   "select.favourited_other": "{count} چیٹس پسندیدہ میں شامل ہو گئیں",
   "select.unfavourited_one": "{count} چیٹ پسندیدہ سے نکال دی گئی",
   "select.unfavourited_other": "{count} چیٹس پسندیدہ سے نکال دی گئیں",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "آپ کے پیغام پر ردعمل دیا",
 };

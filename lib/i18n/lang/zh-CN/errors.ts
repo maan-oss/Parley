@@ -372,4 +372,5 @@ export const zhCN: Translation<typeof en> = {
   "channels.emojiInvalid": "这不是单个表情符号。",
   "channels.postNotFound": "该帖子已不存在。",
   "e2e.directDevices": "此人使用了新设备，因此消息未发送。请重新发送。",
+  "channels.editWindowClosed": "帖子发布后 30 天内可以编辑。",
 };

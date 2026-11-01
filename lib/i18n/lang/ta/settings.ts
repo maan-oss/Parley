@@ -742,28 +742,28 @@ export const ta: Translation<typeof en> = {
   "security.notify": "பாதுகாப்பு அறிவிப்புகள்",
   "appearance.themeAuto": "தானியங்கு",
   "appearance.themeNote": "‘தானியங்கு’ உங்கள் தொலைபேசியின் ஒளி அல்லது இருள் அமைப்பைப் பின்பற்றும்.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "உங்கள் கணக்கு புதிய இடத்தில் உள்நுழையும்போது உங்கள் மற்ற சாதனங்களில் எச்சரிக்கையைப் பெறுங்கள்.",
+  "security.alertTitle": "உங்கள் கணக்கில் புதிய உள்நுழைவு",
+  "security.alertBody": "{device}. இது நீங்கள் இல்லையென்றால், அமைப்புகள் → இணைக்கப்பட்ட சாதனங்கள் என்பதில் அதை வெளியேற்றுங்கள்.",
+  "strict.group": "கடுமையான பயன்முறை",
+  "strict.title": "கடுமையான பயன்முறை",
+  "strict.sub": "மிகக் கடுமையான தனியுரிமையும் பாதுகாப்பும், ஒரே சுவிட்சில்",
+  "strict.onSub": "இயக்கத்தில் உள்ளது. உங்கள் தொடர்புகள் மட்டுமே உங்களைத் தொடர்புகொள்ள முடியும்.",
+  "strict.offNote": "குறிவைக்கப்படக்கூடியவர்களுக்கு: பத்திரிகையாளர்கள், செயற்பாட்டாளர்கள், பொதுப் பிரமுகர்கள், அல்லது துன்புறுத்தப்படுபவர்கள்.",
+  "strict.onNote": "இது இயக்கத்தில் இருக்கும்வரை இது மாற்றிய அமைப்புகள் அப்படியே பூட்டப்பட்டிருக்கும். முடக்கினால் அவை முன்பு இருந்தபடியே திரும்பும்.",
+  "strict.held": "இதைக் கடுமையான பயன்முறை அமைக்கிறது. மாற்ற, அதை முடக்குங்கள்.",
+  "strict.heldShort": "கடுமையான பயன்முறை இயக்கத்தில் இருப்பதால் முடக்கப்பட்டுள்ளது",
+  "strict.askTitle": "கடுமையான பயன்முறையை இயக்கவா?",
+  "strict.askBody": "அந்நியர்கள் மோசடிகள், உளவு மென்பொருள் மூலம் மக்களை வழக்கமாக அணுகும் வழிகளைக் கடுமையான பயன்முறை அடைக்கிறது. மாறுபவை இவை:",
+  "strict.lineMessages": "உங்கள் தொடர்புகள் மட்டுமே உங்களுடன் உரையாடலைத் தொடங்க முடியும்",
+  "strict.lineProfile": "நீங்கள் கடைசியாக ஆன்லைனில் இருந்தது, உங்கள் படம், பற்றி ஆகியவற்றை உங்கள் தொடர்புகள் மட்டுமே பார்க்க முடியும்",
+  "strict.lineGroups": "உங்கள் தொடர்புகள் மட்டுமே உங்களைக் குழுக்களில் சேர்க்க முடியும்",
+  "strict.lineCalls": "உங்கள் தொடர்புகளில் இல்லாதவர்களின் அழைப்புகள் ஒலிக்காது",
+  "strict.lineIp": "அழைப்புகள் Parley ரிலே வழியாகச் செல்லும், அதனால் உங்கள் IP முகவரியை யாரும் அறிய முடியாது",
+  "strict.lineLinks": "இணைப்பு முன்னோட்டங்கள் இல்லை, அதனால் எந்த இணைப்புக்காகவும் எந்தப் பக்கமும் திறக்கப்படாது",
+  "strict.lineAlerts": "பாதுகாப்பு அறிவிப்புகள் இயக்கத்திலேயே இருக்கும்",
+  "strict.askNote": "ஏற்கெனவே இதைவிடக் கடுமையாக உள்ள அமைப்புகள் அப்படியே இருக்கும். எல்லாவற்றையும் முன்பு போல் மாற்ற, எப்போது வேண்டுமானாலும் கடுமையான பயன்முறையை முடக்குங்கள்.",
+  "strict.turnOn": "இயக்கு",
+  "strict.turnedOn": "கடுமையான பயன்முறை இயக்கத்தில் உள்ளது",
+  "strict.turnedOff": "கடுமையான பயன்முறை முடக்கப்பட்டது. உங்கள் அமைப்புகள் முன்பு இருந்தபடியே திரும்பிவிட்டன.",
 };

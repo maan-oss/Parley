@@ -742,28 +742,28 @@ export const bn: Translation<typeof en> = {
   "security.notify": "নিরাপত্তা বিজ্ঞপ্তি",
   "appearance.themeAuto": "অটোমেটিক",
   "appearance.themeNote": "‘অটোমেটিক’ আপনার ফোনের লাইট বা ডার্ক সেটিং মেনে চলে।",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "আপনার অ্যাকাউন্ট নতুন কোথাও সাইন ইন হলে আপনার অন্য ডিভাইসগুলোতে সতর্কবার্তা পান।",
+  "security.alertTitle": "আপনার অ্যাকাউন্টে নতুন সাইন-ইন",
+  "security.alertBody": "{device}। এটি আপনি না হলে, সেটিংস → লিংক করা ডিভাইস থেকে এটি সাইন আউট করুন।",
+  "strict.group": "কঠোর মোড",
+  "strict.title": "কঠোর মোড",
+  "strict.sub": "সবচেয়ে কড়া গোপনীয়তা ও নিরাপত্তা, একটি সুইচেই",
+  "strict.onSub": "চালু। শুধু আপনার কন্টাক্টরাই আপনার সঙ্গে যোগাযোগ করতে পারবেন।",
+  "strict.offNote": "যাঁরা নিশানা হতে পারেন তাঁদের জন্য: সাংবাদিক, অ্যাক্টিভিস্ট, পরিচিত মুখ, বা যাঁদের হয়রানি করা হচ্ছে।",
+  "strict.onNote": "এটি চালু থাকার সময় এর বদলানো সেটিংস আটকে থাকে। বন্ধ করলে সেগুলো আগের মতো ফিরে আসে।",
+  "strict.held": "এটি কঠোর মোড ঠিক করে রেখেছে। বদলাতে হলে কঠোর মোড বন্ধ করুন।",
+  "strict.heldShort": "কঠোর মোড চালু থাকায় বন্ধ",
+  "strict.askTitle": "কঠোর মোড চালু করবেন?",
+  "strict.askBody": "অচেনা লোকেরা সাধারণত যেসব পথে প্রতারণা আর স্পাইওয়্যার নিয়ে মানুষের কাছে পৌঁছায়, কঠোর মোড সেগুলো বন্ধ করে দেয়। যা বদলাবে:",
+  "strict.lineMessages": "শুধু আপনার কন্টাক্টরাই আপনার সঙ্গে চ্যাট শুরু করতে পারবেন",
+  "strict.lineProfile": "আপনার শেষ অনলাইন, ছবি ও পরিচিতি শুধু আপনার কন্টাক্টরাই দেখতে পাবেন",
+  "strict.lineGroups": "শুধু আপনার কন্টাক্টরাই আপনাকে গ্রুপে যোগ করতে পারবেন",
+  "strict.lineCalls": "আপনার কন্টাক্টে নেই এমন লোকের কল বাজবে না",
+  "strict.lineIp": "কল Parley-র রিলে দিয়ে যায়, তাই কেউ আপনার IP অ্যাড্রেস জানতে পারে না",
+  "strict.lineLinks": "লিংকের প্রিভিউ থাকবে না, তাই কোনো লিংকের জন্য কোনো পেজ খোলা হবে না",
+  "strict.lineAlerts": "নিরাপত্তা বিজ্ঞপ্তি চালু থাকবে",
+  "strict.askNote": "যেসব সেটিংস আগে থেকেই আরও কড়া, সেগুলো যেমন আছে তেমনই থাকবে। সবকিছু আগের মতো ফেরাতে যেকোনো সময় কঠোর মোড বন্ধ করুন।",
+  "strict.turnOn": "চালু করুন",
+  "strict.turnedOn": "কঠোর মোড চালু আছে",
+  "strict.turnedOff": "কঠোর মোড বন্ধ। আপনার সেটিংস আগের মতো ফিরে এসেছে।",
 };

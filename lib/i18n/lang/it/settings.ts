@@ -742,28 +742,28 @@ export const it: Translation<typeof en> = {
   "security.notify": "Notifiche di sicurezza",
   "appearance.themeAuto": "Automatico",
   "appearance.themeNote": "Automatico segue l’impostazione chiara o scura del Suo telefono.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.",
-  "security.alertTitle": "New sign-in to your account",
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.",
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Riceva un avviso sugli altri dispositivi quando viene effettuato l’accesso al Suo account da un nuovo dispositivo.",
+  "security.alertTitle": "Nuovo accesso al Suo account",
+  "security.alertBody": "{device}. Se non è stato Lei, disconnetta il dispositivo in Impostazioni → Dispositivi collegati.",
+  "strict.group": "Modalità rigorosa",
+  "strict.title": "Modalità rigorosa",
+  "strict.sub": "La massima privacy e sicurezza, con un solo interruttore",
+  "strict.onSub": "Attiva. Solo i Suoi contatti possono contattarLa.",
+  "strict.offNote": "Per chi potrebbe essere preso di mira: giornalisti, attivisti, personaggi pubblici o persone vittime di molestie.",
+  "strict.onNote": "Le impostazioni modificate restano bloccate finché è attiva. Disattivandola, tornano com’erano.",
+  "strict.held": "Questa impostazione dipende dalla modalità rigorosa. La disattivi per modificarla.",
+  "strict.heldShort": "Disattivato finché la modalità rigorosa è attiva",
+  "strict.askTitle": "Attivare la modalità rigorosa?",
+  "strict.askBody": "La modalità rigorosa chiude le vie con cui gli sconosciuti di solito raggiungono le persone con truffe e spyware. Ecco cosa cambia:",
+  "strict.lineMessages": "Solo i Suoi contatti possono avviare una chat con Lei",
+  "strict.lineProfile": "Solo i Suoi contatti vedono il Suo ultimo accesso, la foto e le info",
+  "strict.lineGroups": "Solo i Suoi contatti possono aggiungerLa ai gruppi",
+  "strict.lineCalls": "Le chiamate da chi non è tra i Suoi contatti non squillano",
+  "strict.lineIp": "Le chiamate passano dal server di inoltro di Parley, così nessuno scopre il Suo indirizzo IP",
+  "strict.lineLinks": "Nessuna anteprima dei link, così non viene aperta alcuna pagina per un link",
+  "strict.lineAlerts": "Le notifiche di sicurezza restano attive",
+  "strict.askNote": "Le impostazioni già più restrittive restano come sono. Può disattivare la modalità rigorosa in qualsiasi momento per ripristinare tutto.",
+  "strict.turnOn": "Attiva",
+  "strict.turnedOn": "La modalità rigorosa è attiva",
+  "strict.turnedOff": "La modalità rigorosa è disattivata. Le Sue impostazioni sono tornate com’erano.",
 };

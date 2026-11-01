@@ -307,30 +307,32 @@ export const ru: Translation<typeof en> = {
   "videoSend.about": "около {size}",
   "downloading": "Скачивание, {percent}",
   "stopDownload": "Остановить скачивание",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Сканировать",
+  "scan.title": "Сканировать документ",
+  "scan.fileName": "Скан {date}",
+  "scan.fromPhotos": "Выбрать фото",
+  "scan.noCamera": "Камера недоступна",
+  "scan.noCameraBody": "Разрешите Parley доступ к камере или отсканируйте страницы с уже сделанных фото.",
+  "scan.looking": "Наведите камеру на страницу",
+  "scan.found": "Страница найдена. Нажмите кнопку, чтобы отсканировать её.",
+  "scan.shutter": "Сканировать страницу",
+  "scan.review_one": "{count} страница отсканирована. Проверьте её",
+  "scan.review_other": "{count} страницы отсканированы. Проверьте их",
+  "scan.review_few": "{count} страницы отсканированы. Проверьте их",
+  "scan.review_many": "{count} страниц отсканировано. Проверьте их",
+  "scan.next": "Далее",
+  "scan.adjust": "Перетащите углы к углам страницы",
+  "scan.corner": "Угол {n}",
+  "scan.retake": "Переснять",
+  "scan.wholePhoto": "Всё фото",
+  "scan.keep": "Оставить",
+  "scan.pageOf": "Страница {n} из {count}",
+  "scan.deletePage": "Удалить страницу",
+  "scan.addPage": "Отсканировать ещё страницу",
+  "scan.look": "Вид",
+  "scan.filter.document": "Документ",
+  "scan.filter.color": "Цвет",
+  "scan.filter.gray": "Оттенки серого",
+  "scan.send": "Отправить",
+  "viewer.playMotion": "Показать движение",
 };

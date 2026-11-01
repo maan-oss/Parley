@@ -742,28 +742,28 @@ export const mr: Translation<typeof en> = {
   "security.notify": "सुरक्षा सूचना",
   "appearance.themeAuto": "आपोआप",
   "appearance.themeNote": "‘आपोआप’ तुमच्या फोनची लाइट किंवा डार्क सेटिंग पाळते.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "तुमचे खाते नवीन ठिकाणी साइन इन झाल्यावर तुमच्या इतर डिव्हाइसवर सूचना मिळवा.",
+  "security.alertTitle": "तुमच्या खात्यात नवीन साइन-इन",
+  "security.alertBody": "{device}. हे तुम्ही नसाल, तर सेटिंग्ज → लिंक केलेली डिव्हाइस मध्ये जाऊन ते साइन आउट करा.",
+  "strict.group": "कडक मोड",
+  "strict.title": "कडक मोड",
+  "strict.sub": "सर्वात कडक गोपनीयता आणि सुरक्षा, एकाच स्विचमध्ये",
+  "strict.onSub": "चालू. फक्त तुमचे संपर्कच तुमच्याशी संपर्क साधू शकतात.",
+  "strict.offNote": "ज्यांना लक्ष्य केले जाऊ शकते त्यांच्यासाठी: पत्रकार, कार्यकर्ते, सार्वजनिक व्यक्ती, किंवा ज्यांना त्रास दिला जात आहे.",
+  "strict.onNote": "हा चालू असताना याने बदललेल्या सेटिंग्ज तशाच राहतात. बंद केल्यावर त्या पूर्वीसारख्या होतात.",
+  "strict.held": "हे कडक मोडने सेट केले आहे. बदलण्यासाठी कडक मोड बंद करा.",
+  "strict.heldShort": "कडक मोड चालू असल्यामुळे बंद",
+  "strict.askTitle": "कडक मोड चालू करायचा?",
+  "strict.askBody": "अनोळखी लोक फसवणूक आणि स्पायवेअर घेऊन सहसा ज्या मार्गांनी लोकांपर्यंत पोहोचतात, ते मार्ग कडक मोड बंद करतो. काय बदलते ते:",
+  "strict.lineMessages": "फक्त तुमचे संपर्कच तुमच्याशी चॅट सुरू करू शकतात",
+  "strict.lineProfile": "तुमचे शेवटचे ऑनलाइन, फोटो आणि माहिती फक्त तुमच्या संपर्कांना दिसते",
+  "strict.lineGroups": "फक्त तुमचे संपर्कच तुम्हाला ग्रुपमध्ये जोडू शकतात",
+  "strict.lineCalls": "तुमच्या संपर्कांमध्ये नसलेल्या लोकांचे कॉल वाजत नाहीत",
+  "strict.lineIp": "कॉल Parley च्या रिलेमधून जातात, त्यामुळे तुमचा IP ॲड्रेस कोणालाही कळत नाही",
+  "strict.lineLinks": "लिंकचे पूर्वावलोकन नाही, त्यामुळे कोणत्याही लिंकसाठी कोणतेही पेज उघडले जात नाही",
+  "strict.lineAlerts": "सुरक्षा सूचना चालूच राहतात",
+  "strict.askNote": "आधीच यापेक्षा कडक असलेल्या सेटिंग्ज तशाच राहतात. सर्व काही पूर्वीसारखे करण्यासाठी कधीही कडक मोड बंद करा.",
+  "strict.turnOn": "चालू करा",
+  "strict.turnedOn": "कडक मोड चालू आहे",
+  "strict.turnedOff": "कडक मोड बंद आहे. तुमच्या सेटिंग्ज पूर्वीसारख्या झाल्या आहेत.",
 };

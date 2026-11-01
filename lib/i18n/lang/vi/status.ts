@@ -233,17 +233,17 @@ export const vi: Translation<typeof en> = {
   "story.replyPill": "Gửi tin nhắn",
   "story.seenBy": "Đã xem bởi",
   "compose.tools": "Công cụ story",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Nhạc",
+  "music.add": "Thêm nhạc",
+  "music.change": "Nhạc: {title}. Đổi nhạc",
+  "music.remove": "Xóa nhạc",
+  "music.choose": "Chọn bài hát",
+  "music.chooseNote": "Từ nhạc trên điện thoại hoặc máy tính của bạn. 15 giây bạn chọn sẽ phát cùng cập nhật của bạn.",
+  "music.tooBig": "Tệp đó quá lớn. Hãy chọn bài hát dưới 60 MB.",
+  "music.unreadable": "Không phát được tệp đó. Hãy chọn bài hát khác.",
+  "music.listen": "Nghe",
+  "music.stop": "Dừng",
+  "music.part": "Đoạn nhạc sẽ phát",
+  "music.dragNote": "Kéo dọc bài hát để chọn 15 giây sẽ phát.",
+  "music.another": "Chọn bài khác",
 };

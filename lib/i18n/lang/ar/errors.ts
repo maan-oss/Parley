@@ -398,4 +398,5 @@ export const ar: Translation<typeof en> = {
   "channels.emojiInvalid": "هذا ليس رمزًا تعبيريًا واحدًا.",
   "channels.postNotFound": "هذا المنشور لم يعد موجودًا.",
   "e2e.directDevices": "لدى هذا الشخص جهاز جديد، لذلك لم تُرسل الرسالة. حاول إرسالها مرة أخرى.",
+  "channels.editWindowClosed": "يمكن تعديل المنشور خلال 30 يومًا من نشره.",
 };

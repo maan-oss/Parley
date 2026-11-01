@@ -303,30 +303,30 @@ export const ur: Translation<typeof en> = {
   "videoSend.about": "تقریباً {size}",
   "downloading": "ڈاؤن لوڈ ہو رہا ہے، {percent}",
   "stopDownload": "ڈاؤن لوڈ روکیں",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "اسکین",
+  "scan.title": "دستاویز اسکین کریں",
+  "scan.fileName": "اسکین {date}",
+  "scan.fromPhotos": "تصاویر منتخب کریں",
+  "scan.noCamera": "کیمرا دستیاب نہیں ہے",
+  "scan.noCameraBody": "Parley کو کیمرے کی اجازت دیں، یا اپنی کھینچی ہوئی تصاویر سے صفحات اسکین کریں۔",
+  "scan.looking": "کیمرا کسی صفحے کے اوپر رکھیں",
+  "scan.found": "صفحہ مل گیا۔ اسکین کرنے کے لیے بٹن پر ٹیپ کریں۔",
+  "scan.shutter": "صفحہ اسکین کریں",
+  "scan.review_one": "{count} صفحہ اسکین ہو گیا۔ اسے دیکھ لیں",
+  "scan.review_other": "{count} صفحات اسکین ہو گئے۔ انہیں دیکھ لیں",
+  "scan.next": "آگے",
+  "scan.adjust": "کونوں کو کھینچ کر صفحے پر لائیں",
+  "scan.corner": "کونا {n}",
+  "scan.retake": "دوبارہ لیں",
+  "scan.wholePhoto": "پوری تصویر",
+  "scan.keep": "رکھیں",
+  "scan.pageOf": "صفحہ {n} از {count}",
+  "scan.deletePage": "صفحہ حذف کریں",
+  "scan.addPage": "ایک اور صفحہ اسکین کریں",
+  "scan.look": "انداز",
+  "scan.filter.document": "دستاویز",
+  "scan.filter.color": "رنگین",
+  "scan.filter.gray": "گرے اسکیل",
+  "scan.send": "بھیجیں",
+  "viewer.playMotion": "موشن چلائیں",
 };

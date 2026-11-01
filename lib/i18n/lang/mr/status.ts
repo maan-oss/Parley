@@ -233,17 +233,17 @@ export const mr: Translation<typeof en> = {
   "story.replyPill": "संदेश पाठवा",
   "story.seenBy": "पाहिलेले",
   "compose.tools": "स्टोरीची साधने",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "संगीत",
+  "music.add": "संगीत जोडा",
+  "music.change": "संगीत: {title}. बदला",
+  "music.remove": "संगीत काढा",
+  "music.choose": "गाणे निवडा",
+  "music.chooseNote": "तुमच्या फोन किंवा कॉम्प्युटरवरील संगीतातून. तुम्ही निवडलेले 15 सेकंद तुमच्या अपडेटसोबत वाजतात.",
+  "music.tooBig": "ती फाइल खूप मोठी आहे. 60 MB पेक्षा लहान गाणे निवडा.",
+  "music.unreadable": "ती फाइल प्ले करता येत नाही. दुसरे गाणे निवडा.",
+  "music.listen": "ऐका",
+  "music.stop": "थांबवा",
+  "music.part": "गाण्याचा वाजणारा भाग",
+  "music.dragNote": "वाजणारे 15 सेकंद निवडण्यासाठी गाण्यावर ओढा.",
+  "music.another": "दुसरे निवडा",
 };

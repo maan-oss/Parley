@@ -372,4 +372,5 @@ export const it: Translation<typeof en> = {
   "channels.emojiInvalid": "Non è una singola emoji.",
   "channels.postNotFound": "Questo post non esiste più.",
   "e2e.directDevices": "Questa persona ha un nuovo dispositivo, quindi il messaggio non è stato inviato. Provi a inviarlo di nuovo.",
+  "channels.editWindowClosed": "Un post si può modificare per 30 giorni dalla pubblicazione.",
 };

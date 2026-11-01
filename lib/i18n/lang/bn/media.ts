@@ -303,30 +303,30 @@ export const bn: Translation<typeof en> = {
   "videoSend.about": "প্রায় {size}",
   "downloading": "ডাউনলোড হচ্ছে, {percent}",
   "stopDownload": "ডাউনলোড বন্ধ করুন",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "স্ক্যান",
+  "scan.title": "নথি স্ক্যান করুন",
+  "scan.fileName": "স্ক্যান {date}",
+  "scan.fromPhotos": "ছবি বেছে নিন",
+  "scan.noCamera": "ক্যামেরা পাওয়া যাচ্ছে না",
+  "scan.noCameraBody": "Parley-কে ক্যামেরার অনুমতি দিন, অথবা আপনার তোলা ছবি থেকে পাতা স্ক্যান করুন।",
+  "scan.looking": "ক্যামেরাটি একটি পাতার ওপর ধরুন",
+  "scan.found": "পাতা পাওয়া গেছে। স্ক্যান করতে বোতামে ট্যাপ করুন।",
+  "scan.shutter": "পাতা স্ক্যান করুন",
+  "scan.review_one": "{count} টি পাতা স্ক্যান হয়েছে। দেখে নিন",
+  "scan.review_other": "{count} টি পাতা স্ক্যান হয়েছে। দেখে নিন",
+  "scan.next": "পরবর্তী",
+  "scan.adjust": "কোণগুলো টেনে পাতার ওপর বসান",
+  "scan.corner": "কোণ {n}",
+  "scan.retake": "আবার তুলুন",
+  "scan.wholePhoto": "পুরো ছবি",
+  "scan.keep": "রাখুন",
+  "scan.pageOf": "{count}টির মধ্যে পাতা {n}",
+  "scan.deletePage": "পাতা মুছুন",
+  "scan.addPage": "আরেকটি পাতা স্ক্যান করুন",
+  "scan.look": "ধরন",
+  "scan.filter.document": "নথি",
+  "scan.filter.color": "রঙিন",
+  "scan.filter.gray": "ধূসর",
+  "scan.send": "পাঠান",
+  "viewer.playMotion": "মোশন চালান",
 };

@@ -695,6 +695,16 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS channel_posts_channel ON channel_posts(channel_id, created_at);
   CREATE UNIQUE INDEX IF NOT EXISTS channel_posts_media ON channel_posts(media) WHERE media IS NOT NULL;
+  -- When the owner last changed a post's words.
+  ALTER TABLE channel_posts ADD COLUMN IF NOT EXISTS edited_at BIGINT;
+
+  -- Who has seen each post (a follower opening the feed with it in), counted for the owner. One row per person and post.
+  CREATE TABLE IF NOT EXISTS channel_views (
+    post_id TEXT NOT NULL REFERENCES channel_posts(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (post_id, user_id)
+  );
 
   -- Reactions: one row per person, post and emoji, so a person can use several emoji on one post.
   CREATE TABLE IF NOT EXISTS channel_reactions (

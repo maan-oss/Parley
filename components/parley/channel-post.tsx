@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-m";
-import { Plus } from "lucide-react";
+import { Copy, Eye, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { reactionRow, type ChannelPost, type Reaction } from "@/lib/channel";
-import { fade, popSpring } from "./ui";
+import { CHANNEL_EDIT_WINDOW_MS, reactionRow, type ChannelPost, type Reaction } from "@/lib/channel";
+import { ActionMenu, fade, popSpring, useNow, type MenuItem } from "./ui";
 import { useI18n } from "./i18n";
 import { ChannelAvatar, LinkedText } from "./channel-parts";
 
@@ -41,10 +42,42 @@ function ReactionButton({ reaction, onPress }: { reaction: Reaction; onPress: ()
 }
 
 // One post: the channel's name and when, the words, a picture, and the reactions. A new post eases in (8 px and its
-// opacity, 0.2 s); a post that was already there when the feed first showed stays still.
-export function PostCard({ post, name, hue, fresh, onReact, onAdd }: { post: ChannelPost; name: string; hue: number; fresh: boolean; onReact: (emoji: string) => void; onAdd: () => void }) {
+// opacity, 0.2 s); a post that was already there when the feed first showed stays still. Its menu copies the words, and for
+// the owner edits them (for 30 days) or deletes the post; the owner also sees how many followers have seen it.
+export function PostCard({
+  post,
+  name,
+  hue,
+  fresh,
+  owner = false,
+  onReact,
+  onAdd,
+  onEdit,
+  onDelete,
+  onCopied,
+}: {
+  post: ChannelPost;
+  name: string;
+  hue: number;
+  fresh: boolean;
+  owner?: boolean;
+  onReact: (emoji: string) => void;
+  onAdd: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onCopied?: () => void;
+}) {
   const { t, format } = useI18n();
   const { quick, more } = reactionRow(post.reactions);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  // Posts can be changed for 30 days; the clock is read after the page is up and once a minute.
+  const now = useNow(60_000);
+  const editable = owner && onEdit && (now === null || now - post.at < CHANNEL_EDIT_WINDOW_MS);
+  const items: MenuItem[] = [
+    ...(post.body ? [{ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(post.body).then(() => onCopied?.()) }] : []),
+    ...(editable && onEdit ? [{ key: "edit", label: t("channels.post.edit"), icon: Pencil, onSelect: onEdit }] : []),
+    ...(owner && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
+  ];
   return (
     <motion.article initial={fresh ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
       <header className="flex items-center gap-2.5">
@@ -53,9 +86,24 @@ export function PostCard({ post, name, hue, fresh, onReact, onAdd }: { post: Cha
           {name}
         </span>
         <time dateTime={new Date(post.at).toISOString()} suppressHydrationWarning className="shrink-0 text-[12px] text-muted-foreground tabular-nums">
-          {format.listTime(post.at)}
+          {post.editedAt ? t("channels.post.editedAt", { time: format.listTime(post.at) }) : format.listTime(post.at)}
         </time>
+        {items.length > 0 && (
+          <button
+            type="button"
+            aria-label={t("channels.post.menu")}
+            title={t("channels.post.menu")}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setMenu({ x: r.right, y: r.bottom });
+            }}
+            className="-me-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+          >
+            <MoreHorizontal size={17} strokeWidth={1.9} aria-hidden />
+          </button>
+        )}
       </header>
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
       {post.body && (
         <p dir="auto" className="mt-3 text-[15px] leading-relaxed break-words whitespace-pre-wrap">
           <LinkedText text={post.body} />
@@ -87,6 +135,12 @@ export function PostCard({ post, name, hue, fresh, onReact, onAdd }: { post: Cha
         >
           <Plus size={15} strokeWidth={1.9} aria-hidden />
         </button>
+        {owner && post.views !== undefined && (
+          <span data-post-views className="ms-auto inline-flex items-center gap-1 text-[12.5px] text-muted-foreground tabular-nums" aria-label={t("channels.post.views", { count: post.views })}>
+            <Eye size={14} strokeWidth={1.9} aria-hidden />
+            {format.number(post.views)}
+          </span>
+        )}
       </div>
     </motion.article>
   );

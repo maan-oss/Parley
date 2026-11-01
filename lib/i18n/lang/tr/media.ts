@@ -303,30 +303,30 @@ export const tr: Translation<typeof en> = {
   "videoSend.about": "yaklaşık {size}",
   "downloading": "İndiriliyor, {percent}",
   "stopDownload": "İndirmeyi durdur",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Tara",
+  "scan.title": "Belge tara",
+  "scan.fileName": "Tarama {date}",
+  "scan.fromPhotos": "Fotoğraf seç",
+  "scan.noCamera": "Kamera kullanılamıyor",
+  "scan.noCameraBody": "Parley’in kamerayı kullanmasına izin verin ya da çektiğiniz fotoğraflardan sayfa tarayın.",
+  "scan.looking": "Kamerayı bir sayfanın üzerinde tutun",
+  "scan.found": "Sayfa bulundu. Taramak için düğmeye dokunun.",
+  "scan.shutter": "Sayfayı tara",
+  "scan.review_one": "{count} sayfa tarandı. Gözden geçirin",
+  "scan.review_other": "{count} sayfa tarandı. Gözden geçirin",
+  "scan.next": "İleri",
+  "scan.adjust": "Köşeleri sayfanın köşelerine sürükleyin",
+  "scan.corner": "Köşe {n}",
+  "scan.retake": "Yeniden çek",
+  "scan.wholePhoto": "Fotoğrafın tamamı",
+  "scan.keep": "Kullan",
+  "scan.pageOf": "Sayfa {n} / {count}",
+  "scan.deletePage": "Sayfayı sil",
+  "scan.addPage": "Başka bir sayfa tara",
+  "scan.look": "Görünüm",
+  "scan.filter.document": "Belge",
+  "scan.filter.color": "Renkli",
+  "scan.filter.gray": "Gri tonlamalı",
+  "scan.send": "Gönder",
+  "viewer.playMotion": "Hareketi oynat",
 };

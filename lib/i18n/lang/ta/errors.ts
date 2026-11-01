@@ -372,4 +372,5 @@ export const ta: Translation<typeof en> = {
   "channels.emojiInvalid": "அது ஒற்றை எமோஜி அல்ல.",
   "channels.postNotFound": "அந்த இடுகை இப்போது இங்கே இல்லை.",
   "e2e.directDevices": "இவர் புதிய சாதனம் வைத்திருப்பதால், செய்தி அனுப்பப்படவில்லை. மீண்டும் அனுப்ப முயற்சி செய்யுங்கள்.",
+  "channels.editWindowClosed": "இடுகையிட்ட 30 நாட்கள் வரை அதைத் திருத்தலாம்.",
 };

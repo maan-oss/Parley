@@ -742,28 +742,28 @@ export const ja: Translation<typeof en> = {
   "security.notify": "セキュリティ通知",
   "appearance.themeAuto": "自動",
   "appearance.themeNote": "「自動」は、スマートフォンのライト／ダーク設定に合わせます。",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "あなたのアカウントが新しい場所でサインインしたときに、ほかの端末に通知が届きます。",
+  "security.alertTitle": "アカウントへの新しいサインイン",
+  "security.alertBody": "{device}。心当たりがない場合は、設定 → リンクされた端末 からサインアウトしてください。",
+  "strict.group": "厳格モード",
+  "strict.title": "厳格モード",
+  "strict.sub": "最も厳しいプライバシーとセキュリティを、スイッチひとつで",
+  "strict.onSub": "オン。連絡先の人だけがあなたに連絡できます。",
+  "strict.offNote": "標的にされるおそれのある方に：ジャーナリスト、活動家、著名人、嫌がらせを受けている方など。",
+  "strict.onNote": "オンの間、このモードで変更された設定はそのまま固定されます。オフにすると元の設定に戻ります。",
+  "strict.held": "厳格モードで設定されています。変更するには厳格モードをオフにしてください。",
+  "strict.heldShort": "厳格モードがオンのためオフ",
+  "strict.askTitle": "厳格モードをオンにしますか？",
+  "strict.askBody": "厳格モードは、知らない人が詐欺やスパイウェアで近づくときによく使う経路を閉じます。変更される内容は次のとおりです：",
+  "strict.lineMessages": "連絡先の人だけがあなたとチャットを始められます",
+  "strict.lineProfile": "最後にオンラインだった時刻、写真、自己紹介は連絡先の人だけに表示されます",
+  "strict.lineGroups": "連絡先の人だけがあなたをグループに追加できます",
+  "strict.lineCalls": "連絡先にない人からの着信は鳴りません",
+  "strict.lineIp": "通話は Parley のリレーを経由するため、IP アドレスを誰にも知られません",
+  "strict.lineLinks": "リンクのプレビューを表示しないため、リンクのためにページが開かれることはありません",
+  "strict.lineAlerts": "セキュリティ通知はオンのままです",
+  "strict.askNote": "すでにこれより厳しく設定されている項目はそのままです。厳格モードはいつでもオフにでき、すべて元に戻ります。",
+  "strict.turnOn": "オンにする",
+  "strict.turnedOn": "厳格モードはオンです",
+  "strict.turnedOff": "厳格モードはオフです。設定は元に戻りました。",
 };

@@ -333,25 +333,25 @@ export const ja: Translation<typeof en> = {
   "common.all_other": "すべて表示（{count}）",
   "common.less": "表示を減らす",
   "common.justYou": "あなたと{name}",
-  "common.withMore_one": "{names} +{count}",
-  "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "common.withMore_one": "{names} ほか {count} 人",
+  "common.withMore_other": "{names} ほか {count} 人",
+  "encryption.groupReactions": "リアクション",
+  "encryption.groupOpen": "まだエンドツーエンドで暗号化されていないもの：グループの写真、グループのメンバーと管理者、どのメッセージが固定されているか（メッセージの内容は含みません）。",
+  "encryption.tabCode": "コード",
+  "encryption.tabScan": "スキャン",
+  "encryption.qrLabel": "{name} との安全番号の QR コード",
+  "encryption.explainScan": "{name} のスマートフォンに表示されたコードをスキャンするか、番号を比べてください。一致すれば、このチャットを読めるのはお二人だけです。",
+  "encryption.verified": "確認済み",
+  "encryption.unverify": "解除",
+  "encryption.markVerified": "確認済みにする",
+  "encryption.pointCamera": "{name} のスマートフォンに表示されたコードにカメラを向けてください",
+  "encryption.scanAgain": "もう一度スキャン",
+  "encryption.scan.match": "安全番号を確認しました",
+  "encryption.scan.matchBody": "{name} の番号と一致しました。お二人の間に第三者はいません。",
+  "encryption.scan.mismatch": "番号が一致しません",
+  "encryption.scan.mismatchBody": "{name} とあなたのチャットのコードかどうか確認してください。どちらかが新しい場所でサインインしたばかりの場合は、この画面を閉じて、両方のスマートフォンでもう一度開いてください。",
+  "encryption.scan.other": "安全番号ではありません",
+  "encryption.scan.otherBody": "あなたとのチャットの安全番号を開いてコードを表示するよう、{name} に頼んでください。",
+  "encryption.scan.noCamera": "カメラを使用できません",
+  "encryption.scan.noCameraBody": "Parley にカメラへのアクセスを許可するか、代わりに {name} と番号を比べてください。",
 };

@@ -303,30 +303,30 @@ export const vi: Translation<typeof en> = {
   "videoSend.about": "khoảng {size}",
   "downloading": "Đang tải xuống, {percent}",
   "stopDownload": "Dừng tải xuống",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Quét",
+  "scan.title": "Quét tài liệu",
+  "scan.fileName": "Bản quét {date}",
+  "scan.fromPhotos": "Chọn ảnh",
+  "scan.noCamera": "Camera không khả dụng",
+  "scan.noCameraBody": "Hãy cho phép Parley dùng camera, hoặc quét trang từ ảnh bạn đã chụp.",
+  "scan.looking": "Hướng camera vào một trang",
+  "scan.found": "Đã tìm thấy trang. Chạm vào nút để quét.",
+  "scan.shutter": "Quét trang",
+  "scan.review_one": "Đã quét {count} trang. Xem lại",
+  "scan.review_other": "Đã quét {count} trang. Xem lại",
+  "scan.next": "Tiếp",
+  "scan.adjust": "Kéo các góc vào đúng góc trang",
+  "scan.corner": "Góc {n}",
+  "scan.retake": "Chụp lại",
+  "scan.wholePhoto": "Toàn bộ ảnh",
+  "scan.keep": "Giữ lại",
+  "scan.pageOf": "Trang {n} trong {count}",
+  "scan.deletePage": "Xóa trang",
+  "scan.addPage": "Quét thêm trang",
+  "scan.look": "Kiểu",
+  "scan.filter.document": "Tài liệu",
+  "scan.filter.color": "Màu",
+  "scan.filter.gray": "Thang xám",
+  "scan.send": "Gửi",
+  "viewer.playMotion": "Phát chuyển động",
 };

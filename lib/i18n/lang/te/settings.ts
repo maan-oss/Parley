@@ -742,28 +742,28 @@ export const te: Translation<typeof en> = {
   "security.notify": "భద్రతా నోటిఫికేషన్‌లు",
   "appearance.themeAuto": "ఆటోమేటిక్",
   "appearance.themeNote": "‘ఆటోమేటిక్’ మీ ఫోన్ లైట్ లేదా డార్క్ సెట్టింగ్‌ను అనుసరిస్తుంది.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "మీ ఖాతా కొత్త చోట సైన్ ఇన్ అయినప్పుడు మీ ఇతర పరికరాల్లో అలర్ట్ పొందండి.",
+  "security.alertTitle": "మీ ఖాతాలో కొత్త సైన్-ఇన్",
+  "security.alertBody": "{device}. ఇది మీరు కాకపోతే, సెట్టింగ్‌లు → లింక్ చేసిన పరికరాలకు వెళ్లి దాన్ని సైన్ అవుట్ చేయండి.",
+  "strict.group": "కఠిన మోడ్",
+  "strict.title": "కఠిన మోడ్",
+  "strict.sub": "అత్యంత కఠినమైన గోప్యత మరియు భద్రత, ఒకే స్విచ్‌తో",
+  "strict.onSub": "ఆన్‌లో ఉంది. మీ కాంటాక్ట్‌లు మాత్రమే మిమ్మల్ని సంప్రదించగలరు.",
+  "strict.offNote": "లక్ష్యంగా మారే అవకాశం ఉన్నవారి కోసం: జర్నలిస్టులు, కార్యకర్తలు, ప్రముఖులు, లేదా వేధింపులకు గురవుతున్నవారు.",
+  "strict.onNote": "ఇది ఆన్‌లో ఉన్నంత వరకు ఇది మార్చిన సెట్టింగ్‌లు అలాగే ఉంటాయి. ఆఫ్ చేస్తే అవి మునుపటిలా తిరిగి వస్తాయి.",
+  "strict.held": "దీన్ని కఠిన మోడ్ సెట్ చేసింది. మార్చాలంటే కఠిన మోడ్‌ను ఆఫ్ చేయండి.",
+  "strict.heldShort": "కఠిన మోడ్ ఆన్‌లో ఉన్నందున ఆఫ్",
+  "strict.askTitle": "కఠిన మోడ్ ఆన్ చేయాలా?",
+  "strict.askBody": "అపరిచితులు సాధారణంగా స్కామ్‌లు, స్పైవేర్‌తో ప్రజలను చేరుకునే మార్గాలను కఠిన మోడ్ మూసివేస్తుంది. మారేవి ఇవి:",
+  "strict.lineMessages": "మీ కాంటాక్ట్‌లు మాత్రమే మీతో చాట్ ప్రారంభించగలరు",
+  "strict.lineProfile": "మీ చివరి ఆన్‌లైన్ సమయం, ఫోటో, గురించి మీ కాంటాక్ట్‌లకు మాత్రమే కనిపిస్తాయి",
+  "strict.lineGroups": "మీ కాంటాక్ట్‌లు మాత్రమే మిమ్మల్ని గ్రూప్‌లకు జోడించగలరు",
+  "strict.lineCalls": "మీ కాంటాక్ట్‌లలో లేనివారి కాల్స్ రింగ్ అవ్వవు",
+  "strict.lineIp": "కాల్స్ Parley రిలే ద్వారా వెళ్తాయి, కాబట్టి మీ IP అడ్రస్ ఎవరికీ తెలియదు",
+  "strict.lineLinks": "లింక్ ప్రివ్యూలు ఉండవు, కాబట్టి ఏ లింక్ కోసమూ ఏ పేజీ తెరవబడదు",
+  "strict.lineAlerts": "భద్రతా నోటిఫికేషన్‌లు ఆన్‌లోనే ఉంటాయి",
+  "strict.askNote": "ఇప్పటికే ఇంతకంటే కఠినంగా ఉన్న సెట్టింగ్‌లు అలాగే ఉంటాయి. అన్నింటినీ మునుపటిలా తీసుకురావడానికి ఎప్పుడైనా కఠిన మోడ్‌ను ఆఫ్ చేయండి.",
+  "strict.turnOn": "ఆన్ చేయండి",
+  "strict.turnedOn": "కఠిన మోడ్ ఆన్‌లో ఉంది",
+  "strict.turnedOff": "కఠిన మోడ్ ఆఫ్ అయింది. మీ సెట్టింగ్‌లు మునుపటిలా తిరిగి వచ్చాయి.",
 };

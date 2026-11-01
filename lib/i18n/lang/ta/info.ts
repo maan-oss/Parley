@@ -335,23 +335,23 @@ export const ta: Translation<typeof en> = {
   "common.justYou": "நீங்களும் {name} உம்",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "எதிர்வினைகள்",
+  "encryption.groupOpen": "இன்னும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்படாதவை: குழுப் படம், குழுவில் யார் உள்ளனர், நிர்வாகிகள் யார், எந்தச் செய்திகள் பின் செய்யப்பட்டுள்ளன (அவற்றில் என்ன உள்ளது என்பது அல்ல).",
+  "encryption.tabCode": "குறியீடு",
+  "encryption.tabScan": "ஸ்கேன்",
+  "encryption.qrLabel": "{name} உடனான உங்கள் பாதுகாப்பு எண், QR குறியீடாக",
+  "encryption.explainScan": "{name} இன் தொலைபேசியில் உள்ள குறியீட்டை ஸ்கேன் செய்யுங்கள், அல்லது எண்களை ஒப்பிடுங்கள். பொருந்தினால், இந்த உரையாடலை நீங்கள் இருவர் மட்டுமே படிக்க முடியும்.",
+  "encryption.verified": "சரிபார்க்கப்பட்டது",
+  "encryption.unverify": "அழி",
+  "encryption.markVerified": "சரிபார்க்கப்பட்டதாகக் குறி",
+  "encryption.pointCamera": "{name} இன் தொலைபேசியில் உள்ள குறியீட்டை நோக்கிக் கேமராவைக் காட்டுங்கள்",
+  "encryption.scanAgain": "மீண்டும் ஸ்கேன் செய்",
+  "encryption.scan.match": "பாதுகாப்பு எண் சரிபார்க்கப்பட்டது",
+  "encryption.scan.matchBody": "இது {name} இன் எண்ணுடன் பொருந்துகிறது. உங்கள் இருவருக்கும் இடையில் யாரும் இல்லை.",
+  "encryption.scan.mismatch": "எண்கள் பொருந்தவில்லை",
+  "encryption.scan.mismatchBody": "இது உங்களுடனான {name} இன் உரையாடலில் உள்ள குறியீடுதானா என்று உறுதிசெய்யுங்கள். உங்களில் ஒருவர் இப்போதுதான் புதிய இடத்தில் உள்நுழைந்திருந்தால், இதை மூடிவிட்டு இரண்டு தொலைபேசிகளிலும் மீண்டும் திறங்கள்.",
+  "encryption.scan.other": "இது பாதுகாப்பு எண் அல்ல",
+  "encryption.scan.otherBody": "உங்கள் உரையாடலின் பாதுகாப்பு எண்ணைத் திறந்து குறியீட்டைக் காட்டுமாறு {name} இடம் கேளுங்கள்.",
+  "encryption.scan.noCamera": "கேமரா கிடைக்கவில்லை",
+  "encryption.scan.noCameraBody": "Parley க்குக் கேமராவை அனுமதியுங்கள், அல்லது அதற்குப் பதிலாக {name} உடன் எண்களை ஒப்பிடுங்கள்.",
 };

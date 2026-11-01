@@ -326,5 +326,5 @@ export const id: Translation<typeof en> = {
   "select.favourited_other": "{count} chat ditambahkan ke favorit",
   "select.unfavourited_one": "{count} chat dihapus dari favorit",
   "select.unfavourited_other": "{count} chat dihapus dari favorit",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "Memberi reaksi ke pesan Anda",
 };

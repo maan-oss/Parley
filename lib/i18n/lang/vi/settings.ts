@@ -742,28 +742,28 @@ export const vi: Translation<typeof en> = {
   "security.notify": "Thông báo bảo mật",
   "appearance.themeAuto": "Tự động",
   "appearance.themeNote": "Tự động theo chế độ sáng hoặc tối của điện thoại.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Nhận cảnh báo trên các thiết bị khác khi tài khoản của bạn được đăng nhập ở nơi mới.",
+  "security.alertTitle": "Có lượt đăng nhập mới vào tài khoản của bạn",
+  "security.alertBody": "{device}. Nếu đó không phải bạn, hãy đăng xuất thiết bị đó trong Cài đặt → Thiết bị đã liên kết.",
+  "strict.group": "Chế độ nghiêm ngặt",
+  "strict.title": "Chế độ nghiêm ngặt",
+  "strict.sub": "Quyền riêng tư và bảo mật chặt chẽ nhất, chỉ với một nút gạt",
+  "strict.onSub": "Đang bật. Chỉ danh bạ của bạn mới liên hệ được với bạn.",
+  "strict.offNote": "Dành cho bất kỳ ai có thể bị nhắm đến: nhà báo, nhà hoạt động, người của công chúng, hoặc người đang bị quấy rối.",
+  "strict.onNote": "Các cài đặt bị thay đổi sẽ được giữ cố định khi chế độ đang bật. Tắt chế độ sẽ đưa chúng về như cũ.",
+  "strict.held": "Chế độ nghiêm ngặt đặt mục này. Hãy tắt chế độ đó để thay đổi.",
+  "strict.heldShort": "Tắt khi chế độ nghiêm ngặt đang bật",
+  "strict.askTitle": "Bật chế độ nghiêm ngặt?",
+  "strict.askBody": "Chế độ nghiêm ngặt chặn những cách người lạ thường dùng để tiếp cận người khác bằng lừa đảo và phần mềm gián điệp. Những gì sẽ thay đổi:",
+  "strict.lineMessages": "Chỉ danh bạ của bạn mới có thể bắt đầu trò chuyện với bạn",
+  "strict.lineProfile": "Chỉ danh bạ của bạn mới thấy lần truy cập gần nhất, ảnh và giới thiệu của bạn",
+  "strict.lineGroups": "Chỉ danh bạ của bạn mới có thể thêm bạn vào nhóm",
+  "strict.lineCalls": "Cuộc gọi từ người không có trong danh bạ sẽ không đổ chuông",
+  "strict.lineIp": "Cuộc gọi đi qua máy chủ chuyển tiếp của Parley, nên không ai biết địa chỉ IP của bạn",
+  "strict.lineLinks": "Không xem trước liên kết, nên không trang nào được mở chỉ vì một liên kết",
+  "strict.lineAlerts": "Thông báo bảo mật vẫn bật",
+  "strict.askNote": "Các cài đặt vốn đã chặt chẽ hơn sẽ được giữ nguyên. Tắt chế độ nghiêm ngặt bất cứ lúc nào để khôi phục mọi thứ.",
+  "strict.turnOn": "Bật",
+  "strict.turnedOn": "Đã bật chế độ nghiêm ngặt",
+  "strict.turnedOff": "Đã tắt chế độ nghiêm ngặt. Cài đặt của bạn đã trở lại như cũ.",
 };

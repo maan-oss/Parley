@@ -742,28 +742,28 @@ export const zhCN: Translation<typeof en> = {
   "security.notify": "安全通知",
   "appearance.themeAuto": "自动",
   "appearance.themeNote": "“自动”会跟随手机的浅色或深色模式设置。",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "当你的账号在新设备上登录时，在你的其他设备上收到提醒。",
+  "security.alertTitle": "你的账号有新的登录",
+  "security.alertBody": "{device}。如果不是你本人操作，请在“设置 → 已关联设备”中将其退出登录。",
+  "strict.group": "严格模式",
+  "strict.title": "严格模式",
+  "strict.sub": "一键开启最严格的隐私与安全保护",
+  "strict.onSub": "已开启。只有你的联系人可以联系你。",
+  "strict.offNote": "适合可能成为攻击目标的人：记者、社会活动人士、公众人物，或正在遭受骚扰的人。",
+  "strict.onNote": "开启期间，它更改的设置会被锁定。关闭后将恢复原样。",
+  "strict.held": "此项由严格模式设置。关闭严格模式后才能更改。",
+  "strict.heldShort": "严格模式开启期间为关闭",
+  "strict.askTitle": "要开启严格模式吗？",
+  "strict.askBody": "严格模式会封堵陌生人通常用来实施诈骗、植入间谍软件的途径。将发生以下变化：",
+  "strict.lineMessages": "只有你的联系人可以与你发起聊天",
+  "strict.lineProfile": "只有你的联系人能看到你的上次在线时间、头像和个性签名",
+  "strict.lineGroups": "只有你的联系人可以把你添加到群组",
+  "strict.lineCalls": "非联系人的来电不会响铃",
+  "strict.lineIp": "通话经由 Parley 中继，任何人都无法获知你的 IP 地址",
+  "strict.lineLinks": "不显示链接预览，因此不会为链接打开任何网页",
+  "strict.lineAlerts": "安全通知保持开启",
+  "strict.askNote": "已经更严格的设置将保持不变。随时关闭严格模式即可恢复所有设置。",
+  "strict.turnOn": "开启",
+  "strict.turnedOn": "严格模式已开启",
+  "strict.turnedOff": "严格模式已关闭。你的设置已恢复原样。",
 };

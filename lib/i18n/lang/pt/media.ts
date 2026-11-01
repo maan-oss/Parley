@@ -303,30 +303,30 @@ export const pt: Translation<typeof en> = {
   "videoSend.about": "cerca de {size}",
   "downloading": "Baixando, {percent}",
   "stopDownload": "Parar download",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Escanear",
+  "scan.title": "Escanear documento",
+  "scan.fileName": "Documento escaneado {date}",
+  "scan.fromPhotos": "Escolher fotos",
+  "scan.noCamera": "A câmera não está disponível",
+  "scan.noCameraBody": "Permita que o Parley use a câmera ou escaneie páginas de fotos que você já tirou.",
+  "scan.looking": "Posicione a câmera sobre uma página",
+  "scan.found": "Página encontrada. Toque no botão para escanear.",
+  "scan.shutter": "Escanear página",
+  "scan.review_one": "{count} página escaneada. Revise",
+  "scan.review_other": "{count} páginas escaneadas. Revise",
+  "scan.next": "Avançar",
+  "scan.adjust": "Arraste os cantos até as bordas da página",
+  "scan.corner": "Canto {n}",
+  "scan.retake": "Refazer",
+  "scan.wholePhoto": "Foto inteira",
+  "scan.keep": "Manter",
+  "scan.pageOf": "Página {n} de {count}",
+  "scan.deletePage": "Apagar página",
+  "scan.addPage": "Escanear outra página",
+  "scan.look": "Estilo",
+  "scan.filter.document": "Documento",
+  "scan.filter.color": "Cor",
+  "scan.filter.gray": "Tons de cinza",
+  "scan.send": "Enviar",
+  "viewer.playMotion": "Reproduzir movimento",
 };

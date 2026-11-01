@@ -233,17 +233,17 @@ export const ta: Translation<typeof en> = {
   "story.replyPill": "செய்தி அனுப்பு",
   "story.seenBy": "பார்த்தவர்கள்",
   "compose.tools": "ஸ்டோரி கருவிகள்",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "இசை",
+  "music.add": "இசையைச் சேர்",
+  "music.change": "இசை: {title}. மாற்று",
+  "music.remove": "இசையை நீக்கு",
+  "music.choose": "ஒரு பாடலைத் தேர்ந்தெடு",
+  "music.chooseNote": "உங்கள் தொலைபேசி அல்லது கணினியில் உள்ள இசையிலிருந்து. நீங்கள் தேர்ந்தெடுக்கும் 15 வினாடிகள் உங்கள் புதுப்பிப்புடன் ஒலிக்கும்.",
+  "music.tooBig": "அந்தக் கோப்பு மிகப் பெரியது. 60 MB க்குக் குறைவான பாடலைத் தேர்ந்தெடுங்கள்.",
+  "music.unreadable": "அந்தக் கோப்பை இயக்க முடியாது. வேறொரு பாடலைத் தேர்ந்தெடுங்கள்.",
+  "music.listen": "கேள்",
+  "music.stop": "நிறுத்து",
+  "music.part": "பாடலில் ஒலிக்கும் பகுதி",
+  "music.dragNote": "ஒலிக்க வேண்டிய 15 வினாடிகளைத் தேர்ந்தெடுக்க பாடலின் மேல் இழுங்கள்.",
+  "music.another": "வேறொன்றைத் தேர்ந்தெடு",
 };

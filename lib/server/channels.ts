@@ -3,6 +3,7 @@ import { all, one, run, tx } from "./pg";
 import { takeTurn } from "./security";
 import { failure, type Failure } from "../i18n/errors";
 import { hueFor } from "../hues";
+import { removeMedia } from "./uploads";
 import {
   CHANNEL_DESCRIPTION_MAX,
   CHANNEL_FEED_LIMIT,
@@ -14,6 +15,7 @@ import {
   charCount,
   cleanText,
   isChannelVisibility,
+  CHANNEL_EDIT_WINDOW_MS,
   type ChannelInfo,
   type ChannelOverview,
   type ChannelPost,
@@ -86,10 +88,11 @@ async function reactionsFor(viewer: string, postIds: string[]): Promise<Map<stri
   return by;
 }
 
-// A channel's newest posts, with their reactions.
-async function postsOf(viewer: string, channelId: string): Promise<ChannelPost[]> {
-  const rows = await all<{ id: string; body: string; media: string | null; created_at: number }>(
-    "SELECT id, body, media, created_at FROM channel_posts WHERE channel_id = ? ORDER BY created_at DESC, id DESC LIMIT ?",
+// A channel's newest posts, with their reactions, and for its owner how many followers have seen each.
+async function postsOf(viewer: string, channelId: string, owner = false): Promise<ChannelPost[]> {
+  const rows = await all<{ id: string; body: string; media: string | null; created_at: number; edited_at: number | null; views: number | null }>(
+    `SELECT p.id, p.body, p.media, p.created_at, p.edited_at${owner ? ", (SELECT COUNT(*) FROM channel_views v WHERE v.post_id = p.id) AS views" : ", NULL AS views"}
+       FROM channel_posts p WHERE p.channel_id = ? ORDER BY p.created_at DESC, p.id DESC LIMIT ?`,
     [channelId, CHANNEL_FEED_LIMIT],
   );
   const reactions = await reactionsFor(
@@ -102,6 +105,8 @@ async function postsOf(viewer: string, channelId: string): Promise<ChannelPost[]
     media: r.media,
     at: Number(r.created_at),
     reactions: reactions.get(r.id) ?? [],
+    ...(r.edited_at ? { editedAt: Number(r.edited_at) } : {}),
+    ...(owner ? { views: Number(r.views ?? 0) } : {}),
   }));
 }
 
@@ -184,7 +189,7 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
   const following = row.muted !== null && row.muted !== undefined;
   return {
     channel: { ...infoOf(row), owner: row.owner_id === viewer, following, muted: following && !!row.muted },
-    posts: following ? await postsOf(viewer, channelId) : null,
+    posts: following ? await postsOf(viewer, channelId, row.owner_id === viewer) : null,
   };
 }
 
@@ -215,9 +220,20 @@ export async function setMuted(viewer: string, channelId: string, muted: boolean
 }
 
 // Records that the viewer has read the channel up to now, so its unread count clears.
+// The posts in the feed count as seen by a follower who isn't the owner (the views the owner sees on each post).
 export async function markSeen(viewer: string, channelId: string): Promise<void> {
   if (!CHANNEL_ID.test(channelId)) return;
-  await run("UPDATE channel_follows SET seen_at = ? WHERE channel_id = ? AND user_id = ?", [Date.now(), channelId, viewer]);
+  const now = Date.now();
+  const { changes } = await run("UPDATE channel_follows SET seen_at = ? WHERE channel_id = ? AND user_id = ?", [now, channelId, viewer]);
+  if (!changes) return;
+  await run(
+    `INSERT INTO channel_views (post_id, user_id, at)
+       SELECT p.id, ?, ? FROM channel_posts p JOIN channels c ON c.id = p.channel_id
+        WHERE p.channel_id = ? AND c.owner_id <> ?
+        ORDER BY p.created_at DESC LIMIT ?
+     ON CONFLICT (post_id, user_id) DO NOTHING`,
+    [viewer, now, channelId, viewer, CHANNEL_FEED_LIMIT],
+  );
 }
 
 // Reports a channel for the Parley team to look at. The owner isn't told who reported it. One report per person.
@@ -283,4 +299,39 @@ export async function setReaction(viewer: string, postId: string, emoji: string,
   }
   const reactions = await reactionsFor(viewer, [postId]);
   return { ok: true, reactions: reactions.get(postId) ?? [] };
+}
+
+// Changes the words of a post, by the channel's owner, within CHANNEL_EDIT_WINDOW_MS of posting it. A picture post may lose its
+// words; a text post can't be left empty.
+export async function editPost(viewer: string, postId: string, input: { body: string }): Promise<Result<{ post: ChannelPost }>> {
+  if (!CHANNEL_ID.test(postId)) return failure("channels.postNotFound");
+  const body = cleanText(input.body, true);
+  if (charCount(body) > CHANNEL_POST_MAX) return failure("channels.bodyTooLong", { max: CHANNEL_POST_MAX });
+  const post = await one<{ channel_id: string; media: string | null; created_at: number; owner_id: string }>(
+    "SELECT p.channel_id, p.media, p.created_at, c.owner_id FROM channel_posts p JOIN channels c ON c.id = p.channel_id WHERE p.id = ?",
+    [postId],
+  );
+  if (!post) return failure("channels.postNotFound");
+  if (post.owner_id !== viewer) return failure("channels.notOwner");
+  if (Date.now() - Number(post.created_at) > CHANNEL_EDIT_WINDOW_MS) return failure("channels.editWindowClosed");
+  if (!body && !post.media) return failure("channels.bodyRequired");
+  if (!takeTurn(`channel-post:${viewer}`, POSTS_PER_HOUR, HOUR)) return failure("channels.tooMany");
+  const now = Date.now();
+  await run("UPDATE channel_posts SET body = ?, edited_at = ? WHERE id = ?", [body, now, postId]);
+  const [fresh] = (await postsOf(viewer, post.channel_id, true)).filter((p) => p.id === postId);
+  return fresh ? { ok: true, post: fresh } : failure("channels.postNotFound");
+}
+
+// Deletes a post, by the channel's owner. Its reactions and views go with it; its picture is no longer served to anyone.
+export async function deletePost(viewer: string, postId: string): Promise<Result> {
+  if (!CHANNEL_ID.test(postId)) return failure("channels.postNotFound");
+  const post = await one<{ media: string | null; owner_id: string }>(
+    "SELECT p.media, c.owner_id FROM channel_posts p JOIN channels c ON c.id = p.channel_id WHERE p.id = ?",
+    [postId],
+  );
+  if (!post) return failure("channels.postNotFound");
+  if (post.owner_id !== viewer) return failure("channels.notOwner");
+  await run("DELETE FROM channel_posts WHERE id = ?", [postId]);
+  if (post.media) await removeMedia(post.media);
+  return { ok: true };
 }

@@ -233,17 +233,17 @@ export const id: Translation<typeof en> = {
   "story.replyPill": "Kirim pesan",
   "story.seenBy": "Dilihat oleh",
   "compose.tools": "Alat story",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musik",
+  "music.add": "Tambahkan musik",
+  "music.change": "Musik: {title}. Ganti",
+  "music.remove": "Hapus musik",
+  "music.choose": "Pilih lagu",
+  "music.chooseNote": "Dari musik di ponsel atau komputer Anda. 15 detik yang Anda pilih akan diputar bersama status Anda.",
+  "music.tooBig": "File itu terlalu besar. Pilih lagu di bawah 60 MB.",
+  "music.unreadable": "File itu tidak bisa diputar. Pilih lagu lain.",
+  "music.listen": "Dengarkan",
+  "music.stop": "Berhenti",
+  "music.part": "Bagian lagu yang diputar",
+  "music.dragNote": "Geser di sepanjang lagu untuk memilih 15 detik yang diputar.",
+  "music.another": "Pilih yang lain",
 };

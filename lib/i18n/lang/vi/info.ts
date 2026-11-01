@@ -335,23 +335,23 @@ export const vi: Translation<typeof en> = {
   "common.justYou": "Bạn và {name}",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Cảm xúc",
+  "encryption.groupOpen": "Chưa được mã hóa đầu cuối: ảnh nhóm, ai ở trong nhóm và ai là quản trị viên, cùng những tin nhắn được ghim (không phải nội dung của chúng).",
+  "encryption.tabCode": "Mã",
+  "encryption.tabScan": "Quét",
+  "encryption.qrLabel": "Mã an toàn của bạn với {name}, dưới dạng mã QR",
+  "encryption.explainScan": "Quét mã trên điện thoại của {name}, hoặc so sánh các số. Nếu khớp, chỉ có hai bạn mới đọc được trò chuyện này.",
+  "encryption.verified": "Đã xác minh",
+  "encryption.unverify": "Bỏ đánh dấu",
+  "encryption.markVerified": "Đánh dấu là đã xác minh",
+  "encryption.pointCamera": "Hướng vào mã trên điện thoại của {name}",
+  "encryption.scanAgain": "Quét lại",
+  "encryption.scan.match": "Đã xác minh mã an toàn",
+  "encryption.scan.matchBody": "Mã khớp với mã của {name}. Không có ai xen vào giữa hai bạn.",
+  "encryption.scan.mismatch": "Các số không khớp",
+  "encryption.scan.mismatchBody": "Hãy đảm bảo đó là mã trong trò chuyện của {name} với bạn. Nếu một trong hai người vừa đăng nhập ở nơi mới, hãy đóng màn hình này và mở lại trên cả hai điện thoại.",
+  "encryption.scan.other": "Đó không phải là mã an toàn",
+  "encryption.scan.otherBody": "Hãy nhờ {name} mở mã an toàn của trò chuyện giữa hai bạn và cho bạn xem mã.",
+  "encryption.scan.noCamera": "Camera không khả dụng",
+  "encryption.scan.noCameraBody": "Hãy cho phép Parley dùng camera, hoặc so sánh các số với {name}.",
 };

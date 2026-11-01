@@ -355,23 +355,23 @@ export const ru: Translation<typeof en> = {
   "common.withMore_other": "{names} +{count}",
   "common.withMore_few": "{names} +{count}",
   "common.withMore_many": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Реакции",
+  "encryption.groupOpen": "Пока без сквозного шифрования: фото группы, кто в ней состоит и кто её администраторы, а также какие сообщения закреплены (но не их текст).",
+  "encryption.tabCode": "Код",
+  "encryption.tabScan": "Сканировать",
+  "encryption.qrLabel": "Ваш код безопасности с {name} в виде QR-кода",
+  "encryption.explainScan": "Отсканируйте код на телефоне {name} или сравните цифры. Если они совпадают, прочитать этот чат можете только вы двое.",
+  "encryption.verified": "Подтверждено",
+  "encryption.unverify": "Сбросить",
+  "encryption.markVerified": "Отметить как подтверждённый",
+  "encryption.pointCamera": "Наведите камеру на код на телефоне {name}",
+  "encryption.scanAgain": "Сканировать снова",
+  "encryption.scan.match": "Код безопасности подтверждён",
+  "encryption.scan.matchBody": "Он совпадает с кодом {name}. Между вами никого нет.",
+  "encryption.scan.mismatch": "Цифры не совпадают",
+  "encryption.scan.mismatchBody": "Убедитесь, что это код из чата {name} с вами. Если кто-то из вас только что вошёл на новом устройстве, закройте этот экран и откройте его снова на обоих телефонах.",
+  "encryption.scan.other": "Это не код безопасности",
+  "encryption.scan.otherBody": "Попросите {name} открыть код безопасности вашего чата и показать QR-код.",
+  "encryption.scan.noCamera": "Камера недоступна",
+  "encryption.scan.noCameraBody": "Разрешите Parley доступ к камере или сравните цифры с {name}.",
 };

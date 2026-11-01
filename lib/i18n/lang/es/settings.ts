@@ -742,28 +742,28 @@ export const es: Translation<typeof en> = {
   "security.notify": "Notificaciones de seguridad",
   "appearance.themeAuto": "Automático",
   "appearance.themeNote": "Automático sigue el modo claro u oscuro de tu teléfono.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.",
-  "security.alertTitle": "New sign-in to your account",
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.",
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Recibe un aviso en tus otros dispositivos cuando se inicie sesión en tu cuenta desde un lugar nuevo.",
+  "security.alertTitle": "Nuevo inicio de sesión en tu cuenta",
+  "security.alertBody": "{device}. Si no fuiste tú, cierra esa sesión en Ajustes → Dispositivos vinculados.",
+  "strict.group": "Modo estricto",
+  "strict.title": "Modo estricto",
+  "strict.sub": "La máxima privacidad y seguridad, con un solo interruptor",
+  "strict.onSub": "Activado. Solo tus contactos pueden comunicarse contigo.",
+  "strict.offNote": "Para quien pueda ser un objetivo: periodistas, activistas, figuras públicas o personas que sufren acoso.",
+  "strict.onNote": "Los ajustes que cambió quedan fijos mientras esté activado. Al desactivarlo, vuelven a estar como antes.",
+  "strict.held": "El modo estricto fija este ajuste. Desactívalo para cambiarlo.",
+  "strict.heldShort": "Desactivado mientras el modo estricto esté activado",
+  "strict.askTitle": "¿Activar el modo estricto?",
+  "strict.askBody": "El modo estricto cierra las vías por las que los desconocidos suelen llegar a la gente con estafas y software espía. Esto es lo que cambia:",
+  "strict.lineMessages": "Solo tus contactos pueden empezar un chat contigo",
+  "strict.lineProfile": "Solo tus contactos ven tu últ. vez en línea, tu foto y tu info",
+  "strict.lineGroups": "Solo tus contactos pueden añadirte a grupos",
+  "strict.lineCalls": "Las llamadas de personas que no están en tus contactos no suenan",
+  "strict.lineIp": "Las llamadas pasan por el servidor de retransmisión de Parley, así nadie conoce tu dirección IP",
+  "strict.lineLinks": "Sin vista previa de enlaces, así no se abre ninguna página por un enlace",
+  "strict.lineAlerts": "Las notificaciones de seguridad siguen activadas",
+  "strict.askNote": "Los ajustes que ya son más estrictos se quedan como están. Desactiva el modo estricto cuando quieras para dejarlo todo como estaba.",
+  "strict.turnOn": "Activar",
+  "strict.turnedOn": "El modo estricto está activado",
+  "strict.turnedOff": "El modo estricto está desactivado. Tus ajustes volvieron a estar como antes.",
 };

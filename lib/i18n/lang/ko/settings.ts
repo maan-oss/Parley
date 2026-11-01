@@ -78,7 +78,7 @@ export const ko: Translation<typeof en> = {
   "chatBackup.noneYet": "첫 백업이 아직 끝나지 않았어요.",
   "chatBackup.lastBackup": "마지막 백업",
   "chatBackup.size": "크기",
-  "chatBackup.when": "{day}, {time}",
+  "chatBackup.when": "{day} {time}",
   "chatBackup.madeHere": "이 기기에서 만듦",
   "chatBackup.madeOn": "{device}에서 만듦",
   "chatBackup.otherDevice": "{device}에서 백업을 만들고 있어요. 이 기기에서 만들려면 지금 백업하세요.",
@@ -742,28 +742,28 @@ export const ko: Translation<typeof en> = {
   "security.notify": "보안 알림",
   "appearance.themeAuto": "자동",
   "appearance.themeNote": "자동으로 설정하면 휴대폰의 밝은 모드 또는 어두운 모드 설정을 따라요.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "내 계정이 새로운 곳에서 로그인하면 다른 기기에서 알림을 받아요.",
+  "security.alertTitle": "계정에 새로운 로그인이 있어요",
+  "security.alertBody": "{device}. 본인이 아니라면 설정 → 연결된 기기에서 로그아웃하세요.",
+  "strict.group": "엄격 모드",
+  "strict.title": "엄격 모드",
+  "strict.sub": "가장 강력한 개인정보 보호와 보안을 스위치 하나로",
+  "strict.onSub": "켜짐. 내 연락처만 나에게 연락할 수 있어요.",
+  "strict.offNote": "표적이 될 수 있는 분을 위한 기능이에요: 기자, 활동가, 공인, 괴롭힘을 당하고 있는 분 등.",
+  "strict.onNote": "켜져 있는 동안에는 이 모드가 바꾼 설정이 고정돼요. 끄면 원래대로 돌아가요.",
+  "strict.held": "엄격 모드에서 설정한 항목이에요. 바꾸려면 엄격 모드를 끄세요.",
+  "strict.heldShort": "엄격 모드가 켜져 있어 꺼짐",
+  "strict.askTitle": "엄격 모드를 켤까요?",
+  "strict.askBody": "엄격 모드는 모르는 사람이 사기나 스파이웨어로 접근할 때 흔히 쓰는 경로를 막아요. 바뀌는 내용은 다음과 같아요:",
+  "strict.lineMessages": "내 연락처만 나와 채팅을 시작할 수 있어요",
+  "strict.lineProfile": "마지막 접속 시간, 사진, 소개는 내 연락처만 볼 수 있어요",
+  "strict.lineGroups": "내 연락처만 나를 그룹에 추가할 수 있어요",
+  "strict.lineCalls": "연락처에 없는 사람의 전화는 울리지 않아요",
+  "strict.lineIp": "통화가 Parley 릴레이를 거치므로 아무도 내 IP 주소를 알 수 없어요",
+  "strict.lineLinks": "링크 미리보기를 표시하지 않으므로 링크 때문에 페이지가 열리지 않아요",
+  "strict.lineAlerts": "보안 알림은 계속 켜져 있어요",
+  "strict.askNote": "이미 더 엄격하게 설정된 항목은 그대로 유지돼요. 언제든지 엄격 모드를 끄면 모든 설정이 원래대로 돌아가요.",
+  "strict.turnOn": "켜기",
+  "strict.turnedOn": "엄격 모드가 켜졌어요",
+  "strict.turnedOff": "엄격 모드가 꺼졌어요. 설정이 원래대로 돌아갔어요.",
 };

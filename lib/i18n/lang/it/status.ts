@@ -237,17 +237,17 @@ export const it: Translation<typeof en> = {
   "story.replyPill": "Invia messaggio",
   "story.seenBy": "Visto da",
   "compose.tools": "Strumenti della storia",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Musica",
+  "music.add": "Aggiungi musica",
+  "music.change": "Musica: {title}. Cambia",
+  "music.remove": "Rimuovi musica",
+  "music.choose": "Scelga un brano",
+  "music.chooseNote": "Dalla musica sul Suo telefono o computer. I 15 secondi che sceglie vengono riprodotti con il Suo aggiornamento.",
+  "music.tooBig": "Il file è troppo grande. Scelga un brano sotto i 60 MB.",
+  "music.unreadable": "Impossibile riprodurre il file. Scelga un altro brano.",
+  "music.listen": "Ascolta",
+  "music.stop": "Interrompi",
+  "music.part": "La parte del brano che viene riprodotta",
+  "music.dragNote": "Trascini lungo il brano per scegliere i 15 secondi da riprodurre.",
+  "music.another": "Scegli un altro",
 };

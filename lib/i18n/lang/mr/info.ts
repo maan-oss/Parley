@@ -335,23 +335,23 @@ export const mr: Translation<typeof en> = {
   "common.justYou": "तुम्ही आणि {name}",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "प्रतिक्रिया",
+  "encryption.groupOpen": "अजून एंड-टू-एंड एन्क्रिप्टेड नाही: ग्रुपचा फोटो, ग्रुपमध्ये कोण आहे आणि ॲडमिन कोण आहेत, आणि कोणते संदेश पिन केले आहेत (त्यांत काय लिहिले आहे ते नाही).",
+  "encryption.tabCode": "कोड",
+  "encryption.tabScan": "स्कॅन",
+  "encryption.qrLabel": "{name} सोबतचा तुमचा सुरक्षा क्रमांक, QR कोडच्या स्वरूपात",
+  "encryption.explainScan": "{name} च्या फोनवरील कोड स्कॅन करा, किंवा क्रमांक तपासा. ते जुळले तर, फक्त तुम्ही दोघेच ही चॅट वाचू शकता.",
+  "encryption.verified": "पडताळलेले",
+  "encryption.unverify": "काढा",
+  "encryption.markVerified": "पडताळलेले म्हणून चिन्हांकित करा",
+  "encryption.pointCamera": "कॅमेरा {name} च्या फोनवरील कोडकडे धरा",
+  "encryption.scanAgain": "पुन्हा स्कॅन करा",
+  "encryption.scan.match": "सुरक्षा क्रमांक पडताळला",
+  "encryption.scan.matchBody": "तो {name} च्या क्रमांकाशी जुळतो. तुम्हा दोघांच्या मध्ये कोणीही नाही.",
+  "encryption.scan.mismatch": "क्रमांक जुळत नाहीत",
+  "encryption.scan.mismatchBody": "हा कोड {name} च्या तुमच्यासोबतच्या चॅटचाच आहे याची खात्री करा. तुमच्यापैकी कोणी नुकतेच नवीन ठिकाणी साइन इन केले असेल, तर हे बंद करा आणि दोन्ही फोनवर पुन्हा उघडा.",
+  "encryption.scan.other": "हा सुरक्षा क्रमांक नाही",
+  "encryption.scan.otherBody": "{name} यांना तुमच्या चॅटचा सुरक्षा क्रमांक उघडून कोड दाखवायला सांगा.",
+  "encryption.scan.noCamera": "कॅमेरा उपलब्ध नाही",
+  "encryption.scan.noCameraBody": "Parley ला कॅमेऱ्याची परवानगी द्या, किंवा त्याऐवजी {name} सोबत क्रमांक तपासा.",
 };

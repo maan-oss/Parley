@@ -768,28 +768,28 @@ export const ru: Translation<typeof en> = {
   "security.notify": "Уведомления безопасности",
   "appearance.themeAuto": "Автоматически",
   "appearance.themeNote": "«Автоматически» — светлая или тёмная, как настроено на вашем телефоне.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Получайте уведомление на других устройствах, когда в ваш аккаунт входят с нового устройства.",
+  "security.alertTitle": "Новый вход в ваш аккаунт",
+  "security.alertBody": "{device}. Если это были не вы, отключите это устройство в разделе «Настройки» → «Подключённые устройства».",
+  "strict.group": "Строгий режим",
+  "strict.title": "Строгий режим",
+  "strict.sub": "Максимальная конфиденциальность и безопасность одним переключателем",
+  "strict.onSub": "Включён. Связаться с вами могут только ваши контакты.",
+  "strict.offNote": "Для тех, кто может стать мишенью: журналистов, активистов, публичных людей или тех, кого преследуют.",
+  "strict.onNote": "Изменённые им настройки зафиксированы, пока он включён. Если его выключить, они вернутся к прежним значениям.",
+  "strict.held": "Это задаёт строгий режим. Выключите его, чтобы изменить.",
+  "strict.heldShort": "Выключено, пока включён строгий режим",
+  "strict.askTitle": "Включить строгий режим?",
+  "strict.askBody": "Строгий режим закрывает пути, которыми незнакомцы обычно добираются до людей с мошенничеством и шпионскими программами. Вот что изменится:",
+  "strict.lineMessages": "Начать с вами чат могут только ваши контакты",
+  "strict.lineProfile": "Время последнего посещения, фото и «О себе» видят только ваши контакты",
+  "strict.lineGroups": "Добавлять вас в группы могут только ваши контакты",
+  "strict.lineCalls": "Звонки от людей не из ваших контактов приходят беззвучно",
+  "strict.lineIp": "Звонки идут через ретранслятор Parley, поэтому никто не узнает ваш IP-адрес",
+  "strict.lineLinks": "Без предпросмотра ссылок, поэтому страницы по ссылкам не открываются",
+  "strict.lineAlerts": "Уведомления безопасности остаются включёнными",
+  "strict.askNote": "Настройки, которые уже строже, останутся как есть. Выключите строгий режим в любой момент, чтобы всё вернуть.",
+  "strict.turnOn": "Включить",
+  "strict.turnedOn": "Строгий режим включён",
+  "strict.turnedOff": "Строгий режим выключен. Ваши настройки вернулись к прежним.",
 };

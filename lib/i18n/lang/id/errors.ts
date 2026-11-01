@@ -372,4 +372,5 @@ export const id: Translation<typeof en> = {
   "channels.emojiInvalid": "Itu bukan satu emoji.",
   "channels.postNotFound": "Postingan itu sudah tidak ada.",
   "e2e.directDevices": "Orang ini punya perangkat baru, jadi pesan tidak terkirim. Coba kirim lagi.",
+  "channels.editWindowClosed": "Postingan bisa diedit selama 30 hari setelah diposting.",
 };

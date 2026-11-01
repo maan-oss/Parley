@@ -372,4 +372,5 @@ export const tr: Translation<typeof en> = {
   "channels.emojiInvalid": "Bu tek bir emoji değil.",
   "channels.postNotFound": "Bu gönderi artık yok.",
   "e2e.directDevices": "Bu kişinin yeni bir cihazı var, bu yüzden mesaj gönderilmedi. Yeniden göndermeyi deneyin.",
+  "channels.editWindowClosed": "Bir gönderi, paylaşıldıktan sonra 30 gün boyunca düzenlenebilir.",
 };

@@ -335,23 +335,23 @@ export const id: Translation<typeof en> = {
   "common.justYou": "Anda dan {name}",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "Reaksi",
+  "encryption.groupOpen": "Belum dienkripsi secara end-to-end: foto grup, siapa saja anggota grup dan siapa adminnya, serta pesan mana yang disematkan (bukan isinya).",
+  "encryption.tabCode": "Kode",
+  "encryption.tabScan": "Pindai",
+  "encryption.qrLabel": "Nomor keamanan Anda dengan {name}, dalam bentuk kode QR",
+  "encryption.explainScan": "Pindai kode di ponsel {name}, atau bandingkan angkanya. Jika cocok, hanya Anda berdua yang bisa membaca chat ini.",
+  "encryption.verified": "Terverifikasi",
+  "encryption.unverify": "Hapus",
+  "encryption.markVerified": "Tandai sudah diverifikasi",
+  "encryption.pointCamera": "Arahkan ke kode di ponsel {name}",
+  "encryption.scanAgain": "Pindai lagi",
+  "encryption.scan.match": "Nomor keamanan terverifikasi",
+  "encryption.scan.matchBody": "Cocok dengan milik {name}. Tidak ada pihak lain di antara Anda berdua.",
+  "encryption.scan.mismatch": "Angkanya tidak cocok",
+  "encryption.scan.mismatchBody": "Pastikan itu kode dari chat {name} dengan Anda. Jika salah satu dari Anda baru saja masuk di perangkat baru, tutup ini lalu buka lagi di kedua ponsel.",
+  "encryption.scan.other": "Itu bukan nomor keamanan",
+  "encryption.scan.otherBody": "Minta {name} membuka nomor keamanan chat Anda berdua dan menunjukkan kodenya.",
+  "encryption.scan.noCamera": "Kamera tidak tersedia",
+  "encryption.scan.noCameraBody": "Izinkan Parley menggunakan kamera, atau bandingkan angkanya dengan {name}.",
 };

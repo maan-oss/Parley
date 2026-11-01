@@ -326,5 +326,5 @@ export const ja: Translation<typeof en> = {
   "select.favourited_other": "{count}件のチャットをお気に入りに追加しました",
   "select.unfavourited_one": "{count}件のチャットをお気に入りから外しました",
   "select.unfavourited_other": "{count}件のチャットをお気に入りから外しました",
-  "alert.reacted": "Reacted to your message",
+  "alert.reacted": "あなたのメッセージにリアクションしました",
 };

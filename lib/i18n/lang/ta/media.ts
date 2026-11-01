@@ -303,30 +303,30 @@ export const ta: Translation<typeof en> = {
   "videoSend.about": "ஏறக்குறைய {size}",
   "downloading": "பதிவிறக்குகிறது, {percent}",
   "stopDownload": "பதிவிறக்கத்தை நிறுத்து",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "ஸ்கேன்",
+  "scan.title": "ஆவணத்தை ஸ்கேன் செய்",
+  "scan.fileName": "ஸ்கேன் {date}",
+  "scan.fromPhotos": "படங்களைத் தேர்ந்தெடு",
+  "scan.noCamera": "கேமரா கிடைக்கவில்லை",
+  "scan.noCameraBody": "Parley க்குக் கேமராவை அனுமதியுங்கள், அல்லது நீங்கள் எடுத்த படங்களிலிருந்து பக்கங்களை ஸ்கேன் செய்யுங்கள்.",
+  "scan.looking": "ஒரு பக்கத்தின் மேல் கேமராவைப் பிடியுங்கள்",
+  "scan.found": "பக்கம் கண்டறியப்பட்டது. ஸ்கேன் செய்ய பட்டனைத் தட்டவும்.",
+  "scan.shutter": "பக்கத்தை ஸ்கேன் செய்",
+  "scan.review_one": "{count} பக்கம் ஸ்கேன் செய்யப்பட்டது. சரிபாருங்கள்",
+  "scan.review_other": "{count} பக்கங்கள் ஸ்கேன் செய்யப்பட்டன. சரிபாருங்கள்",
+  "scan.next": "அடுத்தது",
+  "scan.adjust": "மூலைகளைப் பக்கத்தின் மேல் இழுத்து வையுங்கள்",
+  "scan.corner": "மூலை {n}",
+  "scan.retake": "மீண்டும் எடு",
+  "scan.wholePhoto": "முழுப் படம்",
+  "scan.keep": "வைத்திரு",
+  "scan.pageOf": "பக்கம் {n} / {count}",
+  "scan.deletePage": "பக்கத்தை நீக்கு",
+  "scan.addPage": "இன்னொரு பக்கத்தை ஸ்கேன் செய்",
+  "scan.look": "தோற்றம்",
+  "scan.filter.document": "ஆவணம்",
+  "scan.filter.color": "வண்ணம்",
+  "scan.filter.gray": "சாம்பல் நிறம்",
+  "scan.send": "அனுப்பு",
+  "viewer.playMotion": "அசைவை இயக்கு",
 };

@@ -372,4 +372,5 @@ export const te: Translation<typeof en> = {
   "channels.emojiInvalid": "అది ఒక్క ఎమోజీ కాదు.",
   "channels.postNotFound": "ఆ పోస్ట్ ఇప్పుడు ఇక్కడ లేదు.",
   "e2e.directDevices": "ఈ వ్యక్తికి కొత్త పరికరం ఉంది, అందుకే మెసేజ్ పంపబడలేదు. మళ్ళీ పంపి చూడండి.",
+  "channels.editWindowClosed": "పోస్ట్ చేసిన 30 రోజుల వరకు దాన్ని సవరించవచ్చు.",
 };

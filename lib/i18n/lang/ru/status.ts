@@ -259,17 +259,17 @@ export const ru: Translation<typeof en> = {
   "story.replyPill": "Отправить сообщение",
   "story.seenBy": "Просмотрели",
   "compose.tools": "Инструменты истории",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "Музыка",
+  "music.add": "Добавить музыку",
+  "music.change": "Музыка: {title}. Изменить",
+  "music.remove": "Убрать музыку",
+  "music.choose": "Выберите песню",
+  "music.chooseNote": "Из музыки на вашем телефоне или компьютере. Выбранные 15 секунд будут звучать в вашем обновлении.",
+  "music.tooBig": "Файл слишком большой. Выберите песню меньше 60 МБ.",
+  "music.unreadable": "Этот файл не удаётся воспроизвести. Выберите другую песню.",
+  "music.listen": "Слушать",
+  "music.stop": "Стоп",
+  "music.part": "Фрагмент песни, который будет звучать",
+  "music.dragNote": "Проведите по песне, чтобы выбрать 15 секунд, которые будут звучать.",
+  "music.another": "Выбрать другую",
 };

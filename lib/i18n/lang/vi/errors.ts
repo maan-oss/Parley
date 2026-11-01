@@ -372,4 +372,5 @@ export const vi: Translation<typeof en> = {
   "channels.emojiInvalid": "Đây không phải là một biểu tượng cảm xúc duy nhất.",
   "channels.postNotFound": "Bài đăng này không còn nữa.",
   "e2e.directDevices": "Người này dùng thiết bị mới nên tin nhắn chưa được gửi. Hãy thử gửi lại.",
+  "channels.editWindowClosed": "Bài đăng có thể được sửa trong 30 ngày sau khi đăng.",
 };

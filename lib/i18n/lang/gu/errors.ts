@@ -374,4 +374,5 @@ export const gu: Translation<typeof en> = {
   "channels.emojiInvalid": "આ એક ઇમોજી નથી.",
   "channels.postNotFound": "એ પોસ્ટ હવે અહીં નથી.",
   "e2e.directDevices": "આ વ્યક્તિ પાસે નવું ડિવાઇસ છે, એટલે મેસેજ મોકલાયો નથી. ફરી મોકલવાનો પ્રયત્ન કરો.",
+  "channels.editWindowClosed": "પોસ્ટ કર્યા પછી 30 દિવસ સુધી જ તેને બદલી શકાય છે.",
 };

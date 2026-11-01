@@ -233,17 +233,17 @@ export const zhCN: Translation<typeof en> = {
   "story.replyPill": "发送消息",
   "story.seenBy": "已查看",
   "compose.tools": "动态工具",
-  "music.title": "Music", // en
-  "music.add": "Add music", // en
-  "music.change": "Music: {title}. Change it", // en
-  "music.remove": "Remove music", // en
-  "music.choose": "Choose a song", // en
-  "music.chooseNote": "From the music on your phone or computer. The 15 seconds you pick play with your update.", // en
-  "music.tooBig": "That file is too big. Choose a song under 60 MB.", // en
-  "music.unreadable": "That file can’t be played. Choose another song.", // en
-  "music.listen": "Listen", // en
-  "music.stop": "Stop", // en
-  "music.part": "The part of the song that plays", // en
-  "music.dragNote": "Drag along the song to pick the 15 seconds that play.", // en
-  "music.another": "Choose another", // en
+  "music.title": "音乐",
+  "music.add": "添加音乐",
+  "music.change": "音乐：{title}。点按更换",
+  "music.remove": "移除音乐",
+  "music.choose": "选择歌曲",
+  "music.chooseNote": "从你手机或电脑上的音乐中选择。你选取的 15 秒将随动态一起播放。",
+  "music.tooBig": "文件太大。请选择小于 60 MB 的歌曲。",
+  "music.unreadable": "无法播放该文件。请选择其他歌曲。",
+  "music.listen": "试听",
+  "music.stop": "停止",
+  "music.part": "要播放的歌曲片段",
+  "music.dragNote": "沿歌曲拖动，选取要播放的 15 秒。",
+  "music.another": "选择其他歌曲",
 };

@@ -335,23 +335,23 @@ export const zhCN: Translation<typeof en> = {
   "common.justYou": "你和 {name}",
   "common.withMore_one": "{names} +{count}",
   "common.withMore_other": "{names} +{count}",
-  "encryption.groupReactions": "Reactions", // en
-  "encryption.groupOpen": "Not end-to-end encrypted yet: the group photo, who is in the group and who its admins are, and which messages are pinned (not what they say).", // en
-  "encryption.tabCode": "Code", // en
-  "encryption.tabScan": "Scan", // en
-  "encryption.qrLabel": "Your safety number with {name}, as a QR code", // en
-  "encryption.explainScan": "Scan the code on {name}’s phone, or compare the numbers. If they match, only the two of you can read this chat.", // en
-  "encryption.verified": "Verified", // en
-  "encryption.unverify": "Clear", // en
-  "encryption.markVerified": "Mark as verified", // en
-  "encryption.pointCamera": "Point at the code on {name}’s phone", // en
-  "encryption.scanAgain": "Scan again", // en
-  "encryption.scan.match": "Safety number verified", // en
-  "encryption.scan.matchBody": "It matches {name}’s. Nobody is between the two of you.", // en
-  "encryption.scan.mismatch": "The numbers don’t match", // en
-  "encryption.scan.mismatchBody": "Make sure it’s the code from {name}’s chat with you. If one of you just signed in somewhere new, close this and open it again on both phones.", // en
-  "encryption.scan.other": "That’s not a safety number", // en
-  "encryption.scan.otherBody": "Ask {name} to open your chat’s safety number and show the code.", // en
-  "encryption.scan.noCamera": "The camera isn’t available", // en
-  "encryption.scan.noCameraBody": "Allow the camera for Parley, or compare the numbers with {name} instead.", // en
+  "encryption.groupReactions": "表情回应",
+  "encryption.groupOpen": "暂未端到端加密：群组头像、群组成员和管理员，以及哪些消息被置顶（不包括消息内容）。",
+  "encryption.tabCode": "安全码",
+  "encryption.tabScan": "扫码",
+  "encryption.qrLabel": "你与 {name} 的安全码二维码",
+  "encryption.explainScan": "扫描 {name} 手机上的二维码，或比对数字。如果一致，则只有你们两人能阅读此聊天。",
+  "encryption.verified": "已验证",
+  "encryption.unverify": "清除",
+  "encryption.markVerified": "标记为已验证",
+  "encryption.pointCamera": "将摄像头对准 {name} 手机上的二维码",
+  "encryption.scanAgain": "重新扫描",
+  "encryption.scan.match": "安全码已验证",
+  "encryption.scan.matchBody": "与 {name} 的安全码一致。你们之间没有第三方。",
+  "encryption.scan.mismatch": "数字不一致",
+  "encryption.scan.mismatchBody": "请确认这是你与 {name} 的聊天中的二维码。如果你们中有人刚在新设备上登录，请关闭此页面，然后在两部手机上重新打开。",
+  "encryption.scan.other": "这不是安全码",
+  "encryption.scan.otherBody": "请 {name} 打开你们聊天的安全码并出示二维码。",
+  "encryption.scan.noCamera": "摄像头不可用",
+  "encryption.scan.noCameraBody": "请允许 Parley 使用摄像头，或改为与 {name} 比对数字。",
 };

@@ -303,30 +303,30 @@ export const zhCN: Translation<typeof en> = {
   "videoSend.about": "约 {size}",
   "downloading": "正在下载，{percent}",
   "stopDownload": "停止下载",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "扫描",
+  "scan.title": "扫描文档",
+  "scan.fileName": "扫描件 {date}",
+  "scan.fromPhotos": "选择照片",
+  "scan.noCamera": "摄像头不可用",
+  "scan.noCameraBody": "请允许 Parley 使用摄像头，或从你拍摄的照片中扫描页面。",
+  "scan.looking": "将摄像头对准一页纸",
+  "scan.found": "已找到页面。点按按钮即可扫描。",
+  "scan.shutter": "扫描页面",
+  "scan.review_one": "已扫描 {count} 页，请检查",
+  "scan.review_other": "已扫描 {count} 页，请检查",
+  "scan.next": "下一步",
+  "scan.adjust": "拖动四角，使其对准页面边缘",
+  "scan.corner": "角 {n}",
+  "scan.retake": "重拍",
+  "scan.wholePhoto": "整张照片",
+  "scan.keep": "保留",
+  "scan.pageOf": "第 {n} 页，共 {count} 页",
+  "scan.deletePage": "删除此页",
+  "scan.addPage": "再扫描一页",
+  "scan.look": "效果",
+  "scan.filter.document": "文档",
+  "scan.filter.color": "彩色",
+  "scan.filter.gray": "灰度",
+  "scan.send": "发送",
+  "viewer.playMotion": "播放动态照片",
 };

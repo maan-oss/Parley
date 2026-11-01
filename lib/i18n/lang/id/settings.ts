@@ -742,28 +742,28 @@ export const id: Translation<typeof en> = {
   "security.notify": "Notifikasi keamanan",
   "appearance.themeAuto": "Otomatis",
   "appearance.themeNote": "Otomatis mengikuti pengaturan terang atau gelap ponsel Anda.",
-  "security.notifyOn": "Get an alert on your other devices when your account signs in somewhere new.", // en
-  "security.alertTitle": "New sign-in to your account", // en
-  "security.alertBody": "{device}. If this wasn’t you, sign it out in Settings → Linked devices.", // en
-  "strict.group": "Strict mode", // en
-  "strict.title": "Strict mode", // en
-  "strict.sub": "The tightest privacy and security, in one switch", // en
-  "strict.onSub": "On. Only your contacts can reach you.", // en
-  "strict.offNote": "For anyone who may be targeted: journalists, activists, public figures, or someone being harassed.", // en
-  "strict.onNote": "The settings it changed are held while it’s on. Turning it off puts them back as they were.", // en
-  "strict.held": "Strict mode sets this. Turn it off to change it.", // en
-  "strict.heldShort": "Off while strict mode is on", // en
-  "strict.askTitle": "Turn on strict mode?", // en
-  "strict.askBody": "Strict mode closes the ways strangers usually reach people with scams and spyware. Here’s what changes:", // en
-  "strict.lineMessages": "Only your contacts can start a chat with you", // en
-  "strict.lineProfile": "Only your contacts see your last seen, photo and about", // en
-  "strict.lineGroups": "Only your contacts can add you to groups", // en
-  "strict.lineCalls": "Calls from people not in your contacts don’t ring", // en
-  "strict.lineIp": "Calls go through Parley’s relay, so nobody learns your IP address", // en
-  "strict.lineLinks": "No link previews, so no page is opened for a link", // en
-  "strict.lineAlerts": "Security notifications stay on", // en
-  "strict.askNote": "Settings that are already stricter stay as they are. Turn strict mode off at any time to put everything back.", // en
-  "strict.turnOn": "Turn on", // en
-  "strict.turnedOn": "Strict mode is on", // en
-  "strict.turnedOff": "Strict mode is off. Your settings are back as they were.", // en
+  "security.notifyOn": "Dapatkan peringatan di perangkat Anda yang lain saat akun Anda masuk di tempat baru.",
+  "security.alertTitle": "Login baru ke akun Anda",
+  "security.alertBody": "{device}. Jika ini bukan Anda, keluarkan perangkat itu di Pengaturan → Perangkat tertaut.",
+  "strict.group": "Mode ketat",
+  "strict.title": "Mode ketat",
+  "strict.sub": "Privasi dan keamanan paling ketat, dengan satu tombol",
+  "strict.onSub": "Aktif. Hanya kontak Anda yang bisa menghubungi Anda.",
+  "strict.offNote": "Untuk siapa pun yang mungkin menjadi sasaran: jurnalis, aktivis, tokoh publik, atau orang yang sedang mengalami pelecehan.",
+  "strict.onNote": "Pengaturan yang diubahnya dikunci selama mode ini aktif. Jika dimatikan, semuanya kembali seperti semula.",
+  "strict.held": "Diatur oleh mode ketat. Matikan mode ketat untuk mengubahnya.",
+  "strict.heldShort": "Mati selama mode ketat aktif",
+  "strict.askTitle": "Aktifkan mode ketat?",
+  "strict.askBody": "Mode ketat menutup cara-cara yang biasa dipakai orang asing untuk menjangkau orang lain dengan penipuan dan spyware. Inilah yang berubah:",
+  "strict.lineMessages": "Hanya kontak Anda yang bisa memulai chat dengan Anda",
+  "strict.lineProfile": "Hanya kontak Anda yang bisa melihat info terakhir dilihat, foto, dan tentang Anda",
+  "strict.lineGroups": "Hanya kontak Anda yang bisa menambahkan Anda ke grup",
+  "strict.lineCalls": "Panggilan dari orang yang tidak ada di kontak Anda tidak berdering",
+  "strict.lineIp": "Panggilan melewati relay Parley, jadi tidak ada yang tahu alamat IP Anda",
+  "strict.lineLinks": "Tanpa pratinjau tautan, jadi tidak ada halaman yang dibuka untuk sebuah tautan",
+  "strict.lineAlerts": "Notifikasi keamanan tetap aktif",
+  "strict.askNote": "Pengaturan yang sudah lebih ketat tetap seperti semula. Matikan mode ketat kapan saja untuk mengembalikan semuanya.",
+  "strict.turnOn": "Aktifkan",
+  "strict.turnedOn": "Mode ketat aktif",
+  "strict.turnedOff": "Mode ketat dimatikan. Pengaturan Anda kembali seperti semula.",
 };

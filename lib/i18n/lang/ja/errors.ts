@@ -372,4 +372,5 @@ export const ja: Translation<typeof en> = {
   "channels.emojiInvalid": "絵文字1つではありません。",
   "channels.postNotFound": "その投稿はもうありません。",
   "e2e.directDevices": "相手が新しい端末を使い始めたため、メッセージは送信されませんでした。もう一度送信してください。",
+  "channels.editWindowClosed": "投稿は投稿後30日間編集できます。",
 };

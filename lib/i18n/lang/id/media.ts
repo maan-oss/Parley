@@ -303,30 +303,30 @@ export const id: Translation<typeof en> = {
   "videoSend.about": "sekitar {size}",
   "downloading": "Mengunduh, {percent}",
   "stopDownload": "Hentikan unduhan",
-  "attach.scan": "Scan", // en
-  "scan.title": "Scan document", // en
-  "scan.fileName": "Scan {date}", // en
-  "scan.fromPhotos": "Choose photos", // en
-  "scan.noCamera": "The camera isn’t available", // en
-  "scan.noCameraBody": "Allow the camera for Parley, or scan pages from photos you’ve taken.", // en
-  "scan.looking": "Hold the camera over a page", // en
-  "scan.found": "Page found. Tap the button to scan it.", // en
-  "scan.shutter": "Scan page", // en
-  "scan.review_one": "{count} page scanned. Review it", // en
-  "scan.review_other": "{count} pages scanned. Review them", // en
-  "scan.next": "Next", // en
-  "scan.adjust": "Drag the corners onto the page", // en
-  "scan.corner": "Corner {n}", // en
-  "scan.retake": "Retake", // en
-  "scan.wholePhoto": "Whole photo", // en
-  "scan.keep": "Keep", // en
-  "scan.pageOf": "Page {n} of {count}", // en
-  "scan.deletePage": "Delete page", // en
-  "scan.addPage": "Scan another page", // en
-  "scan.look": "Look", // en
-  "scan.filter.document": "Document", // en
-  "scan.filter.color": "Colour", // en
-  "scan.filter.gray": "Greyscale", // en
-  "scan.send": "Send", // en
-  "viewer.playMotion": "Play motion", // en
+  "attach.scan": "Pindai",
+  "scan.title": "Pindai dokumen",
+  "scan.fileName": "Pindaian {date}",
+  "scan.fromPhotos": "Pilih foto",
+  "scan.noCamera": "Kamera tidak tersedia",
+  "scan.noCameraBody": "Izinkan Parley menggunakan kamera, atau pindai halaman dari foto yang sudah Anda ambil.",
+  "scan.looking": "Arahkan kamera ke sebuah halaman",
+  "scan.found": "Halaman ditemukan. Ketuk tombol untuk memindainya.",
+  "scan.shutter": "Pindai halaman",
+  "scan.review_one": "{count} halaman dipindai. Periksa",
+  "scan.review_other": "{count} halaman dipindai. Periksa",
+  "scan.next": "Lanjut",
+  "scan.adjust": "Seret sudut-sudutnya ke sudut halaman",
+  "scan.corner": "Sudut {n}",
+  "scan.retake": "Ulangi",
+  "scan.wholePhoto": "Seluruh foto",
+  "scan.keep": "Simpan",
+  "scan.pageOf": "Halaman {n} dari {count}",
+  "scan.deletePage": "Hapus halaman",
+  "scan.addPage": "Pindai halaman lain",
+  "scan.look": "Tampilan",
+  "scan.filter.document": "Dokumen",
+  "scan.filter.color": "Warna",
+  "scan.filter.gray": "Skala abu-abu",
+  "scan.send": "Kirim",
+  "viewer.playMotion": "Putar gerakan",
 };
