@@ -89,11 +89,18 @@ function fitBox(w: number, h: number, vp: Size): Box {
   return { width: Math.round(width), height: Math.round(height) };
 }
 
-const slide = {
-  enter: (dir: number) => ({ x: dir > 0 ? 64 : -64, opacity: 0 }),
-  center: { x: 0, opacity: 1 },
-  exit: (dir: number) => ({ x: dir > 0 ? -64 : 64, opacity: 0 }),
-};
+// Swiping between photos, as in Photos on an iPhone: they sit side by side with a dark gap between, the row follows the
+// finger exactly, gives way stiffly past the first and the last, and a release carries on at the finger's speed into
+// the next one (or back) on a spring with no give.
+const PAGE_GAP = 28;
+const PAGE = { type: "spring", visualDuration: 0.34, bounce: 0 } as const;
+// How far a let-go row would coast, in seconds of its speed, when deciding which photo it lands on.
+const COAST = 0.16;
+// Past either end the row moves less and less the further it's pulled.
+function rubber(x: number, size: number) {
+  const s = Math.sign(x);
+  return s * (1 - 1 / ((Math.abs(x) * 0.55) / size + 1)) * size;
+}
 
 // ----- Size, zoom and gestures, shared by both viewers -----
 
@@ -246,7 +253,8 @@ interface Gestures {
   mediaRef: RefObject<HTMLElement | null>;
   stageRef: RefObject<HTMLElement | null>;
   // Sideways to the next or previous item, when there is one that way (1 is the next, in reading order).
-  swipe?: { x: MotionValue<number>; sign: number; can: (step: 1 | -1) => boolean; go: (step: 1 | -1) => void };
+  // The row of photos: follows a sideways drag (dx), lands where a release sends it (px a second), or goes back.
+  swipe?: { drag: (dx: number) => void; release: (dx: number, velocity: number) => void; settle: () => void };
   // Down to close. Left out where closing is final (a view once photo), so a stray drag can't end it.
   dismiss?: { y: MotionValue<number>; close: (fling: Fling) => void };
   onTap: (onMedia: boolean, pointer: string) => void;
@@ -306,7 +314,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       ly: 0,
       lt: now,
     };
-    if (swipe) animate(swipe.x, 0, spring);
+    swipe?.settle();
     if (dismiss) animate(dismiss.y, 0, spring);
   };
 
@@ -350,9 +358,10 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     const dx = e.clientX - s.sx;
     const dy = e.clientY - s.sy;
     const now = performance.now();
+    // The finger's speed, smoothed over the last few moves so one jittery sample doesn't decide a flick.
     if (now > s.lt) {
-      s.vx = (e.clientX - s.lx) / (now - s.lt);
-      s.vy = (e.clientY - s.ly) / (now - s.lt);
+      s.vx = s.vx * 0.35 + ((e.clientX - s.lx) / (now - s.lt)) * 0.65;
+      s.vy = s.vy * 0.35 + ((e.clientY - s.ly) / (now - s.lt)) * 0.65;
     }
     s.lx = e.clientX;
     s.ly = e.clientY;
@@ -372,8 +381,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       zoom.x.set(p.x + (want.x - p.x) * 0.25);
       zoom.y.set(p.y + (want.y - p.y) * 0.25);
     } else if (s.kind === "swipe" && swipe) {
-      const step: 1 | -1 = dx * swipe.sign < 0 ? 1 : -1;
-      swipe.x.set(swipe.can(step) ? dx : dx * 0.3);
+      swipe.drag(dx);
     } else if (s.kind === "dismiss" && dismiss) {
       dismiss.y.set(Math.max(0, dy));
     }
@@ -414,11 +422,8 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       return;
     }
     if (s.kind === "swipe" && swipe) {
-      const ahead = dx * swipe.sign;
-      const v = s.vx * swipe.sign;
-      const step: 1 | -1 | 0 = ahead < -60 || v < -0.45 ? 1 : ahead > 60 || v > 0.45 ? -1 : 0;
-      if (step && swipe.can(step)) swipe.go(step);
-      animate(swipe.x, 0, spring);
+      // A finger that stopped before lifting has no speed left to carry.
+      swipe.release(dx, performance.now() - s.lt > 80 ? 0 : s.vx * 1000);
       return;
     }
     if (s.kind === "dismiss" && dismiss) {
@@ -452,7 +457,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     pointers.current.delete(e.pointerId);
     if (pointers.current.size > 0) return;
     g.current = null;
-    if (swipe) animate(swipe.x, 0, spring);
+    swipe?.settle();
     if (dismiss) animate(dismiss.y, 0, spring);
     if (zoom.s.get() < 1) zoom.reset("ease");
   };
@@ -688,7 +693,6 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const { t, dir: textDir } = useI18n();
   const sign = textDir === "rtl" ? -1 : 1;
   const [index, setIndex] = useState(start);
-  const [dir, setDir] = useState(0);
   const [chrome, setChrome] = useState(true);
   const [play, setPlay] = useState<Playback>(STOPPED);
   const [natural, setNatural] = useState<{ key: string; w: number; h: number } | null>(null);
@@ -733,9 +737,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const cx = useMotionValue(0);
   const cy = useMotionValue(0);
   const cr = useMotionValue(REST_RADIUS);
-  // Sideways while swiping, down while pulling to close; the black thins as it's pulled, and the photo's corners round
-  // off as it comes away, like a card lifted out of the screen.
-  const dragX = useMotionValue(0);
+  // Down while pulling to close: the black thins as it's pulled, and the photo's corners round off as it comes away,
+  // like a card lifted out of the screen.
   const dragY = useMotionValue(0);
   const clip = useTransform([cx, cy, cr, dragY, fk], ([x, y, r, d, k]: number[]) => {
     const lift = Math.min(18, Math.max(0, d) / 8) / Math.max(0.2, k);
@@ -791,20 +794,56 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const go = useCallback(
-    (step: number) => {
-      const next = index + step;
-      if (next < 0 || next >= count) return;
-      zoom.reset("now");
-      setPlay(STOPPED);
-      setDir(step);
-      setIndex(next);
+  // The row of photos. Each sits at its own place in it, a screen and a gap apart (right to left in Arabic), and the row
+  // is moved so the one shown is in the middle. Moving to another one is a move of the row, so it never jumps.
+  const pitch = vp.w + PAGE_GAP;
+  const placeOf = (i: number) => i * pitch * sign;
+  const trackX = useMotionValue(-placeOf(start));
+  const dragging = useRef(false);
+  useLayoutEffect(() => {
+    // A new size of screen: straight to where the photo shown now sits.
+    if (!dragging.current && !trackX.isAnimating()) trackX.set(-placeOf(index));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pitch]);
+  const turnTo = useCallback(
+    (next: number, velocity = 0) => {
+      const to = Math.max(0, Math.min(count - 1, next));
+      if (to !== index) {
+        zoom.reset("now");
+        setPlay(STOPPED);
+        setIndex(to);
+      }
+      animate(trackX, -to * pitch * sign, { ...PAGE, velocity });
     },
-    [count, index, zoom],
+    [count, index, zoom, trackX, pitch, sign],
   );
+  const go = useCallback((step: number) => turnTo(index + step), [turnTo, index]);
+  const swipe = {
+    drag: (dx: number) => {
+      dragging.current = true;
+      trackX.stop();
+      // Past the first or the last, the row gives way stiffly.
+      const ahead = -dx * sign;
+      const end = (ahead > 0 && index === count - 1) || (ahead < 0 && index === 0);
+      trackX.set(-placeOf(index) + (end ? rubber(dx, vp.w) : dx));
+    },
+    release: (dx: number, velocity: number) => {
+      dragging.current = false;
+      // Where the row would coast to at this speed decides the photo it lands on: past half a screen, the next one.
+      const ahead = -(dx + velocity * COAST) * sign;
+      const step = ahead > pitch / 2 ? 1 : ahead < -pitch / 2 ? -1 : 0;
+      turnTo(index + step, velocity);
+    },
+    settle: () => {
+      dragging.current = false;
+      if (trackX.get() !== -placeOf(index)) animate(trackX, -placeOf(index), PAGE);
+    },
+  };
+  // The photos either side hide while the one shown is pulled down to close, so they don't edge in as it shrinks.
+  const sides = useTransform(dragY, [0, 36], [1, 0]);
 
-  // Closing. The photo the viewer opened on flies back into its tile, so the thumbnail is the last thing seen.
-  // Any other photo, a video, a zoomed photo, or a tile that has scrolled away, just fades out.
+  // Closing. The photo shown flies back into its tile, so the thumbnail is the last thing seen. A video, a zoomed photo,
+  // or a photo whose tile isn't on screen (one past the album's fourth, or scrolled away) just fades out.
   // A flick sends it on its way at the finger's speed, and it curves round into the tile from there.
   const fly = useCallback(
     (fling: Fling) => {
@@ -812,7 +851,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
       const img = mediaRef.current;
       const tile = tileOf(item.key);
-      if (reduce || !img || !tile || index !== start || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
+      // Whichever photo is shown flies home to its own tile, when that tile is in the chat on screen.
+      if (reduce || !img || !tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
       const to = tile.getBoundingClientRect();
       const now = img.getBoundingClientRect();
       // How much everything around the photo is scaled (the pull-down shrinks it), so its own moves are in its own terms.
@@ -875,7 +915,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     zoom,
     mediaRef,
     stageRef,
-    swipe: count > 1 ? { x: dragX, sign, can: (step) => index + step >= 0 && index + step < count, go } : undefined,
+    swipe: count > 1 ? swipe : undefined,
     dismiss: { y: dragY, close: fly },
     onTap: (onMedia, pointer) => {
       if (!onMedia) return close();
@@ -886,8 +926,6 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   });
 
   const by = useSentBy(item);
-  // Only the photo the viewer opened on flies in from its tile.
-  const shared = index === start && !video;
   const label = video ? t("media.viewer.video") : t("media.viewer.photo", { index: index + 1 });
 
   return (
@@ -912,58 +950,71 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : video ? "cursor-default" : "cursor-zoom-in")}
         {...gestures}
       >
-        <motion.div className="absolute inset-0 flex items-center justify-center" style={{ x: dragX, y: dragY, scale: shrink }}>
-          <AnimatePresence initial={false} custom={dir * sign} mode="popLayout">
-            <motion.div
-              key={item.key}
-              custom={dir * sign}
-              variants={slide}
-              initial={shared ? false : "enter"}
-              animate="center"
-              exit="exit"
-              transition={spring}
-              className="flex items-center justify-center"
-            >
-              <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
-                {video ? (
-                  <video
-                    ref={(el) => {
-                      videoRef.current = el;
-                      mediaRef.current = el;
-                    }}
-                    src={item.src}
-                    poster={item.poster}
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    disablePictureInPicture
-                    controlsList="nodownload noplaybackrate"
-                    aria-label={item.caption ?? label}
-                    className="block size-full rounded-[6px] bg-black object-contain"
-                    onLoadedMetadata={(e) => {
-                      const v = e.currentTarget;
-                      if (v.videoWidth && v.videoHeight) setNatural({ key: item.key, w: v.videoWidth, h: v.videoHeight });
-                    }}
-                    {...playbackHandlers(setPlay)}
-                  />
-                ) : (
-                  <motion.img
-                    ref={(el) => {
-                      mediaRef.current = el;
-                    }}
-                    src={item.src}
-                    alt={item.caption ?? label}
-                    width={box.width}
-                    height={box.height}
-                    draggable={false}
-                    onError={retrySealedImage}
-                    className="block max-w-none rounded-[6px] select-none"
-                    style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
-                  />
-                )}
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
+        <motion.div className="absolute inset-0" style={{ y: dragY, scale: shrink }}>
+          <motion.div className="absolute inset-0" style={{ x: trackX }}>
+            {items.map((it, i) => {
+              // The one shown and one either side are drawn; the rest of an album waits its turn.
+              if (Math.abs(i - index) > 1) return null;
+              const here = i === index;
+              const place = { transform: `translateX(${placeOf(i)}px)` };
+              if (!here) {
+                const b = fitBox(it.w, it.h, vp);
+                const still = it.kind === "video" ? it.poster : it.src;
+                return (
+                  <motion.div key={it.key} aria-hidden className="absolute inset-0 flex items-center justify-center" style={{ ...place, opacity: sides }}>
+                    {still ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={still} alt="" draggable={false} onError={retrySealedImage} className="block max-w-none rounded-[6px] object-contain select-none" style={{ width: b.width, height: b.height }} />
+                    ) : (
+                      <span className="block rounded-[6px] bg-white/[0.06]" style={{ width: b.width, height: b.height }} />
+                    )}
+                  </motion.div>
+                );
+              }
+              return (
+                <div key={it.key} className="absolute inset-0 flex items-center justify-center" style={place}>
+                  <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
+                    {video ? (
+                      <video
+                        ref={(el) => {
+                          videoRef.current = el;
+                          mediaRef.current = el;
+                        }}
+                        src={item.src}
+                        poster={item.poster}
+                        autoPlay
+                        playsInline
+                        preload="metadata"
+                        disablePictureInPicture
+                        controlsList="nodownload noplaybackrate"
+                        aria-label={item.caption ?? label}
+                        className="block size-full rounded-[6px] bg-black object-contain"
+                        onLoadedMetadata={(e) => {
+                          const v = e.currentTarget;
+                          if (v.videoWidth && v.videoHeight) setNatural({ key: item.key, w: v.videoWidth, h: v.videoHeight });
+                        }}
+                        {...playbackHandlers(setPlay)}
+                      />
+                    ) : (
+                      <motion.img
+                        ref={(el) => {
+                          mediaRef.current = el;
+                        }}
+                        src={item.src}
+                        alt={item.caption ?? label}
+                        width={box.width}
+                        height={box.height}
+                        draggable={false}
+                        onError={retrySealedImage}
+                        className="block max-w-none rounded-[6px] select-none"
+                        style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
+                      />
+                    )}
+                  </motion.div>
+                </div>
+              );
+            })}
+          </motion.div>
         </motion.div>
       </div>
 
