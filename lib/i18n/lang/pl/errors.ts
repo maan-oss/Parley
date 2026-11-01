@@ -392,4 +392,5 @@ export const pl: Translation<typeof en> = {
   "channels.mediaUsed": "That picture has already been posted.",
   "channels.emojiInvalid": "That isn’t a single emoji.",
   "channels.postNotFound": "That post isn’t here any more.",
+  "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.", // en
 };

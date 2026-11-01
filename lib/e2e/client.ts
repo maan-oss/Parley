@@ -273,9 +273,9 @@ async function topUpUnlocked(account: Account, pickleKey: string, unclaimed: num
 // The devices of some people, cached for a minute. `fresh` asks the server again.
 const deviceCache = new Map<string, { at: number; list: Device[] }>();
 
-async function devicesUnlocked(userIds: string[], fresh = false): Promise<Device[]> {
+async function devicesUnlocked(userIds: string[], fresh = false, maxAge = DEVICE_CACHE_MS): Promise<Device[]> {
   const now = Date.now();
-  const missing = [...new Set(userIds)].filter((id) => fresh || !deviceCache.has(id) || now - deviceCache.get(id)!.at > DEVICE_CACHE_MS);
+  const missing = [...new Set(userIds)].filter((id) => fresh || !deviceCache.has(id) || now - deviceCache.get(id)!.at > maxAge);
   if (missing.length) {
     const res = await e2eDevices(missing);
     if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
@@ -288,6 +288,15 @@ async function devicesUnlocked(userIds: string[], fresh = false): Promise<Device
 // text itself. Returns the envelope as a string, ready to send.
 export function sealFor(payload: Payload, userIds: string[], noOthers = false): Promise<string> {
   return sealText(JSON.stringify(payload), userIds, undefined, false, noOthers);
+}
+
+// A one-to-one message, sealed for the devices this browser already knows of (up to half an hour old) rather than asking the
+// server first: the server checks the envelope against the two people's devices as they are now and refuses it if one is
+// missing (e2e.directDevices), and the message is sealed again with the list asked afresh (refresh). That saves a round
+// trip on almost every message, and a new device still never misses one.
+const DIRECT_DEVICES_MS = 30 * 60_000;
+export function sealForDirect(payload: Payload, userIds: string[], noOthers = false, refresh = false): Promise<string> {
+  return sealText(JSON.stringify(payload), userIds, undefined, false, noOthers, undefined, null, refresh ? 0 : DIRECT_DEVICES_MS);
 }
 
 // The sessions held with one device, most recently used first. A device can hold more than one. When two people send
@@ -309,19 +318,20 @@ function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
 // Messages go through sealFor; a batch of earlier messages goes to one device (sealHistoryBatch).
 // noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
 // made, and the sender's own copy stands on this device.
-function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null): Promise<string> {
-  return exclusive(() => sealUnlocked(text, userIds, onlyDevice, fresh, noOthers, known, group));
+function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0): Promise<string> {
+  return exclusive(() => sealUnlocked(text, userIds, onlyDevice, fresh, noOthers, known, group, listAge));
 }
 
 // sealText's work. Unlocked: call only from inside exclusive(). The sessions held with every device are read in one go and the
 // updated ones written in one go, so sealing to hundreds of devices (a group session's key, lib/e2e/sender-keys.ts) costs two
 // store transactions, not two per device.
-async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null): Promise<string> {
+async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null, listAge = 0): Promise<string> {
   const Olm = await loadOlm();
   const self = await identityUnlocked();
   // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
-  // `known` is the device list already asked for (a status update's audience), used instead of the people's devices.
-  const listed = known ?? (await devicesUnlocked(userIds, true));
+  // `known` is the device list already asked for (a status update's audience), used instead of the people's devices. A
+  // one-to-one message may use a list up to `listAge` old, since the server checks it (sealForDirect).
+  const listed = known ?? (await devicesUnlocked(userIds, listAge <= 0, listAge));
   const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
   if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
   const heldBy = await sessionsOf(targets.map((d) => d.deviceId));

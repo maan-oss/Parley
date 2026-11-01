@@ -397,4 +397,5 @@ export const ar: Translation<typeof en> = {
   "channels.mediaUsed": "تم نشر هذه الصورة من قبل.",
   "channels.emojiInvalid": "هذا ليس رمزًا تعبيريًا واحدًا.",
   "channels.postNotFound": "هذا المنشور لم يعد موجودًا.",
+  "e2e.directDevices": "لدى هذا الشخص جهاز جديد، لذلك لم تُرسل الرسالة. حاول إرسالها مرة أخرى.",
 };

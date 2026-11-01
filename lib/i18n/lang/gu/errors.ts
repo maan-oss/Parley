@@ -373,4 +373,5 @@ export const gu: Translation<typeof en> = {
   "channels.mediaUsed": "એ ફોટો પહેલેથી પોસ્ટ થઈ ચૂક્યો છે.",
   "channels.emojiInvalid": "આ એક ઇમોજી નથી.",
   "channels.postNotFound": "એ પોસ્ટ હવે અહીં નથી.",
+  "e2e.directDevices": "આ વ્યક્તિ પાસે નવું ડિવાઇસ છે, એટલે મેસેજ મોકલાયો નથી. ફરી મોકલવાનો પ્રયત્ન કરો.",
 };

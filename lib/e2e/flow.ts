@@ -10,7 +10,7 @@ import { openOwnVote, openPollVote } from "./status-poll";
 import { grantKeylessStatus } from "./status-grant";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
-import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience } from "./client";
+import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect } from "./client";
 import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openGroupInfo, type GroupInfoPatch } from "./group";
 import type { Lang } from "../i18n/languages";
 
@@ -121,7 +121,7 @@ export interface SealOptions {
 
 // The server refuses a group message with one of these when its session must reach more devices or be replaced. The browser
 // seals it again with `refresh` and sends it again.
-export const RESEAL_CODES: ReadonlySet<string> = new Set(["e2e.groupDevices", "e2e.groupRotate"]);
+export const RESEAL_CODES: ReadonlySet<string> = new Set(["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"]);
 
 // Whether a chat's messages are sealed once with this device's group session, rather than for each device.
 function sealsOnce(chat: Chat, state: State, options: SealOptions): boolean {
@@ -145,7 +145,9 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       const payload = await payloadFor(op.message.body, op.message.meta, await previewCard(op.message.kind, op.message.body));
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, id, payload, options.refresh)
-        : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
+        : chat.kind === "direct"
+          ? await sealForDirect(payload, chat.memberIds, chatAloneFor(chat, state), options.refresh)
+          : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       await rememberPlain(id, payload);
       // Sending carries the chat's draft away with the message: the words kept here for that draft are let go too, so an older
       // copy of the draft read back after a reload (one sent before the server cleared it) doesn't bring it back.

@@ -25,7 +25,7 @@ import { pushToUser } from "./push";
 import { clearScreen, screenColumns, screenFor, screenKindOf, startsScreened } from "./screening";
 import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
 import { clearMeta, encryptsKind, isGroupCipher, type Envelope, type GroupEnvelope } from "../e2e/envelope";
-import { checkGroupMessage, dropGroupMessage, groupCipherOf, hydrateOps, keepGroupMessage, slimOps } from "./sender-keys";
+import { checkGroupMessage, dropGroupMessage, groupCipherOf, hydrateOps, keepGroupMessage, memberDevices, slimOps } from "./sender-keys";
 import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
 import { mediaUnusable, removeMedia } from "./uploads";
 import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
@@ -658,6 +658,14 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
     if (!encryptsKind(message.kind, message.meta)) return failure("e2e.badEnvelope");
     const checked = await checkEnvelope(actor, m.cipher, undefined, await chatAllowsEmpty(row.id, actor));
     if (!checked.ok) return failure(checked.code);
+    // A one-to-one message is sealed for the devices its sender's browser knew of (lib/e2e/client.ts, sealForDirect). Every
+    // device the two people have now must be in it, or it is refused and sealed again with the list asked afresh: a new
+    // device never misses a message.
+    if (row.kind === "direct") {
+      const sealed = checked.envelope.c;
+      const missing = (await memberDevices(row.id)).some((d) => d.deviceId !== checked.envelope.sd && !(d.deviceId in sealed));
+      if (missing) return failure("e2e.directDevices");
+    }
     message.cipher = JSON.stringify(checked.envelope);
     message.body = "";
     message.meta = clearMeta(message.meta);
