@@ -3,6 +3,7 @@
 // has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
 // Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
 import { noteDeviceKeys } from "./key-notices";
+import { KEPT_THROUGH_SIGN_OUT } from "../key-directory";
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
@@ -172,7 +173,7 @@ export function ownDevice(userId: string): Promise<Identity> {
       if (owner) {
         identityCache = null;
         deviceCache.clear();
-        await clearAll();
+        await clearAll(KEPT_THROUGH_SIGN_OUT);
         await clearDeviceKept();
       }
       await setItem("kv", "owner", userId);
@@ -203,7 +204,7 @@ export function forgetDevice(): Promise<void> {
     identityCache = null;
     deviceCache.clear();
     navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
-    await clearAll();
+    await clearAll(KEPT_THROUGH_SIGN_OUT);
     await clearDeviceKept();
     await copyGone;
   });
@@ -286,8 +287,17 @@ async function devicesUnlocked(userIds: string[], fresh = false, maxAge = DEVICE
       // A change in someone's devices is a change in the safety number with them (lib/e2e/key-notices.ts).
       void noteDeviceKeys(id, list).catch(() => undefined);
     }
+    directoryCheck(res.devices);
   }
   return userIds.flatMap((id) => deviceCache.get(id)?.list ?? []);
+}
+
+// Hands devices the server just listed to the key directory's background check (lib/e2e/key-directory.ts), which confirms
+// each key is in Parley's public log. Nothing here waits for it: the check loads and runs once the page is idle, outside the
+// encryption lock, so a message is sealed and sent with these keys at once and the check follows.
+function directoryCheck(devices: Device[]): void {
+  if (devices.length === 0 || typeof window === "undefined") return;
+  void import("./key-directory").then((m) => m.queueChecks(devices)).catch(() => undefined);
 }
 
 // Asks for some people's devices when the list kept here is older than a few minutes, so a change in their safety number shows
@@ -346,6 +356,8 @@ async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string
   // `known` is the device list already asked for (a status update's audience), used instead of the people's devices. A
   // one-to-one message may use a list up to `listAge` old, since the server checks it (sealForDirect).
   const listed = known ?? (await devicesUnlocked(userIds, listAge <= 0, listAge));
+  // A list handed in (a group's key, a status update's audience) came from the server too, so its keys are checked the same way.
+  if (known) directoryCheck(known);
   const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
   if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
   const heldBy = await sessionsOf(targets.map((d) => d.deviceId));
@@ -710,8 +722,15 @@ export function openHistoryBatch(cipher: string, userId: string): Promise<Histor
 
 // This browser's device id, or null when it has none (signed out, or its keys couldn't be set up).
 export async function thisDeviceId(): Promise<string | null> {
+  return (await thisDevice())?.deviceId ?? null;
+}
+
+// This browser's device and its public identity keys, or null when it has none. The key directory's check of the account's
+// own entries looks for these (lib/e2e/key-directory.ts).
+export async function thisDevice(): Promise<{ deviceId: string; curve25519: string; ed25519: string } | null> {
   try {
-    return await exclusive(async () => (await identityUnlocked()).deviceId);
+    const { deviceId, curve25519, ed25519 } = await exclusive(() => identityUnlocked());
+    return { deviceId, curve25519, ed25519 };
   } catch {
     return null;
   }

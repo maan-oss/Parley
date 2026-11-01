@@ -723,6 +723,114 @@ export const SCHEMA = `
     PRIMARY KEY (channel_id, reporter_id)
   );
 
+  -- Parley's key directory (lib/key-directory.ts, lib/server/key-directory.ts): a public, append-only log of every device key
+  -- the server hands out. Each row is one leaf of a Merkle tree, numbered from 0 with no gaps. A leaf is never changed or
+  -- deleted, and an account's leaves stay after the account has gone, since every later tree is built on them. leaf is the
+  -- exact text that was hashed: hash is SHA-256 of a zero byte and that text (RFC 9162's leaf hash).
+  CREATE TABLE IF NOT EXISTS kt_leaves (
+    idx BIGINT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    device_id TEXT NOT NULL,
+    op TEXT NOT NULL,
+    leaf TEXT NOT NULL,
+    hash BYTEA NOT NULL,
+    at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS kt_leaves_device ON kt_leaves(user_id, device_id, idx);
+  -- How many leaves there are, in one row. Taking the next number updates it, so two changes wait for each other (or, in a
+  -- serializable transaction, one is run again) and never get the same number.
+  CREATE TABLE IF NOT EXISTS kt_size (
+    one BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (one),
+    size BIGINT NOT NULL
+  );
+  INSERT INTO kt_size (one, size) VALUES (TRUE, 0) ON CONFLICT (one) DO NOTHING;
+  -- The devices the log lists now (those whose latest leaf is an add), to compare with e2e_devices at start-up.
+  CREATE TABLE IF NOT EXISTS kt_current (
+    device_id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    curve25519 TEXT NOT NULL,
+    ed25519 TEXT NOT NULL,
+    idx BIGINT NOT NULL
+  );
+  -- Every tree head the server has signed, so all machines show the same head for a size.
+  CREATE TABLE IF NOT EXISTS kt_heads (
+    size BIGINT PRIMARY KEY,
+    root TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    sig TEXT NOT NULL,
+    key TEXT NOT NULL
+  );
+
+  -- Machines starting together would otherwise replace the functions below side by side, which Postgres can refuse. The
+  -- schema runs as one transaction, so the lock is held until all of it has run.
+  SELECT pg_advisory_xact_lock(7363746);
+
+  -- Adds one leaf. Called by the trigger below, never by the server's code: the log is written in the same transaction as the
+  -- change to the device, whichever statement made it.
+  CREATE OR REPLACE FUNCTION kt_append(p_user TEXT, p_device TEXT, p_curve TEXT, p_ed TEXT, p_op TEXT) RETURNS VOID AS $kt$
+  DECLARE
+    n BIGINT;
+    t BIGINT := floor(extract(epoch FROM clock_timestamp()) * 1000);
+    body TEXT;
+  BEGIN
+    UPDATE kt_size SET size = size + 1 WHERE one RETURNING size - 1 INTO n;
+    body := jsonb_build_object('v', 1, 'account', p_user, 'device', p_device, 'curve25519', p_curve, 'ed25519', p_ed, 'op', p_op, 'at', t)::text;
+    INSERT INTO kt_leaves (idx, user_id, device_id, op, leaf, hash, at)
+      VALUES (n, p_user, p_device, p_op, body, sha256(decode('00', 'hex') || convert_to(body, 'UTF8')), t);
+    IF p_op = 'add' THEN
+      INSERT INTO kt_current (device_id, user_id, curve25519, ed25519, idx) VALUES (p_device, p_user, p_curve, p_ed, n)
+        ON CONFLICT (device_id) DO UPDATE SET user_id = EXCLUDED.user_id, curve25519 = EXCLUDED.curve25519, ed25519 = EXCLUDED.ed25519, idx = EXCLUDED.idx;
+    ELSE
+      DELETE FROM kt_current WHERE device_id = p_device;
+    END IF;
+  END
+  $kt$ LANGUAGE plpgsql;
+
+  -- A device's keys go into the log as they are registered, and are struck from it when the device goes. A device goes with
+  -- its session (ON DELETE CASCADE): a sign-out, a device signed out from Linked devices, a session that expired, an account
+  -- deleted. Those happen in many places, so the database writes the log itself, cascades included, rather than each place
+  -- remembering to. A registration again with the same keys (a new session for the same browser) writes nothing.
+  CREATE OR REPLACE FUNCTION kt_device_changed() RETURNS TRIGGER AS $kt$
+  BEGIN
+    IF TG_OP = 'DELETE' THEN
+      PERFORM kt_append(OLD.user_id, OLD.id, OLD.curve25519, OLD.ed25519, 'remove');
+      RETURN OLD;
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+      IF OLD.id = NEW.id AND OLD.user_id = NEW.user_id AND OLD.curve25519 = NEW.curve25519 AND OLD.ed25519 = NEW.ed25519 THEN
+        RETURN NEW;
+      END IF;
+      PERFORM kt_append(OLD.user_id, OLD.id, OLD.curve25519, OLD.ed25519, 'remove');
+    END IF;
+    PERFORM kt_append(NEW.user_id, NEW.id, NEW.curve25519, NEW.ed25519, 'add');
+    RETURN NEW;
+  END
+  $kt$ LANGUAGE plpgsql;
+  CREATE OR REPLACE TRIGGER kt_devices AFTER INSERT OR UPDATE OR DELETE ON e2e_devices FOR EACH ROW EXECUTE FUNCTION kt_device_changed();
+
+  -- At every start the log is brought into line with the devices: devices registered before the log existed are added, and
+  -- anything the log still lists that is no longer a device with those keys is struck. Once in line, this writes nothing.
+  DO $kt$
+  DECLARE
+    r RECORD;
+  BEGIN
+    FOR r IN
+      SELECT c.device_id, c.user_id, c.curve25519, c.ed25519 FROM kt_current c
+        LEFT JOIN e2e_devices d ON d.id = c.device_id AND d.user_id = c.user_id AND d.curve25519 = c.curve25519 AND d.ed25519 = c.ed25519
+        WHERE d.id IS NULL ORDER BY c.idx
+    LOOP
+      PERFORM kt_append(r.user_id, r.device_id, r.curve25519, r.ed25519, 'remove');
+    END LOOP;
+    FOR r IN
+      SELECT d.id, d.user_id, d.curve25519, d.ed25519 FROM e2e_devices d
+        LEFT JOIN kt_current c ON c.device_id = d.id
+        WHERE c.device_id IS NULL ORDER BY d.created_at, d.id
+    LOOP
+      PERFORM kt_append(r.user_id, r.id, r.curve25519, r.ed25519, 'add');
+    END LOOP;
+  END
+  $kt$;
+
 `;
 
 let migrated: Promise<void> | undefined;

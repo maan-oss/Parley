@@ -132,12 +132,21 @@ export async function setItems(name: StoreName, entries: [string, unknown][], mi
 }
 
 // Empties every store. Sign-out uses it: the device's keys and the text it has read belong to the account on this browser.
-export async function clearAll(): Promise<void> {
+// `keep` names kv entries that belong to the browser rather than the account (the key directory's pinned key and last head,
+// lib/key-directory.ts): they are put back once the rest is gone.
+export async function clearAll(keep: readonly string[] = []): Promise<void> {
+  const held: [string, unknown][] = [];
+  for (const key of keep) {
+    const value = await getItem("kv", key);
+    if (value !== undefined) held.push([key, value]);
+  }
   for (const name of STORES) memory.get(name)!.clear();
+  for (const [key, value] of held) memory.get("kv")!.set(key, value);
   // Always tried, even after a fall back to memory: sign-out must clear what an earlier write left in the database.
   if (typeof indexedDB !== "undefined") {
     try {
       for (const name of STORES) await run(name, "readwrite", (s) => s.clear(), true);
+      for (const [key, value] of held) await run("kv", "readwrite", (s) => s.put(value, key), true);
     } catch {
       useMemory = true;
     }

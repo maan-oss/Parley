@@ -47,6 +47,7 @@ import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
+import { DirectoryWatch } from "./key-directory";
 
 // The account's chat backup changed (a "backup" event from the server).
 export const BACKUP_EVENT = "parley:backup";
@@ -1718,6 +1719,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                     {children}
                     <HistoryShare state={state} />
                     <BackupBoot userId={state.me.id} />
+                    <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />
                   </AccountLanguage>
                 </ToastsCtx.Provider>
               </TypingCtx.Provider>
