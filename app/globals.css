@@ -748,6 +748,16 @@ html[data-contrast="high"].dark {
     0 24px 50px -28px var(--glass-shadow);
 }
 
+/* A menu or panel that pops up from a control (the + menu, the emoji panel, a message's menu, the reaction row, the
+   list of people to mention): plain and solid, white on the light theme, so nothing behind it shows through. */
+@utility menu-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 22px 48px -22px rgb(0 0 0 / 0.45);
+}
+
 /* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
    the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
    data-invalid="true" turns the edge to the error colour. */

@@ -998,7 +998,7 @@ function ActionMenuView({
             aria-label={title ?? t("common.menu")}
             style={desktop && anchor ? { left: x, top: y } : undefined}
             className={cn(
-              "glass-strong absolute right-0 bottom-0 left-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
+              "menu-surface absolute right-0 bottom-0 left-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
             )}
             // On a computer it opens where it was asked for in a quick fade and scale, not a spring.
             initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}

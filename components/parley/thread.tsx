@@ -1726,7 +1726,7 @@ function FocusLayer({
                 // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
                 exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
                 transition={spring}
-                className="glass-strong fixed z-[58] flex items-center gap-0.5 rounded-full p-1.5 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.5)]"
+                className="menu-surface fixed z-[58] flex items-center gap-0.5 rounded-full p-1.5"
                 style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
               >
                 {EMOJI_QUICK.map((e, i) => (

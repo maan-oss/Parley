@@ -131,12 +131,11 @@ export function EmojiPanel({
   }, [hasStickers]);
   const index = Math.max(0, tabs.indexOf(tab));
   return (
-    // Nearly solid, so a bright photo behind it doesn't tint the emoji.
-    // The blur is off: the surface is nearly solid already, and a blurred panel is what made it slow to open.
+    // Plain and solid (menu-surface), so nothing behind it shows through; no blur, which is what made it slow to open.
     <div
       className={cn(
         "flex flex-col overflow-hidden rounded-[22px]",
-        surface && "glass-strong bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]",
+        surface && "menu-surface",
       )}
       data-emoji-panel
     >
@@ -310,7 +309,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       ) : (
         // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
         <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
-          <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-sm">
+          <h4 className="sticky top-0 z-[1] bg-surface px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground">
             {t(CATEGORY_NAMES[c])}
           </h4>
           <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">

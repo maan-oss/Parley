@@ -182,8 +182,8 @@ const CANCEL_AT = 110;
 const LOCK_AT = 80;
 // How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
 const NOTE_HOLD_DELAY = 180;
-// The look of the + menu's card and the emoji panel's: nearly solid, so a bright photo behind doesn't tint them.
-const PANEL_CARD = "glass-strong bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]";
+// The look of the + menu's card and the emoji panel's: plain and solid (globals.css, menu-surface).
+const PANEL_CARD = "menu-surface";
 // The + turns into a × as its menu opens, on a spring with a little life.
 const TURN = { type: "spring", visualDuration: 0.3, bounce: 0.32 } as const;
 // The emoji panel, once opened in this visit, is built ahead in every chat after (on a quiet moment), so it opens at once.
@@ -1262,7 +1262,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 id={`mentions-${chat.id}`}
                 role="listbox"
                 aria-label={t("thread.mention.list")}
-                className="glass-strong max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]"
+                className="menu-surface max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5"
               >
                 {mentionOptions.map((o, i) => {
                   const active = activeMention?.id === o.id;
@@ -1365,7 +1365,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             <motion.div
               key="hint"
               role="status"
-              className="glass-strong pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)]"
+              className="menu-surface pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium"
               initial={{ opacity: 0, y: 8, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.97 }}

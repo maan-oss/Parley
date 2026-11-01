@@ -198,8 +198,8 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
 
   const grid = "grid grid-cols-4 gap-1 md:grid-cols-5";
   const heading =
-    // Nearly solid and the list's full width, so stickers scrolling under it don't show through.
-    "sticky top-0 z-[1] -mx-1.5 bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-md";
+    // Solid, the panel's own white, and the list's full width, so stickers scrolling under it don't show through.
+    "sticky top-0 z-[1] -mx-1.5 bg-surface px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
   const sectionName = (s: Section): string =>
     s === "recent" ? t("thread.sticker.recent") : s === "favourites" ? t("thread.sticker.favourites") : s === "yours" ? t("thread.sticker.yours") : t(PACK_NAMES[s]);
 
@@ -348,7 +348,7 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
             aria-label={menu.cell.pack ? stickerName(menu.cell.pack, t) : t("thread.sticker.yours")}
             onKeyDown={onMenuKey}
             className={cn(
-              "glass-strong absolute z-10 w-[208px] -translate-x-1/2 rounded-[16px] bg-[color-mix(in_oklab,var(--card)_97%,transparent)]! p-1 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.45)]",
+              "menu-surface absolute z-10 w-[208px] -translate-x-1/2 rounded-[16px] p-1",
               !menu.below && "-translate-y-full",
             )}
             style={{ left: menu.x, top: menu.y }}

@@ -96,17 +96,16 @@ export function MorphPanel({ from, radius, card, open = true, className, ref, ch
       const settle = run(bg, [asButton, asPanel], { duration: grow.duration, easing: grow.easing });
       // At rest the card goes back to filling the panel by its own rules, so a later change of size is followed.
       settle.onfinish = () => settle.cancel();
-      run(bg, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, easing: "linear" });
       const fly = springCss(0.44, 0.26);
       for (const item of items) {
         const { dx, dy } = home(item);
         const delay = 30 + Math.hypot(dx, dy) * 0.25;
         run(item, [{ transform: `translate(${dx}px, ${dy}px) scale(0.2)` }, { transform: "none" }], { duration: fly.duration, easing: fly.easing, delay, fill: "backwards" });
-        run(item, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out", delay, fill: "backwards" });
+        run(item, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, easing: "ease-out", delay, fill: "backwards" });
       }
       if (body) {
         run(body, [{ clipPath: bodyAsButton }, { clipPath: bodyAsPanel }], { duration: grow.duration, easing: grow.easing });
-        run(body, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: EASE_OUT, delay: 40, fill: "backwards" });
+        run(body, [{ opacity: 0 }, { opacity: 1 }], { duration: 100, easing: EASE_OUT, fill: "backwards" });
       }
       return;
     }
