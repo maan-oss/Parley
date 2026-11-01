@@ -370,4 +370,11 @@ export const uk: Translation<typeof en> = {
   "select.unfavourited_few": "{count} чати видалено з обраних",
   "select.unfavourited_many": "{count} чатів видалено з обраних",
   "alert.reacted": "Відреагував(ла) на ваше повідомлення",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

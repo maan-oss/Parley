@@ -334,4 +334,11 @@ export const ml: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ചാറ്റ് പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി",
   "select.unfavourited_other": "{count} ചാറ്റുകൾ പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി",
   "alert.reacted": "നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിച്ചു",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

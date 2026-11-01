@@ -170,4 +170,15 @@ export const lo: Translation<typeof en> = {
   "translate.same": "ຂໍ້ຄວາມນີ້ເປັນ {language} ຢູ່ແລ້ວ.",
   "translate.autoTitle": "ແປຂໍ້ຄວາມໃໝ່ອັດຕະໂນມັດ",
   "translate.autoText": "ຂໍ້ຄວາມຈາກຄົນອື່ນໃນແຊັດນີ້ຈະສະແດງເປັນ {language} ເມື່ອມາຮອດ. ມີແຕ່ທ່ານເທົ່ານັ້ນທີ່ເຫັນການແປ.",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

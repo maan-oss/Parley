@@ -170,4 +170,15 @@ export const ta: Translation<typeof en> = {
   "translate.same": "இந்தச் செய்தி ஏற்கனவே {language} இல் உள்ளது.",
   "translate.autoTitle": "புதிய செய்திகளை மொழிபெயர்",
   "translate.autoText": "இந்த உரையாடலில் பிறரின் செய்திகள் வரும்போதே {language} இல் தோன்றும். மொழிபெயர்ப்பை நீங்கள் மட்டுமே பார்ப்பீர்கள்.",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

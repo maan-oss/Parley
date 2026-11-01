@@ -773,4 +773,36 @@ export const pt: Translation<typeof en> = {
   "linkCheck.cancel": "Don’t open", // en
   "mention.tag_one": "Tag · {count} person", // en
   "mention.tag_other": "Tag · {count} people", // en
+  "voice.transcribe": "Transcribe", // en
+  "voice.transcriptHere": "Transcript, written down on this device", // en
+  "voice.transcribing": "Writing it down…", // en
+  "voice.transcribingPercent": "Writing it down… {percent}", // en
+  "voice.gettingReady": "Getting {language} ready on this device…", // en
+  "voice.gettingReadyPhone": "Getting {language} ready on this phone…", // en
+  "voice.readyLater": "{language} is downloading to this phone. Try again in a little while.", // en
+  "voice.cantPhone": "This phone can’t write down voice messages yet", // en
+  "voice.cantBrowser": "This browser can’t write down voice messages yet", // en
+  "voice.cantLanguage": "This device can’t write down {language} yet", // en
+  "voice.cantLanguagePhone": "This phone can’t write down {language} yet", // en
+  "voice.noWords": "No words were heard in this voice message.", // en
+  "voice.tooLong": "This voice message is too long to write down on this phone.", // en
+  "voice.needsMicrophone": "Android lets Parley write down voice messages only with the microphone permission.", // en
+  "voice.transcribeFailed": "This voice message couldn’t be written down. Try again in a moment.", // en
+  "forward.viralOff": "In this group, only admins can share messages forwarded many times", // en
+  "forward.viralOffShort": "Only admins can share this here", // en
+  "preview.product": "Item", // en
+  "preview.productNamed": "Item · {name}", // en
+  "business.headerLine": "{category} · {seen}", // en
+  "business.greetingNote": "From {name}’s business profile, shown by your app. It isn’t a message, so nothing in your chat changes.", // en
+  "business.awayTitle": "{name} is away", // en
+  "business.awayHide": "Hide", // en
+  "business.asking": "Asking about", // en
+  "business.product.view": "View", // en
+  "business.quick.list": "Quick replies", // en
+  "business.quick.manage": "Manage", // en
+  "business.attach": "Catalogue", // en
+  "business.sendTitle": "Send an item", // en
+  "business.sendEmpty": "Your catalogue is empty. Add items in Settings, under Business tools.", // en
+  "business.sendOpen": "Open Business tools", // en
+  "business.sendFailed": "Your catalogue didn’t load. Try again.", // en
 };

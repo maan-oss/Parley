@@ -170,4 +170,15 @@ export const ja: Translation<typeof en> = {
   "translate.same": "このメッセージはすでに{language}です。",
   "translate.autoTitle": "新しいメッセージを翻訳",
   "translate.autoText": "このチャットで他の人から届くメッセージは、届いたときに{language}で表示されます。翻訳が見えるのはあなただけです。",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

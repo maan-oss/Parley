@@ -334,4 +334,11 @@ export const th: Translation<typeof en> = {
   "select.unfavourited_one": "นำ {count} แชทออกจากรายการโปรดแล้ว",
   "select.unfavourited_other": "นำ {count} แชทออกจากรายการโปรดแล้ว",
   "alert.reacted": "แสดงปฏิกิริยาต่อข้อความของคุณ",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

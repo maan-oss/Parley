@@ -39,6 +39,9 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
     case "payment":
       // The amount and note are sealed: an open tab shows them, and the server's push says "Payment".
       return paymentLine(m, lang);
+    case "product":
+      // A catalogue item's name is sealed in its card: an open tab shows it, and the server's push says "Item".
+      return m.meta.product?.name ? t(lang, "thread.preview.productNamed", { name: m.meta.product.name }) : t(lang, "thread.preview.product");
     case "system":
       // "Ada added you", in the reader's language (lib/notices.ts).
       return systemText(m, lang);

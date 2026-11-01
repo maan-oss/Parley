@@ -9,7 +9,9 @@ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRe
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Smile, Trash2, VideoOff, X, type LucideIcon, Tag } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { quickMatches, type QuickReply } from "@/lib/business";
+import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
 import dynamic from "next/dynamic";
 import { motionClipOf } from "@/lib/media/motion-photo";
@@ -108,6 +110,7 @@ const ATTACH_TONES: Record<string, string> = {
   poll: "#b98300",
   event: "#e0434a",
   payment: "#0e8a62",
+  catalogue: "#c2541d",
   schedule: "#0f8577",
 };
 
@@ -121,6 +124,55 @@ function AttachIcon({ item, large }: { item: AttachItem; large: boolean }) {
     >
       <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
     </span>
+  );
+}
+
+// A business's quick replies over the box, as the @ list is: each one's shortcut and its words. Picking one puts its words in
+// the box (Composer, chooseQuick); Manage opens them in Settings.
+function QuickList({ id, options, active, onHover, onPick, onManage }: { id: string; options: QuickReply[]; active: string | null; onHover: (index: number) => void; onPick: (reply: QuickReply) => void; onManage: () => void }) {
+  const { t } = useI18n();
+  return (
+    <motion.div
+      data-quick-list
+      className="absolute inset-x-0 bottom-full z-30 mb-2 md:end-auto md:w-[400px]"
+      initial={{ opacity: 0, y: 10, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+      transition={spring}
+    >
+      <div className="menu-surface overflow-hidden rounded-[22px]">
+        <div className="flex items-center justify-between gap-3 ps-4 pe-2 pt-2 pb-0.5">
+          <span className="flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+            <Zap size={12} aria-hidden /> {t("thread.business.quick.list")}
+          </span>
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={onManage}
+            className="hit-area relative rounded-full px-2 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.06]"
+          >
+            {t("thread.business.quick.manage")}
+          </button>
+        </div>
+        <ul id={id} role="listbox" aria-label={t("thread.business.quick.list")} className="max-h-[268px] overflow-y-auto overscroll-contain p-1.5 pt-1">
+          {options.map((r, i) => (
+            <li
+              key={r.id}
+              id={`${id}-${r.id}`}
+              role="option"
+              aria-selected={active === r.id}
+              onMouseDown={(e) => e.preventDefault()}
+              onMouseEnter={() => onHover(i)}
+              onClick={() => onPick(r)}
+              className={cn("flex min-h-11 cursor-pointer flex-col justify-center rounded-2xl px-3 py-2 transition-colors", active === r.id ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.05]")}
+            >
+              <span dir="ltr" className="self-start font-mono text-[13.5px] leading-tight font-semibold">/{r.shortcut}</span>
+              <span dir="auto" className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{r.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.div>
   );
 }
 
@@ -259,7 +311,15 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment" | "catalogue">(null);
+  // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
+  // with the next words, sealed in the message.
+  const ask = useAsk(chat.id);
+  const withAsk = (meta: Meta | undefined): Meta | undefined => (ask && !broadcast ? { ...(meta ?? {}), product: ask } : meta);
+  // A business's quick replies: "/" at the start of the box lists them, and picking one puts its words in the box. The list
+  // stays away for words it was closed on (Escape), until they change.
+  const [quickClosed, setQuickClosed] = useState<string | null>(null);
+  const [quickIndex, setQuickIndex] = useState(0);
   // The document scanner, open (Scan in the attach menu).
   const [scanning, setScanning] = useState(false);
   // Bumped when a message is booked or changed from the bar, so the bar reloads its list.
@@ -724,6 +784,23 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     return found.mentions.length || found.mentionAll ? { ...(found.mentions.length ? { mentions: found.mentions } : {}), ...(found.mentionAll ? { mentionAll: true } : {}) } : undefined;
   };
 
+  // ----- Quick replies: a business's saved answers, listed by "/" at the start of the box -----
+
+  const quickOptions: QuickReply[] = state.me.business && !editing ? quickMatches(state.settings.quickReplies ?? [], text) : [];
+  const quickOpen = quickOptions.length > 0 && quickClosed !== text && !mentionOpen;
+  const activeQuick = quickOpen ? quickOptions[Math.min(quickIndex, quickOptions.length - 1)] : null;
+  // The reply's words take the place of the "/": they go when the person sends them, sealed like anything typed.
+  const chooseQuick = (r: QuickReply) => {
+    setQuickIndex(0);
+    onTextChange(r.text, false);
+    placeCaret(caretAfter, r.text.length);
+  };
+
+  // Asking about an item puts the person straight into the box, as Reply does.
+  useEffect(() => {
+    if (ask) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
+  }, [ask]);
+
   const submit = () => {
     const body = text.trim();
     if (!body) return;
@@ -734,8 +811,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       onCancelEdit();
     } else {
       const from = taRef.current ? textOrigin(taRef.current) : null;
-      const sent = sendTo({ kind: "text", body, meta: mentionsFor(body), replyToId: reply });
+      const sent = sendTo({ kind: "text", body, meta: withAsk(mentionsFor(body)), replyToId: reply });
       if (sent) armText(sent, from);
+      if (sent && ask) setAsk(chat.id, null);
       // The box's placeholder waits until the words have lifted out of it, then fades back in (lib/send-flight.ts lets it
       // back; the timer is a fallback).
       const ta = taRef.current;
@@ -761,7 +839,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     if (!body) return false;
     let res: Awaited<ReturnType<typeof scheduleSend>>;
     try {
-      res = await scheduleSend(chat.id, withQuote({ kind: "text", body, meta: mentionsFor(body), replyToId: reply }), sendAt);
+      res = await scheduleSend(chat.id, withQuote({ kind: "text", body, meta: withAsk(mentionsFor(body)), replyToId: reply }), sendAt);
     } catch {
       toast(t("errors.sync.offline"));
       return false;
@@ -773,6 +851,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     setText("");
     setMention(null);
     onCancelReply();
+    if (ask) setAsk(chat.id, null);
     window.clearTimeout(draftTimer.current);
     if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
     setBookings((n) => n + 1);
@@ -1158,6 +1237,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
     { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
     { key: "payment", label: t("thread.pay.attach"), icon: IndianRupee, run: () => setSheet("payment") },
+    // A business sends an item from its catalogue as a card (business-view.tsx).
+    ...(state.me.business ? [{ key: "catalogue", label: t("thread.business.attach"), icon: ShoppingBag, run: () => setSheet("catalogue") }] : []),
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
   // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
@@ -1228,6 +1309,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           />
         )}
       </AnimatePresence>
+
+      {/* A business's away note, while it is closed or away (business-view.tsx). Made here from its profile; nothing is sent. */}
+      {!broadcast && <AwayBar chat={chat} />}
 
       {!broadcast && <ScheduledBar chatId={chat.id} refreshKey={bookings} />}
 
@@ -1308,6 +1392,43 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         )}
       </AnimatePresence>
 
+      {/* The item being asked about, as the reply bar shows a message: the seller's colour, the item's name and price, and its
+          picture. It goes with the next words. */}
+      <AnimatePresence initial={false}>
+        {ask && !editing && !broadcast && (
+          <motion.div
+            key={`ask-${ask.id}`}
+            initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
+            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            transition={spring}
+          >
+            <div data-ask-bar className="glass-strong mb-2 flex items-center gap-3 overflow-hidden rounded-2xl py-2 ps-3 pe-2">
+              <span className="h-10 w-[3px] shrink-0 rounded-full" style={{ background: hueGradient(ask.seller === state.me.id ? state.me.hue : (state.users[ask.seller]?.hue ?? 0)) }} />
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold">
+                  <ShoppingBag size={12} className="shrink-0" aria-hidden /> {t("thread.business.asking")}
+                </p>
+                <p className="flex min-w-0 items-center gap-1 text-[13px] text-muted-foreground">
+                  <span dir="auto" className="truncate">{ask.name}</span>
+                  <span aria-hidden>·</span>
+                  <PriceText price={ask.price} currency={ask.currency} className="shrink-0 tabular-nums" />
+                </p>
+              </div>
+              {ask.photo && <ItemPicture src={ask.photo} className="size-10 shrink-0 rounded-[9px]" iconSize={16} />}
+              <button
+                type="button"
+                aria-label={t("common.cancel")}
+                onClick={() => setAsk(chat.id, null)}
+                className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* The dock: the attach button, the message pill, and the menus that open from them. It is its own layer above
           the scheduled list and the reply bar, so a menu opening from it covers them rather than hiding behind them. */}
       <div data-composer-dock className="relative z-20">
@@ -1356,6 +1477,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 })}
               </ul>
             </motion.div>
+          )}
+          {quickOpen && (
+            <QuickList
+              key="quick"
+              id={`quick-${chat.id}`}
+              options={quickOptions}
+              active={activeQuick?.id ?? null}
+              onHover={setQuickIndex}
+              onPick={chooseQuick}
+              onManage={() => router.push("/settings/business")}
+            />
           )}
           {/* On a phone the chat dims a little under an open panel, and a tap on it closes the panel. Lighter under the
               emoji panel, which is open while writing. */}
@@ -1550,10 +1682,30 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   onFocus={() => {
                     if (!desktop && panel) setPanel(null);
                   }}
-                  aria-autocomplete={isGroup ? "list" : undefined}
-                  aria-controls={mentionOpen ? `mentions-${chat.id}` : undefined}
-                  aria-activedescendant={activeMention ? `mention-${chat.id}-${activeMention.id}` : undefined}
+                  aria-autocomplete={isGroup || state.me.business ? "list" : undefined}
+                  aria-controls={mentionOpen ? `mentions-${chat.id}` : quickOpen ? `quick-${chat.id}` : undefined}
+                  aria-activedescendant={activeMention ? `mention-${chat.id}-${activeMention.id}` : activeQuick ? `quick-${chat.id}-${activeQuick.id}` : undefined}
                   onKeyDown={(e) => {
+                    // The quick replies list: arrows move, Enter or Tab picks, Escape closes it for these words.
+                    if (quickOpen) {
+                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        const n = quickOptions.length;
+                        setQuickIndex((i) => (Math.min(i, n - 1) + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
+                        return;
+                      }
+                      if ((e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) || e.key === "Tab") {
+                        e.preventDefault();
+                        if (activeQuick) chooseQuick(activeQuick);
+                        return;
+                      }
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setQuickClosed(text);
+                        return;
+                      }
+                    }
                     // The @ list: arrows move, Enter or Tab picks, Escape closes it.
                     if (mentionOpen) {
                       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -1600,6 +1752,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                     } else if (e.key === "Escape" && replyTo) {
                       e.preventDefault();
                       onCancelReply();
+                    } else if (e.key === "Escape" && ask) {
+                      e.preventDefault();
+                      setAsk(chat.id, null);
                     }
                   }}
                   placeholder={editing ? t("thread.composer.editPlaceholder") : t("thread.composer.placeholder")}
@@ -1723,6 +1878,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         }}
       />
       {!broadcast && <PaymentSheet open={sheet === "payment"} onClose={() => setSheet(null)} chat={chat} onSend={(meta) => sendTo({ kind: "payment", meta })} />}
+      {!broadcast && !!state.me.business && (
+        <SendItemSheet
+          open={sheet === "catalogue"}
+          onClose={() => setSheet(null)}
+          onSend={(product) => {
+            // A card, sealed like any message: the server never reads which item it is.
+            sendTo({ kind: "product", body: "", meta: { product }, replyToId: reply });
+            onCancelReply();
+          }}
+        />
+      )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
       <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(blob) => void sendMadeSticker(blob)} />

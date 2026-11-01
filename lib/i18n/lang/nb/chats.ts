@@ -334,4 +334,11 @@ export const nb: Translation<typeof en> = {
   "select.unfavourited_one": "{count} chat er fjernet fra favoritter",
   "select.unfavourited_other": "{count} chatter er fjernet fra favoritter",
   "alert.reacted": "Reagerte på meldingen din",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

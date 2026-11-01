@@ -334,4 +334,11 @@ export const si: Translation<typeof en> = {
   "select.unfavourited_one": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
   "select.unfavourited_other": "චැට් {count} ක් ප්‍රියතම වලින් ඉවත් කළා",
   "alert.reacted": "ඔබේ පණිවිඩයට ප්‍රතික්‍රියා කළා",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

@@ -410,4 +410,24 @@ export const fi: Translation<typeof en> = {
   "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
   "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
   "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
+  "meet.translateUnknown": "Parley couldn’t tell which language this message is in.", // en
+  "meet.translateNotHere": "This device can’t translate this message’s language yet.", // en
+  "business.off": "Turn on Business tools first, in Settings.", // en
+  "business.categoryUnavailable": "Pick one of the categories in the list.", // en
+  "business.textTooLong": "That’s longer than this field allows ({max} characters).", // en
+  "business.websiteInvalid": "That web address doesn’t look right. Write it like shop.example.com.", // en
+  "business.emailInvalid": "That email address doesn’t look right.", // en
+  "business.hoursInvalid": "Those opening hours couldn’t be saved. Check each day’s times.", // en
+  "business.itemName": "Give the item a name.", // en
+  "business.itemsFull": "A catalogue can hold {max} items. Remove one to add another.", // en
+  "business.priceInvalid": "Write the price as a number, like 250 or 99.50.", // en
+  "business.currencyUnavailable": "Pick one of the currencies in the list.", // en
+  "business.photosTooMany": "An item can have up to {max} photos.", // en
+  "business.photoMissing": "A photo didn’t finish uploading. Add it again.", // en
+  "business.linkInvalid": "That link doesn’t look right. Write it like shop.example.com/item.", // en
+  "business.itemGone": "That item isn’t in the catalogue any more.", // en
+  "business.notBusiness": "This account doesn’t have a business profile.", // en
+  "business.labelsTooMany": "You can have up to {max} labels.", // en
+  "business.labelUnavailable": "That label couldn’t be saved. Check its name.", // en
+  "business.quickRepliesInvalid": "Those quick replies couldn’t be saved. Each needs a shortcut of its own and some words.", // en
 };

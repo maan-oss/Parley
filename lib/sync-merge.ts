@@ -120,6 +120,10 @@ export function mergeDelta(state: State, opened: OpenedDelta, now: number): Stat
   }
   // `me` and the people list carry the same person: a newer copy in the people list brings `me` up to date too.
   const meUser = delta.users?.set.find((u) => u.id === next.me.id);
-  if (meUser && !delta.one?.me) next.me = { ...next.me, ...meUser, isMe: true };
+  if (meUser && !delta.one?.me) {
+    next.me = { ...next.me, ...meUser, isMe: true };
+    // A business profile that was turned off is missing from the newer copy, so it goes here too (lib/ops.ts, upsertUsers).
+    if (meUser.business === undefined) delete next.me.business;
+  }
   return next;
 }

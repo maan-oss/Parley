@@ -11,7 +11,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
+  Settings as SettingsIcon, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -90,7 +90,9 @@ const loadMeet = () => import("./meet-editors");
 const loadDeviceLink = () => import("./device-link");
 const loadQr = () => import("./qr-code");
 const loadFamily = () => import("./family");
+const loadBusiness = () => import("./business-tools");
 const PaymentsSettings = dynamic(() => loadPayments().then((m) => m.PaymentsSettings));
+const BusinessSettings = dynamic(() => loadBusiness().then((m) => m.BusinessSettings));
 const ManageStorage = dynamic(() => loadStorage().then((m) => m.ManageStorage));
 const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
 const FamilySettings = dynamic(() => loadFamily().then((m) => m.FamilySettings));
@@ -102,7 +104,7 @@ function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet
 function QrCodeSheet(props: ComponentProps<typeof Qr.QrCodeSheet>) {
   return useLatch(props.open) ? <LazyQr {...props} /> : null;
 }
-const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments(), loadFamily()]);
+const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments(), loadFamily(), loadBusiness()]);
 
 // ----- Shared helpers -----
 
@@ -208,6 +210,14 @@ function SettingsHome({ selected }: { selected?: string }) {
             {row("privacy", Lock, t("settings.home.privacySub"))}
             {row("meet", Compass, t("meet.section.sub"))}
             {row("family", ShieldHouse, familySubtitle(state.family, t))}
+          </Group>
+          {/* Business tools: free for every shop, so it sits with the account rows rather than behind a separate app. */}
+          <Group>
+            {row(
+              "business",
+              Store,
+              state.me.business ? t("settings.home.businessOn", { category: t(`settings.business.category.${state.me.business.category}`) }) : t("settings.home.businessSub"),
+            )}
           </Group>
           <Group>
             {row("chats", MessageCircle, t("settings.home.chatsSub"))}
@@ -393,6 +403,8 @@ function SectionBody({ section }: { section: string }) {
       return <StorageSection />;
     case "payments":
       return <PaymentsSettings />;
+    case "business":
+      return <BusinessSettings />;
     case "help":
       return <HelpSection />;
     default:

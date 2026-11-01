@@ -348,4 +348,11 @@ export const ro: Translation<typeof en> = {
   "select.unfavourited_other": "{count} de conversații eliminate din favorite",
   "select.unfavourited_few": "{count} conversații eliminate din favorite",
   "alert.reacted": "A reacționat la mesajul dumneavoastră",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

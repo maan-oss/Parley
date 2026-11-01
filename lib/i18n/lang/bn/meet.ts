@@ -170,4 +170,15 @@ export const bn: Translation<typeof en> = {
   "translate.same": "এই মেসেজটি ইতিমধ্যে {language}-এ আছে।",
   "translate.autoTitle": "নতুন মেসেজ অনুবাদ করুন",
   "translate.autoText": "এই চ্যাটে অন্যদের মেসেজ আসার সাথে সাথে {language}-এ দেখাবে। অনুবাদ শুধু আপনিই দেখেন।",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

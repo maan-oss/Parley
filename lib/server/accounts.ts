@@ -4,6 +4,7 @@ import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
 import { listedBy, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
 import { dropSessions, isOnline } from "./bus";
+import { businessCards } from "./business";
 import type { User, Visibility } from "../types";
 
 export const SESSION_COOKIE = "parley_session";
@@ -55,6 +56,9 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
   const seen = self || (await may(privacy.lastSeen));
   // Someone who hides their own last seen doesn't see anyone else's either.
   const reciprocal = !self && (await docPrivacy(viewerId)).lastSeen === "nobody";
+  // A business profile is public, as "everyone" is: only someone the business has blocked doesn't get it.
+  const business = (await businessCards([targetId])).get(targetId);
+  const showBusiness = !!business && (self || (await may("everyone")));
   return {
     id: row.id,
     name: row.name,
@@ -69,6 +73,7 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
     isMe: self,
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
+    ...(showBusiness ? { business } : {}),
   };
 }
 
@@ -79,12 +84,13 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   const ids = [...new Set(targetIds)];
   if (ids.length === 0) return [];
   const others = ids.filter((id) => id !== viewerId);
-  const [rows, privacy, blockedBy, listing] = await Promise.all([
+  const [rows, privacy, blockedBy, listing, businesses] = await Promise.all([
     all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, banner, last_seen FROM users WHERE id = ANY(?::text[])", [ids]),
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
     others.length ? listedBy(viewerId) : [],
+    businessCards(ids),
   ]);
   const byId = new Map(rows.map((r) => [r.id, r]));
   const blocked = new Set(blockedBy.map((r) => r.user_id));
@@ -101,6 +107,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
     const may = (rule: Visibility) => self || (rule !== "nobody" && !blocked.has(id) && (rule === "everyone" || listed.has(id)));
     const seen = may(rules.lastSeen);
     const photoOk = may(rules.photo);
+    const business = may("everyone") ? businesses.get(id) : undefined;
     out.push({
       id: row.id,
       name: row.name,
@@ -114,6 +121,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       lastSeen: self || !seen || (!self && reciprocal) ? null : row.last_seen,
       isMe: self,
       ...(row.id.startsWith("gu_") ? { guest: true } : {}),
+      ...(business ? { business } : {}),
     });
   }
   return out;

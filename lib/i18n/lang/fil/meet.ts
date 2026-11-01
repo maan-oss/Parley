@@ -170,4 +170,15 @@ export const fil: Translation<typeof en> = {
   "translate.same": "Nasa {language} na ang mensaheng ito.",
   "translate.autoTitle": "Isalin ang mga bagong mensahe",
   "translate.autoText": "Lalabas sa {language} ang mga mensahe ng iba sa chat na ito pagdating nila. Ikaw lang ang makakakita ng salin.",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

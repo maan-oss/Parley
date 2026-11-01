@@ -949,4 +949,143 @@ export const hu: Translation<typeof en> = {
   "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
   "family.meetOff.title": "Meet people is off", // en
   "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
+  "chats.voiceTranscriptsNoteLocal": "Your voice messages are written down on this device. The recording doesn’t leave it.", // en
+  "chats.voiceTranscriptsNoteSoon": "This browser can write {language} down on this device once it has downloaded it, which starts with your next voice message. Until then, its speech service hears each recording: Chrome sends it to Google, and Edge to Microsoft.", // en
+  "chats.voiceTranscriptsNoteService": "To write a voice message down, this browser’s speech service hears the recording: Chrome sends it to Google, and Edge to Microsoft.", // en
+  "chats.voiceTranscriptsNoteNone": "This browser can’t write voice messages down, so they’re sent without words.", // en
+  "section.business": "Business tools", // en
+  "home.businessSub": "Profile, hours, catalogue, labels", // en
+  "home.businessOn": "On · {category}", // en
+  "business.introTitle": "Parley for business", // en
+  "business.introBody": "Everything a small shop needs, free: a business profile, opening hours, greeting and away notes, quick replies, labels and a catalogue. No fees per message, no ads, and your chats stay end-to-end encrypted.", // en
+  "business.account": "Business account", // en
+  "business.accountOn": "Customers see your business profile and the Business mark", // en
+  "business.accountOff": "Turn on to use the tools below", // en
+  "business.turnedOn": "Business tools are on", // en
+  "business.turnedOff": "Business tools are off. Your profile is kept for when you turn them back on.", // en
+  "business.cantLoad": "Business tools didn’t load. Check your connection and try again.", // en
+  "business.profileTitle": "Business profile", // en
+  "business.profileNote": "Your business profile is public: anyone on Parley who can see you can read it, as they can your name and photo.", // en
+  "business.category": "Category", // en
+  "business.description": "Description", // en
+  "business.descriptionHint": "What you sell or do, in a line or two", // en
+  "business.address": "Address", // en
+  "business.addressHint": "Where customers can find you", // en
+  "business.website": "Website", // en
+  "business.websiteHint": "shop.example.com", // en
+  "business.email": "Email", // en
+  "business.emailHint": "orders@example.com", // en
+  "business.notSet": "Not set", // en
+  "business.saved": "Saved", // en
+  "business.hoursTitle": "Opening hours", // en
+  "business.hoursRow": "Hours", // en
+  "business.hoursNone": "Not set, so customers never see you as closed", // en
+  "business.hoursSummary": "{state} · {when}", // en
+  "business.hoursSetHint": "While you’re closed, your away note shows by itself.", // en
+  "business.hoursZone": "Time zone", // en
+  "business.hoursZoneHint": "Your hours are kept in this time zone, so customers anywhere see when you’re open.", // en
+  "business.hoursOpen": "Opens", // en
+  "business.hoursClose": "Closes", // en
+  "business.hoursOpenOn": "Opens on {day}", // en
+  "business.hoursCloseOn": "Closes on {day}", // en
+  "business.hoursAllDay": "Open 24 hours", // en
+  "business.hoursClosed": "Closed", // en
+  "business.hoursDay": "Open on {day}", // en
+  "business.hoursPastMidnight": "Closes after midnight", // en
+  "business.hoursSaved": "Opening hours saved", // en
+  "business.hoursCleared": "Opening hours removed", // en
+  "business.hoursRemove": "Remove opening hours", // en
+  "business.hoursNoneOpen": "Open at least one day, or remove your opening hours.", // en
+  "business.notesTitle": "Messages to customers", // en
+  "business.notesNote": "These show in your customers’ own app. Nothing is sent as a message, so your chats stay end-to-end encrypted.", // en
+  "business.greeting": "Greeting", // en
+  "business.greetingSub": "Shows at the top of a new chat with you", // en
+  "business.greetingPlaceholder": "Hi! Thanks for getting in touch. How can we help?", // en
+  "business.away": "Away note", // en
+  "business.awaySub": "Shows above the message box while you’re closed", // en
+  "business.awayPlaceholder": "We’re closed right now. We’ll reply as soon as we open.", // en
+  "business.awayNow": "Away now", // en
+  "business.awayNowSub": "Show your away note now, whatever your hours say", // en
+  "business.awayNowNeedsNote": "Write an away note first, then turn on Away now.", // en
+  "business.toolsTitle": "Tools", // en
+  "business.quickReplies": "Quick replies", // en
+  "business.quickRepliesSub": "Type / in a chat to use one", // en
+  "business.labels": "Labels", // en
+  "business.labelsSub": "Sort your chats: New customer, Paid…", // en
+  "business.catalogue": "Catalogue", // en
+  "business.catalogueSub": "Show what you sell, and send it into any chat", // en
+  "business.preview": "See your profile as customers do", // en
+  "business.previewTitle": "Your business profile", // en
+  "business.free": "Free for every business. No fees per message, no paid badges, no ads.", // en
+  "business.category.shop": "Shop", // en
+  "business.category.food": "Food and drink", // en
+  "business.category.grocery": "Grocery", // en
+  "business.category.clothing": "Clothing and shoes", // en
+  "business.category.beauty": "Beauty, salon and spa", // en
+  "business.category.health": "Health and medical", // en
+  "business.category.education": "Education and tuition", // en
+  "business.category.professional": "Professional services", // en
+  "business.category.home": "Home services and repairs", // en
+  "business.category.auto": "Cars and bikes", // en
+  "business.category.travel": "Travel and hotels", // en
+  "business.category.events": "Events and photography", // en
+  "business.category.tech": "Phones, computers and electronics", // en
+  "business.category.other": "Other business", // en
+  "business.quick.title": "Quick replies", // en
+  "business.quick.empty": "No quick replies yet. Save the answers you give most, then type / in any chat to send one.", // en
+  "business.quick.add": "New quick reply", // en
+  "business.quick.edit": "Edit quick reply", // en
+  "business.quick.shortcut": "Shortcut", // en
+  "business.quick.shortcutHint": "Letters and numbers, no spaces", // en
+  "business.quick.text": "Reply", // en
+  "business.quick.delete": "Delete quick reply", // en
+  "business.quick.taken": "Another quick reply already has this shortcut.", // en
+  "business.quick.limit": "You can save up to {max} quick replies.", // en
+  "business.quick.defaultThanks": "Thank you for your order! We’ll let you know as soon as it’s ready.", // en
+  "business.quick.defaultShortcut": "thanks", // en
+  "business.quick.saved": "Quick reply saved", // en
+  "business.quick.deleted": "Quick reply deleted", // en
+  "business.labels.title": "Labels", // en
+  "business.labels.hint": "Put labels on chats from a chat’s menu or its info, then filter by them in Chats.", // en
+  "business.labels.add": "New label", // en
+  "business.labels.edit": "Edit label", // en
+  "business.labels.name": "Label name", // en
+  "business.labels.color": "Colour", // en
+  "business.labels.colorName": "Colour {n}", // en
+  "business.labels.delete": "Delete label", // en
+  "business.labels.deleteTitle": "Delete this label?", // en
+  "business.labels.deleteBody": "It comes off every chat it’s on. The chats stay as they are.", // en
+  "business.labels.chats_one": "{count} chat", // en
+  "business.labels.chats_other": "{count} chats", // en
+  "business.labels.limit": "You can have up to {max} labels.", // en
+  "business.labels.empty": "No labels yet.", // en
+  "business.labels.default.newCustomer": "New customer", // en
+  "business.labels.default.newOrder": "New order", // en
+  "business.labels.default.pendingPayment": "Pending payment", // en
+  "business.labels.default.paid": "Paid", // en
+  "business.labels.default.orderComplete": "Order complete", // en
+  "business.items.title": "Catalogue", // en
+  "business.items.empty": "Add what you sell: a photo, a name and a price. Customers see it on your profile, and you can send any item into a chat.", // en
+  "business.items.add": "Add item", // en
+  "business.items.edit": "Edit item", // en
+  "business.items.count": "{count} of {max}", // en
+  "business.items.photos": "Photos", // en
+  "business.items.addPhoto": "Add photo", // en
+  "business.items.removePhoto": "Remove photo", // en
+  "business.items.photosHint": "Up to {max} photos. The first one shows in your catalogue.", // en
+  "business.items.name": "Name", // en
+  "business.items.price": "Price", // en
+  "business.items.priceHint": "Leave empty to show no price", // en
+  "business.items.currency": "Currency", // en
+  "business.items.description": "Description", // en
+  "business.items.link": "Link", // en
+  "business.items.linkHint": "A web page for this item, if it has one", // en
+  "business.items.delete": "Remove from catalogue", // en
+  "business.items.deleteTitle": "Remove this item?", // en
+  "business.items.deleteBody": "It goes from your catalogue. Cards you’ve already sent stay in their chats.", // en
+  "business.items.saved": "Item saved", // en
+  "business.items.removed": "Item removed", // en
+  "business.items.uploading": "Adding photo…", // en
+  "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.", // en
+  "business.items.photoFailed": "That photo couldn’t be added. Try another one.", // en
 };

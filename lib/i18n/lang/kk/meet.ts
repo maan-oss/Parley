@@ -170,4 +170,15 @@ export const kk: Translation<typeof en> = {
   "translate.same": "Бұл хабар бұрыннан {language} тілінде.",
   "translate.autoTitle": "Жаңа хабарларды аудару",
   "translate.autoText": "Осы чаттағы басқалардың хабарлары келген сайын {language} тілінде көрсетіледі. Аударманы тек сіз көресіз.",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

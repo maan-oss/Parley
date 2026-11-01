@@ -334,4 +334,11 @@ export const fil: Translation<typeof en> = {
   "select.unfavourited_one": "Naalis sa mga paborito ang {count} chat",
   "select.unfavourited_other": "Naalis sa mga paborito ang {count} chat",
   "alert.reacted": "Nag-react sa mensahe mo",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

@@ -170,4 +170,15 @@ export const th: Translation<typeof en> = {
   "translate.same": "ข้อความนี้เป็นภาษา{language}อยู่แล้ว",
   "translate.autoTitle": "แปลข้อความใหม่อัตโนมัติ",
   "translate.autoText": "ข้อความจากผู้อื่นในแชทนี้จะแสดงเป็นภาษา{language}เมื่อได้รับ เฉพาะคุณเท่านั้นที่เห็นคำแปล",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };

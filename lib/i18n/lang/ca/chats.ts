@@ -343,4 +343,11 @@ export const ca: Translation<typeof en> = {
   "select.unfavourited_other": "{count} xats trets de preferits",
   "select.unfavourited_many": "{count} de xats trets de preferits",
   "alert.reacted": "Ha reaccionat al seu missatge",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

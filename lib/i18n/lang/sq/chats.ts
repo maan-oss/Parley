@@ -334,4 +334,11 @@ export const sq: Translation<typeof en> = {
   "select.unfavourited_one": "{count} bisedë u hoq nga të preferuarat",
   "select.unfavourited_other": "{count} biseda u hoqën nga të preferuarat",
   "alert.reacted": "Reagoi ndaj mesazhit tuaj",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

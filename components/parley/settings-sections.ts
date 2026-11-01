@@ -6,6 +6,7 @@ export const SECTION_TITLES: Record<string, Key> = {
   privacy: "settings.section.privacy",
   meet: "meet.section.title",
   family: "settings.section.family",
+  business: "settings.section.business",
   devices: "settings.section.devices",
   chats: "settings.section.chats",
   notifications: "settings.section.notifications",

@@ -373,4 +373,11 @@ export const ga: Translation<typeof en> = {
   "select.unfavourited_few": "Baineadh {count} chomhrá de na ceanáin",
   "select.unfavourited_many": "Baineadh {count} gcomhrá de na ceanáin",
   "alert.reacted": "Rinne frithghníomh ar do theachtaireacht",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

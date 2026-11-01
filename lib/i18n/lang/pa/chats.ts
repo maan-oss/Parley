@@ -334,4 +334,11 @@ export const pa: Translation<typeof en> = {
   "select.unfavourited_one": "{count} ਚੈਟ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈ",
   "select.unfavourited_other": "{count} ਚੈਟਾਂ ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਈਆਂ",
   "alert.reacted": "ਤੁਹਾਡੇ ਸੁਨੇਹੇ 'ਤੇ ਰਿਐਕਟ ਕੀਤਾ",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

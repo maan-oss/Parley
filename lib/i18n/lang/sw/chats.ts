@@ -334,4 +334,11 @@ export const sw: Translation<typeof en> = {
   "select.unfavourited_one": "Mazungumzo {count} yameondolewa kwenye vipendwa",
   "select.unfavourited_other": "Mazungumzo {count} yameondolewa kwenye vipendwa",
   "alert.reacted": "Amejibu ujumbe wako",
+  "labels.on": "Labels: {names}", // en
+  "labels.menu": "Label chat", // en
+  "labels.sheetTitle": "Label chat", // en
+  "labels.sheetHint": "Tick the labels this chat should have.", // en
+  "labels.none": "You don’t have any labels yet. Make one, then put it on this chat.", // en
+  "labels.new": "New label", // en
+  "labels.saved": "Labels saved", // en
 };

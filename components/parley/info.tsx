@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, Server, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, type LucideIcon,
 } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
@@ -43,6 +43,8 @@ import { ScheduleSheet } from "./schedule";
 import { EditablePhoto, bannerTone } from "./profile-photo";
 import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
 import { AddToFolderSheet } from "./folders";
+import { LabelChatSheet, LabelDot } from "./labels";
+import { BusinessDetails, BusinessPill } from "./business-view";
 import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
 import { useI18n } from "./i18n";
@@ -94,6 +96,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [addTarget, setAddTarget] = useState<User | null>(null);
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
+  const [labelOpen, setLabelOpen] = useState(false);
   // The member whose tag is being set.
   const [tagFor, setTagFor] = useState<Id | null>(null);
   const [allCommon, setAllCommon] = useState(false);
@@ -166,6 +169,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const language = nativeName(translationTarget(state));
   // A person's banner, as their privacy lets this viewer see it. A group has none: its band takes the group's colour.
   const banner = partner?.banner || (selfChat ? state.me.banner : "") || "";
+  // This chat's labels, when this person runs a business (labels.tsx).
+  const chatLabels = (state.labels ?? []).filter((l) => l.chatIds.includes(chat.id));
 
   // Groups in common with the person, newest first. Locked groups stay out until Locked chats are open.
   const commonGroups = partner ? groupsInCommon(state, partner.id, lockedOpen) : [];
@@ -189,6 +194,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
     ...(canExport ? [{ key: "export", label: t("info.export"), icon: Download, onSelect: () => decisions.exportChat(chat) }] : []),
     ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderInput, onSelect: () => setFolderOpen(true) }]),
+    ...(state.me.business && !chat.locked && !chat.exited ? [{ key: "labels", label: t("chats.labels.menu"), icon: Tags, onSelect: () => setLabelOpen(true) }] : []),
     { key: "clear", label: t("info.clear.action"), icon: Eraser, danger: true, divider: true, onSelect: () => decisions.clear(chat) },
   ];
 
@@ -400,6 +406,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               : ""}
         </p>
         {partner && <p suppressHydrationWarning className="-mt-0.5 text-[12.5px] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
+        {partner?.business && <BusinessPill card={partner.business} />}
         {community && (
           <Link href={`/communities/${community.id}`} className="glass mt-1.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
             <Users size={14} /> {t("info.partOf", { name: community.name })}
@@ -426,6 +433,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             </div>
           </Group>
         )}
+        {/* A business's public profile: its category and description, hours, address, website and email, and its catalogue. */}
+        {partner?.business && <BusinessDetails user={partner} />}
         {isGroup && (chat.description || (canEditText && !chat.descriptionCipher)) && (
           <Group className="mb-0">
             {chat.description ? (
@@ -493,6 +502,30 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           />
           {!chat.locked && !chat.exited && (
             <Row icon={FolderInput} title={t("chats.folders.addTo")} subtitle={<OneLine>{t("chats.folders.addToRow")}</OneLine>} onClick={() => setFolderOpen(true)} />
+          )}
+          {/* A business's own labels on this chat (labels.tsx). Only the business sees them. */}
+          {state.me.business && !chat.locked && !chat.exited && (
+            <Row
+              icon={Tags}
+              title={t("info.business.labels")}
+              subtitle={
+                <OneLine>
+                  {chatLabels.length ? (
+                    <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      {chatLabels.map((l) => (
+                        <span key={l.id} className="inline-flex items-center gap-1.5">
+                          <LabelDot color={l.color} />
+                          <span dir="auto">{l.name}</span>
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    t("info.business.labelsNone")
+                  )}
+                </OneLine>
+              }
+              onClick={() => setLabelOpen(true)}
+            />
           )}
           <Row icon={BellRing} title={t("info.notify.title")} subtitle={<OneLine>{notifySummary(chat, state.settings, t)}</OneLine>} onClick={() => setNotifyOpen(true)} />
           <Row
@@ -764,6 +797,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       {mute.sheet}
       {decisions.sheets}
       <AddToFolderSheet chatId={folderOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setFolderOpen(false)} />
+      <LabelChatSheet chatId={labelOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setLabelOpen(false)} />
       <PinSheet
         open={pinAsk === "create"}
         onClose={() => setPinAsk(null)}

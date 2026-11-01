@@ -1,6 +1,7 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
 import type { FamilyView } from "./family";
+import type { ChatLabel } from "./business";
 import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
 import { mergeDelta, type OpenedDelta } from "./sync-merge";
@@ -108,6 +109,8 @@ export type Op =
   | { type: "shortcut"; chatId: Id; value: boolean }
   // The whole list of the person's chat folders, as they now stand (the server checks it: lib/folders.ts).
   | { type: "folders"; folders: ChatFolder[] }
+  // The whole list of a business's chat labels, as they now stand (the server checks it, as it does folders).
+  | { type: "labels"; labels: ChatLabel[] }
   // Advanced chat privacy, set for everyone in the chat (the server checks who may change it).
   | { type: "chatPrivacy"; chatId: Id; value: boolean }
   // Whether a group approves new members (the server checks that only its admins change it).
@@ -663,6 +666,9 @@ export function reduce(state: State, op: Op): State {
     case "folders":
       return { ...state, folders: op.folders };
 
+    case "labels":
+      return { ...state, labels: op.labels };
+
     case "chatPrivacy":
       return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, advancedPrivacy: op.value } : c)) };
 
@@ -709,8 +715,14 @@ export function reduce(state: State, op: Op): State {
       let me = state.me;
       for (const u of op.users) {
         const next = { ...(users[u.id] ?? {}), ...u, isMe: u.id === state.me.id };
+        // The server sends a person's business profile whenever they have one, so a card without it means it was turned off
+        // (or the business blocked this viewer): the copy here lets it go rather than keep the old one.
+        if (u.business === undefined) delete next.business;
         users[u.id] = next;
-        if (u.id === state.me.id) me = { ...me, ...u, isMe: true };
+        if (u.id === state.me.id) {
+          me = { ...me, ...u, isMe: true };
+          if (u.business === undefined) delete me.business;
+        }
       }
       // Direct chats show the other person's current name, colour and photo.
       const chats = state.chats.map((c) => {

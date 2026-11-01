@@ -172,4 +172,15 @@ export const cs: Translation<typeof en> = {
   "translate.same": "Tato zpráva je již v jazyce: {language}.",
   "translate.autoTitle": "Překládat nové zprávy",
   "translate.autoText": "Zprávy od ostatních v tomto chatu se budou zobrazovat v jazyce: {language}, jak přijdou. Překlad uvidíte jen vy.",
+  "translate.labelPhone": "Translated to {language} on this phone", // en
+  "translate.labelDevice": "Translated to {language} on this device", // en
+  "translate.labelServer": "Translated to {language} by Parley’s server", // en
+  "translate.downloading": "Getting {language} ready on this device…", // en
+  "translate.downloadingPercent": "Getting {language} ready on this device… {percent}", // en
+  "translate.downloadingPhone": "Getting {language} ready on this phone…", // en
+  "translate.tapToStart": "Translate to {language} on this device", // en
+  "translate.serverTitle": "Translate with Parley’s server?", // en
+  "translate.serverBody": "The message’s words leave this device for translating, and aren’t kept.", // en
+  "translate.serverBodyPhone": "The message’s words leave your phone for translating, and aren’t kept.", // en
+  "translate.notNow": "Not now", // en
 };
