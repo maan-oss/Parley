@@ -1365,3 +1365,83 @@ html[data-reduce-motion="true"] .tick-draw path {
 html[data-reduce-motion="true"] .doc-shimmer {
   animation: none;
 }
+
+/* A PDF page's words (document-viewer.tsx), laid by pdf.js over the drawing where each run of text sits, in see-through
+   letters stretched to the run's width, so a drag or a press-and-hold selects the words seen and copies them. These are
+   pdf.js's own text-layer rules, cut down to what Parley uses. The page sets --total-scale-factor: CSS pixels per point
+   at the size it is shown, so a zoom lays the words out again without pdf.js. */
+.pdf-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: transparent;
+  z-index: 0;
+  /* pdf.js sets the browser's smallest font size here, so tiny print is drawn larger and scaled back down. */
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  /* A press and hold on a phone selects, with the system's own handles and Copy. */
+  -webkit-touch-callout: default;
+}
+.pdf-text :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.pdf-text > :not(.markedContent),
+.pdf-text .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.pdf-text .markedContent {
+  display: contents;
+}
+/* The page is always white paper, so the selection is the same blue in either theme. */
+.pdf-text ::selection {
+  background: rgb(61 109 242 / 0.3);
+  color: transparent;
+}
+.pdf-text br::selection {
+  background: transparent;
+}
+/* Under the words: while a press lasts it covers the whole page, so dragging across a gap between lines doesn't jump the
+   selection back to the top of the page. */
+.pdf-text .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pdf-text.selecting .endOfContent {
+  top: 0;
+}
+/* A page stored turned on its side: pdf.js lays its words out upright and they are turned with it. */
+.pdf-text[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.pdf-text[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.pdf-text[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}

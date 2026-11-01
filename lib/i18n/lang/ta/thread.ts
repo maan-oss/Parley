@@ -748,4 +748,18 @@ export const ta: Translation<typeof en> = {
   "pdf.copyText": "Copy text", // en
   "pdf.textCopied": "Text copied", // en
   "pdf.copyFailed": "Couldn’t copy the text", // en
+  "pdf.find.open": "Find in document", // en
+  "pdf.find.label": "Find in document", // en
+  "pdf.find.placeholder": "Find in document", // en
+  "pdf.find.close": "Close find", // en
+  "pdf.find.next": "Next match", // en
+  "pdf.find.previous": "Previous match", // en
+  "pdf.find.count": "{n} of {count}", // en
+  "pdf.find.countMore": "{n} of {count}+", // en
+  "pdf.find.none": "No matches", // en
+  "pdf.find.searching": "Searching…", // en
+  "pdf.pages.show": "Pages", // en
+  "pdf.pages.page": "Page {n}", // en
+  "pdf.pages.hits_one": "Page {n}, {count} match", // en
+  "pdf.pages.hits_other": "Page {n}, {count} matches", // en
 };
