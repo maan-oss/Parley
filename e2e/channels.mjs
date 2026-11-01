@@ -242,7 +242,10 @@ try {
     await info.getByRole("button", { name: `Remove ${BEN.name} as admin`, exact: true }).click();
     await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).getByRole("button", { name: "Remove", exact: true }).click();
     await A.getByText(`${BEN.name} is no longer an admin`, { exact: true }).waitFor({ timeout: T });
+    // The confirmation goes first; Escape then closes the info sheet under it.
+    await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).waitFor({ state: "detached", timeout: T });
     await A.keyboard.press("Escape");
+    await info.waitFor({ state: "detached", timeout: T });
     await B.reload();
     await post(B, ADMIN_POST).waitFor({ timeout: T });
     if (await B.getByPlaceholder("Write a post").count()) throw new Error("Ben still has the composer");
