@@ -55,6 +55,9 @@ export type Op =
   | { type: "remove"; chatId: Id }
   | { type: "members"; chatId: Id; memberIds: Id[]; message: Message | null }
   | { type: "setMembers"; chatId: Id; memberIds: Id[]; message: Message | null }
+  // Who joined and who left, from the server: only the change, so one person joining a group of thousands sends each member
+  // a few ids rather than the whole list again.
+  | { type: "memberDelta"; chatId: Id; add: Id[]; remove: Id[]; message: Message | null }
   | { type: "block"; userId: Id; value: boolean }
   | { type: "report"; chatId: Id; at: number }
   | { type: "settings"; patch: SettingsPatch }
@@ -434,6 +437,18 @@ export function reduce(state: State, op: Op): State {
     case "members": {
       const chats = state.chats.map((c) =>
         c.id === op.chatId ? { ...c, memberIds: Array.from(new Set([...c.memberIds, ...op.memberIds])) } : c,
+      );
+      const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
+      return { ...state, chats, messages };
+    }
+
+    case "memberDelta": {
+      const out = new Set(op.remove);
+      // Someone who has left is no longer one of the admins either, and their member tag goes with them (as setMembers).
+      const chats = state.chats.map((c) =>
+        c.id === op.chatId
+          ? tagsOfMembers({ ...c, memberIds: Array.from(new Set([...c.memberIds.filter((u) => !out.has(u)), ...op.add])), admins: out.size ? c.admins.filter((u) => !out.has(u)) : c.admins })
+          : c,
       );
       const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
       return { ...state, chats, messages };

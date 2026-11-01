@@ -200,7 +200,8 @@ export function formatPrice(price: number, currency: string, locale: string): st
   const digits = minorDigits(currency);
   const value = price / 10 ** digits;
   try {
-    return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: Number.isInteger(value) ? 0 : digits, maximumFractionDigits: digits }).format(value);
+    // The narrow symbol (₹, $, €) reads as a price in any language; the plain one can turn into a code ("INR 40").
+    return new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: Number.isInteger(value) ? 0 : digits, maximumFractionDigits: digits }).format(value);
   } catch {
     return `${currency} ${value.toFixed(digits)}`;
   }

@@ -433,7 +433,7 @@ try {
     await A.goto(`${BASE}/updates`);
     const listed = A.locator(`[data-scheduled-update="${booked.status_id}"]`);
     await check("My status lists it", listed.waitFor({ timeout: T }));
-    await check("opened on this device from its sealed copy", listed.getByText(LATER_TEXT, { exact: false }).waitFor({ timeout: T }));
+    await check("opened on this device from its sealed copy", listed.getByText(LATER_TEXT, { exact: false }).first().waitFor({ timeout: T }));
     await shot(A, "15-ada-scheduled-list-desktop.png");
 
     // Edit: tomorrow morning.

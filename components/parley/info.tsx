@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
 import { useAppRouter } from "./app-nav";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
@@ -32,7 +32,7 @@ import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
 import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick, ConfirmSheet } from "./ui";
 import { SafetyNumberSheet } from "./safety-number";
-import { ContactSheet, ForwardSheet, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
+import { ContactSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { bubbleName } from "./theme-bubbles";
 import { retrySealedImage } from "./sealed-retry";
 import { chatBubble } from "@/lib/bubbles";
@@ -84,6 +84,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [rulesOpen, setRulesOpen] = useState(false);
   const [requestsOpen, setRequestsOpen] = useState(false);
   const [memberMenu, setMemberMenu] = useState<{ id: Id; x: number; y: number } | null>(null);
+  const [allMembers, setAllMembers] = useState(false);
   const [refused, setRefused] = useState<RefusedResult | null>(null);
   const [gallery, setGallery] = useState<MediaTab | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -153,6 +154,51 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     .map((id) => state.users[id])
     .filter(Boolean)
     .sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name));
+  // A big group lists its first few here (you, then the admins) and the rest in a sheet that searches them and draws them as
+  // they scroll into view, so a group of thousands opens as quickly as a small one.
+  const manyMembers = members.length > MEMBERS_SHOWN + 2;
+  const memberRow = (u: User) => {
+    const admin = chat.admins.includes(u.id);
+    const tag = tags[u.id];
+    const body = (
+      <>
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15.5px] font-medium"><bdi>{u.isMe ? t("common.you") : u.name}</bdi></span>
+          <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
+            {tag && (
+              <span data-member-tag className="min-w-0 max-w-[70%] shrink truncate rounded-full bg-foreground/[0.06] px-2 py-px text-[12.5px] font-medium text-foreground/80" dir="auto">
+                {tag}
+              </span>
+            )}
+            <bdi dir="ltr" className="min-w-0 truncate">@{u.handle}</bdi>
+          </span>
+        </span>
+        {admin && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-foreground/75">{t("info.admin")}</span>}
+      </>
+    );
+    return u.isMe || chat.exited ? (
+      <div key={u.id} className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5">{body}</div>
+    ) : (
+      <button
+        key={u.id}
+        type="button"
+        aria-label={[admin ? t("info.memberAdmin", { name: u.name }) : u.name, tag].filter(Boolean).join(", ")}
+        aria-haspopup="menu"
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setMemberMenu({ id: u.id, x: Math.min(e.clientX || r.left + 60, r.right - 264), y: (e.clientY || r.top + r.height / 2) + 6 });
+        }}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          setMemberMenu({ id: u.id, x: e.clientX, y: e.clientY });
+        }}
+        className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]"
+      >
+        {body}
+      </button>
+    );
+  };
   const wallId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
   const wallLabel = wallpaperName(wallId, t);
   const bubbleLabel = bubbleName(chatBubble(chat.bubble, state.settings.bubbleDefault), t);
@@ -622,48 +668,15 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 onClick={() => setTagFor(state.me.id)}
               />
             )}
-            {members.map((u) => {
-              const admin = chat.admins.includes(u.id);
-              const tag = tags[u.id];
-              const body = (
-                <>
-                  <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15.5px] font-medium"><bdi>{u.isMe ? t("common.you") : u.name}</bdi></span>
-                    <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
-                      {tag && (
-                        <span data-member-tag className="min-w-0 max-w-[70%] shrink truncate rounded-full bg-foreground/[0.06] px-2 py-px text-[12.5px] font-medium text-foreground/80" dir="auto">
-                          {tag}
-                        </span>
-                      )}
-                      <bdi dir="ltr" className="min-w-0 truncate">@{u.handle}</bdi>
-                    </span>
-                  </span>
-                  {admin && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-foreground/75">{t("info.admin")}</span>}
-                </>
-              );
-              return u.isMe || chat.exited ? (
-                <div key={u.id} className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5">{body}</div>
-              ) : (
-                <button
-                  key={u.id}
-                  type="button"
-                  aria-label={[admin ? t("info.memberAdmin", { name: u.name }) : u.name, tag].filter(Boolean).join(", ")}
-                  aria-haspopup="menu"
-                  onClick={(e) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    setMemberMenu({ id: u.id, x: Math.min(e.clientX || r.left + 60, r.right - 264), y: (e.clientY || r.top + r.height / 2) + 6 });
-                  }}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    setMemberMenu({ id: u.id, x: e.clientX, y: e.clientY });
-                  }}
-                  className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]"
-                >
-                  {body}
-                </button>
-              );
-            })}
+            {(manyMembers ? members.slice(0, MEMBERS_SHOWN) : members).map(memberRow)}
+            {manyMembers && (
+              <Row
+                icon={Users}
+                title={t("info.membersSeeAll", { count: members.length })}
+                subtitle={<OneLine>{t("info.membersSeeAllHint")}</OneLine>}
+                onClick={() => setAllMembers(true)}
+              />
+            )}
           </Group>
         )}
 
@@ -751,6 +764,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         preview={tagFor ? { name: state.users[tagFor]?.name ?? "", hue: state.users[tagFor]?.hue ?? 0, photo: state.users[tagFor]?.photo ?? "" } : undefined}
         onSave={(text) => void saveTag(tagFor, text)}
       />
+      {isGroup && <MembersSheet open={allMembers} onClose={() => setAllMembers(false)} members={members} row={memberRow} />}
       <ActionMenu
         open={!!memberMenu}
         onClose={() => setMemberMenu(null)}
@@ -1307,5 +1321,56 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
       </div>
     </>
+  );
+}
+
+// How many members chat info lists before "See all": you, the admins, then the first by name.
+const MEMBERS_SHOWN = 10;
+// How many rows the members sheet draws at a time; more come as the end of the list scrolls into view.
+const MEMBERS_PAGE = 60;
+
+// Every member of a group, with a search over their names, usernames and member tags. Rows are drawn a page at a time, so a
+// group of thousands opens at once; each row is the same one chat info shows, with the same menu.
+function MembersSheet({ open, onClose, members, row }: { open: boolean; onClose: () => void; members: User[]; row: (u: User) => ReactNode }) {
+  const { t } = useI18n();
+  const [q, setQ] = useState("");
+  const [shown, setShown] = useState(MEMBERS_PAGE);
+  const end = useRef<HTMLDivElement>(null);
+  const needle = q.trim().toLowerCase().replace(/^@/, "");
+  const found = needle ? members.filter((u) => u.name.toLowerCase().includes(needle) || u.handle.toLowerCase().includes(needle)) : members;
+  const more = found.length > shown;
+  useEffect(() => {
+    const el = end.current;
+    if (!open || !more || !el) return;
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) setShown((n) => n + MEMBERS_PAGE);
+    }, { rootMargin: "400px 0px" });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [open, more, shown]);
+  const close = () => {
+    onClose();
+    setQ("");
+    setShown(MEMBERS_PAGE);
+  };
+  return (
+    <PickerSheet open={open} onClose={close} title={t("info.members", { count: members.length })}>
+      <div className="sticky top-0 z-10 -mx-5 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-3 backdrop-blur-xl">
+        <SearchField
+          value={q}
+          onChange={(v) => {
+            setQ(v);
+            setShown(MEMBERS_PAGE);
+          }}
+          placeholder={t("info.membersSearch")}
+        />
+      </div>
+      <div data-members-sheet className="-mx-5 flex flex-col">
+        {found.slice(0, shown).map(row)}
+        {more && <div ref={end} aria-hidden className="h-px" />}
+        {needle && found.length === 0 && <p className="px-4 py-6 text-center text-[14px] text-muted-foreground">{t("info.membersNoMatch", { query: q.trim() })}</p>}
+        {needle && found.length > 0 && <p className="px-4 pt-3 pb-1 text-center text-[12.5px] text-muted-foreground tabular-nums">{t("info.membersFound", { count: found.length })}</p>}
+      </div>
+    </PickerSheet>
   );
 }

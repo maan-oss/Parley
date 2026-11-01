@@ -437,4 +437,11 @@ export const ru: Translation<typeof en> = {
   "mediaDownload.rowNever": "Never: waits for a tap", // en
   "mediaDownload.note": "Your own media always shows. A file over 100 MB always waits for a tap.", // en
   "mediaDownload.waitingNote": "Until you accept this chat, media from people who aren’t your contacts waits for a tap, whatever you pick here.", // en
+  "membersSeeAll_one": "See all {count}", // en
+  "membersSeeAll_other": "See all {count}", // en
+  "membersSeeAllHint": "Search by name or username", // en
+  "membersSearch": "Search members", // en
+  "membersNoMatch": "No member matches “{query}”", // en
+  "membersFound_one": "{count} member found", // en
+  "membersFound_other": "{count} members found", // en
 };

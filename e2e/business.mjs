@@ -299,7 +299,7 @@ try {
   await C.goto(`${cleoChat}/info`);
   await check("Cleo sees the item in Sam's catalogue", C.locator(`[data-catalogue-item="${ITEM}"]`).waitFor({ timeout: T }));
   await C.locator(`[data-catalogue-item="${ITEM}"]`).click();
-  await check("opening it shows its price", C.locator("[data-item-sheet]").getByText("₹40", { exact: false }).waitFor({ timeout: T }));
+  await check("opening it shows its price", C.locator("[data-item-sheet]").getByText("₹40", { exact: false }).first().waitFor({ timeout: T }));
   await C.locator("[data-item-sheet]").getByRole("button", { name: "Ask about this", exact: true }).click();
   await C.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await check("Ask about this opens the chat with the item over the box", C.locator("[data-ask-bar]").filter({ hasText: ITEM }).waitFor({ timeout: T }));

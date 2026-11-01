@@ -944,10 +944,10 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return failure(checked.code);
     // A group message edited by a browser that seals per device: its old sealed copy goes, since every copy now holds the edit.
     if (isGroupCipher(found.message.cipher)) await dropGroupMessage(op.messageId, found.chatId);
-    for (const m of await reachable(found.chatId)) {
+    await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
       const copy: Op = { ...op, body: "", cipher: envelopeFor(checked.envelope, checked.owners, m) };
       await send(m, [copy], m === actor ? clientId : undefined);
-    }
+    });
     return { ok: true };
   }
 
@@ -958,9 +958,9 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
       : op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState"
         ? { ...op, userId: actor }
         : op;
-  for (const m of await reachable(found.chatId)) {
+  await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
     await send(m, [shared], m === actor ? clientId : undefined);
-  }
+  });
   // A group message deleted for everyone takes its one sealed copy with it, and a copy held for a supervised teen's parent
   // goes too, so the teen never gets what was taken back.
   if (op.type === "delete" && op.forEveryone) {
@@ -1246,9 +1246,9 @@ async function commitGroupInfo(actor: string, op: Extract<Op, { type: "groupInfo
   }
   if (changes.length === 0) return { ok: true };
   const lines = changes.map((c) => systemMessage(row.id, actor, c.line(false)));
-  for (const m of await memberIds(row.id)) {
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
     await send(m, changes.map((c, i) => ({ type: "groupInfo" as const, chatId: row.id, patch: c.patch, message: lineFor(lines[i], actor, m, c.line) })));
-  }
+  });
   return { ok: true };
 }
 
@@ -1273,7 +1273,7 @@ async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPe
   const who = await nameOf(actor);
   const line = (c: (typeof changes)[number]) => (you: boolean): Line => ({ key: permissionNotice(c.action, c.value, you), ...(you ? {} : { vars: { who } }) });
   const lines = changes.map((c) => systemMessage(row.id, actor, line(c)(false)));
-  for (const m of await memberIds(row.id)) {
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
     await send(
       m,
       changes.map((c, i) => ({
@@ -1283,7 +1283,8 @@ async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPe
         message: lineFor(lines[i], actor, m, line(c)),
       })),
     );
-  }
+  });
+
   return { ok: true };
 }
 
@@ -1299,9 +1300,9 @@ async function commitChatSwitch(actor: string, op: Extract<Op, { type: "chatPriv
   const column = op.type === "joinApproval" ? "join_approval" : "advanced_privacy";
   if ((row[column] === 1) === op.value) return { ok: true };
   await run(`UPDATE chats SET ${column} = ? WHERE id = ?`, [op.value ? 1 : 0, row.id]);
-  for (const m of await memberIds(row.id)) {
+  await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
     await send(m, [op.type === "joinApproval" ? { type: "joinApproval", chatId: row.id, value: op.value } : { type: "chatPrivacy", chatId: row.id, value: op.value }]);
-  }
+  });
   return { ok: true };
 }
 
@@ -1339,9 +1340,9 @@ async function commitRemoveMember(actor: string, op: Extract<Op, { type: "remove
   const line = (you: boolean): Line => (you ? { key: "removedYou", vars: { them } } : { key: "removed", vars: { who, them } });
   const base = systemMessage(row.id, actor, line(false));
   await send(op.userId, [{ type: "exit", chatId: row.id, userId: op.userId, message: withLine(base, { key: "removedYouBy", vars: { who } }) }, ...(await usersOp(op.userId, remaining))]);
-  for (const m of remaining) {
+  await eachAtOnce(remaining, FAN_OUT, async (m) => {
     await send(m, [...(await usersOp(m, [op.userId])), { type: "removeMember", chatId: row.id, userId: op.userId, message: lineFor(base, actor, m, line) }]);
-  }
+  });
   await (await familyHooks()).membersChanged(row.id, [], [{ id: op.userId, how: "removed" }]);
   return { ok: true };
 }
@@ -2247,7 +2248,13 @@ async function commitMembers(actor: string, op: Extract<Op, { type: "members" }>
     if (joining) await (await familyHooks()).membersChanged(row.id, [actor]);
     const members = await memberIds(row.id);
     await send(actor, await chatOps(actor, row.id, []));
-    for (const m of members) if (m !== actor) await send(m, [...(await usersOp(m, [actor])), { type: "setMembers", chatId: row.id, memberIds: members, message: null }]);
+    await eachAtOnce(
+      members.filter((m) => m !== actor),
+      FAN_OUT,
+      async (m) => {
+        await send(m, [...(await usersOp(m, [actor])), { type: "memberDelta", chatId: row.id, add: [actor], remove: [], message: null }]);
+      },
+    );
     // Someone who joins a community's group by themselves has no key yet, unless they joined with one (lib/server/engine.ts).
     if (isSealedGroup(row)) askForKeys(row.id, [actor], members);
     return { ok: true };
@@ -2413,14 +2420,14 @@ async function insertAdds(actor: string, row: ChatRow, adds: string[], keyFor: (
   const names: string[] = [];
   for (const id of adds) names.push(await nameOf(id));
   const sys = systemMessage(row.id, actor, { key: "added", vars: { who, names } });
-  for (const m of members) {
+  await eachAtOnce(members, FAN_OUT, async (m) => {
     if (adds.includes(m)) {
       await send(m, [...(await chatOps(m, row.id, [])), { type: "insert", message: withLine(sys, { key: "addedYouTo", vars: { who } }), bumpUnread: true }]);
     } else {
       const line = m === actor ? withLine(sys, { key: "addedYou", vars: { names } }) : sys;
-      await send(m, [...(await usersOp(m, adds)), { type: "setMembers", chatId: row.id, memberIds: members, message: line }]);
+      await send(m, [...(await usersOp(m, adds)), { type: "memberDelta", chatId: row.id, add: adds, remove: [], message: line }]);
     }
-  }
+  });
   // Supervised teens added, or in a group that grew past a size their parent hears of (lib/server/family.ts).
   await (await familyHooks()).membersChanged(row.id, adds);
 }
@@ -2555,13 +2562,13 @@ async function admit(chatId: string, joiner: string, keys: SealedKeys | null, se
   const everyone = await memberIds(chatId);
   if (sealed && key === null) askForKeys(chatId, [joiner], everyone);
   const sys = systemMessage(chatId, joiner, { key: "joinedByLink", vars: { who: await nameOf(joiner) } });
-  for (const m of everyone) {
+  await eachAtOnce(everyone, FAN_OUT, async (m) => {
     if (m === joiner) {
       await send(joiner, [...(await chatOps(joiner, chatId, [])), { type: "insert", message: withLine(sys, { key: "joinedByLinkYou" }), bumpUnread: false }]);
     } else {
-      await send(m, [...(await usersOp(m, [joiner])), { type: "setMembers", chatId, memberIds: everyone, message: sys }]);
+      await send(m, [...(await usersOp(m, [joiner])), { type: "memberDelta", chatId, add: [joiner], remove: [], message: sys }]);
     }
-  }
+  });
   await (await familyHooks()).membersChanged(chatId, [joiner]);
 }
 
@@ -2645,11 +2652,11 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
   const crowned = heir ? systemMessage(chatId, heir, { key: "nowAdmin" }) : null;
   // Leaving can end being someone's contact, so both sides get their view of each other again.
   await send(actor, [{ type: "exit", chatId, userId: actor, message: withLine(sys, { key: "leftYou" }) }, ...(await usersOp(actor, remaining))]);
-  for (const m of remaining) {
-    const ops: Op[] = [...(await usersOp(m, [actor])), { type: "setMembers", chatId, memberIds: remaining, message: sys }];
+  await eachAtOnce(remaining, FAN_OUT, async (m) => {
+    const ops: Op[] = [...(await usersOp(m, [actor])), { type: "memberDelta", chatId, add: [], remove: [actor], message: sys }];
     if (heir) ops.push({ type: "admin", chatId, userId: heir, value: true, message: m === heir ? crowned : null });
     await send(m, ops);
-  }
+  });
   await (await familyHooks()).membersChanged(chatId, [], [{ id: actor, how: "left" }]);
   return { ok: true };
 }
@@ -2724,7 +2731,13 @@ export async function setCommunityMembership(actor: string, communityId: string,
       if (!(await isMember(ann, actor))) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [ann, actor, Date.now()]);
       const members = await memberIds(ann);
       await send(actor, [...(await chatOps(actor, ann, await historyFor(ann, actor))), { type: "upsertCommunity", community: await communityFor(actor, row) }]);
-      for (const m of members) if (m !== actor) await send(m, [{ type: "setMembers", chatId: ann, memberIds: members, message: null }]);
+      await eachAtOnce(
+        members.filter((m) => m !== actor),
+        FAN_OUT,
+        async (m) => {
+          await send(m, [{ type: "memberDelta", chatId: ann, add: [actor], remove: [], message: null }]);
+        },
+      );
       return { ok: true };
     }
     // Leaving a community leaves its announcements and any groups inside it.
@@ -2732,7 +2745,9 @@ export async function setCommunityMembership(actor: string, communityId: string,
     for (const g of groups) await leaveChat(actor, g.id);
     await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [ann, actor]);
     const remaining = await memberIds(ann);
-    for (const m of remaining) await send(m, [{ type: "setMembers", chatId: ann, memberIds: remaining, message: null }]);
+    await eachAtOnce(remaining, FAN_OUT, async (m) => {
+      await send(m, [{ type: "memberDelta", chatId: ann, add: [], remove: [actor], message: null }]);
+    });
     await send(actor, [{ type: "remove", chatId: ann }, { type: "removeCommunity", id: communityId }]);
     return { ok: true };
   });

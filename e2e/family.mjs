@@ -222,9 +222,11 @@ try {
   log(!allowed.includes("setByParent"), "a setting Pam doesn't hold still changes");
 
   // ===== 3. A stranger can't message the teen, or add them to a group =====
+  // The refusal is a toast, which goes after a few seconds: watched for from before the attempt.
+  const told = S.getByText(`${TEE.name} isn’t taking new chats from you.`).waitFor({ timeout: T });
   const sidChat = await writeTo(S, TEE, null);
   log(sidChat === null, "Sid can't start a chat with Tee");
-  await check("and is told only that Tee isn't taking new chats", S.getByText(`${TEE.name} isn’t taking new chats from you.`).waitFor({ timeout: T }));
+  await check("and is told only that Tee isn't taking new chats", told);
   log((await withDb((db) => db.one("SELECT 1 FROM chat_members a JOIN chat_members b ON a.chat_id = b.chat_id WHERE a.user_id = ? AND b.user_id = ?", sidId, teeId))) === undefined, "no chat between them exists");
   // A group with someone refused stays on its "Couldn't add" sheet, so the group is found from the database.
   await S.goto(`${BASE}/new/group`);
@@ -252,7 +254,11 @@ try {
   const alert = (await messagesIn(pamId, familyChat)).find((m) => m.meta?.notice?.key === "notices.family.inGroup");
   log(alert?.meta?.notice?.vars?.count === 2, "Pam's line gives the group's size", JSON.stringify(alert?.meta?.notice?.vars ?? {}));
   log(!JSON.stringify(alert ?? {}).includes("Study group") && !JSON.stringify(alert ?? {}).includes(KIT.name), "and neither the group's name nor who is in it");
-  log(notices(await messagesIn(teeId, familyChat)).includes("notices.family.inGroup"), "Tee's copy of the chat shows the same alert");
+  // Both copies are written at the same time (lib/server/engine.ts, eachAtOnce), so Tee's may land a moment after Pam's.
+  await until("the same alert in Tee's copy", async () => notices(await messagesIn(teeId, familyChat)).includes("notices.family.inGroup")).then(
+    () => log(true, "Tee's copy of the chat shows the same alert"),
+    (e) => log(false, "Tee's copy of the chat shows the same alert", e.message),
+  );
   await P.goto(`${BASE}/chats/${familyChat}`);
   await check("Pam reads it in their chat", P.getByText(/is now in a group of 2 people/).first().waitFor({ timeout: T }));
   await shot(P, "4-pam-alert.png");
