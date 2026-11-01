@@ -354,4 +354,19 @@ export const zhCN: Translation<typeof en> = {
   "encryption.scan.otherBody": "请 {name} 打开你们聊天的安全码并出示二维码。",
   "encryption.scan.noCamera": "摄像头不可用",
   "encryption.scan.noCameraBody": "请允许 Parley 使用摄像头，或改为与 {name} 比对数字。",
+  "encryption.directory.checking": "Checking Parley’s key directory…", // en
+  "encryption.directory.checked": "Checked in Parley’s key directory · {when}", // en
+  "encryption.directory.unchecked": "Not checked in Parley’s key directory yet", // en
+  "encryption.directory.how": "How this works", // en
+  "encryption.directory.failed": "These keys don’t match Parley’s key directory", // en
+  "encryption.directory.failedBody": "Your app couldn’t confirm that the keys it was given for {name} are the ones Parley lists for everyone. Compare safety numbers in person before you share anything private.", // en
+  "encryption.directory.howTitle": "Key directory", // en
+  "encryption.directory.howHeading": "Everyone sees the same list of keys", // en
+  "encryption.directory.howIntro": "Your app checked that the keys it uses to encrypt to {name} are in Parley’s key directory.", // en
+  "encryption.directory.howFailed": "This time the check failed: the keys your app was given for {name} weren’t in the list everyone sees, or the list wasn’t the one your app saw before.", // en
+  "encryption.directory.howList": "The key directory is a public list of every key Parley hands out. Keys are only ever added to it. Nothing in it can be changed or taken out.", // en
+  "encryption.directory.howSame": "Everyone’s app sees the same list. Each time yours looks, it checks that the list has only grown since the last time.", // en
+  "encryption.directory.howFool": "To slip in a key that isn’t {name}’s, Parley would have to show different lists to different people. Your app checks for that.", // en
+  "encryption.directory.howOwn": "{name}’s app watches the list for their own account and warns them if a key shows up that isn’t one of their devices. Yours does the same for you.", // en
+  "encryption.directory.howFoot": "This happens on its own, in the background. Comparing safety numbers in person is still the surest check.", // en
 };

@@ -774,4 +774,8 @@ export const fa: Translation<typeof en> = {
   "strict.turnOn": "روشن کردن",
   "strict.turnedOn": "حالت سخت‌گیرانه روشن است",
   "strict.turnedOff": "حالت سخت‌گیرانه خاموش است. تنظیمات شما مثل قبل برگشت.",
+  "security.directoryTitle": "A key you don’t know is listed for your account", // en
+  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
+  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
+  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
 };

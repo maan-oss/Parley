@@ -774,4 +774,8 @@ export const th: Translation<typeof en> = {
   "strict.turnOn": "เปิด",
   "strict.turnedOn": "เปิดโหมดเข้มงวดแล้ว",
   "strict.turnedOff": "ปิดโหมดเข้มงวดแล้ว การตั้งค่าของคุณกลับเป็นเหมือนเดิม",
+  "security.directoryTitle": "A key you don’t know is listed for your account", // en
+  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
+  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
+  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
 };

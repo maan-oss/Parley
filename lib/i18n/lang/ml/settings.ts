@@ -774,4 +774,8 @@ export const ml: Translation<typeof en> = {
   "strict.turnOn": "ഓണാക്കുക",
   "strict.turnedOn": "സ്ട്രിക്റ്റ് മോഡ് ഓണാണ്",
   "strict.turnedOff": "സ്ട്രിക്റ്റ് മോഡ് ഓഫാണ്. നിങ്ങളുടെ ക്രമീകരണങ്ങൾ പഴയതുപോലെയായി.",
+  "security.directoryTitle": "A key you don’t know is listed for your account", // en
+  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
+  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
+  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
 };

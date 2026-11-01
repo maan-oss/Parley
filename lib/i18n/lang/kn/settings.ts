@@ -774,4 +774,8 @@ export const kn: Translation<typeof en> = {
   "strict.turnOn": "ಆನ್ ಮಾಡಿ",
   "strict.turnedOn": "ಕಟ್ಟುನಿಟ್ಟಿನ ಮೋಡ್ ಆನ್ ಆಗಿದೆ",
   "strict.turnedOff": "ಕಟ್ಟುನಿಟ್ಟಿನ ಮೋಡ್ ಆಫ್ ಆಗಿದೆ. ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮೊದಲಿನಂತೆ ಮರಳಿವೆ.",
+  "security.directoryTitle": "A key you don’t know is listed for your account", // en
+  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
+  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
+  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
 };

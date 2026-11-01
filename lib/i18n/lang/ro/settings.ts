@@ -787,4 +787,8 @@ export const ro: Translation<typeof en> = {
   "strict.turnOn": "Activați",
   "strict.turnedOn": "Modul strict este activ",
   "strict.turnedOff": "Modul strict este dezactivat. Setările dumneavoastră au revenit la cum erau.",
+  "security.directoryTitle": "A key you don’t know is listed for your account", // en
+  "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
+  "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
+  "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
 };
