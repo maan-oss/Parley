@@ -15,8 +15,10 @@ import { ha as settings } from "./settings";
 import { ha as setup } from "./setup";
 import { ha as status } from "./status";
 import { ha as thread } from "./thread";
+import { ha as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

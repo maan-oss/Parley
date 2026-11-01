@@ -15,8 +15,10 @@ import { az as settings } from "./settings";
 import { az as setup } from "./setup";
 import { az as status } from "./status";
 import { az as thread } from "./thread";
+import { az as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

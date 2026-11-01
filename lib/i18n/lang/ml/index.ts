@@ -15,8 +15,10 @@ import { ml as settings } from "./settings";
 import { ml as setup } from "./setup";
 import { ml as status } from "./status";
 import { ml as thread } from "./thread";
+import { ml as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

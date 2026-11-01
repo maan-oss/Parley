@@ -15,8 +15,10 @@ import { bg as settings } from "./settings";
 import { bg as setup } from "./setup";
 import { bg as status } from "./status";
 import { bg as thread } from "./thread";
+import { bg as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

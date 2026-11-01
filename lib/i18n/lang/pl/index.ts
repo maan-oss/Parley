@@ -15,8 +15,10 @@ import { pl as settings } from "./settings";
 import { pl as setup } from "./setup";
 import { pl as status } from "./status";
 import { pl as thread } from "./thread";
+import { pl as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

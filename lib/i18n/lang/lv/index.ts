@@ -15,8 +15,10 @@ import { lv as settings } from "./settings";
 import { lv as setup } from "./setup";
 import { lv as status } from "./status";
 import { lv as thread } from "./thread";
+import { lv as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

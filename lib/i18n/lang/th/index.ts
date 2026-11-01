@@ -15,8 +15,10 @@ import { th as settings } from "./settings";
 import { th as setup } from "./setup";
 import { th as status } from "./status";
 import { th as thread } from "./thread";
+import { th as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

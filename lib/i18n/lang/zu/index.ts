@@ -15,8 +15,10 @@ import { zu as settings } from "./settings";
 import { zu as setup } from "./setup";
 import { zu as status } from "./status";
 import { zu as thread } from "./thread";
+import { zu as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

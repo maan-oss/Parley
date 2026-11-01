@@ -15,8 +15,10 @@ import { ptPT as settings } from "./settings";
 import { ptPT as setup } from "./setup";
 import { ptPT as status } from "./status";
 import { ptPT as thread } from "./thread";
+import { ptPT as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,

@@ -15,8 +15,10 @@ import { zhTW as settings } from "./settings";
 import { zhTW as setup } from "./setup";
 import { zhTW as status } from "./status";
 import { zhTW as thread } from "./thread";
+import { zhTW as channels } from "./channels";
 
 const dictionary = {
+  channels,
   auth,
   calls,
   chats,
