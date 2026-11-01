@@ -23,7 +23,7 @@ const LIST_POLL_MS = 30_000;
 function FollowingRow({ channel, selected }: { channel: FollowedChannel; selected: boolean }) {
   const { t, format } = useI18n();
   const unread = channel.unread > 0;
-  const preview = channel.last ? channel.last.body || t("channels.picture") : t("channels.noPosts");
+  const preview = channel.last ? channel.last.body || (channel.last.poll ? t("channels.pollPreview", { question: channel.last.poll }) : t("channels.picture")) : t("channels.noPosts");
   return (
     <Link
       data-nav
@@ -108,7 +108,9 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 
   // Read again when the page changes (a channel opened, one made) and on a timer while the page is in view.
   useEffect(() => {
-    void load();
+    // Asked once the page is up, as chat-backup.tsx asks for its status.
+    const first = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(first);
   }, [load, pathname]);
   useEffect(() => {
     const timer = window.setInterval(() => {

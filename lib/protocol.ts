@@ -143,4 +143,7 @@ export type ServerEvent =
   | { type: "groupShare" }
   // The account's chat backup changed: a new one finished, its settings changed, or it was turned off (lib/server/cloud-backup.ts).
   // Screens that show it ask the server again; the event carries nothing.
-  | { type: "backup" };
+  | { type: "backup" }
+  // A comment was added to or deleted from a channel post whose comments this person has open (lib/server/channel-comments.ts).
+  // The sheet asks the server for the thread again; the event carries only the post's id.
+  | { type: "channel"; postId: Id };

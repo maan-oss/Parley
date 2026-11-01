@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-m";
-import { Copy, Eye, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { ChevronRight, Copy, Eye, MessageCircle, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { CHANNEL_EDIT_WINDOW_MS, reactionRow, type ChannelPost, type Reaction } from "@/lib/channel";
+import { CHANNEL_EDIT_WINDOW_MS, canPost, reactionRow, type ChannelPost, type ChannelRole, type Reaction } from "@/lib/channel";
 import { ActionMenu, fade, popSpring, useNow, type MenuItem } from "./ui";
 import { useI18n } from "./i18n";
 import { ChannelAvatar, LinkedText } from "./channel-parts";
+import { ChannelPollView } from "./channel-poll";
 
 // A reaction's count. It pops when it changes, and not when it first shows.
 function Count({ n }: { n: number }) {
@@ -41,17 +42,21 @@ function ReactionButton({ reaction, onPress }: { reaction: Reaction; onPress: ()
   );
 }
 
-// One post: the channel's name and when, the words, a picture, and the reactions. A new post eases in (8 px and its
-// opacity, 0.2 s); a post that was already there when the feed first showed stays still. Its menu copies the words, and for
-// the owner edits them (for 30 days) or deletes the post; the owner also sees how many followers have seen it.
+// One post: the channel's name and when, the words, a picture, a poll, the reactions, and the row that opens its comments
+// (while the channel has comments on). A new post eases in (8 px and its opacity, 0.2 s); a post that was already there when
+// the feed first showed stays still. Its menu copies the words, and edits them (for 30 days) or deletes the post: the owner
+// on any post, an admin on their own. The owner and admins also see how many followers have seen it.
 export function PostCard({
   post,
   name,
   hue,
   fresh,
-  owner = false,
+  role = null,
+  commentsOn = false,
   onReact,
   onAdd,
+  onVote,
+  onComments,
   onEdit,
   onDelete,
   onCopied,
@@ -60,9 +65,12 @@ export function PostCard({
   name: string;
   hue: number;
   fresh: boolean;
-  owner?: boolean;
+  role?: ChannelRole;
+  commentsOn?: boolean;
   onReact: (emoji: string) => void;
   onAdd: () => void;
+  onVote?: (choices: number[]) => void;
+  onComments?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
   onCopied?: () => void;
@@ -72,11 +80,13 @@ export function PostCard({
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   // Posts can be changed for 30 days; the clock is read after the page is up and once a minute.
   const now = useNow(60_000);
-  const editable = owner && onEdit && (now === null || now - post.at < CHANNEL_EDIT_WINDOW_MS);
+  const staff = canPost(role);
+  const mayChange = role === "owner" || (role === "admin" && !!post.byMe);
+  const editable = mayChange && onEdit && (now === null || now - post.at < CHANNEL_EDIT_WINDOW_MS);
   const items: MenuItem[] = [
     ...(post.body ? [{ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(post.body).then(() => onCopied?.()) }] : []),
     ...(editable && onEdit ? [{ key: "edit", label: t("channels.post.edit"), icon: Pencil, onSelect: onEdit }] : []),
-    ...(owner && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
+    ...(mayChange && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
   ];
   return (
     <motion.article initial={fresh ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
@@ -110,7 +120,8 @@ export function PostCard({
         </p>
       )}
       {post.media && (
-        // Pictures are served by the media route, the same as other uploads.
+        // Pictures are served by the media route, the same as other uploads, so they skip next/image.
+        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={`/media/${encodeURIComponent(post.media)}`}
           alt={t("channels.post.picture", { name })}
@@ -118,6 +129,11 @@ export function PostCard({
           decoding="async"
           className="mt-3 max-h-[480px] w-full rounded-[16px] bg-foreground/[0.05] object-contain"
         />
+      )}
+      {post.poll && (
+        <div className="mt-3 rounded-[18px] bg-foreground/[0.04] px-4 pt-3.5 pb-3">
+          <ChannelPollView poll={post.poll} canVote={role !== null && !!onVote} staff={staff} onVote={(choices) => onVote?.(choices)} />
+        </div>
       )}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {quick.map((r) => (
@@ -135,13 +151,26 @@ export function PostCard({
         >
           <Plus size={15} strokeWidth={1.9} aria-hidden />
         </button>
-        {owner && post.views !== undefined && (
+        {staff && post.views !== undefined && (
           <span data-post-views className="ms-auto inline-flex items-center gap-1 text-[12.5px] text-muted-foreground tabular-nums" aria-label={t("channels.post.views", { count: post.views })}>
             <Eye size={14} strokeWidth={1.9} aria-hidden />
             {format.number(post.views)}
           </span>
         )}
       </div>
+      {commentsOn && onComments && (
+        // The foot of the card: the comment count, and the way into the thread.
+        <button
+          type="button"
+          onClick={onComments}
+          data-post-comments={post.comments}
+          className="-mx-4 mt-3 -mb-4 flex min-h-12 items-center gap-2.5 rounded-b-[22px] border-t border-foreground/[0.07] px-4 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07] md:-mx-5 md:-mb-5 md:px-5"
+        >
+          <MessageCircle size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1 truncate">{post.comments > 0 ? t("channels.post.comments", { count: post.comments }) : t("channels.post.comment")}</span>
+          <ChevronRight size={17} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
+        </button>
+      )}
     </motion.article>
   );
 }

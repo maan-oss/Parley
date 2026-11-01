@@ -398,8 +398,9 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   );
 }
 
-// One of a new poll's switches, a row of the card that holds them, with a note under it when it needs one.
-function PollSwitch({ label, note, checked, disabled, onChange }: { label: string; note?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+// One of a new poll's switches, a row of the card that holds them, with a note under it when it needs one. A channel's poll
+// sheet uses it too (channel-poll.tsx).
+export function PollSwitch({ label, note, checked, disabled, onChange }: { label: string; note?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
   return (
     <div className="flex flex-col border-b border-foreground/[0.07] px-4 py-3 last:border-b-0">
       <div className="flex items-center justify-between gap-3">

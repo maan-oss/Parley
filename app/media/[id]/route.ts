@@ -25,7 +25,16 @@ async function photoAllowed(viewer: string, id: string): Promise<boolean> {
     );
     if (!allowed) return false;
   }
-  const chat = await one<{ id: string }>("SELECT id FROM chats WHERE photo = ?", [id]);
+  // A picture on a channel post that hasn't gone out yet is for the channel's owner and admins only.
+  const booked = await one<{ channel_id: string }>("SELECT channel_id FROM channel_scheduled WHERE media = ?", [id]);
+  if (booked) {
+    const allowed = await one(
+      "SELECT 1 FROM channels c WHERE c.id = ? AND (c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?))",
+      [booked.channel_id, viewer, viewer],
+    );
+    if (!allowed) return false;
+  }
+  const chat =await one<{ id: string }>("SELECT id FROM chats WHERE photo = ?", [id]);
   if (chat) {
     const member = await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chat.id, viewer]);
     const invite = await one("SELECT 1 FROM invites WHERE chat_id = ?", [chat.id]);

@@ -50,6 +50,8 @@ import { BackupBoot } from "./backup-boot";
 
 // The account's chat backup changed (a "backup" event from the server).
 export const BACKUP_EVENT = "parley:backup";
+// The comments on a channel post this person has open changed (a "channel" event). The event's detail is the post's id.
+export const CHANNEL_EVENT = "parley:channel";
 import { powerSaveOn, useBattery } from "./power";
 import { bumpMatched } from "./bump-store";
 
@@ -1231,6 +1233,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         case "backup":
           // The chat backup screen, if it is open, asks the server again (components/parley/chat-backup.tsx).
           window.dispatchEvent(new Event(BACKUP_EVENT));
+          return;
+        case "channel":
+          // A channel post's comments sheet, if it is open on that post, asks the server again (components/parley/channel-comments.tsx).
+          window.dispatchEvent(new CustomEvent<string>(CHANNEL_EVENT, { detail: event.postId }));
           return;
         case "connections":
           refreshRequests();
