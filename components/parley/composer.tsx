@@ -1543,6 +1543,27 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                     </motion.button>
                   )}
                 </AnimatePresence>
+                {/* The camera, one tap away in an empty box on a phone, as in WhatsApp and Messages. It steps aside
+                    while there are words, for the send button's sake. */}
+                <AnimatePresence initial={false}>
+                  {!desktop && !hasWords && (
+                    <motion.button
+                      key="camera"
+                      type="button"
+                      aria-label={t("media.attach.camera")}
+                      data-composer-camera
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => camera.open()}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.6 }}
+                      transition={spring}
+                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 active:scale-90 active:bg-foreground/[0.07]"
+                    >
+                      <Camera size={22} strokeWidth={1.8} />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
               </>
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
