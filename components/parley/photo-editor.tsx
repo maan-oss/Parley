@@ -50,6 +50,8 @@ export interface EditedPhoto {
   // A tiny picture of it for the message (lib/media/image.ts), so it shows blurred where it waits for a tap.
   thumb?: string;
   quality: MediaQuality;
+  // Whether it was cropped, turned, drawn on or written on: a motion photo's clip goes with it only when it wasn't.
+  edited?: boolean;
 }
 
 interface Rect {
@@ -1514,7 +1516,7 @@ export function PhotoEditor({
     if (original) {
       if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
-      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality });
+      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false });
       return;
     }
     const cw = crop.w * w;
@@ -1527,7 +1529,7 @@ export function PhotoEditor({
     const canvas = document.createElement("canvas");
     draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
     try {
-      onSend({ blob: await encodePhoto(canvas, quality), w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality });
+      onSend({ blob: await encodePhoto(canvas, quality), w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0 });
     } catch {
       onError(failure("media.photoUnreadable"));
     }

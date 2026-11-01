@@ -5,7 +5,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
-import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { STATUS_REACTIONS, STATUS_VIDEO_MAX_SECONDS, isLive } from "@/lib/status";
@@ -22,6 +22,7 @@ import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
 import { StatusWords, useStatusTime } from "./status-bits";
 import { useI18n } from "./i18n";
+import { retrySealed } from "./sealed-retry";
 
 // The status viewer, as a stories screen. One person's updates play one after another: a segment along the top for each
 // update fills as it plays, then the next person's begin. A text or photo update runs for five seconds, a video for its
@@ -407,6 +408,8 @@ function Story({
   const isVideo = current.kind === "video";
   // A voice update plays as soon as it's on screen, and runs for its own length.
   const isVoice = current.kind === "voice";
+  // A text or photo update with music plays it, and lasts as long as the music does.
+  const music = !isVideo && !isVoice && !current.meta?.undecryptable ? current.meta?.music : undefined;
   // Typing an answer into a question sticker holds the story as the reply bar does.
   const [answering, setAnswering] = useState(false);
   // An update this browser has no key for yet (lib/e2e/flow.ts): nothing of it shows, only that it is on its way.
@@ -414,6 +417,25 @@ function Story({
   const sheetOpen = viewersOpen || confirm;
   // The story holds still while you hold it, pause it, type, react, a menu or sheet is over it, or the tab is away.
   const holding = held || stopped || typing || answering || replying || reactOpen || moreOpen || sheetOpen || !!menu || away;
+  const musicMs = music ? Math.max(3, Math.min(15, music.dur)) * 1000 : 0;
+  // The music plays from its start, holds while the update is held, and is quiet when muted.
+  const musicRef = useRef<HTMLAudioElement>(null);
+  const musicFor = useRef<string | null>(null);
+  useEffect(() => {
+    const a = musicRef.current;
+    if (!a || !music) return;
+    if (musicFor.current !== current.id) {
+      musicFor.current = current.id;
+      try {
+        a.currentTime = music.start;
+      } catch {
+        // Not loaded yet: it starts from its start once it has.
+      }
+    }
+    a.muted = muted;
+    if (holding) a.pause();
+    else void a.play().catch(() => {});
+  }, [music, current.id, holding, muted]);
   // The words of a text update are fitted to the card's text area, measured again once a face has loaded.
   const cardRef = useRef<HTMLDivElement>(null);
   const [card, setCard] = useState({ w: 0, h: 0 });
@@ -475,10 +497,11 @@ function Story({
   // Text and photos run on a timer. A video runs for its own length (at most VIDEO_CAP_S), and a voice update for its own.
   useEffect(() => {
     if (holding || isVideo || isVoice) return;
-    const begun = performance.now() - progressRef.current * STORY_MS;
+    const length = musicMs || STORY_MS;
+    const begun = performance.now() - progressRef.current * length;
     let raf = 0;
     const tick = (time: number) => {
-      const q = (time - begun) / STORY_MS;
+      const q = (time - begun) / length;
       if (q >= 1) return nextRef.current();
       progressRef.current = q;
       setProgress(q);
@@ -486,7 +509,7 @@ function Story({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [current.id, holding, isVideo, isVoice]);
+  }, [current.id, holding, isVideo, isVoice, musicMs]);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -706,6 +729,7 @@ function Story({
             className={cn("absolute inset-0 size-full", fit)}
           />
         )}
+        {music && <audio key={`music-${current.id}`} ref={musicRef} src={music.src} preload="auto" data-status-music-audio onError={retrySealed} />}
         {!waiting && isVoice && (
           <VoiceStory
             key={current.id}
@@ -798,7 +822,14 @@ function Story({
               <div className="ms-2 min-w-0 flex-1">
                 <p className={cn("truncate text-[15px] leading-tight font-semibold", !light && "drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]")}>{own ? t("status.mine.title") : user?.name}</p>
                 <p suppressHydrationWarning className="mt-0.5 flex items-center gap-1.5 text-[12.5px] leading-tight opacity-85">
-                  <span className="truncate">{when(current.createdAt, now)}</span>
+                  <span className={cn("truncate", music && "shrink-0")}>{when(current.createdAt, now)}</span>
+                  {music && (
+                    <span data-status-music className="flex min-w-0 items-center gap-1">
+                      <span aria-hidden>·</span>
+                      <Music size={12} strokeWidth={2.2} className="shrink-0" />
+                      <span className="truncate">{music.title}</span>
+                    </span>
+                  )}
                   <AnimatePresence>
                     {stopped && (
                       <motion.span key="paused" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="shrink-0 rounded-full bg-current/15 px-1.5 text-[11px] font-medium">
@@ -808,7 +839,7 @@ function Story({
                   </AnimatePresence>
                 </p>
               </div>
-              {(isVoice || (isVideo && started)) && (
+              {(isVoice || !!music || (isVideo && started)) && (
                 <ViewerButton label={muted ? t("status.story.unmute") : t("status.story.mute")} pressed={muted} onClick={() => setMuted((v) => !v)}>
                   {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
                 </ViewerButton>

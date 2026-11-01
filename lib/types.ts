@@ -93,6 +93,8 @@ export interface Meta {
   undecryptable?: boolean;
   // A call shown among a chat's messages (components/parley/call-bubble.tsx). Made in the browser from the call log; never sent.
   callLog?: CallLog;
+  // A motion photo's clip (lib/media/motion-photo.ts): the few seconds the camera kept with the photo, as its own sealed file.
+  motionClip?: string;
   // A line saying the other person's safety number changed (lib/e2e/key-notices.ts). Made in the browser; never sent.
   keyNotice?: boolean;
   // A reply to a message from another chat: the copy the reply quotes (see Quote).
@@ -461,6 +463,9 @@ export interface StatusMeta {
   sticker?: StatusSticker;
   // The card for the first link in a text update, made when it is shared and sealed with it.
   preview?: LinkPreview;
+  // Music from the poster's own files (components/parley/status-music.tsx): the /media/ path of the stretch that plays, where it
+  // starts in that file, how long it plays, and the song's name. Sealed with the update.
+  music?: { src: string; title: string; start: number; dur: number };
   // A poll sticker's private key, while the poster's browser shares the update. It goes only to the poster's own devices (in
   // their envelope of the update's key, lib/e2e/flow.ts), never in the update's content.
   pollKey?: string;

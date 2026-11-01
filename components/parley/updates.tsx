@@ -6,7 +6,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { BarChart3, Bell, BellOff, Camera, ChevronDown, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
+import { Music, BarChart3, Bell, BellOff, Camera, ChevronDown, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, storyPeople } from "@/lib/status";
@@ -502,12 +502,16 @@ function MyStatusCard({
   const calm = useCalmMotion();
   const still = reduce || calm;
   const picture = shown ? (
-    <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
+    <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" || shown.kind === "text" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
       {shown.preview ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={shown.preview} alt="" className="size-full object-cover" />
       ) : (
-        <Mic size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
+        shown.kind === "text" ? (
+          <Music size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
+        ) : (
+          <Mic size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
+        )
       )}
       {shown.error && (
         <span className="absolute inset-0 grid place-items-center bg-black/45 text-white">

@@ -341,4 +341,5 @@ export const ga: Translation<typeof en> = {
   "scan.filter.color": "Colour", // en
   "scan.filter.gray": "Greyscale", // en
   "scan.send": "Send", // en
+  "viewer.playMotion": "Play motion", // en
 };

@@ -25,11 +25,11 @@ function again(el: HTMLMediaElement | HTMLImageElement, then: () => void): boole
   return true;
 }
 
-// For a <video> or <audio>: only a file the player couldn't read is asked for again.
-export function retrySealed(e: { currentTarget: HTMLMediaElement }) {
+// For a <video> or <audio>: only a file the player couldn't read is asked for again. Says whether it will be.
+export function retrySealed(e: { currentTarget: HTMLMediaElement }): boolean {
   const v = e.currentTarget;
-  if (v.error?.code !== MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) return;
-  again(v, () => {
+  if (v.error?.code !== MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) return false;
+  return again(v, () => {
     if (v.autoplay) void v.play().catch(() => {});
   });
 }

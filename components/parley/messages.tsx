@@ -27,6 +27,7 @@ import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { openWith } from "@/lib/e2e/secret";
 import { castVote, openVotes, sealVote } from "@/lib/e2e/poll";
+import { MotionGlyph } from "./motion-glyph";
 import type { AlbumItem, Chat, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
@@ -116,7 +117,7 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
     return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub }];
   }
   if (m.kind === "image" && m.meta.src) {
-    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub }];
+    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub, ...(typeof m.meta.motionClip === "string" ? { motion: m.meta.motionClip } : {}) }];
   }
   return [];
 }
@@ -1184,7 +1185,7 @@ function PhotoMedia({ m, items, mine, onOpen }: { m: Message; items: AlbumItem[]
     );
   }
   return items.length === 1 ? (
-    <Photo item={items[0]} thumb={thumbs?.[0]} layoutKey={`${m.id}-0`} onOpen={() => onOpen(0)} />
+    <Photo item={items[0]} thumb={thumbs?.[0]} layoutKey={`${m.id}-0`} motion={typeof m.meta.motionClip === "string"} onOpen={() => onOpen(0)} />
   ) : (
     <Album items={items} thumbs={thumbs} layoutKey={m.id} mine={mine} onOpen={onOpen} />
   );
@@ -1291,7 +1292,7 @@ function useBlurUp() {
   return { loaded, fade, attach, onLoad };
 }
 
-function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: string; layoutKey: string; onOpen: () => void }) {
+function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: AlbumItem; thumb?: string; layoutKey: string; motion?: boolean; onOpen: () => void }) {
   const size = fitPhoto(item.w, item.h);
   const { t } = useI18n();
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
@@ -1324,6 +1325,12 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
       )}
       {/* After the picture, so the picture is the bubble's image; drawn under it until it has come in. */}
       {thumb && !upLoaded && <BlurThumb src={thumb} />}
+      {/* A motion photo carries its mark in the corner, as the Photos app does; the viewer plays its clip. */}
+      {motion && (
+        <span data-motion-mark className="absolute start-2 top-2 z-[2] grid size-6 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md">
+          <MotionGlyph size={15} />
+        </span>
+      )}
       {progress && progress.total > 0 && (
         <span className="absolute inset-0 z-[2] grid place-items-center">
           <DownloadRing value={progress.loaded / progress.total} />

@@ -12,7 +12,8 @@ import type { Id, Status } from "@/lib/types";
 
 export interface PendingStatus {
   key: Id;
-  kind: "photo" | "video" | "voice";
+  // "text": a text update whose music is going up first.
+  kind: "photo" | "video" | "voice" | "text";
   // What My status shows meanwhile: the picture, or the clip's still frame. Empty for a voice update, which shows its colour.
   preview: string;
   // A voice update's background.

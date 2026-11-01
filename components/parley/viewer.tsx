@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Min
 import { cn } from "@/lib/cn";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
+import { MotionGlyph } from "./motion-glyph";
 import { useApp } from "./provider";
 import { Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
 
@@ -22,6 +23,8 @@ export interface ViewerItem {
   sub?: string;
   // A video plays here with the viewer's own controls; its still frame shows until it starts.
   kind?: "image" | "video";
+  // A motion photo's clip: it plays over the photo once when the photo comes up, and again from the Motion button.
+  motion?: string;
   poster?: string;
   // Who sent it and when, for the top of the viewer. When left out, they come from the message the key names.
   senderId?: Id;
@@ -696,6 +699,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const [chrome, setChrome] = useState(true);
   const [play, setPlay] = useState<Playback>(STOPPED);
   const [natural, setNatural] = useState<{ key: string; w: number; h: number } | null>(null);
+  // Each tap of the Motion button plays a motion photo's clip again.
+  const [replay, setReplay] = useState(0);
   const count = items.length;
   const item = items[index];
   const video = item.kind === "video";
@@ -1010,6 +1015,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                         style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
                       />
                     )}
+                    {!video && item.motion && !flying && <MotionClip key={`${item.key}:${replay}`} src={item.motion} />}
                   </motion.div>
                 </div>
               );
@@ -1020,6 +1026,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
 
       <Chrome shown={chrome && !flying} fadeOut={barsFade} edge="top">
         <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
+          {!video && item.motion && (
+            <ViewerButton label={t("media.viewer.playMotion")} onClick={() => setReplay((n) => n + 1)}>
+              <MotionGlyph size={20} />
+            </ViewerButton>
+          )}
           {onShowInChat && item.messageId && (
             <ViewerButton label={t("chats.reminder.open")} onClick={() => onShowInChat(item.messageId!, index)}>
               <MessageSquareShare {...ICON} />
@@ -1241,5 +1252,32 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
         </div>
       </Chrome>
     </motion.div>
+  );
+}
+
+// A motion photo's few seconds, over the photo: it fades in once it is playing, plays once without sound, and fades back to the
+// photo as it ends, as a Live Photo does. It covers the photo exactly (same box, same rounding), so the hand-over can't be seen.
+function MotionClip({ src }: { src: string }) {
+  const [state, setState] = useState<"waiting" | "playing" | "done">("waiting");
+  return (
+    <motion.video
+      aria-hidden
+      data-motion-clip={state}
+      src={src}
+      autoPlay
+      muted
+      playsInline
+      disablePictureInPicture
+      onPlaying={() => setState("playing")}
+      onEnded={() => setState("done")}
+      // A clip asked for a moment before its key was stored here is asked for again (sealed-retry.ts) before it gives up.
+      onError={(e) => {
+        if (!retrySealed(e)) setState("done");
+      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: state === "playing" ? 1 : 0 }}
+      transition={{ duration: state === "playing" ? 0.18 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover"
+    />
   );
 }

@@ -1,6 +1,6 @@
 // A video message end to end: Ada sends a clip, Ben sees it arrive with a still frame, presses play,
 // and the picture moves on. Then a clip of about 5 MB, which is made smaller in the browser before it goes (standard
-// quality), goes up as binary with its progress on the bubble, plays on Ben's side too, and a clip over 100 MB is refused
+// quality), goes up as binary with its progress on the bubble, plays on Ben's side too, and a clip over 2 GB is refused
 // before anything is sent. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
@@ -21,15 +21,15 @@ if (!fs.existsSync(CLIP)) {
     process.exit(0);
   }
 }
-// About 5 MB: noise keeps the encoder from squeezing it small. And one over the 100 MB limit.
+// About 5 MB: noise keeps the encoder from squeezing it small. And one over the 2 GB limit.
 const MB = 1024 * 1024;
-const LIMIT = 100 * MB;
+const LIMIT = 2048 * MB;
 const BIG = process.env.BIG_CLIP ?? path.join(OUT, "clip-5mb.webm");
-const HUGE = path.join(OUT, "clip-over-100mb.webm");
+const HUGE = path.join(OUT, "clip-over-2gb.webm");
 const makeNoisy = (file, size, seconds, rate) =>
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", `testsrc2=duration=${seconds}:size=${size}:rate=30,noise=alls=40:allf=t`, "-c:v", "libvpx", "-b:v", rate, "-deadline", "realtime", "-cpu-used", "8", file]);
 if (!fs.existsSync(BIG)) makeNoisy(BIG, "960x540", 8, "5M");
-// A file just over the limit, sparse so no 100 MB is written: the size is all that's checked before anything is sent.
+// A file just over the limit, sparse so nothing of it is written: the size is all that's checked before anything is sent.
 if (!fs.existsSync(HUGE) || fs.statSync(HUGE).size <= LIMIT) {
   fs.writeFileSync(HUGE, Buffer.alloc(0));
   fs.truncateSync(HUGE, LIMIT + MB);
@@ -171,9 +171,9 @@ try {
   };
   A.on("request", countMedia);
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(HUGE);
-  const tooBig = await A.getByText(/Videos up to 100 MB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  const tooBig = await A.getByText(/Videos up to 2 GB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   A.off("request", countMedia);
-  log(tooBig, "a clip over 100 MB is refused with a clear message", `${(fs.statSync(HUGE).size / MB).toFixed(1)} MB`);
+  log(tooBig, "a clip over 2 GB is refused with a clear message", `${(fs.statSync(HUGE).size / MB).toFixed(1)} MB`);
   log(mediaRequests === 0, "nothing is uploaded for that clip", `${mediaRequests} requests`);
   log((await A.locator("[data-video-send]").count()) === 0, "no send screen opens for it");
   // The server refuses a single request over 12 MB as well, even if a page sends one anyway (files over 12 MB go in parts).

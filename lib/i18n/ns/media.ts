@@ -337,4 +337,5 @@ export const en = {
   "scan.filter.color": "Colour",
   "scan.filter.gray": "Greyscale",
   "scan.send": "Send",
+  "viewer.playMotion": "Play motion",
 } satisfies Messages;

@@ -329,4 +329,5 @@ export const fr: Translation<typeof en> = {
   "scan.filter.color": "Couleur",
   "scan.filter.gray": "Niveaux de gris",
   "scan.send": "Envoyer",
+  "viewer.playMotion": "Lire le mouvement",
 };

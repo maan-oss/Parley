@@ -341,4 +341,5 @@ export const ar: Translation<typeof en> = {
   "scan.filter.color": "ملوّن",
   "scan.filter.gray": "تدرّج رمادي",
   "scan.send": "إرسال",
+  "viewer.playMotion": "تشغيل الحركة",
 };

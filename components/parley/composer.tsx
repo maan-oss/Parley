@@ -11,6 +11,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
 import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
 import dynamic from "next/dynamic";
+import { motionClipOf } from "@/lib/media/motion-photo";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -977,6 +978,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // The photo from the editor: the edited picture (cropped, zoomed and turned in the browser) is what's uploaded.
   const onEdited = (photo: EditedPhoto, seed: string) => {
+    // The file the photo came from, for a motion photo's clip (sent only with a photo that wasn't changed or made view once).
+    const source = !photo.viewOnce && !photo.edited ? editor?.file : undefined;
     setEditor(null);
     if (seed) {
       setText("");
@@ -987,9 +990,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     sendFiles(
       { kind: "image", body: "", meta: { src: preview, ...meta }, replyToId: reply },
       async (report, signal) => {
+        const clip = source ? await motionClipOf(source).catch(() => null) : null;
+        const total = photo.blob.size + (clip?.size ?? 0);
         const id = mediaIdFor(photo.blob);
-        const res = await uploadMessageBlob(id, photo.blob, { signal, once: photo.viewOnce, onProgress: report });
-        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+        const res = await uploadMessageBlob(id, photo.blob, { signal, once: photo.viewOnce, onProgress: (p) => report((p * photo.blob.size) / total) });
+        if (!res.ok) return res;
+        let motion: string | undefined;
+        if (clip) {
+          const cid = mediaIdFor(clip);
+          const cr = await uploadMessageBlob(cid, clip, { signal, onProgress: (p) => report((photo.blob.size + p * clip.size) / total) });
+          // A clip that doesn't go up leaves the photo as a plain photo.
+          if (cr.ok) motion = `/media/${cid}`;
+        }
+        return { ok: true, meta: { src: `/media/${id}`, ...meta, ...(motion ? { motionClip: motion } : {}) } };
       },
       () => URL.revokeObjectURL(preview),
     );

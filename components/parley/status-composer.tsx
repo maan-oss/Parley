@@ -3,7 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Repeat2, Send, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Send, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusFontsFor, statusTextStyle, type StatusBackground, type StatusFont } from "@/lib/look";
@@ -27,6 +27,7 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 import { MentionButton, mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PlacedSticker, PollSticker, QuestionSticker, StickerSheet, wordsBeside, type StickerDraft } from "./status-stickers";
 import { useI18n } from "./i18n";
+import { MusicChip, MusicSheet, uploadMusic, type MusicPick } from "./status-music";
 
 // Writing a status update: a text update set on a background in one of five faces (with @mentions, a link's card, and a
 // question or poll sticker), a photo through the photo editor (crop and turn), or a video of up to a minute, made smaller in
@@ -372,6 +373,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const [sticker, setSticker] = useState<StickerDraft | null>(null);
   const [stickerOpen, setStickerOpen] = useState(false);
   const [stickerH, setStickerH] = useState(0);
+  // Music from the person's files, and its sheet (status-music.tsx).
+  const [music, setMusic] = useState<MusicPick | null>(null);
+  const [musicOpen, setMusicOpen] = useState(false);
   // The link's card: looked up a moment after the link is typed. `off` once taken off, for that link.
   const [card, setCard] = useState<{ url: string; preview: LinkPreview | null; off: boolean } | null>(start?.preview ? { url: start.preview.url, preview: start.preview, off: false } : null);
   // Done: the update as it will be posted, with Back to keep editing and the round button to post it.
@@ -472,6 +476,24 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     if (start?.reshare) meta.reshare = start.reshare;
     const id = uid();
     const status: Status = { id, userId: state.me.id, kind: "text", body: text, bg, createdAt: Date.now(), viewed: true };
+    if (music) {
+      // The music goes up first (My status shows it on its way, with a Retry), then the update is shared with it.
+      const pick = music;
+      onClose();
+      shareInBackground(
+        { key: id, kind: "text", preview: "", bg },
+        async (report) => {
+          const up = await uploadMusic(pick, report);
+          if (!up.ok) return failure("media.uploadFailed");
+          return { ok: true, status: { ...status, meta: { ...meta, music: up.music } } };
+        },
+        (s) => {
+          share(s);
+          onPosted?.(s.id);
+        },
+      );
+      return;
+    }
     onClose();
     onPosted?.(id);
     // A link whose card is still being looked up waits for it, a few seconds at most (statusLinkCard).
@@ -511,6 +533,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           </StageButton>
           <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)} light={light}>
             <Sticker size={19} strokeWidth={1.8} />
+          </StageButton>
+          <StageButton label={music ? t("status.music.change", { title: music.title }) : t("status.music.add")} pressed={!!music} onClick={() => setMusicOpen(true)} light={light}>
+            <Music size={19} strokeWidth={1.8} />
           </StageButton>
           <MentionButton light={light} onClick={picker.startMention} disabled={picker.full || people.length === 0} />
           <StageButton label={t("status.compose.emoji")} pressed={emoji} onClick={() => setEmoji((v) => !v)} light={light}>
@@ -597,6 +622,13 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
       <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]", ink)}>
+        <AnimatePresence initial={false}>
+          {music && (
+            <div className="flex justify-center">
+              <MusicChip pick={music} light={light} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
+            </div>
+          )}
+        </AnimatePresence>
         {!previewing && <StatusPicker value={bg} onChange={setBg} light={light} />}
         <div className="flex items-center gap-2">
           {previewing ? (
@@ -642,6 +674,15 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         onRemove={() => {
           setSticker(null);
           setStickerOpen(false);
+        }}
+      />
+      <MusicSheet
+        open={musicOpen}
+        initial={music}
+        onClose={() => setMusicOpen(false)}
+        onDone={(pick) => {
+          setMusic(pick);
+          setMusicOpen(false);
         }}
       />
     </Stage>
@@ -708,6 +749,8 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
   const { t, errorText } = useI18n();
   const people = useMentionable(state.settings);
   const [sentKey, setSentKey] = useState<Id | null>(null);
+  const [music, setMusic] = useState<MusicPick | null>(null);
+  const [musicOpen, setMusicOpen] = useState(false);
   const alive = useAlive();
   const onError = (problem: PhotoEditorError) => {
     toast(errorText(problem));
@@ -715,6 +758,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
   };
   const onSend = (photo: EditedPhoto) => {
     if (sentKey) return;
+    const pick = music;
     const preview = URL.createObjectURL(photo.blob);
     const caption = photo.caption.trim();
     const mentions = mentionsIn(caption, people);
@@ -725,9 +769,15 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
       async (report) => {
         const id = uid();
         // Encrypted before it goes up (lib/e2e/media.ts): the key travels in the update's sealed content, to the people who may see it.
-        const res = await uploadBlob(id, photo.blob, { onProgress: report, encrypt: true });
+        const part = pick ? 0.8 : 1;
+        const res = await uploadBlob(id, photo.blob, { onProgress: (p) => report(p * part), encrypt: true });
         if (!res.ok) return res;
         const meta: StatusMeta = { w: photo.w, h: photo.h, caption: caption || undefined, thumb: await makeThumb(preview) };
+        if (pick) {
+          const up = await uploadMusic(pick, (p) => report(part + p * (1 - part)));
+          if (!up.ok) return failure("media.uploadFailed");
+          meta.music = up.music;
+        }
         if (mentions.length) meta.mentions = mentions;
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "photo", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
@@ -754,12 +804,39 @@ export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File
         footer={
           <div className="flex flex-wrap items-center gap-2">
             <AudienceChip />
+            <AnimatePresence initial={false} mode="popLayout">
+              {music ? (
+                <MusicChip key="music" pick={music} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
+              ) : (
+                <motion.button
+                  key="add"
+                  type="button"
+                  onClick={() => setMusicOpen(true)}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={spring}
+                  className="glass-dark inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-black/50 active:scale-[0.97]"
+                >
+                  <Music size={14} strokeWidth={2} /> {t("status.music.add")}
+                </motion.button>
+              )}
+            </AnimatePresence>
             {reshare && <ReshareLine name={reshare.name} />}
           </div>
         }
         onCancel={onClose}
         onSend={onSend}
         onError={onError}
+      />
+      <MusicSheet
+        open={musicOpen}
+        initial={music}
+        onClose={() => setMusicOpen(false)}
+        onDone={(pick) => {
+          setMusic(pick);
+          setMusicOpen(false);
+        }}
       />
       {sentKey && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/45 p-3 pb-[max(14px,env(safe-area-inset-bottom))] md:items-center">

@@ -49,7 +49,7 @@ async function mediaKeysOf(srcs: unknown[], once: boolean): Promise<NonNullable<
 
 // The keys of the files a message points to, so the people it is sent to can open them.
 function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
-  const srcs = [meta.src, meta.poster, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src)];
+  const srcs = [meta.src, meta.poster, meta.motionClip, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src)];
   return mediaKeysOf(srcs, !!meta.viewOnce);
 }
 
@@ -262,7 +262,7 @@ interface StatusContent {
 // they are in the update's body and meta.poster, and go in the clear to the server (see sealStatus). Neither is a poll's private
 // key (meta.pollKey), which only the poster's own devices are sent.
 function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
-  const { caption, w, h, thumb, font, duration, poster, wave, collage, mentions, reshare, sticker, preview } = meta ?? {};
+  const { caption, w, h, thumb, font, duration, poster, wave, collage, mentions, reshare, sticker, preview, music } = meta ?? {};
   const out: StatusMeta = { caption, w, h, thumb, font, duration, poster };
   if (wave) out.wave = wave;
   if (collage) out.collage = collage;
@@ -270,6 +270,7 @@ function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
   if (reshare) out.reshare = reshare;
   if (sticker) out.sticker = sticker;
   if (preview) out.preview = preview;
+  if (music) out.music = music;
   return out;
 }
 
@@ -285,7 +286,7 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
     body: s.body,
     bg: s.bg,
     meta: contentMetaOf(s.meta),
-    media: await mediaKeysOf([s.kind === "text" ? undefined : s.body, s.meta?.poster], false),
+    media: await mediaKeysOf([s.kind === "text" ? undefined : s.body, s.meta?.poster, s.meta?.music?.src], false),
   };
   const sealed = await sealWith(key, content);
   const payload: Payload = { v: ENVELOPE_VERSION, body: "", meta: { key } };

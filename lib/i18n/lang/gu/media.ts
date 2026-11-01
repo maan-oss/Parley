@@ -329,4 +329,5 @@ export const gu: Translation<typeof en> = {
   "scan.filter.color": "રંગીન",
   "scan.filter.gray": "ગ્રેસ્કેલ",
   "scan.send": "મોકલો",
+  "viewer.playMotion": "મોશન ચલાવો",
 };

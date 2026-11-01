@@ -1,0 +1,282 @@
+"use client";
+
+// Music on a status update, as WhatsApp's: a song from the person's own files, and the fifteen seconds of it that play while
+// the update is on screen. The sheet draws the song's loudness and a window over it to drag onto the part to play, which can
+// be heard before it is added. The chosen stretch is cut in the browser and goes up sealed with the update (lib/media/music.ts);
+// people who see the update hear it, with the song's name on the update.
+
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { Music, Pause, Play, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { buzz } from "@/lib/buzz";
+import type { StatusMeta } from "@/lib/types";
+import { useI18n } from "./i18n";
+import { Button, Sheet, Spinner, spring } from "./ui";
+import { uploadBlob } from "./upload";
+
+export const MUSIC_SECONDS = 15;
+const PICK_MAX_BYTES = 60 * 1024 * 1024;
+const WHOLE_MAX_BYTES = 12 * 1024 * 1024;
+
+export interface MusicPick {
+  file: File;
+  title: string;
+  start: number;
+  duration: number;
+}
+
+const titleOf = (name: string) => name.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[_]+/g, " ").trim().slice(0, 80) || "Music";
+
+// Sends the picked stretch up (cut to its fifteen seconds where the browser can, else the whole file when it's small enough)
+// and says where it is, for the update's sealed content.
+export async function uploadMusic(pick: MusicPick, report: (f: number) => void): Promise<{ ok: true; music: NonNullable<StatusMeta["music"]> } | { ok: false; error: string }> {
+  const { cutSong } = await import("@/lib/media/music");
+  const cut = await cutSong(pick.file, pick.start, MUSIC_SECONDS);
+  const blob = cut?.blob ?? (pick.file.size <= WHOLE_MAX_BYTES ? pick.file : null);
+  if (!blob) return { ok: false, error: "music" };
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 24);
+  const res = await uploadBlob(id, blob, { onProgress: report, encrypt: true });
+  if (!res.ok) return { ok: false, error: res.error };
+  return { ok: true, music: { src: `/media/${id}`, title: pick.title, start: cut ? 0 : pick.start, dur: Math.min(MUSIC_SECONDS, Math.max(1, pick.duration - pick.start)) } };
+}
+
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// The music on the update being made: its name, a tap to change it, and a cross to take it off.
+export function MusicChip({ pick, light = false, onEdit, onRemove }: { pick: MusicPick; light?: boolean; onEdit: () => void; onRemove: () => void }) {
+  const { t } = useI18n();
+  return (
+    <motion.span
+      layout
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={spring}
+      data-music-chip
+      className={cn("inline-flex h-9 max-w-[240px] min-w-0 items-center rounded-full text-[13px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark text-white")}
+    >
+      <button type="button" onClick={onEdit} aria-label={t("status.music.change", { title: pick.title })} className="flex h-full min-w-0 items-center gap-1.5 ps-3 pe-1">
+        <Music size={14} strokeWidth={2} className="shrink-0" />
+        <span className="truncate">{pick.title}</span>
+      </button>
+      <button type="button" onClick={onRemove} aria-label={t("status.music.remove")} className="grid size-8 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
+        <X size={14} strokeWidth={2} />
+      </button>
+    </motion.span>
+  );
+}
+
+// Choosing the song and the stretch of it.
+export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; initial: MusicPick | null; onClose: () => void; onDone: (pick: MusicPick) => void }) {
+  const { t } = useI18n();
+  const input = useRef<HTMLInputElement>(null);
+  const [pick, setPick] = useState<MusicPick | null>(initial);
+  const [shape, setShape] = useState<{ file: File; peaks: number[] } | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [at, setAt] = useState(0);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+
+  // Opening again starts from the music already on the update.
+  const [seen, setSeen] = useState(false);
+  if (open !== seen) {
+    setSeen(open);
+    if (open) {
+      setPick(initial);
+      setProblem(null);
+    }
+  }
+
+  // The song's loudness, worked out once per file.
+  useEffect(() => {
+    if (!pick || shape?.file === pick.file) return;
+    let alive = true;
+    void import("@/lib/media/music")
+      .then((m) => m.songShape(pick.file))
+      .then((s) => alive && setShape({ file: pick.file, peaks: s.peaks }))
+      .catch(() => alive && setShape({ file: pick.file, peaks: Array.from({ length: 96 }, (_, i) => 0.35 + 0.3 * Math.abs(Math.sin(i * 0.7))) }));
+    return () => {
+      alive = false;
+    };
+  }, [pick, shape]);
+
+  // The song, for the preview, let go when another is picked or the sheet goes.
+  const file = pick?.file;
+  const url = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+  useEffect(() => () => {
+    if (url) URL.revokeObjectURL(url);
+  }, [url]);
+
+  // The preview plays the window and goes round it again until stopped.
+  useEffect(() => {
+    const a = audio.current;
+    if (!a || !pick) return;
+    if (!playing || !open) {
+      a.pause();
+      return;
+    }
+    a.currentTime = pick.start;
+    void a.play().catch(() => setPlaying(false));
+    let raf = 0;
+    const tick = () => {
+      setAt(a.currentTime);
+      if (a.currentTime >= pick.start + MUSIC_SECONDS || a.ended) a.currentTime = pick.start;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, open, pick]);
+
+  const choose = async (file: File | undefined) => {
+    if (!file) return;
+    setProblem(null);
+    if (file.size > PICK_MAX_BYTES) return setProblem(t("status.music.tooBig"));
+    setLoading(true);
+    const duration = await new Promise<number>((resolve) => {
+      const a = new Audio();
+      a.preload = "metadata";
+      a.onloadedmetadata = () => resolve(Number.isFinite(a.duration) ? a.duration : 0);
+      a.onerror = () => resolve(0);
+      a.src = URL.createObjectURL(file);
+    });
+    setLoading(false);
+    if (!duration) return setProblem(t("status.music.unreadable"));
+    setPlaying(false);
+    // A song's best-known part is rarely its first seconds: the window starts a third of the way in, as a guess to move from.
+    setPick({ file, title: titleOf(file.name), start: Math.max(0, Math.min(duration - MUSIC_SECONDS, duration / 3)), duration });
+  };
+
+  // Dragging the window along the song.
+  const strip = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; start: number } | null>(null);
+  const span = pick ? Math.min(1, MUSIC_SECONDS / pick.duration) : 0;
+  const move = (e: ReactPointerEvent) => {
+    const d = drag.current;
+    const el = strip.current;
+    if (!d || !el || !pick) return;
+    const dx = (e.clientX - d.x) / el.clientWidth;
+    const start = Math.max(0, Math.min(pick.duration - Math.min(MUSIC_SECONDS, pick.duration), d.start + dx * pick.duration));
+    setPick({ ...pick, start });
+  };
+
+  const close = () => {
+    setPlaying(false);
+    onClose();
+  };
+  const peaks = shape && pick && shape.file === pick.file ? shape.peaks : null;
+  const left = pick ? (pick.start / pick.duration) * 100 : 0;
+  const played = pick && playing ? Math.max(0, Math.min(1, (at - pick.start) / MUSIC_SECONDS)) : 0;
+
+  return (
+    <Sheet open={open} onClose={close} title={t("status.music.title")} layer="z-[80]">
+      <div className="flex flex-col gap-4 px-5 pb-6">
+        <input ref={input} type="file" accept="audio/*" hidden onChange={(e) => void choose(e.target.files?.[0]).finally(() => (e.target.value = ""))} />
+        {url && <audio ref={audio} src={url} preload="auto" />}
+        {!pick ? (
+          <button
+            type="button"
+            onClick={() => input.current?.click()}
+            className="glass flex flex-col items-center gap-3 rounded-[22px] px-6 py-8 text-center transition-colors hover:bg-foreground/[0.04]"
+          >
+            <span aria-hidden className="metal grid size-14 place-items-center rounded-full">
+              {loading ? <Spinner size={20} /> : <Music size={24} strokeWidth={1.8} />}
+            </span>
+            <span className="text-[16px] font-semibold">{t("status.music.choose")}</span>
+            <span className="max-w-[280px] text-[13.5px] leading-[1.45] text-muted-foreground">{t("status.music.chooseNote")}</span>
+          </button>
+        ) : (
+          <>
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.07]">
+                <Music size={20} strokeWidth={1.9} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15.5px] font-semibold" data-music-title>{pick.title}</span>
+                <span className="block text-[13px] text-muted-foreground tabular-nums">
+                  {mmss(pick.start)} – {mmss(Math.min(pick.duration, pick.start + MUSIC_SECONDS))}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? t("status.music.stop") : t("status.music.listen")}
+                className="metal grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-95"
+              >
+                {playing ? <Pause size={18} strokeWidth={2.2} /> : <Play size={18} strokeWidth={2.2} className="ms-0.5" />}
+              </button>
+            </div>
+            <div
+              ref={strip}
+              data-music-strip
+              className="relative h-[68px] touch-none select-none rounded-[16px] bg-foreground/[0.05] px-2"
+              onPointerDown={(e) => {
+                if (!pick) return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                drag.current = { x: e.clientX, start: pick.start };
+                buzz(6);
+              }}
+              onPointerMove={move}
+              onPointerUp={() => (drag.current = null)}
+              onPointerCancel={() => (drag.current = null)}
+              role="slider"
+              aria-label={t("status.music.part")}
+              aria-valuemin={0}
+              aria-valuemax={Math.round(pick.duration)}
+              aria-valuenow={Math.round(pick.start)}
+              aria-valuetext={`${mmss(pick.start)} – ${mmss(Math.min(pick.duration, pick.start + MUSIC_SECONDS))}`}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                setPick({ ...pick, start: Math.max(0, Math.min(pick.duration - MUSIC_SECONDS, pick.start + step)) });
+              }}
+            >
+              <div aria-hidden className="flex size-full items-center gap-[2px]">
+                {(peaks ?? Array.from({ length: 96 }, () => 0.12)).map((v, i, all) => {
+                  const pos = i / all.length;
+                  const inside = pos >= left / 100 && pos < left / 100 + span;
+                  return (
+                    <span
+                      key={i}
+                      className={cn("min-w-0 flex-1 rounded-full transition-colors duration-150", inside ? "bg-foreground" : "bg-foreground/20")}
+                      style={{ height: `${Math.round(10 + v * 44)}px` }}
+                    />
+                  );
+                })}
+              </div>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-1 rounded-[12px] ring-2 ring-foreground"
+                style={{ left: `calc(${left}% + 4px)`, width: `calc(${span * 100}% - 8px)` }}
+              >
+                <AnimatePresence>
+                  {playing && <motion.span key="play" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-y-0 w-[2px] rounded-full bg-foreground" style={{ left: `${played * 100}%` }} />}
+                </AnimatePresence>
+              </span>
+            </div>
+            <p className="px-1 text-[12.5px] leading-[1.5] text-muted-foreground">{t("status.music.dragNote")}</p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button variant="glass" onClick={() => input.current?.click()}>
+                {t("status.music.another")}
+              </Button>
+              <Button
+                onClick={() => {
+                  setPlaying(false);
+                  onDone(pick);
+                }}
+              >
+                {t("status.music.add")}
+              </Button>
+            </div>
+          </>
+        )}
+        {problem && <p role="alert" className="px-1 text-[13px] text-(--danger)">{problem}</p>}
+      </div>
+    </Sheet>
+  );
+}
