@@ -1,6 +1,9 @@
 // The document scanner, on a phone-sized screen with a camera that films a page lying on a table. Scan, from the attach menu,
 // finds the page live; the shutter takes two pages into the stack; review shows them squared up and cleaned; Send makes one
 // PDF that the other person gets and opens (pdf.js reads two pages). A photo of a page opens with its corners placed, to keep.
+// Then the PDF viewer itself, with a PDF that has words on it: Find in document marks every match (case and accents aside)
+// and steps through them, Escape closes the field and not the document, the words can be selected, and the pages sheet
+// shows every page and jumps to the one tapped.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -118,6 +121,36 @@ async function waitForDevice(who, page) {
 
 
 
+// A two-page PDF with real words on it, set in Helvetica (which every PDF reader has, so nothing is embedded), to find in:
+// "Parley" three times across the two pages in three cases, and "Café" once, which a search for "cafe" must find.
+function textPdf(file, pages) {
+  const objs = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    `<< /Type /Pages /Kids [${pages.map((_, i) => `${4 + i * 2} 0 R`).join(" ")}] /Count ${pages.length} >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+  ];
+  pages.forEach((lines, i) => {
+    const text = lines.map((line, j) => `BT /F1 20 Tf 72 ${700 - j * 36} Td (${line}) Tj ET`).join("\n");
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`);
+    objs.push(`<< /Length ${Buffer.byteLength(text, "latin1")} >>\nstream\n${text}\nendstream`);
+  });
+  let out = "%PDF-1.4\n";
+  const at = [];
+  objs.forEach((o, i) => {
+    at.push(Buffer.byteLength(out, "latin1"));
+    out += `${i + 1} 0 obj\n${o}\nendobj\n`;
+  });
+  const xref = Buffer.byteLength(out, "latin1");
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, "0")} 00000 n \n`).join("")}`;
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  fs.writeFileSync(file, Buffer.from(out, "latin1"));
+}
+const WORDS_NAME = `notes-${TAG}.pdf`;
+const WORDS_PDF = path.join(OUT, WORDS_NAME);
+textPdf(WORDS_PDF, [["Parley reads every page.", "Meet me at the Café at noon."], ["Parley finds words on any page.", "PARLEY does not mind the case."]]);
+const viewer = (page) => page.getByRole("dialog", { name: `${WORDS_NAME}, PDF`, exact: true });
+const findField = (page) => viewer(page).getByRole("textbox", { name: "Find in document", exact: true });
+
 const scanner = (page) => page.getByRole("dialog", { name: "Scan document" });
 async function openScanner(page) {
   const item = page.getByRole("button", { name: "Scan", exact: true });
@@ -189,6 +222,85 @@ try {
     await scanner(A).getByRole("button", { name: "Close", exact: true }).click();
     await scanner(A).waitFor({ state: "detached", timeout: T });
   })());
+
+  // ===== The PDF viewer: find in a PDF with words, select them, and its pages =====
+  await check("Ada sends a PDF with words on it, and Ben opens it", (async () => {
+    await A.locator('input[type=file][accept=".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip"]').first().setInputFiles(WORDS_PDF);
+    const card = B.locator("[data-bubble]").filter({ hasText: WORDS_NAME }).last();
+    await card.waitFor({ timeout: 60_000 });
+    await card.getByRole("link", { name: /Open/ }).click();
+    await viewer(B).getByText("Page 1 of 2", { exact: true }).first().waitFor({ timeout: 30_000 });
+  })());
+  await check("Find in document marks every match, whatever the case, and steps through them both ways", (async () => {
+    await viewer(B).getByRole("button", { name: "Find in document", exact: true }).click();
+    await findField(B).waitFor({ timeout: T });
+    await findField(B).fill("parley");
+    await viewer(B).getByText("1 of 3", { exact: true }).waitFor({ timeout: T });
+    // Every match is marked on its page, and the one shown is the bright one, on the first page.
+    await viewer(B).locator("[data-pdf-page='1'] [data-find-hit='current']").first().waitFor({ timeout: T });
+    await findField(B).press("Enter");
+    await viewer(B).getByText("2 of 3", { exact: true }).waitFor({ timeout: T });
+    await viewer(B).locator("[data-pdf-page='2'] [data-find-hit='current']").first().waitFor({ timeout: T });
+    const marked = await viewer(B).locator("[data-find-hit]").count();
+    if (marked < 3) throw new Error(`${marked} matches marked on the pages`);
+    await findField(B).press("Enter");
+    await viewer(B).getByText("3 of 3", { exact: true }).waitFor({ timeout: T });
+    // Past the last, round to the first; Shift+Enter goes back.
+    await findField(B).press("Enter");
+    await viewer(B).getByText("1 of 3", { exact: true }).waitFor({ timeout: T });
+    await findField(B).press("Shift+Enter");
+    await viewer(B).getByText("3 of 3", { exact: true }).waitFor({ timeout: T });
+    await viewer(B).getByRole("button", { name: "Previous match", exact: true }).click();
+    await viewer(B).getByText("2 of 3", { exact: true }).waitFor({ timeout: T });
+  })());
+  await shot(B, "pdf-find.png");
+  await check("a search finds a word without its accent, and says when nothing matches", (async () => {
+    await findField(B).fill("cafe");
+    await viewer(B).getByText("1 of 1", { exact: true }).waitFor({ timeout: T });
+    await findField(B).fill("nowhere in this");
+    await viewer(B).getByText("No matches", { exact: true }).waitFor({ timeout: T });
+  })());
+  await check("Escape closes the find field and its marks, and leaves the document open", (async () => {
+    await findField(B).press("Escape");
+    await findField(B).waitFor({ state: "detached", timeout: T });
+    await viewer(B).getByText(/^Page \d of 2$/).first().waitFor({ timeout: T });
+    const left = await viewer(B).locator("[data-find-hit]").count();
+    if (left) throw new Error(`${left} marks left on the pages`);
+  })());
+  await check("the words on a page can be selected, to copy", (async () => {
+    const run = viewer(B).locator("[data-pdf-page='1'] [data-pdf-text] span").filter({ hasText: "Parley" }).first();
+    await run.waitFor({ timeout: T });
+    const picked = await run.evaluate((el) => {
+      if (getComputedStyle(el).userSelect !== "text") return `user-select is ${getComputedStyle(el).userSelect}`;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const text = sel.toString();
+      sel.removeAllRanges();
+      return text;
+    });
+    if (!picked.includes("Parley reads")) throw new Error(`selected "${picked}"`);
+  })());
+  await check("the pages sheet shows every page, drawn, and jumps to the one tapped", (async () => {
+    // The search left the document on one of its two pages; the sheet marks that one, and a tap goes to the other.
+    const now = Number(/\d/.exec((await viewer(B).getByText(/^Page \d of 2$/).first().textContent()) ?? "")?.[0]);
+    const other = now === 1 ? 2 : 1;
+    // The title (the name and "Page n of 2") opens the pages.
+    await viewer(B).getByRole("button", { name: /Page \d of 2/ }).click();
+    const sheet = B.getByRole("dialog", { name: "2 pages", exact: true });
+    await sheet.waitFor({ timeout: T });
+    const reading = sheet.getByRole("button", { name: `Page ${now}`, exact: true });
+    if ((await reading.getAttribute("aria-current")) !== "page") throw new Error(`page ${now} isn't marked as the page being read`);
+    await sheet.locator("canvas[data-drawn]").nth(1).waitFor({ timeout: T });
+    await shot(B, "pdf-pages.png");
+    await sheet.getByRole("button", { name: `Page ${other}`, exact: true }).click();
+    await sheet.waitFor({ state: "detached", timeout: T });
+    await viewer(B).getByText(`Page ${other} of 2`, { exact: true }).first().waitFor({ timeout: T });
+  })());
+  await B.keyboard.press("Escape");
+  await check("Escape then closes the document", viewer(B).waitFor({ state: "detached", timeout: T }));
 
   log(errors.length === 0, "no uncaught errors on either page", errors.slice(0, 3).join(" | "));
 } finally {
