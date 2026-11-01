@@ -178,7 +178,7 @@ export const ko: Translation<typeof en> = {
   "poll.votes_other": "{count}표",
   "poll.new": "새 투표",
   "poll.send": "투표 보내기",
-  "schedule.menu": "메시지 예약",
+  "schedule.menu": "예약",
   "schedule.title": "메시지 예약",
   "schedule.quickHour": "1시간 후",
   "schedule.quickEvening": "오늘 저녁",

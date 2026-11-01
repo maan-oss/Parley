@@ -140,7 +140,7 @@ export const ta: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "ஸ்பேஸ்",
   "new.search": "பெயர், பயனர் பெயர் அல்லது தொலைபேசி எண்",
-  "new.broadcastHint": "ஒரே செய்தி, ஒவ்வொருவருக்கும் தனியாக அனுப்பப்படும்",
+  "new.broadcastHint": "ஒரு செய்தியைப் பலருக்கு அனுப்புங்கள்",
   "new.contacts": "உங்கள் தொடர்புகள்",
   "new.opening": "திறக்கிறது…",
   "new.onParley": "Parley இல்",

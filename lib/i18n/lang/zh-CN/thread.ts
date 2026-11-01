@@ -178,7 +178,7 @@ export const zhCN: Translation<typeof en> = {
   "poll.votes_other": "{count} 票",
   "poll.new": "新建投票",
   "poll.send": "发送投票",
-  "schedule.menu": "定时发送消息",
+  "schedule.menu": "安排",
   "schedule.title": "定时发送消息",
   "schedule.quickHour": "一小时后",
   "schedule.quickEvening": "今晚",

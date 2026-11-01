@@ -15,7 +15,7 @@ export const fr: Translation<typeof en> = {
   "recent": "Récents",
   "viewed": "Vus",
   "muted": "En sourdine",
-  "empty.title": "Vos contacts n’ont encore rien publié.",
+  "empty.title": "Vos contacts n’ont encore rien publié",
   "empty.text": "Partagez une pensée, une photo ou une courte vidéo pour commencer.",
   "mute": "Mettre les statuts en sourdine",
   "unmute": "Réactiver les statuts",

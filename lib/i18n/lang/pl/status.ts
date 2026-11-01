@@ -19,7 +19,7 @@ export const pl: Translation<typeof en> = {
   recent: "Ostatnie aktualizacje",
   viewed: "Obejrzane aktualizacje",
   muted: "Wyciszone aktualizacje",
-  "empty.title": "Brak aktualizacji od Twoich kontaktów.",
+  "empty.title": "Brak aktualizacji od Twoich kontaktów",
   "empty.text": "Aby zacząć, podziel się myślą, zdjęciem lub krótkim filmem.",
   mute: "Wycisz aktualizacje",
   unmute: "Wyłącz wyciszenie aktualizacji",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 
 // The microphone, camera and speaker a person picked for calls, and noise cancellation, kept in this browser. Both call
 // controllers ask for the microphone and camera through micAudio() and the camera constraints in call-media.ts, so a choice
@@ -92,6 +92,8 @@ const NO_DEVICES: DeviceLists = { mics: [], cameras: [], speakers: [] };
 // been allowed to use a microphone or camera, which a call has. `fallback` names an unlabelled one ("Microphone 2").
 export function useDeviceLists(active: boolean, fallback: (kind: "mic" | "camera" | "speaker", n: number) => string): DeviceLists {
   const [lists, setLists] = useState<DeviceLists>(NO_DEVICES);
+  // The fallback names are only read when the lists change.
+  const nameOf = useEffectEvent((kind: "mic" | "camera" | "speaker", n: number) => fallback(kind, n));
   useEffect(() => {
     if (!active || !navigator.mediaDevices?.enumerateDevices) return;
     let alive = true;
@@ -103,7 +105,7 @@ export function useDeviceLists(active: boolean, fallback: (kind: "mic" | "camera
           const pick = (kind: MediaDeviceKind, name: "mic" | "camera" | "speaker") =>
             all
               .filter((d) => d.kind === kind && d.deviceId && d.deviceId !== "communications")
-              .map((d, i) => ({ deviceId: d.deviceId, label: d.label || fallback(name, i + 1) }));
+              .map((d, i) => ({ deviceId: d.deviceId, label: d.label || nameOf(name, i + 1) }));
           setLists({ mics: pick("audioinput", "mic"), cameras: pick("videoinput", "camera"), speakers: pick("audiooutput", "speaker") });
         })
         .catch(() => {});
@@ -113,8 +115,6 @@ export function useDeviceLists(active: boolean, fallback: (kind: "mic" | "camera
       alive = false;
       navigator.mediaDevices.removeEventListener?.("devicechange", read);
     };
-    // The fallback names are only read when the lists change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
   return lists;
 }
@@ -180,6 +180,9 @@ export function judgeQuality(now: QualitySample, before: QualitySample | null): 
 // ear, a call that turns to video moves to the loudspeaker, and the key switches between the two. While a voice call plays
 // at the ear, the screen goes dark against it. In a browser the key isn't offered (available stays false), since the
 // system decides where the sound goes there.
+// The native audio routing (Android), loaded when a call first asks.
+const loadAudio = () => import("@/lib/native/audio");
+
 export function useCallSpeaker(active: boolean, video: boolean) {
   const [available, setAvailable] = useState(false);
   const [on, setOn] = useState(video);
@@ -190,7 +193,7 @@ export function useCallSpeaker(active: boolean, video: boolean) {
   }
   useEffect(() => {
     let live = true;
-    void import("@/lib/native/audio").then(({ canRouteAudio }) => canRouteAudio()).then((ok) => {
+    void loadAudio().then(({ canRouteAudio }) => canRouteAudio()).then((ok) => {
       if (live) setAvailable(ok);
     });
     return () => {
@@ -199,11 +202,11 @@ export function useCallSpeaker(active: boolean, video: boolean) {
   }, []);
   useEffect(() => {
     if (!available || !active) return;
-    void import("@/lib/native/audio").then(({ routeCallAudio }) => routeCallAudio(on, !video));
+    void loadAudio().then(({ routeCallAudio }) => routeCallAudio(on, !video));
   }, [available, active, on, video]);
   useEffect(() => {
     if (!available || !active) return;
-    return () => void import("@/lib/native/audio").then(({ resetCallAudio }) => resetCallAudio());
+    return () => void loadAudio().then(({ resetCallAudio }) => resetCallAudio());
   }, [available, active]);
   return { available, on, toggle: () => setOn((x) => !x) };
 }

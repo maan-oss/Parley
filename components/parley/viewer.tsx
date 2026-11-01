@@ -3,7 +3,7 @@
 import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
-import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id } from "@/lib/types";
@@ -772,8 +772,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   };
   useEffect(() => uncover, []);
 
-  // Opening: the photo leaves its tile, cropped as the tile showed it, and grows to fill the screen.
-  useLayoutEffect(() => {
+  // Opening: the photo leaves its tile, cropped as the tile showed it, and grows to fill the screen. Once, as the viewer
+  // opens; the photo's size is fixed by then.
+  const flyOpen = useEffectEvent(() => {
     const img = mediaRef.current;
     const tile = flight ? tileOf(item.key) : null;
     if (!img || !tile) return;
@@ -795,8 +796,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     animate(cr, REST_RADIUS, FLY_SIZE);
     animate(dim, 1, { duration: 0.3, ease: "easeOut" });
     animate(intro, 1, { duration: 0.26, ease: "easeOut", delay: 0.18 });
-    // Once, as the viewer opens; the photo's size is fixed by then.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    flyOpen();
   }, []);
 
   // The row of photos. Each sits at its own place in it, a screen and a gap apart (right to left in Arabic), and the row
@@ -805,10 +807,12 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const placeOf = (i: number) => i * pitch * sign;
   const trackX = useMotionValue(-placeOf(start));
   const dragging = useRef(false);
-  useLayoutEffect(() => {
-    // A new size of screen: straight to where the photo shown now sits.
+  // A new size of screen: straight to where the photo shown now sits.
+  const snapTrack = useEffectEvent(() => {
     if (!dragging.current && !trackX.isAnimating()) trackX.set(-placeOf(index));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    snapTrack();
   }, [pitch]);
   const turnTo = useCallback(
     (next: number, velocity = 0) => {
@@ -850,38 +854,34 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   // Closing. The photo shown flies back into its tile, so the thumbnail is the last thing seen. A video, a zoomed photo,
   // or a photo whose tile isn't on screen (one past the album's fourth, or scrolled away) just fades out.
   // A flick sends it on its way at the finger's speed, and it curves round into the tile from there.
-  const fly = useCallback(
-    (fling: Fling) => {
-      if (flying) return;
-      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-      const img = mediaRef.current;
-      const tile = tileOf(item.key);
-      // Whichever photo is shown flies home to its own tile, when that tile is in the chat on screen.
-      if (reduce || !img || !tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
-      const to = tile.getBoundingClientRect();
-      const now = img.getBoundingClientRect();
-      // How much everything around the photo is scaled (the pull-down shrinks it), so its own moves are in its own terms.
-      const around = now.width / box.width / fk.get() || 1;
-      const k = Math.max(to.width / box.width, to.height / box.height);
-      cover(tile);
-      setFlying(true);
-      void animate(dim, 0, { duration: 0.24, ease: "easeOut" });
-      animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around });
-      animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around });
-      animate(fk, k / around, FLY_SIZE);
-      animate(cx, (box.width - to.width / k) / 2, FLY_SIZE);
-      animate(cy, (box.height - to.height / k) / 2, FLY_SIZE);
-      animate(cr, radiusOf(tile, to) / k, FLY_SIZE);
-      // Landed: the tile shows again under the photo, which then fades off it.
-      window.setTimeout(() => {
-        uncover();
-        onClose();
-      }, FLY_SIZE.visualDuration * 1000);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [flying, index, start, item.key, video, onClose, reduce, box.width, box.height],
-  );
-  const close = useCallback(() => fly({ x: 0, y: 0 }), [fly]);
+  const fly = (fling: Fling) => {
+    if (flying) return;
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    const img = mediaRef.current;
+    const tile = tileOf(item.key);
+    // Whichever photo is shown flies home to its own tile, when that tile is in the chat on screen.
+    if (reduce || !img || !tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
+    const to = tile.getBoundingClientRect();
+    const now = img.getBoundingClientRect();
+    // How much everything around the photo is scaled (the pull-down shrinks it), so its own moves are in its own terms.
+    const around = now.width / box.width / fk.get() || 1;
+    const k = Math.max(to.width / box.width, to.height / box.height);
+    cover(tile);
+    setFlying(true);
+    void animate(dim, 0, { duration: 0.24, ease: "easeOut" });
+    animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around });
+    animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around });
+    animate(fk, k / around, FLY_SIZE);
+    animate(cx, (box.width - to.width / k) / 2, FLY_SIZE);
+    animate(cy, (box.height - to.height / k) / 2, FLY_SIZE);
+    animate(cr, radiusOf(tile, to) / k, FLY_SIZE);
+    // Landed: the tile shows again under the photo, which then fades off it.
+    window.setTimeout(() => {
+      uncover();
+      onClose();
+    }, FLY_SIZE.visualDuration * 1000);
+  };
+  const close = () => fly({ x: 0, y: 0 });
 
   // Escape closes the viewer (and only the viewer, when it was opened over a sheet). Tab stays inside it.
   useLayer(true, close, rootRef);

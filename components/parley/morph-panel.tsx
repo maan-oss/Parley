@@ -12,7 +12,7 @@
 // already the start of the move and the browser's compositor carries the contents.
 
 import { usePresence } from "motion/react";
-import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useEffectEvent, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "@/lib/cn";
 import { motionReduced, springCss } from "./spring-css";
 
@@ -41,7 +41,8 @@ export function MorphPanel({ from, radius, card, open = true, className, ref, ch
   const mounted = useRef(false);
   const generation = useRef(0);
 
-  useLayoutEffect(() => {
+  // Only a change of shown starts a move; the rest is read as it stands.
+  const move = useEffectEvent(() => {
     const el = root.current;
     const bg = cardRef.current;
     if (!el || !bg) return;
@@ -147,8 +148,9 @@ export function MorphPanel({ from, radius, card, open = true, className, ref, ch
           running.current = [];
         }
       });
-    // Only a change of shown starts a move; the rest is read as it stands.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    move();
   }, [shown]);
 
   useLayoutEffect(

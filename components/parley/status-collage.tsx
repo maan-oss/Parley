@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ArrowLeftRight, ImagePlus, LayoutGrid, Sticker, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import {
@@ -100,13 +100,15 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
     setCrops((cs) => [...cs, ...read.map(() => CROP_START)].slice(0, COLLAGE_MAX));
   };
   const started = useRef(false);
+  // Read once, when the composer opens.
+  const readFirst = useEffectEvent(() => {
+    void add(files);
+    void primeImageFormats();
+  });
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    void add(files);
-    void primeImageFormats();
-    // Read once, when the composer opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    readFirst();
   }, []);
   // Each photo's picture is let go when the composer closes.
   const photosRef = useRef(photos);

@@ -140,7 +140,7 @@ export const gu: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Space",
   "new.search": "નામ, યુઝરનેમ કે ફોન નંબર",
-  "new.broadcastHint": "એક મેસેજ, જે દરેક વ્યક્તિને અલગ-અલગ મોકલાય છે",
+  "new.broadcastHint": "એક મેસેજ ઘણા લોકોને મોકલો",
   "new.contacts": "તમારા સંપર્કો",
   "new.opening": "ખુલી રહ્યું છે…",
   "new.onParley": "Parley પર",

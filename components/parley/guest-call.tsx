@@ -1,7 +1,7 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
-import { useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { CircleCheck, Phone } from "lucide-react";
 import { leaveAsGuest } from "@/app/actions";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
@@ -14,17 +14,35 @@ import { Logo, Toasts } from "./ui";
 // Where the page goes once a guest has left, and what it shows them.
 const LEFT_KEY = "parley:guest-left";
 
+// Whose call it was, for the next page to thank them by name.
+function rememberHost(name: string) {
+  try {
+    window.sessionStorage.setItem(LEFT_KEY, name);
+  } catch {
+    // Only the words on the next page depend on it.
+  }
+}
+
+// What the call left in this tab's session storage: the link to rejoin by, and whose call it was. Read once the page is
+// in the browser (the server has no session storage); without it, there's no Rejoin.
+const noStore = () => () => {};
+const NOTHING_LEFT = JSON.stringify([null, ""]);
+function leftInTab(): string {
+  try {
+    return JSON.stringify([window.sessionStorage.getItem(GUEST_LINK_KEY), window.sessionStorage.getItem(LEFT_KEY) ?? ""]);
+  } catch {
+    return NOTHING_LEFT;
+  }
+}
+const leftOnServer = () => NOTHING_LEFT;
+
 // A guest's call (someone without an account, in through a call link: lib/server/guests.ts): the call link's call screen
 // on its own, with nothing of the rest of Parley. Leaving ends the guest's account and goes to the page that says so.
 export function GuestCall({ info }: { info: CallLinkRoomInfo }) {
   const { groupController } = useApp();
   const reducedMotion = useCalmMotion() ? "always" : "user";
   const leave = async () => {
-    try {
-      window.sessionStorage.setItem(LEFT_KEY, info.ok ? info.creator.name : "");
-    } catch {
-      // Only the words on the next page depend on it.
-    }
+    rememberHost(info.ok ? info.creator.name : "");
     groupController.reset();
     await leaveAsGuest().catch(() => undefined);
     // A full load, so nothing of the guest's sign-in is left in this tab.
@@ -43,16 +61,11 @@ export function GuestCall({ info }: { info: CallLinkRoomInfo }) {
 // After a guest leaves: that they left, Rejoin (back to the link they came in through, to ask again), and Parley itself.
 export function GuestLeft() {
   const { t } = useI18n();
-  const [back, setBack] = useState<{ link: string | null; host: string }>({ link: null, host: "" });
-  useEffect(() => {
-    try {
-      // Read once the page is in the browser: the server has no session storage.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setBack({ link: window.sessionStorage.getItem(GUEST_LINK_KEY), host: window.sessionStorage.getItem(LEFT_KEY) ?? "" });
-    } catch {
-      // Without it, there's no Rejoin.
-    }
-  }, []);
+  const left = useSyncExternalStore(noStore, leftInTab, leftOnServer);
+  const back = useMemo(() => {
+    const [link, host] = JSON.parse(left) as [string | null, string];
+    return { link, host };
+  }, [left]);
   return (
     <div className="app-canvas flex min-h-dvh items-center justify-center p-6">
       <main className="glass-strong flex w-full max-w-[400px] flex-col items-center rounded-[30px] px-7 pt-9 pb-7 text-center">

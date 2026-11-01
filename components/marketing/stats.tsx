@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { STATS } from "./content";
 
@@ -16,7 +16,8 @@ function Count({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState<number | null>(null);
 
-  useEffect(() => {
+  // The value is fixed for the life of the page, so the count is set up once per number.
+  const watch = useEffectEvent(() => {
     const el = ref.current;
     if (!parts || !el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -38,8 +39,9 @@ function Count({ value }: { value: string }) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-    // The value is fixed for the life of the page, so the effect runs once per number.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    return watch();
   }, []);
 
   if (!parts) return <span>{value}</span>;

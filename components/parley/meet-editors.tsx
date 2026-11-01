@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Download, Eye, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
@@ -24,6 +24,9 @@ import { findPlace, placeAtSpot } from "@/app/actions";
 import { Button, Group, Row, Sheet, Spinner, fadeFast, popSpring, spring, stagger } from "./ui";
 import { useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
+
+// One lookup of a place by name.
+const lookUpPlace = (q: string) => answered(() => findPlace(q));
 
 // The pickers Meet people uses, shared by the setup steps and Settings → Meet people. Each one is controlled: it
 // shows the value it's given and reports a new one. Whoever holds the value decides when it's saved.
@@ -327,29 +330,30 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
   // Places appear as the person types, like a search box's suggestions: a short pause after the last key, then one
   // lookup. The last results stay up until the new ones land, so the list changes in place instead of blinking out.
   const q = query.trim();
+  // Runs when the query changes; the translator and error text are read as each lookup lands.
+  const landed = useEffectEvent((res: Awaited<ReturnType<typeof lookUpPlace>>, asked: string) => {
+    setSearching(false);
+    if (!res.ok) {
+      setPlaces(null);
+      setNotice(errorText(res));
+      return;
+    }
+    setNotice(res.places.length === 0 ? t("meet.nearby.noResults", { query: asked }) : null);
+    setPlaces(res.places.length > 0 ? res.places : null);
+  });
   useEffect(() => {
     if (q.length < 2) return;
     let live = true;
     const timer = window.setTimeout(() => {
       setSearching(true);
-      void answered(() => findPlace(q)).then((res) => {
-        if (!live) return;
-        setSearching(false);
-        if (!res.ok) {
-          setPlaces(null);
-          setNotice(errorText(res));
-          return;
-        }
-        setNotice(res.places.length === 0 ? t("meet.nearby.noResults", { query: q }) : null);
-        setPlaces(res.places.length > 0 ? res.places : null);
+      void lookUpPlace(q).then((res) => {
+        if (live) landed(res, q);
       });
     }, 150);
     return () => {
       live = false;
       window.clearTimeout(timer);
     };
-    // Runs when the query changes; the translator and error text are read as each lookup lands.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
   // Typing changes the query; a query too short to search clears what it was showing. The lookup itself is the effect above.

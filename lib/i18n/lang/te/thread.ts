@@ -178,7 +178,7 @@ export const te: Translation<typeof en> = {
   "poll.votes_other": "{count} ఓట్లు",
   "poll.new": "కొత్త పోల్",
   "poll.send": "పోల్ పంపండి",
-  "schedule.menu": "మెసేజ్ షెడ్యూల్ చేయండి",
+  "schedule.menu": "షెడ్యూల్",
   "schedule.title": "మెసేజ్ షెడ్యూల్ చేయండి",
   "schedule.quickHour": "ఒక గంటలో",
   "schedule.quickEvening": "ఈ సాయంత్రం",

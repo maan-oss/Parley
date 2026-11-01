@@ -140,7 +140,7 @@ export const zhCN: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "空格",
   "new.search": "名字、用户名或电话号码",
-  "new.broadcastHint": "发送一条消息，分别发给每个人",
+  "new.broadcastHint": "一条消息发给多人",
   "new.contacts": "你的联系人",
   "new.opening": "正在打开…",
   "new.onParley": "在 Parley 上",

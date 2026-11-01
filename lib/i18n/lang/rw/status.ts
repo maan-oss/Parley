@@ -15,7 +15,7 @@ export const rw: Translation<typeof en> = {
   recent: "Amakuru ya vuba",
   viewed: "Amakuru yarebwe",
   muted: "Amakuru yahagaritswe",
-  "empty.title": "Nta makuru y’abo muvugana aratangwa.",
+  "empty.title": "Nta makuru y’abo muvugana aratangwa",
   "empty.text": "Sangiza igitekerezo, ifoto cyangwa video ngufi kugira ngo utangire.",
   mute: "Hagarika amakuru",
   unmute: "Fungura amakuru",

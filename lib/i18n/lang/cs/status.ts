@@ -17,7 +17,7 @@ export const cs: Translation<typeof en> = {
   recent: "Nedávné aktualizace",
   viewed: "Zobrazené aktualizace",
   muted: "Ztlumené aktualizace",
-  "empty.title": "Zatím žádné aktualizace od vašich kontaktů.",
+  "empty.title": "Zatím žádné aktualizace od vašich kontaktů",
   "empty.text": "Pro začátek sdílejte myšlenku, fotografii nebo krátké video.",
   mute: "Ztlumit aktualizace",
   unmute: "Zrušit ztlumení aktualizací",

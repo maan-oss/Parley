@@ -147,7 +147,7 @@ export const en = {
   "keys.esc": "Esc",
   "keys.space": "Space",
   "new.search": "Name, username or phone",
-  "new.broadcastHint": "One message, sent to each person on their own",
+  "new.broadcastHint": "Send one message to many people",
   "new.contacts": "Your contacts",
   "new.opening": "Opening…",
   "new.onParley": "On Parley",

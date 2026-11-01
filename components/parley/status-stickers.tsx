@@ -79,13 +79,9 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
       return;
     }
     setBusy(true);
-    try {
-      // A poll keeps its key pair while it's edited; a new one is made for a new poll.
-      const keys = draft?.sticker.kind === "poll" && draft.pollKey ? { pub: draft.sticker.pub, priv: draft.pollKey } : await newPollKeys();
-      onDone({ sticker: { kind: "poll", question: question.trim(), options: filled, pub: keys.pub, ...place }, pollKey: keys.priv });
-    } finally {
-      setBusy(false);
-    }
+    // A poll keeps its key pair while it's edited; a new one is made for a new poll.
+    const keys = await (draft?.sticker.kind === "poll" && draft.pollKey ? Promise.resolve({ pub: draft.sticker.pub, priv: draft.pollKey }) : newPollKeys()).finally(() => setBusy(false));
+    onDone({ sticker: { kind: "poll", question: question.trim(), options: filled, pub: keys.pub, ...place }, pollKey: keys.priv });
   };
 
   const field = "glass h-12 w-full rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";

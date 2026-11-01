@@ -196,7 +196,7 @@ export function ChannelFeed({ id }: { id: string }) {
     const peek = peekChannel(id);
     return (
       <section className="flex min-h-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-5">
+        <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
           <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
           {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
           <div className="min-w-0 flex-1">
@@ -237,7 +237,7 @@ export function ChannelFeed({ id }: { id: string }) {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-5">
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
         <ChannelAvatar name={channel.name} hue={channel.hue} size={44} />
         <div className="min-w-0 flex-1">

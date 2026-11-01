@@ -32,6 +32,7 @@ import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, S
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, ForwardSheet, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { bubbleName } from "./theme-bubbles";
+import { retrySealedImage } from "./sealed-retry";
 import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
@@ -59,6 +60,7 @@ function OneLine({ children }: { children: ReactNode }) {
 }
 
 export function InfoScreen({ chatId, className }: { chatId: Id; className?: string }) {
+  "use memo";
   const { state, act, toast, sync, lockedOpen, setListView } = useApp();
   const { t, lang, locale, dir, format, errorText } = useI18n();
   const router = useAppRouter();
@@ -192,7 +194,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
   // Anyone whose "Groups" privacy refuses the add is named in a sheet, with a link to send instead. With Share recent messages,
   // the span picked goes to the people added, sealed for their devices (lib/e2e/member-share.ts).
-  const addPeople = async (id: Id, span: ShareSpan, name = state.users[id]?.name) => {
+  const addPeople = async (id: Id, span: ShareSpan, given?: string) => {
+    const name = given ?? state.users[id]?.name;
     // An encrypted group's key goes to the people added, sealed to their devices (lib/e2e/group.ts).
     const res = await addGroupMembers(chat.id, [id], await keyEnvelopeForPeople(chat, [id]));
     if (!res.ok) return toast(errorText(res));
@@ -332,7 +335,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           something is beneath it (no frosted glass: nothing shows through it, and nothing is blurred on every frame). */}
       <header
         className={cn(
-          "sticky top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:px-5 md:pt-4",
+          "sticky top-0 z-20 flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:gap-2 md:px-5 md:pt-4",
           scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent",
         )}
       >
@@ -444,29 +447,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Media, links and documents: a row that opens the gallery, a tab for each kind, and the latest photos. */}
         <Group className="mb-0">
           <div>
-            {/* With nothing shared yet, the row says so (as Starred messages does) and the four tiles of noughts stay away. */}
+            {/* The row opens the gallery, whose tabs split media, links, documents and audio; under it, the latest photos.
+                With nothing shared yet, the row says so, as Starred messages does. */}
             <Row icon={Images} title={t("info.media.title")} value={mediaCount > 0 ? format.number(mediaCount) : t("info.starredNone")} onClick={() => setGallery("media")} />
-            {mediaCount > 0 && <div className="flex gap-2 px-4 pt-1.5 pb-3.5" role="group" aria-label={t("info.media.title")}>
-              {(
-                [
-                  { tab: "media", label: t("info.media.tabMedia"), count: photos.length },
-                  { tab: "links", label: t("info.media.tabLinks"), count: links.length },
-                  { tab: "docs", label: t("info.media.tabDocs"), count: docs.length },
-                  { tab: "audio", label: t("info.media.tabAudio"), count: voices.length },
-                ] as { tab: MediaTab; label: string; count: number }[]
-              ).map((c) => (
-                // Four equal tiles: the count on top, its kind under it. Words are short enough to stay whole at phone width.
-                <button
-                  key={c.tab}
-                  type="button"
-                  onClick={() => setGallery(c.tab)}
-                  className="focus-inset relative flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.06] px-1 py-2 transition-colors duration-fast hover:bg-foreground/[0.09] active:bg-foreground/[0.12]"
-                >
-                  <span className="text-[16px] leading-none font-semibold tabular-nums">{format.number(c.count)}</span>
-                  <span className="max-w-full truncate text-[12px] leading-none font-medium text-muted-foreground">{c.label}</span>
-                </button>
-              ))}
-            </div>}
             {strip.length > 0 && (
               <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-0.5 pb-3.5" role="list" aria-label={t("info.media.tabMedia")}>
                 {strip.map((p) => (
@@ -479,7 +462,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt="" className="size-full object-cover" loading="lazy" draggable={false} />
+                    <img src={p.src} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} onError={retrySealedImage} />
                   </button>
                 ))}
               </div>
@@ -540,7 +523,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               onClick={() => setTranslating(true)}
             />
           )}
-          <Row icon={Wallpaper} title={t("thread.wallpaper.title")} subtitle={<OneLine>{t("thread.wallpaper.summary", { wall: wallLabel, bubble: bubbleLabel })}</OneLine>} onClick={() => setWall(true)} />
+          <Row icon={Wallpaper} title={t("thread.wallpaper.title")} subtitle={<OneLine>{wallLabel === bubbleLabel ? wallLabel : t("thread.wallpaper.summary", { wall: wallLabel, bubble: bubbleLabel })}</OneLine>} onClick={() => setWall(true)} />
         </Group>
 
         <Group title={t("info.section.privacy")} className="mb-0">

@@ -15,7 +15,7 @@ export const de: Translation<typeof en> = {
   "recent": "Neueste Updates",
   "viewed": "Angesehene Updates",
   "muted": "Stummgeschaltete Updates",
-  "empty.title": "Noch keine Updates von Ihren Kontakten.",
+  "empty.title": "Noch keine Updates von Ihren Kontakten",
   "empty.text": "Teilen Sie einen Gedanken, ein Foto oder ein kurzes Video, um loszulegen.",
   "mute": "Updates stummschalten",
   "unmute": "Stummschaltung der Updates aufheben",

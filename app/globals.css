@@ -86,6 +86,12 @@
   --tw-duration: var(--dur-slow);
   transition-duration: var(--dur-slow);
 }
+/* Emoji in the device's own emoji font. The app's stack lists the script faces before it, and their Google subsets name
+   U+200D (the joiner inside 👩‍💻 or 🏳️‍🌈): an emoji left in that stack fetches a dozen faces it never uses, and the page is
+   laid out again as each arrives. For text that is only emoji (the panel, reactions) and the joined emoji in messages. */
+@utility emoji-text {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "Twemoji Mozilla", sans-serif;
+}
 
 /* Light: Claude's cream. Ink is a warm near-black, never a hue. */
 :root {
@@ -448,6 +454,28 @@ html[data-theme-switch] *::after {
   syntax: "<color>";
   inherits: true;
   initial-value: #cfe9ff;
+}
+/* The floating composer's height (thread.tsx sets it on the chat's stage as the box grows, and on every frame while the
+   emoji panel slides in). Not inherited, so a change restyles only the two elements that take it (with
+   --dock-h: inherit), not every message in the chat. */
+@property --dock-h {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+/* The floating header's height, the same way: set once a chat opens (and when its search bar comes and goes), and taken
+   with --head-h: inherit only by the scroll, its spacer and the sticky banners and day labels. */
+@property --head-h {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 64px;
+}
+/* How far in the start of a sliding line fades (reveal-line.tsx): nothing at rest, a soft edge while the line is moved
+   along, so its first letters don't stop at a hard cut. */
+@property --reveal-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 [data-chat-bubble] {
   --bubble-inset: 3px;
@@ -974,14 +1002,37 @@ body {
 /* While the keyboard is up on a phone (someone is typing in a field), the tab bar steps down out of the way rather than
    riding on top of the keys; the page is shorter while the keyboard shows (viewport, app/layout.tsx). `translate` is used
    so it doesn't fight the bar's own entrance, which moves it with `transform`. */
-[data-tab-bar] {
-  transition: translate 240ms cubic-bezier(0.32, 0.72, 0, 1);
+[data-tab-bar],
+[data-rides-tab-bar] {
+  transition: translate 280ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 @media (width < 48rem) and (pointer: coarse) {
   body:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]):focus) [data-tab-bar] {
     translate: 0 calc(100% + 16px);
     pointer-events: none;
   }
+  /* What floats just above the bar (a notice) drops into the bar's place with it, on the same curve, and rises with it. */
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]):focus) [data-rides-tab-bar] {
+    translate: 0 calc(6rem - 1rem);
+  }
+}
+
+/* The lines between the rows of a card start where the words start, as on iOS, so each line reads as the edge of a row
+   rather than a rule across the card. A row without an icon starts its line at the card's inset. */
+.inset-rows > * + * {
+  position: relative;
+}
+.inset-rows > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 1rem;
+  inset-inline-end: 0;
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+  pointer-events: none;
+}
+.inset-rows > *:has([data-row-icon]) + *:has([data-row-icon])::before {
+  inset-inline-start: calc(1rem + 1.5rem + 0.875rem);
 }
 
 /* The edge under a screen's header. At the top of a page there is none; once the page scrolls under the header a

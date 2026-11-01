@@ -351,7 +351,7 @@ try {
   let legacyId = null;
   await check("Ada sends a text sealed for each device (a scheduled message, sent now)", (async () => {
     await composer(A).fill(W.legacy);
-    await attach(A, "Schedule message");
+    await attach(A, "Schedule");
     const sheet = A.getByRole("dialog", { name: "Schedule message", exact: true });
     await sheet.getByRole("button", { name: /^Schedule for/ }).click();
     await sheet.waitFor({ state: "detached", timeout: T });

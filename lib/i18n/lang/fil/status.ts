@@ -15,7 +15,7 @@ export const fil: Translation<typeof en> = {
   recent: "Mga kamakailang update",
   viewed: "Mga nakita nang update",
   muted: "Mga naka-mute na update",
-  "empty.title": "Wala pang update mula sa iyong mga contact.",
+  "empty.title": "Wala pang update mula sa iyong mga contact",
   "empty.text": "Magbahagi ng iniisip, larawan o maikling video para magsimula.",
   mute: "I-mute ang mga update",
   unmute: "I-unmute ang mga update",

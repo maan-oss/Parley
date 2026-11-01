@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { MorphPanel } from "./morph-panel";
 import { buzz } from "@/lib/buzz";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
@@ -163,6 +163,9 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, index: nu
 }
 
 const MAX_PHOTOS = 100;
+// Whether the browser sizes a text box to its words (CSS field-sizing). Read in an effect only, so the server's copy and
+// the browser's agree.
+const FIELD_SIZING = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("field-sizing", "content");
 // How much of a video's ring making it smaller fills, before its upload fills the rest.
 const PREPARE_SHARE = 0.5;
 // How long the box waits after the last keystroke before saving its words as the chat's draft.
@@ -197,6 +200,7 @@ const TURN = { type: "spring", visualDuration: 0.3, bounce: 0.32 } as const;
 let emojiUsed = false;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
+  "use memo";
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
@@ -318,10 +322,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     if (replyTo) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   }, [replyTo]);
 
-  // The box grows with the words, up to about seven lines, then scrolls.
+  // The box grows with the words, up to about seven lines, then scrolls. Browsers that size a box to its words themselves
+  // (field-sizing, on the textarea's class) do it without measuring the page on every key.
   useLayoutEffect(() => {
     const ta = taRef.current;
-    if (!ta) return;
+    if (!ta || FIELD_SIZING) return;
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 168)}px`;
   }, [text]);
@@ -454,14 +459,16 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const asked = broadcast ? null : searchParams.get("record");
   const autoRecord = asked === "voice" || asked === "video" ? asked : null;
   const autoRecorded = useRef(false);
+  // Only on the visit that asked for it: the address loses its ?record and the recorder starts, as it is then.
+  const startAsked = useEffectEvent((kind: "voice" | "video") => {
+    router.replace(pathname);
+    if (kind === "video") void note.start("locked");
+    else void voice.start("locked");
+  });
   useEffect(() => {
     if (!autoRecord || autoRecorded.current) return;
     autoRecorded.current = true;
-    router.replace(pathname);
-    if (autoRecord === "video") void note.start("locked");
-    else void voice.start("locked");
-    // Only on the visit that asked for it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    startAsked(autoRecord);
   }, [autoRecord]);
   const recording = recState.phase === "starting" || recState.phase === "recording";
   const noteOn = noteState.phase !== "idle";
@@ -861,14 +868,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               },
             });
             if (!res.ok) {
-              problem ??= res;
+              if (problem === null) problem = res;
               return null;
             }
             done[i] = 1;
             tick();
             return { src: `/media/${id}`, w, h };
           } catch {
-            problem ??= failure("media.someSkipped");
+            if (problem === null) problem = failure("media.someSkipped");
             return null;
           }
         });
@@ -1563,7 +1570,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   placeholder={editing ? t("thread.composer.editPlaceholder") : t("thread.composer.placeholder")}
                   aria-label={t("thread.composer.placeholder")}
                   dir="auto"
-                  className="max-h-[168px] min-h-10 flex-1 resize-none bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
+                  className="max-h-[168px] min-h-10 min-w-0 flex-1 resize-none [field-sizing:content] bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
                 />
                 {/* On a computer a click on the record button records, so switching between voice and video messages is
                     this quiet button beside it, showing the other kind. (On a phone a tap on the record button switches.) */}

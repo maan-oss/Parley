@@ -15,7 +15,7 @@ export const ko: Translation<typeof en> = {
   "recent": "최근 업데이트",
   "viewed": "본 업데이트",
   "muted": "음소거한 업데이트",
-  "empty.title": "연락처 사람들의 업데이트가 아직 없어요.",
+  "empty.title": "연락처 사람들의 업데이트가 아직 없어요",
   "empty.text": "생각, 사진 또는 짧은 동영상을 공유해 시작해 보세요.",
   "mute": "업데이트 음소거",
   "unmute": "업데이트 음소거 해제",

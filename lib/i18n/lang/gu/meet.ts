@@ -92,7 +92,7 @@ export const gu: Translation<typeof en> = {
   "transparency.whyText": "આ પેજ પરની માહિતી જ વપરાય છે: નજીકનું, સામાન્ય ભાષાઓ, સામાન્ય રસ અને સામાન્ય મિત્રો. દરેક સૂચન કહે છે કે તે કયા આધારે મેળ ખાય છે.",
   "transparency.export": "મારો લોકોને મળો ડેટા ડાઉનલોડ કરો",
   "section.title": "લોકોને મળો",
-  "section.sub": "ભાષા, વિસ્તાર અને રસ પ્રમાણે લોકોને શોધો",
+  "section.sub": "ભાષા, વિસ્તાર અને રસ",
   "section.languages": "ભાષાઓ",
   "section.interests": "રસ",
   "section.area": "તમારો વિસ્તાર",

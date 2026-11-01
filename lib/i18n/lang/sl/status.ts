@@ -19,7 +19,7 @@ export const sl: Translation<typeof en> = {
   recent: "Nedavne posodobitve",
   viewed: "Ogledane posodobitve",
   muted: "Utišane posodobitve",
-  "empty.title": "Od vaših stikov še ni posodobitev.",
+  "empty.title": "Od vaših stikov še ni posodobitev",
   "empty.text": "Za začetek delite misel, fotografijo ali kratek videoposnetek.",
   mute: "Utišaj posodobitve",
   unmute: "Prekliči utišanje posodobitev",

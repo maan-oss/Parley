@@ -92,7 +92,7 @@ export const tr: Translation<typeof en> = {
   "transparency.whyText": "Yalnızca bu sayfadaki bilgiler kullanılır: yakınlık, ortak diller, ortak ilgi alanları ve ortak arkadaşlar. Her öneri hangisiyle eşleştiğini söyler.",
   "transparency.export": "Meet verilerimi indir",
   "section.title": "Kişilerle tanış",
-  "section.sub": "Dil, bölge ve ilgi alanlarına göre kişi bulun",
+  "section.sub": "Dil, bölge ve ilgi alanları",
   "section.languages": "Diller",
   "section.interests": "İlgi alanları",
   "section.area": "Bölgeniz",

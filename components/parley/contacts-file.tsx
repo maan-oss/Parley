@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CircleAlert, FileUp } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { findByNumbers, openDirect } from "@/app/actions";
@@ -53,10 +53,11 @@ export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileI
       });
 
   // A shared contacts file is read once, when it arrives.
+  const readShared = useEffectEvent((file: NonNullable<typeof incoming>) => {
+    void pick(sharedFileOf(file)).finally(() => onRead?.(file.id));
+  });
   useEffect(() => {
-    if (!incoming) return;
-    void pick(sharedFileOf(incoming)).finally(() => onRead?.(incoming.id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads a file once per arrival
+    if (incoming) readShared(incoming);
   }, [incoming]);
 
   const check = async () => {

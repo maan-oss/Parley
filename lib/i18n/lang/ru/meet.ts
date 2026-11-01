@@ -94,7 +94,7 @@ export const ru: Translation<typeof en> = {
   "transparency.whyText": "Используется только то, что на этой странице: люди рядом, общие языки, общие интересы и общие знакомые. Каждое предложение говорит, по чему оно подобрано.",
   "transparency.export": "Скачать мои данные из «Знакомств»",
   "section.title": "Знакомства",
-  "section.sub": "Поиск людей по языку, району и интересам",
+  "section.sub": "Язык, район и интересы",
   "section.languages": "Языки",
   "section.interests": "Интересы",
   "section.area": "Ваш район",

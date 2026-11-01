@@ -92,7 +92,7 @@ export const es: Translation<typeof en> = {
   "transparency.whyText": "Solo se usa lo que aparece en esta página: cercanía, idiomas en común, intereses en común y amigos en común. Cada sugerencia dice en qué se basa.",
   "transparency.export": "Descargar mis datos de Personas",
   "section.title": "Conocer personas",
-  "section.sub": "Encuentra personas por idioma, zona e intereses",
+  "section.sub": "Idioma, zona e intereses",
   "section.languages": "Idiomas",
   "section.interests": "Intereses",
   "section.area": "Tu zona",

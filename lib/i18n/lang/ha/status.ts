@@ -15,7 +15,7 @@ export const ha: Translation<typeof en> = {
   recent: "Sabuntawa na baya-bayan nan",
   viewed: "Sabuntawar da aka gani",
   muted: "Sabuntawar da aka kashe sauti",
-  "empty.title": "Babu sabuntawa daga lambobin sadarwarku tukuna.",
+  "empty.title": "Babu sabuntawa daga lambobin sadarwarku tukuna",
   "empty.text": "Raba ra'ayi, hoto ko ɗan bidiyo don farawa.",
   mute: "Kashe sautin sabuntawa",
   unmute: "Kunna sautin sabuntawa",

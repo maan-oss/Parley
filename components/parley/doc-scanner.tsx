@@ -45,6 +45,11 @@ function thumbOf(c: HTMLCanvasElement): string {
 
 const scale = (q: Quad, k: number): Quad => q.map((p) => ({ x: p.x * k, y: p.y * k })) as Quad;
 
+// The pages as one PDF, each cleaned up with the filter picked.
+async function scannedPdf(pages: Page[], filter: ScanFilter): Promise<Blob> {
+  return pagesToPdf(pages.map((p) => cleanUp(p.flat, filter)));
+}
+
 export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (file: File) => void }) {
   const { t, format } = useI18n();
   const reduce = useReduceMotion();
@@ -162,14 +167,9 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
   const send = async () => {
     if (!pages.length || busy) return;
     setBusy(true);
-    try {
-      const cleaned = pages.map((p) => cleanUp(p.flat, filter));
-      const blob = await pagesToPdf(cleaned);
-      const when = format.date(Date.now());
-      onSend(new File([blob], `${t("media.scan.fileName", { date: when })}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), { type: "application/pdf" }));
-    } finally {
-      setBusy(false);
-    }
+    const blob = await scannedPdf(pages, filter).finally(() => setBusy(false));
+    const when = format.date(Date.now());
+    onSend(new File([blob], `${t("media.scan.fileName", { date: when })}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), { type: "application/pdf" }));
   };
 
   const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";

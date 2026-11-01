@@ -140,7 +140,7 @@ export const tr: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Boşluk",
   "new.search": "Ad, kullanıcı adı veya telefon",
-  "new.broadcastHint": "Tek mesaj, herkese ayrı ayrı gönderilir",
+  "new.broadcastHint": "Tek mesajı birçok kişiye gönderin",
   "new.contacts": "Kişileriniz",
   "new.opening": "Açılıyor…",
   "new.onParley": "Parley’de",

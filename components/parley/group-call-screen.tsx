@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -53,7 +53,7 @@ function useSpeaking(stream: MediaStream | null, off: boolean) {
   const audio = stream?.getAudioTracks()[0] ?? null;
   useEffect(() => {
     if (!stream || !audio || off || typeof window === "undefined" || !window.AudioContext) return;
-    meterContext ??= new AudioContext();
+    if (!meterContext) meterContext = new AudioContext();
     const ctx = meterContext;
     if (ctx.state === "suspended") void ctx.resume().catch(() => {});
     let source: MediaStreamAudioSourceNode;
@@ -892,7 +892,8 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   const [effects, setEffects] = useState(false);
 
   // Starting or joining happens once per visit, and again after "Try again".
-  useEffect(() => {
+  // Only the first visit starts or joins; the rest is read as it is then.
+  const startOrJoin = useEffectEvent(() => {
     if (started.current || !chat) return;
     // Already in this call (accepted on the ring, so the visit opens with dir "in"): that is this visit's start. Otherwise
     // leaving the call would find no start and join it again.
@@ -914,9 +915,12 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
       started.current = true;
       void controller.join(chat.id, chat.name, chat.hue, { camera: !cameraOff });
     }
-    // Only the first visit should start or join.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dir, media, chat?.id, group.phase, liveHere, attempt]);
+  });
+  const callChatId = chat?.id;
+  const phase = group.phase;
+  useEffect(() => {
+    startOrJoin();
+  }, [dir, media, callChatId, phase, liveHere, attempt]);
 
   if (!chat) {
     return (

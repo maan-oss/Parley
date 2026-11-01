@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { useMotionTemplate, useMotionValue, useScroll, useSpring } from "motion/react";
+import { useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +37,7 @@ export function Tilt({ children, className, max = 6 }: { children: ReactNode; cl
   const gx = useMotionValue(50);
   const gy = useMotionValue(50);
   const lit = useSpring(0, { stiffness: 140, damping: 26 });
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgb(255 255 255 / 0.55), transparent 62%)`;
+  const glare = useTransform([gx, gy], ([x, y]: number[]) => `radial-gradient(420px circle at ${x}% ${y}%, rgb(255 255 255 / 0.55), transparent 62%)`);
 
   function onMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (!live || event.pointerType !== "mouse") return;

@@ -7,13 +7,13 @@ import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { takeChatSearch } from "./chat-search";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic,
+  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight,
 } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
@@ -100,6 +100,10 @@ function kindMatches(m: Message, kind: SearchKind): boolean {
 const searchableWords = (m: Message) => messageText(m);
 // The messages fade out as they pass under the floating composer: solid down to its top edge, gone by the time they
 // reach the gap under it. --dock-h is the composer's height (0 while selecting, when the bar below takes its place).
+// Moves a scroll by some pixels (outside the component, as the scroll element is the page's, not React's).
+function scrollBy(el: HTMLElement, dy: number) {
+  el.scrollTop += dy;
+}
 const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // Stands for "before the first message" when counting what's new below the screen.
 const START = "\u0000start";
@@ -116,6 +120,7 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 }
 
 export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
+  "use memo";
   const { state, act, toast, markRead, send, sync, lockedOpen, retrySend, cancelSend, discardSend, setListView } = useApp();
   const typing = useTyping();
   const outbox = useOutbox();
@@ -324,9 +329,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     visibleRef.current = visible;
   }, [visible]);
 
-  // Only the newest messages are drawn at first. Older ones are drawn as you scroll up, and whenever a jump, a link
-  // or the unread line needs one. Searching shows every match, so it skips the window.
-  const WINDOW = 60;
+  // Only the newest messages are drawn at first: about two screens, so a chat opens quickly on a slow phone. Older ones
+  // are drawn as you scroll up, and whenever a jump, a link or the unread line needs one. Searching shows every match,
+  // so it skips the window.
+  const WINDOW = 30;
   // At most MAX_DRAWN rows are drawn at once, so a long chat read far back doesn't keep thousands of rows on the page:
   // drawing older ones at the top lets go of the newest at the bottom, which come back as you scroll down again. `end`
   // is the newest drawn message (null: the newest of all), and `extra` how many more than WINDOW are drawn above it.
@@ -335,7 +341,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const MAX_DRAWN = 200;
   // Scrolling draws rows a batch at a time, a little ahead of the reader: half a first page, so drawing a batch is a short
   // pause on a slow phone rather than a long one, starting while the reader is still a screen or so away from the edge.
-  const GROW = 30;
+  const GROW = 15;
   const GROW_AHEAD = 800;
   type Span = { chat: Id; extra: number; pin: Id | null; end: Id | null; moved: boolean };
   const fresh = (): Span => ({ chat: chatId, extra: 0, pin: null, end: null, moved: false });
@@ -380,7 +386,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const el = scrollRef.current;
     const was = readerRow.current;
     const row = el && was ? document.getElementById(was.id) : null;
-    if (el && row) el.scrollTop += row.getBoundingClientRect().top - was!.top;
+    if (el && row && was) scrollBy(el, row.getBoundingClientRect().top - was.top);
     readerRow.current = null;
     growing.current = false;
   }, [windowStart, windowEnd, current.extra]);
@@ -419,56 +425,65 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const head = headRef.current;
     const stage = stageRef.current;
     if (!headShown || !head || !stage) return;
-    const set = () => stage.style.setProperty("--head-h", `${head.offsetHeight}px`);
+    // Set only when it changes: every message reads it, so each new value restyles the whole chat.
+    let last = -1;
+    const set = () => {
+      const h = head.offsetHeight;
+      if (h === last) return;
+      last = h;
+      stage.style.setProperty("--head-h", `${h}px`);
+    };
     set();
     const ro = new ResizeObserver(set);
     ro.observe(head);
     return () => ro.disconnect();
   }, [headShown]);
 
-  // Opening a chat: at the "unread messages" line when there is one, otherwise at the newest message.
-  useLayoutEffect(() => {
-    const el = scrollRef.current;
-    if (!shown || !el) return;
+  // Opening a chat: at the "unread messages" line when there is one, otherwise at the newest message. Only when the chat
+  // changes or comes out from behind its lock, with the messages as they are then.
+  const placeOpened = useEffectEvent((el: HTMLElement) => {
     const line = el.querySelector<HTMLElement>("[data-unread-divider]");
     const head = headRef.current?.offsetHeight ?? 0;
     el.scrollTop = line ? Math.max(0, line.offsetTop - head - 12) : el.scrollHeight;
     atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80 && drawsNewest;
     settleDays(el, false);
     lastId.current = messages.at(-1)?.id ?? null;
-    // Only when the chat changes or comes out from behind its lock.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!shown || !el) return;
+    placeOpened(el);
   }, [chatId, shown]);
 
   // A link to one message (from Starred messages, or a search) opens the chat there and lights that row up. A link to a
-  // message of the chat already open moves in place (app-nav.ts), which says so with JUMP_EVENT.
+  // message of the chat already open moves in place (app-nav.ts), which says so with JUMP_EVENT. The helpers it reads are
+  // current at that moment.
+  const jumpToLinked = useEffectEvent(() => {
+    const hash = window.location.hash;
+    if (!hash.startsWith("#m-")) return;
+    const id = hash.slice(3);
+    if (document.getElementById(hash.slice(1))) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+    } else {
+      // Older than the drawn window: draw it, then scroll to it.
+      if (indexOf(id) < 0) return;
+      window.setTimeout(() => {
+        pinTo(id);
+        requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" })));
+      }, 0);
+    }
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => {
+      setFlashId(id);
+      flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
+    }, 120);
+  });
   useEffect(() => {
     if (!shown) return;
-    const jump = () => {
-      const hash = window.location.hash;
-      if (!hash.startsWith("#m-")) return;
-      const id = hash.slice(3);
-      if (document.getElementById(hash.slice(1))) {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
-      } else {
-        // Older than the drawn window: draw it, then scroll to it.
-        if (indexOf(id) < 0) return;
-        window.setTimeout(() => {
-          pinTo(id);
-          requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" })));
-        }, 0);
-      }
-      window.clearTimeout(flashTimer.current);
-      flashTimer.current = window.setTimeout(() => {
-        setFlashId(id);
-        flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
-      }, 120);
-    };
+    const jump = () => jumpToLinked();
     jump();
     window.addEventListener(JUMP_EVENT, jump);
     return () => window.removeEventListener(JUMP_EVENT, jump);
-    // Runs when the chat opens with a link to a message; the helpers it reads are current at that moment.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatId, shown]);
 
   useEffect(
@@ -950,11 +965,14 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     act({ type: "react", messageId, userId: state.me.id, emoji: mine === emoji ? "" : emoji, set: true });
   };
 
+  const seenLine = format.lastSeenText(partner?.online ?? false, partner?.lastSeen ?? null);
   const subtitle =
     chat.kind === "direct"
       ? blocked
         ? t("thread.blocked")
-        : format.lastSeenText(partner?.online ?? false, partner?.lastSeen ?? null) || t("thread.tapForInfo")
+        : seenLine
+          ? seenLine
+          : t("thread.tapForInfo")
       : chat.kind === "announcement"
         ? t("thread.channelSubtitle", { count: chat.memberIds.length })
         : groupSubtitle(chat, state, t, locale);
@@ -1003,13 +1021,15 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! ps-0.5 pe-0.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
+                {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
+                    the other edge, so the name has the most room between them. */}
                 <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={23} className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
                   data-chat-header
                   onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-1 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0">
                     <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
@@ -1048,7 +1068,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     <>
                       {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
                           the camera, so the two weigh the same. */}
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={26} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={28} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={23} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
@@ -1162,22 +1182,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           layoutScroll
           data-thread-scroll
           onScroll={(e) => onScroll(e.currentTarget)}
-          className="relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
+          className="relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
           style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}
         >
           {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
               labels below measure from the top of the scroll area in every browser. */}
-          <div aria-hidden className="h-[calc(var(--head-h,64px)+16px)] shrink-0" />
+          <div aria-hidden className="h-[calc(var(--head-h,64px)+16px)] shrink-0 [--head-h:inherit]" />
           {/* Banners stick under the header. The messages scroll under them and fade out. */}
-          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col md:-mx-[6%]">
+          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col [--head-h:inherit] md:-mx-[6%]">
             <GroupCallBanner chatId={chat.id} />
             {scamFrom && state.users[scamFrom] && (
               <ScamWarning key={`scam-${chat.id}`} chat={chat} partnerId={scamFrom} partnerName={state.users[scamFrom].name} />
             )}
             <AnimatePresence initial={false}>
-              {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
+              {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} startOpen={desktop} />}
               {nextCall && now !== null && (
                 <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} label={t("thread.scheduled.edit")}>
                   <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
@@ -1199,7 +1219,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
           {/* The conversation is a log: a message that arrives while it's open is read out by screen readers
               (who sent it, the words, the time), and what was already there when it opened is not. */}
-          <div role="log" aria-live="polite" aria-relevant="additions" aria-label={t("thread.messages")} className="mx-auto flex max-w-[860px] flex-col">
+          <div role="log" aria-live="polite" aria-relevant="additions" aria-label={t("thread.messages")} className="mx-auto flex max-w-[860px] flex-col [--head-h:inherit]">
             {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. In a
                 one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
                 encryption), and a tap opens the chat's encryption: the safety number, or what a group's encryption covers. */}
@@ -1246,8 +1266,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
             {days.map((day) => (
               // One section a day, so the day's label floats at the top while you scroll through that day.
-              <div key={day.key} className="flex flex-col">
-                <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center" data-day>
+              <div key={day.key} className="flex flex-col [--head-h:inherit]">
+                <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center [--head-h:inherit]" data-day>
                   <span suppressHydrationWarning className="rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
                     {format.dayLabel(day.at)}
                   </span>
@@ -1351,7 +1371,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.6, y: 12 }}
               transition={spring}
-              className="absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
+              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}
@@ -2098,9 +2118,14 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
 // The pinned messages at the top of the chat, the newest pin first: a small white card floating just under the header,
 // over the chat, rather than a band across it. One pin shows at a time; with more than one, a segment for each down its
 // side marks which, a tap goes to that message and moves the card on to the next pin, and the list button shows them all.
-function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void }) {
-  const { t } = useI18n();
+// The pinned messages. On a phone they wait as a small tab at the end edge under the header, so the chat keeps its room;
+// a tap opens the tab into the bar across the chat (the one shape grows into the other, corners and all), and the bar's
+// own arrow folds it back into the tab. On a computer, with room to spare, the bar starts open. A tap on the bar goes to
+// the pin it shows and moves on to the next one.
+function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void; startOpen: boolean }) {
+  const { t, dir, format } = useI18n();
   const [shownId, setShownId] = useState<Id | null>(null);
+  const [open, setOpen] = useState(startOpen);
   const index = Math.max(0, pins.findIndex((p) => p.id === shownId));
   const current = pins[index];
   const many = pins.length > 1;
@@ -2109,61 +2134,104 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
   const line = current.kind === "text" ? previewBody(current, t) : captionOf(current) || previewBody(current, t);
   const label = many ? t("thread.pinned.of", { index: index + 1, total: pins.length }) : t("thread.pinned.one");
   const who = own ? t("common.you") : (state.users[current.senderId]?.name.split(" ")[0] ?? "");
+  const rtl = dir === "rtl";
+  // The tab's rounded side faces the chat; the side against the screen's edge is square.
+  const tabCorners = rtl
+    ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderTopRightRadius: 18, borderBottomRightRadius: 18 }
+    : { borderTopLeftRadius: 18, borderBottomLeftRadius: 18, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
+  const barCorners = { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
+  // Inside the moving shape, what it holds changes at once and fades in as the shape grows or shrinks to it, so the shape
+  // never shows empty while it moves.
+  const swap = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.2, delay: 0.05 } } };
+  // The pin shows once the bar has nearly folded into the tab, not while the shape is still wide.
+  const tabSwap = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.16, delay: 0.2 } } };
   return (
     <motion.div
       data-pinned-bar
-      initial={{ opacity: 0, y: -8, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
       transition={spring}
-      className="w-full px-3 pt-1 pb-1.5 md:px-[6%]"
+      className="pointer-events-none flex w-full justify-end"
     >
-      <div className="menu-surface mx-auto flex h-[50px] w-full max-w-[860px] items-center gap-1 rounded-[16px] ps-1.5 pe-1">
-        <button
-          type="button"
-          onClick={() => {
-            onJump(current.id);
-            if (many) setShownId(pins[(index + 1) % pins.length].id);
-          }}
-          aria-label={`${label}. ${t("thread.pinned.go")}`}
-          className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
-        >
-          {many ? (
-            <span aria-hidden className="flex h-[30px] w-[3px] shrink-0 flex-col gap-[3px]">
-              {pins.map((p, i) => (
-                <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/15")} />
-              ))}
-            </span>
-          ) : (
-            <Pin aria-hidden size={15} strokeWidth={2} className="shrink-0 rotate-45 text-muted-foreground" />
-          )}
-          <span className="relative block h-[34px] min-w-0 flex-1 overflow-hidden">
-            <AnimatePresence initial={false} mode="popLayout">
-              <motion.span
-                key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={spring}
-                className="block"
+      <motion.div
+        layout
+        initial={false}
+        animate={open ? barCorners : tabCorners}
+        transition={spring}
+        data-open={open ? "" : undefined}
+        className={cn(
+          "pointer-events-auto overflow-hidden bg-surface",
+          open
+            ? "w-full border-b border-foreground/[0.07] px-1.5 md:px-[6%]"
+            : "mt-2 border border-e-0 border-foreground/[0.07] shadow-[0_8px_22px_-10px_rgb(0_0_0/0.35)]",
+        )}
+      >
+        {open ? (
+            <motion.div key="bar" layout="position" {...swap} className="mx-auto flex h-[52px] w-full max-w-[860px] items-center gap-1 ps-1.5 pe-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onJump(current.id);
+                  if (many) setShownId(pins[(index + 1) % pins.length].id);
+                }}
+                aria-label={`${label}. ${t("thread.pinned.go")}`}
+                className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
               >
-                <span className="block truncate text-[11.5px] leading-[15px] font-semibold text-muted-foreground">
-                  <span>{label}</span>
-                  {who && <span> · {who}</span>}
+                {many ? (
+                  <span aria-hidden className="flex h-[30px] w-[3px] shrink-0 flex-col gap-[3px]">
+                    {pins.map((p, i) => (
+                      <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/15")} />
+                    ))}
+                  </span>
+                ) : (
+                  <Pin aria-hidden size={15} strokeWidth={2} className="shrink-0 rotate-45 text-muted-foreground" />
+                )}
+                <span className="relative block h-[34px] min-w-0 flex-1 overflow-hidden">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.span
+                      key={current.id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={spring}
+                      className="block"
+                    >
+                      <span className="block truncate text-[11.5px] leading-[15px] font-semibold text-muted-foreground">
+                        <span>{label}</span>
+                        {who && <span> · {who}</span>}
+                      </span>
+                      <span dir="auto" className="block truncate text-start text-[14px] leading-[19px]">
+                        {line}
+                      </span>
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
-                <span dir="auto" className="block truncate text-start text-[14px] leading-[19px]">
-                  {line}
-                </span>
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          {thumb && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
+                {thumb && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
+                )}
+              </button>
+              {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
+              <IconButton label={t("common.close")} icon={ChevronRight} mirror tone="ghost" size="sm" onClick={() => setOpen(false)} aria-expanded />
+            </motion.div>
+          ) : (
+            <motion.button
+              key="tab"
+              type="button"
+              layout="position"
+              {...tabSwap}
+              onClick={() => setOpen(true)}
+              aria-label={label}
+              aria-expanded={false}
+              className="flex h-11 w-[40px] flex-col items-center justify-center gap-0.5 ps-1 text-foreground transition-colors active:bg-foreground/[0.05]"
+            >
+              <Pin aria-hidden size={16} strokeWidth={2} className="rotate-45" />
+              {/* How many pins, small under the pin. */}
+              {many && <span aria-hidden className="text-[10.5px] leading-none font-bold tabular-nums">{format.number(pins.length)}</span>}
+            </motion.button>
           )}
-        </button>
-        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

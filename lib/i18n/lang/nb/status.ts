@@ -15,7 +15,7 @@ export const nb: Translation<typeof en> = {
   recent: "Nylige oppdateringer",
   viewed: "Sette oppdateringer",
   muted: "Dempede oppdateringer",
-  "empty.title": "Ingen oppdateringer fra kontaktene dine ennå.",
+  "empty.title": "Ingen oppdateringer fra kontaktene dine ennå",
   "empty.text": "Del en tanke, et bilde eller en kort video for å starte.",
   mute: "Demp oppdateringer",
   unmute: "Slå på lyd for oppdateringer",

@@ -15,7 +15,7 @@ export const pt: Translation<typeof en> = {
   "recent": "Atualizações recentes",
   "viewed": "Atualizações vistas",
   "muted": "Atualizações silenciadas",
-  "empty.title": "Seus contatos ainda não publicaram atualizações.",
+  "empty.title": "Seus contatos ainda não publicaram atualizações",
   "empty.text": "Compartilhe uma ideia, uma foto ou um vídeo curto para começar.",
   "mute": "Silenciar atualizações",
   "unmute": "Reativar atualizações",

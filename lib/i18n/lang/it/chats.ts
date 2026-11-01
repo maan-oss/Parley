@@ -146,7 +146,7 @@ export const it: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Spazio",
   "new.search": "Nome, nome utente o telefono",
-  "new.broadcastHint": "Un solo messaggio, inviato a ciascuna persona separatamente",
+  "new.broadcastHint": "Un messaggio a più persone",
   "new.contacts": "I suoi contatti",
   "new.opening": "Apertura…",
   "new.onParley": "Su Parley",

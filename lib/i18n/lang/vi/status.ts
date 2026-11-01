@@ -15,7 +15,7 @@ export const vi: Translation<typeof en> = {
   "recent": "Cập nhật gần đây",
   "viewed": "Cập nhật đã xem",
   "muted": "Cập nhật đã tắt tiếng",
-  "empty.title": "Chưa có cập nhật nào từ liên hệ của bạn.",
+  "empty.title": "Chưa có cập nhật nào từ liên hệ của bạn",
   "empty.text": "Chia sẻ một suy nghĩ, một ảnh hoặc một video ngắn để bắt đầu.",
   "mute": "Tắt tiếng cập nhật",
   "unmute": "Bật tiếng cập nhật",

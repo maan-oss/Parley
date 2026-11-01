@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
@@ -56,15 +56,16 @@ export function useTooltip(text: string | undefined, side: TipSide = "end"): { p
   };
 
   // Scrolling or resizing moves the trigger, so the label goes rather than hang in the wrong place.
+  const onMoved = useEffectEvent(() => hide());
   useEffect(() => {
     if (!at) return;
-    window.addEventListener("scroll", hide, true);
-    window.addEventListener("resize", hide);
+    const away = () => onMoved();
+    window.addEventListener("scroll", away, true);
+    window.addEventListener("resize", away);
     return () => {
-      window.removeEventListener("scroll", hide, true);
-      window.removeEventListener("resize", hide);
+      window.removeEventListener("scroll", away, true);
+      window.removeEventListener("resize", away);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [at]);
   useEffect(() => cancel, []);
 

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -1019,15 +1019,17 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     };
   }, [dir, id, knownHere]);
 
-  // Starting an outgoing call from this screen. Runs once per visit.
-  useEffect(() => {
+  // Starting an outgoing call from this screen. Runs once per visit: only the first mount places the call.
+  const placeCall = useEffectEvent(() => {
     if (dir !== "out" || started.current || !person) return;
     if (call.phase !== "idle" && call.phase !== "ended") return;
     started.current = true;
     void controller.start(person, media);
-    // Only the first mount should place the call.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dir, media, person?.id]);
+  });
+  const personId = person?.id;
+  useEffect(() => {
+    placeCall();
+  }, [dir, media, personId]);
 
   // With video on, the controls fade away after a few quiet seconds and return on movement.
   // Idle is worked out from the last movement and the once-a-second clock, so nothing is set inside an effect.

@@ -15,7 +15,7 @@ export const fi: Translation<typeof en> = {
   recent: "Viimeisimmät päivitykset",
   viewed: "Katsotut päivitykset",
   muted: "Mykistetyt päivitykset",
-  "empty.title": "Yhteystietojenne päivityksiä ei ole vielä.",
+  "empty.title": "Yhteystietojenne päivityksiä ei ole vielä",
   "empty.text": "Aloita jakamalla ajatus, kuva tai lyhyt video.",
   mute: "Mykistä päivitykset",
   unmute: "Poista päivitysten mykistys",

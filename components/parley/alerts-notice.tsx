@@ -53,7 +53,8 @@ export function AlertsNotice() {
   };
 
   return (
-    <div role="status" className="pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-2xl glass-strong ps-3.5 pe-1.5 py-1.5 text-[13px] shadow-[0_8px_24px_rgb(31_29_26/0.12)]">
+    // Solid white, as every notice is: nothing behind it shows through.
+    <div role="status" className="menu-surface pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-[20px] ps-4 pe-1.5 py-1.5 text-[13.5px] font-medium">
       <span className="min-w-0 flex-1 truncate">{desktop ? t("chats.alerts.off") : t("settings.notify.pushOff")}</span>
       {perm === "default" && (
         <Button size="sm" variant="glass" onClick={() => void allow()}>

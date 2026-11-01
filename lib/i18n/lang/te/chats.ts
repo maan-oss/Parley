@@ -140,7 +140,7 @@ export const te: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "స్పేస్",
   "new.search": "పేరు, యూజర్‌నేమ్ లేదా ఫోన్",
-  "new.broadcastHint": "ఒక మెసేజ్, ప్రతి ఒక్కరికీ విడివిడిగా పంపబడుతుంది",
+  "new.broadcastHint": "ఒకే మెసేజ్‌ను చాలా మందికి పంపండి",
   "new.contacts": "మీ కాంటాక్ట్‌లు",
   "new.opening": "తెరుస్తోంది…",
   "new.onParley": "Parleyలో ఉన్నవారు",

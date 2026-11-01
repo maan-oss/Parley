@@ -12,6 +12,15 @@ import type { Failure } from "@/lib/i18n/errors";
 
 // The encrypted backup: a file of the messages this browser has read, sealed with a passphrase the person chooses, and the
 // way back from one. The file is made and opened here. Parley never receives the file or the passphrase (lib/e2e/backup.ts).
+// A backup file of everything this browser holds, locked with the passphrase, or the reason it couldn't be made.
+async function backUp(meId: string, pass: string): Promise<({ ok: true } & Awaited<ReturnType<typeof makeBackup>>) | { ok: false; code: BackupError["code"] | "backup.failed" }> {
+  try {
+    return { ok: true, ...(await makeBackup(meId, pass)) };
+  } catch (err) {
+    return { ok: false, code: err instanceof BackupError ? err.code : "backup.failed" };
+  }
+}
+
 export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { state, toast } = useApp();
   const { t, errorText } = useI18n();
@@ -30,18 +39,14 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
     if (short) return setRefusal({ code: short, vars: { min: MIN_PASSPHRASE } });
     if (pass !== again) return setRefusal({ code: "backup.mismatch" });
     setBusy("save");
-    try {
-      const made = await makeBackup(state.me.id, pass);
-      if (made.count === 0) return setRefusal({ code: "backup.nothing" });
-      download(made.file);
-      setPass("");
-      setAgain("");
-      toast(t("settings.backup.saved", { count: made.count }));
-    } catch (err) {
-      setRefusal({ code: err instanceof BackupError ? err.code : "backup.failed" });
-    } finally {
-      setBusy(null);
-    }
+    const made = await backUp(state.me.id, pass);
+    setBusy(null);
+    if (!made.ok) return setRefusal({ code: made.code });
+    if (made.count === 0) return setRefusal({ code: "backup.nothing" });
+    download(made.file);
+    setPass("");
+    setAgain("");
+    toast(t("settings.backup.saved", { count: made.count }));
   };
 
   const restore = async (e: FormEvent) => {

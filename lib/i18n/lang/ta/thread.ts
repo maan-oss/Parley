@@ -178,7 +178,7 @@ export const ta: Translation<typeof en> = {
   "poll.votes_other": "{count} வாக்குகள்",
   "poll.new": "புதிய வாக்கெடுப்பு",
   "poll.send": "வாக்கெடுப்பை அனுப்பு",
-  "schedule.menu": "செய்தியைத் திட்டமிடு",
+  "schedule.menu": "திட்டமிடு",
   "schedule.title": "செய்தியைத் திட்டமிடு",
   "schedule.quickHour": "ஒரு மணி நேரத்தில்",
   "schedule.quickEvening": "இன்று மாலை",

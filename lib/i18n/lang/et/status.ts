@@ -15,7 +15,7 @@ export const et: Translation<typeof en> = {
   recent: "Hiljutised uuendused",
   viewed: "Vaadatud uuendused",
   muted: "Vaigistatud uuendused",
-  "empty.title": "Teie kontaktidelt pole veel uuendusi.",
+  "empty.title": "Teie kontaktidelt pole veel uuendusi",
   "empty.text": "Alustamiseks jagage mõtet, fotot või lühikest videot.",
   mute: "Vaigista uuendused",
   unmute: "Tühista uuenduste vaigistus",

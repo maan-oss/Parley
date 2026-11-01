@@ -178,7 +178,7 @@ export const de: Translation<typeof en> = {
   "poll.votes_other": "{count} Stimmen",
   "poll.new": "Neue Umfrage",
   "poll.send": "Umfrage senden",
-  "schedule.menu": "Nachricht planen",
+  "schedule.menu": "Planen",
   "schedule.title": "Nachricht planen",
   "schedule.quickHour": "In einer Stunde",
   "schedule.quickEvening": "Heute Abend",

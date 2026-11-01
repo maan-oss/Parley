@@ -15,7 +15,7 @@ export const af: Translation<typeof en> = {
   recent: "Onlangse opdaterings",
   viewed: "Bekykte opdaterings",
   muted: "Gedempte opdaterings",
-  "empty.title": "Nog geen opdaterings van u kontakte nie.",
+  "empty.title": "Nog geen opdaterings van u kontakte nie",
   "empty.text": "Deel ’n gedagte, ’n foto of ’n kort video om te begin.",
   mute: "Demp opdaterings",
   unmute: "Hef demp op opdaterings",

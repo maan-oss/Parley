@@ -19,7 +19,7 @@ export const it: Translation<typeof en> = {
   "recent": "Aggiornamenti recenti",
   "viewed": "Aggiornamenti visti",
   "muted": "Aggiornamenti silenziati",
-  "empty.title": "Nessun aggiornamento dai contatti.",
+  "empty.title": "Nessun aggiornamento dai contatti",
   "empty.text": "Condivida un pensiero, una foto o un breve video per iniziare.",
   "mute": "Silenzia aggiornamenti",
   "unmute": "Riattiva aggiornamenti",

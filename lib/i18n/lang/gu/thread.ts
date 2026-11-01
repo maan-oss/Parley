@@ -178,7 +178,7 @@ export const gu: Translation<typeof en> = {
   "poll.votes_other": "{count} મત",
   "poll.new": "નવો પોલ",
   "poll.send": "પોલ મોકલો",
-  "schedule.menu": "મેસેજ શેડ્યૂલ કરો",
+  "schedule.menu": "શેડ્યૂલ કરો",
   "schedule.title": "મેસેજ શેડ્યૂલ કરો",
   "schedule.quickHour": "એક કલાકમાં",
   "schedule.quickEvening": "આજ સાંજે",

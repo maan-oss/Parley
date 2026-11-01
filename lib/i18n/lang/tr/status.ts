@@ -15,7 +15,7 @@ export const tr: Translation<typeof en> = {
   "recent": "Son güncellemeler",
   "viewed": "Görülen güncellemeler",
   "muted": "Sessize alınan güncellemeler",
-  "empty.title": "Kişilerinizden henüz güncelleme yok.",
+  "empty.title": "Kişilerinizden henüz güncelleme yok",
   "empty.text": "Başlamak için bir düşünce, fotoğraf ya da kısa video paylaşın.",
   "mute": "Güncellemeleri sessize al",
   "unmute": "Güncellemelerin sesini aç",

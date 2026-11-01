@@ -15,7 +15,7 @@ export const da: Translation<typeof en> = {
   recent: "Seneste opdateringer",
   viewed: "Sete opdateringer",
   muted: "Opdateringer med lyden slået fra",
-  "empty.title": "Ingen opdateringer fra dine kontakter endnu.",
+  "empty.title": "Ingen opdateringer fra dine kontakter endnu",
   "empty.text": "Del en tanke, et foto eller en kort video for at komme i gang.",
   mute: "Slå lyd fra for opdateringer",
   unmute: "Slå lyd til for opdateringer",

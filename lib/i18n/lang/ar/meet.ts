@@ -95,7 +95,7 @@ export const ar: Translation<typeof en> = {
   "transparency.whyText": "يُستخدم فقط ما في هذه الصفحة: القرب، واللغات المشتركة، والاهتمامات المشتركة، والأصدقاء المشتركون. يذكر كل اقتراح ما بُني عليه.",
   "transparency.export": "تنزيل بياناتي من الأشخاص",
   "section.title": "التعرّف على أشخاص",
-  "section.sub": "ابحث عن أشخاص حسب اللغة والمنطقة والاهتمامات",
+  "section.sub": "اللغة والمنطقة والاهتمامات",
   "section.languages": "اللغات",
   "section.interests": "الاهتمامات",
   "section.area": "منطقتك",

@@ -140,7 +140,7 @@ export const id: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Spasi",
   "new.search": "Nama, nama pengguna, atau nomor telepon",
-  "new.broadcastHint": "Satu pesan, dikirim ke setiap orang secara terpisah",
+  "new.broadcastHint": "Kirim satu pesan ke banyak orang",
   "new.contacts": "Kontak Anda",
   "new.opening": "Membuka…",
   "new.onParley": "Di Parley",

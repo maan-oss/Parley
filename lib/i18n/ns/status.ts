@@ -20,7 +20,7 @@ export const en = {
   recent: "Recent updates",
   viewed: "Viewed updates",
   muted: "Muted updates",
-  "empty.title": "No updates from your contacts yet.",
+  "empty.title": "No updates from your contacts yet",
   "empty.text": "Share a thought, a photo or a short video to start.",
   mute: "Mute updates",
   unmute: "Unmute updates",

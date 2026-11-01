@@ -15,7 +15,7 @@ export const es: Translation<typeof en> = {
   "recent": "Recientes",
   "viewed": "Vistos",
   "muted": "Silenciados",
-  "empty.title": "Tus contactos aún no han publicado estados.",
+  "empty.title": "Tus contactos aún no han publicado estados",
   "empty.text": "Comparte una idea, una foto o un video corto para empezar.",
   "mute": "Silenciar estados",
   "unmute": "Dejar de silenciar estados",

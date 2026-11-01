@@ -140,7 +140,7 @@ export const ko: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "스페이스바",
   "new.search": "이름, 사용자 이름 또는 전화번호",
-  "new.broadcastHint": "메시지 하나를 받는 사람마다 개별로 보내요",
+  "new.broadcastHint": "메시지 하나를 여러 사람에게 보내기",
   "new.contacts": "내 연락처",
   "new.opening": "여는 중…",
   "new.onParley": "Parley 사용 중",

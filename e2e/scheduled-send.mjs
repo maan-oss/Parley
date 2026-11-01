@@ -92,7 +92,7 @@ const row = (page, text) => page.locator("[data-scheduled-row]").filter({ hasTex
 async function book(page, text, at) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Attach", exact: true }).click();
-  await page.getByRole("button", { name: "Schedule message", exact: true }).first().click();
+  await page.getByRole("button", { name: "Schedule", exact: true }).first().click();
   const sheet = page.getByRole("dialog", { name: "Schedule message", exact: true });
   const target = new Date(at);
   // The sheet opens an hour out, which can be the next day: pick the target's day in the month calendar first.

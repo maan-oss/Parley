@@ -3,14 +3,15 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BellOff, Plus } from "lucide-react";
+import { ArrowLeft, BellOff, Plus } from "lucide-react";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, PageTitle, SectionLabel } from "./ui";
+import { Button, IconButton, PageTitle, SectionLabel } from "./ui";
+import { useAppRouter } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
 import { rememberChannels, useOpenCreate } from "./channel-context";
@@ -93,6 +94,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
+  const router = useAppRouter();
   const [overview, setOverview] = useState<ChannelOverview | null>(null);
   const [query, setQuery] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
@@ -145,10 +147,17 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" onKeyDown={onKeyDown}>
-      {/* The same title row as Chats, Updates, People and Calls, so the screens read as one set. */}
-      <PageTitle title={t("channels.title")} />
-      <div className="flex flex-col gap-2.5 px-5 pb-3 md:px-6">
-        <Button variant="glass" className="w-full" onClick={openCreate}>
+      {/* On a phone Channels opens from a row in Chats, so it has the way back and the small title that Communities has, and
+          a new channel is the + beside it. On a computer it is one of the rail's tabs, with the same title row as Chats,
+          Updates, People and Calls. */}
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:hidden">
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
+        <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("channels.title")}</h1>
+        <IconButton label={t("channels.create")} icon={Plus} tone="glass" size="sm" onClick={openCreate} />
+      </header>
+      <PageTitle title={t("channels.title")} className="hidden md:flex" />
+      <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
+        <Button variant="glass" className="w-full max-md:hidden" onClick={openCreate}>
           <Plus size={16} strokeWidth={2} aria-hidden />
           {t("channels.create")}
         </Button>

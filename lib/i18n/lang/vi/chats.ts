@@ -140,7 +140,7 @@ export const vi: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Phím cách",
   "new.search": "Tên, tên người dùng hoặc số điện thoại",
-  "new.broadcastHint": "Một tin nhắn, gửi riêng cho từng người",
+  "new.broadcastHint": "Gửi một tin nhắn cho nhiều người",
   "new.contacts": "Danh bạ của bạn",
   "new.opening": "Đang mở…",
   "new.onParley": "Đang dùng Parley",

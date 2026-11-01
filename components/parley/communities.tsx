@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -120,17 +120,18 @@ export function CommunitiesScreen() {
   // The empty state carries its own "New community" button, so the header "+" would only repeat it.
   const empty = joined.length === 0 && discover !== null && discover.length === 0;
 
+  // Re-read the directory whenever the set of communities I belong to changes, leaving out the ones I'm in as it arrives.
+  const notJoined = useEffectEvent((list: Discoverable[]) => list.filter((c) => !joinedIds.has(c.id)));
+  const joinedCount = joined.length;
   useEffect(() => {
     let alive = true;
     void discoverCommunities().then((list) => {
-      if (alive) setDiscover(list.filter((c) => !joinedIds.has(c.id)));
+      if (alive) setDiscover(notJoined(list));
     });
     return () => {
       alive = false;
     };
-    // Re-read the directory whenever the set of communities I belong to changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [joined.length]);
+  }, [joinedCount]);
 
   const join = async (c: Discoverable) => {
     const res = await joinCommunity(c.id, true);
@@ -141,13 +142,13 @@ export function CommunitiesScreen() {
 
   return (
     <>
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
         <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("groups.community.title")}</h1>
         {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" size="sm" onClick={() => setCreating(true)} />}
       </header>
       <ScrollPage>
-        {joined.length > 0 && <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.yours")}</h3>}
+        {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.yours")}</h3>}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 md:grid-cols-2 md:gap-4 md:px-6">
           {joined.map((c, i) => {
             const announcement = state.chats.find((x) => x.id === c.announcementChatId);
@@ -163,10 +164,11 @@ export function CommunitiesScreen() {
           })}
         </div>
 
-        {discover && discover.length > 0 && <h3 className="px-5 pt-7 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.discover")}</h3>}
-        {/* The directory as one grouped list, as Settings is: a row each, the lines between them starting at the words. */}
+        {/* The directory as one grouped list, as Settings is: a row each, the lines between them starting at the words, and
+            its label in from the card's edge as every label over a card is. */}
         {discover && discover.length > 0 && (
-          <div className="px-4 md:px-6">
+          <div className="px-4 pt-7 md:px-6">
+            <h3 className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.discover")}</h3>
             <ul role="list" className="glass scroll-rise overflow-hidden rounded-[22px]">
               {discover.map((c) => (
                 <li key={c.id} className="group/row flex items-center gap-3.5 ps-3.5">
@@ -178,8 +180,9 @@ export function CommunitiesScreen() {
                       <span className="block truncate text-[15.5px] leading-snug font-semibold">{c.name}</span>
                       <span className="block truncate text-[13px] text-muted-foreground">{c.description || t("groups.community.members", { count: c.members })}</span>
                     </span>
-                    <Button size="sm" variant="glass" onClick={() => void join(c)}>
-                      <Plus size={15} /> {t("groups.community.joinButton")}
+                    {/* A compact Join, so the community's name keeps the room. */}
+                    <Button size="sm" variant="glass" className="h-8 shrink-0 px-3.5 text-[13.5px]" onClick={() => void join(c)}>
+                      {t("groups.community.joinButton")}
                     </Button>
                   </span>
                 </li>
@@ -249,7 +252,7 @@ export function CommunityDetail({ id }: { id: string }) {
 
   return (
     <ScrollPage className="pb-10" edge={false}>
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push("/communities")} />
         <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{t("groups.community.heading")}</h1>
       </header>

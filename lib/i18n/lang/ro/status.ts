@@ -17,7 +17,7 @@ export const ro: Translation<typeof en> = {
   recent: "Actualizări recente",
   viewed: "Actualizări vizualizate",
   muted: "Actualizări pe silențios",
-  "empty.title": "Nicio actualizare de la contactele dumneavoastră deocamdată.",
+  "empty.title": "Nicio actualizare de la contactele dumneavoastră deocamdată",
   "empty.text": "Împărtășiți un gând, o fotografie sau un videoclip scurt ca să începeți.",
   mute: "Puneți actualizările pe silențios",
   unmute: "Scoateți actualizările de pe silențios",

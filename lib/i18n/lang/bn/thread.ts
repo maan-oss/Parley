@@ -178,7 +178,7 @@ export const bn: Translation<typeof en> = {
   "poll.votes_other": "{count} টি ভোট",
   "poll.new": "নতুন পোল",
   "poll.send": "পোল পাঠান",
-  "schedule.menu": "মেসেজ নির্ধারণ করুন",
+  "schedule.menu": "নির্ধারণ করুন",
   "schedule.title": "মেসেজ নির্ধারণ করুন",
   "schedule.quickHour": "এক ঘণ্টা পরে",
   "schedule.quickEvening": "আজ সন্ধ্যায়",

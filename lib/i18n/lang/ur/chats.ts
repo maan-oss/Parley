@@ -140,7 +140,7 @@ export const ur: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "اسپیس",
   "new.search": "نام، صارف نام یا فون نمبر",
-  "new.broadcastHint": "ایک پیغام، جو ہر شخص کو الگ الگ بھیجا جائے",
+  "new.broadcastHint": "ایک پیغام کئی لوگوں کو بھیجیں",
   "new.contacts": "آپ کے رابطے",
   "new.opening": "کھل رہی ہے…",
   "new.onParley": "Parley پر",

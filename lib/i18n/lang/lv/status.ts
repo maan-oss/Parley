@@ -17,7 +17,7 @@ export const lv: Translation<typeof en> = {
   recent: "Jaunākie atjauninājumi",
   viewed: "Skatītie atjauninājumi",
   muted: "Izslēgtie atjauninājumi",
-  "empty.title": "Vēl nav atjauninājumu no jūsu kontaktiem.",
+  "empty.title": "Vēl nav atjauninājumu no jūsu kontaktiem",
   "empty.text": "Lai sāktu, kopīgojiet domu, fotoattēlu vai īsu video.",
   mute: "Izslēgt atjauninājumus",
   unmute: "Ieslēgt atjauninājumus",

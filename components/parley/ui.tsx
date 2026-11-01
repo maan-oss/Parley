@@ -579,7 +579,7 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
       onBlur={release}
       className={cn(
         "hit-area relative isolate h-[30px] w-[50px] shrink-0 touch-manipulation rounded-full transition-colors duration-slow",
-        checked ? "metal" : "bg-foreground/15 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] dark:bg-foreground/20",
+        checked ? "metal" : "bg-foreground/[0.2] shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] dark:bg-foreground/20",
         disabled && "opacity-50",
       )}
     >
@@ -1091,7 +1091,9 @@ export function Row({
   const main = (
     <>
       {Icon && (
-        <span className={cn("grid size-9 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
+        // The icon sits on the card's own inset, so it lines up with the label over the card and the words start one
+        // step after it.
+        <span data-row-icon className={cn("grid h-9 w-6 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
           <Icon size={22} strokeWidth={1.8} />
         </span>
       )}
@@ -1229,9 +1231,11 @@ export function SectionLabel({ children, className, id }: { children: ReactNode;
 export function Group({ title, note, children, className, plain = false }: { title?: string; note?: ReactNode; children: ReactNode; className?: string; plain?: boolean }) {
   return (
     <section className={cn("mb-6", className)}>
-      {title && <SectionLabel className={plain ? "px-0" : undefined}>{title}</SectionLabel>}
-      {plain ? children : <div className="glass scroll-rise divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">{children}</div>}
-      {note && <p className={cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", !plain && "px-4")}>{note}</p>}
+      {/* A label and a note sit in from the edge by the same step whether the group is a card or a plain control (a
+          segmented row), so every label on a page starts on one line. */}
+      {title && <SectionLabel>{title}</SectionLabel>}
+      {plain ? children : <div className="glass scroll-rise inset-rows overflow-hidden rounded-[22px]">{children}</div>}
+      {note && <p className="px-4 pt-2.5 text-[13px] leading-relaxed text-muted-foreground">{note}</p>}
     </section>
   );
 }
@@ -1255,6 +1259,9 @@ export function Empty({ icon: Icon, title, text, action, art, tight }: { icon: L
 // rise at the foot of the screen, above the tab bar and the composer; on a computer at the bottom corner on the
 // start side (over the chat list, as in WhatsApp), above a call's bar when one is showing. At most three, the
 // newest at the foot; each goes after about four seconds, and waits while it is pointed at or focused.
+// A field that brings up the keyboard (as globals.css names it for the tab bar).
+const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]';
+
 export function Toasts() {
   const { dismissToast } = useApp();
   const toasts = useToastList();
@@ -1269,16 +1276,30 @@ export function Toasts() {
     const measure = () => {
       const vh = window.innerHeight;
       let top = vh;
+      // While a field has the keyboard on a phone, the tab bar steps down out of the way (globals.css), so a notice drops
+      // into its place; it rises again with the bar. Measured from the bar's place at rest, not mid-glide.
+      const typing = document.activeElement?.matches(TEXT_FIELD) === true && window.matchMedia("(width < 48rem) and (pointer: coarse)").matches;
       // A bar along the foot: it reaches to within a few pixels of the bottom edge (the message box floats a little above it).
       for (const bar of document.querySelectorAll<HTMLElement>("[data-tab-bar], [data-composer-dock], [data-selection-bar]")) {
+        const tabBar = bar.hasAttribute("data-tab-bar");
+        if (tabBar && typing) continue;
         const r = bar.getBoundingClientRect();
-        if (r.height > 0 && r.bottom >= vh - 40 && r.top < top) top = r.top;
+        const barTop = tabBar ? vh - bar.offsetHeight : r.top;
+        if (r.height > 0 && (tabBar || r.bottom >= vh - 40) && barTop < top) top = barTop;
       }
       el.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
     };
     measure();
+    // The keyboard coming or going moves the tab bar; a notice follows it on the same curve (the bottom's transition).
+    const later = () => requestAnimationFrame(measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    window.addEventListener("focusin", later);
+    window.addEventListener("focusout", later);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("focusin", later);
+      window.removeEventListener("focusout", later);
+    };
   }, [count]);
   return (
     <div
@@ -1287,7 +1308,7 @@ export function Toasts() {
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 md:end-auto md:start-[92px] md:bottom-6 md:items-start md:px-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[60] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:end-auto md:start-[92px] md:bottom-6 md:items-start md:px-0"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
@@ -1352,7 +1373,7 @@ export function Kbd({ children }: { children: ReactNode }) {
 // on a computer (a settings section, New chat, Starred).
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
   return (
-    <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
+    <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
       <h1 className="text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
       {trailing && <div className="flex items-center gap-3 md:gap-2">{trailing}</div>}
     </header>

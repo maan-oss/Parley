@@ -15,7 +15,7 @@ export const sq: Translation<typeof en> = {
   recent: "Përditësime të fundit",
   viewed: "Përditësime të shikuara",
   muted: "Përditësime të heshtura",
-  "empty.title": "Ende asnjë përditësim nga kontaktet tuaja.",
+  "empty.title": "Ende asnjë përditësim nga kontaktet tuaja",
   "empty.text": "Ndani një mendim, një foto ose një video të shkurtër për të filluar.",
   mute: "Heshto përditësimet",
   unmute: "Hiq heshtjen e përditësimeve",

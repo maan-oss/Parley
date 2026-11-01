@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Copy, Link2, Link2Off, Lock, MicOff, RotateCw, Share2, Users, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -54,15 +54,18 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
 
   // Joins once, when the screen opens. Coming back from the minimised bar finds the call already going, and a
   // call that then ends stays ended here rather than joining again.
-  useEffect(() => {
+  const joinOnce = useEffectEvent(() => {
     if (!info.ok || started.current) return;
     started.current = true;
     // Rung into this room (people were added to a one-to-one call) and answered: the ring gives way to the join.
     if (group.phase === "incoming" && group.chatId === info.linkId) controller.reset();
     else if (group.phase === "live" || group.phase === "incoming") return;
     void controller.enterLink(info.linkId, title, hue, info.media, { camera: !cameraOff });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [info.ok]);
+  });
+  const ready = info.ok;
+  useEffect(() => {
+    joinOnce();
+  }, [ready]);
 
   // Leaving the screen while waiting to be let in takes the request back. (A call that has been joined goes on in the
   // call bar instead.)

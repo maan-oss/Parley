@@ -92,7 +92,7 @@ export const zhCN: Translation<typeof en> = {
   "transparency.whyText": "仅使用本页上的内容：附近、共同语言、共同兴趣和共同好友。每条推荐都会注明它匹配的依据。",
   "transparency.export": "下载我的结识用户数据",
   "section.title": "结识用户",
-  "section.sub": "按语言、区域和兴趣查找用户",
+  "section.sub": "语言、地区和兴趣",
   "section.languages": "语言",
   "section.interests": "兴趣",
   "section.area": "你的区域",

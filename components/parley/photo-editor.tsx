@@ -831,14 +831,14 @@ export function PhotoEditor({
     setCropping(false);
     requestAnimationFrame(() => captionRef.current?.focus());
   };
-  const cancelCrop = useCallback(() => {
+  const cancelCrop = () => {
     if (before.current) {
       setRotation(before.current.rotation);
       setFrame(before.current.frame);
     }
     before.current = null;
     setCropping(false);
-  }, []);
+  };
   // Reset, while cropping: the whole picture, upright, again. Cancel still goes back to how it was before.
   const resetCrop = () => {
     setRotation(0);
@@ -847,10 +847,7 @@ export function PhotoEditor({
   const cropChanged = rotation !== 0 || crop.x !== 0 || crop.y !== 0 || crop.w !== 1 || crop.h !== 1 || view.w !== 1;
 
   // Zoom from the buttons, the slider and the keys: about the middle of the crop.
-  const zoomTo = useCallback(
-    (next: number) => setFrame((f) => zoomAbout(f, next, f.crop.x + f.crop.w / 2, f.crop.y + f.crop.h / 2, minShare)),
-    [minShare.w, minShare.h], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const zoomTo = (next: number) => setFrame((f) => zoomAbout(f, next, f.crop.x + f.crop.w / 2, f.crop.y + f.crop.h / 2, minShare));
   const zoomStep = (next: number) => zoomTo(next);
 
   // The point of the picture under a spot on screen.
@@ -1529,11 +1526,9 @@ export function PhotoEditor({
     if (marks.texts.length) await document.fonts.load(fontOf(40, family), marks.texts.map((m) => m.text).join(" ")).catch(() => []);
     const canvas = document.createElement("canvas");
     draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
-    try {
-      onSend({ blob: await encodePhoto(canvas, quality), w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0 });
-    } catch {
-      onError(failure("media.photoUnreadable"));
-    }
+    const blob = await encodePhoto(canvas, quality).catch(() => null);
+    if (!blob) return onError(failure("media.photoUnreadable"));
+    onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0 });
   };
 
   // On the stack of layers: Escape leaves the crop (undoing it), finishes the text or the drawing, or closes the

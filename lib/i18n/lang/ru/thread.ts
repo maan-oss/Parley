@@ -204,7 +204,7 @@ export const ru: Translation<typeof en> = {
   "poll.votes_many": "{count} голосов",
   "poll.new": "Новый опрос",
   "poll.send": "Отправить опрос",
-  "schedule.menu": "Запланировать сообщение",
+  "schedule.menu": "Запланировать",
   "schedule.title": "Запланировать сообщение",
   "schedule.quickHour": "Через час",
   "schedule.quickEvening": "Сегодня вечером",

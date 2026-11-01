@@ -178,13 +178,13 @@ export function CallsScreen() {
         }
       />
       <ScrollPage>
-        <div className="px-5 md:px-6">
+        <div className="px-4 md:px-6">
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
 
         {/* WhatsApp's row of shortcuts: call someone, schedule a call, the keypad, then the favourites, then a way to pick them. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
-        <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex gap-4 overflow-x-auto px-5 pt-3 pb-4 md:px-6">
+        <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-4 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:px-6">
           <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={() => setNewCall(true)} />
           <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
           <Shortcut icon={Grid3x3} label={t("calls.keypad.title")} onClick={() => setKeypad(true)} />
@@ -210,10 +210,10 @@ export function CallsScreen() {
 
         {ongoing.length > 0 && (
           <>
-            <h3 className="px-5 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.ongoing.title")}</h3>
+            <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.ongoing.title")}</h3>
             <ul role="list" aria-label={t("calls.ongoing.title")} className="mx-0 md:mx-2">
               {ongoing.map(({ chat, live }) => (
-                <li key={chat.id} className="flex items-center gap-3.5 px-5 py-2.5 md:rounded-2xl md:px-3">
+                <li key={chat.id} className="flex items-center gap-3.5 px-4 py-2.5 md:rounded-2xl md:px-3">
                   <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={48} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15.5px] font-semibold">{chat.name}</span>
@@ -239,7 +239,8 @@ export function CallsScreen() {
 
         <UpcomingCalls onEdit={(call) => setScheduling({ open: true, call })} />
 
-        <h3 className="px-5 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>
+        {/* No heading over nothing: with no calls the empty picture says it. */}
+        {rows.length > 0 && <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>}
         <ul role="list" aria-label={t("calls.recent")} className="mx-0 md:mx-2">
           {rows.map(({ call: c, ids }, i) => {
             const link = c.link;
@@ -317,7 +318,7 @@ export function CallsScreen() {
             );
           })}
         </ul>
-        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} />}
+        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
       </ScrollPage>
 
       <Keypad open={keypad} onClose={() => setKeypad(false)} onDial={(id) => void dial(id, "voice")} />

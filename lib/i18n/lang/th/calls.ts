@@ -35,6 +35,7 @@ export const th: Translation<typeof en> = {
   "log.callVideo": "โทรวิดีโอหา {name}",
   "empty.all": "ยังไม่มีการโทร",
   "empty.missed": "ไม่มีสายที่ไม่ได้รับ",
+  "empty.text": "Calls you make and receive show up here.",
   "pick.title": "โทรหาใครสักคน",
   "pick.noMatch": "ไม่พบใครบน Parley ที่ตรงกับคำค้นนี้",
   "favorites.title": "รายการโปรด",

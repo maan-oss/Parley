@@ -178,7 +178,7 @@ export const mr: Translation<typeof en> = {
   "poll.votes_other": "{count} मते",
   "poll.new": "नवीन मतदान",
   "poll.send": "मतदान पाठवा",
-  "schedule.menu": "संदेश शेड्यूल करा",
+  "schedule.menu": "शेड्यूल करा",
   "schedule.title": "संदेश शेड्यूल करा",
   "schedule.quickHour": "एका तासात",
   "schedule.quickEvening": "आज संध्याकाळी",

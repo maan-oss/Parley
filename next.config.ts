@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // The React Compiler memoizes the components marked "use memo": the few that are drawn again on every key or message
+  // (the composer, the chat, a message row, the emoji grid, a chat's info), so a change redraws only what reads it. Only those, because compiling every component made the first download about a tenth larger for
+  // little gain elsewhere. The lint rules (eslint-plugin-react-hooks) hold all the code to what it needs.
+  reactCompiler: { compilationMode: "annotation" },
   // Where the build is written. Unset, it is .next. A second build can be kept beside a running one (PARLEY_DIST_DIR).
   distDir: process.env.PARLEY_DIST_DIR || ".next",
   // Pages are never shown inside another site, and the browser keeps what it sends and asks for to Parley's own

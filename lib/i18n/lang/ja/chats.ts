@@ -140,7 +140,7 @@ export const ja: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "スペース",
   "new.search": "名前、ユーザー名、電話番号",
-  "new.broadcastHint": "1つのメッセージを、それぞれの相手に個別に送信",
+  "new.broadcastHint": "1つのメッセージを複数の人に送信",
   "new.contacts": "連絡先",
   "new.opening": "開いています…",
   "new.onParley": "Parleyのユーザー",

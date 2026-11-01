@@ -64,6 +64,9 @@ try {
   await bubble.dispatchEvent("pointerdown", at);
   await A.waitForTimeout(900);
   await bubble.dispatchEvent("pointerup", at);
+  // The click a lifting finger can cause is dropped for a moment after a long press (lib/swallow-click.ts); a real tap
+  // on the menu comes later than that.
+  await A.waitForTimeout(400);
   await A.getByText("Edit", { exact: true }).last().click({ timeout: T });
   await composer().waitFor({ timeout: T });
   const original = "alpha line\nbravo line\ncharlie line";
@@ -110,6 +113,7 @@ try {
   await longBubble.dispatchEvent("pointerdown", lat);
   await A.waitForTimeout(900);
   await longBubble.dispatchEvent("pointerup", lat);
+  await A.waitForTimeout(400);
   await A.getByText("Edit", { exact: true }).last().click({ timeout: T });
   const longText = lines.join("\n");
   await A.waitForFunction((want) => document.querySelector('textarea[aria-label="Message"]')?.value === want, longText, { timeout: T });

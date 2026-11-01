@@ -15,7 +15,7 @@ export const id: Translation<typeof en> = {
   "recent": "Status terbaru",
   "viewed": "Status yang sudah dilihat",
   "muted": "Status yang dibisukan",
-  "empty.title": "Belum ada status dari kontak Anda.",
+  "empty.title": "Belum ada status dari kontak Anda",
   "empty.text": "Bagikan pemikiran, foto, atau video singkat untuk memulai.",
   "mute": "Bisukan status",
   "unmute": "Aktifkan suara status",

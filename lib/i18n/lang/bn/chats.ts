@@ -140,7 +140,7 @@ export const bn: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "স্পেস",
   "new.search": "নাম, ইউজারনেম বা ফোন নম্বর",
-  "new.broadcastHint": "একটি মেসেজ, প্রত্যেককে আলাদাভাবে পাঠানো হবে",
+  "new.broadcastHint": "একটি মেসেজ অনেককে পাঠান",
   "new.contacts": "আপনার পরিচিতি",
   "new.opening": "খোলা হচ্ছে…",
   "new.onParley": "Parley-তে আছেন",

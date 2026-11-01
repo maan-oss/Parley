@@ -160,7 +160,7 @@ export const ar: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "المسافة",
   "new.search": "الاسم أو اسم المستخدم أو الهاتف",
-  "new.broadcastHint": "رسالة واحدة تصل إلى كل شخص على حدة",
+  "new.broadcastHint": "أرسل رسالة واحدة إلى عدة أشخاص",
   "new.contacts": "جهات اتصالك",
   "new.opening": "جارٍ الفتح…",
   "new.onParley": "على Parley",

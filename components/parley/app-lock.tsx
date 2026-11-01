@@ -1,7 +1,7 @@
 "use client";
 
 // The app lock's screen and its settings. The PIN and its rules live in lib/app-lock.ts; this only shows them.
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Fingerprint, KeyRound, ShieldCheck, Timer } from "lucide-react";
 import { LOCK_AFTER, changeAppPin, checkAppPin, readAppLock, setAppPin, setBiometricUnlock, setLockAfter, turnOffAppLock, type AppLock, type LockAfter } from "@/lib/app-lock";
 import { biometricsAvailable, unlockWithBiometrics } from "@/lib/native/biometric";
@@ -19,17 +19,17 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
     if (await unlockWithBiometrics(reason)) onUnlock();
   };
   // With face or fingerprint on, the prompt opens by itself once for each lock. A cancel leaves the PIN and the button.
+  const offerBiometric = useEffectEvent(() => tryBiometric());
   useEffect(() => {
     let alive = true;
     void (async () => {
       if (!readAppLock()?.biometric || !(await biometricsAvailable()) || !alive) return;
       setBiometric(true);
-      await tryBiometric();
+      await offerBiometric();
     })();
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per lock screen
   }, []);
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="app-lock-title" className="fixed inset-0 z-[400] grid place-items-center overflow-y-auto bg-background px-6 py-10">

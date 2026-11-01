@@ -15,7 +15,7 @@ export const sw: Translation<typeof en> = {
   recent: "Masasisho ya hivi karibuni",
   viewed: "Masasisho uliyoyaona",
   muted: "Masasisho yaliyonyamazishwa",
-  "empty.title": "Bado hakuna masasisho kutoka kwa anwani zako.",
+  "empty.title": "Bado hakuna masasisho kutoka kwa anwani zako",
   "empty.text": "Shiriki wazo, picha au video fupi ili kuanza.",
   mute: "Nyamazisha masasisho",
   unmute: "Washa sauti ya masasisho",

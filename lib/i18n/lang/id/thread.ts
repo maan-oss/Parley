@@ -178,7 +178,7 @@ export const id: Translation<typeof en> = {
   "poll.votes_other": "{count} suara",
   "poll.new": "Jajak pendapat baru",
   "poll.send": "Kirim jajak pendapat",
-  "schedule.menu": "Jadwalkan pesan",
+  "schedule.menu": "Jadwalkan",
   "schedule.title": "Jadwalkan pesan",
   "schedule.quickHour": "Satu jam lagi",
   "schedule.quickEvening": "Malam ini",

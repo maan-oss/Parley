@@ -146,7 +146,7 @@ export const ru: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Пробел",
   "new.search": "Имя, имя пользователя или телефон",
-  "new.broadcastHint": "Одно сообщение, каждому отдельно",
+  "new.broadcastHint": "Одно сообщение многим людям",
   "new.contacts": "Ваши контакты",
   "new.opening": "Открываем…",
   "new.onParley": "В Parley",

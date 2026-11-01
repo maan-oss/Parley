@@ -4,9 +4,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 // One line of small text that may not fit, such as "last seen yesterday at 11:59 pm" under a chat's name on a phone.
-// When it overflows it fades out at its end instead of breaking into an ellipsis, and once, a moment after it shows,
-// it slides along to show the rest, waits, and slides back: the whole line is read without opening anything. A new
-// line of text gets its own pass; reduced motion keeps it still.
+// When it overflows it fades out at its end instead of breaking into an ellipsis, and once, a moment after it shows, it
+// slides along to show the rest (its start fading softly while it is moved), waits, and slides back: the whole line is
+// read without opening anything. A new line of text gets its own pass; reduced motion keeps it still.
+const REVEAL_MASK = "linear-gradient(to var(--reveal-end, right), transparent 0px, #000 var(--reveal-start), #000 calc(100% - 22px), transparent)";
+
 export function RevealLine({ text, still, className }: { text: string; still: boolean; className?: string }) {
   const box = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
@@ -42,7 +44,21 @@ export function RevealLine({ text, still, className }: { text: string; still: bo
       ],
       { duration: total },
     );
-    return () => anim.cancel();
+    // The start fades in as the line moves off it, and out as it comes back.
+    const edge = box.current?.animate(
+      [
+        { "--reveal-start": "0px", offset: 0 },
+        { "--reveal-start": "0px", offset: 1200 / total },
+        { "--reveal-start": "16px", offset: Math.min(1, (1200 + Math.min(320, along)) / total) },
+        { "--reveal-start": "16px", offset: (2800 + along) / total },
+        { "--reveal-start": "0px", offset: 1 },
+      ],
+      { duration: total },
+    );
+    return () => {
+      anim.cancel();
+      edge?.cancel();
+    };
   }, [over, still, text]);
 
   return (
@@ -50,7 +66,7 @@ export function RevealLine({ text, still, className }: { text: string; still: bo
       ref={box}
       className={cn("block min-w-0 overflow-hidden whitespace-nowrap [--reveal-end:right] rtl:[--reveal-end:left]", className)}
       // The end fades instead of an ellipsis, so the line can slide without one moving along with it.
-      style={over > 0 ? { maskImage: "linear-gradient(to var(--reveal-end, right), #000 calc(100% - 22px), transparent)", WebkitMaskImage: "linear-gradient(to var(--reveal-end, right), #000 calc(100% - 22px), transparent)" } : undefined}
+      style={over > 0 ? { maskImage: REVEAL_MASK, WebkitMaskImage: REVEAL_MASK } : undefined}
     >
       <span ref={line} suppressHydrationWarning className="inline-block">
         {text}

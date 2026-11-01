@@ -216,7 +216,7 @@ export const ar: Translation<typeof en> = {
   "poll.votes_many": "{count} صوتًا",
   "poll.new": "استطلاع جديد",
   "poll.send": "إرسال الاستطلاع",
-  "schedule.menu": "جدولة رسالة",
+  "schedule.menu": "جدولة",
   "schedule.title": "جدولة رسالة",
   "schedule.quickHour": "بعد ساعة",
   "schedule.quickEvening": "هذا المساء",

@@ -15,7 +15,7 @@ export const ca: Translation<typeof en> = {
   recent: "Actualitzacions recents",
   viewed: "Actualitzacions vistes",
   muted: "Actualitzacions silenciades",
-  "empty.title": "Encara no hi ha actualitzacions dels seus contactes.",
+  "empty.title": "Encara no hi ha actualitzacions dels seus contactes",
   "empty.text": "Comparteixi un pensament, una foto o un vídeo curt per començar.",
   mute: "Silenciar les actualitzacions",
   unmute: "Deixar de silenciar les actualitzacions",

@@ -15,7 +15,7 @@ export const nl: Translation<typeof en> = {
   recent: "Recente updates",
   viewed: "Bekeken updates",
   muted: "Gedempte updates",
-  "empty.title": "Nog geen updates van uw contacten.",
+  "empty.title": "Nog geen updates van uw contacten",
   "empty.text": "Deel een gedachte, een foto of een korte video om te beginnen.",
   mute: "Updates dempen",
   unmute: "Dempen van updates opheffen",

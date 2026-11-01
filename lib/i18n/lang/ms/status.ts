@@ -15,7 +15,7 @@ export const ms: Translation<typeof en> = {
   recent: "Kemas kini terkini",
   viewed: "Kemas kini yang telah dilihat",
   muted: "Kemas kini yang disenyapkan",
-  "empty.title": "Belum ada kemas kini daripada kenalan anda.",
+  "empty.title": "Belum ada kemas kini daripada kenalan anda",
   "empty.text": "Kongsi pemikiran, foto atau video pendek untuk bermula.",
   mute: "Senyapkan kemas kini",
   unmute: "Nyahsenyapkan kemas kini",

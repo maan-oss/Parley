@@ -48,6 +48,16 @@ function writeStore(key: string, value: string) {
 }
 // Kept in memory too, so reopening the panel in the same visit lands where it was even without storage.
 const memory: { tab: PickerTab | null; category: EmojiCategory | "recent" | null } = { tab: null, category: null };
+// The emoji picked lately, newest first (at most 24).
+function readRecent(): string[] {
+  try {
+    const list = JSON.parse(readStore(RECENT_KEY) ?? "[]");
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").slice(0, 24) : [];
+  } catch {
+    return [];
+  }
+}
+
 function rememberTab(tab: PickerTab) {
   memory.tab = tab;
   writeStore(PICKER_TAB, tab);
@@ -192,6 +202,7 @@ const keep = (e: { preventDefault: () => void }) => e.preventDefault();
 const PAGE = { type: "spring", visualDuration: 0.36, bounce: 0 } as const;
 
 function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
+  "use memo";
   const { t, dir } = useI18n();
   const [q, setQ] = useState("");
   // The latest onPick, read at the moment of a pick, so the grid doesn't need to be drawn again when it changes.
@@ -199,14 +210,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   useLayoutEffect(() => {
     onPickRef.current = onPick;
   });
-  const [recent, setRecent] = useState<string[]>(() => {
-    try {
-      const list = JSON.parse(readStore(RECENT_KEY) ?? "[]");
-      return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").slice(0, 24) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [recent, setRecent] = useState<string[]>(readRecent);
   const [tone, setToneState] = useState(() => Math.min(5, Math.max(0, Number(readStore(TONE_KEY)) || 0)));
   const [toneOpen, setToneOpen] = useState(false);
   const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
@@ -286,7 +290,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
         type="button"
         onMouseDown={keep}
         onClick={() => pick(e)}
-        className="grid aspect-square place-items-center rounded-xl text-[24px] leading-none transition-transform duration-100 hover:bg-foreground/[0.07] active:scale-[0.82]"
+        className="emoji-text grid aspect-square place-items-center rounded-xl text-[24px] leading-none transition-transform duration-100 hover:bg-foreground/[0.07] active:scale-[0.82]"
         aria-label={t("thread.emoji.insert", { emoji: e })}
       >
         {e}
@@ -352,7 +356,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
           aria-label={t("thread.emoji.skinTone")}
           aria-expanded={toneOpen}
           title={t("thread.emoji.skinTone")}
-          className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-[19px] transition-colors", toneOpen ? "bg-foreground/[0.1]" : "hover:bg-foreground/[0.06]")}
+          className={cn("emoji-text hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-[19px] transition-colors", toneOpen ? "bg-foreground/[0.1]" : "hover:bg-foreground/[0.06]")}
         >
           {tonedHand}
         </button>
@@ -370,7 +374,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
                   aria-label={t(`thread.emoji.tone${n as 0 | 1 | 2 | 3 | 4 | 5}`)}
                   onMouseDown={keep}
                   onClick={() => setTone(n)}
-                  className={cn("hit-area relative grid size-10 place-items-center rounded-full text-[22px] transition-[background-color,transform] active:scale-90", tone === n ? "bg-foreground/[0.1] ring-1 ring-foreground/20" : "hover:bg-foreground/[0.06]")}
+                  className={cn("emoji-text hit-area relative grid size-10 place-items-center rounded-full text-[22px] transition-[background-color,transform] active:scale-90", tone === n ? "bg-foreground/[0.1] ring-1 ring-foreground/20" : "hover:bg-foreground/[0.06]")}
                 >
                   {withTone({ char: "👋", words: "", tone: true }, n)}
                 </button>

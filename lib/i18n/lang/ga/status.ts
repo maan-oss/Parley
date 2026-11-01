@@ -15,7 +15,7 @@ export const ga: Translation<typeof en> = {
   recent: "Nuashonruithe le déanaí",
   viewed: "Nuashonruithe feicthe",
   muted: "Nuashonruithe ciúnaithe",
-  "empty.title": "Níl aon nuashonruithe ó do theagmhálacha go fóill.",
+  "empty.title": "Níl aon nuashonruithe ó do theagmhálacha go fóill",
   "empty.text": "Roinn smaoineamh, grianghraf nó físeán gearr chun tosú.",
   mute: "Ciúnaigh nuashonruithe",
   unmute: "Bain an ciúnú de na nuashonruithe",

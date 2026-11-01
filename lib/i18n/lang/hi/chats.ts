@@ -140,7 +140,7 @@ export const hi: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Space",
   "new.search": "नाम, यूज़रनेम या फ़ोन नंबर",
-  "new.broadcastHint": "एक मैसेज, जो हर व्यक्ति को अलग-अलग भेजा जाता है",
+  "new.broadcastHint": "एक मैसेज कई लोगों को भेजें",
   "new.contacts": "आपके कॉन्टैक्ट",
   "new.opening": "खुल रहा है…",
   "new.onParley": "Parley पर",

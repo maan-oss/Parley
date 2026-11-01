@@ -86,7 +86,7 @@ export function ImportsScreen() {
 
   return (
     <>
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("settings.import.title")}</h1>
@@ -175,12 +175,10 @@ export function ImportedChatScreen({ id }: { id: string }) {
   // Removes the chat's files from this device and from the account's other devices, and keeps its messages.
   const clearMedia = async () => {
     setClearing(true);
-    try {
-      await clearImportedMedia(id);
-    } finally {
+    await clearImportedMedia(id).finally(() => {
       setClearing(false);
       setAskingClear(false);
-    }
+    });
   };
 
   // Removes the chat here and on the account's other devices.
@@ -197,7 +195,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
 
   return (
     <>
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
         <div className="min-w-0 flex-1">
           <h1 dir="auto" className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">

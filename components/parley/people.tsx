@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
@@ -69,8 +69,8 @@ export function PeopleScreen() {
     return () => window.removeEventListener(CONNECTIONS_EVENT, again);
   }, []);
 
-  useEffect(() => {
-    if (tab !== "for-you" || pickingInterest) return;
+  // `key` already stands for filter, interest, reload and the profile; the cards are asked for with the values it names.
+  const askSuggested = useEffectEvent(() => {
     let live = true;
     meetPeople(SCOPE[filter], filter === "interests" ? (interest ?? undefined) : undefined).then(
       (cards) => {
@@ -83,8 +83,10 @@ export function PeopleScreen() {
     return () => {
       live = false;
     };
-    // `key` already stands for filter, interest, reload and the profile; the effect reads the values it names.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    if (tab !== "for-you" || pickingInterest) return;
+    return askSuggested();
   }, [tab, pickingInterest, key]);
 
   useEffect(() => {
@@ -200,16 +202,17 @@ export function PeopleScreen() {
 
         {tab === "for-you" ? (
           <div className="mt-4">
-            {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back. */}
-            <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+            {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back.
+                Before Meet people is set up there is nothing to filter, so the chips wait until then. */}
+            {hasProfile && <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
               {filters.map((f) => (
                 <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
                   {f.label}
                 </Chip>
               ))}
-            </div>
+            </div>}
 
-            {filter === "interests" && (
+            {hasProfile && filter === "interests" && (
               <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-1 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
                 {INTEREST_ORDER.map((k) => (
                   <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
@@ -229,19 +232,6 @@ export function PeopleScreen() {
                     <EmptyArt variant="people" />
                     <p className="mt-5 text-[18px] font-semibold tracking-tight">{t("meet.people.setupTitle")}</p>
                     <p className="mx-auto mt-1.5 max-w-[32ch] text-[14px] leading-relaxed text-muted-foreground">{t("meet.people.setupText")}</p>
-                    {/* What setup asks for, as small tags: the choices are named before the button, not shown as a form. */}
-                    <div className="mt-4 flex flex-wrap justify-center gap-2">
-                      {[
-                        { icon: MapPin, label: t("meet.section.area") },
-                        { icon: Languages, label: t("meet.section.languages") },
-                        { icon: Heart, label: t("meet.section.interests") },
-                      ].map(({ icon: Icon, label }) => (
-                        <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1.5 text-[13px] font-medium text-muted-foreground">
-                          <Icon size={14} strokeWidth={1.9} aria-hidden />
-                          {label}
-                        </span>
-                      ))}
-                    </div>
                     <Button variant="metal" className="mt-6" onClick={() => router.push("/settings/meet")}>
                       {t("meet.people.setupButton")}
                     </Button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useMemo, useSyncExternalStore } from "react";
 import { MEMBER_TAG_MAX } from "@/lib/groups";
 import { groupKeyOf, isEncryptedGroup } from "@/lib/e2e/group";
 import { openWith, sealWith } from "@/lib/e2e/secret";
@@ -62,20 +62,27 @@ export function useMemberTags(chat: Chat | undefined): Record<Id, string> {
   const seen = useSyncExternalStore(subscribe, () => version, () => 0);
   const ciphers = chat?.tagCiphers;
   const encrypted = !!chat && isEncryptedGroup(chat);
-  useEffect(() => {
+  const chatId = chat?.id;
+  const keyEnvelope = chat?.keyEnvelope;
+  const memberIds = chat?.memberIds;
+  // Opening depends on the tags and the group's key, which comes with the chat.
+  const openTags = useEffectEvent(() => {
     if (chat && encrypted && ciphers) void openAll(chat);
-    // Opening depends on the tags and the group's key, which comes with the chat.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chat?.id, ciphers, chat?.keyEnvelope, encrypted]);
-  return useMemo(() => {
-    const out: Record<Id, string> = {};
-    if (!chat || !ciphers) return out;
-    for (const [id, c] of Object.entries(ciphers)) {
-      const text = opened.get(cacheKey(chat.id, c));
-      if (text && chat.memberIds.includes(id)) out[id] = text;
-    }
-    return out;
-    // `seen` changes when something new has opened.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chat?.id, ciphers, chat?.memberIds, seen]);
+  });
+  useEffect(() => {
+    openTags();
+  }, [chatId, ciphers, keyEnvelope, encrypted]);
+  return useMemo(() => tagsOpened(chatId, ciphers, memberIds, seen), [chatId, ciphers, memberIds, seen]);
+}
+
+// The tags opened so far, by member. `version` is the store's count of what has opened (seen above): the result is worked
+// out again when it moves.
+function tagsOpened(chatId: Id | undefined, ciphers: Chat["tagCiphers"], memberIds: Id[] | undefined, version: number): Record<Id, string> {
+  const out: Record<Id, string> = {};
+  if (!chatId || !ciphers || !memberIds || version < 0) return out;
+  for (const [id, c] of Object.entries(ciphers)) {
+    const text = opened.get(cacheKey(chatId, c));
+    if (text && memberIds.includes(id)) out[id] = text;
+  }
+  return out;
 }

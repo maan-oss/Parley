@@ -15,7 +15,7 @@ export const sv: Translation<typeof en> = {
   recent: "Senaste uppdateringar",
   viewed: "Visade uppdateringar",
   muted: "Tystade uppdateringar",
-  "empty.title": "Inga uppdateringar från era kontakter än.",
+  "empty.title": "Inga uppdateringar från era kontakter än",
   "empty.text": "Dela en tanke, ett foto eller en kort video för att komma igång.",
   mute: "Tysta uppdateringar",
   unmute: "Ljud på för uppdateringar",

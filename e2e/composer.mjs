@@ -234,7 +234,7 @@ try {
   await B.getByRole("button", { name: "Attach", exact: true }).click();
   const grid = B.getByRole("group", { name: "Attach" });
   await check(
-    "Ben's attach menu: Gallery, Camera, Location, Contact, Document, Scan, Audio, Poll, Event, Payment and Schedule message, in three rows",
+    "Ben's attach menu: Gallery, Camera, Location, Contact, Document, Scan, Audio, Poll, Event, Payment and Schedule, in three rows",
     (async () => {
       await grid.waitFor({ timeout: 3000 });
       await B.waitForTimeout(500);

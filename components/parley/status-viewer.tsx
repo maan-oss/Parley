@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
@@ -132,15 +132,17 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
     if (!el) return;
     rest.current = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, r: radius };
   };
-  useLayoutEffect(() => {
+  // Measured once, as it opens: the card doesn't move after that except by a finger.
+  const openCard = useEffectEvent(() => {
     measure();
     if (reduce || !from.current) {
       animate(p, 1, { duration: reduce ? 0 : 0.22, ease: EASE });
       return;
     }
     animate(p, 1, { duration: 0.38, ease: EASE });
-    // Measured once, as it opens: the card doesn't move after that except by a finger.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    openCard();
   }, []);
 
   const zoomed = (q: number) => {

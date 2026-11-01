@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Bug, MessageCircle, Phone, Search, Settings, UserRound } from "lucide-react";
 import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
@@ -62,10 +62,20 @@ function railTabs(showUpdates: boolean) {
 }
 
 // A closed tab shows its outline. The open one shows the same glyph filled in, in the ink colour, with nothing behind it.
+// Both are drawn, one over the other: opening a tab fills its icon in (the solid one swells into place as the outline
+// fades), and leaving it lets the fill go the same way back.
 function TabIcon({ tab, active, size = NAV_ICON }: { tab: RootTab; active: boolean; size?: number }) {
-  if (!active) return <tab.icon size={size} strokeWidth={1.7} />;
-  if (tab.solid) return <tab.solid size={size} />;
-  return <tab.icon size={size} strokeWidth={2} fill="currentColor" />;
+  const solid = tab.solid ? <tab.solid size={size} /> : <tab.icon size={size} strokeWidth={2} fill="currentColor" />;
+  return (
+    <span aria-hidden className="grid place-items-center">
+      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-200 ease-out", active ? "scale-90 opacity-0" : "scale-100 opacity-100")}>
+        <tab.icon size={size} strokeWidth={1.7} />
+      </span>
+      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", active ? "scale-100 opacity-100" : "scale-75 opacity-0")}>
+        {solid}
+      </span>
+    </span>
+  );
 }
 
 // The gear, solid, with its centre cut out so it still reads as a gear and not a disc.
@@ -273,7 +283,8 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
   const { dir } = useI18n();
   const calm = useCalmMotion();
   const reduce = usePrefersReducedMotion() || calm;
-  useLayoutEffect(() => {
+  // Only when it first opens.
+  const slideIn = useEffectEvent(() => {
     if (!trio) return;
     const el = ref.current;
     if (!el) return;
@@ -283,8 +294,9 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
       return;
     }
     el.animate([{ transform: `translate3d(${s * 40}px,0,0)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 360, easing: EASE_CSS });
-    // Only when it first opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    slideIn();
   }, []);
   return (
     <div ref={ref} className={cn("flex min-h-0 flex-col", className)}>

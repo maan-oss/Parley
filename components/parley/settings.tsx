@@ -68,7 +68,7 @@ import { LanguageList } from "./language-picker";
 import type { MeetProfile } from "@/lib/meet";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
 import { type Key, type Translate } from "@/lib/i18n";
-import { answered, failure } from "@/lib/i18n/errors";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import type { PasskeyInfo } from "@/lib/server/passkeys";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -137,6 +137,23 @@ function ErrorLine({ text }: { text: string | null }) {
 
 // ----- Home -----
 
+// Signs this browser out, then loads the welcome screen afresh.
+async function signOutHere() {
+  try {
+    // Stop alerts for this browser before the session that owns them ends. The push service can be slow to answer, so
+    // this waits at most a few seconds: signing out must not hang on it.
+    await Promise.race([disablePush().catch(() => {}), new Promise<void>((done) => setTimeout(done, 4000))]);
+    // The session ends first, so nothing below can leave the account signed in on this browser.
+    await signOut().catch(() => {});
+    // This browser's encryption keys and read text go with the session.
+    await forgetDevice().catch(() => {});
+    forgetAccountNotes();
+  } finally {
+    // A full load: the wipe above is finished, and nothing from the old page keeps running.
+    window.location.replace("/welcome");
+  }
+}
+
 // The settings list. On a phone it is the Settings tab; on a computer it stays beside the open section,
 // with that section's row lit (`selected`). The order follows WhatsApp's: who you are and who sees it, then
 // how chats behave, then how Parley looks, then help and your other devices, and signing out set apart.
@@ -151,19 +168,7 @@ function SettingsHome({ selected }: { selected?: string }) {
 
   const logout = async () => {
     setSigningOut(true);
-    try {
-      // Stop alerts for this browser before the session that owns them ends. The push service can be slow to answer, so
-      // this waits at most a few seconds: signing out must not hang on it.
-      await Promise.race([disablePush().catch(() => {}), new Promise<void>((done) => setTimeout(done, 4000))]);
-      // The session ends first, so nothing below can leave the account signed in on this browser.
-      await signOut().catch(() => {});
-      // This browser's encryption keys and read text go with the session.
-      await forgetDevice().catch(() => {});
-      forgetAccountNotes();
-    } finally {
-      // A full load: the wipe above is finished, and nothing from the old page keeps running.
-      window.location.replace("/welcome");
-    }
+    await signOutHere();
   };
 
   const row = (section: string, icon: LucideIcon, subtitle: ReactNode) => (
@@ -349,7 +354,7 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const router = useRouter();
   const t = useT();
   return (
-    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[72px] md:px-6 md:pt-4 md:pb-3">
+    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[72px] md:gap-2 md:px-6 md:pt-4 md:pb-3">
       <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back ? undefined : "split:hidden"} onClick={onBack ?? (() => router.push(back ?? "/settings"))} />
       <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[26px] md:leading-none">{title}</h1>
       {trailing}
@@ -594,6 +599,22 @@ function PasswordForm() {
 
 // Passkeys: sign in with a fingerprint, face or screen lock instead of the password. Each one is listed with when it was
 // added and last used. Removing one stops it signing anyone in; the device's own copy is left for the person to delete.
+// A new passkey: the server's options, the browser's prompt, then the server's check. Null when the prompt was closed.
+async function registerPasskey(nameOf: () => string): Promise<Awaited<ReturnType<typeof passkeyRegisterFinish>> | Failure | null> {
+  try {
+    const started = await answered(() => passkeyRegisterOptions());
+    if (!started.ok) return started;
+    // PRF is asked for, so the passkey can also lock a chat backup later (lib/e2e/cloud-backup.ts). Without an evaluation the
+    // browser only says whether it is on; no secret is made here.
+    const optionsJSON = { ...started.options, extensions: { ...(started.options.extensions ?? {}), prf: {} } } as typeof started.options;
+    const response = await startRegistration({ optionsJSON });
+    return await answered(() => passkeyRegisterFinish(response, nameOf()));
+  } catch (err) {
+    if (err instanceof Error && err.name === "NotAllowedError") return null;
+    return failure("network");
+  }
+}
+
 function PasskeysPanel() {
   const { toast } = useApp();
   const { t, errorText, format } = useI18n();
@@ -622,24 +643,14 @@ function PasskeysPanel() {
   const add = async () => {
     setBusy(true);
     setError(null);
-    try {
-      const started = await answered(() => passkeyRegisterOptions());
-      if (!started.ok) return setError(started);
-      // PRF is asked for, so the passkey can also lock a chat backup later (lib/e2e/cloud-backup.ts). Without an evaluation the
-      // browser only says whether it is on; no secret is made here.
-      const optionsJSON = { ...started.options, extensions: { ...(started.options.extensions ?? {}), prf: {} } } as typeof started.options;
-      const response = await startRegistration({ optionsJSON });
-      const res = await answered(() => passkeyRegisterFinish(response, name.trim() || t("settings.passkeys.defaultName")));
-      if (!res.ok) return setError(res);
-      setList((l) => [...(l ?? []), res.passkey]);
-      setName("");
-      toast(t("settings.passkeys.added"));
-    } catch (err) {
-      // Closing the browser's prompt adds nothing, and isn't an error worth showing.
-      if (!(err instanceof Error && err.name === "NotAllowedError")) setError(failure("network"));
-    } finally {
-      setBusy(false);
-    }
+    const res = await registerPasskey(() => name.trim() || t("settings.passkeys.defaultName"));
+    setBusy(false);
+    // Closing the browser's prompt adds nothing, and isn't an error worth showing.
+    if (res === null) return;
+    if (!res.ok) return setError(res);
+    setList((l) => [...(l ?? []), res.passkey]);
+    setName("");
+    toast(t("settings.passkeys.added"));
   };
 
   const remove = async (p: PasskeyInfo) => {
@@ -1287,7 +1298,9 @@ function DevicesSection() {
         )}
         {devices?.map((d) => {
           const name = deviceName(d.device, t);
-          const since = f.listTime(d.createdAt);
+          // The day it was linked, as a date: it reads in the middle of the line ("since 31 Oct 2026"), where a list label
+          // ("Yesterday") would start with a capital.
+          const since = f.date(d.createdAt);
           return (
             <Row
               key={d.id}
@@ -1383,6 +1396,8 @@ function ChatsSection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
   const { t, locale } = useI18n();
+  // Enter sending is a choice for a computer's keyboard; on a phone the keyboard's own key adds a line.
+  const desktop = useIsDesktop();
   const [timer, setTimer] = useState(false);
   const [callLog, setCallLog] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -1398,13 +1413,16 @@ function ChatsSection() {
   const startsWith = (v: Disappearing) => t("settings.chats.timerOn", { length: (timers.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) });
   return (
     <Pad>
-      <Group title={t("settings.chats.display")}>
-        <Row icon={Type} title={t("settings.chats.enterSends")} subtitle={t("settings.chats.enterSendsSub")} chevron={false} trailing={<Switch checked={s.enterToSend} onChange={(v) => set({ enterToSend: v })} label={t("settings.chats.enterSends")} />} />
-      </Group>
+      {desktop && (
+        <Group title={t("settings.chats.display")}>
+          <Row icon={Type} title={t("settings.chats.enterSends")} subtitle={t("settings.chats.enterSendsSub")} chevron={false} trailing={<Switch checked={s.enterToSend} onChange={(v) => set({ enterToSend: v })} label={t("settings.chats.enterSends")} />} />
+        </Group>
+      )}
       <Group title={t("settings.chats.listOpensOn")} plain>
         <Segmented id="lists-default" label={t("settings.chats.listOpensOn")} options={filters} value={s.listFilter} onChange={(v) => set({ listFilter: v })} />
       </Group>
-      {/* Chat backup has a page of its own (components/parley/chat-backup.tsx), near the top, where it is found. */}
+      {/* Chat backup has a page of its own (components/parley/chat-backup.tsx), near the top, where it is found. A group of
+          one row whose title says it all has no label over it: the label would only say the row's title again. */}
       <Group>
         <ChatBackupRow />
       </Group>
@@ -1416,7 +1434,7 @@ function ChatsSection() {
           onClick={() => setTimer(true)}
         />
       </Group>
-      <Group title={t("settings.chats.fullQuality")} note={t("settings.chats.fullQualityHdNote")}>
+      <Group note={t("settings.chats.fullQualityHdNote")}>
         <Row
           icon={ImageIcon}
           title={t("settings.chats.fullQuality")}
@@ -1425,7 +1443,7 @@ function ChatsSection() {
           trailing={<Switch checked={s.fullQualityPhotos} onChange={(v) => set({ fullQualityPhotos: v })} label={t("settings.chats.fullQuality")} />}
         />
       </Group>
-      <Group title={t("settings.chats.callLog")} note={t("settings.chats.callLogNote")}>
+      <Group note={t("settings.chats.callLogNote")}>
         <Row
           icon={History}
           title={t("settings.chats.callLog")}
@@ -1449,7 +1467,7 @@ function ChatsSection() {
           trailing={<Switch checked={s.showUpdates} onChange={(v) => set({ showUpdates: v })} label={t("settings.chats.showUpdates")} />}
         />
       </Group>
-      <Group title={t("settings.chats.voiceTranscripts")} note={t("settings.chats.voiceTranscriptsNote")}>
+      <Group note={t("settings.chats.voiceTranscriptsNote")}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
       <Group title={t("settings.chats.links")} note={t("settings.chats.linkPreviewsNote")}>
@@ -2027,6 +2045,8 @@ const FAQS: [Key, Key][] = [
 
 function HelpSection() {
   const t = useT();
+  // Keyboard shortcuts are for a computer's keyboard; a phone doesn't list them.
+  const desktop = useIsDesktop();
   const [open, setOpen] = useState<number | null>(0);
   const [keys, setKeys] = useState(false);
   const [feedback, setFeedback] = useState(false);
@@ -2034,7 +2054,7 @@ function HelpSection() {
     <Pad>
       <Group>
         <Row icon={ListChecks} title={t("setup.labelAgain")} subtitle={t("settings.help.setupSub")} href="/setup" />
-        <Row icon={Keyboard} title={t("chats.menu.keyboard")} subtitle={t("settings.help.shortcutsSub")} onClick={() => setKeys(true)} />
+        {desktop && <Row icon={Keyboard} title={t("chats.menu.keyboard")} subtitle={t("settings.help.shortcutsSub")} onClick={() => setKeys(true)} />}
       </Group>
       <ShortcutsSheet open={keys} onClose={() => setKeys(false)} />
       <Group>

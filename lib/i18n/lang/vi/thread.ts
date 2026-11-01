@@ -178,7 +178,7 @@ export const vi: Translation<typeof en> = {
   "poll.votes_other": "{count} phiếu",
   "poll.new": "Bình chọn mới",
   "poll.send": "Gửi bình chọn",
-  "schedule.menu": "Lên lịch tin nhắn",
+  "schedule.menu": "Lên lịch",
   "schedule.title": "Lên lịch tin nhắn",
   "schedule.quickHour": "Sau một giờ",
   "schedule.quickEvening": "Tối nay",

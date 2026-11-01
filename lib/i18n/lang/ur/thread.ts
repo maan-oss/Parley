@@ -178,7 +178,7 @@ export const ur: Translation<typeof en> = {
   "poll.votes_other": "{count} ووٹ",
   "poll.new": "نیا پول",
   "poll.send": "پول بھیجیں",
-  "schedule.menu": "پیغام شیڈول کریں",
+  "schedule.menu": "شیڈول",
   "schedule.title": "پیغام شیڈول کریں",
   "schedule.quickHour": "ایک گھنٹے میں",
   "schedule.quickEvening": "آج شام",

@@ -8,7 +8,7 @@ import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, startTransition, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
@@ -173,7 +173,11 @@ const START_ACTIONS = 2;
 const END_ACTIONS = 3;
 
 export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
-  const { state, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, markRead } = useApp();
+  const { state: liveState, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, markRead } = useApp();
+  // The list follows the app a moment behind, in a render of its own that gives way to taps and keys: sending a message
+  // (or one arriving) draws the open chat first and the list after. On a phone the list waits under the open chat, so
+  // redrawing it was work done inside the tap on Send.
+  const state = useDeferredValue(liveState);
   const typing = useTyping();
   const outbox = useOutbox();
   const { t, dir, locale, format } = useI18n();
@@ -210,7 +214,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // Locked chats only show once opened with the PIN; until then the list falls back to Chats.
   const view = listView === "locked" && !lockedOpen ? "chats" : listView;
   const showArchived = view === "archived";
-  const q = query.trim().toLowerCase();
+  // The box takes each key at once; the list follows a moment later, in a render that gives way to the next key, so typing
+  // never waits for the results (and their rows gliding into place) to be drawn.
+  const shownQuery = useDeferredValue(query);
+  const q = shownQuery.trim().toLowerCase();
   const searching = q.length > 0;
   const archivedChats = state.chats.filter((c) => c.archived && !c.locked && !isRequest(c));
   const archivedCount = archivedChats.length;
@@ -565,7 +572,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         />
       ) : (
         // Archived and Locked chats are a step in from Chats, with a way back, like a settings page.
-        <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-4 md:pt-6 md:pb-4">
+        <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-4 md:pt-6 md:pb-4">
           <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" onClick={() => setListView("chats")} />
           <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em]">{view === "archived" ? t("chats.archived") : view === "requests" ? t("chats.requests.title") : t("chats.locked")}</h1>
           {view === "locked" && (
@@ -588,11 +595,13 @@ export function ChatList({ className, selectedId }: { className?: string; select
       {view === "chats" && !selecting && (
         // Floats over the foot of the list. In the flow, the line would push the rows down between a press and its release,
         // so the click would land on the row above and do nothing.
-        <div className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-5 md:px-5">
+        // It rides just above the tab bar, and follows it: when the bar steps down for the keyboard the line glides down
+        // into its place, and back up with it (globals.css, data-rides-tab-bar).
+        <div data-rides-tab-bar className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-5 md:px-5">
           <AlertsNotice />
         </div>
       )}
-      <div className="px-5 md:px-4">
+      <div className="px-4 md:px-4">
         <label className="field flex h-11 items-center gap-2.5 rounded-full px-4">
           <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
@@ -683,8 +692,11 @@ export function ChatList({ className, selectedId }: { className?: string; select
             }
           />
         )}
+        {/* The shelf (imports, Communities, Channels, Archived) folds away while a search or a filter is on and unfolds when
+            it's cleared, so the list slides up and back down rather than jumping. */}
+        <AnimatePresence initial={false}>
         {view === "chats" && !searching && activeFilter === "all" && (
-          <>
+          <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
             {importedCount > 0 && (
               <ShelfRow
                 icon={FileUp}
@@ -708,9 +720,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                 trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
               />
             </div>
-          </>
-        )}
-        {archivedCount > 0 && view === "chats" && !searching && activeFilter === "all" && (
+            {archivedCount > 0 && (
           <ShelfRow
             icon={Archive}
             label={t("chats.archived")}
@@ -723,7 +733,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
               )
             }
           />
+            )}
+          </motion.div>
         )}
+        </AnimatePresence>
 
         {view === "chats" && hasChats ? (
           <div
@@ -777,7 +790,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         )}
 
         {shortcutChats.length > 0 && view === "chats" && !searching && (
-          <div ref={shortcutRowRef} className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:cursor-grab md:px-5" aria-label={t("chats.shortcut.list")}>
+          <div ref={shortcutRowRef} className="no-scrollbar flex gap-4 overflow-x-auto px-4 pt-1 pb-3 md:cursor-grab md:px-5" aria-label={t("chats.shortcut.list")}>
             {shortcutChats.map((c, i) => (
               <motion.button
                 key={c.id}
@@ -809,7 +822,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}
         {view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0 && (
-          <div className="flex justify-center px-5 pt-4">
+          <div className="flex justify-center px-4 pt-4">
             <Button variant="glass" size="sm" onClick={() => setFavoritesOpen(true)}>
               <Heart size={15} aria-hidden /> {t("chats.favorites.edit")}
             </Button>
@@ -827,7 +840,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                   <Link
                     href={`/chats/${hit.chat.id}`}
                     data-row=""
-                    className="focus-inset flex items-center gap-3.5 px-5 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+                    className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
                   >
                     <Avatar name={hit.chat.name} hue={hit.chat.hue} photo={hit.chat.photo} size={desktop ? 46 : 52} />
                     <span className="min-w-0 flex-1">
@@ -858,7 +871,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           </section>
         )}
 
-        {view === "chats" && filter === "all" && <BroadcastSection query={query} selectedId={selectedId} compact={!desktop} />}
+        {view === "chats" && filter === "all" && <BroadcastSection query={shownQuery} selectedId={selectedId} compact={!desktop} />}
 
         {!hasChats && view === "chats" && !searching && (
           <Empty
@@ -873,7 +886,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         {noMatch && (
           <div className="flex flex-col items-center gap-3 px-8 py-14 text-center">
             <SearchX size={28} strokeWidth={1.6} className="text-muted-foreground/70" />
-            <p className="max-w-[30ch] text-[14px] text-muted-foreground">{t("chats.empty.noMatch", { query })}</p>
+            <p className="max-w-[30ch] text-[14px] text-muted-foreground">{t("chats.empty.noMatch", { query: shownQuery })}</p>
           </div>
         )}
         {!searching && chats.length === 0 && hasChats && view === "chats" && activeFilter === "favorites" ? (
@@ -1059,7 +1072,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
           markRead(chat.id);
         }}
         className={cn(
-          "focus-inset relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5",
+          "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5",
           !selected && "md:hover:bg-foreground/[0.04]",
           "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
         )}
@@ -1119,7 +1132,7 @@ function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: G
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className="focus-inset flex w-full items-center gap-3.5 px-5 py-1 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:ms-1 md:w-[calc(100%-12px)] md:rounded-2xl md:px-3 md:py-1"
+      className="focus-inset flex w-full items-center gap-3.5 px-4 py-1 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:ms-1 md:w-[calc(100%-12px)] md:rounded-2xl md:px-3 md:py-1"
     >
       {/* A bare icon centred in the avatars' column, as WhatsApp's Archived row is: the shelf reads as a way somewhere,
           lighter than a chat, so the chats themselves start higher. */}
@@ -1144,7 +1157,7 @@ function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string
       href={`/chats/${chat.id}#m-${m.id}`}
       prefetch={false}
       data-row=""
-      className="focus-inset flex items-center gap-3.5 px-5 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+      className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
     >
       <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
       <span className="min-w-0 flex-1">
@@ -1304,9 +1317,11 @@ function ChatRowView({
   const snap = (to: number) => springTo(x, to, spring);
 
   // Another row opened, the list scrolled, or a menu took over: this one closes.
+  const closeSwipe = useEffectEvent(() => {
+    if (x.get() !== 0) snap(0);
+  });
   useEffect(() => {
-    if (!open && x.get() !== 0) snap(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!open) closeSwipe();
   }, [open]);
 
   const close = () => {
@@ -1449,7 +1464,9 @@ function ChatRowView({
             openChatWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-avatar]"), chat.id, () => router.push(`/chats/${chat.id}`), still || pushed);
           }}
           className={cn(
-            "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:px-4 md:py-2.5",
+            // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
+            // against it (the name near the picture's top, the last message under it), as a phone's list reads.
+            "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-4 md:py-2.5",
             !selected && "md:hover:bg-foreground/[0.04]",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
           )}
@@ -1462,7 +1479,7 @@ function ChatRowView({
           <span data-chat-avatar className="flex shrink-0">
             <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} online={!!direct?.online} />
           </span>
-          <span className="min-w-0 flex-1">
+          <span className="-mt-1 min-w-0 flex-1 md:mt-0">
             <span className="flex items-baseline justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1.5">
                 <span className="truncate text-[0.96875rem] leading-snug font-semibold tracking-[-0.01em]">

@@ -39,6 +39,14 @@ function recognizer(): RecognizerCtor | null {
 }
 
 // Speech written down while it's spoken: what's settled, and what's still being heard, added to the end of `base`.
+function stopListening(r: Recognizer | null) {
+  try {
+    r?.stop();
+  } catch {
+    // Already stopped.
+  }
+}
+
 function useDictation(lang: string, onText: (text: string) => void) {
   const [listening, setListening] = useState(false);
   const rec = useRef<Recognizer | null>(null);
@@ -48,13 +56,7 @@ function useDictation(lang: string, onText: (text: string) => void) {
     latest.current = onText;
   });
   useEffect(() => () => rec.current?.abort(), []);
-  const stop = () => {
-    try {
-      rec.current?.stop();
-    } catch {
-      // Already stopped.
-    }
-  };
+  const stop = () => stopListening(rec.current);
   const start = (base: string) => {
     const Ctor = recognizer();
     if (!Ctor || rec.current) return;

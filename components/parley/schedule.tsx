@@ -20,6 +20,9 @@ const SLOT = 30 * MIN;
 const DAYS_AHEAD = 14;
 const FIRST_SLOT = 7 * 60; // 07:00
 const LAST_SLOT = 23 * 60 + 30; // 23:30
+// Every half hour from the first time to the last, in minutes after midnight.
+const SLOTS: number[] = [];
+for (let m = FIRST_SLOT; m <= LAST_SLOT; m += 30) SLOTS.push(m);
 // The reminder comes this many minutes before (the check in provider.tsx and lib/server/scheduler.ts).
 const REMIND_MINUTES = 5;
 
@@ -162,6 +165,26 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
 }
 
 /** Bottom sheet to book a call, or edit or cancel an existing one. */
+// A new call opens on the first free time at least an hour away: today if one is left, otherwise from nine
+// tomorrow, and never on a time that already has a call booked near it.
+function openingSlot(initial: ScheduledCall | null | undefined, days: Date[], scheduled: State["scheduled"], now0: number): { day: number; minutes: number } {
+  if (initial) {
+    const day = Math.max(0, Math.round((startOfDay(initial.at).getTime() - days[0].getTime()) / DAY));
+    return { day: Math.min(day, DAYS_AHEAD - 1), minutes: new Date(initial.at).getHours() * 60 + new Date(initial.at).getMinutes() };
+  }
+  const taken = (stamp: number) => scheduled.some((x) => Math.abs(x.at - stamp) < SLOT);
+  const from = defaultSlot(now0);
+  for (let day = 0; day < DAYS_AHEAD; day++) {
+    const first = day === 0 ? from : 9 * 60;
+    const free = [...SLOTS.filter((m) => m >= first), ...SLOTS.filter((m) => m < first)].find((m) => {
+      const stamp = slotStamp(days[day], m);
+      return stamp > now0 + 30 * MIN && !taken(stamp);
+    });
+    if (free !== undefined) return { day, minutes: free };
+  }
+  return { day: 1, minutes: 9 * 60 };
+}
+
 export function ScheduleSheet({
   open,
   onClose,
@@ -218,31 +241,9 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
     });
   }, [now0]);
 
-  const slots = useMemo(() => {
-    const out: number[] = [];
-    for (let m = FIRST_SLOT; m <= LAST_SLOT; m += 30) out.push(m);
-    return out;
-  }, []);
+  const slots = SLOTS;
 
-  // A new call opens on the first free time at least an hour away: today if one is left, otherwise from nine
-  // tomorrow, and never on a time that already has a call booked near it.
-  const [opening] = useState(() => {
-    if (initial) {
-      const day = Math.max(0, Math.round((startOfDay(initial.at).getTime() - days[0].getTime()) / DAY));
-      return { day: Math.min(day, DAYS_AHEAD - 1), minutes: new Date(initial.at).getHours() * 60 + new Date(initial.at).getMinutes() };
-    }
-    const taken = (stamp: number) => state.scheduled.some((x) => Math.abs(x.at - stamp) < SLOT);
-    const from = defaultSlot(now0);
-    for (let day = 0; day < DAYS_AHEAD; day++) {
-      const first = day === 0 ? from : 9 * 60;
-      const free = [...slots.filter((m) => m >= first), ...slots.filter((m) => m < first)].find((m) => {
-        const stamp = slotStamp(days[day], m);
-        return stamp > now0 + 30 * MIN && !taken(stamp);
-      });
-      if (free !== undefined) return { day, minutes: free };
-    }
-    return { day: 1, minutes: 9 * 60 };
-  });
+  const [opening] = useState(() => openingSlot(initial, days, state.scheduled, now0));
   const [dayIndex, setDayIndex] = useState(opening.day);
   const [minutes, setMinutes] = useState(opening.minutes);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);

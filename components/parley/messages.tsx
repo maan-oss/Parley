@@ -6,7 +6,7 @@ import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
-import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
@@ -75,13 +75,13 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "video":
       return isVideoNote(m) ? t("thread.preview.videoNote") : t("thread.preview.video");
     case "document":
-      return t("thread.preview.document");
+      return m.meta.name || t("thread.preview.document");
     case "voice":
       return t("thread.preview.voice");
     case "contact":
       return t("thread.preview.contact");
     case "poll":
-      return t("thread.preview.poll");
+      return m.meta.question ? t("thread.preview.pollNamed", { question: m.meta.question }) : t("thread.preview.poll");
     case "event":
       return t("thread.preview.eventNamed", { title: m.meta.title ?? "" });
     case "payment":
@@ -233,6 +233,7 @@ function useStable<T>(value: T, same: (a: T, b: T) => boolean): T {
 }
 
 export function useRowState(state: State, chatId: Id): State {
+  "use memo";
   const users = useStable(state.users, sameShownUsers);
   const chat = useStable(
     state.chats.find((c) => c.id === chatId),
@@ -245,15 +246,22 @@ export function useRowState(state: State, chatId: Id): State {
   const others = useStable(known, sameKnownChats);
   const { me, settings, meet } = state;
   // Rows read only the people, this chat (and who is in the others), you, the settings and Meet people's languages (for
-  // translations), so the copy is made again only when one of those changes. The rest of the state rides along as it was.
-  return useMemo(
-    () => ({ ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [users, chat, others, me, settings, meet],
-  );
+  // translations), so the copy is made again only when one of those changes. The rest of the state rides along as it was
+  // then.
+  const parts = useMemo(() => ({ users, chat, others, me, settings, meet }), [users, chat, others, me, settings, meet]);
+  const [row, setRow] = useState(() => ({ parts, value: rowStateOf(state, users, chat, others) }));
+  if (row.parts === parts) return row.value;
+  const value = rowStateOf(state, users, chat, others);
+  setRow({ parts, value });
+  return value;
+}
+
+function rowStateOf(state: State, users: State["users"], chat: Chat | undefined, others: KnownChat[]): State {
+  return { ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] };
 }
 
 function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+  "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
   const sign = dir === "rtl" ? -1 : 1;
@@ -266,10 +274,12 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const bubbleRef = useRef<HTMLDivElement>(null);
   // A message you have just sent flies in from where you sent it (lib/send-flight.ts) rather than rising in place.
   const [flies] = useState(() => mine && m.ticks === "sending" && hasFlight(m.id, m.chatId));
-  useLayoutEffect(() => {
+  // Once, as the bubble first draws.
+  const launchFlight = useEffectEvent(() => {
     if (flies && bubbleRef.current) launch(bubbleRef.current, m.id, m.chatId);
-    // Once, as the bubble first draws.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useLayoutEffect(() => {
+    launchFlight();
   }, []);
   const reactions = Object.entries(m.reactions).filter(([, users]) => users.length);
   const emoji = emojiCount(m);
@@ -529,7 +539,7 @@ function ReactionChip({ reactions, meId, onOpen, disabled, atEnd }: { reactions:
     >
       <AnimatePresence initial={false} mode="popLayout">
         {top.map(([emoji]) => (
-          <motion.span key={emoji} initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }} transition={spring} className="grid place-items-center">
+          <motion.span key={emoji} initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }} transition={spring} className="emoji-text grid place-items-center">
             {emoji}
           </motion.span>
         ))}
@@ -995,7 +1005,7 @@ function Content({
         return (
           <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
             {hasHeader && <div className="mb-1 max-w-[260px]">{header}</div>}
-            <p dir="auto" className={cn("leading-[1.12] tracking-[0.02em]", JUMBO[jumbo])}>{m.body.trim()}</p>
+            <p dir="auto" className={cn("emoji-text leading-[1.12] tracking-[0.02em]", JUMBO[jumbo])}>{m.body.trim()}</p>
             <div className="mt-0.5 self-end px-1"><Stamp m={m} mine={mine} onPage /></div>
           </div>
         );
@@ -1317,6 +1327,7 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
           src={shown}
           alt=""
           loading="lazy"
+          decoding="async"
           onLoad={upOnLoad}
           onError={retrySealedImage}
           data-still={shown !== item.src ? "" : undefined}
@@ -1353,6 +1364,7 @@ function AlbumTile({ it, thumb }: { it: AlbumItem; thumb?: string }) {
           src={shown}
           alt=""
           loading="lazy"
+          decoding="async"
           onLoad={upOnLoad}
           onError={retrySealedImage}
           data-still={shown !== it.src ? "" : undefined}
@@ -1467,6 +1479,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
           onError={retrySealedImage}
           className={cn("absolute inset-0 size-full object-cover", upFade && "transition-opacity duration-200 ease-out", m.meta.thumb && !upLoaded && "opacity-0")}
           loading="lazy"
+          decoding="async"
         />
       ) : (
         !m.meta.thumb && <span className="absolute inset-0 grid place-items-center text-white/70"><Video size={36} strokeWidth={1.4} /></span>
@@ -2324,11 +2337,14 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
   // file starts coming in before anyone taps play. Otherwise the audio is made on the first tap.
   const gate = useMediaGate(m, mine, "audio");
   const prefetch = gate.show;
+  // Only the message and its setting decide when the audio is fetched (player is made again on every render).
+  const fetchAudio = useEffectEvent(() => {
+    player();
+  });
+  const audioSrc = m.meta.src;
   useEffect(() => {
-    if (prefetch && m.meta.src) player();
-    // player is rebuilt on every render. Only the message and its setting decide when the audio is fetched.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefetch, m.meta.src]);
+    if (prefetch && audioSrc) fetchAudio();
+  }, [prefetch, audioSrc]);
 
   // One loop for both: the audio's own clock, or a stand-in clock for a note without a file.
   const frame = (now: number) => {
@@ -2629,8 +2645,17 @@ function formatText(text: string): ReactNode[] {
   return parseMarks(text).map((node, i) => markNode(node, i));
 }
 
+// An emoji joined from others with U+200D (👩‍💻, 🏳️‍🌈, a family) is drawn in the device's emoji font (globals.css,
+// emoji-text): in the app's stack the joiner would fetch every script face that lists it.
+const JOINED_EMOJI = /(\p{Extended_Pictographic}(?:\u{FE0F}|\p{Emoji_Modifier})?(?:\u{200D}\p{Extended_Pictographic}(?:\u{FE0F}|\p{Emoji_Modifier})?)+)/u;
+const JOINED_SPLIT = new RegExp(JOINED_EMOJI.source, "gu");
+function withEmoji(text: string): ReactNode {
+  if (!text.includes("\u200D") || !JOINED_EMOJI.test(text)) return text;
+  return text.split(JOINED_SPLIT).map((part, i) => (i % 2 ? <span key={i} className="emoji-text">{part}</span> : part));
+}
+
 function markNode(node: Inline, key: number): ReactNode {
-  if (typeof node === "string") return <Fragment key={key}>{node}</Fragment>;
+  if (typeof node === "string") return <Fragment key={key}>{withEmoji(node)}</Fragment>;
   const kids = node.children.map((c, i) => markNode(c, i));
   switch (node.mark) {
     case "bold":
@@ -2871,7 +2896,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
     >
       {wide && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview.image} alt="" loading="lazy" className="aspect-[1.91/1] w-full bg-foreground/[0.06] object-cover" />
+        <img src={preview.image} alt="" loading="lazy" decoding="async" className="aspect-[1.91/1] w-full bg-foreground/[0.06] object-cover" />
       )}
       <span className="flex items-start gap-3 px-3 pt-2 pb-2.5">
         <span className="min-w-0 flex-1">
@@ -2881,7 +2906,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
         </span>
         {!wide && preview.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={preview.image} alt="" loading="lazy" className="mt-0.5 size-[58px] shrink-0 rounded-[9px] bg-foreground/[0.06] object-cover" />
+          <img src={preview.image} alt="" loading="lazy" decoding="async" className="mt-0.5 size-[58px] shrink-0 rounded-[9px] bg-foreground/[0.06] object-cover" />
         )}
       </span>
     </a>
@@ -2893,6 +2918,16 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
 // A view once photo or video. Nothing of it shows in the chat. The recipient opens it full screen once;
 // it then reads "Opened" on every device they have, and the server won't serve the file to them again.
 // The sender sees whether it has been opened.
+// A file fetched fresh (never from a cache) as a blob: address of its own, or null when it can't be had.
+async function fetchObjectUrl(src: string): Promise<string | null> {
+  try {
+    const r = await fetch(src, { cache: "no-store", credentials: "same-origin" });
+    return r.ok ? URL.createObjectURL(await r.blob()) : null;
+  } catch {
+    return null;
+  }
+}
+
 function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Message; state: State; mine: boolean; tail: boolean; header: ReactNode; senderName: string }) {
   const { toast } = useApp();
   const { t, format, errorText } = useI18n();
@@ -2914,15 +2949,10 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       setBusy(false);
       return toast(errorText(res));
     }
-    try {
-      const r = await fetch(res.src, { cache: "no-store", credentials: "same-origin" });
-      if (!r.ok) throw new Error(String(r.status));
-      setShown({ url: URL.createObjectURL(await r.blob()), kind: res.kind });
-    } catch {
-      toast(video ? t("errors.media.videoNotLoaded") : t("errors.media.photoNotLoaded"));
-    } finally {
-      setBusy(false);
-    }
+    const url = await fetchObjectUrl(res.src);
+    setBusy(false);
+    if (url) setShown({ url, kind: res.kind });
+    else toast(video ? t("errors.media.videoNotLoaded") : t("errors.media.photoNotLoaded"));
   };
 
   const close = () => {

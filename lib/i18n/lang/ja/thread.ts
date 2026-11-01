@@ -178,7 +178,7 @@ export const ja: Translation<typeof en> = {
   "poll.votes_other": "{count} 票",
   "poll.new": "新しい投票",
   "poll.send": "投票を送信",
-  "schedule.menu": "メッセージを予約",
+  "schedule.menu": "予約",
   "schedule.title": "メッセージを予約",
   "schedule.quickHour": "1 時間後",
   "schedule.quickEvening": "今晩",

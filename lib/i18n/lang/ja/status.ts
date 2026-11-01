@@ -15,7 +15,7 @@ export const ja: Translation<typeof en> = {
   "recent": "最近のアップデート",
   "viewed": "確認済みのアップデート",
   "muted": "ミュート中のアップデート",
-  "empty.title": "連絡先からのアップデートはまだありません。",
+  "empty.title": "連絡先からのアップデートはまだありません",
   "empty.text": "考えていること、写真、短い動画を共有して始めましょう。",
   "mute": "アップデートをミュート",
   "unmute": "アップデートのミュートを解除",

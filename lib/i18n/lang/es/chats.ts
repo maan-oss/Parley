@@ -140,7 +140,7 @@ export const es: Translation<typeof en> = {
   "keys.esc": "Esc",
   "keys.space": "Espacio",
   "new.search": "Nombre, usuario o teléfono",
-  "new.broadcastHint": "Un mensaje que le llega a cada persona por separado",
+  "new.broadcastHint": "Un mensaje para muchas personas",
   "new.contacts": "Tus contactos",
   "new.opening": "Abriendo…",
   "new.onParley": "En Parley",

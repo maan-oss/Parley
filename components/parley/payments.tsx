@@ -6,7 +6,7 @@
 // here, sealed like a poll's votes (lib/e2e/pay.ts); the card says plainly that Parley can't check them. The rules are in
 // lib/pay.ts.
 
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import {
   AtSign, CircleAlert, CircleCheck, CircleSlash, Clock3, Copy, Hourglass, IndianRupee, Info, QrCode, ShieldAlert, Trash2, type LucideIcon,
@@ -1005,17 +1005,17 @@ function PaymentForm({ chat, onClose, onSend }: { chat: Chat; onClose: () => voi
   const [known, setKnown] = useState<{ for: Id; id: { vpa: string; name: string } | null } | null>(null);
   const [tried, setTried] = useState(false);
 
+  // Looked up once per payee: a card that arrives meanwhile is picked up next time the sheet opens.
+  const lookUpPayee = useEffectEvent((who: Id) => knownIdOf(state, who));
   useEffect(() => {
     if (!payee) return;
     let live = true;
-    void knownIdOf(state, payee).then((id) => {
+    void lookUpPayee(payee).then((id) => {
       if (live) setKnown({ for: payee, id });
     });
     return () => {
       live = false;
     };
-    // Looked up once per payee: a card that arrives meanwhile is picked up next time the sheet opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [payee]);
 
   const saved = profile?.kind === "ready" ? profile.profile : null;

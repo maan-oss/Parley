@@ -15,7 +15,7 @@ export const az: Translation<typeof en> = {
   recent: "Son yeniliklər",
   viewed: "Baxılan yeniliklər",
   muted: "Səssiz yeniliklər",
-  "empty.title": "Kontaktlarınızdan hələ yenilik yoxdur.",
+  "empty.title": "Kontaktlarınızdan hələ yenilik yoxdur",
   "empty.text": "Başlamaq üçün fikir, şəkil və ya qısa video paylaşın.",
   mute: "Yeniliklərin səsini bağlayın",
   unmute: "Yeniliklərin səsini açın",

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { Music, BarChart3, Bell, BellOff, Camera, ChevronDown, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -50,6 +50,20 @@ type Compose =
   | { mode: "voice"; bg?: string; take?: VoiceTake; reshare?: Reshare }
   | { mode: "collage"; files: File[] }
   | null;
+
+// The composer for an update shared again: its picture, clip or sound fetched through the service worker (which opens it).
+// Throws when the file can't be fetched.
+async function reshareComposer(s: Status, from: NonNullable<Reshare>): Promise<{ ok: true; compose: Compose } | { ok: false; reason: "type" | "size" | "length" | "unreadable" }> {
+  const res = await fetch(s.body);
+  if (!res.ok) throw new Error(String(res.status));
+  const blob = await res.blob();
+  if (s.kind === "voice") return { ok: true, compose: { mode: "voice", bg: s.bg, take: { blob, duration: s.meta?.duration ?? 0, wave: s.meta?.wave ?? [] }, reshare: from } };
+  const type = blob.type || (s.kind === "video" ? "video/mp4" : "image/jpeg");
+  const file = new File([blob], s.kind === "video" ? "status.mp4" : "status.jpg", { type });
+  if (s.kind === "photo") return { ok: true, compose: { mode: "photo", file, reshare: from } };
+  const read = await readVideo(file);
+  return read.ok ? { ok: true, compose: { mode: "video", video: read.video, reshare: from } } : { ok: false, reason: read.reason };
+}
 
 // What the list shows while the viewer is open and just after: the updates and people as they were when it
 // opened. When it closes, the rings turn grey, and a moment later people move from Recent to Viewed.
@@ -209,35 +223,21 @@ export function UpdatesScreen() {
 
   // Reshare an update that mentioned you, with whose it was: its words and look, or its picture, clip or sound, fetched
   // through the service worker (which opens it) and shared again as your own, under a key of your own.
-  const reshare = useCallback(
-    async (s: Status) => {
-      const owner = state.users[s.userId];
-      const from = { id: s.userId, name: owner?.name ?? t("common.someone") };
-      setViewing(null);
-      if (s.kind === "text") return setCompose({ mode: "text", start: { body: s.body, bg: s.bg, font: s.meta?.font, preview: s.meta?.preview, reshare: from } });
-      try {
-        const res = await fetch(s.body);
-        if (!res.ok) throw new Error(String(res.status));
-        const blob = await res.blob();
-        if (s.kind === "voice") return setCompose({ mode: "voice", bg: s.bg, take: { blob, duration: s.meta?.duration ?? 0, wave: s.meta?.wave ?? [] }, reshare: from });
-        const type = blob.type || (s.kind === "video" ? "video/mp4" : "image/jpeg");
-        const file = new File([blob], s.kind === "video" ? "status.mp4" : "status.jpg", { type });
-        if (s.kind === "photo") return setCompose({ mode: "photo", file, reshare: from });
-        const read = await readVideo(file);
-        if (read.ok) return setCompose({ mode: "video", video: read.video, reshare: from });
-        videoProblem(read.reason);
-      } catch {
-        toast(t("status.reshare.failed"));
-      }
-    },
-    // The helpers above read the latest state when called.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [state.users, t, toast],
-  );
+  const reshare = async (s: Status) => {
+    const owner = state.users[s.userId];
+    const from = { id: s.userId, name: owner?.name ?? t("common.someone") };
+    setViewing(null);
+    if (s.kind === "text") return setCompose({ mode: "text", start: { body: s.body, bg: s.bg, font: s.meta?.font, preview: s.meta?.preview, reshare: from } });
+    const got = await reshareComposer(s, from).catch(() => null);
+    if (!got) return toast(t("status.reshare.failed"));
+    if (got.ok) setCompose(got.compose);
+    else videoProblem(got.reason);
+  };
   // From the chat list's strip, a notice or a mention note: ?story= opens a person's updates (or "mine") and ?compose=text starts
   // a text update. /updates?view=<id> opens one update, /updates?reshare=<id> reshares it.
+  // Tried again as updates arrive, until the one asked for is here; the rest it reads is as it is at that moment.
   const asked = useRef(false);
-  useEffect(() => {
+  const openAsked = useEffectEvent(() => {
     if (asked.current) return;
     const params = new URLSearchParams(window.location.search);
     const compose = params.get("compose");
@@ -268,8 +268,10 @@ export function UpdatesScreen() {
       if (params.has("reshare")) return void reshare(s);
       setViewing({ ids: person.map((x) => x.id), start: Math.max(0, person.findIndex((x) => x.id === s.id)), origin: null });
     }, 0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.statuses, reshare, router, toast, t]);
+  });
+  useEffect(() => {
+    openAsked();
+  }, [state.statuses]);
 
   // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
   const showUpdates = state.settings.showUpdates;
@@ -291,10 +293,10 @@ export function UpdatesScreen() {
   return (
     <>
       {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. */}
-      {/* The title sits on the same column and edge as the status card below it, so the page reads as one column. */}
+      {/* The title sits where every tab's title sits, so switching tabs never moves it. */}
       <div className="mx-auto w-full max-w-[400px]">
         <PageTitle
-          className="px-4 md:px-0"
+          className="md:px-0"
           title={t("chats.nav.updates")}
           trailing={
             <Button variant="glass" size="sm" className="shrink-0 gap-1.5" onClick={() => router.push("/settings/privacy#status")}>

@@ -159,8 +159,8 @@ export function NewBroadcast() {
   const back = (
     <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : router.push("/chats"))} />
   );
-  const header = (sub: string) => (
-    <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+  const headerFor = (sub: string) => (
+    <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-6">
       {back}
       <div className="min-w-0 flex-1">
         <h1 className="text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("chats.menu.newBroadcast")}</h1>
@@ -181,7 +181,7 @@ export function NewBroadcast() {
   if (step === 1) {
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        {header(t("groups.broadcast.pickedOf", { count: picked.length, max: BROADCAST_MAX }))}
+        {headerFor(t("groups.broadcast.pickedOf", { count: picked.length, max: BROADCAST_MAX }))}
         {people !== null && people.length === 0 ? (
           <Empty
             icon={Users}
@@ -211,7 +211,7 @@ export function NewBroadcast() {
   const chosen = picked.map((id) => state.users[id] ?? people?.find((u) => u.id === id)).filter((u): u is User => !!u);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {header(recipientsLabel({ recipients: picked }, t))}
+      {headerFor(recipientsLabel({ recipients: picked }, t))}
       <form
         className="flex flex-col gap-5 px-5 md:px-6"
         onSubmit={(e) => {
@@ -644,7 +644,7 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
     >
       <header
         className={cn(
-          "sticky top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:px-5 md:pt-4",
+          "sticky top-0 z-20 flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:gap-2 md:px-5 md:pt-4",
           scrolled ? "bg-[color-mix(in_oklab,var(--background)_92%,transparent)] shadow-[0_1px_0_var(--glass-line)] backdrop-blur-xl" : "bg-transparent",
         )}
       >

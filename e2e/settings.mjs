@@ -406,11 +406,12 @@ try {
   await P.mouse.wheel(0, 900);
   await P.waitForTimeout(400);
   await shot(P, "14-phone-chat-settings-2.png");
+  // A phone has no keyboard shortcuts to list: Help leaves the row out (the sheet opens from Help on a computer).
   await P.goto(`${BASE}/settings/help`);
-  await P.getByText("Keyboard shortcuts", { exact: true }).click();
-  await check("the shortcuts sheet opens from Settings → Help", P.getByRole("dialog", { name: "Keyboard shortcuts" }).waitFor({ timeout: T }));
+  await P.getByRole("heading", { name: "Help and about" }).first().waitFor({ timeout: T });
   await P.waitForTimeout(500);
-  await shot(P, "15-phone-shortcuts.png");
+  log((await P.getByText("Keyboard shortcuts", { exact: true }).count()) === 0, "a phone's Help doesn't list keyboard shortcuts");
+  await shot(P, "15-phone-help.png");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
   await A.screenshot({ path: path.join(OUT, "fail-a.png") }).catch(() => {});

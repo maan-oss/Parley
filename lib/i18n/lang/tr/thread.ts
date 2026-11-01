@@ -178,7 +178,7 @@ export const tr: Translation<typeof en> = {
   "poll.votes_other": "{count} oy",
   "poll.new": "Yeni anket",
   "poll.send": "Anketi gönder",
-  "schedule.menu": "Mesajı planla",
+  "schedule.menu": "Planla",
   "schedule.title": "Mesajı planla",
   "schedule.quickHour": "Bir saat sonra",
   "schedule.quickEvening": "Bu akşam",

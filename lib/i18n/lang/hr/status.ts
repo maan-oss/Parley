@@ -17,7 +17,7 @@ export const hr: Translation<typeof en> = {
   recent: "Nedavna ažuriranja",
   viewed: "Pogledana ažuriranja",
   muted: "Utišana ažuriranja",
-  "empty.title": "Još nema ažuriranja od vaših kontakata.",
+  "empty.title": "Još nema ažuriranja od vaših kontakata",
   "empty.text": "Podijelite misao, fotografiju ili kratki video da započnete.",
   mute: "Utišaj ažuriranja",
   unmute: "Uključi zvuk ažuriranjima",

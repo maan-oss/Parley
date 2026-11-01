@@ -182,7 +182,7 @@ export const en = {
   "poll.votes_other": "{count} votes",
   "poll.new": "New poll",
   "poll.send": "Send poll",
-  "schedule.menu": "Schedule message",
+  "schedule.menu": "Schedule",
   "schedule.title": "Schedule message",
   "schedule.quickHour": "In one hour",
   "schedule.quickEvening": "This evening",

@@ -801,18 +801,12 @@ export function WallpaperSheet({
     if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
     if (file.size > WALLPAPER_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(WALLPAPER_SOURCE_BYTES / 1024 / 1024) }) }));
     setBusy(true);
-    try {
-      const blob = await wallpaperJpeg(file);
-      if (!blob) return toast(t("errors.media.photoUnreadableTry"));
-      const media = uid();
-      const res = await uploadBlob(media, blob);
-      if (!res.ok) return toast(errorText(res));
-      const id = photoWallpaperId(media);
-      act({ type: "settings", patch: { wallpaperPhotos: [...photos.filter((p) => p !== id), id] } });
-      pickWall(id, t("settings.wallpaper.photoSet"));
-    } finally {
-      setBusy(false);
-    }
+    const up = await uploadWallpaper(file).finally(() => setBusy(false));
+    if (!up) return toast(t("errors.media.photoUnreadableTry"));
+    if (!up.ok) return toast(errorText(up));
+    const id = up.id;
+    act({ type: "settings", patch: { wallpaperPhotos: [...photos.filter((p) => p !== id), id] } });
+    pickWall(id, t("settings.wallpaper.photoSet"));
   };
   const picker = useFileInput("image/*", false, (files) => void addPhoto(files[0]));
 
@@ -992,6 +986,16 @@ export function WallpaperSheet({
 // A photo for a chat theme may start this big; it is saved at most this many pixels on its longer side.
 const WALLPAPER_SOURCE_BYTES = 30 * 1024 * 1024;
 const WALLPAPER_SIDE = 1920;
+
+// A photo sent as a wallpaper: its wallpaper id, or null when it can't be read.
+async function uploadWallpaper(file: File): Promise<{ ok: true; id: string } | Exclude<Awaited<ReturnType<typeof uploadBlob>>, { ok: true }> | null> {
+  const blob = await wallpaperJpeg(file);
+  if (!blob) return null;
+  const media = uid();
+  const res = await uploadBlob(media, blob);
+  if (!res.ok) return res;
+  return { ok: true, id: photoWallpaperId(media) };
+}
 
 // The photo upright, scaled down to WALLPAPER_SIDE, as a JPEG. Null when the browser can't read it.
 async function wallpaperJpeg(file: File): Promise<Blob | null> {

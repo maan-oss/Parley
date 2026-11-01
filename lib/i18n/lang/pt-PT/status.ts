@@ -15,7 +15,7 @@ export const ptPT: Translation<typeof en> = {
   recent: "Atualizações recentes",
   viewed: "Atualizações vistas",
   muted: "Atualizações silenciadas",
-  "empty.title": "Ainda não há atualizações dos seus contactos.",
+  "empty.title": "Ainda não há atualizações dos seus contactos",
   "empty.text": "Partilhe um pensamento, uma foto ou um vídeo curto para começar.",
   mute: "Silenciar atualizações",
   unmute: "Reativar atualizações",

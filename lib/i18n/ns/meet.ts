@@ -110,7 +110,7 @@ export const en = {
 
   // Settings → Meet people.
   "section.title": "Meet people",
-  "section.sub": "Find people by language, area and interests",
+  "section.sub": "Language, area and interests",
   "section.languages": "Languages",
   "section.interests": "Interests",
   "section.area": "Your area",

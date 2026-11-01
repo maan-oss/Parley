@@ -17,7 +17,7 @@ export const lt: Translation<typeof en> = {
   recent: "Naujausi atnaujinimai",
   viewed: "Peržiūrėti atnaujinimai",
   muted: "Nutildyti atnaujinimai",
-  "empty.title": "Kontaktų atnaujinimų dar nėra.",
+  "empty.title": "Kontaktų atnaujinimų dar nėra",
   "empty.text": "Pradėkite pasidalydami mintimi, nuotrauka ar trumpu vaizdo įrašu.",
   mute: "Nutildyti atnaujinimus",
   unmute: "Įjungti atnaujinimų garsą",
