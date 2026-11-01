@@ -1,0 +1,254 @@
+"use client";
+
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { BarChart3, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
+import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments } from "@/app/channel-actions";
+import { answered } from "@/lib/i18n/errors";
+import { CHANNEL_ADMINS_MAX, canPost, type ChannelPerson, type ChannelView } from "@/lib/channel";
+import { useApp } from "./provider";
+import { useI18n } from "./i18n";
+import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch } from "./ui";
+import { PickerSheet, SearchField } from "./pickers";
+import { ChannelAvatar } from "./channel-parts";
+
+type Channel = ChannelView["channel"];
+
+// A channel's info: its mark, name, followers and description; a way to copy its link; for its owner and admins its
+// insights; for its owner the switch for comments; and its admins, which the owner adds (from the people who follow it, up
+// to 16) and removes. It also says plainly that a channel isn't end-to-end encrypted.
+export function ChannelInfoSheet({
+  open,
+  channel,
+  onClose,
+  onCopyLink,
+  onInsights,
+  onCommentsChange,
+}: {
+  open: boolean;
+  channel: Channel;
+  onClose: () => void;
+  onCopyLink: () => void;
+  onInsights: () => void;
+  onCommentsChange: (on: boolean) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("channels.info.title")}>
+      <InfoBody channel={channel} onCopyLink={onCopyLink} onInsights={onInsights} onCommentsChange={onCommentsChange} />
+    </Sheet>
+  );
+}
+
+function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { channel: Channel; onCopyLink: () => void; onInsights: () => void; onCommentsChange: (on: boolean) => void }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [team, setTeam] = useState<{ owner: ChannelPerson | null; admins: ChannelPerson[] } | null>(null);
+  const [picking, setPicking] = useState(false);
+  const [removing, setRemoving] = useState<ChannelPerson | null>(null);
+  const owner = channel.role === "owner";
+
+  const load = useCallback(async () => {
+    if (!channel.following) return;
+    const res = await answered(() => channelAdmins(channel.id));
+    if (res.ok) setTeam({ owner: res.owner, admins: res.admins });
+  }, [channel.id, channel.following]);
+  useEffect(() => {
+    const first = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(first);
+  }, [load]);
+
+  // The switch moves at once; the feed takes it back if the server refuses.
+  const toggleComments = async (on: boolean) => {
+    onCommentsChange(on);
+    const res = await answered(() => setChannelComments(channel.id, on));
+    if (!res.ok) {
+      onCommentsChange(!on);
+      toast(errorText(res));
+      return;
+    }
+    toast(on ? t("channels.info.commentsOn") : t("channels.info.commentsOffDone"));
+  };
+
+  const remove = async (person: ChannelPerson) => {
+    setTeam((tm) => (tm ? { ...tm, admins: tm.admins.filter((a) => a.id !== person.id) } : tm));
+    const res = await answered(() => setChannelAdmin(channel.id, person.id, false));
+    if (!res.ok) toast(errorText(res));
+    else toast(t("channels.info.adminRemoved", { name: person.name }));
+    void load();
+  };
+
+  const full = (team?.admins.length ?? 0) >= CHANNEL_ADMINS_MAX;
+
+  return (
+    <div className="px-4 pb-6 md:px-5">
+      <div className="flex flex-col items-center gap-2 px-2 pt-1 pb-6 text-center">
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={76} />
+        <h3 dir="auto" className="mt-1 text-[21px] leading-tight font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
+          {channel.name}
+        </h3>
+        <p className="text-[14px] text-muted-foreground">{t("channels.info.summary", { followers: t("channels.followers", { count: channel.followers }) })}</p>
+        {channel.description && (
+          <p dir="auto" className="mt-1 max-w-[42ch] text-[14.5px] leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
+            {channel.description}
+          </p>
+        )}
+      </div>
+
+      <Group>
+        <Row icon={LinkIcon} title={t("channels.feed.copyLink")} onClick={onCopyLink} chevron={false} />
+        {canPost(channel.role) && <Row icon={BarChart3} title={t("channels.insights.title")} subtitle={t("channels.info.insightsText")} onClick={onInsights} />}
+      </Group>
+
+      {owner && (
+        <Group title={t("channels.info.comments")} note={t("channels.info.commentsNote")}>
+          <Row icon={MessageCircle} title={t("channels.info.allowComments")} trailing={<Switch checked={channel.comments} onChange={(on) => void toggleComments(on)} label={t("channels.info.allowComments")} />} />
+        </Group>
+      )}
+
+      {channel.following && (
+        <Group title={t("channels.info.admins")} note={t("channels.info.adminsNote", { max: CHANNEL_ADMINS_MAX })}>
+          {team === null ? (
+            <div className="flex min-h-[60px] items-center justify-center">
+              <Spinner />
+            </div>
+          ) : (
+            <>
+              {team.owner && <PersonRow person={team.owner} tag={t("channels.comments.ownerTag")} />}
+              {team.admins.map((a) => (
+                <PersonRow
+                  key={a.id}
+                  person={a}
+                  tag={t("channels.comments.adminTag")}
+                  action={owner ? <IconButton label={t("channels.info.removeAdmin", { name: a.name })} icon={X} tone="ghost" size="sm" onClick={() => setRemoving(a)} /> : undefined}
+                />
+              ))}
+              {owner && !full && <Row icon={UserPlus} title={t("channels.info.addAdmin")} onClick={() => setPicking(true)} />}
+            </>
+          )}
+        </Group>
+      )}
+
+      <p className="flex items-start gap-2.5 px-4 text-[13px] leading-relaxed text-muted-foreground">
+        <ShieldCheck size={16} strokeWidth={1.8} aria-hidden className="mt-0.5 shrink-0" />
+        {t("channels.info.privacy")}
+      </p>
+
+      {owner && (
+        <AddAdminSheet
+          open={picking}
+          channelId={channel.id}
+          onClose={() => setPicking(false)}
+          onAdded={(person) => {
+            setPicking(false);
+            toast(t("channels.info.adminAdded", { name: person.name }));
+            void load();
+          }}
+        />
+      )}
+      <ConfirmSheet
+        state={
+          removing
+            ? { title: t("channels.info.removeTitle", { name: removing.name }), body: t("channels.info.removeText"), label: t("channels.info.remove"), danger: true, run: () => void remove(removing) }
+            : null
+        }
+        onClose={() => setRemoving(null)}
+      />
+    </div>
+  );
+}
+
+// One person in the admins card: their photo, name and username, their place, and the owner's way to remove an admin.
+function PersonRow({ person, tag, action }: { person: ChannelPerson; tag: string; action?: ReactNode }) {
+  return (
+    <div className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 md:min-h-[56px]" data-channel-admin={person.id}>
+      <Avatar name={person.name} hue={person.hue} photo={person.photo || undefined} size={40} />
+      <span className="min-w-0 flex-1">
+        <span dir="auto" className="block truncate text-[15.5px] font-medium">
+          {person.name}
+        </span>
+        <span className="block truncate text-[13px] text-muted-foreground">
+          <bdi dir="ltr">@{person.handle}</bdi>
+        </span>
+      </span>
+      <span className="shrink-0 text-[13px] text-muted-foreground">{tag}</span>
+      {action}
+    </div>
+  );
+}
+
+// Picks a follower to make an admin: the newest followers first, or those whose name or username matches what is typed.
+function AddAdminSheet({ open, channelId, onClose, onAdded }: { open: boolean; channelId: string; onClose: () => void; onAdded: (person: ChannelPerson) => void }) {
+  const { t } = useI18n();
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("channels.info.addAdmin")}>
+      <FollowerPicker channelId={channelId} onAdded={onAdded} />
+    </PickerSheet>
+  );
+}
+
+function FollowerPicker({ channelId, onAdded }: { channelId: string; onAdded: (person: ChannelPerson) => void }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [query, setQuery] = useState("");
+  const [found, setFound] = useState<{ query: string; people: ChannelPerson[] } | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const needle = query.trim();
+
+  // Asked a moment after typing stops, so each letter isn't a request.
+  useEffect(() => {
+    let live = true;
+    const timer = window.setTimeout(() => {
+      void answered(() => findChannelFollowers(channelId, needle)).then((res) => {
+        if (live) setFound({ query: needle, people: res.ok ? res.people : [] });
+      });
+    }, needle ? 220 : 0);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [channelId, needle]);
+
+  const pick = async (person: ChannelPerson) => {
+    if (busy) return;
+    setBusy(person.id);
+    const res = await answered(() => setChannelAdmin(channelId, person.id, true));
+    setBusy(null);
+    if (!res.ok) return toast(errorText(res));
+    onAdded(person);
+  };
+
+  const people = found?.people ?? [];
+  const waiting = found === null || found.query !== needle;
+  return (
+    <div className="flex flex-col gap-3">
+      <SearchField value={query} onChange={setQuery} placeholder={t("channels.info.searchFollowers")} />
+      <ul role="list" className="flex flex-col">
+        {people.map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() => void pick(p)}
+              className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07] disabled:opacity-60"
+            >
+              <Avatar name={p.name} hue={p.hue} photo={p.photo || undefined} size={42} />
+              <span className="min-w-0 flex-1">
+                <span dir="auto" className="block truncate text-[15.5px] font-medium">
+                  {p.name}
+                </span>
+                <span className="block truncate text-[13px] text-muted-foreground">
+                  <bdi dir="ltr">@{p.handle}</bdi>
+                </span>
+              </span>
+              {busy === p.id && <Spinner />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {waiting && people.length === 0 && <p className="px-1 pt-2 text-[13px] text-muted-foreground">{t("common.searching")}</p>}
+      {!waiting && people.length === 0 && (
+        <p className="px-1 pt-6 text-center text-[14px] text-muted-foreground">{needle ? t("channels.info.noFollowerMatch") : t("channels.info.noFollowers")}</p>
+      )}
+    </div>
+  );
+}

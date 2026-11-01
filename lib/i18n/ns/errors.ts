@@ -380,4 +380,33 @@ export const en = {
   "channels.postNotFound": "That post isn’t here any more.",
   "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.",
   "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.",
+  // Channels: who may do what (lib/server/channels.ts).
+  "channels.cannotPost": "Only the owner and admins can post in this channel.",
+  "channels.ownerOnly": "Only the channel’s owner can do that.",
+  "channels.adminOnly": "Only the channel’s owner and admins can do that.",
+  "channels.notYourPost": "Admins can only change or delete their own posts.",
+  "channels.adminNotFollower": "Only people who follow the channel can be made admins.",
+  "channels.adminsFull": "A channel can have at most {max} admins.",
+  // Channels: polls.
+  "channels.pollInvalid": "That poll couldn’t be read. Make it again.",
+  "channels.pollQuestionRequired": "Ask a question for the poll.",
+  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.",
+  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.",
+  "channels.pollOptions": "A poll needs {min} to {max} different options.",
+  "channels.notPoll": "That post doesn’t have a poll.",
+  "channels.pollClosed": "Voting on this poll has closed.",
+  "channels.voteInvalid": "Pick one of the poll’s options.",
+  // Channels: comments (lib/server/channel-comments.ts).
+  "channels.commentsOff": "Comments are turned off in this channel.",
+  "channels.commentRequired": "Write a comment first.",
+  "channels.commentTooLong": "A comment can be at most {max} characters.",
+  "channels.commentNotFound": "That comment isn’t here any more.",
+  "channels.notYourComment": "You can only delete your own comments.",
+  "channels.reportOwn": "You can’t report your own comment.",
+  // Channels: scheduled posts (lib/server/channel-schedule.ts).
+  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.",
+  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.",
+  "channels.scheduleGone": "That post has already gone out or been cancelled.",
+  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.",
+  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.",
 } satisfies Messages;

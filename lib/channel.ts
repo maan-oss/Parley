@@ -1,6 +1,9 @@
-// Channels: one-way feeds that people follow, as WhatsApp's Channels are. Shared by the server (lib/server/channels.ts) and
-// the screens (components/parley/channel*.tsx). A channel's posts are read by the server, so they are not end-to-end
-// encrypted the way chats are. The screens say so where a channel is made.
+// Channels: one-way feeds that people follow, as WhatsApp's Channels are. Shared by the server (lib/server/channels.ts and
+// the channel-*.ts files beside it) and the screens (components/parley/channel*.tsx). A channel's posts, comments and votes
+// are read by the server, so they are not end-to-end encrypted the way chats are. The screens say so where a channel is
+// made and in its info.
+
+import type { ErrorCode } from "./i18n/errors";
 
 export const CHANNEL_NAME_MAX = 40;
 export const CHANNEL_DESCRIPTION_MAX = 240;
@@ -78,13 +81,90 @@ export interface FollowedChannel extends ChannelInfo {
   muted: boolean;
   // Posts made since the viewer last opened it.
   unread: number;
-  last: { body: string; picture: boolean; at: number } | null;
+  // The newest post: its words, whether it has a picture, and its poll's question when it has one.
+  last: { body: string; picture: boolean; poll?: string; at: number } | null;
 }
 
 export interface ChannelOverview {
   following: FollowedChannel[];
   discover: ChannelInfo[];
 }
+
+// ----- Who does what -----
+
+// The viewer's place in a channel. The owner made it; admins (up to CHANNEL_ADMINS_MAX followers the owner picks) post,
+// delete comments and see insights; followers read, react, vote and comment. Null: they don't follow it.
+export type ChannelRole = "owner" | "admin" | "follower" | null;
+export const CHANNEL_ADMINS_MAX = 16;
+
+// The owner and admins post, schedule posts, see how many saw each post, and read the insights.
+export function canPost(role: ChannelRole): boolean {
+  return role === "owner" || role === "admin";
+}
+
+// Someone shown in a channel (a commenter, an admin): their name, colour and photo, as their own privacy lets the viewer see it.
+export interface ChannelPerson {
+  id: string;
+  name: string;
+  hue: number;
+  // An address under /media, or "" when they have none or don't show it to the viewer.
+  photo: string;
+  handle: string;
+}
+
+// ----- Polls -----
+
+export const CHANNEL_POLL_QUESTION_MAX = 120;
+export const CHANNEL_POLL_OPTION_MAX = 100;
+export const CHANNEL_POLL_OPTIONS_MIN = 2;
+// As many options as WhatsApp's polls take, and as the chat poll offers.
+export const CHANNEL_POLL_OPTIONS_MAX = 12;
+// How long a poll stays open, counted from when it is posted (a scheduled post's poll from when it goes out). Absent: no end.
+export const CHANNEL_POLL_DURATIONS = { hour: 3_600_000, day: 86_400_000, threeDays: 3 * 86_400_000, week: 7 * 86_400_000 } as const;
+export type ChannelPollDuration = keyof typeof CHANNEL_POLL_DURATIONS;
+
+export function isPollDuration(value: unknown): value is ChannelPollDuration {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(CHANNEL_POLL_DURATIONS, value);
+}
+
+// A poll as the composer makes it.
+export interface ChannelPollDraft {
+  question: string;
+  options: string[];
+  multi: boolean;
+  duration: ChannelPollDuration | null;
+}
+
+// A poll as the viewer sees it. Votes are kept per follower on the server; nobody is shown who voted.
+export interface ChannelPoll {
+  question: string;
+  options: string[];
+  multi: boolean;
+  endsAt?: number;
+  // The options the viewer picked, as indexes into `options`.
+  mine: number[];
+  // Each option's share of the votes, from 0 to 1. Null until the viewer may see results: once they have voted or the
+  // poll has closed (the owner and admins always may).
+  shares: number[] | null;
+  // For the owner and admins: each option's votes, and how many people voted.
+  counts?: number[];
+  voters?: number;
+}
+
+// Whether a poll has stopped taking votes at `now`.
+export function pollClosed(poll: { endsAt?: number }, now: number): boolean {
+  return poll.endsAt !== undefined && now >= poll.endsAt;
+}
+
+// What a ballot looks like after the viewer taps option `index`: in a single-choice poll the vote moves to it (or is taken
+// back when it was the one picked); in a multiple-choice poll it is added or removed.
+export function ballotWith(mine: number[], index: number, multi: boolean): number[] {
+  const on = mine.includes(index);
+  if (multi) return on ? mine.filter((i) => i !== index) : [...mine, index].sort((a, b) => a - b);
+  return on ? [] : [index];
+}
+
+// ----- Posts -----
 
 export interface ChannelPost {
   id: string;
@@ -93,17 +173,91 @@ export interface ChannelPost {
   media: string | null;
   at: number;
   reactions: Reaction[];
-  // When the owner last changed its words, if they have.
+  // How many comments it has.
+  comments: number;
+  poll?: ChannelPoll;
+  // When its words were last changed, if they have been.
   editedAt?: number;
-  // For the owner only: how many followers have seen it.
+  // For the owner and admins only: how many followers have seen it.
   views?: number;
+  // The viewer posted it. An admin may change and delete their own posts; the owner may change and delete any.
+  byMe?: boolean;
 }
 
 // The owner can change a post's words for this long after posting it, as WhatsApp's channels allow.
 export const CHANNEL_EDIT_WINDOW_MS = 30 * 24 * 60 * 60_000;
 
+// ----- Comments -----
+
+export const CHANNEL_COMMENT_MAX = 500;
+// The newest comments a post's thread shows.
+export const CHANNEL_COMMENTS_SHOWN = 200;
+
+export interface ChannelComment {
+  id: string;
+  body: string;
+  at: number;
+  author: ChannelPerson;
+  // The author's place in the channel, for the tag beside their name.
+  role: "owner" | "admin" | null;
+  // The viewer wrote it.
+  mine: boolean;
+}
+
+export interface CommentThread {
+  // Oldest first, so the newest is at the bottom, beside the box to write one.
+  comments: ChannelComment[];
+  // Every comment on the post, including any the viewer's blocks hide.
+  total: number;
+  // The viewer may delete anyone's comment (the owner and admins).
+  moderator: boolean;
+}
+
+// ----- Scheduled posts -----
+
+// The browser asks for at least a minute ahead; the server allows a little less, so travel time doesn't refuse a booking.
+export const CHANNEL_SCHEDULE_LEAD_MS = 60_000;
+export const CHANNEL_SCHEDULE_AHEAD_MS = 365 * 24 * 60 * 60_000;
+// How many posts one channel may have waiting.
+export const CHANNEL_SCHEDULED_MAX = 50;
+
+export interface ScheduledChannelPost {
+  id: string;
+  body: string;
+  media: string | null;
+  poll: { question: string; options: number } | null;
+  sendAt: number;
+  // Why it couldn't go at its time. It waits, marked, until it is changed, sent by hand or cancelled.
+  failed: ErrorCode | null;
+  // The viewer booked it. An admin may change and cancel their own; the owner any.
+  byMe: boolean;
+}
+
+// ----- Insights -----
+
+// Two windows the insights compare: the last 7 days and the last 30, today included.
+export interface ChannelWindows {
+  week: number;
+  month: number;
+}
+
+export interface ChannelInsights {
+  followers: number;
+  // Follows less unfollows in each window.
+  change: ChannelWindows;
+  views: ChannelWindows;
+  reactions: ChannelWindows;
+  comments: ChannelWindows;
+  // Views on each of the last 30 days, oldest first, today last.
+  daily: number[];
+  // The most seen posts of the last 30 days, most first.
+  top: { id: string; body: string; picture: boolean; poll: string | null; at: number; views: number }[];
+}
+
 export interface ChannelView {
-  channel: ChannelInfo & { owner: boolean; following: boolean; muted: boolean };
+  channel: ChannelInfo & { owner: boolean; role: ChannelRole; following: boolean; muted: boolean; comments: boolean };
   // The posts, newest first. Null for someone who doesn't follow the channel: they see its name, not its posts.
   posts: ChannelPost[] | null;
+  // For the owner and admins: the posts waiting to go out, soonest first.
+  scheduled?: ScheduledChannelPost[];
 }

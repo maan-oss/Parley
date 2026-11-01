@@ -373,4 +373,29 @@ export const tr: Translation<typeof en> = {
   "channels.postNotFound": "Bu gönderi artık yok.",
   "e2e.directDevices": "Bu kişinin yeni bir cihazı var, bu yüzden mesaj gönderilmedi. Yeniden göndermeyi deneyin.",
   "channels.editWindowClosed": "Bir gönderi, paylaşıldıktan sonra 30 gün boyunca düzenlenebilir.",
+  "channels.cannotPost": "Only the owner and admins can post in this channel.", // en
+  "channels.ownerOnly": "Only the channel’s owner can do that.", // en
+  "channels.adminOnly": "Only the channel’s owner and admins can do that.", // en
+  "channels.notYourPost": "Admins can only change or delete their own posts.", // en
+  "channels.adminNotFollower": "Only people who follow the channel can be made admins.", // en
+  "channels.adminsFull": "A channel can have at most {max} admins.", // en
+  "channels.pollInvalid": "That poll couldn’t be read. Make it again.", // en
+  "channels.pollQuestionRequired": "Ask a question for the poll.", // en
+  "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.", // en
+  "channels.pollOptionTooLong": "A poll option can be at most {max} characters.", // en
+  "channels.pollOptions": "A poll needs {min} to {max} different options.", // en
+  "channels.notPoll": "That post doesn’t have a poll.", // en
+  "channels.pollClosed": "Voting on this poll has closed.", // en
+  "channels.voteInvalid": "Pick one of the poll’s options.", // en
+  "channels.commentsOff": "Comments are turned off in this channel.", // en
+  "channels.commentRequired": "Write a comment first.", // en
+  "channels.commentTooLong": "A comment can be at most {max} characters.", // en
+  "channels.commentNotFound": "That comment isn’t here any more.", // en
+  "channels.notYourComment": "You can only delete your own comments.", // en
+  "channels.reportOwn": "You can’t report your own comment.", // en
+  "channels.scheduleBadTime": "Pick a time at least a minute from now, and within a year.", // en
+  "channels.scheduleTooMany": "This channel already has {max} scheduled posts. Post or cancel some first.", // en
+  "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
+  "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
+  "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
 };

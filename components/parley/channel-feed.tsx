@@ -2,19 +2,41 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bell, BellOff, Check, EllipsisVertical, Flag, ImagePlus, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
-import { channelView, deleteChannelPost, editChannelPost, followChannelAction, markChannelSeen, postToChannel, reactToPost, reportChannelAction, setChannelMuted } from "@/app/channel-actions";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { ArrowLeft, BarChart3, Bell, BellOff, CalendarClock, Check, EllipsisVertical, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
+import {
+  cancelScheduledChannelPost,
+  channelView,
+  deleteChannelPost,
+  editChannelPost,
+  editScheduledChannelPost,
+  followChannelAction,
+  markChannelSeen,
+  postToChannel,
+  reactToPost,
+  reportChannelAction,
+  scheduleChannelPost,
+  sendScheduledChannelPostNow,
+  setChannelMuted,
+  voteInPoll,
+} from "@/app/channel-actions";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
-import { CHANNEL_POST_MAX, reactionsWith, type ChannelPost, type ChannelView } from "@/lib/channel";
+import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, type MenuItem } from "./ui";
+import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, fade, type MenuItem } from "./ui";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { ChannelAvatar } from "./channel-parts";
 import { peekChannel } from "./channel-context";
 import { PostCard } from "./channel-post";
+import { ChannelPollSheet } from "./channel-poll";
+import { CommentsSheet } from "./channel-comments";
+import { EditScheduledSheet, ScheduledStrip, SchedulePostSheet } from "./channel-schedule";
+import { ChannelInfoSheet } from "./channel-info";
+import { InsightsSheet } from "./channel-insights";
 import { mediaIdFor, uploadBlob } from "./upload";
 
 // The feed reads again this often while it is in view, so new posts arrive without a reload.
@@ -23,12 +45,15 @@ const FEED_POLL_MS = 30_000;
 const PICTURE_TYPES = "image/png,image/jpeg,image/gif,image/webp,image/heic";
 
 type Confirm = "unfollow" | "report" | { remove: ChannelPost } | null;
+type Refusal = Pick<Failure, "error" | "code" | "vars">;
 
-// One channel's page: its header, its posts (or a note that only followers read them), and for its owner a composer.
+// One channel's page: its header, the posts waiting to go out (for the owner and admins), its posts (or a note that only
+// followers read them), and for the owner and admins a composer that posts now or at a time, with a picture or a poll.
+// Its info, insights and each post's comments open as sheets over it.
 export function ChannelFeed({ id }: { id: string }) {
   const router = useRouter();
   const { toast } = useApp();
-  const { t, errorText } = useI18n();
+  const { t, format, errorText } = useI18n();
   const [view, setView] = useState<ChannelView | null>(null);
   const [missing, setMissing] = useState(false);
   // The posts the feed showed the first time it loaded. Any post after them is new, and eases in.
@@ -41,9 +66,18 @@ export function ChannelFeed({ id }: { id: string }) {
   const [saving, setSaving] = useState(false);
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
+  const [poll, setPoll] = useState<ChannelPollDraft | null>(null);
+  const [pollSheet, setPollSheet] = useState(false);
+  const [attach, setAttach] = useState<{ x: number; y: number } | null>(null);
+  const [scheduling, setScheduling] = useState(false);
+  const [editingBooked, setEditingBooked] = useState<ScheduledChannelPost | null>(null);
+  const [bookedBusy, setBookedBusy] = useState<string | null>(null);
+  const [info, setInfo] = useState(false);
+  const [insights, setInsights] = useState(false);
+  const [commentsFor, setCommentsFor] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // The refusal itself, not its words, so it follows a change of language.
-  const [postError, setPostError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
+  const [postError, setPostError] = useState<Refusal | null>(null);
 
   const load = useCallback(async () => {
     const res = await answered(() => channelView(id));
@@ -56,16 +90,19 @@ export function ChannelFeed({ id }: { id: string }) {
     setFirstIds((prev) => prev ?? new Set((res.view.posts ?? []).map((p) => p.id)));
   }, [id]);
 
-  // Loads the feed when it opens, reads it as seen, and reads it again on a timer while it is in view.
+  // Loads the feed once the page is up, reads it as seen, and reads it again on a timer while it is in view.
   useEffect(() => {
-    void load();
+    const first = window.setTimeout(() => void load(), 0);
     void markChannelSeen(id).catch(() => {});
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
       void load();
       void markChannelSeen(id).catch(() => {});
     }, FEED_POLL_MS);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
   }, [id, load]);
 
   // The picture the owner chose is previewed from a browser address, which is freed when it is replaced or the page goes.
@@ -80,10 +117,19 @@ export function ChannelFeed({ id }: { id: string }) {
     if (file) setPicked({ file, url: URL.createObjectURL(file) });
   });
 
+  // A comment added or deleted in the open thread moves the count on its post at once.
+  const setCommentCount = useCallback((postId: string, total: number) => {
+    setView((v) => (v && v.posts ? { ...v, posts: v.posts.map((p) => (p.id === postId && p.comments !== total ? { ...p, comments: total } : p)) } : v));
+  }, []);
+
   const channel = view?.channel;
   const posts = view?.posts ?? null;
+  const staff = canPost(channel?.role ?? null);
   const fresh = (p: ChannelPost) => firstIds !== null && !firstIds.has(p.id);
   const patchPosts = (update: (list: ChannelPost[]) => ChannelPost[]) => setView((v) => (v && v.posts ? { ...v, posts: update(v.posts) } : v));
+  const patchBooked = (update: (list: ScheduledChannelPost[]) => ScheduledChannelPost[]) =>
+    setView((v) => (v ? { ...v, scheduled: update(v.scheduled ?? []).sort((a, b) => a.sendAt - b.sendAt) } : v));
+  const ready = !!text.trim() || !!picked || !!poll;
 
   const follow = async (on: boolean) => {
     if (!channel) return;
@@ -131,13 +177,25 @@ export function ChannelFeed({ id }: { id: string }) {
     });
   };
 
+  // A vote ticks at once; the results come with the server's answer (a follower sees them once they have voted).
+  const vote = (post: ChannelPost, choices: number[]) => {
+    patchPosts((list) => list.map((p) => (p.id === post.id && p.poll ? { ...p, poll: { ...p.poll, mine: choices } } : p)));
+    void answered(() => voteInPoll(post.id, choices)).then((res) => {
+      if (res.ok) patchPosts((list) => list.map((p) => (p.id === post.id ? { ...p, poll: res.poll } : p)));
+      else {
+        toast(errorText(res));
+        void load();
+      }
+    });
+  };
+
   const pickReaction = (emoji: string) => {
     const target = posts?.find((p) => p.id === picker);
     setPicker(null);
     if (target) react(target, emoji);
   };
 
-  // The owner changes a post's words: the feed shows the server's copy once it has it.
+  // A post's words are changed: the feed shows the server's copy once it has it.
   const saveEdit = async () => {
     if (!editing || saving) return;
     setSaving(true);
@@ -148,7 +206,7 @@ export function ChannelFeed({ id }: { id: string }) {
     setEditing(null);
     toast(t("channels.post.edited"));
   };
-  // The owner deletes a post: it goes from the feed at once, and comes back if the server refuses.
+  // A post is deleted: it goes from the feed at once, and comes back if the server refuses.
   const removePost = async (target: ChannelPost) => {
     patchPosts((list) => list.filter((p) => p.id !== target.id));
     const res = await answered(() => deleteChannelPost(target.id));
@@ -160,28 +218,88 @@ export function ChannelFeed({ id }: { id: string }) {
     toast(t("channels.post.deleted"));
   };
 
-  // The owner's post: the picture first (it has to be in before the post names it), then the words.
-  const post = async () => {
-    if (busy || (!text.trim() && !picked)) return;
-    setBusy(true);
-    setPostError(null);
-    let media: string | null = null;
-    if (picked) {
-      const pictureId = mediaIdFor(picked.file);
-      const up = await answered(() => uploadBlob(pictureId, picked.file));
-      if (!up.ok) {
-        setBusy(false);
-        setPostError(up);
-        return;
-      }
-      media = pictureId;
-    }
-    const res = await answered(() => postToChannel(id, text, media));
-    setBusy(false);
-    if (!res.ok) return setPostError(res);
+  // The picture goes up first (it has to be in before a post names it). Null when there is none.
+  const uploadPicture = async (): Promise<{ ok: true; media: string | null } | Failure> => {
+    if (!picked) return { ok: true, media: null };
+    const pictureId = mediaIdFor(picked.file);
+    const up = await answered(() => uploadBlob(pictureId, picked.file));
+    return up.ok ? { ok: true, media: pictureId } : up;
+  };
+
+  const clearComposer = () => {
     setText("");
     setPicked(null);
+    setPoll(null);
+  };
+
+  // A post now: the picture first, then the words and the poll.
+  const post = async () => {
+    if (busy || !ready) return;
+    setBusy(true);
+    setPostError(null);
+    const up = await uploadPicture();
+    if (!up.ok) {
+      setBusy(false);
+      setPostError(up);
+      return;
+    }
+    const res = await answered(() => postToChannel(id, text, up.media, poll));
+    setBusy(false);
+    if (!res.ok) return setPostError(res);
+    clearComposer();
     setView((v) => (v && v.posts ? { ...v, posts: [res.post, ...v.posts.filter((p) => p.id !== res.post.id)] } : v));
+  };
+
+  // A post for later: the picture goes up now, and the post waits on the server until its time.
+  const schedule = async (sendAt: number): Promise<boolean> => {
+    if (!ready) return false;
+    setPostError(null);
+    const up = await uploadPicture();
+    if (!up.ok) {
+      toast(errorText(up));
+      return false;
+    }
+    const res = await answered(() => scheduleChannelPost(id, { body: text, media: up.media, poll }, sendAt));
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    clearComposer();
+    patchBooked((list) => [...list.filter((s) => s.id !== res.scheduled.id), res.scheduled]);
+    toast(t("channels.scheduled.booked", { when: `${format.date(sendAt)}, ${format.clock(sendAt)}` }));
+    return true;
+  };
+
+  const saveBooked = async (item: ScheduledChannelPost, body: string, sendAt: number): Promise<boolean> => {
+    const res = await answered(() => editScheduledChannelPost(item.id, body, sendAt));
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    patchBooked((list) => list.map((s) => (s.id === item.id ? res.scheduled : s)));
+    toast(t("channels.scheduled.saved"));
+    return true;
+  };
+
+  const sendBookedNow = async (item: ScheduledChannelPost) => {
+    setBookedBusy(item.id);
+    const res = await answered(() => sendScheduledChannelPostNow(item.id));
+    setBookedBusy(null);
+    if (!res.ok) toast(errorText(res));
+    else toast(t("channels.scheduled.posted"));
+    await load();
+  };
+
+  // A booked post is cancelled: it goes from the strip at once, and comes back if the server refuses.
+  const cancelBooked = async (item: ScheduledChannelPost) => {
+    patchBooked((list) => list.filter((s) => s.id !== item.id));
+    const res = await answered(() => cancelScheduledChannelPost(item.id));
+    if (!res.ok) {
+      toast(errorText(res));
+      void load();
+      return;
+    }
+    toast(t("channels.scheduled.cancelled"));
   };
 
   if (missing) {
@@ -220,10 +338,19 @@ export function ChannelFeed({ id }: { id: string }) {
     );
   }
 
+  const roleTag = channel.role === "owner" ? t("channels.feed.ownerTag") : channel.role === "admin" ? t("channels.feed.adminTag") : null;
+  const scheduled = view?.scheduled ?? [];
+
   const menuItems: MenuItem[] = [
+    { key: "info", label: t("channels.info.title"), icon: Info, onSelect: () => setInfo(true) },
+    ...(staff ? [{ key: "insights", label: t("channels.insights.title"), icon: BarChart3, onSelect: () => setInsights(true) }] : []),
     { key: "copy", label: t("channels.feed.copyLink"), icon: LinkIcon, onSelect: () => void copyLink() },
-    ...(channel.owner ? [] : [{ key: "report", label: t("channels.feed.report"), icon: Flag, danger: true, onSelect: () => setConfirm("report") }]),
+    ...(channel.owner ? [] : [{ key: "report", label: t("channels.feed.report"), icon: Flag, danger: true, divider: true, onSelect: () => setConfirm("report") }]),
     ...(channel.following && !channel.owner ? [{ key: "unfollow", label: t("channels.feed.unfollow"), icon: LogOut, danger: true, onSelect: () => setConfirm("unfollow") }] : []),
+  ];
+  const attachItems: MenuItem[] = [
+    { key: "picture", label: t("channels.composer.attach"), icon: ImagePlus, onSelect: openFiles },
+    { key: "poll", label: poll ? t("channels.composer.editPoll") : t("channels.composer.addPoll"), icon: BarChart3, onSelect: () => setPollSheet(true) },
   ];
 
   const confirmState =
@@ -240,12 +367,15 @@ export function ChannelFeed({ id }: { id: string }) {
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
         <ChannelAvatar name={channel.name} hue={channel.hue} size={44} />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 ps-1.5">
+          {/* The name opens the channel's info, as a chat's name opens its own. */}
           <h1 className="truncate text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
-            {channel.name}
+            <button type="button" aria-haspopup="dialog" onClick={() => setInfo(true)} className="max-w-full truncate text-start transition-opacity hover:opacity-75">
+              {channel.name}
+            </button>
           </h1>
           <p className="truncate text-[13px] text-muted-foreground">
-            {channel.owner && <span className="font-medium text-foreground/80">{t("channels.feed.ownerTag")} · </span>}
+            {roleTag && <span className="font-medium text-foreground/80">{roleTag} · </span>}
             {t("channels.followers", { count: channel.followers })}
           </p>
         </div>
@@ -279,6 +409,7 @@ export function ChannelFeed({ id }: { id: string }) {
               {channel.description}
             </p>
           )}
+          {staff && <ScheduledStrip items={scheduled} role={channel.role} busy={bookedBusy} onEdit={setEditingBooked} onSendNow={(item) => void sendBookedNow(item)} onCancel={(item) => void cancelBooked(item)} />}
           {posts === null ? (
             <div className="glass mt-4 flex flex-col items-center gap-4 rounded-[24px] px-6 py-8 text-center">
               <p className="text-[15px] text-muted-foreground">{t("channels.feed.followHint")}</p>
@@ -288,7 +419,7 @@ export function ChannelFeed({ id }: { id: string }) {
               </Button>
             </div>
           ) : posts.length === 0 ? (
-            <p className="px-2 py-10 text-center text-[15px] text-muted-foreground">{channel.owner ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")}</p>
+            <p className="px-2 py-10 text-center text-[15px] text-muted-foreground">{staff ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")}</p>
           ) : (
             posts.map((p) => (
               <PostCard
@@ -297,9 +428,12 @@ export function ChannelFeed({ id }: { id: string }) {
                 name={channel.name}
                 hue={channel.hue}
                 fresh={fresh(p)}
-                owner={channel.owner}
+                role={channel.role}
+                commentsOn={channel.comments}
                 onReact={(emoji) => react(p, emoji)}
                 onAdd={() => setPicker(p.id)}
+                onVote={(choices) => vote(p, choices)}
+                onComments={() => setCommentsFor(p.id)}
                 onEdit={() => setEditing({ post: p, text: p.body })}
                 onDelete={() => setConfirm({ remove: p })}
                 onCopied={() => toast(t("channels.post.copied"))}
@@ -309,7 +443,7 @@ export function ChannelFeed({ id }: { id: string }) {
         </div>
       </div>
 
-      {channel.owner && (
+      {staff && (
         <form
           onSubmit={(e: FormEvent) => {
             e.preventDefault();
@@ -318,20 +452,51 @@ export function ChannelFeed({ id }: { id: string }) {
           className="glass-strong border-t border-foreground/[0.07] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] md:px-6"
         >
           <div className="mx-auto flex w-full max-w-[640px] flex-col gap-2">
-            {picked && (
-              <div className="relative w-fit">
-                <img src={picked.url} alt="" className="max-h-28 rounded-[14px] object-cover" />
-                <IconButton label={t("channels.composer.remove")} icon={X} size="sm" tone="glass" className="absolute -top-2 -end-2" onClick={() => setPicked(null)} />
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {(picked || poll) && (
+                <motion.div key="attached" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={fade} className="flex flex-wrap items-start gap-2">
+                  {picked && (
+                    <div className="relative w-fit">
+                      {/* A browser address for the picture before it is sent, which next/image can't take. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={picked.url} alt="" className="max-h-28 rounded-[14px] object-cover" />
+                      <IconButton label={t("channels.composer.remove")} icon={X} size="sm" tone="glass" className="absolute -top-2 -end-2" onClick={() => setPicked(null)} />
+                    </div>
+                  )}
+                  {poll && (
+                    <div data-composer-poll className="glass relative flex max-w-full min-w-0 items-center gap-3 rounded-[16px] py-2 ps-3.5 pe-11">
+                      <BarChart3 size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                      <button type="button" onClick={() => setPollSheet(true)} className="min-w-0 text-start" aria-label={t("channels.composer.editPoll")}>
+                        <span dir="auto" className="block truncate text-[14.5px] font-medium">
+                          {poll.question}
+                        </span>
+                        <span className="block text-[12.5px] text-muted-foreground">{t("channels.composer.pollOptions", { count: poll.options.length })}</span>
+                      </button>
+                      <IconButton label={t("channels.composer.removePoll")} icon={X} size="sm" tone="ghost" className="absolute end-1.5 top-1/2 -translate-y-1/2" onClick={() => setPoll(null)} />
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
             {postError && (
               <p role="alert" className="px-1 text-[13.5px] text-(--danger)">
                 {errorText(postError)}
               </p>
             )}
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-1.5 md:gap-2">
               {input}
-              <IconButton label={t("channels.composer.attach")} icon={ImagePlus} tone="ghost" className="mb-0.5" onClick={openFiles} />
+              <IconButton
+                label={t("channels.composer.add")}
+                icon={Plus}
+                tone="ghost"
+                className="mb-0.5"
+                aria-haspopup="menu"
+                aria-expanded={!!attach}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  setAttach({ x: r.left, y: r.top - 8 });
+                }}
+              />
               <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -348,7 +513,8 @@ export function ChannelFeed({ id }: { id: string }) {
                 dir="auto"
                 className="field max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-2xl px-4 py-2.5 text-[15px] outline-none placeholder:text-muted-foreground"
               />
-              <Button type="submit" disabled={busy || (!text.trim() && !picked)}>
+              <IconButton label={t("channels.composer.schedule")} icon={CalendarClock} tone="ghost" className="mb-0.5" disabled={busy || !ready} onClick={() => setScheduling(true)} />
+              <Button type="submit" disabled={busy || !ready}>
                 {busy ? t("channels.composer.posting") : t("channels.composer.post")}
               </Button>
             </div>
@@ -360,6 +526,7 @@ export function ChannelFeed({ id }: { id: string }) {
       )}
 
       <ActionMenu open={menu} onClose={() => setMenu(false)} items={menuItems} title={channel.name} />
+      <ActionMenu open={!!attach} onClose={() => setAttach(null)} items={attachItems} anchor={attach} />
       <PickerSheet open={picker !== null} onClose={() => setPicker(null)} title={t("channels.post.chooseReaction")}>
         <EmojiPanel onPick={pickReaction} />
       </PickerSheet>
@@ -377,12 +544,32 @@ export function ChannelFeed({ id }: { id: string }) {
           <p className="px-1 text-[12.5px] text-muted-foreground">{t("channels.post.editNote")}</p>
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="glass" onClick={() => setEditing(null)}>{t("common.cancel")}</Button>
-            <Button disabled={saving || !editing || (!editing.text.trim() && !editing.post.media) || editing.text === editing.post.body} onClick={() => void saveEdit()}>
+            <Button
+              disabled={saving || !editing || (!editing.text.trim() && !editing.post.media && !editing.post.poll) || editing.text === editing.post.body}
+              onClick={() => void saveEdit()}
+            >
               {t("common.save")}
             </Button>
           </div>
         </div>
       </PickerSheet>
+      {staff && (
+        <>
+          <ChannelPollSheet open={pollSheet} initial={poll} onClose={() => setPollSheet(false)} onDone={setPoll} />
+          <SchedulePostSheet open={scheduling} preview={{ body: text.trim(), picture: picked?.url ?? null, poll: poll?.question ?? null }} onClose={() => setScheduling(false)} onSchedule={schedule} />
+          <EditScheduledSheet item={editingBooked} onClose={() => setEditingBooked(null)} onSave={(body, sendAt) => (editingBooked ? saveBooked(editingBooked, body, sendAt) : Promise.resolve(false))} />
+        </>
+      )}
+      <ChannelInfoSheet
+        open={info}
+        channel={channel}
+        onClose={() => setInfo(false)}
+        onCopyLink={() => void copyLink()}
+        onInsights={() => setInsights(true)}
+        onCommentsChange={(on) => setView((v) => (v ? { ...v, channel: { ...v.channel, comments: on } } : v))}
+      />
+      {staff && <InsightsSheet open={insights} channelId={id} onClose={() => setInsights(false)} />}
+      <CommentsSheet postId={channel.comments ? commentsFor : null} channelId={id} onClose={() => setCommentsFor(null)} onCount={setCommentCount} />
     </section>
   );
 }

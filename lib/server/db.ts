@@ -833,6 +833,98 @@ export const SCHEMA = `
   END
   $kt$;
 
+  -- Whether followers may comment on the channel's posts. The owner turns it on or off; channels made before comments
+  -- existed start with them off, new ones with them on (createChannel).
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS comments BOOLEAN NOT NULL DEFAULT FALSE;
+
+  -- Who wrote a post: the owner or one of the admins. Null on posts made before admins existed, which were the owner's, and
+  -- once an admin's account is gone (their posts are then the owner's to change).
+  ALTER TABLE channel_posts ADD COLUMN IF NOT EXISTS author_id TEXT REFERENCES users(id) ON DELETE SET NULL;
+  -- A post's poll, as JSON: { question, options, multi, endsAt? }. Null when it has none.
+  ALTER TABLE channel_posts ADD COLUMN IF NOT EXISTS poll TEXT;
+
+  -- Followers the owner made admins: they post, delete comments and see insights. At most 16 a channel (lib/channel.ts).
+  -- Unfollowing the channel ends it.
+  CREATE TABLE IF NOT EXISTS channel_admins (
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    added_at BIGINT NOT NULL,
+    PRIMARY KEY (channel_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS channel_admins_user ON channel_admins(user_id);
+
+  -- Votes on a post's poll: one row per follower and option picked. The owner and admins see the totals, nobody sees who.
+  CREATE TABLE IF NOT EXISTS channel_votes (
+    post_id TEXT NOT NULL REFERENCES channel_posts(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    choice INTEGER NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (post_id, user_id, choice)
+  );
+
+  -- Comments on posts (lib/server/channel-comments.ts), newest last in a thread.
+  CREATE TABLE IF NOT EXISTS channel_comments (
+    id TEXT PRIMARY KEY,
+    post_id TEXT NOT NULL REFERENCES channel_posts(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    body TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS channel_comments_post ON channel_comments(post_id, created_at);
+
+  -- Reports of a comment, for the Parley team. The words are kept with the report, so it can still be read once the comment
+  -- is deleted. The comment's author isn't told who reported it.
+  CREATE TABLE IF NOT EXISTS channel_comment_reports (
+    comment_id TEXT NOT NULL,
+    reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    author_id TEXT NOT NULL,
+    body TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (comment_id, reporter_id)
+  );
+
+  -- Who has a post's comments open, until when. A new or deleted comment is pushed to them (a "channel" event), and the
+  -- sheet asks again. The sheet renews its row while it stays open; the scheduler drops rows that have run out.
+  CREATE TABLE IF NOT EXISTS channel_watchers (
+    post_id TEXT NOT NULL REFERENCES channel_posts(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    until BIGINT NOT NULL,
+    PRIMARY KEY (post_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS channel_watchers_until ON channel_watchers(until);
+
+  -- Posts booked to go out later (lib/server/channel-schedule.ts). At send_at the server posts them as the person who booked
+  -- them, if they may still post then. poll: the poll as the composer made it (its length, not yet its end).
+  CREATE TABLE IF NOT EXISTS channel_scheduled (
+    id TEXT PRIMARY KEY,
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    body TEXT NOT NULL DEFAULT '',
+    media TEXT,
+    poll TEXT,
+    send_at BIGINT NOT NULL,
+    failed TEXT,
+    claimed_until BIGINT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS channel_scheduled_due ON channel_scheduled(send_at);
+  CREATE INDEX IF NOT EXISTS channel_scheduled_channel ON channel_scheduled(channel_id, send_at);
+  CREATE UNIQUE INDEX IF NOT EXISTS channel_scheduled_media ON channel_scheduled(media) WHERE media IS NOT NULL;
+
+  -- A channel's counts for each day (day: days since 1970, UTC), added to as things happen, so the insights read at most 30
+  -- rows. Counted from when this table was added.
+  CREATE TABLE IF NOT EXISTS channel_daily (
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    day BIGINT NOT NULL,
+    follows BIGINT NOT NULL DEFAULT 0,
+    unfollows BIGINT NOT NULL DEFAULT 0,
+    views BIGINT NOT NULL DEFAULT 0,
+    reactions BIGINT NOT NULL DEFAULT 0,
+    comments BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (channel_id, day)
+  );
+
 `;
 
 let migrated: Promise<void> | undefined;

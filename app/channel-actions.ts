@@ -1,13 +1,49 @@
 "use server";
 
 // The calls the Channels screens make (components/parley/channel*.tsx). Each one checks who is asking, and the logic is in
-// lib/server/channels.ts. Errors are codes (lib/i18n/errors.ts) that the screen shows in the person's language.
+// lib/server/channels.ts (with comments in channel-comments.ts and posts booked for later in channel-schedule.ts). Errors are
+// codes (lib/i18n/errors.ts) that the screen shows in the person's language.
 
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
-import { createChannel, createPost, deletePost, editPost, markSeen, overviewFor, reportChannel, setFollow, setMuted, setReaction, viewFor, type Result } from "@/lib/server/channels";
+import {
+  adminsOf,
+  createChannel,
+  createPost,
+  deletePost,
+  editPost,
+  followersToPick,
+  insightsFor,
+  markSeen,
+  overviewFor,
+  reportChannel,
+  setAdmin,
+  setCommentsOn,
+  setFollow,
+  setMuted,
+  setReaction,
+  viewFor,
+  votePoll,
+  type Result,
+} from "@/lib/server/channels";
+import { addComment, deleteComment, threadFor, watchThread } from "@/lib/server/channel-comments";
+import { cancelScheduled, editScheduled, schedulePost, scheduledIn, sendScheduledNow } from "@/lib/server/channel-schedule";
 import { failure } from "@/lib/i18n/errors";
-import { CHANNEL_ID, type ChannelOverview, type ChannelPost, type ChannelView, type Reaction } from "@/lib/channel";
+import {
+  CHANNEL_ID,
+  canPost,
+  type ChannelComment,
+  type ChannelInsights,
+  type ChannelOverview,
+  type ChannelPerson,
+  type ChannelPoll,
+  type ChannelPollDraft,
+  type ChannelPost,
+  type ChannelView,
+  type CommentThread,
+  type Reaction,
+  type ScheduledChannelPost,
+} from "@/lib/channel";
 
 async function signedIn(): Promise<string | null> {
   const id = await currentUserId();
@@ -21,13 +57,15 @@ export async function channelOverview(): Promise<Result<{ overview: ChannelOverv
   return { ok: true, overview: await overviewFor(me) };
 }
 
-// One channel: its details, and its posts if I follow it.
+// One channel: its details, and its posts if I follow it. For its owner and admins, the posts waiting to go out too.
 export async function channelView(channelId: string): Promise<Result<{ view: ChannelView }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   if (typeof channelId !== "string" || !CHANNEL_ID.test(channelId)) return failure("channels.notFound");
   const view = await viewFor(me, channelId);
-  return view ? { ok: true, view } : failure("channels.notFound");
+  if (!view) return failure("channels.notFound");
+  if (canPost(view.channel.role)) view.scheduled = await scheduledIn(me, channelId);
+  return { ok: true, view };
 }
 
 export async function createChannelAction(input: { name: string; description: string; visibility: string }): Promise<Result<{ channelId: string }>> {
@@ -59,17 +97,19 @@ export async function markChannelSeen(channelId: string): Promise<void> {
   await markSeen(me, channelId);
 }
 
-export async function reportChannelAction(channelId: string): Promise<Result> {
+// Reports the channel, or with `commentId` one comment in it.
+export async function reportChannelAction(channelId: string, commentId?: string): Promise<Result> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
-  return reportChannel(me, String(channelId));
+  return reportChannel(me, String(channelId), typeof commentId === "string" ? commentId : undefined);
 }
 
-// Posts to a channel I own. `media` is the id of a picture I uploaded first (PUT /media/<id>), when there is one.
-export async function postToChannel(channelId: string, body: string, media?: string | null): Promise<Result<{ post: ChannelPost }>> {
+// Posts to a channel I own or am an admin of. `media` is the id of a picture I uploaded first (PUT /media/<id>), when there
+// is one; `poll` a poll made in the composer.
+export async function postToChannel(channelId: string, body: string, media?: string | null, poll?: ChannelPollDraft | null): Promise<Result<{ post: ChannelPost }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
-  return createPost(me, String(channelId), { body: typeof body === "string" ? body : "", media: typeof media === "string" && media ? media : null });
+  return createPost(me, String(channelId), { body, media, poll });
 }
 
 export async function reactToPost(postId: string, emoji: string, on: boolean): Promise<Result<{ reactions: Reaction[] }>> {
@@ -78,16 +118,116 @@ export async function reactToPost(postId: string, emoji: string, on: boolean): P
   return setReaction(me, String(postId), String(emoji), on === true);
 }
 
-// Changes the words of a post on a channel I own (within 30 days of posting it).
+// My whole ballot on a post's poll: the options I picked, or none to take my vote back.
+export async function voteInPoll(postId: string, choices: number[]): Promise<Result<{ poll: ChannelPoll }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return votePoll(me, String(postId), choices);
+}
+
+// Changes the words of a post (within 30 days of posting it): any post for the owner, my own for an admin.
 export async function editChannelPost(postId: string, body: string): Promise<Result<{ post: ChannelPost }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   return editPost(me, String(postId), { body: typeof body === "string" ? body : "" });
 }
 
-// Deletes a post on a channel I own.
+// Deletes a post: any post for the owner, my own for an admin.
 export async function deleteChannelPost(postId: string): Promise<Result> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   return deletePost(me, String(postId));
+}
+
+// ----- Comments -----
+
+export async function channelComments(postId: string): Promise<Result<{ thread: CommentThread }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return threadFor(me, String(postId));
+}
+
+export async function commentOnPost(postId: string, body: string): Promise<Result<{ comment: ChannelComment; total: number }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return addComment(me, String(postId), typeof body === "string" ? body : "");
+}
+
+export async function deleteChannelComment(commentId: string): Promise<Result<{ postId: string; total: number }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return deleteComment(me, String(commentId));
+}
+
+// The comments sheet is open on this post (sent again every minute while it stays open), or has closed.
+export async function watchChannelComments(postId: string, on: boolean): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return watchThread(me, String(postId), on === true);
+}
+
+// Turns comments on or off for a channel I own.
+export async function setChannelComments(channelId: string, on: boolean): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return setCommentsOn(me, String(channelId), on === true);
+}
+
+// ----- Admins -----
+
+export async function channelAdmins(channelId: string): Promise<Result<{ owner: ChannelPerson | null; admins: ChannelPerson[] }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return adminsOf(me, String(channelId));
+}
+
+// Followers of a channel I own that I could make admins, matching what I typed.
+export async function findChannelFollowers(channelId: string, query: string): Promise<Result<{ people: ChannelPerson[] }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return followersToPick(me, String(channelId), typeof query === "string" ? query : "");
+}
+
+export async function setChannelAdmin(channelId: string, userId: string, on: boolean): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return setAdmin(me, String(channelId), String(userId), on === true);
+}
+
+// ----- Insights -----
+
+export async function channelInsights(channelId: string): Promise<Result<{ insights: ChannelInsights }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return insightsFor(me, String(channelId));
+}
+
+// ----- Posts booked for later -----
+
+export async function scheduleChannelPost(
+  channelId: string,
+  input: { body: string; media: string | null; poll: ChannelPollDraft | null },
+  sendAt: number,
+): Promise<Result<{ scheduled: ScheduledChannelPost }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return schedulePost(me, String(channelId), { body: input?.body, media: input?.media, poll: input?.poll }, Number(sendAt));
+}
+
+export async function editScheduledChannelPost(id: string, body: string, sendAt: number): Promise<Result<{ scheduled: ScheduledChannelPost }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return editScheduled(me, String(id), { body, sendAt });
+}
+
+export async function cancelScheduledChannelPost(id: string): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return cancelScheduled(me, String(id));
+}
+
+export async function sendScheduledChannelPostNow(id: string): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return sendScheduledNow(me, String(id));
 }
