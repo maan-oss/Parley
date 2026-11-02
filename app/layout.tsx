@@ -47,7 +47,9 @@ import {
   Sora,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
-import { requestLanguage, requestTheme } from "@/lib/server/language";
+import { requestAccount, requestLanguage, requestTheme } from "@/lib/server/language";
+import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
+import { SwitchArrival } from "@/components/parley/switch-veil";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
 import { EARLY_TAP_SCRIPT } from "@/lib/early-taps";
@@ -220,6 +222,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const zoneCookie = jar.get(TZ_COOKIE)?.value;
   const timeZone = zoneCookie && isTimeZone(decodeURIComponent(zoneCookie)) ? decodeURIComponent(zoneCookie) : undefined;
   const hint = serverHint({ width: jar.get(WIDTH_COOKIE)?.value, reduceMotion: jar.get(MOTION_COOKIE)?.value, rows: jar.get(ROWS_COOKIE)?.value }, (await headers()).get("user-agent"));
+  // Whose page this is: what the page keeps on the device goes under that account's own names (lib/account-space.ts).
+  const account = (await requestAccount()) ?? "";
   return (
     <html
       lang={locale}
@@ -230,7 +234,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       suppressHydrationWarning
     >
       <head>
+        <meta name="parley-account" content={account} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* A page loading in from an account switch keeps the switch's veil up from its first paint (lib/switch-veil.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
       </head>
@@ -238,6 +245,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ViewportHint hint={hint}>
           <I18nProvider initial={lang} strings={strings} timeZone={timeZone}>
             <RootMotion>{children}</RootMotion>
+            {/* Lifts an account switch's veil once the page has drawn under it, whatever it draws first (the PIN screen of a
+                locked account, the chats, or a page outside the app). */}
+            <SwitchArrival />
           </I18nProvider>
         </ViewportHint>
       </body>

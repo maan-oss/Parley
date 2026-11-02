@@ -26,12 +26,17 @@ function frame(event: ServerEvent): Uint8Array {
 // One long-lived stream per browser tab. The server pushes changes, calls and typing over it. The stream belongs to
 // the session it was opened with: when that session is signed out, the stream ends (revokeDevice closes it at once,
 // and each heartbeat checks it as well).
+// `as` is the account the tab belongs to. With more than one account on a browser (lib/server/wallet.ts), another tab may have
+// switched the active one since this tab loaded: its stream is refused (409) rather than opened as the other account, and the
+// tab loads again into the account that is active now.
 export async function GET(request: Request) {
   const session = await currentSession();
   if (!session) return new Response("Sign in first.", { status: 401 });
   const userId = session.userId;
   const sessionId = session.sessionId;
   const url = new URL(request.url);
+  const as = url.searchParams.get("as");
+  if (as && as !== userId) return new Response(null, { status: 409, headers: { "Cache-Control": "no-store" } });
   const clientId = (url.searchParams.get("client") ?? "").slice(0, 64) || randomUUID();
   const connId = randomUUID();
   let heartbeat: ReturnType<typeof setInterval> | undefined;

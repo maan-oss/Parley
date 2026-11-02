@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
-import { recoverAccount, signIn, signUp, accountStatus, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
+import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
+import { announceSpace, forgetAllCopies, forgetOtherSpaces } from "@/lib/account-space";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
@@ -14,8 +14,6 @@ import type { Vars } from "@/lib/i18n/types";
 import type { Failure } from "@/lib/i18n/errors";
 import { ActionButton, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
 import { LinkWithCode } from "./link-with-code";
-import { clearDeviceCopy } from "@/lib/device-store";
-import { forgetKeptScreens } from "@/lib/sw-client";
 import { useI18n } from "./i18n";
 import { LanguageButton } from "./language-picker";
 
@@ -100,9 +98,27 @@ function afterSignUp() {
 // Nothing outside the page changes what a browser can do, so there is nothing to subscribe to.
 const noSubscribe = () => () => {};
 
-// `create` opens on Create account (a contact link's Create account button).
-export function AuthScreen({ linkToken = null, create = false }: { linkToken?: string | null; create?: boolean }) {
-  const router = useRouter();
+// Signed in on the welcome screen: the app opens with a full load, so everything it keeps on the device opens under the
+// account's own names from its first script (lib/account-space.ts). The things kept for accounts that are no longer signed in
+// on this browser go, as another account's keys always went when someone else signed in here.
+async function arrive(to: string) {
+  try {
+    const here = await accountsHere();
+    const who = here.accounts.find((a) => a.active);
+    if (who) {
+      await forgetOtherSpaces(here.accounts.map((a) => a.id));
+      await announceSpace(who.id, true);
+    }
+  } catch {
+    // The app sorts it out as it opens (it announces its account itself).
+  }
+  window.location.replace(to);
+}
+
+// `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
+// another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
+// `onAdded` takes over once the new one is in.
+export function AuthScreen({ linkToken = null, create = false, adding }: { linkToken?: string | null; create?: boolean; adding?: { onAdded: (created: boolean) => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
   const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
   const [busy, setBusy] = useState(false);
@@ -183,8 +199,8 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   };
 
   const done = () => {
-    router.replace(created ? afterSignUp() : afterSignIn());
-    router.refresh();
+    if (adding) return adding.onAdded(created);
+    void arrive(created ? afterSignUp() : afterSignIn());
   };
 
   // Signs in with a passkey: the browser offers the passkeys saved for this site, and the server checks the one chosen.
@@ -210,16 +226,18 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   // Someone who is already signed in goes straight to their chats. A fresh sign-up stays here to show its recovery code.
   // Nobody signed in: a copy of an account this browser kept to open from (its session ended elsewhere, or ran out) goes,
   // with the screens kept for it, so nothing of it opens on this device again (lib/device-store.ts).
+  // Every account's copy goes then (lib/account-space.ts). Not when adding an account: this browser is signed in.
   useEffect(() => {
+    if (adding) return;
     let alive = true;
     void accountStatus().then((status) => {
-      if (alive && status.signedIn) router.replace(afterSignIn());
-      else if (alive) void Promise.all([clearDeviceCopy(true), forgetKeptScreens()]).catch(() => undefined);
+      if (alive && status.signedIn) void arrive(afterSignIn());
+      else if (alive) void forgetAllCopies().catch(() => undefined);
     });
     return () => {
       alive = false;
     };
-  }, [router]);
+  }, [adding]);
 
   const words = (p: Problem | undefined) => (!p ? null : "check" in p ? t(p.check, p.vars) : errorText(p.failure));
 
@@ -342,10 +360,7 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
         <LinkWithCode
           initialToken={linkToken}
           onBack={() => switchMode("in")}
-          onSignedIn={() => {
-            router.replace(afterSignIn());
-            router.refresh();
-          }}
+          onSignedIn={() => (adding ? adding.onAdded(false) : void arrive(afterSignIn()))}
         />
       </Shell>
     );
@@ -611,7 +626,8 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
         )}
       </div>
 
-      <LanguageButton value={lang} onChange={chooseLanguage} />
+      {/* Over the app the language is the signed-in account's; a new account starts in it. */}
+      {!adding && <LanguageButton value={lang} onChange={chooseLanguage} />}
     </Shell>
   );
 }

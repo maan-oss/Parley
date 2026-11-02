@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { t, type Lang } from "@/lib/i18n";
+import { spaced } from "@/lib/account-space";
 
 // This browser's own copies of call links, by link id. The server keeps only a hash of each link, so it
 // can't show one again: the browser that made a link, or opened it, is the one that can share it later.
@@ -13,7 +14,7 @@ const KEEP = 60;
 
 function read(): Record<string, string> {
   try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(STORE) ?? "{}");
+    const value: unknown = JSON.parse(window.localStorage.getItem(spaced(STORE)) ?? "{}");
     return value && typeof value === "object" ? (value as Record<string, string>) : {};
   } catch {
     return {};
@@ -31,7 +32,7 @@ export function rememberLink(linkId: string, url: string) {
     all[linkId] = url;
     const keys = Object.keys(all);
     for (const k of keys.slice(0, Math.max(0, keys.length - KEEP))) delete all[k];
-    window.localStorage.setItem(STORE, JSON.stringify(all));
+    window.localStorage.setItem(spaced(STORE), JSON.stringify(all));
   } catch {
     // Storage is off in this browser. The link can still be copied while it's on screen.
   }

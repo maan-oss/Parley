@@ -30,11 +30,15 @@ export interface FamilyRules {
   meet: boolean;
   profile: FamilyProfile;
   quiet: QuietHours | null;
+  // Whether the teen's phone or browser may hold other Parley accounts beside this one (Settings → Accounts). Off, a second
+  // account can't be added where the teen's account is signed in, and the teen's account can't be added beside another: an
+  // unsupervised account on the same phone would step round every rule above.
+  accounts: boolean;
 }
 
-// A new link starts here: contacts only, channels and Meet people off, profile for contacts, no quiet hours. The parent
-// changes any of it from their Family screen.
-export const DEFAULT_FAMILY_RULES: FamilyRules = { messages: "contacts", groups: "contacts", channels: false, meet: false, profile: "contacts", quiet: null };
+// A new link starts here: contacts only, channels and Meet people off, profile for contacts, no quiet hours, no other accounts
+// on the teen's devices. The parent changes any of it from their Family screen.
+export const DEFAULT_FAMILY_RULES: FamilyRules = { messages: "contacts", groups: "contacts", channels: false, meet: false, profile: "contacts", quiet: null, accounts: false };
 
 // What quiet hours suggest when they are first turned on.
 export const DEFAULT_QUIET: QuietHours = { from: 22 * 60, to: 7 * 60 };
@@ -134,13 +138,15 @@ export function cleanFamilyRules(value: unknown): FamilyRules | null {
   if (v.groups !== "contacts" && v.groups !== "approve" && v.groups !== "nobody") return null;
   if (typeof v.channels !== "boolean" || typeof v.meet !== "boolean") return null;
   if (v.profile !== "contacts" && v.profile !== "nobody") return null;
+  // Added after the others: a screen that doesn't send it leaves it off, as a new link starts.
+  if (v.accounts !== undefined && typeof v.accounts !== "boolean") return null;
   let quiet: QuietHours | null = null;
   if (v.quiet !== null && v.quiet !== undefined) {
     const q = v.quiet as Record<string, unknown>;
     if (!q || typeof q !== "object" || !minuteOk(q.from) || !minuteOk(q.to) || q.from === q.to) return null;
     quiet = { from: q.from, to: q.to };
   }
-  return { messages: v.messages, groups: v.groups, channels: v.channels, meet: v.meet, profile: v.profile, quiet };
+  return { messages: v.messages, groups: v.groups, channels: v.channels, meet: v.meet, profile: v.profile, quiet, accounts: v.accounts === true };
 }
 
 // Saved rules read back. Anything a newer or older Parley wrote that doesn't check out falls back to the defaults, field by
@@ -162,6 +168,7 @@ export function readFamilyRules(json: string | null | undefined): FamilyRules {
     meet: typeof v.meet === "boolean" ? v.meet : d.meet,
     profile: v.profile === "nobody" ? "nobody" : d.profile,
     quiet: q && typeof q === "object" && minuteOk(q.from) && minuteOk(q.to) && q.from !== q.to ? { from: q.from, to: q.to } : null,
+    accounts: typeof v.accounts === "boolean" ? v.accounts : d.accounts,
   };
 }
 

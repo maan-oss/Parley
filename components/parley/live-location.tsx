@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { LIVE_EVERY_MS, liveState } from "@/lib/message-meta";
 import { useT } from "./i18n";
 import { useApp } from "./provider";
+import { spaced } from "@/lib/account-space";
 
 // Live location, on the sharing device. The browser that started a share keeps sending its position
 // while Parley is open there: at most every 15 seconds, when it has moved, or once a minute to show it's
@@ -15,7 +16,7 @@ const HEARTBEAT_MS = 60_000;
 
 function readShares(): string[] {
   try {
-    const raw = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? "[]");
+    const raw = JSON.parse(globalThis.localStorage?.getItem(spaced(KEY)) ?? "[]");
     return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -24,7 +25,7 @@ function readShares(): string[] {
 
 function writeShares(ids: string[]) {
   try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify(ids.slice(-20)));
+    globalThis.localStorage?.setItem(spaced(KEY), JSON.stringify(ids.slice(-20)));
   } catch {
     // Not remembered after a reload; this page still shares until it closes.
   }

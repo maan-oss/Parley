@@ -51,6 +51,7 @@ import {
   setupTwoStep,
   signOut,
   signOutOtherDevices,
+  activeAccount,
 } from "@/app/actions";
 import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { AUTO_BELOW, useBattery } from "./power";
@@ -64,6 +65,10 @@ import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-c
 import { AppLockSettings } from "./app-lock";
 import { TONES, previewTone } from "./tones";
 import { ProfileCard } from "./profile-card";
+import { AccountsCardRow } from "./accounts";
+import { useOtherAccounts } from "./accounts-store";
+import { announceSpace, forgetAllSpaces, pageAccount, retireSpace, spaced } from "@/lib/account-space";
+import { arrivalFor, keepArrival } from "@/lib/switch-veil";
 import { BumpButton } from "./bump";
 import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
@@ -149,21 +154,25 @@ function ErrorLine({ text }: { text: string | null }) {
 
 // ----- Home -----
 
-// Signs this browser out, then loads the welcome screen afresh.
+// Signs this account out of this browser, then loads the next account signed in here (Settings → Accounts), or the welcome
+// screen afresh when there is none.
 async function signOutHere() {
+  let next: string | null = null;
   try {
     // Stop alerts for this browser before the session that owns them ends. The push service can be slow to answer, so
-    // this waits at most a few seconds: signing out must not hang on it.
+    // this waits at most a few seconds: signing out must not hang on it. With other accounts here, only this one's stop.
     await Promise.race([disablePush().catch(() => {}), new Promise<void>((done) => setTimeout(done, 4000))]);
     // The session ends first, so nothing below can leave the account signed in on this browser.
-    await signOut().catch(() => {});
+    next = (await signOut().catch(() => ({ next: null }))).next;
     // This browser's encryption keys and read text go with the session.
     await forgetDevice().catch(() => {});
     forgetAccountNotes();
-  } finally {
-    // A full load: the wipe above is finished, and nothing from the old page keeps running.
-    window.location.replace("/welcome");
+    if (await leaveForNext(next).catch(() => false)) return;
+  } catch {
+    // Whatever failed, the page still leaves.
   }
+  // A full load: the wipe above is finished, and nothing from the old page keeps running.
+  window.location.replace("/welcome");
 }
 
 // The settings list. On a phone it is the Settings tab; on a computer it stays beside the open section,
@@ -177,6 +186,8 @@ function SettingsHome({ selected }: { selected?: string }) {
   const [qr, setQr] = useState(false);
   // On a phone the page opens on your profile, as WhatsApp's Settings does: the title is for the desktop's column.
   const desktop = useIsDesktop();
+  // How many accounts are signed in on this device: signing out then moves to the next one.
+  const accountCount = useOtherAccounts(state.me.id).count;
 
   const logout = async () => {
     setSigningOut(true);
@@ -195,14 +206,18 @@ function SettingsHome({ selected }: { selected?: string }) {
         {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
             share, and the camera to scan someone else's (as WhatsApp puts it). */}
         <div className="mx-4 md:mx-5">
-          <div className={cn("glass flex items-center gap-4 rounded-[24px]", desktop ? "p-4" : "p-5")}>
-            <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={desktop ? 64 : 76} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[18px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
-              <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
-              <span className="mt-0.5 block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
-            </span>
-            <IconButton label={t("settings.qr.open")} icon={QrCode} tone="ghost" className="-me-1 self-center" onClick={() => setQr(true)} />
+          <div className="glass overflow-hidden rounded-[24px]">
+            <div className={cn("flex items-center gap-4", desktop ? "p-4" : "p-5")}>
+              <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={desktop ? 64 : 76} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[18px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
+                <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
+                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
+              </span>
+              <IconButton label={t("settings.qr.open")} icon={QrCode} tone="ghost" className="-me-1 self-center" onClick={() => setQr(true)} />
+            </div>
+            {/* Your other accounts on this device, or adding one, without signing out of this one (accounts.tsx). */}
+            {!state.me.guest && <AccountsCardRow />}
           </div>
         </div>
         <QrCodeSheet open={qr} onClose={() => setQr(false)} />
@@ -245,7 +260,7 @@ function SettingsHome({ selected }: { selected?: string }) {
                 if (signingOut) return;
                 setConfirm({
                   title: t("settings.home.signOutTitle"),
-                  body: t("settings.home.signOutBody"),
+                  body: accountCount > 1 ? t("settings.home.signOutBodyOthers") : t("settings.home.signOutBody"),
                   label: t("settings.home.signOutAction"),
                   danger: true,
                   run: () => void logout(),
@@ -866,15 +881,32 @@ function TwoStepPanel() {
 }
 
 // What this browser noted about the account (its call links, live shares and loaded media) goes with the session, so the
-// next person on a shared browser doesn't see it. Preferences (theme, layout, emoji) stay.
+// next person on a shared browser doesn't see it. Preferences (theme, layout, emoji) stay. Each account's notes are its own
+// (lib/account-space.ts).
 function forgetAccountNotes() {
   for (const key of ["parley:call-links", "parley.liveShares", "parley.loadedMedia"]) {
     try {
-      localStorage.removeItem(key);
+      localStorage.removeItem(spaced(key));
     } catch {
       // Blocked storage: there is nothing kept to remove.
     }
   }
+}
+
+// After this account has left this browser (signed out, or deleted): the next account signed in here becomes the page's, under
+// the switch's veil. False when there is none, and the caller goes to the welcome screen; this browser then forgets everything.
+async function leaveForNext(next: string | null): Promise<boolean> {
+  const me = pageAccount();
+  await retireSpace(me, false);
+  const who = next ? await activeAccount().catch(() => null) : null;
+  if (!who) {
+    await forgetAllSpaces().catch(() => {});
+    return false;
+  }
+  keepArrival(arrivalFor(who));
+  await announceSpace(who.id, true);
+  window.location.replace("/chats");
+  return true;
 }
 
 function RecoveryPanel() {
@@ -981,6 +1013,8 @@ function DeleteAccountRow() {
     }
     await forgetDevice().catch(() => {});
     forgetAccountNotes();
+    // Another account signed in on this browser takes over (lib/server/wallet.ts); with none, the welcome screen.
+    if (await leaveForNext(res.next)) return;
     router.replace("/welcome");
   };
 

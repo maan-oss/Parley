@@ -13,6 +13,7 @@ import { Spinner, spring } from "./ui";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
+import { spaced } from "@/lib/account-space";
 
 // The tab and mode highlights glide in a fraction of a second, so switching never feels slow.
 const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as const;
@@ -51,7 +52,7 @@ const memory: { tab: PickerTab | null; category: EmojiCategory | "recent" | null
 // The emoji picked lately, newest first (at most 24).
 function readRecent(): string[] {
   try {
-    const list = JSON.parse(readStore(RECENT_KEY) ?? "[]");
+    const list = JSON.parse(readStore(spaced(RECENT_KEY)) ?? "[]");
     return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").slice(0, 24) : [];
   } catch {
     return [];
@@ -242,7 +243,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     onPickRef.current(e);
     setRecent((r) => {
       const next = [e, ...r.filter((x) => x !== e)].slice(0, 24);
-      writeStore(RECENT_KEY, JSON.stringify(next));
+      writeStore(spaced(RECENT_KEY), JSON.stringify(next));
       return next;
     });
   }, []);

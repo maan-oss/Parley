@@ -11,15 +11,19 @@
 // A message still on its way out is not kept here: the outbox keeps it (lib/outbox.ts).
 // Writing is in lib/device-save.ts, loaded with the first save, and the script that starts reading before the app's code
 // has loaded is in lib/device-copy-script.ts.
+// Each account on this browser keeps its own copy, in a database of its own (lib/account-space.ts).
 import { SINGLE_KEYS } from "./sync";
+import { pageAccount, spaced } from "./account-space";
 import type { CallLog, Chat, Message, State, Status, User } from "./types";
 
 export const DB = "parley-device";
 export const VERSION = 1;
 export const SCHEMA = 1;
 // Set while a copy for the signed-in account is on this device, so the server can send the app without the state
-// ((app)/layout.tsx), and cleared with it. It holds the account's id, which the server already knows.
+// ((app)/layout.tsx), and cleared with it. It holds the ids of the accounts with a copy here, joined by COPY_SEP, which the
+// server already knows. A cookie from before more than one account was possible holds one id, which reads the same.
 export const COPY_COOKIE = "parley_copy";
+export const COPY_SEP = ".";
 
 type Base = Omit<State, "messages" | "chats" | "users" | "statuses" | "calls" | "cursor">;
 export interface Head {
@@ -44,7 +48,7 @@ let sealed = false;
 
 export function open(): Promise<IDBDatabase> {
   dbPromise ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open(DB, VERSION);
+    const req = indexedDB.open(spaced(DB), VERSION);
     req.onupgradeneeded = () => {
       for (const name of ["meta", "tails", "chunks"]) if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
     };
@@ -248,14 +252,14 @@ export async function clearStores(): Promise<void> {
 export async function clearDeviceCopy(reopen = false): Promise<void> {
   sealed = !reopen;
   saved = null;
-  clearCopyCookie();
+  clearCopyCookie(pageAccount());
   if (typeof indexedDB === "undefined") return;
   try {
     await clearStores();
   } catch {
     // Nothing to clear, or storage is blocked: try removing the whole database.
     await new Promise<void>((resolve) => {
-      const req = indexedDB.deleteDatabase(DB);
+      const req = indexedDB.deleteDatabase(spaced(DB));
       req.onsuccess = req.onerror = req.onblocked = () => resolve();
     });
   }
@@ -274,18 +278,29 @@ function cookieSuffix(): string {
   return `; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
 }
 
+// The accounts the cookie says keep a copy here.
+function copyOwners(): string[] {
+  const raw = document.cookie.split("; ").find((c) => c.startsWith(`${COPY_COOKIE}=`))?.slice(COPY_COOKIE.length + 1) ?? "";
+  return decodeURIComponent(raw).split(COPY_SEP).filter(Boolean);
+}
+
+function writeCopyOwners(owners: string[]) {
+  document.cookie = owners.length ? `${COPY_COOKIE}=${owners.join(COPY_SEP)}${cookieSuffix()}` : `${COPY_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+}
+
 export function setCopyCookie(owner: string) {
   try {
-    const value = `${COPY_COOKIE}=${encodeURIComponent(owner)}`;
-    if (!document.cookie.split("; ").includes(value)) document.cookie = value + cookieSuffix();
+    const owners = copyOwners();
+    if (!owners.includes(owner)) writeCopyOwners([...owners, owner]);
   } catch {
     // No cookies: the server sends the full state each time, and the copy still opens offline.
   }
 }
 
-function clearCopyCookie() {
+// `owner`: only that account's copy has gone; without one (nobody is signed in here any more), every account's.
+export function clearCopyCookie(owner?: string) {
   try {
-    document.cookie = `${COPY_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+    writeCopyOwners(owner ? copyOwners().filter((o) => o !== owner) : []);
   } catch {
     // No cookies to clear.
   }

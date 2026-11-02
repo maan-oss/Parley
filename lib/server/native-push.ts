@@ -2,6 +2,7 @@ import fs from "node:fs";
 import http2 from "node:http2";
 import { createPrivateKey, sign, type KeyObject } from "node:crypto";
 import { all, run, tx } from "./pg";
+import { forAccount, sharesDevice } from "./wallet";
 
 // Alerts for the Capacitor apps (android/ and ios/) while they are closed. pushToUser (push.ts) calls sendNative at
 // the same points as Web Push, so what counts as an alert is decided once. Android goes through Firebase Cloud
@@ -58,17 +59,16 @@ type Globals = typeof globalThis & { __parleyNative?: State };
 const g = globalThis as Globals;
 const state: State = (g.__parleyNative ??= { warned: new Set<string>() });
 
-// Remembers one app install's push token for the signed-in session. The row goes when that session ends.
-// A token that signs in to another account moves to that account.
+// Remembers one app install's push token for the signed-in session. The row goes when that session ends. An install has one
+// token whichever accounts are signed in on it (Settings → Accounts), so each account keeps its own row for it, and another
+// account's row is never taken over.
 export function saveNativeToken(userId: string, sessionId: string, platform: string, token: string): Promise<boolean> {
   if ((platform !== "android" && platform !== "ios") || !TOKEN.test(token)) return Promise.resolve(false);
   // The save and the trim to the newest installs are one write.
   return tx(async () => {
-    // A token saved for someone else is not taken over while their session on that install lasts.
     const out = await run(
       `INSERT INTO native_push (token, user_id, session_id, platform, created_at) VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(token) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at
-         WHERE native_push.user_id = excluded.user_id`,
+       ON CONFLICT(token, user_id) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at`,
       [token, userId, sessionId, platform, Date.now()],
     );
     if (Number(out.changes) === 0) return false;
@@ -89,9 +89,14 @@ export async function sendNative(userId: string, payload: NativePayload): Promis
       token: string;
       platform: NativePlatform;
     }>("SELECT token, platform FROM native_push WHERE user_id = ?", [userId]);
+    if (rows.length === 0) return;
+    // An install where another account is signed in too gets the alert with the account named, opening in that account
+    // (lib/server/push.ts, forAccount).
+    const shared = await sharesDevice("native_push", userId);
+    const labelled = shared.size ? await forAccount(userId, payload) : payload;
     await Promise.all(
-      rows.map((row) =>
-        (row.platform === "android" ? sendAndroid(row.token, payload) : sendIos(row.token, payload)).catch((err) =>
+      rows.map((row) => ({ row, p: shared.has(row.token) ? labelled : payload })).map(({ row, p }) =>
+        (row.platform === "android" ? sendAndroid(row.token, p) : sendIos(row.token, p)).catch((err) =>
           console.error(`native push (${row.platform}) failed`, (err as Error).message ?? err),
         ),
       ),

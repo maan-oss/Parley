@@ -57,6 +57,10 @@ export const en = {
   "meet.translateUnknown": "Parley couldn’t tell which language this message is in.",
   "meet.translateNotHere": "This device can’t translate this message’s language yet.",
   network: "Something went wrong. Check your connection and try again.",
+  // More than one account on this browser (lib/server/wallet.ts).
+  "accounts.limit": "This device already has {max} accounts. Remove one to add another.",
+  "accounts.family": "Family rules don’t allow other accounts on this device.",
+  "accounts.notHere": "That account isn’t signed in on this device any more.",
   "auth.nameMissing": "Add your name.",
   "auth.handleInvalid": "Usernames use 3–24 letters, numbers, dots or underscores.",
   "auth.passwordShort": "Use at least {min} characters for your password.",

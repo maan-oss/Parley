@@ -6,6 +6,7 @@ import type { Failure } from "@/lib/i18n/errors";
 import type { State } from "@/lib/types";
 import { shareEarlier } from "@/lib/e2e/history";
 import { thisDeviceId } from "@/lib/e2e/client";
+import { spaced } from "@/lib/account-space";
 import { useI18n } from "./i18n";
 import { DeviceIcon, deviceName } from "./device-name";
 import { Button, Loading, Sheet } from "./ui";
@@ -18,7 +19,7 @@ const DISMISSED = "parley.historyDismissed";
 
 function dismissed(): string[] {
   try {
-    const list: unknown = JSON.parse(localStorage.getItem(DISMISSED) ?? "[]");
+    const list: unknown = JSON.parse(localStorage.getItem(spaced(DISMISSED)) ?? "[]");
     return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -27,7 +28,7 @@ function dismissed(): string[] {
 
 function remember(id: string) {
   try {
-    localStorage.setItem(DISMISSED, JSON.stringify([...dismissed().filter((x) => x !== id), id].slice(-100)));
+    localStorage.setItem(spaced(DISMISSED), JSON.stringify([...dismissed().filter((x) => x !== id), id].slice(-100)));
   } catch {
     // Private windows keep nothing: the request can come back after a reload, and can be dismissed again.
   }

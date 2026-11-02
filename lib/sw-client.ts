@@ -7,6 +7,7 @@
 // The page and the worker are never of different builds while the page runs: a worker that takes over another tab's page
 // reloads it.
 import { useSyncExternalStore } from "react";
+import { spaceSuffix } from "./account-space";
 
 let ready = false;
 let waiting: ServiceWorker | null = null;
@@ -113,17 +114,23 @@ export function keepEverything(): void {
   post({ type: "fill" });
 }
 
-// Sign-out: the screens kept for the account (they carry its language and id), and the profile photos kept with them.
-export async function forgetKeptScreens(): Promise<void> {
+// Sign-out: the screens kept for the account (they carry its language and id), and the profile photos kept with them. Each
+// account's screens are kept under its own suffix (public/sw-core.js, lib/account-space.ts): only this page's account's go,
+// and the photos only when no other account is signed in here (`everyone`).
+export async function forgetKeptScreens(everyone = true): Promise<void> {
   if (typeof caches === "undefined") return;
+  const prefix = `/__parley-shell${spaceSuffix()}/`;
   for (const name of await caches.keys()) {
     if (name === "parley-photos-v1") {
-      await caches.delete(name);
+      if (everyone) await caches.delete(name);
       continue;
     }
     if (!name.startsWith("parley-app-")) continue;
     const cache = await caches.open(name);
-    for (const req of await cache.keys()) if (new URL(req.url).pathname.startsWith("/__parley-shell/")) await cache.delete(req);
+    for (const req of await cache.keys()) {
+      const path = new URL(req.url).pathname;
+      if (everyone ? path.startsWith("/__parley-shell") : path.startsWith(prefix)) await cache.delete(req);
+    }
   }
 }
 

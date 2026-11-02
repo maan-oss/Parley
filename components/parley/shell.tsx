@@ -30,9 +30,12 @@ import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { useSelectBarUp } from "./chat-select";
 import { pushedOnPhone } from "./screen-push";
+import { AccountGlyph, OthersDot, useAccountsPress, useOtherAccounts } from "./accounts-store";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
+// The Accounts sheet, adding an account and the switch's veil (accounts.tsx) load once the app has drawn.
+const AccountsHost = dynamic(() => import("./accounts").then((m) => m.AccountsHost), { ssr: false });
 const loadPalette = () => import("./palette");
 const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
 function Bump() {
@@ -174,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return (
       <MotionConfig reducedMotion={reducedMotion}>
         <DocumentTitle pathname={pathname} />
-        <div className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
+        <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
           {children}
           <Toasts />
         </div>
@@ -187,7 +190,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion={reducedMotion}>
       <DocumentTitle pathname={pathname} />
-      <div className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
+      {/* data-shell-ready: the app has drawn, so an account switch's veil may lift (switch-veil.tsx). */}
+      <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
         <ConnectionBar />
         <UpdateBar />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
@@ -203,6 +207,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Toasts />
         <Bump />
         <CallAnnouncer pathname={pathname} />
+        {!state.me.guest && <AccountsHost />}
       </div>
     </MotionConfig>
   );
@@ -520,13 +525,16 @@ const RailView = memo(function RailView({
   const [feedback, setFeedback] = useState(false);
   const meActive = isActive(pathname, "/settings/account");
   const tabs = railTabs(showUpdates);
+  // Pressing and holding (or right-clicking) your photo or Settings opens the Accounts sheet (accounts-store.tsx).
+  const press = useAccountsPress();
 
   return (
     <nav aria-label={t("chats.nav.label")} className="no-scrollbar hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
       <Tooltip text={me.name} side="end">
-      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
+      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
+          <OthersDot meId={me.id} className="-top-0.5 -end-0.5 ring-2 ring-sidebar" />
         </span>
         <span className={cn(RAIL_LABEL, meActive && "text-foreground")} dir="auto">
           {me.name.split(" ")[0]}
@@ -538,9 +546,10 @@ const RailView = memo(function RailView({
         const active = isActive(pathname, tab.href);
         const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
         const label = t(tab.label);
+        const holds = tab.href === "/settings" ? press : undefined;
         return (
           <Tooltip key={tab.href} text={label} side="end">
-          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
+          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={cn(RAIL_ITEM, holds && "[-webkit-touch-callout:none]")} {...holds}>
             {active && <motion.span layoutId="rail-pill" aria-hidden className="absolute inset-0 rounded-[18px] bg-foreground/[0.08]" transition={lensSpring} />}
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />
@@ -580,13 +589,16 @@ const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rathe
 
 function TabBar({ pathname }: { pathname: string }) {
   const { state } = useApp();
-  return <TabBarView pathname={pathname} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} />;
+  return <TabBarView pathname={pathname} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} me={state.me} />;
 }
 
-const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: { pathname: string; unread: number; showUpdates: boolean }) {
+const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me }: { pathname: string; unread: number; showUpdates: boolean; me: State["me"] }) {
   const requests = useRequests();
   const { t, format } = useI18n();
   const router = useAppRouter();
+  // Touch and hold Settings to switch accounts (accounts-store.tsx). With more than one account here, the tab shows whose this is.
+  const press = useAccountsPress();
+  const several = useOtherAccounts(me.id).count > 1;
   // Channels live in the Chats list on a phone (beside Communities), so the phone bar keeps five tabs.
   const tabs = railTabs(showUpdates).filter((tab) => tab.href !== "/channels");
   const reduce = useReduceMotion();
@@ -716,6 +728,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
+          const settings = tab.href === "/settings";
           return (
             <Link
               key={tab.href}
@@ -723,16 +736,17 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
               aria-current={active ? "page" : undefined}
               aria-label={badge > 0 ? badgeName(t, tab.href, t(tab.label), badge) : undefined}
               draggable={false}
+              {...(settings ? press : {})}
               onClick={(e) => {
                 // Tapping the tab you're already on takes its list back to the top, as a phone's tab bar does.
                 if (pathname !== tab.href) return;
                 e.preventDefault();
                 backToTop(still);
               }}
-              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast active:scale-[0.94]"
+              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast [-webkit-touch-callout:none] active:scale-[0.94]"
             >
               <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
-                <TabIcon tab={tab} active={active} />
+                {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
                 <PopBadge show={badge > 0} value={badge} quiet className="absolute! -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                   {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
                 </PopBadge>

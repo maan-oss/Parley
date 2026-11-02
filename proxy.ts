@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, sessionFromToken, userRow } from "@/lib/server/accounts";
+import { SESSION_COOKIE, SESSION_DAYS, cookieOptions, sessionFromToken, userRow } from "@/lib/server/accounts";
+import { WALLET_COOKIE, sessionsOf } from "@/lib/server/wallet-cookie";
 import { isOperator } from "@/lib/server/operators";
 import { one } from "@/lib/server/pg";
 
@@ -19,6 +20,19 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const session = token ? await sessionFromToken(token) : undefined;
+  const document = request.method === "GET" && !request.headers.get("rsc") && (request.headers.get("accept") ?? "").includes("text/html");
+
+  // The active account's session has ended (signed out elsewhere, or run out) while another account is still signed in on this
+  // browser (lib/server/wallet.ts): the page is asked for again as that account, with a real redirect.
+  if (!session && document && request.cookies.get(WALLET_COOKIE)?.value) {
+    const [next] = await sessionsOf(request.cookies.get(WALLET_COOKIE)?.value, undefined);
+    if (next) {
+      const res = NextResponse.redirect(request.nextUrl, 307);
+      const secure = request.headers.get("x-forwarded-proto") === "https" || process.env.PARLEY_SECURE_COOKIES === "1";
+      res.cookies.set(SESSION_COOKIE, next.token, cookieOptions(secure, SESSION_DAYS * 86_400));
+      return res;
+    }
+  }
 
   if (pathname === "/admin/reports" || pathname.startsWith("/admin/reports/")) {
     const handle = session ? (await userRow(session.user_id))?.handle : undefined;
@@ -26,9 +40,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Only a page the browser asks for in full gets the redirect. The app's own requests (its page refreshes and server
-  // actions) keep going to the layout, which answers them as before; a sign-out depends on that timing.
-  const document = request.method === "GET" && !request.headers.get("rsc") && (request.headers.get("accept") ?? "").includes("text/html");
+  // Only a page the browser asks for in full (`document`) gets the redirects below. The app's own requests (its page refreshes
+  // and server actions) keep going to the layout, which answers them as before; a sign-out depends on that timing.
 
   // The landing page at "/" is for people who are not signed in. Someone who is goes straight to their chats, with a real 307.
   // (The id test and the query are lib/server/guests.ts's, kept here so the proxy doesn't load the rest of the server.)

@@ -9,6 +9,7 @@
 // clears it all (lib/e2e/client.ts), as it clears the call backgrounds.
 
 import { stickerLook } from "./stickers";
+import { spaced } from "./account-space";
 
 const DB = "parley-stickers";
 const VERSION = 1;
@@ -48,7 +49,7 @@ let opening: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {
   if (opening) return opening;
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, VERSION);
+    const request = indexedDB.open(spaced(DB), VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
@@ -88,7 +89,7 @@ function finished(tx: IDBTransaction): Promise<void> {
 
 function readList(key: string): string[] {
   try {
-    const list: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    const list: unknown = JSON.parse(localStorage.getItem(spaced(key)) ?? "[]");
     return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -97,7 +98,7 @@ function readList(key: string): string[] {
 
 function writeList(key: string, list: string[]) {
   try {
-    localStorage.setItem(key, JSON.stringify(list));
+    localStorage.setItem(spaced(key), JSON.stringify(list));
   } catch {
     // Private windows and blocked storage: the list lasts this visit only.
   }
@@ -297,7 +298,7 @@ export async function favouriteSticker(meta: { sticker?: string; glyph?: string;
 export async function clearStickers(): Promise<void> {
   for (const key of [RECENT_KEY, FAVOURITES_KEY]) {
     try {
-      localStorage.removeItem(key);
+      localStorage.removeItem(spaced(key));
     } catch {
       // Nothing kept to remove.
     }

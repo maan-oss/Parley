@@ -1,7 +1,9 @@
 // The browser's own store for encryption: the device's keys, its sessions with other devices, the text it has
 // already read, and the keys of the files in messages. Kept in IndexedDB, which the service worker can read too
 // (public/sw-core.js decrypts media from the same database). If IndexedDB isn't there, it falls back to memory for
-// this visit: encrypted messages still work until the page is closed.
+// this visit: encrypted messages still work until the page is closed. Each account on this browser has a store of its own
+// (lib/account-space.ts).
+import { spaced } from "../account-space";
 
 const E2E_DB = "parley-e2e";
 const VERSION = 1;
@@ -21,7 +23,7 @@ class SealedError extends Error {}
 
 function open(): Promise<IDBDatabase> {
   dbPromise ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open(E2E_DB, VERSION);
+    const req = indexedDB.open(spaced(E2E_DB), VERSION);
     req.onupgradeneeded = () => {
       for (const name of STORES) if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
     };

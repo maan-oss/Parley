@@ -21,6 +21,7 @@ import {
   UserRoundPlus,
   UserRoundX,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -560,6 +561,7 @@ function TeenView({ link }: { link: FamilyLink }) {
     { icon: CircleUserRound, title: t("settings.family.teen.profile"), value: profile[rules.profile] },
     { icon: Megaphone, title: t("settings.family.teen.channels"), value: onOff(rules.channels) },
     { icon: Compass, title: t("settings.family.teen.meet"), value: onOff(rules.meet) },
+    { icon: UsersRound, title: t("settings.family.teen.accounts"), value: onOff(rules.accounts) },
     { icon: MoonStar, title: t("settings.family.teen.quiet"), value: rules.quiet ? quietSpan(locale, rules.quiet, t) : onOff(false) },
     { icon: ImageOff, title: t("settings.family.teen.media"), value: t("settings.family.teen.mediaValue") },
   ];
@@ -758,6 +760,7 @@ function TeenControls({ link }: { link: FamilyLink }) {
       <Group title={t("settings.family.parent.use", { name })}>
         <Row icon={Megaphone} title={t("settings.family.parent.channels")} subtitle={t("settings.family.parent.channelsSub")} chevron={false} trailing={<Switch checked={rules.channels} onChange={(v) => save({ channels: v })} label={t("settings.family.parent.channels")} />} />
         <Row icon={Compass} title={t("settings.family.parent.meet")} subtitle={t("settings.family.parent.meetSub")} chevron={false} trailing={<Switch checked={rules.meet} onChange={(v) => save({ meet: v })} label={t("settings.family.parent.meet")} />} />
+        <Row icon={UsersRound} title={t("settings.family.parent.accounts")} subtitle={t("settings.family.parent.accountsSub")} chevron={false} trailing={<Switch checked={rules.accounts} onChange={(v) => save({ accounts: v })} label={t("settings.family.parent.accounts")} />} />
       </Group>
       <Group title={t("settings.family.parent.profileGroup")}>
         <Row icon={CircleUserRound} title={t("settings.family.parent.profile")} subtitle={label(profile, rules.profile)} onClick={() => choose("profile")} />
