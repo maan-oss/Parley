@@ -355,4 +355,5 @@ export const ro: Translation<typeof en> = {
   "labels.none": "Nu aveți încă nicio etichetă. Creați una, apoi aplicați-o acestei conversații.",
   "labels.new": "Etichetă nouă",
   "labels.saved": "Etichete salvate",
+  "alert.forAccount": "{title} · {account}", // en
 };

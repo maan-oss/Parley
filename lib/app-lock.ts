@@ -1,7 +1,9 @@
 // App lock: a PIN that opens Parley on this device. It is separate from the chat-lock PIN (which lives on the server and
 // guards locked chats) and from the phone's own lock, which Parley doesn't read. The PIN is kept on this device only, as a
 // salted PBKDF2 hash in localStorage. It locks the screen; it doesn't encrypt anything. Wrong tries wait, as the chat lock's do.
+// Each account on this browser has its own lock (lib/account-space.ts): switching to a locked account asks for its PIN.
 import { failure, type Failure } from "./i18n/errors";
+import { spaced } from "./account-space";
 
 export const APP_LOCK_KEY = "parley.appLock";
 // How long Parley can be away before it asks for the PIN: right away, a minute, or five minutes.
@@ -48,7 +50,7 @@ async function derive(pin: string, salt: Uint8Array<ArrayBuffer>): Promise<strin
 // The stored lock, or null when there is none. A storage that can't be read (blocked, or a private window) means no lock.
 export function readAppLock(): AppLock | null {
   try {
-    const raw = window.localStorage.getItem(APP_LOCK_KEY);
+    const raw = window.localStorage.getItem(spaced(APP_LOCK_KEY));
     if (!raw) return null;
     const v = JSON.parse(raw) as Partial<AppLock>;
     if (typeof v.salt !== "string" || typeof v.hash !== "string") return null;
@@ -62,8 +64,8 @@ export function readAppLock(): AppLock | null {
 // Returns whether the write was kept, so turning the lock on says so when the browser won't keep it.
 function writeAppLock(lock: AppLock | null): boolean {
   try {
-    if (lock) window.localStorage.setItem(APP_LOCK_KEY, JSON.stringify(lock));
-    else window.localStorage.removeItem(APP_LOCK_KEY);
+    if (lock) window.localStorage.setItem(spaced(APP_LOCK_KEY), JSON.stringify(lock));
+    else window.localStorage.removeItem(spaced(APP_LOCK_KEY));
     return true;
   } catch {
     return false;

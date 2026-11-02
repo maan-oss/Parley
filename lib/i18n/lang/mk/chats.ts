@@ -341,4 +341,5 @@ export const mk: Translation<typeof en> = {
   "labels.none": "Сè уште немате етикети. Создајте една, па ставете ја на овој разговор.",
   "labels.new": "Нова етикета",
   "labels.saved": "Етикетите се зачувани",
+  "alert.forAccount": "{title} · {account}", // en
 };

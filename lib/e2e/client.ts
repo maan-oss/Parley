@@ -10,6 +10,7 @@ import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type
 import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
 import { clearDeviceCopy, unsealDeviceCopy } from "../device-store";
 import { forgetKeptScreens } from "../sw-client";
+import { knownAccounts, spaced } from "../account-space";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
@@ -33,7 +34,7 @@ export type Device = { deviceId: string; userId: string; curve25519: string; ed2
 let chain: Promise<unknown> = Promise.resolve();
 function exclusive<T>(work: () => Promise<T>): Promise<T> {
   const run: Promise<T> = chain.then(() => {
-    if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request("parley-e2e", () => work()) as Promise<T>;
+    if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request(spaced("parley-e2e"), () => work()) as Promise<T>;
     return work();
   });
   chain = run.catch(() => undefined);
@@ -198,8 +199,9 @@ export function forgetDevice(): Promise<void> {
   // Sealed at once, so nothing that is still decrypting can write after the wipe below.
   sealStore(true);
   // The copy of the account the app opens from (lib/device-store.ts), and the screens the service worker keeps for it, go
-  // at once: they don't wait for the encryption work below, and without them nothing of the account opens here again.
-  const copyGone = Promise.all([clearDeviceCopy().catch(() => {}), forgetKeptScreens().catch(() => {})]);
+  // at once: they don't wait for the encryption work below, and without them nothing of the account opens here again. Only
+  // this account's: other accounts signed in on this browser keep theirs (lib/account-space.ts).
+  const copyGone = Promise.all([clearDeviceCopy().catch(() => {}), forgetKeptScreens(knownAccounts().length <= 1).catch(() => {})]);
   return exclusive(async () => {
     identityCache = null;
     deviceCache.clear();

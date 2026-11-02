@@ -14,7 +14,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, answerCall, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall } from "@/app/actions";
+import { addToCall, admitAllWaiting, answerCall, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall, activeAccount } from "@/app/actions";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -28,6 +28,7 @@ import { newReactionKey } from "@/lib/e2e/reactions";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
+import { announceSpace, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
 import { BootShell } from "./boot-shell";
@@ -327,6 +328,25 @@ function postTyping(chatId: Id, kind: TypingKind | null): Promise<void> {
 // or this device's copy (lib/device-store.ts), already opened.
 type Source = "server" | "device";
 
+// The tabs' own screens. A page that loads into another account opens on the one it was on, or on Chats from anywhere deeper
+// (a chat of one account means nothing to another).
+const ROOT_SCREENS = ["/chats", "/updates", "/people", "/channels", "/calls", "/settings"];
+export function rootScreen(): string {
+  const path = typeof location === "undefined" ? "/chats" : location.pathname;
+  return ROOT_SCREENS.includes(path) ? path : "/chats";
+}
+
+// This browser's active account has changed under this page: another tab switched it, or this page's session ended while
+// another account here is still signed in (lib/server/wallet.ts). A page belongs to one account (lib/account-space.ts), so it
+// loads again into the one active now. False when there is none to go to: nobody is signed in here, or it is this page's own.
+async function followActiveAccount(): Promise<boolean> {
+  const now = await activeAccount().catch(() => null);
+  if (!now || now.id === pageAccount()) return false;
+  await announceSpace(now.id);
+  window.location.replace(rootScreen());
+  return true;
+}
+
 // The app's state for the screens. `initial` is the state the server sent with the page; null when this browser keeps a copy
 // on the device ((app)/layout.tsx), which is then drawn from at once, before anything is asked of the network. `expect` is
 // the signed-in account: a copy kept for anyone else is never shown, and is cleared. `keep={false}`: nothing is kept on the
@@ -366,6 +386,8 @@ function DeviceBoot({ expect, children }: { expect: string; children: ReactNode 
       setWaiting(true);
       try {
         const fresh = await fetchState();
+        // The page was drawn for one account and the browser has moved to another since (another tab switched it).
+        if (fresh.me.id !== expect) return void followActiveAccount();
         if (live) setBoot({ state: fresh, from: "server" });
       } catch {
         if (live && !signingOut()) router.replace("/welcome");
@@ -392,6 +414,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [router]);
   // The first screen is in the page: what shows from now on rises in as usual (first-draw.ts).
   useLayoutEffect(() => setDrawingFromDevice(false), []);
+  // The service worker learns which account is active as the app opens (its kept screens and files are that account's,
+  // lib/account-space.ts). Another tab switching this browser to another account loads this page again: it belongs to the
+  // account it was drawn for.
+  const meId = initial.me.id;
+  useEffect(() => {
+    if (!keep) return;
+    void announceSpace(meId);
+    return onAccountMoved(() => window.location.replace(rootScreen()));
+  }, [keep, meId]);
   const [state, dispatch] = useReducer(reduce, initial);
   const keepRef = useRef(keep);
   // Where this copy's messages stand for delta sync (lib/sync.ts). It moves with the state, in the same render, so the copy
@@ -710,6 +741,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       for (;;) {
         const before = changes.current;
         const fresh = await fetchState();
+        // Another tab switched this browser to another account: that account's state is never folded into this page.
+        if (fresh.me.id !== stateRef.current.me.id) return void followActiveAccount();
         const openedFresh = await openState(fresh);
         const opened = keepUnsent(drop ? openedFresh : keepLoadedHistory(openedFresh, stateRef.current), stateRef.current);
         if (changes.current === before) {
@@ -768,13 +801,16 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         await drained();
         if (!cursorRef.current) return resync();
         const before = changes.current;
-        const answer = await fetchDelta(cursorRef.current, haveOf(stateRef.current));
+        const answer = await fetchDelta(cursorRef.current, haveOf(stateRef.current), stateRef.current.me.id);
+        if (answer.kind === "moved") return void followActiveAccount();
         if (answer.kind === "signed-out") {
           // A guest's sync is always refused (app/api/sync/route.ts): the guest's session is still good, so it isn't over.
           if (stateRef.current.me.guest) return;
-          // The session is over: what this device keeps for it goes, as at sign-out.
+          // The session is over: what this device keeps for it goes, as at sign-out. Another account still signed in on this
+          // browser takes over; with none, the welcome screen.
           if (signingOut()) return;
           await clearDeviceCopy().catch(() => undefined);
+          if (await followActiveAccount()) return;
           routerRef.current.replace("/welcome");
           return;
         }
@@ -944,7 +980,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const showAlert = useCallback((title: string, body: string, tag: string, toned = false) => {
     if (typeof window === "undefined" || !document.hidden) return;
     if (!("Notification" in window) || Notification.permission !== "granted") return;
-    const n = new Notification(title, { body, tag, silent: toned || !stateRef.current.settings.notifications.sounds });
+    // With more than one account on this device, the alert says which one it is for, as their push alerts do.
+    const s = stateRef.current;
+    const named = knownAccounts().length > 1 ? t(s.settings.language, "chats.alert.forAccount", { title, account: `@${s.me.handle}` }) : title;
+    const n = new Notification(named, { body, tag, silent: toned || !s.settings.notifications.sounds });
     n.onclick = () => {
       window.focus();
       n.close();
@@ -1167,7 +1206,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
 
   useEffect(() => {
     const timers = typingTimers.current;
-    const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}`);
+    // `as`: the stream is only ever this page's account's (app/api/events/route.ts).
+    const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}&as=${encodeURIComponent(stateRef.current.me.id)}`);
     // Checks in with the server now and then, so a tab whose network dropped quietly is let go within about two minutes
     // (and reconnects by itself once it is back). Checks in at once when the tab comes back into view.
     const checkIn = () => {
@@ -1369,7 +1409,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
     };
     es.onerror = () => {
-      if (es.readyState === EventSource.CLOSED) return signingOut() ? undefined : router.replace("/welcome");
+      // Refused for good: the session is over, or the browser's active account is another one now. Another account signed in
+      // here takes over (followActiveAccount); with none, the welcome screen.
+      if (es.readyState === EventSource.CLOSED) {
+        if (signingOut()) return;
+        void followActiveAccount().then((moved) => {
+          if (!moved) router.replace("/welcome");
+        });
+        return;
+      }
       // Reconnecting by itself: the "Connecting…" bar shows until it's back.
       setStreamUp(false);
       linkUp.current = false;

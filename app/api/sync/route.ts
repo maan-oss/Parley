@@ -16,6 +16,10 @@ export async function POST(request: Request) {
   if (!fromOwnPage(request)) return new Response(null, { status: 403 });
   const session = await currentSession();
   if (!session || isGuestId(session.userId)) return new Response(null, { status: 401, headers: { "Cache-Control": "no-store" } });
+  // The account the page belongs to. Another tab may have switched this browser to another account since (lib/server/wallet.ts):
+  // that account's changes are never handed to a page of this one (409), which loads again instead.
+  const as = request.headers.get("x-parley-account");
+  if (as && as !== session.userId) return new Response(null, { status: 409, headers: { "Cache-Control": "no-store" } });
   if (!takeTurn(`sync:${session.userId}`, 120, 60_000)) return new Response(null, { status: 429, headers: { "Retry-After": "30" } });
   let body: { v?: unknown; cursor?: unknown; have?: unknown };
   try {

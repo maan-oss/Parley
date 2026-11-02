@@ -341,4 +341,5 @@ export const et: Translation<typeof en> = {
   "labels.none": "Teil pole veel ühtegi silti. Looge üks ja lisage see sellele vestlusele.",
   "labels.new": "Uus silt",
   "labels.saved": "Sildid salvestatud",
+  "alert.forAccount": "{title} · {account}", // en
 };

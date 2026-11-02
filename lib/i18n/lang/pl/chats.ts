@@ -377,4 +377,5 @@ export const pl: Translation<typeof en> = {
   "labels.none": "Nie masz jeszcze żadnych etykiet. Utwórz etykietę, a potem dodaj ją do tego czatu.",
   "labels.new": "Nowa etykieta",
   "labels.saved": "Zapisano etykiety",
+  "alert.forAccount": "{title} · {account}", // en
 };

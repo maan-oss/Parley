@@ -341,4 +341,5 @@ export const az: Translation<typeof en> = {
   "labels.none": "Hələ etiketiniz yoxdur. Etiket yaradın, sonra onu bu söhbətə əlavə edin.",
   "labels.new": "Yeni etiket",
   "labels.saved": "Etiketlər yadda saxlanıldı",
+  "alert.forAccount": "{title} · {account}", // en
 };

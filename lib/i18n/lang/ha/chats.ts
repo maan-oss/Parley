@@ -341,4 +341,5 @@ export const ha: Translation<typeof en> = {
   "labels.none": "Ba ku da wani lakabi tukuna. Ku ƙirƙiri ɗaya, sannan ku sanya shi a wannan hira.",
   "labels.new": "Sabon lakabi",
   "labels.saved": "An adana lakabi",
+  "alert.forAccount": "{title} · {account}", // en
 };

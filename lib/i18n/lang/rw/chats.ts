@@ -341,4 +341,5 @@ export const rw: Translation<typeof en> = {
   "labels.none": "Nta birango urabona. Kora ikirango, hanyuma ukishyire kuri iki kiganiro.",
   "labels.new": "Ikirango gishya",
   "labels.saved": "Ibirango byabitswe",
+  "alert.forAccount": "{title} · {account}", // en
 };

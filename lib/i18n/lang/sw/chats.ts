@@ -341,4 +341,5 @@ export const sw: Translation<typeof en> = {
   "labels.none": "Bado huna lebo yoyote. Tengeneza moja, kisha uiweke kwenye mazungumzo haya.",
   "labels.new": "Lebo mpya",
   "labels.saved": "Lebo zimehifadhiwa",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -341,4 +341,5 @@ export const ja: Translation<typeof en> = {
   "labels.none": "ラベルはまだありません。ラベルを作成して、このチャットに付けましょう。",
   "labels.new": "新しいラベル",
   "labels.saved": "ラベルを保存しました",
+  "alert.forAccount": "{title} · {account}", // en
 };

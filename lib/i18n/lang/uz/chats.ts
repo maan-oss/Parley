@@ -341,4 +341,5 @@ export const uz: Translation<typeof en> = {
   "labels.none": "Hali yorliqlaringiz yo‘q. Yorliq yarating, so‘ng uni shu suhbatga qo‘ying.",
   "labels.new": "Yangi yorliq",
   "labels.saved": "Yorliqlar saqlandi",
+  "alert.forAccount": "{title} · {account}", // en
 };

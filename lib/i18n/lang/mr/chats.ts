@@ -341,4 +341,5 @@ export const mr: Translation<typeof en> = {
   "labels.none": "तुमच्याकडे अजून कोणतेही लेबल नाही. एक तयार करा, मग ते या चॅटला लावा.",
   "labels.new": "नवीन लेबल",
   "labels.saved": "लेबल सेव्ह झाले",
+  "alert.forAccount": "{title} · {account}", // en
 };

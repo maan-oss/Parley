@@ -341,4 +341,5 @@ export const tr: Translation<typeof en> = {
   "labels.none": "Henüz etiketiniz yok. Bir etiket oluşturup bu sohbete ekleyin.",
   "labels.new": "Yeni etiket",
   "labels.saved": "Etiketler kaydedildi",
+  "alert.forAccount": "{title} · {account}", // en
 };

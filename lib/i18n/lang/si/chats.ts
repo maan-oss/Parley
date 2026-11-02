@@ -341,4 +341,5 @@ export const si: Translation<typeof en> = {
   "labels.none": "ඔබට තවම ලේබල නැත. එකක් සාදා, මෙම චැට් එකට යොදන්න.",
   "labels.new": "නව ලේබලය",
   "labels.saved": "ලේබල සුරැකිණි",
+  "alert.forAccount": "{title} · {account}", // en
 };

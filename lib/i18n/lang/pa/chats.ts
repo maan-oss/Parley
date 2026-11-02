@@ -341,4 +341,5 @@ export const pa: Translation<typeof en> = {
   "labels.none": "ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਕੋਈ ਲੇਬਲ ਨਹੀਂ ਹੈ। ਇੱਕ ਬਣਾਓ, ਫਿਰ ਉਸਨੂੰ ਇਸ ਚੈਟ ਉੱਤੇ ਲਾਓ।",
   "labels.new": "ਨਵਾਂ ਲੇਬਲ",
   "labels.saved": "ਲੇਬਲ ਸੇਵ ਹੋ ਗਏ",
+  "alert.forAccount": "{title} · {account}", // en
 };

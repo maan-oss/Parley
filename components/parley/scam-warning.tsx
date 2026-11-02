@@ -8,10 +8,11 @@ import { useApp } from "./provider";
 import { useT } from "./i18n";
 import { ReportSheet } from "./chat-controls";
 import { spring } from "./ui";
+import { spaced } from "@/lib/account-space";
 
 // "Trust this chat" is kept on this device only: a convenience, not part of the account. The warning comes back
-// on another browser, which is the safer way round.
-const trustKey = (chatId: string) => `parley:trusted:${chatId}`;
+// on another browser, which is the safer way round. Each account on this browser keeps its own (lib/account-space.ts).
+const trustKey = (chatId: string) => spaced(`parley:trusted:${chatId}`);
 
 function trustedHere(chatId: string): boolean {
   try {

@@ -377,4 +377,5 @@ export const sl: Translation<typeof en> = {
   "labels.none": "Oznak še nimate. Ustvarite eno in jo dodajte temu klepetu.",
   "labels.new": "Nova oznaka",
   "labels.saved": "Oznake shranjene",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -365,4 +365,5 @@ export const lt: Translation<typeof en> = {
   "labels.none": "Dar neturite etikečių. Sukurkite vieną ir pridėkite prie šio pokalbio.",
   "labels.new": "Nauja etiketė",
   "labels.saved": "Etiketės išsaugotos",
+  "alert.forAccount": "{title} · {account}", // en
 };

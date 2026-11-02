@@ -33,7 +33,46 @@ const ALWAYS = ["/e2e/olm.wasm", "/icon-192.png", "/icon.svg", "/manifest.webman
 // The app's own addresses, which open from a kept screen.
 const APP_PATH = /^\/(?:chats|people|calls|settings|updates|communities|starred|new|imports)(?:\/|$)/;
 
-const shellUrl = (path) => new URL(SHELL_PREFIX + path, self.location.origin).href;
+// ----- Which account is active -----
+//
+// Up to five accounts can be signed in on one browser (lib/account-space.ts). Each keeps its things under names of its own: the
+// plain names for the first account, "@<id>" on the end for each one added after it. The page writes which account is active,
+// and every account's suffix, into SPACE_CACHE before it loads into an account, so this worker opens that account's copy, its
+// kept screens, its files and its keys, and never another's. Without a record (one account, as before) the plain names are used.
+const SPACE_CACHE = "parley-space";
+const SPACE_URL = "/__parley-space";
+const NO_SPACE = { user: "", suffix: "", spaces: {} };
+let space = null;
+
+async function readSpace() {
+  const before = space;
+  try {
+    const hit = await caches.match(new URL(SPACE_URL, self.location.origin).href, { cacheName: SPACE_CACHE });
+    const value = hit ? await hit.json() : null;
+    space = value && typeof value.suffix === "string" && typeof value.user === "string" ? { ...value, spaces: value.spaces || {} } : NO_SPACE;
+  } catch {
+    space = NO_SPACE;
+  }
+  // Another account is active now: nothing opened for the one before is handed out again (the media below).
+  if (before && before.suffix !== space.suffix) forgetOpened();
+  return space;
+}
+
+function activeSpace() {
+  return space ? Promise.resolve(space) : readSpace();
+}
+
+// The suffix of one account's names, or null for an account the page hasn't told this worker about.
+function suffixOf(record, user) {
+  if (!user) return null;
+  const known = record.spaces[user];
+  if (typeof known === "string") return known;
+  if (user === record.user) return record.suffix;
+  // Nothing recorded at all: one account, under the plain names.
+  return record.user ? null : "";
+}
+
+const shellUrl = (path, suffix) => new URL(SHELL_PREFIX + suffix + path, self.location.origin).href;
 
 // The kept screen an address opens from: the chats screen for anything in the chats area, a tab's screen for that tab.
 function shellFor(pathname) {
@@ -43,11 +82,11 @@ function shellFor(pathname) {
 
 // Whether this device keeps a copy of the account (lib/device-store.ts). Without one, pages come from the network as
 // before, since a kept screen has nothing to draw.
-function hasCopy() {
+function hasCopy(suffix) {
   return new Promise((resolve) => {
     let req;
     try {
-      req = indexedDB.open("parley-device", 1);
+      req = indexedDB.open("parley-device" + suffix, 1);
     } catch {
       return resolve(false);
     }
@@ -75,8 +114,8 @@ function hasCopy() {
   });
 }
 
-// A screen as the server draws it for this device's copy, and the files it loads. Null when the server sent something else
-// (the sign-in page, for someone signed out).
+// A screen as the server draws it for this device's copy, the files it loads, and the account it was drawn for (the page says,
+// app/layout.tsx). Null when the server sent something else (the sign-in page, for someone signed out).
 async function fetchShell(path) {
   const res = await fetch(path, { headers: { "X-Parley-Shell": "1", Accept: "text/html" }, credentials: "same-origin", cache: "no-store" });
   if (!res.ok) return null;
@@ -84,7 +123,8 @@ async function fetchShell(path) {
   if (!html.includes('id="parley-shell"')) return null;
   const files = new Set();
   for (const m of html.matchAll(/\/_next\/static\/[A-Za-z0-9_\-./~%]+?\.(?:js|css|woff2)/g)) files.add(m[0]);
-  return { html, files: [...files] };
+  const account = /<meta name="parley-account" content="([^"]*)"/.exec(html)?.[1] ?? "";
+  return { html, files: [...files], account };
 }
 
 // Puts a file in `cache`: from any cache that already has it (the build before), or from the network.
@@ -109,20 +149,25 @@ async function keepAll(cache, urls, at = 4, strict = true) {
   await Promise.all(work);
 }
 
-// The screens of this build for the signed-in account, and what they load. Returns false when nobody is signed in.
+// The screens of this build for the signed-in account, and what they load. Returns false when nobody is signed in. Each screen
+// is kept under the suffix of the account it was drawn for, read from the screen itself, so a screen drawn as one account can
+// never open as another's, even if the active account changed while they were being fetched.
 async function keepShells(fresh) {
   if (!BUILD) return false;
   const cache = await caches.open(APP_CACHE);
-  if (!fresh && (await cache.match(shellUrl("/chats")))) return true;
+  const record = await readSpace();
+  if (!fresh && record.user && (await cache.match(shellUrl("/chats", record.suffix)))) return true;
   const shells = [];
   for (const path of SHELLS) {
     const shell = await fetchShell(path);
-    if (!shell) return false;
+    if (!shell || (shells.length && shell.account !== shells[0][1].account)) return false;
     shells.push([path, shell]);
   }
+  const suffix = suffixOf(record, shells[0][1].account);
+  if (suffix === null) return false;
   await keepAll(cache, [...new Set([...ALWAYS, ...shells.flatMap(([, s]) => s.files)])]);
   for (const [path, shell] of shells) {
-    await cache.put(shellUrl(path), new Response(shell.html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } }));
+    await cache.put(shellUrl(path, suffix), new Response(shell.html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } }));
   }
   return true;
 }
@@ -170,24 +215,26 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// A kept screen, as a fresh response.
-async function keptShell(path) {
+// A kept screen of one account, as a fresh response.
+async function keptShell(path, suffix) {
   if (!BUILD) return null;
   const cache = await caches.open(APP_CACHE);
-  return (await cache.match(shellUrl(path))) ?? null;
+  return (await cache.match(shellUrl(path, suffix))) ?? null;
 }
 
-// Opening a page of the app. With a copy of the account on this device, the app's screens open from here at once; the app
-// then asks the server only for what changed. Without one, or for any other page, the network as usual, falling back to a
-// kept screen when there is no network.
+// Opening a page of the app. With a copy of the active account on this device, the app's screens open from here at once; the
+// app then asks the server only for what changed. Without one, or for any other page, the network as usual, falling back to a
+// kept screen when there is no network. The active account is read afresh for every page opened: a switch writes it just
+// before the page loads.
 async function navigate(request, url) {
   const path = url.pathname;
-  const copy = await hasCopy();
+  const { suffix } = await readSpace();
+  const copy = await hasCopy(suffix);
   // The landing page is for people who aren't signed in: with a copy, Parley opens on the chats.
-  if (path === "/" && copy && (await keptShell("/chats"))) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
+  if (path === "/" && copy && (await keptShell("/chats", suffix))) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
   const shell = shellFor(path);
   if (copy && shell) {
-    const hit = await keptShell(shell);
+    const hit = await keptShell(shell, suffix);
     if (hit) return hit;
   }
   try {
@@ -196,10 +243,10 @@ async function navigate(request, url) {
     if (!APP_PATH.test(path) && path !== "/") throw err;
     // No network: the screen that fits, or the chats.
     if (shell) {
-      const hit = await keptShell(shell);
+      const hit = await keptShell(shell, suffix);
       if (hit) return hit;
     }
-    if (await keptShell("/chats")) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
+    if (await keptShell("/chats", suffix)) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
     throw err;
   }
 }
@@ -264,8 +311,18 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { title: "Parley", body: event.data ? event.data.text() : "" };
   }
+  // With more than one account on this device the server names the account in the title (lib/server/wallet.ts, forAccount);
+  // a sealed alert's own title is named here the same way.
+  const titleOf = (own) => (own && own.title ? (typeof data.forAccount === "string" ? `${own.title} · ${data.forAccount}` : own.title) : data.title || "Parley");
+  // A sealed alert's own address opens through /switch too, when the server's did (the alert is for one of several accounts).
+  const urlOf = (own) =>
+    own && own.url
+      ? typeof data.forAccount === "string" && typeof data.account === "string"
+        ? `/switch?to=${encodeURIComponent(data.account)}&next=${encodeURIComponent(own.url)}`
+        : own.url
+      : data.url || "/chats";
   const show = (own) =>
-    self.registration.showNotification((own && own.title) || data.title || "Parley", {
+    self.registration.showNotification(titleOf(own), {
       body: (own && own.body) || data.body || "",
       tag: data.tag || "parley",
       renotify: false,
@@ -276,18 +333,21 @@ self.addEventListener("push", (event) => {
       ...(Array.isArray(data.vibrate) && data.silent !== true ? { vibrate: data.vibrate } : {}),
       icon: "/icon-192.png",
       badge: "/icon-192.png",
-      data: { url: (own && own.url) || data.url || "/chats" },
+      data: { url: urlOf(own) },
     });
-  event.waitUntil(typeof data.sealed === "string" ? opened(data.sealed).then(show) : show(null));
+  event.waitUntil(typeof data.sealed === "string" ? opened(data.sealed, data.account).then(show) : show(null));
 });
 
 // A reminder's alert is sealed under the account's vault key by the device that set it (components/parley/reminders.tsx), so
-// the server never has its words. The key is in this browser's store (kept by lib/import/vault.ts as "vault:key"). Opens it to
-// { title, body, url }, or null when this browser can't: the plain words the server sent are shown then.
-async function opened(sealed) {
+// the server never has its words. The key is in this browser's store (kept by lib/import/vault.ts as "vault:key"): the store of
+// the account the alert is for, which may not be the active one. Opens it to { title, body, url }, or null when this browser
+// can't: the plain words the server sent are shown then.
+async function opened(sealed, account) {
   if (typeof sealed !== "string" || !sealed.includes(".")) return null;
   try {
-    const db = await openStore();
+    const record = await readSpace();
+    const known = typeof account === "string" ? suffixOf(record, account) : null;
+    const db = await openStore(known ?? record.suffix);
     const kept = await new Promise((resolve, reject) => {
       const get = db.transaction("plain", "readonly").objectStore("plain").get("vault:key");
       get.onsuccess = () => resolve(get.result);
@@ -314,11 +374,21 @@ async function opened(sealed) {
   }
 }
 
+// An alert for one of several accounts here opens through /switch, which makes that account active first (app/switch). When it
+// is the active account already, its page opens directly.
+async function alertUrl(url) {
+  if (!url.startsWith("/switch?")) return url;
+  const params = new URL(url, self.location.origin).searchParams;
+  const next = params.get("next") || "/chats";
+  const record = await readSpace();
+  return record.user && params.get("to") === record.user && next.startsWith("/") && !next.startsWith("//") ? next : url;
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/chats";
+  const raw = (event.notification.data && event.notification.data.url) || "/chats";
   event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+    Promise.all([alertUrl(raw), self.clients.matchAll({ type: "window", includeUncontrolled: true })]).then(([url, windows]) => {
       for (const w of windows) {
         if ("focus" in w) {
           w.focus();
@@ -352,6 +422,13 @@ const asking = new Map();
 const inflight = new Map();
 let cacheOpen = null;
 
+// What was opened for one account, forgotten when another becomes active.
+function forgetOpened() {
+  decrypted.clear();
+  checked.clear();
+  cacheOpen = null;
+}
+
 // The page asks for "forget" on sign-out, so files opened for the account that just left aren't held, and "drop" when it
 // takes files off this device (Manage storage). For the app itself (lib/sw-client.ts): "shells" once the account's copy is on
 // this device (again, `fresh`, after the language changes), "fill" for the rest of the build's code, "skip-waiting" to take
@@ -362,6 +439,10 @@ self.addEventListener("message", (event) => {
     decrypted.clear();
     checked.clear();
     cacheOpen = null;
+  } else if (d?.type === "space" && d.record && typeof d.record.suffix === "string") {
+    const before = space;
+    space = { user: String(d.record.user || ""), suffix: d.record.suffix, spaces: d.record.spaces || {} };
+    if (!before || before.suffix !== space.suffix) forgetOpened();
   } else if (d?.type === "drop" && Array.isArray(d.ids)) {
     for (const id of d.ids) {
       decrypted.delete(id);
@@ -378,9 +459,10 @@ self.addEventListener("message", (event) => {
   }
 });
 
-function openStore() {
+// One account's encryption store (lib/e2e/store.ts).
+function openStore(suffix) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(E2E_DB, 1);
+    const req = indexedDB.open(E2E_DB + suffix, 1);
     req.onupgradeneeded = () => {
       for (const name of ["kv", "sessions", "plain", "media"]) if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
     };
@@ -389,8 +471,9 @@ function openStore() {
   });
 }
 
+// A file's key, from the active account's store: the page asking is that account's.
 async function keyFor(id) {
-  const db = await openStore();
+  const db = await openStore((await activeSpace()).suffix);
   return new Promise((resolve, reject) => {
     const get = db.transaction("media", "readonly").objectStore("media").get(id);
     get.onsuccess = () => {
@@ -414,12 +497,16 @@ function keptUrl(id, part, bytes) {
   return new URL(bytes === undefined ? base : `${base}?b=${bytes}&t=${Date.now()}`, self.location.origin).href;
 }
 
-function mediaCache() {
-  if (typeof caches === "undefined") return Promise.resolve(null);
-  cacheOpen ??= caches.open(MEDIA_CACHE).catch(() => {
-    cacheOpen = null;
-    return null;
-  });
+// The active account's kept media (each account's is a cache of its own, as lib/media-cache.ts names it).
+async function mediaCache() {
+  if (typeof caches === "undefined") return null;
+  if (!cacheOpen) {
+    const { suffix } = await activeSpace();
+    cacheOpen ??= caches.open(MEDIA_CACHE + suffix).catch(() => {
+      cacheOpen = null;
+      return null;
+    });
+  }
   return cacheOpen;
 }
 

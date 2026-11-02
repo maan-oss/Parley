@@ -1157,4 +1157,34 @@ export const kn: Translation<typeof en> = {
   "strict.setUpTwoStep": "Set up", // en
   "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
   "strict.heldShortOn": "On while strict mode is on", // en
+  "home.signOutBodyOthers": "This device forgets this account’s chats and keys. Your other accounts here stay signed in.", // en
+  "accounts.title": "Accounts", // en
+  "accounts.switch": "Switch account", // en
+  "accounts.switchTo": "Switch to this account", // en
+  "accounts.add": "Add account", // en
+  "accounts.addSub": "Sign in or create one. Up to {max} on this device, and this one stays signed in.", // en
+  "accounts.addTitle": "Add account", // en
+  "accounts.inUse": "In use", // en
+  "accounts.unread_one": "{count} unread message", // en
+  "accounts.unread_other": "{count} unread messages", // en
+  "accounts.othersUnread_one": "{count} unread message in your other accounts", // en
+  "accounts.othersUnread_other": "{count} unread messages in your other accounts", // en
+  "accounts.more": "More for {name}", // en
+  "accounts.remove": "Remove from this device", // en
+  "accounts.removeTitle": "Remove {name} from this device?", // en
+  "accounts.removeBody": "This device forgets its chats, keys and app lock, and its alerts stop here. Nothing changes on your other devices, and you can add it again any time.", // en
+  "accounts.removeAction": "Remove", // en
+  "accounts.removed": "{name} removed from this device", // en
+  "accounts.signOutAll": "Sign out of all accounts", // en
+  "accounts.signOutAllTitle": "Sign out of all accounts?", // en
+  "accounts.signOutAllBody": "This device forgets every account’s chats and keys. You can sign in again any time.", // en
+  "accounts.signOutAllAction": "Sign out of all", // en
+  "accounts.note": "Alerts keep coming from every account, each one named. Each account keeps its own chats, keys, media and app lock here.", // en
+  "accounts.holdPhone": "Touch and hold Settings in the tab bar to switch at any time.", // en
+  "accounts.holdDesktop": "Right-click your photo in the sidebar to switch at any time.", // en
+  "accounts.switching": "Switching to {name}", // en
+  "accounts.inCall": "End the call before switching accounts.", // en
+  "family.teen.accounts": "Other accounts on this device", // en
+  "family.parent.accounts": "Other accounts", // en
+  "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
 };

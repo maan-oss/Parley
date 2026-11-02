@@ -6,7 +6,9 @@
 // Every GIF in them is kept whole, in IndexedDB ("parley-gifs"), as the file that is sent, so it sends again without
 // asking anyone. The lists are in localStorage, as ids: "g-<GIPHY id>" for a GIF from search, "m-<upload id>" for one kept
 // from a chat (so keeping it twice keeps it once), and a random id for one made here. Nothing here leaves the device.
-// Signing out of this browser clears it all (lib/e2e/client.ts).
+// Signing out of this browser clears it all (lib/e2e/client.ts). Each account on the browser keeps its own (lib/account-space.ts).
+
+import { spaced } from "./account-space";
 
 const DB = "parley-gifs";
 const VERSION = 1;
@@ -56,7 +58,7 @@ let opening: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {
   if (opening) return opening;
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, VERSION);
+    const request = indexedDB.open(spaced(DB), VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
@@ -87,7 +89,7 @@ function finished(tx: IDBTransaction): Promise<void> {
 
 function readList(key: string): string[] {
   try {
-    const list: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    const list: unknown = JSON.parse(localStorage.getItem(spaced(key)) ?? "[]");
     return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -96,7 +98,7 @@ function readList(key: string): string[] {
 
 function writeList(key: string, list: string[]) {
   try {
-    localStorage.setItem(key, JSON.stringify(list));
+    localStorage.setItem(spaced(key), JSON.stringify(list));
   } catch {
     // Private windows and blocked storage: the list lasts this visit only.
   }
@@ -295,7 +297,7 @@ export async function favouriteChatGif(meta: { src?: string; w?: number; h?: num
 export async function clearGifs(): Promise<void> {
   for (const key of [RECENT_KEY, FAVOURITES_KEY]) {
     try {
-      localStorage.removeItem(key);
+      localStorage.removeItem(spaced(key));
     } catch {
       // Nothing kept to remove.
     }

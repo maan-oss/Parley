@@ -350,4 +350,5 @@ export const ca: Translation<typeof en> = {
   "labels.none": "Encara no té cap etiqueta. Creï’n una i després posi-la en aquest xat.",
   "labels.new": "Etiqueta nova",
   "labels.saved": "Etiquetes desades",
+  "alert.forAccount": "{title} · {account}", // en
 };

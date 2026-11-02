@@ -341,4 +341,5 @@ export const zhCN: Translation<typeof en> = {
   "labels.none": "你还没有任何标签。先创建一个，再添加到此聊天。",
   "labels.new": "新建标签",
   "labels.saved": "标签已保存",
+  "alert.forAccount": "{title} · {account}", // en
 };

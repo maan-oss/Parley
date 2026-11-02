@@ -341,4 +341,5 @@ export const hu: Translation<typeof en> = {
   "labels.none": "Még nincsenek címkéi. Készítsen egyet, majd tegye rá erre a csevegésre.",
   "labels.new": "Új címke",
   "labels.saved": "Címkék mentve",
+  "alert.forAccount": "{title} · {account}", // en
 };

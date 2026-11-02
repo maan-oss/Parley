@@ -3,6 +3,7 @@ import { afterCommit, all, inTx, one, run, tx } from "./pg";
 import { isOnline } from "./bus";
 import { sendNative } from "./native-push";
 import { quietNow } from "./family-rules";
+import { forAccount, sharesDevice } from "./wallet";
 
 // Web Push: alerts that reach a person's device when Parley has no open tab for them.
 // Keys are generated once and kept in the database, unless the operator sets them in the environment.
@@ -84,14 +85,14 @@ export async function saveSubscription(userId: string, sessionId: string, sub: P
   if (host.protocol !== "https:" || host.port !== "" || host.username || host.password || sub.endpoint.length > 2048) return false;
   if (!PUSH_HOSTS.test(host.hostname)) return false;
   if (!BASE64URL.test(sub.p256dh) || !BASE64URL.test(sub.auth)) return false;
-  // An endpoint already saved for someone else is not taken over: it belongs to them until their session on that device
-  // ends (which removes the row, see push_subscriptions in db.ts). The save and the trim to the newest devices are one write.
+  // A browser has one endpoint whichever accounts are signed in on it (Settings → Accounts), so each account keeps its own row
+  // for it; another account's row is never taken over. Each row goes when its account's session on that browser ends (see
+  // push_subscriptions in db.ts). The save and the trim to the newest devices are one write.
   return tx(async () => {
     const out = await run(
       `INSERT INTO push_subscriptions (endpoint, user_id, session_id, p256dh, auth, created_at)
        VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(endpoint) DO UPDATE SET session_id = excluded.session_id, p256dh = excluded.p256dh, auth = excluded.auth
-         WHERE push_subscriptions.user_id = excluded.user_id`,
+       ON CONFLICT(endpoint, user_id) DO UPDATE SET session_id = excluded.session_id, p256dh = excluded.p256dh, auth = excluded.auth`,
       [sub.endpoint, userId, sessionId, sub.p256dh, sub.auth, Date.now()],
     );
     if (Number(out.changes) === 0) return false;
@@ -107,6 +108,10 @@ export async function saveSubscription(userId: string, sessionId: string, sub: P
 
 export async function deleteSubscription(userId: string, endpoint: string) {
   await run("DELETE FROM push_subscriptions WHERE endpoint = ? AND user_id = ?", [endpoint, userId]);
+}
+
+export async function hasSubscription(userId: string, endpoint: string): Promise<boolean> {
+  return !!(await one("SELECT 1 FROM push_subscriptions WHERE endpoint = ? AND user_id = ?", [endpoint, userId]));
 }
 
 // Sends to every saved device of one person. Skips people who have Parley open, since they see it in the app.
@@ -156,13 +161,16 @@ async function sendWeb(userId: string, payload: PushPayload): Promise<void> {
   }>("SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ?", [userId]);
   if (subs.length === 0) return;
   await configure();
-  const body = JSON.stringify(payload);
+  // Every alert names the account it is for, and the service worker knows whose store to open for a sealed one (sw-core.js).
+  const body = JSON.stringify({ ...payload, account: userId });
+  const shared = await sharesDevice("push_subscriptions", userId);
+  const sharedBody = shared.size ? JSON.stringify(await forAccount(userId, payload)) : body;
   await Promise.all(
     subs.map(async (s) => {
       try {
         // Every alert is high urgency: a push service holds a normal one back while the device sleeps, which is the delay people
         // see when Parley is closed. A ring lasts a minute; a message alert is kept an hour for a device that is offline.
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: payload.ring ? 60 : 60 * 60, urgency: "high" });
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, shared.has(s.endpoint) ? sharedBody : body, { TTL: payload.ring ? 60 : 60 * 60, urgency: "high" });
       } catch (err) {
         // The device has revoked permission or uninstalled: forget it.
         const code = (err as { statusCode?: number }).statusCode;

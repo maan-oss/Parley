@@ -341,4 +341,5 @@ export const fa: Translation<typeof en> = {
   "labels.none": "هنوز برچسبی ندارید. یکی بسازید و روی این گفتگو بگذارید.",
   "labels.new": "برچسب جدید",
   "labels.saved": "برچسب‌ها ذخیره شد",
+  "alert.forAccount": "{title} · {account}", // en
 };

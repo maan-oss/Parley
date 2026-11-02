@@ -341,4 +341,5 @@ export const ur: Translation<typeof en> = {
   "labels.none": "آپ کے پاس ابھی کوئی لیبل نہیں۔ ایک بنائیں، پھر اسے اس چیٹ پر لگائیں۔",
   "labels.new": "نیا لیبل",
   "labels.saved": "لیبلز محفوظ ہو گئے",
+  "alert.forAccount": "{title} · {account}", // en
 };

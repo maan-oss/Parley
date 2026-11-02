@@ -341,4 +341,5 @@ export const bn: Translation<typeof en> = {
   "labels.none": "আপনার এখনও কোনো লেবেল নেই। একটা তৈরি করুন, তারপর এই চ্যাটে দিন।",
   "labels.new": "নতুন লেবেল",
   "labels.saved": "লেবেল সেভ হয়েছে",
+  "alert.forAccount": "{title} · {account}", // en
 };

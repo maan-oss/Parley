@@ -341,4 +341,5 @@ export const bg: Translation<typeof en> = {
   "labels.none": "Все още нямате етикети. Създайте един и го добавете към този чат.",
   "labels.new": "Нов етикет",
   "labels.saved": "Етикетите са запазени",
+  "alert.forAccount": "{title} · {account}", // en
 };

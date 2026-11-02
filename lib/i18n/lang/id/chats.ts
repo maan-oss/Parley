@@ -341,4 +341,5 @@ export const id: Translation<typeof en> = {
   "labels.none": "Anda belum punya label. Buat satu, lalu pasang di chat ini.",
   "labels.new": "Label baru",
   "labels.saved": "Label disimpan",
+  "alert.forAccount": "{title} · {account}", // en
 };

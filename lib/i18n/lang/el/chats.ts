@@ -341,4 +341,5 @@ export const el: Translation<typeof en> = {
   "labels.none": "Δεν έχετε ακόμη ετικέτες. Φτιάξτε μία και βάλτε την σε αυτή τη συνομιλία.",
   "labels.new": "Νέα ετικέτα",
   "labels.saved": "Οι ετικέτες αποθηκεύτηκαν",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -341,4 +341,5 @@ export const af: Translation<typeof en> = {
   "labels.none": "U het nog geen etikette nie. Skep een en plaas dit dan op hierdie klets.",
   "labels.new": "Nuwe etiket",
   "labels.saved": "Etikette gestoor",
+  "alert.forAccount": "{title} · {account}", // en
 };

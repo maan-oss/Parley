@@ -341,4 +341,5 @@ export const th: Translation<typeof en> = {
   "labels.none": "คุณยังไม่มีป้ายกำกับ สร้างสักอัน แล้วติดกับแชทนี้",
   "labels.new": "ป้ายกำกับใหม่",
   "labels.saved": "บันทึกป้ายกำกับแล้ว",
+  "alert.forAccount": "{title} · {account}", // en
 };

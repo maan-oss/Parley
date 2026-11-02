@@ -31,14 +31,16 @@ export function haveOf(state: State): SyncHave {
   };
 }
 
-export type SyncAnswer = { kind: "delta"; delta: SyncDelta } | { kind: "signed-out" } | { kind: "failed" };
+// "moved": this browser's active account is another one now (another tab switched it, lib/account-space.ts).
+export type SyncAnswer = { kind: "delta"; delta: SyncDelta } | { kind: "signed-out" } | { kind: "moved" } | { kind: "failed" };
 
-// Asks the server for what changed. The list of hashes goes gzipped where the browser can make gzip.
-export async function fetchDelta(cursor: string, have: SyncHave): Promise<SyncAnswer> {
+// Asks the server for what changed. The list of hashes goes gzipped where the browser can make gzip. `as` is the account the
+// page belongs to: the server answers only for that one.
+export async function fetchDelta(cursor: string, have: SyncHave, as: string): Promise<SyncAnswer> {
   const body: SyncRequest = { v: SYNC_VERSION, cursor, have };
   const text = JSON.stringify(body);
   let payload: BodyInit = text;
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const headers: Record<string, string> = { "Content-Type": "application/json", "X-Parley-Account": as };
   if (typeof CompressionStream !== "undefined" && text.length > 2048) {
     try {
       payload = await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
@@ -54,6 +56,7 @@ export async function fetchDelta(cursor: string, have: SyncHave): Promise<SyncAn
     return { kind: "failed" };
   }
   if (res.status === 401) return { kind: "signed-out" };
+  if (res.status === 409) return { kind: "moved" };
   if (!res.ok) return { kind: "failed" };
   try {
     return { kind: "delta", delta: (await res.json()) as SyncDelta };

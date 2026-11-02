@@ -380,4 +380,5 @@ export const ga: Translation<typeof en> = {
   "labels.none": "Níl aon lipéad agat go fóill. Cruthaigh ceann agus cuir ar an gcomhrá seo é.",
   "labels.new": "Lipéad nua",
   "labels.saved": "Lipéid sábháilte",
+  "alert.forAccount": "{title} · {account}", // en
 };

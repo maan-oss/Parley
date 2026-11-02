@@ -455,4 +455,7 @@ export const ro: Translation<typeof en> = {
   "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
   "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
   "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
+  "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
+  "accounts.family": "Family rules don’t allow other accounts on this device.", // en
+  "accounts.notHere": "That account isn’t signed in on this device any more.", // en
 };

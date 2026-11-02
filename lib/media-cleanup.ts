@@ -8,6 +8,7 @@
 // and at once when the choice changes. This device remembers when it last ran and what it freed, for the line under the
 // setting. Each device does this for its own copies, so a phone short on space can clear more than a computer.
 import type { Id, MediaCleanup, State } from "./types";
+import { spaced } from "./account-space";
 import { CLEANUP_KEY, dropFromDevice, markFreed, mediaIdsOf, mediaOwners, readDevice } from "./media-cache";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -27,7 +28,7 @@ let last: CleanupRun | null | undefined;
 
 function read(): CleanupRun | null {
   try {
-    const raw = JSON.parse(globalThis.localStorage?.getItem(CLEANUP_KEY) ?? "null") as Partial<CleanupRun> | null;
+    const raw = JSON.parse(globalThis.localStorage?.getItem(spaced(CLEANUP_KEY)) ?? "null") as Partial<CleanupRun> | null;
     if (!raw || typeof raw.at !== "number" || typeof raw.freed !== "number" || typeof raw.files !== "number") return null;
     return { at: raw.at, freed: raw.freed, files: raw.files, choice: (raw.choice ?? "off") as MediaCleanup };
   } catch {
@@ -38,7 +39,7 @@ function read(): CleanupRun | null {
 function save(run: CleanupRun) {
   last = run;
   try {
-    globalThis.localStorage?.setItem(CLEANUP_KEY, JSON.stringify(run));
+    globalThis.localStorage?.setItem(spaced(CLEANUP_KEY), JSON.stringify(run));
   } catch {
     // Not remembered after a reload: it runs again next time, which removes nothing new.
   }
@@ -55,7 +56,7 @@ export function subscribeCleanup(listener: () => void): () => void {
   listeners.add(listener);
   // Another tab's run.
   const onStorage = (e: StorageEvent) => {
-    if (e.key !== CLEANUP_KEY) return;
+    if (e.key !== spaced(CLEANUP_KEY)) return;
     last = read();
     listener();
   };

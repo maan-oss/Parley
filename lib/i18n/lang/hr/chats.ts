@@ -359,4 +359,5 @@ export const hr: Translation<typeof en> = {
   "labels.none": "Još nemate nijednu oznaku. Napravite jednu pa je dodajte ovom razgovoru.",
   "labels.new": "Nova oznaka",
   "labels.saved": "Oznake spremljene",
+  "alert.forAccount": "{title} · {account}", // en
 };

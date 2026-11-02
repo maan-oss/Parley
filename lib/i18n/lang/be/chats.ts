@@ -375,4 +375,5 @@ export const be: Translation<typeof en> = {
   "labels.none": "У вас пакуль няма ярлыкоў. Стварыце ярлык і дадайце яго да гэтага чата.",
   "labels.new": "Новы ярлык",
   "labels.saved": "Ярлыкі захаваны",
+  "alert.forAccount": "{title} · {account}", // en
 };

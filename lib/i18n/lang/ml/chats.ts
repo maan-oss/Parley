@@ -341,4 +341,5 @@ export const ml: Translation<typeof en> = {
   "labels.none": "നിങ്ങൾക്ക് ഇതുവരെ ലേബലുകളൊന്നുമില്ല. ഒന്ന് ഉണ്ടാക്കിയ ശേഷം ഈ ചാറ്റിൽ ഇടുക.",
   "labels.new": "പുതിയ ലേബൽ",
   "labels.saved": "ലേബലുകൾ സേവ് ചെയ്തു",
+  "alert.forAccount": "{title} · {account}", // en
 };

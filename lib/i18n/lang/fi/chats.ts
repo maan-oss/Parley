@@ -341,4 +341,5 @@ export const fi: Translation<typeof en> = {
   "labels.none": "Teillä ei ole vielä yhtään tunnistetta. Luo yksi ja lisää se tälle keskustelulle.",
   "labels.new": "Uusi tunniste",
   "labels.saved": "Tunnisteet tallennettu",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -3,6 +3,7 @@
 // The chat list reads only the details of each chat, and a chat's messages load when it is opened.
 
 import type { ImportedMessage } from "./whatsapp";
+import { spaced } from "../account-space";
 
 const DB = "parley-imports";
 const VERSION = 1;
@@ -46,7 +47,7 @@ let opening: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {
   if (opening) return opening;
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, VERSION);
+    const request = indexedDB.open(spaced(DB), VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains("chats")) db.createObjectStore("chats", { keyPath: "id" });

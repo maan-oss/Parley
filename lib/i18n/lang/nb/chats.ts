@@ -341,4 +341,5 @@ export const nb: Translation<typeof en> = {
   "labels.none": "Du har ingen etiketter ennå. Lag en, og sett den på denne chatten.",
   "labels.new": "Ny etikett",
   "labels.saved": "Etiketter lagret",
+  "alert.forAccount": "{title} · {account}", // en
 };

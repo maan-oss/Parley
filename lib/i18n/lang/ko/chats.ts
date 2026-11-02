@@ -341,4 +341,5 @@ export const ko: Translation<typeof en> = {
   "labels.none": "아직 라벨이 없어요. 라벨을 만들어 이 채팅에 달아 보세요.",
   "labels.new": "새 라벨",
   "labels.saved": "라벨을 저장했어요",
+  "alert.forAccount": "{title} · {account}", // en
 };

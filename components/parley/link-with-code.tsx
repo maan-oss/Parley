@@ -240,6 +240,12 @@ export function LinkWithCode({ initialToken, onSignedIn, onBack }: { initialToke
       const res = await deviceLinkStatus().catch(() => ({ state: "waiting" as const }));
       if (!alive) return;
       if (res.state === "approved") return done.current();
+      // Allowed, but this browser can't take another account (its limit, or family rules): the reason says which.
+      if (res.state === "refused" && "problem" in res && res.problem) {
+        setWaiting(null);
+        setError(res.problem);
+        return;
+      }
       if (res.state === "waiting") {
         timer = window.setTimeout(() => void poll(), 1500);
         return;

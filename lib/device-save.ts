@@ -2,6 +2,7 @@
 // which is after it has drawn, so the first scripts a page needs don't carry it.
 import { SINGLE_KEYS } from "./sync";
 import { clearStores, copySealed, done, fresh, open, savedCopy, setCopyCookie, setSavedCopy, SCHEMA, type Head, type Layout } from "./device-store";
+import { pageAccount } from "./account-space";
 import type { Message, State } from "./types";
 
 // A chat's tail holds its newest messages. Once it passes TAIL_MAX, all but the newest TAIL_KEEP move into a chunk.
@@ -34,6 +35,10 @@ export function saveDeviceCopy(state: State, cursor: string, owner: string, now 
 
 async function saveNow(state: State, cursor: string, owner: string, now: number): Promise<void> {
   if (copySealed() || typeof indexedDB === "undefined") return;
+  // A page belongs to one account (lib/account-space.ts). A state of any other (a tab that hasn't yet reloaded after another
+  // tab switched account) is never written into this account's copy.
+  const page = pageAccount();
+  if (page && page !== owner) return;
   let s = savedCopy();
   if (!s || s.owner !== owner) {
     // A copy of another account (or none read yet) is replaced whole.

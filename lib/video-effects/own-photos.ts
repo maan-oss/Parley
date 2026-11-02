@@ -3,7 +3,9 @@
 // MAX_PHOTOS are kept; adding one more drops the oldest. They are never uploaded: the call sends only the picture made
 // with them. Signing out of this browser clears them, with everything else it has read (lib/e2e/client.ts).
 //
-// Only IndexedDB here, nothing of the effects engine, so the tray and the sign-out code can import it cheaply.
+// Only IndexedDB here, nothing of the effects engine, so the tray and the sign-out code can import it cheaply. Each account on
+// this browser keeps its own (lib/account-space.ts).
+import { spaced } from "../account-space";
 
 const DB = "parley-call-backgrounds";
 const VERSION = 1;
@@ -22,7 +24,7 @@ let opening: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {
   if (opening) return opening;
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, VERSION);
+    const request = indexedDB.open(spaced(DB), VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });

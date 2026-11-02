@@ -341,4 +341,5 @@ export const te: Translation<typeof en> = {
   "labels.none": "మీకు ఇంకా లేబుల్‌లు లేవు. ఒకటి తయారు చేసి, ఈ చాట్‌కు పెట్టండి.",
   "labels.new": "కొత్త లేబుల్",
   "labels.saved": "లేబుల్‌లు సేవ్ అయ్యాయి",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -341,4 +341,5 @@ export const gu: Translation<typeof en> = {
   "labels.none": "તમારી પાસે હજી કોઈ લેબલ નથી. એક બનાવો, પછી તેને આ ચૅટ પર લગાવો.",
   "labels.new": "નવું લેબલ",
   "labels.saved": "લેબલ સાચવ્યા",
+  "alert.forAccount": "{title} · {account}", // en
 };

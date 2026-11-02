@@ -19,15 +19,21 @@ export async function accountLanguage(userId: string): Promise<Lang> {
 // The root layout uses them for <html lang dir class> and the first paint, so nothing flashes in English, left to right, or
 // in the other theme first. Worked out once per request, however many places ask (the layout, its metadata and its
 // viewport all do), from one read of the account.
-const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode }> => {
+const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; userId: string | null }> => {
   const userId = await currentUserId();
   const jar = await cookies();
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
-  if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme };
+  if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, userId };
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
   const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown } | null }).settings : undefined;
-  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme };
+  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme, userId };
 });
+
+// The account this request is drawn for, from the same read: the root layout writes it into the page, so everything the page
+// keeps on the device goes under that account's names (lib/account-space.ts).
+export async function requestAccount(): Promise<string | null> {
+  return (await requestLook()).userId;
+}
 
 export async function requestLanguage(): Promise<Lang> {
   return (await requestLook()).lang;

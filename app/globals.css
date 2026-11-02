@@ -1464,3 +1464,62 @@ html[data-reduce-motion="true"] .doc-shimmer {
 .pdf-text[data-main-rotation="270"] {
   transform: rotate(270deg) translateX(-100%);
 }
+
+/* An account switch across the page load (lib/switch-veil.ts): the page arriving from it starts under the veil the page that
+   left ended on, the background with the account's photo and name in the middle, until its own veil takes over and lifts
+   (components/parley/switch-veil.tsx). If that never happens, the veil fades by itself after a few seconds. */
+html[data-switching]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: var(--background);
+  pointer-events: none;
+  animation: switch-veil-out 220ms ease-out 5s forwards;
+}
+html[data-switching]::before {
+  content: attr(data-switch-initials);
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline-start: calc(50% - 44px);
+  top: calc(50% - 63px);
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 9999px;
+  background: var(--switch-face);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 600;
+  box-shadow: 0 22px 44px -20px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  animation: switch-veil-out 220ms ease-out 5s forwards;
+}
+html[data-switching] body::after {
+  content: var(--switch-name);
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline: 16px;
+  top: calc(50% + 39px);
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  animation: switch-veil-out 220ms ease-out 5s forwards;
+}
+@keyframes switch-veil-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Reduced motion shortens every animation to nothing; the veil's name keeps its wait, as the veil itself does. */
+html[data-switching][data-reduce-motion="true"] body::after {
+  animation-duration: 220ms !important;
+  animation-delay: 5s !important;
+}

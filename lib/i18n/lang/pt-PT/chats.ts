@@ -350,4 +350,5 @@ export const ptPT: Translation<typeof en> = {
   "labels.none": "Ainda não tem etiquetas. Crie uma e depois aplique-a a esta conversa.",
   "labels.new": "Nova etiqueta",
   "labels.saved": "Etiquetas guardadas",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -341,4 +341,5 @@ export const zhTW: Translation<typeof en> = {
   "labels.none": "你還沒有任何標籤。先建立一個，再套用到此聊天。",
   "labels.new": "新增標籤",
   "labels.saved": "已儲存標籤",
+  "alert.forAccount": "{title} · {account}", // en
 };

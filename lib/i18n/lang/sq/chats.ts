@@ -341,4 +341,5 @@ export const sq: Translation<typeof en> = {
   "labels.none": "Nuk keni ende asnjë etiketë. Krijoni një dhe vendoseni te kjo bisedë.",
   "labels.new": "Etiketë e re",
   "labels.saved": "Etiketat u ruajtën",
+  "alert.forAccount": "{title} · {account}", // en
 };

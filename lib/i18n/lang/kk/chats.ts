@@ -341,4 +341,5 @@ export const kk: Translation<typeof en> = {
   "labels.none": "Әлі жапсырмаңыз жоқ. Жапсырма жасап, оны осы чатқа қойыңыз.",
   "labels.new": "Жаңа жапсырма",
   "labels.saved": "Жапсырмалар сақталды",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -356,4 +356,5 @@ export const lv: Translation<typeof en> = {
   "labels.none": "Jums vēl nav etiķešu. Izveidojiet vienu un piešķiriet to šai tērzēšanai.",
   "labels.new": "Jauna etiķete",
   "labels.saved": "Etiķetes saglabātas",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -211,6 +211,8 @@ export const en = {
   "alert.newMessage": "New message",
   "alert.mentioned": "{name} mentioned you in {chat}",
   "alert.fromSender": "{name}: {text}",
+  // An alert on a phone or browser where more than one account is signed in: which account it is for ({account} is "@ada").
+  "alert.forAccount": "{title} · {account}",
   "refreshed": "Up to date",
   "search.archived": "Search archived chats",
   "search.messages": "Messages",

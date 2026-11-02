@@ -341,4 +341,5 @@ export const kn: Translation<typeof en> = {
   "labels.none": "ನಿಮಗೆ ಇನ್ನೂ ಲೇಬಲ್‌ಗಳಿಲ್ಲ. ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಈ ಚಾಟ್‌ಗೆ ಹಾಕಿ.",
   "labels.new": "ಹೊಸ ಲೇಬಲ್",
   "labels.saved": "ಲೇಬಲ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
+  "alert.forAccount": "{title} · {account}", // en
 };

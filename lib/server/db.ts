@@ -203,13 +203,17 @@ export const SCHEMA = `
     PRIMARY KEY (user_id, blocked_id)
   );
 
+  -- One row per browser endpoint and account: a browser with more than one account signed in (lib/server/wallet.ts) has one
+  -- endpoint, kept for each account that wants its alerts. Tables made before that were keyed by the endpoint alone; the block
+  -- after native_push below moves them to this key.
   CREATE TABLE IF NOT EXISTS push_subscriptions (
-    endpoint TEXT PRIMARY KEY,
+    endpoint TEXT NOT NULL,
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
     p256dh TEXT NOT NULL,
     auth TEXT NOT NULL,
-    created_at BIGINT NOT NULL
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (endpoint, user_id)
   );
   CREATE INDEX IF NOT EXISTS push_user ON push_subscriptions(user_id);
 
@@ -593,14 +597,36 @@ export const SCHEMA = `
   ALTER TABLE media_parts ALTER COLUMN data DROP NOT NULL;
 
   -- Native app push tokens (lib/server/native-push.ts): one row per app install that signed in, tied to its session.
+  -- One row per app install's token and account, as push_subscriptions above.
   CREATE TABLE IF NOT EXISTS native_push (
-    token TEXT PRIMARY KEY,
+    token TEXT NOT NULL,
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
     platform TEXT NOT NULL,
-    created_at BIGINT NOT NULL
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (token, user_id)
   );
   CREATE INDEX IF NOT EXISTS native_push_user ON native_push(user_id);
+
+  -- push_subscriptions and native_push made keyed by the endpoint (or token) alone move to the key above, keeping every row.
+  -- Checked again under the table's lock, so two servers starting at once move it once.
+  DO $$
+  DECLARE
+    t TEXT;
+    k TEXT;
+    pk TEXT;
+  BEGIN
+    FOREACH t IN ARRAY ARRAY['push_subscriptions', 'native_push'] LOOP
+      k := CASE WHEN t = 'push_subscriptions' THEN 'endpoint' ELSE 'token' END;
+      IF (SELECT array_length(conkey, 1) FROM pg_constraint WHERE conrelid = t::regclass AND contype = 'p') = 1 THEN
+        EXECUTE format('LOCK TABLE %I IN ACCESS EXCLUSIVE MODE', t);
+        SELECT conname INTO pk FROM pg_constraint WHERE conrelid = t::regclass AND contype = 'p' AND array_length(conkey, 1) = 1;
+        IF pk IS NOT NULL THEN
+          EXECUTE format('ALTER TABLE %I DROP CONSTRAINT %I, ADD PRIMARY KEY (%I, user_id)', t, pk, k);
+        END IF;
+      END IF;
+    END LOOP;
+  END $$;
 
   -- Earlier messages for a new device (lib/server/history.ts).
   CREATE TABLE IF NOT EXISTS history_requests (

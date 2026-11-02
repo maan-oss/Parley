@@ -100,7 +100,8 @@ import {
   type GroupStart,
 } from "@/lib/server/calls";
 import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdrawLink, type LinkCode } from "@/lib/server/device-link";
-import { deleteSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
+import { deleteSubscription, hasSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
+import { MAX_ACCOUNTS, activateHeld, addRefusal, adoptSession, deviceAccounts, mayJoin, removeAllHeld, removeHeld, settleActive, type DeviceAccount } from "@/lib/server/wallet";
 import { saveNativeToken } from "@/lib/server/native-push";
 import { grantStatusKey as grantStatusKeyEngine, statusContactsFor } from "@/lib/server/statuses";
 import { previewForSend } from "@/lib/server/link-preview";
@@ -139,10 +140,14 @@ import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
 export type Result<T = object> = ({ ok: true } & T) | Failure;
 
+// Signs this browser in. The account joins the others signed in here (lib/server/wallet.ts) and becomes the active one; an
+// account that is signed in here already becomes active with the session it has. A guest's session stands alone.
 async function startSession(userId: string) {
+  if (!isGuestId(userId) && (await activateHeld(userId))) return;
   const device = deviceLabel((await headers()).get("user-agent") ?? "");
   const token = await createSession(userId, device);
-  (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
+  if (isGuestId(userId)) (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
+  else await adoptSession(token, userId);
 }
 
 // The signed-in person, for everything a Parley account does. A guest (someone in a call through a link, without an
@@ -249,6 +254,9 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (phone === "invalid") return failure("auth.phoneInvalid");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
   if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
+  // Made beside the accounts already signed in here: refused past the limit, or when family rules keep this device to one.
+  const refused = await mayJoin(null);
+  if (refused) return refused;
 
   const id = `u_${crypto.randomUUID()}`;
   const recoveryCode = newRecoveryCode();
@@ -283,6 +291,8 @@ export async function signIn(input: { handle: string; password: string; code?: s
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
   if (!row || !(await verifyPassword(input.password, row.password_hash))) return failure("auth.mismatch");
+  const refused = await mayJoin(row.id);
+  if (refused) return refused;
   if (row.totp_enabled) {
     if (!input.code) return { ok: true, needsCode: true };
     if (!(await spendTotp(row.id, row.totp_secret, input.code))) return failure("auth.codeWrong");
@@ -302,6 +312,8 @@ export async function recoverAccount(input: { handle: string; recoveryCode: stri
   const row = await userRowByHandle(handle);
   if (!row || row.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const refused = await mayJoin(row.id);
+  if (refused) return refused;
   const passwordHash = await hashPassword(input.password);
   const recoveryCode = newRecoveryCode();
   const ended = await tx<string[] | Failure>(async () => {
@@ -321,13 +333,57 @@ export async function recoverAccount(input: { handle: string; recoveryCode: stri
   return { ok: true, recoveryCode };
 }
 
-export async function signOut(): Promise<void> {
+// Signs the active account out of this browser. Another account still signed in here becomes the active one (`next`); with
+// none, the browser is signed out.
+export async function signOut(): Promise<{ next: string | null }> {
   const session = await currentSession();
-  if (session) {
-    await run("DELETE FROM sessions WHERE id = ?", [session.sessionId]);
-    await dropSessions([session.sessionId]);
+  if (!session || isGuestId(session.userId)) {
+    if (session) {
+      await run("DELETE FROM sessions WHERE id = ?", [session.sessionId]);
+      await dropSessions([session.sessionId]);
+    }
+    (await cookies()).delete(SESSION_COOKIE);
+    return { next: await settleActive() };
   }
-  (await cookies()).delete(SESSION_COOKIE);
+  return { next: (await removeHeld(session.userId)).next };
+}
+
+// ----- More than one account on this browser (lib/server/wallet.ts) -----
+
+// The accounts signed in here, for the Accounts sheet, and why another can't be added (null when it can).
+export async function accountsHere(): Promise<{ accounts: DeviceAccount[]; addRefused: Failure | null; max: number }> {
+  if (!(await requireUser())) return { accounts: [], addRefused: null, max: MAX_ACCOUNTS };
+  const accounts = await deviceAccounts();
+  return { accounts, addRefused: await addRefusal(), max: MAX_ACCOUNTS };
+}
+
+// Makes another account signed in here the active one. Every action after this acts as that account.
+export async function switchAccount(userId: string): Promise<Result> {
+  if (typeof userId !== "string" || !(await activateHeld(userId))) return failure("accounts.notHere");
+  return { ok: true };
+}
+
+// Takes one account off this browser: its session ends, and so do its alerts here. `next` is the account active afterwards
+// (the same one, unless the one removed was active), or null when nobody is left.
+export async function removeAccountHere(userId: string): Promise<Result<{ next: string | null }>> {
+  if (!(await requireUser()) || typeof userId !== "string") return failure("session.signInAgain");
+  const out = await removeHeld(userId);
+  if (!out.removed) return failure("accounts.notHere");
+  return { ok: true, next: out.next };
+}
+
+// Signs every account on this browser out.
+export async function signOutAllHere(): Promise<Result> {
+  await removeAllHeld();
+  return { ok: true };
+}
+
+// The account active on this browser now, once a session that has ended has given way to the next account here. The page
+// asks when it may be out of step: after a sign-in or a switch, or when its stream or its sync was refused.
+export async function activeAccount(): Promise<{ id: string; name: string; handle: string; hue: number; photo: string } | null> {
+  const id = await settleActive();
+  const row = id ? await userRow(id) : undefined;
+  return row ? { id: row.id, name: row.name, handle: row.handle, hue: row.hue, photo: row.photo ? `/media/${row.photo}` : "" } : null;
 }
 
 export async function changePassword(input: { current: string; next: string }): Promise<Result> {
@@ -439,8 +495,14 @@ export async function decideDeviceLink(id: string, allow: boolean): Promise<Resu
 
 // On the new browser: use a typed code or a scanned QR token, then wait for the other device to decide.
 // The browser's secret for waiting is an httpOnly cookie, so the page's scripts never see it.
+// A browser that is signed in already can use a code to add another account (Settings → Accounts), within the limit.
 export async function claimDeviceLink(input: { code?: string; token?: string }): Promise<Result<{ device: string; decideBy: number }>> {
-  if (await currentUserId()) return failure("device.alreadySignedIn");
+  const signedIn = await currentUserId();
+  if (signedIn && isGuestId(signedIn)) return failure("device.alreadySignedIn");
+  if (signedIn) {
+    const refused = await mayJoin(null);
+    if (refused) return refused;
+  }
   const h = await headers();
   const source = clientAddress(h);
   const out = await claimLink({ code: input?.code, token: input?.token }, h.get("user-agent") ?? "", source);
@@ -449,10 +511,11 @@ export async function claimDeviceLink(input: { code?: string; token?: string }):
   return { ok: true, device: out.device, decideBy: out.decideBy };
 }
 
-type DeviceLinkState = "waiting" | "approved" | "denied" | "expired" | "cancelled" | "gone";
+type DeviceLinkState = "waiting" | "approved" | "denied" | "expired" | "cancelled" | "gone" | "refused";
 
-// How the new browser's request stands. Once it's allowed, this makes the new browser's own session.
-export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; decideBy?: number }> {
+// How the new browser's request stands. Once it's allowed, this makes the new browser's own session, beside any other account
+// signed in here (`refused`, with the reason, when the limit or family rules keep it out).
+export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; decideBy?: number; problem?: Failure }> {
   const jar = await cookies();
   const secret = jar.get(LINK_COOKIE)?.value;
   if (!secret) return { state: "gone" };
@@ -460,9 +523,10 @@ export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; deci
   if (out.state === "waiting") return out;
   jar.delete(LINK_COOKIE);
   if (out.state !== "approved") return { state: out.state };
+  const refused = await mayJoin(out.userId);
+  if (refused) return { state: "refused", problem: refused };
   const device = deviceLabel((await headers()).get("user-agent") ?? "");
-  const token = await createSession(out.userId, device);
-  jar.set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
+  if (!(await activateHeld(out.userId))) await adoptSession(await createSession(out.userId, device), out.userId);
   await rememberLanguage(await accountLanguage(out.userId));
   linked(out.userId, out.id, device);
   return { state: "approved" };
@@ -522,6 +586,8 @@ export async function passkeySignInOptions(): Promise<Result<{ options: PublicKe
 export async function passkeySignIn(response: AuthenticationResponseJSON, language?: string): Promise<Result> {
   const userId = await finishSignIn(response);
   if (!userId) return failure("passkey.signInFailed");
+  const refused = await mayJoin(userId);
+  if (refused) return refused;
   await startSession(userId);
   await settleLanguage(userId, language);
   return { ok: true };
@@ -542,7 +608,7 @@ export async function removeDevice(sessionId: string): Promise<Result> {
   return { ok: true };
 }
 
-export async function deleteAccount(password: string): Promise<Result> {
+export async function deleteAccount(password: string): Promise<Result<{ next: string | null }>> {
   const userId = await requireUser();
   if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");
   const row = await userRow(userId);
@@ -585,8 +651,8 @@ export async function deleteAccount(password: string): Promise<Result> {
     return ids;
   });
   await dropSessions(sessionIds);
-  (await cookies()).delete(SESSION_COOKIE);
-  return { ok: true };
+  // Its session here has gone with it: another account signed in on this browser becomes the active one, if there is one.
+  return { ok: true, next: await settleActive() };
 }
 
 // ----- Username -----
@@ -1350,6 +1416,13 @@ export async function removePushSubscription(endpoint: string): Promise<Result> 
   return { ok: true };
 }
 
+// Whether the active account gets this browser's alerts. With more than one account here the browser's subscription can be
+// another account's (components/parley/push.ts).
+export async function hasPushSubscription(endpoint: string): Promise<boolean> {
+  const userId = await requireUser();
+  return !!userId && typeof endpoint === "string" && (await hasSubscription(userId, endpoint));
+}
+
 // Native apps (Capacitor): this app install's push token, for alerts while the app is closed (lib/server/native-push.ts).
 export async function registerNativePush(platform: string, token: string): Promise<Result> {
   const session = await currentSession();
@@ -1360,7 +1433,9 @@ export async function registerNativePush(platform: string, token: string): Promi
   return { ok: true };
 }
 
+// Whether this browser is signed in. An active session that has ended gives way to another account signed in here first.
 export async function accountStatus(): Promise<{ signedIn: boolean; handle: string | null }> {
+  await settleActive();
   const userId = await requireUser();
   const row = userId ? await userRow(userId) : undefined;
   return { signedIn: !!row, handle: row?.handle ?? null };

@@ -341,4 +341,5 @@ export const lo: Translation<typeof en> = {
   "labels.none": "ທ່ານຍັງບໍ່ມີປ້າຍກຳກັບ. ສ້າງໜຶ່ງອັນ, ແລ້ວຕິດໃສ່ແຊັດນີ້.",
   "labels.new": "ປ້າຍກຳກັບໃໝ່",
   "labels.saved": "ບັນທຶກປ້າຍກຳກັບແລ້ວ",
+  "alert.forAccount": "{title} · {account}", // en
 };

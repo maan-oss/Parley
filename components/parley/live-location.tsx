@@ -10,6 +10,7 @@ import type { Message, State } from "@/lib/types";
 import { useAppRouter } from "./app-nav";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
+import { spaced } from "@/lib/account-space";
 
 // Live location, on the sharing device. The device that started a share keeps sending its position: at most every 15
 // seconds, when it has moved, or once a minute to show it's still live. It stops at the share's end time, or when the
@@ -30,7 +31,7 @@ const HEARTBEAT_MS = 60_000;
 
 function readList(key: string): string[] {
   try {
-    const raw = JSON.parse(globalThis.localStorage?.getItem(key) ?? "[]");
+    const raw = JSON.parse(globalThis.localStorage?.getItem(spaced(key)) ?? "[]");
     return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -39,7 +40,7 @@ function readList(key: string): string[] {
 
 function writeList(key: string, ids: string[]) {
   try {
-    globalThis.localStorage?.setItem(key, JSON.stringify(ids.slice(-20)));
+    globalThis.localStorage?.setItem(spaced(key), JSON.stringify(ids.slice(-20)));
   } catch {
     // Not remembered after a reload; this page still shares until it closes.
   }

@@ -14,6 +14,7 @@
 // The Archive screen reads it through useSyncExternalStore (subscribeArchive, archiveSnapshot).
 
 import type { Status, StatusMeta } from "./types";
+import { spaced } from "./account-space";
 
 const DB = "parley-status-archive";
 const VERSION = 1;
@@ -52,7 +53,7 @@ let opening: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {
   if (opening) return opening;
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, VERSION);
+    const request = indexedDB.open(spaced(DB), VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
@@ -94,7 +95,7 @@ const switchListeners = new Set<() => void>();
 
 export function archiveOn(): boolean {
   try {
-    return localStorage.getItem(SWITCH_KEY) !== "off";
+    return localStorage.getItem(spaced(SWITCH_KEY)) !== "off";
   } catch {
     return true;
   }
@@ -102,8 +103,8 @@ export function archiveOn(): boolean {
 
 export function setArchiveOn(on: boolean) {
   try {
-    if (on) localStorage.removeItem(SWITCH_KEY);
-    else localStorage.setItem(SWITCH_KEY, "off");
+    if (on) localStorage.removeItem(spaced(SWITCH_KEY));
+    else localStorage.setItem(spaced(SWITCH_KEY), "off");
   } catch {
     // Blocked storage: the choice lasts this visit only, which the snapshot below still follows.
   }
@@ -341,7 +342,7 @@ export async function clearStatusArchive(): Promise<void> {
   started = null;
   owner = null;
   try {
-    localStorage.removeItem(SWITCH_KEY);
+    localStorage.removeItem(spaced(SWITCH_KEY));
   } catch {
     // Nothing kept to remove.
   }

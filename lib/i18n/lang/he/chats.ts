@@ -350,4 +350,5 @@ export const he: Translation<typeof en> = {
   "labels.none": "עדיין אין לך תוויות. צור תווית ואז הוסף אותה לצ'אט הזה.",
   "labels.new": "תווית חדשה",
   "labels.saved": "התוויות נשמרו",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -367,4 +367,5 @@ export const ru: Translation<typeof en> = {
   "labels.none": "У вас пока нет ярлыков. Создайте ярлык и добавьте его к этому чату.",
   "labels.new": "Новый ярлык",
   "labels.saved": "Ярлыки сохранены",
+  "alert.forAccount": "{title} · {account}", // en
 };

@@ -354,4 +354,5 @@ export const sr: Translation<typeof en> = {
   "labels.none": "Još nemate nijednu etiketu. Napravite je, pa je dodajte ovom ćaskanju.",
   "labels.new": "Nova etiketa",
   "labels.saved": "Etikete su sačuvane",
+  "alert.forAccount": "{title} · {account}", // en
 };

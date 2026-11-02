@@ -6,7 +6,7 @@ import { currentUserId } from "@/lib/server/accounts";
 import { guestLinkOf, isGuestId } from "@/lib/server/guests";
 import { projectState } from "@/lib/server/projection";
 import { buildId } from "@/lib/server/build-id";
-import { COPY_COOKIE } from "@/lib/device-store";
+import { COPY_COOKIE, COPY_SEP } from "@/lib/device-store";
 import { DEVICE_COPY_SCRIPT } from "@/lib/device-copy-script";
 import { AppProvider } from "@/components/parley/provider";
 import { AppShell } from "@/components/parley/shell";
@@ -37,7 +37,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   }
   // A browser that keeps a copy of this account (lib/device-store.ts) gets the page without the state: it draws from its
   // copy at once, and asks only for what changed since (lib/sync.ts). Anyone else gets the state with the page, as before.
-  const fromDevice = (await headers()).get(SHELL_HEADER) === "1" || (await cookies()).get(COPY_COOKIE)?.value === userId;
+  // The cookie lists every account on this browser that keeps a copy (each in its own database, lib/account-space.ts).
+  const fromDevice = (await headers()).get(SHELL_HEADER) === "1" || ((await cookies()).get(COPY_COOKIE)?.value ?? "").split(COPY_SEP).includes(userId);
   const state = fromDevice ? null : await projectState(userId);
   if (!fromDevice && !state) redirect("/welcome");
   return (

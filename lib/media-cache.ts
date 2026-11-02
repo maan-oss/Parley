@@ -5,8 +5,10 @@
 // device and how big it is (Settings → Your data → Manage storage), taking files off this device, which chat each file is
 // from, which messages wait for a tap (auto-download, components/parley/media-gate.ts), and the download progress the
 // service worker reports. Finding duplicates (lib/media-dupes.ts) and removing old media (lib/media-cleanup.ts) build on it. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
-// unreadable, and signing out removes both.
+// unreadable, and signing out removes both. Each account on this browser keeps its media apart (lib/account-space.ts): the
+// cache's name and the lists here carry the account's suffix.
 import { getItem, setItem } from "@/lib/e2e/store";
+import { spaced } from "@/lib/account-space";
 import { countReceived } from "@/lib/usage";
 import type { Message } from "@/lib/types";
 
@@ -52,7 +54,7 @@ export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
 async function openCache(): Promise<Cache | null> {
   if (!hasCaches()) return null;
   try {
-    return await caches.open(MEDIA_CACHE);
+    return await caches.open(spaced(MEDIA_CACHE));
   } catch {
     return null;
   }
@@ -201,12 +203,12 @@ export async function clearMediaCache(): Promise<void> {
   freed = [];
   for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY]) {
     try {
-      localStorage.removeItem(key);
+      localStorage.removeItem(spaced(key));
     } catch {
       // Blocked storage: there is nothing kept to remove.
     }
   }
-  if (hasCaches()) await caches.delete(MEDIA_CACHE).catch(() => false);
+  if (hasCaches()) await caches.delete(spaced(MEDIA_CACHE)).catch(() => false);
   changed();
 }
 
@@ -311,7 +313,7 @@ let freed: string[] | null = null;
 
 function readList(key: string): string[] {
   try {
-    const raw = JSON.parse(globalThis.localStorage?.getItem(key) ?? "[]");
+    const raw = JSON.parse(globalThis.localStorage?.getItem(spaced(key)) ?? "[]");
     return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
@@ -319,7 +321,7 @@ function readList(key: string): string[] {
 }
 function writeList(key: string, list: string[]) {
   try {
-    globalThis.localStorage?.setItem(key, JSON.stringify(list));
+    globalThis.localStorage?.setItem(spaced(key), JSON.stringify(list));
   } catch {
     // Not remembered after a reload, but it holds for now.
   }

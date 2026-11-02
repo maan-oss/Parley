@@ -365,4 +365,5 @@ export const ar: Translation<typeof en> = {
   "labels.none": "ليس لديك أي تصنيفات بعد. أنشئ تصنيفًا ثم ضعه على هذه الدردشة.",
   "labels.new": "تصنيف جديد",
   "labels.saved": "تم حفظ التصنيفات",
+  "alert.forAccount": "{title} · {account}", // en
 };

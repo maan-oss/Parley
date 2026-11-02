@@ -341,4 +341,5 @@ export const ta: Translation<typeof en> = {
   "labels.none": "உங்களிடம் இன்னும் லேபிள்கள் இல்லை. ஒன்றை உருவாக்கி, இந்த உரையாடலில் இடுங்கள்.",
   "labels.new": "புதிய லேபிள்",
   "labels.saved": "லேபிள்கள் சேமிக்கப்பட்டன",
+  "alert.forAccount": "{title} · {account}", // en
 };

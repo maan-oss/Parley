@@ -368,4 +368,5 @@ export const sk: Translation<typeof en> = {
   "labels.none": "Zatiaľ nemáte žiadne štítky. Vytvorte jeden a pridajte ho k tomuto chatu.",
   "labels.new": "Nový štítok",
   "labels.saved": "Štítky uložené",
+  "alert.forAccount": "{title} · {account}", // en
 };

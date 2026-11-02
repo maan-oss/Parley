@@ -341,4 +341,5 @@ export const ps: Translation<typeof en> = {
   "labels.none": "تاسو تر اوسه هیڅ لیبل نه لرئ. یو جوړ کړئ، بیا یې پدې چټ ولګوئ.",
   "labels.new": "نوی لیبل",
   "labels.saved": "لیبلونه خوندي شول",
+  "alert.forAccount": "{title} · {account}", // en
 };

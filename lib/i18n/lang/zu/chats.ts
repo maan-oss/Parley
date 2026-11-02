@@ -341,4 +341,5 @@ export const zu: Translation<typeof en> = {
   "labels.none": "Awukabi nawo amalebula. Yenza ilebula, bese uyifaka kule ngxoxo.",
   "labels.new": "Ilebula entsha",
   "labels.saved": "Amalebula agciniwe",
+  "alert.forAccount": "{title} · {account}", // en
 };

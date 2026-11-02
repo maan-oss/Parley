@@ -341,4 +341,5 @@ export const ky: Translation<typeof en> = {
   "labels.none": "Азырынча энбелгиңиз жок. Энбелги түзүп, аны ушул чатка коюңуз.",
   "labels.new": "Жаңы энбелги",
   "labels.saved": "Энбелгилер сакталды",
+  "alert.forAccount": "{title} · {account}", // en
 };

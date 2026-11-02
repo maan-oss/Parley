@@ -1,9 +1,39 @@
 "use client";
 
-import { pushPublicKey, removePushSubscription, savePushSubscription } from "@/app/actions";
+import { hasPushSubscription, pushPublicKey, removePushSubscription, savePushSubscription } from "@/app/actions";
+import { knownAccounts, spaced } from "@/lib/account-space";
 
 // Alerts that arrive when Parley is closed. Each browser turns them on for itself.
 // The service worker is public/sw-core.js (served as /sw.js); the server sends alerts to every subscribed device.
+//
+// A browser has one push subscription, whichever accounts are signed in on it. With more than one account here
+// (components/parley/accounts.tsx) the server keeps the subscription once for each account that wants alerts, so every account's
+// alerts keep coming while another is open. Turning alerts off for one account then forgets only that account's copy, and the
+// browser's subscription stays for the others.
+
+// Whether other accounts share this browser, as far as it knows.
+function sharedBrowser(): boolean {
+  return knownAccounts().length > 1;
+}
+
+// Set when this account turned this browser's alerts off while other accounts here kept theirs, so it isn't signed up for them
+// again by itself (joinBrowserAlerts). Each account's own (lib/account-space.ts).
+const OFF_KEY = "parley.pushOff";
+function markOff(off: boolean) {
+  try {
+    if (off) localStorage.setItem(spaced(OFF_KEY), "1");
+    else localStorage.removeItem(spaced(OFF_KEY));
+  } catch {
+    // Not kept: at worst the account's alerts come back on with the browser's.
+  }
+}
+function turnedOff(): boolean {
+  try {
+    return localStorage.getItem(spaced(OFF_KEY)) === "1";
+  } catch {
+    return false;
+  }
+}
 
 export type PushState = "unsupported" | "denied" | "off" | "on";
 
@@ -29,7 +59,21 @@ export async function pushState(): Promise<PushState> {
   if (Notification.permission === "denied") return "denied";
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = await reg?.pushManager.getSubscription();
-  return sub && Notification.permission === "granted" ? "on" : "off";
+  if (!sub || Notification.permission !== "granted") return "off";
+  // The browser's subscription may be another account's: this account's alerts are on only when the server has it for this one.
+  if (sharedBrowser()) return (await hasPushSubscription(sub.endpoint).catch(() => true)) ? "on" : "off";
+  return "on";
+}
+
+// With more than one account here, the account that opens saves the browser's subscription for itself too, when it wants
+// alerts and the browser already has them on (another account turned them on), so its alerts come without asking again.
+export async function joinBrowserAlerts(): Promise<void> {
+  if (!pushSupported() || Notification.permission !== "granted" || !sharedBrowser() || turnedOff()) return;
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = await reg?.pushManager.getSubscription();
+  if (!sub || (await hasPushSubscription(sub.endpoint).catch(() => true))) return;
+  const json = sub.toJSON();
+  await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" }).catch(() => undefined);
 }
 
 // Whether a subscription was made with this application server key already, so it can be kept as it is.
@@ -77,18 +121,25 @@ export async function enablePush(): Promise<PushProblem | null> {
       await sub.unsubscribe();
       return saved.code === "session.signInAgain" ? "signIn" : "failed";
     }
+    markOff(false);
     return null;
   } catch {
     return "failed";
   }
 }
 
-// Stops alerts on this browser and forgets its subscription on the server.
-export async function disablePush(): Promise<void> {
+// Stops alerts on this browser and forgets its subscription on the server. With other accounts here, only this account's copy
+// goes (`everyone` ends the browser's own subscription too: signing out of every account).
+export async function disablePush(everyone = false): Promise<void> {
   if (!pushSupported()) return;
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = await reg?.pushManager.getSubscription();
   if (!sub) return;
+  if (sharedBrowser() && !everyone) {
+    markOff(true);
+    await removePushSubscription(sub.endpoint);
+    return;
+  }
   await Promise.all([removePushSubscription(sub.endpoint), sub.unsubscribe()]);
 }
 
@@ -106,7 +157,7 @@ const listeners = new Set<() => void>();
 // What this device kept, as stored, or null when it kept nothing (or storage is blocked).
 export function readAlertChoiceRaw(): string | null {
   try {
-    return window.localStorage.getItem(CHOICE_KEY);
+    return window.localStorage.getItem(spaced(CHOICE_KEY));
   } catch {
     return null;
   }
@@ -115,7 +166,7 @@ export function readAlertChoiceRaw(): string | null {
 // Calls `onChange` when this device's choice changes, here or in another tab on this device.
 export function subscribeAlertChoice(onChange: () => void): () => void {
   const onStorage = (e: StorageEvent) => {
-    if (e.key === CHOICE_KEY) onChange();
+    if (e.key === spaced(CHOICE_KEY)) onChange();
   };
   listeners.add(onChange);
   window.addEventListener("storage", onStorage);
@@ -140,7 +191,7 @@ export function parseAlertChoice(raw: string | null, fallback: AlertChoice): Ale
 // Keeps this device's choice. Blocked storage means it's simply not remembered for the next visit.
 export function writeAlertChoice(choice: AlertChoice): void {
   try {
-    window.localStorage.setItem(CHOICE_KEY, JSON.stringify(choice));
+    window.localStorage.setItem(spaced(CHOICE_KEY), JSON.stringify(choice));
   } catch {
     // Nothing kept: the choice still applies for this visit.
   }

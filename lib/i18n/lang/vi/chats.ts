@@ -341,4 +341,5 @@ export const vi: Translation<typeof en> = {
   "labels.none": "Bạn chưa có nhãn nào. Hãy tạo một nhãn rồi gắn vào trò chuyện này.",
   "labels.new": "Nhãn mới",
   "labels.saved": "Đã lưu nhãn",
+  "alert.forAccount": "{title} · {account}", // en
 };

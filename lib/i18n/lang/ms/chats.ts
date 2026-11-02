@@ -341,4 +341,5 @@ export const ms: Translation<typeof en> = {
   "labels.none": "Anda belum mempunyai sebarang label. Cipta satu, kemudian letakkannya pada sembang ini.",
   "labels.new": "Label baharu",
   "labels.saved": "Label disimpan",
+  "alert.forAccount": "{title} · {account}", // en
 };

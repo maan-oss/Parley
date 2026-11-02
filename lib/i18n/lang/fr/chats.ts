@@ -341,4 +341,5 @@ export const fr: Translation<typeof en> = {
   "labels.none": "Vous n’avez pas encore d’étiquettes. Créez-en une, puis ajoutez-la à cette discussion.",
   "labels.new": "Nouvelle étiquette",
   "labels.saved": "Étiquettes enregistrées",
+  "alert.forAccount": "{title} · {account}", // en
 };

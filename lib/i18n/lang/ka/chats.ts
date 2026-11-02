@@ -341,4 +341,5 @@ export const ka: Translation<typeof en> = {
   "labels.none": "ლეიბლები ჯერ არ გაქვთ. შექმენით ლეიბლი და დაადეთ ამ ჩატს.",
   "labels.new": "ახალი ლეიბლი",
   "labels.saved": "ლეიბლები შენახულია",
+  "alert.forAccount": "{title} · {account}", // en
 };
