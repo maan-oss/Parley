@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
-import { MAP_ID, mapsApi, mapsEnabled, placeNameFor, type GMap, type GMarker, type LatLng } from "@/lib/google-maps";
+import { MAP_ID, boundsOf, mapsApi, mapsEnabled, placeNameFor, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
 import type { Message } from "@/lib/types";
 import type { Translate } from "@/lib/i18n";
 import { placeLabel } from "./activity";
@@ -16,12 +16,25 @@ import { useReduceMotion } from "./ui";
 // Within this (about a centimetre) a map already sits where it should, so it is not moved again.
 const SAME = 1e-7;
 
+// The flag of a live share's destination ("Until I arrive"), as a marker's own content: the same flag the drawn map shows
+// (DestFlag in live-map.tsx), drawn as plain elements because a Google marker takes an element, not a React tree.
+export function flagElement(): HTMLElement {
+  const el = document.createElement("div");
+  el.setAttribute("aria-hidden", "true");
+  el.className = "metal grid size-8 place-items-center rounded-full ring-2 ring-white/90";
+  el.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>';
+  return el;
+}
+
 // Interactive in the location sheet (drag, zoom, pinch); a still thumbnail in a bubble, whose click opens Google Maps.
 // `interactive` and `movable` are read once, when it mounts: give it a new key to change them.
 // `movable`: the pin is fixed at the middle and the map moves under it (the pinned-spot mode); `onMoved` gets the middle
 // once the map stops. Otherwise the pin is a Google marker on `center`, which the map follows.
+// `to`: a live share's destination. Its flag is a second marker, and the map frames both instead of following `center`.
 export function GoogleMap({
   center,
+  to = null,
   className,
   interactive = false,
   movable = false,
@@ -29,6 +42,7 @@ export function GoogleMap({
   onMoved,
 }: {
   center: LatLng;
+  to?: LatLng | null;
   className?: string;
   interactive?: boolean;
   movable?: boolean;
@@ -36,12 +50,16 @@ export function GoogleMap({
   onMoved?: (at: LatLng) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const view = useRef<{ map: GMap; marker: GMarker | null } | null>(null);
+  const view = useRef<{ api: MapsApi; map: GMap; marker: GMarker | null; flag: GMarker | null } | null>(null);
   const latest = useRef(center);
   const moved = useRef(onMoved);
   const [moving, setMoving] = useState(false);
+  // Bumped once the map exists, so the destination's marker is placed then.
+  const [ready, setReady] = useState(0);
   const still = useReduceMotion();
   const { lat, lng } = center;
+  const toLat = to?.lat ?? null;
+  const toLng = to?.lng ?? null;
 
   useEffect(() => {
     latest.current = { lat, lng };
@@ -69,7 +87,8 @@ export function GoogleMap({
         ...(mode.interactive ? {} : { draggable: false, disableDoubleClickZoom: true }),
       });
       const marker = mode.movable ? null : new api.AdvancedMarkerElement({ map, position: latest.current });
-      view.current = { map, marker };
+      view.current = { api, map, marker, flag: null };
+      setReady((n) => n + 1);
       if (mode.movable) {
         map.addListener("dragstart", () => setMoving(true));
         map.addListener("idle", () => {
@@ -82,19 +101,31 @@ export function GoogleMap({
     return () => {
       alive = false;
       if (view.current?.marker) view.current.marker.map = null;
+      if (view.current?.flag) view.current.flag.map = null;
       view.current = null;
     };
     // Only the mode it mounts in is used; `mode` is fixed by the first render.
   }, [mode]);
 
-  // Follows the position it is given: the middle of the map, and the marker where there is one.
+  // Follows the position it is given: the middle of the map, and the marker where there is one. With a destination, the
+  // map frames the two of them instead, and closes in as the distance between them shrinks.
   useEffect(() => {
     const v = view.current;
     if (!v) return;
+    if (v.marker) v.marker.position = { lat, lng };
+    if (toLat !== null && toLng !== null && !mode.movable) {
+      if (!v.flag) v.flag = new v.api.AdvancedMarkerElement({ map: v.map, position: { lat: toLat, lng: toLng }, content: flagElement() });
+      else v.flag.position = { lat: toLat, lng: toLng };
+      v.map.fitBounds(boundsOf([{ lat, lng }, { lat: toLat, lng: toLng }]), mode.interactive ? 48 : 22);
+      return;
+    }
+    if (v.flag) {
+      v.flag.map = null;
+      v.flag = null;
+    }
     const c = v.map.getCenter();
     if (!c || Math.abs(c.lat() - lat) > SAME || Math.abs(c.lng() - lng) > SAME) v.map.setCenter({ lat, lng });
-    if (v.marker) v.marker.position = { lat, lng };
-  }, [lat, lng]);
+  }, [lat, lng, toLat, toLng, ready, mode]);
 
   if (!mapsEnabled) return null;
 
@@ -160,7 +191,7 @@ export function usePlaceName(at: LatLng | null): string | null | undefined {
 
 // A location message's point, when it is a pin or a finished share (a live share moves; it has no name here).
 export function locationPin(m: Message | undefined): LatLng | null {
-  if (!m || m.deleted || m.kind !== "location" || m.meta.live) return null;
+  if (!m || m.deleted || m.kind !== "location" || m.meta.live || m.meta.arrived) return null;
   const { lat, lng } = m.meta;
   return typeof lat === "number" && typeof lng === "number" ? { lat, lng } : null;
 }

@@ -7,7 +7,7 @@ import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
@@ -25,15 +25,14 @@ import { stickerLook, stickerSrc } from "@/lib/stickers";
 import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
-import { openWith } from "@/lib/e2e/secret";
 import { ADDED_OPTIONS_MAX, EMPTY_BALLOT, OPTION_TEXT_MAX, addedId, addedOptions, castBallot, openBallots, sealBallot, type Ballot } from "@/lib/e2e/poll";
 import { MotionGlyph } from "./motion-glyph";
-import type { AlbumItem, Chat, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
-import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-meta";
+import type { AlbumItem, Chat, Id, LinkPreview, Message, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
+import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
+import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -50,6 +49,8 @@ import { MediaFrom, mediaSourceOf, useDownloadProgress, useMediaGate, useMediaSi
 import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
 import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
 import { forgetLiveShare } from "./live-location";
+import { arrivalOf, useLivePoint } from "./live-points";
+import { AvatarPin, DrawnTrail } from "./live-map";
 import { ViewOnceViewer, type ViewerItem } from "./viewer";
 import { TranslatedText } from "./translation";
 import { HeardWords } from "./voice-transcribe";
@@ -68,6 +69,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
   if (m.deleted) return t("thread.preview.deleted");
   if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : t("media.viewOnce.photoTitle");
   if (m.kind === "location" && m.meta.live) return t("thread.preview.live");
+  if (m.kind === "location" && m.meta.arrived) return m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived");
   switch (m.kind) {
     case "text":
       if (m.meta.statusMention) return t("thread.preview.statusMention");
@@ -3409,41 +3411,56 @@ function useLiveNow(until: number | null): number | null {
 
 // The drawn map and its pin are in map-art.tsx.
 
-// Where a location points. A live share's latest position is sealed (meta.liveCipher) and opens with the share's key, which
-// the message carries; until it opens there is no point, so no coordinates are drawn. A pin or a share in the clear has its
-// position in meta.lat and meta.lng.
-function usePosition(meta: Meta): { lat: number; lng: number } | null {
-  const sealed = meta.liveCipher;
-  const key = meta.key;
-  const [opened, setOpened] = useState<{ lat: number; lng: number } | null>(null);
-  useEffect(() => {
-    if (!sealed || !key) return;
-    let alive = true;
-    void openWith<{ lat: number; lng: number }>(key, sealed).then((p) => {
-      const ok = !!p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
-      if (alive) setOpened(ok ? p : null);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [sealed, key]);
-  if (sealed) return key ? opened : null;
-  return typeof meta.lat === "number" && typeof meta.lng === "number" ? { lat: meta.lat, lng: meta.lng } : null;
+// How long a share took to arrive, as people say it: "23 min", or "1.5 hr" from an hour on.
+function tookFor(ms: number, locale: string): string {
+  const minutes = Math.max(1, Math.round(ms / 60_000));
+  if (minutes < 60) return new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" }).format(minutes);
+  return new Intl.NumberFormat(locale, { style: "unit", unit: "hour", unitDisplay: "short", maximumFractionDigits: 1 }).format(minutes / 60);
 }
 
 function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: State; mine: boolean; tail: boolean; header: ReactNode }) {
   const { act } = useApp();
-  // The live pin's ripples stop under reduced motion; the green dot still says it's live.
-  const still = useReduceMotion();
-  const { t, format } = useI18n();
+  const { t, format, locale } = useI18n();
   const live = m.meta.live;
   const now = useLiveNow(live && !live.ended ? live.until : null);
   const status = live ? (now === null ? (live.ended ? "ended" : "live") : liveState(m.meta, now)) : null;
-  const point = usePosition(m.meta);
+  const point = useLivePoint(m.meta);
   // A pin without a name of its own shows the spot's name from Google (when there is a key); a live share has none here.
-  const named = usePlaceName(live ? null : point);
+  const named = usePlaceName(live || m.meta.arrived ? null : point);
   const maps = point ? mapsLink(point) : undefined;
   const sender = state.users[m.senderId];
+
+  if (m.meta.arrived) {
+    // The note a share leaves when its sharer arrives ("Until I arrive"): where, when, and how long it took.
+    const arrival = m.meta.arrived;
+    const place = m.meta.place;
+    return (
+      <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
+        {header && <div className="px-3 pt-2">{header}</div>}
+        <div className="flex w-full min-w-0 flex-col" data-live-arrival={arrival.share} data-arrival-note={m.id}>
+          <div className="flex items-center gap-3 px-3 pt-2.5">
+            <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+              <MapPinCheck size={18} strokeWidth={1.9} />
+            </span>
+            <span className="min-w-0">
+              <span dir="auto" className="block truncate text-[14.5px] font-medium">{place ? t("thread.location.arrivedAt", { place }) : t("thread.location.arrived")}</span>
+              <span suppressHydrationWarning className="block text-[12.5px] opacity-75">
+                {t("thread.location.tookAt", { took: tookFor(arrival.at - arrival.from, locale), time: format.clock(arrival.at) })}
+              </span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3 px-3 pt-1.5 pb-2.5">
+            {maps && (
+              <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+              </a>
+            )}
+            <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
+          </div>
+        </div>
+      </Bubble>
+    );
+  }
 
   if (!live) {
     return (
@@ -3478,35 +3495,64 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
     forgetLiveShare(m.id);
     act({ type: "liveStop", messageId: m.id, at: Date.now() });
   };
+  // "Until I arrive": where the share is going, how far there is still to go in a straight line, and, once it has stopped,
+  // the arrival note it left (which says it arrived, rather than only that it ended).
+  const dest = m.meta.dest;
+  const left = dest && point ? metersBetween(point, dest) : null;
+  const arrival = !running && dest ? arrivalOf(state.messages[m.chatId], m.id)?.meta.arrived : undefined;
+  const headline = running
+    ? dest
+      ? left !== null
+        ? dest.name
+          ? t("thread.location.toGoPlace", { distance: format.distance(left), place: dest.name })
+          : t("thread.location.toGo", { distance: format.distance(left) })
+        : dest.name
+          ? t("thread.location.heading", { place: dest.name })
+          : t("thread.location.headingPin")
+      : t("thread.location.liveUntil", { time: format.clock(live.until) })
+    : arrival
+      ? dest?.name
+        ? t("thread.location.arrivedAt", { place: dest.name })
+        : t("thread.location.arrived")
+      : t("thread.preview.liveEnded");
+  const subline = running
+    ? t("thread.location.updated", { time: format.clock(live.at) })
+    : arrival
+      ? t("thread.location.tookAt", { took: tookFor(arrival.at - arrival.from, locale), time: format.clock(arrival.at) })
+      : t("thread.location.lastUpdated", { time: format.clock(live.at) });
 
   // A live share moves, so its map is drawn from the message rather than from where the person is right now.
   return (
     <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
       {header && <div className="px-3 pt-2">{header}</div>}
-      <div className="flex w-full min-w-0 flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}>
+      <div
+        className="flex w-full min-w-0 flex-col"
+        data-live-location={m.id}
+        data-live-state={status ?? "none"}
+        data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}
+        data-live-dest={dest ? "true" : undefined}
+        data-live-left={left !== null ? Math.round(left) : undefined}
+        data-live-arrived={arrival ? "true" : undefined}
+      >
         {mapsEnabled && point ? (
-          <GoogleMap center={point} dim={!running} className="h-[132px] w-full rounded-none" />
+          <GoogleMap center={point} to={dest ?? null} dim={!running} className="h-[132px] w-full rounded-none" />
+        ) : dest ? (
+          <DrawnTrail id={m.id} from={point} to={dest} user={sender} running={running} className="rounded-none" />
         ) : (
           <MapArt id={m.id} dim={!running} className="rounded-none">
             <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              {running && !still && (
-                <>
-                  <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/35" animate={{ scale: [1, 2.3], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
-                  <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/30" animate={{ scale: [1, 2.3], opacity: [0.6, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 1.1 }} />
-                </>
-              )}
-              <span className={cn("relative block rounded-full p-[3px] shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]", running ? "bg-(--fresh)" : "bg-white/80")}>
-                <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={38} />
-              </span>
+              <AvatarPin user={sender} running={running} size={38} />
             </span>
           </MapArt>
         )}
         <div className="px-3 pt-2.5 pb-2.5">
           <p className="flex items-center gap-1.5 text-[14.5px] font-medium">
             {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--fresh) shadow-[0_0_0_3px_rgb(52_199_123/0.22)]" />}
-            <span suppressHydrationWarning>{running ? t("thread.location.liveUntil", { time: format.clock(live.until) }) : t("thread.preview.liveEnded")}</span>
+            {!running && arrival && <MapPinCheck aria-hidden size={15} strokeWidth={2} className="shrink-0" />}
+            <span dir="auto" suppressHydrationWarning className="min-w-0 truncate">{headline}</span>
           </p>
-          <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{running ? t("thread.location.updated", { time: format.clock(live.at) }) : t("thread.location.lastUpdated", { time: format.clock(live.at) })}</p>
+          <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{subline}</p>
+          {running && dest && <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) })}</p>}
           <div className="mt-1.5 flex items-center gap-3">
             <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
               {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />

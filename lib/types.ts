@@ -223,6 +223,11 @@ export interface Meta {
   // The share's latest position, sealed with the share's key (lib/e2e/secret.ts). The server keeps this in each copy instead of
   // lat and lng, and the browser opens it with `key`.
   liveCipher?: string;
+  // "Until I arrive": where a live share is going. Sealed in the share's payload like its first position, so the server never
+  // has it; the sharing device stops the share once it is within ARRIVE_WITHIN_M of it (lib/message-meta.ts).
+  dest?: LiveDest;
+  // The note a share posts when the sharer arrives (a location message at the destination). Sealed in its payload.
+  arrived?: Arrival;
   // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
   // never keeps it.
   key?: string;
@@ -283,6 +288,21 @@ export interface LiveShare {
   at: number;
   // Set when the sender stopped sharing early.
   ended?: number;
+}
+
+export interface LiveDest {
+  lat: number;
+  lng: number;
+  // The place's name, when it was found by search or the map had one for the pin.
+  name?: string;
+}
+
+export interface Arrival {
+  // The live share that arrived.
+  share: Id;
+  // When the sharer came within reach of the destination, and when the share began, for "Took 23 min".
+  at: number;
+  from: number;
 }
 
 // The small picture of a status update that a reply to it carries into the chat.

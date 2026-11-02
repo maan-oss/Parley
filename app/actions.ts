@@ -100,7 +100,7 @@ import { grantStatusKey as grantStatusKeyEngine, statusContactsFor } from "@/lib
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
-import { lookupAllowed, placeAt, searchPlaces, type Place } from "@/lib/server/geo";
+import { lookupAllowed, placeAt, searchDestinations, searchPlaces, type Place } from "@/lib/server/geo";
 import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
 import { translateFor, translationOffered, type Translated } from "@/lib/server/translate";
@@ -1380,6 +1380,24 @@ export async function placeAtSpot(lat: number, lng: number): Promise<Result<{ pl
   if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
   try {
     return { ok: true, place: await placeAt(roundCoord(lat), roundCoord(lng), await requestLanguage()) };
+  } catch {
+    return failure("meet.placeFailed");
+  }
+}
+
+// Places for a live share's destination ("Until I arrive"), when there is no Maps key for Google's own search. The typed
+// text is looked up and dropped; the place picked is sealed in the share by the browser and never comes back here. `near`
+// arrives rounded to 0.1 degrees (about 10 km) and is rounded again here, so nearby places come first and no closer
+// position is sent.
+export async function findDestination(query: string, near?: { lat: number; lng: number } | null): Promise<Result<{ places: (Place & { detail: string })[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof query !== "string" || query.trim().length < 2) return { ok: true, places: [] };
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  const rough = (n: number) => Math.round(n * 10) / 10;
+  const area = near && Number.isFinite(near.lat) && Number.isFinite(near.lng) && Math.abs(near.lat) <= 90 && Math.abs(near.lng) <= 180 ? { lat: rough(near.lat), lng: rough(near.lng) } : null;
+  try {
+    return { ok: true, places: await searchDestinations(query, await requestLanguage(), area) };
   } catch {
     return failure("meet.placeFailed");
   }

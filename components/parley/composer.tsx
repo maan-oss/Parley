@@ -19,7 +19,7 @@ import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
-import type { AlbumItem, Chat, Id, MediaQuality, Message, Meta, User } from "@/lib/types";
+import type { AlbumItem, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
@@ -1213,10 +1213,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     sendTo({ kind: "location", meta: { place: pos.place || "My current location", lat: pos.lat, lng: pos.lng }, replyToId: reply });
     onCancelReply();
   };
-  const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
+  const shareLive = (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => {
     setSheet(null);
-    // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it.
-    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: liveFrom(ms), key: newKey() }, replyToId: reply });
+    // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it. A
+    // destination ("Until I arrive") is sealed in the message like the first position.
+    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: liveFrom(ms), key: newKey(), ...(dest ? { dest } : {}) }, replyToId: reply });
     if (id) rememberLiveShare(id);
     onCancelReply();
   };

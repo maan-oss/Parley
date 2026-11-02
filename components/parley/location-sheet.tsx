@@ -3,15 +3,20 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
-import { Check, ExternalLink, MapPin, MapPinOff, Radio } from "lucide-react";
+import { Check, ExternalLink, Flag, MapPin, MapPinOff, MapPinPlus, Radio, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { placeAtSpot } from "@/app/actions";
-import { LIVE_DURATIONS } from "@/lib/message-meta";
+import { findDestination, placeAtSpot } from "@/app/actions";
+import { answered } from "@/lib/i18n/errors";
+import { ARRIVE_WITHIN_M, LIVE_DURATIONS, UNTIL_ARRIVAL_MS, metersBetween } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { mapsEnabled, mapsLink, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
-import { Button, Spinner, useReduceMotion } from "./ui";
+import { hasNativePlugin } from "@/lib/native/plugin";
+import type { LiveDest } from "@/lib/types";
+import { Button, IconButton, Reveal, Spinner, useReduceMotion } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { GoogleMap, usePlaceName } from "./google-map";
+import { DestFlag, DrawnTrail } from "./live-map";
+import { canKeepScreenOn } from "./live-location";
 import { PickerSheet, SearchField } from "./pickers";
 import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
@@ -47,7 +52,7 @@ function roughDistance(meters: number, locale: string): string {
 const placeKey = (lat: number, lng: number) => `${lat.toFixed(2)},${lng.toFixed(2)}`;
 
 // Share where you are: a pin of your current position, or your live location for 15 minutes, 1 hour or
-// 8 hours. Only the real position is used. If the browser won't give it, the sheet says why.
+// 8 hours, or until you arrive somewhere. Only the real position is used. If the browser won't give it, the sheet says why.
 export function LocationSheet({
   open,
   onClose,
@@ -57,7 +62,7 @@ export function LocationSheet({
   open: boolean;
   onClose: () => void;
   onSendPin: (pos: { lat: number; lng: number; place?: string }) => void;
-  onShareLive: (pos: { lat: number; lng: number }, ms: number) => void;
+  onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void;
 }) {
   const { t } = useI18n();
   return (
@@ -82,12 +87,62 @@ const MODE_LABEL = {
 } as const satisfies Record<LocationMode, Key>;
 const SAME_SPOT = 1e-7;
 
-function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number) => void }) {
-  const { t, locale, lang } = useI18n();
+// "Until I arrive" in the Live mode: a destination found by search or dropped as a pin on the map.
+type LiveChoice = number | "arrive";
+interface DestOption {
+  id: string;
+  name: string;
+  detail: string;
+  // Known at once from Parley's own place lookup; looked up when picked from Google's.
+  at?: LatLng;
+}
+// The lookup Parley's server makes for a destination without a Maps key (PARLEY_GEOCODER_URL). The browser's position is
+// rounded to 0.1 degrees first, so only the area goes, for nearby places to come first.
+const rough = (n: number) => Math.round(n * 10) / 10;
+function lookUpDestinations(q: string, near: LatLng | null): Promise<DestOption[]> {
+  return answered(() => findDestination(q, near ? { lat: rough(near.lat), lng: rough(near.lng) } : null)).then((res) => {
+    if (!res.ok) throw new Error(res.code);
+    return res.places.map((p) => ({ id: `${p.lat},${p.lng}|${p.label}`, name: p.label, detail: p.detail, at: { lat: p.lat, lng: p.lng } }));
+  });
+}
+
+// On Android a long share keeps going with Parley closed only with location allowed all the time, which is asked once,
+// with the reason, and again a week after a "Not now".
+const BACKGROUND_ASKED = "parley.liveBackgroundAsked";
+const ASK_AGAIN_MS = 7 * 86_400_000;
+function askedLately(): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem(BACKGROUND_ASKED) ?? 0) < ASK_AGAIN_MS;
+  } catch {
+    return false;
+  }
+}
+function noteAsked() {
+  try {
+    localStorage.setItem(BACKGROUND_ASKED, String(Date.now()));
+  } catch {
+    // Asked again next time.
+  }
+}
+
+function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void }) {
+  const { t, locale, lang, format } = useI18n();
   const still = useReduceMotion();
   const [fix, setFix] = useState<Fix>({ status: "locating" });
   const [attempt, setAttempt] = useState(0);
-  const [length, setLength] = useState<number>(LIVE_DURATIONS[0].ms);
+  const [length, setLength] = useState<LiveChoice>(LIVE_DURATIONS[0].ms);
+  // "Until I arrive": the destination, the search for one, and a pin being dropped for one on the map (Google only).
+  const [dest, setDest] = useState<LiveDest | null>(null);
+  const [destQuery, setDestQuery] = useState("");
+  const [destFound, setDestFound] = useState<DestOption[] | null>(null);
+  const [destFailed, setDestFailed] = useState(false);
+  const [destOpening, setDestOpening] = useState<string | null>(null);
+  const [destPin, setDestPin] = useState(false);
+  const [destSpot, setDestSpot] = useState<LatLng | null>(null);
+  // The Android app asks for location all the time before a long share (step "background").
+  const [step, setStep] = useState<"pick" | "background">("pick");
+  const [checking, setChecking] = useState(false);
+  const native = hasNativePlugin("ParleyLocation", "android");
   const [mode, setMode] = useState<LocationMode>("current");
   // The name found by the server for a square, by its key (no Maps key). A key that doesn't match the current spot's means it's being looked up.
   const [place, setPlace] = useState<{ key: string; label: string | null } | null>(null);
@@ -180,6 +235,12 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   const pinAt = pinSpot ?? pos;
   const hereGoogle = usePlaceName(pos);
   const pinGoogle = usePlaceName(mode === "pin" ? pinAt : null);
+  const arriving = mode === "live" && length === "arrive";
+  const destAt = destSpot ?? dest ?? pos;
+  const destSpotName = usePlaceName(arriving && destPin ? destAt : null);
+  // How far the destination is from here, and whether you are there already (a share that would stop as it starts).
+  const destAway = dest && pos ? metersBetween(pos, dest) : null;
+  const alreadyThere = destAway !== null && destAway <= ARRIVE_WITHIN_M;
   const serverName = key && place?.key === key ? place.label : null;
   const here = mapsEnabled ? (hereGoogle ?? null) : serverName;
   const naming = !!pos && (mapsEnabled ? hereGoogle === undefined : place?.key !== key);
@@ -216,6 +277,89 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
     };
   }, [query, lang]);
 
+  // A destination search as someone types: Google's places with a Maps key, Parley's own lookup without one. Two letters or
+  // more, a short pause, then the newest answer only.
+  useEffect(() => {
+    if (!arriving || dest || destPin) return;
+    const q = destQuery.trim();
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      if (q.length < 2) {
+        setDestFound(null);
+        setDestFailed(false);
+        return;
+      }
+      const ask: Promise<DestOption[]> = mapsEnabled ? suggestPlaces(q, lang, nearRef.current) : lookUpDestinations(q, nearRef.current);
+      ask.then(
+        (list) => {
+          if (!alive) return;
+          setDestFound(list);
+          setDestFailed(false);
+        },
+        () => {
+          if (!alive) return;
+          setDestFound([]);
+          setDestFailed(true);
+        },
+      );
+    }, q.length < 2 ? 0 : 300);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [destQuery, lang, arriving, dest, destPin]);
+
+  const pickDest = (option: DestOption) => {
+    if (option.at) {
+      setDest({ lat: option.at.lat, lng: option.at.lng, name: option.name });
+      return;
+    }
+    setDestOpening(option.id);
+    placeCoords(option.id).then(
+      (at) => {
+        setDestOpening(null);
+        if (at) setDest({ lat: at.lat, lng: at.lng, name: option.name });
+      },
+      () => setDestOpening(null),
+    );
+  };
+  const moveDestTo = (at: LatLng) => setDestSpot((prev) => (prev && Math.abs(prev.lat - at.lat) < SAME_SPOT && Math.abs(prev.lng - at.lng) < SAME_SPOT ? prev : at));
+  const takeDestSpot = () => {
+    if (!destAt) return;
+    setDest({ lat: destAt.lat, lng: destAt.lng, ...(destSpotName ? { name: destSpotName } : {}) });
+    setDestPin(false);
+  };
+
+  // Shares now, or first asks the Android app for location all the time when this share is a long one that needs it.
+  const share = (asked = false) => {
+    if (!pos) return;
+    const ms = length === "arrive" ? UNTIL_ARRIVAL_MS : length;
+    const go = () => onShareLive(pos, ms, length === "arrive" && dest ? dest : undefined);
+    const long = length === "arrive" || ms >= UNTIL_ARRIVAL_MS;
+    if (!native || !long || asked || askedLately()) return go();
+    setChecking(true);
+    void import("@/lib/native/location-service").then(async (mod) => {
+      const now = await mod.locationPermissions();
+      setChecking(false);
+      // Asked only when Android can still ask: not once it is allowed, nor after "Don't ask again", nor before location
+      // while in use is allowed (which Android needs first).
+      const askable = now?.background === "prompt" || now?.background === "prompt-with-rationale";
+      if (!now || !askable || now.location !== "granted") return go();
+      setStep("background");
+    });
+  };
+  const allowBackground = () => {
+    noteAsked();
+    void import("@/lib/native/location-service").then(async (mod) => {
+      await mod.askBackgroundLocation();
+      share(true);
+    });
+  };
+  const notNow = () => {
+    noteAsked();
+    share(true);
+  };
+
   const relocate = () => {
     setFix({ status: "locating" });
     setAttempt((a) => a + 1);
@@ -249,13 +393,23 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
     );
   }
 
+  const showDest = arriving && !!dest && !destPin;
   const title = !shown
     ? t("thread.location.finding")
-    : mode === "search"
-      ? (chosen?.name ?? t("thread.location.searchTitle"))
-      : mode === "pin"
-        ? pinGoogle === undefined ? t("media.location.naming") : (pinGoogle ?? t("thread.location.pinned"))
-        : naming ? t("media.location.naming") : (here ?? t("thread.location.current"));
+    : arriving && destPin
+      ? destSpotName === undefined ? t("media.location.naming") : (destSpotName ?? t("thread.location.pinned"))
+      : showDest && dest
+        ? destAway !== null
+          ? dest.name
+            ? t("thread.location.toGoPlace", { distance: format.distance(destAway), place: dest.name })
+            : t("thread.location.toGo", { distance: format.distance(destAway) })
+          : (dest.name ?? t("thread.location.destPinned"))
+        : mode === "search"
+          ? (chosen?.name ?? t("thread.location.searchTitle"))
+          : mode === "pin"
+            ? pinGoogle === undefined ? t("media.location.naming") : (pinGoogle ?? t("thread.location.pinned"))
+            : naming ? t("media.location.naming") : (here ?? t("thread.location.current"));
+  const liveHint = native ? t("thread.location.liveHintPhone") : canKeepScreenOn() ? t("thread.location.liveHintScreen") : t("thread.location.liveHint");
   const sendHere = () => pos && onSendPin({ ...pos, ...(here ? { place: here } : {}) });
   const sendChosen = () => chosen && onSendPin({ lat: chosen.at.lat, lng: chosen.at.lng, place: chosen.name });
   const sendSpot = () => pinAt && onSendPin({ ...pinAt, ...(pinGoogle ? { place: pinGoogle } : {}) });
@@ -263,8 +417,12 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   return (
     <div className="flex flex-col gap-4">
       <div className="relative h-[176px]">
-        {mapsEnabled && shown ? (
-          <GoogleMap key={mode === "pin" ? "pin" : "view"} center={shown} interactive movable={mode === "pin"} onMoved={moveTo} className="h-full w-full" />
+        {mapsEnabled && shown && arriving && destPin && destAt ? (
+          <GoogleMap key="dest-pin" center={destAt} interactive movable onMoved={moveDestTo} className="h-full w-full" />
+        ) : mapsEnabled && shown ? (
+          <GoogleMap key={mode === "pin" ? "pin" : "view"} center={shown} to={showDest ? dest : null} interactive movable={mode === "pin"} onMoved={moveTo} className="h-full w-full" />
+        ) : showDest && dest ? (
+          <DrawnTrail id="share-dest" from={pos} to={dest} user={null} className="h-full" />
         ) : (
           <MapArt id="share-location" seed={shown ? mapSeed(shown.lat, shown.lng) : undefined} className="h-full">
             {!shown && !still && (
@@ -299,7 +457,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
           </a>
         )}
         <span className="glass-strong absolute start-2 end-2 bottom-2 flex h-8 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-medium" aria-live="polite">
-          {(!shown || (mode === "pin" ? pinGoogle === undefined : mode !== "search" && naming)) && <Spinner size={13} className="shrink-0 opacity-70" />}
+          {(!shown || (arriving && destPin ? destSpotName === undefined : mode === "pin" ? pinGoogle === undefined : mode !== "search" && !showDest && naming)) && <Spinner size={13} className="shrink-0 opacity-70" />}
           <span dir="auto" className="min-w-0 truncate">{title}</span>
         </span>
       </div>
@@ -314,7 +472,10 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 type="button"
                 role="radio"
                 aria-checked={on}
-                onClick={() => setMode(m)}
+                onClick={() => {
+                  setMode(m);
+                  setStep("pick");
+                }}
                 className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
               >
                 {on && <motion.span layoutId="location-mode" className="metal absolute inset-0 rounded-full" transition={quick} />}
@@ -326,8 +487,25 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       )}
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={mode} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={quick}>
-          {mode === "current" && (
+        <motion.div key={step === "background" ? "background" : mode} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={quick}>
+          {step === "background" && (
+            // Why Parley asks for location all the time, before Android's own prompt or settings page. Either answer shares.
+            <section className="glass rounded-[20px] p-4" aria-labelledby="live-background-heading" data-live-background>
+              <div className="flex items-start gap-3.5">
+                <span className="metal grid size-10 shrink-0 place-items-center rounded-full"><LocateFixed size={18} strokeWidth={1.8} /></span>
+                <span className="min-w-0">
+                  <span id="live-background-heading" className="block text-[15px] font-medium">{t("thread.location.background.title")}</span>
+                  <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{t("thread.location.background.body")}</span>
+                </span>
+              </div>
+              <div className="mt-3.5 grid grid-cols-2 gap-2">
+                <Button variant="glass" onClick={notNow}>{t("thread.location.background.notNow")}</Button>
+                <Button onClick={allowBackground}>{t("thread.location.background.allow")}</Button>
+              </div>
+            </section>
+          )}
+
+          {step === "pick" && mode === "current" && (
             <button
               type="button"
               disabled={!pos}
@@ -344,13 +522,13 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
             </button>
           )}
 
-          {mode === "live" && (
+          {step === "pick" && mode === "live" && (
             <section className="glass rounded-[20px] p-4" aria-labelledby="live-heading">
               <div className="flex items-center gap-3.5">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--fresh) text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"><Radio size={18} strokeWidth={1.8} /></span>
                 <span className="min-w-0">
                   <span id="live-heading" className="block text-[15px] font-medium">{t("thread.location.shareLive")}</span>
-                  <span className="block text-[12.5px] leading-snug text-muted-foreground">{t("thread.location.liveHint")}</span>
+                  <span className="block text-[12.5px] leading-snug text-muted-foreground">{liveHint}</span>
                 </span>
               </div>
               <div role="radiogroup" aria-label={t("thread.location.liveFor")} className="mt-3.5 grid grid-cols-3 gap-2">
@@ -366,14 +544,88 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                     {liveLength(d.ms, locale)}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={length === "arrive"}
+                  onClick={() => setLength("arrive")}
+                  className={cn("col-span-3 inline-flex h-10 items-center justify-center gap-2 rounded-full text-[13.5px] font-medium transition-colors", length === "arrive" ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
+                >
+                  <Flag size={14} strokeWidth={2} aria-hidden />
+                  {t("thread.location.untilArrive")}
+                </button>
               </div>
-              <Button className="mt-3 w-full" disabled={!pos} onClick={() => pos && onShareLive(pos, length)}>
-                {t("thread.location.shareLive")}
+
+              <AnimatePresence initial={false}>
+                {length === "arrive" && (
+                  <Reveal key="dest">
+                    <div className="flex flex-col gap-2 pt-3">
+                      {dest ? (
+                        <div className="flex items-center gap-3 rounded-[16px] bg-foreground/[0.05] py-2 ps-2.5 pe-1.5" data-live-dest-chosen>
+                          <DestFlag size={34} />
+                          <span className="min-w-0 flex-1">
+                            <span dir="auto" className="block truncate text-[14.5px] font-medium">{dest.name ?? t("thread.location.destPinned")}</span>
+                            <span className="block text-[12.5px] text-muted-foreground" role={alreadyThere ? "status" : undefined}>
+                              {alreadyThere ? t("thread.location.destHere", { distance: format.distance(ARRIVE_WITHIN_M) }) : destAway !== null ? t("thread.location.destAway", { distance: format.distance(destAway) }) : t("thread.location.destStops")}
+                            </span>
+                          </span>
+                          <IconButton label={t("thread.location.destChange")} icon={X} tone="ghost" size="sm" iconSize={16} onClick={() => setDest(null)} />
+                        </div>
+                      ) : destPin ? (
+                        <>
+                          <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("thread.location.destPinHint")}</p>
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button variant="glass" onClick={() => setDestPin(false)}>{t("common.cancel")}</Button>
+                            <Button disabled={!destAt} onClick={takeDestSpot}>{t("thread.location.destUseSpot")}</Button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-center gap-2">
+                            <div className="min-w-0 flex-1">
+                              <SearchField value={destQuery} onChange={setDestQuery} placeholder={t("thread.location.destSearch")} />
+                            </div>
+                            {mapsEnabled && <IconButton label={t("thread.location.destDropPin")} icon={MapPinPlus} size="lg" iconSize={19} className="size-11" onClick={() => setDestPin(true)} />}
+                          </div>
+                          <div className="flex max-h-[172px] flex-col gap-1 overflow-y-auto overscroll-contain">
+                            {destQuery.trim().length < 2 && <p className="px-1 py-1.5 text-[13px] leading-snug text-muted-foreground">{mapsEnabled ? t("thread.location.destHintPin") : t("thread.location.destHint")}</p>}
+                            {destQuery.trim().length >= 2 && destFailed && <p className="px-1 py-1.5 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchFailed")}</p>}
+                            {destQuery.trim().length >= 2 && !destFailed && destFound?.length === 0 && (
+                              <p className="px-1 py-1.5 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchEmpty", { query: destQuery.trim() })}</p>
+                            )}
+                            {destFound?.map((option) => (
+                              <button
+                                key={option.id}
+                                type="button"
+                                data-dest-option
+                                onClick={() => pickDest(option)}
+                                className="flex w-full items-center gap-3 rounded-[16px] px-2.5 py-2 text-start transition-colors hover:bg-foreground/[0.05]"
+                              >
+                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]"><MapPin size={16} strokeWidth={1.8} /></span>
+                                <span className="min-w-0 flex-1">
+                                  <span dir="auto" className="block truncate text-[14.5px] font-medium">{option.name}</span>
+                                  {option.detail && <span dir="auto" className="block truncate text-[12.5px] text-muted-foreground">{option.detail}</span>}
+                                </span>
+                                {destOpening === option.id && <Spinner size={14} className="shrink-0 opacity-70" />}
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </Reveal>
+                )}
+              </AnimatePresence>
+
+              <Button className="mt-3 w-full" disabled={!pos || checking || (length === "arrive" && (!dest || alreadyThere))} onClick={() => share()}>
+                {checking && <Spinner size={15} />}
+                {length === "arrive" ? t("thread.location.shareUntilArrive") : t("thread.location.shareLive")}
               </Button>
+              {length === "arrive" && dest && !alreadyThere && <p className="mt-2 px-1 text-center text-[12px] leading-snug text-muted-foreground">{t("thread.location.destStops")}</p>}
             </section>
           )}
 
-          {mode === "search" && (
+          {step === "pick" && mode === "search" && (
             <div className="flex flex-col gap-2.5">
               <SearchField value={query} onChange={setQuery} placeholder={t("thread.location.searchPlaceholder")} />
               <div className="flex max-h-[204px] flex-col gap-1 overflow-y-auto overscroll-contain">
@@ -406,7 +658,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
             </div>
           )}
 
-          {mode === "pin" && (
+          {step === "pick" && mode === "pin" && (
             <div className="flex flex-col gap-3">
               <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("thread.location.pinHint")}</p>
               <Button className="w-full" disabled={!pinAt} onClick={sendSpot}>{t("thread.location.sendSpot")}</Button>

@@ -7,8 +7,9 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon,
 } from "lucide-react";
+import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
 import { MediaFrom, mediaSourceOf } from "./media-gate";
@@ -86,6 +87,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [memberMenu, setMemberMenu] = useState<{ id: Id; x: number; y: number } | null>(null);
   const [refused, setRefused] = useState<RefusedResult | null>(null);
   const [gallery, setGallery] = useState<MediaTab | null>(null);
+  // Everyone sharing their live location in this chat now, and the sheet with their map (live-now.tsx).
+  const liveShares = useLiveSharesIn(chatId);
+  const [liveOpen, setLiveOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [safety, setSafety] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -456,6 +460,17 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           </Group>
         )}
 
+        {/* While anyone shares their live location here: who, and the map of them all. */}
+        <AnimatePresence initial={false}>
+          {liveShares.length > 0 && (
+            <motion.div key="live-now" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={spring}>
+              <Group className="mb-0">
+                <Row icon={Radio} title={t("thread.liveNow.title")} subtitle={<OneLine>{liveNowLine(liveShares, state, t, locale)}</OneLine>} onClick={() => setLiveOpen(true)} />
+              </Group>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Media, links and documents: a row that opens the gallery, a tab for each kind, and the latest photos. */}
         <Group className="mb-0">
           <div>
@@ -721,6 +736,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <DisappearingSheet open={dis} onClose={() => setDis(false)} chat={chat} />
       <TranslateSheet open={translating} onClose={() => setTranslating(false)} chat={chat} language={language} />
       <WallpaperSheet open={wall} onClose={() => setWall(false)} chat={chat} />
+      <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       {chat.kind === "direct" && partner && <SafetyNumberSheet open={safety} onClose={() => setSafety(false)} name={first} userIds={[state.me.id, partner.id]} />}
       {shareUser && <ShareContactSheet open={sharing} onClose={() => setSharing(false)} user={shareUser} />}
       {canInvite && <InviteSheet url={invite} onUrl={setInvite} onClose={() => setInvite(null)} chat={chat} />}

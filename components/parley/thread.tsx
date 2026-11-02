@@ -62,6 +62,7 @@ import { VoiceChatDock, useVoiceChat } from "./voice-chat";
 import { GroupCallMenu } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
+import { LiveNowBand, LiveNowSheet, useLiveSharesIn } from "./live-now";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { useChatDecisions, useMuteToggle } from "./chat-controls";
 import { LockGate } from "./chat-sheets";
@@ -175,6 +176,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [pinning, setPinning] = useState<Message | null>(null);
   // Every pinned message, in a sheet opened from the pinned bar.
   const [pinsOpen, setPinsOpen] = useState(false);
+  // Everyone sharing their live location here, on one map, opened from the band under the header (live-now.tsx).
+  const liveShares = useLiveSharesIn(chatId);
+  const [liveOpen, setLiveOpen] = useState(false);
   const [infoMsg, setInfoMsg] = useState<Message | null>(null);
   // The message whose reminder is being set (Remind me in its menu).
   const [reminding, setReminding] = useState<Message | null>(null);
@@ -1237,6 +1241,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
             )}
             <AnimatePresence initial={false}>
               {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} startOpen={desktop} />}
+              {liveShares.length > 0 && <LiveNowBand key="live-now" shares={liveShares} onOpen={() => setLiveOpen(true)} />}
               {nextCall && now !== null && (
                 <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} label={t("thread.scheduled.edit")}>
                   <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
@@ -1585,6 +1590,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onJump={(id) => jump(id)}
         onUnpin={(id) => sendPin(id, false)}
       />
+      <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
       <LinkWarningHost />
       {chat.kind === "direct" && partner && !selfChat && (
@@ -1653,7 +1659,7 @@ function forwardable(m: Message): boolean {
 // the clear (an event) carries no count, so the server never has one.
 function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));
