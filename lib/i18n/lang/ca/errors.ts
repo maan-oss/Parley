@@ -450,4 +450,10 @@ export const ca: Translation<typeof en> = {
   "accounts.family": "Family rules don’t allow other accounts on this device.", // en
   "accounts.notHere": "That account isn’t signed in on this device any more.", // en
   "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
+  "media.fileOverLimit": "Files up to {gb} GB.", // en
+  "media.uploadsPending": "You have {gb} GB of files still sending. Let one finish, or cancel one, then try again.", // en
+  "media.uploadDailyLimit": "You’ve sent {gb} GB of files today, the most for one day. Try again tomorrow.", // en
+  "media.fileChanged": "This file changed on your device after you chose it, so it can’t carry on. Delete it and send it again.", // en
+  "media.fileGone": "This file isn’t on this device any more. Delete it and send it again.", // en
+  "media.fileNeedsAccess": "Parley needs your leave to read this file again to carry on. Tap Retry.", // en
 };

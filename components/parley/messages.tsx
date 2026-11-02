@@ -3717,7 +3717,9 @@ function tookFor(ms: number, locale: string): string {
 }
 
 function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: State; mine: boolean; tail: boolean; header: ReactNode }) {
-  const { act } = useApp();
+  // The whole state, not the row's: a share's arrival note comes after the share, and a row's copy of the messages is the one
+  // from when its people or chat last changed (useRowState).
+  const { act, state: whole } = useApp();
   const { t, format, locale } = useI18n();
   const live = m.meta.live;
   const now = useLiveNow(live && !live.ended ? live.until : null);
@@ -3797,7 +3799,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   // the arrival note it left (which says it arrived, rather than only that it ended).
   const dest = m.meta.dest;
   const left = dest && point ? metersBetween(point, dest) : null;
-  const arrival = !running && dest ? arrivalOf(state.messages[m.chatId], m.id)?.meta.arrived : undefined;
+  const arrival = !running && dest ? arrivalOf(whole.messages[m.chatId], m.id)?.meta.arrived : undefined;
   const headline = running
     ? dest
       ? left !== null

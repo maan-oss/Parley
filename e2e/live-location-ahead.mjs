@@ -193,11 +193,12 @@ try {
     await row.getByText(/^Updated /).waitFor({ timeout: T });
     await row.getByText(/km to Indiranagar$/).waitFor({ timeout: T });
   })());
-  await check("Ada's pin is on the map", liveNow.locator("[data-live-pin]").first().waitFor({ timeout: T }));
+  await check("Ada's pin is on the map", liveNow.locator("[data-live-pin]").first().waitFor({ state: "attached", timeout: T }));
   await shot(B, "live-now.png");
   await row.click();
   await check("a tap on her row centres the map on her", (async () => {
-    await liveNow.locator('[data-live-pin][data-live-focus="true"]').waitFor({ timeout: T });
+    // A pin's wrapper has no size of its own (the picture inside is placed around its point), so it is looked for as attached.
+    await liveNow.locator('[data-live-pin][data-live-focus="true"]').waitFor({ state: "attached", timeout: T });
     if ((await row.getAttribute("aria-pressed")) !== "true") throw new Error("the row isn't marked as the one shown");
   })());
   await liveNow.getByRole("button", { name: "Show everyone", exact: true }).click();

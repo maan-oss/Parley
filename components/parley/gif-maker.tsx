@@ -122,11 +122,12 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
           onTimeUpdate={onTime}
           onLoadedMetadata={(e) => {
             const v = e.currentTarget;
-            const d = Number.isFinite(v.duration) ? v.duration : 0;
-            if (!(d > 0)) return setFailed(true);
-            setDuration(d);
-            setShape({ w: v.videoWidth || 16, h: v.videoHeight || 9 });
-            setStretch({ start: 0, end: Math.min(d, GIF_MAX_SECONDS) });
+            void clipLength(v).then((d) => {
+              if (!(d > 0)) return setFailed(true);
+              setDuration(d);
+              setShape({ w: v.videoWidth || 16, h: v.videoHeight || 9 });
+              setStretch({ start: 0, end: Math.min(d, GIF_MAX_SECONDS) });
+            });
           }}
           onError={() => setFailed(true)}
           className="size-full object-contain"
@@ -155,4 +156,25 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
       </Button>
     </div>
   );
+}
+
+// A clip's length in seconds. A WebM recorded in a browser (or cut without an index) says its length is unknown until it has
+// been played through: seeking far past its end makes the browser work it out, and the clip goes back to its start.
+function clipLength(v: HTMLVideoElement): Promise<number> {
+  if (Number.isFinite(v.duration)) return Promise.resolve(v.duration);
+  return new Promise((done) => {
+    const finish = () => {
+      v.removeEventListener("durationchange", changed);
+      window.clearTimeout(giveUp);
+      const d = Number.isFinite(v.duration) ? v.duration : 0;
+      v.currentTime = 0;
+      done(d);
+    };
+    const changed = () => {
+      if (Number.isFinite(v.duration)) finish();
+    };
+    const giveUp = window.setTimeout(finish, 4000);
+    v.addEventListener("durationchange", changed);
+    v.currentTime = 1e101;
+  });
 }
