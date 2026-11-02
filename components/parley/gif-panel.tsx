@@ -14,7 +14,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Clapperboard, Flame, Heart, HeartOff, LayoutGrid, RotateCw, Search, Trash2, X, type LucideIcon } from "lucide-react";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { tinyThumb } from "@/lib/media/image";
 import type { GifCategory, GifItem, GifPage, GifQuery } from "@/lib/gifs";
@@ -266,7 +266,7 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
       const timer = window.setTimeout(() => {
         if (!press.current) return;
         press.current.fired = true;
-        buzz(10);
+        haptic("light");
         openMenu(target, menuFor());
       }, LONG_PRESS_MS);
       press.current = { timer, x: e.clientX, y: e.clientY, fired: false };

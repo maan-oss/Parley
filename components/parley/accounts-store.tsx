@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { accountsHere } from "@/app/actions";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
 import type { User } from "@/lib/types";
@@ -129,7 +129,7 @@ export function useAccountsPress() {
   useEffect(() => cancel, [cancel]);
   const open = () => {
     fired.current = true;
-    buzz(14);
+    haptic("light");
     openAccounts();
   };
   return {

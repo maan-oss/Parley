@@ -3,11 +3,11 @@
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
-import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
@@ -57,6 +57,7 @@ import { ViewOnceViewer, type ViewerItem } from "./viewer";
 import { TranslatedText } from "./translation";
 import { HeardWords } from "./voice-transcribe";
 import { useI18n } from "./i18n";
+import { whenIdle } from "./lazy";
 import { answered, type Failure } from "@/lib/i18n/errors";
 
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*|\s){1,6}$/u;
@@ -127,7 +128,7 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
     return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub, ...(isGif(m) ? { gif: true } : {}) }];
   }
   if (m.kind === "image" && m.meta.src) {
-    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub, ...(typeof m.meta.motionClip === "string" ? { motion: m.meta.motionClip } : {}) }];
+    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub, ...(typeof m.meta.motionClip === "string" ? { motion: m.meta.motionClip, ...(typeof m.meta.motionCover === "number" ? { motionCover: m.meta.motionCover } : {}) } : {}) }];
   }
   return [];
 }
@@ -320,7 +321,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
     if (on) hint.dataset.armed = "";
     else delete hint.dataset.armed;
     if (on) {
-      buzz(8);
+      haptic("selection");
       popRef.current?.animate([{ transform: "scale(1)" }, { transform: "scale(1.28)" }, { transform: "scale(1)" }], { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" });
     }
   };
@@ -583,6 +584,8 @@ interface OutgoingView {
   // "preparing" while a video is made smaller before its upload.
   phase?: "preparing" | null;
   error: Failure | null;
+  // Its files are sealed on this device and go once the network is back.
+  waiting?: boolean;
   onRetry: () => void;
   onCancel: () => void;
   onDiscard: () => void;
@@ -674,6 +677,18 @@ function RetryDisc({ size = 48, tone = "dark", onRetry, label }: { size?: number
 function UploadVeil({ label: given }: { label?: string }) {
   const out = useOutgoing();
   const { t, locale } = useI18n();
+  // Waiting for the network, its files kept on this device: a clock where the ring will be, and the picture still opens
+  // (from this device) with a tap.
+  if (out?.waiting && out.progress === null && !out.error) {
+    return (
+      <div data-upload-veil="waiting" className="pointer-events-none absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/15">
+        <span className="grid size-12 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md">
+          <Clock3 size={20} strokeWidth={2} aria-hidden />
+        </span>
+        <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm">{t("chats.connection.waiting")}</span>
+      </div>
+    );
+  }
   if (!out || (out.progress === null && !out.error)) return null;
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(out.progress ?? 0);
   const label = out.phase === "preparing" ? t("media.preparingVideo") : given;
@@ -2481,8 +2496,8 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
       if (on) return { ...b, choices: [], extra: [] };
       return o.index !== undefined ? { ...b, choices: [o.index], extra: [] } : { ...b, choices: [], extra: [o.added!] };
     });
-    // A quiz answer you can feel: one tick for right, two for wrong.
-    if (quiz && o.index !== undefined) buzz(o.index === quiz.answer ? 12 : [14, 70, 14]);
+    // A quiz answer you can feel: success for right, a warning for wrong.
+    if (quiz && o.index !== undefined) haptic(o.index === quiz.answer ? "success" : "warning");
   };
   // Adding an option picks it too (in a single-choice poll, instead of what was picked).
   const addOption = () => {
@@ -2528,6 +2543,8 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
               role={multi ? "checkbox" : "radio"}
               aria-checked={voted}
               disabled={!ready}
+              // A quiz's answer is felt as right or wrong (choose), not as a plain choice.
+              data-haptic={quiz ? "off" : undefined}
               onClick={() => choose(o)}
               data-quiz={right ? "right" : wrong ? "wrong" : undefined}
               className="group/opt flex flex-col gap-1.5 rounded-lg text-start disabled:cursor-default"
@@ -2715,6 +2732,13 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const fetching = useDownloadProgress(out ? undefined : docId);
   const name = m.meta.name ?? t("thread.preview.document");
   const ext = (/\.([a-z0-9]{1,5})$/i.exec(m.meta.name ?? "")?.[1] ?? "").toUpperCase();
+  // A document on this device opens without a network, so the viewer's code (and a PDF's reader) is fetched ahead, once the
+  // page is quiet, while there is a network to fetch it with. The service worker keeps it from then on.
+  const onDevice = gate.onDevice && near;
+  useEffect(() => {
+    if (!onDevice) return;
+    return whenIdle(() => import("./document-viewer").then((mod) => (ext === "PDF" ? mod.warmPdf() : undefined)), 1500);
+  }, [onDevice, ext]);
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
   // Each kind of file has its own colour, so a PDF, a sheet and a text file read apart at a glance.
   const kind = DOC_KINDS[ext];
@@ -3130,7 +3154,7 @@ function useLongPress(onLong: (x: number, y: number) => void, disabled: boolean)
       start.current = { x: e.clientX, y: e.clientY };
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
-        buzz(8);
+        haptic("light");
         // The menu opens under the finger; the finger lifting must not tap one of its rows.
         swallowNextClick();
         onLong(start.current?.x ?? 0, start.current?.y ?? 0);

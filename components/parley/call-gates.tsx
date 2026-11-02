@@ -10,7 +10,7 @@ import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
 import { useLatch, whenIdle } from "./lazy";
 import { hasNativePlugin } from "@/lib/native/plugin";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 
 const loadIncoming = () => import("./incoming-call");
 const loadMini = () => import("./call-mini");
@@ -78,8 +78,8 @@ function useCallBuzz(connected: boolean, placed: boolean) {
   useEffect(() => {
     if (connected === was.current) return;
     was.current = connected;
-    if (connected && placed) buzz([45]);
-    else if (!connected) buzz([30, 90, 30]);
+    if (connected && placed) haptic("success");
+    else if (!connected) haptic("warning");
   }, [connected, placed]);
 }
 

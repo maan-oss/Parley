@@ -3,7 +3,7 @@
 import { lastShown } from "@/lib/pins";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { useAppRouter } from "./app-nav";
 import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
@@ -347,7 +347,11 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // device are found by their words, which are read in once a search opens; `heardWords` changes when they arrive, so
   // the search runs again.
   const heardWords = useLocalTranscripts(searching);
-  const messageHits = useMemo(() => (searching && heardWords >= 0 ? searchMessages(state, scoped.filter((c) => !c.screen), q) : []), [searching, state, scoped, q, heardWords]);
+  // Messages still on their way out are found too, a photo whose file waits for the network by its caption.
+  const messageHits = useMemo(
+    () => (searching && heardWords >= 0 ? searchMessages(state, scoped.filter((c) => !c.screen), q, 50, Object.values(outbox).map((o) => o.message)) : []),
+    [searching, state, scoped, q, heardWords, outbox],
+  );
 
   const enterSelect = () => {
     setSwiped(null);
@@ -1336,6 +1340,8 @@ function ChatRowView({
   const endVisible = useTransform(x, (v) => (v * sign < 0 ? "visible" : "hidden"));
   const dragged = useRef(false);
   const dragFrom = useRef(0);
+  // Which side's actions the row would open to if let go now (1 the start, -1 the end, 0 neither). Crossing into one ticks.
+  const armedSide = useRef(0);
   // Long press: a held touch opens the row's menu, as a right-click does with a mouse.
   const press = useRef<{ timer: number; x: number; y: number } | null>(null);
   const held = useRef(false);
@@ -1414,7 +1420,7 @@ function ChatRowView({
         held.current = true;
         press.current = null;
         setHolding(false);
-        buzz(10);
+        haptic("light");
         const r = target.getBoundingClientRect();
         onMenu(r.left + 24, r.bottom);
       }, 460),
@@ -1467,8 +1473,17 @@ function ChatRowView({
         onDragStart={() => {
           dragged.current = true;
           dragFrom.current = x.get() * sign;
+          armedSide.current = dragFrom.current > 0 ? 1 : dragFrom.current < 0 ? -1 : 0;
           cancelPress();
           if (!open) onSwipe(true);
+        }}
+        onDrag={() => {
+          // Past half of a side's actions the row stays open there when let go: felt as it crosses (lib/haptics.ts).
+          const at = x.get() * sign;
+          const side = at > startW / 2 ? 1 : at < -endW / 2 ? -1 : 0;
+          if (side === armedSide.current) return;
+          armedSide.current = side;
+          if (side !== 0) haptic("selection");
         }}
         onDragEnd={onDragEnd}
         animate={{ scale: holding ? 0.985 : 1 }}

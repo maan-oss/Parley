@@ -9,7 +9,7 @@
 //
 // The screens take the whole phone and say as little as they can: a moving picture, one line, and one or two buttons.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { createPortal } from "react-dom";
 import { AnimatePresence, useReducedMotion, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
@@ -242,7 +242,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
     const timers = [
       window.setTimeout(() => {
         setTimed("impact");
-        buzz(16);
+        haptic("rigid");
       }, IMPACT_MS),
       window.setTimeout(() => setTimed("merge"), MERGE_MS),
       window.setTimeout(() => setTimed("reveal"), REVEAL_MS),
@@ -378,7 +378,7 @@ function Saved({ person }: { person: User }) {
   const stage = useRef<HTMLDivElement>(null);
   const box = useStageSize(stage);
   useEffect(() => {
-    buzz([12, 60, 12]);
+    haptic("success");
   }, []);
   return (
     <div ref={stage} className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-6 pb-[24%] text-center text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.4)]">

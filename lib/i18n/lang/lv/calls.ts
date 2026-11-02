@@ -598,4 +598,5 @@ export const lv: Translation<typeof en> = {
   "lobby.startsSoon": "You can join now and wait for the others.", // en
   "lobby.locked": "{name} has locked this call. Nobody new can join right now.", // en
   "lobby.joinNow": "Join now", // en
+  "pip.close": "Close picture in picture", // en
 };

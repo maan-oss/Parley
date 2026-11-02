@@ -54,6 +54,7 @@ export function defaultSettings(): Settings {
     silenceUnknownCalls: false,
     protectCallIp: false,
     allowCameraEffects: true,
+    haptics: true,
     powerSaving: "off",
     securityAlerts: true,
   };

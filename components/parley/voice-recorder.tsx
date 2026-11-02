@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type Ref } from "react";
 import { ChevronLeft, ChevronUp, Lock, Pause, Play, Square, Trash2 } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { fadeFast, spring } from "./ui";
 import { useI18n } from "./i18n";
@@ -246,6 +247,8 @@ export function useVoiceRecorder({
       }
       current.startedAt = Date.now();
       recorder.start(250);
+      // A firm knock the moment the microphone is listening, and again as it stops (lib/haptics.ts).
+      haptic("rigid");
       current.timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - current.startedAt) / 1000)), 250);
       setState({ phase: "recording", mode, startedAt: current.startedAt });
     },
@@ -263,6 +266,8 @@ export function useVoiceRecorder({
         r.released = true;
         return;
       }
+      // Thrown away, the caller says so its own way (a slide to cancel, the bin is a warning; a tap is a switch).
+      if (r.recorder.state === "recording" && then !== "cancel") haptic("rigid");
       if (r.recorder.state !== "inactive") r.recorder.stop();
     },
     [],

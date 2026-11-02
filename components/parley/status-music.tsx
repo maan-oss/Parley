@@ -10,7 +10,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Music, Pause, Play, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import type { StatusMeta } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { Button, Sheet, Spinner, spring } from "./ui";
@@ -217,7 +217,7 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 if (!pick) return;
                 e.currentTarget.setPointerCapture(e.pointerId);
                 drag.current = { x: e.clientX, start: pick.start };
-                buzz(6);
+                haptic("selection");
               }}
               onPointerMove={move}
               onPointerUp={() => (drag.current = null)}

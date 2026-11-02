@@ -346,4 +346,13 @@ export const en = {
   "scan.reading": "Reading the text…",
   "scan.skipReading": "Skip reading the text",
   "viewer.playMotion": "Play motion",
+  "viewer.saveMenu": "Save",
+  "viewer.saveMotionVideo": "Save as video",
+  "editor.motionLabel": "Send with motion",
+  "editor.motionOn": "Motion",
+  "editor.motionStill": "Still",
+  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.",
+  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.",
+  "editor.coverFrame": "Photo from the motion",
+  "editor.coverCamera": "The photo the camera took",
 } satisfies Messages;

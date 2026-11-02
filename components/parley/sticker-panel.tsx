@@ -10,7 +10,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Clock3, Heart, HeartOff, ImagePlus, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { ALL_PACK_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
@@ -139,7 +139,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
-      buzz(10);
+      haptic("light");
       openMenu(cell, target);
     }, LONG_PRESS_MS);
     press.current = { timer, x: e.clientX, y: e.clientY, fired: false };

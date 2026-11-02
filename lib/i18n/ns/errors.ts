@@ -268,6 +268,7 @@ export const en = {
   "media.uploadEmpty": "That file is empty.",
   "media.uploadFailed": "The upload didn’t finish. Check your connection and try again.",
   "media.uploadCancelled": "Upload cancelled.",
+  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.",
   "media.micDenied": "Parley can’t use your microphone. Allow it for this site in your browser’s settings, then try again.",
   "media.micMissing": "No microphone was found. Connect one and try again.",
   "media.micUnsupported": "This browser can’t record audio here. Voice messages need a secure (HTTPS) connection.",

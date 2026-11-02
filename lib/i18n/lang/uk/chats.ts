@@ -378,4 +378,10 @@ export const uk: Translation<typeof en> = {
   "labels.new": "Новий ярлик",
   "labels.saved": "Ярлики збережено",
   "alert.forAccount": "{title} · {account}", // en
+  "connection.queued_one": "{count} to send", // en
+  "connection.queued_other": "{count} to send", // en
+  "waiting.title": "Waiting to send", // en
+  "waiting.note": "These go by themselves, in this order, as soon as Parley can reach the network. Photos, voice messages and files wait sealed on this device.", // en
+  "waiting.none": "Everything has been sent.", // en
+  "waiting.clock": "Waiting", // en
 };

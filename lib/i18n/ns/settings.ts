@@ -613,6 +613,8 @@ export const en = {
   "a11y.reduceMotionSub": "Turn off most animations",
   "a11y.highContrast": "High contrast",
   "a11y.highContrastSub": "Stronger borders and text",
+  "a11y.haptics": "Haptics",
+  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.",
   "a11y.textSize": "Text size",
   "a11y.sizeDefault": "Default",
   "a11y.sizeLarger": "Larger",

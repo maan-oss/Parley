@@ -555,6 +555,8 @@ async function hasKept(id, part) {
 }
 
 async function dropKept(id, record) {
+  // Waiting to be sent: the only copy, so it stays.
+  if (record?.waiting) return;
   decrypted.delete(id);
   checked.delete(id);
   const cache = await mediaCache();
@@ -566,8 +568,11 @@ async function dropKept(id, record) {
 
 // Whether this person may still have the file, as the server says. Only asked before something kept here is handed out;
 // a file fetched from the server is checked by that fetch. `range`: a byte range of a file being played, which may use an
-// answer from the last minute. Asks that come at the same moment share one request.
+// answer from the last minute. Asks that come at the same moment share one request. A file this device is waiting to send
+// (its key marked `waiting`, components/parley/upload.ts) isn't on the server yet, so the server isn't asked: it is this
+// person's own, and the only copy there is. Without a network nothing is asked either.
 function allowed(id, record, range = false) {
+  if (record?.waiting || self.navigator?.onLine === false) return Promise.resolve(true);
   const at = checked.get(id);
   if (range && at && Date.now() - at < RANGE_CHECK_MS) return Promise.resolve(true);
   let pending = asking.get(id);
@@ -578,25 +583,37 @@ function allowed(id, record, range = false) {
   return pending;
 }
 
-async function ask(id, record) {
-  let res;
-  try {
-    res = await fetch(`/media/${encodeURIComponent(id)}`, { headers: { Range: "bytes=0-0" }, credentials: "same-origin", cache: "no-store" });
-  } catch {
-    // No network: what this device keeps is still this person's.
-    return true;
-  }
-  if (res.body) res.body.cancel().catch(() => {});
-  if (res.ok || res.status === 416) {
-    checked.set(id, Date.now());
-    return true;
-  }
-  if (res.status === 404 || res.status === 403 || res.status === 410) {
-    await dropKept(id, record);
-    return false;
-  }
-  // Signed out (401) or refused for another reason: not handed out. A server error keeps what is here usable.
-  return res.status >= 500;
+// How long the server gets to answer before what is kept opens anyway: on a network that is there but carries nothing (a
+// captive Wi-Fi, a weak signal), a photo on this device shouldn't wait for it. The answer still counts when it comes: a file
+// refused then is taken off this device, so the next open is refused.
+const ASK_MS = 2500;
+
+function ask(id, record) {
+  const answer = (async () => {
+    let res;
+    try {
+      res = await fetch(`/media/${encodeURIComponent(id)}`, { headers: { Range: "bytes=0-0" }, credentials: "same-origin", cache: "no-store" });
+    } catch {
+      // No network: what this device keeps is still this person's.
+      return true;
+    }
+    if (res.body) res.body.cancel().catch(() => {});
+    if (res.ok || res.status === 416) {
+      checked.set(id, Date.now());
+      return true;
+    }
+    if (res.status === 404 || res.status === 403 || res.status === 410) {
+      await dropKept(id, record);
+      return false;
+    }
+    // Signed out (401) or refused for another reason: not handed out. A server error keeps what is here usable.
+    return res.status >= 500;
+  })();
+  let timer;
+  const late = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(true), ASK_MS);
+  });
+  return Promise.race([answer, late]).finally(() => clearTimeout(timer));
 }
 
 // ----- Download progress, for the page's rings -----
@@ -918,7 +935,9 @@ self.addEventListener("fetch", (event) => {
     if (APP_PATH.test(url.pathname) || url.pathname === "/") event.respondWith(navigate(request, url));
     return;
   }
-  if (url.pathname.startsWith("/_next/static/") || ALWAYS.includes(url.pathname)) {
+  // The PDF viewer's worker (app/pdf-worker.mjs, its version in the address) is kept like the build's own files, so a PDF on
+  // this device opens without a network.
+  if (url.pathname.startsWith("/_next/static/") || ALWAYS.includes(url.pathname) || (url.pathname === "/pdf-worker.mjs" && url.searchParams.has("v"))) {
     event.respondWith(staticFile(request));
     return;
   }

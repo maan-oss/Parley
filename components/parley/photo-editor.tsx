@@ -21,7 +21,7 @@ import {
 import { Crop, Maximize2, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
 import { fade, ViewOnceIcon, spring, useLayer, useMounted, useReduceMotion } from "./ui";
@@ -29,6 +29,8 @@ import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import type { MediaQuality, User } from "@/lib/types";
 import { PHOTO_SIDE, encodePhoto, primeImageFormats, tinyThumb } from "@/lib/media/image";
 import { useMentionPicker } from "./status-mentions";
+import { motionPhotoOf, openClip, type ClipReader } from "@/lib/media/motion-photo";
+import { MotionStrip } from "./motion-strip";
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
 // time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited
@@ -54,7 +56,14 @@ export interface EditedPhoto {
   quality: MediaQuality;
   // Whether it was cropped, turned, drawn on or written on: a motion photo's clip goes with it only when it wasn't.
   edited?: boolean;
+  // A motion photo sent with its clip (motion-strip.tsx): the clip, and the moment of it the photo is, in seconds (the one
+  // picked in the strip, or the camera's own when it says). Left out when it goes as a still.
+  motion?: { clip: Blob; cover: number | null };
 }
+
+// How many frames the strip under a motion photo shows, and how large each is read (pixels on its longer side).
+const STRIP_FRAMES = 9;
+const STRIP_SIDE = 160;
 
 interface Rect {
   x: number;
@@ -593,6 +602,7 @@ export function PhotoEditor({
   maxCaption = 1000,
   footer,
   mentionPeople,
+  motion: withMotion = false,
   onCancel,
   onSend,
   onError,
@@ -615,6 +625,8 @@ export function PhotoEditor({
   footer?: ReactNode;
   // The people "@" in the caption offers (a status update's audience, status-mentions.tsx). None: no list.
   mentionPeople?: User[];
+  // A motion photo's clip can go with it (a message, not a status update): the strip to pick its photo from shows.
+  motion?: boolean;
   onCancel: () => void;
   onSend: (photo: EditedPhoto) => void;
   onError: (problem: PhotoEditorError) => void;
@@ -711,6 +723,11 @@ export function PhotoEditor({
   useEffect(() => {
     onErrorRef.current = onError;
   });
+  // The camera's photo, and the frame of a motion photo's clip picked in its place (motion-strip.tsx), if one is, and a small
+  // copy of the photo for the strip's knob.
+  const photoBmp = useRef<ImageBitmap | null>(null);
+  const frameBmp = useRef<ImageBitmap | null>(null);
+  const [photoThumb, setPhotoThumb] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
     let made: ImageBitmap | null = null;
@@ -718,14 +735,106 @@ export function PhotoEditor({
       .then((b) => {
         if (!alive) return b.close();
         made = b;
+        photoBmp.current = b;
         setBmp(b);
+        // A motion photo's strip shows the camera's photo in its knob, from a small copy.
+        if (withMotion) {
+          const c = document.createElement("canvas");
+          const k = Math.min(1, STRIP_SIDE / Math.max(b.width, b.height));
+          c.width = Math.max(1, Math.round(b.width * k));
+          c.height = Math.max(1, Math.round(b.height * k));
+          c.getContext("2d")?.drawImage(b, 0, 0, c.width, c.height);
+          setPhotoThumb(c.toDataURL("image/jpeg", 0.72));
+        }
       })
       .catch(() => onErrorRef.current(failure("media.photoUnreadable")));
     return () => {
       alive = false;
       made?.close();
     };
-  }, [file]);
+  }, [file, withMotion]);
+
+  // ----- Motion photos -----
+  // A photo with a clip in its file (lib/media/motion-photo.ts): the clip goes with it unless turned off, and any moment of
+  // it can be the photo. `cover` is the moment picked (null: the camera's own photo), `scrubAt` the moment a finger is on
+  // in the strip (shown on the photo as it moves), `preview` the clip playing once over the photo as Motion is turned on.
+  const [shot, setShot] = useState<{ clip: Blob; url: string; reader: ClipReader; stillAt: number | null; frames: string[] } | null>(null);
+  const [motionOn, setMotionOn] = useState(true);
+  const [cover, setCover] = useState<number | null>(null);
+  const [scrubAt, setScrubAt] = useState<number | null>(null);
+  const [preview, setPreview] = useState(false);
+  const overlayRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!withMotion) return;
+    let alive = true;
+    let opened: { url: string; reader: ClipReader | null } | null = null;
+    void (async () => {
+      const found = await motionPhotoOf(file).catch(() => null);
+      if (!found || !alive) return;
+      const url = URL.createObjectURL(found.clip);
+      opened = { url, reader: null };
+      try {
+        const reader = await openClip(url);
+        opened.reader = reader;
+        const frames: string[] = [];
+        for (let i = 0; i < STRIP_FRAMES; i++) {
+          if (!alive) return;
+          const c = await reader.frame(((i + 0.5) * reader.duration) / STRIP_FRAMES, STRIP_SIDE);
+          frames.push(c.toDataURL("image/jpeg", 0.72));
+        }
+        if (alive) setShot({ clip: found.clip, url, reader, stillAt: found.stillAt !== null && found.stillAt <= reader.duration ? found.stillAt : null, frames });
+      } catch {
+        // A clip this browser can't play: the photo goes as a still, as before.
+      }
+    })();
+    return () => {
+      alive = false;
+      opened?.reader?.close();
+      if (opened) URL.revokeObjectURL(opened.url);
+      frameBmp.current?.close();
+      frameBmp.current = null;
+    };
+  }, [file, withMotion]);
+  // The moment a finger is on in the strip, shown on the photo from the clip itself.
+  useEffect(() => {
+    const v = overlayRef.current;
+    if (!v || scrubAt === null) return;
+    // A finger on the strip takes over from the clip playing once.
+    if (!v.paused) v.pause();
+    if (!v.seeking) v.currentTime = scrubAt;
+  }, [scrubAt]);
+  // The picked moment becomes the picture: a frame of the clip at its own size, or the camera's photo again. The clip stays on
+  // the picture until the frame has taken its place.
+  const pickCover = async (at: number | null) => {
+    if (!shot) return;
+    if (at === null) {
+      setCover(null);
+      setScrubAt(null);
+      if (photoBmp.current) setBmp(photoBmp.current);
+      frameBmp.current?.close();
+      frameBmp.current = null;
+      return;
+    }
+    const canvas = await shot.reader.frame(at).catch(() => null);
+    const next = canvas ? await createImageBitmap(canvas).catch(() => null) : null;
+    // The clip stays over the picture until the frame is in its place, so nothing flickers back in between.
+    setScrubAt(null);
+    if (!next) return;
+    const was = frameBmp.current;
+    frameBmp.current = next;
+    setCover(at);
+    setBmp(next);
+    // Let go once the canvas has drawn the new one.
+    requestAnimationFrame(() => was?.close());
+    // The file itself is the camera's photo, so a picked frame goes as a picture made here.
+    setOriginal(false);
+  };
+  const toggleMotion = () => {
+    const next = !motionOn;
+    setMotionOn(next);
+    // Turned on, the clip plays once over the photo, so it is seen what goes with it.
+    if (next && !reduce) setPreview(true);
+  };
 
   // The stage's size, for fitting the picture.
   useLayoutEffect(() => {
@@ -1298,7 +1407,7 @@ export function PhotoEditor({
     const c = toPhoto(at.x + dx, at.y + dy);
     if (!c) return;
     const over = overTrash(e.clientX, e.clientY);
-    if (over && !g.over) buzz(10);
+    if (over && !g.over) haptic("selection");
     g.over = over;
     g.now = { ...g.start, x: c.x, y: c.y };
     setDragging((d) => (d && d.id === g.id && d.over === over ? d : { id: g.id, over }));
@@ -1327,7 +1436,7 @@ export function PhotoEditor({
     }
     remember(g.before);
     if (g.over) {
-      buzz(16);
+      haptic("light");
       removeText(g.id);
     }
   };
@@ -1512,12 +1621,14 @@ export function PhotoEditor({
     const { rw: w, rh: h } = rotatedSize(bmp, rotation);
     const quality: MediaQuality = hd ? "hd" : "standard";
     const thumb = viewOnce ? undefined : tinyThumb(bmp, bmp.width, bmp.height);
-    if (original) {
+    // The clip goes when Motion is on and the photo is as the camera made it (a frame of its clip counts as that).
+    const goesWith = shot && motionOn && !viewOnce && !edited && rotation % 360 === 0 ? { motion: { clip: shot.clip, cover: cover ?? shot.stillAt } } : {};
+    if (original && cover === null) {
       if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
       // The picture goes exactly as it is, without where it was taken or what took it (lib/media/strip-metadata.ts).
       const clean = (await stripPhotoMetadata(file).catch(() => null))?.blob ?? file;
-      onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false });
+      onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false, ...goesWith });
       return;
     }
     const cw = crop.w * w;
@@ -1531,7 +1642,7 @@ export function PhotoEditor({
     draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
     const blob = await encodePhoto(canvas, quality).catch(() => null);
     if (!blob) return onError(failure("media.photoUnreadable"));
-    onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0 });
+    onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0, ...goesWith });
   };
 
   // On the stack of layers: Escape leaves the crop (undoing it), finishes the text or the drawing, or closes the
@@ -1683,6 +1794,30 @@ export function PhotoEditor({
         {bmp && box.width > 0 && (
           <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
             <canvas ref={canvasRef} aria-hidden data-editor-canvas data-flight-source="solid" className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
+            {/* A motion photo's clip over the picture: at the moment a finger is on in the strip, or playing once as Motion
+                is turned on. It covers the picture exactly, so the picture and the clip read as one. */}
+            {shot && !cropping && !drawing && (scrubAt !== null || preview) && (
+              <video
+                ref={overlayRef}
+                aria-hidden
+                data-motion-preview={preview ? "playing" : "scrub"}
+                src={shot.url}
+                muted
+                playsInline
+                autoPlay={preview}
+                disablePictureInPicture
+                onLoadedMetadata={(e) => {
+                  if (scrubAt !== null) e.currentTarget.currentTime = scrubAt;
+                }}
+                // A finger faster than the clip can seek: it catches up to where the finger is now.
+                onSeeked={(e) => {
+                  if (scrubAt !== null && Math.abs(e.currentTarget.currentTime - scrubAt) > 0.03) e.currentTarget.currentTime = scrubAt;
+                }}
+                onEnded={() => setPreview(false)}
+                onError={() => setPreview(false)}
+                className="pointer-events-none absolute inset-0 size-full rounded-[4px] object-cover"
+              />
+            )}
             {cropping && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
@@ -1864,6 +1999,24 @@ export function PhotoEditor({
           ) : (
             <>
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
+              {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
+                  is cropped, turned or drawn on, or made view once, it goes as a still. */}
+              {shot && !edited && rotation % 360 === 0 && !viewOnce && (
+                <MotionStrip
+                  frames={shot.frames}
+                  duration={shot.reader.duration}
+                  stillAt={shot.stillAt}
+                  photo={photoThumb}
+                  at={cover}
+                  on={motionOn}
+                  onToggle={toggleMotion}
+                  onScrub={(at) => {
+                    setPreview(false);
+                    setScrubAt(at);
+                  }}
+                  onPick={(at) => void pickCover(at)}
+                />
+              )}
               <div className="relative flex items-center gap-2">
                 {mentions.open && <div className="absolute inset-x-0 bottom-full z-10 mb-2">{mentions.list}</div>}
                 <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-white/10 ps-4 pe-1.5 transition-colors focus-within:bg-white/[0.14]">

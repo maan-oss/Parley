@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ArrowLeftRight, ImagePlus, LayoutGrid, Sticker, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import {
   COLLAGE_BACKGROUND,
   COLLAGE_GAP,
@@ -183,6 +184,8 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
     next.timer = window.setTimeout(() => {
       if (gesture.current !== next || next.moved || n < 2) return;
       next.lifted = true;
+      // Felt as it lifts, as a long press is (lib/haptics.ts).
+      haptic("light");
       setLifted({ from: i, over: i, x: next.lastX, y: next.lastY });
     }, HOLD_MS);
     gesture.current = next;

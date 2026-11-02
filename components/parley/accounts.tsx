@@ -9,7 +9,7 @@ import { activeAccount, removeAccountHere, signOutAllHere, switchAccount } from 
 import { announceSpace, dropRetired, forgetAllSpaces, knownAccounts, retireSpace } from "@/lib/account-space";
 import { arrivalFor, keepArrival, type Arrival } from "@/lib/switch-veil";
 import { forgetDevice } from "@/lib/e2e/client";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { rootScreen, useApp, useCallView, useGroupView } from "./provider";
 import { ActionMenu, Avatar, ConfirmSheet, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
@@ -183,7 +183,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
     if (account.id === me.id) return onClose();
     // A call belongs to the account it was made in; switching would end it.
     if (call.phase !== "idle" || group.phase !== "idle") return toast(t("settings.accounts.inCall"));
-    buzz(10);
+    haptic("light");
     beginSwitch(account, row?.querySelector("[data-avatar]")?.getBoundingClientRect() ?? null, rootScreen());
     onClose();
   };

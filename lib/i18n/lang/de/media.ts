@@ -336,4 +336,13 @@ export const de: Translation<typeof en> = {
   "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
   "loadGif": "Load GIF", // en
   "openGif": "Open GIF", // en
+  "viewer.saveMenu": "Save", // en
+  "viewer.saveMotionVideo": "Save as video", // en
+  "editor.motionLabel": "Send with motion", // en
+  "editor.motionOn": "Motion", // en
+  "editor.motionStill": "Still", // en
+  "editor.motionOnHint": "The few seconds around the photo go with it. Tap to send the photo only.", // en
+  "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.", // en
+  "editor.coverFrame": "Photo from the motion", // en
+  "editor.coverCamera": "The photo the camera took", // en
 };

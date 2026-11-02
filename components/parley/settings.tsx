@@ -11,11 +11,12 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
+  Settings as SettingsIcon, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
@@ -2295,6 +2296,23 @@ function AppearanceSection() {
       <Group title={t("settings.a11y.motion")}>
         <Row icon={Zap} title={t("settings.a11y.reduceMotion")} subtitle={t("settings.a11y.reduceMotionSub")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
         <Row icon={Contrast} title={t("settings.a11y.highContrast")} subtitle={t("settings.a11y.highContrastSub")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
+        {/* Taps you can feel (lib/haptics.ts). Turned on, it ticks at once, so the switch shows what it brings back. */}
+        <Row
+          icon={Vibrate}
+          title={t("settings.a11y.haptics")}
+          subtitle={t("settings.a11y.hapticsSub")}
+          chevron={false}
+          trailing={
+            <Switch
+              checked={s.haptics !== false}
+              onChange={(v) => {
+                if (v) haptic("selection", true);
+                set({ haptics: v });
+              }}
+              label={t("settings.a11y.haptics")}
+            />
+          }
+        />
       </Group>
       <Group title={t("common.language")} className="mb-0">
         <LanguageList />

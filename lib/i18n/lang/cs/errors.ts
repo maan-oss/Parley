@@ -458,4 +458,5 @@ export const cs: Translation<typeof en> = {
   "accounts.limit": "This device already has {max} accounts. Remove one to add another.", // en
   "accounts.family": "Family rules don’t allow other accounts on this device.", // en
   "accounts.notHere": "That account isn’t signed in on this device any more.", // en
+  "media.keptGone": "This file is no longer on this device, so it can’t be sent. Delete it and send it again.", // en
 };

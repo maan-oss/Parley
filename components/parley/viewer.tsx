@@ -4,13 +4,14 @@ import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTrans
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { MotionGlyph } from "./motion-glyph";
 import { useApp } from "./provider";
-import { Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
 
 // One photo or video in the viewer. `key` names the thumbnail it came from, so a photo can fly out of that tile
 // when it opens and fly back into it when it closes. A message's items are keyed `${messageId}-${index}`.
@@ -25,8 +26,11 @@ export interface ViewerItem {
   kind?: "image" | "video";
   // A GIF (lib/gifs.ts): it plays on a loop, silent, as it does in the chat.
   gif?: boolean;
-  // A motion photo's clip: it plays over the photo once when the photo comes up, and again from the Motion button.
+  // A motion photo's clip: it plays over the photo once when the photo comes up, again from the Motion button, and for as
+  // long as the photo is pressed and held.
   motion?: string;
+  // Which moment of the clip the photo is, in seconds (picked by the sender, or the camera's own), when the message says.
+  motionCover?: number;
   poster?: string;
   // Who sent it and when, for the top of the viewer. When left out, they come from the message the key names.
   senderId?: Id;
@@ -40,6 +44,10 @@ const TAP_ZOOM = 2.5;
 const TAP_MS = 280;
 // How far a finger moves before a press is a drag rather than a tap.
 const SLOP = 7;
+// How long a finger rests on a motion photo before its clip plays, as a Live Photo's press does.
+const HOLD_MS = 280;
+// How far down a photo is pulled before letting go closes it.
+const DISMISS_AT = 110;
 
 type Size = { w: number; h: number };
 type Box = { width: number; height: number };
@@ -263,14 +271,16 @@ interface Gestures {
   // Down to close. Left out where closing is final (a view once photo), so a stray drag can't end it.
   dismiss?: { y: MotionValue<number>; close: (fling: Fling) => void };
   onTap: (onMedia: boolean, pointer: string) => void;
+  // A motion photo: a finger resting on it plays its clip until it lifts (true as it starts, false as it ends).
+  onHold?: (on: boolean) => void;
 }
 
 // Pinch and double-tap zoom, a drag to look around a zoomed picture, a swipe to the next one, a pull down to close,
 // and a tap. A wheel or a trackpad pinch zooms about the pointer. All of it works the same on a photo and a video.
-function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestures) {
+function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap, onHold }: Gestures) {
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const g = useRef<{
-    kind: "press" | "pan" | "swipe" | "dismiss" | "pinch" | "none";
+    kind: "press" | "hold" | "pan" | "swipe" | "dismiss" | "pinch" | "none";
     sx: number;
     sy: number;
     t: number;
@@ -286,12 +296,24 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     lx: number;
     ly: number;
     lt: number;
+    // Pulled down past the point where letting go closes it (ticked once as it gets there).
+    armed?: boolean;
   } | null>(null);
   const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
   const tapTimer = useRef<number | null>(null);
+  const holdTimer = useRef<number | null>(null);
+  const holding = useRef(false);
   useEffect(() => () => {
     if (tapTimer.current) window.clearTimeout(tapTimer.current);
+    if (holdTimer.current) window.clearTimeout(holdTimer.current);
   }, []);
+  const endHold = () => {
+    if (holdTimer.current) window.clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    if (!holding.current) return;
+    holding.current = false;
+    onHold?.(false);
+  };
 
   const onMedia = (x: number, y: number) => {
     const r = mediaRef.current?.getBoundingClientRect();
@@ -321,6 +343,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     };
     swipe?.settle();
     if (dismiss) animate(dismiss.y, 0, spring);
+    endHold();
   };
 
   const startOne = (x: number, y: number, moved: boolean) => {
@@ -336,7 +359,21 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     zoom.x.stop();
     zoom.y.stop();
     if (pointers.current.size === 2) startPinch();
-    else if (pointers.current.size === 1) startOne(e.clientX, e.clientY, false);
+    else if (pointers.current.size === 1) {
+      startOne(e.clientX, e.clientY, false);
+      // A finger resting on a motion photo (not zoomed in) plays its clip once it has rested a moment.
+      if (onHold && zoom.s.get() <= 1.01 && onMedia(e.clientX, e.clientY)) {
+        const s = g.current;
+        if (holdTimer.current) window.clearTimeout(holdTimer.current);
+        holdTimer.current = window.setTimeout(() => {
+          holdTimer.current = null;
+          if (g.current !== s || !s || s.kind !== "press" || s.moved || pointers.current.size !== 1) return;
+          s.kind = "hold";
+          holding.current = true;
+          onHold(true);
+        }, HOLD_MS);
+      }
+    }
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLElement>) => {
@@ -371,9 +408,13 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     s.lx = e.clientX;
     s.ly = e.clientY;
     s.lt = now;
+    // Held: the clip plays where the finger rests, and a little drift of the finger doesn't stop it.
+    if (s.kind === "hold") return;
     if (!s.moved) {
       if (Math.hypot(dx, dy) < SLOP) return;
       s.moved = true;
+      if (holdTimer.current) window.clearTimeout(holdTimer.current);
+      holdTimer.current = null;
       if (zoom.s.get() > 1.01) s.kind = "pan";
       else if (swipe && Math.abs(dx) > Math.abs(dy)) s.kind = "swipe";
       else if (dismiss && dy > 0 && Math.abs(dy) > Math.abs(dx)) s.kind = "dismiss";
@@ -389,6 +430,12 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       swipe.drag(dx);
     } else if (s.kind === "dismiss" && dismiss) {
       dismiss.y.set(Math.max(0, dy));
+      // Felt as it passes the point where letting go closes it (lib/haptics.ts).
+      const armed = dy > DISMISS_AT;
+      if (armed !== !!s.armed) {
+        s.armed = armed;
+        if (armed) haptic("selection");
+      }
     }
   };
 
@@ -419,6 +466,9 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     }
     if (pointers.current.size > 0) return;
     g.current = null;
+    if (holdTimer.current) window.clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    if (s.kind === "hold") return endHold();
     const dx = e.clientX - s.sx;
     const dy = e.clientY - s.sy;
     if (s.kind === "pan") {
@@ -432,7 +482,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
       return;
     }
     if (s.kind === "dismiss" && dismiss) {
-      if (dy > 110 || s.vy > 0.6) dismiss.close({ x: s.vx * 1000, y: s.vy * 1000 });
+      if (dy > DISMISS_AT || s.vy > 0.6) dismiss.close({ x: s.vx * 1000, y: s.vy * 1000 });
       else animate(dismiss.y, 0, spring);
       return;
     }
@@ -462,6 +512,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestur
     pointers.current.delete(e.pointerId);
     if (pointers.current.size > 0) return;
     g.current = null;
+    endHold();
     swipe?.settle();
     if (dismiss) animate(dismiss.y, 0, spring);
     if (zoom.s.get() < 1) zoom.reset("ease");
@@ -701,8 +752,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const [chrome, setChrome] = useState(true);
   const [play, setPlay] = useState<Playback>(STOPPED);
   const [natural, setNatural] = useState<{ key: string; w: number; h: number } | null>(null);
-  // Each tap of the Motion button plays a motion photo's clip again.
+  // Each tap of the Motion button plays a motion photo's clip again; pressing and holding the photo plays it while held.
   const [replay, setReplay] = useState(0);
+  const [held, setHeld] = useState(false);
+  // Save on a motion photo asks which: the photo, or its clip as a video.
+  const [saveMenu, setSaveMenu] = useState<{ x: number; y: number } | null>(null);
   const count = items.length;
   const item = items[index];
   const video = item.kind === "video";
@@ -822,6 +876,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       if (to !== index) {
         zoom.reset("now");
         setPlay(STOPPED);
+        setHeld(false);
         setIndex(to);
       }
       animate(trackX, -to * pitch * sign, { ...PAGE, velocity });
@@ -924,6 +979,14 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     stageRef,
     swipe: count > 1 ? swipe : undefined,
     dismiss: { y: dragY, close: fly },
+    // A light tap as the clip starts under the finger, as a Live Photo's press gives.
+    onHold:
+      !video && item.motion
+        ? (on) => {
+            if (on) haptic("light");
+            setHeld(on);
+          }
+        : undefined,
     onTap: (onMedia, pointer) => {
       if (!onMedia) return close();
       if (pointer !== "mouse") return setChrome((c) => !c);
@@ -1019,7 +1082,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                         style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
                       />
                     )}
-                    {!video && item.motion && !flying && <MotionClip key={`${item.key}:${replay}`} src={item.motion} />}
+                    {!video && item.motion && !flying && <MotionClip key={`${item.key}:${replay}`} src={item.motion} held={held} cover={item.motionCover} />}
                   </motion.div>
                 </div>
               );
@@ -1028,7 +1091,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         </motion.div>
       </div>
 
-      <Chrome shown={chrome && !flying} fadeOut={barsFade} edge="top">
+      <Chrome shown={chrome && !flying && !held} fadeOut={barsFade} edge="top">
         <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
           {!video && item.motion && (
             <ViewerButton label={t("media.viewer.playMotion")} onClick={() => setReplay((n) => n + 1)}>
@@ -1045,16 +1108,28 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
               {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}
             </ViewerButton>
           )}
-          {canSave && (
-            <a
-              href={item.src}
-              download
-              aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
-              title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
-              className="hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light"
+          {canSave && !video && item.motion ? (
+            <ViewerButton
+              label={t("media.viewer.saveMenu")}
+              onClick={() => {
+                const r = document.activeElement instanceof HTMLElement ? document.activeElement.getBoundingClientRect() : null;
+                setSaveMenu({ x: r ? r.right - 264 : window.innerWidth - 276, y: r ? r.bottom + 6 : 64 });
+              }}
             >
               <Download {...ICON} />
-            </a>
+            </ViewerButton>
+          ) : (
+            canSave && (
+              <a
+                href={item.src}
+                download
+                aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+                title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+                className="hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light"
+              >
+                <Download {...ICON} />
+              </a>
+            )
           )}
         </ViewerTop>
       </Chrome>
@@ -1086,7 +1161,24 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
 
       {video && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
 
-      <Chrome shown={chrome && !flying} fadeOut={barsFade} edge="bottom">
+      {/* A motion photo saves as the photo or as its clip, a video of its own (an MP4, as the camera made it). */}
+      <ActionMenu
+        open={!!saveMenu}
+        onClose={() => setSaveMenu(null)}
+        anchor={saveMenu}
+        layer="z-[80]"
+        title={t("media.viewer.saveMenu")}
+        items={
+          item.motion
+            ? [
+                { key: "photo", label: t("media.viewer.save"), icon: ImageIcon, onSelect: () => saveFile(item.src) },
+                { key: "video", label: t("media.viewer.saveMotionVideo"), icon: Film, onSelect: () => saveFile(item.motion!, `${mediaName(item.motion!)}.mp4`) },
+              ]
+            : []
+        }
+      />
+
+      <Chrome shown={chrome && !flying && !held} fadeOut={barsFade} edge="bottom">
         <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
           {by && count > 1 && (
             <span className="rounded-full bg-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
@@ -1261,17 +1353,43 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
 
 // A motion photo's few seconds, over the photo: it fades in once it is playing, plays once without sound, and fades back to the
 // photo as it ends, as a Live Photo does. It covers the photo exactly (same box, same rounding), so the hand-over can't be seen.
-function MotionClip({ src }: { src: string }) {
+// `held`: a finger is pressing the photo. It plays again from the start, and fades back to the photo as the finger lifts.
+// `cover`: the moment of the clip the photo is. A clip that ends away from it fades back more slowly, so the jump from its last
+// frame to the photo reads as the clip settling, not as a cut.
+function MotionClip({ src, held = false, cover }: { src: string; held?: boolean; cover?: number }) {
   const [state, setState] = useState<"waiting" | "playing" | "done">("waiting");
+  const ref = useRef<HTMLVideoElement>(null);
+  // The finger lifting hands back to the photo at once.
+  const [wasHeld, setWasHeld] = useState(held);
+  if (held !== wasHeld) {
+    setWasHeld(held);
+    if (!held) setState("done");
+  }
+  const playedFor = useRef(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || held === playedFor.current) return;
+    playedFor.current = held;
+    if (!held) return v.pause();
+    v.currentTime = 0;
+    void v.play().catch(() => {});
+  }, [held]);
+  // How long the clip runs, once known, to tell whether it ends far from the photo's moment.
+  const [length, setLength] = useState(0);
+  const settle = cover !== undefined && length > 0 && length - cover > 0.4 ? 0.62 : 0.42;
   return (
     <motion.video
+      ref={ref}
       aria-hidden
       data-motion-clip={state}
+      data-held={held || undefined}
+      data-cover={cover}
       src={src}
       autoPlay
       muted
       playsInline
       disablePictureInPicture
+      onLoadedMetadata={(e) => setLength(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
       onPlaying={() => setState("playing")}
       onEnded={() => setState("done")}
       // A clip asked for a moment before its key was stored here is asked for again (sealed-retry.ts) before it gives up.
@@ -1280,8 +1398,23 @@ function MotionClip({ src }: { src: string }) {
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: state === "playing" ? 1 : 0 }}
-      transition={{ duration: state === "playing" ? 0.18 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: state === "playing" ? 0.18 : settle, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover"
     />
   );
+}
+
+// Saves a file the page can already open (the service worker opens sealed ones), as the browser saves a download.
+function saveFile(href: string, name?: string) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = name ?? "";
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+// A file's id from its address (/media/<id>), for the name a saved clip gets.
+function mediaName(src: string): string {
+  return src.split("/").pop() || "motion";
 }

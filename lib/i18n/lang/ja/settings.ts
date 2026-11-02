@@ -1187,4 +1187,6 @@ export const ja: Translation<typeof en> = {
   "family.teen.accounts": "Other accounts on this device", // en
   "family.parent.accounts": "Other accounts", // en
   "family.parent.accountsSub": "Adding another Parley account on their phone or browser", // en
+  "a11y.haptics": "Haptics", // en
+  "a11y.hapticsSub": "Taps you can feel as you choose, send and record. Reduce motion leaves them on.", // en
 };

@@ -39,7 +39,7 @@ import { pollMeta } from "@/lib/e2e/poll";
 import { eventMeta } from "@/lib/e2e/event";
 import { takeShares } from "@/lib/e2e/member-share";
 import { toneFor, vibrationFor } from "@/lib/chat-sound";
-import { buzz } from "@/lib/buzz";
+import { listenForTaps, setHapticsOn, vibrate } from "@/lib/haptics";
 import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
 import { ownDevice, signingOut } from "@/lib/e2e/client";
@@ -47,7 +47,7 @@ import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
-import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
+import { forgetPending, forgetPendingSetting, forgetPendingUpload, keepPending, keepPendingSetting, keepPendingUpload, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings, pendingUploads } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
@@ -98,7 +98,8 @@ export interface SendInput {
 
 // A message on its way out that the server doesn't have yet: a photo, video, voice message or document while
 // its file uploads, or anything that couldn't be sent. It shows in its chat at once, after everything else,
-// with the upload's progress on the bubble, or why it didn't go and a Retry. Kept on this screen only.
+// with the upload's progress on the bubble, or why it didn't go and a Retry. One whose files wait on this device for the
+// network (`waiting`) is kept across a reload too (lib/outbox.ts); anything else is kept on this screen only.
 export interface Outgoing {
   // As it's drawn here: while uploading, its pictures and sound play from this device (blob: addresses).
   message: Message;
@@ -107,6 +108,28 @@ export interface Outgoing {
   // "preparing" while a video is made smaller before it goes up (lib/media/video-compress.ts).
   phase?: "preparing" | null;
   error: Failure | null;
+  // Its files are sealed and kept on this device, and go once the network is back (components/parley/upload.ts).
+  waiting?: boolean;
+}
+
+// The files a message's meta points to (/media/<id>): its own, its still frame, a motion photo's clip, an album's photos.
+const MEDIA_SRC = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
+function fileIdsOf(meta: Meta): string[] {
+  const srcs = [meta.src, meta.poster, meta.motionClip, ...(meta.items ?? []).map((i) => i.src)];
+  return [...new Set(srcs.map((src) => MEDIA_SRC.exec(src ?? "")?.[1]).filter((id): id is string => !!id))];
+}
+
+// Sends the files of a message that waited on this device, one after another, the ring filling across all of them, then
+// hands back what the message carries, as its first upload did.
+function sendWaiting(files: string[], meta: Meta, kind?: MessageKind): UploadJob {
+  return async (report, signal) => {
+    const { sendKept } = await import("./upload");
+    for (let i = 0; i < files.length; i++) {
+      const res = await sendKept(files[i], { signal, onProgress: (p) => report((i + p) / files.length) });
+      if (!res.ok) return res;
+    }
+    return { ok: true, meta, ...(kind ? { kind } : {}) };
+  };
 }
 
 // Uploads a message's files, reporting how far it has got, and gives back what the message carries once they're
@@ -529,7 +552,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const [listView, setListView] = useState<ListView>("chats");
   const [lockedOpen, setLockedOpen] = useState(false);
   const [outbox, setOutbox] = useState<Record<Id, Outgoing>>({});
-  const jobs = useRef(new Map<Id, { input: SendInput; chatId: Id; upload: UploadJob; cleanup?: () => void; abort: AbortController | null }>());
+  // `files`: the message's files wait on this device, sealed, and `upload` sends them (sendWaiting).
+  const jobs = useRef(new Map<Id, { input: SendInput; chatId: Id; upload: UploadJob; cleanup?: () => void; abort: AbortController | null; files?: string[] }>());
 
   // ----- The link to the server -----
   // Up while the event stream is open and the device has a network. Anything that fails for want of a network
@@ -1019,7 +1043,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // `toned` also keeps the desktop alert quiet: it has played its own tone, or the chat is set to Silent.
       const toned = (s.settings.notifications.sounds && !watching && tone ? playTone(tone) : false) || chat.tone === "silent";
       const pattern = vibrationFor(chat);
-      if (pattern && !watching && !document.hidden) buzz(pattern);
+      if (pattern && !watching && !document.hidden) vibrate(pattern);
       // A locked chat's alert names neither the chat nor the sender, and shows no text.
       if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);
       const sender = s.users[m.senderId]?.name.split(" ")[0] ?? chat.name;
@@ -1614,6 +1638,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "normal";
   }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, powerSave]);
 
+  // Haptics (Settings → Appearance): on unless turned off, whatever Reduce motion and Power saving say (lib/haptics.ts). The
+  // listener gives every choice in the app (a radio, a tab, a switch) its tick, so no control has to remember to.
+  const hapticsWanted = state.settings.haptics !== false;
+  useEffect(() => {
+    setHapticsOn(hapticsWanted);
+  }, [hapticsWanted]);
+  useEffect(() => listenForTaps(), []);
+
   const send = useCallback(
     (chatId: Id, input: SendInput) => {
       const current = stateRef.current;
@@ -1689,7 +1721,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       job.abort?.abort();
       const abort = new AbortController();
       job.abort = abort;
-      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, phase: null, error: null } } : o));
+      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, phase: null, error: null, waiting: false } } : o));
       let last = 0;
       let lastPhase: "preparing" | null = null;
       const report = (fraction: number, phase?: "preparing") => {
@@ -1700,7 +1732,17 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         lastPhase = now;
         setOutbox((o) => (o[id] && o[id].progress !== null ? { ...o, [id]: { ...o[id], progress: Math.max(o[id].progress ?? 0, fraction), phase: now } } : o));
       };
-      void job.upload(report, abort.signal).then((out) => {
+      // A chat message's files may wait on this device without a network (components/parley/upload.ts).
+      // Its code is already here once anything has been sent from this page; a message restored after a reload, with no network
+      // to fetch the code with, waits like any other.
+      const started = import("./upload").then(
+        (up) => {
+          up.keepWhileOffline(abort.signal);
+          return job.upload(report, abort.signal).then((out) => ({ out, waitingFile: up.isWaitingFile }));
+        },
+        () => ({ out: failure("media.uploadFailed"), waitingFile: () => false }),
+      );
+      void started.then(({ out, waitingFile }) => {
         if (job.abort !== abort) return;
         job.abort = null;
         if (abort.signal.aborted) {
@@ -1708,13 +1750,46 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           return;
         }
         if (!out.ok) {
-          // Lost the network on the way: it shows Retry, and starts again by itself once it's back.
-          if (out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current)) waitingUploads.current.add(id);
-          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: out } } : o));
+          // Lost the network on the way: it starts again by itself once it's back. Files waiting here wait with their clock;
+          // anything else shows Retry meanwhile.
+          const lost = out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current);
+          if (lost) waitingUploads.current.add(id);
+          const waiting = lost && !!job.files;
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: waiting ? null : out, waiting } } : o));
+          return;
+        }
+        // Its files were sealed and kept here, for want of a network: the message waits with its clock, kept across a reload
+        // (lib/outbox.ts), and goes once the network is back.
+        const kept = fileIdsOf(out.meta).filter(waitingFile);
+        if (kept.length) {
+          const shown = outboxRef.current[id]?.message;
+          const message: Message = {
+            id,
+            chatId: job.chatId,
+            senderId: stateRef.current.me.id,
+            kind: out.kind ?? job.input.kind,
+            body: job.input.body ?? "",
+            meta: out.meta,
+            replyToId: job.input.replyToId ?? null,
+            forwarded: job.input.forwarded ?? false,
+            createdAt: shown?.createdAt ?? serverNow(),
+            ticks: "sending",
+            starred: false,
+            deleted: false,
+            edited: false,
+            reactions: {},
+          };
+          void keepPendingUpload({ message, files: kept });
+          jobs.current.set(id, { ...job, upload: sendWaiting(kept, out.meta, out.kind), files: kept, abort: null });
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: null, waiting: true } } : o));
+          waitingUploads.current.add(id);
+          // The network may have come back while it was being sealed.
+          if (navigator.onLine && linkUp.current) window.setTimeout(() => runUploadRef.current?.(id), 0);
           return;
         }
         const current = stateRef.current;
         const target = current.chats.find((c) => c.id === job.chatId);
+        const shownAt = outboxRef.current[id]?.message.createdAt;
         setOutbox((o) => {
           const next = { ...o };
           delete next[id];
@@ -1733,7 +1808,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           meta: out.meta,
           replyToId: job.input.replyToId ?? null,
           forwarded: job.input.forwarded ?? false,
-          createdAt: serverNow(),
+          // One that waited for the network keeps the time it was sent at, as a text that waited does.
+          createdAt: job.files ? (shownAt ?? serverNow()) : serverNow(),
           ticks: "sending",
           starred: false,
           deleted: false,
@@ -1741,6 +1817,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           reactions: {},
         };
         act({ type: "insert", message, bumpUnread: false });
+        // Its files are on the server now: the text list keeps the message until the server has it (lib/outbox.ts).
+        if (job.files) void forgetPendingUpload(id);
       });
     },
     [act],
@@ -1749,6 +1827,31 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     runUploadRef.current = runUpload;
   }, [runUpload]);
+
+  // Messages whose files waited on this device when Parley was last open: shown again with their clock, from the kept files,
+  // and sent once the network is back. One that has already gone (or reached the text list) isn't sent again.
+  useEffect(() => {
+    queueInbound(async () => {
+      const list = await pendingUploads();
+      if (!list.length) return;
+      const texts = new Set((await pendingSends()).map((p) => p.op.message.id));
+      for (const { message, files } of list) {
+        const current = stateRef.current;
+        const landed = current.messages[message.chatId]?.some((m) => m.id === message.id);
+        const chat = current.chats.find((c) => c.id === message.chatId);
+        if (landed || texts.has(message.id) || (chat && chat.exited)) {
+          await forgetPendingUpload(message.id);
+          continue;
+        }
+        if (jobs.current.has(message.id)) continue;
+        const input: SendInput = { kind: message.kind, body: message.body, meta: message.meta, replyToId: message.replyToId, forwarded: message.forwarded };
+        jobs.current.set(message.id, { input, chatId: message.chatId, upload: sendWaiting(files, message.meta, message.kind), abort: null, files });
+        setOutbox((o) => (o[message.id] ? o : { ...o, [message.id]: { message, progress: null, error: null, waiting: true } }));
+        waitingUploads.current.add(message.id);
+        if (navigator.onLine && linkUp.current) window.setTimeout(() => runUploadRef.current?.(message.id), 0);
+      }
+    });
+  }, [queueInbound]);
 
   const sendWithUpload = useCallback(
     (chatId: Id, input: SendInput, upload: UploadJob, cleanup?: () => void) => {
@@ -1808,6 +1911,18 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     job?.cleanup?.();
     jobs.current.delete(id);
     void forgetPending(id);
+    // Files that waited here to be sent are the only copy, and nothing needs them now.
+    if (job?.files) {
+      const files = job.files;
+      void forgetPendingUpload(id).then(async () => {
+        const { mediaKey, rememberMediaKey } = await import("@/lib/e2e/media");
+        for (const f of files) {
+          const record = await mediaKey(f);
+          if (record?.waiting) await rememberMediaKey(f, { ...record, waiting: false });
+        }
+        await (await import("@/lib/media-cache")).dropFromDevice(files);
+      });
+    }
     setOutbox((o) => {
       if (!o[id]) return o;
       const next = { ...o };

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { BellOff, Play, VibrateOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { VIBRATION_PATTERNS, chatTone } from "@/lib/chat-sound";
-import { buzz } from "@/lib/buzz";
+import { vibrate } from "@/lib/haptics";
 import type { Translate } from "@/lib/i18n";
 import type { Chat, Settings, ToneName, VibrateChoice } from "@/lib/types";
 import { TONES, previewTone } from "./tones";
@@ -121,7 +121,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
                   data-vibrate={v.value}
                   onClick={() => {
                     set({ vibrate: v.value });
-                    if (v.value === "short" || v.value === "long") buzz(VIBRATION_PATTERNS[v.value]);
+                    if (v.value === "short" || v.value === "long") vibrate(VIBRATION_PATTERNS[v.value]);
                   }}
                   className={cn("h-9 min-w-0 truncate rounded-full px-1 text-[13px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "text-muted-foreground hover:text-foreground")}
                 >

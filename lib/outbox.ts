@@ -1,10 +1,13 @@
 // Changes that haven't reached the server yet, kept on this browser so a reload doesn't lose them. Text messages stay
 // until the server has them: one that was refused, or couldn't be sent, is marked failed and waits for a Retry after a
 // reload rather than going again by itself. Settings changes (the language, the theme and the like) stay until the
-// server has them, and are sent again after a reload. Both lists are part of this browser's encryption store, so
-// sign-out clears them too.
+// server has them, and are sent again after a reload. A photo, video, voice message or file sent without a network waits
+// the same way: its files sealed and kept on this device (components/parley/upload.ts), and the message, as it will go,
+// in a third list until its files are on the server and it has joined the text list. All three lists are part of this
+// browser's encryption store, so sign-out clears them too.
 import { getItem, setItem } from "@/lib/e2e/store";
 import type { Op } from "@/lib/ops";
+import type { Message } from "@/lib/types";
 
 type InsertOp = Extract<Op, { type: "insert" }>;
 type SettingsOp = Extract<Op, { type: "settings" }>;
@@ -19,6 +22,7 @@ interface PendingSetting {
 
 const KEY = "pending";
 const SETTINGS_KEY = "pendingSettings";
+const UPLOADS_KEY = "pendingUploads";
 let chain: Promise<unknown> = Promise.resolve();
 
 // Writes are queued one after another, for both lists, so a change never overwrites another that is still being saved.
@@ -65,4 +69,25 @@ export function forgetPendingSetting(key: string): Promise<void> {
 export async function pendingSettings(): Promise<PendingSetting[]> {
   await chain;
   return (await getItem<PendingSetting[]>("kv", SETTINGS_KEY)) ?? [];
+}
+
+// ----- Messages whose files wait on this device -----
+
+// The message as it will go (its meta points at its files, /media/<id>), and the files of it that wait here.
+export interface PendingUpload {
+  message: Message;
+  files: string[];
+}
+
+export function keepPendingUpload(p: PendingUpload): Promise<void> {
+  return change<PendingUpload>(UPLOADS_KEY, (list) => [...list.filter((x) => x.message.id !== p.message.id), p]);
+}
+
+export function forgetPendingUpload(id: string): Promise<void> {
+  return change<PendingUpload>(UPLOADS_KEY, (list) => list.filter((x) => x.message.id !== id));
+}
+
+export async function pendingUploads(): Promise<PendingUpload[]> {
+  await chain;
+  return (await getItem<PendingUpload[]>("kv", UPLOADS_KEY)) ?? [];
 }
