@@ -237,7 +237,7 @@ export const az: Translation<typeof en> = {
   "message.eventPlace": "Məkan çox uzundur. 120 simvoldan az saxlayın.",
   "message.editWindowClosed": "Mesaj göndərildikdən sonra 15 dəqiqə ərzində redaktə edilə bilər.",
   "message.unsendWindowClosed": "Mesaj göndərildikdən sonra 60 saat ərzində hamı üçün silinə bilər.",
-  "message.pinLimit": "Söhbətdə ən çox 3 sancaqlanmış mesaj ola bilər. Əvvəlcə birinin sancağını götürün.",
+  "message.pinLimit": "Söhbətdə ən çox {count} sancaqlanmış mesaj ola bilər. Əvvəlcə birinin sancağını götürün.",
   "message.pinUnavailable": "Bu sancaq müddəti mövcud deyil.",
   "groups.requestGone": "Bu sorğu artıq gözləmədə deyil.",
   "folders.tooMany": "Söhbət qovluqları üçün limitə çatmısınız.",

@@ -237,7 +237,7 @@ export const bn: Translation<typeof en> = {
   "message.eventPlace": "স্থানের নামটি অনেক বড়। 120 টি অক্ষরের মধ্যে রাখুন।",
   "message.editWindowClosed": "মেসেজ পাঠানোর 15 মিনিট পর্যন্ত সেটি সম্পাদনা করা যায়।",
   "message.unsendWindowClosed": "মেসেজ পাঠানোর 60 ঘণ্টার মধ্যে সবার জন্য মুছে ফেলা যায়।",
-  "message.pinLimit": "একটি চ্যাটে সর্বোচ্চ 3 টি পিন করা মেসেজ থাকতে পারে। আগে একটি আনপিন করুন।",
+  "message.pinLimit": "একটি চ্যাটে সর্বোচ্চ {count} টি পিন করা মেসেজ থাকতে পারে। আগে একটি আনপিন করুন।",
   "message.pinUnavailable": "এই পিনের সময়টি পাওয়া যাচ্ছে না।",
   "groups.requestGone": "এই অনুরোধটি আর অপেক্ষায় নেই।",
   "folders.tooMany": "চ্যাট ফোল্ডারের সীমায় পৌঁছে গেছেন।",

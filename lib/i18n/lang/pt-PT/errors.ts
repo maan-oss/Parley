@@ -237,7 +237,7 @@ export const ptPT: Translation<typeof en> = {
   "message.eventPlace": "O local é demasiado longo. Use menos de 120 caracteres.",
   "message.editWindowClosed": "Uma mensagem pode ser editada durante 15 minutos após o envio.",
   "message.unsendWindowClosed": "Uma mensagem pode ser eliminada para todos até 60 horas após o envio.",
-  "message.pinLimit": "Uma conversa pode ter até 3 mensagens afixadas. Desafixe primeiro uma delas.",
+  "message.pinLimit": "Uma conversa pode ter até {count} mensagens afixadas. Desafixe primeiro uma delas.",
   "message.pinUnavailable": "Este tempo de afixação não está disponível.",
   "groups.requestGone": "Este pedido já não está à espera.",
   "folders.tooMany": "Atingiu o limite de pastas de conversas.",

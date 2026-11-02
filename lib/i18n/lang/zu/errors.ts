@@ -237,7 +237,7 @@ export const zu: Translation<typeof en> = {
   "message.eventPlace": "Indawo inde kakhulu. Gcina ingaphansi kwezinhlamvu ezingu-120.",
   "message.editWindowClosed": "Umlayezo ungahlelwa imizuzu engu-15 ngemva kokuthunyelwa.",
   "message.unsendWindowClosed": "Umlayezo ungasulwa kubo bonke phakathi kwamahora angu-60 kusukela ekuthunyelweni kwawo.",
-  "message.pinLimit": "Ingxoxo ingaba nemilayezo ephinwe engafika kwayi-3. Susa ukuphina eyodwa kuqala.",
+  "message.pinLimit": "Ingxoxo ingaba nemilayezo ephinwe engafika kwayi-{count}. Susa ukuphina eyodwa kuqala.",
   "message.pinUnavailable": "Leso sikhathi sokuphina asitholakali.",
   "groups.requestGone": "Lesi sicelo asisalindile.",
   "folders.tooMany": "Ufinyelele umkhawulo wamafolda ezingxoxo.",

@@ -237,7 +237,7 @@ export const vi: Translation<typeof en> = {
   "message.eventPlace": "Địa điểm quá dài. Hãy giữ dưới 120 ký tự.",
   "message.editWindowClosed": "Tin nhắn chỉ có thể chỉnh sửa trong 15 phút sau khi gửi.",
   "message.unsendWindowClosed": "Tin nhắn chỉ có thể xóa với mọi người trong vòng 60 giờ sau khi gửi.",
-  "message.pinLimit": "Một trò chuyện có thể có tối đa 3 tin nhắn được ghim. Hãy bỏ ghim một tin trước.",
+  "message.pinLimit": "Một trò chuyện có thể có tối đa {count} tin nhắn được ghim. Hãy bỏ ghim một tin trước.",
   "message.pinUnavailable": "Khoảng thời gian ghim đó không khả dụng.",
   "groups.requestGone": "Yêu cầu đó không còn chờ nữa.",
   "folders.tooMany": "Bạn đã đạt giới hạn số thư mục trò chuyện.",

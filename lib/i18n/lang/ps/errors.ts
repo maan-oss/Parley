@@ -237,7 +237,7 @@ export const ps: Translation<typeof en> = {
   "message.eventPlace": "ځای ډیر اوږد دی. تر ۱۲۰ نښو لاندې یې وساتئ.",
   "message.editWindowClosed": "پیغام د لیږلو وروسته تر ۱۵ دقیقو پورې سم کېدای شي.",
   "message.unsendWindowClosed": "پیغام د لیږلو له وروسته تر ۶۰ ساعتو پورې د ټولو لپاره حذف کېدای شي.",
-  "message.pinLimit": "یوه چټ کې تر ۳ پین شوي پیغامونه شتون لري. لومړی یو پین لرې کړئ.",
+  "message.pinLimit": "یوه چټ کې تر {count} پین شوي پیغامونه شتون لري. لومړی یو پین لرې کړئ.",
   "message.pinUnavailable": "دا د پین وخت شتون نه لري.",
   "groups.requestGone": "دا غوښتنه نور نه انتظاروي.",
   "folders.tooMany": "تاسو د چټ فولډرونو حد ته رسېدلي یاست.",

@@ -237,7 +237,7 @@ export const fil: Translation<typeof en> = {
   "message.eventPlace": "Masyadong mahaba ang lugar. Gawing wala pang 120 karakter.",
   "message.editWindowClosed": "Maaaring i-edit ang mensahe sa loob ng 15 minuto pagkatapos ipadala.",
   "message.unsendWindowClosed": "Maaaring burahin para sa lahat ang mensahe sa loob ng 60 oras mula nang ipadala.",
-  "message.pinLimit": "Hanggang 3 naka-pin na mensahe lang ang maaaring nasa isang chat. I-unpin muna ang isa.",
+  "message.pinLimit": "Hanggang {count} naka-pin na mensahe lang ang maaaring nasa isang chat. I-unpin muna ang isa.",
   "message.pinUnavailable": "Hindi available ang haba ng pin na iyon.",
   "groups.requestGone": "Hindi na naghihintay ang hiling na iyon.",
   "folders.tooMany": "Naabot na ang limitasyon para sa mga chat folder.",

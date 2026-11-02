@@ -237,7 +237,7 @@ export const ca: Translation<typeof en> = {
   "message.eventPlace": "El lloc és massa llarg. Mantingui’l per sota de 120 caràcters.",
   "message.editWindowClosed": "Un missatge es pot editar durant 15 minuts després d’enviar-lo.",
   "message.unsendWindowClosed": "Un missatge es pot eliminar per a tothom durant les 60 hores següents a l’enviament.",
-  "message.pinLimit": "Un xat pot tenir fins a 3 missatges fixats. Desfixi’n un primer.",
+  "message.pinLimit": "Un xat pot tenir fins a {count} missatges fixats. Desfixi’n un primer.",
   "message.pinUnavailable": "Aquesta durada de fixació no està disponible.",
   "groups.requestGone": "Aquesta sol·licitud ja no està pendent.",
   "folders.tooMany": "Ha arribat al límit de carpetes de xats.",

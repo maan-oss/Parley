@@ -240,7 +240,7 @@ export const lt: Translation<typeof en> = {
   "message.eventPlace": "Vieta per ilga. Laikykite ją iki 120 simbolių.",
   "message.editWindowClosed": "Žinutę galima redaguoti 15 minučių po išsiuntimo.",
   "message.unsendWindowClosed": "Žinutę visiems galima ištrinti per 60 valandų nuo išsiuntimo.",
-  "message.pinLimit": "Pokalbyje gali būti iki 3 prisegtų žinučių. Pirma atsegkite vieną.",
+  "message.pinLimit": "Pokalbyje gali būti iki {count} prisegtų žinučių. Pirma atsegkite vieną.",
   "message.pinUnavailable": "Šis prisegimo laikas nepasiekiamas.",
   "groups.requestGone": "Šis prašymas nebelaukia.",
   "folders.tooMany": "Pasiekėte pokalbių aplankų ribą.",

@@ -240,7 +240,7 @@ export const lv: Translation<typeof en> = {
   "message.eventPlace": "Vietas nosaukums ir pārāk garš. Izmantojiet mazāk par 120 rakstzīmēm.",
   "message.editWindowClosed": "Ziņu var rediģēt tikai 15 minūtes pēc nosūtīšanas.",
   "message.unsendWindowClosed": "Ziņu visiem var dzēst tikai 60 stundu laikā pēc nosūtīšanas.",
-  "message.pinLimit": "Tērzēšanā var būt līdz 3 piespraustām ziņām. Vispirms atspraudiet vienu.",
+  "message.pinLimit": "Tērzēšanā var būt līdz {count} piespraustām ziņām. Vispirms atspraudiet vienu.",
   "message.pinUnavailable": "Šis piespraušanas laiks nav pieejams.",
   "groups.requestGone": "Šis pieprasījums vairs negaida.",
   "folders.tooMany": "Jūs esat sasniedzis tērzēšanu mapju ierobežojumu.",

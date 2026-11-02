@@ -237,7 +237,7 @@ export const et: Translation<typeof en> = {
   "message.eventPlace": "Koht on liiga pikk. Hoidke see alla 120 tähemärgi.",
   "message.editWindowClosed": "Sõnumit saab muuta 15 minutit pärast saatmist.",
   "message.unsendWindowClosed": "Sõnumi saab kõigi jaoks kustutada 60 tunni jooksul pärast saatmist.",
-  "message.pinLimit": "Vestlusel võib olla kuni 3 kinnitatud sõnumit. Kõigepealt eemaldage üks kinnitus.",
+  "message.pinLimit": "Vestlusel võib olla kuni {count} kinnitatud sõnumit. Kõigepealt eemaldage üks kinnitus.",
   "message.pinUnavailable": "See kinnitusaeg ei ole saadaval.",
   "groups.requestGone": "See taotlus ei ole enam ootel.",
   "folders.tooMany": "Olete jõudnud vestluskaustade piirini.",

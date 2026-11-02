@@ -237,7 +237,7 @@ export const zhCN: Translation<typeof en> = {
   "message.eventPlace": "地点太长。请控制在 120 个字符以内。",
   "message.editWindowClosed": "消息发送后 15 分钟内可以编辑。",
   "message.unsendWindowClosed": "消息发送后 60 小时内可以为所有人删除。",
-  "message.pinLimit": "每个聊天最多可置顶 3 条消息。请先取消置顶一条。",
+  "message.pinLimit": "每个聊天最多可置顶 {count} 条消息。请先取消置顶一条。",
   "message.pinUnavailable": "该置顶时长不可用。",
   "groups.requestGone": "该请求已不再等待处理。",
   "folders.tooMany": "你已达到聊天文件夹的数量上限。",

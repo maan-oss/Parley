@@ -241,7 +241,7 @@ export const sk: Translation<typeof en> = {
   "message.eventPlace": "Miesto je príliš dlhé. Použite menej ako 120 znakov.",
   "message.editWindowClosed": "Správu je možné upraviť do 15 minút po odoslaní.",
   "message.unsendWindowClosed": "Správu je možné odstrániť pre všetkých do 60 hodín od odoslania.",
-  "message.pinLimit": "Konverzácia môže mať najviac 3 pripnuté správy. Najskôr jednu odopnite.",
+  "message.pinLimit": "Konverzácia môže mať najviac {count} pripnuté správy. Najskôr jednu odopnite.",
   "message.pinUnavailable": "Tento čas pripnutia nie je k dispozícii.",
   "groups.requestGone": "Táto žiadosť už nečaká.",
   "folders.tooMany": "Dosiahli ste limit priečinkov konverzácií.",

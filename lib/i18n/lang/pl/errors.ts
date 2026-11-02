@@ -245,7 +245,7 @@ export const pl: Translation<typeof en> = {
   "message.eventPlace": "Miejsce jest za długie. Ogranicz je do 120 znaków.",
   "message.editWindowClosed": "Wiadomość można edytować przez 15 minut od wysłania.",
   "message.unsendWindowClosed": "Wiadomość można usunąć u wszystkich w ciągu 60 godzin od wysłania.",
-  "message.pinLimit": "Czat może mieć najwyżej 3 przypięte wiadomości. Najpierw odepnij jedną.",
+  "message.pinLimit": "Czat może mieć najwyżej {count} przypięte wiadomości. Najpierw odepnij jedną.",
   "message.pinUnavailable": "Ten czas przypięcia nie jest dostępny.",
   "groups.requestGone": "Ta prośba nie czeka już na odpowiedź.",
   "folders.tooMany": "Osiągnięto limit folderów czatów.",

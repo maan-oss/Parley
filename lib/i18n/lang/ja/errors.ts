@@ -237,7 +237,7 @@ export const ja: Translation<typeof en> = {
   "message.eventPlace": "場所が長すぎます。120 文字未満にしてください。",
   "message.editWindowClosed": "メッセージは、送信後 15 分以内であれば編集できます。",
   "message.unsendWindowClosed": "メッセージは、送信後 60 時間以内であれば全員から削除できます。",
-  "message.pinLimit": "1 つのチャットに固定できるメッセージは 3 件までです。先に 1 件の固定を解除してください。",
+  "message.pinLimit": "1 つのチャットに固定できるメッセージは {count} 件までです。先に 1 件の固定を解除してください。",
   "message.pinUnavailable": "その固定期間は利用できません。",
   "groups.requestGone": "その依頼は、もう待機していません。",
   "folders.tooMany": "チャットフォルダーの上限に達しました。",

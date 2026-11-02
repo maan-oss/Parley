@@ -249,7 +249,7 @@ export const ar: Translation<typeof en> = {
   "message.eventPlace": "المكان طويل جدًا. استخدم أقل من 120 حرفًا.",
   "message.editWindowClosed": "يمكن تعديل الرسالة لمدة 15 دقيقة فقط بعد إرسالها.",
   "message.unsendWindowClosed": "يمكن حذف الرسالة لدى الجميع خلال 60 ساعة من إرسالها فقط.",
-  "message.pinLimit": "يمكن تثبيت 3 رسائل كحد أقصى في المحادثة. ألغِ تثبيت إحداها أولًا.",
+  "message.pinLimit": "يمكن تثبيت {count} رسائل كحد أقصى في المحادثة. ألغِ تثبيت إحداها أولًا.",
   "message.pinUnavailable": "مدة التثبيت هذه غير متاحة.",
   "groups.requestGone": "لم يعد هذا الطلب في الانتظار.",
   "folders.tooMany": "لقد بلغت الحد الأقصى لمجلدات المحادثات.",

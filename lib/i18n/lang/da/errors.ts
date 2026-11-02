@@ -237,7 +237,7 @@ export const da: Translation<typeof en> = {
   "message.eventPlace": "Stedet er for langt. Hold det under 120 tegn.",
   "message.editWindowClosed": "En besked kan redigeres i 15 minutter efter, den er sendt.",
   "message.unsendWindowClosed": "En besked kan slettes for alle inden for 60 timer efter, den er sendt.",
-  "message.pinLimit": "En chat kan have op til 3 fastgjorte beskeder. Frigør en først.",
+  "message.pinLimit": "En chat kan have op til {count} fastgjorte beskeder. Frigør en først.",
   "message.pinUnavailable": "Den fastgørelsestid er ikke tilgængelig.",
   "groups.requestGone": "Den anmodning venter ikke længere.",
   "folders.tooMany": "Du har nået grænsen for chatmapper.",

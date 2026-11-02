@@ -237,7 +237,7 @@ export const af: Translation<typeof en> = {
   "message.eventPlace": "Die plek is te lank. Hou dit onder 120 karakters.",
   "message.editWindowClosed": "’n Boodskap kan vir 15 minute nadat dit gestuur is, gewysig word.",
   "message.unsendWindowClosed": "’n Boodskap kan binne 60 uur nadat dit gestuur is, vir almal uitgevee word.",
-  "message.pinLimit": "’n Klets kan tot 3 vasgemaakte boodskappe hê. Ontmaak eers een.",
+  "message.pinLimit": "’n Klets kan tot {count} vasgemaakte boodskappe hê. Ontmaak eers een.",
   "message.pinUnavailable": "Daardie vasmaaktyd is nie beskikbaar nie.",
   "groups.requestGone": "Daardie versoek wag nie meer nie.",
   "folders.tooMany": "U het die limiet vir klets-vouers bereik.",

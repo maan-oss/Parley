@@ -237,7 +237,7 @@ export const si: Translation<typeof en> = {
   "message.eventPlace": "ස්ථානය බොහෝ දිගය. අක්ෂර 120 ට අඩුව තබන්න.",
   "message.editWindowClosed": "පණිවිඩයක් යැවූ පසු මිනිත්තු 15 ක් ඇතුළත සංස්කරණය කළ හැක.",
   "message.unsendWindowClosed": "පණිවිඩයක් යැවූ පසු පැය 60 ක් ඇතුළත සියලු දෙනාගෙන් මැකිය හැක.",
-  "message.pinLimit": "චැට් එකකට ඉහළින් තබා ඇති පණිවිඩ 3 ක් දක්වා තිබිය හැක. පළමුව එකක් ඉවත් කරන්න.",
+  "message.pinLimit": "චැට් එකකට ඉහළින් තබා ඇති පණිවිඩ {count} ක් දක්වා තිබිය හැක. පළමුව එකක් ඉවත් කරන්න.",
   "message.pinUnavailable": "එම පින් වේලාව ලබා ගත නොහැක.",
   "groups.requestGone": "එම ඉල්ලීම තවදුරටත් බලා නොසිටී.",
   "folders.tooMany": "ඔබ චැට් ෆෝල්ඩර සඳහා සීමාවට ළඟා වී ඇත.",

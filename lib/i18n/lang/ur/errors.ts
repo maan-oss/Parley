@@ -237,7 +237,7 @@ export const ur: Translation<typeof en> = {
   "message.eventPlace": "جگہ کا نام بہت لمبا ہے۔ اسے 120 حروف سے کم رکھیں۔",
   "message.editWindowClosed": "پیغام بھیجنے کے 15 منٹ تک اس میں ترمیم کی جا سکتی ہے۔",
   "message.unsendWindowClosed": "پیغام بھیجنے کے 60 گھنٹے کے اندر سب کے لیے حذف کیا جا سکتا ہے۔",
-  "message.pinLimit": "ایک چیٹ میں زیادہ سے زیادہ 3 پن شدہ پیغامات ہو سکتے ہیں۔ پہلے ایک ان پن کریں۔",
+  "message.pinLimit": "ایک چیٹ میں زیادہ سے زیادہ {count} پن شدہ پیغامات ہو سکتے ہیں۔ پہلے ایک ان پن کریں۔",
   "message.pinUnavailable": "پن کا یہ وقت دستیاب نہیں ہے۔",
   "groups.requestGone": "وہ درخواست اب انتظار میں نہیں ہے۔",
   "folders.tooMany": "آپ چیٹ فولڈرز کی حد تک پہنچ گئے ہیں۔",

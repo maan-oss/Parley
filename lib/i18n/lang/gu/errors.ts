@@ -237,7 +237,7 @@ export const gu: Translation<typeof en> = {
   "message.eventPlace": "જગ્યાનું નામ ઘણું લાંબું છે. 120 અક્ષરથી ઓછું રાખો.",
   "message.editWindowClosed": "મેસેજ મોકલ્યા પછી 15 મિનિટ સુધી જ તેને એડિટ કરી શકાય છે.",
   "message.unsendWindowClosed": "મેસેજ મોકલ્યાના 60 કલાકની અંદર જ તેને બધા માટે ડિલીટ કરી શકાય છે.",
-  "message.pinLimit": "એક ચૅટમાં વધુમાં વધુ 3 પિન કરેલા મેસેજ હોઈ શકે છે. પહેલાં એક અનપિન કરો.",
+  "message.pinLimit": "એક ચૅટમાં વધુમાં વધુ {count} પિન કરેલા મેસેજ હોઈ શકે છે. પહેલાં એક અનપિન કરો.",
   "message.pinUnavailable": "પિન કરવાની એ મુદત ઉપલબ્ધ નથી.",
   "groups.requestGone": "આ વિનંતી હવે જવાબની રાહ જોતી નથી.",
   "folders.tooMany": "તમે ચૅટ ફોલ્ડરની મર્યાદા સુધી પહોંચી ગયા છો.",

@@ -237,7 +237,7 @@ export const hu: Translation<typeof en> = {
   "message.eventPlace": "A helyszín túl hosszú. Tartsa 120 karakter alatt.",
   "message.editWindowClosed": "Az üzenet elküldése után 15 percig szerkeszthető.",
   "message.unsendWindowClosed": "Az üzenet az elküldéstől számított 60 órán belül törölhető mindenki számára.",
-  "message.pinLimit": "Egy csevegésben legfeljebb 3 rögzített üzenet lehet. Előbb oldjon ki egyet.",
+  "message.pinLimit": "Egy csevegésben legfeljebb {count} rögzített üzenet lehet. Előbb oldjon ki egyet.",
   "message.pinUnavailable": "Ez a rögzítési időtartam nem érhető el.",
   "groups.requestGone": "Ez a kérés már nem vár válaszra.",
   "folders.tooMany": "Elérte a csevegésmappák korlátját.",

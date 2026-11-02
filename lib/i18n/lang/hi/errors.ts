@@ -237,7 +237,7 @@ export const hi: Translation<typeof en> = {
   "message.eventPlace": "जगह का नाम बहुत लंबा है। 120 अक्षरों से कम रखें।",
   "message.editWindowClosed": "मैसेज भेजने के 15 मिनट बाद तक ही एडिट किया जा सकता है।",
   "message.unsendWindowClosed": "मैसेज भेजने के 60 घंटे के भीतर ही सबके लिए डिलीट किया जा सकता है।",
-  "message.pinLimit": "एक चैट में अधिकतम 3 पिन किए गए मैसेज हो सकते हैं। पहले एक को अनपिन करें।",
+  "message.pinLimit": "एक चैट में अधिकतम {count} पिन किए गए मैसेज हो सकते हैं। पहले एक को अनपिन करें।",
   "message.pinUnavailable": "पिन करने का यह समय उपलब्ध नहीं है।",
   "groups.requestGone": "यह अनुरोध अब प्रतीक्षा में नहीं है।",
   "folders.tooMany": "चैट फ़ोल्डर की सीमा पूरी हो गई है।",

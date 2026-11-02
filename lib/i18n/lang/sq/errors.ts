@@ -237,7 +237,7 @@ export const sq: Translation<typeof en> = {
   "message.eventPlace": "Vendi është shumë i gjatë. Mbajeni nën 120 karaktere.",
   "message.editWindowClosed": "Një mesazh mund të redaktohet deri në 15 minuta pas dërgimit.",
   "message.unsendWindowClosed": "Një mesazh mund të fshihet për të gjithë deri në 60 orë pas dërgimit.",
-  "message.pinLimit": "Një bisedë mund të ketë deri në 3 mesazhe të fiksuara. Hiqni fiksimin e një prej tyre së pari.",
+  "message.pinLimit": "Një bisedë mund të ketë deri në {count} mesazhe të fiksuara. Hiqni fiksimin e një prej tyre së pari.",
   "message.pinUnavailable": "Ky afat fiksimi nuk është i disponueshëm.",
   "groups.requestGone": "Kjo kërkesë nuk po pret më.",
   "folders.tooMany": "Keni arritur kufirin për dosjet e bisedave.",

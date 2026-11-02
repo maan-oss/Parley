@@ -237,7 +237,7 @@ export const fi: Translation<typeof en> = {
   "message.eventPlace": "Paikka on liian pitkä. Pidä se alle 120 merkissä.",
   "message.editWindowClosed": "Viestiä voi muokata 15 minuuttia lähettämisen jälkeen.",
   "message.unsendWindowClosed": "Viestin voi poistaa kaikilta 60 tunnin kuluessa lähettämisestä.",
-  "message.pinLimit": "Keskustelussa voi olla enintään 3 kiinnitettyä viestiä. Irrota ensin yksi.",
+  "message.pinLimit": "Keskustelussa voi olla enintään {count} kiinnitettyä viestiä. Irrota ensin yksi.",
   "message.pinUnavailable": "Tuo kiinnitysaika ei ole käytettävissä.",
   "groups.requestGone": "Tämä pyyntö ei enää odota.",
   "folders.tooMany": "Olette saavuttaneet keskustelukansioiden enimmäismäärän.",

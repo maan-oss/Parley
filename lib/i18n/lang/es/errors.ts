@@ -237,7 +237,7 @@ export const es: Translation<typeof en> = {
   "message.eventPlace": "El lugar es demasiado largo. Usa menos de 120 caracteres.",
   "message.editWindowClosed": "Un mensaje solo se puede editar durante 15 minutos después de enviarlo.",
   "message.unsendWindowClosed": "Un mensaje solo se puede eliminar para todos durante las 60 horas posteriores al envío.",
-  "message.pinLimit": "Un chat puede tener hasta 3 mensajes fijados. Primero desfija uno.",
+  "message.pinLimit": "Un chat puede tener hasta {count} mensajes fijados. Primero desfija uno.",
   "message.pinUnavailable": "Ese tiempo de fijado no está disponible.",
   "groups.requestGone": "Esa solicitud ya no está pendiente.",
   "folders.tooMany": "Has llegado al límite de carpetas de chats.",

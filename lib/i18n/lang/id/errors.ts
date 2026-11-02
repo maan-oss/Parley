@@ -237,7 +237,7 @@ export const id: Translation<typeof en> = {
   "message.eventPlace": "Tempatnya terlalu panjang. Gunakan kurang dari 120 karakter.",
   "message.editWindowClosed": "Pesan bisa diubah dalam 15 menit setelah dikirim.",
   "message.unsendWindowClosed": "Pesan bisa dihapus untuk semua orang dalam 60 jam setelah dikirim.",
-  "message.pinLimit": "Satu chat bisa memiliki hingga 3 pesan yang disematkan. Lepas sematan salah satu dulu.",
+  "message.pinLimit": "Satu chat bisa memiliki hingga {count} pesan yang disematkan. Lepas sematan salah satu dulu.",
   "message.pinUnavailable": "Durasi sematan itu tidak tersedia.",
   "groups.requestGone": "Permintaan itu tidak lagi menunggu.",
   "folders.tooMany": "Anda sudah mencapai batas folder chat.",

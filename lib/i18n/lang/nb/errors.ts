@@ -237,7 +237,7 @@ export const nb: Translation<typeof en> = {
   "message.eventPlace": "Stedet er for langt. Hold det under 120 tegn.",
   "message.editWindowClosed": "En melding kan redigeres i 15 minutter etter at den er sendt.",
   "message.unsendWindowClosed": "En melding kan slettes for alle innen 60 timer etter at den er sendt.",
-  "message.pinLimit": "En chat kan ha opptil 3 festede meldinger. Løsne én først.",
+  "message.pinLimit": "En chat kan ha opptil {count} festede meldinger. Løsne én først.",
   "message.pinUnavailable": "Den festetiden er ikke tilgjengelig.",
   "groups.requestGone": "Den forespørselen venter ikke lenger.",
   "folders.tooMany": "Du har nådd grensen for chattemapper.",

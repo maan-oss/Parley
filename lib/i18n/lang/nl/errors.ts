@@ -237,7 +237,7 @@ export const nl: Translation<typeof en> = {
   "message.eventPlace": "De plaats is te lang. Houd hem onder 120 tekens.",
   "message.editWindowClosed": "Een bericht kan 15 minuten na verzending worden bewerkt.",
   "message.unsendWindowClosed": "Een bericht kan binnen 60 uur na verzending voor iedereen worden verwijderd.",
-  "message.pinLimit": "Een chat kan maximaal 3 vastgezette berichten hebben. Maak eerst er één los.",
+  "message.pinLimit": "Een chat kan maximaal {count} vastgezette berichten hebben. Maak eerst er één los.",
   "message.pinUnavailable": "Die vastzettijd is niet beschikbaar.",
   "groups.requestGone": "Dat verzoek wacht niet meer.",
   "folders.tooMany": "U hebt de limiet voor chatmappen bereikt.",

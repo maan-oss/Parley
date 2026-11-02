@@ -237,7 +237,7 @@ export const he: Translation<typeof en> = {
   "message.eventPlace": "המקום ארוך מדי. שמור על פחות מ-120 תווים.",
   "message.editWindowClosed": "אפשר לערוך הודעה עד 15 דקות אחרי ששלחת אותה.",
   "message.unsendWindowClosed": "אפשר למחוק הודעה לכולם עד 60 שעות אחרי ששלחת אותה.",
-  "message.pinLimit": "לצ'אט יכולות להיות עד 3 הודעות מוצמדות. בטל הצמדה לאחת קודם.",
+  "message.pinLimit": "לצ'אט יכולות להיות עד {count} הודעות מוצמדות. בטל הצמדה לאחת קודם.",
   "message.pinUnavailable": "זמן ההצמדה הזה אינו זמין.",
   "groups.requestGone": "הבקשה הזו כבר אינה ממתינה.",
   "folders.tooMany": "הגעת למגבלה של תיקיות צ'אט.",

@@ -237,7 +237,7 @@ export const fr: Translation<typeof en> = {
   "message.eventPlace": "Le lieu est trop long. Restez sous 120 caractères.",
   "message.editWindowClosed": "Un message ne peut être modifié que pendant 15 minutes après l’envoi.",
   "message.unsendWindowClosed": "Un message ne peut être supprimé pour tout le monde que dans les 60 heures suivant son envoi.",
-  "message.pinLimit": "Une conversation peut avoir jusqu’à 3 messages épinglés. Désépinglez-en un d’abord.",
+  "message.pinLimit": "Une conversation peut avoir jusqu’à {count} messages épinglés. Désépinglez-en un d’abord.",
   "message.pinUnavailable": "Cette durée d’épinglage n’est pas disponible.",
   "groups.requestGone": "Cette demande n’attend plus.",
   "folders.tooMany": "Vous avez atteint la limite de dossiers de discussions.",

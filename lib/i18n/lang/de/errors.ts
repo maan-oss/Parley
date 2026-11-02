@@ -237,7 +237,7 @@ export const de: Translation<typeof en> = {
   "message.eventPlace": "Der Ort ist zu lang. Halten Sie ihn unter 120 Zeichen.",
   "message.editWindowClosed": "Eine Nachricht kann 15 Minuten nach dem Senden bearbeitet werden.",
   "message.unsendWindowClosed": "Eine Nachricht kann innerhalb von 60 Stunden nach dem Senden für alle gelöscht werden.",
-  "message.pinLimit": "Ein Chat kann bis zu 3 angeheftete Nachrichten haben. Lösen Sie zuerst eine Anheftung.",
+  "message.pinLimit": "Ein Chat kann bis zu {count} angeheftete Nachrichten haben. Lösen Sie zuerst eine Anheftung.",
   "message.pinUnavailable": "Diese Anheftungsdauer ist nicht verfügbar.",
   "groups.requestGone": "Diese Anfrage wartet nicht mehr.",
   "folders.tooMany": "Sie haben das Limit für Chat-Ordner erreicht.",

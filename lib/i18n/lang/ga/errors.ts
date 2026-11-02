@@ -240,7 +240,7 @@ export const ga: Translation<typeof en> = {
   "message.eventPlace": "Tá an áit ró-fhada. Coinnigh faoi 120 carachtar í.",
   "message.editWindowClosed": "Is féidir teachtaireacht a chur in eagar ar feadh 15 nóiméad tar éis a seoladh.",
   "message.unsendWindowClosed": "Is féidir teachtaireacht a scriosadh do chách laistigh de 60 uair an chloig tar éis a seoladh.",
-  "message.pinLimit": "Is féidir le comhrá suas le 3 theachtaireacht ghreamaithe a bheith aige. Bain greamú de cheann ar dtús.",
+  "message.pinLimit": "Is féidir le comhrá suas le {count} theachtaireacht ghreamaithe a bheith aige. Bain greamú de cheann ar dtús.",
   "message.pinUnavailable": "Níl an t-am greamaithe sin ar fáil.",
   "groups.requestGone": "Níl an t-iarratas sin ag fanacht a thuilleadh.",
   "folders.tooMany": "Tá an teorainn le haghaidh fillteán comhráite sroichte agat.",

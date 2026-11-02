@@ -237,7 +237,7 @@ export const rw: Translation<typeof en> = {
   "message.eventPlace": "Aho hantu ni harehare. Gabanya munsi y’inyuguti 120.",
   "message.editWindowClosed": "Ubutumwa bushobora guhindurwa mu minota 15 nyuma yo koherezwa.",
   "message.unsendWindowClosed": "Ubutumwa bushobora gusibwa ku bantu bose mu masaha 60 nyuma yo koherezwa.",
-  "message.pinLimit": "Ikiganiro gishobora kugira ubutumwa 3 bushyizwe hejuru. Banza ukure bumwe hejuru.",
+  "message.pinLimit": "Ikiganiro gishobora kugira ubutumwa {count} bushyizwe hejuru. Banza ukure bumwe hejuru.",
   "message.pinUnavailable": "Icyo gihe cyo gushyira hejuru ntikiboneka.",
   "groups.requestGone": "Ubwo busabe ntibukiri gutegereza.",
   "folders.tooMany": "Wageze ku mubare ntarengwa w’ububiko bw’ibiganiro.",

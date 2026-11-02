@@ -241,7 +241,7 @@ export const ro: Translation<typeof en> = {
   "message.eventPlace": "Locul este prea lung. Păstrați-l sub 120 de caractere.",
   "message.editWindowClosed": "Un mesaj poate fi editat timp de 15 minute de la trimitere.",
   "message.unsendWindowClosed": "Un mesaj poate fi șters pentru toată lumea în 60 de ore de la trimitere.",
-  "message.pinLimit": "O conversație poate avea până la 3 mesaje fixate. Anulați mai întâi fixarea unuia.",
+  "message.pinLimit": "O conversație poate avea până la {count} mesaje fixate. Anulați mai întâi fixarea unuia.",
   "message.pinUnavailable": "Această durată de fixare nu este disponibilă.",
   "groups.requestGone": "Această cerere nu mai așteaptă.",
   "folders.tooMany": "Ați atins limita pentru dosarele de conversații.",

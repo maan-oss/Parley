@@ -243,7 +243,7 @@ export const sl: Translation<typeof en> = {
   "message.eventPlace": "Kraj je predolg. Ohranite ga pod 120 znaki.",
   "message.editWindowClosed": "Sporočilo je mogoče urediti še 15 minut po pošiljanju.",
   "message.unsendWindowClosed": "Sporočilo je mogoče izbrisati za vse še 60 ur po pošiljanju.",
-  "message.pinLimit": "V klepetu je lahko največ 3 pripeta sporočila. Najprej odpnite enega.",
+  "message.pinLimit": "V klepetu je lahko največ {count} pripeta sporočila. Najprej odpnite enega.",
   "message.pinUnavailable": "Ta čas pripenjanja ni na voljo.",
   "groups.requestGone": "Ta prošnja ni več na čakanju.",
   "folders.tooMany": "Dosegli ste omejitev za mape s klepeti.",

@@ -240,7 +240,7 @@ export const hr: Translation<typeof en> = {
   "message.eventPlace": "Mjesto je predugačko. Neka ima manje od 120 znakova.",
   "message.editWindowClosed": "Poruku je moguće urediti 15 minuta nakon slanja.",
   "message.unsendWindowClosed": "Poruku je moguće izbrisati za sve unutar 60 sati od slanja.",
-  "message.pinLimit": "Razgovor može imati najviše 3 prikvačene poruke. Prvo otkvačite jednu.",
+  "message.pinLimit": "Razgovor može imati najviše {count} prikvačene poruke. Prvo otkvačite jednu.",
   "message.pinUnavailable": "To vrijeme prikvačivanja nije dostupno.",
   "groups.requestGone": "Taj zahtjev više ne čeka.",
   "folders.tooMany": "Dosegli ste ograničenje za mape razgovora.",

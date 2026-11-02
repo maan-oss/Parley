@@ -241,7 +241,7 @@ export const cs: Translation<typeof en> = {
   "message.eventPlace": "Místo je příliš dlouhé. Zkraťte ho pod 120 znaků.",
   "message.editWindowClosed": "Zprávu lze upravit 15 minut od odeslání.",
   "message.unsendWindowClosed": "Zprávu lze smazat pro všechny do 60 hodin od odeslání.",
-  "message.pinLimit": "Chat může mít nejvýše 3 připnuté zprávy. Nejdřív některou odepněte.",
+  "message.pinLimit": "Chat může mít nejvýše {count} připnuté zprávy. Nejdřív některou odepněte.",
   "message.pinUnavailable": "Tato doba připnutí není k dispozici.",
   "groups.requestGone": "Tento požadavek už nečeká.",
   "folders.tooMany": "Dosáhli jste limitu složek s chaty.",

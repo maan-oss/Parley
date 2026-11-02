@@ -237,7 +237,7 @@ export const pa: Translation<typeof en> = {
   "message.eventPlace": "ਥਾਂ ਬਹੁਤ ਲੰਮੀ ਹੈ। 120 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।",
   "message.editWindowClosed": "ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ 15 ਮਿੰਟ ਤੱਕ ਹੀ ਸੋਧਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
   "message.unsendWindowClosed": "ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ 60 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਹੀ ਸਭ ਲਈ ਮਿਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।",
-  "message.pinLimit": "ਇੱਕ ਚੈਟ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 3 ਪਿੰਨ ਕੀਤੇ ਸੁਨੇਹੇ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਕੋਈ ਇੱਕ ਅਨਪਿੰਨ ਕਰੋ।",
+  "message.pinLimit": "ਇੱਕ ਚੈਟ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {count} ਪਿੰਨ ਕੀਤੇ ਸੁਨੇਹੇ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਕੋਈ ਇੱਕ ਅਨਪਿੰਨ ਕਰੋ।",
   "message.pinUnavailable": "ਪਿੰਨ ਦਾ ਇਹ ਸਮਾਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
   "groups.requestGone": "ਇਹ ਬੇਨਤੀ ਹੁਣ ਉਡੀਕ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
   "folders.tooMany": "ਤੁਸੀਂ ਚੈਟ ਫ਼ੋਲਡਰਾਂ ਦੀ ਹੱਦ 'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ।",

@@ -237,7 +237,7 @@ export const tr: Translation<typeof en> = {
   "message.eventPlace": "Yer adı çok uzun. 120 karakterin altında tutun.",
   "message.editWindowClosed": "Bir mesaj gönderildikten sonra 15 dakika içinde düzenlenebilir.",
   "message.unsendWindowClosed": "Bir mesaj, gönderildikten sonraki 60 saat içinde herkes için silinebilir.",
-  "message.pinLimit": "Bir sohbette en fazla 3 sabitlenmiş mesaj olabilir. Önce birinin sabitlemesini kaldırın.",
+  "message.pinLimit": "Bir sohbette en fazla {count} sabitlenmiş mesaj olabilir. Önce birinin sabitlemesini kaldırın.",
   "message.pinUnavailable": "Bu sabitleme süresi kullanılamıyor.",
   "groups.requestGone": "Bu istek artık beklemede değil.",
   "folders.tooMany": "Sohbet klasörleri için sınıra ulaştınız.",

@@ -237,7 +237,7 @@ export const uz: Translation<typeof en> = {
   "message.eventPlace": "Joy nomi juda uzun. 120 ta belgidan kam qiling.",
   "message.editWindowClosed": "Xabarni yuborilgandan keyin 15 daqiqa ichida tahrirlash mumkin.",
   "message.unsendWindowClosed": "Xabarni yuborilgandan keyin 60 soat ichida hammadan o‘chirish mumkin.",
-  "message.pinLimit": "Suhbatda ko‘pi bilan 3 ta mahkamlangan xabar bo‘lishi mumkin. Avval birortasini mahkamlashni bekor qiling.",
+  "message.pinLimit": "Suhbatda ko‘pi bilan {count} ta mahkamlangan xabar bo‘lishi mumkin. Avval birortasini mahkamlashni bekor qiling.",
   "message.pinUnavailable": "Bu mahkamlash muddati mavjud emas.",
   "groups.requestGone": "Bu so‘rov endi kutilmayapti.",
   "folders.tooMany": "Suhbat jildlari chegarasiga yetdingiz.",

@@ -237,7 +237,7 @@ export const sv: Translation<typeof en> = {
   "message.eventPlace": "Platsen är för lång. Håll den under 120 tecken.",
   "message.editWindowClosed": "Ett meddelande kan redigeras i 15 minuter efter att det har skickats.",
   "message.unsendWindowClosed": "Ett meddelande kan tas bort för alla inom 60 timmar efter att det skickades.",
-  "message.pinLimit": "En chatt kan ha upp till 3 fästa meddelanden. Lossa ett först.",
+  "message.pinLimit": "En chatt kan ha upp till {count} fästa meddelanden. Lossa ett först.",
   "message.pinUnavailable": "Den fästtiden är inte tillgänglig.",
   "groups.requestGone": "Den begäran väntar inte längre.",
   "folders.tooMany": "Ni har nått gränsen för chattmappar.",

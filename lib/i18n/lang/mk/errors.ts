@@ -237,7 +237,7 @@ export const mk: Translation<typeof en> = {
   "message.eventPlace": "Местото е предолго. Нека биде под 120 знаци.",
   "message.editWindowClosed": "Порака може да се уредува 15 минути по испраќањето.",
   "message.unsendWindowClosed": "Порака може да се избрише за сите во рок од 60 часа по испраќањето.",
-  "message.pinLimit": "Разговор може да има до 3 закачени пораки. Прво откачете една.",
+  "message.pinLimit": "Разговор може да има до {count} закачени пораки. Прво откачете една.",
   "message.pinUnavailable": "Тоа време за закачување не е достапно.",
   "groups.requestGone": "Тоа барање повеќе не чека.",
   "folders.tooMany": "Ја достигнавте границата за папки со разговори.",

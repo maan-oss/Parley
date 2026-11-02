@@ -237,7 +237,7 @@ export const ms: Translation<typeof en> = {
   "message.eventPlace": "Tempat itu terlalu panjang. Hadkan kepada kurang 120 aksara.",
   "message.editWindowClosed": "Mesej boleh diedit selama 15 minit selepas dihantar.",
   "message.unsendWindowClosed": "Mesej boleh dipadamkan untuk semua orang dalam tempoh 60 jam selepas dihantar.",
-  "message.pinLimit": "Sembang boleh mempunyai sehingga 3 mesej disemat. Nyahsemat satu dahulu.",
+  "message.pinLimit": "Sembang boleh mempunyai sehingga {count} mesej disemat. Nyahsemat satu dahulu.",
   "message.pinUnavailable": "Tempoh semat itu tidak tersedia.",
   "groups.requestGone": "Permintaan itu tidak lagi menunggu.",
   "folders.tooMany": "Anda telah mencapai had untuk folder sembang.",

@@ -237,7 +237,7 @@ export const sw: Translation<typeof en> = {
   "message.eventPlace": "Mahali ni refu mno. Weka chini ya herufi 120.",
   "message.editWindowClosed": "Ujumbe unaweza kuhaririwa kwa dakika 15 baada ya kutumwa.",
   "message.unsendWindowClosed": "Ujumbe unaweza kufutwa kwa kila mtu ndani ya saa 60 tangu kutumwa.",
-  "message.pinLimit": "Mazungumzo yanaweza kuwa na ujumbe 3 uliobandikwa. Ondoa bandiko kwenye moja kwanza.",
+  "message.pinLimit": "Mazungumzo yanaweza kuwa na ujumbe {count} uliobandikwa. Ondoa bandiko kwenye moja kwanza.",
   "message.pinUnavailable": "Muda huo wa kubandika haupatikani.",
   "groups.requestGone": "Ombi hilo halisubiri tena.",
   "folders.tooMany": "Umefikia kikomo cha folda za mazungumzo.",

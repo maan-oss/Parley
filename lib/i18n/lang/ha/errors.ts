@@ -237,7 +237,7 @@ export const ha: Translation<typeof en> = {
   "message.eventPlace": "Wurin ya yi tsayi da yawa. Ku rage shi ƙasa da haruffa 120.",
   "message.editWindowClosed": "Ana iya gyara saƙo cikin minti 15 bayan an aika shi.",
   "message.unsendWindowClosed": "Ana iya goge saƙo wa kowa cikin awa 60 bayan an aika shi.",
-  "message.pinLimit": "Hira na iya samun saƙonni 3 da aka manna. Ku cire ɗaya tukuna.",
+  "message.pinLimit": "Hira na iya samun saƙonni {count} da aka manna. Ku cire ɗaya tukuna.",
   "message.pinUnavailable": "Wannan lokacin manna ba ya samuwa.",
   "groups.requestGone": "Wannan buƙatar ba ta ƙara jira ba.",
   "folders.tooMany": "Kun kai iyakar manyan fayilolin hira.",

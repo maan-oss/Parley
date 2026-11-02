@@ -237,7 +237,7 @@ export const ko: Translation<typeof en> = {
   "message.eventPlace": "장소가 너무 길어요. 120자 미만으로 입력하세요.",
   "message.editWindowClosed": "메시지는 보낸 뒤 15분 동안만 수정할 수 있어요.",
   "message.unsendWindowClosed": "메시지는 보낸 뒤 60시간 이내에만 모두에게서 삭제할 수 있어요.",
-  "message.pinLimit": "채팅에는 고정된 메시지를 최대 3개까지 둘 수 있어요. 먼저 하나의 고정을 해제하세요.",
+  "message.pinLimit": "채팅에는 고정된 메시지를 최대 {count}개까지 둘 수 있어요. 먼저 하나의 고정을 해제하세요.",
   "message.pinUnavailable": "그 고정 기간은 사용할 수 없어요.",
   "groups.requestGone": "이 요청은 더 이상 기다리는 중이 아니에요.",
   "folders.tooMany": "채팅 폴더 개수 한도에 도달했어요.",

@@ -237,7 +237,7 @@ export const zhTW: Translation<typeof en> = {
   "message.eventPlace": "地點太長。請控制在 120 個字元以內。",
   "message.editWindowClosed": "訊息傳送後 15 分鐘內可以編輯。",
   "message.unsendWindowClosed": "訊息在傳送後 60 小時內可以為所有人刪除。",
-  "message.pinLimit": "每個聊天最多可釘選 3 則訊息。請先取消釘選一則。",
+  "message.pinLimit": "每個聊天最多可釘選 {count} 則訊息。請先取消釘選一則。",
   "message.pinUnavailable": "此釘選時長無法使用。",
   "groups.requestGone": "此請求已不再等待中。",
   "folders.tooMany": "你已達到聊天資料夾的上限。",
