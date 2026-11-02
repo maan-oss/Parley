@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Check, Hand, LayoutGrid, Lock, MessageSquareText, Mic, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, ShieldAlert, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X } from "lucide-react";
+import { Check, Hand, LayoutGrid, Lock, MessageSquareText, Mic, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, ShieldAlert, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X, PictureInPicture2 } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -24,6 +24,7 @@ import { Band } from "./banner";
 import { Avatar, useIsDesktop, useNow } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { groupCallHref } from "./call-href";
+import { useCallPip, useGroupPip } from "./call-pip";
 
 export { groupCallHref };
 
@@ -162,6 +163,7 @@ function GroupTile({
     <div
       ref={ref}
       data-peer={tile.name}
+      data-call-tile={tile.key}
       data-speaking={speaking || undefined}
       data-hand={tile.hand || undefined}
       style={style}
@@ -1019,10 +1021,19 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
   // Sharing the screen while someone in the call wasn't a contact before it (a call link's guests, say) asks first.
   const shareGuard = useScreenShareGuard(group.phase === "live" ? group.callId : null, group.peers.map((p) => p.id).sort().join(","));
   const toggleShare = () => (group.sharing ? void controller.stopScreen() : shareGuard.guard(() => void controller.startScreen()));
+  // Picture in picture shows whoever is talking (call-pip.tsx). Their voices are only listened to while it is open.
+  const [floating, setFloating] = useState(false);
+  const pipCall = useGroupPip(floating);
+  const speakerId = pipCall?.group && pipCall.stream ? (group.peers.find((p) => p.stream === pipCall.stream)?.id ?? null) : null;
+  const speakerVideo = useCallback(() => (speakerId ? document.querySelector<HTMLVideoElement>(`[data-call-tile="${CSS.escape(speakerId)}"] video`) : null), [speakerId]);
+  const pip = useCallPip(pipCall, speakerVideo);
+  if (floating !== pip.open) setFloating(pip.open);
+  const pipLabel = pip.open ? t("calls.pip.close") : t("calls.control.pip");
   const items: MoreItem[] = [
     { label: t("calls.participants.open"), icon: Users, onSelect: onPeople },
     layout === "grid" ? { label: t("calls.layout.speaker"), icon: Rows2, onSelect: () => onLayout("speaker") } : { label: t("calls.layout.grid"), icon: LayoutGrid, onSelect: () => onLayout("grid") },
     ...(canShare && !desktop ? [{ label: group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: group.sharing ? MonitorOff : MonitorUp, onSelect: toggleShare }] : []),
+    ...(!desktop && pip.available ? [{ label: pipLabel, icon: PictureInPicture2, onSelect: () => void pip.toggle() }] : []),
   ];
   const cameraKey = <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={Video} on={group.cameraOn} onClick={() => controller.toggleCamera()} />;
   const micKey = <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={MicOff} on={group.muted} pressed={group.muted} onClick={() => controller.toggleMute()} />;
@@ -1061,8 +1072,10 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
           onClick={toggleShare}
         />
       )}
+      {desktop && pip.available && <CallButton label={pipLabel} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
       <EndButton label={t("calls.control.leave")} onClick={() => void controller.leave()} />
       {shareGuard.sheet}
+      {pip.portal}
     </ControlBar>
   );
 }

@@ -17,6 +17,10 @@ interface PushPayload {
   ring?: boolean;
   // The two buttons of an incoming call, in the person's language (the Android ring shows them).
   actions?: { accept: string; decline: string };
+  // An incoming call: who is calling (the caller's name, or the group's) and whether it's a video call, for the phone's
+  // call system in the Android app (native-push.ts).
+  caller?: string;
+  video?: boolean;
   // The alert's own words and address, sealed under the account's vault key by one of the person's devices (a reminder,
   // lib/types.ts Reminder). The server can't read it; the service worker opens it on the device and shows it instead of
   // title, body and url, which stay as the plain fallback.

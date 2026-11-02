@@ -248,6 +248,9 @@ try {
   check("the ring is data only, with no notification of its own", ring.notification === undefined && ring.data?.ring === "1", JSON.stringify(ring));
   check("the ring is high priority and lasts a minute", ring.android?.priority === "high" && ring.android?.ttl === "60s", JSON.stringify(ring.android));
   check("the ring opens the calls page and carries the two buttons", ring.data?.url === "/calls" && ring.data?.accept === "Accept" && ring.data?.decline === "Decline", JSON.stringify(ring.data));
+  // For the phone's call system (ParleyTelecom.java): who is calling, as a car or a watch shows it, that it's a voice call,
+  // and the server's switch (on unless PARLEY_ANDROID_TELECOM=0).
+  check("the ring names Ada for the phone's call system, says voice, and has the switch on", ring.data?.name === ADA.name && ring.data?.video === "0" && ring.data?.telecom === (process.env.PARLEY_ANDROID_TELECOM === "0" ? "0" : "1"), JSON.stringify(ring.data));
 } catch (err) {
   check("native push scenario", false, err.message);
 } finally {

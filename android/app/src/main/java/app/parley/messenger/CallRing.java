@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.RingtoneManager;
 import android.os.Build;
@@ -38,7 +39,12 @@ final class CallRing {
     static final long RING_MS = 60_000;
 
     private static final Handler HANDLER = new Handler(Looper.getMainLooper());
-    private static final Runnable TIMEOUT = () -> stop(null, null);
+    // The minute is up: the ring stops, and the phone's call system lets go of the call (ParleyTelecom).
+    private static final Runnable TIMEOUT = () -> {
+        String tag = CallRing.shownTag;
+        stop(null, null);
+        ParleyTelecom.missed(tag);
+    };
     private static MediaPlayer player;
     private static Vibrator vibrator;
     private static String shownTag;
@@ -86,29 +92,29 @@ final class CallRing {
                 .build();
         shownTag = tag;
         manager.notify(tag, NOTIFICATION_ID, note);
-        startRingtone(app);
-        startVibration(app);
+        if (onAnotherCall(app)) {
+            // During a phone call (or another app's call) the ringtone would play over it at full volume: as a phone's
+            // call waiting does, two short buzzes instead, and the alert.
+            quiet();
+            startVibration(app, new long[] {0, 160, 220, 160}, -1);
+        } else {
+            startRingtone(app);
+            startVibration(app, new long[] {0, 800, 600}, 0);
+        }
         HANDLER.removeCallbacks(TIMEOUT);
         HANDLER.postDelayed(TIMEOUT, RING_MS);
+    }
+
+    // A volume key while it rings (ParleyConnectionService, through the phone's call system): quiet, but still ringing.
+    static synchronized void silence() {
+        quiet();
     }
 
     // Stops the ringtone and the vibration, and takes the alert down. Called when the call is answered or declined, when
     // the alert is swiped away, and when the minute runs out.
     static synchronized void stop(Context context, String tag) {
         HANDLER.removeCallbacks(TIMEOUT);
-        if (player != null) {
-            try {
-                player.stop();
-            } catch (IllegalStateException ignored) {
-                // Already stopped.
-            }
-            player.release();
-            player = null;
-        }
-        if (vibrator != null) {
-            vibrator.cancel();
-            vibrator = null;
-        }
+        quiet();
         if (context != null) {
             NotificationManager manager = (NotificationManager) context.getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
             String which = tag != null ? tag : shownTag;
@@ -162,7 +168,32 @@ final class CallRing {
         }
     }
 
-    private static void startVibration(Context app) {
+    private static void quiet() {
+        if (player != null) {
+            try {
+                player.stop();
+            } catch (IllegalStateException ignored) {
+                // Already stopped.
+            }
+            player.release();
+            player = null;
+        }
+        if (vibrator != null) {
+            vibrator.cancel();
+            vibrator = null;
+        }
+    }
+
+    // A call is going on already: a phone call (the audio mode says so, with no permission needed) or another app's.
+    private static boolean onAnotherCall(Context app) {
+        AudioManager audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
+        if (audio == null) return false;
+        int mode = audio.getMode();
+        return mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION;
+    }
+
+    // `repeat` is the index the pattern loops from, or -1 for once.
+    private static void startVibration(Context app, long[] pattern, int repeat) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             VibratorManager manager = (VibratorManager) app.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
             vibrator = manager != null ? manager.getDefaultVibrator() : null;
@@ -170,11 +201,10 @@ final class CallRing {
             vibrator = legacyVibrator(app);
         }
         if (vibrator == null) return;
-        long[] pattern = {0, 800, 600};
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(pattern, 0));
+            vibrator.vibrate(VibrationEffect.createWaveform(pattern, repeat));
         } else {
-            vibrateBefore26(vibrator, pattern);
+            vibrateBefore26(vibrator, pattern, repeat);
         }
     }
 
@@ -184,8 +214,8 @@ final class CallRing {
     }
 
     @SuppressWarnings("deprecation")
-    private static void vibrateBefore26(Vibrator vibrator, long[] pattern) {
-        vibrator.vibrate(pattern, 0);
+    private static void vibrateBefore26(Vibrator vibrator, long[] pattern, int repeat) {
+        vibrator.vibrate(pattern, repeat);
     }
 
     private static String value(Map<String, String> data, String key, String fallback) {

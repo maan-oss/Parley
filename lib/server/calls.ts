@@ -185,7 +185,8 @@ async function alertIncoming(callee: string, caller: string, media: CallMedia, c
   const doc = await readDoc(callee);
   if (!doc?.settings.notifications.calls) return;
   const lang = parseLang(doc.settings.language);
-  const who = (await userRow(caller))?.name.split(" ")[0] ?? t(lang, "calls.link.someone");
+  const full = (await userRow(caller))?.name;
+  const who = full?.split(" ")[0] ?? t(lang, "calls.link.someone");
   void pushToUser(callee, {
     title: t(lang, media === "video" ? "calls.push.incomingVideo" : "calls.push.incomingVoice"),
     body: t(lang, "calls.push.from", { name: who }),
@@ -193,6 +194,8 @@ async function alertIncoming(callee: string, caller: string, media: CallMedia, c
     url: "/calls",
     ring: true,
     actions: { accept: t(lang, "calls.accept"), decline: t(lang, "calls.decline") },
+    caller: full ?? who,
+    video: media === "video",
   });
 }
 
@@ -580,6 +583,7 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
     url: `/chats/${chatId}`,
     ring: true,
     actions: { accept: t(lang, "calls.accept"), decline: t(lang, "calls.decline") },
+    caller: chatName,
   });
 }
 

@@ -289,6 +289,8 @@ export const en = {
   "control.speakerOn": "Turn on speaker",
   "control.speakerOff": "Turn off speaker",
   "control.pip": "Picture in picture",
+  // The same key while the call floats in its small window: it brings the call back.
+  "pip.close": "Close picture in picture",
   "control.shareScreen": "Share screen",
   "control.stopSharing": "Stop sharing",
   "control.cancel": "Cancel call",

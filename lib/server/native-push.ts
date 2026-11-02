@@ -18,9 +18,20 @@ interface NativePayload {
   ring?: boolean;
   // The two buttons of an incoming call, in the person's language (the Android ring shows them).
   actions?: { accept: string; decline: string };
+  // An incoming call: who is calling (the caller's name, or the group's), as a car, a watch or a Bluetooth headset shows
+  // it through the phone's call system, and whether it's a video call.
+  caller?: string;
+  video?: boolean;
 }
 
 type NativePlatform = "android" | "ios";
+
+// Whether the Android app puts calls in the phone's own call system (ParleyTelecom.java). On unless
+// PARLEY_ANDROID_TELECOM=0: a switch to turn it off for everyone at once, should phones misbehave with it. The ring push
+// and the app's state carry it.
+export function androidTelecomOn(): boolean {
+  return process.env.PARLEY_ANDROID_TELECOM?.trim() !== "0";
+}
 
 const MAX_TOKENS_PER_ACCOUNT = 20;
 const TOKEN = /^[\x21-\x7e]{8,4096}$/;
@@ -176,6 +187,9 @@ async function sendAndroid(token: string, payload: NativePayload): Promise<void>
               ring: "1",
               accept: payload.actions?.accept ?? "Accept",
               decline: payload.actions?.decline ?? "Decline",
+              name: payload.caller ?? "",
+              video: payload.video ? "1" : "0",
+              telecom: androidTelecomOn() ? "1" : "0",
             },
             android: { priority: "high", ttl: "60s" },
           }

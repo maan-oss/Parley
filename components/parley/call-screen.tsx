@@ -24,6 +24,8 @@ import { useApp, useCallView } from "./provider";
 import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 import { useScreenShareGuard } from "./screen-share-guard";
+import { useCallPip, useOnePip } from "./call-pip";
+import { noteAspect } from "./stream-aspect";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
@@ -33,7 +35,7 @@ export function callBackdrop(hue: number) {
 }
 
 // A stream in a video element. Its audio plays through the same element, so each stream is played once, through the
-// speaker the person picked on a computer (call-devices.ts).
+// speaker the person picked on a computer (call-devices.ts). The picture's shape is noted for picture in picture.
 export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const { speaker } = useDeviceChoice();
@@ -53,6 +55,7 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
       autoPlay
       playsInline
       muted={muted}
+      onResize={(e) => noteAspect(stream, e.currentTarget.videoWidth, e.currentTarget.videoHeight)}
       className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover", mirror && "-scale-x-100", className)}
     />
   );
@@ -65,39 +68,6 @@ export function useCanShareScreen() {
     () => typeof navigator.mediaDevices?.getDisplayMedia === "function",
     () => false,
   );
-}
-
-// Whether this browser can float a video in a small window over other apps (picture in picture): the standard API, or
-// the WebKit one that iPhone and iPad Safari use for video.
-export function useCanPip() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => (typeof document !== "undefined" && document.pictureInPictureEnabled === true) || (typeof HTMLVideoElement !== "undefined" && "webkitSupportsPresentationMode" in HTMLVideoElement.prototype),
-    () => false,
-  );
-}
-
-// Floats the other person's picture in a small window, or brings it back. Returns false when the browser refuses.
-export async function togglePip(el: HTMLVideoElement | null): Promise<boolean> {
-  if (!el) return false;
-  try {
-    if (document.pictureInPictureElement) {
-      await document.exitPictureInPicture();
-      return true;
-    }
-    if (document.pictureInPictureEnabled && typeof el.requestPictureInPicture === "function") {
-      await el.requestPictureInPicture();
-      return true;
-    }
-    const webkit = el as HTMLVideoElement & { webkitSupportsPresentationMode?: (mode: string) => boolean; webkitPresentationMode?: string; webkitSetPresentationMode?: (mode: string) => void };
-    if (webkit.webkitSupportsPresentationMode?.("picture-in-picture")) {
-      webkit.webkitSetPresentationMode?.(webkit.webkitPresentationMode === "picture-in-picture" ? "inline" : "picture-in-picture");
-      return true;
-    }
-  } catch {
-    // The browser refused (no video playing yet, or the window is not allowed): nothing to float.
-  }
-  return false;
 }
 
 // How many cameras the device has, kept up to date as they come and go. Two or more means a phone's front
@@ -965,9 +935,13 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const router = useRouter();
   const desktop = useIsDesktop();
   const canShare = useCanShareScreen();
-  const canPip = useCanPip();
   const choice = useDeviceChoice();
   const remoteVideoEl = useRef<HTMLVideoElement | null>(null);
+  // Picture in picture: Parley's own floating window on a computer, the browser's floating video elsewhere, the phone's
+  // in the Android app (call-pip.tsx).
+  const pipCall = useOnePip();
+  const remoteVideo = useCallback(() => remoteVideoEl.current, []);
+  const pip = useCallPip(pipCall && call.other?.id === id ? pipCall : null, remoteVideo);
   const started = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
   const now = useNow(1000);
@@ -1124,7 +1098,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const callAgainIcon = (onThisCall ? call.media : media) === "video" ? Video : Phone;
   const moreItems: MoreItem[] = [
     ...(canShare && !desktop && active ? [{ label: call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: call.sharing ? MonitorOff : MonitorUp, onSelect: toggleShare }] : []),
-    ...(canPip && remoteVideoOn ? [{ label: t("calls.control.pip"), icon: PictureInPicture2, onSelect: () => void togglePip(remoteVideoEl.current) }] : []),
+    ...(!desktop && pip.available ? [{ label: pip.open ? t("calls.pip.close") : t("calls.control.pip"), icon: PictureInPicture2, onSelect: () => void pip.toggle() }] : []),
     { label: t("calls.more.message"), icon: MessageSquareText, onSelect: () => void messageDuringCall() },
   ];
   const cameraKey = (
@@ -1337,10 +1311,12 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
                 onClick={toggleShare}
               />
             )}
+            {desktop && pip.available && <CallButton label={pip.open ? t("calls.pip.close") : t("calls.control.pip")} icon={PictureInPicture2} on={pip.open} pressed={pip.open} onClick={() => void pip.toggle()} />}
             <EndButton label={call.phase === "outgoing" ? t("calls.control.cancel") : t("calls.control.end")} onClick={() => void end()} />
           </ControlBar>
         </Reveal>
       )}
+      {pip.portal}
 
       {incoming && (
         <Reveal>

@@ -2,7 +2,8 @@ import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import type { Key } from "@/lib/i18n";
 import { initials } from "@/lib/format";
-import { onCallServiceEvent, startCallService, stopCallService, updateCallService, type NativeCall, type NativeCallEvent } from "@/lib/native/call-service";
+import { dismissRing, onCallServiceEvent, startCallService, stopCallService, updateCallService, type NativeCall, type NativeCallEvent } from "@/lib/native/call-service";
+import { aspectOf, onAspect } from "./stream-aspect";
 
 // The Android app's side of the calls (lib/native/call-service.ts): while a one-to-one or group call is on, the phone
 // runs it as a foreground service with the ongoing-call notification, so it goes on when Parley is left or the phone is
@@ -11,6 +12,8 @@ import { onCallServiceEvent, startCallService, stopCallService, updateCallServic
 // on, on hold), and stopped when it ends. The notification's Mute and Hang up act on the call, a tap on it opens the
 // call's screen, and a phone call on the mobile network puts the call on hold until it's over. The full-screen ring's
 // Accept and Decline (IncomingCallActivity) answer or turn down the call they rang for, once its ring reaches here.
+// The same state puts the call in the phone's call system (ParleyTelecom.java: its push tag, dialing or active) and
+// tells picture in picture the shape of the picture to float during a video call; "pip" says when the app is small.
 // Loaded only in the Android app (NativeCalls in call-gates.tsx).
 
 type OneCalls = Pick<CallController, "getView" | "subscribe" | "toggleMute" | "hangUp" | "setHeld" | "accept" | "decline">;
@@ -26,6 +29,10 @@ export interface NativeCallDeps {
   chatName: (id: string) => string | undefined;
   // Goes to a screen of the app.
   open: (path: string) => void;
+  // Whether the server lets calls into the phone's call system (PARLEY_ANDROID_TELECOM), as the app's state says now.
+  telecom: () => boolean;
+  // The app went into picture in picture (true) or came back out of it.
+  onPip: (on: boolean) => void;
 }
 
 // A call the service should show: which one (`key`, so a new call starts afresh), the screen it lives on, and what the
@@ -46,6 +53,10 @@ type CallState = Omit<NativeCall, "photo">;
 const ANSWER_WAIT_MS = 60_000;
 // The photo's size in the notification: Android shows a caller at 48 to 64 dp.
 const PHOTO_PX = 192;
+// Picture in picture's shape while the other person's picture hasn't said its size (a phone held upright), and for a
+// group call, whose picture changes with whoever is talking.
+const PIP_PORTRAIT = 9 / 16;
+const PIP_GROUP = 3 / 4;
 
 function cameraOpen(stream: MediaStream | null): boolean {
   return !!stream?.getVideoTracks().some((t) => t.readyState === "live");
@@ -53,6 +64,7 @@ function cameraOpen(stream: MediaStream | null): boolean {
 
 function describe(one: CallView, group: GroupView, deps: NativeCallDeps): Live | null {
   const { text } = deps;
+  const telecom = deps.telecom();
   const labels = { mute: text("calls.control.mute"), unmute: text("calls.control.unmute"), channel: text("calls.native.channel") };
   const other = one.other;
   if (other && (one.phase === "outgoing" || one.phase === "connecting" || one.phase === "active")) {
@@ -63,6 +75,10 @@ function describe(one: CallView, group: GroupView, deps: NativeCallDeps): Live |
     else if (one.phase === "connecting") status = text("calls.status.connecting");
     else if (one.reconnecting) status = text("calls.status.reconnecting");
     else status = one.held ? text("calls.status.onHold") : ongoing;
+    // Picture in picture once a video call is up: the other person's picture in its own shape, or their photo while
+    // their camera is off.
+    const pictured = one.phase === "active" && one.remoteVideo && !!one.remoteStream;
+    const pip = one.phase === "active" && (video || pictured) ? (pictured ? (aspectOf(one.remoteStream) ?? PIP_PORTRAIT) : PIP_PORTRAIT) : 0;
     return {
       key: `one:${other.id}`,
       kind: "one",
@@ -78,7 +94,11 @@ function describe(one: CallView, group: GroupView, deps: NativeCallDeps): Live |
         held: one.held,
         startedAt: one.phase === "active" ? one.startedAt : null,
         status,
-        labels,
+        labels: { ...labels, hangUp: text("calls.control.end") },
+        tag: one.callId ? `call-${one.callId}` : "",
+        phase: one.phase === "outgoing" ? "dialing" : "active",
+        pip,
+        telecom,
       },
     };
   }
@@ -87,6 +107,7 @@ function describe(one: CallView, group: GroupView, deps: NativeCallDeps): Live |
     const link = group.room === "link";
     // As the call's bar says it (call-mini.tsx): ringing until someone else is in, or waiting for others in a link's room.
     const going = group.peers.length > 0 || group.voiceChat;
+    const pictures = video || group.peers.some((p) => p.video || p.screen);
     let status: string;
     if (group.reconnecting) status = text("calls.status.reconnecting");
     else if (group.held) status = text("calls.status.onHold");
@@ -109,7 +130,12 @@ function describe(one: CallView, group: GroupView, deps: NativeCallDeps): Live |
         held: group.held,
         startedAt: going ? group.startedAt : null,
         status,
-        labels,
+        labels: { ...labels, hangUp: text("calls.control.leave") },
+        // A group's ring is tagged by its chat; a call link's room has no ring.
+        tag: link ? "" : `group-call-${group.chatId}`,
+        phase: going ? "active" : "dialing",
+        pip: going && pictures ? PIP_GROUP : 0,
+        telecom,
       },
     };
   }
@@ -127,7 +153,12 @@ function same(a: CallState, b: CallState): boolean {
     a.status === b.status &&
     a.labels.mute === b.labels.mute &&
     a.labels.unmute === b.labels.unmute &&
-    a.labels.channel === b.labels.channel
+    a.labels.channel === b.labels.channel &&
+    a.labels.hangUp === b.labels.hangUp &&
+    a.tag === b.tag &&
+    a.phase === b.phase &&
+    Math.abs(a.pip - b.pip) < 0.01 &&
+    a.telecom === b.telecom
   );
 }
 
@@ -188,6 +219,18 @@ export function bindNativeCalls(deps: NativeCallDeps): { refresh: () => void; st
   let live: Live | null = null;
   // The full-screen ring's answer, waiting for its call to ring here.
   let ring: { tag: string; answer: boolean; until: number } | null = null;
+  // The push tag of the call ringing in the web app now, so the phone's own ring can be let go if it isn't answered here.
+  let ringingTag: string | null = null;
+
+  const followRing = () => {
+    const o = one.getView();
+    const g = group.getView();
+    const now = o.phase === "incoming" && o.callId ? `call-${o.callId}` : g.phase === "incoming" && g.chatId && g.room !== "link" ? `group-call-${g.chatId}` : null;
+    if (now === ringingTag) return;
+    const answered = (o.phase === "connecting" || o.phase === "active") || g.phase === "live";
+    if (ringingTag && !answered) void dismissRing(ringingTag);
+    ringingTag = now;
+  };
 
   const answerRing = () => {
     if (!ring) return;
@@ -214,6 +257,7 @@ export function bindNativeCalls(deps: NativeCallDeps): { refresh: () => void; st
   // `confirm` sends the call's state even when it looks unchanged (after the notification's own button changed it).
   const push = (confirm = false) => {
     answerRing();
+    followRing();
     live = describe(one.getView(), group.getView(), deps);
     if (!live) {
       if (shown) {
@@ -273,11 +317,15 @@ export function bindNativeCalls(deps: NativeCallDeps): { refresh: () => void; st
         ring = { tag: e.tag, answer: e.kind === "answer", until: Date.now() + ANSWER_WAIT_MS };
         push();
         return;
+      case "pip":
+        deps.onPip(e.on);
+        return;
     }
   };
 
   const follow = () => push();
-  const unsubscribe = [one.subscribe(follow), group.subscribe(follow)];
+  // The other person's picture said its size: picture in picture takes that shape.
+  const unsubscribe = [one.subscribe(follow), group.subscribe(follow), onAspect(follow)];
   const stopEvents = onCallServiceEvent(act);
   push();
   return {

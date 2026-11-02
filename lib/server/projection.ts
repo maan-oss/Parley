@@ -6,6 +6,7 @@ import { statusesFor } from "./statuses";
 import { meetOf } from "./meet-profile";
 import { callMax } from "./sfu";
 import { hydrateState, senderKeysOn } from "./sender-keys";
+import { androidTelecomOn } from "./native-push";
 import { reduce } from "../ops";
 import { screensOf } from "./screening";
 import { syncCursor } from "./sync-epoch";
@@ -70,7 +71,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });
   return {
     // The browser learns whether to seal group messages once (lib/e2e/sender-keys.ts).
-    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn() },
+    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn(), androidTelecom: androidTelecomOn() },
     rev: read.rev,
   };
 }

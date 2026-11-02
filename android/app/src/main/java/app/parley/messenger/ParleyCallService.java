@@ -36,7 +36,8 @@ import com.getcapacitor.JSObject;
 // the name and photo, the call's clock, Mute or Unmute and Hang up, and a tap goes back to the call screen. The web app
 // starts it, changes it and stops it through ParleyCallPlugin, and the buttons go back to the web app the same way. While
 // it runs, a phone call on the mobile network that takes over the microphone puts this call on hold (the web app is told),
-// and afterwards the call's sound goes back where it was.
+// and afterwards the call's sound goes back where it was. Each change is passed on to the phone's call system
+// (ParleyTelecom), where the call is too, and to picture in picture (MainActivity).
 //
 // Android only lets an app start a service like this while one of its screens is in view (and, from Android 14, use the
 // microphone and camera types only then), so the web app starts it while the person places or answers a call. If the phone
@@ -55,7 +56,8 @@ public class ParleyCallService extends Service {
     // A moment for the phone app to let go of the sound before the call's route is put back.
     private static final long RESTORE_MS = 600;
 
-    // What the notification shows, as the web app last described it. Replaced whole on every change.
+    // What the notification shows, as the web app last described it, with what the phone's call system (ParleyTelecom)
+    // and picture in picture (MainActivity) need of the call. Replaced whole on every change.
     static final class Info {
         final String name;
         @Nullable final Bitmap photo;
@@ -68,8 +70,18 @@ public class ParleyCallService extends Service {
         @Nullable final String mute;
         @Nullable final String unmute;
         @Nullable final String channel;
+        // Hang up's words, for picture in picture's button.
+        @Nullable final String hangUp;
+        // The ring push's tag of this call ("call-<id>", "group-call-<chat>"), "" while it has none.
+        final String tag;
+        // The other side answered (dialing until then).
+        final boolean active;
+        // The shape of the picture that picture in picture shows (width over height), 0 while there's none to show.
+        final float pip;
+        // The server's switch for Telecom (PARLEY_ANDROID_TELECOM).
+        final boolean telecom;
 
-        Info(String name, @Nullable Bitmap photo, boolean video, boolean camera, boolean muted, long startedAt, String status, @Nullable String mute, @Nullable String unmute, @Nullable String channel) {
+        Info(String name, @Nullable Bitmap photo, boolean video, boolean camera, boolean muted, long startedAt, String status, @Nullable String mute, @Nullable String unmute, @Nullable String channel, @Nullable String hangUp, String tag, boolean active, float pip, boolean telecom) {
             this.name = name;
             this.photo = photo;
             this.video = video;
@@ -80,10 +92,20 @@ public class ParleyCallService extends Service {
             this.mute = mute;
             this.unmute = unmute;
             this.channel = channel;
+            this.hangUp = hangUp;
+            this.tag = tag;
+            this.active = active;
+            this.pip = pip;
+            this.telecom = telecom;
+        }
+
+        // Before the web app has said anything: who is calling, from the full-screen ring.
+        static Info ringing(String name, String status) {
+            return new Info(name, null, false, false, false, 0, status, null, null, null, null, "", false, 0, true);
         }
 
         Info withMuted(boolean on) {
-            return new Info(name, photo, video, camera, on, startedAt, status, mute, unmute, channel);
+            return new Info(name, photo, video, camera, on, startedAt, status, mute, unmute, channel, hangUp, tag, active, pip, telecom);
         }
     }
 
@@ -120,7 +142,8 @@ public class ParleyCallService extends Service {
     private static volatile boolean ongoing;
 
     // The call as it is now. Starts the service if it isn't running; returns false when Android refused to start it.
-    static boolean show(Context context, Info next) {
+    // `fresh`: the web app started this call's service (ParleyCallPlugin.start) rather than changed it.
+    static boolean show(Context context, Info next, boolean fresh) {
         info = next;
         wanted = true;
         ongoing = true;
@@ -128,6 +151,8 @@ public class ParleyCallService extends Service {
             provisional = false;
             MAIN.removeCallbacks(GIVE_UP);
         }
+        ParleyTelecom.follow(context, next, fresh);
+        MainActivity.callChanged();
         if (running != null) {
             running.refresh();
             return true;
@@ -135,12 +160,18 @@ public class ParleyCallService extends Service {
         return start(context);
     }
 
+    // The call as the web app last described it, for picture in picture; null when there's none.
+    @Nullable
+    static Info current() {
+        return wanted ? info : null;
+    }
+
     // Answered on the full-screen ring (IncomingCallActivity), which is in view now: the service starts at once, so the
     // microphone stays the call's even while the phone is still locked when the web app takes over. Until it does, the
     // notification shows who is calling, with Hang up.
     static void provisional(Context context, String name, String status) {
         if (wanted) return;
-        info = new Info(name, null, false, false, false, 0, status, null, null, null);
+        info = Info.ringing(name, status);
         wanted = true;
         provisional = true;
         MAIN.removeCallbacks(GIVE_UP);
@@ -155,6 +186,8 @@ public class ParleyCallService extends Service {
         provisional = false;
         info = null;
         MAIN.removeCallbacks(GIVE_UP);
+        ParleyTelecom.end();
+        MainActivity.callChanged();
         if (running != null) running.finish();
         else context.stopService(new Intent(context, ParleyCallService.class));
     }
@@ -168,18 +201,34 @@ public class ParleyCallService extends Service {
 
     // The notification's Mute and Hang up (CallActionReceiver). Mute changes the notification at once; the web app then
     // mutes the call and says so. Hang up goes to the web app, which ends the call and stops the service; with no web app
-    // listening the service stops by itself.
+    // listening the service stops by itself. Picture in picture's two buttons (MainActivity) come here too.
     static void action(Context context, @Nullable String action) {
         if (ACTION_MUTE.equals(action)) {
-            if (info == null) return;
-            info = info.withMuted(!info.muted);
-            if (running != null) running.refresh();
-            JSObject data = new JSObject();
-            data.put("muted", info.muted);
-            ParleyCallPlugin.emit("mute", data);
+            if (info != null) setMuted(!info.muted);
         } else if (ACTION_HANG_UP.equals(action)) {
             if (!ParleyCallPlugin.emit("hangUp", new JSObject())) end(context);
         }
+    }
+
+    // A car's or a Bluetooth headset's mute key, through Telecom (ParleyTelecom): as the notification's Mute, to the state
+    // Telecom says.
+    static void muteFromSystem(boolean on) {
+        if (info != null && info.muted != on) setMuted(on);
+    }
+
+    private static void setMuted(boolean on) {
+        if (info == null) return;
+        info = info.withMuted(on);
+        if (running != null) running.refresh();
+        MainActivity.callChanged();
+        JSObject data = new JSObject();
+        data.put("muted", on);
+        ParleyCallPlugin.emit("mute", data);
+    }
+
+    // Telecom held the call for a phone call on the mobile network, or brought it back.
+    static void holdFromSystem(boolean on) {
+        if (running != null) running.setHeld(on);
     }
 
     private static boolean start(Context context) {
@@ -338,7 +387,7 @@ public class ParleyCallService extends Service {
     // ----- The notification -----
 
     private Notification build() {
-        Info call = info != null ? info : new Info("", null, false, false, false, 0, "", null, null, null);
+        Info call = info != null ? info : Info.ringing("", "");
         // Android's call style needs a name.
         String name = call.name.isEmpty() ? getString(R.string.app_name) : call.name;
         ensureChannel(call.channel);
@@ -472,10 +521,12 @@ public class ParleyCallService extends Service {
     }
 
     // Tells the web app, which mutes the call's microphone and silences it meanwhile. Once the phone call is over, the
-    // call's sound is routed back as it was (Android 11 and earlier put the audio mode back to normal after a phone call).
+    // call's sound is routed back as it was (Android 11 and earlier put the audio mode back to normal after a phone call),
+    // and a call in Telecom is made active again (Telecom doesn't do that for another app's call).
     void setHeld(boolean on) {
         if (on == held) return;
         held = on;
+        ParleyTelecom.held(on);
         JSObject data = new JSObject();
         data.put("held", on);
         ParleyCallPlugin.emit("hold", data);
