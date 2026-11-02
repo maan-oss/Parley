@@ -99,4 +99,8 @@ export const bn: Translation<typeof en> = {
   "family.endKeptTeen": "আপনি তত্ত্বাবধান চালিয়ে যেতে চেয়েছেন এবং {parent}-কে জানানো হয়েছে",
   "family.ended": "{teen}-এর অ্যাকাউন্টের তত্ত্বাবধান শেষ হয়েছে। এখন থেকে তাঁর সেটিংস তিনি নিজেই বদলাতে পারবেন।",
   "family.endedTeen": "{parent}-এর তত্ত্বাবধান শেষ হয়েছে। এখন থেকে আপনার সেটিংস আপনি নিজেই বদলাতে পারবেন।",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

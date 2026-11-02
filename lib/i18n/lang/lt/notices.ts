@@ -115,4 +115,8 @@ export const lt: Translation<typeof en> = {
   "family.endKeptTeen": "Nusprendėte palikti priežiūrą, ir {parent} apie tai sužinojo",
   "family.ended": "Vartotojo {teen} paskyros priežiūra baigėsi. Nustatymus vėl gali keisti pats vartotojas.",
   "family.endedTeen": "Vartotojo {parent} vykdyta priežiūra baigėsi. Nustatymus vėl galite keisti patys.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

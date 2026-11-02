@@ -99,4 +99,8 @@ export const uz: Translation<typeof en> = {
   "family.endKeptTeen": "Siz nazoratni saqlab qolishni tanladingiz va {parent} ga xabar berildi",
   "family.ended": "{teen} hisobini nazorat qilish tugadi. Uning sozlamalarini endi o‘zi o‘zgartira oladi.",
   "family.endedTeen": "{parent} tomonidan nazorat tugadi. Sozlamalaringizni endi o‘zingiz o‘zgartira olasiz.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

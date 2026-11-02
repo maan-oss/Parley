@@ -150,6 +150,8 @@ export type Op =
   | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null }[] }
   | { type: "upsertCommunity"; community: Community }
   | { type: "removeCommunity"; id: Id }
+  // A group was added to a community by its admins, or taken out of one (null). From the server only.
+  | { type: "chatCommunity"; chatId: Id; communityId: Id | null; message: Message | null }
   // The first-run setup is finished or skipped, so it isn't shown again on any device.
   | { type: "onboarded" };
 
@@ -467,8 +469,11 @@ export function reduce(state: State, op: Op): State {
     }
 
     case "setMembers": {
-      // Someone who has left is no longer one of the admins either, and their member tag goes with them.
-      const chats = state.chats.map((c) => (c.id === op.chatId ? tagsOfMembers({ ...c, memberIds: op.memberIds, admins: c.admins.filter((u) => op.memberIds.includes(u)) }) : c));
+      // Someone who has left is no longer one of the admins either, and their member tag goes with them. The list is always
+      // everyone, so a count kept beside a shorter list (a community's announcements) follows it.
+      const chats = state.chats.map((c) =>
+        c.id === op.chatId ? tagsOfMembers({ ...c, memberIds: op.memberIds, admins: c.admins.filter((u) => op.memberIds.includes(u)), ...(c.memberCount !== undefined ? { memberCount: op.memberIds.length } : {}) }) : c,
+      );
       const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
       return { ...state, chats, messages };
     }
@@ -789,6 +794,9 @@ export function reduce(state: State, op: Op): State {
 
     case "removeCommunity":
       return { ...state, communities: state.communities.filter((c) => c.id !== op.id) };
+
+    case "chatCommunity":
+      return withLine({ ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, communityId: op.communityId } : c)) }, op.chatId, op.message);
 
     case "onboarded":
       return { ...state, onboarding: "done" };

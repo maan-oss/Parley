@@ -107,4 +107,8 @@ export const he: Translation<typeof en> = {
   "family.endKeptTeen": "בחרת להמשיך את הפיקוח, ו-{parent} קיבל/ה הודעה",
   "family.ended": "הפיקוח על החשבון של {teen} הסתיים. ההגדרות שלו/ה שוב בשליטתו/ה.",
   "family.endedTeen": "הפיקוח של {parent} הסתיים. ההגדרות שלך שוב בשליטתך.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

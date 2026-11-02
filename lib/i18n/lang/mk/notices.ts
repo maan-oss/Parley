@@ -99,4 +99,8 @@ export const mk: Translation<typeof en> = {
   "family.endKeptTeen": "Решивте да ја задржите контролата, а {parent} доби известување",
   "family.ended": "Контролата врз сметката на {teen} заврши. Поставките повторно ги менува самиот корисник.",
   "family.endedTeen": "Контролата од {parent} заврши. Повторно сами ги менувате вашите поставки.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

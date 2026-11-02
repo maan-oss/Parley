@@ -332,4 +332,8 @@ export const th: Translation<typeof en> = {
   "scan.reading": "กำลังอ่านข้อความ…",
   "scan.skipReading": "ข้ามการอ่านข้อความ",
   "viewer.playMotion": "เล่นภาพเคลื่อนไหว",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

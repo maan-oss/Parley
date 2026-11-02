@@ -332,4 +332,8 @@ export const ka: Translation<typeof en> = {
   "scan.reading": "ტექსტი იკითხება…",
   "scan.skipReading": "ტექსტის წაკითხვის გამოტოვება",
   "viewer.playMotion": "მოძრაობის დაკვრა",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

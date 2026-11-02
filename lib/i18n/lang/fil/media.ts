@@ -332,4 +332,8 @@ export const fil: Translation<typeof en> = {
   "scan.reading": "Binabasa ang text…",
   "scan.skipReading": "Laktawan ang pagbasa ng text",
   "viewer.playMotion": "I-play ang galaw",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

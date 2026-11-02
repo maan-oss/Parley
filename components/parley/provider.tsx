@@ -14,7 +14,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall } from "@/app/actions";
+import { addToCall, admitAllWaiting, answerCall, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall } from "@/app/actions";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -283,8 +283,30 @@ const OPTIMISTIC = new Set<Op["type"]>([
 
 const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
 // Settings the controllers are given before any call: kept for them without loading their code (call-lazy.ts).
-const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects"] as const;
-const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, groupMediaLayer, groupRing, sendKey: groupKey, sendSignal: groupSignal, answerJoinRequest, cancelJoinRequest, setLinkApproval, removeFromCall };
+const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects", "setAdmins"] as const;
+const GROUP_API = {
+  startGroupCall,
+  joinGroupCall,
+  joinCallLink,
+  leaveGroupCall,
+  groupState,
+  iceServers,
+  groupMediaRoom,
+  groupMediaTransport,
+  groupMediaConnect,
+  groupMediaProduce,
+  groupMediaConsume,
+  groupMediaLayer,
+  groupRing,
+  sendKey: groupKey,
+  sendSignal: groupSignal,
+  answerJoinRequest,
+  cancelJoinRequest,
+  setLinkApproval,
+  removeFromCall,
+  admitAllWaiting,
+  lockCallRoom,
+};
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
 export const LINK_EVENT = "parley:link";

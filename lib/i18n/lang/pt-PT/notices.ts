@@ -107,4 +107,8 @@ export const ptPT: Translation<typeof en> = {
   "family.endKeptTeen": "Escolheu manter a supervisão e foi enviado um aviso a {parent}",
   "family.ended": "A supervisão da conta de {teen} terminou. Agora só essa pessoa altera as suas próprias definições.",
   "family.endedTeen": "A supervisão de {parent} terminou. Agora só você altera as suas definições.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

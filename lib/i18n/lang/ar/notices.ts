@@ -131,4 +131,8 @@ export const ar: Translation<typeof en> = {
   "family.endKeptTeen": "اخترت إبقاء الإشراف وأُبلغ {parent}",
   "family.ended": "انتهى الإشراف على حساب {teen}. أصبح بإمكانه تغيير إعداداته من جديد.",
   "family.endedTeen": "انتهى إشراف {parent}. أصبح بإمكانك تغيير إعداداتك من جديد.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

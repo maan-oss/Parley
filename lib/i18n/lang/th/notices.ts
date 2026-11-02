@@ -99,4 +99,8 @@ export const th: Translation<typeof en> = {
   "family.endKeptTeen": "คุณเลือกที่จะอยู่ภายใต้การกำกับดูแลต่อไป และ {parent} ได้รับแจ้งแล้ว",
   "family.ended": "การกำกับดูแลบัญชีของ {teen} สิ้นสุดแล้ว เขาเปลี่ยนการตั้งค่าของตัวเองได้อีกครั้ง",
   "family.endedTeen": "การกำกับดูแลโดย {parent} สิ้นสุดแล้ว คุณเปลี่ยนการตั้งค่าของตัวเองได้อีกครั้ง",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

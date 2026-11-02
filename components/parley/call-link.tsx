@@ -2,19 +2,24 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Copy, Link2, Link2Off, Phone, Share2, ShieldCheck } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { AlarmClock, CalendarClock, CalendarDays, Clock3, Copy, Download, ExternalLink, Link2, Link2Off, Phone, Share2, ShieldCheck } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { sameDay } from "@/lib/format";
+import { EVENT_LENGTH_MS, EVENT_REMINDERS, beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import type { CallLinkInfo, CallLog, CallMedia, Id } from "@/lib/types";
 import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Button, Group, Reveal, Row, Segmented, Sheet, Switch, useNow, ConfirmSheet } from "./ui";
+import { Button, Group, Reveal, Row, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
+import { DateTimeCard } from "./schedule";
+import { reminderWhen, useLinkReminder, useReminderFor } from "./reminders";
 import { copyText, linkUrl, rememberLink, shareLink, useCanShare, useKnownLink } from "./call-link-store";
 
 // How many people a call holds: PARLEY_CALL_MAX on the server, which the state carries (lib/server/sfu.ts).
@@ -27,8 +32,17 @@ export function linkStatus(info: Pick<CallLinkInfo, "expiresAt" | "endedAt">, no
   return info.expiresAt <= now ? "expired" : "open";
 }
 
-// A link made late in the day works into tomorrow, and its texts say so: "until tomorrow, 3:45 pm".
+// A link made late in the day works into tomorrow, and its texts say so: "until tomorrow, 3:45 pm". One that works for a week
+// or until a date names the date.
+const DAY = 86_400_000;
+const HOUR = 3_600_000;
 const endsTomorrow = (at: number, now: number) => !sameDay(at, now);
+const endsLater = (at: number, now: number) => !sameDay(at, now) && !sameDay(at, now + DAY);
+// How far ahead a link can be made to work, or its call be set for: the server takes up to two years.
+const AHEAD = 2 * 365 * DAY - DAY;
+
+// How long a new link works: a day (as before), a week, or until a date its maker picks.
+type Lasts = "day" | "week" | "until";
 
 export const first = (name: string) => name.split(" ")[0];
 
@@ -91,6 +105,8 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
   const elsewhere = !inThis && !!live?.members?.includes(state.me.id);
   const kind = call.media === "video" ? t("calls.video") : t("calls.voice");
   const until = format.clock(call.link.expiresAt);
+  // A call set for later says when it starts, until it has.
+  const starts = call.link.startsAt && call.link.startsAt > now ? call.link.startsAt : null;
   const detail =
     status === "revoked"
       ? t("calls.link.detailRevoked")
@@ -98,9 +114,13 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
         ? t("calls.link.detailExpired")
         : live && live.count > 0
           ? t("calls.link.detailInCall", { count: live.count })
-          : endsTomorrow(call.link.expiresAt, now)
-            ? t("calls.link.detailWorksTomorrow", { time: until })
-            : t("calls.link.detailWorks", { time: until });
+          : starts
+            ? t("calls.link.detailStarts", { when: reminderWhen(starts, now, t, format) })
+            : endsLater(call.link.expiresAt, now)
+              ? t("calls.link.detailWorksOn", { date: format.date(call.link.expiresAt) })
+              : endsTomorrow(call.link.expiresAt, now)
+                ? t("calls.link.detailWorksTomorrow", { time: until })
+                : t("calls.link.detailWorks", { time: until });
   const from = creator?.name ?? t("calls.link.someone");
   return (
     <div
@@ -155,22 +175,15 @@ type LinkFacts = CallLinkInfo & { media: CallMedia };
 // Making a link (no `linkId`), or a link that already exists: share it, join its call, or revoke it.
 // The facts come from the person's call log entry for the link, or from `fallback` when they've deleted it.
 export function CallLinkSheet({ open, onClose, linkId, fallback }: { open: boolean; onClose: () => void; linkId: Id | null; fallback?: LinkFacts }) {
-  const { state, toast } = useApp();
-  const { t, errorText } = useI18n();
-  const [media, setMedia] = useState<CallMedia>("video");
-  const [approval, setApproval] = useState(false);
-  const [creating, setCreating] = useState(false);
-  const [made, setMade] = useState<{ linkId: Id; media: CallMedia; expiresAt: number } | null>(null);
+  const { state } = useApp();
+  const { t } = useI18n();
+  const [made, setMade] = useState<{ linkId: Id; media: CallMedia; expiresAt: number; approval: boolean; startsAt?: number } | null>(null);
 
   // A fresh sheet for each new link.
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) {
-      setMade(null);
-      setMedia("video");
-      setApproval(false);
-    }
+    if (open) setMade(null);
   }
 
   const id = linkId ?? made?.linkId ?? null;
@@ -178,47 +191,152 @@ export function CallLinkSheet({ open, onClose, linkId, fallback }: { open: boole
   const info: LinkFacts | null = entry?.link
     ? { ...entry.link, media: entry.media }
     : made
-      ? { id: made.linkId, creatorId: state.me.id, expiresAt: made.expiresAt, media: made.media, ...(approval ? { approval: true } : {}) }
+      ? { id: made.linkId, creatorId: state.me.id, expiresAt: made.expiresAt, media: made.media, ...(made.approval ? { approval: true } : {}), ...(made.startsAt ? { startsAt: made.startsAt } : {}) }
       : (fallback ?? null);
-
-  const create = async () => {
-    setCreating(true);
-    const res = await newCallLink(media, approval);
-    setCreating(false);
-    if (!res.ok) return toast(errorText(res));
-    rememberLink(res.linkId, linkUrl(res.token));
-    setMade({ linkId: res.linkId, media: res.media, expiresAt: res.expiresAt });
-  };
 
   return (
     <Sheet open={open} onClose={onClose} title={info ? (info.media === "video" ? t("calls.link.videoTitle") : t("calls.link.voiceTitle")) : t("calls.link.new")}>
-      {info ? (
-        <LinkDetails info={info} onClose={onClose} />
-      ) : (
-        <div className="flex flex-col gap-5 px-5 pt-2 pb-6">
-          <div className="flex items-center gap-4">
-            <LinkMark media={media} size={56} />
-            <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("calls.link.explain", { count: maxIn(state) })}</p>
-          </div>
-          <Segmented
-            id="call-link-media"
-            label={t("calls.callType")}
-            value={media}
-            onChange={setMedia}
-            options={[
-              { value: "video", label: t("calls.video") },
-              { value: "voice", label: t("calls.voice") },
-            ]}
-          />
-          <Group className="mb-0">
-            <Row icon={ShieldCheck} title={t("calls.approval.title")} subtitle={t("calls.approval.sub")} chevron={false} trailing={<Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />} />
-          </Group>
-          <Button className="w-full" disabled={creating} onClick={() => void create()}>
-            <Link2 size={17} /> {creating ? t("calls.link.creating") : t("calls.link.create")}
-          </Button>
-        </div>
-      )}
+      {info ? <LinkDetails info={info} onClose={onClose} /> : <NewLinkForm onMade={setMade} />}
     </Sheet>
+  );
+}
+
+// Making a link: the kind of call; how long it works (a day, a week, or until a date); a time for its call, with a reminder,
+// when it's for later; and whether its maker lets each person in. Mounted as the sheet opens, so each link starts from now.
+function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia; expiresAt: number; approval: boolean; startsAt?: number }) => void }) {
+  const { state, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const remind = useLinkReminder();
+  const [opened] = useState(() => Date.now());
+  const [media, setMedia] = useState<CallMedia>("video");
+  const [approval, setApproval] = useState(false);
+  const [lasts, setLasts] = useState<Lasts>("day");
+  // Until a date: a week from now at the same hour, to start from.
+  const [until, setUntil] = useState(() => Math.ceil((opened + 7 * DAY) / HOUR) * HOUR);
+  const [scheduled, setScheduled] = useState(false);
+  // The call's time: the next whole hour at least half an hour away, as a new event starts.
+  const [startsAt, setStartsAt] = useState(() => Math.ceil((opened + HOUR / 2) / HOUR) * HOUR);
+  const [before, setBefore] = useState<number | null>(15);
+  const [creating, setCreating] = useState(false);
+  // A time picked a while ago may have passed while the sheet stayed open.
+  const tick = useNow(15_000);
+  const pastStart = scheduled && tick !== null && startsAt < tick - 5 * 60_000;
+
+  const create = async () => {
+    if (pastStart) return;
+    setCreating(true);
+    const expiresAt = lasts === "week" ? Date.now() + 7 * DAY : lasts === "until" ? until : undefined;
+    const res = await newCallLink(media, approval, undefined, { ...(expiresAt ? { expiresAt } : {}), ...(scheduled ? { startsAt } : {}) });
+    setCreating(false);
+    if (!res.ok) return toast(errorText(res));
+    rememberLink(res.linkId, linkUrl(res.token));
+    // The maker's own reminder, sealed as any other (reminders.tsx). Everyone else can add the call to their calendar.
+    if (res.startsAt && before !== null) {
+      const set = await remind({ id: res.linkId, startsAt: res.startsAt, media: res.media, creatorId: state.me.id }, before);
+      if (set === "locked") toast(t("errors.chats.reminderLocked"));
+    }
+    onMade({ linkId: res.linkId, media: res.media, expiresAt: res.expiresAt, approval, ...(res.startsAt ? { startsAt: res.startsAt } : {}) });
+  };
+
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
+  const lastsChoices: { value: Lasts; label: string }[] = [
+    { value: "day", label: t("calls.link.lastsDay") },
+    { value: "week", label: t("calls.link.lastsWeek") },
+    { value: "until", label: t("calls.link.lastsUntil") },
+  ];
+  const reminders: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <div className="flex flex-col gap-4 px-5 pt-2 pb-4">
+        <div className="flex items-center gap-4">
+          <LinkMark media={media} size={56} />
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("calls.link.explainChoose", { count: maxIn(state) })}</p>
+        </div>
+        <Segmented
+          id="call-link-media"
+          label={t("calls.callType")}
+          value={media}
+          onChange={setMedia}
+          options={[
+            { value: "video", label: t("calls.video") },
+            { value: "voice", label: t("calls.voice") },
+          ]}
+        />
+        {/* How long it works: a row of choices, the picked one in metal, as an event's reminder is picked. */}
+        <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
+          <p id="call-link-lasts" className="flex items-center gap-2 text-[15px]">
+            <Clock3 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            {t("calls.link.lasts")}
+          </p>
+          <div role="radiogroup" aria-labelledby="call-link-lasts" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+            {lastsChoices.map((c) => (
+              <button key={c.value} type="button" role="radio" aria-checked={lasts === c.value} onClick={() => setLasts(c.value)} className={chip(lasts === c.value)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <AnimatePresence initial={false}>
+            {lasts === "until" && (
+              <motion.div key="until" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="-mx-2 overflow-hidden">
+                <div className="pt-3">
+                  <DateTimeCard value={until} min={opened + HOUR} max={opened + AHEAD} onChange={setUntil} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {scheduled && <p className="mt-2.5 text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.lastsScheduled")}</p>}
+        </div>
+        {/* A call for later: when it starts, and the maker's reminder. */}
+        <div className="glass flex flex-col rounded-[22px]">
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="min-w-0">
+              <span className="flex items-center gap-2 text-[15px]">
+                <CalendarClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                {t("calls.link.schedule")}
+              </span>
+              <span className="mt-0.5 block ps-[25px] text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.scheduleSub")}</span>
+            </span>
+            <Switch checked={scheduled} onChange={setScheduled} label={t("calls.link.schedule")} />
+          </div>
+          <AnimatePresence initial={false}>
+            {scheduled && (
+              <motion.div key="when" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                <div className="px-2 pb-2">
+                  <DateTimeCard value={startsAt} min={opened} max={opened + AHEAD} onChange={setStartsAt} />
+                </div>
+                <div className="px-4 pt-1 pb-3.5">
+                  <p id="call-link-remind" className="flex items-center gap-2 text-[15px]">
+                    <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                    {t("calls.link.remindLabel")}
+                  </p>
+                  <div role="radiogroup" aria-labelledby="call-link-remind" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+                    {reminders.map((c) => (
+                      <button key={String(c.value)} type="button" role="radio" aria-checked={before === c.value} onClick={() => setBefore(c.value)} className={chip(before === c.value)}>
+                        {c.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <Group className="mb-0">
+          <Row icon={ShieldCheck} title={t("calls.approval.title")} subtitle={t("calls.approval.sub")} chevron={false} trailing={<Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />} />
+        </Group>
+      </div>
+      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
+        {pastStart && (
+          <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
+            {t("calls.link.startPast")}
+          </p>
+        )}
+        <Button className="w-full" disabled={creating || pastStart} onClick={() => void create()}>
+          <Link2 size={17} /> {creating ? t("calls.link.creating") : scheduled ? t("calls.link.createScheduled") : t("calls.link.create")}
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -271,15 +389,19 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
         <LinkMark media={info.media} size={52} />
         <div className="min-w-0">
           <p className="text-[15.5px] font-semibold">{mine ? t("calls.link.yours") : t("calls.link.theirs", { name: first(state.users[info.creatorId]?.name ?? t("common.someone")) })}</p>
-          <p className={cn("text-[13.5px]", status === "open" ? "text-muted-foreground" : "text-(--danger)")} role="status">
+          <p className={cn("text-[13.5px]", status === "open" ? "text-muted-foreground" : "text-(--danger)")} role="status" suppressHydrationWarning>
             {status === "revoked"
               ? t("calls.link.statusRevoked")
               : status === "expired"
-                ? t("calls.link.statusExpired")
-                : t(endsTomorrow(info.expiresAt, now) ? "calls.link.statusWorksTomorrow" : "calls.link.statusWorks", { time: format.clock(info.expiresAt), count: maxIn(state) })}
+                ? t("calls.link.statusStopped")
+                : endsLater(info.expiresAt, now)
+                  ? t("calls.link.statusWorksOn", { date: format.date(info.expiresAt), time: format.clock(info.expiresAt), count: maxIn(state) })
+                  : t(endsTomorrow(info.expiresAt, now) ? "calls.link.statusWorksTomorrow" : "calls.link.statusWorks", { time: format.clock(info.expiresAt), count: maxIn(state) })}
           </p>
         </div>
       </div>
+
+      {status === "open" && info.startsAt && <ScheduledCard info={info as LinkFacts & { startsAt: number }} url={url} />}
 
       {status === "open" &&
         (url ? (
@@ -348,6 +470,122 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
       />
     </div>
   );
+}
+
+// A link made for a call at a set time: when it starts, Add to calendar (Google Calendar's page, or a calendar file for any
+// other app, both made on this device by lib/events.ts, with the link in them when this device has it), and this person's own
+// reminder. Anyone who has the link sees it, not only its maker.
+function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; url: string | null }) {
+  const { state, act, toast } = useApp();
+  const { t, format } = useI18n();
+  const remind = useLinkReminder();
+  const current = useReminderFor(info.id);
+  const now = useNow(30_000) ?? info.startsAt;
+  const mine = info.creatorId === state.me.id;
+  const creator = first(state.users[info.creatorId]?.name ?? t("calls.link.someone"));
+  const video = info.media === "video";
+  const title = mine ? t(video ? "calls.link.calendarVideoMine" : "calls.link.calendarVoiceMine") : t(video ? "calls.link.calendarVideo" : "calls.link.calendarVoice", { name: creator });
+  const event: CalendarEvent = {
+    id: info.id,
+    title,
+    startsAt: info.startsAt,
+    endsAt: info.startsAt + EVENT_LENGTH_MS,
+    ...(url ? { callUrl: url } : {}),
+    note: t("calls.link.calendarNote"),
+    ...(current?.content.before !== undefined ? { before: current.content.before } : { before: 15 }),
+  };
+  const started = info.startsAt <= now;
+  const download = () => {
+    const href = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = icsName(title);
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+    toast(t("thread.event.calendar.saved"));
+  };
+  const pick = async (before: number | null) => {
+    if (before === null) {
+      if (current) act({ type: "unremind", id: current.id });
+      return toast(t("chats.reminder.removed"));
+    }
+    const res = await remind({ id: info.id, startsAt: info.startsAt, media: info.media, creatorId: info.creatorId }, before, current);
+    if (res === "locked") return toast(t("errors.chats.reminderLocked"));
+    if (res === "past") return toast(t("chats.reminder.badTime"));
+    toast(t("thread.event.remind.done", { when: beforeLabel(before, t) }));
+  };
+  const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
+  const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
+  const picked = current?.content.before ?? null;
+  return (
+    <Reveal>
+      <div data-link-scheduled className="flex flex-col gap-3">
+        <div className="glass flex items-center gap-3.5 rounded-[20px] px-4 py-3.5">
+          <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px]" aria-hidden>
+            <CalendarClock size={20} strokeWidth={1.8} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12.5px] font-medium text-muted-foreground">{started ? t("calls.link.startedAt") : t("calls.link.startsAt")}</span>
+            <span className="block truncate text-[16px] font-semibold" suppressHydrationWarning>
+              {reminderWhen(info.startsAt, now, t, format)}
+            </span>
+          </span>
+          {!started && (
+            <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums" suppressHydrationWarning>
+              {countdown(info.startsAt - now, format)}
+            </span>
+          )}
+        </div>
+        <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>
+          <li>
+            <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={row} data-calendar-google>
+              <CalendarDays size={20} strokeWidth={1.8} aria-hidden className="shrink-0" />
+              <span className="min-w-0 flex-1 text-[15.5px] font-medium">{t("thread.event.calendar.google")}</span>
+              <ExternalLink size={16} aria-hidden className="shrink-0 text-muted-foreground" />
+            </a>
+          </li>
+          <li>
+            <button type="button" onClick={download} className={row} data-calendar-file>
+              <Download size={20} strokeWidth={1.8} aria-hidden className="shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.file")}</span>
+                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.fileHint")}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        {!started && (
+          <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
+            <p id={`remind-${info.id}`} className="flex items-center gap-2 text-[15px]">
+              <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+              {t("calls.link.remindLabel")}
+            </p>
+            <div role="radiogroup" aria-labelledby={`remind-${info.id}`} className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+              {choices.map((c) => {
+                const past = c.value !== null && info.startsAt - c.value * 60_000 < now + 30_000;
+                return (
+                  <button key={String(c.value)} type="button" role="radio" aria-checked={picked === c.value} disabled={past} onClick={() => void pick(c.value)} className={cn(chip(picked === c.value), "disabled:opacity-40")}>
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.calendarPrivacy")}</p>
+      </div>
+    </Reveal>
+  );
+}
+
+// "in 2 h", "in 5 min", in the language's own words.
+function countdown(ms: number, format: ReturnType<typeof useI18n>["format"]): string {
+  const minutes = Math.max(1, Math.round(ms / 60_000));
+  if (minutes < 60) return format.relative(minutes, "minute");
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return format.relative(hours, "hour");
+  return format.relative(Math.round(hours / 24), "day");
 }
 
 // Names joined as the language joins a list ("Ben, Cy and Dee"), at most three, then "and 2 others".

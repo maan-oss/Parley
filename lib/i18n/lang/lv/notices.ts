@@ -107,4 +107,8 @@ export const lv: Translation<typeof en> = {
   "family.endKeptTeen": "Jūs izvēlējāties saglabāt uzraudzību, un {parent} saņēma paziņojumu",
   "family.ended": "Uzraudzība personai {teen} ir beigusies. Iestatījumus atkal var mainīt pati persona.",
   "family.endedTeen": "Uzraudzība, ko veica {parent}, ir beigusies. Iestatījumus atkal varat mainīt paši.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

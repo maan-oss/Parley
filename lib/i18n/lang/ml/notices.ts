@@ -99,4 +99,8 @@ export const ml: Translation<typeof en> = {
   "family.endKeptTeen": "മേൽനോട്ടം തുടരാൻ നിങ്ങൾ തീരുമാനിച്ചു, {parent} നെ അറിയിച്ചിട്ടുണ്ട്",
   "family.ended": "{teen} ന്റെ അക്കൗണ്ടിന്റെ മേൽനോട്ടം അവസാനിച്ചു. അവരുടെ സെറ്റിംഗ്സ് വീണ്ടും അവർക്ക് തന്നെ മാറ്റാം.",
   "family.endedTeen": "{parent} ന്റെ മേൽനോട്ടം അവസാനിച്ചു. നിങ്ങളുടെ സെറ്റിംഗ്സ് വീണ്ടും നിങ്ങൾക്ക് തന്നെ മാറ്റാം.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

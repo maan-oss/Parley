@@ -332,4 +332,8 @@ export const ko: Translation<typeof en> = {
   "scan.reading": "텍스트를 읽는 중…",
   "scan.skipReading": "텍스트 읽기 건너뛰기",
   "viewer.playMotion": "모션 재생",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

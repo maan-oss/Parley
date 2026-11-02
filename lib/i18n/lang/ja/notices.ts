@@ -99,4 +99,8 @@ export const ja: Translation<typeof en> = {
   "family.endKeptTeen": "あなたは見守りを続けることにし、{parent}に通知されました",
   "family.ended": "{teen}のアカウントの見守りが終了しました。設定は、本人が再び変更できます。",
   "family.endedTeen": "{parent}による見守りが終了しました。設定は、あなたが再び変更できます。",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

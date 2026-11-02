@@ -332,4 +332,8 @@ export const ha: Translation<typeof en> = {
   "scan.reading": "Ana karanta rubutun…",
   "scan.skipReading": "Tsallake karanta rubutun",
   "viewer.playMotion": "Kunna motsi",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

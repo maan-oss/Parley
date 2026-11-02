@@ -332,4 +332,8 @@ export const gu: Translation<typeof en> = {
   "scan.reading": "ટેક્સ્ટ વાંચી રહ્યા છીએ…",
   "scan.skipReading": "ટેક્સ્ટ વાંચવાનું છોડો",
   "viewer.playMotion": "મોશન ચલાવો",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

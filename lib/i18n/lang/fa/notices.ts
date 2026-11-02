@@ -99,4 +99,8 @@ export const fa: Translation<typeof en> = {
   "family.endKeptTeen": "ادامه نظارت را انتخاب کردید و به {parent} گفته شد",
   "family.ended": "نظارت بر حساب {teen} پایان یافت. اکنون دوباره تنظیمات او دست خودش است.",
   "family.endedTeen": "نظارت {parent} پایان یافت. اکنون دوباره تنظیمات شما دست خودتان است.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

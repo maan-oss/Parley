@@ -69,4 +69,8 @@ export const EMPTY_GROUP: GroupView = {
   removedBy: null,
   facing: "user",
   voiceChat: false,
+  handAt: null,
+  listening: false,
+  speakAsk: null,
+  locked: false,
 };

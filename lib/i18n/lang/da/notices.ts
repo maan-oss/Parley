@@ -99,4 +99,8 @@ export const da: Translation<typeof en> = {
   "family.endKeptTeen": "Du valgte at beholde tilsynet, og {parent} fik besked",
   "family.ended": "Tilsynet med {teen}s konto er afsluttet. Indstillingerne kan nu igen ændres af personen selv.",
   "family.endedTeen": "Tilsynet fra {parent} er afsluttet. Dine indstillinger kan du nu selv ændre igen.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

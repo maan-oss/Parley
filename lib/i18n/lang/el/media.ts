@@ -332,4 +332,8 @@ export const el: Translation<typeof en> = {
   "scan.reading": "Ανάγνωση του κειμένου…",
   "scan.skipReading": "Παράλειψη ανάγνωσης κειμένου",
   "viewer.playMotion": "Αναπαραγωγή κίνησης",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

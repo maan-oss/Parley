@@ -2,8 +2,9 @@
 // join" on and goes into its call. Ben (a phone) opens it: the page says Ada will let him in and offers Ask to join, and he
 // waits. Ada sees "Ben requested to join" over the call and denies him: Ben is told and asks again, and Ada approves. Cy
 // waits too and Ada lets him in from the list of people. Ada turns approval off there, and Dee joins straight away. Then
-// Ada removes Ben (he's told she did, and can't come back), and removes and blocks Cy. Last, Ada moves her call to another
-// tab with Join here (call transfer). Screenshots go to OUT.
+// Ada removes Ben (he's told she did, and can't come back), and removes and blocks Cy. Then, past WhatsApp's: Check name flags a
+// guest who typed Dee's name with a look-alike letter, Lock this call keeps newcomers out, and Let all 2 in admits everyone
+// waiting at once. Last, Ada moves her call to another tab with Join here (call transfer). Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -205,7 +206,76 @@ try {
     await shot(D, "9-dee-no-remove-phone");
   });
 
-  // 8. Call transfer: Ada opens Parley in another tab, where the link shows Join here. Joining there moves her call: the
+  // 8. Past WhatsApp's waiting room: a guest who typed Dee's name (with a Cyrillic "е") is flagged when Ada checks the name;
+  // Ada locks the room, so a newcomer can't even ask; and Let all in admits everyone waiting in one go.
+  const guests = await Promise.all([0, 1, 2].map(async () => (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage()));
+  for (const [i, p] of guests.entries()) p.on("pageerror", (e) => errors.push(`G${i}: ${e.message}`));
+  const [E, F, G] = guests;
+  const askAsGuest = async (page, name) => {
+    await page.goto(url);
+    await page.getByLabel("Your name", { exact: true }).fill(name);
+    await page.getByRole("button", { name: "Ask to join", exact: true }).click();
+    await page.waitForURL(/\/guest\/cl_/, { timeout: T });
+    await page.getByText("Waiting for Ada to let you in", { exact: true }).waitFor({ timeout: T });
+  };
+  const LOOKALIKE = "Dee Guеst";
+  await check("two guests wait; the request card offers Let all 2 in", async () => {
+    const sheet = await openPeople(A);
+    await sheet.getByRole("switch", { name: /Require approval to join/ }).click();
+    await A.keyboard.press("Escape");
+    await askAsGuest(E, LOOKALIKE);
+    await askAsGuest(F, "Fay Visitor");
+    await A.getByRole("button", { name: "Let all 2 in", exact: true }).first().waitFor({ timeout: T });
+    await A.waitForTimeout(300);
+    await shot(A, "12-ada-two-waiting");
+  });
+
+  await check("Check name on the guest who typed Dee's name warns that it looks like Dee, and mixes alphabets", async () => {
+    await A.getByRole("button", { name: `Check ${LOOKALIKE} (Guest)’s name`, exact: true }).first().click();
+    const box = A.locator("[data-guest-check]");
+    await box.getByText(LOOKALIKE, { exact: true }).waitFor({ timeout: T });
+    await box.getByRole("alert").getByText(/looks like Dee Guest/).waitFor({ timeout: T });
+    await A.waitForTimeout(300);
+    await shot(A, "13-ada-guest-check");
+    await A.keyboard.press("Escape");
+    await box.waitFor({ state: "detached", timeout: T });
+  });
+
+  await check("Ada locks the room: everyone in it sees it's locked, and a newcomer can't ask to join", async () => {
+    const sheet = await openPeople(A);
+    await sheet.getByRole("switch", { name: /Lock this call/ }).click();
+    await A.keyboard.press("Escape");
+    await A.locator("[data-room-locked]").waitFor({ timeout: T });
+    await D.locator("[data-room-locked]").waitFor({ timeout: T });
+    await G.goto(url);
+    await G.locator("[data-lobby-locked]").waitFor({ timeout: T });
+    await G.getByLabel("Your name", { exact: true }).fill("Gus");
+    if (!(await G.getByRole("button", { name: "Ask to join", exact: true }).isDisabled())) throw new Error("Ask to join works on a locked call");
+    await shot(G, "14-newcomer-locked-phone");
+    await shot(D, "15-dee-sees-locked-phone");
+  });
+
+  await check("Let all 2 in admits both guests at once, though the room is locked", async () => {
+    await A.getByRole("button", { name: "Let all 2 in", exact: true }).first().click();
+    await A.getByText("Let 2 people in", { exact: true }).waitFor({ timeout: T });
+    await A.locator('[data-peer="Fay (Guest)"]').waitFor({ timeout: T });
+    await A.locator('[data-peer="Dee (Guest)"]').waitFor({ timeout: T });
+    await E.locator('[data-peer="Ada"]').waitFor({ timeout: T });
+    await F.locator('[data-peer="Ada"]').waitFor({ timeout: T });
+    await F.locator("[data-room-locked]").waitFor({ timeout: T });
+  });
+
+  await check("Ada unlocks the room from its pill, and it's open to newcomers again", async () => {
+    await A.locator("[data-room-locked]").getByRole("button", { name: "Unlock", exact: true }).click();
+    await A.locator("[data-room-locked]").waitFor({ state: "detached", timeout: T });
+    await D.locator("[data-room-locked]").waitFor({ state: "detached", timeout: T });
+    await G.reload();
+    await G.getByLabel("Your name", { exact: true }).fill("Gus");
+    if (await G.getByRole("button", { name: "Ask to join", exact: true }).isDisabled()) throw new Error("still locked for a newcomer");
+    for (const p of [E, F]) await p.close();
+  });
+
+  // 9. Call transfer: Ada opens Parley in another tab, where the link shows Join here. Joining there moves her call: the
   // first tab says she joined on another device, and Dee still has her in the call.
   await check("Join here in another tab moves Ada's call there, and the first tab says so", async () => {
     const A2 = await ctxA.newPage();

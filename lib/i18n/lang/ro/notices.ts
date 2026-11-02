@@ -107,4 +107,8 @@ export const ro: Translation<typeof en> = {
   "family.endKeptTeen": "Ați ales să păstrați supravegherea, iar {parent} a fost informat",
   "family.ended": "Supravegherea contului lui {teen} s-a încheiat. Setările lui pot fi din nou schimbate de el.",
   "family.endedTeen": "Supravegherea de către {parent} s-a încheiat. Setările dumneavoastră pot fi din nou schimbate de dumneavoastră.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

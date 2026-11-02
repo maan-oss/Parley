@@ -99,4 +99,8 @@ export const ps: Translation<typeof en> = {
   "family.endKeptTeen": "تاسو د څارنې ادامه غوره کړه، او {parent} ته ویل شول",
   "family.ended": "د {teen} د حساب څارنه پای ته ورسېده. د دوی تنظیمات بیا د دوی د بدلولو دي.",
   "family.endedTeen": "د {parent} څارنه پای ته ورسېده. ستاسو تنظیمات بیا ستاسو د بدلولو دي.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

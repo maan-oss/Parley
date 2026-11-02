@@ -1,9 +1,13 @@
 // A group's voice chat, as WhatsApp's. Ada starts one from the group's call button (Voice chat): it rings nobody, and it
 // docks at the foot of the chat ("Waiting for others to join"). Ben opens the group: the dock says Ada is in it, with
 // Join. He joins without leaving the chat, they hear each other (the ring round whoever speaks lights up), and he can still
-// write in the chat. Cy, on a phone, joins too. Ben goes to his chat list: the bar there says Voice chat and takes him back.
-// Ben mutes, and Ada sees it. Ada leaves; it goes on for Ben and Cy. Once they leave it ends, and the chat has a line
-// saying so, with how many joined. Screenshots go to OUT.
+// write in the chat. Cy, on a phone, joins with Listen: no microphone is opened, and he shows as muted. Ben goes to his chat
+// list: the bar there says Voice chat and takes him back. Ben mutes, and Ada sees it. Then, past WhatsApp's: Cy and Ben raise
+// hands and line up 1 and 2; Ada, the group's admin, sees Cy next to speak and invites him; he's asked (never unmuted for him),
+// and Unmute opens his microphone and puts his hand down; Ada lowers Ben's hand from his card, and mutes Cy again straight
+// after he unmutes, which the others' limits wouldn't allow; captions are offered only with on-device recognition. Ada
+// leaves; it goes on for Ben and Cy. Once they leave it ends, and the chat has a line saying so, with how many joined.
+// Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -50,12 +54,24 @@ async function signUp(page, who) {
 const desk = { viewport: { width: 1280, height: 820 } };
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 const ctxs = [await browser.newContext(desk), await browser.newContext(desk), await browser.newContext(phone)];
+// Counts the microphones a page opens, so joining to listen can be shown to open none.
+await ctxs[2].addInitScript(() => {
+  const devices = navigator.mediaDevices;
+  if (!devices?.getUserMedia) return;
+  const open = devices.getUserMedia.bind(devices);
+  devices.getUserMedia = async (constraints) => {
+    const stream = await open(constraints);
+    window.__parleyMicTracks = (window.__parleyMicTracks ?? 0) + stream.getAudioTracks().length;
+    return stream;
+  };
+});
 const [A, B, C] = await Promise.all(ctxs.map((c) => c.newPage()));
 const errors = [];
 for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${name}.png`) }).catch(() => {});
 const dock = (page) => page.getByRole("region", { name: "Voice chat in this group" });
 const speakers = (page) => dock(page).locator("[data-speaker]");
+const speaker = (page, name) => speakers(page).filter({ hasText: name });
 // Someone other than this person is heard: the ring round their picture lights up.
 const hears = (page) => page.waitForFunction(() => [...document.querySelectorAll("[data-voice-chat] [data-speaker]")].slice(1).some((el) => el.hasAttribute("data-speaking")), null, { timeout: T });
 
@@ -123,17 +139,22 @@ try {
     await A.getByText("Can you hear me?").first().waitFor({ timeout: T });
   });
 
-  await check("Cy, on a phone, sees Ada and Ben in it and joins", async () => {
+  await check("Cy, on a phone, sees Ada and Ben in it and joins to listen: his microphone stays closed, and he shows as muted", async () => {
     await C.goto(`${BASE}/chats/${chatId}`);
     await dock(C).getByText("Ada and Ben are in it", { exact: true }).waitFor({ timeout: T });
     await C.waitForTimeout(400);
     await shot(C, "4-cy-phone-dock");
-    await dock(C).getByRole("button", { name: "Join the voice chat", exact: true }).click();
+    await dock(C).getByRole("button", { name: "Listen to the voice chat, with your microphone off", exact: true }).click();
     await speakers(C).nth(2).waitFor({ timeout: T });
     await speakers(A).nth(2).waitFor({ timeout: T });
     await hears(C);
+    await dock(C).locator("[data-voice-status]").getByText("Listening · your microphone is off", { exact: true }).waitFor({ timeout: T });
+    // No microphone was opened at all: the page holds no live audio track of its own.
+    const micOpen = await C.evaluate(() => (window.__parleyMicTracks ?? 0) > 0);
+    if (micOpen) throw new Error("a microphone was opened");
+    await speaker(A, "Cy").getByRole("img", { name: "Muted" }).waitFor({ timeout: T });
     await C.waitForTimeout(600);
-    await shot(C, "5-cy-phone-in");
+    await shot(C, "5-cy-phone-listening");
   });
 
   await check("away from the chat, Ben's bar says Voice chat and leads back to it", async () => {
@@ -151,6 +172,86 @@ try {
   await check("Ben mutes; Ada sees him muted", async () => {
     await dock(B).getByRole("button", { name: "Mute", exact: true }).click();
     await dock(A).locator("[data-speaker]").filter({ hasText: "Ben" }).getByRole("img", { name: "Muted" }).waitFor({ timeout: T });
+  });
+
+  await check("Cy then Ben raise hands: they line up 1 and 2 in the order they went up, for everyone", async () => {
+    await dock(C).getByRole("button", { name: "Raise hand", exact: true }).click();
+    await speaker(A, "Cy").locator('[data-hand="1"]').waitFor({ timeout: T });
+    await dock(B).getByRole("button", { name: "Raise hand", exact: true }).click();
+    await speaker(A, "Ben").locator('[data-hand="2"]').waitFor({ timeout: T });
+    await speaker(C, "Ben").locator('[data-hand="2"]').waitFor({ timeout: T });
+    await speaker(A, "Cy").getByRole("img", { name: "Hand raised, number 1 in line" }).waitFor({ timeout: T });
+    // Raised hands come first: Cy is right after Ada's own picture.
+    const second = await speakers(A).nth(1).getAttribute("data-speaker");
+    const cyFirst = await speaker(A, "Cy").getAttribute("data-speaker");
+    if (second !== cyFirst) throw new Error("Cy isn't first after Ada");
+  });
+
+  await check("Ada, the group's admin, sees Cy next to speak with Invite to speak; Ben, not an admin, doesn't", async () => {
+    const next = dock(A).locator("[data-next-to-speak]");
+    await next.getByText(CY.name, { exact: true }).waitFor({ timeout: T });
+    await next.getByRole("button", { name: "Invite Cy to speak", exact: true }).waitFor({ timeout: T });
+    if ((await dock(B).locator("[data-next-to-speak]").count()) > 0) throw new Error("Ben sees Next to speak");
+    await A.waitForTimeout(400);
+    await shot(A, "6a-ada-next-to-speak");
+  });
+
+  await check("Ada invites Cy: he's asked, not unmuted for him; Unmute opens his microphone and puts his hand down", async () => {
+    await dock(A).locator("[data-next-to-speak]").getByRole("button", { name: "Invite Cy to speak", exact: true }).click();
+    const ask = dock(C).locator("[data-speak-ask]");
+    await ask.getByText("Ada invites you to speak", { exact: true }).waitFor({ timeout: T });
+    await speaker(A, "Cy").getByRole("img", { name: "Muted" }).waitFor({ timeout: T });
+    await C.waitForTimeout(400);
+    await shot(C, "6b-cy-asked-phone");
+    await ask.getByRole("button", { name: "Unmute", exact: true }).click();
+    await dock(C).locator("[data-voice-status]").getByText("Listening · your microphone is off", { exact: true }).waitFor({ state: "detached", timeout: T });
+    await speaker(A, "Cy").getByRole("img", { name: "Muted" }).waitFor({ state: "detached", timeout: T });
+    await speaker(A, "Cy").locator("[data-hand]").waitFor({ state: "detached", timeout: T });
+    // Ben is next now, and moves up to 1.
+    await speaker(A, "Ben").locator('[data-hand="1"]').waitFor({ timeout: T });
+    await dock(A).locator("[data-next-to-speak]").getByText(BEN.name, { exact: true }).waitFor({ timeout: T });
+  });
+
+  await check("Ada puts Ben's hand down from his card, and Ben is told", async () => {
+    await speaker(A, "Ben").getByRole("button", { name: "Ben Voice: what you can do", exact: true }).click();
+    const card = A.getByRole("dialog", { name: BEN.name });
+    await card.waitFor({ timeout: T });
+    await A.waitForTimeout(300);
+    await shot(A, "6c-ada-ben-card");
+    await card.getByRole("button", { name: "Lower Ben’s hand", exact: true }).click();
+    await B.getByText("Ada lowered your hand", { exact: true }).first().waitFor({ timeout: T });
+    await speaker(A, "Ben").locator("[data-hand]").waitFor({ state: "detached", timeout: T });
+    await dock(A).locator("[data-next-to-speak]").waitFor({ state: "detached", timeout: T });
+  });
+
+  await check("as an admin, Ada can mute Cy again straight after he unmutes, which the others' half-minute wait would stop", async () => {
+    for (let round = 0; round < 2; round++) {
+      await speaker(A, "Cy").getByRole("button", { name: "Cy Voice: what you can do", exact: true }).click();
+      const card = A.getByRole("dialog", { name: CY.name });
+      await card.getByRole("button", { name: "Mute Cy", exact: true }).click();
+      await C.getByText("Ada muted you", { exact: true }).first().waitFor({ timeout: T });
+      await speaker(A, "Cy").getByRole("img", { name: "Muted" }).waitFor({ timeout: T });
+      await dock(C).getByRole("button", { name: "Unmute", exact: true }).click();
+      await speaker(A, "Cy").getByRole("img", { name: "Muted" }).waitFor({ state: "detached", timeout: T });
+    }
+  });
+
+  await check("live captions are offered only where the browser recognizes speech on the device", async () => {
+    const local = await A.evaluate(() => {
+      const R = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+      return !!R && typeof R.available === "function" && typeof R.install === "function" && "processLocally" in R.prototype;
+    });
+    const toggle = dock(A).getByRole("button", { name: "Turn on live captions", exact: true });
+    const shown = (await toggle.count()) > 0;
+    if (shown !== local) throw new Error(`captions ${shown ? "offered" : "not offered"} with on-device recognition ${local ? "there" : "missing"}`);
+    if (local) {
+      await toggle.click();
+      // Either the panel opens, or the language can't be done on this device and the person is told.
+      await Promise.race([
+        dock(A).locator("[data-captions]").waitFor({ timeout: T }),
+        A.getByText("Live captions aren’t available in your language on this device.", { exact: true }).waitFor({ timeout: T }),
+      ]);
+    }
   });
 
   await check("Ada leaves; it goes on for Ben and Cy, and she can join again", async () => {

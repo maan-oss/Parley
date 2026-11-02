@@ -67,6 +67,8 @@ export type GroupEvent =
   | { kind: "signal"; callId: Id; from: Id; payload: SealedSignal }
   // For whoever made a call link that needs approval: the people waiting to be let in, oldest first.
   | { kind: "lobby"; linkId: Id; waiting: Id[] }
+  // A call link's room was locked or unlocked by its maker: while locked, nobody new can join it or ask to.
+  | { kind: "lock"; linkId: Id; locked: boolean }
   // For someone waiting to be let into a call link's room: let in (they join now), turned away, or the call ended.
   | { kind: "admission"; linkId: Id; state: "admitted" | "denied" | "closed" }
   // The person who made the call link took this person out of its call.

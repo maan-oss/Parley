@@ -99,4 +99,8 @@ export const si: Translation<typeof en> = {
   "family.endKeptTeen": "අධීක්ෂණය පවත්වා ගැනීමට ඔබ තීරණය කළ බව {parent} ට දැනුම් දුන්නා",
   "family.ended": "{teen} ගේ ගිණුමේ අධීක්ෂණය අවසන් වී ඇත. ඔවුන්ගේ සැකසීම් නැවත ඔවුන්ට වෙනස් කළ හැක.",
   "family.endedTeen": "{parent} ගේ අධීක්ෂණය අවසන් වී ඇත. ඔබේ සැකසීම් නැවත ඔබට වෙනස් කළ හැක.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

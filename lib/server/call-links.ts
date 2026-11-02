@@ -7,9 +7,14 @@ import type { CallLinkInfo, CallLog, CallMedia } from "../types";
 // link is a long random string. Only its SHA-256 is stored, so the database can't hand a link out again;
 // the person who made it copies it when it is made (their browser keeps a copy for them).
 // Opening a working link makes the person a guest of it, which is what lets them into its room. A link
-// works for 24 hours, or until the person who made it revokes it. The live room is in lib/server/calls.ts.
+// works for as long as its maker chose (a day by default, a week, or until a date), or until they revoke it. A link made
+// for a call at a set time keeps working until a few hours after that time. The live room is in lib/server/calls.ts.
 
 const CALL_LINK_HOURS = 24;
+// The shortest a link made to last "until a date" can work, so a date picked a moment ago still leaves time to share it.
+const LINK_MIN_MS = 3_600_000;
+// How long a link made for a set time keeps working after that time, for a call that runs on.
+const AFTER_START_MS = 6 * 3_600_000;
 const ID = /^cl_[A-Za-z0-9-]{8,64}$/;
 const TOKEN = /^[A-Za-z0-9_-]{32,128}$/;
 
@@ -22,6 +27,8 @@ export interface CallLinkRow {
   ended_at: number | null;
   // "Require approval to join": someone who opens the link waits until its maker lets them in (lib/server/calls.ts).
   approval: boolean;
+  // A link made for a call at a set time: when it starts (null for one to use any time it works).
+  starts_at: number | null;
 }
 
 export type LinkState = "open" | "expired" | "ended";
@@ -36,24 +43,54 @@ function isLinkId(id: unknown): id is string {
   return typeof id === "string" && ID.test(id);
 }
 
+const COLUMNS = "id, creator_id, media, created_at, expires_at, ended_at, approval, starts_at";
+
 export async function linkById(id: string): Promise<CallLinkRow | undefined> {
   if (!isLinkId(id)) return undefined;
-  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at, approval FROM call_links WHERE id = ?", [id]);
+  return await one<CallLinkRow>(`SELECT ${COLUMNS} FROM call_links WHERE id = ?`, [id]);
 }
 
 export async function linkByToken(token: string): Promise<CallLinkRow | undefined> {
   if (typeof token !== "string" || !TOKEN.test(token)) return undefined;
-  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at, approval FROM call_links WHERE token_hash = ?", [sha256(token)]);
+  return await one<CallLinkRow>(`SELECT ${COLUMNS} FROM call_links WHERE token_hash = ?`, [sha256(token)]);
 }
 
 // Makes a link. The token is returned once, to the person who made it, and never stored.
-// A link lasts a day, or (for an event's link, `until`) until a few hours after the event ends, up to two years ahead.
+// How long it works: a day; or (for an event's link, `until`) until a few hours after the event ends; or, with `plan.expiresAt`,
+// until the moment its maker picked (a week, or a date), at least an hour away. A link with `plan.startsAt` is for a call at
+// that time, and works until some hours after it whatever was picked. Nothing goes past two years.
 const LINK_MAX_MS = 2 * 365 * 24 * 3_600_000;
-export async function insertLink(creatorId: string, media: CallMedia, approval = false, until?: number): Promise<{ row: CallLinkRow; token: string }> {
+export interface LinkPlan {
+  expiresAt?: number;
+  startsAt?: number;
+}
+const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+export function linkExpiry(now: number, until?: number, plan: LinkPlan = {}): number {
+  let expires = finite(plan.expiresAt) ? Math.max(now + LINK_MIN_MS, plan.expiresAt) : Math.max(now + CALL_LINK_HOURS * 3_600_000, finite(until) ? until + AFTER_START_MS : 0);
+  if (finite(plan.startsAt)) expires = Math.max(expires, plan.startsAt + AFTER_START_MS);
+  return Math.round(Math.min(expires, now + LINK_MAX_MS));
+}
+// A set time for a link's call: from a few minutes ago (a call scheduled for now) up to two years ahead. Null for anything else.
+export function checkedStart(now: number, startsAt: unknown): number | null {
+  if (!finite(startsAt)) return null;
+  return startsAt >= now - 10 * 60_000 && startsAt <= now + LINK_MAX_MS ? Math.round(startsAt) : null;
+}
+export async function insertLink(creatorId: string, media: CallMedia, approval = false, until?: number, plan: LinkPlan = {}): Promise<{ row: CallLinkRow; token: string }> {
   const token = randomToken();
   const now = Date.now();
-  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: Math.max(now + CALL_LINK_HOURS * 3_600_000, typeof until === "number" && Number.isFinite(until) ? Math.min(until + 6 * 3_600_000, now + LINK_MAX_MS) : 0), ended_at: null, approval };
-  await run("INSERT INTO call_links (id, token_hash, creator_id, media, created_at, expires_at, approval) VALUES (?, ?, ?, ?, ?, ?, ?)", [row.id, sha256(token), creatorId, media, row.created_at, row.expires_at, approval]);
+  const startsAt = checkedStart(now, plan.startsAt);
+  const expiresAt = linkExpiry(now, until, { expiresAt: plan.expiresAt, startsAt: startsAt ?? undefined });
+  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: expiresAt, ended_at: null, approval, starts_at: startsAt };
+  await run("INSERT INTO call_links (id, token_hash, creator_id, media, created_at, expires_at, approval, starts_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [
+    row.id,
+    sha256(token),
+    creatorId,
+    media,
+    row.created_at,
+    row.expires_at,
+    approval,
+    startsAt,
+  ]);
   return { row, token };
 }
 
@@ -85,7 +122,14 @@ export async function audience(row: CallLinkRow): Promise<string[]> {
 }
 
 function linkInfo(row: CallLinkRow): CallLinkInfo {
-  return { id: row.id, creatorId: row.creator_id, expiresAt: row.expires_at, ...(row.ended_at ? { endedAt: row.ended_at } : {}), ...(row.approval ? { approval: true } : {}) };
+  return {
+    id: row.id,
+    creatorId: row.creator_id,
+    expiresAt: row.expires_at,
+    ...(row.ended_at ? { endedAt: row.ended_at } : {}),
+    ...(row.approval ? { approval: true } : {}),
+    ...(row.starts_at ? { startsAt: row.starts_at } : {}),
+  };
 }
 
 // One call log entry per link per person, with a stable id, so later calls through the link update it.

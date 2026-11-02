@@ -115,4 +115,8 @@ export const sk: Translation<typeof en> = {
   "family.endKeptTeen": "Rozhodli ste sa dohľad ponechať a {parent} bol(a) informovaný(á)",
   "family.ended": "Dohľad nad účtom používateľa {teen} sa skončil. Svoje nastavenia si teraz môže opäť meniť samostatne.",
   "family.endedTeen": "Dohľad používateľa {parent} sa skončil. Svoje nastavenia si môžete opäť meniť samostatne.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

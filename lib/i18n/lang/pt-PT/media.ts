@@ -334,4 +334,8 @@ export const ptPT: Translation<typeof en> = {
   "scan.reading": "A ler o texto…",
   "scan.skipReading": "Saltar a leitura do texto",
   "viewer.playMotion": "Reproduzir movimento",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

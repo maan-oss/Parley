@@ -99,4 +99,8 @@ export const hi: Translation<typeof en> = {
   "family.endKeptTeen": "आपने देखरेख जारी रखने का फ़ैसला किया, और {parent} को बता दिया गया",
   "family.ended": "{teen} के अकाउंट की देखरेख खत्म हो गई है। अब वे अपनी सेटिंग्स खुद बदल सकते हैं।",
   "family.endedTeen": "{parent} की देखरेख खत्म हो गई है। अब आप अपनी सेटिंग्स खुद बदल सकते हैं।",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

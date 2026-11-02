@@ -332,4 +332,8 @@ export const lo: Translation<typeof en> = {
   "scan.reading": "ກຳລັງອ່ານຂໍ້ຄວາມ…",
   "scan.skipReading": "ຂ້າມການອ່ານຂໍ້ຄວາມ",
   "viewer.playMotion": "ຫຼິ້ນພາບເຄື່ອນໄຫວ",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -10,14 +10,20 @@ import { isCallReaction } from "./protocol";
 // Two kinds of message go this way for the media: "key", the sender's current key for a call, and "ask", which asks the
 // sender to send its key again (a receiver asks when frames from them can't be decrypted). The call's small moments go
 // the same sealed way, so the server can't read them either: "react", a reaction someone sent (one of CALL_REACTIONS);
-// "hand", someone raising or lowering their hand; and "mute", someone asking this person's microphone to go quiet.
+// "hand", someone raising or lowering their hand; and "mute", someone asking this person's microphone to go quiet. In a group's
+// voice chat its admins also send "speak", asking someone listening to open their microphone, and "lower", putting someone's
+// hand down once they've had their turn.
+// A hand carries when it went up (`at`, the sender's clock) on the copy sent to someone who joins later (`replay`), so they
+// see the hands in the order they went up; a hand that comes as it happens goes in the order it arrives.
 
 export type CallKeyMessage =
   | { kind: "key"; callId: string; keyId: number; key: string }
   | { kind: "ask"; callId: string }
   | { kind: "react"; callId: string; emoji: string }
-  | { kind: "hand"; callId: string; up: boolean }
-  | { kind: "mute"; callId: string };
+  | { kind: "hand"; callId: string; up: boolean; at?: number; replay?: boolean }
+  | { kind: "mute"; callId: string }
+  | { kind: "speak"; callId: string }
+  | { kind: "lower"; callId: string };
 
 const KEY_BYTES = 32;
 // 32 bytes in base64, with padding.
@@ -91,8 +97,14 @@ export function parseCallKey(value: unknown): CallKeyMessage | null {
   if (typeof v.callId !== "string" || v.callId.length === 0) return null;
   if (v.kind === "ask") return { kind: "ask", callId: v.callId };
   if (v.kind === "react") return isCallReaction(v.emoji) ? { kind: "react", callId: v.callId, emoji: v.emoji } : null;
-  if (v.kind === "hand") return typeof v.up === "boolean" ? { kind: "hand", callId: v.callId, up: v.up } : null;
+  if (v.kind === "hand") {
+    if (typeof v.up !== "boolean") return null;
+    const at = typeof v.at === "number" && Number.isFinite(v.at) && v.at > 0 ? v.at : undefined;
+    return { kind: "hand", callId: v.callId, up: v.up, ...(at !== undefined ? { at } : {}), ...(v.replay === true ? { replay: true } : {}) };
+  }
   if (v.kind === "mute") return { kind: "mute", callId: v.callId };
+  if (v.kind === "speak") return { kind: "speak", callId: v.callId };
+  if (v.kind === "lower") return { kind: "lower", callId: v.callId };
   if (v.kind === "key" && typeof v.keyId === "number" && Number.isInteger(v.keyId) && v.keyId > 0 && v.keyId <= 0xffffffff && typeof v.key === "string" && v.key.length === KEY_BASE64_LENGTH) {
     return { kind: "key", callId: v.callId, keyId: v.keyId, key: v.key };
   }

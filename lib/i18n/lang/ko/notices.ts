@@ -99,4 +99,8 @@ export const ko: Translation<typeof en> = {
   "family.endKeptTeen": "회원님이 감독을 유지하기로 했고, {parent}님에게 전달되었습니다.",
   "family.ended": "{teen}님의 계정 감독이 종료되었습니다. 이제 설정은 본인이 다시 바꿀 수 있습니다.",
   "family.endedTeen": "{parent}님의 감독이 종료되었습니다. 이제 설정은 회원님이 다시 바꿀 수 있습니다.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

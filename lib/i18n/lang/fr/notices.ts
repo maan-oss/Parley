@@ -107,4 +107,8 @@ export const fr: Translation<typeof en> = {
   "family.endKeptTeen": "Vous avez choisi de garder la supervision, et {parent} en a été informé(e)",
   "family.ended": "La supervision du compte de {teen} est terminée. Ses paramètres lui appartiennent de nouveau.",
   "family.endedTeen": "La supervision par {parent} est terminée. Vos paramètres vous appartiennent de nouveau.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

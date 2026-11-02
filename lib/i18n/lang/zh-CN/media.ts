@@ -332,4 +332,8 @@ export const zhCN: Translation<typeof en> = {
   "scan.reading": "正在识别文字…",
   "scan.skipReading": "跳过文字识别",
   "viewer.playMotion": "播放动态照片",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -332,4 +332,8 @@ export const rw: Translation<typeof en> = {
   "scan.reading": "Irimo gusoma inyandiko…",
   "scan.skipReading": "Simbuka gusoma inyandiko",
   "viewer.playMotion": "Tangiza ibigenda",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

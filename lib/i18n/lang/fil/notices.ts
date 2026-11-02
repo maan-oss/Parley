@@ -99,4 +99,8 @@ export const fil: Translation<typeof en> = {
   "family.endKeptTeen": "Pinili mong ituloy ang supervision, at sinabihan si {parent}",
   "family.ended": "Tapos na ang supervision sa account ni {teen}. Sila na ulit ang makakapagbago ng mga setting nila.",
   "family.endedTeen": "Tapos na ang supervision ni {parent}. Ikaw na ulit ang makakapagbago ng mga setting mo.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

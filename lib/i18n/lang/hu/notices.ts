@@ -99,4 +99,8 @@ export const hu: Translation<typeof en> = {
   "family.endKeptTeen": "A felügyelet megtartása mellett döntött, és {parent} értesült róla",
   "family.ended": "{teen} fiókjának felügyelete véget ért. A beállításait újra ő maga módosíthatja.",
   "family.endedTeen": "{parent} felügyelete véget ért. A beállításait újra Ön módosíthatja.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -332,4 +332,8 @@ export const si: Translation<typeof en> = {
   "scan.reading": "පෙළ කියවමින්…",
   "scan.skipReading": "පෙළ කියවීම මඟ හරින්න",
   "viewer.playMotion": "චලනය වාදනය කරන්න",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

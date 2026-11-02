@@ -332,4 +332,8 @@ export const zu: Translation<typeof en> = {
   "scan.reading": "Ifunda umbhalo…",
   "scan.skipReading": "Yeqa ukufunda umbhalo",
   "viewer.playMotion": "Dlala ukunyakaza",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

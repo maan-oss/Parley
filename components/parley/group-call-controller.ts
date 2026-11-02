@@ -69,15 +69,24 @@ export interface GroupPeer {
   // Their microphone is muted, and their hand is raised.
   muted: boolean;
   hand: boolean;
+  // When their hand went up, as this browser orders the hands: the time it arrived, or for someone who raised it before this
+  // person joined, when they say it went up. Hands are listed oldest first, so the next to speak is first.
+  handAt?: number;
   // When they last unmuted themselves: as in WhatsApp, nobody can mute them again for half a minute after.
   unmutedAt?: number;
 }
 
-// A short line over the call: someone joined or left, raised a hand, or muted this person.
+// A short line over the call: someone joined or left, raised a hand, muted this person, or (an admin, in a voice chat) put
+// this person's hand down.
 export interface CallNotice {
   id: number;
-  kind: "joined" | "left" | "hand" | "mutedYou";
+  kind: "joined" | "left" | "hand" | "mutedYou" | "loweredYou";
   userId: Id;
+}
+
+// The raised hands in the order they went up: the first is the next to speak.
+export function handQueue(peers: GroupPeer[]): GroupPeer[] {
+  return peers.filter((p) => p.hand).sort((a, b) => (a.handAt ?? 0) - (b.handAt ?? 0));
 }
 
 export interface GroupLive {
@@ -138,6 +147,14 @@ export interface GroupView {
   facing: "user" | "environment";
   // This is the group's voice chat (voice-chat.tsx), not a call that rang.
   voiceChat: boolean;
+  // When this person's own hand went up (null while it's down).
+  handAt: number | null;
+  // Joined to listen: the microphone hasn't been opened at all, and opens only when the person unmutes.
+  listening: boolean;
+  // An admin of the group asked this person to speak (voice chats): who, until they answer.
+  speakAsk: Id | null;
+  // A call link's room its maker locked: nobody new can come in.
+  locked: boolean;
 }
 
 type Res = { ok: true } | Failure;
@@ -183,6 +200,8 @@ interface GroupApi {
   cancelJoinRequest(linkId: Id): Promise<Res>;
   setLinkApproval(linkId: Id, on: boolean): Promise<Res>;
   removeFromCall(callId: Id, userId: Id, block: boolean): Promise<Res>;
+  admitAllWaiting(linkId: Id): Promise<Res>;
+  lockCallRoom(linkId: Id, on: boolean): Promise<Res>;
 }
 
 // How a group call (or a call link's room) ended, as the screen says it. Anything else shows the error that
@@ -207,9 +226,11 @@ export const MUTE_AGAIN_MS = 30_000;
 // How often the connection's quality is read.
 const QUALITY_EVERY_MS = 3000;
 
-// Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS).
-export function canMuteNow(view: GroupView, peer: GroupPeer, now: number): boolean {
+// Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS). An admin of a group's voice chat keeps it in
+// order, so the limits don't hold them back (`admin`).
+export function canMuteNow(view: GroupView, peer: GroupPeer, now: number, admin = false): boolean {
   if (peer.muted) return false;
+  if (admin) return true;
   if ((view.muteCounts[peer.id] ?? 0) >= MUTE_LIMIT) return false;
   return !peer.unmutedAt || now - peer.unmutedAt >= MUTE_AGAIN_MS;
 }
@@ -268,9 +289,18 @@ export class GroupCallController {
   // Reads how good the connection is, while the call is live.
   private qualityTimer: ReturnType<typeof setInterval> | null = null;
   private lastSample: QualitySample | null = null;
+  // The group's admins, as the voice chat's dock last said (setAdmins): only their "speak" and "lower" asks are taken.
+  private admins = new Set<Id>();
+  // A listener's microphone being opened, so two taps don't open two.
+  private opening: Promise<void> | null = null;
 
   constructor(api: GroupApi) {
     this.api = api;
+  }
+
+  // The admins of the group whose voice chat this is. Kept as a setting, so it costs nothing before a call.
+  setAdmins(ids: Id[]) {
+    this.admins = new Set(ids);
   }
 
   // "Protect IP address in calls" (Settings → Privacy): a mesh call's direct connections go only through the server's
@@ -383,23 +413,30 @@ export class GroupCallController {
   }
 
   // `camera: false` joins a video call with the camera off ("Turn off your video" on the ring).
-  async join(chatId: Id, chatName: string, chatHue: number, options: { camera?: boolean } = {}): Promise<void> {
+  // `listen: true` joins a voice chat to listen: the microphone isn't opened at all (no prompt, no recording light) until the
+  // person unmutes, and they show as muted meanwhile.
+  async join(chatId: Id, chatName: string, chatHue: number, options: { camera?: boolean; listen?: boolean } = {}): Promise<void> {
     const live = this.view.live[chatId];
     if (!live || this.view.phase === "live") return;
     this.reset();
-    this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null, voiceChat: live.voiceChat === true });
+    const listen = options.listen === true && live.voiceChat === true;
+    this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null, voiceChat: live.voiceChat === true, ...(listen ? { muted: true, listening: true } : {}) });
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
-    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : live.media);
-    if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
-    if (!local) return this.finish("permission", problem ?? undefined);
-    const sent = await this.withEffects(local);
-    if (session !== this.session) {
-      sent.getTracks().forEach((t) => t.stop());
-      return this.camera.stop();
+    if (listen) {
+      this.set({ localStream: new MediaStream(), cameraOn: false });
+    } else {
+      const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : live.media);
+      if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
+      if (!local) return this.finish("permission", problem ?? undefined);
+      const sent = await this.withEffects(local);
+      if (session !== this.session) {
+        sent.getTracks().forEach((t) => t.stop());
+        return this.camera.stop();
+      }
+      this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
     }
-    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
     const res = await this.api.joinGroupCall(live.callId, plain, TAB);
     if (session !== this.session) {
       // Left while the join was on its way: the server is told, so the person isn't left seated in the call.
@@ -488,8 +525,26 @@ export class GroupCallController {
     return await this.api.answerJoinRequest(chatId, userId, allow);
   }
 
-  async answerAll(allow: boolean): Promise<void> {
-    for (const id of this.view.lobby) await this.answerRequest(id, allow);
+  // Admit all: one request for everyone waiting. Turning them all away goes one by one, as each is told.
+  async answerAll(allow: boolean): Promise<Res> {
+    const { chatId, room } = this.view;
+    if (!chatId || room !== "link") return failure("calls.ended");
+    if (allow) {
+      this.set({ lobby: [] });
+      return await this.api.admitAllWaiting(chatId);
+    }
+    for (const id of this.view.lobby) await this.answerRequest(id, false);
+    return { ok: true };
+  }
+
+  // Locks the room (nobody new comes in) or unlocks it. Shown at once, and put back if the server refuses.
+  async setLocked(on: boolean): Promise<Res> {
+    const { chatId, room } = this.view;
+    if (!chatId || room !== "link") return failure("calls.ended");
+    this.set({ locked: on });
+    const res = await this.api.lockCallRoom(chatId, on);
+    if (!res.ok && this.view.chatId === chatId) this.set({ locked: !on });
+    return res;
   }
 
   async setApproval(on: boolean): Promise<Res> {
@@ -533,11 +588,62 @@ export class GroupCallController {
   // ----- Controls -----
 
   toggleMute() {
+    // Someone listening has no microphone open yet: unmuting opens it.
+    if (this.view.listening) {
+      void this.openMic();
+      return;
+    }
     const muted = !this.view.muted;
     const held = this.view.held;
     this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted && !held));
-    this.set({ muted });
+    this.set({ muted, ...(muted ? {} : { speakAsk: null }) });
     this.announce();
+  }
+
+  // Opens the microphone of someone who joined to listen, and starts sending it: through the media server (a producer of its
+  // own, as the people in the call are told), or on each direct connection of a mesh call. Refused, they go on listening and
+  // the call says why.
+  openMic(): Promise<void> {
+    this.opening ??= (async () => {
+      const session = this.session;
+      const { stream, problem } = await captureForCall("voice");
+      const track = stream?.getAudioTracks()[0] ?? null;
+      if (!this.live(session) || !this.view.listening) {
+        track?.stop();
+        return;
+      }
+      if (!track) {
+        this.set({ error: problem ?? failure("calls.micDenied") });
+        return;
+      }
+      track.enabled = !this.view.held;
+      const old = this.view.localStream;
+      this.set({ localStream: new MediaStream([track, ...(old?.getVideoTracks() ?? [])]), listening: false, muted: false, speakAsk: null, error: null });
+      if (this.mode === "mesh") this.mesh?.setAudio(track);
+      else if (this.audioP) await this.audioP.replaceTrack({ track }).catch(() => {});
+      else if (this.sendT) {
+        // Before the connection to the media server is up, it sends the microphone itself once it is (connectMedia).
+        try {
+          this.audioP = await this.produceSecure(this.sendT, "audio", track);
+          await this.capProducer(this.audioP);
+        } catch {
+          this.set({ error: failure("calls.mediaFailed") });
+        }
+      }
+      this.announce();
+    })().finally(() => {
+      this.opening = null;
+    });
+    return this.opening;
+  }
+
+  // An admin's ask to speak, answered: Unmute opens or unmutes the microphone and puts the hand down; Not now leaves it.
+  answerSpeak(yes: boolean) {
+    if (!this.view.speakAsk) return;
+    this.set({ speakAsk: null });
+    if (!yes) return;
+    if (this.view.hand) this.toggleHand();
+    if (this.view.listening || this.view.muted) this.toggleMute();
   }
 
   // A phone call on the mobile network took the microphone and the earpiece (the Android app says when), or gave them
@@ -568,23 +674,40 @@ export class GroupCallController {
   toggleHand() {
     if (this.view.phase !== "live") return;
     const up = !this.view.hand;
-    this.set({ hand: up });
-    void this.tell((callId) => ({ kind: "hand", callId, up }));
+    const at = up ? Date.now() : null;
+    this.set({ hand: up, handAt: at });
+    void this.tell((callId) => ({ kind: "hand", callId, up, ...(at ? { at } : {}) }));
   }
 
   // Asks someone in the call to mute their microphone, as anyone in a WhatsApp group call can (three times, and not
-  // within half a minute of them unmuting). Their browser mutes it and tells them who did.
-  muteOther(userId: Id) {
+  // within half a minute of them unmuting). Their browser mutes it and tells them who did. An admin of a group's voice chat
+  // isn't held to those limits (`admin`).
+  muteOther(userId: Id, admin = false) {
     const peer = this.view.peers.find((p) => p.id === userId);
-    if (!peer || !canMuteNow(this.view, peer, Date.now())) return;
+    if (!peer || !canMuteNow(this.view, peer, Date.now(), admin)) return;
     this.set({ muteCounts: { ...this.view.muteCounts, [userId]: (this.view.muteCounts[userId] ?? 0) + 1 } });
     void this.tell((callId) => ({ kind: "mute", callId }), [userId]);
   }
 
+  // An admin of a group's voice chat asks someone listening (or muted) to speak. It never opens anyone's microphone: they're
+  // asked, and choose (answerSpeak).
+  inviteToSpeak(userId: Id) {
+    if (!this.view.voiceChat || !this.view.peers.some((p) => p.id === userId)) return;
+    void this.tell((callId) => ({ kind: "speak", callId }), [userId]);
+  }
+
+  // An admin puts someone's hand down (they've had their turn, say). Shown here at once; their browser lowers it for everyone.
+  lowerHandOf(userId: Id) {
+    if (!this.view.voiceChat || !this.view.peers.some((p) => p.id === userId && p.hand)) return;
+    this.updatePeer(userId, { hand: false, handAt: undefined });
+    void this.tell((callId) => ({ kind: "lower", callId }), [userId]);
+  }
+
   // Noise cancellation on or off. The microphone is opened again with the new setting, as browsers apply it on opening.
+  // Someone listening has no microphone open: the setting is kept for when they open it.
   async setNoise(on: boolean): Promise<void> {
     setDeviceChoice({ noise: on });
-    if (this.view.phase !== "live") return;
+    if (this.view.phase !== "live" || this.view.listening) return;
     const track = await reopenMic();
     if (track) await this.replaceMic(track);
   }
@@ -592,7 +715,7 @@ export class GroupCallController {
   // Another microphone, picked on a computer.
   async switchMic(deviceId: string): Promise<void> {
     setDeviceChoice({ mic: deviceId });
-    if (this.view.phase !== "live") return;
+    if (this.view.phase !== "live" || this.view.listening) return;
     const track = await reopenMic();
     if (track) await this.replaceMic(track);
   }
@@ -854,8 +977,8 @@ export class GroupCallController {
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         this.upsertPeer(event.userId, { video: event.video, screen: event.screen, muted: event.muted, hand: false, connected: false, failed: false });
         this.notice("joined", event.userId);
-        // A raised hand stays raised for the newcomer too.
-        if (this.view.hand) void this.tell((callId) => ({ kind: "hand", callId, up: true }), [event.userId]);
+        // A raised hand stays raised for the newcomer too, with when it went up, so they see the hands in order.
+        if (this.view.hand) void this.tell((callId) => ({ kind: "hand", callId, up: true, replay: true, ...(this.view.handAt ? { at: this.view.handAt } : {}) }), [event.userId]);
         // The newcomer is sent this person's key, to decrypt their media with. A mesh call has no keys: WebRTC encrypts
         // each connection, and the newcomer makes the connection to this person.
         if (this.mode === "sfu") this.shareKey(event.callId, [event.userId]);
@@ -915,6 +1038,10 @@ export class GroupCallController {
       case "lobby":
         if (this.view.room !== "link" || this.view.chatId !== event.linkId) return;
         this.set({ lobby: event.waiting });
+        return;
+      case "lock":
+        if (this.view.room !== "link" || this.view.chatId !== event.linkId) return;
+        this.set({ locked: event.locked });
         return;
       case "admission": {
         const { room, chatId, admission, phase } = this.view;
@@ -1145,15 +1272,31 @@ export class GroupCallController {
     }
     if (msg.kind === "hand") {
       if (!inCall) return;
-      const was = this.view.peers.find((p) => p.id === from)?.hand;
-      this.updatePeer(from, { hand: msg.up });
-      if (msg.up && !was) this.notice("hand", from);
+      const peer = this.view.peers.find((p) => p.id === from);
+      const was = peer?.hand === true;
+      // A hand keeps its place in the queue while it stays up. One that went up before this person joined takes the time its
+      // sender gives (never later than now); any other, the time it arrived.
+      const now = Date.now();
+      const handAt = !msg.up ? undefined : was ? peer?.handAt : msg.replay && msg.at ? Math.min(msg.at, now) : now;
+      this.updatePeer(from, { hand: msg.up, handAt });
+      if (msg.up && !was && !msg.replay) this.notice("hand", from);
       return;
     }
     if (msg.kind === "mute") {
       if (!inCall) return;
       if (!this.view.muted) this.toggleMute();
       this.notice("mutedYou", from);
+      return;
+    }
+    // A voice chat's admins only: an ask to speak waits for this person's answer; a lowered hand goes down for everyone.
+    if (msg.kind === "speak") {
+      if (inCall && this.view.voiceChat && this.admins.has(from) && (this.view.muted || this.view.listening)) this.set({ speakAsk: from });
+      return;
+    }
+    if (msg.kind === "lower") {
+      if (!inCall || !this.view.voiceChat || !this.admins.has(from) || !this.view.hand) return;
+      this.toggleHand();
+      this.notice("loweredYou", from);
       return;
     }
     if (this.mode !== "sfu") return;
@@ -1463,11 +1606,16 @@ export class GroupCallController {
       muteCounts: {},
       lobby: [],
       admission: null,
+      handAt: null,
+      listening: false,
+      speakAsk: null,
+      locked: false,
     });
   }
 
   private teardown() {
     this.session++;
+    this.opening = null;
     if (this.qualityTimer) clearInterval(this.qualityTimer);
     this.qualityTimer = null;
     this.lastSample = null;

@@ -334,4 +334,8 @@ export const he: Translation<typeof en> = {
   "scan.reading": "קורא את הטקסט…",
   "scan.skipReading": "דלג על קריאת הטקסט",
   "viewer.playMotion": "הפעל תנועה",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

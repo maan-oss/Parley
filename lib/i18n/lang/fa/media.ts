@@ -332,4 +332,8 @@ export const fa: Translation<typeof en> = {
   "scan.reading": "در حال خواندن متن…",
   "scan.skipReading": "رد کردن خواندن متن",
   "viewer.playMotion": "پخش حرکت",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

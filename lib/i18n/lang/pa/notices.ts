@@ -99,4 +99,8 @@ export const pa: Translation<typeof en> = {
   "family.endKeptTeen": "ਤੁਸੀਂ ਨਿਗਰਾਨੀ ਜਾਰੀ ਰੱਖਣ ਦਾ ਫ਼ੈਸਲਾ ਕੀਤਾ, ਅਤੇ {parent} ਨੂੰ ਦੱਸ ਦਿੱਤਾ ਗਿਆ",
   "family.ended": "{teen} ਦੇ ਖਾਤੇ ਦੀ ਨਿਗਰਾਨੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਹੁਣ ਉਨ੍ਹਾਂ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਉਹ ਆਪ ਦੁਬਾਰਾ ਬਦਲ ਸਕਦੇ ਹਨ।",
   "family.endedTeen": "{parent} ਦੀ ਨਿਗਰਾਨੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਹੁਣ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਤੁਸੀਂ ਆਪ ਦੁਬਾਰਾ ਬਦਲ ਸਕਦੇ ਹੋ।",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

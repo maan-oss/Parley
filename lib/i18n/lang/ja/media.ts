@@ -332,4 +332,8 @@ export const ja: Translation<typeof en> = {
   "scan.reading": "文字を読み取っています…",
   "scan.skipReading": "文字の読み取りをスキップ",
   "viewer.playMotion": "モーションを再生",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -433,4 +433,17 @@ export const mr: Translation<typeof en> = {
   "business.labelsTooMany": "तुमच्याकडे जास्तीत जास्त {max} लेबल असू शकतात.",
   "business.labelUnavailable": "ते लेबल सेव्ह करता आले नाही. त्याचे नाव तपासा.",
   "business.quickRepliesInvalid": "ती झटपट उत्तरे सेव्ह करता आली नाहीत. प्रत्येकाला स्वतःचा शॉर्टकट आणि काही शब्द हवेत.",
+  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
+  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
+  "calls.badStart": "Pick a time from now on, within two years.", // en
+  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
+  "community.private": "This community is private. Ask one of its admins to add you.", // en
+  "community.adminsOnly": "Only the community’s admins can do that.", // en
+  "community.groupGone": "That group no longer exists.", // en
+  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
+  "community.inAnother": "That group is already in another community.", // en
+  "community.groupsFull": "A community can hold up to {max} groups.", // en
+  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
+  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
+  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
 };

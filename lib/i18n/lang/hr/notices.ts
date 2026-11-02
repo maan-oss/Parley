@@ -107,4 +107,8 @@ export const hr: Translation<typeof en> = {
   "family.endKeptTeen": "Odlučili/odlučile ste zadržati nadzor, a {parent} je obaviješten/obaviještena",
   "family.ended": "Nadzor računa osobe {teen} je završio. Postavke tog računa opet može mijenjati njegov vlasnik.",
   "family.endedTeen": "Nadzor osobe {parent} je završio. Svoje postavke opet možete mijenjati sami.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

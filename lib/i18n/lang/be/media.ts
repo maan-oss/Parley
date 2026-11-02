@@ -347,4 +347,8 @@ export const be: Translation<typeof en> = {
   "scan.reading": "Счытваем тэкст…",
   "scan.skipReading": "Прапусціць счытванне тэксту",
   "viewer.playMotion": "Прайграць рух",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

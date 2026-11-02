@@ -99,4 +99,8 @@ export const ha: Translation<typeof en> = {
   "family.endKeptTeen": "Kun zaɓi ci gaba da sa ido, kuma an gaya wa {parent}",
   "family.ended": "Sa ido kan asusun {teen} ya ƙare. Saitunansa nasa ne su sake canzawa.",
   "family.endedTeen": "Sa ido daga {parent} ya ƙare. Saitunanku naku ne ku sake canzawa.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

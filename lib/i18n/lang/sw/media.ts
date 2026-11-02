@@ -332,4 +332,8 @@ export const sw: Translation<typeof en> = {
   "scan.reading": "Inasoma maandishi…",
   "scan.skipReading": "Ruka kusoma maandishi",
   "viewer.playMotion": "Cheza mwendo",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

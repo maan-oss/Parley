@@ -99,4 +99,8 @@ export const ur: Translation<typeof en> = {
   "family.endKeptTeen": "آپ نے نگرانی جاری رکھنے کا انتخاب کیا، اور {parent} کو بتا دیا گیا",
   "family.ended": "{teen} کے اکاؤنٹ کی نگرانی ختم ہو گئی۔ ان کی ترتیبات اب دوبارہ انہی کے اختیار میں ہیں۔",
   "family.endedTeen": "{parent} کی نگرانی ختم ہو گئی۔ آپ کی ترتیبات اب دوبارہ آپ کے اختیار میں ہیں۔",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

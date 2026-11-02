@@ -338,4 +338,8 @@ export const ro: Translation<typeof en> = {
   "scan.reading": "Se citește textul…",
   "scan.skipReading": "Omiteți citirea textului",
   "viewer.playMotion": "Redați mișcarea",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -99,4 +99,8 @@ export const ms: Translation<typeof en> = {
   "family.endKeptTeen": "Anda memilih untuk mengekalkan penyeliaan, dan {parent} telah dimaklumkan",
   "family.ended": "Penyeliaan akaun {teen} telah tamat. Tetapan mereka boleh diubah sendiri semula.",
   "family.endedTeen": "Penyeliaan oleh {parent} telah tamat. Tetapan anda boleh anda ubah sendiri semula.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -99,4 +99,8 @@ export const vi: Translation<typeof en> = {
   "family.endKeptTeen": "Bạn đã chọn tiếp tục được giám sát và {parent} đã được báo",
   "family.ended": "Việc giám sát tài khoản của {teen} đã kết thúc. Họ có thể tự đổi lại cài đặt của mình.",
   "family.endedTeen": "Việc giám sát bởi {parent} đã kết thúc. Bạn có thể tự đổi lại cài đặt của mình.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

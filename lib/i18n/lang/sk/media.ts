@@ -341,4 +341,8 @@ export const sk: Translation<typeof en> = {
   "scan.reading": "Číta sa text…",
   "scan.skipReading": "Preskočiť čítanie textu",
   "viewer.playMotion": "Prehrať pohyb",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

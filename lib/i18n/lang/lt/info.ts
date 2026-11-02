@@ -439,4 +439,8 @@ export const lt: Translation<typeof en> = {
   "business.item.open": "Atidaryti: {name}",
   "business.labels": "Etiketės",
   "business.labelsNone": "Nėra",
+  "channelMembersHidden": "In a community’s announcements, members see only its admins, and only the admins see who else is in it.", // en
+  "encryption.groupStillOpen": "Not end-to-end encrypted: who is in the group and who its admins are, which the server needs to deliver messages. A group photo set before photos were encrypted stays as it was until someone changes it.", // en
+  "encryption.groupPhoto": "The group’s photo", // en
+  "encryption.groupPins": "Which messages are pinned, and member tags", // en
 };

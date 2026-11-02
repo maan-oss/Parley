@@ -99,4 +99,8 @@ export const sv: Translation<typeof en> = {
   "family.endKeptTeen": "Ni valde att behålla tillsynen, och {parent} fick veta det",
   "family.ended": "Tillsynen över kontot som tillhör {teen} har avslutats. Inställningarna kan nu återigen ändras av personen själv.",
   "family.endedTeen": "Tillsynen från {parent} har avslutats. Era inställningar kan ni själva ändra igen.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

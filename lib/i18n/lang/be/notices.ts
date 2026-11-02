@@ -121,4 +121,8 @@ export const be: Translation<typeof en> = {
   "family.endKeptTeen": "Вы вырашылі захаваць кантроль, і {parent} атрымаў(-ла) апавяшчэнне",
   "family.ended": "Кантроль над уліковым запісам карыстальніка {teen} скончыўся. Налады зноў змяняе сам карыстальнік.",
   "family.endedTeen": "Кантроль з боку {parent} скончыўся. Свае налады вы зноў можаце змяняць самі.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

@@ -332,4 +332,8 @@ export const zhTW: Translation<typeof en> = {
   "scan.reading": "正在辨識文字…",
   "scan.skipReading": "略過文字辨識",
   "viewer.playMotion": "播放動態",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

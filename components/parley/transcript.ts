@@ -246,6 +246,32 @@ export function canHearHere(): boolean {
   return localCtor() !== null;
 }
 
+// ----- Live captions (voice-captions.ts) -----
+
+export type { Recognizer as SpeechRecognizer };
+
+// Chrome's on-device recognizer, which listens to a track it is given and keeps the audio on the device. Null where the browser
+// has none: live captions are only offered where it is.
+export function onDeviceRecognizer() {
+  return localCtor();
+}
+
+// Whether captions in `lang` can be written on this device now ("ready"), after a download Parley can start ("download"), or not
+// at all ("no"): the browser would need its speech service, which hears the audio, and a call's audio stays on the device.
+export async function onDeviceSpeech(lang: string): Promise<"ready" | "download" | "no"> {
+  const Ctor = localCtor();
+  if (!Ctor) return "no";
+  const state = await Ctor.available({ langs: [lang], processLocally: true }).catch((): LocalState => "unavailable");
+  return state === "available" ? "ready" : state === "unavailable" ? "no" : "download";
+}
+
+// Downloads `lang` for on-device recognition. False when the browser won't.
+export async function getOnDeviceSpeech(lang: string): Promise<boolean> {
+  const Ctor = localCtor();
+  if (!Ctor) return false;
+  return await Ctor.install({ langs: [lang], processLocally: true }).catch(() => false);
+}
+
 // The words in a note, heard on the device only: the note plays through `ctx` into the recognizer, never to the
 // speakers. `ctx` is made inside the reader's tap, so the browser lets it run.
 export async function hearInBrowser(bytes: () => Promise<ArrayBuffer>, lang: string, ctx: AudioContext, stage: (s: HearStage) => void): Promise<HeardOutcome> {

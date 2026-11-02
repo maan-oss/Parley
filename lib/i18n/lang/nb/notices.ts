@@ -99,4 +99,8 @@ export const nb: Translation<typeof en> = {
   "family.endKeptTeen": "Du valgte å beholde tilsynet, og {parent} fikk beskjed",
   "family.ended": "Tilsynet med kontoen til {teen} er avsluttet. Innstillingene kan tenåringen endre selv igjen.",
   "family.endedTeen": "Tilsynet fra {parent} er avsluttet. Innstillingene dine kan du endre selv igjen.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

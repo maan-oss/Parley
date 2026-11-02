@@ -332,4 +332,8 @@ export const pa: Translation<typeof en> = {
   "scan.reading": "ਲਿਖਤ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…",
   "scan.skipReading": "ਲਿਖਤ ਪੜ੍ਹਨਾ ਛੱਡੋ",
   "viewer.playMotion": "ਮੋਸ਼ਨ ਚਲਾਓ",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

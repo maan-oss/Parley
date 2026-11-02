@@ -350,4 +350,8 @@ export const ga: Translation<typeof en> = {
   "scan.reading": "Ag léamh an téacs…",
   "scan.skipReading": "Léim thar léamh an téacs",
   "viewer.playMotion": "Seinn an ghluaiseacht",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

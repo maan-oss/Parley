@@ -99,4 +99,8 @@ export const te: Translation<typeof en> = {
   "family.endKeptTeen": "పర్యవేక్షణను కొనసాగించాలని మీరు నిర్ణయించుకున్నారు, ఆ విషయం {parent}కు తెలియజేశాం",
   "family.ended": "{teen} ఖాతా పర్యవేక్షణ ముగిసింది. వారి సెట్టింగ్‌లను మళ్ళీ వారే మార్చుకోవచ్చు.",
   "family.endedTeen": "{parent} పర్యవేక్షణ ముగిసింది. మీ సెట్టింగ్‌లను మళ్ళీ మీరే మార్చుకోవచ్చు.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

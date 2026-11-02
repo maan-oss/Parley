@@ -332,4 +332,8 @@ export const bg: Translation<typeof en> = {
   "scan.reading": "Четене на текста…",
   "scan.skipReading": "Пропусни четенето на текста",
   "viewer.playMotion": "Пусни движението",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

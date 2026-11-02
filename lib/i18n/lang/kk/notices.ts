@@ -99,4 +99,8 @@ export const kk: Translation<typeof en> = {
   "family.endKeptTeen": "Сіз бақылауды сақтауды таңдадыңыз, {parent} қолданушысына хабарланды",
   "family.ended": "{teen} қолданушысының аккаунтын бақылау аяқталды. Оның баптауларын енді өзі өзгерте алады.",
   "family.endedTeen": "{parent} қолданушысының бақылауы аяқталды. Баптауларыңызды енді өзіңіз өзгерте аласыз.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

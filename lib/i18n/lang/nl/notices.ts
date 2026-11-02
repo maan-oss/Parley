@@ -99,4 +99,8 @@ export const nl: Translation<typeof en> = {
   "family.endKeptTeen": "U heeft gekozen om het toezicht te laten doorlopen, en {parent} is op de hoogte gebracht",
   "family.ended": "Het toezicht op het account van {teen} is beëindigd. De instellingen kunnen weer door de persoon zelf worden gewijzigd.",
   "family.endedTeen": "Het toezicht door {parent} is beëindigd. U kunt uw instellingen weer zelf wijzigen.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

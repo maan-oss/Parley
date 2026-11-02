@@ -99,4 +99,8 @@ export const zhTW: Translation<typeof en> = {
   "family.endKeptTeen": "你選擇繼續接受監護，並已通知{parent}",
   "family.ended": "對{teen}帳號的監護已結束。對方可以重新自行變更設定。",
   "family.endedTeen": "{parent}的監護已結束。你可以重新自行變更設定。",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

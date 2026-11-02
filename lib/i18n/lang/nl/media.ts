@@ -332,4 +332,8 @@ export const nl: Translation<typeof en> = {
   "scan.reading": "Tekst wordt gelezen…",
   "scan.skipReading": "Tekst niet lezen",
   "viewer.playMotion": "Beweging afspelen",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

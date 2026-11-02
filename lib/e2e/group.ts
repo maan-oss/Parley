@@ -262,6 +262,14 @@ export async function sealNewCommunity(name: string, description: string): Promi
   return { key, nameCipher, descriptionCipher, keyEnvelope: await ownKeyEnvelope(key) };
 }
 
+// A sealed community's new name and description, sealed under its key (its announcement channel's group key), for an admin's
+// edit (components/parley/communities.tsx). Null when this browser doesn't hold the key.
+export async function sealCommunityEdit(channel: Pick<Chat, "id" | "keyEnvelope" | "keyFrom"> | undefined, announcementChatId: string, name: string, description: string): Promise<{ nameCipher: string; descriptionCipher: string } | null> {
+  const key = channel ? await groupKeyOf(channel) : await keptGroupKey(announcementChatId);
+  if (!key) return null;
+  return { nameCipher: await sealWith(key, name.trim()), descriptionCipher: description.trim() ? await sealWith(key, description.trim()) : "" };
+}
+
 // A community as this browser shows it: a sealed one's name and description opened with its announcement channel's key, or the
 // placeholder name without it. `channel` is the announcement channel as this browser has it, when it has it.
 export async function openCommunity(c: Community, channel: Chat | undefined, lang: Lang): Promise<Community> {

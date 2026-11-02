@@ -338,4 +338,8 @@ export const sr: Translation<typeof en> = {
   "scan.reading": "Čitanje teksta…",
   "scan.skipReading": "Preskoči čitanje teksta",
   "viewer.playMotion": "Pusti pokret",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -99,4 +99,8 @@ export const lo: Translation<typeof en> = {
   "family.endKeptTeen": "ທ່ານເລືອກທີ່ຈະຢູ່ພາຍໃຕ້ການກຳກັບດູແລຕໍ່ໄປ ແລະ {parent} ໄດ້ຮັບແຈ້ງແລ້ວ",
   "family.ended": "ການກຳກັບດູແລບັນຊີຂອງ {teen} ສິ້ນສຸດແລ້ວ. ເຂົາເຈົ້າປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
   "family.endedTeen": "ການກຳກັບດູແລໂດຍ {parent} ສິ້ນສຸດແລ້ວ. ທ່ານປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

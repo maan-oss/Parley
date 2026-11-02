@@ -332,4 +332,8 @@ export const ta: Translation<typeof en> = {
   "scan.reading": "உரையைப் படிக்கிறது…",
   "scan.skipReading": "உரையைப் படிப்பதைத் தவிர்",
   "viewer.playMotion": "அசைவை இயக்கு",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

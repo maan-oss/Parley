@@ -99,4 +99,8 @@ export const mr: Translation<typeof en> = {
   "family.endKeptTeen": "तुम्ही देखरेख सुरू ठेवण्याचा निर्णय घेतला आणि {parent} यांना कळवले गेले",
   "family.ended": "{teen} यांच्या खात्यावरील देखरेख संपली आहे. त्यांच्या सेटिंग्ज आता ते पुन्हा स्वतः बदलू शकतात.",
   "family.endedTeen": "{parent} यांची देखरेख संपली आहे. तुमच्या सेटिंग्ज आता तुम्ही पुन्हा स्वतः बदलू शकता.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

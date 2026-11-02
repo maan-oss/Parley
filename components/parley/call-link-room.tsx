@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Copy, Link2, Link2Off, Lock, MicOff, RotateCw, Share2, Users, X } from "lucide-react";
+import { Copy, Link2, Link2Off, Lock, LockKeyhole, MicOff, RotateCw, Share2, Users, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
@@ -185,10 +185,36 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
                       toast(errorText(res));
                     });
                   },
+                  locked: group.locked,
+                  onLock: (on) => {
+                    void controller.setLocked(on).then((res) => toast(res.ok ? t(on ? "calls.lock.done" : "calls.lock.undone") : errorText(res)));
+                  },
                 }
               : undefined
           }
         />
+      )}
+
+      {/* A locked room, for everyone in it: nobody new comes in. Its maker can unlock it from here. */}
+      {inCall && group.locked && (
+        <div className="relative z-20 mx-auto mt-2 flex w-fit max-w-[calc(100%-32px)] items-center gap-2 rounded-full bg-(--call-card) py-1.5 ps-3 pe-1.5 text-[13.5px] ring-1 ring-white/[0.07]" role="status" data-room-locked>
+          <LockKeyhole size={14} strokeWidth={2.4} aria-hidden className="shrink-0 text-[#ffd666]" />
+          <span className="min-w-0 truncate">
+            <span className="font-semibold">{t("calls.lock.on")}</span>
+            <span className="text-(--call-dim)"> · {t("calls.lock.onLine")}</span>
+          </span>
+          {info.mine ? (
+            <button
+              type="button"
+              onClick={() => void controller.setLocked(false).then((res) => toast(res.ok ? t("calls.lock.undone") : errorText(res)))}
+              className="h-8 shrink-0 rounded-full bg-white/[0.12] px-3 text-[13px] font-semibold transition-colors hover:bg-white/[0.2] focus-light"
+            >
+              {t("calls.lock.unlock")}
+            </button>
+          ) : (
+            <span className="w-1.5" aria-hidden />
+          )}
+        </div>
       )}
 
       {!inCall && (

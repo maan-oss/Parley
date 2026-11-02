@@ -433,4 +433,17 @@ export const lo: Translation<typeof en> = {
   "business.labelsTooMany": "ທ່ານມີປ້າຍກຳກັບໄດ້ສູງສຸດ {max} ປ້າຍ.",
   "business.labelUnavailable": "ບັນທຶກປ້າຍກຳກັບນັ້ນບໍ່ໄດ້. ກວດຊື່ຂອງມັນ.",
   "business.quickRepliesInvalid": "ບັນທຶກຄຳຕອບດ່ວນເຫຼົ່ານັ້ນບໍ່ໄດ້. ແຕ່ລະອັນຕ້ອງມີທາງລັດຂອງຕົນເອງ ແລະ ມີຂໍ້ຄວາມ.",
+  "calls.roomLocked": "The host has locked this call. Nobody new can join it right now.", // en
+  "calls.onlyCreatorLocks": "Only the person who made this link can lock its call.", // en
+  "calls.badStart": "Pick a time from now on, within two years.", // en
+  "calls.badExpiry": "Pick a date that hasn’t passed.", // en
+  "community.private": "This community is private. Ask one of its admins to add you.", // en
+  "community.adminsOnly": "Only the community’s admins can do that.", // en
+  "community.groupGone": "That group no longer exists.", // en
+  "community.groupAdminOnly": "You can add groups you’re an admin of.", // en
+  "community.inAnother": "That group is already in another community.", // en
+  "community.groupsFull": "A community can hold up to {max} groups.", // en
+  "profile.keyChanged": "Your profile changed on another device just now. Try again.", // en
+  "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.", // en
+  "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.", // en
 };

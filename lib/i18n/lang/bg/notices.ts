@@ -99,4 +99,8 @@ export const bg: Translation<typeof en> = {
   "family.endKeptTeen": "Решихте да запазите контрола и {parent} получи известие",
   "family.ended": "Контролът върху акаунта на {teen} приключи. Настройките отново се променят само от самия потребител.",
   "family.endedTeen": "Контролът от {parent} приключи. Можете отново сами да променяте настройките си.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

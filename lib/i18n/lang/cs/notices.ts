@@ -115,4 +115,8 @@ export const cs: Translation<typeof en> = {
   "family.endKeptTeen": "Rozhodl(a) jste se dohled ponechat a {parent} byl(a) informován(a)",
   "family.ended": "Dohled nad účtem uživatele {teen} skončil. Své nastavení si teď může zase měnit samostatně.",
   "family.endedTeen": "Dohled uživatele {parent} skončil. Své nastavení si můžete zase měnit sami.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

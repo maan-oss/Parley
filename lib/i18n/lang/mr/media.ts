@@ -332,4 +332,8 @@ export const mr: Translation<typeof en> = {
   "scan.reading": "मजकूर वाचत आहे…",
   "scan.skipReading": "मजकूर वाचणे वगळा",
   "viewer.playMotion": "मोशन प्ले करा",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

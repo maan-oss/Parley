@@ -332,4 +332,8 @@ export const tr: Translation<typeof en> = {
   "scan.reading": "Metin okunuyor…",
   "scan.skipReading": "Metni okumayı atla",
   "viewer.playMotion": "Hareketi oynat",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

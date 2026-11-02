@@ -332,4 +332,8 @@ export const kn: Translation<typeof en> = {
   "scan.reading": "ಪಠ್ಯವನ್ನು ಓದಲಾಗುತ್ತಿದೆ…",
   "scan.skipReading": "ಪಠ್ಯ ಓದುವುದನ್ನು ಬಿಟ್ಟುಬಿಡಿ",
   "viewer.playMotion": "ಚಲನೆ ಪ್ಲೇ ಮಾಡಿ",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

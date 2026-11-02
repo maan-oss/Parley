@@ -99,4 +99,8 @@ export const et: Translation<typeof en> = {
   "family.endKeptTeen": "Otsustasite järelevalve alles jätta ja {parent} sai sellest teada",
   "family.ended": "Kasutaja {teen} konto järelevalve on lõppenud. Tema seaded on taas tema enda muuta.",
   "family.endedTeen": "Kasutaja {parent} järelevalve on lõppenud. Teie seaded on taas teie enda muuta.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

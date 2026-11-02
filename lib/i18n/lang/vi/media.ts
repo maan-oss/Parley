@@ -332,4 +332,8 @@ export const vi: Translation<typeof en> = {
   "scan.reading": "Đang đọc văn bản…",
   "scan.skipReading": "Bỏ qua đọc văn bản",
   "viewer.playMotion": "Phát chuyển động",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

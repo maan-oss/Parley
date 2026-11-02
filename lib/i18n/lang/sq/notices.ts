@@ -99,4 +99,8 @@ export const sq: Translation<typeof en> = {
   "family.endKeptTeen": "Zgjodhët ta mbani mbikëqyrjen dhe {parent} u njoftua",
   "family.ended": "Mbikëqyrja e llogarisë së {teen} ka mbaruar. Cilësimet mund t’i ndryshojë sërish vetë.",
   "family.endedTeen": "Mbikëqyrja nga {parent} ka mbaruar. Cilësimet tuaja mund t’i ndryshoni sërish vetë.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

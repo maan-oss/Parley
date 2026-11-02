@@ -332,4 +332,8 @@ export const te: Translation<typeof en> = {
   "scan.reading": "టెక్స్ట్‌ను చదువుతోంది…",
   "scan.skipReading": "టెక్స్ట్ చదవడాన్ని దాటవేయండి",
   "viewer.playMotion": "మోషన్ ప్లే చేయండి",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

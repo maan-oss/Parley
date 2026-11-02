@@ -332,4 +332,8 @@ export const hu: Translation<typeof en> = {
   "scan.reading": "A szöveg olvasása…",
   "scan.skipReading": "A szöveg olvasásának kihagyása",
   "viewer.playMotion": "Mozgás lejátszása",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

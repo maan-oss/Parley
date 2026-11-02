@@ -115,4 +115,8 @@ export const ru: Translation<typeof en> = {
   "family.endKeptTeen": "Вы решили сохранить контроль, и {parent} получил(а) оповещение",
   "family.ended": "Контроль над аккаунтом пользователя {teen} закончился. Настройки снова меняет сам пользователь.",
   "family.endedTeen": "Контроль со стороны {parent} закончился. Свои настройки вы снова можете менять сами.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

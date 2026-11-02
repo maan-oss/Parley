@@ -3,9 +3,11 @@ import type { Id, Reminder } from "@/lib/types";
 // The reminders this browser has opened (components/parley/reminders.tsx sets and shows them). Each reminder's content is sealed
 // under the account's vault key; what opened is kept here by its sealed text, so it is opened once.
 
+// A reminder is about a message, an event, or a call link's call set for a time ("link": chatId and messageId are then both the
+// link's id, and url leads to its room).
 export interface ReminderContent {
   v: 1;
-  kind: "message" | "event";
+  kind: "message" | "event" | "link";
   chatId: Id;
   messageId: Id;
   // An event's reminder: how many minutes before it starts (0 is at the time), and whether Parley set it when Going was picked.
@@ -36,7 +38,7 @@ export function subscribeReminders(fn: () => void): () => void {
 
 export function readContent(value: unknown): ReminderContent | null {
   const c = value as Partial<ReminderContent> | null;
-  if (!c || c.v !== 1 || (c.kind !== "message" && c.kind !== "event") || typeof c.chatId !== "string" || typeof c.messageId !== "string") return null;
+  if (!c || c.v !== 1 || (c.kind !== "message" && c.kind !== "event" && c.kind !== "link") || typeof c.chatId !== "string" || typeof c.messageId !== "string") return null;
   return {
     v: 1,
     kind: c.kind,

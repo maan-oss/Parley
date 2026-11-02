@@ -344,4 +344,8 @@ export const ar: Translation<typeof en> = {
   "scan.reading": "جارٍ قراءة النص…",
   "scan.skipReading": "تخطي قراءة النص",
   "viewer.playMotion": "تشغيل الحركة",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

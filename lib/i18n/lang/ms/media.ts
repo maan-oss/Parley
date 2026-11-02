@@ -332,4 +332,8 @@ export const ms: Translation<typeof en> = {
   "scan.reading": "Membaca teks…",
   "scan.skipReading": "Langkau pembacaan teks",
   "viewer.playMotion": "Mainkan gerakan",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

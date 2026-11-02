@@ -1204,4 +1204,14 @@ export const ga: Translation<typeof en> = {
   "business.items.uploading": "Grianghraf á chur leis…",
   "business.items.full": "Tá do chatalóg lán ({max} mír). Bain ceann amach chun ceann eile a chur leis.",
   "business.items.photoFailed": "Níorbh fhéidir an grianghraf sin a chur leis. Bain triail as ceann eile.",
+  "profile.sealedNote": "Your about line, photo and banner are end-to-end encrypted. Only the people your privacy settings allow can see them.", // en
+  "security.hold": "Hold messages on a new safety number", // en
+  "security.holdSub": "When a contact you verified gets a new safety number, messages to them wait until you check it.", // en
+  "security.holdNote": "A safety number changes when someone signs in on a new phone or browser. Usually that’s all it is; holding your messages makes sure.", // en
+  "strict.lineVerified": "Messages to a verified contact wait if their safety number changes", // en
+  "strict.lineTwoStepOn": "Two-step verification is on", // en
+  "strict.lineTwoStepOff": "Two-step verification needs an authenticator app", // en
+  "strict.setUpTwoStep": "Set up", // en
+  "strict.twoStepMissing": "Set up two-step verification to finish strict mode.", // en
+  "strict.heldShortOn": "On while strict mode is on", // en
 };

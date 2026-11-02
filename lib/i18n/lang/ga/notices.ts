@@ -123,4 +123,8 @@ export const ga: Translation<typeof en> = {
   "family.endKeptTeen": "Roghnaigh tú an mhaoirseacht a choinneáil, agus cuireadh in iúl do {parent}",
   "family.ended": "Tá deireadh leis an maoirseacht ar chuntas {teen}. Is faoin duine féin a socruithe a athrú arís.",
   "family.endedTeen": "Tá deireadh leis an maoirseacht ag {parent}. Is fút féin do shocruithe a athrú arís.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

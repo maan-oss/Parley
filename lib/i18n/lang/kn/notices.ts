@@ -99,4 +99,8 @@ export const kn: Translation<typeof en> = {
   "family.endKeptTeen": "ಮೇಲ್ವಿಚಾರಣೆ ಮುಂದುವರಿಯಲಿ ಎಂದು ನೀವು ಆರಿಸಿದಿರಿ, ಮತ್ತು {parent} ಅವರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",
   "family.ended": "{teen} ಅವರ ಖಾತೆಯ ಮೇಲ್ವಿಚಾರಣೆ ಮುಗಿದಿದೆ. ಅವರ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮತ್ತೆ ಅವರೇ ಬದಲಾಯಿಸಬಹುದು.",
   "family.endedTeen": "{parent} ಅವರ ಮೇಲ್ವಿಚಾರಣೆ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮತ್ತೆ ನೀವೇ ಬದಲಾಯಿಸಬಹುದು.",
+  "communityAdded": "{who} added this group to the community “{name}”", // en
+  "communityAddedYou": "You added this group to the community “{name}”", // en
+  "communityRemoved": "{who} removed this group from the community “{name}”", // en
+  "communityRemovedYou": "You removed this group from the community “{name}”", // en
 };

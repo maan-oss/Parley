@@ -344,4 +344,8 @@ export const uk: Translation<typeof en> = {
   "scan.reading": "Зчитуємо текст…",
   "scan.skipReading": "Пропустити зчитування тексту",
   "viewer.playMotion": "Відтворити рух",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

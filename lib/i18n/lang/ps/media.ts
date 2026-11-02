@@ -332,4 +332,8 @@ export const ps: Translation<typeof en> = {
   "scan.reading": "متن لوستل کېږي…",
   "scan.skipReading": "د متن لوستل پرېږدئ",
   "viewer.playMotion": "حرکت پیل کړئ",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

@@ -332,4 +332,8 @@ export const fi: Translation<typeof en> = {
   "scan.reading": "Luetaan tekstiä…",
   "scan.skipReading": "Ohita tekstin luku",
   "viewer.playMotion": "Toista liike",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

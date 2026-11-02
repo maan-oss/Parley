@@ -333,4 +333,8 @@ export const fr: Translation<typeof en> = {
   "scan.reading": "Lecture du texte…",
   "scan.skipReading": "Ignorer la lecture du texte",
   "viewer.playMotion": "Lire le mouvement",
+  "videoSend.gif": "Send as GIF", // en
+  "videoSend.gifOn": "Goes as a GIF: silent, on a loop", // en
+  "loadGif": "Load GIF", // en
+  "openGif": "Open GIF", // en
 };

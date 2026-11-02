@@ -1035,7 +1035,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
             ? seenLine
             : t("thread.tapForInfo")
       : chat.kind === "announcement"
-        ? t("thread.channelSubtitle", { count: chat.memberIds.length })
+        ? t("thread.channelSubtitle", { count: chat.memberCount ?? chat.memberIds.length })
         : groupSubtitle(chat, state, t, locale);
   const activity = activityLine(
     active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })),

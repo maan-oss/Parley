@@ -155,12 +155,15 @@ export async function chatAllowsEmpty(chatId: string, userId: string): Promise<b
   return chatId === selfChatId(userId) || (await memberIds(chatId)).every((id) => id === userId);
 }
 
-// Everyone who shares at least one chat with this person.
+// Everyone who shares at least one chat with this person. In a community's announcements only its admins and each member
+// count, not the members among themselves: they don't see each other there (chatOps), and a member of a community of
+// thousands coming online shouldn't be told to every one of them.
 export async function contactsOf(userId: string): Promise<string[]> {
   const rows = await all<{ id: string }>(
     `SELECT DISTINCT b.user_id AS id FROM chat_members a
        JOIN chat_members b ON a.chat_id = b.chat_id
-       WHERE a.user_id = ? AND b.user_id != ?`,
+       JOIN chats c ON c.id = a.chat_id
+       WHERE a.user_id = ? AND b.user_id != ? AND (c.kind != 'announcement' OR a.role = 'admin' OR b.role = 'admin')`,
     [userId, userId],
   );
   return rows.map((r) => r.id);
@@ -383,10 +386,18 @@ async function usersOp(viewer: string, ids: string[]): Promise<Op[]> {
 }
 
 // Ops that bring a viewer up to date on one chat: the people in it, and the chat itself.
+// A community's announcements are the exception: someone who isn't one of its admins gets the admins and themselves, and how
+// many are in it. As in WhatsApp, the members of an announcement group don't see each other, and a channel of thousands doesn't
+// send each of them thousands of profiles.
 export async function chatOps(viewer: string, chatId: string, messages: Message[] = []): Promise<Op[]> {
   const row = await chatRow(chatId);
   if (!row) return [];
   const members = await memberIds(chatId);
+  if (row.kind === "announcement") {
+    const admins = await adminsOf(chatId);
+    const shown = admins.includes(viewer) ? members : members.filter((m) => m === viewer || admins.includes(m));
+    return [...(await usersOp(viewer, shown)), { type: "newChat", chat: { ...(await chatView(viewer, row, shown, Date.now())), memberCount: members.length }, messages }];
+  }
   return [...(await usersOp(viewer, members)), { type: "newChat", chat: await chatView(viewer, row, members, Date.now()), messages }];
 }
 
@@ -2563,6 +2574,7 @@ async function insertAdds(actor: string, row: ChatRow, adds: string[], keyFor: (
   const sys = systemMessage(row.id, actor, { key: "added", vars: { who, names } });
   // Added to a community's announcement channel is added to the community: it shows in their Communities.
   const community = row.kind === "announcement" && row.community_id ? await communityRow(row.community_id) : undefined;
+  // Several members' copies at once, as a message goes (deliverMessage): a group of a thousand hears of it about as soon as a small one.
   await eachAtOnce(members, FAN_OUT, async (m) => {
     if (adds.includes(m)) {
       // The channel comes first, so its key (which opens a sealed community's name) is there when the community is.
@@ -2832,15 +2844,144 @@ function communityRow(id: string): Promise<CommunityRow | undefined> {
 }
 
 async function communityFor(viewer: string, row: CommunityRow): Promise<Community> {
+  const role = await roleOf(row.announcement_chat_id, viewer);
   return {
     id: row.id,
     name: row.name,
     description: row.description,
     hue: row.hue,
     announcementChatId: row.announcement_chat_id,
-    joined: await isMember(row.announcement_chat_id, viewer),
+    joined: role !== null,
+    ...(role === "admin" ? { admin: true } : {}),
     ...(row.name_cipher ? { nameCipher: row.name_cipher, descriptionCipher: row.description_cipher ?? "" } : {}),
   };
+}
+
+// The most groups one community holds. WhatsApp's hold 100.
+export const COMMUNITY_GROUPS_MAX = 250;
+const COMMUNITY_NAME_MAX = 60;
+const COMMUNITY_DESCRIPTION_MAX = 300;
+
+// Whether this person is an admin of the community: one of its announcements' admins.
+async function communityAdmin(row: CommunityRow, actor: string): Promise<boolean> {
+  return (await roleOf(row.announcement_chat_id, actor)) === "admin";
+}
+
+// The community's name and description, changed by one of its admins. Everyone in it gets the new card, and its announcements
+// take the new name (they carry the community's name). A sealed community's come sealed under its key, as when it was made
+// (lib/e2e/group.ts sealNewCommunity): the server keeps them without reading them.
+export async function editCommunity(
+  actor: string,
+  communityId: string,
+  patch: { name?: unknown; description?: unknown; nameCipher?: unknown; descriptionCipher?: unknown },
+): Promise<Result> {
+  const row = typeof communityId === "string" ? await communityRow(communityId) : undefined;
+  if (!row) return failure("community.gone");
+  if (!(await communityAdmin(row, actor))) return failure("community.adminsOnly");
+  if (row.name_cipher) {
+    const nameCipher = typeof patch?.nameCipher === "string" ? patch.nameCipher : row.name_cipher;
+    const descriptionCipher = typeof patch?.descriptionCipher === "string" ? patch.descriptionCipher : (row.description_cipher ?? "");
+    if (!sealedTextOk(nameCipher) || (descriptionCipher !== "" && !sealedTextOk(descriptionCipher))) return failure("e2e.badEnvelope");
+    if (nameCipher === row.name_cipher && descriptionCipher === (row.description_cipher ?? "")) return { ok: true };
+    await tx(async () => {
+      await run("UPDATE communities SET name_cipher = ?, description_cipher = ? WHERE id = ?", [nameCipher, descriptionCipher, row.id]);
+      await run("UPDATE chats SET name_cipher = ? WHERE id = ?", [nameCipher, row.announcement_chat_id]);
+    });
+    const sealedNext: CommunityRow = { ...row, name_cipher: nameCipher, description_cipher: descriptionCipher };
+    const renamedSealed = nameCipher !== row.name_cipher;
+    await eachAtOnce(await memberIds(row.announcement_chat_id), FAN_OUT, async (m) => {
+      const ops: Op[] = [{ type: "upsertCommunity", community: await communityFor(m, sealedNext) }];
+      if (renamedSealed) ops.push({ type: "groupInfo", chatId: row.announcement_chat_id, patch: { nameCipher }, message: null });
+      await send(m, ops);
+    });
+    return { ok: true };
+  }
+  const name = typeof patch?.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, COMMUNITY_NAME_MAX) : row.name;
+  const description = typeof patch?.description === "string" ? patch.description.trim().slice(0, COMMUNITY_DESCRIPTION_MAX) : row.description;
+  if (!name) return failure("community.nameMissing");
+  if (name === row.name && description === row.description) return { ok: true };
+  await tx(async () => {
+    await run("UPDATE communities SET name = ?, description = ? WHERE id = ?", [name, description, row.id]);
+    await run("UPDATE chats SET name = ? WHERE id = ?", [name, row.announcement_chat_id]);
+  });
+  const next: CommunityRow = { ...row, name, description };
+  const renamed = name !== row.name;
+  await eachAtOnce(await memberIds(row.announcement_chat_id), FAN_OUT, async (m) => {
+    const ops: Op[] = [{ type: "upsertCommunity", community: await communityFor(m, next) }];
+    if (renamed) ops.push({ type: "groupInfo", chatId: row.announcement_chat_id, patch: { name }, message: null });
+    await send(m, ops);
+  });
+  return { ok: true };
+}
+
+// One of the community's admins adds a group they are an admin of, as WhatsApp's community admins do. The group's members see
+// a line saying so and the community it is now part of; they join the community themselves, from there.
+export async function addGroupToCommunity(actor: string, communityId: string, chatId: string): Promise<Result> {
+  const row = typeof communityId === "string" ? await communityRow(communityId) : undefined;
+  if (!row) return failure("community.gone");
+  if (!(await communityAdmin(row, actor))) return failure("community.adminsOnly");
+  return tx(async (): Promise<Result> => {
+    const chat = typeof chatId === "string" ? await chatRow(chatId) : undefined;
+    if (!chat || chat.kind !== "group") return failure("community.groupGone");
+    if ((await roleOf(chat.id, actor)) !== "admin") return failure("community.groupAdminOnly");
+    if (chat.community_id === row.id) return { ok: true };
+    if (chat.community_id) return failure("community.inAnother");
+    const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM chats WHERE community_id = ? AND kind = 'group'", [row.id]);
+    if ((count?.n ?? 0) >= COMMUNITY_GROUPS_MAX) return failure("community.groupsFull", { max: COMMUNITY_GROUPS_MAX });
+    await run("UPDATE chats SET community_id = ? WHERE id = ?", [row.id, chat.id]);
+    await tellCommunityChange(actor, chat.id, row, true);
+    return { ok: true };
+  });
+}
+
+// One of the community's admins takes a group out of it (as does an admin of the group). The group goes on as it was, on its own.
+export async function removeGroupFromCommunity(actor: string, communityId: string, chatId: string): Promise<Result> {
+  const row = typeof communityId === "string" ? await communityRow(communityId) : undefined;
+  if (!row) return failure("community.gone");
+  return tx(async (): Promise<Result> => {
+    const chat = typeof chatId === "string" ? await chatRow(chatId) : undefined;
+    if (!chat || chat.kind !== "group" || chat.community_id !== row.id) return { ok: true };
+    if (!(await communityAdmin(row, actor)) && (await roleOf(chat.id, actor)) !== "admin") return failure("community.adminsOnly");
+    await run("UPDATE chats SET community_id = NULL WHERE id = ?", [chat.id]);
+    await tellCommunityChange(actor, chat.id, row, false);
+    return { ok: true };
+  });
+}
+
+// The group's members hear that it joined or left the community, with a line in the group.
+async function tellCommunityChange(actor: string, chatId: string, row: CommunityRow, added: boolean) {
+  const who = await nameOf(actor);
+  const name = row.name;
+  const line = (you: boolean): Line =>
+    added ? (you ? { key: "communityAddedYou", vars: { name } } : { key: "communityAdded", vars: { who, name } }) : you ? { key: "communityRemovedYou", vars: { name } } : { key: "communityRemoved", vars: { who, name } };
+  const base = systemMessage(chatId, actor, line(false));
+  await eachAtOnce(await memberIds(chatId), FAN_OUT, async (m) => {
+    const ops: Op[] = [{ type: "chatCommunity", chatId, communityId: added ? row.id : null, message: lineFor(base, actor, m, line) }];
+    // The community's card, so the group can name it, for members who aren't in it yet.
+    if (added && !(await isMember(row.announcement_chat_id, m))) ops.unshift({ type: "upsertCommunity", community: await communityFor(m, row) });
+    await send(m, ops);
+  });
+}
+
+// The groups a community admin can add: groups they are an admin of that aren't in a community yet. Encrypted groups' names
+// aren't known here, so the browser shows those from its own copy.
+export async function addableGroups(actor: string, communityId: string): Promise<string[]> {
+  const row = typeof communityId === "string" ? await communityRow(communityId) : undefined;
+  if (!row || !(await communityAdmin(row, actor))) return [];
+  const rows = await all<{ id: string }>(
+    "SELECT c.id FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE m.user_id = ? AND m.role = 'admin' AND c.kind = 'group' AND c.community_id IS NULL ORDER BY c.created_at DESC LIMIT 500",
+    [actor],
+  );
+  return rows.map((r) => r.id);
+}
+
+// What a community's page needs from the server, in a few queries however big it is: how many are in it, and its groups with
+// how many are in each and whether this person is.
+export async function communityInfo(viewer: string, communityId: string): Promise<{ ok: true; members: number; groups: CommunityGroup[] } | Failure> {
+  const row = typeof communityId === "string" ? await communityRow(communityId) : undefined;
+  if (!row) return failure("community.gone");
+  const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM chat_members WHERE chat_id = ?", [row.announcement_chat_id]);
+  return { ok: true, members: count?.n ?? 0, groups: await communityGroups(viewer, communityId) };
 }
 
 // A new community's announcement channel id, as the browser made it (lib/e2e/group.ts newAnnouncementId).
@@ -2908,25 +3049,25 @@ export async function setCommunityMembership(actor: string, communityId: string,
   if (value && row.name_cipher && !(await isMember(row.announcement_chat_id, actor))) return failure("community.private");
   return tx(async (): Promise<Result> => {
     const ann = row.announcement_chat_id;
+    // Only the announcements' admins keep the full list of who is in them (chatOps), so only their copies change when someone
+    // joins or leaves. The members' copies stay as they are, which keeps a join to a community of thousands one write for the
+    // joiner and one for each admin, not one for every member.
     if (value) {
       if (!(await isMember(ann, actor))) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [ann, actor, Date.now()]);
       const members = await memberIds(ann);
       await send(actor, [...(await chatOps(actor, ann, await historyFor(ann, actor))), { type: "upsertCommunity", community: await communityFor(actor, row) }]);
-      await eachAtOnce(
-        members.filter((m) => m !== actor),
-        FAN_OUT,
-        async (m) => {
-          await send(m, [{ type: "memberDelta", chatId: ann, add: [actor], remove: [], message: null }]);
-        },
-      );
+      // Only the community's admins see who is in its announcements: the others get the channel, not its member list.
+      await eachAtOnce((await adminsOf(ann)).filter((m) => m !== actor), FAN_OUT, async (m) => {
+        await send(m, [...(await usersOp(m, [actor])), { type: "memberDelta", chatId: ann, add: [actor], remove: [], message: null }]);
+      });
       return { ok: true };
     }
     // Leaving a community leaves its announcements and any groups inside it.
-    const groups = await all<{ id: string }>("SELECT id FROM chats WHERE community_id = ? AND kind = 'group'", [communityId]);
+    const groups = await all<{ id: string }>("SELECT c.id FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE c.community_id = ? AND c.kind = 'group' AND m.user_id = ?", [communityId, actor]);
     for (const g of groups) await leaveChat(actor, g.id);
     await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [ann, actor]);
     const remaining = await memberIds(ann);
-    await eachAtOnce(remaining, FAN_OUT, async (m) => {
+    await eachAtOnce(await adminsOf(ann), FAN_OUT, async (m) => {
       await send(m, [{ type: "memberDelta", chatId: ann, add: [], remove: [actor], message: null }]);
     });
     await send(actor, [{ type: "remove", chatId: ann }, { type: "removeCommunity", id: communityId }]);
@@ -2934,38 +3075,52 @@ export async function setCommunityMembership(actor: string, communityId: string,
   });
 }
 
+// The Discover list: communities that still have their announcements (one without them has nothing to join), the biggest
+// first, then the newest. One query for the counts, however many there are.
 export async function listCommunities(viewer: string): Promise<(Community & { members: number })[]> {
-  // Only communities that still have their announcements: one without them has no members and nothing to join. A sealed
-  // community isn't listed: its name is known only to its members.
-  const rows = await all<CommunityRow>(
-    "SELECT c.* FROM communities c WHERE c.name_cipher IS NULL AND EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id) ORDER BY c.created_at DESC LIMIT 200",
+  // A sealed community isn't listed: its name is known only to its members.
+  const rows = await all<CommunityRow & { members: number; role: string | null }>(
+    `SELECT c.*, (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.announcement_chat_id) AS members,
+            (SELECT m.role FROM chat_members m WHERE m.chat_id = c.announcement_chat_id AND m.user_id = ?) AS role
+       FROM communities c WHERE c.name_cipher IS NULL AND EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id)
+       ORDER BY members DESC, c.created_at DESC LIMIT 500`,
+    [viewer],
   );
-  const out: (Community & { members: number })[] = [];
-  for (const row of rows) {
-    out.push({
-      ...(await communityFor(viewer, row)),
-      members: (await memberIds(row.announcement_chat_id)).length,
-    });
-  }
-  return out;
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    hue: row.hue,
+    announcementChatId: row.announcement_chat_id,
+    joined: row.role !== null,
+    ...(row.role === "admin" ? { admin: true } : {}),
+    members: row.members,
+  }));
 }
 
-export async function communityGroups(
-  viewer: string,
-  communityId: string,
-): Promise<{ id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[]> {
+export interface CommunityGroup {
+  id: string;
+  name: string;
+  members: number;
+  joined: boolean;
+  hue: number;
+  encrypted: boolean;
+}
+
+export async function communityGroups(viewer: string, communityId: string): Promise<CommunityGroup[]> {
   // COLLATE "C" keeps SQLite's byte order for names. An encrypted group's name is not known here: it has no name in this list,
-  // and those groups come after the others, in the order they were made.
-  const rows = await all<{ id: string; name: string; hue: number; name_cipher: string | null }>(
-    `SELECT id, name, hue, name_cipher FROM chats WHERE community_id = ? AND kind = 'group' ORDER BY (name_cipher IS NOT NULL), name COLLATE "C", created_at`,
-    [communityId],
+  // and those groups come after the others, in the order they were made. The counts come with the rows, in one query.
+  const rows = await all<{ id: string; name: string; hue: number; name_cipher: string | null; members: number; joined: number }>(
+    `SELECT c.id, c.name, c.hue, c.name_cipher,
+            (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.id) AS members,
+            (SELECT COUNT(*) FROM chat_members m WHERE m.chat_id = c.id AND m.user_id = ?) AS joined
+       FROM chats c WHERE c.community_id = ? AND c.kind = 'group' ORDER BY (c.name_cipher IS NOT NULL), c.name COLLATE "C", c.created_at`,
+    [viewer, communityId],
   );
-  const out: { id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[] = [];
-  for (const r of rows) {
+  return rows.map((r) => {
     const encrypted = r.name_cipher !== null;
-    out.push({ id: r.id, name: encrypted ? "" : r.name, hue: r.hue, encrypted, members: (await memberIds(r.id)).length, joined: await isMember(r.id, viewer) });
-  }
-  return out;
+    return { id: r.id, name: encrypted ? "" : r.name, hue: r.hue, encrypted, members: r.members, joined: r.joined > 0 };
+  });
 }
 
 // ----- Typing and presence -----
