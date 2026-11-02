@@ -56,6 +56,13 @@ function pdfjs() {
   return lib;
 }
 
+// Fetches pdf.js and its worker ahead, so a PDF kept on this device opens later without a network (the service worker keeps
+// both once fetched). Called by a document's card once its file is on the device (messages.tsx).
+export async function warmPdf(): Promise<void> {
+  const m = await pdfjs();
+  await fetch(m.GlobalWorkerOptions.workerSrc, { credentials: "same-origin" }).then((r) => r.arrayBuffer()).catch(() => undefined);
+}
+
 const GAP = 12;
 const PAD = 12;
 const MIN_ZOOM = 1;

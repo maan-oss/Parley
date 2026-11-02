@@ -7,6 +7,7 @@
 // service worker reports. Finding duplicates (lib/media-dupes.ts) and removing old media (lib/media-cleanup.ts) build on it. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
 // unreadable, and signing out removes both.
 import { getItem, setItem } from "@/lib/e2e/store";
+import { mediaKey } from "@/lib/e2e/media";
 import { countReceived } from "@/lib/usage";
 import type { Message } from "@/lib/types";
 
@@ -38,9 +39,9 @@ const hasCaches = () => typeof caches !== "undefined";
 
 const MEDIA_PATH = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
-// The files a message points to: its own file, its still frame, and each photo of an album.
+// The files a message points to: its own file, its still frame, a motion photo's clip, and each photo of an album.
 export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
-  const srcs = [m.meta.src, m.meta.poster, ...(m.meta.items ?? []).map((i) => i.src)];
+  const srcs = [m.meta.src, m.meta.poster, m.meta.motionClip, ...(m.meta.items ?? []).map((i) => i.src)];
   const ids: string[] = [];
   for (const s of srcs) {
     const id = MEDIA_PATH.exec(s ?? "")?.[1];
@@ -144,17 +145,20 @@ export function readDevice(fresh = false): Promise<Map<string, OnDevice>> {
   return reading;
 }
 
-// Keeps one sealed part of a file this browser has just uploaded, so it opens from here without being downloaded.
-export async function keepSealedPart(id: string, part: PartName, sealed: Uint8Array<ArrayBuffer> | Blob): Promise<void> {
+// Keeps one sealed part of a file this browser has just uploaded, so it opens from here without being downloaded, or one
+// sealed to wait here for the network (components/parley/upload.ts). Resolves whether it was kept.
+export async function keepSealedPart(id: string, part: PartName, sealed: Uint8Array<ArrayBuffer> | Blob): Promise<boolean> {
   const cache = await openCache();
-  if (!cache) return;
+  if (!cache) return false;
   const bytes = sealed instanceof Blob ? sealed.size : sealed.byteLength;
   try {
     await cache.put(partUrl(id, part, bytes), new Response(sealed, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(bytes) } }));
     keep(id, String(part), bytes, Date.now());
     changed();
+    return true;
   } catch {
     // Storage full or blocked: the file is fetched from the server when it is next shown, as before.
+    return false;
   }
 }
 
@@ -174,7 +178,9 @@ export async function readKeptPart(id: string, part: PartName): Promise<Uint8Arr
 // Takes files off this device. Their messages stay, and they download again from the server when they are next opened.
 // Returns the bytes freed.
 export async function dropFromDevice(ids: Iterable<string>): Promise<number> {
-  const list = [...new Set(ids)];
+  // A file still waiting here to be sent (components/parley/upload.ts) is the only copy there is: it stays.
+  const list: string[] = [];
+  for (const id of new Set(ids)) if (!(await mediaKey(id).catch(() => undefined))?.waiting) list.push(id);
   const cache = await openCache();
   const map = await readDevice();
   let freed = 0;

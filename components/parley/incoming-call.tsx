@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { buzz } from "@/lib/buzz";
+import { vibrate as vibrateNow } from "@/lib/haptics";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
@@ -24,7 +24,7 @@ function useRingtone(active: boolean) {
     const ctx = window.AudioContext ? new AudioContext() : null;
     const vibrate = (pattern: number | number[]) => {
       try {
-        buzz(pattern);
+        vibrateNow(pattern);
       } catch {
         // Not allowed before the first tap; the ring still plays.
       }

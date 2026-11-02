@@ -8,7 +8,7 @@ import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { takeChatSearch } from "./chat-search";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
@@ -30,7 +30,7 @@ import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
 import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
@@ -1395,7 +1395,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           tag={isGroup ? tags[m.senderId] : undefined}
                           outgoing={
                             outbox[m.id]
-                              ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
+                              ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, waiting: outbox[m.id].waiting, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
                               : undefined
                           }
                         />
@@ -1810,6 +1810,47 @@ function FocusLayer({
   // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
   const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
   const mineReaction = live ? Object.entries(live.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
+  // A finger sliding along the reactions: the one under it grows and ticks as the finger reaches it, and lifting there picks
+  // it (lib/haptics.ts). `scrub.moved` stops the tap that ends a slide from also picking the one it started on.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const scrub = useRef<{ id: number; start: string | null; over: string | null; moved: boolean } | null>(null);
+  const reactionAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-react]")?.dataset.react ?? null;
+  const scrubHandlers = {
+    onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "mouse") return;
+      const at = reactionAt(e.clientX, e.clientY);
+      scrub.current = { id: e.pointerId, start: at, over: at, moved: false };
+      setHovered(at);
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => {
+      const g = scrub.current;
+      if (!g || g.id !== e.pointerId) return;
+      const at = reactionAt(e.clientX, e.clientY);
+      if (at === g.over) return;
+      g.over = at;
+      g.moved = true;
+      setHovered(at);
+      if (at) haptic("selection");
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLDivElement>) => {
+      const g = scrub.current;
+      if (!g || g.id !== e.pointerId) return;
+      setHovered(null);
+      if (!g.moved) {
+        scrub.current = null;
+        return;
+      }
+      // Kept until the click that follows has been let past.
+      window.setTimeout(() => {
+        if (scrub.current === g) scrub.current = null;
+      }, 0);
+      if (g.over) onReact(g.over);
+    },
+    onPointerCancel: () => {
+      scrub.current = null;
+      setHovered(null);
+    },
+  };
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
   // Under a held sheet the message stays where the menu put it, and only goes higher if the sheet is taller.
   const listH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
@@ -1925,8 +1966,9 @@ function FocusLayer({
                 // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
                 exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
                 transition={spring}
-                className="menu-surface fixed z-[58] flex items-center gap-0.5 rounded-full p-1.5"
+                className="menu-surface fixed z-[58] flex touch-none items-center gap-0.5 rounded-full p-1.5"
                 style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
+                {...scrubHandlers}
               >
                 {EMOJI_QUICK.map((e, i) => (
                   <motion.button
@@ -1936,13 +1978,17 @@ function FocusLayer({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ ...spring, delay: 0.02 + i * 0.025 }}
                     // A tap picks (or takes back) the reaction; the row closes a beat later, once the highlight has moved to it.
+                    // The tap that ends a slide along the row has picked already.
+                    // Its tick comes with every pressed-or-not button's (lib/haptics.ts).
                     onClick={() => {
-                      buzz(8);
+                      if (scrub.current?.moved) return;
                       onReact(e);
                     }}
+                    data-react={e}
                     className={cn(
                       "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-90",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",
+                      hovered === e && "-translate-y-1.5 scale-125 bg-foreground/[0.06]",
                     )}
                     aria-label={t("thread.react.with", { emoji: e })}
                     aria-pressed={mineReaction === e}

@@ -36,7 +36,7 @@ export function useNow(every = 30_000): number | null {
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
 import { MARK } from "./mark";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { drawingFromDevice } from "./first-draw";
@@ -463,6 +463,9 @@ export function Button({
   return (
     <button
       type="button"
+      // A red button confirms something that can't be taken back, and is felt as such (lib/haptics.ts). A caller can name
+      // another kind with its own data-haptic.
+      data-haptic={variant === "danger" || variant === "destructive" ? "warning" : undefined}
       className={cn(
         "hit-area relative inline-flex items-center justify-center gap-2 rounded-full font-medium select-none transition-[transform,filter,background-color,opacity] duration-base active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40",
         size === "md" ? "h-11 px-5 text-[15px]" : "h-9 px-4 text-sm",
@@ -564,10 +567,9 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
       aria-checked={checked}
       aria-label={label}
       aria-disabled={disabled || undefined}
+      // It ticks as it flips, as every switch does (lib/haptics.ts gives role="switch" its tick).
       onClick={() => {
         if (disabled) return;
-        // A light tick as it flips, where the device can (Android).
-        buzz(6);
         onChange(!checked);
       }}
       onPointerDown={(e) => { if (e.button === 0) setHeld(true); }}
@@ -790,7 +792,7 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
         onAnimationComplete={() => {
           if (!live.current) return;
           release();
-          buzz(12);
+          haptic("success");
           onConfirm();
         }}
       />

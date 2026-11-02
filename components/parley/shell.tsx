@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { Bug, MessageCircle, Phone, Search, Settings, UserRound } from "lucide-react";
+import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { Bug, ChevronRight, MessageCircle, Phone, Search, Settings, UserRound } from "lucide-react";
 import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
@@ -22,7 +22,8 @@ import { isQuiet } from "@/lib/requests";
 import { lensSpring, popSpring } from "./motion";
 import { springTo } from "./motion-lazy";
 import { setListHidden } from "./list-layout";
-import type { Chat, State } from "@/lib/types";
+import type { Chat, Id, State } from "@/lib/types";
+import type { WaitingMessage } from "./waiting-sheet";
 import type { Key, Translate } from "@/lib/i18n";
 import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
@@ -33,6 +34,7 @@ import { pushedOnPhone } from "./screen-push";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
+const WaitingSheet = dynamic(() => import("./waiting-sheet").then((m) => m.WaitingSheet), { ssr: false });
 const loadPalette = () => import("./palette");
 const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
 function Bump() {
@@ -307,11 +309,15 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
 
 // The slim bar across the top while Parley can't reach the server, as in WhatsApp: "Connecting…", or
 // "Waiting for network" when the device itself is offline. It shows after a moment (a blip doesn't flash it)
-// and goes as soon as the connection is back. Messages sent meanwhile wait with their clock and go by themselves.
+// and goes as soon as the connection is back. Messages sent meanwhile wait with their clock and go by themselves; the bar
+// says how many, and a tap on it lists them (waiting-sheet.tsx).
 function ConnectionBar() {
   const link = useLink();
   const { t } = useI18n();
   const [shown, setShown] = useState<LinkState | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+  const listMounted = useLatch(listOpen);
+  const waiting = useWaitingToSend(shown !== null || listOpen);
   // For a moment after the bar goes, screen readers hear that the connection is back.
   const [back, setBack] = useState(false);
   const wasShown = useRef(false);
@@ -351,15 +357,70 @@ function ConnectionBar() {
             transition={spring}
             className="overflow-hidden"
           >
-            <div className="flex items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl md:pt-1.5">
+            <button
+              type="button"
+              data-waiting-count={waiting.length}
+              disabled={waiting.length === 0}
+              onClick={() => setListOpen(true)}
+              aria-haspopup="dialog"
+              className="focus-inset flex min-h-[calc(env(safe-area-inset-top)+38px)] w-full items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl transition-colors enabled:hover:text-foreground enabled:active:bg-foreground/[0.04] disabled:cursor-default md:min-h-8 md:pt-1.5"
+            >
               <Spinner size={13} className="shrink-0" />
               <span>{shown === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
-            </div>
+              <AnimatePresence initial={false}>
+                {waiting.length > 0 && (
+                  <motion.span
+                    key="count"
+                    data-waiting-label
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    transition={spring}
+                    className="flex items-center gap-0.5 rounded-full bg-foreground/[0.07] py-0.5 ps-2 pe-1 text-foreground/80 tabular-nums"
+                  >
+                    {t("chats.connection.queued", { count: waiting.length })}
+                    <ChevronRight size={13} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
+      {listMounted && <WaitingSheet open={listOpen} onClose={() => setListOpen(false)} list={waiting} />}
     </div>
   );
+}
+
+// Every message of mine still waiting to go: texts with their clock in the chats, and messages whose files wait on this
+// device or are on their way up (the outbox), oldest first. A message that didn't go (it shows its reason in the chat) isn't
+// waiting. Only counted while the connection bar is up (`active`), so a chat full of messages isn't walked for nothing.
+function useWaitingToSend(active: boolean): WaitingMessage[] {
+  const { state } = useApp();
+  const outbox = useOutbox();
+  const me = state.me.id;
+  const { chats, messages } = state;
+  return useMemo(() => {
+    if (!active) return [];
+    const byId = new Map<Id, Chat>(chats.map((c) => [c.id, c]));
+    const out: WaitingMessage[] = [];
+    const seen = new Set<Id>();
+    for (const chat of chats) {
+      const list = messages[chat.id];
+      if (!list) continue;
+      for (const m of list) {
+        if (m.senderId !== me || m.ticks !== "sending" || m.deleted) continue;
+        seen.add(m.id);
+        out.push({ message: m, chat });
+      }
+    }
+    for (const o of Object.values(outbox)) {
+      const chat = byId.get(o.message.chatId);
+      if (o.error || !chat || seen.has(o.message.id)) continue;
+      out.push({ message: o.message, chat });
+    }
+    return out.sort((a, b) => a.message.createdAt - b.message.createdAt);
+  }, [active, chats, messages, outbox, me]);
 }
 
 // A new build of Parley is kept on the device and ready (lib/sw-client.ts). It takes over by itself the next time Parley

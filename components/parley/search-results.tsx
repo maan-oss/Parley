@@ -13,17 +13,25 @@ export interface MessageHit {
   message: Message;
 }
 
-// Text messages (and captions) in these chats that contain the query, newest first.
-export function searchMessages(state: State, chats: Chat[], query: string, limit = 50): MessageHit[] {
+// Text messages (and captions) in these chats that contain the query, newest first. Everything is read from this device (the
+// chats it keeps, lib/device-store.ts), so search works the same without a network. `waiting`: messages still on their way
+// out that aren't in the chats yet (a photo whose file waits for the network), found too.
+export function searchMessages(state: State, chats: Chat[], query: string, limit = 50, waiting: readonly Message[] = []): MessageHit[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const hits: MessageHit[] = [];
-  for (const chat of chats) {
-    for (const message of state.messages[chat.id] ?? []) {
-      if (message.deleted || message.kind === "system" || message.kind === "pin") continue;
-      const text = messageText(message);
-      if (text && text.toLowerCase().includes(q)) hits.push({ chat, message });
-    }
+  const seen = new Set<string>();
+  const byId = new Map(chats.map((c) => [c.id, c]));
+  const consider = (chat: Chat, message: Message) => {
+    if (seen.has(message.id) || message.deleted || message.kind === "system" || message.kind === "pin") return;
+    seen.add(message.id);
+    const text = messageText(message);
+    if (text && text.toLowerCase().includes(q)) hits.push({ chat, message });
+  };
+  for (const chat of chats) for (const message of state.messages[chat.id] ?? []) consider(chat, message);
+  for (const message of waiting) {
+    const chat = byId.get(message.chatId);
+    if (chat) consider(chat, message);
   }
   return hits.sort((a, b) => b.message.createdAt - a.message.createdAt).slice(0, limit);
 }

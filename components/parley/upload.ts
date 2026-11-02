@@ -14,13 +14,20 @@ import { countSent } from "@/lib/usage";
 //   stopped (or a Retry of it) sends only what's missing. Each part sent is also kept on this device, sealed as it went.
 // XMLHttpRequest rather than fetch, because only it reports how far a part has got. Resolves with the server's { ok } or
 // its refusal; a dropped connection or a cancel resolves with errors.media.uploadFailed. Never rejects.
+//
+// Without a network, a chat message's file waits on this device instead (Without a network, in the README): every part is
+// sealed here, exactly as it would go, and kept with the parts this device keeps of files it has (lib/media-cache.ts), its key
+// marked as waiting so nothing takes it off (public/sw-core.js). The upload then resolves { ok: true, kept: true }, the
+// message waits with its clock (components/parley/provider.tsx), and sendKept sends the kept parts once the network is back,
+// after a reload too. Files up to 100 MB wait this way; a larger one, or a view once file, goes when the network is back
+// while Parley stays open, as before.
 
 export const MAX_UPLOAD_BYTES = MAX_FILE_BYTES;
 // The largest file whose sealed parts the sender keeps on this device as they go up.
 const KEEP_SENT_MAX = 100 * 1024 * 1024;
 export const VIEW_ONCE_MAX_BYTES = SINGLE_FILE_BYTES;
 
-type UploadResult = { ok: true } | Failure;
+type UploadResult = { ok: true; kept?: true } | Failure;
 
 interface UploadOptions {
   onProgress?: (fraction: number) => void;
@@ -49,6 +56,21 @@ export function mediaIdFor(blob: Blob): string {
 }
 
 const enc = encodeURIComponent;
+
+// The uploads that may wait on this device without a network: the provider marks the signal of a chat message's upload, so
+// a broadcast list, a status update or a profile photo, which can't wait, never does.
+const keepers = new WeakSet<AbortSignal>();
+export function keepWhileOffline(signal: AbortSignal): void {
+  keepers.add(signal);
+}
+
+// Files sealed and kept here in this page that the server doesn't have yet.
+const waitingHere = new Set<string>();
+export function isWaitingFile(id: string): boolean {
+  return waitingHere.has(id);
+}
+
+const offline = () => typeof navigator !== "undefined" && navigator.onLine === false;
 
 export async function uploadBlob(id: string, blob: Blob, opts: UploadOptions = {}): Promise<UploadResult> {
   if (!opts.encrypt) {
@@ -101,6 +123,15 @@ async function partsOnServer(id: string): Promise<{ ok: true; have: number[] } |
 async function uploadParts(id: string, blob: Blob, opts: UploadOptions): Promise<UploadResult> {
   if (blob.size > MAX_FILE_BYTES) return failure("media.uploadTooBig", { mb: MAX_FILE_BYTES / 1024 / 1024 });
   if (blob.size === 0) return failure("media.uploadEmpty");
+  const mayWait = !!opts.signal && keepers.has(opts.signal) && blob.size <= KEEP_SENT_MAX;
+  if (mayWait && offline()) return keepToSend(id, blob, opts);
+  const sent = await sendParts(id, blob, opts);
+  // The network went on the way: what is left is sealed here and waits with the rest.
+  if (!sent.ok && sent.code === "media.uploadFailed" && mayWait && offline() && !opts.signal?.aborted) return keepToSend(id, blob, opts);
+  return sent;
+}
+
+async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<UploadResult> {
   try {
     const size = blob.size;
     const parts = partCount(size);
@@ -171,6 +202,75 @@ function putBytes(url: string, body: Blob | Uint8Array<ArrayBuffer>, type: strin
     opts.signal?.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(body);
   });
+}
+
+// ----- Waiting on this device -----
+
+// Seals every part of a file and keeps it here, ready to go. A part already kept (sent before the network went) is kept as it
+// is: sealing it again would make the same bytes. Anything that can't be kept (storage full) leaves it to go the old way.
+async function keepToSend(id: string, blob: Blob, opts: UploadOptions): Promise<UploadResult> {
+  try {
+    const size = blob.size;
+    const parts = partCount(size);
+    const { key, prefix } = await keyFor(id, blob, size, parts);
+    const kept = await import("@/lib/media-cache");
+    const aes = await partKey(key, "encrypt");
+    for (let i = 0; i < parts; i++) {
+      if (opts.signal?.aborted) return failure("media.uploadFailed");
+      if (await kept.readKeptPart(id, i)) continue;
+      const start = i * PART_BYTES;
+      const plain = await blob.slice(start, start + plainPartBytes(size, i)).arrayBuffer();
+      const sealed = await sealPart(aes, prefix, i, parts, size, plain);
+      if (!(await kept.keepSealedPart(id, i, sealed))) return failure("media.uploadFailed");
+    }
+    const record = await mediaKey(id);
+    if (!record) return failure("media.uploadFailed");
+    await rememberMediaKey(id, { ...record, waiting: true });
+    waitingHere.add(id);
+    return { ok: true, kept: true };
+  } catch {
+    return failure("media.uploadFailed");
+  }
+}
+
+// Sends a file that waited on this device: its kept parts as they were sealed, only those the server doesn't have yet, then
+// finished as any upload is. Its key is no longer marked as waiting once the server has it. A file whose parts are no longer
+// here (its site data cleared) can't go: errors.media.keptGone.
+export async function sendKept(id: string, opts: { onProgress?: (fraction: number) => void; signal?: AbortSignal } = {}): Promise<UploadResult> {
+  const record = await mediaKey(id).catch(() => undefined);
+  if (!record || record.format !== 2 || !record.size || !record.parts) return failure("media.keptGone");
+  const { size, parts } = record;
+  try {
+    if (opts.signal?.aborted) return failure("media.uploadFailed");
+    const started = await startMedia(id, size);
+    if (!started.ok) return started;
+    const listed = await partsOnServer(id);
+    if (!listed.ok) return listed;
+    const have = new Set(listed.have);
+    const kept = await import("@/lib/media-cache");
+    opts.onProgress?.(have.size / parts);
+    for (let i = 0; i < parts; i++) {
+      if (opts.signal?.aborted) return failure("media.uploadFailed");
+      if (have.has(i)) continue;
+      const sealed = await kept.readKeptPart(id, i);
+      if (!sealed) return failure("media.keptGone");
+      const res = await putBytes(`/media/${enc(id)}/parts/${i}`, sealed, "application/octet-stream", {
+        signal: opts.signal,
+        onProgress: (p) => opts.onProgress?.((i + p) / parts),
+      });
+      if (!res.ok) return res;
+    }
+    const done = await finishMedia(id);
+    if (!done.ok) return done;
+    const sentRecord = { ...record };
+    delete sentRecord.waiting;
+    await rememberMediaKey(id, sentRecord);
+    waitingHere.delete(id);
+    opts.onProgress?.(1);
+    return { ok: true };
+  } catch {
+    return failure("media.uploadFailed");
+  }
 }
 
 // A data: URL (a canvas picture, a cropped photo) as the Blob it stands for, so it can go up as binary.

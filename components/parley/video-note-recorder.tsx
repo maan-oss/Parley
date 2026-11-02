@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { createPortal } from "react-dom";
 import { Mic, SwitchCamera, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { fade, fadeFast, spring, useReduceMotion, VideoNoteIcon, ViewOnceIcon } from "./ui";
 import { useI18n } from "./i18n";
@@ -304,6 +305,8 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
         recorder.stop();
       }, VIDEO_NOTE_MAX_MS);
       setState({ phase: "recording", mode, startedAt: current.startedAt });
+      // A firm knock the moment the camera is recording, and again as it stops (lib/haptics.ts).
+      haptic("rigid");
     },
     [teardown, inHand],
   );
@@ -318,6 +321,8 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
       r.released = true;
       return;
     }
+    // Thrown away, the caller says so its own way (a slide to cancel and the bin are a warning).
+    if (r.recorder.state === "recording" && then !== "cancel") haptic("rigid");
     if (r.recorder.state !== "inactive") r.recorder.stop();
   }, []);
 

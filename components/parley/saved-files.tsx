@@ -13,6 +13,7 @@ import { mediaKey } from "@/lib/e2e/media";
 import { answered } from "@/lib/i18n/errors";
 import type { Chat, Id, Message } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, useOutbox } from "./provider";
 import { useFileInput } from "./pickers";
@@ -144,6 +145,7 @@ function FileRow({ m, title, size, onMenu }: { m: Message; title: string; size: 
     press.current = window.setTimeout(() => {
       press.current = null;
       fired.current = true;
+      haptic("light");
       onMenu(m, x, y);
     }, LONG_PRESS_MS);
   };

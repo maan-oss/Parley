@@ -7,7 +7,7 @@ import { CameraOff, Check, ListChecks, Lock, ScanQrCode, ShieldAlert, ShieldChec
 import { checkDevices, safetyNumber } from "@/lib/e2e/client";
 import { KEYS_EVENT, digitsFromQr, keyNoticesOf, safetyQr, setVerified, verifiedNumber } from "@/lib/e2e/key-notices";
 import { DIRECTORY_EVENT } from "@/lib/key-directory";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Button, Segmented, Sheet, Spinner, fade, spring } from "./ui";
@@ -66,7 +66,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
     const theirs = digitsFromQr(text);
     if (!theirs) return setScan("other");
     if (digits && theirs === digits) {
-      buzz([10, 40, 14]);
+      haptic("success");
       void setVerified(partner, digits);
       return setScan("match");
     }

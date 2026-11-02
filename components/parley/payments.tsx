@@ -12,6 +12,7 @@ import {
   AtSign, CircleAlert, CircleCheck, CircleSlash, Clock3, Copy, Hourglass, IndianRupee, Info, QrCode, ShieldAlert, Trash2, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { copyToClipboard } from "@/lib/clipboard";
 import { openWith, newKey } from "@/lib/e2e/secret";
 import { changePayEntry, onPayKey, openPayProfile, openPayStates, sealPayEntry, sealPayProfile, type PayProfile, type ProfileState } from "@/lib/e2e/pay";
@@ -225,11 +226,17 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
       act({ type: "payState", messageId: m.id, cipher: await sealPayEntry(key, entry), userId: me });
     });
   };
-  const markPaid = (utr: string) => change((e) => ({ ...e, paid: Date.now(), utr: utr || undefined, declined: undefined }));
+  // Saying a payment went, or that one came in, is felt as done (lib/haptics.ts).
+  const markPaid = (utr: string) => {
+    if (ready) haptic("success");
+    change((e) => ({ ...e, paid: Date.now(), utr: utr || undefined, declined: undefined }));
+  };
   const unmarkPaid = () => change((e) => ({ ...e, paid: undefined, utr: undefined }));
   const decline = () => change((e) => ({ ...e, declined: Date.now() }));
-  const answer = (payer: Id, got: boolean) =>
+  const answer = (payer: Id, got: boolean) => {
+    if (ready && got) haptic("success");
     change((e) => (got ? { ...e, got: { ...e.got, [payer]: Date.now() } } : { ...e, missed: { ...e.missed, [payer]: Date.now() } }));
+  };
   const cancel = () => change((e) => ({ ...e, cancelled: Date.now() }));
   const shareId = (p: { vpa: string; name: string }) => change((e) => ({ ...e, vpa: p.vpa, name: p.name, declined: undefined }));
 

@@ -13,7 +13,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Check, ChevronLeft, Images, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { Send } from "./glyphs";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { cleanUp, findPage, insetQuad, pagesToPdf, straighten, type Point, type Quad, type ScanFilter, type ScanLine } from "@/lib/scan";
 import { useI18n } from "./i18n";
@@ -137,7 +137,7 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
   const shoot = () => {
     const el = video.current;
     if (!el || !el.videoWidth || pages.length >= MAX_PAGES) return;
-    buzz(12);
+    haptic("light");
     setFlash((n) => n + 1);
     const frame = frameOf(el, el.videoWidth, el.videoHeight);
     const k = frame.width / el.videoWidth;
@@ -461,7 +461,7 @@ function Adjust({ frame, initial, onRetake, onKeep, retakeLabel }: { frame: HTML
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
                   setHeld(i);
-                  buzz(6);
+                  haptic("selection");
                 }}
                 onPointerMove={move(i)}
                 onPointerUp={() => setHeld(null)}

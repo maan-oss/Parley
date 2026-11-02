@@ -20,6 +20,9 @@ interface MediaKey {
   size?: number;
   parts?: number;
   prefix?: Uint8Array;
+  // Sealed and kept on this device while offline, not on the server yet (components/parley/upload.ts). The service worker
+  // never asks the server about such a file, nor takes it off this device, until it has gone.
+  waiting?: boolean;
 }
 
 export function toBase64(bytes: Uint8Array): string {

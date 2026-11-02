@@ -110,6 +110,9 @@ export interface Meta {
   callLog?: CallLog;
   // A motion photo's clip (lib/media/motion-photo.ts): the few seconds the camera kept with the photo, as its own sealed file.
   motionClip?: string;
+  // Which moment of that clip the photo is, in seconds: the one picked in the send preview (motion-strip.tsx), or the camera's
+  // own. Sealed with the rest of the message.
+  motionCover?: number;
   // A line saying the other person's safety number changed (lib/e2e/key-notices.ts). Made in the browser; never sent.
   keyNotice?: boolean;
   // A reply to a message from another chat: the copy the reply quotes (see Quote).
@@ -697,6 +700,8 @@ export interface Settings {
   callScreening?: "never" | "ask" | "silence";
   // Settings → Privacy → Allow camera effects: filters and backgrounds in video calls. On unless turned off.
   allowCameraEffects?: boolean;
+  // Settings → Appearance → Haptics: taps you can feel (lib/haptics.ts). On unless turned off. Reduce motion leaves it as it is.
+  haptics?: boolean;
   // Settings → Payments: your UPI ID, the name shown with it and whether to show its QR code, sealed under the account's
   // vault key (lib/e2e/pay.ts), so only your own devices can open it. "" or missing when none is saved.
   payCipher?: string;

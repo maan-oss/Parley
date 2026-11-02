@@ -4,7 +4,7 @@ import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { MorphPanel } from "./morph-panel";
-import { buzz } from "@/lib/buzz";
+import { haptic } from "@/lib/haptics";
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -14,7 +14,6 @@ import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
 import dynamic from "next/dynamic";
-import { motionClipOf } from "@/lib/media/motion-photo";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -280,7 +279,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const withQuote = (input: SendInput): SendInput => (quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input);
   // Everything sent from here flies into the chat from where it was sent (lib/send-flight.ts): words from the box (armed
   // in submit), the rest from the preview, tile or bar it left from, else from the box.
+  // Every send from here is felt as a light tap (lib/haptics.ts). A voice or video message is felt as its recording stops.
   const sendTo = (input: SendInput): string | null => {
+    haptic("light");
     if (!broadcast && input.kind !== "text") armNext(chat.id, placeOrigin());
     if (!broadcast) return send(chat.id, withQuote(input));
     broadcast.send(input);
@@ -475,6 +476,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // A message with files. It shows at once, its upload's progress on the bubble, and goes once the files are up:
   // in a chat through components/parley/provider.tsx, to a broadcast list through the list's own thread.
   const sendFiles = (input: SendInput, job: UploadJob, cleanup?: () => void) => {
+    if (input.kind !== "voice" && !input.meta?.videoNote) haptic("light");
     if (broadcast) {
       broadcast.upload(input, job, cleanup);
       return;
@@ -536,7 +538,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const switchMode = (withHint: boolean) => {
     const next = recordMode === "voice" ? "video" : "voice";
     setRecordMode(next);
-    buzz(8);
+    haptic("selection");
     if (withHint) showHint(next === "video" ? t("thread.videoNote.holdHint") : t("thread.voice.holdHint"));
   };
 
@@ -626,7 +628,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     gesture.current = g;
     setHint(null);
     setFocusSend(false);
-    buzz(12);
     if (g.mode === "voice") {
       void voice.start("hold");
       return;
@@ -654,14 +655,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     if (dx < -CANCEL_AT) {
       g.done = true;
       window.clearTimeout(g.timer);
-      buzz([10, 40, 10]);
+      haptic("warning");
       stopFor(g.mode, "cancel");
       settleMic();
       showHint(t("thread.voice.cancelled"));
     } else if (dy < -LOCK_AT) {
       g.done = true;
       window.clearTimeout(g.timer);
-      buzz(12);
+      haptic("selection");
       // A slide up before the camera was asked for starts it locked.
       if (g.mode === "video" && !g.started) beginNote("locked");
       else if (g.mode === "video") note.lock();
@@ -1097,10 +1098,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     [toast, errorText],
   );
 
-  // The photo from the editor: the edited picture (cropped, zoomed and turned in the browser) is what's uploaded.
+  // The photo from the editor: the edited picture (cropped, zoomed and turned in the browser) is what's uploaded. A motion
+  // photo's clip comes with it from the editor when it goes (Motion on, the photo as the camera made it, not view once),
+  // with the moment of the clip the photo is, which the message carries sealed (meta.motionCover).
   const onEdited = (photo: EditedPhoto, seed: string) => {
-    // The file the photo came from, for a motion photo's clip (sent only with a photo that wasn't changed or made view once).
-    const source = !photo.viewOnce && !photo.edited ? editor?.file : undefined;
+    const clip = photo.motion?.clip ?? null;
+    const cover = photo.motion?.cover;
     setEditor(null);
     if (seed) {
       setText("");
@@ -1111,7 +1114,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     sendFiles(
       { kind: "image", body: "", meta: { src: preview, ...meta }, replyToId: reply },
       async (report, signal) => {
-        const clip = source ? await motionClipOf(source).catch(() => null) : null;
         const total = photo.blob.size + (clip?.size ?? 0);
         const id = mediaIdFor(photo.blob);
         const res = await uploadMessageBlob(id, photo.blob, { signal, once: photo.viewOnce, onProgress: (p) => report((p * photo.blob.size) / total) });
@@ -1123,7 +1125,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           // A clip that doesn't go up leaves the photo as a plain photo.
           if (cr.ok) motion = `/media/${cid}`;
         }
-        return { ok: true, meta: { src: `/media/${id}`, ...meta, ...(motion ? { motionClip: motion } : {}) } };
+        return { ok: true, meta: { src: `/media/${id}`, ...meta, ...(motion ? { motionClip: motion, ...(typeof cover === "number" ? { motionCover: Math.round(cover * 1000) / 1000 } : {}) } : {}) } };
       },
       () => URL.revokeObjectURL(preview),
     );
@@ -1640,17 +1642,26 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             {holding ? (
               <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />
             ) : lockedRec ? (
-              <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => voice.stop("cancel")} onStop={() => voice.stop("review")} />
+              <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => {
+                haptic("warning");
+                voice.stop("cancel");
+              }} onStop={() => voice.stop("review")} />
             ) : noteLocked ? (
               <VideoLockedBar
                 elapsed={noteState.phase === "recording" ? note.elapsed : 0}
-                onDelete={() => note.stop("cancel")}
+                onDelete={() => {
+                  haptic("warning");
+                  note.stop("cancel");
+                }}
                 viewOnce={noteOnce}
                 onViewOnce={() => setNoteOnce((v) => !v)}
                 allowViewOnce={!broadcast}
               />
             ) : reviewing ? (
-              <ReviewBar url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={voice.discardReview} />
+              <ReviewBar url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={() => {
+                haptic("warning");
+                voice.discardReview();
+              }} />
             ) : (
               <>
                 {/* Emoji, stickers and GIFs: at the start of the pill. On a phone, while its panel is up, the same button
@@ -1937,6 +1948,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             initialCaption={editor.seed}
             initialViewOnce={editor.viewOnce}
             allowViewOnce={!broadcast}
+            motion
             onCancel={closeEditor}
             onError={editorError}
             onSend={(photo) => onEdited(photo, editor.seed)}
