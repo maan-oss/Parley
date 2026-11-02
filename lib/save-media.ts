@@ -28,16 +28,35 @@ function nameFor(given: string, href: string, type: string): string {
   return ext ? `${id}.${ext}` : id;
 }
 
-// Reads a file of this site through the page and saves it under `name`. False when it couldn't be read.
-export async function saveOpened(href: string, name = ""): Promise<boolean> {
+// Reads a file of this site through the page and saves it under `name`. `progress` hears how much has come down, as a
+// fraction, or null while the size isn't known. False when it couldn't be read.
+export async function saveOpened(href: string, name = "", progress?: (fraction: number | null) => void): Promise<boolean> {
   try {
     const res = await fetch(href, { credentials: "same-origin" });
     if (!res.ok) return false;
-    const blob = await res.blob();
+    const type = res.headers.get("Content-Type") ?? "";
+    const total = Number(res.headers.get("Content-Length")) || 0;
+    let blob: Blob;
+    if (progress && res.body && total > 0) {
+      const reader = res.body.getReader();
+      const parts: BlobPart[] = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        got += value.length;
+        progress(Math.min(1, got / total));
+      }
+      blob = new Blob(parts, { type });
+    } else {
+      progress?.(null);
+      blob = await res.blob();
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = nameFor(name, href, blob.type || res.headers.get("Content-Type") || "");
+    a.download = nameFor(name, href, blob.type || type);
     a.rel = "noopener";
     document.body.append(a);
     a.click();

@@ -606,6 +606,11 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   outline: 2px solid var(--ring);
   outline-offset: var(--focus-offset, 2px);
 }
+/* After a press there is no ring. A sheet or a menu that hands focus back to the row that opened it would otherwise leave
+   a dark outline on that row, which looks stuck. The keyboard shows the ring again on its next key (lib/input-mode.ts). */
+html[data-input="pointer"] :focus-visible {
+  outline: none;
+}
 @utility focus-inset {
   --focus-offset: -2px;
 }

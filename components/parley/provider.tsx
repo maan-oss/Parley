@@ -30,6 +30,7 @@ import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, fi
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
 import { announceSpace, heldForAdding, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
 import { catchMediaDownloads } from "@/lib/save-media";
+import { trackInputMode } from "@/lib/input-mode";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
 import { BootShell } from "./boot-shell";
@@ -525,6 +526,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [keep, meId]);
   // A sealed file saved from a chat is saved opened, not as the sealed bytes a plain download link would save (lib/save-media.ts).
   useEffect(() => catchMediaDownloads(), []);
+  // Which input the person last used, so a focus ring shows only for the keyboard (lib/input-mode.ts).
+  useEffect(() => trackInputMode(), []);
   const [state, dispatch] = useReducer(reduce, initial);
   const keepRef = useRef(keep);
   // Where this copy's messages stand for delta sync (lib/sync.ts). It moves with the state, in the same render, so the copy

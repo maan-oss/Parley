@@ -59,6 +59,7 @@ import { TranslatedText } from "./translation";
 import { HeardWords } from "./voice-transcribe";
 import { useI18n } from "./i18n";
 import { whenIdle } from "./lazy";
+import { SaveGlyph, useSaveFile } from "./save-feedback";
 import { answered, type Failure } from "@/lib/i18n/errors";
 
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*|\s){1,6}$/u;
@@ -2794,6 +2795,8 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   usePrefetch(src, gate.show && near && !out && dl !== "paused" && dl !== "failed", kept.whole);
   const fetching = useDownloadProgress(out ? undefined : docId);
   const name = m.meta.name ?? t("thread.preview.document");
+  // A document saved from the chat: the button shows it coming down, then a tick (save-feedback.tsx).
+  const [saveDocState, saveDoc] = useSaveFile();
   // Where the download stands: nothing to do (all of it is here, or none and not asked for), or on its way, waiting,
   // paused, or stopped. A file partly here with no download going is about to carry on (usePrefetch).
   const down: TransferState | "failed" | null = out || kept.whole || !src ? null : dl === "failed" ? "failed" : dl === "paused" ? "paused" : dl === "waiting" ? "waiting" : dl === "running" || fetching || kept.bytes > 0 ? "running" : null;
@@ -2895,13 +2898,16 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
               download={m.meta.name}
               aria-label={t("thread.doc.download")}
               onClick={(e) => {
-                if (kept.whole) return;
                 e.preventDefault();
+                if (kept.whole) {
+                  void saveDoc(src, m.meta.name);
+                  return;
+                }
                 startDownload();
               }}
               className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-90", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
             >
-              <Download size={16} />
+              <SaveGlyph state={saveDocState} icon={<Download size={16} />} iconSize={16} size={36} className={mine ? "bg-(--bubble-out-wash)/15 text-current" : "bg-foreground/[0.07] text-foreground"} />
             </a>
           ) : null}
         </Swap>

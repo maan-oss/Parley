@@ -12,6 +12,7 @@ import { useI18n } from "./i18n";
 import { MotionGlyph } from "./motion-glyph";
 import { useApp } from "./provider";
 import { ActionMenu, Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
+import { SaveGlyph, useSaveFile } from "./save-feedback";
 
 // One photo or video in the viewer. `key` names the thumbnail it came from, so a photo can fly out of that tile
 // when it opens and fly back into it when it closes. A message's items are keyed `${messageId}-${index}`.
@@ -757,6 +758,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const [held, setHeld] = useState(false);
   // Save on a motion photo asks which: the photo, or its clip as a video.
   const [saveMenu, setSaveMenu] = useState<{ x: number; y: number } | null>(null);
+  // The save button shows the file coming down, then a tick (save-feedback.tsx).
+  const [saved, saveItem] = useSaveFile();
   const count = items.length;
   const item = items[index];
   const video = item.kind === "video";
@@ -1116,19 +1119,22 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                 setSaveMenu({ x: r ? r.right - 264 : window.innerWidth - 276, y: r ? r.bottom + 6 : 64 });
               }}
             >
-              <Download {...ICON} />
+              <SaveGlyph state={saved} icon={<Download {...ICON} />} />
             </ViewerButton>
           ) : (
             canSave && (
-              <a
-                href={item.src}
-                download
+              <button
+                type="button"
+                onClick={() => {
+                  if (saved.phase !== "saving") void saveItem(item.src);
+                }}
                 aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+                aria-busy={saved.phase === "saving"}
                 title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
                 className="hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light"
               >
-                <Download {...ICON} />
-              </a>
+                <SaveGlyph state={saved} icon={<Download {...ICON} />} />
+              </button>
             )
           )}
         </ViewerTop>
@@ -1171,8 +1177,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         items={
           item.motion
             ? [
-                { key: "photo", label: t("media.viewer.save"), icon: ImageIcon, onSelect: () => saveFile(item.src) },
-                { key: "video", label: t("media.viewer.saveMotionVideo"), icon: Film, onSelect: () => saveFile(item.motion!, `${mediaName(item.motion!)}.mp4`) },
+                { key: "photo", label: t("media.viewer.save"), icon: ImageIcon, onSelect: () => void saveItem(item.src) },
+                { key: "video", label: t("media.viewer.saveMotionVideo"), icon: Film, onSelect: () => void saveItem(item.motion!, `${mediaName(item.motion!)}.mp4`) },
               ]
             : []
         }
@@ -1402,16 +1408,6 @@ function MotionClip({ src, held = false, cover }: { src: string; held?: boolean;
       className="pointer-events-none absolute inset-0 size-full rounded-[6px] object-cover"
     />
   );
-}
-
-// Saves a file the page can already open (the service worker opens sealed ones), as the browser saves a download.
-function saveFile(href: string, name?: string) {
-  const a = document.createElement("a");
-  a.href = href;
-  a.download = name ?? "";
-  document.body.append(a);
-  a.click();
-  a.remove();
 }
 
 // A file's id from its address (/media/<id>), for the name a saved clip gets.
