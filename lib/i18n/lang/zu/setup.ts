@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const zu: Translation<typeof en> = {
   "step.chats": "Ngenisa",
   "chats.title": "Ufuna ukuletha izingxoxo zakho?",
-  "chats.text": "Ngenisa izingxoxo ku-WhatsApp noma ku-Telegram. Zifihliwe ngokuphela kuya kokuphela futhi zibonakala kuzo zonke izinsiza zakho.",
+  "chats.text": "Ngenisa izingxoxo ku-WhatsApp, Telegram, Messenger, Instagram noma ku-iMessage. Zifihliwe ngokuphela kuya kokuphela futhi zibonakala kuzo zonke izinsiza zakho.",
   "step.name": "Igama",
   "done.open": "Vula izingxoxo",
   "name.title": "Abantu kufanele bakubize ngani?",

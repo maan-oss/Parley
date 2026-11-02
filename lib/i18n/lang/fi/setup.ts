@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const fi: Translation<typeof en> = {
   "step.chats": "Tuo",
   "chats.title": "Tuodaanko keskustelusi?",
-  "chats.text": "Tuo keskusteluja WhatsAppista tai Telegramista. Ne on salattu päästä päähän ja näkyvät kaikilla laitteillasi.",
+  "chats.text": "Tuo keskusteluja WhatsAppista, Telegramista, Messengeristä, Instagramista tai iMessagesta. Ne on salattu päästä päähän ja näkyvät kaikilla laitteillasi.",
   "step.name": "Nimi",
   "done.open": "Avaa keskustelut",
   "name.title": "Mitä ihmisten pitäisi kutsua teitä?",

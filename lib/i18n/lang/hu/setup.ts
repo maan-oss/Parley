@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const hu: Translation<typeof en> = {
   "step.chats": "Importálás",
   "chats.title": "Importálod a csevegéseidet?",
-  "chats.text": "Importáljon beszélgetéseket a WhatsAppból vagy a Telegramból. Végpontok közötti titkosítással készülnek, és minden eszközén megjelennek.",
+  "chats.text": "Importáljon beszélgetéseket a WhatsAppból, Telegramból, Messengerből, Instagramból vagy iMessage-ből. Végpontok közötti titkosítással készülnek, és minden eszközén megjelennek.",
   "step.name": "Név",
   "done.open": "Csevegések megnyitása",
   "name.title": "Hogyan szólítsák Önt?",

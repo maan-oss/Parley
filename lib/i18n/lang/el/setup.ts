@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const el: Translation<typeof en> = {
   "step.chats": "Εισαγωγή",
   "chats.title": "Να εισαγάγουμε τις συνομιλίες σας;",
-  "chats.text": "Εισάγετε συνομιλίες από το WhatsApp ή το Telegram. Είναι κρυπτογραφημένες από άκρο σε άκρο και εμφανίζονται σε όλες τις συσκευές σας.",
+  "chats.text": "Εισάγετε συνομιλίες από WhatsApp, Telegram, Messenger, Instagram ή iMessage. Είναι κρυπτογραφημένες από άκρο σε άκρο και εμφανίζονται σε όλες τις συσκευές σας.",
   "step.name": "Όνομα",
   "done.open": "Άνοιγμα συνομιλιών",
   "name.title": "Πώς θέλετε να σας λένε οι άλλοι;",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ky: Translation<typeof en> = {
   "step.chats": "Импорт",
   "chats.title": "Чаттарыңызды импорттойсузбу?",
-  "chats.text": "WhatsApp же Telegram'дан чаттарды импорттоңуз. Алар башынан аягына чейин шифрленип, бардык түзмөктөрүңүздө көрүнөт.",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram же iMessage’дан чаттарды импорттоңуз. Алар башынан аягына чейин шифрленип, бардык түзмөктөрүңүздө көрүнөт.",
   "step.name": "Аты",
   "done.open": "Чаттарды ачуу",
   "name.title": "Адамдар сизди кантип атасын?",

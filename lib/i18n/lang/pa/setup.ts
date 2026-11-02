@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const pa: Translation<typeof en> = {
   "step.chats": "ਇੰਪੋਰਟ",
   "chats.title": "ਆਪਣੀਆਂ ਚੈਟਾਂ ਇੰਪੋਰਟ ਕਰਨੀਆਂ ਹਨ?",
-  "chats.text": "WhatsApp ਜਾਂ Telegram ਤੋਂ ਚੈਟਾਂ ਇੰਪੋਰਟ ਕਰੋ। ਇਹ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਦਿਖਦੀਆਂ ਹਨ।",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram ਜਾਂ iMessage ਤੋਂ ਚੈਟਾਂ ਇੰਪੋਰਟ ਕਰੋ। ਇਹ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਦਿਖਦੀਆਂ ਹਨ।",
   "step.name": "ਨਾਮ",
   "done.open": "ਚੈਟਾਂ ਖੋਲ੍ਹੋ",
   "name.title": "ਲੋਕ ਤੁਹਾਨੂੰ ਕੀ ਕਹਿ ਕੇ ਬੁਲਾਉਣ?",

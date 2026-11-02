@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const af: Translation<typeof en> = {
   "step.chats": "Voer in",
   "chats.title": "Wil jy jou klets invoer?",
-  "chats.text": "Voer klets in vanaf WhatsApp of Telegram. Hulle is end-tot-end geënkripteer en wys op al jou toestelle.",
+  "chats.text": "Voer klets in vanaf WhatsApp, Telegram, Messenger, Instagram of iMessage. Hulle is end-tot-end geënkripteer en wys op al jou toestelle.",
   "step.name": "Naam",
   "done.open": "Maak klets oop",
   "name.title": "Hoe moet mense u noem?",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const hi: Translation<typeof en> = {
   "step.chats": "इंपोर्ट",
   "chats.title": "अपनी चैट इंपोर्ट करें?",
-  "chats.text": "WhatsApp या Telegram से चैट इंपोर्ट करें। ये एंड-टू-एंड एन्क्रिप्टेड हैं और आपके सभी डिवाइस पर दिखती हैं।",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram या iMessage से चैट इंपोर्ट करें। ये एंड-टू-एंड एन्क्रिप्टेड हैं और आपके सभी डिवाइस पर दिखती हैं।",
   "step.name": "नाम",
   "done.open": "चैट खोलें",
   "name.title": "लोग आपको किस नाम से बुलाएँ?",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ur: Translation<typeof en> = {
   "step.chats": "درآمد",
   "chats.title": "کیا اپنی چیٹس لانی ہیں؟",
-  "chats.text": "WhatsApp یا Telegram سے چیٹس درآمد کریں۔ یہ اینڈ ٹو اینڈ انکرپٹڈ ہیں اور آپ کے تمام آلات پر دکھائی دیتی ہیں۔",
+  "chats.text": "WhatsApp، Telegram، Messenger، Instagram یا iMessage سے چیٹس درآمد کریں۔ یہ اینڈ ٹو اینڈ انکرپٹڈ ہیں اور آپ کے تمام آلات پر دکھائی دیتی ہیں۔",
   "step.name": "نام",
   "done.open": "چیٹس کھولیں",
   "name.title": "لوگ آپ کو کیا کہہ کر پکاریں؟",

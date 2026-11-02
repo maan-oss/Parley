@@ -6,7 +6,7 @@ import type { Messages } from "../types";
 export const en = {
   "step.chats": "Import",
   "chats.title": "Bring in your chats?",
-  "chats.text": "Import chats from WhatsApp or Telegram. They are end-to-end encrypted and show on all your devices.",
+  "chats.text": "Import chats from WhatsApp, Telegram, Messenger, Instagram or iMessage. They are end-to-end encrypted and show on all your devices.",
   "step.name": "Name",
   "done.open": "Open chats",
   "name.title": "What should people call you?",

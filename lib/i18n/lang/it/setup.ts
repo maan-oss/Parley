@@ -8,7 +8,7 @@ import type { en } from "../../ns/setup";
 export const it: Translation<typeof en> = {
   "step.chats": "Importa",
   "chats.title": "Vuoi importare le tue chat?",
-  "chats.text": "Importa chat da WhatsApp o Telegram. Sono crittografate end-to-end e compaiono su tutti i tuoi dispositivi.",
+  "chats.text": "Importa chat da WhatsApp, Telegram, Messenger, Instagram o iMessage. Sono crittografate end-to-end e compaiono su tutti i tuoi dispositivi.",
   "step.name": "Nome",
   "done.open": "Apri chat",
   "name.title": "Come devono chiamarLa le persone?",

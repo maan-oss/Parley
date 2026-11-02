@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const vi: Translation<typeof en> = {
   "step.chats": "Nhập",
   "chats.title": "Nhập trò chuyện của bạn?",
-  "chats.text": "Nhập cuộc trò chuyện từ WhatsApp hoặc Telegram. Chúng được mã hóa đầu cuối và hiển thị trên tất cả thiết bị của bạn.",
+  "chats.text": "Nhập cuộc trò chuyện từ WhatsApp, Telegram, Messenger, Instagram hoặc iMessage. Chúng được mã hóa đầu cuối và hiển thị trên tất cả thiết bị của bạn.",
   "step.name": "Tên",
   "done.open": "Mở trò chuyện",
   "name.title": "Mọi người nên gọi bạn là gì?",

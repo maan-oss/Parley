@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const th: Translation<typeof en> = {
   "step.chats": "นำเข้า",
   "chats.title": "นำแชทของคุณเข้ามาไหม",
-  "chats.text": "นำเข้าแชตจาก WhatsApp หรือ Telegram แชตเหล่านี้เข้ารหัสแบบ end-to-end และแสดงบนอุปกรณ์ทั้งหมดของคุณ",
+  "chats.text": "นำเข้าแชตจาก WhatsApp, Telegram, Messenger, Instagram หรือ iMessage แชตเหล่านี้เข้ารหัสแบบ end-to-end และแสดงบนอุปกรณ์ทั้งหมดของคุณ",
   "step.name": "ชื่อ",
   "done.open": "เปิดแชท",
   "name.title": "ให้คนอื่นเรียกคุณว่าอะไร",

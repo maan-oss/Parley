@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ha: Translation<typeof en> = {
   "step.chats": "Shigo da",
   "chats.title": "Kawo hirarrakinka?",
-  "chats.text": "Shigo da hirarraki daga WhatsApp ko Telegram. Ana rufe su daga ƙarshe zuwa ƙarshe kuma suna bayyana a kan dukkan na'urorinka.",
+  "chats.text": "Shigo da hirarraki daga WhatsApp, Telegram, Messenger, Instagram ko iMessage. Ana rufe su daga ƙarshe zuwa ƙarshe kuma suna bayyana a kan dukkan na'urorinka.",
   "step.name": "Suna",
   "done.open": "Buɗe hirori",
   "name.title": "Wane suna mutane za su kira ku?",

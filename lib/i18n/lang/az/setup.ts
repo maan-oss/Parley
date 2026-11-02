@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const az: Translation<typeof en> = {
   "step.chats": "İdxal",
   "chats.title": "Söhbətlərinizi gətirmək istəyirsiniz?",
-  "chats.text": "WhatsApp və ya Telegram-dan söhbətləri idxal edin. Onlar başdan-sona şifrələnir və bütün cihazlarınızda görünür.",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram və ya iMessage-dan söhbətləri idxal edin. Onlar başdan-sona şifrələnir və bütün cihazlarınızda görünür.",
   "step.name": "Ad",
   "done.open": "Söhbətləri açın",
   "name.title": "İnsanlar sizi necə çağırsın?",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const zhTW: Translation<typeof en> = {
   "step.chats": "匯入",
   "chats.title": "匯入您的聊天？",
-  "chats.text": "從 WhatsApp 或 Telegram 匯入對話。它們採用端到端加密，並會顯示在你的所有裝置上。",
+  "chats.text": "從 WhatsApp、Telegram、Messenger、Instagram 或 iMessage 匯入對話。它們採用端到端加密，並會顯示在你的所有裝置上。",
   "step.name": "名稱",
   "done.open": "開啟聊天",
   "name.title": "大家該怎麼稱呼你？",

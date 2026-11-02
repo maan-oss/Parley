@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ro: Translation<typeof en> = {
   "step.chats": "Import", // en
   "chats.title": "Aduci conversațiile tale?",
-  "chats.text": "Importă conversații din WhatsApp sau Telegram. Sunt criptate integral și apar pe toate dispozitivele tale.",
+  "chats.text": "Importă conversații din WhatsApp, Telegram, Messenger, Instagram sau iMessage. Sunt criptate integral și apar pe toate dispozitivele tale.",
   "step.name": "Nume",
   "done.open": "Deschideți conversațiile",
   "name.title": "Ce nume doriți să vadă ceilalți?",

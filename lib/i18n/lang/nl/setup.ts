@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const nl: Translation<typeof en> = {
   "step.chats": "Importeren",
   "chats.title": "Je chats importeren?",
-  "chats.text": "Importeer chats uit WhatsApp of Telegram. Ze zijn eind-tot-eind versleuteld en verschijnen op al je apparaten.",
+  "chats.text": "Importeer chats uit WhatsApp, Telegram, Messenger, Instagram of iMessage. Ze zijn eind-tot-eind versleuteld en verschijnen op al je apparaten.",
   "step.name": "Naam",
   "done.open": "Chats openen",
   "name.title": "Hoe moeten mensen u noemen?",

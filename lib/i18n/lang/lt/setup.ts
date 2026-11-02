@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const lt: Translation<typeof en> = {
   "step.chats": "Importas",
   "chats.title": "Importuoti savo pokalbius?",
-  "chats.text": "Importuokite pokalbius iš WhatsApp arba Telegram. Jie šifruojami visu kelių ir rodomi visuose jūsų įrenginiuose.",
+  "chats.text": "Importuokite pokalbius iš WhatsApp, Telegram, Messenger, Instagram arba iMessage. Jie šifruojami visu kelių ir rodomi visuose jūsų įrenginiuose.",
   "step.name": "Vardas",
   "done.open": "Atverti pokalbius",
   "name.title": "Kaip žmonės turėtų jus vadinti?",

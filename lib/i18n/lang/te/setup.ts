@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const te: Translation<typeof en> = {
   "step.chats": "దిగుమతి",
   "chats.title": "మీ చాట్‌లను తీసుకురావాలా?",
-  "chats.text": "WhatsApp లేదా Telegram నుండి చాట్‌లను దిగుమతి చేయండి. అవి ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడి మీ అన్ని పరికరాల్లో కనిపిస్తాయి.",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram లేదా iMessage నుండి చాట్‌లను దిగుమతి చేయండి. అవి ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడి మీ అన్ని పరికరాలలో కనిపిస్తాయి.",
   "step.name": "పేరు",
   "done.open": "చాట్‌లు తెరవండి",
   "name.title": "ప్రజలు మిమ్మల్ని ఏమని పిలవాలి?",

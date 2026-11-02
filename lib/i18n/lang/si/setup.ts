@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const si: Translation<typeof en> = {
   "step.chats": "ආයාත",
   "chats.title": "ඔබේ චැට් ගෙන එන්නද?",
-  "chats.text": "WhatsApp හෝ Telegram වෙතින් කථා ආයාත කරන්න. ඒවා අගින් අගටම සංකේතනය කර ඇති අතර ඔබේ සියලු උපාංගවල පෙන්වයි.",
+  "chats.text": "WhatsApp, Telegram, Messenger, Instagram හෝ iMessage වෙතින් කථා ආයාත කරන්න. ඒවා අගින් අගටම සංකේතනය කර ඇති අතර ඔබේ සියලු උපාංගවල පෙන්වයි.",
   "step.name": "නම",
   "done.open": "චැට් විවෘත කරන්න",
   "name.title": "මිනිසුන් ඔබව කුමක් ලෙස අමතන්නද?",

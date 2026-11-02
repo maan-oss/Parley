@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const uk: Translation<typeof en> = {
   "step.chats": "Імпорт",
   "chats.title": "Перенести ваші чати?",
-  "chats.text": "Імпортуйте чати з WhatsApp або Telegram. Вони шифруються наскрізно та відображаються на всіх ваших пристроях.",
+  "chats.text": "Імпортуйте чати з WhatsApp, Telegram, Messenger, Instagram або iMessage. Вони шифруються наскрізно та відображаються на всіх ваших пристроях.",
   "step.name": "Ім’я",
   "done.open": "Відкрити чати",
   "name.title": "Як до вас звертатися?",

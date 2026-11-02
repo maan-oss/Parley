@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const pt: Translation<typeof en> = {
   "step.chats": "Importar",
   "chats.title": "Trazer suas conversas?",
-  "chats.text": "Importe chats do WhatsApp ou do Telegram. Eles são criptografados de ponta a ponta e aparecem em todos os seus dispositivos.",
+  "chats.text": "Importe chats do WhatsApp, Telegram, Messenger, Instagram ou iMessage. Eles são criptografados de ponta a ponta e aparecem em todos os seus dispositivos.",
   "step.name": "Nome",
   "done.open": "Abrir conversas",
   "name.title": "Como as pessoas devem te chamar?",

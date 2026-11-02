@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const sq: Translation<typeof en> = {
   "step.chats": "Importo",
   "chats.title": "Të sjellim bisedat e tua?",
-  "chats.text": "Importo biseda nga WhatsApp ose Telegram. Janë të enkriptuara end-to-end dhe shfaqen në të gjitha pajisjet e tua.",
+  "chats.text": "Importo biseda nga WhatsApp, Telegram, Messenger, Instagram ose iMessage. Janë të enkriptuara end-to-end dhe shfaqen në të gjitha pajisjet e tua.",
   "step.name": "Emri",
   "done.open": "Hap bisedat",
   "name.title": "Si duhet t’ju thërrasin personat?",

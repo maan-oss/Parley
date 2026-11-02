@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const sv: Translation<typeof en> = {
   "step.chats": "Importera",
   "chats.title": "Ta med dina chattar?",
-  "chats.text": "Importera chattar från WhatsApp eller Telegram. De är krypterade från början till slut och visas på alla dina enheter.",
+  "chats.text": "Importera chattar från WhatsApp, Telegram, Messenger, Instagram eller iMessage. De är krypterade från början till slut och visas på alla dina enheter.",
   "step.name": "Namn",
   "done.open": "Öppna chattar",
   "name.title": "Vad ska personer kalla er?",

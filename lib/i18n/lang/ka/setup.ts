@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ka: Translation<typeof en> = {
   "step.chats": "იმპორტი",
   "chats.title": "შემოვიტანოთ თქვენი ჩატები?",
-  "chats.text": "შემოიტანეთ ჩატები WhatsApp-იდან ან Telegram-იდან. ისინი დაშიფრულია ბოლომდე და ჩანს თქვენს ყველა მოწყობილობაზე.",
+  "chats.text": "შემოიტანეთ ჩატები WhatsApp-იდან, Telegram-იდან, Messenger-იდან, Instagram-იდან ან iMessage-იდან. ისინი დაშიფრულია ბოლომდე და ჩანს თქვენს ყველა მოწყობილობაზე.",
   "step.name": "სახელი",
   "done.open": "ჩატების გახსნა",
   "name.title": "როგორ უნდა გიწოდონ?",

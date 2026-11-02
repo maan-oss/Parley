@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ga: Translation<typeof en> = {
   "step.chats": "Iompórtáil",
   "chats.title": "Tabhair do chomhráite isteach?",
-  "chats.text": "Iompórtáil comhráite ó WhatsApp nó Telegram. Tá siad criptithe ó cheann go ceann agus taispeántar ar do gach gléas iad.",
+  "chats.text": "Iompórtáil comhráite ó WhatsApp, Telegram, Messenger, Instagram nó iMessage. Tá siad criptithe ó cheann go ceann agus taispeántar ar do gach gléas iad.",
   "step.name": "Ainm",
   "done.open": "Oscail comhráite",
   "name.title": "Cad ba cheart do dhaoine a ghlaoch ort?",

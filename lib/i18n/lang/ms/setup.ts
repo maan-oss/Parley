@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ms: Translation<typeof en> = {
   "step.chats": "Import", // en
   "chats.title": "Import sembang anda?",
-  "chats.text": "Import sembang daripada WhatsApp atau Telegram. Ia disulitkan hujung ke hujung dan dipaparkan pada semua peranti anda.",
+  "chats.text": "Import sembang daripada WhatsApp, Telegram, Messenger, Instagram atau iMessage. Ia disulitkan hujung ke hujung dan dipaparkan pada semua peranti anda.",
   "step.name": "Nama",
   "done.open": "Buka sembang",
   "name.title": "Apa nama yang patut orang gunakan untuk memanggil anda?",

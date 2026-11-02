@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const fil: Translation<typeof en> = {
   "step.chats": "Pag-import",
   "chats.title": "Dalhin ang mga chat mo?",
-  "chats.text": "Mag-import ng chat mula sa WhatsApp o Telegram. Naka-end-to-end encrypt ang mga ito at lumalabas sa lahat ng iyong device.",
+  "chats.text": "Mag-import ng chat mula sa WhatsApp, Telegram, Messenger, Instagram o iMessage. Naka-end-to-end encrypt ang mga ito at lumalabas sa lahat ng iyong device.",
   "step.name": "Pangalan",
   "done.open": "Buksan ang mga chat",
   "name.title": "Ano ang dapat itawag sa iyo ng mga tao?",

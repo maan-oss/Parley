@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const rw: Translation<typeof en> = {
   "step.chats": "Injiza",
   "chats.title": "Wifuza kwinjiza ibiganiro byawe?",
-  "chats.text": "Shyiramo ibiganiro bivuye kuri WhatsApp cyangwa Telegram. Byarinzwe kuva ku ruhande rumwe kugeza ku rundi kandi byerekanwa ku bikoresho byawe byose.",
+  "chats.text": "Shyiramo ibiganiro bivuye kuri WhatsApp, Telegram, Messenger, Instagram cyangwa iMessage. Byarinzwe kuva ku ruhande rumwe kugeza ku rundi kandi byerekanwa ku bikoresho byawe byose.",
   "step.name": "Izina",
   "done.open": "Fungura ibiganiro",
   "name.title": "Abantu bakwite iki?",
