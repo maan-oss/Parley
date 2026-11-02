@@ -203,7 +203,10 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
   const reactionOf = (from: string) => [...group.reactions].reverse().find((r) => r.from === from);
   const names = members.map((id) => firstName(state.users[id]?.name ?? t("common.unknown")));
   const queue = handQueue(group.peers);
-  const place = (id: Id) => queue.findIndex((p) => p.id === id) + 1;
+  // Places in line count this person's own hand too, so everyone sees the same numbers: someone whose hand went up after
+  // yours is second on your screen as on theirs.
+  const line = [...queue.map((p) => ({ id: p.id, at: p.handAt ?? 0 })), ...(group.hand ? [{ id: state.me.id, at: group.handAt ?? 0 }] : [])].sort((a, b) => a.at - b.at);
+  const place = (id: Id) => line.findIndex((p) => p.id === id) + 1;
   // Raised hands first, in the order they went up, then everyone else in the order they came.
   const ordered = [...queue, ...group.peers.filter((p) => !p.hand)];
   const next = amAdmin ? queue[0] : undefined;
