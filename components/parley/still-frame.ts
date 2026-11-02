@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isAnimatedWebpHead } from "@/lib/stickers";
 
 // Power saving keeps an animated GIF still in the chat: its first frame, drawn once, in place of the animation, so the
 // phone isn't decoding frame after frame. Opening it in the viewer still plays it. Other pictures are left as they are.
@@ -10,9 +11,10 @@ const stills = new Map<string, Promise<string | undefined>>();
 
 async function firstFrame(src: string): Promise<string | undefined> {
   const blob = await (await fetch(src)).blob();
-  // "GIF8": a GIF by its first bytes, whatever type the copy was given.
-  const head = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
-  if (String.fromCharCode(...head) !== "GIF8") return undefined;
+  // "GIF8": a GIF by its first bytes, whatever type the copy was given. An animated WebP (a sticker made from a video)
+  // says so in its header.
+  const head = new Uint8Array(await blob.slice(0, 32).arrayBuffer());
+  if (String.fromCharCode(...head.slice(0, 4)) !== "GIF8" && !isAnimatedWebpHead(head)) return undefined;
   const frame = await createImageBitmap(blob);
   const canvas = document.createElement("canvas");
   canvas.width = frame.width;

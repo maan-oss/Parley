@@ -11,6 +11,19 @@
 // `name` is the sticker's key in the media namespace (media.sticker.name.<name>); `tags` are more English words the
 // sticker search matches, besides its name in the reader's language.
 
+// A sticker of one's own is this many pixels square (components/parley/sticker-maker.tsx).
+export const STICKER_SIDE = 512;
+
+// A clip sticker (a looping clip, where the browser couldn't write an animated WebP) is a square picture whose sticker is
+// the rounded square inside its edge; this is the part of it shown, as a CSS clip-path.
+export const CLIP_STICKER_SHAPE = "inset(4.3% round 20%)";
+
+// Whether a WebP moves: its VP8X header marks animation. `head` is the file's first 21 bytes or more.
+export function isAnimatedWebpHead(head: Uint8Array): boolean {
+  const tag = (at: number) => String.fromCharCode(head[at], head[at + 1], head[at + 2], head[at + 3]);
+  return head.length >= 21 && tag(0) === "RIFF" && tag(8) === "WEBP" && tag(12) === "VP8X" && (head[20] & 0x02) !== 0;
+}
+
 export interface PackSticker {
   id: string;
   name: string;
@@ -217,13 +230,14 @@ export function stickerSrc(id: string, still = false): string {
 }
 
 // The sticker a message shows: a built-in one by id (meta.sticker), one from before the packs by its emoji (meta.glyph),
-// or a picture of the sender's own (meta.src, an encrypted upload). Null when it's none of those.
-export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "custom"; src: string } | { kind: "glyph"; glyph: string };
+// or a picture of the sender's own (meta.src, an encrypted upload; `anim` when it moves, `clip` when it is a looping clip).
+// Null when it's none of those.
+export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
 
-export function stickerLook(meta: { sticker?: string; glyph?: string; src?: string }): StickerLook | null {
+export function stickerLook(meta: { sticker?: string; glyph?: string; src?: string; anim?: boolean; clip?: boolean }): StickerLook | null {
   const pack = packSticker(meta.sticker) ?? packStickerForGlyph(meta.glyph);
   if (pack) return { kind: "pack", sticker: pack };
-  if (meta.src) return { kind: "custom", src: meta.src };
+  if (meta.src) return { kind: "custom", src: meta.src, ...(meta.anim === true ? { anim: true } : {}), ...(meta.clip === true ? { clip: true } : {}) };
   // A built-in id this version doesn't ship still names its emoji.
   const glyph = meta.glyph || (meta.sticker && /^[0-9a-f]{2,6}(?:_[0-9a-f]{2,6}){0,7}$/.test(meta.sticker) ? stickerGlyph(meta.sticker) : "");
   return glyph ? { kind: "glyph", glyph } : null;

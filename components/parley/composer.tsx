@@ -52,11 +52,20 @@ import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMod
 import { useI18n } from "./i18n";
 import { useMemberTags } from "./member-tags";
 import { SPEECH_LANG } from "./transcript";
-import { useFeatures } from "./features";
-import { StickerMaker, STICKER_SIDE } from "./sticker-maker";
 import type { StickerPick } from "./sticker-panel";
+import type { MadeSticker } from "./sticker-maker";
+import type { GifSend } from "./gif-panel";
+import type { MadeGifClip } from "./gif-maker";
 import { armNext, armText, placeOrigin, textOrigin } from "@/lib/send-flight";
-import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef } from "@/lib/sticker-store";
+import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef, stickerFlags } from "@/lib/sticker-store";
+import { STICKER_SIDE } from "@/lib/stickers";
+import { GIF_MAX_SECONDS } from "@/lib/gifs";
+import { addOwnGif, noteGifSent } from "@/lib/gif-store";
+
+// The sticker maker, Make a GIF and the pack sheet load when they first open, so the composer doesn't carry them.
+const StickerMaker = dynamic(() => import("./sticker-maker").then((m) => m.StickerMaker), { ssr: false });
+const GifMaker = dynamic(() => import("./gif-maker").then((m) => m.GifMaker), { ssr: false });
+const StickerPackSheet = dynamic(() => import("./sticker-pack-sheet").then((m) => m.StickerPackSheet), { ssr: false });
 
 // A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
 // (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken, less its
@@ -328,9 +337,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const [editor, setEditor] = useState<{ file: File; viewOnce: boolean; seed: string } | null>(null);
   // Videos chosen in the gallery, each shown before it goes (VideoSend), one after another. `src` is the clip's preview.
   const [clips, setClips] = useState<{ id: string; file: File; src: string }[]>([]);
-  // The sticker maker, for the photo chosen from the Stickers tab's Create tile.
+  // The sticker maker, for the photo, video or GIF chosen from the Stickers tab's Create tile.
   const [stickerPhoto, setStickerPhoto] = useState<File | null>(null);
-  const { gifs } = useFeatures();
+  // Make a GIF, for the video chosen from the GIF tab's tile.
+  const [gifVideo, setGifVideo] = useState<File | null>(null);
+  // The sheet that sends Your stickers as one pack.
+  const [packOpen, setPackOpen] = useState(false);
+  // Those three sheets stay mounted once opened, so they can slide away when they close.
+  const [sheetsUsed, setSheetsUsed] = useState({ maker: false, gif: false, pack: false });
+  if ((stickerPhoto && !sheetsUsed.maker) || (gifVideo && !sheetsUsed.gif) || (packOpen && !sheetsUsed.pack)) {
+    setSheetsUsed({ maker: sheetsUsed.maker || !!stickerPhoto, gif: sheetsUsed.gif || !!gifVideo, pack: sheetsUsed.pack || packOpen });
+  }
   // The photo tray: several photos chosen at once, before they go (PhotoTray).
   const [tray, setTray] = useState<TrayPhoto[] | null>(null);
   // The @ list in a group: where the "@" is, what has been typed after it, and which row is picked.
@@ -1017,9 +1034,26 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // standard quality it is made smaller before it goes, and in HD too when it's larger than HD (lib/media/video-plan.ts); a
   // clip this browser can't make smaller goes as it is. A view once clip: 12 MB once made, and no still frame or caption.
   // A clip this browser can't read still goes, without a still.
-  const sendVideo = async (f: File, viewOnce: boolean, caption: string, quality: MediaQuality) => {
+  const sendVideo = async (f: File, viewOnce: boolean, caption: string, quality: MediaQuality, gif = false) => {
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: sizeLimit }));
     const cap = viewOnce ? undefined : caption.trim() || undefined;
+    if (gif) {
+      // The GIF switch (six seconds or less): the clip goes as a GIF, made silent and small first (lib/media/gif-clip.ts).
+      let shape: { w: number; h: number; duration: number; thumb?: string } | null = null;
+      try {
+        const g = await grabFrame(f);
+        shape = { w: g.w, h: g.h, duration: g.duration, thumb: tinyThumb(g.canvas, g.canvas.width, g.canvas.height) };
+      } catch {
+        shape = null;
+      }
+      const end = Math.min(shape?.duration ?? GIF_MAX_SECONDS, GIF_MAX_SECONDS);
+      sendGifClip({ blob: f, w: shape?.w ?? 16, h: shape?.h ?? 9, thumb: shape?.thumb }, cap, async (signal, report) => {
+        const { makeGifClip } = await import("@/lib/media/gif-clip");
+        const made = await makeGifClip(f, { start: 0, end }, { signal, onProgress: report });
+        return made ? { blob: made.blob, w: made.width, h: made.height } : null;
+      });
+      return;
+    }
     let frame: { blob: Blob; w: number; h: number; duration: number; thumb?: string } | null = null;
     try {
       await primeImageFormats();
@@ -1158,15 +1192,84 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
+  // ----- GIFs -----
+
+  // A GIF goes as sealed media, the way a video does (lib/e2e/media.ts): its file is read here (through Parley's GIF proxy,
+  // or from Your GIFs), sealed and uploaded, and the message carries its key. So the people it goes to fetch it from
+  // Parley, sealed, and never from GIPHY, and the server sees a video or a photo. A clip goes as kind video and a WebP or
+  // GIF picture as kind image; both are marked gif inside the sealed payload, so they loop silently in the chat.
+  const sendGif = (gif: GifSend) => {
+    setPanel(null);
+    const kind = gif.type.startsWith("video/") ? "video" : "image";
+    const meta = { w: gif.w, h: gif.h, gif: true, ...(gif.thumb ? { thumb: gif.thumb } : {}) };
+    sendFiles({ kind, body: "", meta: { src: gif.src, ...meta }, replyToId: reply }, async (report, signal) => {
+      let file: Blob;
+      try {
+        file = await gif.load(signal);
+      } catch {
+        return signal.aborted ? failure("media.uploadCancelled") : failure("media.gifNotLoaded");
+      }
+      // A new copy of the bytes each time, so each send is its own upload.
+      const blob = new Blob([file], { type: file.type || gif.type });
+      const id = mediaIdFor(blob);
+      const res = await uploadMessageBlob(id, blob, { signal, onProgress: report });
+      if (!res.ok) return res;
+      void noteGifSent({ id: gif.keepAs, blob: file, w: gif.w, h: gif.h, thumb: gif.thumb });
+      return { ok: true, meta: { src: `/media/${id}`, ...meta } };
+    });
+  };
+
+  // A clip that goes as a GIF: from Make a GIF (already made) or from the video send screen's GIF switch (made silent and
+  // small here first, `prepare`, while the ring fills its first half). A browser that can't make it sends the clip as the
+  // ordinary video it is, sound and all, rather than a "GIF" that still carries its sound. It shows at once from this device.
+  const sendGifClip = (
+    base: { blob: Blob; w: number; h: number; thumb?: string },
+    caption?: string,
+    prepare?: (signal: AbortSignal, report: (fraction: number) => void) => Promise<{ blob: Blob; w: number; h: number } | null>,
+    keep?: (made: { blob: Blob; w: number; h: number }) => void,
+  ) => {
+    const src = URL.createObjectURL(base.blob);
+    const meta = (w: number, h: number, gif: boolean) => ({ w, h, ...(gif ? { gif: true } : {}), ...(base.thumb ? { thumb: base.thumb } : {}), ...(caption ? { caption } : {}) });
+    let made: { blob: Blob; w: number; h: number; gif: boolean } | undefined = prepare ? undefined : { ...base, gif: true };
+    sendFiles(
+      { kind: "video", body: "", meta: { src, ...meta(base.w, base.h, true) }, replyToId: reply },
+      async (report, signal) => {
+        const prep = prepare ? PREPARE_SHARE : 0;
+        if (!made) {
+          const out = await prepare!(signal, (p) => report(p * prep, "preparing"));
+          if (signal.aborted) return failure("media.uploadCancelled");
+          made = out ? { ...out, gif: true } : { ...base, gif: false };
+        }
+        const file = made.blob;
+        const id = mediaIdFor(file);
+        const res = await uploadMessageBlob(id, file, { signal, onProgress: (p) => report(prep + (1 - prep) * p) });
+        if (!res.ok) return res;
+        if (made.gif) keep?.(made);
+        return { ok: true, meta: { src: `/media/${id}`, ...meta(made.w, made.h, made.gif) } };
+      },
+      () => URL.revokeObjectURL(src),
+    );
+  };
+
+  // Make a GIF: the clip it made goes, and is kept under Made by you.
+  const sendMadeGif = (gif: MadeGifClip) => {
+    setGifVideo(null);
+    sendGifClip({ blob: gif.blob, w: gif.w, h: gif.h, thumb: gif.thumb }, undefined, undefined, (made) => {
+      void addOwnGif({ blob: made.blob, w: made.w, h: made.h, thumb: gif.thumb }).then((id) => noteGifSent({ id, blob: made.blob, w: made.w, h: made.h, thumb: gif.thumb }));
+    });
+  };
+  const gifInput = useRef<HTMLInputElement>(null);
+
   // ----- Stickers -----
 
   // A built-in sticker goes as its id alone (lib/stickers.ts), sealed like any message. A picture sticker (one made here,
-  // or someone's kept as a favourite) goes the way a photo does: sealed and uploaded, then the message points at it. A
-  // new copy of the bytes each time, so each send is its own upload.
-  const sendPictureSticker = (picture: Blob) => {
+  // or someone's kept as a favourite) goes the way a photo does: sealed and uploaded, then the message points at it. One
+  // that moves says so in its sealed payload: `anim` for an animated WebP, `clip` for a looping clip. A new copy of the
+  // bytes each time, so each send is its own upload.
+  const sendPictureSticker = (picture: Blob, flags: { anim?: boolean; clip?: boolean }) => {
     const blob = new Blob([picture], { type: picture.type || "image/webp" });
     const preview = URL.createObjectURL(blob);
-    const size = { w: STICKER_SIDE, h: STICKER_SIDE };
+    const size = { w: STICKER_SIDE, h: STICKER_SIDE, ...(flags.anim ? { anim: true } : {}), ...(flags.clip ? { clip: true } : {}) };
     sendFiles(
       { kind: "sticker", meta: { src: preview, ...size }, replyToId: reply },
       async (report, signal) => {
@@ -1187,15 +1290,55 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     }
     const picture = pictureBlob(pick.id);
     if (!picture) return;
-    sendPictureSticker(picture);
+    void stickerFlags(picture).then((flags) => sendPictureSticker(picture, flags));
     noteStickerSent(pictureRef(pick.id));
   };
-  // A sticker made from a photo is kept under Your stickers, then sent.
-  const sendMadeSticker = async (blob: Blob) => {
+  // A sticker made here (from a photo, a video or a GIF) is kept under Your stickers, then sent.
+  const sendMadeSticker = async (made: MadeSticker) => {
     setStickerPhoto(null);
-    sendPictureSticker(blob);
-    const id = await addOwnSticker(blob).catch(() => null);
+    sendPictureSticker(made.blob, made);
+    const id = await addOwnSticker(made.blob).catch(() => null);
     if (id) noteStickerSent(pictureRef(id));
+  };
+  // Your stickers, as one pack (sticker-pack-sheet.tsx): each sticker sealed and uploaded as its own file, and one sticker
+  // message carrying them all, with the pack's name inside the sealed payload. The other side adds them with one tap.
+  const sendStickerPack = (picked: Blob[], name: string) => {
+    setPackOpen(false);
+    if (!picked.length) return;
+    const blobs = picked.map((b) => new Blob([b], { type: b.type || "image/webp" }));
+    const previews = blobs.map((b) => URL.createObjectURL(b));
+    const size = { w: STICKER_SIDE, h: STICKER_SIDE };
+    const clips = blobs.map((b, i) => (b.type.startsWith("video/") ? i : -1)).filter((i) => i >= 0);
+    const pack = (anim: number[]) => ({ name, ...(clips.length ? { clips } : {}), ...(anim.length ? { anim } : {}) });
+    sendFiles(
+      { kind: "sticker", body: "", meta: { items: previews.map((src) => ({ src, ...size })), stickerPack: pack([]) }, replyToId: reply },
+      async (report, signal) => {
+        const done = new Array<number>(blobs.length).fill(0);
+        const flags = await Promise.all(blobs.map((b) => stickerFlags(b)));
+        let problem: Failure | null = null;
+        const items = await mapLimit(blobs, 3, async (blob, i) => {
+          if (signal.aborted || problem) return null;
+          const id = mediaIdFor(blob);
+          const res = await uploadMessageBlob(id, blob, {
+            signal,
+            onProgress: (p) => {
+              done[i] = p;
+              report(done.reduce((a, b) => a + b, 0) / blobs.length);
+            },
+          });
+          if (!res.ok) {
+            problem ??= res;
+            return null;
+          }
+          return { src: `/media/${id}`, ...size };
+        });
+        if (signal.aborted) return failure("media.uploadCancelled");
+        if (problem || items.some((x) => !x)) return problem ?? failure("media.uploadFailed");
+        const anim = flags.map((f, i) => (f.anim ? i : -1)).filter((i) => i >= 0);
+        return { ok: true, meta: { items: items as AlbumItem[], stickerPack: pack(anim) } };
+      },
+      () => previews.forEach((u) => URL.revokeObjectURL(u)),
+    );
   };
   const stickerInput = useRef<HTMLInputElement>(null);
 
@@ -1284,15 +1427,31 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       <input
         ref={stickerInput}
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         className="hidden"
         data-sticker-input
         onChange={(e) => {
           const f = e.target.files?.[0];
           e.target.value = "";
           if (!f) return;
-          if (!f.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
+          if (!f.type.startsWith("image/") && !f.type.startsWith("video/")) return toast(t("errors.media.choosePhoto"));
+          if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
           setStickerPhoto(f);
+        }}
+      />
+      <input
+        ref={gifInput}
+        type="file"
+        accept="video/*"
+        className="hidden"
+        data-gif-input
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          if (!f.type.startsWith("video/")) return toast(t("errors.media.videoUnreadable"));
+          if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: sizeLimit }));
+          setGifVideo(f);
         }}
       />
       {/* While a video message records: the camera, large and round over the chat (under this dock). */}
@@ -1592,15 +1751,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   setPanel(null);
                   stickerInput.current?.click();
                 }}
-                onGif={
-                  gifs
-                    ? (gif) => {
+                onSharePack={
+                  broadcast
+                    ? undefined
+                    : () => {
                         setPanel(null);
-                        sendTo({ kind: "image", body: "", meta: { src: gif.src, w: gif.w, h: gif.h }, replyToId: reply });
-                        onCancelReply();
+                        setPackOpen(true);
                       }
-                    : undefined
                 }
+                onGif={sendGif}
+                onMakeGif={() => {
+                  setPanel(null);
+                  gifInput.current?.click();
+                }}
               />
             </div>
           </MorphPanel>
@@ -1891,7 +2054,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
-      <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(blob) => void sendMadeSticker(blob)} />
+      {sheetsUsed.maker && <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(made) => void sendMadeSticker(made)} />}
+      {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}
+      {sheetsUsed.pack && <StickerPackSheet open={packOpen} onClose={() => setPackOpen(false)} onSend={sendStickerPack} />}
       <AnimatePresence>
         {tray && (
           <PhotoTray
@@ -1954,8 +2119,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             initialQuality={state.settings.mediaQuality}
             onTooBigForViewOnce={() => toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }))}
             onCancel={nextClip}
-            onSend={({ caption: words, viewOnce, quality }) => {
-              void sendVideo(clips[0].file, viewOnce, words, quality);
+            gifMax={GIF_MAX_SECONDS}
+            onSend={({ caption: words, viewOnce, quality, gif }) => {
+              void sendVideo(clips[0].file, viewOnce, words, quality, gif);
               nextClip();
             }}
           />

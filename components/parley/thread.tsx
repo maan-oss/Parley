@@ -25,6 +25,8 @@ import { RemindMessageSheet, reminderWhen } from "./reminders";
 import { reminderOf } from "./reminder-store";
 import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
+import { favouriteChatGif, gifIdOf, isGifFavourite } from "@/lib/gif-store";
+import { isGif } from "@/lib/gifs";
 import { isFlying } from "@/lib/send-flight";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
@@ -973,6 +975,18 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           void favouriteSticker(m.meta, !fav).then((ok) =>
             toast(ok ? (fav ? t("thread.sticker.unfavourited") : t("thread.sticker.favourited")) : t("thread.sticker.favouriteFailed")),
           ),
+      });
+    }
+    // A GIF can go under Your GIFs in the GIF tab, kept on this device (lib/gif-store.ts).
+    const gifId = isGif(m) && !outbox[m.id] && !m.meta.viewOnce ? gifIdOf(m.meta) : null;
+    if (gifId) {
+      const fav = isGifFavourite(gifId);
+      items.push({
+        key: "favouriteGif",
+        label: fav ? t("thread.gif.removeFavourite") : t("thread.gif.addFavourite"),
+        icon: fav ? HeartOff : Heart,
+        onSelect: () =>
+          void favouriteChatGif(m.meta, !fav).then((ok) => toast(ok ? (fav ? t("thread.gif.unfavourited") : t("thread.gif.favourited")) : t("thread.gif.favouriteFailed"))),
       });
     }
     if (!chat.exited) {

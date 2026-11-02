@@ -18,6 +18,7 @@ import { AppLockGate } from "@/components/parley/app-lock-gate";
 import { CallbackReminders } from "@/components/parley/call-reminder-cards";
 import { DueReminders } from "@/components/parley/reminder-cards";
 import { FeaturesProvider } from "@/components/parley/features";
+import { giphyOn } from "@/lib/server/giphy";
 
 export const instant = false;
 
@@ -46,7 +47,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       {/* Starts reading the copy before the page's code has loaded, so it is ready when the app first draws. */}
       {fromDevice && <script id="parley-shell" dangerouslySetInnerHTML={{ __html: DEVICE_COPY_SCRIPT }} />}
       <AppProvider initial={state} expect={userId}>
-        <FeaturesProvider value={{ gifs: !!process.env.GIPHY_API_KEY }}>
+        <FeaturesProvider value={{ giphy: giphyOn() }}>
           <AppLockGate>
             <AppShell>{children}</AppShell>
           </AppLockGate>

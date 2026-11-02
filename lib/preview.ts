@@ -2,6 +2,7 @@ import { DEFAULT_LANG, t, type Lang } from "./i18n";
 import { plainMarks } from "./format-text";
 import { systemText } from "./notices";
 import { isVideoNote } from "./message-meta";
+import { isGif, isStickerPack } from "./gifs";
 import { paymentLine } from "./pay-text";
 import type { Message } from "./types";
 
@@ -15,16 +16,17 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
       if (m.meta.statusMention) return t(lang, "thread.preview.statusMention");
       return plainMarks(m.body.trim().slice(0, 200)) || t(lang, "thread.preview.message");
     case "image":
-      return m.meta.viewOnce ? t(lang, "media.viewOnce.photoTitle") : t(lang, "thread.preview.photo");
+      // A GIF's mark is sealed: an open tab says "GIF", the server's push says "Photo".
+      return m.meta.viewOnce ? t(lang, "media.viewOnce.photoTitle") : isGif(m) ? t(lang, "thread.preview.gif") : t(lang, "thread.preview.photo");
     case "album":
       return t(lang, "thread.preview.photos", { count: m.meta.items?.length ?? 0 });
     case "video":
       if (m.meta.viewOnce) return t(lang, "media.viewOnce.videoTitle");
-      return isVideoNote(m) ? t(lang, "thread.preview.videoNote") : t(lang, "thread.preview.video");
+      return isVideoNote(m) ? t(lang, "thread.preview.videoNote") : isGif(m) ? t(lang, "thread.preview.gif") : t(lang, "thread.preview.video");
     case "voice":
       return t(lang, "thread.preview.voice");
     case "sticker":
-      return t(lang, "thread.preview.sticker");
+      return isStickerPack(m) ? t(lang, "thread.preview.stickerPack") : t(lang, "thread.preview.sticker");
     case "document":
       return t(lang, "thread.preview.document");
     case "location":

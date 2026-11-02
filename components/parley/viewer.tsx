@@ -23,6 +23,8 @@ export interface ViewerItem {
   sub?: string;
   // A video plays here with the viewer's own controls; its still frame shows until it starts.
   kind?: "image" | "video";
+  // A GIF (lib/gifs.ts): it plays on a loop, silent, as it does in the chat.
+  gif?: boolean;
   // A motion photo's clip: it plays over the photo once when the photo comes up, and again from the Motion button.
   motion?: string;
   poster?: string;
@@ -989,6 +991,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                         poster={item.poster}
                         autoPlay
                         playsInline
+                        loop={item.gif}
+                        muted={item.gif}
                         preload="metadata"
                         disablePictureInPicture
                         controlsList="nodownload noplaybackrate"

@@ -2,29 +2,25 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import { saveGif, searchGifs, type GifResult } from "@/app/actions";
-import { useApp } from "./provider";
-import { Spinner, spring } from "./ui";
+import { spring } from "./ui";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
+import { useFeatures } from "./features";
 import type { Key } from "@/lib/i18n";
+import type { GifSend } from "./gif-panel";
 
 // The tab and mode highlights glide in a fraction of a second, so switching never feels slow.
 const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as const;
 
 // The emoji, GIF and sticker panel (the composer, reactions, status). Kept apart from the other pickers, so a screen that
-// only needs a sheet or a contact list doesn't load the emoji, the sticker packs and GIF search.
-
-interface GifPick {
-  src: string;
-  w: number;
-  h: number;
-}
+// only needs a sheet or a contact list doesn't load the emoji, the sticker packs and GIF search. The GIF tab's own code
+// loads the first time it opens (gif-panel.tsx).
+const GifPanel = lazy(() => import("./gif-panel").then((m) => ({ default: m.GifPanel })));
 
 // What the emoji picker remembers in this browser: the tab it was last on, the emoji used lately and the skin
 // tone. Per-viewer conveniences only, so a browser that won't store them simply starts fresh.
@@ -96,24 +92,31 @@ const CATEGORY_NAMES: Record<EmojiCategory | "recent", Key> = {
 
 // Emoji, GIFs and stickers in one panel, as in WhatsApp. Emoji: a search, the ones used lately, a skin tone, and
 // the categories in one scrolling list that the bar along the top follows and jumps through. Stickers: see
-// sticker-panel.tsx. GIFs and stickers get their tabs only where they can be sent, and GIFs only when this server
-// can search GIPHY. The panel keeps its tab between openings. Picking an emoji doesn't take the focus from the
+// sticker-panel.tsx. GIFs and stickers get their tabs only where they can be sent. The GIF tab works on any server: its
+// search needs GIPHY on the server, and the person's own GIFs need nothing (gif-panel.tsx). The panel keeps its tab
+// between openings. Picking an emoji doesn't take the focus from the
 // message box, so several can go in one after another.
 export function EmojiPanel({
   onPick,
   onGif,
+  onMakeGif,
   onSticker,
   onCreateSticker,
+  onSharePack,
   surface = true,
 }: {
   onPick: (emoji: string) => void;
-  onGif?: (gif: GifPick) => void;
+  onGif?: (gif: GifSend) => void;
+  onMakeGif?: () => void;
   onSticker?: (pick: StickerPick) => void;
   onCreateSticker?: () => void;
+  // Sends Your stickers to the chat as one pack (sticker-pack.tsx).
+  onSharePack?: () => void;
   // Off where the panel sits on a card of its own (the composer's, which grows out of the emoji button).
   surface?: boolean;
 }) {
   const { t, dir } = useI18n();
+  const { giphy } = useFeatures();
   const tabs: PickerTab[] = ["emoji", ...(onGif ? (["gif"] as const) : []), ...(onSticker ? (["stickers"] as const) : [])];
   const [tab, setTabState] = useState<PickerTab>(() => {
     const saved = (memory.tab ?? readStore(PICKER_TAB)) as PickerTab | null;
@@ -184,9 +187,11 @@ export function EmojiPanel({
                   (k === "emoji" ? (
                     <EmojiGrid onPick={onPick} />
                   ) : k === "gif" && onGif ? (
-                    <GifPanel onPick={onGif} />
+                    <Suspense fallback={null}>
+                      <GifPanel giphy={giphy} onPick={onGif} onMake={() => onMakeGif?.()} />
+                    </Suspense>
                   ) : k === "stickers" && onSticker ? (
-                    <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
+                    <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} onSharePack={onSharePack} />
                   ) : null)}
               </div>
             );
@@ -409,74 +414,6 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
         {grid}
       </div>
-    </div>
-  );
-}
-
-// The GIF results already fetched, by search, for this page: opening the tab again shows the last ones at once.
-const gifsFetched = new Map<string, { configured: boolean; gifs: GifResult[] }>();
-
-// Search GIPHY. The tab is there only when the server has a GIPHY_API_KEY (components/parley/features.tsx).
-function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
-  const { toast } = useApp();
-  const { t, errorText } = useI18n();
-  const [q, setQ] = useState("");
-  const [found, setFound] = useState<{ key: string; configured: boolean; gifs: GifResult[] } | null>(() => {
-    const last = gifsFetched.get("");
-    return last ? { key: "", ...last } : null;
-  });
-  const [sending, setSending] = useState<string | null>(null);
-  const query = q.trim();
-
-  useEffect(() => {
-    let alive = true;
-    const timer = window.setTimeout(() => {
-      void searchGifs(query).then((r) => {
-        if (gifsFetched.size > 30) gifsFetched.clear();
-        gifsFetched.set(query, r);
-        if (alive) setFound({ key: query, ...r });
-      });
-    }, query ? 300 : 0);
-    return () => {
-      alive = false;
-      window.clearTimeout(timer);
-    };
-  }, [query]);
-
-  const current = found && found.key === query ? found : null;
-  const pick = async (gif: GifResult) => {
-    setSending(gif.id);
-    const res = await saveGif(gif.url);
-    setSending(null);
-    if (!res.ok) return toast(errorText(res));
-    onPick({ src: res.src, w: gif.w, h: gif.h });
-  };
-
-  return (
-    <div className="flex h-full flex-col gap-2 p-2">
-      <label className="flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
-        <Search size={15} className="shrink-0 text-muted-foreground" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("thread.gif.search")} aria-label={t("thread.gif.search")} className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground" />
-      </label>
-      {/* While the results come, the area is simply empty: no placeholder pulses on open. */}
-      {!current ? (
-        <div className="flex-1" aria-busy="true">
-          <span className="sr-only">{t("common.loading")}</span>
-        </div>
-      ) : current.gifs.length === 0 ? (
-        <p className="grid flex-1 place-items-center px-2 text-center text-[13.5px] text-muted-foreground">{t("thread.gif.none")}</p>
-      ) : (
-        <div className="grid flex-1 auto-rows-[92px] grid-cols-3 gap-1.5 overflow-y-auto overscroll-contain md:grid-cols-4">
-          {current.gifs.map((g) => (
-            <button key={g.id} type="button" data-flight-tile disabled={!!sending} onClick={() => void pick(g)} className="relative overflow-hidden rounded-[12px] bg-foreground/[0.05] transition-transform active:scale-95 disabled:opacity-60" aria-label={t("thread.gif.send")}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={g.preview} alt="" loading="lazy" className="size-full object-cover" />
-              {sending === g.id && <span className="absolute inset-0 grid place-items-center bg-black/35 text-white"><Spinner size={20} /></span>}
-            </button>
-          ))}
-        </div>
-      )}
-      <p className="px-1 text-[11px] text-muted-foreground">{t("thread.gif.powered")}</p>
     </div>
   );
 }

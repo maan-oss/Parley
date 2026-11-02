@@ -6,7 +6,7 @@ import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
-import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
@@ -20,7 +20,9 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { hueGradient } from "@/lib/hues";
-import { StickerArt, stickerName } from "./sticker-art";
+import { OwnSticker, StickerArt, stickerName } from "./sticker-art";
+import { addPack, packAddedFrom, subscribeShelf } from "@/lib/sticker-store";
+import { isGif, isStickerPack } from "@/lib/gifs";
 import { stickerLook, stickerSrc } from "@/lib/stickers";
 import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
@@ -73,11 +75,11 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
       if (m.meta.statusMention) return t("thread.preview.statusMention");
       return plainMarks(m.body);
     case "image":
-      return t("thread.preview.photo");
+      return m.meta.gif ? t("thread.preview.gif") : t("thread.preview.photo");
     case "album":
       return t("thread.preview.photos", { count: m.meta.items?.length ?? 0 });
     case "video":
-      return isVideoNote(m) ? t("thread.preview.videoNote") : t("thread.preview.video");
+      return isVideoNote(m) ? t("thread.preview.videoNote") : isGif(m) ? t("thread.preview.gif") : t("thread.preview.video");
     case "document":
       return m.meta.name || t("thread.preview.document");
     case "voice":
@@ -95,7 +97,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "location":
       return t("thread.preview.location");
     case "sticker":
-      return t("thread.preview.sticker");
+      return isStickerPack(m) ? t("thread.preview.stickerPack") : t("thread.preview.sticker");
     default:
       return "";
   }
@@ -120,7 +122,7 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
     return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
   }
   if (m.kind === "video" && m.meta.src) {
-    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub }];
+    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub, ...(isGif(m) ? { gif: true } : {}) }];
   }
   if (m.kind === "image" && m.meta.src) {
     return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub, ...(typeof m.meta.motionClip === "string" ? { motion: m.meta.motionClip } : {}) }];
@@ -292,7 +294,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const asked = m.kind === "text" ? readProductCard(m.meta.product) : null;
   const emoji = emojiCount(m);
   const jumbo = emoji > 0 && emoji <= 3 ? emoji : 0;
-  const bare = m.kind === "sticker" || jumbo > 0;
+  const bare = (m.kind === "sticker" && !isStickerPack(m)) || jumbo > 0;
   // A message deleted for everyone is only a line saying so: nothing to press, react to or open a menu on.
   const inert = m.deleted;
   const press = useLongPress((x0, y0) => onFocus(x0, y0, true, bubbleRef.current), desktop || picking || inert);
@@ -1063,7 +1065,12 @@ function Content({
           mine={mine}
           tail={tail}
           header={hasHeader ? header : null}
-          media={<PhotoMedia m={m} items={items} mine={mine} onOpen={open} />}
+          media={
+            <>
+              <PhotoMedia m={m} items={items} mine={mine} onOpen={open} />
+              {m.meta.gif && <GifBadge />}
+            </>
+          }
           veil={<UploadVeil label={m.kind === "album" ? t("media.sending.photos", { count: items.length }) : undefined} />}
         />
       );
@@ -1073,6 +1080,7 @@ function Content({
       if (m.meta.viewOnce) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
       // A video message is round and stands on its own, with no bubble (video-note.tsx).
       if (isVideoNote(m)) return <VideoNoteBubble m={m} mine={mine} header={hasHeader ? header : null} stamp={<Stamp m={m} mine={mine} pill />} veil={<UploadVeil />} />;
+      if (isGif(m)) return <MediaFrame m={m} mine={mine} tail={tail} header={hasHeader ? header : null} media={<GifClip m={m} mine={mine} onOpen={() => onOpenMedia(mediaItems(m, senderName, lang), 0)} />} veil={<UploadVeil />} />;
       return <MediaFrame m={m} mine={mine} tail={tail} header={hasHeader ? header : null} media={<VideoClip m={m} mine={mine} onOpen={() => onOpenMedia(mediaItems(m, senderName, lang), 0)} />} veil={<UploadVeil />} />;
     }
 
@@ -1124,6 +1132,7 @@ function Content({
       );
 
     case "sticker":
+      if (isStickerPack(m)) return <StickerPackMessage m={m} mine={mine} tail={tail} header={hasHeader ? header : null} />;
       return <StickerMessage m={m} mine={mine} header={hasHeader ? header : null} />;
 
     case "product":
@@ -1287,10 +1296,151 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
   );
 }
 
-// The picture a reply's quote shows for a sticker: a built-in one's first frame, or the sender's own picture.
+// The picture a reply's quote shows for a sticker: a built-in one's first frame, the sender's own picture, or a pack's
+// first sticker. A clip sticker has no picture to show.
 function stickerThumb(m: Message): string | null {
+  if (isStickerPack(m)) return m.meta.stickerPack?.clips?.includes(0) ? null : (m.meta.items?.[0]?.src ?? null);
   const look = stickerLook(m.meta);
-  return look?.kind === "pack" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" ? look.src : null;
+  return look?.kind === "pack" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" && !look.clip ? look.src : null;
+}
+
+// A pack of stickers sent together (lib/gifs.ts, isStickerPack), as a card: its first six stickers, its name and how many,
+// and Add to your stickers, which keeps them all on this device (lib/sticker-store.ts, addPack); they then show in the
+// Stickers tab under the pack's name. Its stickers load as photos do (auto-download), so a stranger's waits for a tap.
+function StickerPackMessage({ m, mine, tail, header }: { m: Message; mine: boolean; tail: boolean; header: ReactNode }) {
+  const { t } = useI18n();
+  const { toast } = useApp();
+  const gate = useMediaGate(m, mine, "photos");
+  const out = useOutgoing();
+  const added = useSyncExternalStore(subscribeShelf, () => packAddedFrom(m.id), () => false);
+  const [adding, setAdding] = useState(false);
+  const items = m.meta.items ?? [];
+  const pack = m.meta.stickerPack ?? { name: "" };
+  const clips = new Set(pack.clips ?? []);
+  const anim = new Set(pack.anim ?? []);
+  const add = async () => {
+    if (!gate.show) return gate.load();
+    setAdding(true);
+    const ok = await addPack(m.id, pack.name, items.map((i) => i.src));
+    setAdding(false);
+    toast(ok ? t("thread.stickerPack.added") : t("thread.stickerPack.addFailed"));
+  };
+  return (
+    <Bubble mine={mine} tail={tail} className="w-[260px] max-w-full p-[3px]">
+      {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+      <div className={cn("rounded-[calc(var(--bubble-radius)-3px)] bg-foreground/[0.045] p-2", !header && tailCorner(mine))} data-sticker-pack-card={items.length}>
+        <div className="relative grid grid-cols-3 gap-1">
+          {items.slice(0, 6).map((it, i) => (
+            <span key={i} className="relative aspect-square">
+              {gate.show ? <OwnSticker src={it.src} clip={clips.has(i)} anim={anim.has(i)} alt="" /> : <span className="block size-full rounded-[16px] bg-foreground/[0.07]" />}
+            </span>
+          ))}
+          <UploadVeil />
+        </div>
+        <div className="mt-2 flex items-end gap-2 px-1">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14.5px] leading-tight font-semibold" dir="auto">{pack.name || t("thread.preview.stickerPack")}</p>
+            <p className="mt-0.5 text-[12px] text-muted-foreground">{t("thread.stickerPack.count", { count: items.length })}</p>
+          </div>
+          <Stamp m={m} mine={mine} />
+        </div>
+        {!mine && !out && (
+          <button
+            type="button"
+            onClick={() => void add()}
+            disabled={adding || added}
+            data-sticker-pack-add
+            className={cn(
+              "hit-area relative mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-[transform,opacity] active:scale-[0.97] disabled:active:scale-100",
+              added ? "bg-foreground/[0.06] text-muted-foreground" : "metal",
+            )}
+          >
+            {adding ? <Loader2 size={16} className="animate-spin" /> : added ? <Check size={16} strokeWidth={2.4} /> : <Plus size={16} strokeWidth={2.2} />}
+            {added ? t("thread.stickerPack.addedButton") : gate.show ? t("thread.stickerPack.add") : t("thread.stickerPack.show")}
+          </button>
+        )}
+      </div>
+    </Bubble>
+  );
+}
+
+// "GIF" in the corner of a GIF, as WhatsApp marks one.
+function GifBadge() {
+  const { t } = useI18n();
+  return (
+    <span aria-hidden data-gif-badge className="pointer-events-none absolute start-1.5 top-1.5 z-[2] rounded-[6px] bg-black/45 px-1.5 py-[3px] text-[10.5px] leading-none font-bold tracking-[0.06em] text-white backdrop-blur-sm">
+      {t("thread.preview.gif")}
+    </span>
+  );
+}
+
+// A GIF in a chat: a silent clip that loops while it's on screen, marked GIF, as WhatsApp shows one. It loads as a photo
+// does (auto-download's Photos), shows its tiny picture blurred until it has, and stays on its first frame under reduced
+// motion or power saving. A tap opens it in the viewer, still looping and silent.
+function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () => void }) {
+  const { t, format } = useI18n();
+  const gate = useMediaGate(m, mine, "photos");
+  const id = mediaIdOf(m.meta.src);
+  const bytes = useMediaSize(id ? [id] : []);
+  const [nearRef, near] = useNearScreen<HTMLDivElement>();
+  const reduce = useReduceMotion();
+  const { powerSave, settings } = usePrefs();
+  const still = reduce || powerSave || settings.reduceMotion;
+  const video = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const progress = useDownloadProgress(gate.show && !ready ? id : undefined);
+  const size = fitPhoto(m.meta.w ?? 4, m.meta.h ?? 3);
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (near && !still) void v.play().catch(() => {});
+    else v.pause();
+  }, [near, still, gate.show]);
+  if (!gate.show) {
+    return (
+      <MediaPlaceholder
+        label={t("thread.preview.gif")}
+        aria={t("media.loadGif")}
+        size={size}
+        bytes={bytes}
+        quiet={!gate.ready}
+        onLoad={gate.load}
+        note={gate.stranger ? t("media.notContact") : undefined}
+        backdrop={m.meta.thumb ? <BlurThumb src={m.meta.thumb} /> : null}
+        pill={bytes ? format.bytes(bytes) : t("thread.preview.gif")}
+        overlay={<GifBadge />}
+      />
+    );
+  }
+  return (
+    <div ref={nearRef} className="relative max-w-full" style={size} data-gif-message>
+      <button type="button" onClick={onOpen} aria-label={t("media.openGif")} className="relative block size-full overflow-hidden bg-foreground/[0.08]">
+        {m.meta.thumb && !ready && <BlurThumb src={m.meta.thumb} />}
+        <video
+          ref={video}
+          src={m.meta.src}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onLoadedData={() => setReady(true)}
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={retrySealed}
+          data-playing={playing ? "" : undefined}
+          className={cn("absolute inset-0 size-full object-cover transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}
+        />
+        {progress && progress.total > 0 && (
+          <span className="absolute inset-0 z-[2] grid place-items-center">
+            <DownloadRing value={progress.loaded / progress.total} />
+          </span>
+        )}
+      </button>
+      <GifBadge />
+    </div>
+  );
 }
 
 // A photo tile at its natural shape, capped to a comfortable size.

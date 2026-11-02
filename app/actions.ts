@@ -1,6 +1,6 @@
 "use server";
 
-import { createHmac, randomInt, randomUUID } from "node:crypto";
+import { createHmac, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
 import {
@@ -23,7 +23,6 @@ import {
 import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
 import { CHANNELS, acceptMatch, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
 import { finishChunked, removeMedia, startChunked } from "@/lib/server/uploads";
-import { blobKey, createBlob } from "@/lib/server/blobs";
 import { accountLanguage, rememberLanguage } from "@/lib/server/language";
 import { checkBot, turnstileSiteKey } from "@/lib/server/turnstile";
 import { HISTORY_PAGE, projectState } from "@/lib/server/projection";
@@ -963,69 +962,8 @@ export async function finishMedia(id: string): Promise<Result> {
   return await finishChunked(userId, id);
 }
 
-// ----- GIFs (GIPHY, only when GIPHY_API_KEY is set on the server) -----
-
-export interface GifResult {
-  id: string;
-  preview: string;
-  url: string;
-  w: number;
-  h: number;
-}
-
-export async function searchGifs(query: string): Promise<{ configured: boolean; gifs: GifResult[] }> {
-  const userId = await requireUser();
-  const key = process.env.GIPHY_API_KEY;
-  if (!userId || !key) return { configured: !!key, gifs: [] };
-  if (!takeTurn(`giphy:${userId}`, 60, 60_000)) return { configured: true, gifs: [] };
-  const q = query.trim().slice(0, 60);
-  const url = new URL(q ? "https://api.giphy.com/v1/gifs/search" : "https://api.giphy.com/v1/gifs/trending");
-  url.searchParams.set("api_key", key);
-  url.searchParams.set("limit", "24");
-  url.searchParams.set("rating", "pg-13");
-  if (q) url.searchParams.set("q", q);
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return { configured: true, gifs: [] };
-    const json = (await res.json()) as { data?: { id: string; images?: Record<string, { url?: string; width?: string; height?: string } | undefined> }[] };
-    const gifs: GifResult[] = [];
-    for (const g of json.data ?? []) {
-      const original = g.images?.original;
-      const small = g.images?.fixed_width_small ?? original;
-      if (!original?.url || !small?.url) continue;
-      gifs.push({ id: g.id, preview: small.url, url: original.url, w: Number(original.width) || 480, h: Number(original.height) || 360 });
-    }
-    return { configured: true, gifs };
-  } catch {
-    return { configured: true, gifs: [] };
-  }
-}
-
-// Copies the chosen GIF onto Parley's own storage, so it's served from /media like every other attachment.
-export async function saveGif(url: string): Promise<Result<{ src: string }>> {
-  const userId = await requireUser();
-  if (!userId) return failure("session.signInAgain");
-  if (!takeTurn(`gif:${userId}`, 60, 60_000)) return failure("media.gifNotLoaded");
-  let target: URL;
-  try {
-    target = new URL(url);
-  } catch {
-    return failure("media.gifInvalid");
-  }
-  if (target.protocol !== "https:" || !/(^|\.)giphy\.com$/.test(target.hostname)) return failure("media.gifInvalid");
-  try {
-    const res = await fetch(target, { cache: "no-store" });
-    if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("image/gif")) return failure("media.gifNotLoaded");
-    const data = Buffer.from(await res.arrayBuffer());
-    if (data.length > 8 * 1024 * 1024) return failure("media.gifTooBig");
-    const id = randomUUID().replace(/-/g, "").slice(0, 24);
-    await createBlob(blobKey(id), data);
-    await run("INSERT INTO media (id, owner_id, mime, size, created_at) VALUES (?, ?, 'image/gif', ?, ?)", [id, userId, data.byteLength, Date.now()]);
-    return { ok: true, src: `/media/${id}` };
-  } catch {
-    return failure("media.gifNotLoaded");
-  }
-}
+// GIFs are searched through /api/gifs (lib/server/giphy.ts), and a GIF sent in a chat is sealed and uploaded by the
+// sender's browser like any video, so nothing about GIFs is a server action.
 
 // ----- Calls -----
 
