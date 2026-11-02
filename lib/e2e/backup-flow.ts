@@ -6,6 +6,12 @@ import { BACKUP_VERSION, openBackup, sealBackup, type BackupContents, type Backu
 import { entriesOf } from "./store";
 import type { Payload } from "./envelope";
 
+// Messages are the entries keyed by message id. The key records (a profile's key "profile:<user>:<epoch>", a group's or a
+// shared chat's key "group:…" / "share:…", the vault's key "vault:…") are kept in the file so a restore can open the messages,
+// but they are not counted as messages.
+const KEY_RECORD = /^(profile|group|share|vault):/;
+const isMessage = (id: string) => !KEY_RECORD.test(id);
+
 // The backup file's text, and how many messages it holds.
 export async function makeBackup(userId: string, passphrase: string): Promise<{ file: string; count: number }> {
   const entries: BackupEntry[] = [];
@@ -13,12 +19,12 @@ export async function makeBackup(userId: string, passphrase: string): Promise<{ 
     if (value && typeof value === "object") entries.push({ id, p: value as Payload });
   }
   const contents: BackupContents = { v: BACKUP_VERSION, userId, createdAt: Date.now(), entries };
-  return { file: await sealBackup(contents, passphrase), count: entries.length };
+  return { file: await sealBackup(contents, passphrase), count: entries.filter((e) => isMessage(e.id)).length };
 }
 
 // Opens a backup made for this account and keeps its text in this browser. Returns how many messages came back.
 export async function restoreBackup(text: string, passphrase: string, userId: string): Promise<number> {
   const contents = await openBackup(text, passphrase, userId);
   for (const { id, p } of contents.entries) await rememberPlain(id, p);
-  return contents.entries.length;
+  return contents.entries.filter((e) => isMessage(e.id)).length;
 }
