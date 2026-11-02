@@ -551,19 +551,24 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
   // The sender's copy is kept, so the message is the server's now: the send is answered here, and the sender's screen shows
   // Sent at once, however many people the chat has. Everyone else's copy follows straight after, in the background, in the
   // order the chat's messages came (inOrder), so a quick second message never overtakes the first.
-  inOrder(chatId, () => deliverToMembers(actor, chatId, message, sent, members, held));
+  inOrder(chatId, () => deliverToMembers(actor, chatId, message, sent, members, held), message.id);
 }
 
 // Each chat's deliveries, one after another: the promise of the newest, so the next one waits for it. Kept on globalThis, as
 // the live calls are, so every Next.js runtime on this server shares the one line per chat.
 const deliveries: Map<string, Promise<void>> = ((globalThis as { __parleyDeliveries?: Map<string, Promise<void>> }).__parleyDeliveries ??= new Map());
 
-function inOrder(chatId: string, work: () => Promise<void>) {
+// The same, by message: an edit, reaction, vote or delete of a message waits only for that message's delivery, not the chat's.
+const delivering: Map<string, Promise<void>> = ((globalThis as { __parleyDelivering?: Map<string, Promise<void>> }).__parleyDelivering ??= new Map());
+
+function inOrder(chatId: string, work: () => Promise<void>, messageId?: string) {
   const before = deliveries.get(chatId) ?? Promise.resolve();
   const done = before.then(work).catch((e) => console.error("delivery to a chat's members failed", chatId, e));
   deliveries.set(chatId, done);
+  if (messageId) delivering.set(messageId, done);
   void done.then(() => {
     if (deliveries.get(chatId) === done) deliveries.delete(chatId);
+    if (messageId && delivering.get(messageId) === done) delivering.delete(messageId);
   });
 }
 
@@ -988,8 +993,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return checked;
     if (!(await keepGroupMessage({ ...found.message, chatId: found.chatId }, checked.envelope, true))) return failure("sync.failed");
     const copy: Op = { type: "edit", messageId: op.messageId, body: "", cipher: groupCipherOf(checked.envelope) };
-    // A change to a message waits for that message's own delivery, still under way in a big chat (inOrder).
-    await deliveries.get(found.chatId);
+    // A change to a message waits for that message's own delivery, if it is still under way in a big chat (inOrder).
+    await delivering.get(found.message.id);
     await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
       await send(m, [copy], m === actor ? clientId : undefined);
     });
@@ -1001,8 +1006,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return failure(checked.code);
     // A group message edited by a browser that seals per device: its old sealed copy goes, since every copy now holds the edit.
     if (isGroupCipher(found.message.cipher)) await dropGroupMessage(op.messageId, found.chatId);
-    // A change to a message waits for that message's own delivery, still under way in a big chat (inOrder).
-    await deliveries.get(found.chatId);
+    // A change to a message waits for that message's own delivery, if it is still under way in a big chat (inOrder).
+    await delivering.get(found.message.id);
     await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
       const copy: Op = { ...op, body: "", cipher: envelopeFor(checked.envelope, checked.owners, m) };
       await send(m, [copy], m === actor ? clientId : undefined);
@@ -1017,8 +1022,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
       : op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState"
         ? { ...op, userId: actor }
         : op;
-  // A change to a message waits for that message's own delivery, still under way in a big chat (inOrder).
-  await deliveries.get(found.chatId);
+  // A change to a message waits for that message's own delivery, if it is still under way in a big chat (inOrder).
+  await delivering.get(found.message.id);
   await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
     await send(m, [shared], m === actor ? clientId : undefined);
   });
@@ -1075,8 +1080,8 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
     if (now - live.at < LIVE_MIN_GAP_MS) return { ok: true };
     shared = { type: "liveLocation", messageId: op.messageId, lat, lng, at: now };
   }
-  // A change to a message waits for that message's own delivery, still under way in a big chat (inOrder).
-  await deliveries.get(found.chatId);
+  // A change to a message waits for that message's own delivery, if it is still under way in a big chat (inOrder).
+  await delivering.get(found.message.id);
   await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
     await send(m, [shared], m === actor ? clientId : undefined);
   });
@@ -1801,8 +1806,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       } else {
         shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
       }
-      // A change to a message waits for that message's own delivery, still under way in a big chat (inOrder).
-      await deliveries.get(found.chatId);
+      // A change to a message waits for that message's own delivery, if it is still under way in a big chat (inOrder).
+      await delivering.get(found.message.id);
       await eachAtOnce(await reachable(found.chatId), FAN_OUT, async (m) => {
         await send(m, [shared]);
       });
