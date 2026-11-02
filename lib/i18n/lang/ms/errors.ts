@@ -456,4 +456,6 @@ export const ms: Translation<typeof en> = {
   "profile.keyChanged": "Profil anda baru sahaja berubah pada peranti lain. Cuba lagi.",
   "profile.locked": "Peranti ini belum dapat membuka profil anda. Buka Parley pada salah satu peranti anda yang lain, kemudian cuba lagi.",
   "e2e.keyHeld": "Menunggu: nombor keselamatan mereka berubah. Semak nombor itu, atau pilih Hantar juga.",
+  "auth.birthDateNeeded": "Masukkan tarikh lahir anda untuk membuat akaun.",
+  "auth.tooYoung": "Parley untuk orang berusia 13 tahun ke atas, jadi akaun ini tidak dapat dibuat.",
 };

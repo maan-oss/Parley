@@ -456,4 +456,6 @@ export const ha: Translation<typeof en> = {
   "profile.keyChanged": "Bayanin martabarku ya canja yanzu a wata na'ura. Ku sake gwadawa.",
   "profile.locked": "Wannan na'urar ba za ta iya buɗe bayanin martabarku ba tukuna. Ku buɗe Parley a ɗaya daga cikin sauran na'urorinku, sannan ku sake gwadawa.",
   "e2e.keyHeld": "Ana jira: lambar tsaronsu ta canja. Ku duba ta, ko ku zaɓi Aika ko da haka.",
+  "auth.birthDateNeeded": "Shigar da ranar haihuwarka don ƙirƙirar asusu.",
+  "auth.tooYoung": "Parley na mutane masu shekaru 13 zuwa sama ne, don haka ba za a iya ƙirƙirar wannan asusu ba.",
 };

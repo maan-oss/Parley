@@ -456,4 +456,6 @@ export const sw: Translation<typeof en> = {
   "profile.keyChanged": "Wasifu wako umebadilika sasa hivi kwenye kifaa kingine. Jaribu tena.",
   "profile.locked": "Kifaa hiki hakiwezi kufungua wasifu wako bado. Fungua Parley kwenye kimojawapo cha vifaa vyako vingine, kisha ujaribu tena.",
   "e2e.keyHeld": "Inasubiri: nambari yao ya usalama imebadilika. Iangalie, au chagua Tuma hata hivyo.",
+  "auth.birthDateNeeded": "Weka tarehe yako ya kuzaliwa ili kuunda akaunti.",
+  "auth.tooYoung": "Parley ni kwa watu wenye umri wa miaka 13 au zaidi, kwa hivyo akaunti hii haiwezi kuundwa.",
 };

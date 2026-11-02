@@ -43,4 +43,6 @@ export const ga: Translation<typeof en> = {
   "recover.text": "Úsáid an cód athshlánaithe a shábháil tú nuair a chruthaigh tú do chuntas, agus roghnaigh pasfhocal nua ansin.",
   "recover.nameFirst": "Scríobh d’ainm úsáideora ar dtús. Ní oibríonn cód athshlánaithe ach leis an ainm úsáideora lena mbaineann sé.",
   "recovery.downloaded": "Íoslódáilte",
+  "field.birthDate": "Dáta breithe",
+  "field.birthDateHint": "Tá Parley do dhaoine 13 bliana d’aois agus os a chionn. Seiceálaimid d’aois agus ní choinnímid do dháta breithe.",
 };

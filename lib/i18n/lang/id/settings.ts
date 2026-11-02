@@ -1189,4 +1189,10 @@ export const id: Translation<typeof en> = {
   "business.items.uploading": "Menambahkan foto…",
   "business.items.full": "Katalog Anda penuh ({max} item). Hapus satu untuk menambahkan yang lain.",
   "business.items.photoFailed": "Foto itu tidak berhasil ditambahkan. Coba foto lain.",
+  "import.source.messenger": "Pilih file .zip yang Anda unduh dari Messenger",
+  "import.source.instagram": "Pilih file .zip yang Anda unduh dari Instagram",
+  "import.source.imessage": "Pilih file chat.db atau sms.db",
+  "import.how.messenger": "Di Messenger, unduh informasi Anda dalam format JSON dengan Pesan disertakan. Lalu pilih file .zip di sini.",
+  "import.how.instagram": "Di Instagram, unduh informasi Anda dalam format JSON dengan pesan disertakan. Lalu pilih file .zip di sini.",
+  "import.how.imessage": "Di Mac, pilih chat.db dari pustaka Pesan. Dari cadangan iPhone, pilih sms.db. Lalu pilih filenya di sini.",
 };

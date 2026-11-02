@@ -1189,4 +1189,10 @@ export const ko: Translation<typeof en> = {
   "business.items.uploading": "사진을 추가하는 중…",
   "business.items.full": "카탈로그가 가득 찼어요(상품 {max}개). 하나를 삭제한 뒤 추가하세요.",
   "business.items.photoFailed": "그 사진을 추가하지 못했어요. 다른 사진을 시도해 보세요.",
+  "import.source.messenger": "Messenger에서 내려받은 .zip 파일을 선택하세요",
+  "import.source.instagram": "Instagram에서 내려받은 .zip 파일을 선택하세요",
+  "import.source.imessage": "chat.db 또는 sms.db 파일을 선택하세요",
+  "import.how.messenger": "Messenger에서 메시지를 포함해 정보를 JSON으로 내려받으세요. 그런 다음 여기에서 .zip 파일을 선택하세요.",
+  "import.how.instagram": "Instagram에서 메시지를 포함해 정보를 JSON으로 내려받으세요. 그런 다음 여기에서 .zip 파일을 선택하세요.",
+  "import.how.imessage": "Mac에서는 메시지 보관함의 chat.db를 선택하세요. iPhone 백업에서는 sms.db를 선택하세요. 그런 다음 여기에서 파일을 선택하세요.",
 };

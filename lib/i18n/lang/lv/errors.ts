@@ -464,4 +464,6 @@ export const lv: Translation<typeof en> = {
   "profile.keyChanged": "Jūsu profils tikko mainījās citā ierīcē. Mēģiniet vēlreiz.",
   "profile.locked": "Šī ierīce vēl nevar atvērt jūsu profilu. Atveriet Parley kādā citā savā ierīcē un mēģiniet vēlreiz.",
   "e2e.keyHeld": "Gaida: viņu drošības numurs mainījās. Pārbaudiet to vai izvēlieties Tomēr sūtīt.",
+  "auth.birthDateNeeded": "Ievadiet dzimšanas datumu, lai izveidotu kontu.",
+  "auth.tooYoung": "Parley ir paredzēts cilvēkiem, kuri ir vismaz 13 gadus veci, tāpēc šo kontu nevar izveidot.",
 };

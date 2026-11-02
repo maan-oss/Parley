@@ -43,4 +43,6 @@ export const zu: Translation<typeof en> = {
   "recover.text": "Sebenzisa ikhodi yokubuyisa oyigcinile lapho udala i-akhawunti yakho, bese ukhetha iphasiwedi entsha.",
   "recover.nameFirst": "Thayipha igama lakho lomsebenzisi kuqala. Ikhodi yokubuyisa isebenza kuphela negama lomsebenzisi le-akhawunti yayo.",
   "recovery.downloaded": "Kulandiwe",
+  "field.birthDate": "Usuku lokuzalwa",
+  "field.birthDateHint": "I-Parley ngabantu abaneminyaka engu-13 nangaphezulu. Sihlola iminyaka yakho asigcini usuku lokuzalwa lwakho.",
 };

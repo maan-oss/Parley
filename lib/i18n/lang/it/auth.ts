@@ -43,4 +43,6 @@ export const it: Translation<typeof en> = {
   "recover.text": "Usi il codice di recupero salvato quando ha creato l’account, poi scelga una nuova password.",
   "recover.nameFirst": "Scriva prima il Suo nome utente. Un codice di recupero funziona solo con il nome utente a cui appartiene.",
   "recovery.downloaded": "Scaricato",
+  "field.birthDate": "Data di nascita",
+  "field.birthDateHint": "Parley è per persone di 13 anni o più. Verifichiamo la tua età e non conserviamo la tua data di nascita.",
 };

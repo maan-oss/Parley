@@ -1220,4 +1220,10 @@ export const hr: Translation<typeof en> = {
   "business.items.uploading": "Dodavanje fotografije…",
   "business.items.full": "Vaš je katalog pun (najviše {max} proizvoda). Uklonite jedan da biste dodali drugi.",
   "business.items.photoFailed": "Ta se fotografija nije mogla dodati. Pokušajte s drugom.",
+  "import.source.messenger": "Odaberite .zip datoteku koju ste preuzeli iz Messengera",
+  "import.source.instagram": "Odaberite .zip datoteku koju ste preuzeli iz Instagrama",
+  "import.source.imessage": "Odaberite datoteku chat.db ili sms.db",
+  "import.how.messenger": "U Messengeru preuzmite svoje podatke kao JSON s porukama. Zatim ovdje odaberite .zip datoteku.",
+  "import.how.instagram": "U Instagramu preuzmite svoje podatke kao JSON s porukama. Zatim ovdje odaberite .zip datoteku.",
+  "import.how.imessage": "Na Macu odaberite chat.db iz knjižnice Messages. Iz sigurnosne kopije iPhonea odaberite sms.db. Zatim ovdje odaberite datoteku.",
 };

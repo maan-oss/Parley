@@ -1252,4 +1252,10 @@ export const ga: Translation<typeof en> = {
   "business.items.uploading": "Grianghraf á chur leis…",
   "business.items.full": "Tá do chatalóg lán ({max} mír). Bain ceann amach chun ceann eile a chur leis.",
   "business.items.photoFailed": "Níorbh fhéidir an grianghraf sin a chur leis. Bain triail as ceann eile.",
+  "import.source.messenger": "Roghnaigh an .zip a íosluchtaigh tú ó Messenger",
+  "import.source.instagram": "Roghnaigh an .zip a íosluchtaigh tú ó Instagram",
+  "import.source.imessage": "Roghnaigh an comhad chat.db nó sms.db",
+  "import.how.messenger": "I Messenger, íoslódáil d’fhaisnéis mar JSON le Teachtaireachtaí san áireamh. Ansin roghnaigh an .zip anseo.",
+  "import.how.instagram": "I Instagram, íoslódáil d’fhaisnéis mar JSON le teachtaireachtaí san áireamh. Ansin roghnaigh an .zip anseo.",
+  "import.how.imessage": "Ar Mac, roghnaigh chat.db ó do leabharlann Teachtaireachtaí. Ó chúltaca iPhone, roghnaigh sms.db. Ansin roghnaigh an comhad anseo.",
 };

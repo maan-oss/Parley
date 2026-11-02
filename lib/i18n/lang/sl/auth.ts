@@ -43,4 +43,6 @@ export const sl: Translation<typeof en> = {
   "recover.text": "Uporabite obnovitveno kodo, ki ste jo shranili ob ustvarjanju računa, nato izberite novo geslo.",
   "recover.nameFirst": "Najprej vnesite svoje uporabniško ime. Obnovitvena koda deluje samo z uporabniškim imenom, ki ji pripada.",
   "recovery.downloaded": "Preneseno",
+  "field.birthDate": "Datum rojstva",
+  "field.birthDateHint": "Parley je namenjen osebam, starim 13 let ali več. Preverjamo vašo starost, datuma rojstva pa ne shranjujemo.",
 };

@@ -456,4 +456,6 @@ export const vi: Translation<typeof en> = {
   "profile.keyChanged": "Hồ sơ của bạn vừa thay đổi trên một thiết bị khác. Hãy thử lại.",
   "profile.locked": "Thiết bị này chưa mở được hồ sơ của bạn. Hãy mở Parley trên một thiết bị khác của bạn, rồi thử lại.",
   "e2e.keyHeld": "Đang chờ: mã an toàn của họ đã thay đổi. Hãy kiểm tra mã, hoặc chọn Vẫn gửi.",
+  "auth.birthDateNeeded": "Nhập ngày sinh để tạo tài khoản.",
+  "auth.tooYoung": "Parley dành cho người từ 13 tuổi trở lên, nên không thể tạo tài khoản này.",
 };

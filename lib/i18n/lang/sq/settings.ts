@@ -1189,4 +1189,10 @@ export const sq: Translation<typeof en> = {
   "business.items.uploading": "Po shtohet foto…",
   "business.items.full": "Katalogu juaj është plot ({max} artikuj). Hiqni një për të shtuar një tjetër.",
   "business.items.photoFailed": "Ajo foto nuk u shtua dot. Provoni një tjetër.",
+  "import.source.messenger": "Zgjidhni skedarin .zip që keni shkarkuar nga Messenger",
+  "import.source.instagram": "Zgjidhni skedarin .zip që keni shkarkuar nga Instagram",
+  "import.source.imessage": "Zgjidhni skedarin chat.db ose sms.db",
+  "import.how.messenger": "Në Messenger, shkarkoni informacionin tuaj si JSON me Mesazhet të përfshira. Pastaj zgjidhni këtu .zip-in.",
+  "import.how.instagram": "Në Instagram, shkarkoni informacionin tuaj si JSON me mesazhet të përfshira. Pastaj zgjidhni këtu .zip-in.",
+  "import.how.imessage": "Në Mac, zgjidhni chat.db nga biblioteka e Mesazheve. Nga një kopje rezervë e iPhone, zgjidhni sms.db. Pastaj zgjidhni skedarin këtu.",
 };

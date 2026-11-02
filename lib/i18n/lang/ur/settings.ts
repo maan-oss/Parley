@@ -1189,4 +1189,10 @@ export const ur: Translation<typeof en> = {
   "business.items.uploading": "تصویر شامل ہو رہی ہے…",
   "business.items.full": "آپ کا کیٹلاگ بھر گیا ہے ({max} آئٹمز)۔ دوسرا شامل کرنے کے لیے ایک ہٹائیں۔",
   "business.items.photoFailed": "وہ تصویر شامل نہیں ہو سکی۔ دوسری آزمائیں۔",
+  "import.source.messenger": "Messenger سے ڈاؤن لوڈ کی گئی .zip فائل منتخب کریں",
+  "import.source.instagram": "Instagram سے ڈاؤن لوڈ کی گئی .zip فائل منتخب کریں",
+  "import.source.imessage": "chat.db یا sms.db فائل منتخب کریں",
+  "import.how.messenger": "Messenger میں، پیغامات کے ساتھ اپنی معلومات JSON میں ڈاؤن لوڈ کریں۔ پھر یہاں .zip فائل منتخب کریں۔",
+  "import.how.instagram": "Instagram میں، پیغامات کے ساتھ اپنی معلومات JSON میں ڈاؤن لوڈ کریں۔ پھر یہاں .zip فائل منتخب کریں۔",
+  "import.how.imessage": "Mac پر، Messages لائبریری سے chat.db منتخب کریں۔ iPhone بیک اپ سے sms.db منتخب کریں۔ پھر یہاں فائل منتخب کریں۔",
 };

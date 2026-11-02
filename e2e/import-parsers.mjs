@@ -6,6 +6,11 @@ import { parseWhatsAppText, titleFromFileName, senderList } from "../lib/import/
 import { parseTelegram } from "../lib/import/telegram.ts";
 import { parseVCard } from "../lib/import/vcard.ts";
 import { readZipIndex, readZipEntry, findEntry, mimeOf } from "../lib/import/zip.ts";
+import { metaText, parseMetaMessages, parseMetaThread, metaOwner, metaSourceOf, isMetaThreadFile, isMetaPage } from "../lib/import/meta.ts";
+import { appleTime, attributedText, readMessagesDb } from "../lib/import/imessage.ts";
+import { ageGate, MINIMUM_AGE } from "../lib/age.ts";
+import initSqlJs from "sql.js";
+import { fileURLToPath } from "node:url";
 
 let failed = 0;
 const check = (ok, label, extra = "") => {
@@ -190,4 +195,106 @@ check(threwZip, "zip: a file that isn't a zip is refused");
 
 if (failed) console.log(`${failed} check(s) failed`);
 else console.log("IMPORT PARSERS PASS");
+// ----- Meta exports: Messenger and Instagram -----
+check(metaText("CafÃ©") === "Café", "meta: UTF-8 stored as Latin-1 characters comes back as text", metaText("CafÃ©"));
+check(metaText("plain ascii") === "plain ascii" && metaText("日本") === "日本", "meta: text that is already right passes through");
+const T0 = at(2024, 3, 13, 9, 0);
+const metaMessages = [
+  { sender_name: "Ana", timestamp_ms: T0, is_unsent: true },
+  { sender_name: "Ben", timestamp_ms: T0 + 60000, content: "CafÃ©" },
+  { sender_name: "Ana", timestamp_ms: T0 + 120000, type: "Call", call_duration: 185 },
+  { sender_name: "Ben", timestamp_ms: T0 + 180000, type: "Call" },
+  { sender_name: "Ana", timestamp_ms: T0 + 240000, photos: [{ uri: "p1.jpg" }, { uri: "p2.jpg" }], content: "Look" },
+  { sender_name: "Ana", timestamp_ms: T0 + 300000, share: { link: "https://example.com/x" } },
+];
+const metaOut = parseMetaMessages(metaMessages);
+check(eq(metaOut.map((m) => m.kind), ["system", "text", "system", "system", "media", "media", "text"]), "meta: unsent, calls, photos and links each become the right kind", metaOut.map((m) => m.kind).join(" "));
+check(metaOut[0].text === "Unsent message" && metaOut[2].text === "Call · 3 min" && metaOut[3].text === "Missed call", "meta: an unsent message and calls say what happened");
+check(metaOut[1].text === "Café" && metaOut[1].from === "Ben", "meta: a message's text and sender are put back as written");
+check(metaOut[4].text === "Look" && metaOut[4].media === "p1.jpg" && metaOut[5].text === "" && metaOut[5].media === "p2.jpg", "meta: a photo album reads as one message, its caption on the first photo");
+check(metaOut[6].text === "https://example.com/x", "meta: a shared link is kept as its text");
+const pageOld = { title: "Ana", participants: [{ name: "Ana" }, { name: "Mahesh" }], messages: [{ sender_name: "Ana", timestamp_ms: T0 + 1000, content: "second" }] };
+const pageNew = { messages: [{ sender_name: "Mahesh", timestamp_ms: T0, content: "first" }] };
+const joined = parseMetaThread([pageOld, pageNew], "fallback");
+check(joined.title === "Ana" && joined.messages.length === 2 && joined.messages[0].text === "first", "meta: pages of one thread are joined and sorted by time", joined.title);
+check(parseMetaThread([{ messages: [] }], "Fallback").title === "Fallback", "meta: a thread with no title takes the folder name");
+const owner = metaOwner([
+  { participants: [{ name: "Mahesh" }, { name: "Ana" }] },
+  { participants: [{ name: "Mahesh" }, { name: "Ben" }] },
+  { participants: [{ name: "Ben" }, { name: "Mahesh" }] },
+]);
+check(owner === "Mahesh", "meta: the account's own name is the one in the most conversations", owner);
+check(metaSourceOf(["messages/inbox/ana_1/message_1.json"]) === "messenger" && metaSourceOf(["your_instagram_activity/messages/inbox/ana_1/message_1.json"]) === "instagram", "meta: Messenger and Instagram exports are told apart by their folders");
+check(isMetaThreadFile("messages/inbox/ana_1/message_1.json") && isMetaThreadFile("your_facebook_activity/messages/inbox/ana_1/message_2.json"), "meta: a conversation page is found in an export");
+check(!isMetaThreadFile("messages/inbox/ana_1/photos/a.jpg") && !isMetaThreadFile("messages/inbox/ana_1/message_1.json.bak"), "meta: other files in the export are not pages");
+check(isMetaPage({ messages: [{ timestamp_ms: 1 }] }) && !isMetaPage({ messages: [] }) && !isMetaPage({ foo: 1 }) && !isMetaPage(null), "meta: a single page opened on its own is recognised");
+
+// ----- iMessage and SMS databases -----
+const APPLE_EPOCH = Date.UTC(2001, 0, 1);
+check(appleTime(0) === 0, "imessage: a zero date is no date");
+check(appleTime(700000000) === APPLE_EPOCH + 700000000000, "imessage: a date in seconds since 2001");
+check(appleTime(700000000000000000) === appleTime(700000000), "imessage: a date in nanoseconds reads the same moment");
+const nsBlob = (text, form) => {
+  const utf8 = new TextEncoder().encode(text);
+  const len = utf8.length;
+  const head = form === "short" ? [len] : [0x81, len & 0xff, len >> 8];
+  return new Uint8Array([0x01, 0x0b, ...new TextEncoder().encode("NSString"), 0x01, 0x2b, ...head, ...utf8, 0x86, 0x84]);
+};
+check(attributedText(nsBlob("hello", "short")) === "hello", "imessage: a short text is read from attributedBody");
+check(attributedText(nsBlob("x".repeat(300), "long")) === "x".repeat(300), "imessage: a long text (length in two bytes) is read whole");
+check(attributedText(new Uint8Array([1, 2, 3])) === null, "imessage: a blob with no text gives nothing");
+
+const sqlDir = (f) => fileURLToPath(new URL(`../node_modules/sql.js/dist/${f}`, import.meta.url));
+const SQL = await initSqlJs({ locateFile: sqlDir });
+const fixture = new SQL.Database();
+fixture.exec(`
+  CREATE TABLE handle (ROWID INTEGER PRIMARY KEY, id TEXT);
+  CREATE TABLE chat (ROWID INTEGER PRIMARY KEY, display_name TEXT, chat_identifier TEXT);
+  CREATE TABLE chat_handle_join (chat_id INTEGER, handle_id INTEGER);
+  CREATE TABLE message (ROWID INTEGER PRIMARY KEY, text TEXT, attributedBody BLOB, date INTEGER, is_from_me INTEGER, handle_id INTEGER, associated_message_type INTEGER, item_type INTEGER);
+  CREATE TABLE chat_message_join (chat_id INTEGER, message_id INTEGER);
+  CREATE TABLE attachment (ROWID INTEGER PRIMARY KEY, filename TEXT);
+  CREATE TABLE message_attachment_join (message_id INTEGER, attachment_id INTEGER);
+  INSERT INTO handle VALUES (1, '+15551234567');
+  INSERT INTO chat VALUES (1, '', '+15551234567');
+  INSERT INTO chat VALUES (2, 'Family', 'chat999');
+  INSERT INTO chat_handle_join VALUES (1, 1);
+  INSERT INTO message VALUES (1, 'hi', NULL, 700000000, 0, 1, 0, 0);
+  INSERT INTO message VALUES (3, 'Loved it', NULL, 700000070, 0, 1, 2000, 0);
+  INSERT INTO message VALUES (4, 'Ben joined', NULL, 700000080, 0, 1, 0, 1);
+  INSERT INTO message VALUES (5, '', NULL, 700000090, 0, 1, 0, 0);
+  INSERT INTO chat_message_join VALUES (1, 1), (1, 3), (1, 4), (1, 5);
+  INSERT INTO attachment VALUES (1, '~/Library/Messages/Attachments/ab/12/IMG_1.jpg');
+  INSERT INTO message_attachment_join VALUES (5, 1);
+`);
+fixture.run("INSERT INTO message VALUES (2, '', ?, 700000060, 1, 0, 0, 0)", [nsBlob("hello there", "short")]);
+fixture.run("INSERT INTO chat_message_join VALUES (1, 2)");
+const dbBytes = fixture.export();
+const chats = await readMessagesDb(dbBytes, "Me", async () => SQL);
+check(chats.length === 1, "imessage: a chat with no messages is left out", `${chats.length} chats`);
+const [chat] = chats;
+check(chat.title === "+15551234567", "imessage: an unnamed chat takes its contact's address as its title", chat.title);
+check(
+  eq(chat.messages.map((m) => [m.kind, m.from, m.text]), [
+    ["text", "+15551234567", "hi"],
+    ["text", "Me", "hello there"],
+    ["media", "+15551234567", ""],
+  ]),
+  "imessage: messages from them and from the owner, with reactions and group events left out",
+  JSON.stringify(chat.messages.map((m) => [m.kind, m.from, m.text])),
+);
+check(chat.messages[2].media === "Attachments/ab/12/IMG_1.jpg", "imessage: an attachment's path starts at its Attachments folder", chat.messages[2].media);
+check(chat.messages[0].at === APPLE_EPOCH + 700000000000, "imessage: each message keeps its time");
+
+// ----- Age gate (lib/age.ts): 13 is the minimum -----
+const now = new Date(Date.UTC(2026, 10, 2));
+check(MINIMUM_AGE === 13, "age: the minimum is 13");
+check(ageGate("2013-11-02", now) === "ok", "age: exactly 13 on the birthday counts");
+check(ageGate("2013-11-03", now) === "tooYoung", "age: the day before the 13th birthday is too young");
+check(ageGate("2013-11-01", now) === "ok", "age: past the birthday counts");
+check(ageGate("2026-11-02", now) === "tooYoung", "age: born today is too young");
+check(ageGate("2030-01-01", now) === "tooYoung", "age: a future date is too young");
+check(ageGate("2001-02-31", now) === "missing", "age: a day that is not in the calendar is missing");
+check(ageGate("", now) === "missing" && ageGate(undefined, now) === "missing" && ageGate("02/11/2000", now) === "missing", "age: anything but YYYY-MM-DD is missing");
+
 process.exitCode = failed ? 1 : 0;

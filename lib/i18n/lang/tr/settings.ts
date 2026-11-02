@@ -1189,4 +1189,10 @@ export const tr: Translation<typeof en> = {
   "business.items.uploading": "Fotoğraf ekleniyor…",
   "business.items.full": "Kataloğunuz dolu ({max} ürün). Başka eklemek için birini kaldırın.",
   "business.items.photoFailed": "Bu fotoğraf eklenemedi. Başka birini deneyin.",
+  "import.source.messenger": "Messenger'dan indirdiğiniz .zip dosyasını seçin",
+  "import.source.instagram": "Instagram'dan indirdiğiniz .zip dosyasını seçin",
+  "import.source.imessage": "chat.db veya sms.db dosyasını seçin",
+  "import.how.messenger": "Messenger'da bilgilerinizi Mesajlar dahil JSON olarak indirin. Sonra buradan .zip dosyasını seçin.",
+  "import.how.instagram": "Instagram'da bilgilerinizi mesajlar dahil JSON olarak indirin. Sonra buradan .zip dosyasını seçin.",
+  "import.how.imessage": "Mac'te Mesajlar kitaplığından chat.db dosyasını seçin. iPhone yedeğinden sms.db dosyasını seçin. Sonra dosyayı buradan seçin.",
 };

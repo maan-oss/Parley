@@ -1189,4 +1189,10 @@ export const ha: Translation<typeof en> = {
   "business.items.uploading": "Ana ƙara hoto…",
   "business.items.full": "Katalojinku ya cika (kaya {max}). Ku cire ɗaya don ƙara wani.",
   "business.items.photoFailed": "Ba a iya ƙara wannan hoton ba. Ku gwada wani.",
+  "import.source.messenger": "Zaɓi .zip ɗin da ka sauke daga Messenger",
+  "import.source.instagram": "Zaɓi .zip ɗin da ka sauke daga Instagram",
+  "import.source.imessage": "Zaɓi fayil ɗin chat.db ko sms.db",
+  "import.how.messenger": "A Messenger, sauke bayananka a matsayin JSON tare da Saƙonni. Sannan zaɓi .zip ɗin a nan.",
+  "import.how.instagram": "A Instagram, sauke bayananka a matsayin JSON tare da saƙonni. Sannan zaɓi .zip ɗin a nan.",
+  "import.how.imessage": "A Mac, zaɓi chat.db daga ɗakin karatu na Messages. Daga ajiyar iPhone, zaɓi sms.db. Sannan zaɓi fayil ɗin a nan.",
 };

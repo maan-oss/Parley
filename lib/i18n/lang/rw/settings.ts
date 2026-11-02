@@ -1189,4 +1189,10 @@ export const rw: Translation<typeof en> = {
   "business.items.uploading": "Birimo kongeraho ifoto…",
   "business.items.full": "Katalogi yawe yuzuye (ibicuruzwa {max}). Kuraho kimwe ngo wongereho ikindi.",
   "business.items.photoFailed": "Iyo foto ntiyashoboye kongerwaho. Gerageza indi.",
+  "import.source.messenger": "Hitamo .zip wakuye kuri Messenger",
+  "import.source.instagram": "Hitamo .zip wakuye kuri Instagram",
+  "import.source.imessage": "Hitamo dosiye chat.db cyangwa sms.db",
+  "import.how.messenger": "Kuri Messenger, kuramo amakuru yawe nka JSON hamwe n'Ubutumwa. Hanyuma uhitemo .zip hano.",
+  "import.how.instagram": "Kuri Instagram, kuramo amakuru yawe nka JSON hamwe n'ubutumwa. Hanyuma uhitemo .zip hano.",
+  "import.how.imessage": "Kuri Mac, hitamo chat.db iri mu isomero rya Messages. Mu gisubizo cya iPhone, hitamo sms.db. Hanyuma uhitemo dosiye hano.",
 };

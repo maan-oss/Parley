@@ -1189,4 +1189,10 @@ export const az: Translation<typeof en> = {
   "business.items.uploading": "Şəkil əlavə edilir…",
   "business.items.full": "Kataloqunuz doludur ({max} məhsul). Başqasını əlavə etmək üçün birini silin.",
   "business.items.photoFailed": "Bu şəkil əlavə edilə bilmədi. Başqasını sınayın.",
+  "import.source.messenger": "Messenger-dən yüklədiyiniz .zip faylını seçin",
+  "import.source.instagram": "Instagram-dan yüklədiyiniz .zip faylını seçin",
+  "import.source.imessage": "chat.db və ya sms.db faylını seçin",
+  "import.how.messenger": "Messenger-də məlumatlarınızı Mesajlar daxil olmaqla JSON formatında yükləyin. Sonra .zip faylını burada seçin.",
+  "import.how.instagram": "Instagram-da məlumatlarınızı mesajlar daxil olmaqla JSON formatında yükləyin. Sonra .zip faylını burada seçin.",
+  "import.how.imessage": "Mac-də Messages kitabxanasından chat.db seçin. iPhone ehtiyat nüsxəsindən sms.db seçin. Sonra faylı burada seçin.",
 };

@@ -43,4 +43,6 @@ export const he: Translation<typeof en> = {
   "recover.text": "השתמש בקוד השחזור ששמרת כשיצרת את החשבון, ואז בחר סיסמה חדשה.",
   "recover.nameFirst": "הקלד קודם את שם המשתמש שלך. קוד שחזור עובד רק עם שם המשתמש שאליו הוא שייך.",
   "recovery.downloaded": "הורד",
+  "field.birthDate": "תאריך לידה",
+  "field.birthDateHint": "Parley מיועד לאנשים בני 13 ומעלה. אנחנו בודקים את הגיל שלכם ולא שומרים את תאריך הלידה שלכם.",
 };

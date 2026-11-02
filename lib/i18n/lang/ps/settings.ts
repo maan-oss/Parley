@@ -1189,4 +1189,10 @@ export const ps: Translation<typeof en> = {
   "business.items.uploading": "عکس اضافه کېږي…",
   "business.items.full": "ستاسو کتلاګ ډک دی ({max} توکي). بل اضافه کولو لپاره یو لرې کړئ.",
   "business.items.photoFailed": "دا عکس اضافه نشو. بل هڅه وکړئ.",
+  "import.source.messenger": "هغه .zip دوتنه وټاکئ چې له Messenger څخه مو ډاونلوډ کړې ده",
+  "import.source.instagram": "هغه .zip دوتنه وټاکئ چې له Instagram څخه مو ډاونلوډ کړې ده",
+  "import.source.imessage": "chat.db یا sms.db دوتنه وټاکئ",
+  "import.how.messenger": "په Messenger کې، خپل معلومات د Messages سره د JSON په توګه ډاونلوډ کړئ. بیا دلته .zip وټاکئ.",
+  "import.how.instagram": "په Instagram کې، خپل معلومات د پیغامونو سره د JSON په توګه ډاونلوډ کړئ. بیا دلته .zip وټاکئ.",
+  "import.how.imessage": "په Mac کې، د Messages کتابتون څخه chat.db وټاکئ. د iPhone بیک اپ څخه sms.db وټاکئ. بیا دلته دوتنه وټاکئ.",
 };

@@ -43,4 +43,6 @@ export const ja: Translation<typeof en> = {
   "recover.text": "アカウント作成時に保存したリカバリーコードを入力し、新しいパスワードを選んでください。",
   "recover.nameFirst": "先にユーザー名を入力してください。リカバリーコードは、そのコードのユーザー名でのみ使えます。",
   "recovery.downloaded": "ダウンロードしました",
+  "field.birthDate": "生年月日",
+  "field.birthDateHint": "Parley は13歳以上の方を対象としています。年齢を確認しますが、生年月日は保存しません。",
 };

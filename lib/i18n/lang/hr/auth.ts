@@ -43,4 +43,6 @@ export const hr: Translation<typeof en> = {
   "recover.text": "Upotrijebite kod za oporavak koji ste spremili kad ste stvarali račun, zatim odaberite novu lozinku.",
   "recover.nameFirst": "Najprije upišite svoje korisničko ime. Kod za oporavak radi samo s korisničkim imenom kojem pripada.",
   "recovery.downloaded": "Preuzeto",
+  "field.birthDate": "Datum rođenja",
+  "field.birthDateHint": "Parley je namijenjen osobama od 13 godina i starijima. Provjeravamo vašu dob i ne pohranjujemo vaš datum rođenja.",
 };

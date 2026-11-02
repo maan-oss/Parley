@@ -43,4 +43,6 @@ export const fi: Translation<typeof en> = {
   "recover.text": "Käytä palautuskoodia, jonka tallensitte tiliä luodessanne, ja valitse sitten uusi salasana.",
   "recover.nameFirst": "Kirjoita ensin käyttäjänimenne. Palautuskoodi toimii vain sen käyttäjänimen kanssa, jolle se kuuluu.",
   "recovery.downloaded": "Ladattu",
+  "field.birthDate": "Syntymäaika",
+  "field.birthDateHint": "Parley on tarkoitettu vähintään 13-vuotiaille. Tarkistamme ikäsi emmekä tallenna syntymäaikaasi.",
 };

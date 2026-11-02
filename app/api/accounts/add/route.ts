@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const maybe = (k: string) => (typeof input[k] === "string" ? (input[k] as string) : undefined);
   if (body?.mode === "up") {
     return NextResponse.json(
-      await signUp({ name: text("name"), handle: text("handle"), password: text("password"), phone: text("phone"), region: maybe("region"), language: maybe("language"), botToken: maybe("botToken") }),
+      await signUp({ name: text("name"), handle: text("handle"), password: text("password"), phone: text("phone"), birthDate: text("birthDate"), region: maybe("region"), language: maybe("language"), botToken: maybe("botToken") }),
       { headers: NO_STORE },
     );
   }

@@ -1239,4 +1239,10 @@ export const uk: Translation<typeof en> = {
   "business.items.uploading": "Додаємо фото…",
   "business.items.full": "Каталог заповнений (максимум товарів: {max}). Видаліть один, щоб додати інший.",
   "business.items.photoFailed": "Не вдалося додати це фото. Спробуйте інше.",
+  "import.source.messenger": "Виберіть .zip-файл, завантажений із Messenger",
+  "import.source.instagram": "Виберіть .zip-файл, завантажений з Instagram",
+  "import.source.imessage": "Виберіть файл chat.db або sms.db",
+  "import.how.messenger": "У Messenger завантажте свої дані у форматі JSON з повідомленнями. Потім виберіть тут .zip-файл.",
+  "import.how.instagram": "В Instagram завантажте свої дані у форматі JSON з повідомленнями. Потім виберіть тут .zip-файл.",
+  "import.how.imessage": "На Mac виберіть chat.db з медіатеки «Повідомлення». З резервної копії iPhone виберіть sms.db. Потім виберіть файл тут.",
 };

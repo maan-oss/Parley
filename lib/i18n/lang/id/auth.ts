@@ -43,4 +43,6 @@ export const id: Translation<typeof en> = {
   "recover.text": "Gunakan kode pemulihan yang Anda simpan saat membuat akun, lalu pilih kata sandi baru.",
   "recover.nameFirst": "Ketik nama pengguna Anda dulu. Kode pemulihan hanya berfungsi dengan nama pengguna pemiliknya.",
   "recovery.downloaded": "Diunduh",
+  "field.birthDate": "Tanggal lahir",
+  "field.birthDateHint": "Parley untuk orang berusia 13 tahun ke atas. Kami memeriksa usia Anda dan tidak menyimpan tanggal lahir Anda.",
 };

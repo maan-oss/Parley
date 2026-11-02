@@ -456,4 +456,6 @@ export const nb: Translation<typeof en> = {
   "profile.keyChanged": "Profilen din ble nettopp endret på en annen enhet. Prøv igjen.",
   "profile.locked": "Denne enheten kan ikke åpne profilen din ennå. Åpne Parley på en av de andre enhetene dine, og prøv igjen.",
   "e2e.keyHeld": "Venter: sikkerhetsnummeret deres er endret. Sjekk det, eller velg «Send likevel».",
+  "auth.birthDateNeeded": "Skriv inn fødselsdatoen din for å opprette en konto.",
+  "auth.tooYoung": "Parley er for personer på 13 år og eldre, så denne kontoen kan ikke opprettes.",
 };

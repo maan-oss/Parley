@@ -1206,4 +1206,10 @@ export const he: Translation<typeof en> = {
   "business.items.uploading": "מוסיף תמונה…",
   "business.items.full": "הקטלוג שלך מלא ({max} פריטים). הסר פריט כדי להוסיף אחר.",
   "business.items.photoFailed": "אי אפשר היה להוסיף את התמונה הזו. נסה אחרת.",
+  "import.source.messenger": "בחרו את קובץ ה-.zip שהורדתם מ-Messenger",
+  "import.source.instagram": "בחרו את קובץ ה-.zip שהורדתם מ-Instagram",
+  "import.source.imessage": "בחרו את הקובץ chat.db או sms.db",
+  "import.how.messenger": "ב-Messenger, הורידו את המידע שלכם כ-JSON כולל ההודעות. אז בחרו כאן את קובץ ה-.zip.",
+  "import.how.instagram": "ב-Instagram, הורידו את המידע שלכם כ-JSON כולל ההודעות. אז בחרו כאן את קובץ ה-.zip.",
+  "import.how.imessage": "במק, בחרו את chat.db מהספרייה של Messages. מגיבוי של iPhone, בחרו את sms.db. אז בחרו כאן את הקובץ.",
 };

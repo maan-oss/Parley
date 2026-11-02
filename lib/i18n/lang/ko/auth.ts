@@ -43,4 +43,6 @@ export const ko: Translation<typeof en> = {
   "recover.text": "계정을 만들 때 저장해 둔 복구 코드를 사용한 뒤 새 비밀번호를 정해 주세요.",
   "recover.nameFirst": "먼저 사용자 이름을 입력하세요. 복구 코드는 해당 사용자 이름에서만 쓸 수 있어요.",
   "recovery.downloaded": "다운로드됨",
+  "field.birthDate": "생년월일",
+  "field.birthDateHint": "Parley는 만 13세 이상을 위한 서비스입니다. 나이를 확인하지만 생년월일은 저장하지 않습니다.",
 };

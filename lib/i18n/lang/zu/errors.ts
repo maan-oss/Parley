@@ -456,4 +456,6 @@ export const zu: Translation<typeof en> = {
   "profile.keyChanged": "Iphrofayili yakho isanda kushintsha kwenye idivayisi. Zama futhi.",
   "profile.locked": "Le divayisi ayikwazi ukuvula iphrofayili yakho okwamanje. Vula i-Parley kwenye yamadivayisi akho, bese uyazama futhi.",
   "e2e.keyHeld": "Kuyalinda: inombolo yabo yokuphepha ishintshile. Iyihlole, noma ukhethe Thumela noma kunjalo.",
+  "auth.birthDateNeeded": "Faka usuku lokuzalwa lwakho ukuze udale i-akhawunti.",
+  "auth.tooYoung": "I-Parley ngabantu abaneminyaka engu-13 nangaphezulu, ngakho le-akhawunti ayikwazi ukudalwa.",
 };

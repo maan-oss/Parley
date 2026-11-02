@@ -1189,4 +1189,10 @@ export const te: Translation<typeof en> = {
   "business.items.uploading": "ఫోటోను జోడిస్తోంది…",
   "business.items.full": "మీ కేటలాగ్ నిండిపోయింది ({max} ఐటెమ్‌లు). మరొకటి జోడించడానికి ఒకదాన్ని తీసివేయండి.",
   "business.items.photoFailed": "ఆ ఫోటోను జోడించలేకపోయాం. మరొకటి ప్రయత్నించండి.",
+  "import.source.messenger": "Messenger నుండి డౌన్‌లోడ్ చేసిన .zip ఫైల్‌ను ఎంచుకోండి",
+  "import.source.instagram": "Instagram నుండి డౌన్‌లోడ్ చేసిన .zip ఫైల్‌ను ఎంచుకోండి",
+  "import.source.imessage": "chat.db లేదా sms.db ఫైల్‌ను ఎంచుకోండి",
+  "import.how.messenger": "Messenger లో, సందేశాలతో కలిపి మీ సమాచారాన్ని JSON గా డౌన్‌లోడ్ చేయండి. తర్వాత ఇక్కడ .zip ను ఎంచుకోండి.",
+  "import.how.instagram": "Instagram లో, సందేశాలతో కలిపి మీ సమాచారాన్ని JSON గా డౌన్‌లోడ్ చేయండి. తర్వాత ఇక్కడ .zip ను ఎంచుకోండి.",
+  "import.how.imessage": "Mac లో, Messages లైబ్రరీ నుండి chat.db ను ఎంచుకోండి. iPhone బ్యాకప్ నుండి sms.db ను ఎంచుకోండి. తర్వాత ఇక్కడ ఫైల్‌ను ఎంచుకోండి.",
 };

@@ -1214,4 +1214,10 @@ export const ro: Translation<typeof en> = {
   "business.items.uploading": "Se adaugă fotografia…",
   "business.items.full": "Catalogul dumneavoastră este plin ({max} de produse). Eliminați unul pentru a adăuga altul.",
   "business.items.photoFailed": "Fotografia nu a putut fi adăugată. Încercați alta.",
+  "import.source.messenger": "Alegeți fișierul .zip descărcat din Messenger",
+  "import.source.instagram": "Alegeți fișierul .zip descărcat din Instagram",
+  "import.source.imessage": "Alegeți fișierul chat.db sau sms.db",
+  "import.how.messenger": "În Messenger, descărcați informațiile în format JSON, cu Mesajele incluse. Apoi alegeți aici fișierul .zip.",
+  "import.how.instagram": "În Instagram, descărcați informațiile în format JSON, cu mesajele incluse. Apoi alegeți aici fișierul .zip.",
+  "import.how.imessage": "Pe Mac, alegeți chat.db din biblioteca Mesaje. Dintr-o copie de rezervă a iPhone-ului, alegeți sms.db. Apoi alegeți aici fișierul.",
 };

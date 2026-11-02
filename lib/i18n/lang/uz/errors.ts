@@ -456,4 +456,6 @@ export const uz: Translation<typeof en> = {
   "profile.keyChanged": "Profilingiz hozirgina boshqa qurilmada o‘zgardi. Qayta urinib ko‘ring.",
   "profile.locked": "Bu qurilma profilingizni hali ocha olmaydi. Boshqa qurilmalaringizdan birida Parley’ni ochib, qayta urinib ko‘ring.",
   "e2e.keyHeld": "Kutilmoqda: ularning xavfsizlik raqami o‘zgardi. Uni tekshiring yoki “Baribir yuborish” ni tanlang.",
+  "auth.birthDateNeeded": "Hisob yaratish uchun tug‘ilgan sanangizni kiriting.",
+  "auth.tooYoung": "Parley 13 yosh va undan katta odamlar uchun, shuning uchun bu hisobni yaratib bo‘lmaydi.",
 };

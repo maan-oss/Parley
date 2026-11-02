@@ -43,4 +43,6 @@ export const nb: Translation<typeof en> = {
   "recover.text": "Bruk gjenopprettingskoden du lagret da du opprettet kontoen, og velg deretter et nytt passord.",
   "recover.nameFirst": "Skriv inn brukernavnet ditt først. En gjenopprettingskode fungerer bare sammen med brukernavnet den hører til.",
   "recovery.downloaded": "Lastet ned",
+  "field.birthDate": "Fødselsdato",
+  "field.birthDateHint": "Parley er for personer på 13 år og eldre. Vi sjekker alderen din og lagrer ikke fødselsdatoen din.",
 };

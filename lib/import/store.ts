@@ -8,7 +8,7 @@ import { spaced } from "../account-space";
 const DB = "parley-imports";
 const VERSION = 1;
 
-export type ImportSource = "whatsapp" | "telegram";
+export type ImportSource = "whatsapp" | "telegram" | "messenger" | "instagram" | "imessage";
 
 export type ChatDetails = {
   id: string;

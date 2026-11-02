@@ -470,4 +470,6 @@ export const en = {
   "profile.keyChanged": "Your profile changed on another device just now. Try again.",
   "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.",
   "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.",
+  "auth.birthDateNeeded": "Enter your date of birth to create an account.",
+  "auth.tooYoung": "Parley is for people aged 13 and over, so this account can’t be created.",
 } satisfies Messages;

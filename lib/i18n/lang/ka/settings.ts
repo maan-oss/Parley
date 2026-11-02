@@ -1196,4 +1196,10 @@ export const ka: Translation<typeof en> = {
   "business.items.uploading": "ფოტო ემატება…",
   "business.items.full": "თქვენი კატალოგი სავსეა ({max} ნივთი). სხვის დასამატებლად ერთი წაშალეთ.",
   "business.items.photoFailed": "ამ ფოტოს დამატება ვერ მოხერხდა. სცადეთ სხვა.",
+  "import.source.messenger": "აირჩიეთ Messenger-იდან ჩამოტვირთული .zip ფაილი",
+  "import.source.instagram": "აირჩიეთ Instagram-იდან ჩამოტვირთული .zip ფაილი",
+  "import.source.imessage": "აირჩიეთ chat.db ან sms.db ფაილი",
+  "import.how.messenger": "Messenger-ში ჩამოტვირთეთ თქვენი ინფორმაცია JSON-ის სახით შეტყობინებებით. შემდეგ აქ აირჩიეთ .zip ფაილი.",
+  "import.how.instagram": "Instagram-ში ჩამოტვირთეთ თქვენი ინფორმაცია JSON-ის სახით შეტყობინებებით. შემდეგ აქ აირჩიეთ .zip ფაილი.",
+  "import.how.imessage": "Mac-ზე აირჩიეთ chat.db შეტყობინებების ბიბლიოთეკიდან. iPhone-ის სარეზერვო ასლიდან აირჩიეთ sms.db. შემდეგ აქ აირჩიეთ ფაილი.",
 };

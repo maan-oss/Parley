@@ -1206,4 +1206,10 @@ export const ptPT: Translation<typeof en> = {
   "business.items.uploading": "A adicionar foto…",
   "business.items.full": "O seu catálogo está cheio ({max} artigos). Remova um para adicionar outro.",
   "business.items.photoFailed": "Não foi possível adicionar essa foto. Tente outra.",
+  "import.source.messenger": "Escolha o .zip que transferiu do Messenger",
+  "import.source.instagram": "Escolha o .zip que transferiu do Instagram",
+  "import.source.imessage": "Escolha o ficheiro chat.db ou sms.db",
+  "import.how.messenger": "No Messenger, transfira as suas informações em JSON com as Mensagens incluídas. Depois escolha aqui o .zip.",
+  "import.how.instagram": "No Instagram, transfira as suas informações em JSON com as mensagens incluídas. Depois escolha aqui o .zip.",
+  "import.how.imessage": "No Mac, escolha o chat.db da biblioteca de Mensagens. De uma cópia de segurança do iPhone, escolha o sms.db. Depois escolha aqui o ficheiro.",
 };

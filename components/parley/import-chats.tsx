@@ -13,14 +13,17 @@ import { PartLabel } from "./meet-editors";
 import { SourceGlyph } from "./source-marks";
 import { useI18n, useT } from "./i18n";
 
-// Bringing chats in from a WhatsApp or Telegram export, kept on this device. One tap picks the source, then the file, and the
+// Bringing chats in from a WhatsApp, Telegram, Messenger, Instagram or iMessage export, kept on this device. One tap picks the source, then the file, and the
 // app does the rest: every chat in the file is read, the person's own name is found in each, and all of them are stored
 // (and sent to the account's other devices). The panel shows each step as it happens.
 
-// Files a person can pick: WhatsApp's own .zip (with its chat and media), a bare .txt, or Telegram's result.json.
-export const IMPORT_ACCEPT = ".zip,.txt,.json,application/zip,text/plain,application/json";
+// Files a person can pick: a .zip from WhatsApp, Telegram, Messenger or Instagram (with its chats and media), a bare .txt or
+// .json, or an iMessage database (chat.db or sms.db, also in a .zip with its Attachments folder).
+export const IMPORT_ACCEPT = ".zip,.txt,.json,.db,.sqlite,.sqlite3,application/zip,text/plain,application/json,application/x-sqlite3";
 
-export type ImportSource = "whatsapp" | "telegram";
+import type { ImportSource } from "@/lib/import/store";
+
+export type { ImportSource };
 export type ImportPhase = "idle" | "reading" | "saving" | "done" | "failed";
 export type ImportProblem = "notExport" | "read";
 
@@ -103,10 +106,13 @@ export function useChatImport() {
 
 export type ChatImport = ReturnType<typeof useChatImport>;
 
-// The two sources' tiles: each app's own colour behind its logo (source-marks.tsx).
+// Each source's tile: the app's own colour behind its logo (source-marks.tsx).
 const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
   whatsapp: { name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#2fd46f,#12824a)]" },
   telegram: { name: "Telegram", tile: "bg-[linear-gradient(160deg,#4fc3f2,#1b74b6)]" },
+  messenger: { name: "Messenger", tile: "bg-[linear-gradient(160deg,#4fa8ff,#7a3cff)]" },
+  instagram: { name: "Instagram", tile: "bg-[linear-gradient(150deg,#feda75,#fa7e1e_28%,#d62976_52%,#962fbf_76%,#4f5bd5)]" },
+  imessage: { name: "iMessage", tile: "bg-[linear-gradient(160deg,#4a4e57,#0c0d10)]" },
 };
 
 // A source's mark: its logo in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
@@ -151,7 +157,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
     setPicked(which);
     input.current?.click();
   };
-  const tiles: ImportSource[] = ["whatsapp", "telegram"];
+  const tiles: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
 
   return (
     <div className="flex flex-col">
@@ -187,7 +193,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                 <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>
                 <ul role="list" className="mt-4 grid grid-cols-2 gap-3">
                   {tiles.map((which, i) => (
-                    <li key={which}>
+                    <li key={which} className={cn(i === tiles.length - 1 && tiles.length % 2 === 1 && "col-span-2")}>
                       <motion.button
                         type="button"
                         onClick={() => open(which)}
@@ -213,6 +219,9 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                   <ul role="list" className="glass mt-3 divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
                     <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.whatsapp")}</li>
                     <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.telegram")}</li>
+                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.messenger")}</li>
+                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.instagram")}</li>
+                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.imessage")}</li>
                   </ul>
                 </details>
                 {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}

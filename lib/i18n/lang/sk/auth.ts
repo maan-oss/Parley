@@ -43,4 +43,6 @@ export const sk: Translation<typeof en> = {
   "recover.text": "Použite obnovovací kód, ktorý ste si uložili pri vytváraní účtu, a potom zvoľte nové heslo.",
   "recover.nameFirst": "Najprv zadajte svoje používateľské meno. Obnovovací kód funguje iba s používateľským menom, ku ktorému patrí.",
   "recovery.downloaded": "Stiahnuté",
+  "field.birthDate": "Dátum narodenia",
+  "field.birthDateHint": "Parley je určený ľuďom od 13 rokov. Overujeme váš vek a dátum narodenia neukladáme.",
 };

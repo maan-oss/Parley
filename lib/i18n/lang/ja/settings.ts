@@ -1189,4 +1189,10 @@ export const ja: Translation<typeof en> = {
   "business.items.uploading": "写真を追加しています…",
   "business.items.full": "カタログがいっぱいです（{max} 点）。追加するには、どれか 1 点を削除してください。",
   "business.items.photoFailed": "その写真を追加できませんでした。別の写真をお試しください。",
+  "import.source.messenger": "Messengerからダウンロードした.zipファイルを選択",
+  "import.source.instagram": "Instagramからダウンロードした.zipファイルを選択",
+  "import.source.imessage": "chat.db または sms.db ファイルを選択",
+  "import.how.messenger": "Messengerで、メッセージを含めて情報をJSON形式でダウンロードします。その後、ここで.zipを選択してください。",
+  "import.how.instagram": "Instagramで、メッセージを含めて情報をJSON形式でダウンロードします。その後、ここで.zipを選択してください。",
+  "import.how.imessage": "Macでは、メッセージのライブラリから chat.db を選択します。iPhoneのバックアップからは sms.db を選択します。その後、ここでファイルを選択してください。",
 };

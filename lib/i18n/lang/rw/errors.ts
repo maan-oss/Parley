@@ -456,4 +456,6 @@ export const rw: Translation<typeof en> = {
   "profile.keyChanged": "Umwirondoro wawe uhindutse ubu kuri ikindi gikoresho. Ongera ugerageze.",
   "profile.locked": "Iki gikoresho ntikiremera gufungura umwirondoro wawe. Fungura Parley ku kimwe mu bindi bikoresho byawe, hanyuma ongera ugerageze.",
   "e2e.keyHeld": "Biratereje: umubare wabo w’umutekano wahindutse. Wugenzure, cyangwa uhitemo Ohereza uko byagenda kose.",
+  "auth.birthDateNeeded": "Andika itariki y'amavuko yawe kugira ngo ukore konti.",
+  "auth.tooYoung": "Parley ni iy'abantu bafite imyaka 13 cyangwa irenga, ni yo mpamvu iyi konti idashobora gukorwa.",
 };

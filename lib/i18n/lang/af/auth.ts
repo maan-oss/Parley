@@ -43,4 +43,6 @@ export const af: Translation<typeof en> = {
   "recover.text": "Gebruik die herstelkode wat u gestoor het toe u die rekening geskep het, en kies dan ’n nuwe wagwoord.",
   "recover.nameFirst": "Tik eers u gebruikersnaam in. ’n Herstelkode werk net saam met die gebruikersnaam waaraan dit behoort.",
   "recovery.downloaded": "Afgelaai",
+  "field.birthDate": "Geboortedatum",
+  "field.birthDateHint": "Parley is vir mense van 13 jaar en ouer. Ons kontroleer jou ouderdom en bewaar nie jou geboortedatum nie.",
 };

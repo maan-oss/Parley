@@ -1189,4 +1189,10 @@ export const el: Translation<typeof en> = {
   "business.items.uploading": "Προσθήκη φωτογραφίας…",
   "business.items.full": "Ο κατάλογός σας είναι γεμάτος ({max} προϊόντα). Αφαιρέστε ένα για να προσθέσετε άλλο.",
   "business.items.photoFailed": "Η φωτογραφία δεν προστέθηκε. Δοκιμάστε μια άλλη.",
+  "import.source.messenger": "Επιλέξτε το .zip που κατεβάσατε από το Messenger",
+  "import.source.instagram": "Επιλέξτε το .zip που κατεβάσατε από το Instagram",
+  "import.source.imessage": "Επιλέξτε το αρχείο chat.db ή sms.db",
+  "import.how.messenger": "Στο Messenger, κατεβάστε τα δεδομένα σας ως JSON με τα Messages. Μετά επιλέξτε εδώ το .zip.",
+  "import.how.instagram": "Στο Instagram, κατεβάστε τα δεδομένα σας ως JSON με τα μηνύματα. Μετά επιλέξτε εδώ το .zip.",
+  "import.how.imessage": "Σε Mac, επιλέξτε το chat.db από τη βιβλιοθήκη Messages. Από αντίγραφο iPhone, επιλέξτε το sms.db. Μετά επιλέξτε εδώ το αρχείο.",
 };

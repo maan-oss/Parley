@@ -1206,4 +1206,10 @@ export const ca: Translation<typeof en> = {
   "business.items.uploading": "Afegint la foto…",
   "business.items.full": "El seu catàleg és ple ({max} articles). Tregui’n un per afegir-ne un altre.",
   "business.items.photoFailed": "No s’ha pogut afegir aquesta foto. Provi’n una altra.",
+  "import.source.messenger": "Tria el .zip que has descarregat de Messenger",
+  "import.source.instagram": "Tria el .zip que has descarregat d’Instagram",
+  "import.source.imessage": "Tria el fitxer chat.db o sms.db",
+  "import.how.messenger": "A Messenger, descarrega la teva informació en JSON amb els Missatges inclosos. Després tria aquí el .zip.",
+  "import.how.instagram": "A Instagram, descarrega la teva informació en JSON amb els missatges inclosos. Després tria aquí el .zip.",
+  "import.how.imessage": "En un Mac, tria chat.db de la biblioteca de Missatges. De la còpia de seguretat de l’iPhone, tria sms.db. Després tria aquí el fitxer.",
 };

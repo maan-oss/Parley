@@ -1189,4 +1189,10 @@ export const et: Translation<typeof en> = {
   "business.items.uploading": "Lisan fotot…",
   "business.items.full": "Teie kataloog on täis ({max} toodet). Eemaldage üks, et lisada uus.",
   "business.items.photoFailed": "Seda fotot ei õnnestunud lisada. Proovige mõnda teist.",
+  "import.source.messenger": "Valige Messengerist alla laaditud .zip-fail",
+  "import.source.instagram": "Valige Instagramist alla laaditud .zip-fail",
+  "import.source.imessage": "Valige fail chat.db või sms.db",
+  "import.how.messenger": "Laadige Messengeris oma andmed alla JSON-vormingus, kaasa arvatud sõnumid. Seejärel valige siit .zip-fail.",
+  "import.how.instagram": "Laadige Instagramis oma andmed alla JSON-vormingus, kaasa arvatud sõnumid. Seejärel valige siit .zip-fail.",
+  "import.how.imessage": "Macis valige Sõnumite teegist chat.db. iPhone’i varukoopiast valige sms.db. Seejärel valige siit fail.",
 };

@@ -1189,4 +1189,10 @@ export const vi: Translation<typeof en> = {
   "business.items.uploading": "Đang thêm ảnh…",
   "business.items.full": "Danh mục sản phẩm của bạn đã đầy ({max} mặt hàng). Hãy xóa một mặt hàng để thêm mặt hàng khác.",
   "business.items.photoFailed": "Không thêm được ảnh đó. Hãy thử ảnh khác.",
+  "import.source.messenger": "Chọn tệp .zip bạn đã tải xuống từ Messenger",
+  "import.source.instagram": "Chọn tệp .zip bạn đã tải xuống từ Instagram",
+  "import.source.imessage": "Chọn tệp chat.db hoặc sms.db",
+  "import.how.messenger": "Trong Messenger, tải thông tin của bạn dưới dạng JSON kèm Tin nhắn. Sau đó chọn tệp .zip tại đây.",
+  "import.how.instagram": "Trong Instagram, tải thông tin của bạn dưới dạng JSON kèm tin nhắn. Sau đó chọn tệp .zip tại đây.",
+  "import.how.imessage": "Trên Mac, chọn chat.db trong thư viện Tin nhắn. Từ bản sao lưu iPhone, chọn sms.db. Sau đó chọn tệp tại đây.",
 };

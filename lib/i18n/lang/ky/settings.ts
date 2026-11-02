@@ -1189,4 +1189,10 @@ export const ky: Translation<typeof en> = {
   "business.items.uploading": "Сүрөт кошулууда…",
   "business.items.full": "Каталогуңуз толгон ({max} товар). Башкасын кошуу үчүн бирин өчүрүңүз.",
   "business.items.photoFailed": "Бул сүрөттү кошуу мүмкүн болгон жок. Башкасын байкап көрүңүз.",
+  "import.source.messenger": "Messenger'ден жүктөлгөн .zip файлын тандаңыз",
+  "import.source.instagram": "Instagram'дан жүктөлгөн .zip файлын тандаңыз",
+  "import.source.imessage": "chat.db же sms.db файлын тандаңыз",
+  "import.how.messenger": "Messenger'де маалыматыңызды Messages менен JSON форматында жүктөп алыңыз. Андан кийин бул жерден .zip файлын тандаңыз.",
+  "import.how.instagram": "Instagram'да маалыматыңызды билдирүүлөр менен JSON форматында жүктөп алыңыз. Андан кийин бул жерден .zip файлын тандаңыз.",
+  "import.how.imessage": "Mac'та Messages китепканасынан chat.db тандаңыз. iPhone резервдик көчүрмөсүнөн sms.db тандаңыз. Андан кийин файлды бул жерден тандаңыз.",
 };

@@ -1189,4 +1189,10 @@ export const sw: Translation<typeof en> = {
   "business.items.uploading": "Inaongeza picha…",
   "business.items.full": "Katalogi yako imejaa (bidhaa {max}). Ondoa moja ili kuongeza nyingine.",
   "business.items.photoFailed": "Picha hiyo haikuweza kuongezwa. Jaribu nyingine.",
+  "import.source.messenger": "Chagua faili ya .zip uliyopakua kutoka Messenger",
+  "import.source.instagram": "Chagua faili ya .zip uliyopakua kutoka Instagram",
+  "import.source.imessage": "Chagua faili ya chat.db au sms.db",
+  "import.how.messenger": "Katika Messenger, pakua taarifa zako kama JSON pamoja na Ujumbe. Kisha chagua faili ya .zip hapa.",
+  "import.how.instagram": "Katika Instagram, pakua taarifa zako kama JSON pamoja na ujumbe. Kisha chagua faili ya .zip hapa.",
+  "import.how.imessage": "Kwenye Mac, chagua chat.db kutoka maktaba ya Messages. Kutoka nakala ya iPhone, chagua sms.db. Kisha chagua faili hapa.",
 };

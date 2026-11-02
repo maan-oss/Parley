@@ -43,4 +43,6 @@ export const lt: Translation<typeof en> = {
   "recover.text": "Naudokite atkūrimo kodą, kurį išsaugojote kurdami paskyrą, tada pasirinkite naują slaptažodį.",
   "recover.nameFirst": "Pirmiausia įveskite savo naudotojo vardą. Atkūrimo kodas veikia tik su tuo naudotojo vardu, kuriam jis priklauso.",
   "recovery.downloaded": "Atsisiųsta",
+  "field.birthDate": "Gimimo data",
+  "field.birthDateHint": "Parley skirta 13 metų ir vyresniems žmonėms. Patikriname jūsų amžių ir nesaugome gimimo datos.",
 };

@@ -1189,4 +1189,10 @@ export const pa: Translation<typeof en> = {
   "business.items.uploading": "ਫ਼ੋਟੋ ਜੋੜੀ ਜਾ ਰਹੀ ਹੈ…",
   "business.items.full": "ਤੁਹਾਡਾ ਕੈਟਾਲੌਗ ਭਰ ਗਿਆ ਹੈ ({max} ਆਈਟਮਾਂ)। ਨਵੀਂ ਜੋੜਨ ਲਈ ਇੱਕ ਹਟਾਓ।",
   "business.items.photoFailed": "ਉਹ ਫ਼ੋਟੋ ਜੋੜੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕੋਈ ਹੋਰ ਅਜ਼ਮਾਓ।",
+  "import.source.messenger": "Messenger ਤੋਂ ਡਾਊਨਲੋਡ ਕੀਤੀ .zip ਫ਼ਾਈਲ ਚੁਣੋ",
+  "import.source.instagram": "Instagram ਤੋਂ ਡਾਊਨਲੋਡ ਕੀਤੀ .zip ਫ਼ਾਈਲ ਚੁਣੋ",
+  "import.source.imessage": "chat.db ਜਾਂ sms.db ਫ਼ਾਈਲ ਚੁਣੋ",
+  "import.how.messenger": "Messenger ਵਿੱਚ, ਸੰਦੇਸ਼ਾਂ ਸਮੇਤ ਆਪਣੀ ਜਾਣਕਾਰੀ JSON ਵਜੋਂ ਡਾਊਨਲੋਡ ਕਰੋ। ਫਿਰ ਇੱਥੇ .zip ਚੁਣੋ।",
+  "import.how.instagram": "Instagram ਵਿੱਚ, ਸੰਦੇਸ਼ਾਂ ਸਮੇਤ ਆਪਣੀ ਜਾਣਕਾਰੀ JSON ਵਜੋਂ ਡਾਊਨਲੋਡ ਕਰੋ। ਫਿਰ ਇੱਥੇ .zip ਚੁਣੋ।",
+  "import.how.imessage": "Mac 'ਤੇ, Messages ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ chat.db ਚੁਣੋ। iPhone ਬੈਕਅੱਪ ਤੋਂ sms.db ਚੁਣੋ। ਫਿਰ ਇੱਥੇ ਫ਼ਾਈਲ ਚੁਣੋ।",
 };

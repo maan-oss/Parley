@@ -1231,4 +1231,10 @@ export const sk: Translation<typeof en> = {
   "business.items.uploading": "Pridáva sa fotka…",
   "business.items.full": "Váš katalóg je plný (najviac {max} položiek). Odstráňte jednu a pridajte ďalšiu.",
   "business.items.photoFailed": "Túto fotku sa nepodarilo pridať. Skúste inú.",
+  "import.source.messenger": "Vyberte .zip súbor, ktorý ste stiahli z Messengera",
+  "import.source.instagram": "Vyberte .zip súbor, ktorý ste stiahli z Instagramu",
+  "import.source.imessage": "Vyberte súbor chat.db alebo sms.db",
+  "import.how.messenger": "V Messengeri stiahnite svoje údaje ako JSON so správami. Potom tu vyberte .zip súbor.",
+  "import.how.instagram": "V Instagrame stiahnite svoje údaje ako JSON so správami. Potom tu vyberte .zip súbor.",
+  "import.how.imessage": "Na Macu vyberte chat.db z knižnice Správy. Zo zálohy iPhonu vyberte sms.db. Potom tu vyberte súbor.",
 };

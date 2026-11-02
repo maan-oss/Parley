@@ -1210,4 +1210,10 @@ export const lv: Translation<typeof en> = {
   "business.items.uploading": "Pievieno fotoattēlu…",
   "business.items.full": "Jūsu katalogs ir pilns (maksimums: {max}). Noņemiet vienu preci, lai pievienotu citu.",
   "business.items.photoFailed": "Šo fotoattēlu neizdevās pievienot. Izmēģiniet citu.",
+  "import.source.messenger": "Izvēlieties .zip failu, ko lejupielādējāt no Messenger",
+  "import.source.instagram": "Izvēlieties .zip failu, ko lejupielādējāt no Instagram",
+  "import.source.imessage": "Izvēlieties failu chat.db vai sms.db",
+  "import.how.messenger": "Messenger lejupielādējiet savu informāciju JSON formātā ar Messages. Pēc tam šeit izvēlieties .zip failu.",
+  "import.how.instagram": "Instagram lejupielādējiet savu informāciju JSON formātā ar ziņojumiem. Pēc tam šeit izvēlieties .zip failu.",
+  "import.how.imessage": "Mac datorā izvēlieties chat.db no Messages bibliotēkas. No iPhone dublējuma izvēlieties sms.db. Pēc tam šeit izvēlieties failu.",
 };

@@ -1189,4 +1189,10 @@ export const mk: Translation<typeof en> = {
   "business.items.uploading": "Се додава фотографија…",
   "business.items.full": "Вашиот каталог е полн ({max} производи). Отстранете еден за да додадете друг.",
   "business.items.photoFailed": "Таа фотографија не можеше да се додаде. Обидете се со друга.",
+  "import.source.messenger": "Изберете го .zip-от што го преземивте од Messenger",
+  "import.source.instagram": "Изберете го .zip-от што го преземивте од Instagram",
+  "import.source.imessage": "Изберете ја датотеката chat.db или sms.db",
+  "import.how.messenger": "Во Messenger, преземете ги вашите податоци како JSON со Messages. Потоа изберете го .zip-от овде.",
+  "import.how.instagram": "Во Instagram, преземете ги вашите податоци како JSON со пораки. Потоа изберете го .zip-от овде.",
+  "import.how.imessage": "На Mac, изберете chat.db од библиотеката Messages. Од резервна копија на iPhone, изберете sms.db. Потоа изберете ја датотеката овде.",
 };

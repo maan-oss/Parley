@@ -115,6 +115,7 @@ import { requestLanguage } from "@/lib/server/language";
 import { roundCoord, type PersonCard } from "@/lib/meet";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { isLang, parseLang } from "@/lib/i18n/languages";
+import { ageGate } from "@/lib/age";
 import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
 import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
@@ -237,7 +238,7 @@ async function settleLanguage(userId: string, picked: unknown) {
 }
 
 // `language` is the one on screen while signing up; the new account starts with it.
-export async function signUp(input: { name: string; handle: string; password: string; phone: string; region?: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
@@ -249,6 +250,10 @@ export async function signUp(input: { name: string; handle: string; password: st
   const phone = storedFromTyped(input.phone, readingCountries(null, input.region));
   const language = parseLang(input.language);
   if (!name) return failure("auth.nameMissing");
+  // Under the minimum age no account is made. The date is only checked here: it is not stored (lib/age.ts).
+  const age = ageGate(input.birthDate);
+  if (age === "missing") return failure("auth.birthDateNeeded");
+  if (age === "tooYoung") return failure("auth.tooYoung");
   if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   if (phone === "invalid") return failure("auth.phoneInvalid");

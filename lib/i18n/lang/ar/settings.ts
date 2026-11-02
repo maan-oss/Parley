@@ -1259,4 +1259,10 @@ export const ar: Translation<typeof en> = {
   "business.items.uploading": "جارٍ إضافة الصورة…",
   "business.items.full": "الكتالوج ممتلئ ({max} منتج). أزل منتجًا لإضافة آخر.",
   "business.items.photoFailed": "تعذّرت إضافة هذه الصورة. جرّب صورة أخرى.",
+  "import.source.messenger": "اختر ملف .zip الذي نزّلته من Messenger",
+  "import.source.instagram": "اختر ملف .zip الذي نزّلته من Instagram",
+  "import.source.imessage": "اختر ملف chat.db أو sms.db",
+  "import.how.messenger": "في Messenger، نزّل معلوماتك بصيغة JSON مع الرسائل. ثم اختر ملف .zip هنا.",
+  "import.how.instagram": "في Instagram، نزّل معلوماتك بصيغة JSON مع الرسائل. ثم اختر ملف .zip هنا.",
+  "import.how.imessage": "على Mac، اختر chat.db من مكتبة الرسائل. من نسخة iPhone الاحتياطية، اختر sms.db. ثم اختر الملف هنا.",
 };

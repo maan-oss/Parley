@@ -43,4 +43,6 @@ export const rw: Translation<typeof en> = {
   "recover.text": "Koresha kode yo kugarura wabitse igihe wafunguraga konti, hanyuma uhitemo ijambobanga rishya.",
   "recover.nameFirst": "Banza wandike izina ry’ukoresha. Kode yo kugarura ikora gusa ku zina ry’ukoresha ifitanye isano na yo.",
   "recovery.downloaded": "Byamanuwe",
+  "field.birthDate": "Itariki y'amavuko",
+  "field.birthDateHint": "Parley ni iy'abantu bafite imyaka 13 cyangwa irenga. Turareba imyaka yawe ntitubika itariki y'amavuko yawe.",
 };

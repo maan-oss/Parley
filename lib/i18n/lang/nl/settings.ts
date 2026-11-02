@@ -1189,4 +1189,10 @@ export const nl: Translation<typeof en> = {
   "business.items.uploading": "Foto wordt toegevoegd…",
   "business.items.full": "Uw catalogus is vol ({max} artikelen). Verwijder er een om er een toe te voegen.",
   "business.items.photoFailed": "Die foto kon niet worden toegevoegd. Probeer een andere.",
+  "import.source.messenger": "Kies het .zip-bestand dat je van Messenger hebt gedownload",
+  "import.source.instagram": "Kies het .zip-bestand dat je van Instagram hebt gedownload",
+  "import.source.imessage": "Kies het bestand chat.db of sms.db",
+  "import.how.messenger": "Download in Messenger je gegevens als JSON met Berichten erbij. Kies daarna hier het .zip-bestand.",
+  "import.how.instagram": "Download in Instagram je gegevens als JSON met berichten erbij. Kies daarna hier het .zip-bestand.",
+  "import.how.imessage": "Kies op een Mac chat.db uit je Berichten-bibliotheek. Kies uit een iPhone-back-up sms.db. Kies daarna hier het bestand.",
 };

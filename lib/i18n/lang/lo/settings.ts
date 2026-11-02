@@ -1189,4 +1189,10 @@ export const lo: Translation<typeof en> = {
   "business.items.uploading": "ກຳລັງເພີ່ມຮູບ…",
   "business.items.full": "ແຄັດຕາລັອກຂອງທ່ານເຕັມແລ້ວ ({max} ລາຍການ). ລຶບໜຶ່ງລາຍການເພື່ອເພີ່ມອັນໃໝ່.",
   "business.items.photoFailed": "ເພີ່ມຮູບນັ້ນບໍ່ສຳເລັດ. ລອງຮູບອື່ນ.",
+  "import.source.messenger": "ເລືອກໄຟລ໌ .zip ທີ່ທ່ານດາວໂຫຼດຈາກ Messenger",
+  "import.source.instagram": "ເລືອກໄຟລ໌ .zip ທີ່ທ່ານດາວໂຫຼດຈາກ Instagram",
+  "import.source.imessage": "ເລືອກໄຟລ໌ chat.db ຫຼື sms.db",
+  "import.how.messenger": "ໃນ Messenger, ດາວໂຫຼດຂໍ້ມູນຂອງທ່ານເປັນ JSON ພ້ອມ Messages. ຈາກນັ້ນເລືອກໄຟລ໌ .zip ຢູ່ບ່ອນນີ້.",
+  "import.how.instagram": "ໃນ Instagram, ດາວໂຫຼດຂໍ້ມູນຂອງທ່ານເປັນ JSON ພ້ອມຂໍ້ຄວາມ. ຈາກນັ້ນເລືອກໄຟລ໌ .zip ຢູ່ບ່ອນນີ້.",
+  "import.how.imessage": "ໃນ Mac, ເລືອກ chat.db ຈາກຫ້ອງສະໝຸດ Messages. ຈາກ iPhone backup, ເລືອກ sms.db. ຈາກນັ້ນເລືອກໄຟລ໌ຢູ່ບ່ອນນີ້.",
 };

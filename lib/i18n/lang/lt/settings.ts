@@ -1231,4 +1231,10 @@ export const lt: Translation<typeof en> = {
   "business.items.uploading": "Pridedama nuotrauka…",
   "business.items.full": "Jūsų katalogas pilnas ({max} prekių). Pašalinkite vieną, kad pridėtumėte kitą.",
   "business.items.photoFailed": "Šios nuotraukos nepavyko pridėti. Išbandykite kitą.",
+  "import.source.messenger": "Pasirinkite .zip failą, kurį atsisiuntėte iš Messenger",
+  "import.source.instagram": "Pasirinkite .zip failą, kurį atsisiuntėte iš Instagram",
+  "import.source.imessage": "Pasirinkite chat.db arba sms.db failą",
+  "import.how.messenger": "Messenger atsisiųskite savo informaciją JSON formatu su Messages. Tada čia pasirinkite .zip failą.",
+  "import.how.instagram": "Instagram atsisiųskite savo informaciją JSON formatu su žinutėmis. Tada čia pasirinkite .zip failą.",
+  "import.how.imessage": "Mac kompiuteryje pasirinkite chat.db iš Messages bibliotekos. Iš iPhone atsarginės kopijos pasirinkite sms.db. Tada čia pasirinkite failą.",
 };

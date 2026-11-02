@@ -456,4 +456,6 @@ export const et: Translation<typeof en> = {
   "profile.keyChanged": "Teie profiili muudeti äsja teises seadmes. Proovige uuesti.",
   "profile.locked": "See seade ei saa teie profiili veel avada. Avage Parley mõnes oma teises seadmes ja proovige siis uuesti.",
   "e2e.keyHeld": "Ootel: nende turvanumber muutus. Kontrollige seda või valige Saada ikkagi.",
+  "auth.birthDateNeeded": "Konto loomiseks sisestage oma sünnikuupäev.",
+  "auth.tooYoung": "Parley on mõeldud 13-aastastele ja vanematele inimestele, seetõttu ei saa seda kontot luua.",
 };

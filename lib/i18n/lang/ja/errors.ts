@@ -456,4 +456,6 @@ export const ja: Translation<typeof en> = {
   "profile.keyChanged": "たった今、別の端末でプロフィールが変更されました。もう一度お試しください。",
   "profile.locked": "この端末ではまだプロフィールを開けません。ほかの端末のどれかで Parley を開いてから、もう一度お試しください。",
   "e2e.keyHeld": "待機中：相手の安全番号が変わりました。確認するか、「そのまま送信」を選んでください。",
+  "auth.birthDateNeeded": "アカウントを作成するには生年月日を入力してください。",
+  "auth.tooYoung": "Parley は13歳以上の方を対象としているため、このアカウントは作成できません。",
 };

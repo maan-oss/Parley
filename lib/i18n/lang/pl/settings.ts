@@ -1239,4 +1239,10 @@ export const pl: Translation<typeof en> = {
   "business.items.uploading": "Dodawanie zdjęcia…",
   "business.items.full": "Twój katalog jest pełny (maks. {max} pozycji). Usuń jedną, aby dodać kolejną.",
   "business.items.photoFailed": "Nie udało się dodać tego zdjęcia. Spróbuj innego.",
+  "import.source.messenger": "Wybierz plik .zip pobrany z Messengera",
+  "import.source.instagram": "Wybierz plik .zip pobrany z Instagrama",
+  "import.source.imessage": "Wybierz plik chat.db lub sms.db",
+  "import.how.messenger": "W Messengerze pobierz swoje dane w formacie JSON wraz z Wiadomościami. Następnie wybierz tutaj plik .zip.",
+  "import.how.instagram": "W Instagramie pobierz swoje dane w formacie JSON wraz z wiadomościami. Następnie wybierz tutaj plik .zip.",
+  "import.how.imessage": "Na Macu wybierz chat.db z biblioteki Wiadomości. Z kopii zapasowej iPhone’a wybierz sms.db. Następnie wybierz tutaj plik.",
 };

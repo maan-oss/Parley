@@ -43,4 +43,6 @@ export const uz: Translation<typeof en> = {
   "recover.text": "Hisob yaratganingizda saqlagan tiklash kodini kiriting, so‘ng yangi parol tanlang.",
   "recover.nameFirst": "Avval foydalanuvchi nomingizni kiriting. Tiklash kodi faqat o‘ziga tegishli foydalanuvchi nomi bilan ishlaydi.",
   "recovery.downloaded": "Yuklab olindi",
+  "field.birthDate": "Tug‘ilgan sana",
+  "field.birthDateHint": "Parley 13 yosh va undan katta odamlar uchun. Yoshingizni tekshiramiz va tug‘ilgan sanangizni saqlamaymiz.",
 };

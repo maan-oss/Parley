@@ -1189,4 +1189,10 @@ export const nb: Translation<typeof en> = {
   "business.items.uploading": "Legger til bilde…",
   "business.items.full": "Katalogen din er full ({max} varer). Fjern én for å legge til en annen.",
   "business.items.photoFailed": "Bildet kunne ikke legges til. Prøv et annet.",
+  "import.source.messenger": "Velg .zip-filen du lastet ned fra Messenger",
+  "import.source.instagram": "Velg .zip-filen du lastet ned fra Instagram",
+  "import.source.imessage": "Velg filen chat.db eller sms.db",
+  "import.how.messenger": "Last ned informasjonen din fra Messenger som JSON med Meldinger med. Velg deretter .zip-filen her.",
+  "import.how.instagram": "Last ned informasjonen din fra Instagram som JSON med meldinger med. Velg deretter .zip-filen her.",
+  "import.how.imessage": "På Mac velger du chat.db fra Meldinger-biblioteket. Fra en iPhone-sikkerhetskopi velger du sms.db. Velg deretter filen her.",
 };

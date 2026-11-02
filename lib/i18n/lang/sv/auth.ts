@@ -43,4 +43,6 @@ export const sv: Translation<typeof en> = {
   "recover.text": "Använd återställningskoden ni sparade när ni skapade kontot, och välj sedan ett nytt lösenord.",
   "recover.nameFirst": "Ange ert användarnamn först. En återställningskod fungerar bara med det användarnamn den hör till.",
   "recovery.downloaded": "Nedladdad",
+  "field.birthDate": "Födelsedatum",
+  "field.birthDateHint": "Parley är till för personer som är 13 år och äldre. Vi kontrollerar din ålder och sparar inte ditt födelsedatum.",
 };

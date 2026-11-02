@@ -456,4 +456,6 @@ export const tr: Translation<typeof en> = {
   "profile.keyChanged": "Profiliniz az önce başka bir cihazda değişti. Yeniden deneyin.",
   "profile.locked": "Bu cihaz profilinizi henüz açamıyor. Diğer cihazlarınızdan birinde Parley’i açın, sonra yeniden deneyin.",
   "e2e.keyHeld": "Bekliyor: güvenlik numaraları değişti. Kontrol edin ya da “Yine de gönder” seçeneğini seçin.",
+  "auth.birthDateNeeded": "Hesap oluşturmak için doğum tarihinizi girin.",
+  "auth.tooYoung": "Parley 13 yaş ve üzeri kişiler içindir, bu nedenle bu hesap oluşturulamaz.",
 };

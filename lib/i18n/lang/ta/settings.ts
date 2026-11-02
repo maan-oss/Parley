@@ -1189,4 +1189,10 @@ export const ta: Translation<typeof en> = {
   "business.items.uploading": "படத்தைச் சேர்க்கிறது…",
   "business.items.full": "உங்கள் பொருள் பட்டியல் நிரம்பிவிட்டது ({max} பொருட்கள்). இன்னொன்றைச் சேர்க்க ஒன்றை நீக்குங்கள்.",
   "business.items.photoFailed": "அந்தப் படத்தைச் சேர்க்க முடியவில்லை. வேறொன்றை முயற்சி செய்யுங்கள்.",
+  "import.source.messenger": "Messenger-இலிருந்து பதிவிறக்கிய .zip கோப்பைத் தேர்ந்தெடுக்கவும்",
+  "import.source.instagram": "Instagram-இலிருந்து பதிவிறக்கிய .zip கோப்பைத் தேர்ந்தெடுக்கவும்",
+  "import.source.imessage": "chat.db அல்லது sms.db கோப்பைத் தேர்ந்தெடுக்கவும்",
+  "import.how.messenger": "Messenger-ல், செய்திகளுடன் உங்கள் தகவலை JSON ஆகப் பதிவிறக்குங்கள். பின்னர் இங்கே .zip-ஐத் தேர்ந்தெடுங்கள்.",
+  "import.how.instagram": "Instagram-ல், செய்திகளுடன் உங்கள் தகவலை JSON ஆகப் பதிவிறக்குங்கள். பின்னர் இங்கே .zip-ஐத் தேர்ந்தெடுங்கள்.",
+  "import.how.imessage": "Mac-ல் Messages நூலகத்திலிருந்து chat.db-ஐத் தேர்ந்தெடுங்கள். iPhone காப்புப்பிரதியிலிருந்து sms.db-ஐத் தேர்ந்தெடுங்கள். பின்னர் இங்கே கோப்பைத் தேர்ந்தெடுங்கள்.",
 };

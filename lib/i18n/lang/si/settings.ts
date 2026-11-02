@@ -1189,4 +1189,10 @@ export const si: Translation<typeof en> = {
   "business.items.uploading": "ඡායාරූපය එක් කරමින්…",
   "business.items.full": "ඔබේ නිෂ්පාදන නාමාවලිය පිරී ඇත (භාණ්ඩ {max}). තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න.",
   "business.items.photoFailed": "එම ඡායාරූපය එක් කළ නොහැකි විය. තවත් එකක් උත්සාහ කරන්න.",
+  "import.source.messenger": "Messenger වෙතින් බාගත කළ .zip ගොනුව තෝරන්න",
+  "import.source.instagram": "Instagram වෙතින් බාගත කළ .zip ගොනුව තෝරන්න",
+  "import.source.imessage": "chat.db හෝ sms.db ගොනුව තෝරන්න",
+  "import.how.messenger": "Messenger හි, පණිවිඩ සමඟ ඔබේ තොරතුරු JSON ලෙස බාගන්න. ඉන්පසු මෙතැන .zip තෝරන්න.",
+  "import.how.instagram": "Instagram හි, පණිවිඩ සමඟ ඔබේ තොරතුරු JSON ලෙස බාගන්න. ඉන්පසු මෙතැන .zip තෝරන්න.",
+  "import.how.imessage": "Mac හි, Messages පුස්තකාලයෙන් chat.db තෝරන්න. iPhone උපස්ථයෙන් sms.db තෝරන්න. ඉන්පසු මෙතැන ගොනුව තෝරන්න.",
 };

@@ -1189,4 +1189,10 @@ export const uz: Translation<typeof en> = {
   "business.items.uploading": "Rasm qo‘shilmoqda…",
   "business.items.full": "Katalogingiz to‘la ({max} ta mahsulot). Boshqasini qo‘shish uchun birini olib tashlang.",
   "business.items.photoFailed": "Bu rasmni qo‘shib bo‘lmadi. Boshqasini sinab ko‘ring.",
+  "import.source.messenger": "Messenger'dan yuklab olgan .zip faylni tanlang",
+  "import.source.instagram": "Instagram'dan yuklab olgan .zip faylni tanlang",
+  "import.source.imessage": "chat.db yoki sms.db faylini tanlang",
+  "import.how.messenger": "Messenger'da ma’lumotlaringizni Xabarlar bilan birga JSON shaklida yuklab oling. So‘ng bu yerda .zip faylni tanlang.",
+  "import.how.instagram": "Instagram'da ma’lumotlaringizni xabarlar bilan birga JSON shaklida yuklab oling. So‘ng bu yerda .zip faylni tanlang.",
+  "import.how.imessage": "Mac'da Messages kutubxonasidan chat.db ni tanlang. iPhone zaxira nusxasidan sms.db ni tanlang. So‘ng faylni bu yerda tanlang.",
 };

@@ -456,4 +456,6 @@ export const sq: Translation<typeof en> = {
   "profile.keyChanged": "Profili juaj ndryshoi pikërisht tani në një pajisje tjetër. Provoni përsëri.",
   "profile.locked": "Kjo pajisje nuk mund ta hapë ende profilin tuaj. Hapni Parley në një nga pajisjet tuaja të tjera, pastaj provoni përsëri.",
   "e2e.keyHeld": "Në pritje: numri i tyre i sigurisë ndryshoi. Kontrollojeni, ose zgjidhni Dërgo gjithsesi.",
+  "auth.birthDateNeeded": "Shkruani datën e lindjes për të krijuar një llogari.",
+  "auth.tooYoung": "Parley është për persona 13 vjeç e lart, prandaj kjo llogari nuk mund të krijohet.",
 };

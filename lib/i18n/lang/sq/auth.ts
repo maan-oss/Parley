@@ -43,4 +43,6 @@ export const sq: Translation<typeof en> = {
   "recover.text": "Përdorni kodin e rikuperimit që ruajtët kur e krijuat llogarinë, pastaj zgjidhni një fjalëkalim të ri.",
   "recover.nameFirst": "Shkruani fillimisht emrin tuaj të përdoruesit. Kodi i rikuperimit funksionon vetëm me emrin e përdoruesit të cilit i përket.",
   "recovery.downloaded": "U shkarkua",
+  "field.birthDate": "Data e lindjes",
+  "field.birthDateHint": "Parley është për persona 13 vjeç e lart. Ne e kontrollojmë moshën tuaj dhe nuk e ruajmë datën e lindjes.",
 };

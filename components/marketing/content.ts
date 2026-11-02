@@ -245,6 +245,8 @@ export const FOOTER_COLUMNS = [
     links: [
       { href: "/faq", label: "Questions" },
       { href: "/privacy", label: "Privacy details" },
+      { href: "/terms", label: "Terms" },
+      { href: "/grievance", label: "Grievances" },
       { href: "/contact", label: "Contact" },
     ],
   },

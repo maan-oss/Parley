@@ -1202,4 +1202,10 @@ export const fr: Translation<typeof en> = {
   "business.items.uploading": "Ajout de la photo…",
   "business.items.full": "Votre catalogue est plein ({max} articles). Retirez-en un pour en ajouter un autre.",
   "business.items.photoFailed": "Cette photo n’a pas pu être ajoutée. Essayez-en une autre.",
+  "import.source.messenger": "Choisissez le .zip téléchargé depuis Messenger",
+  "import.source.instagram": "Choisissez le .zip téléchargé depuis Instagram",
+  "import.source.imessage": "Choisissez le fichier chat.db ou sms.db",
+  "import.how.messenger": "Dans Messenger, téléchargez vos informations en JSON avec les messages inclus. Choisissez ensuite le .zip ici.",
+  "import.how.instagram": "Dans Instagram, téléchargez vos informations en JSON avec les messages inclus. Choisissez ensuite le .zip ici.",
+  "import.how.imessage": "Sur Mac, choisissez chat.db dans la bibliothèque Messages. Depuis une sauvegarde d’iPhone, choisissez sms.db. Choisissez ensuite le fichier ici.",
 };

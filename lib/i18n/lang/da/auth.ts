@@ -43,4 +43,6 @@ export const da: Translation<typeof en> = {
   "recover.text": "Brug den gendannelseskode, du gemte, da du oprettede din konto, og vælg derefter en ny adgangskode.",
   "recover.nameFirst": "Skriv først dit brugernavn. En gendannelseskode virker kun sammen med det brugernavn, den hører til.",
   "recovery.downloaded": "Hentet",
+  "field.birthDate": "Fødselsdato",
+  "field.birthDateHint": "Parley er for personer på 13 år og derover. Vi kontrollerer din alder og gemmer ikke din fødselsdato.",
 };

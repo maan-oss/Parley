@@ -43,4 +43,6 @@ export const ms: Translation<typeof en> = {
   "recover.text": "Gunakan kod pemulihan yang anda simpan semasa membuat akaun, kemudian pilih kata laluan baharu.",
   "recover.nameFirst": "Taip nama pengguna anda dahulu. Kod pemulihan hanya berfungsi dengan nama pengguna yang dimilikinya.",
   "recovery.downloaded": "Dimuat turun",
+  "field.birthDate": "Tarikh lahir",
+  "field.birthDateHint": "Parley untuk orang berusia 13 tahun ke atas. Kami menyemak umur anda dan tidak menyimpan tarikh lahir anda.",
 };

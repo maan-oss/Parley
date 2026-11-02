@@ -1189,4 +1189,10 @@ export const ml: Translation<typeof en> = {
   "business.items.uploading": "ഫോട്ടോ ചേർക്കുന്നു…",
   "business.items.full": "നിങ്ങളുടെ കാറ്റലോഗ് നിറഞ്ഞു ({max} ഇനങ്ങൾ). മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് നീക്കം ചെയ്യുക.",
   "business.items.photoFailed": "ആ ഫോട്ടോ ചേർക്കാനായില്ല. മറ്റൊന്ന് ശ്രമിക്കുക.",
+  "import.source.messenger": "Messenger-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത .zip ഫയൽ തിരഞ്ഞെടുക്കുക",
+  "import.source.instagram": "Instagram-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത .zip ഫയൽ തിരഞ്ഞെടുക്കുക",
+  "import.source.imessage": "chat.db അല്ലെങ്കിൽ sms.db ഫയൽ തിരഞ്ഞെടുക്കുക",
+  "import.how.messenger": "Messenger-ൽ സന്ദേശങ്ങളോടൊപ്പം നിങ്ങളുടെ വിവരങ്ങൾ JSON ആയി ഡൗൺലോഡ് ചെയ്യുക. തുടർന്ന് ഇവിടെ .zip തിരഞ്ഞെടുക്കുക.",
+  "import.how.instagram": "Instagram-ൽ സന്ദേശങ്ങളോടൊപ്പം നിങ്ങളുടെ വിവരങ്ങൾ JSON ആയി ഡൗൺലോഡ് ചെയ്യുക. തുടർന്ന് ഇവിടെ .zip തിരഞ്ഞെടുക്കുക.",
+  "import.how.imessage": "Mac-ൽ Messages ലൈബ്രറിയിൽ നിന്ന് chat.db തിരഞ്ഞെടുക്കുക. iPhone ബാക്കപ്പിൽ നിന്ന് sms.db തിരഞ്ഞെടുക്കുക. തുടർന്ന് ഇവിടെ ഫയൽ തിരഞ്ഞെടുക്കുക.",
 };

@@ -43,4 +43,6 @@ export const sw: Translation<typeof en> = {
   "recover.text": "Tumia msimbo wa urejeshaji uliouhifadhi ulipotengeneza akaunti yako, kisha chagua nenosiri jipya.",
   "recover.nameFirst": "Andika jina lako la mtumiaji kwanza. Msimbo wa kurejesha hufanya kazi tu na jina la mtumiaji unalohusiana nalo.",
   "recovery.downloaded": "Imepakuliwa",
+  "field.birthDate": "Tarehe ya kuzaliwa",
+  "field.birthDateHint": "Parley ni kwa watu wenye umri wa miaka 13 au zaidi. Tunakagua umri wako na hatuhifadhi tarehe yako ya kuzaliwa.",
 };

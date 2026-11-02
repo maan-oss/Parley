@@ -9,6 +9,7 @@ import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
+import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import type { Failure } from "@/lib/i18n/errors";
@@ -43,7 +44,7 @@ export function loadTurnstile(): Promise<void> {
 }
 
 type Mode = "in" | "up" | "recover" | "link";
-type FieldName = "name" | "handle" | "phone" | "recovery" | "password" | "code";
+type FieldName = "name" | "handle" | "phone" | "recovery" | "password" | "code" | "birthDate";
 
 // A problem is kept as what went wrong, not its words, so it follows a change of language: a check made
 // here (a key in auth.check.* or errors.auth.*) or the server's refusal (a code in errors.*).
@@ -57,7 +58,7 @@ const MAX_NAME = 40;
 const HANDLE_RULE = /^[a-z0-9_.]{3,24}$/;
 
 // The order the fields appear in, so the first one with a problem is the one that takes focus.
-const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "code", "phone"];
+const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "birthDate", "code", "phone"];
 
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
@@ -71,6 +72,8 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.phoneInvalid": "phone",
   "auth.phoneTaken": "phone",
   "auth.passwordShort": "password",
+  "auth.birthDateNeeded": "birthDate",
+  "auth.tooYoung": "birthDate",
   "auth.mismatch": "password",
   "auth.codeWrong": "code",
   "auth.recoveryMismatch": "recovery",
@@ -194,11 +197,12 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
   const [name, setName] = useState("");
   const [handle, setHandle] = useState("");
   const [phone, setPhone] = useState("");
+  const [birthDate, setBirthDate] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [recovery, setRecovery] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
-  const values: Record<FieldName, string> = { name, handle, phone, recovery, password, code };
+  const values: Record<FieldName, string> = { name, handle, phone, recovery, password, code, birthDate };
 
   const chooseLanguage = (next: Lang) => {
     setLang(next);
@@ -272,6 +276,11 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
         return mode !== "in" && value.length < MIN_PASSWORD ? { check: "errors.auth.passwordShort", vars: { min: MIN_PASSWORD } } : undefined;
       case "code":
         return mode === "in" && needsCode && !value.trim() ? { check: "auth.check.twoStep" } : undefined;
+      case "birthDate": {
+        if (mode !== "up") return undefined;
+        const age = ageGate(value);
+        return age === "ok" ? undefined : { check: age === "tooYoung" ? "errors.auth.tooYoung" : "errors.auth.birthDateNeeded" };
+      }
       case "phone":
         return undefined;
     }
@@ -363,7 +372,7 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
         return done();
       }
       if (mode === "up") {
-        const upInput = { name, handle, password, phone, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current };
+        const upInput = { name, handle, password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
@@ -574,6 +583,27 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
             </button>
           }
         />
+        {/* Needed to make an account. Checked here and on the server, and not kept (lib/age.ts). */}
+        <AnimatePresence initial={false}>
+          {mode === "up" && (
+            <Reveal key="birth">
+              <TextField
+                id="auth-birthDate"
+                type="date"
+                lifted
+                label={t("auth.field.birthDate")}
+                value={birthDate}
+                onChange={edit("birthDate", setBirthDate)}
+                onBlur={left("birthDate")}
+                autoComplete="bday"
+                ok={ageGate(birthDate) === "ok"}
+                hint={t("auth.field.birthDateHint")}
+                error={words(problems.birthDate)}
+                shake={tries.birthDate}
+              />
+            </Reveal>
+          )}
+        </AnimatePresence>
         {/* Optional, so it comes after everything that's needed. */}
         <AnimatePresence initial={false}>
           {mode === "up" && (
@@ -689,6 +719,7 @@ function TextField({
   ok = false,
   shake,
   disabled,
+  lifted,
   ...input
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
   id: string;
@@ -704,13 +735,15 @@ function TextField({
   // Goes up each time the field is refused on sending.
   shake?: number;
   disabled?: boolean;
+  // Keeps the label lifted when the field shows something of its own (a date's blank segments), even while it's empty.
+  lifted?: boolean;
 }) {
   const shaker = useShake<HTMLDivElement>(shake);
   const value = String(input.value ?? "");
   const counted = limit !== undefined && nearLimit(value.length, limit);
   // Whether the label has to stay lifted: it's set from the value here, not from CSS peer selectors (which didn't
   // reliably match a filled field), so a filled field keeps its name above its text.
-  const filled = value.length > 0;
+  const filled = value.length > 0 || !!lifted;
   const note = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   const showRow = !!error || !!hint || counted;
   return (

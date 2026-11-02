@@ -1189,4 +1189,10 @@ export const kn: Translation<typeof en> = {
   "business.items.uploading": "ಫೋಟೋ ಸೇರಿಸಲಾಗುತ್ತಿದೆ…",
   "business.items.full": "ನಿಮ್ಮ ಕ್ಯಾಟಲಾಗ್ ತುಂಬಿದೆ ({max} ಐಟಂಗಳು). ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.",
   "business.items.photoFailed": "ಆ ಫೋಟೋ ಸೇರಿಸಲಾಗಲಿಲ್ಲ. ಇನ್ನೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+  "import.source.messenger": "Messenger ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ .zip ಫೈಲ್ ಆರಿಸಿ",
+  "import.source.instagram": "Instagram ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ .zip ಫೈಲ್ ಆರಿಸಿ",
+  "import.source.imessage": "chat.db ಅಥವಾ sms.db ಫೈಲ್ ಆರಿಸಿ",
+  "import.how.messenger": "Messenger ನಲ್ಲಿ, ಸಂದೇಶಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು JSON ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ನಂತರ ಇಲ್ಲಿ .zip ಆರಿಸಿ.",
+  "import.how.instagram": "Instagram ನಲ್ಲಿ, ಸಂದೇಶಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು JSON ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ನಂತರ ಇಲ್ಲಿ .zip ಆರಿಸಿ.",
+  "import.how.imessage": "Mac ನಲ್ಲಿ, Messages ಲೈಬ್ರರಿಯಿಂದ chat.db ಆರಿಸಿ. iPhone ಬ್ಯಾಕಪ್‌ನಿಂದ sms.db ಆರಿಸಿ. ನಂತರ ಇಲ್ಲಿ ಫೈಲ್ ಆರಿಸಿ.",
 };

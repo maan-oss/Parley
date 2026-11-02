@@ -43,4 +43,6 @@ export const az: Translation<typeof en> = {
   "recover.text": "Hesabınızı yaradarkən yadda saxladığınız bərpa kodunu istifadə edin, sonra yeni parol seçin.",
   "recover.nameFirst": "Əvvəlcə istifadəçi adınızı yazın. Bərpa kodu yalnız aid olduğu istifadəçi adı ilə işləyir.",
   "recovery.downloaded": "Endirildi",
+  "field.birthDate": "Doğum tarixi",
+  "field.birthDateHint": "Parley 13 yaş və yuxarı insanlar üçündür. Yaşınızı yoxlayırıq və doğum tarixinizi saxlamırıq.",
 };

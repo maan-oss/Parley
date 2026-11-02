@@ -456,4 +456,6 @@ export const hu: Translation<typeof en> = {
   "profile.keyChanged": "A profilja épp most változott egy másik eszközön. Próbálja újra.",
   "profile.locked": "Ez az eszköz még nem tudja megnyitni a profilját. Nyissa meg a Parleyt valamelyik másik eszközén, majd próbálja újra.",
   "e2e.keyHeld": "Várakozik: megváltozott a biztonsági számuk. Ellenőrizze, vagy válassza a Küldés mindenképp lehetőséget.",
+  "auth.birthDateNeeded": "Add meg a születési dátumodat a fiók létrehozásához.",
+  "auth.tooYoung": "A Parley 13 éves és idősebb személyeknek készült, ezért ez a fiók nem hozható létre.",
 };

@@ -43,4 +43,6 @@ export const zhTW: Translation<typeof en> = {
   "recover.text": "請使用你建立帳號時儲存的復原碼，然後設定新密碼。",
   "recover.nameFirst": "請先輸入你的使用者名稱。復原碼只適用於其所屬的使用者名稱。",
   "recovery.downloaded": "已下載",
+  "field.birthDate": "出生日期",
+  "field.birthDateHint": "Parley 適用於 13 歲以上的使用者。我們會核實你的年齡，但不會保存你的出生日期。",
 };

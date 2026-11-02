@@ -1189,4 +1189,10 @@ export const fil: Translation<typeof en> = {
   "business.items.uploading": "Nagdaragdag ng larawan…",
   "business.items.full": "Puno na ang catalogue mo ({max} item). Mag-alis ng isa para makapagdagdag ng iba.",
   "business.items.photoFailed": "Hindi naidagdag ang larawang iyon. Subukan ang iba.",
+  "import.source.messenger": "Piliin ang .zip na dinownload mo mula sa Messenger",
+  "import.source.instagram": "Piliin ang .zip na dinownload mo mula sa Instagram",
+  "import.source.imessage": "Piliin ang file na chat.db o sms.db",
+  "import.how.messenger": "Sa Messenger, i-download ang iyong impormasyon bilang JSON kasama ang Messages. Pagkatapos, piliin dito ang .zip.",
+  "import.how.instagram": "Sa Instagram, i-download ang iyong impormasyon bilang JSON kasama ang mga mensahe. Pagkatapos, piliin dito ang .zip.",
+  "import.how.imessage": "Sa Mac, piliin ang chat.db mula sa Messages library. Mula sa iPhone backup, piliin ang sms.db. Pagkatapos, piliin dito ang file.",
 };

@@ -43,4 +43,6 @@ export const nl: Translation<typeof en> = {
   "recover.text": "Gebruik de herstelcode die u heeft bewaard toen u uw account aanmaakte, en kies daarna een nieuw wachtwoord.",
   "recover.nameFirst": "Typ eerst uw gebruikersnaam. Een herstelcode werkt alleen met de gebruikersnaam waar hij bij hoort.",
   "recovery.downloaded": "Gedownload",
+  "field.birthDate": "Geboortedatum",
+  "field.birthDateHint": "Parley is bedoeld voor mensen van 13 jaar en ouder. We controleren je leeftijd en bewaren je geboortedatum niet.",
 };

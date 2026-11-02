@@ -4,6 +4,8 @@
 
 import { parseWhatsAppText, senderList, titleFromFileName, type ImportedMessage, type ParsedChat } from "./whatsapp";
 import { parseTelegram } from "./telegram";
+import { isMetaPage, isMetaThreadFile, metaOwner, metaSourceOf, parseMetaThread, threadFolder, type MetaThread } from "./meta";
+import { readMessagesDb } from "./imessage";
 import { findEntry, mimeOf, readZipEntry, readZipIndex, type ZipEntry } from "./zip";
 import { putChat, putMedia, type ChatDetails, type ImportSource, type StoredMessage } from "./store";
 
@@ -20,31 +22,58 @@ export type PlanChat = {
 export type ImportPlan = {
   fileName: string;
   chats: PlanChat[];
-  archive: { file: Blob; entries: ZipEntry[] } | null; // the export's .zip, where the files are; null for a bare .txt or .json
+  archive: { file: Blob; entries: ZipEntry[] } | null; // the export's .zip, where the files are; null for a bare .txt, .json or .db
 };
 
 const isTelegramJson = (name: string) => /(^|\/)result\.json$/i.test(name);
+const isIMessageDb = (name: string) => /(^|\/)(chat|sms)\.db$/i.test(name);
+const isSqliteFile = (name: string) => /\.(db|sqlite|sqlite3)$/i.test(name);
 
 // The text of one entry of the archive.
 async function textOf(archive: { file: Blob; entries: ZipEntry[] }, entry: ZipEntry): Promise<string> {
   return (await readZipEntry(archive.file, entry, "text/plain")).text();
 }
 
-// Reads the file's chats. Throws when the file is not a WhatsApp or Telegram export.
+// The bytes of one entry of the archive.
+async function bytesOf(archive: { file: Blob; entries: ZipEntry[] }, entry: ZipEntry): Promise<Uint8Array> {
+  return new Uint8Array(await (await readZipEntry(archive.file, entry, "application/octet-stream")).arrayBuffer());
+}
+
+// Reads the file's chats. Throws when the file is not a WhatsApp, Telegram, Messenger, Instagram or iMessage export.
 export async function planFile(file: Blob & { name: string }, profileName: string): Promise<ImportPlan> {
   const name = file.name;
   const lower = name.toLowerCase();
+  const me = profileName.trim();
   let chats: ParsedChat[];
   let source: ImportSource;
+  // The account's own name as the export gives it, for a file whose messages don't say who sent them.
+  let owner = "";
   let archive: ImportPlan["archive"] = null;
 
   if (lower.endsWith(".zip") || file.type === "application/zip" || file.type === "application/x-zip-compressed") {
     const entries = await readZipIndex(file);
     archive = { file, entries };
     const telegram = entries.find((e) => isTelegramJson(e.name));
+    const imessage = entries.find((e) => isIMessageDb(e.name));
+    const metaFiles = entries.filter((e) => isMetaThreadFile(e.name));
     if (telegram) {
       source = "telegram";
       chats = parseTelegram(JSON.parse(await textOf(archive, telegram)), titleFromFileName(name));
+    } else if (imessage) {
+      source = "imessage";
+      chats = await readMessagesDb(await bytesOf(archive, imessage), me || "Me");
+    } else if (metaFiles.length > 0) {
+      // A Meta export: each conversation folder holds its pages (message_1.json, message_2.json, ...), read together.
+      source = metaSourceOf(metaFiles.map((e) => e.name));
+      const folders = new Map<string, MetaThread[]>();
+      for (const e of metaFiles) {
+        const folder = threadFolder(e.name);
+        const pages = folders.get(folder) ?? [];
+        pages.push(JSON.parse(await textOf(archive, e)) as MetaThread);
+        folders.set(folder, pages);
+      }
+      owner = metaOwner([...folders.values()].map((pages) => pages[0]));
+      chats = [...folders.entries()].map(([folder, pages]) => parseMetaThread(pages, folder.slice(folder.lastIndexOf("/") + 1) || titleFromFileName(name)));
     } else {
       const txt = entries.find((e) => /_chat\.txt$/i.test(e.name)) ?? entries.find((e) => /\.txt$/i.test(e.name));
       if (!txt) throw new Error("not an export");
@@ -52,21 +81,32 @@ export async function planFile(file: Blob & { name: string }, profileName: strin
       chats = [parseWhatsAppText(await textOf(archive, txt), titleFromFileName(name))];
     }
   } else if (lower.endsWith(".json")) {
-    source = "telegram";
-    chats = parseTelegram(JSON.parse(await file.text()), titleFromFileName(name));
+    const value: unknown = JSON.parse(await file.text());
+    if (isMetaPage(value)) {
+      // One conversation's page on its own: no owner to find, so the person picks their name in review.
+      source = metaSourceOf([name]);
+      chats = [parseMetaThread([value], titleFromFileName(name))];
+    } else {
+      source = "telegram";
+      chats = parseTelegram(value as Parameters<typeof parseTelegram>[0], titleFromFileName(name));
+    }
   } else if (lower.endsWith(".txt")) {
     source = "whatsapp";
     chats = [parseWhatsAppText(await file.text(), titleFromFileName(name))];
+  } else if (isSqliteFile(lower)) {
+    // chat.db from a Mac, or sms.db from an iPhone backup.
+    source = "imessage";
+    chats = await readMessagesDb(new Uint8Array(await file.arrayBuffer()), me || "Me");
   } else {
     throw new Error("not an export");
   }
 
-  const profile = profileName.trim().toLowerCase();
+  const profile = me.toLowerCase();
   const plan: PlanChat[] = chats.map((c, key) => {
     const senders = c.senders.length > 0 ? c.senders : senderList(c.messages);
     // The person's own name, if it is one of the senders, is picked for them; the review screen lets them change it.
-    const me = senders.find((s) => s.trim().toLowerCase() === profile) ?? "";
-    return { key, source, title: c.title, me, senders, messages: c.messages, include: c.messages.length > 0 };
+    const picked = senders.find((s) => s.trim().toLowerCase() === profile) ?? (owner && senders.includes(owner) ? owner : "");
+    return { key, source, title: c.title, me: picked, senders, messages: c.messages, include: c.messages.length > 0 };
   });
   return { fileName: name, chats: plan.filter((c) => c.messages.length > 0), archive };
 }

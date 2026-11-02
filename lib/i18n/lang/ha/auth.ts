@@ -43,4 +43,6 @@ export const ha: Translation<typeof en> = {
   "recover.text": "Yi amfani da lambar dawo da asusun da kuka ajiye lokacin da kuka ƙirƙiri asusun, sannan ku zaɓi sabuwar kalmar sirri.",
   "recover.nameFirst": "Ku rubuta sunanku na mai amfani tukuna. Lambar dawo da asusu tana aiki ne kawai da sunan mai amfani na asusunta.",
   "recovery.downloaded": "An sauke",
+  "field.birthDate": "Ranar haihuwa",
+  "field.birthDateHint": "Parley na mutane masu shekaru 13 zuwa sama ne. Muna duba shekarunka, ba mu adana ranar haihuwarka ba.",
 };

@@ -1189,4 +1189,10 @@ export const fa: Translation<typeof en> = {
   "business.items.uploading": "در حال افزودن عکس…",
   "business.items.full": "کاتالوگ شما پر است ({max} محصول). برای افزودن محصول تازه یکی را حذف کنید.",
   "business.items.photoFailed": "افزودن آن عکس ممکن نشد. عکس دیگری را امتحان کنید.",
+  "import.source.messenger": "فایل .zip را که از Messenger دانلود کرده‌اید انتخاب کنید",
+  "import.source.instagram": "فایل .zip را که از Instagram دانلود کرده‌اید انتخاب کنید",
+  "import.source.imessage": "فایل chat.db یا sms.db را انتخاب کنید",
+  "import.how.messenger": "در Messenger، اطلاعات خود را به‌صورت JSON همراه با پیام‌ها دانلود کنید. سپس فایل .zip را اینجا انتخاب کنید.",
+  "import.how.instagram": "در Instagram، اطلاعات خود را به‌صورت JSON همراه با پیام‌ها دانلود کنید. سپس فایل .zip را اینجا انتخاب کنید.",
+  "import.how.imessage": "روی Mac، chat.db را از کتابخانه Messages انتخاب کنید. از نسخه پشتیبان iPhone، sms.db را انتخاب کنید. سپس فایل را اینجا انتخاب کنید.",
 };

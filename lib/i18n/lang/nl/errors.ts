@@ -456,4 +456,6 @@ export const nl: Translation<typeof en> = {
   "profile.keyChanged": "Uw profiel is zojuist op een ander apparaat gewijzigd. Probeer het opnieuw.",
   "profile.locked": "Dit apparaat kan uw profiel nog niet openen. Open Parley op een van uw andere apparaten en probeer het dan opnieuw.",
   "e2e.keyHeld": "Wacht: hun veiligheidsnummer is gewijzigd. Controleer het of kies “Toch verzenden”.",
+  "auth.birthDateNeeded": "Vul je geboortedatum in om een account aan te maken.",
+  "auth.tooYoung": "Parley is bedoeld voor mensen van 13 jaar en ouder, dus dit account kan niet worden aangemaakt.",
 };

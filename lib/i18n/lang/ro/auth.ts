@@ -43,4 +43,6 @@ export const ro: Translation<typeof en> = {
   "recover.text": "Folosiți codul de recuperare salvat la crearea contului, apoi alegeți o parolă nouă.",
   "recover.nameFirst": "Introduceți mai întâi numele de utilizator. Un cod de recuperare funcționează doar cu numele de utilizator căruia îi aparține.",
   "recovery.downloaded": "Descărcat",
+  "field.birthDate": "Data nașterii",
+  "field.birthDateHint": "Parley este pentru persoane de 13 ani și peste. Verificăm vârsta și nu păstrăm data nașterii.",
 };

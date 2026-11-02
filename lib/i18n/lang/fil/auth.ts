@@ -43,4 +43,6 @@ export const fil: Translation<typeof en> = {
   "recover.text": "Gamitin ang recovery code na na-save noong ginawa ang account, saka pumili ng bagong password.",
   "recover.nameFirst": "I-type muna ang username mo. Gumagana lang ang recovery code sa username na pagmamay-ari nito.",
   "recovery.downloaded": "Na-download",
+  "field.birthDate": "Petsa ng kapanganakan",
+  "field.birthDateHint": "Para sa mga taong 13 taong gulang pataas ang Parley. Sinusuri namin ang edad mo at hindi namin itinatago ang petsa ng kapanganakan mo.",
 };

@@ -456,4 +456,6 @@ export const zhCN: Translation<typeof en> = {
   "profile.keyChanged": "你的资料刚刚在另一台设备上更改了。请重试。",
   "profile.locked": "此设备暂时无法打开你的资料。请在你的其他设备上打开 Parley，然后重试。",
   "e2e.keyHeld": "等待中：对方的安全码已更改。请核对，或选择“仍然发送”。",
+  "auth.birthDateNeeded": "请输入出生日期以创建账户。",
+  "auth.tooYoung": "Parley 面向 13 岁及以上的用户，因此无法创建此账户。",
 };

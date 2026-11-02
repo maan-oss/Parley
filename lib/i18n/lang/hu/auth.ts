@@ -43,4 +43,6 @@ export const hu: Translation<typeof en> = {
   "recover.text": "Használja a fiók létrehozásakor mentett helyreállítási kódot, majd válasszon új jelszót.",
   "recover.nameFirst": "Először írja be a felhasználónevét. A helyreállítási kód csak azzal a felhasználónévvel működik, amelyhez tartozik.",
   "recovery.downloaded": "Letöltve",
+  "field.birthDate": "Születési dátum",
+  "field.birthDateHint": "A Parley 13 éves és idősebb személyeknek készült. Ellenőrizzük a korodat, és nem tároljuk a születési dátumodat.",
 };

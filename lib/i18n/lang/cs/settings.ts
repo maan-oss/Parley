@@ -1231,4 +1231,10 @@ export const cs: Translation<typeof en> = {
   "business.items.uploading": "Přidávání fotografie…",
   "business.items.full": "Váš katalog je plný (nejvýše {max} položek). Odeberte jednu a přidejte další.",
   "business.items.photoFailed": "Tuto fotografii se nepodařilo přidat. Zkuste jinou.",
+  "import.source.messenger": "Vyberte .zip, který jste stáhli z Messengeru",
+  "import.source.instagram": "Vyberte .zip, který jste stáhli z Instagramu",
+  "import.source.imessage": "Vyberte soubor chat.db nebo sms.db",
+  "import.how.messenger": "V Messengeru si stáhněte své údaje ve formátu JSON se zprávami. Pak zde vyberte soubor .zip.",
+  "import.how.instagram": "V Instagramu si stáhněte své údaje ve formátu JSON se zprávami. Pak zde vyberte soubor .zip.",
+  "import.how.imessage": "Na Macu vyberte chat.db z knihovny Messages. Ze zálohy iPhonu vyberte sms.db. Pak zde vyberte soubor.",
 };

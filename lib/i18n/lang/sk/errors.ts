@@ -464,4 +464,6 @@ export const sk: Translation<typeof en> = {
   "profile.keyChanged": "Váš profil sa práve zmenil v inom zariadení. Skúste to znova.",
   "profile.locked": "Toto zariadenie zatiaľ nemôže otvoriť váš profil. Otvorte Parley v jednom z ostatných zariadení a skúste to znova.",
   "e2e.keyHeld": "Čaká sa: ich bezpečnostné číslo sa zmenilo. Skontrolujte ho, alebo vyberte „Napriek tomu odoslať“.",
+  "auth.birthDateNeeded": "Na vytvorenie účtu zadajte dátum narodenia.",
+  "auth.tooYoung": "Parley je určený ľuďom od 13 rokov, preto tento účet nemožno vytvoriť.",
 };

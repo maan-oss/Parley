@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { ArrowLeft, FileText, FileUp, FileX, ImageOff, Lock, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type ImportSource, type StoredMessage } from "@/lib/import/store";
 import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
@@ -17,7 +17,7 @@ import { useI18n, useT } from "./i18n";
 // The chats brought in from other apps, kept on this device. The list opens one chat at a time; a chat reads
 // as it was in the export, and nothing in it is sent anywhere.
 
-const SOURCE = { whatsapp: "WhatsApp", telegram: "Telegram" } as const;
+const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage" };
 
 function back(router: ReturnType<typeof useRouter>) {
   if (window.history.length > 1) router.back();

@@ -465,4 +465,6 @@ export const ro: Translation<typeof en> = {
   "profile.keyChanged": "Profilul dumneavoastră s-a schimbat chiar acum pe alt dispozitiv. Încercați din nou.",
   "profile.locked": "Acest dispozitiv nu vă poate deschide încă profilul. Deschideți Parley pe unul dintre celelalte dispozitive, apoi încercați din nou.",
   "e2e.keyHeld": "În așteptare: numărul de siguranță al persoanei s-a schimbat. Verificați-l sau alegeți Trimiteți oricum.",
+  "auth.birthDateNeeded": "Introduceți data nașterii pentru a crea un cont.",
+  "auth.tooYoung": "Parley este pentru persoane de 13 ani și peste, deci acest cont nu poate fi creat.",
 };

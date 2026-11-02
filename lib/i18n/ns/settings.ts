@@ -1202,4 +1202,10 @@ export const en = {
   "business.items.uploading": "Adding photo…",
   "business.items.full": "Your catalogue is full ({max} items). Remove one to add another.",
   "business.items.photoFailed": "That photo couldn’t be added. Try another one.",
+  "import.source.messenger": "Pick the .zip you downloaded from Messenger",
+  "import.source.instagram": "Pick the .zip you downloaded from Instagram",
+  "import.source.imessage": "Pick the chat.db or sms.db file",
+  "import.how.messenger": "In Messenger, download your information as JSON with Messages included. Then choose the .zip here.",
+  "import.how.instagram": "In Instagram, download your information as JSON with messages included. Then choose the .zip here.",
+  "import.how.imessage": "On a Mac, choose chat.db from your Messages library. From an iPhone backup, choose sms.db. Then choose the file here.",
 } satisfies Messages;

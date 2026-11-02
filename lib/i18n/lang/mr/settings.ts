@@ -1189,4 +1189,10 @@ export const mr: Translation<typeof en> = {
   "business.items.uploading": "फोटो जोडला जात आहे…",
   "business.items.full": "तुमचा कॅटलॉग भरला आहे ({max} वस्तू). दुसरी जोडण्यासाठी एक काढा.",
   "business.items.photoFailed": "तो फोटो जोडता आला नाही. दुसरा वापरून पाहा.",
+  "import.source.messenger": "Messenger वरून डाउनलोड केलेली .zip फाइल निवडा",
+  "import.source.instagram": "Instagram वरून डाउनलोड केलेली .zip फाइल निवडा",
+  "import.source.imessage": "chat.db किंवा sms.db फाइल निवडा",
+  "import.how.messenger": "Messenger मध्ये Messages सह तुमची माहिती JSON म्हणून डाउनलोड करा. मग येथे .zip फाइल निवडा.",
+  "import.how.instagram": "Instagram मध्ये संदेशांसह तुमची माहिती JSON म्हणून डाउनलोड करा. मग येथे .zip फाइल निवडा.",
+  "import.how.imessage": "Mac वर Messages लायब्ररीतून chat.db निवडा. iPhone बॅकअपमधून sms.db निवडा. मग येथे फाइल निवडा.",
 };

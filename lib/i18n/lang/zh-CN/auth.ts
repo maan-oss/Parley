@@ -43,4 +43,6 @@ export const zhCN: Translation<typeof en> = {
   "recover.text": "请使用你创建账号时保存的恢复码，然后设置一个新密码。",
   "recover.nameFirst": "请先输入用户名。恢复码只能用于其所属的用户名。",
   "recovery.downloaded": "已下载",
+  "field.birthDate": "出生日期",
+  "field.birthDateHint": "Parley 面向 13 岁及以上的用户。我们会核实你的年龄，但不会保存你的出生日期。",
 };

@@ -471,4 +471,6 @@ export const ga: Translation<typeof en> = {
   "profile.keyChanged": "Athraíodh do phróifíl ar ghléas eile díreach anois. Bain triail eile as.",
   "profile.locked": "Ní féidir leis an ngléas seo do phróifíl a oscailt go fóill. Oscail Parley ar cheann de do ghléasanna eile, ansin bain triail eile as.",
   "e2e.keyHeld": "Ag fanacht: d’athraigh a n-uimhir shábháilteachta. Seiceáil í, nó roghnaigh Seol ar aon nós.",
+  "auth.birthDateNeeded": "Cuir isteach do dháta breithe chun cuntas a chruthú.",
+  "auth.tooYoung": "Tá Parley do dhaoine 13 bliana d’aois agus os a chionn, mar sin ní féidir an cuntas seo a chruthú.",
 };

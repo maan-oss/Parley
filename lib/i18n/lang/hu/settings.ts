@@ -1189,4 +1189,10 @@ export const hu: Translation<typeof en> = {
   "business.items.uploading": "Fénykép hozzáadása…",
   "business.items.full": "A katalógus megtelt ({max} termék). Egy másik hozzáadásához távolítson el egyet.",
   "business.items.photoFailed": "A fénykép hozzáadása nem sikerült. Próbáljon másikat.",
+  "import.source.messenger": "Válaszd ki a Messengerből letöltött .zip fájlt",
+  "import.source.instagram": "Válaszd ki az Instagramból letöltött .zip fájlt",
+  "import.source.imessage": "Válaszd ki a chat.db vagy sms.db fájlt",
+  "import.how.messenger": "A Messengerben töltsd le az adataidat JSON formátumban, az üzenetekkel együtt. Ezután itt válaszd ki a .zip fájlt.",
+  "import.how.instagram": "Az Instagramban töltsd le az adataidat JSON formátumban, az üzenetekkel együtt. Ezután itt válaszd ki a .zip fájlt.",
+  "import.how.imessage": "Macen válaszd a chat.db fájlt az Üzenetek könyvtárából. iPhone biztonsági mentésből az sms.db fájlt. Ezután itt válaszd ki a fájlt.",
 };

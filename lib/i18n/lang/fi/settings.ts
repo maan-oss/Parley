@@ -1189,4 +1189,10 @@ export const fi: Translation<typeof en> = {
   "business.items.uploading": "Lisätään kuvaa…",
   "business.items.full": "Tuoteluettelonne on täynnä ({max} tuotetta). Poista yksi, jotta voitte lisätä uuden.",
   "business.items.photoFailed": "Kuvaa ei voitu lisätä. Kokeile toista.",
+  "import.source.messenger": "Valitse Messengeristä lataamasi .zip-tiedosto",
+  "import.source.instagram": "Valitse Instagramista lataamasi .zip-tiedosto",
+  "import.source.imessage": "Valitse tiedosto chat.db tai sms.db",
+  "import.how.messenger": "Lataa Messengerissä tietosi JSON-muodossa viesteineen. Valitse sitten tässä .zip-tiedosto.",
+  "import.how.instagram": "Lataa Instagramissa tietosi JSON-muodossa viesteineen. Valitse sitten tässä .zip-tiedosto.",
+  "import.how.imessage": "Macissa valitse chat.db Viestit-kirjastosta. iPhonen varmuuskopiosta valitse sms.db. Valitse sitten tiedosto tässä.",
 };

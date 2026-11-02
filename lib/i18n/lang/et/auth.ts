@@ -43,4 +43,6 @@ export const et: Translation<typeof en> = {
   "recover.text": "Kasutage konto loomisel salvestatud taastamiskoodi ja valige seejärel uus parool.",
   "recover.nameFirst": "Sisestage kõigepealt oma kasutajanimi. Taastekood töötab ainult selle kasutajanimega, kuhu see kuulub.",
   "recovery.downloaded": "Alla laaditud",
+  "field.birthDate": "Sünnikuupäev",
+  "field.birthDateHint": "Parley on mõeldud 13-aastastele ja vanematele inimestele. Kontrollime teie vanust ega salvesta sünnikuupäeva.",
 };

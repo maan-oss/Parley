@@ -43,4 +43,6 @@ export const ar: Translation<typeof en> = {
   "recover.text": "استخدم رمز الاسترداد الذي حفظته عند إنشاء حسابك، ثم اختر كلمة مرور جديدة.",
   "recover.nameFirst": "اكتب اسم المستخدم أولًا. رمز الاسترداد يعمل فقط مع اسم المستخدم الذي يخصّه.",
   "recovery.downloaded": "تم التنزيل",
+  "field.birthDate": "تاريخ الميلاد",
+  "field.birthDateHint": "Parley للأشخاص بعمر 13 عامًا فأكثر. نتحقق من عمرك ولا نحتفظ بتاريخ ميلادك.",
 };

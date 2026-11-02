@@ -1190,4 +1190,10 @@ export const gu: Translation<typeof en> = {
   "business.items.uploading": "ફોટો ઉમેરાઈ રહ્યો છે…",
   "business.items.full": "તમારો કૅટલૉગ ભરાઈ ગયો છે ({max} આઇટમ). બીજી ઉમેરવા એક કાઢો.",
   "business.items.photoFailed": "તે ફોટો ઉમેરી શકાયો નહીં. બીજો અજમાવો.",
+  "import.source.messenger": "Messenger માંથી ડાઉનલોડ કરેલી .zip ફાઇલ પસંદ કરો",
+  "import.source.instagram": "Instagram માંથી ડાઉનલોડ કરેલી .zip ફાઇલ પસંદ કરો",
+  "import.source.imessage": "chat.db અથવા sms.db ફાઇલ પસંદ કરો",
+  "import.how.messenger": "Messenger માં, Messages સાથે તમારી માહિતી JSON તરીકે ડાઉનલોડ કરો. પછી અહીં .zip પસંદ કરો.",
+  "import.how.instagram": "Instagram માં, સંદેશાઓ સાથે તમારી માહિતી JSON તરીકે ડાઉનલોડ કરો. પછી અહીં .zip પસંદ કરો.",
+  "import.how.imessage": "Mac પર, Messages લાઇબ્રેરીમાંથી chat.db પસંદ કરો. iPhone બેકઅપમાંથી sms.db પસંદ કરો. પછી અહીં ફાઇલ પસંદ કરો.",
 };

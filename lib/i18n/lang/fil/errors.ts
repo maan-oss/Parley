@@ -456,4 +456,6 @@ export const fil: Translation<typeof en> = {
   "profile.keyChanged": "Nagbago ang profile mo sa ibang device ngayon lang. Subukan ulit.",
   "profile.locked": "Hindi pa mabuksan ng device na ito ang profile mo. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
   "e2e.keyHeld": "Naghihintay: nagbago ang safety number nila. Suriin ito, o piliin ang Ipadala pa rin.",
+  "auth.birthDateNeeded": "Ilagay ang petsa ng kapanganakan mo para makagawa ng account.",
+  "auth.tooYoung": "Para sa mga taong 13 taong gulang pataas ang Parley, kaya hindi maaaring gawin ang account na ito.",
 };

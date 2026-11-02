@@ -43,4 +43,6 @@ export const ca: Translation<typeof en> = {
   "recover.text": "Utilitzi el codi de recuperació que va desar en crear el compte i, després, triï una contrasenya nova.",
   "recover.nameFirst": "Escrigui primer el seu nom d’usuari. Un codi de recuperació només funciona amb el nom d’usuari al qual pertany.",
   "recovery.downloaded": "Descarregat",
+  "field.birthDate": "Data de naixement",
+  "field.birthDateHint": "Parley és per a persones de 13 anys o més. Comprovem la teva edat i no guardem la data de naixement.",
 };

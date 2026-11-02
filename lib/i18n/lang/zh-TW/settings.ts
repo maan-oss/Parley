@@ -1189,4 +1189,10 @@ export const zhTW: Translation<typeof en> = {
   "business.items.uploading": "正在新增照片…",
   "business.items.full": "你的商品目錄已滿（{max} 件）。請先移除一件，再新增其他商品。",
   "business.items.photoFailed": "未能新增這張照片。請換一張試試。",
+  "import.source.messenger": "選擇你從 Messenger 下載的 .zip 檔",
+  "import.source.instagram": "選擇你從 Instagram 下載的 .zip 檔",
+  "import.source.imessage": "選擇 chat.db 或 sms.db 檔案",
+  "import.how.messenger": "在 Messenger 中，將你的資訊以 JSON 格式下載，並包含訊息。然後在這裡選擇 .zip 檔。",
+  "import.how.instagram": "在 Instagram 中，將你的資訊以 JSON 格式下載，並包含訊息。然後在這裡選擇 .zip 檔。",
+  "import.how.imessage": "在 Mac 上，從「訊息」資料庫中選擇 chat.db。從 iPhone 備份中選擇 sms.db。然後在這裡選擇檔案。",
 };

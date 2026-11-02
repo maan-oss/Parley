@@ -1189,4 +1189,10 @@ export const th: Translation<typeof en> = {
   "business.items.uploading": "กำลังเพิ่มรูปภาพ…",
   "business.items.full": "แคตตาล็อกของคุณเต็มแล้ว ({max} รายการ) ลบหนึ่งรายการเพื่อเพิ่มรายการใหม่",
   "business.items.photoFailed": "เพิ่มรูปภาพนั้นไม่สำเร็จ ลองรูปอื่น",
+  "import.source.messenger": "เลือกไฟล์ .zip ที่ดาวน์โหลดจาก Messenger",
+  "import.source.instagram": "เลือกไฟล์ .zip ที่ดาวน์โหลดจาก Instagram",
+  "import.source.imessage": "เลือกไฟล์ chat.db หรือ sms.db",
+  "import.how.messenger": "ใน Messenger ให้ดาวน์โหลดข้อมูลของคุณเป็น JSON พร้อมข้อความ จากนั้นเลือกไฟล์ .zip ที่นี่",
+  "import.how.instagram": "ใน Instagram ให้ดาวน์โหลดข้อมูลของคุณเป็น JSON พร้อมข้อความ จากนั้นเลือกไฟล์ .zip ที่นี่",
+  "import.how.imessage": "บน Mac ให้เลือก chat.db จากคลัง Messages บนสำรองข้อมูล iPhone ให้เลือก sms.db จากนั้นเลือกไฟล์ที่นี่",
 };

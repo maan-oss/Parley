@@ -43,4 +43,6 @@ export const pl: Translation<typeof en> = {
   "recover.text": "Użyj kodu odzyskiwania zapisanego przy zakładaniu konta, a potem wybierz nowe hasło.",
   "recover.nameFirst": "Najpierw wpisz swoją nazwę użytkownika. Kod odzyskiwania działa tylko z nazwą użytkownika, do której należy.",
   "recovery.downloaded": "Pobrano",
+  "field.birthDate": "Data urodzenia",
+  "field.birthDateHint": "Parley jest przeznaczony dla osób w wieku 13 lat i starszych. Sprawdzamy Twój wiek i nie przechowujemy daty urodzenia.",
 };

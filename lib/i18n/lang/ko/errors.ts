@@ -456,4 +456,6 @@ export const ko: Translation<typeof en> = {
   "profile.keyChanged": "방금 다른 기기에서 프로필이 바뀌었어요. 다시 시도하세요.",
   "profile.locked": "이 기기에서는 아직 프로필을 열 수 없어요. 다른 기기 중 하나에서 Parley를 연 다음 다시 시도하세요.",
   "e2e.keyHeld": "대기 중: 상대의 보안 번호가 바뀌었어요. 확인하거나 “그래도 보내기”를 선택하세요.",
+  "auth.birthDateNeeded": "계정을 만들려면 생년월일을 입력하세요.",
+  "auth.tooYoung": "Parley는 만 13세 이상을 위한 서비스이므로 이 계정은 만들 수 없습니다.",
 };

@@ -1189,4 +1189,10 @@ export const bg: Translation<typeof en> = {
   "business.items.uploading": "Добавяне на снимка…",
   "business.items.full": "Каталогът ви е пълен ({max} артикула). Премахнете един, за да добавите друг.",
   "business.items.photoFailed": "Тази снимка не можа да се добави. Опитайте с друга.",
+  "import.source.messenger": "Изберете .zip файла, който сте изтеглили от Messenger",
+  "import.source.instagram": "Изберете .zip файла, който сте изтеглили от Instagram",
+  "import.source.imessage": "Изберете файла chat.db или sms.db",
+  "import.how.messenger": "В Messenger изтеглете информацията си като JSON с включени Messages. После изберете .zip файла тук.",
+  "import.how.instagram": "В Instagram изтеглете информацията си като JSON с включени съобщения. После изберете .zip файла тук.",
+  "import.how.imessage": "На Mac изберете chat.db от библиотеката на Messages. От резервно копие на iPhone изберете sms.db. После изберете файла тук.",
 };

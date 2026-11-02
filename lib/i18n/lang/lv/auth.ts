@@ -43,4 +43,6 @@ export const lv: Translation<typeof en> = {
   "recover.text": "Izmantojiet atkopšanas kodu, ko saglabājāt, veidojot kontu, un pēc tam izvēlieties jaunu paroli.",
   "recover.nameFirst": "Vispirms ievadiet savu lietotājvārdu. Atkopšanas kods darbojas tikai ar to lietotājvārdu, kuram tas pieder.",
   "recovery.downloaded": "Lejupielādēts",
+  "field.birthDate": "Dzimšanas datums",
+  "field.birthDateHint": "Parley ir paredzēts cilvēkiem, kuri ir vismaz 13 gadus veci. Mēs pārbaudām jūsu vecumu un nesaglabājam jūsu dzimšanas datumu.",
 };

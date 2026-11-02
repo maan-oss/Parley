@@ -43,4 +43,6 @@ export const tr: Translation<typeof en> = {
   "recover.text": "Hesabınızı oluştururken kaydettiğiniz kurtarma kodunu kullanın, ardından yeni bir şifre seçin.",
   "recover.nameFirst": "Önce kullanıcı adınızı yazın. Kurtarma kodu yalnızca ait olduğu kullanıcı adıyla çalışır.",
   "recovery.downloaded": "İndirildi",
+  "field.birthDate": "Doğum tarihi",
+  "field.birthDateHint": "Parley 13 yaş ve üzeri kişiler içindir. Yaşınızı kontrol ediyoruz ve doğum tarihinizi saklamıyoruz.",
 };

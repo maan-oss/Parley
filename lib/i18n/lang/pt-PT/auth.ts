@@ -43,4 +43,6 @@ export const ptPT: Translation<typeof en> = {
   "recover.text": "Use o código de recuperação que guardou ao criar a conta e, depois, escolha uma nova palavra-passe.",
   "recover.nameFirst": "Escreva primeiro o seu nome de utilizador. Um código de recuperação só funciona com o nome de utilizador a que pertence.",
   "recovery.downloaded": "Transferido",
+  "field.birthDate": "Data de nascimento",
+  "field.birthDateHint": "O Parley destina-se a pessoas com 13 anos ou mais. Verificamos a sua idade e não guardamos a sua data de nascimento.",
 };

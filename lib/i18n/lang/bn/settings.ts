@@ -1189,4 +1189,10 @@ export const bn: Translation<typeof en> = {
   "business.items.uploading": "ছবি যোগ হচ্ছে…",
   "business.items.full": "আপনার ক্যাটালগ ভরে গেছে ({max}টি আইটেম)। নতুন যোগ করতে একটি সরান।",
   "business.items.photoFailed": "ওই ছবিটি যোগ করা যায়নি। অন্য একটি চেষ্টা করুন।",
+  "import.source.messenger": "Messenger থেকে ডাউনলোড করা .zip ফাইলটি বাছুন",
+  "import.source.instagram": "Instagram থেকে ডাউনলোড করা .zip ফাইলটি বাছুন",
+  "import.source.imessage": "chat.db বা sms.db ফাইলটি বাছুন",
+  "import.how.messenger": "Messenger-এ Messages সহ আপনার তথ্য JSON হিসেবে ডাউনলোড করুন। তারপর এখানে .zip ফাইলটি বাছুন।",
+  "import.how.instagram": "Instagram-এ বার্তাসহ আপনার তথ্য JSON হিসেবে ডাউনলোড করুন। তারপর এখানে .zip ফাইলটি বাছুন।",
+  "import.how.imessage": "Mac-এ Messages লাইব্রেরি থেকে chat.db বাছুন। iPhone ব্যাকআপ থেকে sms.db বাছুন। তারপর এখানে ফাইলটি বাছুন।",
 };

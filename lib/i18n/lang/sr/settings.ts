@@ -1214,4 +1214,10 @@ export const sr: Translation<typeof en> = {
   "business.items.uploading": "Dodavanje fotografije…",
   "business.items.full": "Vaš katalog je pun (ograničenje: {max}). Uklonite jedan da biste dodali drugi.",
   "business.items.photoFailed": "Ta fotografija nije mogla da se doda. Pokušajte sa drugom.",
+  "import.source.messenger": "Izaberite .zip datoteku koju ste preuzeli sa Messengera",
+  "import.source.instagram": "Izaberite .zip datoteku koju ste preuzeli sa Instagrama",
+  "import.source.imessage": "Izaberite datoteku chat.db ili sms.db",
+  "import.how.messenger": "U Messengeru preuzmite svoje podatke kao JSON sa porukama. Zatim ovde izaberite .zip datoteku.",
+  "import.how.instagram": "U Instagramu preuzmite svoje podatke kao JSON sa porukama. Zatim ovde izaberite .zip datoteku.",
+  "import.how.imessage": "Na Mac-u izaberite chat.db iz biblioteke Poruka. Iz rezervne kopije iPhone-a izaberite sms.db. Zatim ovde izaberite datoteku.",
 };

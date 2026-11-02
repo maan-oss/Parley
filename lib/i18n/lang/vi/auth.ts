@@ -43,4 +43,6 @@ export const vi: Translation<typeof en> = {
   "recover.text": "Dùng mã khôi phục bạn đã lưu khi tạo tài khoản, rồi chọn mật khẩu mới.",
   "recover.nameFirst": "Hãy nhập tên người dùng trước. Mã khôi phục chỉ dùng được với tên người dùng mà nó thuộc về.",
   "recovery.downloaded": "Đã tải xuống",
+  "field.birthDate": "Ngày sinh",
+  "field.birthDateHint": "Parley dành cho người từ 13 tuổi trở lên. Chúng tôi kiểm tra tuổi của bạn và không lưu ngày sinh.",
 };

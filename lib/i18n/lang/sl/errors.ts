@@ -470,4 +470,6 @@ export const sl: Translation<typeof en> = {
   "profile.keyChanged": "Vaš profil se je pravkar spremenil v drugi napravi. Poskusite znova.",
   "profile.locked": "Ta naprava še ne more odpreti vašega profila. Odprite Parley v eni od svojih drugih naprav in poskusite znova.",
   "e2e.keyHeld": "Čaka: njihova varnostna številka se je spremenila. Preverite jo ali izberite „Vseeno pošlji“.",
+  "auth.birthDateNeeded": "Za ustvarjanje računa vnesite datum rojstva.",
+  "auth.tooYoung": "Parley je namenjen osebam, starim 13 let ali več, zato tega računa ni mogoče ustvariti.",
 };

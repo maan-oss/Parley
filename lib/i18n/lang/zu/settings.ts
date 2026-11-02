@@ -1189,4 +1189,10 @@ export const zu: Translation<typeof en> = {
   "business.items.uploading": "Kwengezwa isithombe…",
   "business.items.full": "Ikhathalogi yakho igcwele (imikhiqizo engu-{max}). Susa owodwa ukuze wengeze omunye.",
   "business.items.photoFailed": "Leso sithombe asikwazanga ukwengezwa. Zama esinye.",
+  "import.source.messenger": "Khetha i-.zip oyilanda ku-Messenger",
+  "import.source.instagram": "Khetha i-.zip oyilanda ku-Instagram",
+  "import.source.imessage": "Khetha ifayela le-chat.db noma le-sms.db",
+  "import.how.messenger": "Ku-Messenger, landa ulwazi lwakho njenge-JSON nemiyalezo. Bese ukhetha i-.zip lapha.",
+  "import.how.instagram": "Ku-Instagram, landa ulwazi lwakho njenge-JSON nemiyalezo. Bese ukhetha i-.zip lapha.",
+  "import.how.imessage": "Ku-Mac, khetha i-chat.db kusuka kumtapo wolwazi weMessages. Kusuka ku-backup ye-iPhone, khetha i-sms.db. Bese ukhetha ifayela lapha.",
 };
