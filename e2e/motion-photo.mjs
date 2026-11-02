@@ -128,9 +128,12 @@ try {
     await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(PHOTO);
     await A.getByRole("button", { name: "Send photo", exact: true }).click();
     await A.locator("[data-motion-mark]").first().waitFor({ timeout: 30_000 });
+    // Ada isn't one of Ben's contacts yet: her photo waits for a tap until Ben accepts the chat (Settings → Storage and data).
+    await B.locator("[data-request-panel]").getByRole("button", { name: "Accept", exact: true }).click();
     await B.locator("[data-motion-mark]").first().waitFor({ timeout: 30_000 });
   })());
   await shot(B, "motion-bubble.png");
+  await shot(A, "motion-bubble-ada.png");
   await check("the server's copy keeps the photo but not the clip in the clear", (async () => {
     const rows = await withDb(async (db) => db.all("SELECT m.json FROM messages m JOIN chats c ON c.id = m.chat_id WHERE m.chat_id = ?", chatUrl.split("/chats/")[1]));
     const photo = rows.map((r) => JSON.parse(r.json)).find((m) => m.kind === "image");

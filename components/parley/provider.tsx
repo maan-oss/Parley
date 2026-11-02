@@ -28,7 +28,8 @@ import { newReactionKey } from "@/lib/e2e/reactions";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
 import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
-import { announceSpace, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
+import { announceSpace, heldForAdding, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
+import { catchMediaDownloads } from "@/lib/save-media";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
 import { BootShell } from "./boot-shell";
@@ -435,7 +436,10 @@ export function rootScreen(): string {
 // This browser's active account has changed under this page: another tab switched it, or this page's session ended while
 // another account here is still signed in (lib/server/wallet.ts). A page belongs to one account (lib/account-space.ts), so it
 // loads again into the one active now. False when there is none to go to: nobody is signed in here, or it is this page's own.
+// While this page is adding an account and showing its recovery code, it stays: it loads into the new account once the code is
+// saved (holdForAdding).
 async function followActiveAccount(): Promise<boolean> {
+  if (heldForAdding()) return true;
   const now = await activeAccount().catch(() => null);
   if (!now || now.id === pageAccount()) return false;
   await announceSpace(now.id);
@@ -519,6 +523,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     void announceSpace(meId);
     return onAccountMoved(() => window.location.replace(rootScreen()));
   }, [keep, meId]);
+  // A sealed file saved from a chat is saved opened, not as the sealed bytes a plain download link would save (lib/save-media.ts).
+  useEffect(() => catchMediaDownloads(), []);
   const [state, dispatch] = useReducer(reduce, initial);
   const keepRef = useRef(keep);
   // Where this copy's messages stand for delta sync (lib/sync.ts). It moves with the state, in the same render, so the copy

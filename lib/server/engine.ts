@@ -2952,8 +2952,18 @@ export async function removeGroupFromCommunity(actor: string, communityId: strin
 async function tellCommunityChange(actor: string, chatId: string, row: CommunityRow, added: boolean) {
   const who = await nameOf(actor);
   const name = row.name;
+  // A private community's name is sealed, and the server can't put it in the line, so the line says it's a private one.
+  if (row.name_cipher) {
+    const sealedLine = (you: boolean): Line =>
+      added ? (you ? { key: "communityAddedPrivateYou", vars: {} } : { key: "communityAddedPrivate", vars: { who } }) : you ? { key: "communityRemovedPrivateYou", vars: {} } : { key: "communityRemovedPrivate", vars: { who } };
+    return tellCommunityLines(actor, chatId, row, added, sealedLine);
+  }
   const line = (you: boolean): Line =>
     added ? (you ? { key: "communityAddedYou", vars: { name } } : { key: "communityAdded", vars: { who, name } }) : you ? { key: "communityRemovedYou", vars: { name } } : { key: "communityRemoved", vars: { who, name } };
+  return tellCommunityLines(actor, chatId, row, added, line);
+}
+
+async function tellCommunityLines(actor: string, chatId: string, row: CommunityRow, added: boolean, line: (you: boolean) => Line) {
   const base = systemMessage(chatId, actor, line(false));
   await eachAtOnce(await memberIds(chatId), FAN_OUT, async (m) => {
     const ops: Op[] = [{ type: "chatCommunity", chatId, communityId: added ? row.id : null, message: lineFor(base, actor, m, line) }];
@@ -3054,7 +3064,6 @@ export async function setCommunityMembership(actor: string, communityId: string,
     // joiner and one for each admin, not one for every member.
     if (value) {
       if (!(await isMember(ann, actor))) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [ann, actor, Date.now()]);
-      const members = await memberIds(ann);
       await send(actor, [...(await chatOps(actor, ann, await historyFor(ann, actor))), { type: "upsertCommunity", community: await communityFor(actor, row) }]);
       // Only the community's admins see who is in its announcements: the others get the channel, not its member list.
       await eachAtOnce((await adminsOf(ann)).filter((m) => m !== actor), FAN_OUT, async (m) => {
@@ -3066,7 +3075,6 @@ export async function setCommunityMembership(actor: string, communityId: string,
     const groups = await all<{ id: string }>("SELECT c.id FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE c.community_id = ? AND c.kind = 'group' AND m.user_id = ?", [communityId, actor]);
     for (const g of groups) await leaveChat(actor, g.id);
     await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [ann, actor]);
-    const remaining = await memberIds(ann);
     await eachAtOnce(await adminsOf(ann), FAN_OUT, async (m) => {
       await send(m, [{ type: "memberDelta", chatId: ann, add: [], remove: [actor], message: null }]);
     });

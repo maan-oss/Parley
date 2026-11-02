@@ -252,6 +252,9 @@ try {
   })());
   await B.goto(chatUrl);
   await thread(B).getByText(W.hello).first().waitFor({ timeout: T });
+  // Ann isn't one of Ben's contacts yet: her photos would wait for a tap (Settings → Storage and data), so Ben accepts.
+  await B.locator("[data-request-panel]").getByRole("button", { name: "Accept", exact: true }).click();
+  await B.locator("[data-request-panel]").waitFor({ state: "detached", timeout: T });
   await check("Delete for me is felt as a warning", (async () => {
     await send(A, W.doomed);
     await bubble(A, W.doomed).click({ button: "right" });
@@ -335,7 +338,15 @@ try {
     const file = path.join(OUT, "motion.mp4");
     await download.saveAs(file);
     const head = fs.readFileSync(file).subarray(4, 8).toString("latin1");
-    if (head !== "ftyp") throw new Error(`not an MP4 (${head})`);
+    if (head !== "ftyp") {
+      // What the page itself reads at the clip's address, to tell a download that missed the service worker from a bad clip.
+      const seen = await B.evaluate(async () => {
+        const src = document.querySelector("[data-motion-clip]")?.getAttribute("src") ?? "";
+        const bytes = new Uint8Array(await (await fetch(src)).arrayBuffer());
+        return `${src} ${String.fromCharCode(...bytes.subarray(4, 8))} ${bytes.length}`;
+      }).catch((e) => String(e));
+      throw new Error(`not an MP4 (${head}; the page reads ${seen}; saved ${fs.statSync(file).size})`);
+    }
   })());
   await B.keyboard.press("Escape");
 

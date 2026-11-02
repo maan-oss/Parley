@@ -37,6 +37,8 @@ async function check(label, fn) {
     log(true, label);
   } catch (err) {
     log(false, label, err.message.split("\n")[0]);
+    // What Ben's screen showed when it failed, to see why.
+    await B.screenshot({ path: path.join(OUT, `fail-${label.slice(0, 24).replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
   }
 }
 
@@ -93,6 +95,9 @@ try {
     await A.goto(`${BASE}/communities`);
     await A.getByRole("button", { name: "New community" }).first().click();
     await A.getByLabel("Community name", { exact: true }).fill(COMMUNITY);
+    // Listed, so Ben and Cy can find it in Discover (a private one is sealed and stays out of Discover).
+    await A.getByRole("switch", { name: "List in Discover", exact: true }).click();
+    await A.getByRole("switch", { name: "List in Discover", exact: true, checked: true }).waitFor({ timeout: T });
     await A.getByRole("button", { name: "Create community", exact: true }).click();
     await A.waitForURL(/\/communities\/cm_/, { timeout: T });
     communityUrl = A.url();
@@ -115,9 +120,9 @@ try {
   });
 
   await check("Ben's group says Ada added it to the community, and its info names the community", async () => {
-    await B.getByText(`Ada added this group to the community “${COMMUNITY}”`, { exact: true }).waitFor({ timeout: T });
+    await B.getByText(`Ada added this group to the community “${COMMUNITY}”`, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     await B.goto(`${BASE}/chats/${groupId}/info`);
-    await B.getByText(`Part of ${COMMUNITY}`, { exact: true }).first().waitFor({ timeout: T });
+    await B.getByText(`Part of ${COMMUNITY}`, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     await B.waitForTimeout(300);
     await shot(B, "2-ben-group-in-community-phone");
   });
@@ -131,7 +136,7 @@ try {
     await A.getByText("Community updated", { exact: true }).waitFor({ timeout: T });
     await A.getByRole("heading", { name: RENAMED }).waitFor({ timeout: T });
     await B.goto(`${BASE}/communities`);
-    await B.getByText(RENAMED, { exact: true }).first().waitFor({ timeout: T });
+    await B.getByText(RENAMED, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
   });
 
   await check("Ben and Cy join from Discover; the page counts three members", async () => {
@@ -184,7 +189,7 @@ try {
     await sheet.waitFor({ timeout: T });
     await A.getByPlaceholder("Event name").fill(EVENT);
     await sheet.getByRole("button", { name: "Send event", exact: true }).click();
-    await A.getByText(EVENT, { exact: true }).first().waitFor({ timeout: T });
+    await A.getByText(EVENT, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     await B.goto(communityUrl);
     const events = B.locator("[data-community-events]");
     await events.getByText("Coming up in this community", { exact: true }).waitFor({ timeout: T });
@@ -204,7 +209,27 @@ try {
     await A.getByText(`Took ${GROUP} out`, { exact: true }).waitFor({ timeout: T });
     await A.keyboard.press("Escape");
     await B.goto(`${BASE}/chats/${groupId}`);
-    await B.getByText(`Ada removed this group from the community “${RENAMED}”`, { exact: true }).waitFor({ timeout: T });
+    await B.getByText(`Ada removed this group from the community “${RENAMED}”`, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+  });
+
+  await check("a private community's name stays sealed: the group's line says only that Ada added it to a private community", async () => {
+    await A.goto(`${BASE}/communities`);
+    await A.getByRole("button", { name: "New community" }).first().click();
+    await A.getByLabel("Community name", { exact: true }).fill(`Quiet ${R}`);
+    await A.getByRole("switch", { name: "List in Discover", exact: true, checked: false }).waitFor({ timeout: T });
+    await A.getByRole("button", { name: "Create community", exact: true }).click();
+    await A.waitForURL(/\/communities\/cm_/, { timeout: T });
+    await A.getByText("Private · end-to-end encrypted", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+    await A.getByRole("button", { name: /^Manage groups/ }).click();
+    const sheet = A.getByRole("dialog", { name: "Manage groups" });
+    await sheet.getByText("Your groups you can add", { exact: true }).waitFor({ timeout: T });
+    await A.waitForTimeout(300);
+    await sheet.getByRole("button", { name: `Add ${GROUP} to the community`, exact: true }).click();
+    await A.getByText(`Added ${GROUP}`, { exact: true }).waitFor({ timeout: T });
+    await A.keyboard.press("Escape");
+    await B.goto(`${BASE}/chats/${groupId}`);
+    await B.getByText("Ada added this group to a private community", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+    if ((await B.getByText(`Quiet ${R}`, { exact: false }).count()) > 0) throw new Error("Ben's group shows the private community's name");
   });
 
   await check("someone who isn't an admin has neither Edit community nor Manage groups", async () => {

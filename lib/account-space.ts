@@ -142,6 +142,20 @@ function recordFor(userId: string): SpaceRecord {
 // own news the way other tabs do (onAccountMoved).
 let movingSelf = false;
 
+// Set while this page adds an account and shows the new account's recovery code (components/parley/accounts.tsx): the new
+// account is already the active one on the server, but this page stays on that code until it has been saved, and then loads
+// into the account itself. Nothing the page hears meanwhile (a sync answering for the new account, another tab's news) takes
+// it there first, past the code.
+let addingHere = false;
+
+export function holdForAdding(on: boolean): void {
+  addingHere = on;
+}
+
+export function heldForAdding(): boolean {
+  return addingHere;
+}
+
 // Tells the service worker, and every other tab, which account is active now. Called by every page of the app as it opens,
 // and before a page loads into another account (a switch, a sign-in), so the worker opens that account's screens and files.
 // `moved`: this page made that account active, and the other tabs load again into it.
@@ -180,7 +194,7 @@ export async function announceSpace(userId: string, moved = false): Promise<void
 export function onAccountMoved(onMoved: () => void): () => void {
   const mine = pageAccount();
   const check = (user: unknown) => {
-    if (!movingSelf && typeof user === "string" && user && mine && user !== mine) onMoved();
+    if (!movingSelf && !addingHere && typeof user === "string" && user && mine && user !== mine) onMoved();
   };
   const onStorage = (e: StorageEvent) => {
     if (e.key === ACTIVE_KEY) check(e.newValue);

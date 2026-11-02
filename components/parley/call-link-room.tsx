@@ -195,9 +195,10 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
         />
       )}
 
-      {/* A locked room, for everyone in it: nobody new comes in. Its maker can unlock it from here. */}
+      {/* A locked room, for everyone in it: nobody new comes in. Its maker can unlock it from here. It floats under the call's
+          name, clear of the controls and of anyone asking to join, who stack above the controls. */}
       {inCall && group.locked && (
-        <div className="relative z-20 mx-auto mt-2 flex w-fit max-w-[calc(100%-32px)] items-center gap-2 rounded-full bg-(--call-card) py-1.5 ps-3 pe-1.5 text-[13.5px] ring-1 ring-white/[0.07]" role="status" data-room-locked>
+        <div className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+52px)] z-30 mx-auto flex w-fit max-w-[calc(100%-32px)] items-center gap-2 rounded-full bg-(--call-card)/95 py-1.5 ps-3 pe-1.5 text-[13.5px] shadow-[0_10px_28px_-12px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.07] backdrop-blur-md" role="status" data-room-locked>
           <LockKeyhole size={14} strokeWidth={2.4} aria-hidden className="shrink-0 text-[#ffd666]" />
           <span className="min-w-0 truncate">
             <span className="font-semibold">{t("calls.lock.on")}</span>

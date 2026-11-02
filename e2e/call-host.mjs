@@ -32,6 +32,8 @@ async function check(label, fn) {
     log(true, label);
   } catch (err) {
     log(false, label, err.message.split("\n")[0]);
+    // What the host's screen showed when it failed, to see why.
+    await A.screenshot({ path: path.join(OUT, `fail-${label.slice(0, 24).replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
   }
 }
 

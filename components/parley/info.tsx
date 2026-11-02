@@ -26,7 +26,7 @@ import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isMuted, muteSummary } from "@/lib/mute";
-import { addGroupMembers, chatLockStatus, lockChat, openDirect, unlockChat } from "@/app/actions";
+import { addGroupMembers, chatLockStatus, communityDetails, lockChat, openDirect, unlockChat } from "@/app/actions";
 import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from "@/lib/e2e/group";
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
@@ -110,6 +110,23 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [allCommon, setAllCommon] = useState(false);
   const tags = useMemberTags(chat);
   const toggleFavorite = useToggleFavorite();
+  // A community's announcements: how many are in them, as the server counts them now. A member's copy keeps only the admins
+  // and themselves (chatOps in lib/server/engine.ts), and a join or leave doesn't rewrite every member's copy, so the count
+  // is asked for as this opens.
+  const annCommunityId = chat?.kind === "announcement" ? state.communities.find((c) => c.announcementChatId === chat.id)?.id : undefined;
+  const [liveCount, setLiveCount] = useState<{ id: string; n: number } | null>(null);
+  useEffect(() => {
+    if (!annCommunityId) return;
+    let alive = true;
+    void communityDetails(annCommunityId)
+      .then((r) => {
+        if (alive && r.ok) setLiveCount({ id: annCommunityId, n: r.members });
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [annCommunityId]);
 
   if (!chat) return <div className="p-8 text-muted-foreground">{t("info.gone")}</div>;
   // On a computer the chat beside this panel asks for the PIN, so the panel stays empty.
@@ -158,6 +175,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     .map((id) => state.users[id])
     .filter(Boolean)
     .sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name));
+  const channelCount = liveCount && liveCount.id === annCommunityId ? liveCount.n : (chat.memberCount ?? members.length);
   // A big group lists its first few here (you, then the admins) and the rest in a sheet that searches them and draws them as
   // they scroll into view, so a group of thousands opens as quickly as a small one.
   const manyMembers = members.length > MEMBERS_SHOWN + 2;
@@ -454,7 +472,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <p className="text-[14.5px] text-muted-foreground">
           {isGroup
             ? chat.kind === "announcement"
-              ? t("info.subtitle.channel", { count: chat.memberCount ?? members.length })
+              ? t("info.subtitle.channel", { count: channelCount })
               : t("info.subtitle.group", { count: members.length })
             : shareUser
               ? <bdi dir="ltr">@{shareUser.handle}</bdi>
@@ -676,9 +694,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
         {isGroup && (
           <Group
-            title={t("info.members", { count: chat.kind === "announcement" ? (chat.memberCount ?? members.length) : members.length })}
+            title={t("info.members", { count: chat.kind === "announcement" ? channelCount : members.length })}
             // A member of a community's announcements sees its admins only, as in WhatsApp (chatOps in lib/server/engine.ts).
-            note={chat.kind === "announcement" && (chat.memberCount ?? 0) > members.length ? t("info.channelMembersHidden") : undefined}
+            note={chat.kind === "announcement" && channelCount > members.length ? t("info.channelMembersHidden") : undefined}
             className="mb-0"
           >
             {/* Your own member tag: a short label beside your name in this group, sealed with the group's key. */}

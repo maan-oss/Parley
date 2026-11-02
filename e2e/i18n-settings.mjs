@@ -85,7 +85,7 @@ async function chooseLanguage(page, native, lang, dir) {
 // Hindi and Arabic: any Latin word of three or more letters in the accessibility tree that isn't a name, a
 // role, a product or a brand name.
 const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|false|true|mixed|placeholder|url)$/;
-const PRODUCT_WORDS = ["parley", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi"];
+const PRODUCT_WORDS = ["parley", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi", "google", "microsoft"];
 async function latinLeft(scope, names) {
   const ok = new Set([...PRODUCT_WORDS, ...names.flatMap((s) => s.split(/[^A-Za-z]+/)).map((w) => w.toLowerCase())]);
   const tree = await scope.ariaSnapshot({ timeout: T });

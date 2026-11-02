@@ -53,6 +53,17 @@ const check = (label, run) =>
     (e) => log(false, label, String(e?.message ?? e).split("\n")[0].slice(0, 300)),
   );
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A transfer line's words, once its swap has finished: the line it replaces fades out over it for a moment
+// (components/parley/transfer.tsx), so its text is read again until it matches or a few seconds pass.
+async function lineText(line, re, ms = 5000) {
+  const end = Date.now() + ms;
+  for (;;) {
+    const text = (await line.innerText()).trim();
+    if (re.test(text) || Date.now() > end) return text;
+    await sleep(100);
+  }
+}
+
 async function until(label, fn, ms = T) {
   const end = Date.now() + ms;
   for (;;) {
@@ -280,7 +291,7 @@ try {
     await A.locator("[data-resume]").last().waitFor({ timeout: T });
     const line = A.locator('[data-transfer-line="paused"]').last();
     await line.waitFor({ timeout: T });
-    const text = (await line.innerText()).trim();
+    const text = await lineText(line, /^Paused · [\d.,]+ (MB|KB|B) of 18(\.0)? MB/);
     if (!/^Paused · [\d.,]+ (MB|KB|B) of 18(\.0)? MB/.test(text)) throw new Error(text);
     return text;
   });
@@ -296,7 +307,7 @@ try {
   await check("while it goes, the line says the sizes", async () => {
     const line = A.locator('[data-transfer-line="running"]').last();
     await line.waitFor({ timeout: T });
-    const text = (await line.innerText()).trim();
+    const text = await lineText(line, / of 18(\.0)? MB/);
     if (!/ of 18(\.0)? MB/.test(text)) throw new Error(text);
     return text;
   });
@@ -306,7 +317,7 @@ try {
   await check("with the network cut, the bubble says Waiting for network", async () => {
     await A.locator('[data-transfer-line="waiting"]').last().waitFor({ timeout: T });
     await A.locator("[data-waiting]").last().waitFor({ timeout: T });
-    const text = (await A.locator('[data-transfer-line="waiting"]').last().innerText()).trim();
+    const text = await lineText(A.locator('[data-transfer-line="waiting"]').last(), /^Waiting for network/);
     if (!text.startsWith("Waiting for network")) throw new Error(text);
     if (await A.locator("[data-failed]").count()) throw new Error("marked as failed");
     return text;
@@ -397,7 +408,7 @@ try {
   await check("with Ben's network cut, the bubble says Waiting for network", async () => {
     const line = B.locator('[data-transfer-line="waiting"]').first();
     await line.waitFor({ timeout: T });
-    return (await line.innerText()).trim();
+    return lineText(line, /^Waiting for network/);
   });
   await shot(B, "3-b-waiting");
   await sleep(1500);

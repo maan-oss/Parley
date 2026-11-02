@@ -363,13 +363,16 @@ function AddAccountLayer({ onClose, onAdded }: { onClose: () => void; onAdded: (
   const { t } = useI18n();
   const desktop = useIsDesktop();
   const reduce = usePrefersReducedMotion();
+  // Once the new account exists and its recovery code shows, the only way on is past the code: Close and Escape go.
+  const [locked, setLocked] = useState(false);
   useEffect(() => {
+    if (locked) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, locked]);
   return (
     <motion.div
       role="dialog"
@@ -383,10 +386,10 @@ function AddAccountLayer({ onClose, onAdded }: { onClose: () => void; onAdded: (
       transition={reduce || desktop ? fade : sheetSpring}
     >
       <header className="flex shrink-0 items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-1 md:px-5 md:pt-4">
-        <IconButton label={t("common.close")} icon={X} tone="ghost" onClick={onClose} />
+        {locked ? <span aria-hidden className="size-10 shrink-0" /> : <IconButton label={t("common.close")} icon={X} tone="ghost" onClick={onClose} />}
         <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{t("settings.accounts.addTitle")}</h2>
       </header>
-      <AuthScreen adding={{ onAdded }} />
+      <AuthScreen adding={{ onAdded, onCode: () => setLocked(true) }} />
     </motion.div>
   );
 }

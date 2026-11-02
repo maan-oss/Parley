@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
-import { announceSpace, forgetAllCopies, forgetOtherSpaces } from "@/lib/account-space";
+import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
@@ -115,10 +115,17 @@ async function arrive(to: string) {
   window.location.replace(to);
 }
 
+// Adding an account over the app asks with fetch rather than the actions themselves: an action that signs someone in makes
+// the page draw itself again as that account, before its recovery code has been seen (app/api/accounts/add/route.ts).
+async function askAdding<T>(mode: "up" | "in" | "recover", input: object): Promise<T> {
+  const res = await fetch("/api/accounts/add", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, input }), credentials: "same-origin" });
+  return (await res.json()) as T;
+}
+
 // `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
 // another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
 // `onAdded` takes over once the new one is in.
-export function AuthScreen({ linkToken = null, create = false, adding }: { linkToken?: string | null; create?: boolean; adding?: { onAdded: (created: boolean) => void } }) {
+export function AuthScreen({ linkToken = null, create = false, adding }: { linkToken?: string | null; create?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
   const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
   const [busy, setBusy] = useState(false);
@@ -173,6 +180,14 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
   // Whether this browser can sign in with a passkey. The server has no such check, so it starts as not offered.
   const canPasskey = useSyncExternalStore(noSubscribe, browserSupportsWebAuthn, () => false);
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  // Adding an account: once its recovery code shows, the page stays on it until it is saved (lib/account-space.ts), and the
+  // layer over the app can't be closed past it.
+  const onCode = adding?.onCode;
+  useEffect(() => {
+    if (!adding || !recoveryCode) return;
+    holdForAdding(true);
+    onCode?.();
+  }, [adding, recoveryCode, onCode]);
   // Set when the code on screen belongs to an account made just now, rather than a reset.
   const [created, setCreated] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -328,27 +343,38 @@ export function AuthScreen({ linkToken = null, create = false, adding }: { linkT
     e.preventDefault();
     if (busy || !check()) return;
     setBusy(true);
+    // Adding an account: the server makes the new one active the moment it answers, so this page holds from before it asks
+    // (lib/account-space.ts, holdForAdding) and lets go only if nobody was signed in.
+    if (adding) holdForAdding(true);
+    const turnedDown = (res: Pick<Failure, "error" | "code" | "vars">) => {
+      if (adding) holdForAdding(false);
+      refuse(res);
+    };
     try {
       if (mode === "in") {
-        const res = await signIn({ handle, password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current });
-        if (!res.ok) return refuse(res);
+        const inInput = { handle, password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current };
+        const res = adding ? await askAdding<Awaited<ReturnType<typeof signIn>>>("in", inInput) : await signIn(inInput);
+        if (!res.ok) return turnedDown(res);
         if (res.needsCode) {
+          if (adding) holdForAdding(false);
           setNeedsCode(true);
           return;
         }
         return done();
       }
       if (mode === "up") {
-        const res = await signUp({ name, handle, password, phone, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current });
-        if (!res.ok) return refuse(res);
+        const upInput = { name, handle, password, phone, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current };
+        const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
+        if (!res.ok) return turnedDown(res);
         setCreated(true);
         return setRecoveryCode(res.recoveryCode);
       }
-      const res = await recoverAccount({ handle, recoveryCode: recovery, password, language: chosen, botToken: botToken.current });
-      if (!res.ok) return refuse(res);
+      const recoverInput = { handle, recoveryCode: recovery, password, language: chosen, botToken: botToken.current };
+      const res = adding ? await askAdding<Awaited<ReturnType<typeof recoverAccount>>>("recover", recoverInput) : await recoverAccount(recoverInput);
+      if (!res.ok) return turnedDown(res);
       return setRecoveryCode(res.recoveryCode);
     } catch {
-      refuse({ error: t("errors.network"), code: "network" });
+      turnedDown({ error: t("errors.network"), code: "network" });
     } finally {
       setBusy(false);
     }

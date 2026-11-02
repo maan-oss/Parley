@@ -255,7 +255,8 @@ try {
   log(alert?.meta?.notice?.vars?.count === 2, "Pam's line gives the group's size", JSON.stringify(alert?.meta?.notice?.vars ?? {}));
   log(!JSON.stringify(alert ?? {}).includes("Study group") && !JSON.stringify(alert ?? {}).includes(KIT.name), "and neither the group's name nor who is in it");
   // Both copies are written at the same time (lib/server/engine.ts, eachAtOnce), so Tee's may land a moment after Pam's.
-  await until("the same alert in Tee's copy", async () => notices(await messagesIn(teeId, familyChat)).includes("notices.family.inGroup")).then(
+  // Tee's copy is the same line worded for Tee: "Pam was told you …" (lib/server/family.ts, aboutTeen).
+  await until("the same alert in Tee's copy", async () => notices(await messagesIn(teeId, familyChat)).includes("notices.family.inGroupTeen")).then(
     () => log(true, "Tee's copy of the chat shows the same alert"),
     (e) => log(false, "Tee's copy of the chat shows the same alert", e.message),
   );

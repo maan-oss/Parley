@@ -101,7 +101,12 @@ const databases = (page) => page.evaluate(async () => ((await indexedDB.database
 // The app has drawn, and no switch veil is left over it.
 async function settled(page) {
   await page.locator("[data-shell-ready]").first().waitFor({ timeout: T });
-  await until("the switch veil to lift", () => page.evaluate(() => !document.documentElement.hasAttribute("data-switching") && !document.querySelector(".z-\\[2147483000\\]")), 8000);
+  // A page that loads again meanwhile (its service worker taking over, say) is asked again once it has drawn.
+  await until(
+    "the switch veil to lift",
+    () => page.evaluate(() => !!document.querySelector("[data-shell-ready]") && !document.documentElement.hasAttribute("data-switching") && !document.querySelector(".z-\\[2147483000\\]")).catch(() => false),
+    8000,
+  );
 }
 async function openSheet(page) {
   await page.goto(`${BASE}/settings`);

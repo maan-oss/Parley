@@ -764,12 +764,16 @@ export function PhotoEditor({
   const [scrubAt, setScrubAt] = useState<number | null>(null);
   const [preview, setPreview] = useState(false);
   const overlayRef = useRef<HTMLVideoElement>(null);
+  // The clip as found in the file, before its frames are drawn: a Send tapped before the strip shows still takes the clip.
+  const finding = useRef<Promise<{ clip: Blob; stillAt: number | null } | null> | null>(null);
   useEffect(() => {
     if (!withMotion) return;
     let alive = true;
     let opened: { url: string; reader: ClipReader | null } | null = null;
+    const lookup = motionPhotoOf(file).catch(() => null);
+    finding.current = lookup;
     void (async () => {
-      const found = await motionPhotoOf(file).catch(() => null);
+      const found = await lookup;
       if (!found || !alive) return;
       const url = URL.createObjectURL(found.clip);
       opened = { url, reader: null };
@@ -1621,8 +1625,11 @@ export function PhotoEditor({
     const { rw: w, rh: h } = rotatedSize(bmp, rotation);
     const quality: MediaQuality = hd ? "hd" : "standard";
     const thumb = viewOnce ? undefined : tinyThumb(bmp, bmp.width, bmp.height);
-    // The clip goes when Motion is on and the photo is as the camera made it (a frame of its clip counts as that).
-    const goesWith = shot && motionOn && !viewOnce && !edited && rotation % 360 === 0 ? { motion: { clip: shot.clip, cover: cover ?? shot.stillAt } } : {};
+    // The clip goes when Motion is on and the photo is as the camera made it (a frame of its clip counts as that). Sent before
+    // its strip has been drawn, the clip still goes, with the camera's own moment, once it has been found in the file.
+    const keeps = motionOn && !viewOnce && !edited && rotation % 360 === 0;
+    const clip = shot ?? (keeps && finding.current ? await Promise.race([finding.current, new Promise<null>((r) => setTimeout(() => r(null), 5000))]) : null);
+    const goesWith = clip && keeps ? { motion: { clip: clip.clip, cover: cover ?? clip.stillAt } } : {};
     if (original && cover === null) {
       if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));

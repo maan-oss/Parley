@@ -33,6 +33,8 @@ async function check(label, fn) {
     log(true, label, typeof extra === "string" ? extra : "");
   } catch (err) {
     log(false, label, err.message.split("\n")[0]);
+    // What Ann's screen showed when it failed, to see why.
+    await A.screenshot({ path: path.join(OUT, `fail-${label.slice(0, 24).replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
   }
 }
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${name}.png`) }).catch(() => {});
@@ -283,9 +285,9 @@ try {
     const n = await bubbles(A);
     await sendClip(CLIP);
     await A.getByText(/^Preparing · /).first().waitFor({ timeout: T });
-    await A.locator("[data-upload-ring]").last().click();
-    await A.locator("[data-paused]").last().waitFor({ timeout: T });
-    await A.locator("[data-paused]").last().getByRole("button", { name: "Resume", exact: true }).click();
+    await A.locator("[data-upload-ring]").last().click().catch((e) => { throw new Error(`the ring: ${e.message}`); });
+    await A.locator("[data-paused]").last().waitFor({ timeout: T }).catch((e) => { throw new Error(`the paused line: ${e.message}`); });
+    await A.locator("[data-paused]").last().getByRole("button", { name: "Resume upload", exact: true }).click();
     await waitSent(A, n);
     const after = await bubbles(A);
     if (after !== n + 1) throw new Error(`${after - n} new messages`);

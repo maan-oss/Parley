@@ -307,8 +307,8 @@ try {
     await shot(A, "4-new-community.png");
     await A.locator("form button[type=submit]").last().click();
     await A.waitForURL(/\/communities\/cm_[^/?]+$/, { timeout: T });
-    await A.getByText(COMMUNITY, { exact: true }).first().waitFor({ timeout: T });
-    await A.getByText(/Private · end-to-end encrypted/).first().waitFor({ timeout: T });
+    await A.getByText(COMMUNITY, { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+    await A.getByText(/Private · end-to-end encrypted/).locator("visible=true").first().waitFor({ timeout: T });
     const id = new URL(A.url()).pathname.split("/").pop();
     const row = await withDb((db) => db.one("SELECT c.name, c.name_cipher, a.name AS channel, a.name_cipher AS channel_cipher FROM communities c JOIN chats a ON a.id = c.announcement_chat_id WHERE c.id = ?", id));
     if (row.name !== "" || !SEALED.test(row.name_cipher ?? "") || row.channel !== "" || row.channel_cipher !== row.name_cipher) throw new Error(JSON.stringify(row));
